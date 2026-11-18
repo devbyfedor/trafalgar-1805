@@ -600,7 +600,7 @@
         "santa-ana: by Cosmao's sortie, 23 Oct (Thunderer cast her off; the frigate Thémis towed her in)",
         "neptuno: by Cosmao's sortie, 23 Oct (her Minotaur prize crew gave themselves up; the Hortense towed her); wrecked off El Puerto de Santa María in the night of 23-24 Oct"
       ],
-      "sortieOf23Oct": "Certain: Pluton (Cosmao), Neptune, Héros, Rayo, San Francisco de Asís, with the frigates and brigs. Disputed: Indomptable (James, the Príncipe's diary; the French at the anchorage say she stayed), Montañés (Spanish accounts; not in Cosmao), San Justo (Spanish accounts and Philibert; not in Cosmao). Retook Santa Ana and Neptuno; lost Rayo (anchored off Sanlúcar, struck to the Donegal 24 Oct, wrecked), San Francisco de Asís (ashore near Santa Catalina, night of 23-24 Oct) and, if she sailed, the Indomptable (wrecked near Rota, 24 Oct by James, night of 25-26 Oct by Rosily). James says the British formed 10 sail of the line to cover the prizes.",
+      "sortieOf23Oct": "Certain: Pluton (Cosmao), Neptune, Héros, Rayo, San Francisco de Asís, with the frigates and brigs. Disputed: Indomptable (James, the Príncipe's diary; the French at the anchorage say she stayed), Montañés (Spanish accounts; not in Cosmao), San Justo (Spanish accounts and Philibert; not in Cosmao). Retook Santa Ana and Neptuno; lost Rayo (anchored off Sanlúcar, struck to the Donegal 24 Oct, wrecked), San Francisco de Asís (ashore near Santa Catalina, night of 23-24 Oct) and, if she sailed, the Indomptable (wrecked near Rota, 24 Oct by James, night of 25-26 Oct by Rosily). James says the British formed 10 sail of the line to cover the prizes. The witnesses on the Indomptable (session 47, docs/research/scene-03/losses.md C22): in the sortie by James and Clowes (james3 p. 455; clowes5 p. 162), by Naufragios and Fernández Duro, one author (naufragios p. 197; fduro8 p. 338), and by the Príncipe de Asturias's report as session 45 read it (desbriere-annexes p. 388); left out by Cosmao's report of 25 October (desbriere-annexes p. 220) and the Algésiras's (desbriere-annexes p. 239). The research keeps her at anchor.",
       "keptAsPrizesAtGibraltar": {
         "count": 4,
         "ships": [
@@ -666,14 +666,14 @@
         {
           "who": "James",
           "figures": "17 prizes on the day (8 wholly dismasted); of 19 ships the British captured, counting the Rayo and the Achille, 1 accidentally burnt, 14 recaptured, wrecked, foundered or destroyed, 4 kept. The French kept 9 of 18, the Spaniards 'six' of 15.",
-          "agreement": "17 and 4 agree. The French 9 agrees. The Spanish 'six' does not: the files have 5 Spanish ships left (Santa Ana, Príncipe de Asturias, San Leandro, San Justo, Montañés), and 9 + 6 = 15 would leave 18 lost, against James's own count, which gives 19.",
-          "sources": ["james3 pp. 452, 458"]
+          "agreement": "17 and 4 agree. The French 9 agrees. The Spanish 'six' is explained by James's own table, not an arithmetic slip: he has the Neptuno carried safe into Cádiz with the Santa Ana (p. 455), so his Cádiz row holds six Spanish ships and his table gives 18 lost (33 - 15). His 19 counts the ships the British captured (the 17, the Achille and the Rayo), not the ships lost. Corrected for the Neptuno, wrecked that night, the files' 19 lost and 5 Spanish ships left stand. (Corrected in session 47: docs/research/scene-03/losses.md C6, C15.)",
+          "sources": ["james3 pp. 452, 455, 458"]
         },
         {
           "who": "Desbrière",
           "figures": "four trophies taken to Gibraltar (Swiftsure, San Juan Nepomuceno, San Ildefonso, Bahama); lost: Fougueux, Bucentaure, Redoutable, Santísima Trinidad, Indomptable, San Francisco de Asís, Monarca, Berwick, Aigle, Rayo; burnt or sunk by Collingwood: Intrépide, San Agustín, Argonauta; Santa Ana and Neptuno freed by a sortie of five ships; Algésiras reached Cádiz; Dumanoir's four taken on 4 Nov.",
-          "agreement": "Same ships as the files (with the Achille, 15 lost and 4 kept). He dates the Aigle's loss to the 23rd (variant added in fr-b) and, quoting Chevalier, says the Bahama sank at Gibraltar (already a variant in es-a).",
-          "sources": ["desbriere p. 220"]
+          "agreement": "His tables of what became of each ship (pp. 222-226) give the same ships as the files (with the Achille, 15 lost and 4 kept). His narrative on p. 220 is not a full list: it names 13 lost and the 4 trophies, says nothing of the Neptuno's loss and leaves out the Achille. The narrative dates the Aigle's loss to the 23rd (variant added in fr-b), against his own table's 3 brumaire (25 October); quoting Chevalier, he says the Bahama sank at Gibraltar (already a variant in es-a). (Corrected in session 47: docs/research/scene-03/losses.md C7, C15, C19.)",
+          "sources": ["desbriere pp. 220, 222-226"]
         }
       ]
     }
@@ -686,7 +686,7 @@
     "Tonnant and Prince at Gibraltar: the NRS editor has the Tonnant anchored there on 28 Oct, the Achille's officers say the Prince landed them on 29 Oct (7 brumaire), and on the morning of the 28th the Polyphemus was told to stay by the Tonnant (nrs2 p. 296). Whether the Prince towed the Tonnant in, and on which day, is not settled.",
     "Who towed the San Juan Nepomuceno from 21 to about 25 Oct, before the Thunderer took her: not found in the files or the sources read.",
     "Which prize the Revenge took in tow on 24 Oct (one that soon signalled she was sinking): not identified.",
-    "James's printed British total (1241 wounded, 1690 in all) is one less than his own table, and his 'Spaniards kept six' should be five; neither checked against a page image.",
+    "James's printed British total (1241 wounded, 1690 in all) is one less than his own table; not checked against a page image. (His 'Spaniards kept six', listed here as a slip for five, is explained by his having the Neptuno safe in Cádiz: corrected in session 47, docs/research/scene-03/losses.md C6, C15.)",
     "gb-lee-b's sources map describes navchron14 as reprinting the returns of the London Gazette of 6 Nov 1805; the abstract comes from the Gazette Extraordinary of 27 Nov. Not patched, because patches touch ship objects only.",
     "fr-b Argonaute 'afterwards' (exchanged to Spain in December 1806, or still French and seized in June 1808) is undecided in the group file and was not taken up here."
   ]

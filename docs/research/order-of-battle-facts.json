@@ -228,17 +228,23 @@
       },
       {
         "field": "station.note",
-        "value": "no regular order at daylight; bore up 6.40-6.50; Téméraire hailed about 9.40; Royal Sovereign SE two miles at noon",
+        "value": "no regular order at daylight; bore up at daylight (her log: at 6), E by N about 6.45-6.50; Téméraire hailed about 9.40; Royal Sovereign SE two miles at noon (James), or 0.8 nm almost due south (Tizard)",
         "sources": [
           "corbett p. 341 and n.",
           "james3 p. 390",
           "james3 p. 391",
           "james3 p. 394",
           "nrs2 p. 219 (Téméraire's log)",
-          "nrs2 p. 285 (Ajax's log)"
+          "nrs2 p. 285 (Ajax's log)",
+          "nrs2 p. 183 (Victory's log)",
+          "nrs2 p. 196 (Browne)",
+          "nicolas7 pp. 145n-146 (the Naiad's signal log)",
+          "corbett pp. 455-456 (the schedule)",
+          "rusi1913 pp. 1506-1507 (the Victory's log as the committee printed it: No. 76 with ENE at 6.13, East at 6.46)",
+          "rusi1913 plan (Tizard's noon plan)"
         ],
         "confidence": "medium",
-        "note": "Who was ahead of Victory at daylight is uncertain; see the Téméraire and Ajax entries."
+        "note": "Who was ahead of Victory at daylight is uncertain; see the Téméraire and Ajax entries. James's 6.40 and 6.50 are the Naiad's times for No. 13 and the second No. 76, not the Victory's."
       },
       {
         "field": "battle.summary",
@@ -1077,12 +1083,15 @@
       },
       {
         "field": "station.note",
-        "value": "fifth when Blackwood boarded her; signalled to lead; Craig plan shows her hauling out; passed Conqueror before going in",
+        "value": "fifth when Blackwood boarded her; signalled at 9.36 (No. 269) to take station astern of the Téméraire, ahead of the Victory, never carried out; Craig plan shows her hauling out; passed Conqueror before going in",
         "sources": [
           "james3 p. 392",
           "nrs2 p. 278 (Orion's log)",
           "corbett p. 452",
-          "james3 pp. 426-427"
+          "james3 pp. 426-427",
+          "corbett p. 458 (the schedule: No. 269 with the Téméraire's pendants, 9.36)",
+          "corbett p. 460n (the Orion's 12.15 entries rejected)",
+          "nicolas7 p. 147"
         ],
         "confidence": "high"
       },
@@ -2740,10 +2749,16 @@
       },
       {
         "field": "station.note",
-        "value": "about 2 miles SE of the Victory at noon; the Prince, nominal leader, fell astern",
-        "sources": ["james3 p. 394", "clowes5 p. 136", "corbett p. 374"],
+        "value": "about 0.8 nm almost due south of the Victory at noon (Tizard), or about 2 miles SE (James); the Prince, nominal leader, fell astern",
+        "sources": [
+          "james3 p. 394",
+          "clowes5 p. 136",
+          "corbett p. 374",
+          "rusi1913 plan (Tizard's noon plan: 0.82 nm at 172° true)",
+          "nrs2 p. 238 (Belleisle: two cables astern of her at noon)"
+        ],
         "confidence": "medium",
-        "note": "Clowes follows James here; not independent."
+        "note": "Clowes follows James on the two miles; Tizard's place is chosen (see variants)."
       },
       {
         "field": "battle.summary (broke the line)",
@@ -3584,6 +3599,16 @@
           "desbriere-annexes pp. 237-238 (Philibert)"
         ],
         "confidence": "high"
+      },
+      {
+        "field": "guns.note",
+        "value": "James: rated 80, mounted 90; Barclay's table in the Britannia's journal lists her as an 84; an undated British armament list totals 84",
+        "sources": [
+          "james3 p. 459",
+          "nrs2 p. 216 (page image)",
+          "wp-en:HMS Tonnant"
+        ],
+        "confidence": "medium"
       }
     ],
     "bellerophon": [
@@ -12097,7 +12122,9 @@
           "desbriere-annexes p. 222",
           "fraser p. 202",
           "desbriere p. 201",
-          "wp-en:Order of battle at the Battle of Trafalgar"
+          "wp-en:Order of battle at the Battle of Trafalgar",
+          "desbriere p. 222 (table)",
+          "desbriere p. 223 n. 5"
         ],
         "confidence": "medium"
       },
@@ -12111,6 +12138,30 @@
           "troude3 p. 398"
         ],
         "confidence": "high"
+      },
+      {
+        "field": "battle.killed",
+        "value": "60",
+        "sources": [
+          "desbriere p. 222 (table: officers 4, men 56)",
+          "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+          "wp-fr:Pluton (1805) (Smith)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; the modern tables give the same. Cosmao's own total, 280 killed and wounded, is higher (see variants)."
+      },
+      {
+        "field": "battle.wounded",
+        "value": "132",
+        "sources": [
+          "desbriere p. 222 (table: officers 11, men 121)",
+          "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+          "wp-fr:Pluton (1805) (Smith)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; the modern tables give the same."
       }
     ],
     "algesiras": [
@@ -12371,7 +12422,7 @@
       },
       {
         "field": "battle.casualties",
-        "value": "split unknown; about 220-340 killed and wounded",
+        "value": "other readings, totals only: about 220-340 killed and wounded (her officers, Fraser, James, the French account printed by Nicolas)",
         "sources": [
           "desbriere-annexes p. 229 (Le Tourneur: about 160 killed, 180 wounded)",
           "desbriere-annexes p. 236 (Philibert: 100-odd killed, 160 wounded)",
@@ -12420,9 +12471,30 @@
           "desbriere p. 201",
           "fraser pp. 186-187",
           "james3 p. 412",
-          "nicolas7 p. 276"
+          "nicolas7 p. 276",
+          "desbriere p. 223 (table and n. 12)"
         ],
         "confidence": "medium"
+      },
+      {
+        "field": "battle.killed",
+        "value": "77",
+        "sources": [
+          "desbriere p. 223 (table: officers 8, men 69; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it. Her officers' estimates are higher (see variants)."
+      },
+      {
+        "field": "battle.wounded",
+        "value": "142",
+        "sources": [
+          "desbriere p. 223 (table: officers 10, men 132; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it."
       }
     ],
     "bahama": [
@@ -12883,507 +12955,6 @@
         "confidence": "high"
       }
     ],
-    "swiftsure-fr": [
-      {
-        "field": "name",
-        "value": "Swiftsure (Swift-Sure in French reports)",
-        "sources": ["desbriere-annexes p. 247", "james3 p. 386"],
-        "confidence": "high"
-      },
-      {
-        "field": "nation",
-        "value": "FR (in French service since 1801)",
-        "sources": ["desbriere-annexes p. 86", "james3 p. 386"],
-        "confidence": "high"
-      },
-      {
-        "field": "kind",
-        "value": "ship of the line",
-        "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
-        "confidence": "high"
-      },
-      {
-        "field": "rate",
-        "value": "74, ex-British third rate",
-        "sources": [
-          "desbriere-annexes p. 124",
-          "james3 p. 76",
-          "wp-en:HMS Swiftsure (1787)"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "decks",
-        "value": "2",
-        "sources": ["james3 p. 76 (British 74)", "wp-en:HMS Swiftsure (1787)"],
-        "confidence": "high"
-      },
-      {
-        "field": "guns.rated",
-        "value": "74",
-        "sources": [
-          "desbriere-annexes p. 124",
-          "james3 p. 386",
-          "nicolas7 p. 220"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "launched.year",
-        "value": "1787 (4 April 1787)",
-        "sources": ["wp-en:HMS Swiftsure (1787)", "todoababor-gb"],
-        "confidence": "medium",
-        "note": "Todo a babor gives the year only."
-      },
-      {
-        "field": "launched.place",
-        "value": "Deptford (Wells's yard)",
-        "sources": ["wp-en:HMS Swiftsure (1787)"],
-        "confidence": "medium",
-        "note": "single source (Wikipedia, citing Lavery and Winfield)"
-      },
-      {
-        "field": "history.origin",
-        "value": "HMS Swiftsure, Captain Benjamin Hallowell, struck on 24 June 1801 to Ganteaume's squadron off the African coast near Cape Derna; taken into the French navy under the same name",
-        "sources": [
-          "james3 pp. 76–77",
-          "wp-en:HMS Swiftsure (1787)",
-          "nicolas7 p. 222",
-          "fraser p. 58 n. 2"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "captain.name",
-        "value": "Charles-Eusèbe Lhospitalier-Villemadrin",
-        "sources": [
-          "james3 p. 386 (C.-E. L'Hospitalier-Villemadrin)",
-          "fraser p. 58 (C. E. L'Hopitalier Villemadrin)",
-          "troude3 p. 375",
-          "wp-en:HMS Swiftsure (1787)"
-        ],
-        "confidence": "medium",
-        "note": "Surname and initials high; the first names written out only in Wikipedia."
-      },
-      {
-        "field": "captain.rank",
-        "value": "capitaine de vaisseau",
-        "sources": ["desbriere-annexes p. 247", "james3 p. 386 (Captain)"],
-        "confidence": "high"
-      },
-      {
-        "field": "captain.note",
-        "value": "unhurt; prisoner at Gibraltar, released on parole",
-        "sources": [
-          "desbriere-annexes p. 249",
-          "nrs2 p. 266 (Colossus brought her captain aboard)"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "station.formation",
-        "value": "allied line",
-        "sources": ["desbriere p. 173", "troude3 p. 374"],
-        "confidence": "high"
-      },
-      {
-        "field": "station.place",
-        "value": "25",
-        "sources": [
-          "james3 p. 389 (reversed)",
-          "troude3 p. 374",
-          "desbriere-annexes p. 124",
-          "desbriere-annexes p. 248"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "station.of",
-        "value": "33",
-        "sources": ["james3 p. 389", "troude3 p. 374"],
-        "confidence": "high"
-      },
-      {
-        "field": "station.squadron",
-        "value": "squadron of observation, 2nd division (Magon)",
-        "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"],
-        "confidence": "high"
-      },
-      {
-        "field": "battle.opponents",
-        "value": "Colossus chiefly; also Defence and Orion",
-        "sources": [
-          "desbriere-annexes p. 248",
-          "nrs2 pp. 265–266",
-          "james3 p. 415",
-          "clowes5 p. 154"
-        ],
-        "confidence": "high",
-        "note": "Troude p. 386 says Bellerophon dismasted her; the Colossus journal names Orion."
-      },
-      {
-        "field": "battle.result",
-        "value": "captured",
-        "sources": [
-          "nrs2 p. 266",
-          "desbriere-annexes p. 248",
-          "nicolas7 p. 220"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "battle.struck",
-        "value": "3.40 p.m. French time / soon after 3 p.m. British, to HMS Colossus",
-        "sources": [
-          "desbriere-annexes p. 248",
-          "troude3 p. 386",
-          "nrs2 pp. 265–266",
-          "james3 p. 415"
-        ],
-        "confidence": "medium"
-      },
-      {
-        "field": "storm.result",
-        "value": "towed to Gibraltar",
-        "sources": [
-          "nrs2 pp. 296-297 (Polyphemus)",
-          "nrs2 pp. 308-311 (Phoebe)",
-          "nicolas7 p. 220",
-          "desbriere-annexes p. 249",
-          "troude3 p. 402"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "storm.date",
-        "value": "in tow from 22 October (Dreadnought), 23 October (Phoebe), 29 October (Polyphemus); at Gibraltar 2 November",
-        "sources": [
-          "nrs2 p. 236 (Dreadnought's log)",
-          "nrs2 pp. 308-311 (Phoebe's log)",
-          "nrs2 pp. 296-297 (Polyphemus's log)",
-          "desbriere-annexes p. 219 (Bazin saw her at Gibraltar before leaving on 9 November)"
-        ],
-        "confidence": "high",
-        "note": "Each date is from a single ship's log; the logs fit together, and Bazin confirms she was at Gibraltar by 9 November."
-      },
-      {
-        "field": "storm.place",
-        "value": "Gibraltar",
-        "sources": [
-          "nrs2 p. 297 (Polyphemus: anchored off the New Mole)",
-          "nicolas7 p. 220",
-          "desbriere-annexes p. 249",
-          "desbriere-annexes p. 219",
-          "james3 p. 457"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "afterwards",
-        "value": "renamed HMS Irresistible; prison hulk at Chatham",
-        "sources": [
-          "fraser p. 391 n. 1",
-          "wp-en:HMS Swiftsure (1787)",
-          "todoababor-gb"
-        ],
-        "confidence": "high",
-        "note": "Wikipedia adds that she was broken up at Chatham in 1816 (single source)."
-      },
-      {
-        "field": "battle.mainmast",
-        "value": "brought down about 2.30 (French time) by a ship passing astern",
-        "sources": [
-          "desbriere-annexes p. 248 (Villemadrin)",
-          "nrs2 p. 266 (Colossus's journal: Orion)",
-          "james3 p. 415",
-          "troude3 p. 386"
-        ],
-        "confidence": "high",
-        "note": "Which ship it was is disputed (see variants)."
-      },
-      {
-        "field": "storm.towedBy",
-        "value": "Dreadnought (22 Oct), Phoebe (23-29 Oct), Polyphemus (29 Oct-2 Nov)",
-        "sources": ["nrs2 p. 236", "nrs2 pp. 308-311", "nrs2 pp. 296-297"],
-        "confidence": "high",
-        "note": "James p. 457 credits Donegal and Phoebe with saving her."
-      },
-      {
-        "field": "guns.note",
-        "value": "armament in French service not found",
-        "sources": ["james3 p. 76", "wp-en:HMS Swiftsure (1787)"],
-        "confidence": "high"
-      },
-      {
-        "field": "station.note",
-        "value": "with Gravina about 7 a.m.; at noon astern of Aigle and ahead of Argonaute",
-        "sources": [
-          "desbriere-annexes p. 248 (Villemadrin)",
-          "desbriere-annexes p. 224 (Classen)",
-          "desbriere-annexes p. 253 (Argonaute's officers)",
-          "desbriere p. 166"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "battle.summary",
-        "value": "raked by Colossus, fought her an hour and a half; mainmast brought down by a ship passing astern about 2.30; struck with five feet of water in the hold",
-        "sources": [
-          "desbriere-annexes p. 248 (Villemadrin)",
-          "nrs2 pp. 265-266 (Colossus)",
-          "james3 pp. 415-416",
-          "troude3 p. 386",
-          "fraser p. 208"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "battle.casualtyNote",
-        "value": "readings of her losses",
-        "sources": [
-          "desbriere-annexes p. 248",
-          "nicolas7 p. 276",
-          "fraser p. 208",
-          "james3 p. 416"
-        ],
-        "confidence": "medium"
-      },
-      {
-        "field": "storm.summary",
-        "value": "towed by Dreadnought, Phoebe and Polyphemus; cast off at Gibraltar 2 Nov",
-        "sources": [
-          "nrs2 p. 236",
-          "nrs2 pp. 308-311",
-          "nrs2 pp. 296-297",
-          "desbriere-annexes pp. 219, 249"
-        ],
-        "confidence": "high"
-      }
-    ],
-    "argonaute": [
-      {
-        "field": "name",
-        "value": "Argonaute",
-        "sources": ["desbriere-annexes p. 249", "james3 p. 386"],
-        "confidence": "high"
-      },
-      {
-        "field": "nation",
-        "value": "FR",
-        "sources": ["desbriere-annexes p. 85", "james3 p. 386"],
-        "confidence": "high"
-      },
-      {
-        "field": "kind",
-        "value": "ship of the line",
-        "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
-        "confidence": "high"
-      },
-      {
-        "field": "rate",
-        "value": "vaisseau de 74",
-        "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 183"],
-        "confidence": "high"
-      },
-      {
-        "field": "decks",
-        "value": "2",
-        "sources": [
-          "desbriere-annexes p. 251 (battery of 36)",
-          "wp-en:French ship Argonaute (1798)"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "guns.rated",
-        "value": "74",
-        "sources": [
-          "desbriere-annexes p. 124",
-          "james3 p. 386",
-          "nicolas7 p. 221"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "launched.year",
-        "value": "1798 (22 December 1798)",
-        "sources": [
-          "wp-en:French ship Argonaute (1798)",
-          "wp-fr:Argonaute (1798)",
-          "navypedia-temeraire"
-        ],
-        "confidence": "medium"
-      },
-      {
-        "field": "launched.place",
-        "value": "Lorient (Caudan)",
-        "sources": [
-          "navypedia-temeraire",
-          "wp-en:French ship Argonaute (1798)"
-        ],
-        "confidence": "medium"
-      },
-      {
-        "field": "captain.name",
-        "value": "Jacques Épron",
-        "sources": [
-          "james3 p. 386",
-          "fraser p. 58",
-          "troude3 p. 375 (Epron, Jacques)",
-          "desbriere-annexes p. 252 (signed J. Epron)"
-        ],
-        "confidence": "high",
-        "note": "English Wikipedia's order of battle: Jacques Épron-Desjardins (not adopted)."
-      },
-      {
-        "field": "captain.rank",
-        "value": "capitaine de vaisseau",
-        "sources": ["desbriere-annexes p. 249", "james3 p. 386 (Captain)"],
-        "confidence": "high"
-      },
-      {
-        "field": "captain.note",
-        "value": "unwounded; second captain Gagny mortally wounded",
-        "sources": ["desbriere-annexes p. 251", "desbriere-annexes p. 253"],
-        "confidence": "high",
-        "note": "Two documents from the same ship (captain's report, officers' relation)."
-      },
-      {
-        "field": "station.formation",
-        "value": "allied line",
-        "sources": ["desbriere p. 173", "troude3 p. 374"],
-        "confidence": "high"
-      },
-      {
-        "field": "station.place",
-        "value": "26",
-        "sources": [
-          "james3 p. 389 (reversed)",
-          "desbriere-annexes p. 124",
-          "desbriere p. 173",
-          "desbriere-annexes p. 253 (officers: astern of Swiftsure, San Ildefonso next astern)"
-        ],
-        "confidence": "medium"
-      },
-      {
-        "field": "station.of",
-        "value": "33",
-        "sources": ["james3 p. 389", "troude3 p. 374"],
-        "confidence": "high"
-      },
-      {
-        "field": "station.squadron",
-        "value": "squadron of observation, 1st division (Gravina)",
-        "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"],
-        "confidence": "high"
-      },
-      {
-        "field": "battle.opponent",
-        "value": "Colossus (fouled her for about half an hour)",
-        "sources": ["james3 p. 415", "nrs2 p. 265", "clowes5 p. 154"],
-        "confidence": "medium",
-        "note": "Épron does not name the ship; Desbrière p. 202 says the British Achille, Troude p. 387 Bellerophon."
-      },
-      {
-        "field": "battle.result",
-        "value": "fought and escaped to Cádiz",
-        "sources": [
-          "desbriere-annexes p. 251",
-          "james3 p. 416",
-          "nicolas7 p. 221"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "storm.result",
-        "value": "reached Cádiz",
-        "sources": [
-          "desbriere-annexes pp. 251–252",
-          "james3 p. 458",
-          "troude3 p. 401"
-        ],
-        "confidence": "high",
-        "note": "Collingwood's list: 'on shore in the Port of Cadiz'; Blackwood (nicolas7 p. 220 n.) knew her safe in port."
-      },
-      {
-        "field": "storm.date",
-        "value": "22-30 October 1805",
-        "sources": [
-          "desbriere-annexes pp. 251-252",
-          "desbriere-annexes p. 254",
-          "james3 p. 458"
-        ],
-        "confidence": "medium"
-      },
-      {
-        "field": "storm.place",
-        "value": "Cádiz Bay, between Rota and El Puerto de Santa María, then Cádiz road",
-        "sources": ["desbriere-annexes p. 251", "troude3 p. 401"],
-        "confidence": "high"
-      },
-      {
-        "field": "storm.summary",
-        "value": "cables parted about 4 p.m. on 22 Oct; Hermione's tow refused 23 Oct; warped in 29-30 Oct; anchored in Cádiz road 30 Oct",
-        "sources": [
-          "desbriere-annexes pp. 251-252 (Épron, 31 Oct)",
-          "desbriere-annexes p. 254 (officers' relation: the signal on 1 brumaire, 23 Oct, 7 a.m.)",
-          "desbriere-annexes p. 246 (Hermione)",
-          "james3 p. 458 (at anchor at the entrance of the bay on 30 Oct)"
-        ],
-        "confidence": "medium",
-        "note": "Épron's 'the next day' must mean the 22nd: the officers date the signal to Hermione, made after the night that followed, to 23 October."
-      },
-      {
-        "field": "guns.note",
-        "value": "a lower battery of 36-pounders; the number mounted not found",
-        "sources": ["desbriere-annexes p. 251 (Épron)"],
-        "confidence": "medium",
-        "note": "single source"
-      },
-      {
-        "field": "station.note",
-        "value": "with Gravina about 7 a.m.; at noon astern of Swiftsure with San Ildefonso next astern",
-        "sources": [
-          "desbriere-annexes p. 253 (officers' relation)",
-          "desbriere-annexes p. 250 (Épron: the British ship tried to pass between her and Swiftsure)",
-          "desbriere-annexes p. 248 (Villemadrin)",
-          "desbriere p. 173"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "battle.summary",
-        "value": "closed the gap behind Swiftsure, fouled by a British ship (Colossus) for about half an hour, raked by others, fell to leeward and rejoined Gravina at 5; accused by Hermione's captain, defended by her officers",
-        "sources": [
-          "desbriere-annexes pp. 250-251 (Épron)",
-          "desbriere-annexes pp. 253-254 (officers' relation)",
-          "desbriere p. 203 (Hermione's report)",
-          "james3 pp. 415-416",
-          "nrs2 p. 265"
-        ],
-        "confidence": "high"
-      },
-      {
-        "field": "battle.casualtyNote",
-        "value": "readings of her losses",
-        "sources": [
-          "desbriere-annexes pp. 250, 254",
-          "james3 p. 416",
-          "wp-en:Order of battle at the Battle of Trafalgar"
-        ],
-        "confidence": "medium"
-      },
-      {
-        "field": "storm.result (in the British count)",
-        "value": "Collingwood's list of 4 November counted her among the 16 ships destroyed ('on shore in the port of Cadiz'); Blackwood corrected this in the Gazette of 30 November, saying she was safe in Cádiz, so that 19, not 20, sail of the line were taken or destroyed",
-        "sources": [
-          "nicolas7 pp. 219n-221 (the list and Blackwood's letter)",
-          "navchron14 pp. 434-435 (the list and its abstract)"
-        ],
-        "confidence": "medium",
-        "note": "Blackwood's letter was read only as Nicolas prints it; the list itself is in both."
-      }
-    ],
     "montanes": [
       {
         "field": "name",
@@ -13535,15 +13106,16 @@
       },
       {
         "field": "station.place",
-        "value": "27 of 33",
+        "value": "25 of 33",
         "sources": [
-          "desbriere-annexes p. 124",
-          "james3 p. 389",
-          "fraser p. 102",
-          "troude3 p. 374"
+          "desbriere-esp p. 371 (her report: the Bahama abeam about 10.30)",
+          "desbriere-esp pp. 369-370 (the Bahama's report: directly astern of the Algésiras)",
+          "james3 p. 413",
+          "rusi1913 plan",
+          "navchron14 plate"
         ],
-        "confidence": "medium",
-        "note": "James (from Dumas's Précis) and Troude (Prigny's order) rest on the same French staff account; Fraser follows James; see variants."
+        "confidence": "low",
+        "note": "Counted after the Aigle, to leeward abreast the Bahama and the Aigle: medium for the area, low for the count. The lists that count her 27th (desbriere-annexes 124, james3 389, troude3 374, fraser 102) are one French tradition, whose order for this squadron Desbrière's note disclaims; see variants."
       },
       {
         "field": "station.squadron",
@@ -13698,6 +13270,529 @@
           "threedecks:Montanes (1794)"
         ],
         "confidence": "high"
+      }
+    ],
+    "swiftsure-fr": [
+      {
+        "field": "name",
+        "value": "Swiftsure (Swift-Sure in French reports)",
+        "sources": ["desbriere-annexes p. 247", "james3 p. 386"],
+        "confidence": "high"
+      },
+      {
+        "field": "nation",
+        "value": "FR (in French service since 1801)",
+        "sources": ["desbriere-annexes p. 86", "james3 p. 386"],
+        "confidence": "high"
+      },
+      {
+        "field": "kind",
+        "value": "ship of the line",
+        "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+        "confidence": "high"
+      },
+      {
+        "field": "rate",
+        "value": "74, ex-British third rate",
+        "sources": [
+          "desbriere-annexes p. 124",
+          "james3 p. 76",
+          "wp-en:HMS Swiftsure (1787)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "decks",
+        "value": "2",
+        "sources": ["james3 p. 76 (British 74)", "wp-en:HMS Swiftsure (1787)"],
+        "confidence": "high"
+      },
+      {
+        "field": "guns.rated",
+        "value": "74",
+        "sources": [
+          "desbriere-annexes p. 124",
+          "james3 p. 386",
+          "nicolas7 p. 220"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "launched.year",
+        "value": "1787 (4 April 1787)",
+        "sources": ["wp-en:HMS Swiftsure (1787)", "todoababor-gb"],
+        "confidence": "medium",
+        "note": "Todo a babor gives the year only."
+      },
+      {
+        "field": "launched.place",
+        "value": "Deptford (Wells's yard)",
+        "sources": ["wp-en:HMS Swiftsure (1787)"],
+        "confidence": "medium",
+        "note": "single source (Wikipedia, citing Lavery and Winfield)"
+      },
+      {
+        "field": "history.origin",
+        "value": "HMS Swiftsure, Captain Benjamin Hallowell, struck on 24 June 1801 to Ganteaume's squadron off the African coast near Cape Derna; taken into the French navy under the same name",
+        "sources": [
+          "james3 pp. 76–77",
+          "wp-en:HMS Swiftsure (1787)",
+          "nicolas7 p. 222",
+          "fraser p. 58 n. 2"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "captain.name",
+        "value": "Charles-Eusèbe Lhospitalier-Villemadrin",
+        "sources": [
+          "james3 p. 386 (C.-E. L'Hospitalier-Villemadrin)",
+          "fraser p. 58 (C. E. L'Hopitalier Villemadrin)",
+          "troude3 p. 375",
+          "wp-en:HMS Swiftsure (1787)"
+        ],
+        "confidence": "medium",
+        "note": "Surname and initials high; the first names written out only in Wikipedia."
+      },
+      {
+        "field": "captain.rank",
+        "value": "capitaine de vaisseau",
+        "sources": ["desbriere-annexes p. 247", "james3 p. 386 (Captain)"],
+        "confidence": "high"
+      },
+      {
+        "field": "captain.note",
+        "value": "unhurt; prisoner at Gibraltar, released on parole",
+        "sources": [
+          "desbriere-annexes p. 249",
+          "nrs2 p. 266 (Colossus brought her captain aboard)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "station.formation",
+        "value": "allied line",
+        "sources": ["desbriere p. 173", "troude3 p. 374"],
+        "confidence": "high"
+      },
+      {
+        "field": "station.place",
+        "value": "26",
+        "sources": [
+          "desbriere-annexes p. 224 (Classen: directly astern of the Aigle)",
+          "desbriere-annexes p. 248 (Villemadrin)",
+          "rusi1913 plan"
+        ],
+        "confidence": "medium",
+        "note": "Her station directly astern of the Aigle is firm; the count follows the Montañés's, counted 25th at low confidence. James, Troude and Desbrière's table count her 25th (james3 p. 389, troude3 p. 374, desbriere-annexes p. 124); see variants."
+      },
+      {
+        "field": "station.of",
+        "value": "33",
+        "sources": ["james3 p. 389", "troude3 p. 374"],
+        "confidence": "high"
+      },
+      {
+        "field": "station.squadron",
+        "value": "squadron of observation, 2nd division (Magon)",
+        "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"],
+        "confidence": "high"
+      },
+      {
+        "field": "battle.opponents",
+        "value": "Colossus chiefly; also Defence and Orion",
+        "sources": [
+          "desbriere-annexes p. 248",
+          "nrs2 pp. 265–266",
+          "james3 p. 415",
+          "clowes5 p. 154"
+        ],
+        "confidence": "high",
+        "note": "Troude p. 386 says Bellerophon dismasted her; the Colossus journal names Orion."
+      },
+      {
+        "field": "battle.result",
+        "value": "captured",
+        "sources": [
+          "nrs2 p. 266",
+          "desbriere-annexes p. 248",
+          "nicolas7 p. 220"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "battle.struck",
+        "value": "3.40 p.m. French time / soon after 3 p.m. British, to HMS Colossus",
+        "sources": [
+          "desbriere-annexes p. 248",
+          "troude3 p. 386",
+          "nrs2 pp. 265–266",
+          "james3 p. 415"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "field": "storm.result",
+        "value": "towed to Gibraltar",
+        "sources": [
+          "nrs2 pp. 296-297 (Polyphemus)",
+          "nrs2 pp. 308-311 (Phoebe)",
+          "nicolas7 p. 220",
+          "desbriere-annexes p. 249",
+          "troude3 p. 402"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "storm.date",
+        "value": "in tow from 22 October (Dreadnought), 23 October (Phoebe), 29 October (Polyphemus); at Gibraltar 2 November",
+        "sources": [
+          "nrs2 p. 236 (Dreadnought's log)",
+          "nrs2 pp. 308-311 (Phoebe's log)",
+          "nrs2 pp. 296-297 (Polyphemus's log)",
+          "desbriere-annexes p. 219 (Bazin saw her at Gibraltar before leaving on 9 November)"
+        ],
+        "confidence": "high",
+        "note": "Each date is from a single ship's log; the logs fit together, and Bazin confirms she was at Gibraltar by 9 November."
+      },
+      {
+        "field": "storm.place",
+        "value": "Gibraltar",
+        "sources": [
+          "nrs2 p. 297 (Polyphemus: anchored off the New Mole)",
+          "nicolas7 p. 220",
+          "desbriere-annexes p. 249",
+          "desbriere-annexes p. 219",
+          "james3 p. 457"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "afterwards",
+        "value": "renamed HMS Irresistible; prison hulk at Chatham",
+        "sources": [
+          "fraser p. 391 n. 1",
+          "wp-en:HMS Swiftsure (1787)",
+          "todoababor-gb"
+        ],
+        "confidence": "high",
+        "note": "Wikipedia adds that she was broken up at Chatham in 1816 (single source)."
+      },
+      {
+        "field": "battle.mainmast",
+        "value": "brought down about 2.30 (French time) by a ship passing astern",
+        "sources": [
+          "desbriere-annexes p. 248 (Villemadrin)",
+          "nrs2 p. 266 (Colossus's journal: Orion)",
+          "james3 p. 415",
+          "troude3 p. 386"
+        ],
+        "confidence": "high",
+        "note": "Which ship it was is disputed (see variants)."
+      },
+      {
+        "field": "storm.towedBy",
+        "value": "Dreadnought (22 Oct), Phoebe (23-29 Oct), Polyphemus (29 Oct-2 Nov)",
+        "sources": ["nrs2 p. 236", "nrs2 pp. 308-311", "nrs2 pp. 296-297"],
+        "confidence": "high",
+        "note": "James p. 457 credits Donegal and Phoebe with saving her."
+      },
+      {
+        "field": "guns.note",
+        "value": "armament in French service not found",
+        "sources": ["james3 p. 76", "wp-en:HMS Swiftsure (1787)"],
+        "confidence": "high"
+      },
+      {
+        "field": "station.note",
+        "value": "with Gravina about 7 a.m.; at noon astern of Aigle and ahead of Argonaute",
+        "sources": [
+          "desbriere-annexes p. 248 (Villemadrin)",
+          "desbriere-annexes p. 224 (Classen)",
+          "desbriere-annexes p. 253 (Argonaute's officers)",
+          "desbriere p. 166"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "battle.summary",
+        "value": "raked by Colossus, fought her an hour and a half; mainmast brought down by a ship passing astern about 2.30; struck with five feet of water in the hold",
+        "sources": [
+          "desbriere-annexes p. 248 (Villemadrin)",
+          "nrs2 pp. 265-266 (Colossus)",
+          "james3 pp. 415-416",
+          "troude3 p. 386",
+          "fraser p. 208"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "battle.casualtyNote",
+        "value": "readings of her losses",
+        "sources": [
+          "desbriere-annexes p. 248",
+          "nicolas7 p. 276",
+          "fraser p. 208",
+          "james3 p. 416",
+          "desbriere p. 223 (table: 68 killed, 123 wounded, no source named)"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "field": "storm.summary",
+        "value": "towed by Dreadnought, Phoebe and Polyphemus; cast off at Gibraltar 2 Nov",
+        "sources": [
+          "nrs2 p. 236",
+          "nrs2 pp. 308-311",
+          "nrs2 pp. 296-297",
+          "desbriere-annexes pp. 219, 249"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "argonaute": [
+      {
+        "field": "name",
+        "value": "Argonaute",
+        "sources": ["desbriere-annexes p. 249", "james3 p. 386"],
+        "confidence": "high"
+      },
+      {
+        "field": "nation",
+        "value": "FR",
+        "sources": ["desbriere-annexes p. 85", "james3 p. 386"],
+        "confidence": "high"
+      },
+      {
+        "field": "kind",
+        "value": "ship of the line",
+        "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+        "confidence": "high"
+      },
+      {
+        "field": "rate",
+        "value": "vaisseau de 74",
+        "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 183"],
+        "confidence": "high"
+      },
+      {
+        "field": "decks",
+        "value": "2",
+        "sources": [
+          "desbriere-annexes p. 251 (battery of 36)",
+          "wp-en:French ship Argonaute (1798)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "guns.rated",
+        "value": "74",
+        "sources": [
+          "desbriere-annexes p. 124",
+          "james3 p. 386",
+          "nicolas7 p. 221"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "launched.year",
+        "value": "1798 (22 December 1798)",
+        "sources": [
+          "wp-en:French ship Argonaute (1798)",
+          "wp-fr:Argonaute (1798)",
+          "navypedia-temeraire"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "field": "launched.place",
+        "value": "Lorient (Caudan)",
+        "sources": [
+          "navypedia-temeraire",
+          "wp-en:French ship Argonaute (1798)"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "field": "captain.name",
+        "value": "Jacques Épron",
+        "sources": [
+          "james3 p. 386",
+          "fraser p. 58",
+          "troude3 p. 375 (Epron, Jacques)",
+          "desbriere-annexes p. 252 (signed J. Epron)"
+        ],
+        "confidence": "high",
+        "note": "English Wikipedia's order of battle: Jacques Épron-Desjardins (not adopted)."
+      },
+      {
+        "field": "captain.rank",
+        "value": "capitaine de vaisseau",
+        "sources": ["desbriere-annexes p. 249", "james3 p. 386 (Captain)"],
+        "confidence": "high"
+      },
+      {
+        "field": "captain.note",
+        "value": "unwounded; second captain Gagny mortally wounded",
+        "sources": ["desbriere-annexes p. 251", "desbriere-annexes p. 253"],
+        "confidence": "high",
+        "note": "Two documents from the same ship (captain's report, officers' relation)."
+      },
+      {
+        "field": "station.formation",
+        "value": "allied line",
+        "sources": ["desbriere p. 173", "troude3 p. 374"],
+        "confidence": "high"
+      },
+      {
+        "field": "station.place",
+        "value": "27",
+        "sources": [
+          "desbriere-annexes p. 253 (officers: astern of the Swiftsure, San Ildefonso next astern)",
+          "desbriere p. 173",
+          "rusi1913 plan"
+        ],
+        "confidence": "medium",
+        "note": "Only the count moves, with the Montañés's (counted 25th, low confidence); James and Desbrière's table count her 26th (james3 p. 389, desbriere-annexes p. 124); see variants."
+      },
+      {
+        "field": "station.of",
+        "value": "33",
+        "sources": ["james3 p. 389", "troude3 p. 374"],
+        "confidence": "high"
+      },
+      {
+        "field": "station.squadron",
+        "value": "squadron of observation, 1st division (Gravina)",
+        "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"],
+        "confidence": "high"
+      },
+      {
+        "field": "battle.opponent",
+        "value": "Colossus (fouled her for about half an hour)",
+        "sources": ["james3 p. 415", "nrs2 p. 265", "clowes5 p. 154"],
+        "confidence": "medium",
+        "note": "Épron does not name the ship; Desbrière p. 202 says the British Achille, Troude p. 387 Bellerophon."
+      },
+      {
+        "field": "battle.result",
+        "value": "fought and escaped to Cádiz",
+        "sources": [
+          "desbriere-annexes p. 251",
+          "james3 p. 416",
+          "nicolas7 p. 221"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "storm.result",
+        "value": "reached Cádiz",
+        "sources": [
+          "desbriere-annexes pp. 251–252",
+          "james3 p. 458",
+          "troude3 p. 401"
+        ],
+        "confidence": "high",
+        "note": "Collingwood's list: 'on shore in the Port of Cadiz'; Blackwood (nicolas7 p. 220 n.) knew her safe in port."
+      },
+      {
+        "field": "storm.date",
+        "value": "22-30 October 1805",
+        "sources": [
+          "desbriere-annexes pp. 251-252",
+          "desbriere-annexes p. 254",
+          "james3 p. 458"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "field": "storm.place",
+        "value": "Cádiz Bay, between Rota and El Puerto de Santa María, then Cádiz road",
+        "sources": ["desbriere-annexes p. 251", "troude3 p. 401"],
+        "confidence": "high"
+      },
+      {
+        "field": "storm.summary",
+        "value": "cables parted about 4 p.m. on 22 Oct; Hermione's tow refused 23 Oct; warped in 29-30 Oct; anchored in Cádiz road 30 Oct",
+        "sources": [
+          "desbriere-annexes pp. 251-252 (Épron, 31 Oct)",
+          "desbriere-annexes p. 254 (officers' relation: the signal on 1 brumaire, 23 Oct, 7 a.m.)",
+          "desbriere-annexes p. 246 (Hermione)",
+          "james3 p. 458 (at anchor at the entrance of the bay on 30 Oct)"
+        ],
+        "confidence": "medium",
+        "note": "Épron's 'the next day' must mean the 22nd: the officers date the signal to Hermione, made after the night that followed, to 23 October."
+      },
+      {
+        "field": "guns.note",
+        "value": "a lower battery of 36-pounders; the number mounted not found",
+        "sources": ["desbriere-annexes p. 251 (Épron)"],
+        "confidence": "medium",
+        "note": "single source"
+      },
+      {
+        "field": "station.note",
+        "value": "with Gravina about 7 a.m.; at noon astern of Swiftsure with San Ildefonso next astern",
+        "sources": [
+          "desbriere-annexes p. 253 (officers' relation)",
+          "desbriere-annexes p. 250 (Épron: the British ship tried to pass between her and Swiftsure)",
+          "desbriere-annexes p. 248 (Villemadrin)",
+          "desbriere p. 173"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "battle.summary",
+        "value": "closed the gap behind Swiftsure, fouled by a British ship (Colossus) for about half an hour, raked by others, fell to leeward and rejoined Gravina at 5; accused by Hermione's captain, defended by her officers",
+        "sources": [
+          "desbriere-annexes pp. 250-251 (Épron)",
+          "desbriere-annexes pp. 253-254 (officers' relation)",
+          "desbriere p. 203 (Hermione's report)",
+          "james3 pp. 415-416",
+          "nrs2 p. 265"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "battle.casualtyNote",
+        "value": "readings of her losses",
+        "sources": [
+          "desbriere-annexes pp. 250, 254",
+          "james3 p. 416",
+          "wp-en:Order of battle at the Battle of Trafalgar",
+          "desbriere p. 223 (table and n. 14)"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "field": "storm.result (in the British count)",
+        "value": "Collingwood's list of 4 November counted her among the 16 ships destroyed ('on shore in the port of Cadiz'); Blackwood corrected this in the Gazette of 30 November, saying she was safe in Cádiz, so that 19, not 20, sail of the line were taken or destroyed",
+        "sources": [
+          "nicolas7 pp. 219n-221 (the list and Blackwood's letter)",
+          "navchron14 pp. 434-435 (the list and its abstract)"
+        ],
+        "confidence": "medium",
+        "note": "Blackwood's letter was read only as Nicolas prints it; the list itself is in both."
+      },
+      {
+        "field": "battle.killed",
+        "value": "55",
+        "sources": [
+          "desbriere p. 223 (table: officers 5, men 50; n. 14: nominal state from Épron, BB4 237)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it. The total, 187, agrees with Épron's 190 and her officers' 185 (desbriere-annexes pp. 250, 254)."
+      },
+      {
+        "field": "battle.wounded",
+        "value": "132",
+        "sources": [
+          "desbriere p. 223 (table: officers 9, men 123; n. 14: nominal state from Épron, BB4 237; about sixty more bruised)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it."
       }
     ],
     "argonauta": [

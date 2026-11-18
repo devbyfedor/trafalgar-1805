@@ -34,7 +34,7 @@
         "place": 1,
         "of": 12,
         "squadron": "Nelson's (weather) column",
-        "note": "At daylight the fleet was in no regular order. Corbett, reading the logged bearings of the enemy, puts several of Nelson's ships ahead of him, though the logs of Téméraire and Ajax place those two astern. Victory bore up about 6.40-6.50 by her clock and led the column from then on; the officers' wish to let Téméraire, then close astern, go ahead (she was hailed about 9.40 a.m., James) came to nothing. At noon the Royal Sovereign bore about SE, two miles, from her (James)."
+        "note": "At daylight the fleet was in no regular order. Corbett, reading the logged bearings of the enemy, puts several of Nelson's ships ahead of him, though the logs of Téméraire and Ajax place those two astern. Victory bore up as soon as the enemy was seen at daylight (her log: at 6; Lieutenant Browne: at once, on sighting them at half past five; No. 76 with ENE at 6.13 by her own log as the 1913 Admiralty committee printed it), turned to E by N on the second No. 76, with East, about 6.45-6.50, and led the column from then on; the 6.40 and 6.50 that James gives for the first signals are the frigate Naiad's times for No. 13 and the second No. 76. The officers' wish to let Téméraire, then close astern, go ahead (she was hailed about 9.40 a.m., James) came to nothing. At noon the Royal Sovereign bore about SE, two miles, from her (James); Tizard's to-scale plan of 1913, which the research follows, has her 0.8 nm almost due south."
       },
       "battle": {
         "summary": "Led the weather column towards the allied centre and for a long time took a heavy fire from the van that she could hardly answer, losing her mizzen topmast and her wheel; the logs time her first guns anywhere from 12.04 (her own) to about 12.45. About 1 p.m. by James's reckoning she passed close under the Bucentaure's stern and raked her, then fell aboard the Redoutable. Nelson was shot from the Redoutable's mizzen top soon afterwards; Victory worked clear of the Redoutable about 2.15 (James), the prize being secured by Téméraire's men, and later fired on Dumanoir's ships as they passed to windward.",
@@ -272,17 +272,23 @@
         },
         {
           "field": "station.note",
-          "value": "no regular order at daylight; bore up 6.40-6.50; Téméraire hailed about 9.40; Royal Sovereign SE two miles at noon",
+          "value": "no regular order at daylight; bore up at daylight (her log: at 6), E by N about 6.45-6.50; Téméraire hailed about 9.40; Royal Sovereign SE two miles at noon (James), or 0.8 nm almost due south (Tizard)",
           "sources": [
             "corbett p. 341 and n.",
             "james3 p. 390",
             "james3 p. 391",
             "james3 p. 394",
             "nrs2 p. 219 (Téméraire's log)",
-            "nrs2 p. 285 (Ajax's log)"
+            "nrs2 p. 285 (Ajax's log)",
+            "nrs2 p. 183 (Victory's log)",
+            "nrs2 p. 196 (Browne)",
+            "nicolas7 pp. 145n-146 (the Naiad's signal log)",
+            "corbett pp. 455-456 (the schedule)",
+            "rusi1913 pp. 1506-1507 (the Victory's log as the committee printed it: No. 76 with ENE at 6.13, East at 6.46)",
+            "rusi1913 plan (Tizard's noon plan)"
           ],
           "confidence": "medium",
-          "note": "Who was ahead of Victory at daylight is uncertain; see the Téméraire and Ajax entries."
+          "note": "Who was ahead of Victory at daylight is uncertain; see the Téméraire and Ajax entries. James's 6.40 and 6.50 are the Naiad's times for No. 13 and the second No. 76, not the Victory's."
         },
         {
           "field": "battle.summary",
@@ -1530,7 +1536,7 @@
         "place": 5,
         "of": 12,
         "squadron": "Nelson's (weather) column",
-        "note": "Fifth when Blackwood boarded her late in the forenoon (James: 'then the fifth ship of the weather-column'), astern of Conqueror. Signals were made for her to go ahead of Victory (Orion's log: signal for Leviathan to lead the van), and the Craig plan shows her hauling out to windward as if to do so (Corbett). From about 11.30 she crowded sail and came up abreast of Conqueror, and at about 1.45 she was close in Neptune's wake, ahead of Conqueror (James)."
+        "note": "Fifth when Blackwood boarded her late in the forenoon (James: 'then the fifth ship of the weather-column'), astern of Conqueror. Signals were made for her to go ahead of Victory: at 9.36 by the Téméraire's log the Victory made No. 269 to her, with the Téméraire's pendants to follow once it was answered, so that she would take station astern of the Téméraire, between her and the Victory (James: 'as a previous signal had signified'); in the light air the change was never made. The Craig plan shows her hauling out to windward as if to do so (Corbett). The Orion's log also has signals for her and the Mars to lead at 12.15, which Corbett rejects as impossible at that moment. From about 11.30 she crowded sail and came up abreast of Conqueror, and at about 1.45 she was close in Neptune's wake, ahead of Conqueror (James)."
       },
       "battle": {
         "summary": "Went into the allied line just astern of Neptune, raking the Bucentaure's stern from about 30 yards and then the Santísima Trinidad. She then made for the French Neptune, which bore away, and stood north-east towards the turning allied van; about 3 p.m. by James (3.30 by her log, 3.50 by Conqueror's) she out-manoeuvred the San Agustín, raked her with treble-shotted guns, ran aboard her and carried her with a boarding party under Lieutenant John Baldwin. The Intrépide raked her briefly as she lay lashed to her prize, until Africa and Orion came up.",
@@ -1722,12 +1728,15 @@
         },
         {
           "field": "station.note",
-          "value": "fifth when Blackwood boarded her; signalled to lead; Craig plan shows her hauling out; passed Conqueror before going in",
+          "value": "fifth when Blackwood boarded her; signalled at 9.36 (No. 269) to take station astern of the Téméraire, ahead of the Victory, never carried out; Craig plan shows her hauling out; passed Conqueror before going in",
           "sources": [
             "james3 p. 392",
             "nrs2 p. 278 (Orion's log)",
             "corbett p. 452",
-            "james3 pp. 426-427"
+            "james3 pp. 426-427",
+            "corbett p. 458 (the schedule: No. 269 with the Téméraire's pendants, 9.36)",
+            "corbett p. 460n (the Orion's 12.15 entries rejected)",
+            "nicolas7 p. 147"
           ],
           "confidence": "high"
         },
@@ -4247,9 +4256,13 @@
     "desbriere-plate-170": {
       "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
       "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    },
+    "rusi1913": {
+      "cite": "Report of the Admiralty committee on the evidence for the tactics employed by Nelson at Trafalgar (Cd. 7120, 1913; Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance, Professor C. H. Firth; W. G. Perrin, secretary), reprinted as ‘Nelson’s Trafalgar Tactics’, Journal of the Royal United Service Institution, vol. 57, no. 429 (November 1913), pp. 1504–1516, with Captain T. H. Tizard's plan of the ships at noon on 21 October 1805 on a folding leaf after p. 1516",
+      "url": "https://archive.org/details/sim_rusi-journal_1913-11_57_429"
     }
   },
-  "groupNotes": "1. The order of the weather column after Neptune is disputed, and no list has firm authority (Corbett pp. 354-355, 391n). The readings: Collingwood's official list in the Gazette, headed as the order in which the ships attacked (nicolas7 p. 215, repeated in Nicolas's narrative p. 150 and in Desbrière p. 195): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Britannia, Africa. Lt Barclay of the Britannia, writing aboard (nrs2 pp. 214-215): Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate. The Naval Chronicle's list (navchron14 p. 410): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia, Africa. James's casualty table, in the order in which the ships appear to have borne down (james3 p. 442n): Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, Africa, Agamemnon, Ajax, Orion, Minotaur, Spartiate. Wikipedia's table: Victory, Téméraire, Neptune, Leviathan, Conqueror, Britannia, Agamemnon, Ajax, Orion, Minotaur, Spartiate. A sixth, low-weight reading is the roster in Collingwood's journal at noon (nrs2 p. 202), which lists the flagships first and mixes the columns, but among Nelson's ships runs Téméraire, Neptune, Conqueror, Agamemnon, Leviathan, Ajax, Orion, Minotaur, Spartiate. Chosen for noon: Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate (11 ships), with Africa joining from the north. Basis: the two lists written on the spot agree on the first five; Barclay's placing of Britannia sixth is accepted by Corbett, and Collingwood's Britannia-last is contradicted by Minotaur and Spartiate being certainly astern of her. Moving parts the scene can show: Leviathan came up abreast of Conqueror after about 11.30 and went into action ahead of her (james3 pp. 426-427); the Craig plan, which Corbett thinks the most authentic, shows Neptune and Leviathan hauling out to windward as if to pass ahead of Victory, and Britannia, a slow ship, hauled out to windward with Agamemnon passing her (corbett p. 452). 2. At dawn there was no column: the fleet was in no regular order after the night's wearing (corbett p. 341). Corbett reads the logged bearings of the enemy as putting Britannia, Téméraire, Ajax and Africa ahead of Nelson and Conqueror, Spartiate, Minotaur and Agamemnon astern (corbett p. 341n); but Téméraire's own log (Admiral NNW at the 4 a.m. wear, nrs2 p. 219) and Ajax's (commander-in-chief NE 3 miles at 4 a.m., nrs2 p. 285) put those two astern of Victory once the fleet steered north by east, so their daylight places are uncertain. Africa was certainly far to the north, having missed the evening's wear. The columns formed slowly after the bear-up at about 6.40-6.50 (Victory's clock, james3 p. 390). Desbrière (pp. 208-209) describes Nelson's division at the moment of attack as a cluster rather than a line: Victory leading, Téméraire on her starboard side, Neptune, Conqueror and Leviathan astern to port, Africa far to port, Orion far astern to starboard, the rest trailing. 3. Column counts differ: Beatty gives 14 in the weather line and 13 in the lee (beatty p. 14); Collingwood's list gives 11 plus Africa against 15 (nicolas7 p. 215), which is the count used here. 4. Independence: Nicolas says he follows James for the battle (nicolas7 p. 142), Clowes follows James closely and the Roll often copies Clowes; so on battle details James, Nicolas, Clowes and the Roll are one witness. The ships' logs in NRS II and Collingwood's journal are the independent witnesses; threedecks and Wikipedia both rest on Winfield's register for launch data and later careers, while the Roll is an independent (but error-prone) 1913 source. James's 102 wounded for Victory is Beatty's figure, not a second witness. 5. Casualties: the figures used are Collingwood's official abstract (Gazette, printed in nicolas7 pp. 222-224 and navchron14 pp. 436-438), except Victory's wounded (102, the surgeon's count) and Agamemnon's wounded (8, named in her log). Victory's own return gives 54 killed and 79 wounded (nrs2 pp. 186-191). Collingwood's first return of 6 November (navchron14 p. 430) is partial (no figures yet for Victory, Britannia, Téméraire, Neptune, Agamemnon, Spartiate, Africa). 6. Acting captains: Ajax was commanded by her first lieutenant, John Pilfold, because Captain William Brown had gone home to give evidence at Sir Robert Calder's court-martial (the same reason Thunderer was under Lt John Stockham). Both were made post captains after the battle (nicolas7 pp. 305, 346n). 7. Names in printed lists contain errors: 'Sir Charles Laforey' (nrs2 p. 144) for Sir Francis; 'Pilford' (Nicolas, Naval Chronicle) for Pilfold; Barclay's 'H. J. Baynton' and 'T. M. Mansfield' for Henry William Bayntun and Charles John Moore Mansfield; the Naval Chronicle's 'Africaine 38' for Africa 64; James's 'Charles Tause' for the Gazette's 'Sause' of the Orion. 8. Prizes taken or helped by this column: Redoutable (Victory and Téméraire, possession by Téméraire), Fougueux (Téméraire), Bucentaure (Conqueror; Neptune and Leviathan raked her), Santísima Trinidad (Neptune and Conqueror, with Leviathan, Africa and Agamemnon firing; left in Africa's charge, and possession by the Prince later: about 3.30 by Desbrière, 5.30 by James), San Agustín (Leviathan, with Conqueror), Intrépide (Africa and Orion, struck to Orion; Ajax, Agamemnon and Conqueror closing), Neptuno (Minotaur and Spartiate). 9. Times are each ship's own clock and differ by up to an hour; James's times are his reconciliation of several logs. The NRS editor warns that Spartiate's times are unreliable (nrs2 p. 249) and doubts Victory's early ones (nrs2 p. 141). 10. Towing after the battle: Neptune towed Royal Sovereign (22-23 Oct) and Victory (26-27 Oct; the tow ended about 10 p.m. on the 27th and Victory reached Gibraltar on her own on the 28th); Polyphemus towed Victory (24-25 Oct); Sirius then Defiance towed Téméraire; Agamemnon towed Colossus to Gibraltar; Spartiate towed Tonnant (22-23 Oct); Conqueror towed Bucentaure (from the 22nd; the French officers aboard say the tow was given up that afternoon, her log not until the 23rd) and then Africa (26-31 Oct, both reaching Gibraltar Bay on 3 Nov); Britannia towed Berwick, Leviathan San Agustín, Ajax Intrépide, Orion Bahama, Minotaur Neptuno. The Intrépide was burnt on the evening of 24 October by Britannia (James's '28-30 October' is wrong), the San Agustín on the evening of 29 October by Leviathan, and the Argonauta scuttled by Ajax on 29 October.",
+  "groupNotes": "1. The order of the weather column after Neptune is disputed, and no list has firm authority (Corbett pp. 354-355, 391n). The readings: Collingwood's official list in the Gazette, headed as the order in which the ships attacked (nicolas7 p. 215, repeated in Nicolas's narrative p. 150 and in Desbrière p. 195): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Britannia, Africa. Lt Barclay of the Britannia, writing aboard (nrs2 pp. 214-215): Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate. The Naval Chronicle's list (navchron14 p. 410): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia, Africa. James's casualty table, in the order in which the ships appear to have borne down (james3 p. 442n): Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, Africa, Agamemnon, Ajax, Orion, Minotaur, Spartiate. Wikipedia's table: Victory, Téméraire, Neptune, Leviathan, Conqueror, Britannia, Agamemnon, Ajax, Orion, Minotaur, Spartiate. A sixth, low-weight reading is the roster in Collingwood's journal at noon (nrs2 p. 202), which lists the flagships first and mixes the columns, but among Nelson's ships runs Téméraire, Neptune, Conqueror, Agamemnon, Leviathan, Ajax, Orion, Minotaur, Spartiate. Chosen for noon: Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate (11 ships), with Africa joining from the north. Basis: the two lists written on the spot agree on the first five; Barclay's placing of Britannia sixth is accepted by Corbett, and Collingwood's Britannia-last is contradicted by Minotaur and Spartiate being certainly astern of her. Moving parts the scene can show: Leviathan came up abreast of Conqueror after about 11.30 and went into action ahead of her (james3 pp. 426-427); the Craig plan, which Corbett thinks the most authentic, shows Neptune and Leviathan hauling out to windward as if to pass ahead of Victory, and Britannia, a slow ship, hauled out to windward with Agamemnon passing her (corbett p. 452). 2. At dawn there was no column: the fleet was in no regular order after the night's wearing (corbett p. 341). Corbett reads the logged bearings of the enemy as putting Britannia, Téméraire, Ajax and Africa ahead of Nelson and Conqueror, Spartiate, Minotaur and Agamemnon astern (corbett p. 341n); but Téméraire's own log (Admiral NNW at the 4 a.m. wear, nrs2 p. 219) and Ajax's (commander-in-chief NE 3 miles at 4 a.m., nrs2 p. 285) put those two astern of Victory once the fleet steered north by east, so their daylight places are uncertain. Africa was certainly far to the north, having missed the evening's wear. The columns formed slowly after the bear-up at daylight, about 6.00-6.15 by the middle of the fleet's logs (No. 76 with ENE at 6.13 by the Victory's log as the 1913 committee printed it, rusi1913 pp. 1506-1507); James's 6.40-6.50 (james3 p. 390) are the frigate Naiad's times (nicolas7 p. 146). Desbrière (pp. 208-209) describes Nelson's division at the moment of attack as a cluster rather than a line: Victory leading, Téméraire on her starboard side, Neptune, Conqueror and Leviathan astern to port, Africa far to port, Orion far astern to starboard, the rest trailing. 3. Column counts differ: Beatty gives 14 in the weather line and 13 in the lee (beatty p. 14); Collingwood's list gives 11 plus Africa against 15 (nicolas7 p. 215), which is the count used here. 4. Independence: Nicolas says he follows James for the battle (nicolas7 p. 142), Clowes follows James closely and the Roll often copies Clowes; so on battle details James, Nicolas, Clowes and the Roll are one witness. The ships' logs in NRS II and Collingwood's journal are the independent witnesses; threedecks and Wikipedia both rest on Winfield's register for launch data and later careers, while the Roll is an independent (but error-prone) 1913 source. James's 102 wounded for Victory is Beatty's figure, not a second witness. 5. Casualties: the figures used are Collingwood's official abstract (Gazette, printed in nicolas7 pp. 222-224 and navchron14 pp. 436-438), except Victory's wounded (102, the surgeon's count) and Agamemnon's wounded (8, named in her log). Victory's own return gives 54 killed and 79 wounded (nrs2 pp. 186-191). Collingwood's first return of 6 November (navchron14 p. 430) is partial (no figures yet for Victory, Britannia, Téméraire, Neptune, Agamemnon, Spartiate, Africa). 6. Acting captains: Ajax was commanded by her first lieutenant, John Pilfold, because Captain William Brown had gone home to give evidence at Sir Robert Calder's court-martial (the same reason Thunderer was under Lt John Stockham). Both were made post captains after the battle (nicolas7 pp. 305, 346n). 7. Names in printed lists contain errors: 'Sir Charles Laforey' (nrs2 p. 144) for Sir Francis; 'Pilford' (Nicolas, Naval Chronicle) for Pilfold; Barclay's 'H. J. Baynton' and 'T. M. Mansfield' for Henry William Bayntun and Charles John Moore Mansfield; the Naval Chronicle's 'Africaine 38' for Africa 64; James's 'Charles Tause' for the Gazette's 'Sause' of the Orion. 8. Prizes taken or helped by this column: Redoutable (Victory and Téméraire, possession by Téméraire), Fougueux (Téméraire), Bucentaure (Conqueror; Neptune and Leviathan raked her), Santísima Trinidad (Neptune and Conqueror, with Leviathan, Africa and Agamemnon firing; left in Africa's charge, and possession by the Prince later: about 3.30 by Desbrière, 5.30 by James), San Agustín (Leviathan, with Conqueror), Intrépide (Africa and Orion, struck to Orion; Ajax, Agamemnon and Conqueror closing), Neptuno (Minotaur and Spartiate). 9. Times are each ship's own clock and differ by up to an hour; James's times are his reconciliation of several logs. The NRS editor warns that Spartiate's times are unreliable (nrs2 p. 249) and doubts Victory's early ones (nrs2 p. 141). 10. Towing after the battle: Neptune towed Royal Sovereign (22-23 Oct) and Victory (26-27 Oct; the tow ended about 10 p.m. on the 27th and Victory reached Gibraltar on her own on the 28th); Polyphemus towed Victory (24-25 Oct); Sirius then Defiance towed Téméraire; Agamemnon towed Colossus to Gibraltar; Spartiate towed Tonnant (22-23 Oct); Conqueror towed Bucentaure (from the 22nd; the French officers aboard say the tow was given up that afternoon, her log not until the 23rd) and then Africa (26-31 Oct, both reaching Gibraltar Bay on 3 Nov); Britannia towed Berwick, Leviathan San Agustín, Ajax Intrépide, Orion Bahama, Minotaur Neptuno. The Intrépide was burnt on the evening of 24 October by Britannia (James's '28-30 October' is wrong), the San Agustín on the evening of 29 October by Leviathan, and the Argonauta scuttled by Ajax on 29 October.",
   "rulings": [
     {
       "id": "group",
@@ -5263,6 +5276,101 @@
       "decision": "Astern of Nelson at daylight (Corbett). Fourth in Collingwood's and Barclay's lists and in the Naval Chronicle, with Leviathan fifth (James: Leviathan's 'station astern of the Conqueror'). After about 11.30 Leviathan crowded sail and came up abreast of her, and by about 1.45 Leviathan was ahead of her, in Neptune's wake (James). At noon her log has Victory east one mile and the enemy east two miles. James's table, in the order of bearing down, puts her sixth, after Leviathan and Britannia.",
       "why": "Summary of the James reading recorded in formation-gb.",
       "sources": ["james3 p. 442n"]
+    },
+    {
+      "id": "victory",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "At daylight the fleet was in no regular order. Corbett, reading the logged bearings of the enemy, puts several of Nelson's ships ahead of him, though the logs of Téméraire and Ajax place those two astern. Victory bore up as soon as the enemy was seen at daylight (her log: at 6; Lieutenant Browne: at once, on sighting them at half past five; No. 76 with ENE at 6.13 by her own log as the 1913 Admiralty committee printed it), turned to E by N on the second No. 76, with East, about 6.45-6.50, and led the column from then on; the 6.40 and 6.50 that James gives for the first signals are the frigate Naiad's times for No. 13 and the second No. 76. The officers' wish to let Téméraire, then close astern, go ahead (she was hailed about 9.40 a.m., James) came to nothing. At noon the Royal Sovereign bore about SE, two miles, from her (James); Tizard's to-scale plan of 1913, which the research follows, has her 0.8 nm almost due south.",
+      "why": "Session 47, docs/research/scene-03/signals.md C2 and its ruling, positions-british.md C4 and C8 (rulings), continuity.md C12: the 6.40 and 6.50 are the Naiad's signal times; in every log with both No. 76s the ENE one comes before No. 13; the Victory's log has her bearing up at 6, Browne at once, the committee's print of her log No. 76 with ENE at 6.13 and the course East at 6.46. For the noon distance the research follows Tizard's to-scale plan, James's two miles kept beside it.",
+      "sources": [
+        "nrs2 pp. 183, 196",
+        "nicolas7 p. 146",
+        "corbett pp. 455–457",
+        "rusi1913 pp. 1506–1507 and plan",
+        "james3 pp. 390, 394"
+      ]
+    },
+    {
+      "id": "victory",
+      "field": "facts.27",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.note",
+        "value": "no regular order at daylight; bore up at daylight (her log: at 6), E by N about 6.45-6.50; Téméraire hailed about 9.40; Royal Sovereign SE two miles at noon (James), or 0.8 nm almost due south (Tizard)",
+        "sources": [
+          "corbett p. 341 and n.",
+          "james3 p. 390",
+          "james3 p. 391",
+          "james3 p. 394",
+          "nrs2 p. 219 (Téméraire's log)",
+          "nrs2 p. 285 (Ajax's log)",
+          "nrs2 p. 183 (Victory's log)",
+          "nrs2 p. 196 (Browne)",
+          "nicolas7 pp. 145n-146 (the Naiad's signal log)",
+          "corbett pp. 455-456 (the schedule)",
+          "rusi1913 pp. 1506-1507 (the Victory's log as the committee printed it: No. 76 with ENE at 6.13, East at 6.46)",
+          "rusi1913 plan (Tizard's noon plan)"
+        ],
+        "confidence": "medium",
+        "note": "Who was ahead of Victory at daylight is uncertain; see the Téméraire and Ajax entries. James's 6.40 and 6.50 are the Naiad's times for No. 13 and the second No. 76, not the Victory's."
+      },
+      "why": "Session 47, docs/research/scene-03/signals.md C2 and its ruling, positions-british.md C4 and C8 (rulings), continuity.md C12: the fact follows the station note.",
+      "sources": [
+        "nrs2 pp. 183, 196",
+        "nicolas7 p. 146",
+        "corbett pp. 455–457",
+        "rusi1913 pp. 1506–1507 and plan",
+        "james3 pp. 390, 394"
+      ]
+    },
+    {
+      "id": "_group",
+      "field": "groupNotes",
+      "ruling": "reconcile",
+      "decision": "1. The order of the weather column after Neptune is disputed, and no list has firm authority (Corbett pp. 354-355, 391n). The readings: Collingwood's official list in the Gazette, headed as the order in which the ships attacked (nicolas7 p. 215, repeated in Nicolas's narrative p. 150 and in Desbrière p. 195): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Britannia, Africa. Lt Barclay of the Britannia, writing aboard (nrs2 pp. 214-215): Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate. The Naval Chronicle's list (navchron14 p. 410): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia, Africa. James's casualty table, in the order in which the ships appear to have borne down (james3 p. 442n): Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, Africa, Agamemnon, Ajax, Orion, Minotaur, Spartiate. Wikipedia's table: Victory, Téméraire, Neptune, Leviathan, Conqueror, Britannia, Agamemnon, Ajax, Orion, Minotaur, Spartiate. A sixth, low-weight reading is the roster in Collingwood's journal at noon (nrs2 p. 202), which lists the flagships first and mixes the columns, but among Nelson's ships runs Téméraire, Neptune, Conqueror, Agamemnon, Leviathan, Ajax, Orion, Minotaur, Spartiate. Chosen for noon: Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate (11 ships), with Africa joining from the north. Basis: the two lists written on the spot agree on the first five; Barclay's placing of Britannia sixth is accepted by Corbett, and Collingwood's Britannia-last is contradicted by Minotaur and Spartiate being certainly astern of her. Moving parts the scene can show: Leviathan came up abreast of Conqueror after about 11.30 and went into action ahead of her (james3 pp. 426-427); the Craig plan, which Corbett thinks the most authentic, shows Neptune and Leviathan hauling out to windward as if to pass ahead of Victory, and Britannia, a slow ship, hauled out to windward with Agamemnon passing her (corbett p. 452). 2. At dawn there was no column: the fleet was in no regular order after the night's wearing (corbett p. 341). Corbett reads the logged bearings of the enemy as putting Britannia, Téméraire, Ajax and Africa ahead of Nelson and Conqueror, Spartiate, Minotaur and Agamemnon astern (corbett p. 341n); but Téméraire's own log (Admiral NNW at the 4 a.m. wear, nrs2 p. 219) and Ajax's (commander-in-chief NE 3 miles at 4 a.m., nrs2 p. 285) put those two astern of Victory once the fleet steered north by east, so their daylight places are uncertain. Africa was certainly far to the north, having missed the evening's wear. The columns formed slowly after the bear-up at daylight, about 6.00-6.15 by the middle of the fleet's logs (No. 76 with ENE at 6.13 by the Victory's log as the 1913 committee printed it, rusi1913 pp. 1506-1507); James's 6.40-6.50 (james3 p. 390) are the frigate Naiad's times (nicolas7 p. 146). Desbrière (pp. 208-209) describes Nelson's division at the moment of attack as a cluster rather than a line: Victory leading, Téméraire on her starboard side, Neptune, Conqueror and Leviathan astern to port, Africa far to port, Orion far astern to starboard, the rest trailing. 3. Column counts differ: Beatty gives 14 in the weather line and 13 in the lee (beatty p. 14); Collingwood's list gives 11 plus Africa against 15 (nicolas7 p. 215), which is the count used here. 4. Independence: Nicolas says he follows James for the battle (nicolas7 p. 142), Clowes follows James closely and the Roll often copies Clowes; so on battle details James, Nicolas, Clowes and the Roll are one witness. The ships' logs in NRS II and Collingwood's journal are the independent witnesses; threedecks and Wikipedia both rest on Winfield's register for launch data and later careers, while the Roll is an independent (but error-prone) 1913 source. James's 102 wounded for Victory is Beatty's figure, not a second witness. 5. Casualties: the figures used are Collingwood's official abstract (Gazette, printed in nicolas7 pp. 222-224 and navchron14 pp. 436-438), except Victory's wounded (102, the surgeon's count) and Agamemnon's wounded (8, named in her log). Victory's own return gives 54 killed and 79 wounded (nrs2 pp. 186-191). Collingwood's first return of 6 November (navchron14 p. 430) is partial (no figures yet for Victory, Britannia, Téméraire, Neptune, Agamemnon, Spartiate, Africa). 6. Acting captains: Ajax was commanded by her first lieutenant, John Pilfold, because Captain William Brown had gone home to give evidence at Sir Robert Calder's court-martial (the same reason Thunderer was under Lt John Stockham). Both were made post captains after the battle (nicolas7 pp. 305, 346n). 7. Names in printed lists contain errors: 'Sir Charles Laforey' (nrs2 p. 144) for Sir Francis; 'Pilford' (Nicolas, Naval Chronicle) for Pilfold; Barclay's 'H. J. Baynton' and 'T. M. Mansfield' for Henry William Bayntun and Charles John Moore Mansfield; the Naval Chronicle's 'Africaine 38' for Africa 64; James's 'Charles Tause' for the Gazette's 'Sause' of the Orion. 8. Prizes taken or helped by this column: Redoutable (Victory and Téméraire, possession by Téméraire), Fougueux (Téméraire), Bucentaure (Conqueror; Neptune and Leviathan raked her), Santísima Trinidad (Neptune and Conqueror, with Leviathan, Africa and Agamemnon firing; left in Africa's charge, and possession by the Prince later: about 3.30 by Desbrière, 5.30 by James), San Agustín (Leviathan, with Conqueror), Intrépide (Africa and Orion, struck to Orion; Ajax, Agamemnon and Conqueror closing), Neptuno (Minotaur and Spartiate). 9. Times are each ship's own clock and differ by up to an hour; James's times are his reconciliation of several logs. The NRS editor warns that Spartiate's times are unreliable (nrs2 p. 249) and doubts Victory's early ones (nrs2 p. 141). 10. Towing after the battle: Neptune towed Royal Sovereign (22-23 Oct) and Victory (26-27 Oct; the tow ended about 10 p.m. on the 27th and Victory reached Gibraltar on her own on the 28th); Polyphemus towed Victory (24-25 Oct); Sirius then Defiance towed Téméraire; Agamemnon towed Colossus to Gibraltar; Spartiate towed Tonnant (22-23 Oct); Conqueror towed Bucentaure (from the 22nd; the French officers aboard say the tow was given up that afternoon, her log not until the 23rd) and then Africa (26-31 Oct, both reaching Gibraltar Bay on 3 Nov); Britannia towed Berwick, Leviathan San Agustín, Ajax Intrépide, Orion Bahama, Minotaur Neptuno. The Intrépide was burnt on the evening of 24 October by Britannia (James's '28-30 October' is wrong), the San Agustín on the evening of 29 October by Leviathan, and the Argonauta scuttled by Ajax on 29 October.",
+      "why": "Session 47, docs/research/scene-03/signals.md C2 and its ruling, positions-british.md C4 and C8 (rulings), continuity.md C12: group note 2 had the bear-up at James's 6.40-6.50, which are the Naiad's times.",
+      "sources": [
+        "nrs2 pp. 183, 196",
+        "nicolas7 p. 146",
+        "corbett pp. 455–457",
+        "rusi1913 pp. 1506–1507 and plan",
+        "james3 pp. 390, 394"
+      ]
+    },
+    {
+      "id": "leviathan",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "Fifth when Blackwood boarded her late in the forenoon (James: 'then the fifth ship of the weather-column'), astern of Conqueror. Signals were made for her to go ahead of Victory: at 9.36 by the Téméraire's log the Victory made No. 269 to her, with the Téméraire's pendants to follow once it was answered, so that she would take station astern of the Téméraire, between her and the Victory (James: 'as a previous signal had signified'); in the light air the change was never made. The Craig plan shows her hauling out to windward as if to do so (Corbett). The Orion's log also has signals for her and the Mars to lead at 12.15, which Corbett rejects as impossible at that moment. From about 11.30 she crowded sail and came up abreast of Conqueror, and at about 1.45 she was close in Neptune's wake, ahead of Conqueror (James).",
+      "why": "Session 47, docs/research/scene-03/signals.md C12, C34 and the ruling: the note cited the Orion's log, an entry of 12.15 that Corbett rejects as impossible at that moment; the evidence is the No. 269 of 9.36 by the Téméraire's log and James's \"previous signal\".",
+      "sources": [
+        "corbett p. 458 (the schedule, page image)",
+        "corbett p. 460n",
+        "james3 pp. 391–392",
+        "nicolas7 p. 147"
+      ]
+    },
+    {
+      "id": "leviathan",
+      "field": "facts.24",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.note",
+        "value": "fifth when Blackwood boarded her; signalled at 9.36 (No. 269) to take station astern of the Téméraire, ahead of the Victory, never carried out; Craig plan shows her hauling out; passed Conqueror before going in",
+        "sources": [
+          "james3 p. 392",
+          "nrs2 p. 278 (Orion's log)",
+          "corbett p. 452",
+          "james3 pp. 426-427",
+          "corbett p. 458 (the schedule: No. 269 with the Téméraire's pendants, 9.36)",
+          "corbett p. 460n (the Orion's 12.15 entries rejected)",
+          "nicolas7 p. 147"
+        ],
+        "confidence": "high"
+      },
+      "why": "Session 47, docs/research/scene-03/signals.md C12, C34 and the ruling: the fact follows the station note.",
+      "sources": ["corbett pp. 458, 460n", "nicolas7 p. 147"]
     }
   ]
 }

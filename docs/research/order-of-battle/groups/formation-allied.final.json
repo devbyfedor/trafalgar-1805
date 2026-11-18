@@ -471,7 +471,7 @@
     },
     {
       "time": "08:00 (Thémis, Hortense, Montañés, Gravina's staff log, Prigny 'about 8'; the Ministry abstract repeats it), 08:05 (Cornélie), 08:10 (Rhin), 08:15 (Hermione; Scipion and Dumanoir 'about'), 08:20 (Furet), 08:30 (Argus; James); executed from 08:15",
-      "signal": "Wear together (article 14 of the general sailing signals, per the Thémis: virer lof pour lof tous à la fois; virar por redondo a un tiempo)",
+      "signal": "Wear together (article 24 of the general sailing signals, per the Thémis: virer lof pour lof tous à la fois; virar por redondo a un tiempo)",
       "meaning": "The whole fleet to wear at once and form the line of battle in reversed order on the larboard tack.",
       "sources": [
         "desbriere-annexes 275-276",
@@ -957,8 +957,26 @@
           "note": "Ferrer has her to leeward."
         },
         {
-          "id": "swiftsure-fr",
+          "id": "montanes",
           "place": 25,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere-esp 371 (her report)",
+            "desbriere-esp 369-370 (the Bahama's report)",
+            "james3 413",
+            "rusi1913 plan",
+            "navchron14 plate",
+            "desbriere-annexes 124 (to leeward)",
+            "desbriere 173",
+            "desbriere 207",
+            "fraser 100",
+            "desbriere-plate-170"
+          ],
+          "note": "To leeward abreast the Bahama and the Aigle (disputed: her lieutenant's journal says she got into station a cable astern of the Algésiras at about 10:30 to 11:00; the French lists count her 27th)."
+        },
+        {
+          "id": "swiftsure-fr",
+          "place": 26,
           "squadron": "squadron of observation, 2nd division (Magon)",
           "sources": [
             "desbriere 173",
@@ -970,7 +988,7 @@
         },
         {
           "id": "argonaute",
-          "place": 26,
+          "place": 27,
           "squadron": "squadron of observation, 1st division (Gravina)",
           "sources": [
             "desbriere 173 (her own relation: astern of the Swiftsure, ahead of the San Ildefonso)",
@@ -980,19 +998,6 @@
             "desbriere-plate-170"
           ],
           "note": "Ferrer has her to leeward."
-        },
-        {
-          "id": "montanes",
-          "place": 27,
-          "squadron": "squadron of observation, 2nd division (Magon)",
-          "sources": [
-            "desbriere-annexes 124 (to leeward)",
-            "desbriere 173",
-            "desbriere 207",
-            "fraser 100",
-            "desbriere-plate-170"
-          ],
-          "note": "To leeward of the line (disputed: her own diary says she got into station a cable astern of the Algésiras at about 10:30 to 11:00)."
         },
         {
           "id": "argonauta",
@@ -1209,10 +1214,16 @@
             {
               "value": "no regular line: a loose cluster south-east of the Pluton, with the Algésiras, Bahama and Aigle to the west, the Argonauta, Achille and Montañés in the middle, and the Príncipe de Asturias, San Ildefonso, San Juan Nepomuceno and Berwick further east; most of these names were pencilled on the original later",
               "sources": ["desbriere-annexes-magendie-sketch"]
+            },
+            {
+              "value": "Algésiras, Bahama, Aigle (Montañés to leeward between the Bahama and the Aigle), Swiftsure, Argonaute (Argonauta to leeward), San Ildefonso, Achille, Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+              "sources": [
+                "rusi1913 plan (Tizard, after Desbrière's plate, amended to the British bearings)"
+              ]
             }
           ],
-          "chosen": "Algésiras, Bahama, Aigle, Swiftsure, Argonaute, Montañés (lee), Argonauta (lee), San Ildefonso, Achille (lee), Príncipe de Asturias, Berwick, San Juan Nepomuceno",
-          "why": "The four fixed points of the Ministry's note under the table (Algésiras in the Pluton's wake; Aigle between Bahama and Swiftsure; San Ildefonso and Príncipe in each other's wake; Achille to leeward) are kept. The San Juan Nepomuceno's own report and Gravina's staff log put the Berwick and San Juan astern of the flagship, and Desbrière's text and plate accept it, so the Príncipe is 31st, not 33rd. The Spanish lists (Ferrer, Relación 1851) repeat the nominal order of 6 October for this squadron and are not evidence of actual places. Magendie's sketch shows that the squadron was still a cluster rather than a line, and its names there are later pencil additions. Medium confidence for the whole squadron; the sources themselves call it uncertain."
+          "chosen": "Algésiras, Bahama, Aigle, Montañés (lee, abreast the Bahama and the Aigle), Swiftsure, Argonaute, Argonauta (lee), San Ildefonso, Achille (lee), Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+          "why": "The four fixed points of the Ministry's note under the table (Algésiras in the Pluton's wake; Aigle between Bahama and Swiftsure; San Ildefonso and Príncipe in each other's wake; Achille to leeward) are kept. The San Juan Nepomuceno's own report and Gravina's staff log put the Berwick and San Juan astern of the flagship, and Desbrière's text and plate accept it, so the Príncipe is 31st, not 33rd. The Spanish lists (Ferrer, Relación 1851) repeat the nominal order of 6 October for this squadron and are not evidence of actual places. Magendie's sketch shows that the squadron was still a cluster rather than a line, and its names there are later pencil additions. The Montañés is counted after the Aigle, to leeward abreast the Bahama and the Aigle, on her own report, the Bahama's, James's account of the Bellerophon's fight, Tizard's plan of 1913 and the Naval Chronicle plate; the French lists' 27th is one tradition, whose order for this squadron Desbrière's note disclaims. Low confidence for places 23 to 28 as a whole and medium for the rear four; the sources themselves call the squadron uncertain."
         },
         {
           "field": "the rearmost ship",
@@ -1976,7 +1987,7 @@
     }
   },
   "noon": {
-    "summary": "By about 11:30 to 12:15 (allied clocks) the combined fleet lay on the larboard tack heading roughly north, almost stopped, under topsails and topgallants with main topsails shivering, a point or more off the wind. The line ran about NNE to SSW by compass (roughly N to S true) and was bent into a crescent: the van, ordered to haul the wind, pointed a little west of north; the centre sagged to leeward (east); and the rear, where Gravina's squadron was still coming down from windward to take the line's wake, trailed back toward the south-west. The concave side faced the British (west, windward); Collingwood called it a crescent convexing to leeward. The ships were in clumps, often two and in places three deep, with gaps between them; about ten ships lay out of the line to leeward, and the frigates formed a second line further to leeward. The line was at most about 5 km (under 3 nm) long when firing began. Collingwood's Royal Sovereign broke through astern of the Santa Ana, ahead of the Fougueux, about 12:10 to 12:20; Nelson's Victory, after running along the van under fire, passed under the Bucentaure's stern between her and the Redoutable at about 12:45 to 13:00. The ten ships ahead of the Trinidad were cut off and stayed out of close action until Villeneuve called them back between about 13:30 and 15:00; Dumanoir turned with only four ships and passed to windward.",
+    "summary": "By about 11:30 to 12:15 (allied clocks) the combined fleet lay on the larboard tack heading roughly north, almost stopped, under topsails and topgallants with main topsails shivering, a point or more off the wind. The line ran about NNE to SSW by compass (roughly N to S true) and was bent into a crescent: the van, ordered to haul the wind, pointed a little west of north; the centre sagged to leeward (east); and the rear, where Gravina's squadron was still coming down from windward to take the line's wake, trailed back toward the south-west. The concave side faced the British (west, windward); Collingwood called it a crescent convexing to leeward. The ships were in clumps, often two and in places three deep, with gaps between them; about ten ships lay out of the line to leeward, and the frigates formed a second line further to leeward. Its length when firing began is disputed: at most about 5 km (under 3 nm) by Desbrière's estimate, about 5 nm on Tizard's plan of 1913. Collingwood's Royal Sovereign broke through astern of the Santa Ana, ahead of the Fougueux, about 12:10 to 12:20; Nelson's Victory, after running along the van under fire, passed under the Bucentaure's stern between her and the Redoutable at about 12:45 to 13:00. The ten ships ahead of the Trinidad were cut off and stayed out of close action until Villeneuve called them back between about 13:30 and 15:00; Dumanoir turned with only four ships and passed to windward.",
     "facts": [
       {
         "field": "shape of the line",
@@ -2019,8 +2030,8 @@
         "field": "length of the line when firing began",
         "value": "At most about 5 km (under 2.7 nm), because of the ships to leeward and the bunching; a regular line at a cable (about 180 to 200 m) apart would have been about 6.4 km. Afterwards the line lengthened at the head and shortened at the tail.",
         "sources": ["desbriere 174-175"],
-        "confidence": "medium",
-        "note": "Single source for the 5 km estimate (Desbrière's own judgement). James's 'nearly five miles' (james3 389) is a calculation for the dawn line at a cable a ship."
+        "confidence": "low",
+        "note": "Single source for the 5 km estimate (Desbrière's own judgement). James's 'nearly five miles' (james3 389) is a calculation for the dawn line at a cable a ship. Disputed: Tizard's noon plan of 1913, drawn after Desbrière's own plate but amended to the British bearings, has the line about 5.1 nm from the Neptuno to the San Juan Nepomuceno in a straight line, about 5.4 nm along the curve (rusi1913 plan, measured); Fernández Duro's five miles after the wear (fduro8 p. 330) is probably not independent of James. See noon.variants."
       },
       {
         "field": "doubling of the line",
@@ -2184,16 +2195,20 @@
       },
       {
         "field": "ensigns",
-        "value": "The allied ships showed their colours as fire opened in each part of the line, between about 11:45 and 12:25 by allied clocks; every Spanish ship also hung a wooden cross from the spanker boom.",
+        "value": "The allied ships showed their colours as fire opened in each part of the line, between about 11:30 and 12:25 by allied clocks (the Redoutable 11:30, the Fougueux 11:45, the Bucentaure noon, the Scipion 12:25); no allied record has them earlier in the morning. James alone adds that every Spanish ship hung a wooden cross from the spanker boom.",
         "sources": [
+          "desbriere-annexes 199 (Lucas, Redoutable: the combined fleet hoisted its colours at 11:30 by his clock, 11:00 in the draft of his report; the rear had opened fire at 11:15, p. 198)",
+          "desbriere-annexes 214 (Fougueux, Bazin's first report: ensign and pendant hoisted at 11:45 by her clock, with a full broadside, the leading ship of the southern column within musket shot)",
           "desbriere 198 (Fougueux: ensign and pennant hoisted when the Royal Sovereign was within musket shot, 11:45 by her clock)",
+          "desbriere-annexes 179 (Magendie: the Bucentaure hoisted her ensign and Villeneuve's flag at noon, with the signal to open fire)",
           "desbriere-annexes 380 (Gravina's staff log: the centre opened fire at 12:08, hoisting flags and ensigns)",
           "desbriere-annexes 276 (Thémis: the admiral hoisted his colours at 12:15)",
           "desbriere-annexes 155 (Scipion: at 12:25 the fleet hoisted its ensigns)",
-          "james3 394 (at the moment the British hoisted theirs)"
+          "james3 394 (at the moment the British hoisted theirs)",
+          "fduro8 p. 332 n. 3 (no ground found for the wooden crosses)"
         ],
         "confidence": "medium",
-        "note": "The wooden cross is in James only. Beatty 17 says the allied admirals did not show their flags until the heat of the battle had passed, so the Victory could pick out the Trinidad only by her four decks; this is a contrary British reading for the flag officers."
+        "note": "The wooden cross is in James only (Nicolas, Clowes and Fraser follow him); Fernández Duro (1902) found no ground for it, and no Spanish report in Desbrière, nor Ferrer, mentions one. Lucas's clock ran well behind the others: his rear opened fire at 11:15, so his 11:30 colours came after the first gun. Beatty 17 says the allied admirals did not show their flags until the heat of the battle had passed, so the Victory could pick out the Trinidad only by her four decks; this is a contrary British reading for the flag officers."
       },
       {
         "field": "Dumanoir's response to the signal for the van",
@@ -2286,10 +2301,22 @@
           {
             "value": "in line between the Aigle and the Algésiras",
             "sources": ["ferrer 137"]
+          },
+          {
+            "value": "to leeward between the Bahama and the Aigle",
+            "sources": ["rusi1913 plan", "navchron14 plate"]
+          },
+          {
+            "value": "firing into the Bellerophon's larboard quarter while the Bellerophon lay foul of the Aigle, about 12.50 (James hedges: 'we believe')",
+            "sources": ["james3 413"]
+          },
+          {
+            "value": "about 10.30 the Bahama abeam of her, so that she could not fill the gap astern of the Algésiras",
+            "sources": ["desbriere-esp 371 (her report)"]
           }
         ],
-        "chosen": "to leeward of the observation squadron's line",
-        "why": "Three ships' reports (Bahama, Aigle, Swiftsure) agree that the Algésiras was followed by the Bahama, the Aigle and the Swiftsure, which leaves no room for the Montañés astern of the Algésiras; the Hermione and Desbrière put her to leeward. Low to medium confidence."
+        "chosen": "to leeward abreast the Bahama and the Aigle, counted 25th, after the Aigle",
+        "why": "Three ships' reports (Bahama, Aigle, Swiftsure) agree that the Algésiras was followed by the Bahama, the Aigle and the Swiftsure, which leaves no room for the Montañés astern of the Algésiras; the Hermione and Desbrière put her to leeward. Her own report has the Bahama abeam of her about 10.30, and Tizard's plan of 1913, the Naval Chronicle plate and James put her by the Bahama and the Aigle. Medium for the area, low for the count."
       },
       {
         "field": "length of the line",
@@ -2301,10 +2328,18 @@
           {
             "value": "nearly five miles (computed for the dawn line)",
             "sources": ["james3 389"]
+          },
+          {
+            "value": "about 5.1 nm straight from the Neptuno to the San Juan Nepomuceno, about 5.4 nm along the crescent (Tizard's noon plan, after Desbrière's plate amended to the British bearings)",
+            "sources": ["rusi1913 plan (measured)"]
+          },
+          {
+            "value": "an irregular curve about five miles long after the wear",
+            "sources": ["fduro8 p. 330"]
           }
         ],
-        "chosen": "at most about 5 km (2.7 nm)",
-        "why": "Desbrière's estimate is for the right moment and allows for the doubled ships; James's figure assumes a regular line at a cable a ship."
+        "chosen": "disputed: about 2.7 nm (Desbrière's estimate) to about 5 nm (Tizard's plan)",
+        "why": "Desbrière's estimate is for the right moment and allows for the doubled ships; James's figure assumes a regular line at a cable a ship. Session 47: the readings differ by nearly a factor of two and none settles it; Desbrière's is an estimate from the reports, Tizard's the only reading constrained by the British cross-bearings, Fernández Duro's probably James's. Low confidence."
       },
       {
         "field": "where the Victory struck, counted from the van",
@@ -2505,7 +2540,7 @@
     },
     {
       "time": "11:30 to 12:00 (allied clocks)",
-      "description": "Villeneuve signals the rear to keep its wind and the fleet to open fire when in range. The line, at most about 5 km long, runs NNE to SSW (magnetic) in a crescent concave to the west, the ships' heads NNE to NE, the centre lying to; the frigates and brigs form a second line to leeward. The van's land bearing is ESE 8 to 9 leagues (Scipion); the Hermione puts the fleet nine leagues SSW of Cádiz when the battle begins and the Furet ten leagues S by W of Cádiz at noon. At noon the Rhin, to leeward of the centre, has the Bucentaure NW, the Santa Ana WNW and the Formidable N by W. The Euryalus has Cape Trafalgar SE by E about 5 leagues at noon.",
+      "description": "Villeneuve signals the rear to keep its wind and the fleet to open fire when in range. The line, about 2.7 to 5 nm long by the readings, runs NNE to SSW (magnetic) in a crescent concave to the west, the ships' heads NNE to NE, the centre lying to; the frigates and brigs form a second line to leeward. The van's land bearing is ESE 8 to 9 leagues (Scipion); the Hermione puts the fleet nine leagues SSW of Cádiz when the battle begins and the Furet ten leagues S by W of Cádiz at noon. At noon the Rhin, to leeward of the centre, has the Bucentaure NW, the Santa Ana WNW and the Formidable N by W. The Euryalus has Cape Trafalgar SE by E about 5 leagues at noon.",
       "sources": [
         "desbriere-annexes 129",
         "desbriere-annexes 140",
@@ -2646,6 +2681,14 @@
     "clowes5 131": {
       "cite": "W. L. Clowes, The Royal Navy: A History, vol. V (1900), p. 131, table 'The fleets at Trafalgar', with a note citing Chevalier, Histoire de la marine française, p. 199 (Chevalier not read).",
       "url": "https://archive.org/details/royalnavyhistory05clowuoft/page/131"
+    },
+    "rusi1913": {
+      "cite": "Report of the Admiralty committee on the evidence for the tactics employed by Nelson at Trafalgar (Cd. 7120, 1913; Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance, Professor C. H. Firth; W. G. Perrin, secretary), reprinted as ‘Nelson’s Trafalgar Tactics’, Journal of the Royal United Service Institution, vol. 57, no. 429 (November 1913), pp. 1504–1516, with Captain T. H. Tizard's plan of the ships at noon on 21 October 1805 on a folding leaf after p. 1516",
+      "url": "https://archive.org/details/sim_rusi-journal_1913-11_57_429"
+    },
+    "fduro8": {
+      "cite": "Cesáreo Fernández Duro, Armada española desde la unión de los reinos de Castilla y de Aragón, vol. VIII, Madrid, 1902; scan published by the Instituto de Historia y Cultura Naval",
+      "url": "https://catedranaval.com/wp-content/uploads/2014/09/cfd_tomo_08.pdf"
     }
   },
   "notFound": [
@@ -2653,7 +2696,7 @@
     "No usable absolute position (latitude and longitude) of the allied fleet at dawn or noon. The Thémis (36° N, 8°16' W of Paris) and the Furet (36° N, 10°55' W of Paris; 10 leagues S by W of Cádiz) give dead-reckoning noon positions that contradict each other and the bearings (desbriere-annexes 174, 276; desbriere 174 n. 1); the Hermione's nine leagues SSW of Cádiz at the opening of the battle (desbriere-annexes 243) is a third, rough estimate. Positions above are relative, from bearings and distances.",
     "Clock time of Gravina's daybreak signal for his squadron to take the head of the line: not found in Villeneuve, Prigny, the Thémis log or Gravina's staff log.",
     "Escaño's plan of the battle and Marliani's plan (Vindicación, 1850), both cited by Desbrière (173 n. 5) and Ferrer (137 n. 2): not read. Prigny's plans (archive.org leaves n412–n413) and Dumanoir's figures (n422–n423) appear in the scan only as unlabelled fragments of fold-out plates and could not be used. Desbrière's plate 'Aspect probable du combat de Trafalgar' (leaf n196) and Magendie's noon sketch (leaves n460, n462) were read and are cited.",
-    "The Admiralty committee's report on the tactics of Trafalgar (1913, Cd. 7120) with hourly plans: not read.",
+    "The Admiralty committee's report on the tactics of Trafalgar (1913, Cd. 7120) with hourly plans: not read. (Session 47: its text and Tizard's noon plan were found and read in the reprint in the Journal of the Royal United Service Institution, rusi1913; its appendices and its plans at midnight and at 6 a.m. were not found.)",
     "Spanish Wikipedia's order-of-battle annex: the URL tried returned 404; a web search found no modern Spanish reconstruction of the noon order.",
     "The Furet's and the Argus's own reports were read (desbriere-annexes 173-175, 268-270); the Argus says only that she was to leeward of the fleet at 12:10 and the Furet gives no station. The Rayo's report deals only with events after the battle, and the San Francisco de Asís's report (published by Croquer in a biography of Flores) was not read (desbriere-annexes 360 n. 1); so the evidence on which Desbrière puts the Rayo astern could not be checked at first hand.",
     "Lucas's description of the allied fleet at dawn (Fraser p. 112, 'spread out from south-east to north-west', from the repository note) was not re-checked in this pass and is not used.",
@@ -2994,6 +3037,323 @@
       "why": "One label per squadron across the formation and ship files; each ship's flag field carries the flag officer.",
       "sources": ["desbriere-annexes 100–101, 124"],
       "stage": "reconcile-stations"
+    },
+    {
+      "id": "noon",
+      "field": "noon.facts.17.value",
+      "ruling": "reconcile",
+      "decision": "The allied ships showed their colours as fire opened in each part of the line, between about 11:30 and 12:25 by allied clocks (the Redoutable 11:30, the Fougueux 11:45, the Bucentaure noon, the Scipion 12:25); no allied record has them earlier in the morning. James alone adds that every Spanish ship hung a wooden cross from the spanker boom.",
+      "why": "Session 47, docs/research/scene-03/look-french.md C13, C29 and look-spanish.md C20, C21 (rulings): Lucas has the combined fleet hoist its colours at 11.30 by his clock (11.00 in his draft); the wooden cross rests on James alone and the notes rule it low, where the value stated it as fact.",
+      "sources": [
+        "desbriere-annexes 198-199",
+        "desbriere-annexes 214",
+        "desbriere-annexes 179",
+        "desbriere-annexes 155",
+        "james3 394",
+        "fduro8 p. 332 n. 3"
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "noon.facts.17.sources",
+      "ruling": "reconcile",
+      "decision": [
+        "desbriere-annexes 199 (Lucas, Redoutable: the combined fleet hoisted its colours at 11:30 by his clock, 11:00 in the draft of his report; the rear had opened fire at 11:15, p. 198)",
+        "desbriere-annexes 214 (Fougueux, Bazin's first report: ensign and pendant hoisted at 11:45 by her clock, with a full broadside, the leading ship of the southern column within musket shot)",
+        "desbriere 198 (Fougueux: ensign and pennant hoisted when the Royal Sovereign was within musket shot, 11:45 by her clock)",
+        "desbriere-annexes 179 (Magendie: the Bucentaure hoisted her ensign and Villeneuve's flag at noon, with the signal to open fire)",
+        "desbriere-annexes 380 (Gravina's staff log: the centre opened fire at 12:08, hoisting flags and ensigns)",
+        "desbriere-annexes 276 (Thémis: the admiral hoisted his colours at 12:15)",
+        "desbriere-annexes 155 (Scipion: at 12:25 the fleet hoisted its ensigns)",
+        "james3 394 (at the moment the British hoisted theirs)",
+        "fduro8 p. 332 n. 3 (no ground found for the wooden crosses)"
+      ],
+      "why": "Session 47, docs/research/scene-03/look-french.md C13, C29 and look-spanish.md C20, C21 (rulings): the first-hand reports for the Redoutable, the Fougueux and the Bucentaure added (Desbrière's narrative page kept), and Fernández Duro for the note's case against the cross.",
+      "sources": ["desbriere-annexes 179, 198-199, 214", "fduro8 p. 332 n. 3"]
+    },
+    {
+      "id": "noon",
+      "field": "noon.facts.17.note",
+      "ruling": "reconcile",
+      "decision": "The wooden cross is in James only (Nicolas, Clowes and Fraser follow him); Fernández Duro (1902) found no ground for it, and no Spanish report in Desbrière, nor Ferrer, mentions one. Lucas's clock ran well behind the others: his rear opened fire at 11:15, so his 11:30 colours came after the first gun. Beatty 17 says the allied admirals did not show their flags until the heat of the battle had passed, so the Victory could pick out the Trinidad only by her four decks; this is a contrary British reading for the flag officers.",
+      "why": "Session 47, docs/research/scene-03/look-french.md C13, C29 and look-spanish.md C20, C21 (rulings): the case against the cross, and why Lucas's 11:30 does not put the colours before the fire.",
+      "sources": [
+        "fduro8 p. 332 n. 3",
+        "james3 394",
+        "desbriere-annexes 198-199"
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "noon.variants.1",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "position of the Montañés",
+        "readings": [
+          {
+            "value": "she reached her station a cable astern of the Algésiras about 10:30 to 11:00, after the Bahama backed to let her pass",
+            "sources": ["desbriere-annexes 376 (Montañés diary)"]
+          },
+          {
+            "value": "she could not pass the Aigle or the Bahama, leaving a large gap astern of the Algésiras; she was to leeward",
+            "sources": [
+              "desbriere 173",
+              "desbriere 207",
+              "desbriere-annexes 124"
+            ]
+          },
+          {
+            "value": "far to leeward among the frigates",
+            "sources": ["desbriere 173 n. 3 (Hermione's report)"]
+          },
+          {
+            "value": "in line between the Aigle and the Algésiras",
+            "sources": ["ferrer 137"]
+          },
+          {
+            "value": "to leeward between the Bahama and the Aigle",
+            "sources": ["rusi1913 plan", "navchron14 plate"]
+          },
+          {
+            "value": "firing into the Bellerophon's larboard quarter while the Bellerophon lay foul of the Aigle, about 12.50 (James hedges: 'we believe')",
+            "sources": ["james3 413"]
+          },
+          {
+            "value": "about 10.30 the Bahama abeam of her, so that she could not fill the gap astern of the Algésiras",
+            "sources": ["desbriere-esp 371 (her report)"]
+          }
+        ],
+        "chosen": "to leeward abreast the Bahama and the Aigle, counted 25th, after the Aigle",
+        "why": "Three ships' reports (Bahama, Aigle, Swiftsure) agree that the Algésiras was followed by the Bahama, the Aigle and the Swiftsure, which leaves no room for the Montañés astern of the Algésiras; the Hermione and Desbrière put her to leeward. Her own report has the Bahama abeam of her about 10.30, and Tizard's plan of 1913, the Naval Chronicle plate and James put her by the Bahama and the Aigle. Medium for the area, low for the count."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the new choice with its readings and why.",
+      "sources": [
+        "rusi1913 plan",
+        "navchron14 plate",
+        "james3 413",
+        "desbriere-esp 371"
+      ]
+    },
+    {
+      "id": "order",
+      "field": "order.allied-line-about-noon.ships (places 25 to 27)",
+      "ruling": "reconcile",
+      "decision": [
+        {
+          "id": "montanes",
+          "place": 25,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere-esp 371 (her report)",
+            "desbriere-esp 369-370 (the Bahama's report)",
+            "james3 413",
+            "rusi1913 plan",
+            "navchron14 plate",
+            "desbriere-annexes 124 (to leeward)",
+            "desbriere 173",
+            "desbriere 207",
+            "fraser 100",
+            "desbriere-plate-170"
+          ],
+          "note": "To leeward abreast the Bahama and the Aigle (disputed: her lieutenant's journal says she got into station a cable astern of the Algésiras at about 10:30 to 11:00; the French lists count her 27th)."
+        },
+        {
+          "id": "swiftsure-fr",
+          "place": 26,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere 173",
+            "desbriere-annexes 124",
+            "james3 389",
+            "desbriere-plate-170"
+          ],
+          "note": null
+        },
+        {
+          "id": "argonaute",
+          "place": 27,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": [
+            "desbriere 173 (her own relation: astern of the Swiftsure, ahead of the San Ildefonso)",
+            "desbriere-annexes 124",
+            "james3 389",
+            "fraser 102",
+            "desbriere-plate-170"
+          ],
+          "note": "Ferrer has her to leeward."
+        }
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the Montañés counted 25th, after the Aigle, to leeward abreast the Bahama and the Aigle; the Swiftsure 26th and the Argonaute 27th follow. The array keeps the line's order; the Montañés keeps her old sources for \"to leeward\".",
+      "sources": [
+        "desbriere-esp 369-371, 376",
+        "james3 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes 124 (N.B.)"
+      ]
+    },
+    {
+      "id": "order",
+      "field": "order.allied-line-about-noon.variants.2",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "the squadron of observation, places 22 to 33",
+        "readings": [
+          {
+            "value": "Algésiras, Bahama, Aigle, Swiftsure, Argonaute, Montañés (lee), Argonauta (lee), Berwick, San Juan Nepomuceno, Achille (displaced), San Ildefonso, Príncipe de Asturias",
+            "sources": [
+              "desbriere-annexes 124 (table; note says the order beyond four fixed points is unknown)",
+              "corbett 367 (copy, 'positions uncertain')"
+            ]
+          },
+          {
+            "value": "Algésiras, Bahama, Aigle, Swiftsure, Argonaute, Montañés, Argonauta, Berwick, San Juan Nepomuceno, San Ildefonso, Achille, Príncipe de Asturias",
+            "sources": [
+              "james3 389",
+              "fraser 102-103 (Achille nearly abreast the San Ildefonso)"
+            ]
+          },
+          {
+            "value": "Algésiras, Bahama, Aigle, Swiftsure, Argonauta, Montañés, Argonaute, Berwick, San Juan Nepomuceno, San Ildefonso, Achille, Príncipe de Asturias",
+            "sources": ["troude3 374"]
+          },
+          {
+            "value": "Algésiras, Bahama, Aigle, Swiftsure, Argonaute, San Ildefonso, Achille, Príncipe de Asturias, Berwick, San Juan Nepomuceno; Montañés and Argonauta to leeward",
+            "sources": [
+              "desbriere 173 (text)",
+              "desbriere-annexes 380 (Berwick and San Juan astern of the flagship at 08:30)",
+              "desbriere-annexes 388 (San Juan the tail of the line)"
+            ]
+          },
+          {
+            "value": "Pluton, Bahama, Aigle (lee), Montañés, Algésiras, Argonauta, Swiftsure, Argonaute (lee), San Ildefonso, Achille (lee), Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+            "sources": [
+              "ferrer 137 (from Gravina's staff log and Marliani's plan)"
+            ]
+          },
+          {
+            "value": "Bahama, Aigle, Montañés, Algésiras, Argonauta, Swiftsure, Argonaute, San Ildefonso, Achille, Príncipe de Asturias, Berwick, San Juan Nepomuceno (the nominal reversed order of 6 October)",
+            "sources": [
+              "relacion1851 14",
+              "desbriere-annexes 124 (left column)"
+            ]
+          },
+          {
+            "value": "Algésiras, Bahama, Aigle (Montañés to leeward), Swiftsure, Argonaute, San Ildefonso (Argonauta to leeward), Achille, Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+            "sources": [
+              "desbriere-plate-170 (Desbrière's reconstruction, same as his text)"
+            ]
+          },
+          {
+            "value": "no regular line: a loose cluster south-east of the Pluton, with the Algésiras, Bahama and Aigle to the west, the Argonauta, Achille and Montañés in the middle, and the Príncipe de Asturias, San Ildefonso, San Juan Nepomuceno and Berwick further east; most of these names were pencilled on the original later",
+            "sources": ["desbriere-annexes-magendie-sketch"]
+          },
+          {
+            "value": "Algésiras, Bahama, Aigle (Montañés to leeward between the Bahama and the Aigle), Swiftsure, Argonaute (Argonauta to leeward), San Ildefonso, Achille, Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+            "sources": [
+              "rusi1913 plan (Tizard, after Desbrière's plate, amended to the British bearings)"
+            ]
+          }
+        ],
+        "chosen": "Algésiras, Bahama, Aigle, Montañés (lee, abreast the Bahama and the Aigle), Swiftsure, Argonaute, Argonauta (lee), San Ildefonso, Achille (lee), Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+        "why": "The four fixed points of the Ministry's note under the table (Algésiras in the Pluton's wake; Aigle between Bahama and Swiftsure; San Ildefonso and Príncipe in each other's wake; Achille to leeward) are kept. The San Juan Nepomuceno's own report and Gravina's staff log put the Berwick and San Juan astern of the flagship, and Desbrière's text and plate accept it, so the Príncipe is 31st, not 33rd. The Spanish lists (Ferrer, Relación 1851) repeat the nominal order of 6 October for this squadron and are not evidence of actual places. Magendie's sketch shows that the squadron was still a cluster rather than a line, and its names there are later pencil additions. The Montañés is counted after the Aigle, to leeward abreast the Bahama and the Aigle, on her own report, the Bahama's, James's account of the Bellerophon's fight, Tizard's plan of 1913 and the Naval Chronicle plate; the French lists' 27th is one tradition, whose order for this squadron Desbrière's note disclaims. Low confidence for places 23 to 28 as a whole and medium for the rear four; the sources themselves call the squadron uncertain."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the chosen order moves the Montañés after the Aigle; Tizard's plan added as a reading; the ruling's confidence (low for places 23-28, medium for the rear four) replaces \"medium for the whole squadron\".",
+      "sources": [
+        "rusi1913 plan",
+        "desbriere-esp 369-371",
+        "james3 413",
+        "navchron14 plate"
+      ]
+    },
+    {
+      "id": "signals",
+      "field": "signals.5.signal",
+      "ruling": "reconcile",
+      "decision": "Wear together (article 24 of the general sailing signals, per the Thémis: virer lof pour lof tous à la fois; virar por redondo a un tiempo)",
+      "why": "Session 47, docs/research/scene-03/signals.md C25 (with C23 and the ruling's re-reading of the page images): the Thémis's table prints art. 24 for the wear, and Desbrière's note cites art. 24; nothing in the record supported 14.",
+      "sources": [
+        "desbriere-annexes 275-276 (page images)",
+        "desbriere 167 and n."
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "noon.facts.3",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "length of the line when firing began",
+        "value": "At most about 5 km (under 2.7 nm), because of the ships to leeward and the bunching; a regular line at a cable (about 180 to 200 m) apart would have been about 6.4 km. Afterwards the line lengthened at the head and shortened at the tail.",
+        "sources": ["desbriere 174-175"],
+        "confidence": "low",
+        "note": "Single source for the 5 km estimate (Desbrière's own judgement). James's 'nearly five miles' (james3 389) is a calculation for the dawn line at a cable a ship. Disputed: Tizard's noon plan of 1913, drawn after Desbrière's own plate but amended to the British bearings, has the line about 5.1 nm from the Neptuno to the San Juan Nepomuceno in a straight line, about 5.4 nm along the curve (rusi1913 plan, measured); Fernández Duro's five miles after the wear (fduro8 p. 330) is probably not independent of James. See noon.variants."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C19 (ruling): the length is genuinely disputed; the fact keeps Desbrière's estimate and names the other readings, at low confidence.",
+      "sources": [
+        "desbriere 174-175",
+        "james3 389",
+        "fduro8 p. 330",
+        "rusi1913 plan"
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "noon.variants.2",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "length of the line",
+        "readings": [
+          {
+            "value": "under 5 km when firing began (6.4 km if regular)",
+            "sources": ["desbriere 174-175"]
+          },
+          {
+            "value": "nearly five miles (computed for the dawn line)",
+            "sources": ["james3 389"]
+          },
+          {
+            "value": "about 5.1 nm straight from the Neptuno to the San Juan Nepomuceno, about 5.4 nm along the crescent (Tizard's noon plan, after Desbrière's plate amended to the British bearings)",
+            "sources": ["rusi1913 plan (measured)"]
+          },
+          {
+            "value": "an irregular curve about five miles long after the wear",
+            "sources": ["fduro8 p. 330"]
+          }
+        ],
+        "chosen": "disputed: about 2.7 nm (Desbrière's estimate) to about 5 nm (Tizard's plan)",
+        "why": "Desbrière's estimate is for the right moment and allows for the doubled ships; James's figure assumes a regular line at a cable a ship. Session 47: the readings differ by nearly a factor of two and none settles it; Desbrière's is an estimate from the reports, Tizard's the only reading constrained by the British cross-bearings, Fernández Duro's probably James's. Low confidence."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C19 (ruling): the length is genuinely disputed; the variant records the readings without choosing between them.",
+      "sources": [
+        "desbriere 174-175",
+        "james3 389",
+        "fduro8 p. 330",
+        "rusi1913 plan"
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "noon.summary",
+      "ruling": "reconcile",
+      "decision": "By about 11:30 to 12:15 (allied clocks) the combined fleet lay on the larboard tack heading roughly north, almost stopped, under topsails and topgallants with main topsails shivering, a point or more off the wind. The line ran about NNE to SSW by compass (roughly N to S true) and was bent into a crescent: the van, ordered to haul the wind, pointed a little west of north; the centre sagged to leeward (east); and the rear, where Gravina's squadron was still coming down from windward to take the line's wake, trailed back toward the south-west. The concave side faced the British (west, windward); Collingwood called it a crescent convexing to leeward. The ships were in clumps, often two and in places three deep, with gaps between them; about ten ships lay out of the line to leeward, and the frigates formed a second line further to leeward. Its length when firing began is disputed: at most about 5 km (under 3 nm) by Desbrière's estimate, about 5 nm on Tizard's plan of 1913. Collingwood's Royal Sovereign broke through astern of the Santa Ana, ahead of the Fougueux, about 12:10 to 12:20; Nelson's Victory, after running along the van under fire, passed under the Bucentaure's stern between her and the Redoutable at about 12:45 to 13:00. The ten ships ahead of the Trinidad were cut off and stayed out of close action until Villeneuve called them back between about 13:30 and 15:00; Dumanoir turned with only four ships and passed to windward.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C19 (ruling): the length is genuinely disputed.",
+      "sources": ["desbriere 174-175", "rusi1913 plan"]
+    },
+    {
+      "id": "byHour",
+      "field": "byHour.7.description",
+      "ruling": "reconcile",
+      "decision": "Villeneuve signals the rear to keep its wind and the fleet to open fire when in range. The line, about 2.7 to 5 nm long by the readings, runs NNE to SSW (magnetic) in a crescent concave to the west, the ships' heads NNE to NE, the centre lying to; the frigates and brigs form a second line to leeward. The van's land bearing is ESE 8 to 9 leagues (Scipion); the Hermione puts the fleet nine leagues SSW of Cádiz when the battle begins and the Furet ten leagues S by W of Cádiz at noon. At noon the Rhin, to leeward of the centre, has the Bucentaure NW, the Santa Ana WNW and the Formidable N by W. The Euryalus has Cape Trafalgar SE by E about 5 leagues at noon.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C19 (ruling): the length is genuinely disputed.",
+      "sources": ["desbriere 174-175", "rusi1913 plan"]
+    },
+    {
+      "id": "notFound",
+      "field": "notFound.4",
+      "ruling": "reconcile",
+      "decision": "The Admiralty committee's report on the tactics of Trafalgar (1913, Cd. 7120) with hourly plans: not read. (Session 47: its text and Tizard's noon plan were found and read in the reprint in the Journal of the Royal United Service Institution, rusi1913; its appendices and its plans at midnight and at 6 a.m. were not found.)",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C11 and positions-british.md C18 (rulings).",
+      "sources": ["rusi1913 p. 1504"]
     }
   ]
 }

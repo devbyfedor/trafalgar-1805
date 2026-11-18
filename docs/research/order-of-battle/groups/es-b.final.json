@@ -2112,10 +2112,10 @@
       "flag": null,
       "station": {
         "formation": "allied line",
-        "place": 27,
+        "place": 25,
         "of": 33,
         "squadron": "squadron of observation, 2nd division (Magon)",
-        "note": "At dawn she was near the head of the line with the squadron of observation, the main body astern of her. About 10.30 she tried to take the gap astern of the Algésiras (her journal says she reached it); French and British evidence puts her to leeward of the line, near the Argonauta, at noon. Desbrière's table, James and Fraser give 27; Ferrer, following Marliani, gives 24, her place in the order of 6 October."
+        "note": "At dawn she was near the head of the line with the squadron of observation, the main body astern of her. About 10.30, with the head of the squadron bunched and the Bahama abeam of her, she tried to fill the gap astern of the Algésiras: her report says she could not, her lieutenant's journal that she got to a cable astern of the Algésiras; the Bahama's own report has the Bahama directly astern of the Algésiras when the British came down. At noon she lay to leeward abreast the Bahama and the Aigle, where Tizard's plan of 1913 and the Naval Chronicle plate draw her and where James, hedging, has her firing into the Bellerophon about 12.50; counted 25th, after the Aigle. Desbrière's table, James, Troude and Fraser give 27, one French tradition whose order for this squadron Desbrière himself disclaims; Ferrer, following Marliani, gives 24, her place in the order of 6 October."
       },
       "battle": {
         "summary": "She opened fire at noon on the three-decker leading the lee column. Ships of her own line soon masked her guns, and about 1 p.m. a British three-decker raked her from the port quarter at pistol range while she was nearly foul of two allied ships. The British Achille passed astern of her and engaged her from leeward, and within some twelve minutes she drew off; she also fired on the Colossus. Her captain was killed and his second mortally wounded; under Lieutenant Rubalcava she tried to work back into the fight and at about 5 p.m. joined Gravina.",
@@ -2283,15 +2283,16 @@
         },
         {
           "field": "station.place",
-          "value": "27 of 33",
+          "value": "25 of 33",
           "sources": [
-            "desbriere-annexes 124",
-            "james3 389",
-            "fraser 102",
-            "troude3 374"
+            "desbriere-esp 371 (her report: the Bahama abeam about 10.30)",
+            "desbriere-esp 369-370 (the Bahama's report: directly astern of the Algésiras)",
+            "james3 413",
+            "rusi1913 plan",
+            "navchron14 plate"
           ],
-          "confidence": "medium",
-          "note": "James (from Dumas's Précis) and Troude (Prigny's order) rest on the same French staff account; Fraser follows James; see variants."
+          "confidence": "low",
+          "note": "Counted after the Aigle, to leeward abreast the Bahama and the Aigle: medium for the area, low for the count. The lists that count her 27th (desbriere-annexes 124, james3 389, troude3 374, fraser 102) are one French tradition, whose order for this squadron Desbrière's note disclaims; see variants."
         },
         {
           "field": "station.squadron",
@@ -2494,7 +2495,17 @@
           "field": "station.place",
           "readings": [
             {
-              "value": "27 (to leeward, near the Argonauta)",
+              "value": "25 (to leeward abreast the Bahama and the Aigle, counted after the Aigle)",
+              "sources": [
+                "desbriere-esp 371 (her report: the Bahama abeam about 10.30)",
+                "desbriere-esp 369-370 (the Bahama's report: directly astern of the Algésiras)",
+                "james3 413",
+                "rusi1913 plan",
+                "navchron14 plate"
+              ]
+            },
+            {
+              "value": "27 (to leeward, near the Argonaute and the Argonauta)",
               "sources": [
                 "desbriere-annexes 124",
                 "james3 389",
@@ -2503,16 +2514,16 @@
               ]
             },
             {
-              "value": "24 (between the Aigle and the Algésiras)",
-              "sources": ["ferrer 137"]
+              "value": "24 (between the Aigle and the Algésiras, the order of 6 October; abreast the Bahama about 10.30 by her report)",
+              "sources": ["ferrer 137", "desbriere-esp 371"]
             },
             {
-              "value": "astern of the Algésiras (her own journal)",
+              "value": "23, a cable astern of the Algésiras (her lieutenant's journal)",
               "sources": ["desbriere-esp 376"]
             }
           ],
-          "chosen": "27",
-          "why": "Desbrière's reconstruction from Prigny's reports and the journals, and the list of James and Troude, agree that she was out of station to leeward; Ferrer's list follows the nominal order of 6 October for the squadron of observation."
+          "chosen": "25",
+          "why": "Her report puts her abeam of the Bahama about 10.30, unable to fill the gap astern of the Algésiras; the Bahama's report has the Bahama directly astern of the Algésiras at the attack; James's account of the Bellerophon's fight (hedged), Tizard's plan of 1913 and the Naval Chronicle plate put her to leeward by the Bahama and the Aigle; so she is counted 25th, after the Aigle. The French lists that count her 27th are one tradition, whose order for this squadron Desbrière's own note disclaims; Ferrer's list follows the nominal order of 6 October; her lieutenant's journal alone has her astern of the Algésiras. Medium for the area, low for the count."
         },
         {
           "field": "captain.note",
@@ -2552,7 +2563,8 @@
               "sources": [
                 "desbriere-esp 388 (the Príncipe de Asturias's diary: still out with Cosmao)",
                 "ferrer 178-179",
-                "naufragios 197"
+                "naufragios 197",
+                "desbriere 226 (Spanish table: foremast lost in the sortie of '1er novembre', probably a slip for 1 brumaire, 23 October)"
               ]
             },
             {
@@ -3093,6 +3105,10 @@
     "desbriere-plate-170": {
       "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
       "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    },
+    "rusi1913": {
+      "cite": "Report of the Admiralty committee on the evidence for the tactics employed by Nelson at Trafalgar (Cd. 7120, 1913; Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance, Professor C. H. Firth; W. G. Perrin, secretary), reprinted as ‘Nelson’s Trafalgar Tactics’, Journal of the Royal United Service Institution, vol. 57, no. 429 (November 1913), pp. 1504–1516, with Captain T. H. Tizard's plan of the ships at noon on 21 October 1805 on a folding leaf after p. 1516",
+      "url": "https://archive.org/details/sim_rusi-journal_1913-11_57_429"
     }
   },
   "groupNotes": "1. Places count the allied line from the van (the Neptuno) after the 8 a.m. wear, as it stood about noon, in the frame of Desbrière's table of the line as fought, which is the order of 6 October altered from Prigny's reports and the ships' journals (desbriere-annexes 124), which agrees with James 389 read in reverse, Troude 374 and Fraser 102-103 for the van and centre. Ships out of station to leeward are counted next to the ships they lay nearest. These lists are not independent: Troude says his order is the one given by Villeneuve's chief of staff Prigny (troude3 374 n.), James cites Dumas's Précis des événements militaires, Desbrière's table is Prigny's order corrected from the journals, and Fraser follows James. Prigny himself said he was sure of the positions only as far as the Bahama. San Leandro (15) and San Ildefonso (29) are chosen against James and Troude, and San Francisco de Asís (8) against Desbrière's own text, which implies 7; see their variants. For the rear, James, Troude and Fraser give Berwick 29, San Juan Nepomuceno 30, San Ildefonso 31, Achille 32, Príncipe 33, while Escaño's journal (desbriere-esp 380) puts the Berwick and San Juan astern of the Príncipe. 2. For the squadron of observation Ferrer's noon list (ferrer 137) is the nominal order of 6 October ship for ship, so it is not counted as a witness for places there; for the van and centre it differs from the nominal order and is counted. 3. Squadrons follow the order of 6 October (desbriere-annexes 124; Desbrière prints '15 vendémiaire an XIV (6 octobre)', but 15 vendémiaire XIV is 7 October; 14 vendémiaire is the 6th). The three battle squadrons had no divisions in the sources read; only the squadron of observation was split into two divisions. 4. Casualties: the Spanish table (desbriere 225-226) heads its columns 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks. This matters for the Monarca, which went ashore with about 150 Spaniards still aboard; for the other six ships the table agrees with the captains' battle reports or with Ferrer. 5. Collingwood's list of the combined fleet 'how disposed of' (Gazette of 27 Nov 1805) is printed in the Naval Chronicle (navchron14 434-435) and again by Nicolas (nicolas7 220-221); it counts as one witness. Nicolas also prints English versions of Spanish documents (nicolas7 292-295): a list of officers killed and wounded from the Madrid Gazette of 12 Nov 1805, and a list of ships that came into port and an account of the combined fleet, both from Egerton MSS 382. They serve as Spanish period witnesses for ranks, casualties among the chiefs and the ships' state after the storm. 6. Desbrière's scanned volume repeats page numbers 360-389: the French reports (annexes) and the Spanish supplement both use them, so the Spanish reports are cited as desbriere-esp. 7. 'Carried' gun totals come only from threedecks and WP-ES, which draw on modern Spanish compilations (González-Aller's Corpus documental and others, not read); they disagree by a few obuses and are low confidence. Threedecks' 1805 list for the San Ildefonso has 24-pdrs on the upper deck and is doubtful. 8. Gun-rating variants (Montañés 80 or 84, San Leandro 74, San Agustín 80, San Justo 76) come from the anonymous 1851 relación and from todoavante's modern order of battle, and are rejected. 9. Desbrière's Spanish table (p. 226) dates the Montañés's loss of her foremast to 'la sortie du 1er novembre'; read as 1er brumaire an XIV = 23 October 1805 (the same table has the Rayo 'sorti le 1er novemb.'). This is an inference. 10. Membership of Cosmao's sortie of 23 Oct is disputed: James names Pluton, Indomptable, Neptune, Rayo and San Francisco de Asís; Troude (398) Pluton, Héros, Neptune and San Francisco de Asís; the Príncipe's diary (desbriere-esp 388) Montañés, Asís, Pluton, Héros, Neptune and Indomptable; Ferrer and Naufragios San Justo, Asís, Rayo, Montañés, Pluton, Neptune, Indomptable, Argonaute and Héros. 11. Monarca casualty figures differ by a factor of almost three between the official round estimate (101 and 154) and Ferrer (37 and 64). 12. None of the seven carried a flag officer. 13. Not read: Fernández Duro, Armada española vol. VIII; González-Aller, La campaña de Trafalgar; Marliani; the Gaceta de Madrid itself (only Nicolas's English version of its list); Croquer's biography of Argumosa with the Monarca's report; the San Francisco de Asís's own report (cited by Desbrière, not printed).",
@@ -3758,6 +3774,115 @@
         "desbriere p. 209",
         "desbriere-annexes-magendie-sketch"
       ]
+    },
+    {
+      "id": "montanes",
+      "field": "station.place",
+      "ruling": "reconcile",
+      "decision": 25,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): her own report and her lieutenant's journal put her by the Bahama about 10.30; the Bahama's report has the Bahama directly astern of the Algésiras at the attack; James (hedged) has her firing into the Bellerophon while the Bellerophon lay foul of the Aigle; Tizard's noon plan of 1913 and the Naval Chronicle plate draw her to leeward by the Bahama and the Aigle. The French lists' 27th are one tradition, whose order for this squadron Desbrière's own note disclaims. Counted after the Aigle.",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "id": "montanes",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "At dawn she was near the head of the line with the squadron of observation, the main body astern of her. About 10.30, with the head of the squadron bunched and the Bahama abeam of her, she tried to fill the gap astern of the Algésiras: her report says she could not, her lieutenant's journal that she got to a cable astern of the Algésiras; the Bahama's own report has the Bahama directly astern of the Algésiras when the British came down. At noon she lay to leeward abreast the Bahama and the Aigle, where Tizard's plan of 1913 and the Naval Chronicle plate draw her and where James, hedging, has her firing into the Bellerophon about 12.50; counted 25th, after the Aigle. Desbrière's table, James, Troude and Fraser give 27, one French tradition whose order for this squadron Desbrière himself disclaims; Ferrer, following Marliani, gives 24, her place in the order of 6 October.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the note put her near the Argonauta at noon, which the ruling rejects.",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "id": "montanes",
+      "field": "variants.2",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "25 (to leeward abreast the Bahama and the Aigle, counted after the Aigle)",
+            "sources": [
+              "desbriere-esp 371 (her report: the Bahama abeam about 10.30)",
+              "desbriere-esp 369-370 (the Bahama's report: directly astern of the Algésiras)",
+              "james3 413",
+              "rusi1913 plan",
+              "navchron14 plate"
+            ]
+          },
+          {
+            "value": "27 (to leeward, near the Argonaute and the Argonauta)",
+            "sources": [
+              "desbriere-annexes 124",
+              "james3 389",
+              "fraser 102",
+              "troude3 374"
+            ]
+          },
+          {
+            "value": "24 (between the Aigle and the Algésiras, the order of 6 October; abreast the Bahama about 10.30 by her report)",
+            "sources": ["ferrer 137", "desbriere-esp 371"]
+          },
+          {
+            "value": "23, a cable astern of the Algésiras (her lieutenant's journal)",
+            "sources": ["desbriere-esp 376"]
+          }
+        ],
+        "chosen": "25",
+        "why": "Her report puts her abeam of the Bahama about 10.30, unable to fill the gap astern of the Algésiras; the Bahama's report has the Bahama directly astern of the Algésiras at the attack; James's account of the Bellerophon's fight (hedged), Tizard's plan of 1913 and the Naval Chronicle plate put her to leeward by the Bahama and the Aigle; so she is counted 25th, after the Aigle. The French lists that count her 27th are one tradition, whose order for this squadron Desbrière's own note disclaims; Ferrer's list follows the nominal order of 6 October; her lieutenant's journal alone has her astern of the Algésiras. Medium for the area, low for the count."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the readings it keeps (23rd her journal; 24th Ferrer's nominal order, and abreast the Bahama by her report; 25th chosen; 27th the French lists).",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "id": "montanes",
+      "field": "facts.15",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.place",
+        "value": "25 of 33",
+        "sources": [
+          "desbriere-esp 371 (her report: the Bahama abeam about 10.30)",
+          "desbriere-esp 369-370 (the Bahama's report: directly astern of the Algésiras)",
+          "james3 413",
+          "rusi1913 plan",
+          "navchron14 plate"
+        ],
+        "confidence": "low",
+        "note": "Counted after the Aigle, to leeward abreast the Bahama and the Aigle: medium for the area, low for the count. The lists that count her 27th (desbriere-annexes 124, james3 389, troude3 374, fraser 102) are one French tradition, whose order for this squadron Desbrière's note disclaims; see variants."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the place fact follows the new count, at the ruling's confidence (low for the count).",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "id": "montanes",
+      "field": "variants.5.readings.0.sources",
+      "ruling": "reconcile",
+      "decision": "desbriere 226 (Spanish table: foremast lost in the sortie of '1er novembre', probably a slip for 1 brumaire, 23 October)",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (d) and losses.md C19: one more witness that she sailed in the sortie, marked \"probably\" (the French table writes 1 brumaire for the Pluton's return, the Rayo's line the same \"1er novembre\"); the chosen reading stays \"probably sailed\".",
+      "sources": ["desbriere pp. 222, 225–226"]
     }
   ]
 }

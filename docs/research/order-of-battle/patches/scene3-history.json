@@ -1,0 +1,1224 @@
+{
+  "about": "Session 47 (scene 3's history research): the order-of-battle corrections ruled in docs/research/scene-03/ (oob-open.md C9, C15, C16; signals.md C2, C12, C34), as listed by the checked digests in docs/research/scene-03/history-section/ (look-allied.md, losses-oob.md, signals-plan.md). The formation corrections were made by hand in formation-gb.final.json and formation-allied.final.json, with rulings of the same shape; the record of every correction is docs/research/scene-03/history-section/data-corrections.md.",
+  "patches": [
+    {
+      "file": "es-b",
+      "id": "montanes",
+      "op": "set",
+      "path": "station.place",
+      "before": 27,
+      "after": 25,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): her own report and her lieutenant's journal put her by the Bahama about 10.30; the Bahama's report has the Bahama directly astern of the Algésiras at the attack; James (hedged) has her firing into the Bellerophon while the Bellerophon lay foul of the Aigle; Tizard's noon plan of 1913 and the Naval Chronicle plate draw her to leeward by the Bahama and the Aigle. The French lists' 27th are one tradition, whose order for this squadron Desbrière's own note disclaims. Counted after the Aigle.",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "montanes",
+      "op": "set",
+      "path": "station.note",
+      "before": "At dawn she was near the head of the line with the squadron of observation, the main body astern of her. About 10.30 she tried to take the gap astern of the Algésiras (her journal says she reached it); French and British evidence puts her to leeward of the line, near the Argonauta, at noon. Desbrière's table, James and Fraser give 27; Ferrer, following Marliani, gives 24, her place in the order of 6 October.",
+      "after": "At dawn she was near the head of the line with the squadron of observation, the main body astern of her. About 10.30, with the head of the squadron bunched and the Bahama abeam of her, she tried to fill the gap astern of the Algésiras: her report says she could not, her lieutenant's journal that she got to a cable astern of the Algésiras; the Bahama's own report has the Bahama directly astern of the Algésiras when the British came down. At noon she lay to leeward abreast the Bahama and the Aigle, where Tizard's plan of 1913 and the Naval Chronicle plate draw her and where James, hedging, has her firing into the Bellerophon about 12.50; counted 25th, after the Aigle. Desbrière's table, James, Troude and Fraser give 27, one French tradition whose order for this squadron Desbrière himself disclaims; Ferrer, following Marliani, gives 24, her place in the order of 6 October.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the note put her near the Argonauta at noon, which the ruling rejects.",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "montanes",
+      "op": "set",
+      "path": "variants.2",
+      "before": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "27 (to leeward, near the Argonauta)",
+            "sources": [
+              "desbriere-annexes 124",
+              "james3 389",
+              "fraser 102",
+              "troude3 374"
+            ]
+          },
+          {
+            "value": "24 (between the Aigle and the Algésiras)",
+            "sources": ["ferrer 137"]
+          },
+          {
+            "value": "astern of the Algésiras (her own journal)",
+            "sources": ["desbriere-esp 376"]
+          }
+        ],
+        "chosen": "27",
+        "why": "Desbrière's reconstruction from Prigny's reports and the journals, and the list of James and Troude, agree that she was out of station to leeward; Ferrer's list follows the nominal order of 6 October for the squadron of observation."
+      },
+      "after": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "25 (to leeward abreast the Bahama and the Aigle, counted after the Aigle)",
+            "sources": [
+              "desbriere-esp 371 (her report: the Bahama abeam about 10.30)",
+              "desbriere-esp 369-370 (the Bahama's report: directly astern of the Algésiras)",
+              "james3 413",
+              "rusi1913 plan",
+              "navchron14 plate"
+            ]
+          },
+          {
+            "value": "27 (to leeward, near the Argonaute and the Argonauta)",
+            "sources": [
+              "desbriere-annexes 124",
+              "james3 389",
+              "fraser 102",
+              "troude3 374"
+            ]
+          },
+          {
+            "value": "24 (between the Aigle and the Algésiras, the order of 6 October; abreast the Bahama about 10.30 by her report)",
+            "sources": ["ferrer 137", "desbriere-esp 371"]
+          },
+          {
+            "value": "23, a cable astern of the Algésiras (her lieutenant's journal)",
+            "sources": ["desbriere-esp 376"]
+          }
+        ],
+        "chosen": "25",
+        "why": "Her report puts her abeam of the Bahama about 10.30, unable to fill the gap astern of the Algésiras; the Bahama's report has the Bahama directly astern of the Algésiras at the attack; James's account of the Bellerophon's fight (hedged), Tizard's plan of 1913 and the Naval Chronicle plate put her to leeward by the Bahama and the Aigle; so she is counted 25th, after the Aigle. The French lists that count her 27th are one tradition, whose order for this squadron Desbrière's own note disclaims; Ferrer's list follows the nominal order of 6 October; her lieutenant's journal alone has her astern of the Algésiras. Medium for the area, low for the count."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the readings it keeps (23rd her journal; 24th Ferrer's nominal order, and abreast the Bahama by her report; 25th chosen; 27th the French lists).",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "montanes",
+      "op": "set",
+      "path": "facts.15",
+      "before": {
+        "field": "station.place",
+        "value": "27 of 33",
+        "sources": [
+          "desbriere-annexes 124",
+          "james3 389",
+          "fraser 102",
+          "troude3 374"
+        ],
+        "confidence": "medium",
+        "note": "James (from Dumas's Précis) and Troude (Prigny's order) rest on the same French staff account; Fraser follows James; see variants."
+      },
+      "after": {
+        "field": "station.place",
+        "value": "25 of 33",
+        "sources": [
+          "desbriere-esp 371 (her report: the Bahama abeam about 10.30)",
+          "desbriere-esp 369-370 (the Bahama's report: directly astern of the Algésiras)",
+          "james3 413",
+          "rusi1913 plan",
+          "navchron14 plate"
+        ],
+        "confidence": "low",
+        "note": "Counted after the Aigle, to leeward abreast the Bahama and the Aigle: medium for the area, low for the count. The lists that count her 27th (desbriere-annexes 124, james3 389, troude3 374, fraser 102) are one French tradition, whose order for this squadron Desbrière's note disclaims; see variants."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the place fact follows the new count, at the ruling's confidence (low for the count).",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "montanes",
+      "op": "append",
+      "path": "variants.5.readings.0.sources",
+      "value": "desbriere 226 (Spanish table: foremast lost in the sortie of '1er novembre', probably a slip for 1 brumaire, 23 October)",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (d) and losses.md C19: one more witness that she sailed in the sortie, marked \"probably\" (the French table writes 1 brumaire for the Pluton's return, the Rayo's line the same \"1er novembre\"); the chosen reading stays \"probably sailed\".",
+      "sources": ["desbriere pp. 222, 225–226"]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "station.place",
+      "before": 25,
+      "after": 26,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the Montañés is counted 25th, after the Aigle; the Swiftsure's station directly astern of the Aigle is unchanged.",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)",
+        "desbriere-annexes pp. 224, 248"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "station.note",
+      "before": "One of the nine ships with Gravina by about 7 am. At noon astern of Aigle and ahead of the French Argonaute. Place 25 in James, Troude and Desbrière; 27 in Ferrer and Goodwin. Captured from the British in 1801 (see facts).",
+      "after": "One of the nine ships with Gravina by about 7 a.m. At noon astern of the Aigle and ahead of the French Argonaute, with the Montañés to leeward abreast the Bahama and the Aigle. Counted 26th, after the Montañés; 25 in James, Troude and Desbrière, who count the Montañés further aft; 27 in Ferrer and Goodwin. Captured from the British in 1801 (see facts).",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): follows the new count (and writes \"a.m.\" so the build no longer doubles the full stop).",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "variants.0",
+      "before": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "25",
+            "sources": [
+              "james3 p. 389",
+              "troude3 p. 374",
+              "desbriere-annexes p. 124"
+            ]
+          },
+          {
+            "value": "27",
+            "sources": [
+              "ferrer p. 137",
+              "wp-en:Order of battle at the Battle of Trafalgar"
+            ]
+          }
+        ],
+        "chosen": "25",
+        "why": "Classen (Aigle) and Villemadrin himself put her directly astern of Aigle."
+      },
+      "after": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "26 (directly astern of the Aigle, the Montañés counted 25th to leeward abreast the Bahama and the Aigle)",
+            "sources": [
+              "desbriere-annexes p. 224 (Classen)",
+              "desbriere-annexes p. 248 (Villemadrin)",
+              "rusi1913 plan"
+            ]
+          },
+          {
+            "value": "25 (the Montañés counted further aft)",
+            "sources": [
+              "james3 p. 389",
+              "troude3 p. 374",
+              "desbriere-annexes p. 124"
+            ]
+          },
+          {
+            "value": "27",
+            "sources": [
+              "ferrer p. 137",
+              "wp-en:Order of battle at the Battle of Trafalgar"
+            ]
+          }
+        ],
+        "chosen": "26",
+        "why": "Classen (Aigle) and Villemadrin himself put her directly astern of the Aigle; the Montañés, to leeward abreast the Bahama and the Aigle, is counted 25th, after the Aigle, so she is counted 26th. Her station is unchanged; only the count moves with the Montañés's, which is low confidence."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the variant chooses the new count.",
+      "sources": ["desbriere-annexes pp. 224, 248", "rusi1913 plan"]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "facts.13",
+      "before": {
+        "field": "station.place",
+        "value": "25",
+        "sources": [
+          "james3 p. 389 (reversed)",
+          "troude3 p. 374",
+          "desbriere-annexes p. 124",
+          "desbriere-annexes p. 248"
+        ],
+        "confidence": "high"
+      },
+      "after": {
+        "field": "station.place",
+        "value": "26",
+        "sources": [
+          "desbriere-annexes p. 224 (Classen: directly astern of the Aigle)",
+          "desbriere-annexes p. 248 (Villemadrin)",
+          "rusi1913 plan"
+        ],
+        "confidence": "medium",
+        "note": "Her station directly astern of the Aigle is firm; the count follows the Montañés's, counted 25th at low confidence. James, Troude and Desbrière's table count her 25th (james3 p. 389, troude3 p. 374, desbriere-annexes p. 124); see variants."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the place fact follows the new count; medium rather than high, because the count now depends on the Montañés's.",
+      "sources": ["desbriere-annexes pp. 224, 248", "rusi1913 plan"]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "battle.casualtyNote",
+      "before": "Villemadrin: 260 to 300 killed and wounded, including three officers and a midshipman killed and two officers wounded. Fraser: 255 out of action. James: very little short of 400. Goodwin's table (via English Wikipedia): 68 killed, 123 wounded.",
+      "after": "Villemadrin: 260 to 300 killed and wounded, including three officers and a midshipman killed and two officers wounded. Fraser: 255 out of action. James: very little short of 400. Desbrière's table of 1907 gives 68 killed and 123 wounded (officers 4 and 10, men 64 and 113) without naming a source, and Goodwin's modern table repeats it; its total, 191, is well below the captain's.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (f): the 68 and 123 are Desbrière's table, not only a modern compiler's; killed and wounded stay unknown, because the table names no source and its total is far below the captain's estimate.",
+      "sources": ["desbriere p. 223 and n. 13"]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "variants.1.readings.4.sources",
+      "before": ["wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"],
+      "after": [
+        "desbriere p. 223 (table: officers 4 killed, 10 wounded; men 64 and 113; no source named)",
+        "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (f): as the casualty note; the chosen reading stays \"about 255-300 in total, split unknown\".",
+      "sources": ["desbriere p. 223"]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "facts.28.sources",
+      "before": [
+        "desbriere-annexes p. 248",
+        "nicolas7 p. 276",
+        "fraser p. 208",
+        "james3 p. 416"
+      ],
+      "after": [
+        "desbriere-annexes p. 248",
+        "nicolas7 p. 276",
+        "fraser p. 208",
+        "james3 p. 416",
+        "desbriere p. 223 (table: 68 killed, 123 wounded, no source named)"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (f): the casualty note now cites Desbrière's table.",
+      "sources": ["desbriere p. 223"]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "station.place",
+      "before": 26,
+      "after": 27,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the Montañés is counted 25th, ahead of the Swiftsure; the Argonaute's station astern of the Swiftsure is unchanged.",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "station.note",
+      "before": "One of the nine ships with Gravina by about 7 am. At noon, by her officers' account, directly astern of the French Swiftsure, with San Ildefonso next astern. Place 26 in James and Desbrière; 28 in Troude (Prigny) and Ferrer, who put the Spanish Montañés and Argonauta ahead of her.",
+      "after": "One of the nine ships with Gravina by about 7 a.m. At noon, by her officers' account, directly astern of the French Swiftsure, with San Ildefonso next astern. Counted 27th, with the Montañés counted 25th; 26 in James and Desbrière, who count the Montañés after her; 28 in Troude (Prigny) and Ferrer, who put the Spanish Montañés and Argonauta ahead of her.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): follows the new count (and writes \"a.m.\" so the build no longer doubles the full stop).",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "variants.0",
+      "before": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "26 (astern of Swiftsure)",
+            "sources": [
+              "james3 p. 389",
+              "desbriere-annexes p. 124",
+              "desbriere p. 173",
+              "desbriere-annexes p. 253"
+            ]
+          },
+          {
+            "value": "28 (after Argonauta and Montañés)",
+            "sources": [
+              "troude3 p. 374",
+              "ferrer p. 137",
+              "wp-en:Order of battle at the Battle of Trafalgar"
+            ]
+          }
+        ],
+        "chosen": "26",
+        "why": "Her own officers place her as Swiftsure's next astern, and the two Spanish ships are reported to leeward of the line."
+      },
+      "after": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "27 (astern of the Swiftsure, the Montañés counted 25th to leeward abreast the Bahama and the Aigle)",
+            "sources": [
+              "desbriere-annexes p. 253 (her officers: astern of the Swiftsure, San Ildefonso next astern)",
+              "desbriere p. 173",
+              "rusi1913 plan"
+            ]
+          },
+          {
+            "value": "26 (astern of the Swiftsure, the Montañés counted after her)",
+            "sources": [
+              "james3 p. 389",
+              "desbriere-annexes p. 124",
+              "desbriere p. 173",
+              "desbriere-annexes p. 253"
+            ]
+          },
+          {
+            "value": "28 (after Argonauta and Montañés)",
+            "sources": [
+              "troude3 p. 374",
+              "ferrer p. 137",
+              "wp-en:Order of battle at the Battle of Trafalgar"
+            ]
+          }
+        ],
+        "chosen": "27",
+        "why": "Her own officers place her as the Swiftsure's next astern, and the Spanish Argonauta lay to leeward of the line; the Montañés, to leeward abreast the Bahama and the Aigle, is counted 25th, ahead of the Swiftsure, so she is counted 27th. Only the count moves, with the Montañés's (low confidence)."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the variant chooses the new count.",
+      "sources": [
+        "desbriere-annexes p. 253",
+        "desbriere p. 173",
+        "rusi1913 plan"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.place",
+        "value": "26",
+        "sources": [
+          "james3 p. 389 (reversed)",
+          "desbriere-annexes p. 124",
+          "desbriere p. 173",
+          "desbriere-annexes p. 253 (officers: astern of Swiftsure, San Ildefonso next astern)"
+        ],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.place",
+        "value": "27",
+        "sources": [
+          "desbriere-annexes p. 253 (officers: astern of the Swiftsure, San Ildefonso next astern)",
+          "desbriere p. 173",
+          "rusi1913 plan"
+        ],
+        "confidence": "medium",
+        "note": "Only the count moves, with the Montañés's (counted 25th, low confidence); James and Desbrière's table count her 26th (james3 p. 389, desbriere-annexes p. 124); see variants."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the place fact follows the new count.",
+      "sources": ["desbriere-annexes p. 253", "rusi1913 plan"]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "battle.killed",
+      "before": null,
+      "after": 55,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): Desbrière's French table gives officers 5 killed, men 50; its note 14 names a nominal state supplied by Captain Épron (BB4 237). The total, 187, agrees with Épron's 190 and her officers' 185. Single archival source as printed by Desbrière: medium.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "battle.wounded",
+      "before": null,
+      "after": 132,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): as the killed (officers 9, men 123).",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "battle.casualtyNote",
+      "before": "Épron: 190 killed and wounded in an hour and a half; her officers' relation of December 1805: 185. James: nearly 160 (from French accounts). Goodwin's table (via English Wikipedia): 55 killed, 132 wounded.",
+      "after": "55 killed and 132 wounded (officers 5 and 9, men 50 and 123) by Desbrière's table, from a nominal state supplied by her captain, Épron (BB4 237), with about sixty more bruised; Goodwin's modern table gives the same. The total, 187, agrees with Épron's 190 killed and wounded in an hour and a half and her officers' 185 of December 1805. James: nearly 160 (from French accounts).",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the note gave the split only to a modern table.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "variants.2",
+      "before": {
+        "field": "battle.casualties",
+        "readings": [
+          {
+            "value": "190 killed and wounded",
+            "sources": ["desbriere-annexes p. 250 (Épron)"]
+          },
+          {
+            "value": "185 killed and wounded",
+            "sources": ["desbriere-annexes p. 254 (officers' relation)"]
+          },
+          {
+            "value": "nearly 160",
+            "sources": ["james3 p. 416"]
+          },
+          {
+            "value": "55 killed, 132 wounded",
+            "sources": [
+              "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+            ]
+          }
+        ],
+        "chosen": "about 185–190 in total, split unknown",
+        "why": "The ship's own two documents; Goodwin's total (187) agrees but its source is not stated."
+      },
+      "after": {
+        "field": "battle.casualties",
+        "readings": [
+          {
+            "value": "190 killed and wounded",
+            "sources": ["desbriere-annexes p. 250 (Épron)"]
+          },
+          {
+            "value": "185 killed and wounded",
+            "sources": ["desbriere-annexes p. 254 (officers' relation)"]
+          },
+          {
+            "value": "nearly 160",
+            "sources": ["james3 p. 416"]
+          },
+          {
+            "value": "55 killed, 132 wounded",
+            "sources": [
+              "desbriere p. 223 (table: officers 5 killed, 9 wounded; men 50 and 123; n. 14: nominal state from Épron, BB4 237)",
+              "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+            ]
+          }
+        ],
+        "chosen": "55 killed, 132 wounded",
+        "why": "A nominal return supplied by her captain, printed by Desbrière, whose total (187) agrees with the ship's own two documents. Single archival source: medium."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the table's split chosen.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "facts.24.sources",
+      "before": [
+        "desbriere-annexes pp. 250, 254",
+        "james3 p. 416",
+        "wp-en:Order of battle at the Battle of Trafalgar"
+      ],
+      "after": [
+        "desbriere-annexes pp. 250, 254",
+        "james3 p. 416",
+        "wp-en:Order of battle at the Battle of Trafalgar",
+        "desbriere p. 223 (table and n. 14)"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the casualty note now cites Desbrière's table.",
+      "sources": ["desbriere p. 223"]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "battle.killed",
+        "value": "55",
+        "sources": [
+          "desbriere p. 223 (table: officers 5, men 50; n. 14: nominal state from Épron, BB4 237)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it. The total, 187, agrees with Épron's 190 and her officers' 185 (desbriere-annexes pp. 250, 254)."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the fact for the new figure.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "battle.wounded",
+        "value": "132",
+        "sources": [
+          "desbriere p. 223 (table: officers 9, men 123; n. 14: nominal state from Épron, BB4 237; about sixty more bruised)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the fact for the new figure.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "battle.killed",
+      "before": null,
+      "after": 77,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): Desbrière's French table gives officers 8 killed, men 69; its note 12 names the source, a nominal state dated at Cádiz, 19 brumaire an XIV (10 November 1805), BB4 235. She was not wrecked, so the column is battle loss. Single archival source as printed by Desbrière: medium.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "battle.wounded",
+      "before": null,
+      "after": 142,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): as the killed (officers 10, men 132).",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "battle.casualtyNote",
+      "before": "No reliable split. Her own officers: Le Tourneur, about 160 killed and 180 wounded; Philibert, some 100-odd killed and 160 wounded. Desbrière's narrative gives 77 killed and 142 wounded without a source, and Goodwin's modern table (via English Wikipedia) repeats it. Fraser: 216 out of action; James: upwards of 200; the French account printed by Nicolas: over 200. A Tonnant lieutenant (in Fraser) claimed 300 killed and about 100 wounded. Totals run from about 220 to 340.",
+      "after": "77 killed and 142 wounded (officers 8 and 10, men 69 and 132) by Desbrière's table, from a nominal state dated at Cádiz on 10 November 1805 (BB4 235); Goodwin's modern table repeats it. Her own officers estimated more: Le Tourneur about 160 killed and 180 wounded, Philibert some 100-odd killed and 160 wounded. Fraser: 216 out of action; James: upwards of 200; the French account printed by Nicolas: over 200. A Tonnant lieutenant (in Fraser) claimed 300 killed and about 100 wounded.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the note said the 77 and 142 had no source; Desbrière's table names one.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "variants.2",
+      "before": {
+        "field": "battle.casualties",
+        "readings": [
+          {
+            "value": "about 160 killed, 180 wounded",
+            "sources": [
+              "desbriere-annexes p. 229 (Le Tourneur, her commander, 26 Oct)"
+            ]
+          },
+          {
+            "value": "some 100-odd killed, 160 wounded",
+            "sources": [
+              "desbriere-annexes p. 236 (Philibert, Magon's aide, aboard)"
+            ]
+          },
+          {
+            "value": "77 killed, 142 wounded",
+            "sources": [
+              "desbriere p. 201 (no source given)",
+              "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+            ]
+          },
+          {
+            "value": "216 out of action",
+            "sources": ["fraser p. 186"]
+          },
+          {
+            "value": "upwards of 200 killed and wounded",
+            "sources": [
+              "james3 p. 412",
+              "nicolas7 p. 276 (French account: more than 200 out of action)"
+            ]
+          },
+          {
+            "value": "300 killed, about 100 wounded",
+            "sources": ["fraser p. 187 (a Tonnant lieutenant)"]
+          }
+        ],
+        "chosen": "no split; about 220-340 in total",
+        "why": "The only split in print (77/142) has no source and is contradicted by both officers aboard, who themselves disagree on the dead; only a range can be given, not a pair of numbers."
+      },
+      "after": {
+        "field": "battle.casualties",
+        "readings": [
+          {
+            "value": "about 160 killed, 180 wounded",
+            "sources": [
+              "desbriere-annexes p. 229 (Le Tourneur, her commander, 26 Oct)"
+            ]
+          },
+          {
+            "value": "some 100-odd killed, 160 wounded",
+            "sources": [
+              "desbriere-annexes p. 236 (Philibert, Magon's aide, aboard)"
+            ]
+          },
+          {
+            "value": "77 killed, 142 wounded",
+            "sources": [
+              "desbriere p. 223 (table: officers 8 killed, 10 wounded; men 69 and 132; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+              "desbriere p. 201",
+              "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+            ]
+          },
+          {
+            "value": "216 out of action",
+            "sources": ["fraser p. 186"]
+          },
+          {
+            "value": "upwards of 200 killed and wounded",
+            "sources": [
+              "james3 p. 412",
+              "nicolas7 p. 276 (French account: more than 200 out of action)"
+            ]
+          },
+          {
+            "value": "300 killed, about 100 wounded",
+            "sources": ["fraser p. 187 (a Tonnant lieutenant)"]
+          }
+        ],
+        "chosen": "77 killed, 142 wounded",
+        "why": "A nominal return made at Cádiz three weeks after the battle is the best evidence for a count, and the ship was not wrecked, so the table's killed are battle losses; the officers' higher estimates, which disagree with each other, are kept as readings. Single archival source as printed by Desbrière: medium."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the table's split chosen.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "facts.27",
+      "before": {
+        "field": "battle.casualties",
+        "value": "split unknown; about 220-340 killed and wounded",
+        "sources": [
+          "desbriere-annexes p. 229 (Le Tourneur: about 160 killed, 180 wounded)",
+          "desbriere-annexes p. 236 (Philibert: 100-odd killed, 160 wounded)",
+          "fraser p. 186 (216)",
+          "james3 p. 412 (upwards of 200)",
+          "nicolas7 p. 276 (over 200)"
+        ],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "battle.casualties",
+        "value": "other readings, totals only: about 220-340 killed and wounded (her officers, Fraser, James, the French account printed by Nicolas)",
+        "sources": [
+          "desbriere-annexes p. 229 (Le Tourneur: about 160 killed, 180 wounded)",
+          "desbriere-annexes p. 236 (Philibert: 100-odd killed, 160 wounded)",
+          "fraser p. 186 (216)",
+          "james3 p. 412 (upwards of 200)",
+          "nicolas7 p. 276 (over 200)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the split is now known; this fact keeps the readings of her total.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "facts.31.sources",
+      "before": [
+        "desbriere-annexes pp. 229, 236",
+        "desbriere p. 201",
+        "fraser pp. 186-187",
+        "james3 p. 412",
+        "nicolas7 p. 276"
+      ],
+      "after": [
+        "desbriere-annexes pp. 229, 236",
+        "desbriere p. 201",
+        "fraser pp. 186-187",
+        "james3 p. 412",
+        "nicolas7 p. 276",
+        "desbriere p. 223 (table and n. 12)"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the casualty note now cites Desbrière's table.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "battle.killed",
+        "value": "77",
+        "sources": [
+          "desbriere p. 223 (table: officers 8, men 69; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it. Her officers' estimates are higher (see variants)."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the fact for the new figure.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "battle.wounded",
+        "value": "142",
+        "sources": [
+          "desbriere p. 223 (table: officers 10, men 132; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the fact for the new figure.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "battle.killed",
+      "before": null,
+      "after": 60,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): Desbrière's French table gives officers 4 killed, men 56; note 5, printed on p. 223, names a nominal state dated at Cádiz, 19 brumaire an XIV (BB4 235). Single archival source as printed by Desbrière: medium.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "battle.wounded",
+      "before": null,
+      "after": 132,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): as the killed (officers 11, men 121).",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "battle.casualtyNote",
+      "before": "Cosmao's report: 280 killed and wounded together, kept here as the total. Fraser repeats 280 out of 600; Desbrière's narrative says about 200; James: no more than 400 effective men left out of about 700. The modern table on English Wikipedia (from Goodwin) and French Wikipedia (from Smith) give 60 killed and 132 wounded.",
+      "after": "60 killed and 132 wounded (officers 4 and 11, men 56 and 121) by Desbrière's table, from a nominal state dated at Cádiz on 10 November 1805 (BB4 235); the modern tables (Goodwin, Smith) give the same. Cosmao's report of 5 brumaire: 280 killed and wounded together; Fraser repeats 280 out of 600; Desbrière's narrative says about 200; James: no more than 400 effective men left out of about 700.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the note gave the split only to modern tables.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "variants.0",
+      "before": {
+        "field": "battle.casualties",
+        "readings": [
+          {
+            "value": "280 killed and wounded",
+            "sources": ["desbriere-annexes p. 222 (Cosmao)", "fraser p. 202"]
+          },
+          {
+            "value": "about 200",
+            "sources": ["desbriere p. 201"]
+          },
+          {
+            "value": "60 killed, 132 wounded",
+            "sources": [
+              "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+              "wp-fr:Pluton (1805) (Smith)"
+            ]
+          }
+        ],
+        "chosen": "280 in total, split unknown",
+        "why": "The captain's own report written six days after the battle; Fraser read the same report."
+      },
+      "after": {
+        "field": "battle.casualties",
+        "readings": [
+          {
+            "value": "280 killed and wounded",
+            "sources": ["desbriere-annexes p. 222 (Cosmao)", "fraser p. 202"]
+          },
+          {
+            "value": "about 200",
+            "sources": ["desbriere p. 201"]
+          },
+          {
+            "value": "60 killed, 132 wounded",
+            "sources": [
+              "desbriere p. 222 (table: officers 4 killed, 11 wounded; men 56 and 121)",
+              "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+              "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+              "wp-fr:Pluton (1805) (Smith)"
+            ]
+          }
+        ],
+        "chosen": "60 killed, 132 wounded",
+        "why": "A nominal return made at Cádiz is the best evidence for a count; the captain's 280 is an estimate written six days after the battle and is kept as a reading. Single archival source as printed by Desbrière: medium."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the table's split chosen.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "facts.26.sources",
+      "before": [
+        "desbriere-annexes p. 222",
+        "fraser p. 202",
+        "desbriere p. 201",
+        "wp-en:Order of battle at the Battle of Trafalgar"
+      ],
+      "after": [
+        "desbriere-annexes p. 222",
+        "fraser p. 202",
+        "desbriere p. 201",
+        "wp-en:Order of battle at the Battle of Trafalgar",
+        "desbriere p. 222 (table)",
+        "desbriere p. 223 n. 5"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the casualty note now cites Desbrière's table.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "battle.killed",
+        "value": "60",
+        "sources": [
+          "desbriere p. 222 (table: officers 4, men 56)",
+          "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+          "wp-fr:Pluton (1805) (Smith)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; the modern tables give the same. Cosmao's own total, 280 killed and wounded, is higher (see variants)."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the fact for the new figure.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "battle.wounded",
+        "value": "132",
+        "sources": [
+          "desbriere p. 222 (table: officers 11, men 121)",
+          "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+          "wp-fr:Pluton (1805) (Smith)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; the modern tables give the same."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the fact for the new figure.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "tonnant",
+      "op": "append",
+      "path": "variants.1.readings",
+      "value": {
+        "value": "84 (Barclay's table in the Britannia's journal, compiled after the returns)",
+        "sources": ["nrs2 216 (page image)"]
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling): Barclay's table is a period witness for 84, which the variant cited only from a modern page; the chosen reading stays 90.",
+      "sources": ["nrs2 p. 216"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "tonnant",
+      "op": "set",
+      "path": "guns.note",
+      "before": "James: rated 80 but mounted 90, with 18-pdrs in place of 24-pdrs on the main deck because of her age. Wikipedia's British armament list (date not given) totals 84 (32 x 32-pdr, 34 x 18-pdr, 18 x 32-pdr carronades).",
+      "after": "James: rated 80 but mounted 90, with 18-pdrs in place of 24-pdrs on the main deck because of her age. Barclay's table in the Britannia's journal lists her as an 84; Wikipedia's British armament list (date not given) totals 84 (32 x 32-pdr, 34 x 18-pdr, 18 x 32-pdr carronades).",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling): the note names the period witness for 84.",
+      "sources": ["nrs2 p. 216"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "tonnant",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "guns.note",
+        "value": "James: rated 80, mounted 90; Barclay's table in the Britannia's journal lists her as an 84; an undated British armament list totals 84",
+        "sources": ["james3 459", "nrs2 216 (page image)", "wp-en:HMS Tonnant"],
+        "confidence": "medium"
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling): the guns note's sources, with Barclay's table.",
+      "sources": ["nrs2 p. 216"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "victory",
+      "op": "set",
+      "path": "station.note",
+      "before": "At daylight the fleet was in no regular order. Corbett, reading the logged bearings of the enemy, puts several of Nelson's ships ahead of him, though the logs of Téméraire and Ajax place those two astern. Victory bore up about 6.40-6.50 by her clock and led the column from then on; the officers' wish to let Téméraire, then close astern, go ahead (she was hailed about 9.40 a.m., James) came to nothing. At noon the Royal Sovereign bore about SE, two miles, from her (James).",
+      "after": "At daylight the fleet was in no regular order. Corbett, reading the logged bearings of the enemy, puts several of Nelson's ships ahead of him, though the logs of Téméraire and Ajax place those two astern. Victory bore up as soon as the enemy was seen at daylight (her log: at 6; Lieutenant Browne: at once, on sighting them at half past five; No. 76 with ENE at 6.13 by her own log as the 1913 Admiralty committee printed it), turned to E by N on the second No. 76, with East, about 6.45-6.50, and led the column from then on; the 6.40 and 6.50 that James gives for the first signals are the frigate Naiad's times for No. 13 and the second No. 76. The officers' wish to let Téméraire, then close astern, go ahead (she was hailed about 9.40 a.m., James) came to nothing. At noon the Royal Sovereign bore about SE, two miles, from her (James); Tizard's to-scale plan of 1913, which the research follows, has her 0.8 nm almost due south.",
+      "why": "Session 47, docs/research/scene-03/signals.md C2 and its ruling, positions-british.md C4 and C8 (rulings), continuity.md C12: the 6.40 and 6.50 are the Naiad's signal times; in every log with both No. 76s the ENE one comes before No. 13; the Victory's log has her bearing up at 6, Browne at once, the committee's print of her log No. 76 with ENE at 6.13 and the course East at 6.46. For the noon distance the research follows Tizard's to-scale plan, James's two miles kept beside it.",
+      "sources": [
+        "nrs2 pp. 183, 196",
+        "nicolas7 p. 146",
+        "corbett pp. 455–457",
+        "rusi1913 pp. 1506–1507 and plan",
+        "james3 pp. 390, 394"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "victory",
+      "op": "set",
+      "path": "facts.27",
+      "before": {
+        "field": "station.note",
+        "value": "no regular order at daylight; bore up 6.40-6.50; Téméraire hailed about 9.40; Royal Sovereign SE two miles at noon",
+        "sources": [
+          "corbett p. 341 and n.",
+          "james3 p. 390",
+          "james3 p. 391",
+          "james3 p. 394",
+          "nrs2 p. 219 (Téméraire's log)",
+          "nrs2 p. 285 (Ajax's log)"
+        ],
+        "confidence": "medium",
+        "note": "Who was ahead of Victory at daylight is uncertain; see the Téméraire and Ajax entries."
+      },
+      "after": {
+        "field": "station.note",
+        "value": "no regular order at daylight; bore up at daylight (her log: at 6), E by N about 6.45-6.50; Téméraire hailed about 9.40; Royal Sovereign SE two miles at noon (James), or 0.8 nm almost due south (Tizard)",
+        "sources": [
+          "corbett p. 341 and n.",
+          "james3 p. 390",
+          "james3 p. 391",
+          "james3 p. 394",
+          "nrs2 p. 219 (Téméraire's log)",
+          "nrs2 p. 285 (Ajax's log)",
+          "nrs2 p. 183 (Victory's log)",
+          "nrs2 p. 196 (Browne)",
+          "nicolas7 pp. 145n-146 (the Naiad's signal log)",
+          "corbett pp. 455-456 (the schedule)",
+          "rusi1913 pp. 1506-1507 (the Victory's log as the committee printed it: No. 76 with ENE at 6.13, East at 6.46)",
+          "rusi1913 plan (Tizard's noon plan)"
+        ],
+        "confidence": "medium",
+        "note": "Who was ahead of Victory at daylight is uncertain; see the Téméraire and Ajax entries. James's 6.40 and 6.50 are the Naiad's times for No. 13 and the second No. 76, not the Victory's."
+      },
+      "why": "Session 47, docs/research/scene-03/signals.md C2 and its ruling, positions-british.md C4 and C8 (rulings), continuity.md C12: the fact follows the station note.",
+      "sources": [
+        "nrs2 pp. 183, 196",
+        "nicolas7 p. 146",
+        "corbett pp. 455–457",
+        "rusi1913 pp. 1506–1507 and plan",
+        "james3 pp. 390, 394"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "_group",
+      "op": "set",
+      "path": "groupNotes",
+      "before": "1. The order of the weather column after Neptune is disputed, and no list has firm authority (Corbett pp. 354-355, 391n). The readings: Collingwood's official list in the Gazette, headed as the order in which the ships attacked (nicolas7 p. 215, repeated in Nicolas's narrative p. 150 and in Desbrière p. 195): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Britannia, Africa. Lt Barclay of the Britannia, writing aboard (nrs2 pp. 214-215): Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate. The Naval Chronicle's list (navchron14 p. 410): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia, Africa. James's casualty table, in the order in which the ships appear to have borne down (james3 p. 442n): Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, Africa, Agamemnon, Ajax, Orion, Minotaur, Spartiate. Wikipedia's table: Victory, Téméraire, Neptune, Leviathan, Conqueror, Britannia, Agamemnon, Ajax, Orion, Minotaur, Spartiate. A sixth, low-weight reading is the roster in Collingwood's journal at noon (nrs2 p. 202), which lists the flagships first and mixes the columns, but among Nelson's ships runs Téméraire, Neptune, Conqueror, Agamemnon, Leviathan, Ajax, Orion, Minotaur, Spartiate. Chosen for noon: Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate (11 ships), with Africa joining from the north. Basis: the two lists written on the spot agree on the first five; Barclay's placing of Britannia sixth is accepted by Corbett, and Collingwood's Britannia-last is contradicted by Minotaur and Spartiate being certainly astern of her. Moving parts the scene can show: Leviathan came up abreast of Conqueror after about 11.30 and went into action ahead of her (james3 pp. 426-427); the Craig plan, which Corbett thinks the most authentic, shows Neptune and Leviathan hauling out to windward as if to pass ahead of Victory, and Britannia, a slow ship, hauled out to windward with Agamemnon passing her (corbett p. 452). 2. At dawn there was no column: the fleet was in no regular order after the night's wearing (corbett p. 341). Corbett reads the logged bearings of the enemy as putting Britannia, Téméraire, Ajax and Africa ahead of Nelson and Conqueror, Spartiate, Minotaur and Agamemnon astern (corbett p. 341n); but Téméraire's own log (Admiral NNW at the 4 a.m. wear, nrs2 p. 219) and Ajax's (commander-in-chief NE 3 miles at 4 a.m., nrs2 p. 285) put those two astern of Victory once the fleet steered north by east, so their daylight places are uncertain. Africa was certainly far to the north, having missed the evening's wear. The columns formed slowly after the bear-up at about 6.40-6.50 (Victory's clock, james3 p. 390). Desbrière (pp. 208-209) describes Nelson's division at the moment of attack as a cluster rather than a line: Victory leading, Téméraire on her starboard side, Neptune, Conqueror and Leviathan astern to port, Africa far to port, Orion far astern to starboard, the rest trailing. 3. Column counts differ: Beatty gives 14 in the weather line and 13 in the lee (beatty p. 14); Collingwood's list gives 11 plus Africa against 15 (nicolas7 p. 215), which is the count used here. 4. Independence: Nicolas says he follows James for the battle (nicolas7 p. 142), Clowes follows James closely and the Roll often copies Clowes; so on battle details James, Nicolas, Clowes and the Roll are one witness. The ships' logs in NRS II and Collingwood's journal are the independent witnesses; threedecks and Wikipedia both rest on Winfield's register for launch data and later careers, while the Roll is an independent (but error-prone) 1913 source. James's 102 wounded for Victory is Beatty's figure, not a second witness. 5. Casualties: the figures used are Collingwood's official abstract (Gazette, printed in nicolas7 pp. 222-224 and navchron14 pp. 436-438), except Victory's wounded (102, the surgeon's count) and Agamemnon's wounded (8, named in her log). Victory's own return gives 54 killed and 79 wounded (nrs2 pp. 186-191). Collingwood's first return of 6 November (navchron14 p. 430) is partial (no figures yet for Victory, Britannia, Téméraire, Neptune, Agamemnon, Spartiate, Africa). 6. Acting captains: Ajax was commanded by her first lieutenant, John Pilfold, because Captain William Brown had gone home to give evidence at Sir Robert Calder's court-martial (the same reason Thunderer was under Lt John Stockham). Both were made post captains after the battle (nicolas7 pp. 305, 346n). 7. Names in printed lists contain errors: 'Sir Charles Laforey' (nrs2 p. 144) for Sir Francis; 'Pilford' (Nicolas, Naval Chronicle) for Pilfold; Barclay's 'H. J. Baynton' and 'T. M. Mansfield' for Henry William Bayntun and Charles John Moore Mansfield; the Naval Chronicle's 'Africaine 38' for Africa 64; James's 'Charles Tause' for the Gazette's 'Sause' of the Orion. 8. Prizes taken or helped by this column: Redoutable (Victory and Téméraire, possession by Téméraire), Fougueux (Téméraire), Bucentaure (Conqueror; Neptune and Leviathan raked her), Santísima Trinidad (Neptune and Conqueror, with Leviathan, Africa and Agamemnon firing; left in Africa's charge, and possession by the Prince later: about 3.30 by Desbrière, 5.30 by James), San Agustín (Leviathan, with Conqueror), Intrépide (Africa and Orion, struck to Orion; Ajax, Agamemnon and Conqueror closing), Neptuno (Minotaur and Spartiate). 9. Times are each ship's own clock and differ by up to an hour; James's times are his reconciliation of several logs. The NRS editor warns that Spartiate's times are unreliable (nrs2 p. 249) and doubts Victory's early ones (nrs2 p. 141). 10. Towing after the battle: Neptune towed Royal Sovereign (22-23 Oct) and Victory (26-27 Oct; the tow ended about 10 p.m. on the 27th and Victory reached Gibraltar on her own on the 28th); Polyphemus towed Victory (24-25 Oct); Sirius then Defiance towed Téméraire; Agamemnon towed Colossus to Gibraltar; Spartiate towed Tonnant (22-23 Oct); Conqueror towed Bucentaure (from the 22nd; the French officers aboard say the tow was given up that afternoon, her log not until the 23rd) and then Africa (26-31 Oct, both reaching Gibraltar Bay on 3 Nov); Britannia towed Berwick, Leviathan San Agustín, Ajax Intrépide, Orion Bahama, Minotaur Neptuno. The Intrépide was burnt on the evening of 24 October by Britannia (James's '28-30 October' is wrong), the San Agustín on the evening of 29 October by Leviathan, and the Argonauta scuttled by Ajax on 29 October.",
+      "after": "1. The order of the weather column after Neptune is disputed, and no list has firm authority (Corbett pp. 354-355, 391n). The readings: Collingwood's official list in the Gazette, headed as the order in which the ships attacked (nicolas7 p. 215, repeated in Nicolas's narrative p. 150 and in Desbrière p. 195): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Britannia, Africa. Lt Barclay of the Britannia, writing aboard (nrs2 pp. 214-215): Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate. The Naval Chronicle's list (navchron14 p. 410): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia, Africa. James's casualty table, in the order in which the ships appear to have borne down (james3 p. 442n): Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, Africa, Agamemnon, Ajax, Orion, Minotaur, Spartiate. Wikipedia's table: Victory, Téméraire, Neptune, Leviathan, Conqueror, Britannia, Agamemnon, Ajax, Orion, Minotaur, Spartiate. A sixth, low-weight reading is the roster in Collingwood's journal at noon (nrs2 p. 202), which lists the flagships first and mixes the columns, but among Nelson's ships runs Téméraire, Neptune, Conqueror, Agamemnon, Leviathan, Ajax, Orion, Minotaur, Spartiate. Chosen for noon: Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate (11 ships), with Africa joining from the north. Basis: the two lists written on the spot agree on the first five; Barclay's placing of Britannia sixth is accepted by Corbett, and Collingwood's Britannia-last is contradicted by Minotaur and Spartiate being certainly astern of her. Moving parts the scene can show: Leviathan came up abreast of Conqueror after about 11.30 and went into action ahead of her (james3 pp. 426-427); the Craig plan, which Corbett thinks the most authentic, shows Neptune and Leviathan hauling out to windward as if to pass ahead of Victory, and Britannia, a slow ship, hauled out to windward with Agamemnon passing her (corbett p. 452). 2. At dawn there was no column: the fleet was in no regular order after the night's wearing (corbett p. 341). Corbett reads the logged bearings of the enemy as putting Britannia, Téméraire, Ajax and Africa ahead of Nelson and Conqueror, Spartiate, Minotaur and Agamemnon astern (corbett p. 341n); but Téméraire's own log (Admiral NNW at the 4 a.m. wear, nrs2 p. 219) and Ajax's (commander-in-chief NE 3 miles at 4 a.m., nrs2 p. 285) put those two astern of Victory once the fleet steered north by east, so their daylight places are uncertain. Africa was certainly far to the north, having missed the evening's wear. The columns formed slowly after the bear-up at daylight, about 6.00-6.15 by the middle of the fleet's logs (No. 76 with ENE at 6.13 by the Victory's log as the 1913 committee printed it, rusi1913 pp. 1506-1507); James's 6.40-6.50 (james3 p. 390) are the frigate Naiad's times (nicolas7 p. 146). Desbrière (pp. 208-209) describes Nelson's division at the moment of attack as a cluster rather than a line: Victory leading, Téméraire on her starboard side, Neptune, Conqueror and Leviathan astern to port, Africa far to port, Orion far astern to starboard, the rest trailing. 3. Column counts differ: Beatty gives 14 in the weather line and 13 in the lee (beatty p. 14); Collingwood's list gives 11 plus Africa against 15 (nicolas7 p. 215), which is the count used here. 4. Independence: Nicolas says he follows James for the battle (nicolas7 p. 142), Clowes follows James closely and the Roll often copies Clowes; so on battle details James, Nicolas, Clowes and the Roll are one witness. The ships' logs in NRS II and Collingwood's journal are the independent witnesses; threedecks and Wikipedia both rest on Winfield's register for launch data and later careers, while the Roll is an independent (but error-prone) 1913 source. James's 102 wounded for Victory is Beatty's figure, not a second witness. 5. Casualties: the figures used are Collingwood's official abstract (Gazette, printed in nicolas7 pp. 222-224 and navchron14 pp. 436-438), except Victory's wounded (102, the surgeon's count) and Agamemnon's wounded (8, named in her log). Victory's own return gives 54 killed and 79 wounded (nrs2 pp. 186-191). Collingwood's first return of 6 November (navchron14 p. 430) is partial (no figures yet for Victory, Britannia, Téméraire, Neptune, Agamemnon, Spartiate, Africa). 6. Acting captains: Ajax was commanded by her first lieutenant, John Pilfold, because Captain William Brown had gone home to give evidence at Sir Robert Calder's court-martial (the same reason Thunderer was under Lt John Stockham). Both were made post captains after the battle (nicolas7 pp. 305, 346n). 7. Names in printed lists contain errors: 'Sir Charles Laforey' (nrs2 p. 144) for Sir Francis; 'Pilford' (Nicolas, Naval Chronicle) for Pilfold; Barclay's 'H. J. Baynton' and 'T. M. Mansfield' for Henry William Bayntun and Charles John Moore Mansfield; the Naval Chronicle's 'Africaine 38' for Africa 64; James's 'Charles Tause' for the Gazette's 'Sause' of the Orion. 8. Prizes taken or helped by this column: Redoutable (Victory and Téméraire, possession by Téméraire), Fougueux (Téméraire), Bucentaure (Conqueror; Neptune and Leviathan raked her), Santísima Trinidad (Neptune and Conqueror, with Leviathan, Africa and Agamemnon firing; left in Africa's charge, and possession by the Prince later: about 3.30 by Desbrière, 5.30 by James), San Agustín (Leviathan, with Conqueror), Intrépide (Africa and Orion, struck to Orion; Ajax, Agamemnon and Conqueror closing), Neptuno (Minotaur and Spartiate). 9. Times are each ship's own clock and differ by up to an hour; James's times are his reconciliation of several logs. The NRS editor warns that Spartiate's times are unreliable (nrs2 p. 249) and doubts Victory's early ones (nrs2 p. 141). 10. Towing after the battle: Neptune towed Royal Sovereign (22-23 Oct) and Victory (26-27 Oct; the tow ended about 10 p.m. on the 27th and Victory reached Gibraltar on her own on the 28th); Polyphemus towed Victory (24-25 Oct); Sirius then Defiance towed Téméraire; Agamemnon towed Colossus to Gibraltar; Spartiate towed Tonnant (22-23 Oct); Conqueror towed Bucentaure (from the 22nd; the French officers aboard say the tow was given up that afternoon, her log not until the 23rd) and then Africa (26-31 Oct, both reaching Gibraltar Bay on 3 Nov); Britannia towed Berwick, Leviathan San Agustín, Ajax Intrépide, Orion Bahama, Minotaur Neptuno. The Intrépide was burnt on the evening of 24 October by Britannia (James's '28-30 October' is wrong), the San Agustín on the evening of 29 October by Leviathan, and the Argonauta scuttled by Ajax on 29 October.",
+      "why": "Session 47, docs/research/scene-03/signals.md C2 and its ruling, positions-british.md C4 and C8 (rulings), continuity.md C12: group note 2 had the bear-up at James's 6.40-6.50, which are the Naiad's times.",
+      "sources": [
+        "nrs2 pp. 183, 196",
+        "nicolas7 p. 146",
+        "corbett pp. 455–457",
+        "rusi1913 pp. 1506–1507 and plan",
+        "james3 pp. 390, 394"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "royal-sovereign",
+      "op": "set",
+      "path": "station.note",
+      "before": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon she bore roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern (James) or two cables astern (Belleisle's log). Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron.",
+      "after": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon, on Tizard's to-scale plan of 1913, she lay 0.8 nm almost due south of the Victory (172° true), with the Belleisle two cables astern of her, as the Belleisle's log has it; James instead has her roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern. Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron.",
+      "why": "Session 47, docs/research/scene-03/positions-british.md C8 (ruling): Tizard's plot of every British ship from the logs, checked by mutual bearings, is chosen over James's averaged narrative; it agrees with the Belleisle's journal and the signalled SW bearing. James's two miles SE is kept as the alternative.",
+      "sources": [
+        "rusi1913 plan",
+        "nrs2 p. 238",
+        "james3 p. 394",
+        "rusi1913 pp. 1503–1505"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "royal-sovereign",
+      "op": "set",
+      "path": "facts.19",
+      "before": {
+        "field": "station.note",
+        "value": "about 2 miles SE of the Victory at noon; the Prince, nominal leader, fell astern",
+        "sources": ["james3 394", "clowes5 136", "corbett 374"],
+        "confidence": "medium",
+        "note": "Clowes follows James here; not independent."
+      },
+      "after": {
+        "field": "station.note",
+        "value": "about 0.8 nm almost due south of the Victory at noon (Tizard), or about 2 miles SE (James); the Prince, nominal leader, fell astern",
+        "sources": [
+          "james3 394",
+          "clowes5 136",
+          "corbett 374",
+          "rusi1913 plan (Tizard's noon plan: 0.82 nm at 172° true)",
+          "nrs2 238 (Belleisle: two cables astern of her at noon)"
+        ],
+        "confidence": "medium",
+        "note": "Clowes follows James on the two miles; Tizard's place is chosen (see variants)."
+      },
+      "why": "Session 47, docs/research/scene-03/positions-british.md C8 (ruling): the fact follows the station note.",
+      "sources": [
+        "rusi1913 plan",
+        "nrs2 p. 238",
+        "james3 p. 394",
+        "rusi1913 pp. 1503–1505"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "royal-sovereign",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "station.note (bearing and distance from the Victory at noon)",
+        "readings": [
+          {
+            "value": "0.82 nm at 172° true, almost due south (Tizard's to-scale noon plan, plotted from the logs and checked by bearings between ships)",
+            "sources": ["rusi1913 plan", "rusi1913 pp. 1503-1505"]
+          },
+          {
+            "value": "SE (magnetic), about two miles, when the Fougueux opened fire",
+            "sources": [
+              "james3 394",
+              "nicolas7 151 (quoting James)",
+              "clowes5 136 (SE by S)"
+            ]
+          }
+        ],
+        "chosen": "0.82 nm at 172° true (Tizard)",
+        "why": "A to-scale plot from all the logs against one averaged narrative; Tizard also agrees with the Belleisle's journal (two cables astern of her leader at noon, 0.19 nm on the plan, against James's three-quarters of a mile) and with the SW bearing signalled to the Belleisle. James's figure, which Nicolas and Clowes repeat, is kept as the alternative. Low to medium."
+      },
+      "why": "Session 47, docs/research/scene-03/positions-british.md C8 (ruling): the two readings and the choice.",
+      "sources": [
+        "rusi1913 plan",
+        "nrs2 p. 238",
+        "james3 p. 394",
+        "rusi1913 pp. 1503–1505"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "leviathan",
+      "op": "set",
+      "path": "station.note",
+      "before": "Fifth when Blackwood boarded her late in the forenoon (James: 'then the fifth ship of the weather-column'), astern of Conqueror. Signals were made for her to go ahead of Victory (Orion's log: signal for Leviathan to lead the van), and the Craig plan shows her hauling out to windward as if to do so (Corbett). From about 11.30 she crowded sail and came up abreast of Conqueror, and at about 1.45 she was close in Neptune's wake, ahead of Conqueror (James).",
+      "after": "Fifth when Blackwood boarded her late in the forenoon (James: 'then the fifth ship of the weather-column'), astern of Conqueror. Signals were made for her to go ahead of Victory: at 9.36 by the Téméraire's log the Victory made No. 269 to her, with the Téméraire's pendants to follow once it was answered, so that she would take station astern of the Téméraire, between her and the Victory (James: 'as a previous signal had signified'); in the light air the change was never made. The Craig plan shows her hauling out to windward as if to do so (Corbett). The Orion's log also has signals for her and the Mars to lead at 12.15, which Corbett rejects as impossible at that moment. From about 11.30 she crowded sail and came up abreast of Conqueror, and at about 1.45 she was close in Neptune's wake, ahead of Conqueror (James).",
+      "why": "Session 47, docs/research/scene-03/signals.md C12, C34 and the ruling: the note cited the Orion's log, an entry of 12.15 that Corbett rejects as impossible at that moment; the evidence is the No. 269 of 9.36 by the Téméraire's log and James's \"previous signal\".",
+      "sources": [
+        "corbett p. 458 (the schedule, page image)",
+        "corbett p. 460n",
+        "james3 pp. 391–392",
+        "nicolas7 p. 147"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "leviathan",
+      "op": "set",
+      "path": "facts.24",
+      "before": {
+        "field": "station.note",
+        "value": "fifth when Blackwood boarded her; signalled to lead; Craig plan shows her hauling out; passed Conqueror before going in",
+        "sources": [
+          "james3 p. 392",
+          "nrs2 p. 278 (Orion's log)",
+          "corbett p. 452",
+          "james3 pp. 426-427"
+        ],
+        "confidence": "high"
+      },
+      "after": {
+        "field": "station.note",
+        "value": "fifth when Blackwood boarded her; signalled at 9.36 (No. 269) to take station astern of the Téméraire, ahead of the Victory, never carried out; Craig plan shows her hauling out; passed Conqueror before going in",
+        "sources": [
+          "james3 p. 392",
+          "nrs2 p. 278 (Orion's log)",
+          "corbett p. 452",
+          "james3 pp. 426-427",
+          "corbett p. 458 (the schedule: No. 269 with the Téméraire's pendants, 9.36)",
+          "corbett p. 460n (the Orion's 12.15 entries rejected)",
+          "nicolas7 p. 147"
+        ],
+        "confidence": "high"
+      },
+      "why": "Session 47, docs/research/scene-03/signals.md C12, C34 and the ruling: the fact follows the station note.",
+      "sources": ["corbett pp. 458, 460n", "nicolas7 p. 147"]
+    }
+  ],
+  "sourcesToAdd": {
+    "rusi1913": {
+      "cite": "Report of the Admiralty committee on the evidence for the tactics employed by Nelson at Trafalgar (Cd. 7120, 1913; Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance, Professor C. H. Firth; W. G. Perrin, secretary), reprinted as ‘Nelson’s Trafalgar Tactics’, Journal of the Royal United Service Institution, vol. 57, no. 429 (November 1913), pp. 1504–1516, with Captain T. H. Tizard's plan of the ships at noon on 21 October 1805 on a folding leaf after p. 1516",
+      "url": "https://archive.org/details/sim_rusi-journal_1913-11_57_429"
+    }
+  }
+}

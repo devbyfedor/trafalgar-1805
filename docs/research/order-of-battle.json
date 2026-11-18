@@ -207,6 +207,10 @@
       "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
       "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
     },
+    "rusi1913": {
+      "cite": "Report of the Admiralty committee on the evidence for the tactics employed by Nelson at Trafalgar (Cd. 7120, 1913; Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance, Professor C. H. Firth; W. G. Perrin, secretary), reprinted as ‘Nelson’s Trafalgar Tactics’, Journal of the Royal United Service Institution, vol. 57, no. 429 (November 1913), pp. 1504–1516, with Captain T. H. Tizard's plan of the ships at noon on 21 October 1805 on a folding leaf after p. 1516",
+      "url": "https://archive.org/details/sim_rusi-journal_1913-11_57_429"
+    },
     "wp-en:Order of battle of the Battle of Trafalgar": {
       "cite": "Wikipedia (EN), Order of battle of the Battle of Trafalgar (modern compilation from Goodwin 2005 and Adkin 2005); used only as a pointer",
       "url": "https://en.wikipedia.org/wiki/Order_of_battle_of_the_Battle_of_Trafalgar"
@@ -835,9 +839,21 @@
       "cite": "London Gazette Extraordinary no. 15858, 6 Nov 1805, printed pp. 1365–1368 (dispatch opening p. 1365; signed list of the order of attack p. 1366).",
       "url": "https://www.thegazette.co.uk/London/issue/15858/page/1365"
     },
+    "codrington1": {
+      "cite": "Lady Bourchier (ed.), Memoir of the Life of Admiral Sir Edward Codrington, vol. I, London, 1873",
+      "url": "https://archive.org/details/cu31924087998500"
+    },
+    "mahan": {
+      "cite": "A. T. Mahan, The Life of Nelson, the Embodiment of the Sea Power of Great Britain, 2nd ed., revised, one volume, London: Low, Marston, 1899",
+      "url": "https://archive.org/details/lifenelsonembod01mahagoog"
+    },
     "clowes5 131": {
       "cite": "W. L. Clowes, The Royal Navy: A History, vol. V (1900), p. 131, table 'The fleets at Trafalgar', with a note citing Chevalier, Histoire de la marine française, p. 199 (Chevalier not read).",
       "url": "https://archive.org/details/royalnavyhistory05clowuoft/page/131"
+    },
+    "fduro8": {
+      "cite": "Cesáreo Fernández Duro, Armada española desde la unión de los reinos de Castilla y de Aragón, vol. VIII, Madrid, 1902; scan published by the Instituto de Historia y Cultura Naval",
+      "url": "https://catedranaval.com/wp-content/uploads/2014/09/cfd_tomo_08.pdf"
     }
   },
   "ships": [
@@ -874,7 +890,7 @@
         "place": 1,
         "of": 12,
         "squadron": "Nelson's (weather) column",
-        "note": "At daylight the fleet was in no regular order. Corbett, reading the logged bearings of the enemy, puts several of Nelson's ships ahead of him, though the logs of Téméraire and Ajax place those two astern. Victory bore up about 6.40-6.50 by her clock and led the column from then on; the officers' wish to let Téméraire, then close astern, go ahead (she was hailed about 9.40 a.m., James) came to nothing. At noon the Royal Sovereign bore about SE, two miles, from her (James)."
+        "note": "At daylight the fleet was in no regular order. Corbett, reading the logged bearings of the enemy, puts several of Nelson's ships ahead of him, though the logs of Téméraire and Ajax place those two astern. Victory bore up as soon as the enemy was seen at daylight (her log: at 6; Lieutenant Browne: at once, on sighting them at half past five; No. 76 with ENE at 6.13 by her own log as the 1913 Admiralty committee printed it), turned to E by N on the second No. 76, with East, about 6.45-6.50, and led the column from then on; the 6.40 and 6.50 that James gives for the first signals are the frigate Naiad's times for No. 13 and the second No. 76. The officers' wish to let Téméraire, then close astern, go ahead (she was hailed about 9.40 a.m., James) came to nothing. At noon the Royal Sovereign bore about SE, two miles, from her (James); Tizard's to-scale plan of 1913, which the research follows, has her 0.8 nm almost due south."
       },
       "battle": {
         "summary": "Led the weather column towards the allied centre and for a long time took a heavy fire from the van that she could hardly answer, losing her mizzen topmast and her wheel; the logs time her first guns anywhere from 12.04 (her own) to about 12.45. About 1 p.m. by James's reckoning she passed close under the Bucentaure's stern and raked her, then fell aboard the Redoutable. Nelson was shot from the Redoutable's mizzen top soon afterwards; Victory worked clear of the Redoutable about 2.15 (James), the prize being secured by Téméraire's men, and later fired on Dumanoir's ships as they passed to windward.",
@@ -1479,7 +1495,7 @@
         "place": 5,
         "of": 12,
         "squadron": "Nelson's (weather) column",
-        "note": "Fifth when Blackwood boarded her late in the forenoon (James: 'then the fifth ship of the weather-column'), astern of Conqueror. Signals were made for her to go ahead of Victory (Orion's log: signal for Leviathan to lead the van), and the Craig plan shows her hauling out to windward as if to do so (Corbett). From about 11.30 she crowded sail and came up abreast of Conqueror, and at about 1.45 she was close in Neptune's wake, ahead of Conqueror (James)."
+        "note": "Fifth when Blackwood boarded her late in the forenoon (James: 'then the fifth ship of the weather-column'), astern of Conqueror. Signals were made for her to go ahead of Victory: at 9.36 by the Téméraire's log the Victory made No. 269 to her, with the Téméraire's pendants to follow once it was answered, so that she would take station astern of the Téméraire, between her and the Victory (James: 'as a previous signal had signified'); in the light air the change was never made. The Craig plan shows her hauling out to windward as if to do so (Corbett). The Orion's log also has signals for her and the Mars to lead at 12.15, which Corbett rejects as impossible at that moment. From about 11.30 she crowded sail and came up abreast of Conqueror, and at about 1.45 she was close in Neptune's wake, ahead of Conqueror (James)."
       },
       "battle": {
         "summary": "Went into the allied line just astern of Neptune, raking the Bucentaure's stern from about 30 yards and then the Santísima Trinidad. She then made for the French Neptune, which bore away, and stood north-east towards the turning allied van; about 3 p.m. by James (3.30 by her log, 3.50 by Conqueror's) she out-manoeuvred the San Agustín, raked her with treble-shotted guns, ran aboard her and carried her with a boarding party under Lieutenant John Baldwin. The Intrépide raked her briefly as she lay lashed to her prize, until Africa and Orion came up.",
@@ -2392,7 +2408,7 @@
         "place": 1,
         "of": 15,
         "squadron": "Collingwood's (lee) column",
-        "note": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon she bore roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern (James) or two cables astern (Belleisle's log). Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron."
+        "note": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon, on Tizard's to-scale plan of 1913, she lay 0.8 nm almost due south of the Victory (172° true), with the Belleisle two cables astern of her, as the Belleisle's log has it; James instead has her roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern. Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron."
       },
       "battle": {
         "summary": "First British ship into action: about 12.10 she passed under the stern of the Santa Ana (Vice-Admiral Álava's flagship), raking her and the Fougueux, and closed alongside the Spanish three-decker. For a short time, from about five to fifteen minutes by different accounts, she was the only British ship in close action, with the Fougueux, San Leandro, San Justo and Indomptable also firing into her until they drew off as other British ships came up. The Santa Ana surrendered to her in the early afternoon (about 2.15-2.20 by James and Collingwood's journal, earlier by three ships' logs), and about then or soon after the Royal Sovereign lost her mizen and main masts, leaving the foremast shattered. Late in the afternoon the Euryalus took her in tow.",
@@ -2601,6 +2617,25 @@
           ],
           "chosen": "a short time, about five to fifteen minutes",
           "why": "James weighed many logs; Allen wrote from Hargood's papers and the Belleisle's journal times both ships by one clock, and both put it under fifteen minutes. Her own journal is the outlier: it also puts the Santa Ana's surrender at 12.40, far earlier than most witnesses. A range is honest; the card should not give a single figure."
+        },
+        {
+          "field": "station.note (bearing and distance from the Victory at noon)",
+          "readings": [
+            {
+              "value": "0.82 nm at 172° true, almost due south (Tizard's to-scale noon plan, plotted from the logs and checked by bearings between ships)",
+              "sources": ["rusi1913 plan", "rusi1913 pp. 1503-1505"]
+            },
+            {
+              "value": "SE (magnetic), about two miles, when the Fougueux opened fire",
+              "sources": [
+                "james3 p. 394",
+                "nicolas7 p. 151 (quoting James)",
+                "clowes5 p. 136 (SE by S)"
+              ]
+            }
+          ],
+          "chosen": "0.82 nm at 172° true (Tizard)",
+          "why": "A to-scale plot from all the logs against one averaged narrative; Tizard also agrees with the Belleisle's journal (two cables astern of her leader at noon, 0.19 nm on the plan, against James's three-quarters of a mile) and with the SW bearing signalled to the Belleisle. James's figure, which Nicolas and Clowes repeat, is kept as the alternative. Low to medium."
         }
       ],
       "notFound": [
@@ -2890,7 +2925,7 @@
       "guns": {
         "rated": 80,
         "carried": 90,
-        "note": "James: rated 80 but mounted 90, with 18-pdrs in place of 24-pdrs on the main deck because of her age. Wikipedia's British armament list (date not given) totals 84 (32 x 32-pdr, 34 x 18-pdr, 18 x 32-pdr carronades)."
+        "note": "James: rated 80 but mounted 90, with 18-pdrs in place of 24-pdrs on the main deck because of her age. Barclay's table in the Britannia's journal lists her as an 84; Wikipedia's British armament list (date not given) totals 84 (32 x 32-pdr, 34 x 18-pdr, 18 x 32-pdr carronades)."
       },
       "launched": {
         "year": 1789,
@@ -2950,6 +2985,10 @@
             {
               "value": "84 (British establishment, date not given)",
               "sources": ["wp-en:HMS Tonnant"]
+            },
+            {
+              "value": "84 (Barclay's table in the Britannia's journal, compiled after the returns)",
+              "sources": ["nrs2 p. 216 (page image)"]
             }
           ],
           "chosen": "90",
@@ -8750,9 +8789,9 @@
         "summary": "When the lee column broke the line, Cosmao pressed past the idle Monarca to close the gap astern of Fougueux and met HMS Mars there, fighting her at close range for about half an hour; Mars's captain, George Duff, was killed, by James's account by a shot from Pluton. Threatened from astern by a three-decker, Pluton luffed and raked Mars, cutting up her rigging (Cosmao claimed her mizzen mast and main topmast; Mars's own log has both badly cut but standing at the end of the day). She fought on to windward until about 4.45 and joined Gravina's rally at 5.30 (French times), her upper battery wrecked and making water fast.",
         "result": "fought-survived",
         "struck": null,
-        "killed": null,
-        "wounded": null,
-        "casualtyNote": "Cosmao's report: 280 killed and wounded together, kept here as the total. Fraser repeats 280 out of 600; Desbrière's narrative says about 200; James: no more than 400 effective men left out of about 700. The modern table on English Wikipedia (from Goodwin) and French Wikipedia (from Smith) give 60 killed and 132 wounded."
+        "killed": 60,
+        "wounded": 132,
+        "casualtyNote": "60 killed and 132 wounded (officers 4 and 11, men 56 and 121) by Desbrière's table, from a nominal state dated at Cádiz on 10 November 1805 (BB4 235); the modern tables (Goodwin, Smith) give the same. Cosmao's report of 5 brumaire: 280 killed and wounded together; Fraser repeats 280 out of 600; Desbrière's narrative says about 200; James: no more than 400 effective men left out of about 700."
       },
       "storm": {
         "summary": "She anchored off Rota at 3.30 a.m. on 22 October, leaking badly, and in the following night parted two cables. On the 23rd, after the Spanish Rayo had hoisted a command pennant, Cosmao hoisted his own and led a sortie from Cádiz to recover prizes; the British cast off their tows, the frigates brought Santa Ana and Neptuno into port, and Pluton returned to the bay that evening, still sinking by her captain's account.",
@@ -8776,13 +8815,15 @@
             {
               "value": "60 killed, 132 wounded",
               "sources": [
+                "desbriere p. 222 (table: officers 4 killed, 11 wounded; men 56 and 121)",
+                "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
                 "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
                 "wp-fr:Pluton (1805) (Smith)"
               ]
             }
           ],
-          "chosen": "280 in total, split unknown",
-          "why": "The captain's own report written six days after the battle; Fraser read the same report."
+          "chosen": "60 killed, 132 wounded",
+          "why": "A nominal return made at Cádiz is the best evidence for a count; the captain's 280 is an estimate written six days after the battle and is kept as a reading. Single archival source as printed by Desbrière: medium."
         },
         {
           "field": "storm.sortieShips",
@@ -8891,9 +8932,9 @@
         "summary": "About 12.45 (French time) she made sail to stop HMS Tonnant crossing ahead of her; the two fell foul, her bowsprit caught in Tonnant's main shrouds, and they fought locked together while other British ships raked her. A boarding party led by lieutenant de vaisseau Verdreau was shot down. She lost her foremast about 2.45, Magon was killed about 3.15 and her main and mizzen masts went about 3.30 (French times); a party from Tonnant under Lieutenant Charles Bennett then took possession.",
         "result": "struck-retaken",
         "struck": "About 2.10-2.20 p.m. by British clocks (Tonnant's journal 2.10, James about 2.15, Desbrière 2.20 by the British reports); 3.45 p.m. by the French reports of Le Tourneur and Philibert and by Troude. To HMS Tonnant (Captain Charles Tyler).",
-        "killed": null,
-        "wounded": null,
-        "casualtyNote": "No reliable split. Her own officers: Le Tourneur, about 160 killed and 180 wounded; Philibert, some 100-odd killed and 160 wounded. Desbrière's narrative gives 77 killed and 142 wounded without a source, and Goodwin's modern table (via English Wikipedia) repeats it. Fraser: 216 out of action; James: upwards of 200; the French account printed by Nicolas: over 200. A Tonnant lieutenant (in Fraser) claimed 300 killed and about 100 wounded. Totals run from about 220 to 340."
+        "killed": 77,
+        "wounded": 142,
+        "casualtyNote": "77 killed and 142 wounded (officers 8 and 10, men 69 and 132) by Desbrière's table, from a nominal state dated at Cádiz on 10 November 1805 (BB4 235); Goodwin's modern table repeats it. Her own officers estimated more: Le Tourneur about 160 killed and 180 wounded, Philibert some 100-odd killed and 160 wounded. Fraser: 216 out of action; James: upwards of 200; the French account printed by Nicolas: over 200. A Tonnant lieutenant (in Fraser) claimed 300 killed and about 100 wounded."
       },
       "storm": {
         "summary": "Dismasted, with 50 to 66 of Tonnant's men aboard under Lieutenant Charles Bennett and her crew under guard below, she drifted on the 22nd toward the Trafalgar shoal; no passing ship would take her in tow. About 5 p.m. Bennett had topgallant masts set up on the stumps as jury masts, the French crew helping, and she cleared the bank; her surviving officers then agreed to take the ship back, told the British officers they considered themselves released, and at 7.15 p.m. were masters of her without bloodshed (Philibert). She anchored near the Diamante rock at 2 a.m. on the 23rd, struck the Galera bank in the following night but floated off, and anchored in Cádiz road on the 24th.",
@@ -8972,7 +9013,8 @@
             {
               "value": "77 killed, 142 wounded",
               "sources": [
-                "desbriere p. 201 (no source given)",
+                "desbriere p. 223 (table: officers 8 killed, 10 wounded; men 69 and 132; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+                "desbriere p. 201",
                 "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
               ]
             },
@@ -8992,8 +9034,8 @@
               "sources": ["fraser p. 187 (a Tonnant lieutenant)"]
             }
           ],
-          "chosen": "no split; about 220-340 in total",
-          "why": "The only split in print (77/142) has no source and is contradicted by both officers aboard, who themselves disagree on the dead; only a range can be given, not a pair of numbers."
+          "chosen": "77 killed, 142 wounded",
+          "why": "A nominal return made at Cádiz three weeks after the battle is the best evidence for a count, and the ship was not wrecked, so the table's killed are battle losses; the officers' higher estimates, which disagree with each other, are kept as readings. Single archival source as printed by Desbrière: medium."
         },
         {
           "field": "storm.prisoners",
@@ -9505,6 +9547,202 @@
       "group": "fr-b"
     },
     {
+      "id": "montanes",
+      "name": "Montañés",
+      "nameFull": null,
+      "nation": "ES",
+      "kind": "ship-of-the-line",
+      "rate": "navío de 74 (two-decker; a third rate by British reckoning)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": 76,
+        "note": "Carried: 66 guns (28 x 36-pdr, 30 x 18-pdr, 8 x 8-pdr) and ten 30-pdr obuses (threedecks, WP-ES). Modern compilations, not checked against a Spanish state."
+      },
+      "launched": {
+        "year": 1794,
+        "place": "Ferrol (Esteiro yard)"
+      },
+      "captain": {
+        "name": "Francisco Alcedo y Bustamante (also spelled Alsedo)",
+        "rank": "capitán de navío (captain)",
+        "note": "Killed by a round shot in the action (about 2.30 p.m. by the ship's report). His second, capitán de fragata Antonio Castaños, was gravely wounded and died; teniente de navío Alejo Gutiérrez de Rubalcava took command."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 25,
+        "of": 33,
+        "squadron": "squadron of observation, 2nd division (Magon)",
+        "note": "At dawn she was near the head of the line with the squadron of observation, the main body astern of her. About 10.30, with the head of the squadron bunched and the Bahama abeam of her, she tried to fill the gap astern of the Algésiras: her report says she could not, her lieutenant's journal that she got to a cable astern of the Algésiras; the Bahama's own report has the Bahama directly astern of the Algésiras when the British came down. At noon she lay to leeward abreast the Bahama and the Aigle, where Tizard's plan of 1913 and the Naval Chronicle plate draw her and where James, hedging, has her firing into the Bellerophon about 12.50; counted 25th, after the Aigle. Desbrière's table, James, Troude and Fraser give 27, one French tradition whose order for this squadron Desbrière himself disclaims; Ferrer, following Marliani, gives 24, her place in the order of 6 October."
+      },
+      "battle": {
+        "summary": "She opened fire at noon on the three-decker leading the lee column. Ships of her own line soon masked her guns, and about 1 p.m. a British three-decker raked her from the port quarter at pistol range while she was nearly foul of two allied ships. The British Achille passed astern of her and engaged her from leeward, and within some twelve minutes she drew off; she also fired on the Colossus. Her captain was killed and his second mortally wounded; under Lieutenant Rubalcava she tried to work back into the fight and at about 5 p.m. joined Gravina.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 20,
+        "wounded": 29,
+        "casualtyNote": "Desbrière's table: officers 3 killed and 4 wounded, men 17 killed and 25 wounded; Fraser gives the published total of 49 out of 715. Ferrer: both commanders and 20 others killed, 33 wounded including 4 officers. The table's columns are headed 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks that followed. She was not wrecked, so these read as battle losses."
+      },
+      "storm": {
+        "summary": "She anchored off Cádiz with Gravina on the night of the 21st and entered the bay on the 22nd. By the Spanish accounts she sailed on the 23rd in Cosmao's sortie that retook the Santa Ana and Neptuno, lost her foremast, and returned to Cádiz; Cosmao's own report does not name her among the ships that followed him.",
+        "result": "reached-cadiz",
+        "date": "22 Oct 1805; sortie 23 Oct",
+        "place": "Cádiz"
+      },
+      "afterwards": "Took part in the capture of Rosily's French squadron at Cádiz in June 1808; driven ashore on the French-held shore of Cádiz Bay in the storm of 6-7 March 1810 and burnt by French fire.",
+      "variants": [
+        {
+          "field": "captain.name",
+          "readings": [
+            {
+              "value": "Francisco Alcedo (Francisco de Alcedo y Bustamante)",
+              "sources": [
+                "desbriere p. 226",
+                "ferrer p. 127",
+                "navchron14 p. 435",
+                "nicolas7 p. 293"
+              ]
+            },
+            {
+              "value": "José Alcedo",
+              "sources": ["fraser p. 58"]
+            },
+            {
+              "value": "Josef Salzedo",
+              "sources": ["james3 p. 386", "nicolas7 p. 143"]
+            },
+            {
+              "value": "José Galleano (Troude's list, which also prints a 'don José Alcedo, chef d'escadre' on a line of its own after the San Ildefonso)",
+              "sources": ["troude3 p. 374"]
+            }
+          ],
+          "chosen": "Francisco Alcedo y Bustamante",
+          "why": "Collingwood's list, the Spanish table, Ferrer and a Spanish official list of the dead (with the second surname) agree on Francisco. Fraser's José Alcedo and James's Josef Salzedo are probably slips; Nicolas's list of the combined fleet copies James. Troude's list is garbled here: it gives the Montañés a 'José Galleano' (Galiano commanded the Bahama) and turns Alcedo into a flag officer."
+        },
+        {
+          "field": "guns.rated",
+          "readings": [
+            {
+              "value": "74",
+              "sources": [
+                "desbriere-annexes p. 124",
+                "james3 p. 386",
+                "fraser p. 58",
+                "ferrer p. 127",
+                "navchron14 p. 435"
+              ]
+            },
+            {
+              "value": "80",
+              "sources": ["relacion1851 p. 14"]
+            },
+            {
+              "value": "84",
+              "sources": ["todoavante:Trafalgar O.B. 21/X/1805"]
+            }
+          ],
+          "chosen": "74",
+          "why": "All official and careful period sources agree on 74. With her ten obuses she carried 76 pieces, and a modern article cited by WP-ES describes her as a 76, which may explain the inflated ratings of the 1851 relación and the modern Spanish web list."
+        },
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "25 (to leeward abreast the Bahama and the Aigle, counted after the Aigle)",
+              "sources": [
+                "desbriere-esp p. 371 (her report: the Bahama abeam about 10.30)",
+                "desbriere-esp pp. 369-370 (the Bahama's report: directly astern of the Algésiras)",
+                "james3 p. 413",
+                "rusi1913 plan",
+                "navchron14 plate"
+              ]
+            },
+            {
+              "value": "27 (to leeward, near the Argonaute and the Argonauta)",
+              "sources": [
+                "desbriere-annexes p. 124",
+                "james3 p. 389",
+                "fraser p. 102",
+                "troude3 p. 374"
+              ]
+            },
+            {
+              "value": "24 (between the Aigle and the Algésiras, the order of 6 October; abreast the Bahama about 10.30 by her report)",
+              "sources": ["ferrer p. 137", "desbriere-esp p. 371"]
+            },
+            {
+              "value": "23, a cable astern of the Algésiras (her lieutenant's journal)",
+              "sources": ["desbriere-esp p. 376"]
+            }
+          ],
+          "chosen": "25",
+          "why": "Her report puts her abeam of the Bahama about 10.30, unable to fill the gap astern of the Algésiras; the Bahama's report has the Bahama directly astern of the Algésiras at the attack; James's account of the Bellerophon's fight (hedged), Tizard's plan of 1913 and the Naval Chronicle plate put her to leeward by the Bahama and the Aigle; so she is counted 25th, after the Aigle. The French lists that count her 27th are one tradition, whose order for this squadron Desbrière's own note disclaims; Ferrer's list follows the nominal order of 6 October; her lieutenant's journal alone has her astern of the Algésiras. Medium for the area, low for the count."
+        },
+        {
+          "field": "captain.note",
+          "readings": [
+            {
+              "value": "killed about 2.30 p.m.",
+              "sources": ["desbriere-esp p. 372"]
+            },
+            {
+              "value": "command handed over at about 1 p.m.",
+              "sources": ["desbriere-esp p. 376"]
+            }
+          ],
+          "chosen": "about 2.30 p.m. by the ship's report",
+          "why": "Both are Rubalcava's; the report gives a clock time, the journal only sequences the event after 1 p.m."
+        },
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "20 killed, 29 wounded",
+              "sources": ["desbriere p. 226", "fraser p. 296"]
+            },
+            {
+              "value": "22 killed, 33 wounded",
+              "sources": ["ferrer p. 156"]
+            }
+          ],
+          "chosen": "20 and 29",
+          "why": "Official table by category; the published total of 49 matches it."
+        },
+        {
+          "field": "storm (sortie of 23 Oct)",
+          "readings": [
+            {
+              "value": "sailed with the sortie",
+              "sources": [
+                "desbriere-esp p. 388 (the Príncipe de Asturias's diary: still out with Cosmao)",
+                "ferrer pp. 178-179",
+                "naufragios p. 197",
+                "desbriere p. 226 (Spanish table: foremast lost in the sortie of '1er novembre', probably a slip for 1 brumaire, 23 October)"
+              ]
+            },
+            {
+              "value": "not among the ships that followed the Pluton",
+              "sources": [
+                "desbriere-annexes p. 220 (Cosmao: Neptune, Héros, Rayo, San Francisco de Asís)",
+                "desbriere-annexes p. 239 (Philibert of the Algésiras)",
+                "james3 p. 455 (doubted she was fit to sail)"
+              ]
+            }
+          ],
+          "chosen": "probably sailed (medium confidence)",
+          "why": "The Spanish flagship's diary was kept in the bay that day and names her; Cosmao and Philibert name the ships they saw follow the Pluton out and may have missed a later starter. Ferrer's list is weaker: it also names the Argonaute, which stayed at anchor."
+        }
+      ],
+      "notFound": [
+        "Full formal name: none found (WP-ES says the name honours the people of the Cantabrian mountains who paid for her).",
+        "Which British three-decker raked her about 1 p.m.: not identified.",
+        "Whether she fired on the Bellerophon: James says only 'we believe' (james3 413). The Bellerophon's log (nrs2 273) does not name the ship on her larboard quarter, and an officer's letter (nrs2 324-325) calls it only a Spanish two-decker, naming the Monarca and the Bahama as the two Spanish 74s still opposed to her later. Left out of the summary.",
+        "The remainder of her journal for 22-30 October (Desbrière prints only to the 21st)."
+      ],
+      "group": "es-b"
+    },
+    {
       "id": "swiftsure-fr",
       "name": "Swiftsure",
       "nameFull": null,
@@ -9529,10 +9767,10 @@
       "flag": null,
       "station": {
         "formation": "allied line",
-        "place": 25,
+        "place": 26,
         "of": 33,
         "squadron": "squadron of observation, 2nd division (Magon)",
-        "note": "One of the nine ships with Gravina by about 7 a.m.. At noon astern of Aigle and ahead of the French Argonaute. Place 25 in James, Troude and Desbrière; 27 in Ferrer and Goodwin. Captured from the British in 1801 (see facts)."
+        "note": "One of the nine ships with Gravina by about 7 a.m. At noon astern of the Aigle and ahead of the French Argonaute, with the Montañés to leeward abreast the Bahama and the Aigle. Counted 26th, after the Montañés; 25 in James, Troude and Desbrière, who count the Montañés further aft; 27 in Ferrer and Goodwin. Captured from the British in 1801 (see facts)."
       },
       "battle": {
         "summary": "When Bellerophon fouled Aigle just ahead of her she had to back her sails, and HMS Colossus cut across her bows, raking her, and settled to leeward; Defence also fired into her. She fought Colossus for about an hour and a half, losing her mizzen mast and main topmast. About 2.30 (French time) a ship passing astern raked her and brought down her mainmast and wheel (Orion by the Colossus journal and James; an unnamed three-decker by Villemadrin; Bellerophon by Troude); her foremast fell at 3, and with five feet of water in the hold and no help near she struck.",
@@ -9540,7 +9778,7 @@
         "struck": "3.40 p.m. by Villemadrin and Troude (French time); a little after 3 p.m. in the Colossus journal and James, after Colossus's raking broadside and one from Orion. To HMS Colossus (Captain James Nicoll Morris).",
         "killed": null,
         "wounded": null,
-        "casualtyNote": "Villemadrin: 260 to 300 killed and wounded, including three officers and a midshipman killed and two officers wounded. Fraser: 255 out of action. James: very little short of 400. Goodwin's table (via English Wikipedia): 68 killed, 123 wounded."
+        "casualtyNote": "Villemadrin: 260 to 300 killed and wounded, including three officers and a midshipman killed and two officers wounded. Fraser: 255 out of action. James: very little short of 400. Desbrière's table of 1907 gives 68 killed and 123 wounded (officers 4 and 10, men 64 and 113) without naming a source, and Goodwin's modern table repeats it; its total, 191, is well below the captain's."
       },
       "storm": {
         "summary": "One of the four prizes the British kept. Dreadnought took her in tow at 9 a.m. on 22 October until the hawser broke that night; the frigate Phoebe took her from the morning of the 23rd, dragged her through the gale and anchored her on the 26th; Polyphemus took charge on the 29th and cast her off at Gibraltar on 2 November. She arrived leaking so badly that her pumps never stopped.",
@@ -9554,7 +9792,15 @@
           "field": "station.place",
           "readings": [
             {
-              "value": "25",
+              "value": "26 (directly astern of the Aigle, the Montañés counted 25th to leeward abreast the Bahama and the Aigle)",
+              "sources": [
+                "desbriere-annexes p. 224 (Classen)",
+                "desbriere-annexes p. 248 (Villemadrin)",
+                "rusi1913 plan"
+              ]
+            },
+            {
+              "value": "25 (the Montañés counted further aft)",
               "sources": [
                 "james3 p. 389",
                 "troude3 p. 374",
@@ -9569,8 +9815,8 @@
               ]
             }
           ],
-          "chosen": "25",
-          "why": "Classen (Aigle) and Villemadrin himself put her directly astern of Aigle."
+          "chosen": "26",
+          "why": "Classen (Aigle) and Villemadrin himself put her directly astern of the Aigle; the Montañés, to leeward abreast the Bahama and the Aigle, is counted 25th, after the Aigle, so she is counted 26th. Her station is unchanged; only the count moves with the Montañés's, which is low confidence."
         },
         {
           "field": "battle.casualties",
@@ -9594,6 +9840,7 @@
             {
               "value": "68 killed, 123 wounded",
               "sources": [
+                "desbriere p. 223 (table: officers 4 killed, 10 wounded; men 64 and 113; no source named)",
                 "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
               ]
             }
@@ -9652,18 +9899,18 @@
       "flag": null,
       "station": {
         "formation": "allied line",
-        "place": 26,
+        "place": 27,
         "of": 33,
         "squadron": "squadron of observation, 1st division (Gravina)",
-        "note": "One of the nine ships with Gravina by about 7 a.m.. At noon, by her officers' account, directly astern of the French Swiftsure, with San Ildefonso next astern. Place 26 in James and Desbrière; 28 in Troude (Prigny) and Ferrer, who put the Spanish Montañés and Argonauta ahead of her."
+        "note": "One of the nine ships with Gravina by about 7 a.m. At noon, by her officers' account, directly astern of the French Swiftsure, with San Ildefonso next astern. Counted 27th, with the Montañés counted 25th; 26 in James and Desbrière, who count the Montañés after her; 28 in Troude (Prigny) and Ferrer, who put the Spanish Montañés and Argonauta ahead of her."
       },
       "battle": {
         "summary": "About 12.45 (French time) she opened fire on a British ship trying to break through between her and Swiftsure, closed the gap and forced it to fall aboard her larboard side; the two fought at the muzzle for about half an hour before it worked free (James and the Colossus journal identify Colossus). Two or more ships, one a three-decker, then passed astern and raked her; with rigging cut to pieces she fell away to leeward, rejoined Gravina at 5 and steered for Cádiz. The frigate Hermione's captain accused her of leaving the line undamaged; her officers formally rebutted it.",
         "result": "fought-survived",
         "struck": null,
-        "killed": null,
-        "wounded": null,
-        "casualtyNote": "Épron: 190 killed and wounded in an hour and a half; her officers' relation of December 1805: 185. James: nearly 160 (from French accounts). Goodwin's table (via English Wikipedia): 55 killed, 132 wounded."
+        "killed": 55,
+        "wounded": 132,
+        "casualtyNote": "55 killed and 132 wounded (officers 5 and 9, men 50 and 123) by Desbrière's table, from a nominal state supplied by her captain, Épron (BB4 237), with about sixty more bruised; Goodwin's modern table gives the same. The total, 187, agrees with Épron's 190 killed and wounded in an hour and a half and her officers' 185 of December 1805. James: nearly 160 (from French accounts)."
       },
       "storm": {
         "summary": "She anchored with Gravina between the Diamante and Las Puercas at 3.30 a.m. on 22 October. About 4 p.m. that day both cables parted and she drove toward the shore between Rota and El Puerto de Santa María before her sheet anchor held, losing her fore topmast; on the morning of the 23rd she signalled the frigate Hermione for a tow and got none; the two ships' accounts of why differ. The gale later took her mizzen mast and her rudder. From 29 October she warped toward the road, exchanged fire on the 30th with a British division of four ships (one of them HMS Queen), and anchored in Cádiz road that day.",
@@ -9677,7 +9924,15 @@
           "field": "station.place",
           "readings": [
             {
-              "value": "26 (astern of Swiftsure)",
+              "value": "27 (astern of the Swiftsure, the Montañés counted 25th to leeward abreast the Bahama and the Aigle)",
+              "sources": [
+                "desbriere-annexes p. 253 (her officers: astern of the Swiftsure, San Ildefonso next astern)",
+                "desbriere p. 173",
+                "rusi1913 plan"
+              ]
+            },
+            {
+              "value": "26 (astern of the Swiftsure, the Montañés counted after her)",
               "sources": [
                 "james3 p. 389",
                 "desbriere-annexes p. 124",
@@ -9694,8 +9949,8 @@
               ]
             }
           ],
-          "chosen": "26",
-          "why": "Her own officers place her as Swiftsure's next astern, and the two Spanish ships are reported to leeward of the line."
+          "chosen": "27",
+          "why": "Her own officers place her as the Swiftsure's next astern, and the Spanish Argonauta lay to leeward of the line; the Montañés, to leeward abreast the Bahama and the Aigle, is counted 25th, ahead of the Swiftsure, so she is counted 27th. Only the count moves, with the Montañés's (low confidence)."
         },
         {
           "field": "battle.opponent",
@@ -9734,12 +9989,13 @@
             {
               "value": "55 killed, 132 wounded",
               "sources": [
+                "desbriere p. 223 (table: officers 5 killed, 9 wounded; men 50 and 123; n. 14: nominal state from Épron, BB4 237)",
                 "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
               ]
             }
           ],
-          "chosen": "about 185–190 in total, split unknown",
-          "why": "The ship's own two documents; Goodwin's total (187) agrees but its source is not stated."
+          "chosen": "55 killed, 132 wounded",
+          "why": "A nominal return supplied by her captain, printed by Desbrière, whose total (187) agrees with the ship's own two documents. Single archival source: medium."
         },
         {
           "field": "afterwards",
@@ -9829,191 +10085,6 @@
         "Her fate after 1806: the exchange with Spain and the 1808 seizure conflict (see variants); Roche and the Spanish registers were not read."
       ],
       "group": "fr-b"
-    },
-    {
-      "id": "montanes",
-      "name": "Montañés",
-      "nameFull": null,
-      "nation": "ES",
-      "kind": "ship-of-the-line",
-      "rate": "navío de 74 (two-decker; a third rate by British reckoning)",
-      "decks": 2,
-      "guns": {
-        "rated": 74,
-        "carried": 76,
-        "note": "Carried: 66 guns (28 x 36-pdr, 30 x 18-pdr, 8 x 8-pdr) and ten 30-pdr obuses (threedecks, WP-ES). Modern compilations, not checked against a Spanish state."
-      },
-      "launched": {
-        "year": 1794,
-        "place": "Ferrol (Esteiro yard)"
-      },
-      "captain": {
-        "name": "Francisco Alcedo y Bustamante (also spelled Alsedo)",
-        "rank": "capitán de navío (captain)",
-        "note": "Killed by a round shot in the action (about 2.30 p.m. by the ship's report). His second, capitán de fragata Antonio Castaños, was gravely wounded and died; teniente de navío Alejo Gutiérrez de Rubalcava took command."
-      },
-      "flag": null,
-      "station": {
-        "formation": "allied line",
-        "place": 27,
-        "of": 33,
-        "squadron": "squadron of observation, 2nd division (Magon)",
-        "note": "At dawn she was near the head of the line with the squadron of observation, the main body astern of her. About 10.30 she tried to take the gap astern of the Algésiras (her journal says she reached it); French and British evidence puts her to leeward of the line, near the Argonauta, at noon. Desbrière's table, James and Fraser give 27; Ferrer, following Marliani, gives 24, her place in the order of 6 October."
-      },
-      "battle": {
-        "summary": "She opened fire at noon on the three-decker leading the lee column. Ships of her own line soon masked her guns, and about 1 p.m. a British three-decker raked her from the port quarter at pistol range while she was nearly foul of two allied ships. The British Achille passed astern of her and engaged her from leeward, and within some twelve minutes she drew off; she also fired on the Colossus. Her captain was killed and his second mortally wounded; under Lieutenant Rubalcava she tried to work back into the fight and at about 5 p.m. joined Gravina.",
-        "result": "fought-survived",
-        "struck": null,
-        "killed": 20,
-        "wounded": 29,
-        "casualtyNote": "Desbrière's table: officers 3 killed and 4 wounded, men 17 killed and 25 wounded; Fraser gives the published total of 49 out of 715. Ferrer: both commanders and 20 others killed, 33 wounded including 4 officers. The table's columns are headed 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks that followed. She was not wrecked, so these read as battle losses."
-      },
-      "storm": {
-        "summary": "She anchored off Cádiz with Gravina on the night of the 21st and entered the bay on the 22nd. By the Spanish accounts she sailed on the 23rd in Cosmao's sortie that retook the Santa Ana and Neptuno, lost her foremast, and returned to Cádiz; Cosmao's own report does not name her among the ships that followed him.",
-        "result": "reached-cadiz",
-        "date": "22 Oct 1805; sortie 23 Oct",
-        "place": "Cádiz"
-      },
-      "afterwards": "Took part in the capture of Rosily's French squadron at Cádiz in June 1808; driven ashore on the French-held shore of Cádiz Bay in the storm of 6-7 March 1810 and burnt by French fire.",
-      "variants": [
-        {
-          "field": "captain.name",
-          "readings": [
-            {
-              "value": "Francisco Alcedo (Francisco de Alcedo y Bustamante)",
-              "sources": [
-                "desbriere p. 226",
-                "ferrer p. 127",
-                "navchron14 p. 435",
-                "nicolas7 p. 293"
-              ]
-            },
-            {
-              "value": "José Alcedo",
-              "sources": ["fraser p. 58"]
-            },
-            {
-              "value": "Josef Salzedo",
-              "sources": ["james3 p. 386", "nicolas7 p. 143"]
-            },
-            {
-              "value": "José Galleano (Troude's list, which also prints a 'don José Alcedo, chef d'escadre' on a line of its own after the San Ildefonso)",
-              "sources": ["troude3 p. 374"]
-            }
-          ],
-          "chosen": "Francisco Alcedo y Bustamante",
-          "why": "Collingwood's list, the Spanish table, Ferrer and a Spanish official list of the dead (with the second surname) agree on Francisco. Fraser's José Alcedo and James's Josef Salzedo are probably slips; Nicolas's list of the combined fleet copies James. Troude's list is garbled here: it gives the Montañés a 'José Galleano' (Galiano commanded the Bahama) and turns Alcedo into a flag officer."
-        },
-        {
-          "field": "guns.rated",
-          "readings": [
-            {
-              "value": "74",
-              "sources": [
-                "desbriere-annexes p. 124",
-                "james3 p. 386",
-                "fraser p. 58",
-                "ferrer p. 127",
-                "navchron14 p. 435"
-              ]
-            },
-            {
-              "value": "80",
-              "sources": ["relacion1851 p. 14"]
-            },
-            {
-              "value": "84",
-              "sources": ["todoavante:Trafalgar O.B. 21/X/1805"]
-            }
-          ],
-          "chosen": "74",
-          "why": "All official and careful period sources agree on 74. With her ten obuses she carried 76 pieces, and a modern article cited by WP-ES describes her as a 76, which may explain the inflated ratings of the 1851 relación and the modern Spanish web list."
-        },
-        {
-          "field": "station.place",
-          "readings": [
-            {
-              "value": "27 (to leeward, near the Argonauta)",
-              "sources": [
-                "desbriere-annexes p. 124",
-                "james3 p. 389",
-                "fraser p. 102",
-                "troude3 p. 374"
-              ]
-            },
-            {
-              "value": "24 (between the Aigle and the Algésiras)",
-              "sources": ["ferrer p. 137"]
-            },
-            {
-              "value": "astern of the Algésiras (her own journal)",
-              "sources": ["desbriere-esp p. 376"]
-            }
-          ],
-          "chosen": "27",
-          "why": "Desbrière's reconstruction from Prigny's reports and the journals, and the list of James and Troude, agree that she was out of station to leeward; Ferrer's list follows the nominal order of 6 October for the squadron of observation."
-        },
-        {
-          "field": "captain.note",
-          "readings": [
-            {
-              "value": "killed about 2.30 p.m.",
-              "sources": ["desbriere-esp p. 372"]
-            },
-            {
-              "value": "command handed over at about 1 p.m.",
-              "sources": ["desbriere-esp p. 376"]
-            }
-          ],
-          "chosen": "about 2.30 p.m. by the ship's report",
-          "why": "Both are Rubalcava's; the report gives a clock time, the journal only sequences the event after 1 p.m."
-        },
-        {
-          "field": "battle.killed",
-          "readings": [
-            {
-              "value": "20 killed, 29 wounded",
-              "sources": ["desbriere p. 226", "fraser p. 296"]
-            },
-            {
-              "value": "22 killed, 33 wounded",
-              "sources": ["ferrer p. 156"]
-            }
-          ],
-          "chosen": "20 and 29",
-          "why": "Official table by category; the published total of 49 matches it."
-        },
-        {
-          "field": "storm (sortie of 23 Oct)",
-          "readings": [
-            {
-              "value": "sailed with the sortie",
-              "sources": [
-                "desbriere-esp p. 388 (the Príncipe de Asturias's diary: still out with Cosmao)",
-                "ferrer pp. 178-179",
-                "naufragios p. 197"
-              ]
-            },
-            {
-              "value": "not among the ships that followed the Pluton",
-              "sources": [
-                "desbriere-annexes p. 220 (Cosmao: Neptune, Héros, Rayo, San Francisco de Asís)",
-                "desbriere-annexes p. 239 (Philibert of the Algésiras)",
-                "james3 p. 455 (doubted she was fit to sail)"
-              ]
-            }
-          ],
-          "chosen": "probably sailed (medium confidence)",
-          "why": "The Spanish flagship's diary was kept in the bay that day and names her; Cosmao and Philibert name the ships they saw follow the Pluton out and may have missed a later starter. Ferrer's list is weaker: it also names the Argonaute, which stayed at anchor."
-        }
-      ],
-      "notFound": [
-        "Full formal name: none found (WP-ES says the name honours the people of the Cantabrian mountains who paid for her).",
-        "Which British three-decker raked her about 1 p.m.: not identified.",
-        "Whether she fired on the Bellerophon: James says only 'we believe' (james3 413). The Bellerophon's log (nrs2 273) does not name the ship on her larboard quarter, and an officer's letter (nrs2 324-325) calls it only a Spanish two-decker, naming the Monarca and the Bahama as the two Spanish 74s still opposed to her later. Left out of the summary.",
-        "The remainder of her journal for 22-30 October (Desbrière prints only to the 21st)."
-      ],
-      "group": "es-b"
     },
     {
       "id": "argonauta",
@@ -11834,7 +11905,7 @@
       "group": "formation-gb",
       "dawn": {
         "time": "Daylight came between about 05:30 and 06:10 by the various ships' clocks; Victory's own logs put the first sight of the enemy 'At 6' by Victory's clock. Ships' clocks differ by up to an hour on this day (see groupNotes).",
-        "summary": "At first light the 27 British ships of the line were still in their loose night cruising order, heading north by east (magnetic) on the larboard tack under easy sail, spread over several miles in two straggling groups. The Combined Fleet lay to leeward, between them and the Spanish coast, about 10 to 12 miles away to the east by south (magnetic) of the Victory, heading south. The Africa had lost touch in the night and was well away to the north. Within the next hour (06:00 to 06:50 depending on the clock) Nelson signalled No. 72 (form the order of sailing in two columns), No. 13 (prepare for battle) and No. 76 with the compass flag ENE (bear up and sail large on the course shown); the ships bore up one after another and made for their flagships' wakes, so the two columns took about two to three hours to form.",
+        "summary": "At first light the 27 British ships of the line were still in their loose night cruising order, heading north by east (magnetic) on the larboard tack under easy sail, spread over several miles in two straggling groups. The Combined Fleet lay to leeward, between them and the Spanish coast, about 10 to 12 miles away to the east by south (magnetic) of the Victory, heading south. The Africa had lost touch in the night and was well away to the north. Within the next hour (05:40 to 07:00 by the different ships' clocks) Nelson signalled No. 72 (form the order of sailing in two columns), No. 76 with the compass flag ENE (bear up and sail large on the course shown) and No. 13 (prepare for battle), and soon after No. 76 again with the compass flag East (06:42 to 07:00 by the logs); the ships bore up one after another and made for their flagships' wakes, so the two columns took about two to three hours to form.",
         "position": "Cape Trafalgar bore E by S (magnetic) about seven leagues (21 nautical miles) from the British fleet; with a variation of about 20–21° W that is about 080° true, which puts the fleet roughly 21 nm a little south of west of the Cape (about 36°07′N 6°28′W, ±6′; computed, not observed). The centre of the Combined Fleet bore about E by S (magnetic), about 080° true, 10–12 nm from the Victory; its line ran roughly NNE–SSW (magnetic) and stood between the British and the coast.",
         "heading": "N by E (magnetic), about 350° true, on the larboard tack, under easy sail (reefed topsails and foresail), wind light from about WNW to W (magnetic). After the bear-up signals (06:50 by the Naiad's clock, 06:00–06:15 by most others) the fleet steered ENE (magnetic, about 046° true) and from about 07:00–08:00 E by N to E (magnetic, about 058°–069° true), at 2–3 knots.",
         "formation": "Loose cruising order, not columns: ships one to four miles apart, in two irregular groups (French observers: 'without order', 'in groups', 'in line abreast by groups'). The heavy three-deckers Britannia, Prince and Dreadnought had been allowed to keep station as convenient; Africa was away to the north and Defence was still on the chain of look-out ships. The columns formed while running down. British logs speak of two divisions from 06:40 (Spartiate) and 08:00 (Ajax); allied observers reported two columns at times from shortly after 07:00 (the Montañés's report) and after 08:30 (the Furet) to 10:00 (the Thémis) and 10:30 (Philibert, who like the Achille's officers first saw what looked like three columns). Desbrière concludes that the division into two groups or columns was plain only between 09:00 and 10:00 (dawn.variants, dawn.twoColumnsSeen).",
@@ -13107,18 +13178,21 @@
         }
       },
       "noon": {
-        "summary": "About noon (fleet-average time) the two columns were running down under every stitch of sail, including studding sails, at 1½–3 knots in a dying westerly breeze with a heavy swell. They headed about east (magnetic) and converged slightly on the enemy's centre. The Royal Sovereign, well ahead of her own column, was within gunshot of the enemy line and about two miles SE (magnetic) of the Victory; the Fougueux opened fire on her at about noon and she broke through astern of the Santa Ana at about 12:10 (James), raking her. The Victory, still about a mile or more off, steered at first for the bow of the Santísima Trinidad, came under the fire of the van from about 12:20 and broke through astern of the Bucentaure at about 12:45–13:00, falling aboard the Redoutable. The rear ships of both columns were still miles astern; some engaged two to three hours after their leaders.",
+        "summary": "About noon (fleet-average time) the two columns were running down under every stitch of sail, including studding sails, at 1½–3 knots in a dying westerly breeze with a heavy swell. They headed about east (magnetic) and converged slightly on the enemy's centre. The Royal Sovereign, well ahead of her own column, was within gunshot of the enemy line, about 0.8 nm almost due south of the Victory on Tizard's to-scale plan of 1913 (James: about two miles SE, magnetic); the Fougueux opened fire on her at about noon and she broke through astern of the Santa Ana at about 12:10 (James), raking her. The Victory, still about a mile or more off, steered at first for the bow of the Santísima Trinidad, came under the fire of the van from about 12:20 and broke through astern of the Bucentaure at about 12:45–13:00, falling aboard the Redoutable. The rear ships of both columns were still miles astern; some engaged two to three hours after their leaders.",
         "facts": [
           {
             "field": "noon.royalSovereignFromVictory",
-            "value": "When the Fougueux opened fire (about noon by James's average), the Royal Sovereign bore SE (magnetic) about two miles from the Victory, with her second astern, the Belleisle, about three-quarters of a mile behind her (James words it as the Royal Sovereign bearing W by S from the Belleisle, Clowes as nearly W; taken literally that would put the Belleisle ahead of her leader, so it is read here as the Belleisle's bearing from the Royal Sovereign, which fits the Belleisle's log and Collingwood's journal). SE magnetic ≈ 114° true.",
+            "value": "On Tizard's to-scale plan of the ships at noon (1913; his noon is the moment the Royal Sovereign opened fire), the Royal Sovereign lies 0.82 nm at 172° true from the Victory, almost due south, with the Belleisle about 0.19 nm astern of her, as the Belleisle's log has it (two cables). James's reading: when the Fougueux opened fire (about noon by James's average), the Royal Sovereign bore SE (magnetic) about two miles from the Victory, with her second astern, the Belleisle, about three-quarters of a mile behind her (James words it as the Royal Sovereign bearing W by S from the Belleisle, Clowes as nearly W; taken literally that would put the Belleisle ahead of her leader, so it is read here as the Belleisle's bearing from the Royal Sovereign, which fits the Belleisle's log and Collingwood's journal). SE magnetic ≈ 114° true.",
             "sources": [
+              "rusi1913 plan (measured: 0.82 nm at 172° true)",
+              "rusi1913 pp. 1503-1505 (how the plan was made)",
+              "nrs2 p. 238 (Belleisle: two cables from the Royal Sovereign at noon)",
               "james3 p. 394",
               "nicolas7 p. 151 (quoting James)",
               "clowes5 p. 136 (SE by S, about two miles; Belleisle nearly W, ¾ mile)"
             ],
             "confidence": "medium",
-            "note": "Nicolas and Clowes follow James, so this is in effect one witness; no British log gives the bearing directly."
+            "note": "Tizard's place is chosen (positions-british.md C8): it agrees with the Belleisle's journal and with the SW bearing signalled to the Belleisle, and the lead ships' arrival times fit it. Nicolas and Clowes follow James, so his two miles SE is in effect one witness, kept as the alternative."
           },
           {
             "field": "noon.belleisleFromRoyalSovereign",
@@ -13423,6 +13497,10 @@
             "field": "noon.distanceBetweenColumns",
             "readings": [
               {
+                "value": "the Royal Sovereign 0.82 nm at 172° true from the Victory; the columns nearly parallel and about 0.75-0.8 nm apart from head to tail (Tizard's to-scale noon plan)",
+                "sources": ["rusi1913 plan (measured)"]
+              },
+              {
                 "value": "Royal Sovereign SE about 2 miles from the Victory (at the first shot)",
                 "sources": ["james3 p. 394", "nicolas7 p. 151"]
               },
@@ -13439,8 +13517,8 @@
                 ]
               }
             ],
-            "chosen": "About 1½ miles apart abeam, with the Royal Sovereign about 1–1½ miles ahead of the Victory along the line of advance (derived from 2 miles at SE magnetic and a mean course of about ENE true)",
-            "why": "The 2-mile figure is the only measured one; resolving it along and across a mean course of about 065°–070° true gives about 1.4 nm across and 1.4 nm ahead, which matches the Signal Book's 1½ miles. Derived here; medium–low confidence."
+            "chosen": "About 0.75-0.8 nm apart and nearly parallel, the Royal Sovereign 0.8 nm almost due south of the Victory (Tizard's plan); James's two miles SE, resolved to about 1½ miles abeam and 1-1½ miles ahead, is the alternative",
+            "why": "Session 47 (positions-british.md C8): Tizard plotted every British ship to scale from the logs and checked them by bearings between ships; James's figure is one averaged narrative. Before: The 2-mile figure is the only measured one; resolving it along and across a mean course of about 065°–070° true gives about 1.4 nm across and 1.4 nm ahead, which matches the Signal Book's 1½ miles. Derived here; medium–low confidence."
           }
         ]
       },
@@ -13515,10 +13593,12 @@
             "sources": [
               "nicolas7 p. 60 (Nelson's letter)",
               "nicolas7 pp. 70–71n (Duff to his wife, 1 Oct)",
-              "corbett p. 330 (explained verbally when they assembled to greet him)"
+              "corbett p. 330 (explained verbally when they assembled to greet him)",
+              "codrington1 p. 51 (letters of 29-30 Sept: part of the captains dined in the Victory on the 29th; on the 30th a signal called on board all who had not dined the day before)",
+              "mahan pp. 693-694 (half the captains each day; probably after Codrington)"
             ],
             "confidence": "medium",
-            "note": "The often-repeated division of the captains into two dinners on the 29th and 30th was not found in the sources read."
+            "note": "The division of the captains into two dinners on the 29th and 30th, not found in session 45's sources, is in Codrington's letters, which Mahan probably follows (session 47, docs/research/scene-03/memorandum.md C26; medium for the dinner arrangements)."
           },
           {
             "field": "plan.keatsConversation",
@@ -13574,17 +13654,18 @@
           },
           {
             "field": "plan.debate1905to1913",
-            "value": "In the centenary debate Colomb argued the British bore up together into lines of bearing (the memorandum carried out); Newbolt that the lee division changed from column to line of bearing while the weather division kept line ahead; Corbett that both attacked in line ahead and that this was a deliberate change of minor tactics. The Admiralty then appointed a committee whose report (Cd. 7120, HMSO 1913) is catalogued under Admiral Sir Cyprian Bridge and is said to include plans by Captain T. H. Tizard drawn to scale; a 1913 review is reported to have read it as showing that Nelson did not throw over his plan on the day. Neither the report nor the review was read here.",
+            "value": "In the centenary debate Colomb argued the British bore up together into lines of bearing (the memorandum carried out); Newbolt that the lee division changed from column to line of bearing while the weather division kept line ahead; Corbett that both attacked in line ahead and that this was a deliberate change of minor tactics. The Admiralty then appointed a committee (Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance and Professor C. H. Firth, with W. G. Perrin, the Admiralty Librarian, as secretary), whose report (Cd. 7120, HMSO 1913) includes plans by Captain T. H. Tizard plotted from the logs; a 1913 review is reported to have read it as showing that Nelson did not throw over his plan on the day. The report's text and Tizard's noon plan were read in session 47 in their reprint in the Journal of the Royal United Service Institution; its appendices and its other plans, and the review, were not.",
             "sources": [
               "colomb pp. 9–12",
               "newbolt pp. 83–93",
               "corbett pp. 344–346, 361n, 363n",
               "rasor-2965 (catalogue entry)",
               "spectator-1913 (search summary only)",
-              "rmg-44563 (library catalogue: HMSO 1913, 107 pp., 3 folding plans; no members named)"
+              "rmg-44563 (library catalogue: HMSO 1913, 107 pp., 3 folding plans; no members named)",
+              "rusi1913 p. 1504 (the committee and its secretary)"
             ],
-            "confidence": "low",
-            "note": "The committee's membership beyond Bridge and its conclusions are unverified; the draft's list of members (Custance, Firth, the Admiralty Librarian) was not found in anything read and has been removed. The Royal Museums Greenwich catalogue confirms the report's existence and extent but names no members."
+            "confidence": "medium",
+            "note": "Session 45 could not verify the members and removed the draft's list; the reprint confirms it (session 47, docs/research/scene-03/oob-open.md C11). The committee's findings on the approach are in docs/research/scene-03/oob-open.md and positions-british.md."
           },
           {
             "field": "plan.diagramsByHour",
@@ -13783,7 +13864,7 @@
       ],
       "notFound": [
         "The independent check (formation-gb.check.json) did not exist when this file was adjudicated; every ruling below rests on the adjudicator's own re-reading of the cited pages.",
-        "The 1913 Admiralty committee report (Cd. 7120), Captain Tizard's plans, the Spectator review of 25 Oct 1913 and the New Zealand newspaper reports of October–December 1913: searched on archive.org, HathiTrust and the web; the Spectator and Papers Past pages returned nothing readable. Only a catalogue entry (Bridge as editor) was read. The committee's members beyond Bridge and its findings are unverified.",
+        "The 1913 Admiralty committee report (Cd. 7120), Captain Tizard's plans, the Spectator review of 25 Oct 1913 and the New Zealand newspaper reports of October–December 1913: searched on archive.org, HathiTrust and the web; the Spectator and Papers Past pages returned nothing readable. Only a catalogue entry (Bridge as editor) was read. The committee's members beyond Bridge and its findings are unverified. (Session 47: the report's text and Tizard's noon plan were found and read in the reprint in the Journal of the Royal United Service Institution, rusi1913, which names the committee; its appendices and its plans at midnight and at 6 a.m. were not found.)",
         "The Victory's own clock time for signals 72, 76 and 13: her log gives none; James's 06:40 and 06:50 are the Naiad's times.",
         "The Naiad's signal table also lists No. 92 at 10:00 (shorten sail and carry as little sail as possible, general, with a substitute pendant) and Nos. 420 and 642 to the Royal Sovereign at 10:50; they are not in Corbett's schedule pages checked and their purpose on the day was not found, so they are left out of the signals list.",
         "The French reports of the Neptune and the Fougueux that saw the British forming a line of bearing before the columns (Desbrière annexes 192, 214) were not read; known only through corbett 363n.",
@@ -13795,7 +13876,7 @@
         "The Magendie sketches (Desbrière, opposite p. 186) and the Prigny plan were not viewed as images; described from the OCR captions and Corbett.",
         "The courses of most British ships (Neptune, Conqueror, Orion, Royal Sovereign, Tonnant, Swiftsure, Prince, Dreadnought) come from Corbett's reading of master's logs not printed in NRS II; not checked against the originals.",
         "A measured distance between the two columns at any time: none found; the 2-mile Victory–Royal Sovereign figure is James's, followed by Nicolas and Clowes.",
-        "Recheck: the 1913 committee report (Cd. 7120) is still unread; the Royal Museums Greenwich catalogue (rmg-44563) and two Rasor entries were read, but the Spectator review and the Papers Past pages (Dominion 22 and 24 Oct, NZ Times 23 Oct, Press 3 Dec 1913) returned no readable text. Members and findings remain unverified.",
+        "Recheck: the 1913 committee report (Cd. 7120) is still unread; the Royal Museums Greenwich catalogue (rmg-44563) and two Rasor entries were read, but the Spectator review and the Papers Past pages (Dominion 22 and 24 Oct, NZ Times 23 Oct, Press 3 Dec 1913) returned no readable text. Members and findings remain unverified. (Session 47: the report's text and Tizard's noon plan were found and read in the reprint in the Journal of the Royal United Service Institution, rusi1913, which names the committee; its appendices and its plans at midnight and at 6 a.m. were not found.)",
         "The Nicolas plan (Nicolas VII, p. 301) and the Naval Chronicle plate were not re-viewed at the recheck; Britannia's fourth place in them is taken from corbett 452–453 (and navchron14 plate CXCIII as read before)."
       ],
       "groupNotes": "Clocks: every time is the clock of the ship that logged it; on 21 October they differ by up to an hour. Victory's own times were, by James's account, written up the next day after the two men keeping her minutes were killed (james3 399n), the NRS editor suspects their round minutes (nrs2 141), and they run early (her log has the enemy firing on the Royal Sovereign at 11:30); Téméraire's clock was about 20 minutes ahead of Victory's (corbett 383n); the Spartiate's minutes were taken by a watch 34 minutes fast (her journal, via nicolas7 168). James uses an average of the logs. Directions: all log bearings, courses and winds are magnetic; variation about 20–21° W, so true = magnetic − about 21° (E by S magnetic ≈ 080° true; ENE ≈ 046°; E by N ≈ 058°; E ≈ 069°; SE ≈ 114°). Distances in nautical miles; 1 league = 3 nm; 1 cable ≈ 200 yards (one-tenth of a mile). Dependence between sources: James's morning signal times (06:40, 06:50) are the Naiad's clock, not the Victory's; Clowes's table of the columns copies James's table of losses (james3 442–443n); Nicolas's narrative of the battle adopts James's text and his column lists follow Collingwood's Gazette list with Belleisle and Mars swapped; Clowes follows James for the noon geometry; the Naval Chronicle and Craig plans may derive from the same drawing at the Admiralty (Corbett 450–452); Newbolt reprints Collingwood's list. The two lists treated as independent are Collingwood's signed list (Gazette) and Lieutenant Barclay's list in the Britannia's journal. Order: places are the order at about noon, when the columns ran in; the column formed only gradually after 06:40–07:00, and in the lee column the order after the seventh ship was fluid because of the line-of-bearing signals. For the animation: at dawn, two loose groups heading N by E 10–12 nm west of a north–south enemy line; bear-up at 06:00–06:50 to ENE then E (magnetic); by 09:00 two V-shaped groups; from about 10:00 two lines, the weather one in line ahead astern of the Victory, the lee one steepening into an echelon on the Royal Sovereign's starboard quarter; at noon the heads about 1½ nm apart abeam, the Royal Sovereign about 1–1½ nm further forward, converging slightly on the enemy's centre at 1½–3 knots; the Royal Sovereign breaks through about 12:10, the Victory about 13:00 by James (12:20–12:45 by other clocks). The French wording quoted in the dawn facts is short public-domain period text (1805 reports printed 1907); all other text is paraphrase. Key pages were read as page images: Barclay's table in the Britannia's journal (NRS II), Corbett's signal schedule (pp. 455–463) and Clowes V 131."
@@ -14275,7 +14356,7 @@
         },
         {
           "time": "08:00 (Thémis, Hortense, Montañés, Gravina's staff log, Prigny 'about 8'; the Ministry abstract repeats it), 08:05 (Cornélie), 08:10 (Rhin), 08:15 (Hermione; Scipion and Dumanoir 'about'), 08:20 (Furet), 08:30 (Argus; James); executed from 08:15",
-          "signal": "Wear together (article 14 of the general sailing signals, per the Thémis: virer lof pour lof tous à la fois; virar por redondo a un tiempo)",
+          "signal": "Wear together (article 24 of the general sailing signals, per the Thémis: virer lof pour lof tous à la fois; virar por redondo a un tiempo)",
           "meaning": "The whole fleet to wear at once and form the line of battle in reversed order on the larboard tack.",
           "sources": [
             "desbriere-annexes pp. 275-276",
@@ -14761,8 +14842,26 @@
               "note": "Ferrer has her to leeward."
             },
             {
-              "id": "swiftsure-fr",
+              "id": "montanes",
               "place": 25,
+              "squadron": "squadron of observation, 2nd division (Magon)",
+              "sources": [
+                "desbriere-esp p. 371 (her report)",
+                "desbriere-esp pp. 369-370 (the Bahama's report)",
+                "james3 p. 413",
+                "rusi1913 plan",
+                "navchron14 plate",
+                "desbriere-annexes p. 124 (to leeward)",
+                "desbriere p. 173",
+                "desbriere p. 207",
+                "fraser p. 100",
+                "desbriere-plate-170"
+              ],
+              "note": "To leeward abreast the Bahama and the Aigle (disputed: her lieutenant's journal says she got into station a cable astern of the Algésiras at about 10:30 to 11:00; the French lists count her 27th)."
+            },
+            {
+              "id": "swiftsure-fr",
+              "place": 26,
               "squadron": "squadron of observation, 2nd division (Magon)",
               "sources": [
                 "desbriere p. 173",
@@ -14774,7 +14873,7 @@
             },
             {
               "id": "argonaute",
-              "place": 26,
+              "place": 27,
               "squadron": "squadron of observation, 1st division (Gravina)",
               "sources": [
                 "desbriere p. 173 (her own relation: astern of the Swiftsure, ahead of the San Ildefonso)",
@@ -14784,19 +14883,6 @@
                 "desbriere-plate-170"
               ],
               "note": "Ferrer has her to leeward."
-            },
-            {
-              "id": "montanes",
-              "place": 27,
-              "squadron": "squadron of observation, 2nd division (Magon)",
-              "sources": [
-                "desbriere-annexes p. 124 (to leeward)",
-                "desbriere p. 173",
-                "desbriere p. 207",
-                "fraser p. 100",
-                "desbriere-plate-170"
-              ],
-              "note": "To leeward of the line (disputed: her own diary says she got into station a cable astern of the Algésiras at about 10:30 to 11:00)."
             },
             {
               "id": "argonauta",
@@ -15015,10 +15101,16 @@
                 {
                   "value": "no regular line: a loose cluster south-east of the Pluton, with the Algésiras, Bahama and Aigle to the west, the Argonauta, Achille and Montañés in the middle, and the Príncipe de Asturias, San Ildefonso, San Juan Nepomuceno and Berwick further east; most of these names were pencilled on the original later",
                   "sources": ["desbriere-annexes-magendie-sketch"]
+                },
+                {
+                  "value": "Algésiras, Bahama, Aigle (Montañés to leeward between the Bahama and the Aigle), Swiftsure, Argonaute (Argonauta to leeward), San Ildefonso, Achille, Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+                  "sources": [
+                    "rusi1913 plan (Tizard, after Desbrière's plate, amended to the British bearings)"
+                  ]
                 }
               ],
-              "chosen": "Algésiras, Bahama, Aigle, Swiftsure, Argonaute, Montañés (lee), Argonauta (lee), San Ildefonso, Achille (lee), Príncipe de Asturias, Berwick, San Juan Nepomuceno",
-              "why": "The four fixed points of the Ministry's note under the table (Algésiras in the Pluton's wake; Aigle between Bahama and Swiftsure; San Ildefonso and Príncipe in each other's wake; Achille to leeward) are kept. The San Juan Nepomuceno's own report and Gravina's staff log put the Berwick and San Juan astern of the flagship, and Desbrière's text and plate accept it, so the Príncipe is 31st, not 33rd. The Spanish lists (Ferrer, Relación 1851) repeat the nominal order of 6 October for this squadron and are not evidence of actual places. Magendie's sketch shows that the squadron was still a cluster rather than a line, and its names there are later pencil additions. Medium confidence for the whole squadron; the sources themselves call it uncertain."
+              "chosen": "Algésiras, Bahama, Aigle, Montañés (lee, abreast the Bahama and the Aigle), Swiftsure, Argonaute, Argonauta (lee), San Ildefonso, Achille (lee), Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+              "why": "The four fixed points of the Ministry's note under the table (Algésiras in the Pluton's wake; Aigle between Bahama and Swiftsure; San Ildefonso and Príncipe in each other's wake; Achille to leeward) are kept. The San Juan Nepomuceno's own report and Gravina's staff log put the Berwick and San Juan astern of the flagship, and Desbrière's text and plate accept it, so the Príncipe is 31st, not 33rd. The Spanish lists (Ferrer, Relación 1851) repeat the nominal order of 6 October for this squadron and are not evidence of actual places. Magendie's sketch shows that the squadron was still a cluster rather than a line, and its names there are later pencil additions. The Montañés is counted after the Aigle, to leeward abreast the Bahama and the Aigle, on her own report, the Bahama's, James's account of the Bellerophon's fight, Tizard's plan of 1913 and the Naval Chronicle plate; the French lists' 27th is one tradition, whose order for this squadron Desbrière's note disclaims. Low confidence for places 23 to 28 as a whole and medium for the rear four; the sources themselves call the squadron uncertain."
             },
             {
               "field": "the rearmost ship",
@@ -15878,7 +15970,7 @@
         }
       },
       "noon": {
-        "summary": "By about 11:30 to 12:15 (allied clocks) the combined fleet lay on the larboard tack heading roughly north, almost stopped, under topsails and topgallants with main topsails shivering, a point or more off the wind. The line ran about NNE to SSW by compass (roughly N to S true) and was bent into a crescent: the van, ordered to haul the wind, pointed a little west of north; the centre sagged to leeward (east); and the rear, where Gravina's squadron was still coming down from windward to take the line's wake, trailed back toward the south-west. The concave side faced the British (west, windward); Collingwood called it a crescent convexing to leeward. The ships were in clumps, often two and in places three deep, with gaps between them; about ten ships lay out of the line to leeward, and the frigates formed a second line further to leeward. The line was at most about 5 km (under 3 nm) long when firing began. Collingwood's Royal Sovereign broke through astern of the Santa Ana, ahead of the Fougueux, about 12:10 to 12:20; Nelson's Victory, after running along the van under fire, passed under the Bucentaure's stern between her and the Redoutable at about 12:45 to 13:00. The ten ships ahead of the Trinidad were cut off and stayed out of close action until Villeneuve called them back between about 13:30 and 15:00; Dumanoir turned with only four ships and passed to windward.",
+        "summary": "By about 11:30 to 12:15 (allied clocks) the combined fleet lay on the larboard tack heading roughly north, almost stopped, under topsails and topgallants with main topsails shivering, a point or more off the wind. The line ran about NNE to SSW by compass (roughly N to S true) and was bent into a crescent: the van, ordered to haul the wind, pointed a little west of north; the centre sagged to leeward (east); and the rear, where Gravina's squadron was still coming down from windward to take the line's wake, trailed back toward the south-west. The concave side faced the British (west, windward); Collingwood called it a crescent convexing to leeward. The ships were in clumps, often two and in places three deep, with gaps between them; about ten ships lay out of the line to leeward, and the frigates formed a second line further to leeward. Its length when firing began is disputed: at most about 5 km (under 3 nm) by Desbrière's estimate, about 5 nm on Tizard's plan of 1913. Collingwood's Royal Sovereign broke through astern of the Santa Ana, ahead of the Fougueux, about 12:10 to 12:20; Nelson's Victory, after running along the van under fire, passed under the Bucentaure's stern between her and the Redoutable at about 12:45 to 13:00. The ten ships ahead of the Trinidad were cut off and stayed out of close action until Villeneuve called them back between about 13:30 and 15:00; Dumanoir turned with only four ships and passed to windward.",
         "facts": [
           {
             "field": "shape of the line",
@@ -15921,8 +16013,8 @@
             "field": "length of the line when firing began",
             "value": "At most about 5 km (under 2.7 nm), because of the ships to leeward and the bunching; a regular line at a cable (about 180 to 200 m) apart would have been about 6.4 km. Afterwards the line lengthened at the head and shortened at the tail.",
             "sources": ["desbriere pp. 174-175"],
-            "confidence": "medium",
-            "note": "Single source for the 5 km estimate (Desbrière's own judgement). James's 'nearly five miles' (james3 389) is a calculation for the dawn line at a cable a ship."
+            "confidence": "low",
+            "note": "Single source for the 5 km estimate (Desbrière's own judgement). James's 'nearly five miles' (james3 389) is a calculation for the dawn line at a cable a ship. Disputed: Tizard's noon plan of 1913, drawn after Desbrière's own plate but amended to the British bearings, has the line about 5.1 nm from the Neptuno to the San Juan Nepomuceno in a straight line, about 5.4 nm along the curve (rusi1913 plan, measured); Fernández Duro's five miles after the wear (fduro8 p. 330) is probably not independent of James. See noon.variants."
           },
           {
             "field": "doubling of the line",
@@ -16086,16 +16178,20 @@
           },
           {
             "field": "ensigns",
-            "value": "The allied ships showed their colours as fire opened in each part of the line, between about 11:45 and 12:25 by allied clocks; every Spanish ship also hung a wooden cross from the spanker boom.",
+            "value": "The allied ships showed their colours as fire opened in each part of the line, between about 11:30 and 12:25 by allied clocks (the Redoutable 11:30, the Fougueux 11:45, the Bucentaure noon, the Scipion 12:25); no allied record has them earlier in the morning. James alone adds that every Spanish ship hung a wooden cross from the spanker boom.",
             "sources": [
+              "desbriere-annexes p. 199 (Lucas, Redoutable: the combined fleet hoisted its colours at 11:30 by his clock, 11:00 in the draft of his report; the rear had opened fire at 11:15, p. 198)",
+              "desbriere-annexes p. 214 (Fougueux, Bazin's first report: ensign and pendant hoisted at 11:45 by her clock, with a full broadside, the leading ship of the southern column within musket shot)",
               "desbriere p. 198 (Fougueux: ensign and pennant hoisted when the Royal Sovereign was within musket shot, 11:45 by her clock)",
+              "desbriere-annexes p. 179 (Magendie: the Bucentaure hoisted her ensign and Villeneuve's flag at noon, with the signal to open fire)",
               "desbriere-annexes p. 380 (Gravina's staff log: the centre opened fire at 12:08, hoisting flags and ensigns)",
               "desbriere-annexes p. 276 (Thémis: the admiral hoisted his colours at 12:15)",
               "desbriere-annexes p. 155 (Scipion: at 12:25 the fleet hoisted its ensigns)",
-              "james3 p. 394 (at the moment the British hoisted theirs)"
+              "james3 p. 394 (at the moment the British hoisted theirs)",
+              "fduro8 p. 332 n. 3 (no ground found for the wooden crosses)"
             ],
             "confidence": "medium",
-            "note": "The wooden cross is in James only. Beatty 17 says the allied admirals did not show their flags until the heat of the battle had passed, so the Victory could pick out the Trinidad only by her four decks; this is a contrary British reading for the flag officers."
+            "note": "The wooden cross is in James only (Nicolas, Clowes and Fraser follow him); Fernández Duro (1902) found no ground for it, and no Spanish report in Desbrière, nor Ferrer, mentions one. Lucas's clock ran well behind the others: his rear opened fire at 11:15, so his 11:30 colours came after the first gun. Beatty 17 says the allied admirals did not show their flags until the heat of the battle had passed, so the Victory could pick out the Trinidad only by her four decks; this is a contrary British reading for the flag officers."
           },
           {
             "field": "Dumanoir's response to the signal for the van",
@@ -16188,10 +16284,22 @@
               {
                 "value": "in line between the Aigle and the Algésiras",
                 "sources": ["ferrer p. 137"]
+              },
+              {
+                "value": "to leeward between the Bahama and the Aigle",
+                "sources": ["rusi1913 plan", "navchron14 plate"]
+              },
+              {
+                "value": "firing into the Bellerophon's larboard quarter while the Bellerophon lay foul of the Aigle, about 12.50 (James hedges: 'we believe')",
+                "sources": ["james3 p. 413"]
+              },
+              {
+                "value": "about 10.30 the Bahama abeam of her, so that she could not fill the gap astern of the Algésiras",
+                "sources": ["desbriere-esp p. 371 (her report)"]
               }
             ],
-            "chosen": "to leeward of the observation squadron's line",
-            "why": "Three ships' reports (Bahama, Aigle, Swiftsure) agree that the Algésiras was followed by the Bahama, the Aigle and the Swiftsure, which leaves no room for the Montañés astern of the Algésiras; the Hermione and Desbrière put her to leeward. Low to medium confidence."
+            "chosen": "to leeward abreast the Bahama and the Aigle, counted 25th, after the Aigle",
+            "why": "Three ships' reports (Bahama, Aigle, Swiftsure) agree that the Algésiras was followed by the Bahama, the Aigle and the Swiftsure, which leaves no room for the Montañés astern of the Algésiras; the Hermione and Desbrière put her to leeward. Her own report has the Bahama abeam of her about 10.30, and Tizard's plan of 1913, the Naval Chronicle plate and James put her by the Bahama and the Aigle. Medium for the area, low for the count."
           },
           {
             "field": "length of the line",
@@ -16203,10 +16311,18 @@
               {
                 "value": "nearly five miles (computed for the dawn line)",
                 "sources": ["james3 p. 389"]
+              },
+              {
+                "value": "about 5.1 nm straight from the Neptuno to the San Juan Nepomuceno, about 5.4 nm along the crescent (Tizard's noon plan, after Desbrière's plate amended to the British bearings)",
+                "sources": ["rusi1913 plan (measured)"]
+              },
+              {
+                "value": "an irregular curve about five miles long after the wear",
+                "sources": ["fduro8 p. 330"]
               }
             ],
-            "chosen": "at most about 5 km (2.7 nm)",
-            "why": "Desbrière's estimate is for the right moment and allows for the doubled ships; James's figure assumes a regular line at a cable a ship."
+            "chosen": "disputed: about 2.7 nm (Desbrière's estimate) to about 5 nm (Tizard's plan)",
+            "why": "Desbrière's estimate is for the right moment and allows for the doubled ships; James's figure assumes a regular line at a cable a ship. Session 47: the readings differ by nearly a factor of two and none settles it; Desbrière's is an estimate from the reports, Tizard's the only reading constrained by the British cross-bearings, Fernández Duro's probably James's. Low confidence."
           },
           {
             "field": "where the Victory struck, counted from the van",
@@ -16409,7 +16525,7 @@
         },
         {
           "time": "11:30 to 12:00 (allied clocks)",
-          "description": "Villeneuve signals the rear to keep its wind and the fleet to open fire when in range. The line, at most about 5 km long, runs NNE to SSW (magnetic) in a crescent concave to the west, the ships' heads NNE to NE, the centre lying to; the frigates and brigs form a second line to leeward. The van's land bearing is ESE 8 to 9 leagues (Scipion); the Hermione puts the fleet nine leagues SSW of Cádiz when the battle begins and the Furet ten leagues S by W of Cádiz at noon. At noon the Rhin, to leeward of the centre, has the Bucentaure NW, the Santa Ana WNW and the Formidable N by W. The Euryalus has Cape Trafalgar SE by E about 5 leagues at noon.",
+          "description": "Villeneuve signals the rear to keep its wind and the fleet to open fire when in range. The line, about 2.7 to 5 nm long by the readings, runs NNE to SSW (magnetic) in a crescent concave to the west, the ships' heads NNE to NE, the centre lying to; the frigates and brigs form a second line to leeward. The van's land bearing is ESE 8 to 9 leagues (Scipion); the Hermione puts the fleet nine leagues SSW of Cádiz when the battle begins and the Furet ten leagues S by W of Cádiz at noon. At noon the Rhin, to leeward of the centre, has the Bucentaure NW, the Santa Ana WNW and the Formidable N by W. The Euryalus has Cape Trafalgar SE by E about 5 leagues at noon.",
           "sources": [
             "desbriere-annexes p. 129",
             "desbriere-annexes p. 140",
@@ -16494,7 +16610,7 @@
         "No usable absolute position (latitude and longitude) of the allied fleet at dawn or noon. The Thémis (36° N, 8°16' W of Paris) and the Furet (36° N, 10°55' W of Paris; 10 leagues S by W of Cádiz) give dead-reckoning noon positions that contradict each other and the bearings (desbriere-annexes 174, 276; desbriere 174 n. 1); the Hermione's nine leagues SSW of Cádiz at the opening of the battle (desbriere-annexes 243) is a third, rough estimate. Positions above are relative, from bearings and distances.",
         "Clock time of Gravina's daybreak signal for his squadron to take the head of the line: not found in Villeneuve, Prigny, the Thémis log or Gravina's staff log.",
         "Escaño's plan of the battle and Marliani's plan (Vindicación, 1850), both cited by Desbrière (173 n. 5) and Ferrer (137 n. 2): not read. Prigny's plans (archive.org leaves n412–n413) and Dumanoir's figures (n422–n423) appear in the scan only as unlabelled fragments of fold-out plates and could not be used. Desbrière's plate 'Aspect probable du combat de Trafalgar' (leaf n196) and Magendie's noon sketch (leaves n460, n462) were read and are cited.",
-        "The Admiralty committee's report on the tactics of Trafalgar (1913, Cd. 7120) with hourly plans: not read.",
+        "The Admiralty committee's report on the tactics of Trafalgar (1913, Cd. 7120) with hourly plans: not read. (Session 47: its text and Tizard's noon plan were found and read in the reprint in the Journal of the Royal United Service Institution, rusi1913; its appendices and its plans at midnight and at 6 a.m. were not found.)",
         "Spanish Wikipedia's order-of-battle annex: the URL tried returned 404; a web search found no modern Spanish reconstruction of the noon order.",
         "The Furet's and the Argus's own reports were read (desbriere-annexes 173-175, 268-270); the Argus says only that she was to leeward of the fleet at 12:10 and the Furet gives no station. The Rayo's report deals only with events after the battle, and the San Francisco de Asís's report (published by Croquer in a biography of Flores) was not read (desbriere-annexes 360 n. 1); so the evidence on which Desbrière puts the Rayo astern could not be checked at first hand.",
         "Lucas's description of the allied fleet at dawn (Fraser p. 112, 'spread out from south-east to north-west', from the repository note) was not re-checked in this pass and is not used.",

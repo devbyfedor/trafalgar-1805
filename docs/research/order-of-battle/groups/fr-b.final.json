@@ -466,9 +466,9 @@
         "summary": "When the lee column broke the line, Cosmao pressed past the idle Monarca to close the gap astern of Fougueux and met HMS Mars there, fighting her at close range for about half an hour; Mars's captain, George Duff, was killed, by James's account by a shot from Pluton. Threatened from astern by a three-decker, Pluton luffed and raked Mars, cutting up her rigging (Cosmao claimed her mizzen mast and main topmast; Mars's own log has both badly cut but standing at the end of the day). She fought on to windward until about 4.45 and joined Gravina's rally at 5.30 (French times), her upper battery wrecked and making water fast.",
         "result": "fought-survived",
         "struck": null,
-        "killed": null,
-        "wounded": null,
-        "casualtyNote": "Cosmao's report: 280 killed and wounded together, kept here as the total. Fraser repeats 280 out of 600; Desbrière's narrative says about 200; James: no more than 400 effective men left out of about 700. The modern table on English Wikipedia (from Goodwin) and French Wikipedia (from Smith) give 60 killed and 132 wounded."
+        "killed": 60,
+        "wounded": 132,
+        "casualtyNote": "60 killed and 132 wounded (officers 4 and 11, men 56 and 121) by Desbrière's table, from a nominal state dated at Cádiz on 10 November 1805 (BB4 235); the modern tables (Goodwin, Smith) give the same. Cosmao's report of 5 brumaire: 280 killed and wounded together; Fraser repeats 280 out of 600; Desbrière's narrative says about 200; James: no more than 400 effective men left out of about 700."
       },
       "storm": {
         "summary": "She anchored off Rota at 3.30 am on 22 October, leaking badly, and in the following night parted two cables. On the 23rd, after the Spanish Rayo had hoisted a command pennant, Cosmao hoisted his own and led a sortie from Cádiz to recover prizes; the British cast off their tows, the frigates brought Santa Ana and Neptuno into port, and Pluton returned to the bay that evening, still sinking by her captain's account.",
@@ -717,7 +717,9 @@
             "desbriere-annexes p. 222",
             "fraser p. 202",
             "desbriere p. 201",
-            "wp-en:Order of battle at the Battle of Trafalgar"
+            "wp-en:Order of battle at the Battle of Trafalgar",
+            "desbriere p. 222 (table)",
+            "desbriere p. 223 n. 5"
           ],
           "confidence": "medium"
         },
@@ -731,6 +733,30 @@
             "troude3 p. 398"
           ],
           "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "60",
+          "sources": [
+            "desbriere p. 222 (table: officers 4, men 56)",
+            "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+            "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+            "wp-fr:Pluton (1805) (Smith)"
+          ],
+          "confidence": "medium",
+          "note": "Single archival source, a nominal return printed by Desbrière; the modern tables give the same. Cosmao's own total, 280 killed and wounded, is higher (see variants)."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "132",
+          "sources": [
+            "desbriere p. 222 (table: officers 11, men 121)",
+            "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+            "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+            "wp-fr:Pluton (1805) (Smith)"
+          ],
+          "confidence": "medium",
+          "note": "Single archival source, a nominal return printed by Desbrière; the modern tables give the same."
         }
       ],
       "variants": [
@@ -748,13 +774,15 @@
             {
               "value": "60 killed, 132 wounded",
               "sources": [
+                "desbriere p. 222 (table: officers 4 killed, 11 wounded; men 56 and 121)",
+                "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
                 "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
                 "wp-fr:Pluton (1805) (Smith)"
               ]
             }
           ],
-          "chosen": "280 in total, split unknown",
-          "why": "The captain's own report written six days after the battle; Fraser read the same report."
+          "chosen": "60 killed, 132 wounded",
+          "why": "A nominal return made at Cádiz is the best evidence for a count; the captain's 280 is an estimate written six days after the battle and is kept as a reading. Single archival source as printed by Desbrière: medium."
         },
         {
           "field": "storm.sortieShips",
@@ -862,9 +890,9 @@
         "summary": "About 12.45 (French time) she made sail to stop HMS Tonnant crossing ahead of her; the two fell foul, her bowsprit caught in Tonnant's main shrouds, and they fought locked together while other British ships raked her. A boarding party led by lieutenant de vaisseau Verdreau was shot down. She lost her foremast about 2.45, Magon was killed about 3.15 and her main and mizzen masts went about 3.30 (French times); a party from Tonnant under Lieutenant Charles Bennett then took possession.",
         "result": "struck-retaken",
         "struck": "About 2.10-2.20 pm by British clocks (Tonnant's journal 2.10, James about 2.15, Desbrière 2.20 by the British reports); 3.45 pm by the French reports of Le Tourneur and Philibert and by Troude. To HMS Tonnant (Captain Charles Tyler).",
-        "killed": null,
-        "wounded": null,
-        "casualtyNote": "No reliable split. Her own officers: Le Tourneur, about 160 killed and 180 wounded; Philibert, some 100-odd killed and 160 wounded. Desbrière's narrative gives 77 killed and 142 wounded without a source, and Goodwin's modern table (via English Wikipedia) repeats it. Fraser: 216 out of action; James: upwards of 200; the French account printed by Nicolas: over 200. A Tonnant lieutenant (in Fraser) claimed 300 killed and about 100 wounded. Totals run from about 220 to 340."
+        "killed": 77,
+        "wounded": 142,
+        "casualtyNote": "77 killed and 142 wounded (officers 8 and 10, men 69 and 132) by Desbrière's table, from a nominal state dated at Cádiz on 10 November 1805 (BB4 235); Goodwin's modern table repeats it. Her own officers estimated more: Le Tourneur about 160 killed and 180 wounded, Philibert some 100-odd killed and 160 wounded. Fraser: 216 out of action; James: upwards of 200; the French account printed by Nicolas: over 200. A Tonnant lieutenant (in Fraser) claimed 300 killed and about 100 wounded."
       },
       "storm": {
         "summary": "Dismasted, with 50 to 66 of Tonnant's men aboard under Lieutenant Charles Bennett and her crew under guard below, she drifted on the 22nd toward the Trafalgar shoal; no passing ship would take her in tow. About 5 pm Bennett had topgallant masts set up on the stumps as jury masts, the French crew helping, and she cleared the bank; her surviving officers then agreed to take the ship back, told the British officers they considered themselves released, and at 7.15 pm were masters of her without bloodshed (Philibert). She anchored near the Diamante rock at 2 am on the 23rd, struck the Galera bank in the following night but floated off, and anchored in Cádiz road on the 24th.",
@@ -1131,7 +1159,7 @@
         },
         {
           "field": "battle.casualties",
-          "value": "split unknown; about 220-340 killed and wounded",
+          "value": "other readings, totals only: about 220-340 killed and wounded (her officers, Fraser, James, the French account printed by Nicolas)",
           "sources": [
             "desbriere-annexes p. 229 (Le Tourneur: about 160 killed, 180 wounded)",
             "desbriere-annexes p. 236 (Philibert: 100-odd killed, 160 wounded)",
@@ -1180,9 +1208,30 @@
             "desbriere p. 201",
             "fraser pp. 186-187",
             "james3 p. 412",
-            "nicolas7 p. 276"
+            "nicolas7 p. 276",
+            "desbriere p. 223 (table and n. 12)"
           ],
           "confidence": "medium"
+        },
+        {
+          "field": "battle.killed",
+          "value": "77",
+          "sources": [
+            "desbriere p. 223 (table: officers 8, men 69; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+            "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+          ],
+          "confidence": "medium",
+          "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it. Her officers' estimates are higher (see variants)."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "142",
+          "sources": [
+            "desbriere p. 223 (table: officers 10, men 132; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+            "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+          ],
+          "confidence": "medium",
+          "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it."
         }
       ],
       "variants": [
@@ -1255,7 +1304,8 @@
             {
               "value": "77 killed, 142 wounded",
               "sources": [
-                "desbriere p. 201 (no source given)",
+                "desbriere p. 223 (table: officers 8 killed, 10 wounded; men 69 and 132; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+                "desbriere p. 201",
                 "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
               ]
             },
@@ -1275,8 +1325,8 @@
               "sources": ["fraser p. 187 (a Tonnant lieutenant)"]
             }
           ],
-          "chosen": "no split; about 220-340 in total",
-          "why": "The only split in print (77/142) has no source and is contradicted by both officers aboard, who themselves disagree on the dead; only a range can be given, not a pair of numbers."
+          "chosen": "77 killed, 142 wounded",
+          "why": "A nominal return made at Cádiz three weeks after the battle is the best evidence for a count, and the ship was not wrecked, so the table's killed are battle losses; the officers' higher estimates, which disagree with each other, are kept as readings. Single archival source as printed by Desbrière: medium."
         },
         {
           "field": "storm.prisoners",
@@ -1777,10 +1827,10 @@
       "flag": null,
       "station": {
         "formation": "allied line",
-        "place": 25,
+        "place": 26,
         "of": 33,
         "squadron": "squadron of observation, 2nd division (Magon)",
-        "note": "One of the nine ships with Gravina by about 7 am. At noon astern of Aigle and ahead of the French Argonaute. Place 25 in James, Troude and Desbrière; 27 in Ferrer and Goodwin. Captured from the British in 1801 (see facts)."
+        "note": "One of the nine ships with Gravina by about 7 a.m. At noon astern of the Aigle and ahead of the French Argonaute, with the Montañés to leeward abreast the Bahama and the Aigle. Counted 26th, after the Montañés; 25 in James, Troude and Desbrière, who count the Montañés further aft; 27 in Ferrer and Goodwin. Captured from the British in 1801 (see facts)."
       },
       "battle": {
         "summary": "When Bellerophon fouled Aigle just ahead of her she had to back her sails, and HMS Colossus cut across her bows, raking her, and settled to leeward; Defence also fired into her. She fought Colossus for about an hour and a half, losing her mizzen mast and main topmast. About 2.30 (French time) a ship passing astern raked her and brought down her mainmast and wheel (Orion by the Colossus journal and James; an unnamed three-decker by Villemadrin; Bellerophon by Troude); her foremast fell at 3, and with five feet of water in the hold and no help near she struck.",
@@ -1788,7 +1838,7 @@
         "struck": "3.40 pm by Villemadrin and Troude (French time); a little after 3 pm in the Colossus journal and James, after Colossus's raking broadside and one from Orion. To HMS Colossus (Captain James Nicoll Morris).",
         "killed": null,
         "wounded": null,
-        "casualtyNote": "Villemadrin: 260 to 300 killed and wounded, including three officers and a midshipman killed and two officers wounded. Fraser: 255 out of action. James: very little short of 400. Goodwin's table (via English Wikipedia): 68 killed, 123 wounded."
+        "casualtyNote": "Villemadrin: 260 to 300 killed and wounded, including three officers and a midshipman killed and two officers wounded. Fraser: 255 out of action. James: very little short of 400. Desbrière's table of 1907 gives 68 killed and 123 wounded (officers 4 and 10, men 64 and 113) without naming a source, and Goodwin's modern table repeats it; its total, 191, is well below the captain's."
       },
       "storm": {
         "summary": "One of the four prizes the British kept. Dreadnought took her in tow at 9 am on 22 October until the hawser broke that night; the frigate Phoebe took her from the morning of the 23rd, dragged her through the gale and anchored her on the 26th; Polyphemus took charge on the 29th and cast her off at Gibraltar on 2 November. She arrived leaking so badly that her pumps never stopped.",
@@ -1905,14 +1955,14 @@
         },
         {
           "field": "station.place",
-          "value": "25",
+          "value": "26",
           "sources": [
-            "james3 p. 389 (reversed)",
-            "troude3 p. 374",
-            "desbriere-annexes p. 124",
-            "desbriere-annexes p. 248"
+            "desbriere-annexes p. 224 (Classen: directly astern of the Aigle)",
+            "desbriere-annexes p. 248 (Villemadrin)",
+            "rusi1913 plan"
           ],
-          "confidence": "high"
+          "confidence": "medium",
+          "note": "Her station directly astern of the Aigle is firm; the count follows the Montañés's, counted 25th at low confidence. James, Troude and Desbrière's table count her 25th (james3 p. 389, troude3 p. 374, desbriere-annexes p. 124); see variants."
         },
         {
           "field": "station.of",
@@ -2061,7 +2111,8 @@
             "desbriere-annexes p. 248",
             "nicolas7 p. 276",
             "fraser p. 208",
-            "james3 p. 416"
+            "james3 p. 416",
+            "desbriere p. 223 (table: 68 killed, 123 wounded, no source named)"
           ],
           "confidence": "medium"
         },
@@ -2082,7 +2133,15 @@
           "field": "station.place",
           "readings": [
             {
-              "value": "25",
+              "value": "26 (directly astern of the Aigle, the Montañés counted 25th to leeward abreast the Bahama and the Aigle)",
+              "sources": [
+                "desbriere-annexes p. 224 (Classen)",
+                "desbriere-annexes p. 248 (Villemadrin)",
+                "rusi1913 plan"
+              ]
+            },
+            {
+              "value": "25 (the Montañés counted further aft)",
               "sources": [
                 "james3 p. 389",
                 "troude3 p. 374",
@@ -2097,8 +2156,8 @@
               ]
             }
           ],
-          "chosen": "25",
-          "why": "Classen (Aigle) and Villemadrin himself put her directly astern of Aigle."
+          "chosen": "26",
+          "why": "Classen (Aigle) and Villemadrin himself put her directly astern of the Aigle; the Montañés, to leeward abreast the Bahama and the Aigle, is counted 25th, after the Aigle, so she is counted 26th. Her station is unchanged; only the count moves with the Montañés's, which is low confidence."
         },
         {
           "field": "battle.casualties",
@@ -2122,6 +2181,7 @@
             {
               "value": "68 killed, 123 wounded",
               "sources": [
+                "desbriere p. 223 (table: officers 4 killed, 10 wounded; men 64 and 113; no source named)",
                 "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
               ]
             }
@@ -2179,18 +2239,18 @@
       "flag": null,
       "station": {
         "formation": "allied line",
-        "place": 26,
+        "place": 27,
         "of": 33,
         "squadron": "squadron of observation, 1st division (Gravina)",
-        "note": "One of the nine ships with Gravina by about 7 am. At noon, by her officers' account, directly astern of the French Swiftsure, with San Ildefonso next astern. Place 26 in James and Desbrière; 28 in Troude (Prigny) and Ferrer, who put the Spanish Montañés and Argonauta ahead of her."
+        "note": "One of the nine ships with Gravina by about 7 a.m. At noon, by her officers' account, directly astern of the French Swiftsure, with San Ildefonso next astern. Counted 27th, with the Montañés counted 25th; 26 in James and Desbrière, who count the Montañés after her; 28 in Troude (Prigny) and Ferrer, who put the Spanish Montañés and Argonauta ahead of her."
       },
       "battle": {
         "summary": "About 12.45 (French time) she opened fire on a British ship trying to break through between her and Swiftsure, closed the gap and forced it to fall aboard her larboard side; the two fought at the muzzle for about half an hour before it worked free (James and the Colossus journal identify Colossus). Two or more ships, one a three-decker, then passed astern and raked her; with rigging cut to pieces she fell away to leeward, rejoined Gravina at 5 and steered for Cádiz. The frigate Hermione's captain accused her of leaving the line undamaged; her officers formally rebutted it.",
         "result": "fought-survived",
         "struck": null,
-        "killed": null,
-        "wounded": null,
-        "casualtyNote": "Épron: 190 killed and wounded in an hour and a half; her officers' relation of December 1805: 185. James: nearly 160 (from French accounts). Goodwin's table (via English Wikipedia): 55 killed, 132 wounded."
+        "killed": 55,
+        "wounded": 132,
+        "casualtyNote": "55 killed and 132 wounded (officers 5 and 9, men 50 and 123) by Desbrière's table, from a nominal state supplied by her captain, Épron (BB4 237), with about sixty more bruised; Goodwin's modern table gives the same. The total, 187, agrees with Épron's 190 killed and wounded in an hour and a half and her officers' 185 of December 1805. James: nearly 160 (from French accounts)."
       },
       "storm": {
         "summary": "She anchored with Gravina between the Diamante and Las Puercas at 3.30 am on 22 October. About 4 pm that day both cables parted and she drove toward the shore between Rota and El Puerto de Santa María before her sheet anchor held, losing her fore topmast; on the morning of the 23rd she signalled the frigate Hermione for a tow and got none; the two ships' accounts of why differ. The gale later took her mizzen mast and her rudder. From 29 October she warped toward the road, exchanged fire on the 30th with a British division of four ships (one of them HMS Queen), and anchored in Cádiz road that day.",
@@ -2295,14 +2355,14 @@
         },
         {
           "field": "station.place",
-          "value": "26",
+          "value": "27",
           "sources": [
-            "james3 p. 389 (reversed)",
-            "desbriere-annexes p. 124",
+            "desbriere-annexes p. 253 (officers: astern of the Swiftsure, San Ildefonso next astern)",
             "desbriere p. 173",
-            "desbriere-annexes p. 253 (officers: astern of Swiftsure, San Ildefonso next astern)"
+            "rusi1913 plan"
           ],
-          "confidence": "medium"
+          "confidence": "medium",
+          "note": "Only the count moves, with the Montañés's (counted 25th, low confidence); James and Desbrière's table count her 26th (james3 p. 389, desbriere-annexes p. 124); see variants."
         },
         {
           "field": "station.of",
@@ -2408,7 +2468,8 @@
           "sources": [
             "desbriere-annexes pp. 250, 254",
             "james3 p. 416",
-            "wp-en:Order of battle at the Battle of Trafalgar"
+            "wp-en:Order of battle at the Battle of Trafalgar",
+            "desbriere p. 223 (table and n. 14)"
           ],
           "confidence": "medium"
         },
@@ -2421,6 +2482,26 @@
           ],
           "confidence": "medium",
           "note": "Blackwood's letter was read only as Nicolas prints it; the list itself is in both."
+        },
+        {
+          "field": "battle.killed",
+          "value": "55",
+          "sources": [
+            "desbriere p. 223 (table: officers 5, men 50; n. 14: nominal state from Épron, BB4 237)",
+            "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+          ],
+          "confidence": "medium",
+          "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it. The total, 187, agrees with Épron's 190 and her officers' 185 (desbriere-annexes pp. 250, 254)."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "132",
+          "sources": [
+            "desbriere p. 223 (table: officers 9, men 123; n. 14: nominal state from Épron, BB4 237; about sixty more bruised)",
+            "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+          ],
+          "confidence": "medium",
+          "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it."
         }
       ],
       "variants": [
@@ -2428,7 +2509,15 @@
           "field": "station.place",
           "readings": [
             {
-              "value": "26 (astern of Swiftsure)",
+              "value": "27 (astern of the Swiftsure, the Montañés counted 25th to leeward abreast the Bahama and the Aigle)",
+              "sources": [
+                "desbriere-annexes p. 253 (her officers: astern of the Swiftsure, San Ildefonso next astern)",
+                "desbriere p. 173",
+                "rusi1913 plan"
+              ]
+            },
+            {
+              "value": "26 (astern of the Swiftsure, the Montañés counted after her)",
               "sources": [
                 "james3 p. 389",
                 "desbriere-annexes p. 124",
@@ -2445,8 +2534,8 @@
               ]
             }
           ],
-          "chosen": "26",
-          "why": "Her own officers place her as Swiftsure's next astern, and the two Spanish ships are reported to leeward of the line."
+          "chosen": "27",
+          "why": "Her own officers place her as the Swiftsure's next astern, and the Spanish Argonauta lay to leeward of the line; the Montañés, to leeward abreast the Bahama and the Aigle, is counted 25th, ahead of the Swiftsure, so she is counted 27th. Only the count moves, with the Montañés's (low confidence)."
         },
         {
           "field": "battle.opponent",
@@ -2485,12 +2574,13 @@
             {
               "value": "55 killed, 132 wounded",
               "sources": [
+                "desbriere p. 223 (table: officers 5 killed, 9 wounded; men 50 and 123; n. 14: nominal state from Épron, BB4 237)",
                 "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
               ]
             }
           ],
-          "chosen": "about 185–190 in total, split unknown",
-          "why": "The ship's own two documents; Goodwin's total (187) agrees but its source is not stated."
+          "chosen": "55 killed, 132 wounded",
+          "why": "A nominal return supplied by her captain, printed by Desbrière, whose total (187) agrees with the ship's own two documents. Single archival source: medium."
         },
         {
           "field": "afterwards",
@@ -3520,6 +3610,10 @@
     "desbriere-plate-170": {
       "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
       "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    },
+    "rusi1913": {
+      "cite": "Report of the Admiralty committee on the evidence for the tactics employed by Nelson at Trafalgar (Cd. 7120, 1913; Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance, Professor C. H. Firth; W. G. Perrin, secretary), reprinted as ‘Nelson’s Trafalgar Tactics’, Journal of the Royal United Service Institution, vol. 57, no. 429 (November 1913), pp. 1504–1516, with Captain T. H. Tizard's plan of the ships at noon on 21 October 1805 on a folding leaf after p. 1516",
+      "url": "https://archive.org/details/sim_rusi-journal_1913-11_57_429"
     }
   },
   "groupNotes": "1) Squadrons (order of 6 October, Desbrière annexes p. 124, and the Spanish table pp. 100-101; Ferrer pp. 126-127): Fougueux and Pluton belonged to the 2nd squadron of the line of battle under Vice-Admiral Alava; Algésiras (Magon's flag), Aigle and Swiftsure to the 2nd division of the squadron of observation under Rear-Admiral Magon; Argonaute, Achille and Berwick to its 1st division under Gravina. 2) Places in the line are numbered from the van (Neptuno = 1) as the line stood about noon after the wear, 33 ships. No single source gives that order whole, so the numbering here is composite: Fougueux 19, Pluton 21, Algésiras 22, Aigle 24 and Swiftsure 25 agree in James, Troude (Prigny) and Desbrière; Argonaute 26 follows James and Desbrière (Troude has her 28, behind Argonauta and Montañés); Achille 30 and Berwick 32 follow Desbrière's narrative, Escaño's order printed by Ferrer (p. 137) and the order of 6 October reversed. James's list (p. 389) is the order formed on the starboard tack before daybreak, from an unnamed French account, and becomes a noon order only when read in reverse; James and Troude differ at places 26-28. Ferrer's own list differs in the middle (Bahama 22, Aigle 23, Montañés 24, Algésiras 25, Argonauta 26, Swiftsure 27, Argonaute 28). 3) Clocks: French times for the same events run about an hour later than the British logs (Desbrière p. 201); every time above says whose. 4) Casualties: no ship in this group has a reliable French split of killed and wounded. The one split in print, Desbrière's 77 killed and 142 wounded for Algésiras, has no source and is contradicted by both officers aboard; the dépouillement tables in Desbrière's annexes (pp. 284-290) turned out to be a digest of the reports on the movements, not a loss return. Only totals or ranges can be given. 5) Collingwood's list (Gazette of 27 Nov 1805) and James name Algésiras's captain 'Brouard'; the French documents name Le Tourneur. 6) Two ships were ex-British: Berwick (taken off Cap Corse on 7 March 1795) and Swiftsure (taken by Ganteaume, June 1801); after Trafalgar the British kept Swiftsure as HMS Irresistible, while Berwick was wrecked. 7) Algésiras was retaken by her own crew on 22 October and reached Cádiz; Aigle was left to her crew the same day when the British took off most of the prize crew, and later stranded at El Puerto de Santa María. 8) Pluton led the allied sortie of 23 October. Its composition differs: Cosmao's own list has Neptune, Héros, Rayo and San Francisco de Asís (Philibert adds San Justo); James, followed by Clowes and Fraser, has Indomptable instead of Héros; Troude omits Rayo from his list. 9) Pluton, Algésiras and (by James and Clowes) Argonaute were among Rosily's ships seized by the Spaniards at Cádiz on 14 June 1808 (James IV pp. 294-295); the modern registers instead have Argonaute exchanged to Spain in December 1806, which is unresolved. The Spanish names the Pluton and the Algésiras are said to have borne afterwards (Montañés and Algeciras) rest on Wikipedia alone and are not used. 10) Wikipedia pages were used only as pointers or second witnesses, mainly for launch dates (Winfield & Roberts and Roche were not read).",
@@ -4462,6 +4556,583 @@
       "decision": "squadron of observation, 1st division (Gravina)",
       "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
       "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"]
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "station.place",
+      "ruling": "reconcile",
+      "decision": 26,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the Montañés is counted 25th, after the Aigle; the Swiftsure's station directly astern of the Aigle is unchanged.",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)",
+        "desbriere-annexes pp. 224, 248"
+      ]
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "One of the nine ships with Gravina by about 7 a.m. At noon astern of the Aigle and ahead of the French Argonaute, with the Montañés to leeward abreast the Bahama and the Aigle. Counted 26th, after the Montañés; 25 in James, Troude and Desbrière, who count the Montañés further aft; 27 in Ferrer and Goodwin. Captured from the British in 1801 (see facts).",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): follows the new count (and writes \"a.m.\" so the build no longer doubles the full stop).",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "variants.0",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "26 (directly astern of the Aigle, the Montañés counted 25th to leeward abreast the Bahama and the Aigle)",
+            "sources": [
+              "desbriere-annexes p. 224 (Classen)",
+              "desbriere-annexes p. 248 (Villemadrin)",
+              "rusi1913 plan"
+            ]
+          },
+          {
+            "value": "25 (the Montañés counted further aft)",
+            "sources": [
+              "james3 p. 389",
+              "troude3 p. 374",
+              "desbriere-annexes p. 124"
+            ]
+          },
+          {
+            "value": "27",
+            "sources": [
+              "ferrer p. 137",
+              "wp-en:Order of battle at the Battle of Trafalgar"
+            ]
+          }
+        ],
+        "chosen": "26",
+        "why": "Classen (Aigle) and Villemadrin himself put her directly astern of the Aigle; the Montañés, to leeward abreast the Bahama and the Aigle, is counted 25th, after the Aigle, so she is counted 26th. Her station is unchanged; only the count moves with the Montañés's, which is low confidence."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the variant chooses the new count.",
+      "sources": ["desbriere-annexes pp. 224, 248", "rusi1913 plan"]
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "facts.13",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.place",
+        "value": "26",
+        "sources": [
+          "desbriere-annexes p. 224 (Classen: directly astern of the Aigle)",
+          "desbriere-annexes p. 248 (Villemadrin)",
+          "rusi1913 plan"
+        ],
+        "confidence": "medium",
+        "note": "Her station directly astern of the Aigle is firm; the count follows the Montañés's, counted 25th at low confidence. James, Troude and Desbrière's table count her 25th (james3 p. 389, troude3 p. 374, desbriere-annexes p. 124); see variants."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the place fact follows the new count; medium rather than high, because the count now depends on the Montañés's.",
+      "sources": ["desbriere-annexes pp. 224, 248", "rusi1913 plan"]
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "battle.casualtyNote",
+      "ruling": "reconcile",
+      "decision": "Villemadrin: 260 to 300 killed and wounded, including three officers and a midshipman killed and two officers wounded. Fraser: 255 out of action. James: very little short of 400. Desbrière's table of 1907 gives 68 killed and 123 wounded (officers 4 and 10, men 64 and 113) without naming a source, and Goodwin's modern table repeats it; its total, 191, is well below the captain's.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (f): the 68 and 123 are Desbrière's table, not only a modern compiler's; killed and wounded stay unknown, because the table names no source and its total is far below the captain's estimate.",
+      "sources": ["desbriere p. 223 and n. 13"]
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "variants.1.readings.4.sources",
+      "ruling": "reconcile",
+      "decision": [
+        "desbriere p. 223 (table: officers 4 killed, 10 wounded; men 64 and 113; no source named)",
+        "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (f): as the casualty note; the chosen reading stays \"about 255-300 in total, split unknown\".",
+      "sources": ["desbriere p. 223"]
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "facts.28.sources",
+      "ruling": "reconcile",
+      "decision": [
+        "desbriere-annexes p. 248",
+        "nicolas7 p. 276",
+        "fraser p. 208",
+        "james3 p. 416",
+        "desbriere p. 223 (table: 68 killed, 123 wounded, no source named)"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (f): the casualty note now cites Desbrière's table.",
+      "sources": ["desbriere p. 223"]
+    },
+    {
+      "id": "argonaute",
+      "field": "station.place",
+      "ruling": "reconcile",
+      "decision": 27,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the Montañés is counted 25th, ahead of the Swiftsure; the Argonaute's station astern of the Swiftsure is unchanged.",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "id": "argonaute",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "One of the nine ships with Gravina by about 7 a.m. At noon, by her officers' account, directly astern of the French Swiftsure, with San Ildefonso next astern. Counted 27th, with the Montañés counted 25th; 26 in James and Desbrière, who count the Montañés after her; 28 in Troude (Prigny) and Ferrer, who put the Spanish Montañés and Argonauta ahead of her.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): follows the new count (and writes \"a.m.\" so the build no longer doubles the full stop).",
+      "sources": [
+        "desbriere-esp pp. 369–371, 376",
+        "james3 p. 413",
+        "rusi1913 plan",
+        "navchron14 plate",
+        "desbriere-annexes p. 124 (N.B.)"
+      ]
+    },
+    {
+      "id": "argonaute",
+      "field": "variants.0",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "27 (astern of the Swiftsure, the Montañés counted 25th to leeward abreast the Bahama and the Aigle)",
+            "sources": [
+              "desbriere-annexes p. 253 (her officers: astern of the Swiftsure, San Ildefonso next astern)",
+              "desbriere p. 173",
+              "rusi1913 plan"
+            ]
+          },
+          {
+            "value": "26 (astern of the Swiftsure, the Montañés counted after her)",
+            "sources": [
+              "james3 p. 389",
+              "desbriere-annexes p. 124",
+              "desbriere p. 173",
+              "desbriere-annexes p. 253"
+            ]
+          },
+          {
+            "value": "28 (after Argonauta and Montañés)",
+            "sources": [
+              "troude3 p. 374",
+              "ferrer p. 137",
+              "wp-en:Order of battle at the Battle of Trafalgar"
+            ]
+          }
+        ],
+        "chosen": "27",
+        "why": "Her own officers place her as the Swiftsure's next astern, and the Spanish Argonauta lay to leeward of the line; the Montañés, to leeward abreast the Bahama and the Aigle, is counted 25th, ahead of the Swiftsure, so she is counted 27th. Only the count moves, with the Montañés's (low confidence)."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the variant chooses the new count.",
+      "sources": [
+        "desbriere-annexes p. 253",
+        "desbriere p. 173",
+        "rusi1913 plan"
+      ]
+    },
+    {
+      "id": "argonaute",
+      "field": "facts.12",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.place",
+        "value": "27",
+        "sources": [
+          "desbriere-annexes p. 253 (officers: astern of the Swiftsure, San Ildefonso next astern)",
+          "desbriere p. 173",
+          "rusi1913 plan"
+        ],
+        "confidence": "medium",
+        "note": "Only the count moves, with the Montañés's (counted 25th, low confidence); James and Desbrière's table count her 26th (james3 p. 389, desbriere-annexes p. 124); see variants."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C9 (ruling): the place fact follows the new count.",
+      "sources": ["desbriere-annexes p. 253", "rusi1913 plan"]
+    },
+    {
+      "id": "argonaute",
+      "field": "battle.killed",
+      "ruling": "reconcile",
+      "decision": 55,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): Desbrière's French table gives officers 5 killed, men 50; its note 14 names a nominal state supplied by Captain Épron (BB4 237). The total, 187, agrees with Épron's 190 and her officers' 185. Single archival source as printed by Desbrière: medium.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "id": "argonaute",
+      "field": "battle.wounded",
+      "ruling": "reconcile",
+      "decision": 132,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): as the killed (officers 9, men 123).",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "id": "argonaute",
+      "field": "battle.casualtyNote",
+      "ruling": "reconcile",
+      "decision": "55 killed and 132 wounded (officers 5 and 9, men 50 and 123) by Desbrière's table, from a nominal state supplied by her captain, Épron (BB4 237), with about sixty more bruised; Goodwin's modern table gives the same. The total, 187, agrees with Épron's 190 killed and wounded in an hour and a half and her officers' 185 of December 1805. James: nearly 160 (from French accounts).",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the note gave the split only to a modern table.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "id": "argonaute",
+      "field": "variants.2",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.casualties",
+        "readings": [
+          {
+            "value": "190 killed and wounded",
+            "sources": ["desbriere-annexes p. 250 (Épron)"]
+          },
+          {
+            "value": "185 killed and wounded",
+            "sources": ["desbriere-annexes p. 254 (officers' relation)"]
+          },
+          {
+            "value": "nearly 160",
+            "sources": ["james3 p. 416"]
+          },
+          {
+            "value": "55 killed, 132 wounded",
+            "sources": [
+              "desbriere p. 223 (table: officers 5 killed, 9 wounded; men 50 and 123; n. 14: nominal state from Épron, BB4 237)",
+              "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+            ]
+          }
+        ],
+        "chosen": "55 killed, 132 wounded",
+        "why": "A nominal return supplied by her captain, printed by Desbrière, whose total (187) agrees with the ship's own two documents. Single archival source: medium."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the table's split chosen.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "id": "argonaute",
+      "field": "facts.24.sources",
+      "ruling": "reconcile",
+      "decision": [
+        "desbriere-annexes pp. 250, 254",
+        "james3 p. 416",
+        "wp-en:Order of battle at the Battle of Trafalgar",
+        "desbriere p. 223 (table and n. 14)"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the casualty note now cites Desbrière's table.",
+      "sources": ["desbriere p. 223"]
+    },
+    {
+      "id": "argonaute",
+      "field": "facts",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.killed",
+        "value": "55",
+        "sources": [
+          "desbriere p. 223 (table: officers 5, men 50; n. 14: nominal state from Épron, BB4 237)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it. The total, 187, agrees with Épron's 190 and her officers' 185 (desbriere-annexes pp. 250, 254)."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the fact for the new figure.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "id": "argonaute",
+      "field": "facts",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.wounded",
+        "value": "132",
+        "sources": [
+          "desbriere p. 223 (table: officers 9, men 123; n. 14: nominal state from Épron, BB4 237; about sixty more bruised)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the fact for the new figure.",
+      "sources": [
+        "desbriere p. 223 and n. 14",
+        "desbriere-annexes pp. 250, 254"
+      ]
+    },
+    {
+      "id": "algesiras",
+      "field": "battle.killed",
+      "ruling": "reconcile",
+      "decision": 77,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): Desbrière's French table gives officers 8 killed, men 69; its note 12 names the source, a nominal state dated at Cádiz, 19 brumaire an XIV (10 November 1805), BB4 235. She was not wrecked, so the column is battle loss. Single archival source as printed by Desbrière: medium.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "id": "algesiras",
+      "field": "battle.wounded",
+      "ruling": "reconcile",
+      "decision": 142,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): as the killed (officers 10, men 132).",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "id": "algesiras",
+      "field": "battle.casualtyNote",
+      "ruling": "reconcile",
+      "decision": "77 killed and 142 wounded (officers 8 and 10, men 69 and 132) by Desbrière's table, from a nominal state dated at Cádiz on 10 November 1805 (BB4 235); Goodwin's modern table repeats it. Her own officers estimated more: Le Tourneur about 160 killed and 180 wounded, Philibert some 100-odd killed and 160 wounded. Fraser: 216 out of action; James: upwards of 200; the French account printed by Nicolas: over 200. A Tonnant lieutenant (in Fraser) claimed 300 killed and about 100 wounded.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the note said the 77 and 142 had no source; Desbrière's table names one.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "id": "algesiras",
+      "field": "variants.2",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.casualties",
+        "readings": [
+          {
+            "value": "about 160 killed, 180 wounded",
+            "sources": [
+              "desbriere-annexes p. 229 (Le Tourneur, her commander, 26 Oct)"
+            ]
+          },
+          {
+            "value": "some 100-odd killed, 160 wounded",
+            "sources": [
+              "desbriere-annexes p. 236 (Philibert, Magon's aide, aboard)"
+            ]
+          },
+          {
+            "value": "77 killed, 142 wounded",
+            "sources": [
+              "desbriere p. 223 (table: officers 8 killed, 10 wounded; men 69 and 132; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+              "desbriere p. 201",
+              "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+            ]
+          },
+          {
+            "value": "216 out of action",
+            "sources": ["fraser p. 186"]
+          },
+          {
+            "value": "upwards of 200 killed and wounded",
+            "sources": [
+              "james3 p. 412",
+              "nicolas7 p. 276 (French account: more than 200 out of action)"
+            ]
+          },
+          {
+            "value": "300 killed, about 100 wounded",
+            "sources": ["fraser p. 187 (a Tonnant lieutenant)"]
+          }
+        ],
+        "chosen": "77 killed, 142 wounded",
+        "why": "A nominal return made at Cádiz three weeks after the battle is the best evidence for a count, and the ship was not wrecked, so the table's killed are battle losses; the officers' higher estimates, which disagree with each other, are kept as readings. Single archival source as printed by Desbrière: medium."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the table's split chosen.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "id": "algesiras",
+      "field": "facts.27",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.casualties",
+        "value": "other readings, totals only: about 220-340 killed and wounded (her officers, Fraser, James, the French account printed by Nicolas)",
+        "sources": [
+          "desbriere-annexes p. 229 (Le Tourneur: about 160 killed, 180 wounded)",
+          "desbriere-annexes p. 236 (Philibert: 100-odd killed, 160 wounded)",
+          "fraser p. 186 (216)",
+          "james3 p. 412 (upwards of 200)",
+          "nicolas7 p. 276 (over 200)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the split is now known; this fact keeps the readings of her total.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "id": "algesiras",
+      "field": "facts.31.sources",
+      "ruling": "reconcile",
+      "decision": [
+        "desbriere-annexes pp. 229, 236",
+        "desbriere p. 201",
+        "fraser pp. 186-187",
+        "james3 p. 412",
+        "nicolas7 p. 276",
+        "desbriere p. 223 (table and n. 12)"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the casualty note now cites Desbrière's table.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "id": "algesiras",
+      "field": "facts",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.killed",
+        "value": "77",
+        "sources": [
+          "desbriere p. 223 (table: officers 8, men 69; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it. Her officers' estimates are higher (see variants)."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the fact for the new figure.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "id": "algesiras",
+      "field": "facts",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.wounded",
+        "value": "142",
+        "sources": [
+          "desbriere p. 223 (table: officers 10, men 132; n. 12: nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; Goodwin's modern table repeats it."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling) (e): the fact for the new figure.",
+      "sources": ["desbriere p. 223 and n. 12"]
+    },
+    {
+      "id": "pluton",
+      "field": "battle.killed",
+      "ruling": "reconcile",
+      "decision": 60,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): Desbrière's French table gives officers 4 killed, men 56; note 5, printed on p. 223, names a nominal state dated at Cádiz, 19 brumaire an XIV (BB4 235). Single archival source as printed by Desbrière: medium.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "id": "pluton",
+      "field": "battle.wounded",
+      "ruling": "reconcile",
+      "decision": 132,
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): as the killed (officers 11, men 121).",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "id": "pluton",
+      "field": "battle.casualtyNote",
+      "ruling": "reconcile",
+      "decision": "60 killed and 132 wounded (officers 4 and 11, men 56 and 121) by Desbrière's table, from a nominal state dated at Cádiz on 10 November 1805 (BB4 235); the modern tables (Goodwin, Smith) give the same. Cosmao's report of 5 brumaire: 280 killed and wounded together; Fraser repeats 280 out of 600; Desbrière's narrative says about 200; James: no more than 400 effective men left out of about 700.",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the note gave the split only to modern tables.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "id": "pluton",
+      "field": "variants.0",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.casualties",
+        "readings": [
+          {
+            "value": "280 killed and wounded",
+            "sources": ["desbriere-annexes p. 222 (Cosmao)", "fraser p. 202"]
+          },
+          {
+            "value": "about 200",
+            "sources": ["desbriere p. 201"]
+          },
+          {
+            "value": "60 killed, 132 wounded",
+            "sources": [
+              "desbriere p. 222 (table: officers 4 killed, 11 wounded; men 56 and 121)",
+              "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+              "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+              "wp-fr:Pluton (1805) (Smith)"
+            ]
+          }
+        ],
+        "chosen": "60 killed, 132 wounded",
+        "why": "A nominal return made at Cádiz is the best evidence for a count; the captain's 280 is an estimate written six days after the battle and is kept as a reading. Single archival source as printed by Desbrière: medium."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the table's split chosen.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "id": "pluton",
+      "field": "facts.26.sources",
+      "ruling": "reconcile",
+      "decision": [
+        "desbriere-annexes p. 222",
+        "fraser p. 202",
+        "desbriere p. 201",
+        "wp-en:Order of battle at the Battle of Trafalgar",
+        "desbriere p. 222 (table)",
+        "desbriere p. 223 n. 5"
+      ],
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the casualty note now cites Desbrière's table.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "id": "pluton",
+      "field": "facts",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.killed",
+        "value": "60",
+        "sources": [
+          "desbriere p. 222 (table: officers 4, men 56)",
+          "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+          "wp-fr:Pluton (1805) (Smith)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; the modern tables give the same. Cosmao's own total, 280 killed and wounded, is higher (see variants)."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the fact for the new figure.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
+    },
+    {
+      "id": "pluton",
+      "field": "facts",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.wounded",
+        "value": "132",
+        "sources": [
+          "desbriere p. 222 (table: officers 11, men 121)",
+          "desbriere p. 223 n. 5 (nominal state, Cádiz, 19 brumaire an XIV, BB4 235)",
+          "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+          "wp-fr:Pluton (1805) (Smith)"
+        ],
+        "confidence": "medium",
+        "note": "Single archival source, a nominal return printed by Desbrière; the modern tables give the same."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C16 (ruling): the fact for the new figure.",
+      "sources": ["desbriere p. 222", "desbriere p. 223 n. 5"]
     }
   ]
 }

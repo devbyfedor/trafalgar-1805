@@ -2,7 +2,7 @@
   "group": "formation-gb",
   "dawn": {
     "time": "Daylight came between about 05:30 and 06:10 by the various ships' clocks; Victory's own logs put the first sight of the enemy 'At 6' by Victory's clock. Ships' clocks differ by up to an hour on this day (see groupNotes).",
-    "summary": "At first light the 27 British ships of the line were still in their loose night cruising order, heading north by east (magnetic) on the larboard tack under easy sail, spread over several miles in two straggling groups. The Combined Fleet lay to leeward, between them and the Spanish coast, about 10 to 12 miles away to the east by south (magnetic) of the Victory, heading south. The Africa had lost touch in the night and was well away to the north. Within the next hour (06:00 to 06:50 depending on the clock) Nelson signalled No. 72 (form the order of sailing in two columns), No. 13 (prepare for battle) and No. 76 with the compass flag ENE (bear up and sail large on the course shown); the ships bore up one after another and made for their flagships' wakes, so the two columns took about two to three hours to form.",
+    "summary": "At first light the 27 British ships of the line were still in their loose night cruising order, heading north by east (magnetic) on the larboard tack under easy sail, spread over several miles in two straggling groups. The Combined Fleet lay to leeward, between them and the Spanish coast, about 10 to 12 miles away to the east by south (magnetic) of the Victory, heading south. The Africa had lost touch in the night and was well away to the north. Within the next hour (05:40 to 07:00 by the different ships' clocks) Nelson signalled No. 72 (form the order of sailing in two columns), No. 76 with the compass flag ENE (bear up and sail large on the course shown) and No. 13 (prepare for battle), and soon after No. 76 again with the compass flag East (06:42 to 07:00 by the logs); the ships bore up one after another and made for their flagships' wakes, so the two columns took about two to three hours to form.",
     "position": "Cape Trafalgar bore E by S (magnetic) about seven leagues (21 nautical miles) from the British fleet; with a variation of about 20–21° W that is about 080° true, which puts the fleet roughly 21 nm a little south of west of the Cape (about 36°07′N 6°28′W, ±6′; computed, not observed). The centre of the Combined Fleet bore about E by S (magnetic), about 080° true, 10–12 nm from the Victory; its line ran roughly NNE–SSW (magnetic) and stood between the British and the coast.",
     "heading": "N by E (magnetic), about 350° true, on the larboard tack, under easy sail (reefed topsails and foresail), wind light from about WNW to W (magnetic). After the bear-up signals (06:50 by the Naiad's clock, 06:00–06:15 by most others) the fleet steered ENE (magnetic, about 046° true) and from about 07:00–08:00 E by N to E (magnetic, about 058°–069° true), at 2–3 knots.",
     "formation": "Loose cruising order, not columns: ships one to four miles apart, in two irregular groups (French observers: 'without order', 'in groups', 'in line abreast by groups'). The heavy three-deckers Britannia, Prince and Dreadnought had been allowed to keep station as convenient; Africa was away to the north and Defence was still on the chain of look-out ships. The columns formed while running down. British logs speak of two divisions from 06:40 (Spartiate) and 08:00 (Ajax); allied observers reported two columns at times from shortly after 07:00 (the Montañés's report) and after 08:30 (the Furet) to 10:00 (the Thémis) and 10:30 (Philibert, who like the Achille's officers first saw what looked like three columns). Desbrière concludes that the division into two groups or columns was plain only between 09:00 and 10:00 (dawn.variants, dawn.twoColumnsSeen).",
@@ -1255,18 +1255,21 @@
     }
   },
   "noon": {
-    "summary": "About noon (fleet-average time) the two columns were running down under every stitch of sail, including studding sails, at 1½–3 knots in a dying westerly breeze with a heavy swell. They headed about east (magnetic) and converged slightly on the enemy's centre. The Royal Sovereign, well ahead of her own column, was within gunshot of the enemy line and about two miles SE (magnetic) of the Victory; the Fougueux opened fire on her at about noon and she broke through astern of the Santa Ana at about 12:10 (James), raking her. The Victory, still about a mile or more off, steered at first for the bow of the Santísima Trinidad, came under the fire of the van from about 12:20 and broke through astern of the Bucentaure at about 12:45–13:00, falling aboard the Redoutable. The rear ships of both columns were still miles astern; some engaged two to three hours after their leaders.",
+    "summary": "About noon (fleet-average time) the two columns were running down under every stitch of sail, including studding sails, at 1½–3 knots in a dying westerly breeze with a heavy swell. They headed about east (magnetic) and converged slightly on the enemy's centre. The Royal Sovereign, well ahead of her own column, was within gunshot of the enemy line, about 0.8 nm almost due south of the Victory on Tizard's to-scale plan of 1913 (James: about two miles SE, magnetic); the Fougueux opened fire on her at about noon and she broke through astern of the Santa Ana at about 12:10 (James), raking her. The Victory, still about a mile or more off, steered at first for the bow of the Santísima Trinidad, came under the fire of the van from about 12:20 and broke through astern of the Bucentaure at about 12:45–13:00, falling aboard the Redoutable. The rear ships of both columns were still miles astern; some engaged two to three hours after their leaders.",
     "facts": [
       {
         "field": "noon.royalSovereignFromVictory",
-        "value": "When the Fougueux opened fire (about noon by James's average), the Royal Sovereign bore SE (magnetic) about two miles from the Victory, with her second astern, the Belleisle, about three-quarters of a mile behind her (James words it as the Royal Sovereign bearing W by S from the Belleisle, Clowes as nearly W; taken literally that would put the Belleisle ahead of her leader, so it is read here as the Belleisle's bearing from the Royal Sovereign, which fits the Belleisle's log and Collingwood's journal). SE magnetic ≈ 114° true.",
+        "value": "On Tizard's to-scale plan of the ships at noon (1913; his noon is the moment the Royal Sovereign opened fire), the Royal Sovereign lies 0.82 nm at 172° true from the Victory, almost due south, with the Belleisle about 0.19 nm astern of her, as the Belleisle's log has it (two cables). James's reading: when the Fougueux opened fire (about noon by James's average), the Royal Sovereign bore SE (magnetic) about two miles from the Victory, with her second astern, the Belleisle, about three-quarters of a mile behind her (James words it as the Royal Sovereign bearing W by S from the Belleisle, Clowes as nearly W; taken literally that would put the Belleisle ahead of her leader, so it is read here as the Belleisle's bearing from the Royal Sovereign, which fits the Belleisle's log and Collingwood's journal). SE magnetic ≈ 114° true.",
         "sources": [
+          "rusi1913 plan (measured: 0.82 nm at 172° true)",
+          "rusi1913 pp. 1503-1505 (how the plan was made)",
+          "nrs2 238 (Belleisle: two cables from the Royal Sovereign at noon)",
           "james3 394",
           "nicolas7 151 (quoting James)",
           "clowes5 136 (SE by S, about two miles; Belleisle nearly W, ¾ mile)"
         ],
         "confidence": "medium",
-        "note": "Nicolas and Clowes follow James, so this is in effect one witness; no British log gives the bearing directly."
+        "note": "Tizard's place is chosen (positions-british.md C8): it agrees with the Belleisle's journal and with the SW bearing signalled to the Belleisle, and the lead ships' arrival times fit it. Nicolas and Clowes follow James, so his two miles SE is in effect one witness, kept as the alternative."
       },
       {
         "field": "noon.belleisleFromRoyalSovereign",
@@ -1563,6 +1566,10 @@
         "field": "noon.distanceBetweenColumns",
         "readings": [
           {
+            "value": "the Royal Sovereign 0.82 nm at 172° true from the Victory; the columns nearly parallel and about 0.75-0.8 nm apart from head to tail (Tizard's to-scale noon plan)",
+            "sources": ["rusi1913 plan (measured)"]
+          },
+          {
             "value": "Royal Sovereign SE about 2 miles from the Victory (at the first shot)",
             "sources": ["james3 394", "nicolas7 151"]
           },
@@ -1575,8 +1582,8 @@
             "sources": ["corbett 196n", "desbriere 181", "colomb 11"]
           }
         ],
-        "chosen": "About 1½ miles apart abeam, with the Royal Sovereign about 1–1½ miles ahead of the Victory along the line of advance (derived from 2 miles at SE magnetic and a mean course of about ENE true)",
-        "why": "The 2-mile figure is the only measured one; resolving it along and across a mean course of about 065°–070° true gives about 1.4 nm across and 1.4 nm ahead, which matches the Signal Book's 1½ miles. Derived here; medium–low confidence."
+        "chosen": "About 0.75-0.8 nm apart and nearly parallel, the Royal Sovereign 0.8 nm almost due south of the Victory (Tizard's plan); James's two miles SE, resolved to about 1½ miles abeam and 1-1½ miles ahead, is the alternative",
+        "why": "Session 47 (positions-british.md C8): Tizard plotted every British ship to scale from the logs and checked them by bearings between ships; James's figure is one averaged narrative. Before: The 2-mile figure is the only measured one; resolving it along and across a mean course of about 065°–070° true gives about 1.4 nm across and 1.4 nm ahead, which matches the Signal Book's 1½ miles. Derived here; medium–low confidence."
       }
     ]
   },
@@ -1647,10 +1654,12 @@
         "sources": [
           "nicolas7 60 (Nelson's letter)",
           "nicolas7 70–71n (Duff to his wife, 1 Oct)",
-          "corbett 330 (explained verbally when they assembled to greet him)"
+          "corbett 330 (explained verbally when they assembled to greet him)",
+          "codrington1 p. 51 (letters of 29-30 Sept: part of the captains dined in the Victory on the 29th; on the 30th a signal called on board all who had not dined the day before)",
+          "mahan pp. 693-694 (half the captains each day; probably after Codrington)"
         ],
         "confidence": "medium",
-        "note": "The often-repeated division of the captains into two dinners on the 29th and 30th was not found in the sources read."
+        "note": "The division of the captains into two dinners on the 29th and 30th, not found in session 45's sources, is in Codrington's letters, which Mahan probably follows (session 47, docs/research/scene-03/memorandum.md C26; medium for the dinner arrangements)."
       },
       {
         "field": "plan.keatsConversation",
@@ -1706,17 +1715,18 @@
       },
       {
         "field": "plan.debate1905to1913",
-        "value": "In the centenary debate Colomb argued the British bore up together into lines of bearing (the memorandum carried out); Newbolt that the lee division changed from column to line of bearing while the weather division kept line ahead; Corbett that both attacked in line ahead and that this was a deliberate change of minor tactics. The Admiralty then appointed a committee whose report (Cd. 7120, HMSO 1913) is catalogued under Admiral Sir Cyprian Bridge and is said to include plans by Captain T. H. Tizard drawn to scale; a 1913 review is reported to have read it as showing that Nelson did not throw over his plan on the day. Neither the report nor the review was read here.",
+        "value": "In the centenary debate Colomb argued the British bore up together into lines of bearing (the memorandum carried out); Newbolt that the lee division changed from column to line of bearing while the weather division kept line ahead; Corbett that both attacked in line ahead and that this was a deliberate change of minor tactics. The Admiralty then appointed a committee (Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance and Professor C. H. Firth, with W. G. Perrin, the Admiralty Librarian, as secretary), whose report (Cd. 7120, HMSO 1913) includes plans by Captain T. H. Tizard plotted from the logs; a 1913 review is reported to have read it as showing that Nelson did not throw over his plan on the day. The report's text and Tizard's noon plan were read in session 47 in their reprint in the Journal of the Royal United Service Institution; its appendices and its other plans, and the review, were not.",
         "sources": [
           "colomb 9–12",
           "newbolt 83–93",
           "corbett 344–346, 361n, 363n",
           "rasor-2965 (catalogue entry)",
           "spectator-1913 (search summary only)",
-          "rmg-44563 (library catalogue: HMSO 1913, 107 pp., 3 folding plans; no members named)"
+          "rmg-44563 (library catalogue: HMSO 1913, 107 pp., 3 folding plans; no members named)",
+          "rusi1913 p. 1504 (the committee and its secretary)"
         ],
-        "confidence": "low",
-        "note": "The committee's membership beyond Bridge and its conclusions are unverified; the draft's list of members (Custance, Firth, the Admiralty Librarian) was not found in anything read and has been removed. The Royal Museums Greenwich catalogue confirms the report's existence and extent but names no members."
+        "confidence": "medium",
+        "note": "Session 45 could not verify the members and removed the draft's list; the reprint confirms it (session 47, docs/research/scene-03/oob-open.md C11). The committee's findings on the approach are in docs/research/scene-03/oob-open.md and positions-british.md."
       },
       {
         "field": "plan.diagramsByHour",
@@ -1984,11 +1994,23 @@
     "gazette-15858-pages": {
       "cite": "London Gazette Extraordinary no. 15858, 6 Nov 1805, printed pp. 1365–1368 (dispatch opening p. 1365; signed list of the order of attack p. 1366).",
       "url": "https://www.thegazette.co.uk/London/issue/15858/page/1365"
+    },
+    "rusi1913": {
+      "cite": "Report of the Admiralty committee on the evidence for the tactics employed by Nelson at Trafalgar (Cd. 7120, 1913; Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance, Professor C. H. Firth; W. G. Perrin, secretary), reprinted as ‘Nelson’s Trafalgar Tactics’, Journal of the Royal United Service Institution, vol. 57, no. 429 (November 1913), pp. 1504–1516, with Captain T. H. Tizard's plan of the ships at noon on 21 October 1805 on a folding leaf after p. 1516",
+      "url": "https://archive.org/details/sim_rusi-journal_1913-11_57_429"
+    },
+    "codrington1": {
+      "cite": "Lady Bourchier (ed.), Memoir of the Life of Admiral Sir Edward Codrington, vol. I, London, 1873",
+      "url": "https://archive.org/details/cu31924087998500"
+    },
+    "mahan": {
+      "cite": "A. T. Mahan, The Life of Nelson, the Embodiment of the Sea Power of Great Britain, 2nd ed., revised, one volume, London: Low, Marston, 1899",
+      "url": "https://archive.org/details/lifenelsonembod01mahagoog"
     }
   },
   "notFound": [
     "The independent check (formation-gb.check.json) did not exist when this file was adjudicated; every ruling below rests on the adjudicator's own re-reading of the cited pages.",
-    "The 1913 Admiralty committee report (Cd. 7120), Captain Tizard's plans, the Spectator review of 25 Oct 1913 and the New Zealand newspaper reports of October–December 1913: searched on archive.org, HathiTrust and the web; the Spectator and Papers Past pages returned nothing readable. Only a catalogue entry (Bridge as editor) was read. The committee's members beyond Bridge and its findings are unverified.",
+    "The 1913 Admiralty committee report (Cd. 7120), Captain Tizard's plans, the Spectator review of 25 Oct 1913 and the New Zealand newspaper reports of October–December 1913: searched on archive.org, HathiTrust and the web; the Spectator and Papers Past pages returned nothing readable. Only a catalogue entry (Bridge as editor) was read. The committee's members beyond Bridge and its findings are unverified. (Session 47: the report's text and Tizard's noon plan were found and read in the reprint in the Journal of the Royal United Service Institution, rusi1913, which names the committee; its appendices and its plans at midnight and at 6 a.m. were not found.)",
     "The Victory's own clock time for signals 72, 76 and 13: her log gives none; James's 06:40 and 06:50 are the Naiad's times.",
     "The Naiad's signal table also lists No. 92 at 10:00 (shorten sail and carry as little sail as possible, general, with a substitute pendant) and Nos. 420 and 642 to the Royal Sovereign at 10:50; they are not in Corbett's schedule pages checked and their purpose on the day was not found, so they are left out of the signals list.",
     "The French reports of the Neptune and the Fougueux that saw the British forming a line of bearing before the columns (Desbrière annexes 192, 214) were not read; known only through corbett 363n.",
@@ -2000,7 +2022,7 @@
     "The Magendie sketches (Desbrière, opposite p. 186) and the Prigny plan were not viewed as images; described from the OCR captions and Corbett.",
     "The courses of most British ships (Neptune, Conqueror, Orion, Royal Sovereign, Tonnant, Swiftsure, Prince, Dreadnought) come from Corbett's reading of master's logs not printed in NRS II; not checked against the originals.",
     "A measured distance between the two columns at any time: none found; the 2-mile Victory–Royal Sovereign figure is James's, followed by Nicolas and Clowes.",
-    "Recheck: the 1913 committee report (Cd. 7120) is still unread; the Royal Museums Greenwich catalogue (rmg-44563) and two Rasor entries were read, but the Spectator review and the Papers Past pages (Dominion 22 and 24 Oct, NZ Times 23 Oct, Press 3 Dec 1913) returned no readable text. Members and findings remain unverified.",
+    "Recheck: the 1913 committee report (Cd. 7120) is still unread; the Royal Museums Greenwich catalogue (rmg-44563) and two Rasor entries were read, but the Spectator review and the Papers Past pages (Dominion 22 and 24 Oct, NZ Times 23 Oct, Press 3 Dec 1913) returned no readable text. Members and findings remain unverified. (Session 47: the report's text and Tizard's noon plan were found and read in the reprint in the Journal of the Royal United Service Institution, rusi1913, which names the committee; its appendices and its plans at midnight and at 6 a.m. were not found.)",
     "The Nicolas plan (Nicolas VII, p. 301) and the Naval Chronicle plate were not re-viewed at the recheck; Britannia's fourth place in them is taken from corbett 452–453 (and navchron14 plate CXCIII as read before)."
   ],
   "groupNotes": "Clocks: every time is the clock of the ship that logged it; on 21 October they differ by up to an hour. Victory's own times were, by James's account, written up the next day after the two men keeping her minutes were killed (james3 399n), the NRS editor suspects their round minutes (nrs2 141), and they run early (her log has the enemy firing on the Royal Sovereign at 11:30); Téméraire's clock was about 20 minutes ahead of Victory's (corbett 383n); the Spartiate's minutes were taken by a watch 34 minutes fast (her journal, via nicolas7 168). James uses an average of the logs. Directions: all log bearings, courses and winds are magnetic; variation about 20–21° W, so true = magnetic − about 21° (E by S magnetic ≈ 080° true; ENE ≈ 046°; E by N ≈ 058°; E ≈ 069°; SE ≈ 114°). Distances in nautical miles; 1 league = 3 nm; 1 cable ≈ 200 yards (one-tenth of a mile). Dependence between sources: James's morning signal times (06:40, 06:50) are the Naiad's clock, not the Victory's; Clowes's table of the columns copies James's table of losses (james3 442–443n); Nicolas's narrative of the battle adopts James's text and his column lists follow Collingwood's Gazette list with Belleisle and Mars swapped; Clowes follows James for the noon geometry; the Naval Chronicle and Craig plans may derive from the same drawing at the Admiralty (Corbett 450–452); Newbolt reprints Collingwood's list. The two lists treated as independent are Collingwood's signed list (Gazette) and Lieutenant Barclay's list in the Britannia's journal. Order: places are the order at about noon, when the columns ran in; the column formed only gradually after 06:40–07:00, and in the lee column the order after the seventh ship was fluid because of the line-of-bearing signals. For the animation: at dawn, two loose groups heading N by E 10–12 nm west of a north–south enemy line; bear-up at 06:00–06:50 to ENE then E (magnetic); by 09:00 two V-shaped groups; from about 10:00 two lines, the weather one in line ahead astern of the Victory, the lee one steepening into an echelon on the Royal Sovereign's starboard quarter; at noon the heads about 1½ nm apart abeam, the Royal Sovereign about 1–1½ nm further forward, converging slightly on the enemy's centre at 1½–3 knots; the Royal Sovereign breaks through about 12:10, the Victory about 13:00 by James (12:20–12:45 by other clocks). The French wording quoted in the dawn facts is short public-domain period text (1805 reports printed 1907); all other text is paraphrase. Key pages were read as page images: Barclay's table in the Britannia's journal (NRS II), Corbett's signal schedule (pp. 455–463) and Clowes V 131.",
@@ -2689,6 +2711,140 @@
         "james3 442–443n"
       ],
       "stage": "reconcile-stations"
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.summary",
+      "ruling": "reconcile",
+      "decision": "At first light the 27 British ships of the line were still in their loose night cruising order, heading north by east (magnetic) on the larboard tack under easy sail, spread over several miles in two straggling groups. The Combined Fleet lay to leeward, between them and the Spanish coast, about 10 to 12 miles away to the east by south (magnetic) of the Victory, heading south. The Africa had lost touch in the night and was well away to the north. Within the next hour (05:40 to 07:00 by the different ships' clocks) Nelson signalled No. 72 (form the order of sailing in two columns), No. 76 with the compass flag ENE (bear up and sail large on the course shown) and No. 13 (prepare for battle), and soon after No. 76 again with the compass flag East (06:42 to 07:00 by the logs); the ships bore up one after another and made for their flagships' wakes, so the two columns took about two to three hours to form.",
+      "why": "Session 47, docs/research/scene-03/signals.md C2-C6 and the ruling: the summary listed No. 13 before No. 76 with ENE; every log with both No. 76s puts the ENE one before No. 13 and the East one after it, and its 06:50 is the Naiad's time for the second No. 76.",
+      "sources": [
+        "corbett 455-456 (the schedule; the Belleisle, Bellerophon, Ajax and Defiance)",
+        "corbett 366n (the Ajax alone logs both correctly)",
+        "nicolas7 pp. 145n-146"
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "noon.facts.0",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "noon.royalSovereignFromVictory",
+        "value": "On Tizard's to-scale plan of the ships at noon (1913; his noon is the moment the Royal Sovereign opened fire), the Royal Sovereign lies 0.82 nm at 172° true from the Victory, almost due south, with the Belleisle about 0.19 nm astern of her, as the Belleisle's log has it (two cables). James's reading: when the Fougueux opened fire (about noon by James's average), the Royal Sovereign bore SE (magnetic) about two miles from the Victory, with her second astern, the Belleisle, about three-quarters of a mile behind her (James words it as the Royal Sovereign bearing W by S from the Belleisle, Clowes as nearly W; taken literally that would put the Belleisle ahead of her leader, so it is read here as the Belleisle's bearing from the Royal Sovereign, which fits the Belleisle's log and Collingwood's journal). SE magnetic ≈ 114° true.",
+        "sources": [
+          "rusi1913 plan (measured: 0.82 nm at 172° true)",
+          "rusi1913 pp. 1503-1505 (how the plan was made)",
+          "nrs2 238 (Belleisle: two cables from the Royal Sovereign at noon)",
+          "james3 394",
+          "nicolas7 151 (quoting James)",
+          "clowes5 136 (SE by S, about two miles; Belleisle nearly W, ¾ mile)"
+        ],
+        "confidence": "medium",
+        "note": "Tizard's place is chosen (positions-british.md C8): it agrees with the Belleisle's journal and with the SW bearing signalled to the Belleisle, and the lead ships' arrival times fit it. Nicolas and Clowes follow James, so his two miles SE is in effect one witness, kept as the alternative."
+      },
+      "why": "Session 47, docs/research/scene-03/positions-british.md C8 (ruling): Tizard's to-scale plot from all the logs, checked by bearings between ships, chosen over James's averaged narrative; James kept as the alternative",
+      "sources": [
+        "rusi1913 plan",
+        "rusi1913 pp. 1503-1505",
+        "nrs2 238",
+        "james3 394"
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "noon.variants.3",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "noon.distanceBetweenColumns",
+        "readings": [
+          {
+            "value": "the Royal Sovereign 0.82 nm at 172° true from the Victory; the columns nearly parallel and about 0.75-0.8 nm apart from head to tail (Tizard's to-scale noon plan)",
+            "sources": ["rusi1913 plan (measured)"]
+          },
+          {
+            "value": "Royal Sovereign SE about 2 miles from the Victory (at the first shot)",
+            "sources": ["james3 394", "nicolas7 151"]
+          },
+          {
+            "value": "SE by S about 2 miles",
+            "sources": ["clowes5 136"]
+          },
+          {
+            "value": "Regulation interval 1½ miles (plate: 1 mile)",
+            "sources": ["corbett 196n", "desbriere 181", "colomb 11"]
+          }
+        ],
+        "chosen": "About 0.75-0.8 nm apart and nearly parallel, the Royal Sovereign 0.8 nm almost due south of the Victory (Tizard's plan); James's two miles SE, resolved to about 1½ miles abeam and 1-1½ miles ahead, is the alternative",
+        "why": "Session 47 (positions-british.md C8): Tizard plotted every British ship to scale from the logs and checked them by bearings between ships; James's figure is one averaged narrative. Before: The 2-mile figure is the only measured one; resolving it along and across a mean course of about 065°–070° true gives about 1.4 nm across and 1.4 nm ahead, which matches the Signal Book's 1½ miles. Derived here; medium–low confidence."
+      },
+      "why": "Session 47, docs/research/scene-03/positions-british.md C8 (ruling): Tizard's to-scale plot from all the logs, checked by bearings between ships, chosen over James's averaged narrative; James kept as the alternative",
+      "sources": ["rusi1913 plan", "james3 394"]
+    },
+    {
+      "id": "noon",
+      "field": "noon.summary",
+      "ruling": "reconcile",
+      "decision": "About noon (fleet-average time) the two columns were running down under every stitch of sail, including studding sails, at 1½–3 knots in a dying westerly breeze with a heavy swell. They headed about east (magnetic) and converged slightly on the enemy's centre. The Royal Sovereign, well ahead of her own column, was within gunshot of the enemy line, about 0.8 nm almost due south of the Victory on Tizard's to-scale plan of 1913 (James: about two miles SE, magnetic); the Fougueux opened fire on her at about noon and she broke through astern of the Santa Ana at about 12:10 (James), raking her. The Victory, still about a mile or more off, steered at first for the bow of the Santísima Trinidad, came under the fire of the van from about 12:20 and broke through astern of the Bucentaure at about 12:45–13:00, falling aboard the Redoutable. The rear ships of both columns were still miles astern; some engaged two to three hours after their leaders.",
+      "why": "Session 47, docs/research/scene-03/positions-british.md C8 (ruling): Tizard's to-scale plot from all the logs, checked by bearings between ships, chosen over James's averaged narrative; James kept as the alternative",
+      "sources": ["rusi1913 plan", "james3 394"]
+    },
+    {
+      "id": "plan",
+      "field": "plan.facts.6",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "plan.meeting29to30Sep",
+        "value": "Nelson explained his plan to the admirals and captains in person after taking command (29–30 September); Captain Duff of the Mars wrote on 1 October that he had dined with Nelson ‘yesterday’ (30 September).",
+        "sources": [
+          "nicolas7 60 (Nelson's letter)",
+          "nicolas7 70–71n (Duff to his wife, 1 Oct)",
+          "corbett 330 (explained verbally when they assembled to greet him)",
+          "codrington1 p. 51 (letters of 29-30 Sept: part of the captains dined in the Victory on the 29th; on the 30th a signal called on board all who had not dined the day before)",
+          "mahan pp. 693-694 (half the captains each day; probably after Codrington)"
+        ],
+        "confidence": "medium",
+        "note": "The division of the captains into two dinners on the 29th and 30th, not found in session 45's sources, is in Codrington's letters, which Mahan probably follows (session 47, docs/research/scene-03/memorandum.md C26; medium for the dinner arrangements)."
+      },
+      "why": "Session 47, docs/research/scene-03/memorandum.md C26 (ruling): Codrington's letters give the two dinners.",
+      "sources": ["codrington1 p. 51", "mahan pp. 693-694"]
+    },
+    {
+      "id": "plan",
+      "field": "plan.facts.12",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "plan.debate1905to1913",
+        "value": "In the centenary debate Colomb argued the British bore up together into lines of bearing (the memorandum carried out); Newbolt that the lee division changed from column to line of bearing while the weather division kept line ahead; Corbett that both attacked in line ahead and that this was a deliberate change of minor tactics. The Admiralty then appointed a committee (Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance and Professor C. H. Firth, with W. G. Perrin, the Admiralty Librarian, as secretary), whose report (Cd. 7120, HMSO 1913) includes plans by Captain T. H. Tizard plotted from the logs; a 1913 review is reported to have read it as showing that Nelson did not throw over his plan on the day. The report's text and Tizard's noon plan were read in session 47 in their reprint in the Journal of the Royal United Service Institution; its appendices and its other plans, and the review, were not.",
+        "sources": [
+          "colomb 9–12",
+          "newbolt 83–93",
+          "corbett 344–346, 361n, 363n",
+          "rasor-2965 (catalogue entry)",
+          "spectator-1913 (search summary only)",
+          "rmg-44563 (library catalogue: HMSO 1913, 107 pp., 3 folding plans; no members named)",
+          "rusi1913 p. 1504 (the committee and its secretary)"
+        ],
+        "confidence": "medium",
+        "note": "Session 45 could not verify the members and removed the draft's list; the reprint confirms it (session 47, docs/research/scene-03/oob-open.md C11). The committee's findings on the approach are in docs/research/scene-03/oob-open.md and positions-british.md."
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C11 and positions-british.md C18 (rulings): the report's text and noon plan were found and read in the RUSI reprint, which names the committee.",
+      "sources": ["rusi1913 p. 1504"]
+    },
+    {
+      "id": "notFound",
+      "field": "notFound.1",
+      "ruling": "reconcile",
+      "decision": "The 1913 Admiralty committee report (Cd. 7120), Captain Tizard's plans, the Spectator review of 25 Oct 1913 and the New Zealand newspaper reports of October–December 1913: searched on archive.org, HathiTrust and the web; the Spectator and Papers Past pages returned nothing readable. Only a catalogue entry (Bridge as editor) was read. The committee's members beyond Bridge and its findings are unverified. (Session 47: the report's text and Tizard's noon plan were found and read in the reprint in the Journal of the Royal United Service Institution, rusi1913, which names the committee; its appendices and its plans at midnight and at 6 a.m. were not found.)",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C11 and positions-british.md C18 (rulings).",
+      "sources": ["rusi1913 p. 1504"]
+    },
+    {
+      "id": "notFound",
+      "field": "notFound.13",
+      "ruling": "reconcile",
+      "decision": "Recheck: the 1913 committee report (Cd. 7120) is still unread; the Royal Museums Greenwich catalogue (rmg-44563) and two Rasor entries were read, but the Spectator review and the Papers Past pages (Dominion 22 and 24 Oct, NZ Times 23 Oct, Press 3 Dec 1913) returned no readable text. Members and findings remain unverified. (Session 47: the report's text and Tizard's noon plan were found and read in the reprint in the Journal of the Royal United Service Institution, rusi1913, which names the committee; its appendices and its plans at midnight and at 6 a.m. were not found.)",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C11 and positions-british.md C18 (rulings).",
+      "sources": ["rusi1913 p. 1504"]
     }
   ]
 }

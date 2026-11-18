@@ -18,7 +18,7 @@ Research notes for Scene 1 ("Dawn"). They cover positions, the sun, moon and sky
 
 1. **Geometry at first light.**
    - The British fleet was about 20–21 nm west of Cape Trafalgar by the dawn log estimates. The Cape bore "E by S about seven leagues". The logs' noon distances do not fit well with this (fact-check F-12), so the real distance may have been greater.
-   - The Combined Fleet lay between them and the coast, 9–12 nm east of Victory. It was strung out north–south over about 5 nm and heading south.
+   - The Combined Fleet lay between them and the coast, 9–12 nm east of Victory. It was strung out north–south over about 5 nm and heading south. *Corrected by scene 3's research (session 47): the 5 nm is James's figure for a regular line with a cable between ships (§5.2), a computation rather than an observation. No observed length at dawn was found; Dumanoir, at seven, saw the fleet in a fairly compact clump (`scene-03/positions-allied.md` C3; `scene-03/oob-open.md` C19).*
    - The Spanish coast lay about 10–12 nm beyond the Combined Fleet by the British bearings and Villeneuve's "four leagues" to the Cape. Dumanoir put the land 6–8 leagues (18–24 nm) away (fact-check F-13).
    - Confidence: High for the layout (British to the west, the enemy between them and the coast). Medium for the distances. *(Downgraded from High by the fact-check.)*
 2. **Sunrise.**
@@ -26,7 +26,7 @@ Research notes for Scene 1 ("Dawn"). They cover positions, the sun, moon and sky
    - Twilight: civil dawn was at 06:01 and nautical dawn at 05:31. The logs' "daylight" and first sightings fall at 05:30–06:10, between the two (fact-check F-5).
    - Direction: the sunrise azimuth was 102.5° true. That is E by S, 12.5° south of east, and not quite ESE (112.5°).
    - Confidence: High (computed; matches USNO and, in the fact-check, JPL Horizons DE441).
-3. **The sun and the enemy line.** After correcting the log bearings for variation, the sun rose about 10–15° south of the southern end of the enemy line, which was their van at dawn. Place the disc at or just beyond the right-hand end of the enemy silhouettes, not in the middle of them. Confidence: Medium.
+3. **The sun and the enemy line.** After correcting the log bearings for variation, the sun rose about 8–10° south of the southern end of the enemy line, which was their van at dawn. Place the disc at or just beyond the right-hand end of the enemy silhouettes, not in the middle of them. Confidence: Medium. *Corrected by scene 3's research (session 47): this note gave 10–15°, which its own span (066°–095°, §6 item 1) does not bear out: that span gives about 7.5°. Recomputed, about 9° with the enemy 11 nm off, 10° at 12 nm and 8° at 10 nm, less if the line was nearer (6° at 9 nm) (`scene-03/weather-light.md` C20). The advice for the disc stands.*
 4. **Moon.**
    - It was a waning crescent, about 2 % lit, 31 h before new moon.
    - It rose about 05:19 LAT at azimuth 101° and stood about 12° high (azimuth 112°) at sunrise.
@@ -69,6 +69,7 @@ Research notes for Scene 1 ("Dawn"). They cover positions, the sun, moon and sky
     - Confidence: High.
 11. **Victory's sail.**
     - Until about 06:40–06:50 (James's and Nicolas's times), she steered N by E under reefed topsails and foresail. Her master's log is consistent with this: the course column has N by E at 05:00 and 06:00 and ENE at 07:00 (NRS II 183).
+    - *Corrected by scene 3's research (session 47): James's and Nicolas's 6.40 and 6.50 are the frigate Naiad's times, not the Victory's (§4.3). The Victory's log has her bear up and make sail at 6, about 6.00 fleet time (scene 3's story clock: the middle of the British logs, taken as local apparent time), before sunrise at 06:27. So at sunrise she was most likely already running ENE with her reefs out and studding sails and royals set (`scene-03/signals.md` C2; `scene-03/look-british.md` C21, C22).*
     - On bearing up she "shook the reefs out of her topsails, set steering-sails, and royals" (her log, as given by Nicolas). Later accounts have her studding sails set "on both sides".
     - The brief's rig, which has no studding sails, under-dresses her for the morning approach. This is a decision for the owner (section 7, item 9).
     - Confidence: High.
@@ -311,6 +312,7 @@ Sun's declination −10.56°; equation of time +15.2 min (the sun runs fast).
     - Victory's master's log records the first sighting "At 6", later than most ships.
     - Its course column changes from N by E to ENE between the 06:00 and 07:00 entries, which fits James's 06:50 (NRS II 183).
     - No independent clock comparison exists.
+  - *Corrected by scene 3's research (session 47): the 06:40–06:50 are the frigate Naiad's times, not the Victory's (§4.3), so they say nothing of the Victory's clock, and the lag argued here has no ground in the morning. Set against the middle of the fleet's logs, her morning times agree and her noon times run about half an hour slow; whether her clock was put back or her noon entries are wrong is not settled (`scene-03/signals.md` C1, C2; `scene-03/continuity.md` C2).*
 - **Log dating (relevant if anyone quotes logs).** In 1805 the nautical day ran from noon to noon, 12 hours ahead of the civil day. The morning of civil 21 October therefore appears under "21st, a.m." and the battle under "22nd October p.m." in many logs.
   - An Admiralty circular of 11 October 1805 changed logs to the civil day, but it reached the fleet too late for Trafalgar. Nelson's private diary used civil time.
   - Sources: Hinks 1935, quoting the 1913 Admiralty Trafalgar Committee; A. Bond (Pen & Sword blog). Bond also notes a dating error in Victory's log.
@@ -374,8 +376,8 @@ Recommendation: leave the moon out. If it is drawn, use a hairline crescent low 
 
 | Source | Wind at dawn or morning | True (variation 21° W) |
 |---|---|---|
-| Victory's log (as given by Corbett) | "steady at north-west ... up to noon" | about WNW |
-| Victory, master's log (Thomas Atkinson), hourly wind column (NRS II 183–184; added in fact-check) | 01:00 NW; 02:00 WNW; 05:00 NW by W; 08:00 NW, then unchanged to noon; 13:00 WNW | about WNW |
+| Thursfield (1909), from the Victory's log, as Corbett reports him in order to dispute him (p. 361n) | "steady at north-west ... up to noon" (*relabelled by scene 3's research, session 47: Thursfield's assumption, not Corbett's reading of the log; `scene-03/weather-light.md` C5*) | about WNW |
+| Victory, master's log (Thomas Atkinson), hourly wind column (NRS II 183–184; added in fact-check) | 01:00 NW; 02:00 WNW; 05:00 NW by W; 07:00 NW, then unchanged to noon; 13:00 WNW (*07:00 corrected from 08:00 by scene 3's research, session 47: the change to NW is entered against 7 on the page images; `scene-03/weather-light.md` C5*) | about WNW |
 | James III 389 | "a light breeze from west-north-west" | about W |
 | Nicolas VII 137 | "having the wind from the W.N.W." (at 04:00) | about W |
 | Nicolas VII 151 | "very light from the N.W." (approach) | about WNW |
@@ -407,7 +409,7 @@ Verdict: a light, shifting westerly. Magnetic directions run from WSW to NW, whi
   - *Corrected in fact-check (F-20): Victory's morning entry is "At 8, light breezes and cloudy".* This is the wording of both her master's log (NRS II 183) and the log printed by Nicolas (VII 153n). Her "Light airs and cloudy. Standing towards the enemy's van with all sail set" is the p.m. entry, from noon onwards (NRS II 184; the same wording is in Bond's transcription, under the nautical date).
   - "Inclinable to calm": Defence, Sirius, Bellerophon (all at 04:00).
   - "Moderate": Royal Sovereign ("Moderate breezes and fine weather"), Mars, Agamemnon.
-  - Spanish logs: "bonancible", which is moderate in later Spanish usage. Gravina's squadron was further south and west.
+  - Spanish logs: "bonancible", which is moderate in later Spanish usage. Gravina's squadron was further south and west (*west, to windward, on the Scipion's word alone, §5.2*). *Scene 3's research (session 47): the CLIWOC dictionary reads "bonancible" as force 4 in general usage of 1750–1850, not only later; but on 21 October the journals' own words and the ships' behaviour (barely steering, lying to) bear out force 1–2 (`scene-03/weather-light.md` C8; fact-check F-45).*
 - **Later in the morning** the wind fell: "inclinable to calm" (Revenge at 09:00; Defiance), and "the wind had gradually died away to a mere breath" (James III 397, at about 12:20).
 - **Beaufort equivalents** (the scale was devised by Beaufort in 1805–06; the terms predate it):
   - "Light airs" is force 1 (1–3 kn, "scaly ripples, no foam crests").
@@ -552,11 +554,13 @@ Sources: NRS *Logs of the Great Sea Fights* II; Desbrière pp. 232–233, 249 an
 
 James III 390 and Nicolas VII 137, using Victory's times: at 6.40 Victory signalled No. 72 (form the order of sailing in two columns) and No. 13 (prepare for battle), and at 6.50 No. 76 (bear up). She then bore up to the eastward, "shook the reefs out of her topsails, set steering-sails, and royals", and cleared for quarters.
 
+*Corrected by scene 3's research (session 47): these are not the Victory's times. James and Nicolas name no clock, and the Victory's logs give no signal times: her master's log has her see the enemy, bear up and make sail at 6. The only minute record Nicolas found is the frigate Naiad's signal log, with No. 13 at 6.40 and No. 76 at 6.50 and no No. 72 (Nicolas VII 146). Her 6.50 is the second No. 76, with compass East; in every log that has both, the first No. 76, with ENE, comes before No. 13. On fleet time (scene 3's story clock: the middle of the British logs, taken as local apparent time), the Victory bore up at about 6.00, her morning clock agreeing with the fleet's, and the fleet at about 6.00–6.15, the van first and the slow ships until about 6.45: before sunrise at 06:27. The 1913 committee printed a Victory log with signal times: No. 72 at 6.10, the first No. 76 (ENE) at 6.13, the second (East) at 6.46, the committee putting the alteration of course at about 6.45 (`scene-03/signals.md` C1, C2, C32; `scene-03/continuity.md` C2; `scene-03/positions-british.md` C4). The other occurrences of 06:40–06:50 in this note carry a pointer here.*
+
 The same signals in other logs show the clock spread:
 
 | Ship | No. 72 (order of sailing) | No. 76 (bear up) | No. 13 (prepare for battle) |
 |---|---|---|---|
-| Victory (James, Nicolas) | 06:40 | 06:50 | 06:40 |
+| James, Nicolas (the Naiad's times, not the Victory's; the Naiad logs no No. 72, and her No. 76 is the second, with East; *corrected in session 47*) | 06:40 | 06:50 | 06:40 |
 | Mars | 06:09 | 06:14 (compass ENE) | — |
 | Defiance | 06:00 | 06:15 (ENE) | 06:30 |
 | Ajax | 06:00 | 06:10 (ENE) | — |
@@ -608,7 +612,7 @@ The same signals in other logs show the clock spread:
 ### 4.6 Course and speed
 
 **Course:**
-- Before 06:40, Victory steered N by E (magnetic; about N by W true) on the larboard tack. Beatty: "stood on the larboard tack with their heads to the northward, carrying their topsails and foresails".
+- Before bearing up, Victory steered N by E (magnetic; about N by W true) on the larboard tack. *Corrected by scene 3's research (session 47): this read "Before 06:40"; she bore up at 6 by her log, about 6.00 fleet time, and the 06:40 is the Naiad's time (§4.3).* Beatty: "stood on the larboard tack with their heads to the northward, carrying their topsails and foresails".
 - After bearing up: ENE (signal 76 compass ENE), soon E. Sources: Bellerophon at 06:42; Collingwood "to bear up east"; Victory log "Bore up to the Eastwd".
 - Corbett gives a "mean course about east" (magnetic), with Orion's courses as an example: E by N at 07:00, E at 08:00, E by S at 09:00, ESE at noon.
 - True course: about NE at first, then about ENE (069°).
@@ -667,7 +671,7 @@ The same signals in other logs show the clock spread:
   - Wikipedia: a line nearly 5 miles (8 km) long by 11:00.
   - Overnight their lights stretched about 6 miles (Fraser).
 - **At dawn:**
-  - "In two irregular divisions" (Lt Browne, Victory). Gravina's squadron was to windward of the van.
+  - "In two irregular divisions" (Lt Browne, Victory). Gravina's squadron was to windward of the van. *Corrected by scene 3's research (session 47): that the squadron was at the head, the south end, is high; that it lay to windward rests on one explicit witness, the Scipion, low to medium. The Montañés gives no side, the night's manoeuvre had brought it down onto the leewardmost ship, and Epron's sketch at 7 shows no windward group (`scene-03/positions-allied.md` C3 and its ruling 5).*
   - "Much scattered" (Lucas).
   - "Mal formada" (Montañés).
 - **After wearing:**
@@ -709,12 +713,12 @@ The same signals in other logs show the clock spread:
 
 ## 6. Other things a knowledgeable viewer might check
 
-1. **Sun against the enemy line.** As corrected for variation in section 1.2, the enemy spanned about 066–095° true from the British, with its centre at about 080°. The sun rose at 102.5°, about 10–15° beyond the southern end. "Sun behind the enemy" holds for the glow. For the disc, put it at or just past the right-hand (southern) end of the line. If someone read the log bearings as true, the sun would sit behind the centre of the line, and that reading is wrong. Confidence: Medium.
+1. **Sun against the enemy line.** As corrected for variation in section 1.2, the enemy spanned about 066–095° true from the British, with its centre at about 080°. The sun rose at 102.5°, about 8–10° beyond the southern end (*corrected by scene 3's research, session 47: this read 10–15°; see §0 item 3*). "Sun behind the enemy" holds for the glow. For the disc, put it at or just past the right-hand (southern) end of the line. If someone read the log bearings as true, the sun would sit behind the centre of the line, and that reading is wrong. Confidence: Medium.
 2. **Side-view convention.** In a true north-facing view, east, the enemy line and the sun at 102.5° would all lie at or beyond the right edge of the frame. They are ahead of Victory, not abeam. Showing them on the right-hand horizon is the standard marine-painting convention, close to a panoramic mapping. The convention is fine, but it should be stated in decisions.md as a deliberate convention.
 3. **Light on Victory.** The low sun was ahead of her on the starboard bow: 102.5° true against a course of about 070° true, or 090° in the picture's convention. On the side facing the viewer, the light rakes from the right (forward). It picks out port lids and wales, and shadows fall aft (to the left).
    - *Fact-check (F-43): number corrected, conclusion unchanged.*
    - Victory's master's log gives E by N (magnetic) from 08:00, about 058° true. The sun at 102.5° was therefore about 45° on her starboard bow.
-   - At the moment of sunrise (06:27 LAT) she was probably still on N by E (about 350° true) before bearing up. The sun was then just abaft her starboard beam.
+   - At the moment of sunrise (06:27 LAT) she was probably still on N by E (about 350° true) before bearing up. The sun was then just abaft her starboard beam. *Corrected by scene 3's research (session 47): she bore up at 6 by her log, about 6.00 fleet time (§4.3), so at sunrise she was most likely already on ENE (about 047° true), with the sun forward of her starboard beam. The conclusion below stands.*
    - Either way the starboard side, the one the viewer sees, is the sunlit side.
    - **Sail faces** (derived for the ship researcher; Medium confidence). With the wind on the port quarter, square yards are braced slightly, with the lee (starboard) yardarms a little aft of square. From the starboard side the viewer therefore sees the forward faces of the sails, filled and bellied towards the bow. Those faces are the ones the sun lights.
    - **Headsails and spanker:** headsails are partly blanketed when running. The spanker would be swung out to starboard or brailed up; check with the ship research.
@@ -728,7 +732,7 @@ The same signals in other logs show the clock spread:
    - Lt Browne: "The Victory had the English colours and flag in five different places", during the approach.
    - So a White Ensign at the gaff at dawn is a mild anachronism. The vice-admiral's flag at the fore may or may not have been flying (section 7, item 11).
    - *Fact-check (F-35): the position is right, only the timing is in question.* After the spanker boom came in, about 1790, the ensign was hoisted at the peak, the outer end of the spanker gaff, and that stayed its place at sea (Perrin, *British Flags*, 1922). Colours were not normally kept flying at sea: the 1731 Regulations told captains "to husband the Ship's Colours, and not to keep them abroad in windy weather, the Pendant being a sufficient mark of distinction" (quoted by Perrin).
-6. **Masts.** British lower masts were painted yellow, including the hoops (Nicolas VII 131). The fleet had been painting "a la Nelson": "employed for this week past to paint the Ship a la Nelson, which most of the Fleet are doing" (Captain George Duff of HMS Mars, letter to his wife, 10 October 1805, quoted in Nicolas VII 71n). This feeds the ship spec.
+6. **Masts.** British lower masts were painted yellow, including the hoops (Nicolas VII 131). *Corrected by scene 3's research (session 47): Nicolas rests on Beatty (1807 and 1825, pp. 7–8), who has the British hoops yellow and the enemy's black, and Nelson ordering the Belleisle and Polyphemus on 19 October to paint theirs yellow. "The whole of the lower masts" is Nicolas's widening, and Badcock (Lovell 1879, p. 47) remembers instead an order on the day of battle to whitewash the fleet's hoops. Medium (`scene-03/look-british.md` C10).* The fleet had been painting "a la Nelson": "employed for this week past to paint the Ship a la Nelson, which most of the Fleet are doing" (Captain George Duff of HMS Mars, letter to his wife, 10 October 1805, quoted in Nicolas VII 71n). This feeds the ship spec.
 7. **A tidy column at dawn would be wrong** (section 4.2). Scattered ships are right; the two columns formed between about 07:00 and 09:00.
 8. **The crescent is a late-morning shape**, about 10:00–12:00. At dawn the enemy line was a ragged, roughly straight, north–south line heading south.
 9. **Sea surface.** Long, smooth swell with no whitecaps (force 1–2). The sun glitter is narrow and banded. Swell crests overtake Victory from astern: the stern lifts first. *Fact-check (F-20): "few or no whitecaps" is the safer wording.*
@@ -746,7 +750,7 @@ The same signals in other logs show the clock spread:
 
 1. **Distance to the enemy at daylight.**
    - Figures: 6–7 nm (Collingwood); Victory's master's log 10–12 at 06:00 and 9 at 08:00, or 10–11 and 9–10 in her log as printed by Nicolas *(corrected in fact-check F-16: the original note gave 9–10 as the daylight figure)*; 10–12 (James, Nicolas, Browne); about 12 (Beatty); 12 (Neptune, Britannia); 9 (Belleisle, an unnamed officer); 8 (Wheeler, "15 km").
-   - From the French: 2.5 leagues, 7.5 nm (Villeneuve); "about three leagues" (Algésiras); 4–5 miles (Gravina's squadron, which was to windward and so nearer); "dos leguas" (Montañés).
+   - From the French: 2.5 leagues, 7.5 nm (Villeneuve); "about three leagues" (Algésiras); 4–5 miles (Gravina's squadron, which was to windward and so nearer; *to windward on the Scipion's word alone, §5.2*); "dos leguas" (Montañés).
    - Euryalus, between the fleets, had them at 5–6 nm.
    - Use 9–12 nm from Victory.
 2. **Wind direction** (section 3.1).
@@ -758,14 +762,14 @@ The same signals in other logs show the clock spread:
    - Recorded times: 07:00 (Nelson's diary, "wearing in succession", which Corbett says was a misreading); 08:00 (Fraser, Gravina's log, Wikipedia); 08:30 (James, Algésiras); 08:55 (Spartiate); 10:00 (Euryalus, Collingwood).
    - Added in fact-check: about 07:20 (Beatty, "wore in succession about twenty minutes past seven"); 08:15 (Scipion, Desbrière p. 155); 09:30 (Le Tourneur of the Algésiras, Desbrière p. 227).
    - Completion: about 10:00 or later (James "near 10", Fraser "long past ten"). Wikipedia says it took nearly an hour and a half.
-5. **Clock spread for Nelson's signals.** The same signals are logged from 05:40 to 07:40 across ships (section 4.3). Victory's 06:40 and 06:50 are later than most. Sunrise at 06:27 LAT falls within this spread.
+5. **Clock spread for Nelson's signals.** The same signals are logged from 05:40 to 07:40 across ships (section 4.3). Victory's 06:40 and 06:50 are later than most. Sunrise at 06:27 LAT falls within this spread. *Corrected by scene 3's research (session 47): the 06:40 and 06:50 are the Naiad's times, not the Victory's (§4.3).*
 6. **Visibility.** About half the logs say hazy and about half say clear or fine. Both were true at different times and ships. The haze was thin, since visibility stayed at least 10 nm.
 7. **The enemy line's orientation at dawn.** British observers give NNE–SSW (Victory's log, Corbett). Lucas of Redoutable gives "south-east to north-west". Captain Epron of Argonaute and the Algésiras report differ on whether the British were in order.
 8. **Column order and counts.**
    - Order after Neptune: Leviathan then Conqueror (Wikipedia), or Conqueror then Leviathan (Nicolas, consistent with James's "Leviathan ... fifth ship").
    - Counts: weather 14 and lee 13 (Beatty); 13 and 14 (French); 11 plus Africa, and 15 (modern).
 9. **Studding sails at dawn.**
-   - Victory was not under studding sails at first light. She set them on bearing up at about 06:40–06:50 by her clock, close to sunrise, and they stayed set until about 12:20.
+   - Victory was not under studding sails at first light. She set them on bearing up at about 06:40–06:50 by her clock, close to sunrise, and they stayed set until about 12:20. *Corrected by scene 3's research (session 47): her log has them set at 6, about 6.00 fleet time, before sunrise; the 06:40–06:50 are the Naiad's times (§4.3). So at sunrise she most likely had them set, and scene 1's omission (the owner's decision) is a licence against the log at that hour.*
    - The brief's rig omits them. Owner decision: add them (documented, but costly to draw), or keep the omission and note it.
 10. **Which side the studding sails were on.** Victory's were on both sides (James, Beatty). Téméraire's were on the larboard (weather) side only. Victory's starboard (lee) lower studding sail is documented, so the side seen in the scene would show them.
 11. **Flags at dawn.**
@@ -902,7 +906,7 @@ The working files (Horizons output, the crossing parser and page images of the V
    - Nelson's order calls for one Union Jack, at the fore topgallant stay. The second, at the main topmast stay, rests on James alone. Both belong to about noon.
    - Whether the vice-admiral's flag flew at the fore at dawn is disputed. Keep it, as a stated assumption.
 5. **Sea.** Write "few or no whitecaps" rather than "none". The long westerly swell is confirmed.
-6. **Victory.** Her log shows 3 kn all morning and a course of E by N magnetic (about 058° true). At sunrise she was most likely still steering N by E under reefed topsails and foresail. She made all sail (reefs out, royals, studding sails) about 20 minutes later. The scene compresses this, as the note already says.
+6. **Victory.** Her log shows 3 kn all morning and a course of E by N magnetic (about 058° true). At sunrise she was most likely still steering N by E under reefed topsails and foresail. She made all sail (reefs out, royals, studding sails) about 20 minutes later. The scene compresses this, as the note already says. *Corrected by scene 3's research (session 47): she bore up and made all sail at 6 by her log, about 6.00 fleet time, before sunrise; the later times were the Naiad's (§4.3).*
 7. **Positions.** The layout is confirmed: British to the west, the enemy strung north–south between them and the coast. The absolute distances to the Cape and to the coast are less certain than the note said and have been downgraded.
 
 ### Claims checked
@@ -953,7 +957,7 @@ The working files (Horizons output, the crossing parser and page images of the V
 | F-42 | Swell physics: wavelength, speed, an encounter period of 13–17 s, feeling the bottom in 50–90 m (§3.3) | Confirmed | Recomputed: T = 12 s gives L = 225 m, c = 18.7 m/s, encounter period 12.9 s; T = 16 s gives 399 m, 25 m/s, 16.8 s. L/2 exceeds 90 m, and "50 fathoms" is 91 m. | Computation |
 | F-43 | Light on Victory: the sun on her starboard bow against a course of about 070° true (§6.3) | Corrected (number only) | The logged course of E by N magnetic, about 058° true, puts the sun about 45° on the starboard bow. At sunrise she was probably still on N by E, which puts the sun just abaft the starboard beam. The starboard side is lit either way. | NRS II 183; F-1 |
 | F-44 | Victory's clock ran about 30 min behind the fleet (§2.3) | Disputed; downgraded to Low–Medium | Her logs put the sighting "At 6" and the change from N by E to ENE between the 06:00 and 07:00 entries. That is consistent with James's 06:40–06:50 but does not prove a lag. | NRS II 183; Nicolas VII 153n |
-| F-45 | The Spanish "bonancible" means moderate (force 4) in later usage (§3.2) | Unverifiable | No authoritative Spanish Beaufort table was found in this pass. | — |
+| F-45 | The Spanish "bonancible" means moderate (force 4) in later usage (§3.2) | Unverifiable (*answered in session 47*) | No authoritative Spanish Beaufort table was found in this pass. *Answered by scene 3's research (session 47): the CLIWOC dictionary reads "bonancible" as force 4 in general usage of 1750–1850; on 21 October, though, the journals' own words and the ships' behaviour bear out force 1–2 (`scene-03/weather-light.md` C8).* | CLIWOC Multilingual Meteorological Dictionary (KNMI, 2003), pp. 19–20, 32–36 (added in session 47) |
 | F-46 | Cape Trafalgar at 36°10.3′N 6°01.5′W (Purdy 1840) (§1.2) | Unverifiable | Purdy was not opened. The modern position, about 36°11′N 6°02′W, agrees to about 1′. | Wikipedia, *Cape Trafalgar* |
 | F-47 | The weather column's order after third place, and the column counts (§4.4) | Not re-checked | Téméraire "within a ship's length of the Victory" and Neptune "following the Victory into action" were confirmed in NRS II; the rest was not checked. | NRS II 219, 232 |
 | F-48 | Corbett pp. 359 and 361–363: "soft serenity"; "light airs very variable in the north-west quarter"; No. 72 = "Form the order of sailing in two columns"; No. 76 = "bear-up and sail large on the course steered by the Admiral or that pointed out by signal"; "not intended for a formed fleet"; columns formed "in about two hours" (§3, §4.2, §4.3) | Confirmed | Verbatim. | Corbett (1910) |

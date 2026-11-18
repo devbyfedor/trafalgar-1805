@@ -34,7 +34,7 @@
         "place": 1,
         "of": 15,
         "squadron": "Collingwood's (lee) column",
-        "note": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon she bore roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern (James) or two cables astern (Belleisle's log). Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron."
+        "note": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon, on Tizard's to-scale plan of 1913, she lay 0.8 nm almost due south of the Victory (172° true), with the Belleisle two cables astern of her, as the Belleisle's log has it; James instead has her roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern. Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron."
       },
       "battle": {
         "summary": "First British ship into action: about 12.10 she passed under the stern of the Santa Ana (Vice-Admiral Álava's flagship), raking her and the Fougueux, and closed alongside the Spanish three-decker. For a short time, from about five to fifteen minutes by different accounts, she was the only British ship in close action, with the Fougueux, San Leandro, San Justo and Indomptable also firing into her until they drew off as other British ships came up. The Santa Ana surrendered to her in the early afternoon (about 2.15-2.20 by James and Collingwood's journal, earlier by three ships' logs), and about then or soon after the Royal Sovereign lost her mizen and main masts, leaving the foremast shattered. Late in the afternoon the Euryalus took her in tow.",
@@ -211,10 +211,16 @@
         },
         {
           "field": "station.note",
-          "value": "about 2 miles SE of the Victory at noon; the Prince, nominal leader, fell astern",
-          "sources": ["james3 394", "clowes5 136", "corbett 374"],
+          "value": "about 0.8 nm almost due south of the Victory at noon (Tizard), or about 2 miles SE (James); the Prince, nominal leader, fell astern",
+          "sources": [
+            "james3 394",
+            "clowes5 136",
+            "corbett 374",
+            "rusi1913 plan (Tizard's noon plan: 0.82 nm at 172° true)",
+            "nrs2 238 (Belleisle: two cables astern of her at noon)"
+          ],
           "confidence": "medium",
-          "note": "Clowes follows James here; not independent."
+          "note": "Clowes follows James on the two miles; Tizard's place is chosen (see variants)."
         },
         {
           "field": "battle.summary (broke the line)",
@@ -535,6 +541,25 @@
           ],
           "chosen": "a short time, about five to fifteen minutes",
           "why": "James weighed many logs; Allen wrote from Hargood's papers and the Belleisle's journal times both ships by one clock, and both put it under fifteen minutes. Her own journal is the outlier: it also puts the Santa Ana's surrender at 12.40, far earlier than most witnesses. A range is honest; the card should not give a single figure."
+        },
+        {
+          "field": "station.note (bearing and distance from the Victory at noon)",
+          "readings": [
+            {
+              "value": "0.82 nm at 172° true, almost due south (Tizard's to-scale noon plan, plotted from the logs and checked by bearings between ships)",
+              "sources": ["rusi1913 plan", "rusi1913 pp. 1503-1505"]
+            },
+            {
+              "value": "SE (magnetic), about two miles, when the Fougueux opened fire",
+              "sources": [
+                "james3 394",
+                "nicolas7 151 (quoting James)",
+                "clowes5 136 (SE by S)"
+              ]
+            }
+          ],
+          "chosen": "0.82 nm at 172° true (Tizard)",
+          "why": "A to-scale plot from all the logs against one averaged narrative; Tizard also agrees with the Belleisle's journal (two cables astern of her leader at noon, 0.19 nm on the plan, against James's three-quarters of a mile) and with the SW bearing signalled to the Belleisle. James's figure, which Nicolas and Clowes repeat, is kept as the alternative. Low to medium."
         }
       ],
       "notFound": [
@@ -1253,7 +1278,7 @@
       "guns": {
         "rated": 80,
         "carried": 90,
-        "note": "James: rated 80 but mounted 90, with 18-pdrs in place of 24-pdrs on the main deck because of her age. Wikipedia's British armament list (date not given) totals 84 (32 x 32-pdr, 34 x 18-pdr, 18 x 32-pdr carronades)."
+        "note": "James: rated 80 but mounted 90, with 18-pdrs in place of 24-pdrs on the main deck because of her age. Barclay's table in the Britannia's journal lists her as an 84; Wikipedia's British armament list (date not given) totals 84 (32 x 32-pdr, 34 x 18-pdr, 18 x 32-pdr carronades)."
       },
       "launched": {
         "year": 1789,
@@ -1517,6 +1542,16 @@
             "desbriere-annexes pp. 237-238 (Philibert)"
           ],
           "confidence": "high"
+        },
+        {
+          "field": "guns.note",
+          "value": "James: rated 80, mounted 90; Barclay's table in the Britannia's journal lists her as an 84; an undated British armament list totals 84",
+          "sources": [
+            "james3 459",
+            "nrs2 216 (page image)",
+            "wp-en:HMS Tonnant"
+          ],
+          "confidence": "medium"
         }
       ],
       "variants": [
@@ -1545,6 +1580,10 @@
             {
               "value": "84 (British establishment, date not given)",
               "sources": ["wp-en:HMS Tonnant"]
+            },
+            {
+              "value": "84 (Barclay's table in the Britannia's journal, compiled after the returns)",
+              "sources": ["nrs2 216 (page image)"]
             }
           ],
           "chosen": "90",
@@ -3054,6 +3093,10 @@
     "desbriere-plate-170": {
       "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
       "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    },
+    "rusi1913": {
+      "cite": "Report of the Admiralty committee on the evidence for the tactics employed by Nelson at Trafalgar (Cd. 7120, 1913; Admiral Sir Cyprian Bridge, Admiral Sir Reginald Custance, Professor C. H. Firth; W. G. Perrin, secretary), reprinted as ‘Nelson’s Trafalgar Tactics’, Journal of the Royal United Service Institution, vol. 57, no. 429 (November 1913), pp. 1504–1516, with Captain T. H. Tizard's plan of the ships at noon on 21 October 1805 on a folding leaf after p. 1516",
+      "url": "https://archive.org/details/sim_rusi-journal_1913-11_57_429"
     }
   },
   "groupNotes": "1) The order of the lee column. Four kinds of evidence exist and they differ. (a) Two paper orders of sailing survive and differ. The signed order issued with the memorandum on 10 October (Corbett 352-353 prints it from the signed and dated original, \"Off Cadiz, Oct. 10, 1805\", then in the museum of the United Service Institution with the fleet pennant board attached) gives the rear squadron as 1 Prince, 2 Mars, 3 Royal Sovereign with Collingwood's flag, 4 Tonnant, 5 blank, 6 Bellerophon, 7 Colossus, 8 Achille, 9 Polyphemus, 10 Revenge, then a second division under the Britannia, with the Dreadnought last at no. 20. An undated copy printed by Nicolas (VII 94, Miss Bolton's copy, placed by him at 9 October and thought by Corbett an earlier draft) leaves no gap at no. 5: 1 Prince, 2 Mars, 3 Royal Sovereign, 4 Tonnant, 5 Bellerophon, 6 Colossus, 7 Achille ... with Collingwood and Rotheram still in the Dreadnought at no. 17. The Belleisle, which joined on the 10th, is in neither; Corbett (355) thinks she took the empty fifth place, and his probable battle order (354) runs Prince, Mars, Royal Sovereign, Tonnant, Belleisle, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance. (b) What happened on the morning: the Prince fell far astern; Collingwood in the newly coppered Royal Sovereign led; at 9.20 he had the Belleisle and the Tonnant exchange places (Belleisle's journal, Collingwood's journal); at about 10 Nelson signalled the Mars to lead the lee division, which Collingwood ignored (the Mars's log reads 10.05 as printed in NRS II 246 but 9.05 as printed in Nicolas VII 166n; Corbett 374-375 gives no clock time, but his order of the signals, a quarter of an hour after Collingwood's point-to-starboard signal of 9.40 by the Belleisle's journal, fits about 10). (c) The Gazette list of 6 Nov 1805 (issue 15858, p. 1346), 'the order in which the ships attacked': Royal Sovereign, Mars, Belleisle, Tonnant, Bellerophon, Colossus, Achille, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought. Nicolas VII 151 repeats it with Belleisle and Mars swapped. (d) James III 443 ranks the ships 'in the order in which they appear to have bore down', from the logs: Royal Sovereign, Belleisle, Mars, Tonnant, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, Prince. James's order is used here for places 1-8, and the ships' own logs support it for 1-7; only the Dreadnought's place (8 vs 11 vs 15) is really doubtful. Corbett warns that no two lists agree and all are wrong in detail. 2) Formation: the lee column was not a neat line ahead. Collingwood signalled the larboard line of bearing, then told the Belleisle to take station SW of him and the Belleisle and Achille to alter course a point to starboard together, so his division, most of it already to starboard of his wake, came down in an irregular bow-and-quarter line spread on the Royal Sovereign's starboard quarter (Collingwood's journal, NRS II 202; Belleisle's journal; Corbett 370-375). On a map the ships astern of the Royal Sovereign should be offset to the south, not strung out exactly in her wake. 3) Speeds: about 2-3 knots for the leaders, about 1 knot for the slow three-deckers until 10 a.m. (Corbett 378n). 4) Casualties: a first, partial return was printed in the Gazette of 16 Nov with Collingwood's letter of 28 Oct (Naval Chronicle XIV 429-430): it gives the Royal Sovereign 141, Dreadnought 33, Mars 98 and Bellerophon 150 (the same totals as later), marks the Belleisle, Colossus and Achille \"not received\" and does not list the Tonnant; the full abstract of the Gazette of 27 Nov (Naval Chronicle XIV 436-437) totals 1587, still without the Tonnant; the version printed by Nicolas (VII 222-223, from the Gazettes of 27 Nov and 3 Dec) adds the Tonnant's 76 for 1663; James's table (III 443) totals 1690. For all eight ships of this group James and the Gazette agree exactly; the ships' own musters, taken a day or more later, differ slightly for the Belleisle, Mars and Bellerophon, and the modern Wikipedia table uses those musters. 5) Times are ships' clocks and differ by up to an hour; the Spartiate's log even notes that her action watch was 34 minutes fast (Nicolas VII 168). 6) None of these eight ships struck and none was lost in the storm. The dismasted ones were towed: Royal Sovereign (Euryalus, Neptune, Mars), Belleisle (Naiad), Tonnant (Spartiate; on the 27th the Prince was ordered to tow her to Gibraltar, but no log shows that she did), Colossus (Agamemnon). The Belleisle reached Gibraltar on the 24th; the Tonnant, Bellerophon and Colossus on the 28th; the Royal Sovereign and Mars rode out the gale at anchor off Chipiona from the 26th and reached Gibraltar on 2 November. 7) Prizes taken by this group on the 21st: Santa Ana (Royal Sovereign), Argonauta (possession by Belleisle after the British Achille's fight), Algésiras (Tonnant; on the evening of the 22nd, drifting towards the rocks, the prize officer released the French crew, who confined his party and took her into Cádiz: James III 453-454, Roll 88), Monarca (Tonnant first, finally Bellerophon), Bahama and French Swiftsure (Colossus, with Orion's help), Berwick (Achille), San Juan Nepomuceno (Dreadnought). Their fates are given in the entries for the French and Spanish ships. 8) Collingwood's flag: Dreadnought until about 10 October, Royal Sovereign in the battle, Euryalus from about 6 p.m. on the 21st, Queen from 31 October. 9) The British 'Achille' is spelt Achilles by the Trafalgar Roll. 10) Clocks: the times in the ships' logs for the moment the Royal Sovereign broke the line run from 12.05 to 12.25, and for the Santa Ana's surrender from 12.40 to 2.20; the cards should give such times as \"about\" and name whose clock.",
@@ -3851,6 +3894,107 @@
       },
       "why": "The same variant as in the Bahama entry.",
       "sources": ["james3 p. 413", "desbriere-annexes pp. 369–370"]
+    },
+    {
+      "id": "tonnant",
+      "field": "variants.1.readings",
+      "ruling": "reconcile",
+      "decision": {
+        "value": "84 (Barclay's table in the Britannia's journal, compiled after the returns)",
+        "sources": ["nrs2 216 (page image)"]
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling): Barclay's table is a period witness for 84, which the variant cited only from a modern page; the chosen reading stays 90.",
+      "sources": ["nrs2 p. 216"]
+    },
+    {
+      "id": "tonnant",
+      "field": "guns.note",
+      "ruling": "reconcile",
+      "decision": "James: rated 80 but mounted 90, with 18-pdrs in place of 24-pdrs on the main deck because of her age. Barclay's table in the Britannia's journal lists her as an 84; Wikipedia's British armament list (date not given) totals 84 (32 x 32-pdr, 34 x 18-pdr, 18 x 32-pdr carronades).",
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling): the note names the period witness for 84.",
+      "sources": ["nrs2 p. 216"]
+    },
+    {
+      "id": "tonnant",
+      "field": "facts",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "guns.note",
+        "value": "James: rated 80, mounted 90; Barclay's table in the Britannia's journal lists her as an 84; an undated British armament list totals 84",
+        "sources": ["james3 459", "nrs2 216 (page image)", "wp-en:HMS Tonnant"],
+        "confidence": "medium"
+      },
+      "why": "Session 47, docs/research/scene-03/oob-open.md C15 (ruling): the guns note's sources, with Barclay's table.",
+      "sources": ["nrs2 p. 216"]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon, on Tizard's to-scale plan of 1913, she lay 0.8 nm almost due south of the Victory (172° true), with the Belleisle two cables astern of her, as the Belleisle's log has it; James instead has her roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern. Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron.",
+      "why": "Session 47, docs/research/scene-03/positions-british.md C8 (ruling): Tizard's plot of every British ship from the logs, checked by mutual bearings, is chosen over James's averaged narrative; it agrees with the Belleisle's journal and the signalled SW bearing. James's two miles SE is kept as the alternative.",
+      "sources": [
+        "rusi1913 plan",
+        "nrs2 p. 238",
+        "james3 p. 394",
+        "rusi1913 pp. 1503–1505"
+      ]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "facts.19",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.note",
+        "value": "about 0.8 nm almost due south of the Victory at noon (Tizard), or about 2 miles SE (James); the Prince, nominal leader, fell astern",
+        "sources": [
+          "james3 394",
+          "clowes5 136",
+          "corbett 374",
+          "rusi1913 plan (Tizard's noon plan: 0.82 nm at 172° true)",
+          "nrs2 238 (Belleisle: two cables astern of her at noon)"
+        ],
+        "confidence": "medium",
+        "note": "Clowes follows James on the two miles; Tizard's place is chosen (see variants)."
+      },
+      "why": "Session 47, docs/research/scene-03/positions-british.md C8 (ruling): the fact follows the station note.",
+      "sources": [
+        "rusi1913 plan",
+        "nrs2 p. 238",
+        "james3 p. 394",
+        "rusi1913 pp. 1503–1505"
+      ]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "variants",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.note (bearing and distance from the Victory at noon)",
+        "readings": [
+          {
+            "value": "0.82 nm at 172° true, almost due south (Tizard's to-scale noon plan, plotted from the logs and checked by bearings between ships)",
+            "sources": ["rusi1913 plan", "rusi1913 pp. 1503-1505"]
+          },
+          {
+            "value": "SE (magnetic), about two miles, when the Fougueux opened fire",
+            "sources": [
+              "james3 394",
+              "nicolas7 151 (quoting James)",
+              "clowes5 136 (SE by S)"
+            ]
+          }
+        ],
+        "chosen": "0.82 nm at 172° true (Tizard)",
+        "why": "A to-scale plot from all the logs against one averaged narrative; Tizard also agrees with the Belleisle's journal (two cables astern of her leader at noon, 0.19 nm on the plan, against James's three-quarters of a mile) and with the SW bearing signalled to the Belleisle. James's figure, which Nicolas and Clowes repeat, is kept as the alternative. Low to medium."
+      },
+      "why": "Session 47, docs/research/scene-03/positions-british.md C8 (ruling): the two readings and the choice.",
+      "sources": [
+        "rusi1913 plan",
+        "nrs2 p. 238",
+        "james3 p. 394",
+        "rusi1913 pp. 1503–1505"
+      ]
     }
   ]
 }

@@ -1,8 +1,24 @@
 # Progress
 
-Live checklist. A later session picks up from here. The briefs are `docs/scene-01-brief.md` and `docs/scene-02-brief.md`; decisions and deviations are in `docs/decisions.md`.
+Live checklist. A later session picks up from here. The briefs are `docs/scene-01-brief.md`, `docs/scene-02-brief.md` and `docs/scene-03-brief.md` (the active one: scene 3, "The fleets and the plan", stage A); decisions and deviations are in `docs/decisions.md`.
 
 **Commit hashes before 18 November 2026 belong to the old history.** In session 44 the author's and committer's e-mail was rewritten in all of `main`'s history (`decisions.md`, "Publication, part two (b)"), and every commit's hash changed. Every hash in these documents written before that day (sessions 1 to 44, up to the merge `a2c1ccf`, now `5220630`) names a commit of the old history. To find the new one: the map of all 564 old hashes of `main` to the new ones, `D:/dev/trafalgar-1805-backups/trafalgar-1805-2026-11-18-hash-map.txt` (outside the repository; a copy in `.claude/s44/hash-map.txt`), or the commit's subject with `git log --oneline --grep`. The old history itself is in the bundle beside it, and the eight `archive/*` tags and the branch `s42-publish-prep` still point into it.
+
+## Session 46 (18 November 2026): scene 3, stage A, A1 part 1: the data
+
+**The owner's order** (complete; it ends "Конец сообщения"). The first part of the brief's session A1 only: the data. The research of `<history>` is A1 part 2, a separate session; not done here. No timing (the owner may use the laptop). Never push; never `npm run screenshots`; commit after every step.
+1. Merge `s45-order-of-battle` into `main` by a true merge, not squash; commit the brief to `main` with the status "Stage A — in progress" and a log entry.
+2. The owner's decisions and answers from the brief's `<context>` into `decisions.md`.
+3. The ships' data module from `order-of-battle.json`, with a test, as the brief says. Not wired into the site.
+4. Checks without timing: the type check, the linter, the public build and the new test. Not the whole `npm run check` (A5, on a quiet machine).
+5. Commit, this file, a short report, stop.
+
+**Plan and state** (`main` at `33ca277` at the start, clean but for the untracked brief; the research branch's 4 commits on top of it, not merged):
+- [x] Step 1: **merged** `s45-order-of-battle` into `main` with `--no-ff` (`5d57ded`, 49 files, research only); the brief committed with its status "Stage A — in progress" and a log entry.
+- [ ] Step 2: decisions.
+- [ ] Step 3: the data module and its test.
+- [ ] Step 4: typecheck, lint, `npm run build`, the test.
+- [ ] Step 5: commit, progress, report.
 
 ## Session 45 (18 November 2026): research for scene 3, the order of battle
 

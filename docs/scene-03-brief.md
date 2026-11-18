@@ -1,0 +1,236 @@
+# Scene 3: "The fleets and the plan" — brief
+
+File: `docs/scene-03-brief.md`. Prepared on 18 November 2026 from the owner's decisions of 17 and 18 November.
+
+`scene-01-brief.md` still holds for everything this brief doesn't touch. `scene-02-brief.md` and the rules of scene 2 recorded in `decisions.md` hold for the chart engine, the lettering and the fleets on the chart. Where any of them disagrees with this brief about scene 3, this brief wins.
+
+## Status
+
+Keep this section current. Change only the status line and append to the log. Never rewrite past log entries.
+
+Status: **Stage A — in progress**
+
+Allowed values, in order:
+- Stage A — in progress
+- Stage A — ships' look complete, awaiting owner review
+- Stage A — ships' look approved by owner *(only after the owner says so in a message)*
+- Stage A — complete, awaiting owner review
+- Stage A — approved by owner *(only after the owner says so in a message)*
+- Stage B — in progress
+- Stage B — complete, awaiting owner review
+- Stage B — approved by owner, merged to main *(only after the owner says so in a message)*
+
+Never mark anything as approved on your own judgement. "Complete" means every done criterion of that step is met and proven by real tool output, not assumed.
+
+Log:
+- 2026-11-18 — brief written; stage A not started.
+- 2026-11-18 — stage A begun (session 46, A1 part 1: the data): `s45-order-of-battle` merged into `main` by a true merge (`5d57ded`); this brief committed to `main`.
+
+## <context>
+
+- **Part one is published** (18 November 2026): scene 1 "Dawn" and scene 2 "The road to Trafalgar", closed with the "To be continued" card, at https://trafalgar-1805.devbyfedor-dev.workers.dev. The code is public on GitHub.
+- **The owner's decisions for this scene:**
+  - Scenes 3 and 4 of the old plan are one scene (17 November): the fleets on the chart with a card for each ship, and Nelson's plan, where the British line flows into two columns. The later scenes are renumbered: 4 the close approach and "England expects", 5 the breaking of the line, 6 the end.
+  - The camera is low and oblique, not straight down, so that each ship is seen in detail (18 November). Clicking a ship flies the camera to her and opens her card.
+  - The ships are **hand-coloured engravings** (18 November): colour comes into the chart's engraving as the camera comes down, as it did in Boulogne's view from the sea. Hulls in their paint, flags in their colours.
+  - **No full 3D models** of the 60 ships: the drawings are our own, from the project's ship geometry, in the chart's style.
+  - **The site is not deployed with scene 3 alone** (18 November): scenes 3 and 4 go out together. Merging into `main` after the checks still applies; pushing and deploying are the owner's.
+- **The research is done** (session 45, branch `s45-order-of-battle`): `docs/research/trafalgar-order-of-battle.md` (73 ships at the dawn of 21 October, the fleets' order at dawn and at noon, open points) and `docs/research/order-of-battle.json` (draft data for the cards). Merge it into `main` first.
+- **The owner's answers to session 45's questions:**
+  1. The columns are drawn in the full order chosen from the sources. A blurred tail would read as a bug. The doubt about the tails' order goes into the cards and the history notes, one line each.
+  2. Guns by rate for every ship (the Victory 100), with a note only where the sources disagree (the Victory: 102 by James, the popular 104).
+- **The bar:** no worse than scenes 1 and 2. Steady 60 fps on the owner's laptop (Intel Core Ultra 5 125H, Intel Arc integrated graphics, browser window about 1280×720 CSS px at 1.5 scale). The owner judges smoothness himself on the production preview.
+- **How the owner works now:** sessions of one to two hours, bigger work split into equal parts in advance; only what matters (polish that doesn't fit one session goes to `backlog.md`); no going in circles; a merge condition stated in numbers; timing only on a quiet machine.
+- **Standing rules unchanged:** desktop only (phones and tablets get the fallback screen), zero budget, public repository (no secrets, no copied protected content, research paraphrased with links), no external requests at runtime, the fonts as set up, the site in English, reports to the owner in Russian.
+
+## <goal>
+
+The morning of 21 October 1805, from first light to the minutes before the first gun. The viewer meets both fleets ship by ship and sees how Nelson meant to beat them. Scene 2 told the road to this morning on the chart; scene 3 brings the camera down to the fleets, so that the ships are no longer marks on a chart but ships, each with her name, her guns, her captain and her fate.
+
+Reuse, don't rebuild: the chart engine, the CPU glyph layout, the lettering and the fleets' labels, the signal hoists (`fx/Hoists.ts`), the camera and the story's clock of scene 2, the hand-colouring of Boulogne's interlude, and the ship geometry behind scene 1's Victory (`components/ship/`).
+
+Two stages:
+- **Stage A:** the data and the research, the ships' look (with a stop for the owner after it), the fleets' movements, the camera and the beats, then the full checks and the merge. Ends with a stop for owner review.
+- **Stage B:** the plan in ink, the ships' names, the cards and the fly-to, the index, the fallbacks, the full checks and the merge.
+
+## <must_and_optional>
+
+**Must, in the first version:**
+1. The six beats below, on the story's clock, continuing from scene 2's last frame.
+2. The 60 ships of the line drawn in detail by type and hand-coloured: hull paint and national ensigns by the research. The Santísima Trinidad gets her own drawing as the one four-decker. Frigates and small craft are drawn by type too (they are in the scene) but get no cards.
+3. The morning's signals as hoists on the flagships at their hours (Nelson's to form two columns and to prepare for battle; Villeneuve's to wear together), with the relay's hoists.
+4. Nelson's plan in ink over the chart: lines and arrows drawn by the scroll.
+5. Each ship of the line named as the camera passes; a card for each of the 60; a click flies the camera to her and opens her card; Escape or Close returns.
+6. An index of the ships: every card reachable by keyboard; the same list, with the cards, on phones.
+7. Stills for reduced motion and no WebGL, one per beat, by each beat's substance.
+8. Scene 2's checks extended to scene 3; scenes 1 and 2 unchanged.
+
+**Optional, not in the first version unless the owner says so:** cards for frigates and small craft; marking across the fleet who was taken, sunk or got away; the memorandum's full text; the swell's motion; sound.
+
+## <history>
+
+Verify and record in `history-notes.md`, in a new section "Scene 3: the fleets and the plan", with sources, confidence and doubts. Start from session 45's research; check what it left open. Where sources disagree, give a range or the choice and its reason; don't invent precision. Liberties go to `decisions.md`.
+
+- **The order of battle** (session 45): names, nations, rates and guns (by rate, the owner's answer), commanders, flagships, each ship's place in Nelson's or Collingwood's column or in the allied line, her fate in the battle (killed and wounded), in the storm and after. The tails of both British columns are uncertain (Corbett 1910): the chosen order, the doubt stated.
+- **Positions and headings by the hour:** at first light; after the British formed their columns and bore up; through the allied fleet's wear (from about 8 a.m. to about 10); at about 11.30. From the research's dawn and noon sections and the logs. Where positions between them are interpolated, record it as a licence.
+- **The morning's signals:** their hours and numbers in the logs (Nelson's to form the order of sailing in two columns, to prepare for battle, to bear up; Villeneuve's to wear together; any others the scene should show). Ship's clocks disagreed: say whose time is used.
+- **Nelson's memorandum of 9 October 1805:** what it planned (the lines, the advanced squadron, the second in command cutting off the enemy's rear, the commander-in-chief taking the centre and keeping off the van) and what was done on the day (two columns, no advanced squadron). A short verbatim line from it may be used as a caption (public domain; verify the wording against a period source).
+- **How each fleet looked:** the British paint (the yellow bands along the ports known as the "Nelson chequer", and the ships that differed), the French and Spanish schemes, the Santísima Trinidad's colours (doubtful: give the evidence for each version), the sails that morning (were studding sails set after bearing up, as the scene 1 research says), the ensigns, the admirals' flags, and any marks Nelson ordered so his ships could be told from the enemy's. Verify each against sources; nothing from memory or from modern paintings.
+- **Weather and light through the morning:** the wind (light, from the west), the great swell from the west, the haze, cloud, the sun's height and bearing at each beat (sunrise about 6.27; computed, as scene 2 did).
+- **The losses:** reconcile the old plan's "17 taken and one blew up" with the research's "19 taken or destroyed": say what each figure counts. For scene 6, recorded now.
+- **Continuity:** scene 2's dawn positions carry licences (the British course at dawn 047° instead of about 350° for the join with scene 1; the fleets eased apart, `DAWN_EASE`). Scene 3 starts from them and eases into the research's positions; record how.
+
+Public-repository rule: paraphrase with links; quote verbatim only short public-domain passages.
+
+## <concept>
+
+**The view.** The engraved chart of scene 2, seen low and at a slant: a painter's bird's-eye view, not a map seen from above. Close enough that a ship of the line stands about 40 to 120 CSS px tall on the owner's screen as the camera passes her. The coast near Cape Trafalgar lies where the research's positions put it.
+
+**The hero view.** From astern of the British columns, looking east: the two columns running down toward the allied crescent, the morning sun beyond it, the allied ships dark against the light. Keep the sun, the enemy and the British where scene 1 shows them at dawn.
+
+**Colour.** As the camera comes down at first light, colour comes into the engraving, as in a print coloured by hand, in groups: first the sea's wash, then the hulls' paint, then the flags. The ink stays on top; colour lies under it as flat, restrained washes in the palette of period hand-coloured prints. Not an oil painting: that is for scenes 4 and 5.
+
+**The ships.** Drawn from the project's own ship geometry (`ShipOfTheLine`, `VICTORY_1805`, Steel's proportions), so they belong to the same family as scene 1's Victory and Boulogne's craft (`docs/screenshots/scene-02/boulogne-sea/craft-vs-victory.png` is the level to meet). One drawing per type: the four-decker, the three-deckers (British and Spanish), the 80-gun two-deckers, the 74s (British, French, Spanish), the 64s, the frigates, and the small craft. Each in the headings the scene needs (both broadsides, the quarters, end-on), lit from the sun's bearing at that hour, with her sails as the research gives them and her ensign. A ship reads as her nation by her paint and her flag, as in 1805: no modern colour coding of the sides.
+
+**The names.** Each ship of the line's name lettered by her as the camera passes, in the chart's lettering, under scene 2's label rules (room, contrast by the ground model, tall enough to read, a least time in place, hysteresis, no flicker). The fleets' labels ("Nelson, 27 sail", "Villeneuve, 33 sail") as in scene 2 wherever the fleets are seen far off.
+
+**The plan in ink.** Thin lines in the chart's ink, as a staff officer would sketch on a chart: the allied crescent traced, the two columns' courses as two arrows to where each was to cut the line (Collingwood the rear, Nelson the centre by Villeneuve's flagship), lettered with the admirals' names; the strokes drawn by the scroll like a pen, then fading as the review begins. The captions say in plain words what Nelson meant to do.
+
+**The card.** A printed plate of 1805, not an app panel: ink on the chart's paper, the name in Bodoni Moda, the lines in Baskervville. It gives: the name, the nation, the rate and guns, the commander (and admiral, if a flagship), her place in the column or the line, her fate in the battle (with her killed and wounded), in the storm and after; a line where the sources doubt. "Close" is a word, not an icon. The card stands beside her ship, clear of her and of the captions.
+
+**The fly-to.** A click on a ship of the line glides the camera from the story's view to a close three-quarter view of her, on her lit side, the ship about 40 % of the frame's height, in about a second, eased; her card opens. While a card is open the scroll is held. Escape, Close, a click elsewhere or a wheel turn closes it and glides the camera back to the story's view; then the scroll goes on from where it was. Clicking another ship while a card is open flies on to her. No jump, no lost scroll position.
+
+**Captions and the date line.** As in scene 2: the caption card and the date line, the date line now with the hour (ship's time, as the research gives it). The chapter marker: "III. The fleets and the plan" (the owner may rename it at stage A's review).
+
+Forbidden in this scene, on top of the project-wide list:
+- modern map UI: pins, markers, tooltips, icons, badges, rounded pill buttons, drop shadows, glass panels, glow;
+- arrows that look like a slide deck: the plan is ink on a chart;
+- red and blue team colours for the sides;
+- ship images or 3D models from anywhere else; photo textures;
+- bloom, lens flares, stock "god rays", particle effects, camera shake;
+- spaced capitals, a slide-up for every element;
+- anything that looks cheaper than scene 1 or Boulogne's view from the sea.
+
+## <beats>
+
+A rough guide; the final lengths are yours to propose, about 12 to 15 screens of scroll in all. The story's clock in brackets.
+
+0. **The handoff.** Scene 2's last frame is scene 3's first frame: no jump, proven by frames. The "To be continued" card moves to the end of scene 3.
+1. **Dawn** (about 6.00 to 6.40). The camera comes down from the chart to the low view; colour comes into the engraving; both fleets as ships; the allied fleet heading south.
+2. **Two columns** (about 6.40 to 7.30). Nelson's signals as hoists on the Victory. The British fleet forms its two columns and bears up toward the enemy.
+3. **The wear** (about 8.00 to 10.00). Villeneuve's signal on the Bucentaure. The allied fleet wears together onto a northerly heading; the line bends into an uneven crescent, ships doubled in places. The camera rises enough for the shape to read.
+4. **The plan** (a hold on the clock). The ink lines and arrows; the captions.
+5. **The fleets in review** (about 11.00). The camera passes along the British columns and along the allied line, every ship of the line named as she passes; then a hold over both fleets, where a click on any ship of the line flies to her and opens her card (a short hint in the caption).
+6. **The approach** (about 11.30 to 11.40). The columns close the allied line. The scene ends just before "England expects", which belongs to scene 4.
+
+Scene 1 and every beat of scene 2 must look exactly as they do now.
+
+## <technology>
+
+- **The same chart engine** (three.js, WebGL), no new engine. Scene 3 lives in its own folder under `src/scenes/`, driven by its own director, sharing what it can with scene 2 (`handoff.ts`, `registry.ts`).
+- **The ships' drawings:** rendered from the project's ship geometry into engraved and coloured sprites (atlases), placed by the CPU glyph layout; levels of detail from scene 2's glyph to the detailed drawing, crossfaded without a jump. Build them ahead, either by a build-time script into `public/` or in idle slices at load: choose by measurement and record why.
+- **The colour coming in:** reuse the interlude's technique where it fits.
+- **Signals:** `fx/Hoists.ts`.
+- **Names:** the lettering engine with the fleets' label rules.
+- **Cards and the index:** HTML over the canvas. Their data: session 45's JSON turned into a typed module, checked by a test (60 ships of the line, 27 British and 33 allied; every field present or explicitly unknown; every source named).
+- **The fly-to:** a camera override with an eased return; the scroll held through Lenis; one clock (`gsap.ticker`).
+- No new packages unless clearly justified; if one is added, check its version with `npm view` and record why in `decisions.md`.
+- Scene 3's assets load after scene 2 is ready, lazily, with no external requests. New files at most 8 MB in all, none over 2.5 MB. Phones load nothing of the chart.
+
+## <performance>
+
+- 60 fps on the owner's laptop on a reader's scroll, while flying to a ship and back, and while a card opens and closes: no late frame, no long task over 50 ms.
+- The chart's frame at 1280×720 at 1.5: GPU p95 at most 11 ms, CPU p95 at most 5 ms. The page's main thread p95 at most 8 ms at the holds.
+- Preparation in idle slices of at most 4 ms. No allocation per frame in the new layers.
+- Each new layer's own cost measured A/B, as the smoke and the lanterns were.
+- Before every measurement, confirm the served build with `scripts/dev/served.mjs`. No background helper during timing. Timing only on a quiet machine.
+- Record budgets and measurements in `decisions.md`.
+
+## <fallbacks_and_accessibility>
+
+- **Reduced motion and no WebGL:** a still per beat, by its substance, rendered only with the stills project ("one still per beat"), extended to scene 3; and the index with every card.
+- **Phones and tablets** (the fallback screen): a plain list of the 60 ships of the line with their cards, grouped by fleet and column, readable. Nothing of the chart loads.
+- **Keyboard:** the index reachable by Tab from the scene; each entry opens its card and, on the desktop, flies to the ship; Escape closes; focus returns where it was; focus visible.
+- **Screen readers:** the card is a labelled dialog; the index is a real list.
+- **Contrast:** at least 4.5:1 for every readable text, captions, names and cards, measured with `contrast.mjs` (extended).
+
+## <integration>
+
+- Scene 3 follows scene 2 in the registry. Its first frame is scene 2's last.
+- The "To be continued" card moves to after scene 3, its words adapted (the owner approves them). It is not deployed until scene 4 is done.
+- Scene 1's regression passes; scene 2 is unchanged frame for frame (`look-diff.mjs`) apart from its last stretch where the card moved.
+- Scene 2's checks extended to scene 3: no ship on land or on another, no jerk (`glyph-clash`, `glyph-motion`, `glyph-paths`); the names by the label rules (`label-flicker`, `label-ships`, contrast); new tests for the cards and the fly-to (every card opens, its data matches the module, Escape returns to the same scroll position, the index works by keyboard); stills; `devices.mjs`.
+- Never run `npm run screenshots`: it overwrites the approved scene 1 frames. Stills only with `npx playwright test --project=stills -g "one still per beat"`.
+- Merge into `main` at the end of each stage after the full checks, by the merge condition below. No push, no deploy: the owner's.
+
+## <stage_a>
+
+Set the status to "Stage A — in progress" when you start. Sessions of one to two hours; each ends committed and checked, with a report, and stops.
+
+A1 changes data and documents only, nothing on the site: each of its parts ends merged into `main`. A2 to A4 build on a branch from `main`; A5 merges it.
+
+**A1, part 1, one session: the data.** No timing, so the owner may use the laptop meanwhile.
+1. Merge `s45-order-of-battle` into `main` by a true merge; commit this brief to `main`.
+2. Record in `decisions.md` the owner's decisions and answers from `<context>`.
+3. The ships' data module from session 45's JSON, with its test. Not wired into the site yet.
+4. Check without timing: the type check, the linter, the public build and the new test. The whole `npm run check` waits for A5.
+
+**A1, part 2, one session, best run at night: the history.** It needs the internet, not a quiet machine. The site's code is not touched.
+1. A history helper on `<history>`, saving its findings to the repository as it goes.
+2. The new section in `history-notes.md`; liberties into `decisions.md`.
+
+**A2, one or two sessions: the ships' look** (the riskiest part, first).
+1. In a lab page, the detailed, hand-coloured, engraved drawings by type, as listed in `<concept>`, at the scene's sizes and headings, in the morning light; beside scene 1's Victory and Boulogne's craft.
+2. Screenshots in `docs/screenshots/scene-03/ships/`.
+3. Set the status to "Stage A — ships' look complete, awaiting owner review". Stop.
+
+**A3, after the owner's word, one or two sessions: the fleets' movements.** From dawn to 11.40 on the story's clock, from the research's positions: the columns forming, the wear, the crescent; the drawings on the chart with their levels of detail. No ship on another or on land, no jerk.
+
+**A4, one or two sessions: the camera and the beats.** The handoff from scene 2, the descent and the colour coming in, the hero view, the review's pass, the approach and the scene's end; captions and the date line with the hour; the signals' hoists; the "To be continued" card moved. Check what changed; measure the frame budget on a quiet machine. Screenshots of every beat at 1280×720 in `docs/screenshots/scene-03/stage-a/`. Report with the commands to see the branch on the preview, and stop. Don't merge: that is A5.
+
+**A5, one session, best run at night on a quiet machine: the checks and the merge.** No new features. One review pass by one helper, finished before any timing; then the full checks; then the merge into `main` by the merge condition at the end of `<stage_b>`. Once merged, set the status to "Stage A — complete, awaiting owner review". Stop.
+
+Done when: the ships read as real ships of their types and nations, at the level of scene 1 and Boulogne's view from the sea; the fleets move without jumps or clashes; the handoff is seamless; the frame budget holds; scene 1's regression passes and scene 2 is unchanged; stage A is merged into `main`.
+
+## <stage_b>
+
+Do not start until the owner approves stage A. Sessions of one to two hours; B1 to B4 build on a branch from `main`, B5 merges it:
+- **B1:** the plan in ink: lines, arrows, lettering, captions.
+- **B2:** the ships' names; the cards; the click and the fly-to; Escape and the return.
+- **B3:** the index by keyboard, the phones' list, the stills, reduced motion, contrast.
+- **B4:** the owner's notes after his look on the preview.
+- **B5** (best run at night, on a quiet machine): one review pass by one helper, the full checks, the merge into `main`. Then the status "Stage B — complete, awaiting owner review".
+
+**The merge condition, at the end of each stage:**
+- `npm run check` passes whole, scene 1's regression in it;
+- scene 2 unchanged frame for frame outside its last stretch;
+- no ship on land or on another, no ship's jerk, at the four sizes;
+- the names and the fleets' labels on a reader's scroll at 300 and 800 px/s both ways: 0 jerks; any blink recorded and explained;
+- 0 rows of readable text under 4.5:1 at the four sizes;
+- the frame budget within `<performance>`, no late frame and no long task on a reader's scroll.
+
+If the condition is met, merge into `main` by a true merge, not squash. If not, don't merge: commit, keep screenshots of the problem places, report what is left, and stop.
+
+## <process>
+
+- Sessions of one to two hours; split bigger work into equal parts in advance.
+- If something doesn't come after a few tries, don't go in circles: commit, describe what's in the way, stop.
+- Polish that doesn't fit one session goes to `backlog.md`.
+- Commit after every step; keep `progress.md` current; decisions and liberties into `decisions.md`; historical doubts into `history-notes.md`.
+- Helpers: at most three or four at a time while building, each committing a draft early; one for a review; none during timing.
+- A check may be run again once, and only when its failure looks like the machine's noise; if it fails again, run the same test on `main`'s build to tell the machine from the branch.
+- Check every change of the look by eye on a screenshot of the production build.
+- Save your context: read big files, logs and screenshots through helpers and scripts. If you near compaction, update `progress.md` and commit first.
+
+## <boundaries>
+
+- Don't change scenes 1 and 2 beyond the handoff and the card's move.
+- No push, no deploy, no paid services, no external requests at runtime, no copied protected content: no ship images or models from the web, no text lifted from sources.
+- Never `npm run screenshots`.
+- Don't touch the `archive/*` tags.
+
+## <how_your_turns_end>
+
+Work autonomously through the session's part of the current stage. Don't stop to ask about things this brief already decides: make reasonable calls, record them in `decisions.md`, and go on. End your turn when the session's part is done and proven, when the owner sends a stop, or when a blocker genuinely needs him. The owner wants stops at the end of every session, after the ships' look (A2), at the end of stage A and at the end of stage B.
+
+The report: in Russian, plain short sentences, no tables (the owner listens by text-to-speech). It covers what was done; what was proven and how; what was not; the last commit; the status line; the exact commands to see the result (build, preview, the address; for a lab page, `npm run dev` and its address); at most three questions.

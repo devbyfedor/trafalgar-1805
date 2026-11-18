@@ -179,6 +179,10 @@ export const SOURCES: Readonly<Record<string, Source>> = {
     cite: "Sketch of the French and Spanish line at the start of the battle, at noon, attached to the report of capitaine de vaisseau Magendie (Bucentaure), Archives de la Marine BB4 237; printed as a fold-out plate in Desbrière, La campagne maritime de 1805: Trafalgar (1907), annexes, between pp. 186 and 187 (archive.org leaves n460 and n462). The names in upright type were pencilled on the original.",
     url: "https://archive.org/details/la-campagne-maritime-de-1805/page/n460",
   },
+  "desbriere-plate-170": {
+    cite: "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
+    url: "https://archive.org/details/la-campagne-maritime-de-1805/page/n196",
+  },
   "wp-en:Order of battle of the Battle of Trafalgar": {
     cite: "Wikipedia (EN), Order of battle of the Battle of Trafalgar (modern compilation from Goodwin 2005 and Adkin 2005); used only as a pointer",
     url: "https://en.wikipedia.org/wiki/Order_of_battle_of_the_Battle_of_Trafalgar",
@@ -562,6 +566,10 @@ export const SOURCES: Readonly<Record<string, Source>> = {
   "todoavante:Principe de Asturias (1794)": {
     cite: "Todoavante.es, Príncipe de Asturias (1794), read 18 Nov 2026",
     url: "https://todoavante.es/index.php?title=Principe_de_Asturias_(1794)",
+  },
+  "todoavante:Santisima Trinidad (1769)": {
+    cite: "Todoavante.es, Santísima Trinidad (1769), read 18 Nov 2026",
+    url: "https://todoavante.es/index.php?title=Santisima_Trinidad_(1769)",
   },
   "todoavante:Trafalgar O. B. 21/X/1805": {
     cite: "Todoavante.es, order of battle at Trafalgar, read 18 Nov 2026",
@@ -3861,12 +3869,7 @@ export const SHIPS: readonly Ship[] = [
       rank: "Captain",
       note: "Commanded the inshore squadron of frigates that watched Cádiz and shadowed the combined fleet on 19–21 October. Called aboard the Victory at about 8.05 a.m. on the 21st (Euryalus's clock) and back in his ship at noon.",
     },
-    flag: {
-      officer: "Cuthbert Collingwood",
-      rank: "Vice-Admiral of the Blue",
-      role: "commander-in-chief after Nelson's death; shifted his flag to her from the dismasted Royal Sovereign",
-      note: "Not aboard during the battle. His flag went up in her at about 5.55 p.m. on 21 October (her log; a quarter before six by his journal) and came down at 10 a.m. on 31 October, when he moved to the Queen.",
-    },
+    flag: null,
     station: {
       formation: "with the British fleet",
       place: null,
@@ -3927,16 +3930,7 @@ export const SHIPS: readonly Ship[] = [
         "roll p. 273",
         "nrs2 pp. 145–149 (Euryalus log, 19–21 October)",
       ],
-      flag: [
-        "nrs2 p. 153 (Euryalus log: 5.55)",
-        "nrs2 p. 204 (Collingwood's journal: a quarter before six)",
-        "navchron14 p. 423 and nicolas7 p. 214 (Collingwood's dispatch of 22 October)",
-        "clowes5 p. 161 (6 p.m.)",
-        "nrs2 p. 153 (his flag hoisted blue at the fore)",
-        "threedecks:Euryalus (1803)",
-        "nrs2 p. 159 (Euryalus log)",
-        "nrs2 p. 209 (Collingwood's journal)",
-      ],
+      flag: [],
       station: [
         "gazette-15858 (the original issue: all six small ships under VAN, after the Africa)",
         "nicolas7 p. 215",
@@ -3964,6 +3958,8 @@ export const SHIPS: readonly Ship[] = [
         "james3",
         "nrs2 pp. 149–154",
         "roll pp. 272–275",
+        "navchron14 pp. 436-438",
+        "nicolas7 pp. 222-224",
       ],
       storm: [
         "nrs2 p. 154 (Euryalus log)",
@@ -4091,7 +4087,12 @@ export const SHIPS: readonly Ship[] = [
         "nrs2 pp. 306–308 (no firing logged)",
       ],
       struck: [],
-      casualties: ["navchron14 pp. 429–430", "nrs2 pp. 306–308"],
+      casualties: [
+        "navchron14 pp. 429–430",
+        "nrs2 pp. 306–308",
+        "navchron14 pp. 436-438",
+        "nicolas7 pp. 222-224",
+      ],
       storm: [
         "nrs2 p. 308 (Phoebe log)",
         "nrs2 pp. 308–311 (Phoebe log)",
@@ -4208,7 +4209,11 @@ export const SHIPS: readonly Ship[] = [
         "nrs2 p. 314 (no firing logged)",
       ],
       struck: [],
-      casualties: ["nrs2 pp. 313–314"],
+      casualties: [
+        "nrs2 pp. 313–314",
+        "navchron14 pp. 436-438",
+        "nicolas7 pp. 222-224",
+      ],
       storm: [
         "nrs2 p. 314 (Sirius log)",
         "nrs2 p. 227 (Harvey: towed two days, then ordered away because the enemy were trying to cut off prizes)",
@@ -4324,7 +4329,11 @@ export const SHIPS: readonly Ship[] = [
         "nrs2 pp. 303–304 (no firing logged)",
       ],
       struck: [],
-      casualties: ["nrs2 pp. 303–304"],
+      casualties: [
+        "nrs2 pp. 303–304",
+        "navchron14 pp. 436-438",
+        "nicolas7 pp. 222-224",
+      ],
       storm: [
         "nrs2 pp. 304–306 (Naiad log)",
         "nrs2 p. 205 (Collingwood's journal, 22 October: the Belleisle in tow of the Naiad)",
@@ -4371,11 +4380,11 @@ export const SHIPS: readonly Ship[] = [
       struck: null,
       killed: {
         unknown:
-          "No figure found: Collingwood's returns of killed and wounded list only the ships of the line.",
+          "None of her small crew was hurt, by Marshall's account; Collingwood's returns of killed and wounded list only the ships of the line.",
       },
       wounded: {
         unknown:
-          "No figure found: Collingwood's returns of killed and wounded list only the ships of the line.",
+          "None of her small crew was hurt, by Marshall's account; Collingwood's returns of killed and wounded list only the ships of the line.",
       },
     },
     storm: {
@@ -4443,7 +4452,11 @@ export const SHIPS: readonly Ship[] = [
         "nrs2 pp. 317–318",
       ],
       struck: [],
-      casualties: ["marshall-rnb"],
+      casualties: [
+        "marshall-rnb",
+        "navchron14 pp. 436-438",
+        "nicolas7 pp. 222-224",
+      ],
       storm: [
         "nrs2 pp. 204–205 (Collingwood's journal: schooner and cutter sent with orders)",
         "nrs2 p. 318 (Pickle log: jolly boat carrying prisoners to different ships)",
@@ -4555,7 +4568,11 @@ export const SHIPS: readonly Ship[] = [
         "nrs2 p. 320",
       ],
       struck: [],
-      casualties: ["nrs2 pp. 319–320"],
+      casualties: [
+        "nrs2 pp. 319–320",
+        "navchron14 pp. 436-438",
+        "nicolas7 pp. 222-224",
+      ],
       storm: [
         "nrs2 pp. 204–205 (Collingwood's journal: schooner and cutter sent with orders)",
         "nrs2 p. 320 (Entreprenante log: spoke the Victory at 8)",
@@ -4631,6 +4648,9 @@ export const SHIPS: readonly Ship[] = [
           "ferrer p. 127",
           "james3 p. 386",
           "desbriere p. 225 (table 'Espagnols')",
+          "nicolas7 p. 221 (Collingwood's list)",
+          "nrs2 p. 275 (Minotaur's log)",
+          "desbriere-annexes p. 124 (both columns)",
         ],
       },
     ],
@@ -4751,7 +4771,19 @@ export const SHIPS: readonly Ship[] = [
     },
     afterwards:
       "Taken off Cape Ortegal on 4 November 1805: she struck at 3.10 p.m., after the fire of the Courageux and the frigates had brought down three of her masts, and the Phoenix and Révolutionnaire took possession. As HMS Scipion she went to sea again and stayed on the Navy list until 1819.",
-    doubts: [],
+    doubts: [
+      {
+        about: "guns",
+        line: "Rated a 74; Troude counts 86 pieces, apparently with carronades, while James says captured French 74s mounted 80 to 84.",
+        sources: [
+          "desbriere-annexes p. 124",
+          "desbriere p. 222",
+          "james3 p. 386",
+          "troude3",
+          "james3",
+        ],
+      },
+    ],
     sources: {
       name: ["desbriere-annexes p. 124", "james3 p. 386"],
       nation: ["desbriere-annexes p. 124", "james3 p. 386"],
@@ -4910,13 +4942,9 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes p. 207 (Infernet, after 5.35)",
       ],
       casualties: [
-        "desbriere-annexes p. 207",
-        "nrs2 p. 280 (Orion log)",
-        "james3 p. 432",
-        "james3 p. 437",
-        "desbriere p. 219 (the firing died down about 5 except round her, and she held out some twenty minutes more; read on the page image)",
         "desbriere-annexes p. 206 (Infernet)",
-        "desbriere p. 216",
+        "desbriere-annexes p. 207",
+        "james3",
       ],
       storm: [
         "nrs2 p. 260 (Conqueror log: set on fire 8 p.m., blew up 9.10)",
@@ -4994,6 +5022,19 @@ export const SHIPS: readonly Ship[] = [
           "desbriere pp. 215–216",
           "desbriere-annexes p. 206 (Infernet: the Formidable placed herself fourth)",
           "desbriere-annexes p. 154 (Scipion journal)",
+        ],
+      },
+      {
+        about: "guns",
+        line: "Rated an 80; Troude counts 94 pieces and James 86 for the French 80s, while James's prize-court figures from her capture on 4 November imply about 80.",
+        sources: [
+          "desbriere-annexes p. 124",
+          "desbriere p. 222",
+          "james3 p. 386",
+          "navchron14 p. 435",
+          "troude3",
+          "james3",
+          "james4",
         ],
       },
     ],
@@ -5404,6 +5445,7 @@ export const SHIPS: readonly Ship[] = [
           "desbriere p. 216 (two places astern of the Formidable)",
           "desbriere-annexes p. 124 (set in line on the page image)",
           "desbriere-annexes p. 142 (Prigny: not among the ships to leeward)",
+          "desbriere-annexes-magendie-sketch",
         ],
       },
     ],
@@ -5644,6 +5686,8 @@ export const SHIPS: readonly Ship[] = [
           "todoavante:Trafalgar O.B. 21/X/1805",
           "desbriere-annexes p. 183",
           "desbriere p. 225",
+          "threedecks:San Agustín (1768)",
+          "wp-es:San Agustín (1768)",
         ],
       },
     ],
@@ -5891,6 +5935,10 @@ export const SHIPS: readonly Ship[] = [
           "nicolas7 p. 221",
           "desbriere p. 134",
           "todoavante:Trafalgar O. B. 21/X/1805",
+          "nicolas7 p. 221 (Collingwood's list)",
+          "desbriere pp. 133–134",
+          "fraser p. 260",
+          "todoavante:Santisima Trinidad (1769) (140 including 4 obusiers)",
         ],
       },
     ],
@@ -6033,7 +6081,20 @@ export const SHIPS: readonly Ship[] = [
         "Las Puercas rocks, off the San Sebastián point at the entrance of Cádiz",
     },
     afterwards: null,
-    doubts: [],
+    doubts: [
+      {
+        about: "guns",
+        line: "Rated an 80; Troude counts 94 pieces, while James gives the French 80s 86, with six obusiers, as modern references do.",
+        sources: [
+          "desbriere-annexes p. 124",
+          "desbriere p. 222",
+          "james3 p. 386",
+          "navchron14 p. 434",
+          "troude3",
+          "james3",
+        ],
+      },
+    ],
     sources: {
       name: ["desbriere-annexes p. 124", "james3 p. 386"],
       nation: ["desbriere-annexes p. 124", "james3 p. 386"],
@@ -6099,14 +6160,10 @@ export const SHIPS: readonly Ship[] = [
         "troude3 p. 393 (4h 30m, read on the page image)",
       ],
       casualties: [
-        "desbriere-annexes pp. 181, 185",
-        "james3 pp. 427, 454",
-        "navchron14 p. 434",
-        "desbriere-annexes pp. 179–181 (Magendie)",
-        "desbriere-annexes p. 186 (Fournier: no boat left, the Trinidad would not send one)",
-        "troude3 pp. 392–393",
-        "james3 p. 427",
-        "nrs2 p. 258 (Conqueror log)",
+        "desbriere-annexes p. 181",
+        "james3 p. 429",
+        "desbriere p. 222",
+        "desbriere p. 219",
       ],
       storm: [
         "desbriere p. 220",
@@ -6173,6 +6230,7 @@ export const SHIPS: readonly Ship[] = [
           "navchron14 p. 435 (Collingwood's list)",
           "fraser p. 57",
           "james3 pp. 386, 433 ('a regular 80')",
+          "troude3",
         ],
       },
     ],
@@ -6412,6 +6470,8 @@ export const SHIPS: readonly Ship[] = [
           "relacion1851 p. 14",
           "todoavante:Trafalgar O.B. 21/X/1805",
           "desbriere p. 225",
+          "threedecks:San Leandro (1787)",
+          "wp-es:San Leandro (1787)",
         ],
       },
     ],
@@ -6555,6 +6615,9 @@ export const SHIPS: readonly Ship[] = [
           "ferrer p. 137",
           "desbriere-esp pp. 368-369",
           "desbriere pp. 171-172",
+          "desbriere p. 209",
+          "desbriere-plate-170",
+          "desbriere-annexes-magendie-sketch",
         ],
       },
       {
@@ -6572,6 +6635,7 @@ export const SHIPS: readonly Ship[] = [
           "desbriere-annexes p. 183",
           "desbriere p. 134",
           "desbriere p. 225",
+          "wp-es:San Justo (1779)",
         ],
       },
     ],
@@ -6703,7 +6767,19 @@ export const SHIPS: readonly Ship[] = [
         "Between Rota and Puerto de Santa María, on the north side of Cádiz bay",
     },
     afterwards: null,
-    doubts: [],
+    doubts: [
+      {
+        about: "guns",
+        line: "Rated an 80; Collingwood's list calls her an 84, and Troude counts 94 pieces.",
+        sources: [
+          "desbriere-annexes p. 124",
+          "desbriere p. 222",
+          "james3 pp. 386, 455",
+          "navchron14",
+          "troude3",
+        ],
+      },
+    ],
     sources: {
       name: ["desbriere-annexes p. 124", "james3 pp. 386, 455"],
       nation: ["desbriere-annexes p. 124", "james3 pp. 386, 455"],
@@ -6741,14 +6817,7 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes p. 169 (Conor: she followed the Pluton)",
       ],
       struck: [],
-      casualties: [
-        "troude3 p. 394",
-        "james3 pp. 451–452",
-        "desbriere p. 219",
-        "desbriere-annexes p. 179 (Magendie)",
-        "james3 p. 452 (scarcely a hole in her sails)",
-        "desbriere-annexes p. 169 (Conor: she followed the Pluton)",
-      ],
+      casualties: ["desbriere p. 222"],
       storm: [
         "desbriere-annexes p. 119 (Rosily, 29 Oct)",
         "troude3 p. 401",
@@ -6835,6 +6904,7 @@ export const SHIPS: readonly Ship[] = [
           "fraser p. 57",
           "nicolas7 p. 221",
           "desbriere-annexes p. 124",
+          "desbriere-annexes p. 88 (Villeneuve: Sainte-Anne de 120)",
         ],
       },
     ],
@@ -7093,7 +7163,24 @@ export const SHIPS: readonly Ship[] = [
         "Arenas Gordas, between the Torre del Sandoval and El Asperillo, north-west of Sanlúcar de Barrameda",
     },
     afterwards: null,
-    doubts: [],
+    doubts: [
+      {
+        about: "guns",
+        line: "Rated a 74; modern compilations count 80 or 86 pieces with her obusiers.",
+        sources: [
+          "desbriere-annexes p. 124",
+          "desbriere-annexes p. 183",
+          "desbriere p. 225",
+          "james3 p. 386",
+          "fraser p. 57",
+          "ferrer p. 126",
+          "navchron14 p. 434",
+          "naufragios p. 201",
+          "threedecks:Monarca (1794)",
+          "wp-es:Monarca (1794)",
+        ],
+      },
+    ],
     sources: {
       name: [
         "desbriere-annexes p. 124",
@@ -7278,6 +7365,9 @@ export const SHIPS: readonly Ship[] = [
         "fraser p. 202",
         "desbriere p. 201",
         "wp-en:Order of battle at the Battle of Trafalgar",
+        "desbriere-annexes p. 222 (Cosmao)",
+        "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
+        "wp-fr:Pluton (1805) (Smith)",
       ],
       storm: [
         "desbriere-annexes pp. 219–221",
@@ -7427,6 +7517,13 @@ export const SHIPS: readonly Ship[] = [
         "fraser pp. 186-187",
         "james3 p. 412",
         "nicolas7 p. 276",
+        "desbriere-annexes p. 229 (Le Tourneur, her commander, 26 Oct)",
+        "desbriere-annexes p. 236 (Philibert, Magon's aide, aboard)",
+        "desbriere p. 201 (no source given)",
+        "wp-en:Order of battle at the Battle of Trafalgar (Goodwin; probably derived from Desbrière)",
+        "fraser p. 186",
+        "nicolas7 p. 276 (French account: more than 200 out of action)",
+        "fraser p. 187 (a Tonnant lieutenant)",
       ],
       storm: [
         "desbriere-annexes pp. 237–241 (Philibert)",
@@ -7813,6 +7910,9 @@ export const SHIPS: readonly Ship[] = [
         "nicolas7 p. 276",
         "fraser p. 208",
         "james3 p. 416",
+        "desbriere-annexes p. 248 (Villemadrin)",
+        "nicolas7 p. 276 (French account)",
+        "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
       ],
       storm: [
         "nrs2 pp. 296-297 (Polyphemus)",
@@ -7956,6 +8056,9 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes pp. 250, 254",
         "james3 p. 416",
         "wp-en:Order of battle at the Battle of Trafalgar",
+        "desbriere-annexes p. 250 (Épron)",
+        "desbriere-annexes p. 254 (officers' relation)",
+        "wp-en:Order of battle at the Battle of Trafalgar (Goodwin)",
       ],
       storm: [
         "desbriere-annexes pp. 251–252",
@@ -8050,6 +8153,8 @@ export const SHIPS: readonly Ship[] = [
           "desbriere-annexes p. 183",
           "desbriere p. 226",
           "naufragios p. 213",
+          "threedecks:Montanes (1794)",
+          "wp-es:Montañés (1794)",
         ],
       },
     ],
@@ -8199,6 +8304,18 @@ export const SHIPS: readonly Ship[] = [
           "desbriere-annexes p. 124 (sous le vent)",
         ],
       },
+      {
+        about: "guns",
+        line: "Rated an 80; the French line of battle of 6 October calls her an 84.",
+        sources: [
+          "ferrer p. 127",
+          "fraser p. 58",
+          "james3 p. 386",
+          "nicolas7 p. 221",
+          "desbriere p. 226 (table)",
+          "desbriere-annexes p. 124",
+        ],
+      },
     ],
     sources: {
       name: ["ferrer p. 127", "nicolas7 p. 221", "james3 p. 386"],
@@ -8329,6 +8446,21 @@ export const SHIPS: readonly Ship[] = [
           "ferrer p. 137",
           "ferrer p. 157",
           "ferrer p. 140",
+        ],
+      },
+      {
+        about: "guns",
+        line: "Rated a 74; modern compilations count 80 or 84 pieces with her obusiers.",
+        sources: [
+          "desbriere-annexes p. 124",
+          "desbriere-annexes p. 183",
+          "desbriere p. 226",
+          "james3 p. 386",
+          "fraser p. 58",
+          "ferrer p. 127",
+          "navchron14 p. 434",
+          "threedecks:San Ildefonso (1785)",
+          "wp-es:San Ildefonso (1785)",
         ],
       },
     ],
@@ -8798,6 +8930,7 @@ export const SHIPS: readonly Ship[] = [
           "james3 p. 389",
           "troude3 p. 374",
           "desbriere-annexes p. 248",
+          "desbriere-esp p. 380",
         ],
       },
     ],
@@ -9088,6 +9221,7 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes pp. 159-161 (own report)",
         "ferrer p. 181 (the frigates and brigs never came under fire)",
         "threedecks:Battle of Trafalgar (no casualties listed)",
+        "desbriere-annexes pp. 159-161",
       ],
       storm: [
         "desbriere-annexes pp. 160-161",
@@ -9178,8 +9312,6 @@ export const SHIPS: readonly Ship[] = [
         "ferrer p. 127",
         "clowes5 p. 89",
         "threedecks:Le Furet (1802)",
-        "james4 p. 120",
-        "clowes5 p. 197 n. 2",
       ],
       captain: [
         "desbriere-annexes pp. 173, 177 (Demay, signature)",
@@ -9213,6 +9345,7 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes pp. 173-177 (own report)",
         "ferrer p. 181 (the frigates and brigs never came under fire)",
         "threedecks:Battle of Trafalgar (no casualties listed)",
+        "desbriere-annexes pp. 173-177",
       ],
       storm: [
         "desbriere-annexes pp. 176-177",
@@ -9294,7 +9427,6 @@ export const SHIPS: readonly Ship[] = [
         "clowes5 pp. 89, 112, 387",
         "james4 p. 14",
         "threedecks:La Hortense (1803)",
-        "james4 p. 16",
       ],
       captain: [
         "desbriere-annexes p. 188 (Delamare-Lamellerie)",
@@ -9335,6 +9467,7 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes pp. 188-191 (own report)",
         "ferrer p. 181 (the frigates and brigs never came under fire)",
         "threedecks:Battle of Trafalgar (no casualties listed)",
+        "desbriere-annexes pp. 188-191",
       ],
       storm: [
         "desbriere-annexes p. 190",
@@ -9448,6 +9581,7 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes pp. 207-212 (own report)",
         "ferrer p. 181 (the frigates and brigs never came under fire)",
         "threedecks:Battle of Trafalgar (no casualties listed)",
+        "desbriere-annexes pp. 207-212",
       ],
       storm: [
         "desbriere-annexes p. 211",
@@ -9567,6 +9701,7 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes pp. 242-247 (own report)",
         "ferrer p. 181 (the frigates and brigs never came under fire)",
         "threedecks:Battle of Trafalgar (no casualties listed)",
+        "desbriere-annexes pp. 242-247",
       ],
       storm: [
         "desbriere-annexes pp. 245-246",
@@ -9688,6 +9823,7 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes pp. 268-272 (own report)",
         "ferrer p. 181 (the frigates and brigs never came under fire)",
         "threedecks:Battle of Trafalgar (no casualties listed)",
+        "desbriere-annexes pp. 268-272",
       ],
       storm: [
         "desbriere-annexes pp. 270-272",
@@ -9808,6 +9944,7 @@ export const SHIPS: readonly Ship[] = [
         "desbriere-annexes pp. 273-281 (own report)",
         "ferrer p. 181 (the frigates and brigs never came under fire)",
         "threedecks:Battle of Trafalgar (no casualties listed)",
+        "desbriere-annexes pp. 273-281",
       ],
       storm: [
         "desbriere-annexes p. 278",

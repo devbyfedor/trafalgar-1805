@@ -36,7 +36,7 @@ export interface ResearchShip {
   readonly kind: string;
   readonly rate: string;
   readonly decks: number;
-  readonly guns: { readonly rated: number };
+  readonly guns: { readonly rated: number; readonly note: string | null };
   readonly captain: {
     readonly name: string;
     readonly rank: string;
@@ -103,7 +103,44 @@ export interface ShipNotes {
   readonly casualties?: string;
   /** Why her later career is not given. */
   readonly afterwards?: string;
+  /**
+   * References a line rests on that her research entry does not list for
+   * that field: works cited in the note's sections on the columns and the
+   * line, or named in the research's text without a key. A work whose page
+   * the research does not give is cited by its key alone, never a guessed
+   * page.
+   */
+  readonly sources?: {
+    readonly [K in
+      | "place"
+      | "guns"
+      | "casualties"
+      | "afterwards"]?: readonly SourceRef[];
+  };
 }
+
+/**
+ * The ships of the line whose guns the research shows the sources giving
+ * differently in its note on her guns rather than as variants (e.g. the
+ * Indomptable: "Collingwood's list calls her an 84; Troude counts 94
+ * pieces"). With those that have variants, they get a "guns" line.
+ */
+export const GUNS_DISPUTED_IN_NOTE: readonly string[] = [
+  "scipion",
+  "formidable",
+  "bucentaure",
+  "indomptable",
+  "monarca",
+  "argonauta",
+  "san-ildefonso",
+];
+
+/**
+ * Flags hoisted only after the battle, left off the ship for the morning
+ * the scene shows: Collingwood shifted his flag into the Euryalus about 6
+ * p.m. on the 21st, as the Royal Sovereign's flag note says.
+ */
+export const FLAG_AFTER_THE_BATTLE: readonly string[] = ["euryalus"];
 
 /**
  * The tails of the British columns, whose order no list of the day settles
@@ -159,11 +196,13 @@ const STORM_RESULTS: readonly StormResult[] = [
  * field or several ("name/nation/kind", "rate / decks", "nation, kind,
  * decks", "storm.date and storm.place"), sometimes with a gloss in brackets
  * ("battle.summary (prizes)"). Fields that are not on the card (launched,
- * the guns carried, the name's origin) give none; a field this does not
- * know throws.
+ * the guns carried, the name's origin) give none; nor does a bare "guns"
+ * with a date in its gloss ("guns (February 1806)"), a count of the guns
+ * carried months from the battle. A field this does not know throws.
  */
 export function cardFields(factField: string): Field[] {
   const bare = factField.replace(/\s*\(.*$/, "").trim();
+  if (bare === "guns" && bare !== factField.trim()) return [];
   const out: Field[] = [];
   for (const part of bare.split(/\s*[/,]\s*|\s+and\s+/)) {
     const field = cardField(part.trim());
@@ -303,29 +342,6 @@ export function buildShips(
         problems.push(at((error as Error).message));
       }
     }
-    // Two kinds of fact the facts file lists no sources for. The French
-    // ships' names, which the lists it cites for their nation and kind give
-    // with them; and the killed and wounded it did not find, whose readings
-    // and searches its casualty note and its "not found" name in the text
-    // (failing those, the accounts of her battle, read for them).
-    if (sources.name.length === 0) {
-      pushAll(sources.name, sources.nation);
-      pushAll(sources.name, sources.kind);
-    }
-    const casualtiesUnknown =
-      r.battle.killed === null || r.battle.wounded === null;
-    if (casualtiesUnknown && sources.casualties.length === 0) {
-      const searched = [
-        r.battle.casualtyNote,
-        ...r.notFound.filter((t) => /killed|wounded|casualt/i.test(t)),
-      ].join(" ");
-      pushAll(
-        sources.casualties,
-        refsIn(searched, Object.keys(research.sources)),
-      );
-      if (sources.casualties.length === 0)
-        pushAll(sources.casualties, sources.battle);
-    }
     const variantSources = (test: (field: string) => boolean) => {
       const refs: SourceRef[] = [];
       for (const v of r.variants)
@@ -339,6 +355,34 @@ export function buildShips(
         if (test(fact.field)) pushAll(refs, fact.sources);
       return refs;
     };
+    const extra = note.sources ?? {};
+
+    // Two kinds of fact the facts file lists no sources for. The French
+    // ships' names, which the lists it cites for their nation and kind give
+    // with them; and the killed and wounded it did not find, whose readings
+    // are in its casualty variants, or named in its casualty note and its
+    // "not found" lines, or given in the notes (`sources.casualties`).
+    if (sources.name.length === 0) {
+      pushAll(sources.name, sources.nation);
+      pushAll(sources.name, sources.kind);
+    }
+    const casualtiesUnknown =
+      r.battle.killed === null || r.battle.wounded === null;
+    if (casualtiesUnknown) {
+      pushAll(
+        sources.casualties,
+        variantSources((f) => /^battle\.(killed|wounded|casualt)/.test(f)),
+      );
+      const searched = [
+        r.battle.casualtyNote,
+        ...r.notFound.filter((t) => /killed|wounded|casualt/i.test(t)),
+      ].join(" ");
+      pushAll(
+        sources.casualties,
+        refsIn(searched, Object.keys(research.sources)),
+      );
+    }
+    pushAll(sources.casualties, extra.casualties ?? []);
 
     // The owner's answer 1: a line of doubt on the tails of the British
     // columns and wherever the research doubts the place.
@@ -355,16 +399,20 @@ export function buildShips(
     const gunsVariants = r.variants.filter(
       (v) => /^guns\.(rated|carried)\b/.test(v.field) && v.readings.length >= 2,
     );
-    const wantsGuns = line && gunsVariants.length > 0;
+    const wantsGuns =
+      line && (gunsVariants.length > 0 || GUNS_DISPUTED_IN_NOTE.includes(r.id));
+    if (GUNS_DISPUTED_IN_NOTE.includes(r.id) && !r.guns.note)
+      problems.push(at("listed as disputed in its guns note, but has none"));
     const afterwardsUnknown =
       r.afterwards === null && !LOST_IN_STORM.includes(stormResult);
 
-    const wanted: [keyof ShipNotes, boolean][] = [
-      ["place", wantsPlace],
-      ["guns", wantsGuns],
-      ["casualties", casualtiesUnknown],
-      ["afterwards", afterwardsUnknown],
-    ];
+    const wanted: ["place" | "guns" | "casualties" | "afterwards", boolean][] =
+      [
+        ["place", wantsPlace],
+        ["guns", wantsGuns],
+        ["casualties", casualtiesUnknown],
+        ["afterwards", afterwardsUnknown],
+      ];
     for (const [key, wants] of wanted) {
       const text = note[key];
       if (wants && !text?.trim()) problems.push(at(`needs a "${key}" note`));
@@ -384,6 +432,7 @@ export function buildShips(
               (f) =>
                 f.startsWith("station.place") || f.startsWith("station.note"),
             ),
+            ...(extra.place ?? []),
           ]),
         ],
       });
@@ -394,10 +443,16 @@ export function buildShips(
         sources: [
           ...new Set([
             ...variantSources((f) => /^guns\.(rated|carried)\b/.test(f)),
-            ...factSources((f) => f === "guns.rated" || f === "guns"),
+            ...factSources((f) => /^guns(\.(rated|carried|note))?\b/.test(f)),
+            ...(extra.guns ?? []),
           ]),
         ],
       });
+    for (const key of ["place", "guns", "afterwards"] as const)
+      if (extra[key] && !note[key])
+        problems.push(at(`has ${key} sources but no ${key} line`));
+    if (extra.casualties && !casualtiesUnknown)
+      problems.push(at("has casualty sources but her casualties are known"));
 
     const casualty = (value: number | null) =>
       value === null ? { unknown: note.casualties ?? "" } : value;
@@ -408,7 +463,11 @@ export function buildShips(
         sources.afterwards,
         variantSources((f) => f.startsWith("afterwards")),
       );
+      pushAll(sources.afterwards, extra.afterwards ?? []);
     }
+    // A flag hoisted only after the battle is not hers for the morning.
+    const flag = FLAG_AFTER_THE_BATTLE.includes(r.id) ? null : r.flag;
+    if (flag === null) sources.flag.length = 0;
 
     // Null only where the type allows it, and only by its rule.
     if (line !== (r.station.place !== null && r.station.of !== null))
@@ -435,11 +494,11 @@ export function buildShips(
         rank: r.captain.rank,
         note: r.captain.note,
       },
-      flag: r.flag && {
-        officer: r.flag.officer,
-        rank: r.flag.rank,
-        role: r.flag.role,
-        note: r.flag.note,
+      flag: flag && {
+        officer: flag.officer,
+        rank: flag.rank,
+        role: flag.role,
+        note: flag.note,
       },
       station: {
         formation,

@@ -250,7 +250,13 @@ describe("every field present or explicitly unknown", () => {
   test("null means none, by its rule; an unknown says why", () => {
     for (const ship of SHIPS) {
       const r = researchOf(ship.id);
-      assert.equal(ship.flag === null, r.flag === null, `${ship.id}: flag`);
+      // A flag only where the research has one, and for the morning: the
+      // Euryalus took Collingwood's flag only about 6 p.m.
+      if (ship.id === "euryalus") {
+        assert.equal(ship.flag, null);
+        assert.match(r.flag?.note ?? "", /Not aboard during the battle/);
+      } else
+        assert.equal(ship.flag === null, r.flag === null, `${ship.id}: flag`);
       if (ship.afterwards === null)
         assert.ok(
           LOST_IN_STORM.includes(ship.storm.result),
@@ -327,13 +333,40 @@ describe("the owner's answers", () => {
   });
 
   test("a note on the guns only where the sources disagree", () => {
+    // The ships whose guns the research gives in two readings or more:
+    // as variants (the first thirteen) or in its note on her guns. Read
+    // from the research by hand (session 46), not by the generator's rule.
+    const disputed = [
+      "victory",
+      "belleisle",
+      "tonnant",
+      "neptuno",
+      "rayo",
+      "san-agustin",
+      "santisima-trinidad",
+      "neptune-fr",
+      "san-leandro",
+      "san-justo",
+      "santa-ana",
+      "montanes",
+      "principe-de-asturias",
+      "scipion",
+      "formidable",
+      "bucentaure",
+      "indomptable",
+      "monarca",
+      "argonauta",
+      "san-ildefonso",
+    ];
     for (const ship of line) {
-      const disagree = researchOf(ship.id).variants.some(
+      const notes = ship.doubts.filter((d) => d.about === "guns");
+      assert.equal(notes.length, disputed.includes(ship.id) ? 1 : 0, ship.id);
+      // Every disagreement the research records as variants is among them.
+      const variants = researchOf(ship.id).variants.some(
         (v) =>
           /^guns\.(rated|carried)\b/.test(v.field) && v.readings.length >= 2,
       );
-      const notes = ship.doubts.filter((d) => d.about === "guns");
-      assert.equal(notes.length, disagree ? 1 : 0, ship.id);
+      if (variants) assert.ok(disputed.includes(ship.id), ship.id);
     }
     const victory = SHIPS.find((s) => s.id === "victory");
     const note = victory?.doubts.find((d) => d.about === "guns")?.line ?? "";

@@ -166,7 +166,7 @@ export interface Ship {
     /** What befell him, or who commanded in his stead; null: nothing to add. */
     readonly note: string | null;
   };
-  /** The admiral (or commodore) whose flag she flew; null: none aboard. */
+  /** The flag officer whose flag she flew in the battle; null: none (the Euryalus took Collingwood's only that evening). */
   readonly flag: {
     readonly officer: string;
     readonly rank: string;

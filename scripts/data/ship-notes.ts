@@ -22,6 +22,10 @@ import type { ShipNotes } from "./lib/ships.ts";
 
 const BRITISH_SMALL_CRAFT =
   "No figure found: Collingwood's returns of killed and wounded list only the ships of the line.";
+/** Collingwood's returns of killed and wounded, as the research cites them. */
+const RETURNS = {
+  casualties: ["navchron14 pp. 436-438", "nicolas7 pp. 222-224"],
+} as const;
 const ALLIED_SMALL_CRAFT =
   "None reported, in her own report or in any other source read.";
 
@@ -115,11 +119,24 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
   neptuno: {
     guns: "Rated an 80; her British captors and the French line of battle counted 84 guns, and Desbrière 86 with her obusiers.",
   },
+  scipion: {
+    guns: "Rated a 74; Troude counts 86 pieces, apparently with carronades, while James says captured French 74s mounted 80 to 84.",
+    sources: { guns: ["troude3", "james3"] },
+  },
   intrepide: {
+    sources: {
+      casualties: [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes p. 207",
+        "james3",
+      ],
+    },
     casualties:
       "No reliable figures were found: Infernet reported about half his crew killed or wounded, James nearly two hundred; a roll of 1806 lists 242 dead, later losses included.",
   },
   formidable: {
+    guns: "Rated an 80; Troude counts 94 pieces and James 86 for the French 80s, while James's prize-court figures from her capture on 4 November imply about 80.",
+    sources: { guns: ["troude3", "james3", "james4"] },
     place:
       "Infernet in the Intrépide, next ahead, and the Scipion's journal make her fourth; James and Troude, following Villeneuve's chief of staff far astern, put the Rayo fourth and her fifth.",
   },
@@ -133,6 +150,7 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
       "Sixth with the Rayo counted in the van, fifth in Desbrière's text, which leaves the Rayo out; she and the Mont-Blanc probably lay nearly abreast.",
   },
   "mont-blanc": {
+    sources: { place: ["desbriere-annexes-magendie-sketch"] },
     place:
       "Seventh with the Rayo counted in the van, sixth in Desbrière's text, which leaves the Rayo out; a sketch from the flagship draws her ahead of the Duguay-Trouin.",
   },
@@ -147,11 +165,14 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     guns: "The Spanish rated her 136; four small obusiers on the poop made 140, Collingwood's figure, while James and the French line of battle give a round 130.",
   },
   bucentaure: {
+    guns: "Rated an 80; Troude counts 94 pieces, while James gives the French 80s 86, with six obusiers, as modern references do.",
+    sources: { guns: ["troude3", "james3"] },
     casualties:
       "No clean battle figures were found: her captain reported nearly 450 killed and wounded, James over 400, and Desbrière's table counts among her dead 65 men lost later in the Indomptable.",
   },
   "neptune-fr": {
     guns: "A regular French 80; Collingwood's list calls her an 84, probably counting her obusiers, and Troude counts 94 pieces in all.",
+    sources: { guns: ["troude3"] },
   },
   redoutable: {
     place:
@@ -163,11 +184,23 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     guns: "The French line of battle, Collingwood's list, James and Ferrer rate her a 64, a Spanish account of 1851 a 74; modern compilations count 75 pieces with carronades and obusiers.",
   },
   "san-justo": {
+    sources: {
+      place: [
+        "desbriere p. 209",
+        "desbriere-plate-170",
+        "desbriere-annexes-magendie-sketch",
+      ],
+    },
     place:
       "Sixteenth in the lists, but her place is disputed: next to the Santa Ana by her own report, abreast the Bucentaure by Desbrière's text and a sketch from the flagship.",
     guns: "The French line of battle, Collingwood's list, James and Ferrer rate her a 74, a Spanish account of 1851 a 76; modern compilations count 86 or 87 pieces with carronades and obusiers.",
   },
   indomptable: {
+    guns: "Rated an 80; Collingwood's list calls her an 84, and Troude counts 94 pieces.",
+    sources: {
+      guns: ["navchron14", "troude3"],
+      casualties: ["desbriere p. 222"],
+    },
     casualties:
       "Her papers were lost when she was wrecked, and no period figure for her battle losses has been found; Desbrière's table gives only her officers, 29 killed or drowned.",
   },
@@ -177,6 +210,9 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
   fougueux: {
     casualties:
       "No reliable split of her losses has been found; her second captain reckoned that about three quarters of the men at their stations were killed or wounded, with 682 aboard when she sailed.",
+  },
+  monarca: {
+    guns: "Rated a 74; modern compilations count 80 or 86 pieces with her obusiers.",
   },
   pluton: {
     casualties:
@@ -212,10 +248,13 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     guns: "Collingwood's list, James and Ferrer make her a 74; modern counts give her 76 pieces, ten of them obusiers, which may explain later Spanish ratings of 80 and 84.",
   },
   argonauta: {
+    guns: "Rated an 80; the French line of battle of 6 October calls her an 84.",
+    sources: { guns: ["desbriere-annexes p. 124"] },
     place:
       "The French frigate Hermione and Escaño's plan both put her well to leeward of the line; Ferrer's twenty-sixth, astern of the Algésiras, only repeats the order set on 6 October.",
   },
   "san-ildefonso": {
+    guns: "Rated a 74; modern compilations count 80 or 84 pieces with her obusiers.",
     place:
       "Her place is doubtful: the Argonaute's and the Achille's officers put her between their ships, but James and Troude, following Villeneuve's chief of staff, who was unsure of the rear, make her thirty-first.",
   },
@@ -231,6 +270,7 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     guns: "The British and French rate her a 112; with her obusiers, Ferrer and Desbrière's Spanish table count 118, Desbrière's own text 100 guns and 10 obusiers, and a modern list 120.",
   },
   berwick: {
+    sources: { place: ["desbriere-esp p. 380"] },
     place:
       "Gravina's staff diary puts her astern of his flagship, with the San Juan Nepomuceno last; James and Troude, following Villeneuve's chief of staff, who was unsure of the rear, make her twenty-ninth.",
     casualties:
@@ -238,12 +278,16 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
   },
 
   // The British frigates and small craft.
-  euryalus: { casualties: BRITISH_SMALL_CRAFT },
-  phoebe: { casualties: BRITISH_SMALL_CRAFT },
-  sirius: { casualties: BRITISH_SMALL_CRAFT },
-  naiad: { casualties: BRITISH_SMALL_CRAFT },
-  pickle: { casualties: BRITISH_SMALL_CRAFT },
-  entreprenante: { casualties: BRITISH_SMALL_CRAFT },
+  euryalus: { casualties: BRITISH_SMALL_CRAFT, sources: RETURNS },
+  phoebe: { casualties: BRITISH_SMALL_CRAFT, sources: RETURNS },
+  sirius: { casualties: BRITISH_SMALL_CRAFT, sources: RETURNS },
+  naiad: { casualties: BRITISH_SMALL_CRAFT, sources: RETURNS },
+  pickle: {
+    casualties:
+      "None of her small crew was hurt, by Marshall's account; Collingwood's returns of killed and wounded list only the ships of the line.",
+    sources: RETURNS,
+  },
+  entreprenante: { casualties: BRITISH_SMALL_CRAFT, sources: RETURNS },
 
   // The French frigates and brigs.
   cornelie: { casualties: ALLIED_SMALL_CRAFT },

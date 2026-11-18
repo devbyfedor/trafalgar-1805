@@ -349,7 +349,7 @@ Keys as in `docs/research/trafalgar-order-of-battle.md` "Sources":
 
 - **nrs2**: T. Sturges Jackson (ed.), Logs of the Great Sea Fights, 1794–1805, vol. II, Navy Records Society vol. XVIII, 1900 <https://archive.org/details/logsofgreatseaf02jack>; the Victory's master's log pp. 183–184 read from the page images <https://archive.org/details/logsofgreatseaf02jack/page/183>.
 - **nicolas7**: Sir N. Harris Nicolas (ed.), The Dispatches and Letters of Vice Admiral Lord Viscount Nelson, vol. VII, 1846 <https://archive.org/details/dispatchesletter07nelsuoft>
-- **james3**: William James, The Naval History of Great Britain, new edition (Macmillan, 1902), vol. III <https://archive.org/details/navalhistoryofgr03jameuoft>
+- **james3**: William James, The Naval History of Great Britain, new edition (London: R. Bentley, 1886), vol. III, the copy read (until session 47 this key named the Macmillan reissue of 1902) <https://archive.org/details/navalhistoryofgr03jameuoft>
 - **corbett**: Julian S. Corbett, The Campaign of Trafalgar, 1910 <https://archive.org/details/campaignoftrafal00corb>; the signal tables pp. 455–460, Appendix E pp. 450–453 and the Prigny plan facing p. 360 (reproduced from Desbrière) read from the page images.
 - **desbriere**: Édouard Desbrière, La campagne maritime de 1805: Trafalgar, Paris (Chapelot), 1907, the narrative <https://archive.org/details/la-campagne-maritime-de-1805>; **desbriere-annexes**: the same, the separately paged annexes.
 - **beatty**: William Beatty, Authentic Narrative of the Death of Lord Nelson, 1807 <https://archive.org/details/authenticnarrati00beat>

@@ -211,7 +211,7 @@ Conventions. Times are each ship's own clock unless said otherwise. The clocks d
 - **dnb24-hargood**: as defined in docs/research/trafalgar-order-of-battle.md "Sources".
 - **history-notes**: the project's docs/history-notes.md, "HMS Victory as of October 1805", "Assumptions and licences".
 - **hudson**: G. Hudson (ed.), *Nelson's Last Diary*, 1917 <https://archive.org/details/nelsonslastdiary00nelsuoft>
-- **james3**: William James, *The Naval History of Great Britain*, new ed. (Macmillan 1902), vol. III <https://archive.org/details/navalhistoryofgr03jameuoft>
+- **james3**: William James, *The Naval History of Great Britain*, new edition (London: R. Bentley, 1886), vol. III, the copy read (until session 47 this key named the Macmillan reissue of 1902) <https://archive.org/details/navalhistoryofgr03jameuoft>
 - **lovell**: W. S. Lovell (born Badcock), *Personal Narrative of Events from 1799 to 1815, with Anecdotes*, 2nd ed., London 1879 <https://archive.org/details/personalnarrativ01love>
 - **mahan**: A. T. Mahan, *The Life of Nelson*, 2nd ed., London: Low, Marston, 1899 (one volume); the passage between the running heads of pp. 648 and 651, on p. 650 <https://archive.org/details/lifenelsonembod01mahagoog>
 - **navchron15**: *The Naval Chronicle* for 1806, vol. XV (January–June), "Biographical Memoir of the late Captain George Duff", his letters, p. 291 (letter of 8 October 1805 continued 10 October) <https://archive.org/details/navalchronicleco15londiala/page/291>

@@ -16,7 +16,7 @@ export const SOURCES: Readonly<Record<string, Source>> = {
     url: "https://archive.org/details/dispatchesletter07nelsuoft",
   },
   james3: {
-    cite: "William James, The Naval History of Great Britain, new edition (Macmillan, 1902), vol. III",
+    cite: "William James, The Naval History of Great Britain, new edition (London: R. Bentley, 1886), vol. III",
     url: "https://archive.org/details/navalhistoryofgr03jameuoft",
   },
   james4: {

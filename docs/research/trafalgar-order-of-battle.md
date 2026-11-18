@@ -1727,7 +1727,7 @@ The keys used in the brackets above. Page numbers are printed pages; the archive
 - **gazette-15858-pages**: London Gazette Extraordinary no. 15858, 6 Nov 1805, printed pp. 1365–1368 (dispatch opening p. 1365; signed list of the order of attack p. 1366). <https://www.thegazette.co.uk/London/issue/15858/page/1365>
 - **gazette-15859**: The London Gazette, no. 15859, 5–9 November 1805 <https://www.thegazette.co.uk/London/issue/15859>
 - **iaph-fougueux**: N. Rodríguez Mariscal, N. C. Ciarlo, M. Alzaga García, E. Rieth, M. Izaguirre Lacoste, 'The Fougueux (1785-1805). Prototype of an 18th-19th century French construction method', Archaeonautica 21 (2021), pp. 369-372; record in the repository of the Instituto Andaluz del Patrimonio Histórico (wreck identified off Camposoto beach, San Fernando, Cádiz) <https://repositorio.iaph.es/handle/11532/341039>
-- **james3**: William James, The Naval History of Great Britain, new edition (Macmillan, 1902), vol. III <https://archive.org/details/navalhistoryofgr03jameuoft>
+- **james3**: William James, The Naval History of Great Britain, new edition (London: R. Bentley, 1886), vol. III <https://archive.org/details/navalhistoryofgr03jameuoft>
 - **james4**: William James, The Naval History of Great Britain, new edition (Macmillan, 1902), vol. IV <https://archive.org/details/navalhistoryofgr04jameuoft>
 - **maritimeviews-falmouth**: maritimeviews.co.uk, 'Arrival at Falmouth' (2018), from the Pickle's log <https://maritimeviews.co.uk/?p=2993>
 - **maritimeviews-race**: maritimeviews.co.uk, Trafalgar series: the Pickle's voyage with the dispatch, quoting her manuscript log (ADM 52/3669) and The Times of 7 November 1805 <https://www.maritimeviews.co.uk/?p=2987>

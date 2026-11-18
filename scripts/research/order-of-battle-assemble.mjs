@@ -409,7 +409,7 @@ function build(dir, repo, headPath, tailPath) {
       url: IA("dispatchesletter07nelsuoft"),
     },
     james3: {
-      cite: "William James, The Naval History of Great Britain, new edition (Macmillan, 1902), vol. III",
+      cite: "William James, The Naval History of Great Britain, new edition (London: R. Bentley, 1886), vol. III",
       url: IA("navalhistoryofgr03jameuoft"),
     },
     james4: {

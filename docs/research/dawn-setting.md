@@ -409,7 +409,7 @@ Verdict: a light, shifting westerly. Magnetic directions run from WSW to NW, whi
   - *Corrected in fact-check (F-20): Victory's morning entry is "At 8, light breezes and cloudy".* This is the wording of both her master's log (NRS II 183) and the log printed by Nicolas (VII 153n). Her "Light airs and cloudy. Standing towards the enemy's van with all sail set" is the p.m. entry, from noon onwards (NRS II 184; the same wording is in Bond's transcription, under the nautical date).
   - "Inclinable to calm": Defence, Sirius, Bellerophon (all at 04:00).
   - "Moderate": Royal Sovereign ("Moderate breezes and fine weather"), Mars, Agamemnon.
-  - Spanish logs: "bonancible", which is moderate in later Spanish usage. Gravina's squadron was further south and west. *Scene 3's research (session 47): the CLIWOC dictionary reads "bonancible" as force 4 in general usage of 1750–1850, not only later; but on 21 October the journals' own words and the ships' behaviour (barely steering, lying to) bear out force 1–2 (`scene-03/weather-light.md` C8; fact-check F-45).*
+  - Spanish logs: "bonancible", which is moderate in later Spanish usage. Gravina's squadron was further south and west (*west, to windward, on the Scipion's word alone, §5.2*). *Scene 3's research (session 47): the CLIWOC dictionary reads "bonancible" as force 4 in general usage of 1750–1850, not only later; but on 21 October the journals' own words and the ships' behaviour (barely steering, lying to) bear out force 1–2 (`scene-03/weather-light.md` C8; fact-check F-45).*
 - **Later in the morning** the wind fell: "inclinable to calm" (Revenge at 09:00; Defiance), and "the wind had gradually died away to a mere breath" (James III 397, at about 12:20).
 - **Beaufort equivalents** (the scale was devised by Beaufort in 1805–06; the terms predate it):
   - "Light airs" is force 1 (1–3 kn, "scaly ripples, no foam crests").
@@ -554,7 +554,7 @@ Sources: NRS *Logs of the Great Sea Fights* II; Desbrière pp. 232–233, 249 an
 
 James III 390 and Nicolas VII 137, using Victory's times: at 6.40 Victory signalled No. 72 (form the order of sailing in two columns) and No. 13 (prepare for battle), and at 6.50 No. 76 (bear up). She then bore up to the eastward, "shook the reefs out of her topsails, set steering-sails, and royals", and cleared for quarters.
 
-*Corrected by scene 3's research (session 47): these are not the Victory's times. James and Nicolas name no clock, and the Victory's logs give no signal times: her master's log has her see the enemy, bear up and make sail at 6. The only minute record Nicolas found is the frigate Naiad's signal log, with No. 13 at 6.40 and No. 76 at 6.50 and no No. 72 (Nicolas VII 146). Her 6.50 is the second No. 76, with compass East; in every log that has both, the first No. 76, with ENE, comes before No. 13. On fleet time (scene 3's story clock: the middle of the British logs, taken as local apparent time), the Victory bore up at about 6.00, her morning clock agreeing with the fleet's, and the fleet at about 6.00–6.15, the van first and the slow ships until about 6.45: before sunrise at 06:27 (`scene-03/signals.md` C1, C2, C32; `scene-03/continuity.md` C2). The other occurrences of 06:40–06:50 in this note carry a pointer here.*
+*Corrected by scene 3's research (session 47): these are not the Victory's times. James and Nicolas name no clock, and the Victory's logs give no signal times: her master's log has her see the enemy, bear up and make sail at 6. The only minute record Nicolas found is the frigate Naiad's signal log, with No. 13 at 6.40 and No. 76 at 6.50 and no No. 72 (Nicolas VII 146). Her 6.50 is the second No. 76, with compass East; in every log that has both, the first No. 76, with ENE, comes before No. 13. On fleet time (scene 3's story clock: the middle of the British logs, taken as local apparent time), the Victory bore up at about 6.00, her morning clock agreeing with the fleet's, and the fleet at about 6.00–6.15, the van first and the slow ships until about 6.45: before sunrise at 06:27. The 1913 committee printed a Victory log with signal times: No. 72 at 6.10, the first No. 76 (ENE) at 6.13, the second (East) at 6.46, the committee putting the alteration of course at about 6.45 (`scene-03/signals.md` C1, C2, C32; `scene-03/continuity.md` C2; `scene-03/positions-british.md` C4). The other occurrences of 06:40–06:50 in this note carry a pointer here.*
 
 The same signals in other logs show the clock spread:
 
@@ -671,7 +671,7 @@ The same signals in other logs show the clock spread:
   - Wikipedia: a line nearly 5 miles (8 km) long by 11:00.
   - Overnight their lights stretched about 6 miles (Fraser).
 - **At dawn:**
-  - "In two irregular divisions" (Lt Browne, Victory). Gravina's squadron was to windward of the van.
+  - "In two irregular divisions" (Lt Browne, Victory). Gravina's squadron was to windward of the van. *Corrected by scene 3's research (session 47): that the squadron was at the head, the south end, is high; that it lay to windward rests on one explicit witness, the Scipion, low to medium. The Montañés gives no side, the night's manoeuvre had brought it down onto the leewardmost ship, and Epron's sketch at 7 shows no windward group (`scene-03/positions-allied.md` C3 and its ruling 5).*
   - "Much scattered" (Lucas).
   - "Mal formada" (Montañés).
 - **After wearing:**
@@ -750,7 +750,7 @@ The same signals in other logs show the clock spread:
 
 1. **Distance to the enemy at daylight.**
    - Figures: 6–7 nm (Collingwood); Victory's master's log 10–12 at 06:00 and 9 at 08:00, or 10–11 and 9–10 in her log as printed by Nicolas *(corrected in fact-check F-16: the original note gave 9–10 as the daylight figure)*; 10–12 (James, Nicolas, Browne); about 12 (Beatty); 12 (Neptune, Britannia); 9 (Belleisle, an unnamed officer); 8 (Wheeler, "15 km").
-   - From the French: 2.5 leagues, 7.5 nm (Villeneuve); "about three leagues" (Algésiras); 4–5 miles (Gravina's squadron, which was to windward and so nearer); "dos leguas" (Montañés).
+   - From the French: 2.5 leagues, 7.5 nm (Villeneuve); "about three leagues" (Algésiras); 4–5 miles (Gravina's squadron, which was to windward and so nearer; *to windward on the Scipion's word alone, §5.2*); "dos leguas" (Montañés).
    - Euryalus, between the fleets, had them at 5–6 nm.
    - Use 9–12 nm from Victory.
 2. **Wind direction** (section 3.1).

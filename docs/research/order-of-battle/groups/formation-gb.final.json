@@ -1,0 +1,2694 @@
+{
+  "group": "formation-gb",
+  "dawn": {
+    "time": "Daylight came between about 05:30 and 06:10 by the various ships' clocks; Victory's own logs put the first sight of the enemy 'At 6' by Victory's clock. Ships' clocks differ by up to an hour on this day (see groupNotes).",
+    "summary": "At first light the 27 British ships of the line were still in their loose night cruising order, heading north by east (magnetic) on the larboard tack under easy sail, spread over several miles in two straggling groups. The Combined Fleet lay to leeward, between them and the Spanish coast, about 10 to 12 miles away to the east by south (magnetic) of the Victory, heading south. The Africa had lost touch in the night and was well away to the north. Within the next hour (06:00 to 06:50 depending on the clock) Nelson signalled No. 72 (form the order of sailing in two columns), No. 13 (prepare for battle) and No. 76 with the compass flag ENE (bear up and sail large on the course shown); the ships bore up one after another and made for their flagships' wakes, so the two columns took about two to three hours to form.",
+    "position": "Cape Trafalgar bore E by S (magnetic) about seven leagues (21 nautical miles) from the British fleet; with a variation of about 20–21° W that is about 080° true, which puts the fleet roughly 21 nm a little south of west of the Cape (about 36°07′N 6°28′W, ±6′; computed, not observed). The centre of the Combined Fleet bore about E by S (magnetic), about 080° true, 10–12 nm from the Victory; its line ran roughly NNE–SSW (magnetic) and stood between the British and the coast.",
+    "heading": "N by E (magnetic), about 350° true, on the larboard tack, under easy sail (reefed topsails and foresail), wind light from about WNW to W (magnetic). After the bear-up signals (06:50 by the Naiad's clock, 06:00–06:15 by most others) the fleet steered ENE (magnetic, about 046° true) and from about 07:00–08:00 E by N to E (magnetic, about 058°–069° true), at 2–3 knots.",
+    "formation": "Loose cruising order, not columns: ships one to four miles apart, in two irregular groups (French observers: 'without order', 'in groups', 'in line abreast by groups'). The heavy three-deckers Britannia, Prince and Dreadnought had been allowed to keep station as convenient; Africa was away to the north and Defence was still on the chain of look-out ships. The columns formed while running down. British logs speak of two divisions from 06:40 (Spartiate) and 08:00 (Ajax); allied observers reported two columns at times from shortly after 07:00 (the Montañés's report) and after 08:30 (the Furet) to 10:00 (the Thémis) and 10:30 (Philibert, who like the Achille's officers first saw what looked like three columns). Desbrière concludes that the division into two groups or columns was plain only between 09:00 and 10:00 (dawn.variants, dawn.twoColumnsSeen).",
+    "facts": [
+      {
+        "field": "dawn.timeOfSighting",
+        "value": "The enemy was first seen at about 05:30–06:10 by the different clocks: Browne (Victory's assistant flag lieutenant) ‘at ½ past 5’; Neptune and Phoebe 5.40; Spartiate 6.10; Victory's master's log and the log printed by Nicolas ‘At 6’; James ‘At 6 a.m.’",
+        "sources": [
+          "nrs2 183 (Victory master's log), 196 (Browne), 231–232 (Neptune), 249 (Spartiate), 306 (Phoebe)",
+          "nicolas7 153n (Victory's log)",
+          "james3 390"
+        ],
+        "confidence": "high",
+        "note": "Clock times, not one instant: the spread is the clocks', not the dawn's."
+      },
+      {
+        "field": "dawn.capeTrafalgarBearing",
+        "value": "Cape Trafalgar E by S (magnetic), about seven leagues (21 nm) from the fleet at daylight; ≈080° true.",
+        "sources": [
+          "gazette-15858 p. 1365 (Collingwood's dispatch of 22 Oct, read in the issue itself; reprinted nicolas7 212, navchron14 422)",
+          "james3 390",
+          "nicolas7 137 (‘distant about twenty-one miles’; follows James)",
+          "clowes5 133 (E by S from the Victory, about twenty-one miles; follows James)",
+          "nrs2 242 (Moorsom, Revenge: ‘bearing E by S about six or seven leagues’, which may be the enemy's bearing rather than the Cape's)"
+        ],
+        "confidence": "medium",
+        "note": "In effect two witnesses, Collingwood's dispatch and James (Nicolas and Clowes follow James). The Britannia's ‘Cape Trafalgar ESE 7 leagues’ (nrs2 211), cited here before, closes her a.m. remarks and is her noon bearing (noon.capeTrafalgar). The noon bearings of the Cape (see noon) do not fit a morning's run from this point; treat the absolute position as uncertain by 5–10 nm."
+      },
+      {
+        "field": "dawn.distanceToEnemy",
+        "value": "10–12 nm from the Victory to the body of the Combined Fleet.",
+        "sources": [
+          "nrs2 183 (Victory master's log: E by S, 10 or 12 miles)",
+          "nicolas7 153n (Victory's log: 10 or 11 miles)",
+          "james3 389–390 (10 or 12 miles)",
+          "nrs2 196 (Browne: 10 or 12 miles)",
+          "beatty 11 (about twelve miles)",
+          "desbriere-annexes 149 (Dumanoir: the British 3½ leagues to the west)"
+        ],
+        "confidence": "high",
+        "note": "Other readings in dawn.variants."
+      },
+      {
+        "field": "dawn.enemyBearing",
+        "value": "The enemy bore about E by S (magnetic) from the Victory; Nelson's diary gives the spread of the enemy as from East to ESE; the Royal Sovereign saw them from ESE to E by N. True ≈ 070°–092°, centre ≈ 080°.",
+        "sources": [
+          "nrs2 183 (Victory)",
+          "nicolas7 139 (Nelson's private diary)",
+          "nrs2 199 (Royal Sovereign journal)",
+          "james3 389 (centre of the Franco-Spanish fleet about E by S of the centre of the British)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "dawn.heading",
+        "value": "N by E (magnetic) on the larboard tack under easy sail, after wearing at about 04:00; Victory's master's log has N by E in the course column at 05:00.",
+        "sources": [
+          "nicolas7 137",
+          "james3 390",
+          "clowes5 132",
+          "nrs2 183 (Victory master's log)",
+          "beatty 11 (heads to the northward under topsails and foresails; Beatty puts the wear at about 2 a.m.)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "dawn.wind",
+        "value": "Very light; logged as WNW, W or NW (magnetic). James: a light breeze from WNW with a heavy westerly swell; Collingwood's dispatch: about west and very light; Victory's master's log NW to WNW; Moorsom (Revenge): light from NW, sometimes calm, a light breeze about WSW near noon; the note to the Naval Chronicle plan: light and variable from NW by N to SW, WSW at noon.",
+        "sources": [
+          "james3 389",
+          "gazette-15858 p. 1365",
+          "nrs2 183",
+          "nrs2 242 (Moorsom)",
+          "navchron14 495 (note to plate CXCIII)",
+          "corbett 361 and 361n"
+        ],
+        "confidence": "high",
+        "note": "Magnetic; true is about 20° further left (WSW to WNW true)."
+      },
+      {
+        "field": "dawn.dispersal04h",
+        "value": "At 04:00 the ships were miles apart: Mars had the Victory WSW 3 or 4 miles; Ajax had the Commander-in-Chief NE 3 miles; Minotaur had the Victory N by E; Spartiate had the Admiral W by S; Téméraire had him NNW.",
+        "sources": [
+          "nrs2 245 (Mars)",
+          "nrs2 285 (Ajax)",
+          "nrs2 274 (Minotaur)",
+          "nrs2 249 (Spartiate)",
+          "nrs2 219 (Téméraire)"
+        ],
+        "confidence": "high",
+        "note": "Each bearing is one ship's own log; taken together they show a spread of several miles round the Victory."
+      },
+      {
+        "field": "dawn.formation",
+        "value": "No columns yet: the fleet was in loose cruising order, in two irregular groups. French observers: Dumanoir and Scipion saw it ‘sans ordre’ (Scipion: in two groups stretching north–south); Epron (Argonaute) in line abreast by groups, far apart; the Hermione at 7 in groups and without order; Lucas at daybreak without order but rallying. Corbett: Nelson found his fleet in disorder with part of it absent.",
+        "sources": [
+          "desbriere-annexes 149 (Dumanoir), 155 (Scipion)",
+          "desbriere 184–185 (summary of Epron, Hermione, Thémis, Redoutable, Intrépide, Achille, Philibert)",
+          "corbett 359",
+          "navchron14 plate CXCIII (‘Position of the British Fleet at Daylight’: two loose groups)"
+        ],
+        "confidence": "high",
+        "note": "A minority saw a formed line at first light (dawn.variants)."
+      },
+      {
+        "field": "dawn.africa",
+        "value": "The Africa (64) had parted company in the night and was well to the north: at 06:00 she had Cape Trafalgar SE 8 or 9 leagues; at 08:00 the body of the enemy bore south and the British fleet SW by W of her; at 10:00 the enemy S ½ W 6 or 7 miles. She came down along the enemy's van on the starboard tack and engaged its headmost ship at 11.40 by her clock.",
+        "sources": [
+          "nrs2 297–298 (Africa, Digby's journal)",
+          "nrs2 202 (Collingwood's journal: the Africa, who had parted in the night, stood into the fleet to the northward)",
+          "nicolas7 150 (approaching from the northward)"
+        ],
+        "confidence": "high",
+        "note": "Why she was away is disputed: dawn.variants."
+      },
+      {
+        "field": "dawn.strength",
+        "value": "27 ships of the line (seven three-deckers, three 64s), 4 frigates (Euryalus, Naiad, Phoebe, Sirius), the schooner Pickle and the cutter Entreprenante.",
+        "sources": [
+          "nrs2 257 (Conqueror: 27 sail of the line, 4 frigates, 1 schooner and 1 cutter)",
+          "beatty 11 (27 of the line, seven three-deckers, three 64s)",
+          "gazette-15858 p. 1365 (27 ships, three of them 64s; nicolas7 212)",
+          "desbriere-annexes 149, 155 (Dumanoir, Scipion: 27 of the line, 7 three-deckers)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "dawn.euryalus",
+        "value": "The Euryalus, which had shadowed the enemy all night, had at daylight the body of the enemy ESE 5 or 6 miles and the British fleet WSW of her: she lay between the fleets. At 08:05 Blackwood went aboard the Victory and the frigate took station on the Victory's larboard quarter to repeat signals.",
+        "sources": ["nrs2 149 (Euryalus log)", "nicolas7 138n (the same log)"],
+        "confidence": "high",
+        "note": "Both are the same log; the bearing is from one ship. Other times for the frigate captains' coming aboard: dawn.variants (dawn.frigateCaptainsAboard)."
+      },
+      {
+        "field": "dawn.slowShips",
+        "value": "Britannia, Prince and Dreadnought, heavy sailers, had been told to keep station as convenient to them; on the 21st Victory repeated this (signal 265) to Prince and Dreadnought at about 07:23–07:25 and to Britannia, Prince and Dreadnought at 08:00 (logging ships' clocks).",
+        "sources": [
+          "james3 389 (order of the evening of the 19th)",
+          "corbett 456 (signal schedule: Téméraire 7.23/7.25, Belleisle 8.0)",
+          "nrs2 228 (Prince: answered our signal to take station as most convenient)",
+          "navchron14 495 (note to plate CXCIII)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "dawn.variation",
+        "value": "Magnetic variation off Cádiz about 20° W (observed in the Montañés on the evening of the 20th); about 21° W by the gufm1 model. All British log bearings, courses and winds are magnetic.",
+        "sources": ["desbriere-annexes 374–375 (Montañés log)", "corbett 333n"],
+        "confidence": "medium",
+        "note": "Corbett takes his 20° W from the same Montañés log, so the two are one observation; the 21° figure is a modern model value computed here, not a source."
+      },
+      {
+        "field": "dawn.bearUp",
+        "value": "No. 76 was a signal for a fleet not in formation: each ship bore up in her turn and made for her flagship's wake; the enemy first saw groups abreast, then two groups, and only after about two hours two columns with the heavy ships leading.",
+        "sources": [
+          "corbett 362–363 (from the 1799 Signal Book, instructions art. xiv p. 132; and the Neptune's master's log, ‘bore up in succession’)",
+          "desbriere 182–186 (same reading of the Signal Book; the logs say ‘bore up’ before any formation)",
+          "nrs2 139 (introduction: ‘column’ then meant only a line ahead)"
+        ],
+        "confidence": "high",
+        "note": "Colomb (1905) argued they bore up together into lines of bearing; see plan.variants and byHour."
+      }
+    ],
+    "variants": [
+      {
+        "field": "dawn.distanceToEnemy",
+        "readings": [
+          {
+            "value": "6–7 miles to the eastward",
+            "sources": ["gazette-15858 p. 1365 (nicolas7 212; navchron14 422)"]
+          },
+          {
+            "value": "10–12 miles (10–11 in the log as printed by Nicolas)",
+            "sources": [
+              "nrs2 183",
+              "nicolas7 153n",
+              "james3 389–390",
+              "nrs2 196"
+            ]
+          },
+          {
+            "value": "about 12 miles",
+            "sources": ["beatty 11"]
+          },
+          {
+            "value": "9 miles",
+            "sources": ["nrs2 238 (Belleisle: East, 9 miles)"]
+          },
+          {
+            "value": "about 4 leagues (12 nm)",
+            "sources": [
+              "nrs2 232 (Neptune: E by S about 4 leagues)",
+              "nrs2 211 (Britannia: ESE 4 leagues)"
+            ]
+          },
+          {
+            "value": "3½ leagues (10.5 nm), the French view",
+            "sources": ["desbriere-annexes 149 (Dumanoir)"]
+          },
+          {
+            "value": "5–6 miles from the Euryalus, which lay between the fleets",
+            "sources": ["nrs2 149"]
+          },
+          {
+            "value": "ESE, 6 miles (Colossus, then on the enemy's side of the fleet)",
+            "sources": ["nrs2 265 (Colossus journal)"]
+          },
+          {
+            "value": "about five leagues (15 nm), the British fleet to windward of the enemy",
+            "sources": ["nicolas7 145n (Sirius's log, at daylight)"]
+          },
+          {
+            "value": "about two leagues (6 nm), seen from the allied observation squadron",
+            "sources": [
+              "desbriere-annexes 370 (Montañés's report of 29 Oct)",
+              "desbriere-annexes 375 (Montañés's log)"
+            ]
+          },
+          {
+            "value": "about eleven miles between the fleets",
+            "sources": ["clowes5 132–133 (follows James)"]
+          },
+          {
+            "value": "some nine miles from the Victory, Corbett's reading of her log (her 08:00 entry gives 9 or 10 miles)",
+            "sources": ["corbett 359", "nicolas7 153n"]
+          },
+          {
+            "value": "about ten miles (Nelson's codicil to his will, written that morning)",
+            "sources": ["nicolas7 140"]
+          }
+        ],
+        "chosen": "10–12 nm from the Victory",
+        "why": "Victory's own two logs, Browne in the Victory and James agree, and Dumanoir's 3½ leagues from the other side fits; Collingwood's 6–7 miles was written after the battle and his journal gives no figure; Euryalus was much nearer the enemy. Added at the recheck: the Sirius and the Montañés each measured from her own place (a frigate on the British side; the allied ship nearest the British); Clowes follows James; Corbett's nine miles matches the Victory's 08:00 entry rather than her 06:00 one; the codicil's ten miles is a round figure written later in the morning."
+      },
+      {
+        "field": "dawn.formation",
+        "readings": [
+          {
+            "value": "Loose, without order, in groups",
+            "sources": [
+              "desbriere-annexes 149, 155",
+              "desbriere 184–185",
+              "corbett 359, 363",
+              "navchron14 plate CXCIII"
+            ]
+          },
+          {
+            "value": "Already in line of battle at first light",
+            "sources": [
+              "desbriere 185 (Philibert of the Algésiras at 5.45; Escaño saw a line of battle)"
+            ]
+          },
+          {
+            "value": "In two lines under all sail heading east, about two leagues off (the Montañés's log only; her report of 29 October says instead that shortly after 07:00 they were seen coming down in two columns)",
+            "sources": [
+              "desbriere-annexes 375 (Montañés's log)",
+              "desbriere-annexes 370–371 (Montañés's report)"
+            ]
+          },
+          {
+            "value": "Forming a line of bearing ('en échiquier'), then in column",
+            "sources": [
+              "corbett 363n (citing the reports of the Neptune and the Fougueux in desbriere-annexes 192, 214; not read there)"
+            ]
+          }
+        ],
+        "chosen": "Loose cruising order in two irregular groups",
+        "why": "The majority of eyewitnesses on both sides, the British logs (ships miles apart at 04:00, bearing up before forming) and the plan of December 1805 agree; the ‘two lines’ of the Montañés fits the picture after about 07:00. The Montañés's own report puts the two columns ‘poco después de las siete’; its ‘sin una rigorosa formación’ at dawn describes the allied fleet (as her log's ‘la escuadra mal formada en línea’ does), not the British."
+      },
+      {
+        "field": "dawn.africaAbsence",
+        "readings": [
+          {
+            "value": "She parted company in the night",
+            "sources": ["nrs2 202 (Collingwood's journal)"]
+          },
+          {
+            "value": "She was on the look-out and had not regained her station",
+            "sources": [
+              "navchron14 495 (note to plate CXCIII, of Defence and Africa)",
+              "nicolas7 150 (sent to look out)"
+            ]
+          }
+        ],
+        "chosen": "Out of company to the north for either reason; the cause is open",
+        "why": "Her own journal records only that she wore at 04:00 on seeing gun flashes WSW; neither reading is proven."
+      },
+      {
+        "field": "dawn.twoColumnsSeen",
+        "readings": [
+          {
+            "value": "06:40, ‘forming in two divisions’ as she bore up",
+            "sources": ["nrs2 249 (Spartiate's master's log)"]
+          },
+          {
+            "value": "08:00, ‘going large in two divisions’",
+            "sources": ["nrs2 286 (Ajax's master's log)"]
+          },
+          {
+            "value": "shortly after 07:00, coming down in two columns",
+            "sources": ["desbriere-annexes 371 (Montañés's report)"]
+          },
+          {
+            "value": "after 08:30, formed in two columns",
+            "sources": ["desbriere 184 (the Furet's report)"]
+          },
+          {
+            "value": "from 09:00, two groups",
+            "sources": ["desbriere 184–185 (Lucas, Redoutable)"]
+          },
+          {
+            "value": "10:00, deploying into two columns",
+            "sources": ["desbriere 184 (the Thémis's report)"]
+          },
+          {
+            "value": "about 10:30, what looked like three columns closing into two",
+            "sources": [
+              "desbriere 185 (Philibert of the Algésiras; the Achille's lieutenants)"
+            ]
+          }
+        ],
+        "chosen": "Two loose divisions from the bear-up (06:00–07:00 by the various clocks); two columns plain to the enemy between about 09:00 and 10:30",
+        "why": "The British logs call the two bodies divisions as soon as the ships bore up, before any line was formed; the allied witnesses, five to ten miles off, date the columns from 07:00 to 10:30, and Desbrière, who collected their reports, puts the clear separation between 9 and 10. The earliest allied dates (the Montañés, the Furet) are single witnesses."
+      },
+      {
+        "field": "dawn.frigateCaptainsAboard",
+        "readings": [
+          {
+            "value": "08:05, Blackwood went aboard the Victory",
+            "sources": [
+              "nrs2 149 (Euryalus's log)",
+              "nicolas7 138n (the same log)"
+            ]
+          },
+          {
+            "value": "signal for the frigate captains logged 07:40–07:50 (Téméraire, Sirius, Naiad); answered by the Euryalus at 08:00",
+            "sources": ["corbett 456"]
+          },
+          {
+            "value": "the Sirius's captain went aboard at 08:00 by her clock",
+            "sources": ["nicolas7 145n (Sirius's log)"]
+          },
+          {
+            "value": "the Phoebe's captain went aboard at 09:30",
+            "sources": ["nicolas7 144n (Phoebe's log)"]
+          },
+          {
+            "value": "about 06:30, implied by Blackwood's ‘five hours and a half’ aboard, which ended about noon",
+            "sources": [
+              "nicolas7 148 (Blackwood)",
+              "nrs2 150 (Euryalus: Blackwood returned from the Victory at noon)"
+            ]
+          },
+          {
+            "value": "since about 06:00",
+            "sources": ["clowes5 135"]
+          }
+        ],
+        "chosen": "About 08:00–08:05 by the Euryalus's clock",
+        "why": "The Euryalus's own log and the signal logs of four ships agree on 07:40–08:05; Blackwood's five and a half hours is a round figure recalled afterwards, and Clowes's ‘about 6’ appears to rest on it. Genuinely disputed only in the sense that the two kinds of evidence cannot both be exact."
+      }
+    ]
+  },
+  "signals": [
+    {
+      "time": "Logged 05:40 Belleisle, 06:00 Ajax, Orion and Defiance, 06:09 Mars, 06:30 Collingwood's journal; James gives 06:40 together with No. 13. The Naiad's signal table, which James's morning times match, has no entry for No. 72. No time by the Victory's own clock survives.",
+      "signal": "72",
+      "meaning": "Form the order of sailing in two columns (1799 Signal Book).",
+      "sources": [
+        "james3 390",
+        "corbett 455 (schedule)",
+        "nicolas7 145–146 (Naiad's table)",
+        "nrs2 238 (Belleisle), 245 (Mars), 201 (Collingwood's journal)"
+      ]
+    },
+    {
+      "time": "06:40 by the Naiad's clock (her signal table; James gives the same time); logged 06:00 Belleisle, 06:20 Bellerophon and Ajax, 06:30 Defiance and Polyphemus, 06:35 Conqueror, 07:00 Neptune, Euryalus and Collingwood's journal",
+      "signal": "13",
+      "meaning": "Prepare for battle.",
+      "sources": [
+        "nicolas7 145–146 (Naiad's table)",
+        "james3 390",
+        "corbett 455",
+        "nrs2 201, 253, 258",
+        "nicolas7 155n (Polyphemus)"
+      ]
+    },
+    {
+      "time": "Logged 06:00 Belleisle, 06:10 Ajax, 06:14 Mars, 06:15 Orion and Defiance (Bellerophon gives no time). No Victory-clock time; James's '6.50' for No. 76 matches the Naiad's entry, which belongs to the second hoist (below).",
+      "signal": "76 with compass signal ENE",
+      "meaning": "When lying to or sailing by the wind, bear up and sail large on the course steered by the Admiral or pointed out by compass signal — here ENE (magnetic, about NE true). A signal for an unformed fleet: ships bore up in turn.",
+      "sources": [
+        "corbett 455 (schedule)",
+        "corbett 362–363 and 362n",
+        "nrs2 245 (Mars: 6.14, compass signal ENE)",
+        "nrs2 238 (Belleisle)",
+        "desbriere 182–183"
+      ]
+    },
+    {
+      "time": "06:42 Bellerophon, 06:45 Ajax (her captain's journal), 06:50 Achille and Naiad, 07:00 Defence and Euryalus (the Achille, Naiad and Defence entries name no compass flag; Corbett lists them here); Collingwood's journal: 'At 7.40, to bear up east'. James's 06:50 for No. 76 is the Naiad's time and so probably this hoist.",
+      "signal": "76 with compass signal E",
+      "meaning": "The same bear-up signal hoisted again with the compass flag East (magnetic, about ENE true). Victory's course column: ENE at 07:00, E by N from 08:00; Ajax is the only log that records both hoists (corbett 366n).",
+      "sources": [
+        "corbett 366, 366n, 456",
+        "nicolas7 146 (Naiad's table: No. 76 at 6.50, no compass flag)",
+        "nrs2 201 (Collingwood's journal)",
+        "nrs2 183 (Victory's course column)"
+      ]
+    },
+    {
+      "time": "07:23–07:25 (Téméraire's clock) to Prince and Dreadnought; 08:00 (Belleisle's clock) to Britannia, Prince and Dreadnought",
+      "signal": "265",
+      "meaning": "Ships may take such stations as are most convenient at the time, without regard to the established order of sailing.",
+      "sources": ["corbett 456", "nrs2 228 (Prince)", "navchron14 495"]
+    },
+    {
+      "time": "Logged 07:40 and 07:46 (Téméraire), 07:45 (Sirius), 07:50 (Naiad); answered by the Euryalus 08:00 (Corbett's schedule) or 08:05 (her log as printed). The Sirius's captain went aboard at 08:00 by her clock, the Phoebe's at 09:30.",
+      "signal": "Frigates' pendants — captains to come aboard the flagship",
+      "meaning": "The four frigate captains called to the Victory; Blackwood stayed until the enemy's shot passed over the Victory.",
+      "sources": [
+        "nicolas7 146 (Naiad's log)",
+        "nrs2 149 (Euryalus)",
+        "corbett 456",
+        "nicolas7 144n–145n (Phoebe's and Sirius's logs)"
+      ]
+    },
+    {
+      "time": "08:33 (Téméraire), 08:40 (Naiad)",
+      "signal": "76 to the Prince",
+      "meaning": "Prince to bear up and sail large; her log: hauled to port to give room for the lines to form.",
+      "sources": ["corbett 457", "nicolas7 146", "nrs2 228"]
+    },
+    {
+      "time": "No. 50: 08:45 (Defence); the Agamemnon answered it as a general signal at no stated time. No. 42: 08:46 (Defence), 08:47 (Téméraire). Collingwood's journal gives no time, between 10 and 11 by its order of entries",
+      "signal": "50, at once replaced by 42, from the Royal Sovereign to the larboard (lee) division",
+      "meaning": "No. 50: keep the larboard line of bearing though on the starboard tack (probably hoisted in error); No. 42: form the larboard line of bearing, steering the course indicated. The NRS editor called the Agamemnon's No. 50 a mistake because no other printed log had it; Corbett's Defence entries show that it was made.",
+      "sources": [
+        "corbett 368n, 457",
+        "nrs2 202 (Collingwood's journal)",
+        "nrs2 139–140 (introduction)",
+        "nrs2 300 (Agamemnon answered No. 50 as general; editor's footnote)"
+      ]
+    },
+    {
+      "time": "08:45 Belleisle, 08:46 Defence, 08:47 Téméraire, 09:00 Revenge; 11:40 Mars and Bellerophon (a later repeat)",
+      "signal": "88 from the Royal Sovereign",
+      "meaning": "Make more sail, the leading ship first.",
+      "sources": [
+        "corbett 457, 461",
+        "nrs2 238 (Belleisle: ¾ past 8)",
+        "nrs2 246 (Mars, 11.40)"
+      ]
+    },
+    {
+      "time": "09:00 (Belleisle's clock)",
+      "signal": "82 (?) general from the Victory",
+      "meaning": "Alter course one point to port, logged by Belleisle only; Corbett thinks it an error.",
+      "sources": ["nrs2 238", "corbett 457"]
+    },
+    {
+      "time": "09:20 (Belleisle), 09:23 (Téméraire)",
+      "signal": "46 with Belleisle's and Tonnant's pendants, from the Royal Sovereign",
+      "meaning": "Interchange places in the line: Belleisle to take the slow Tonnant's place as Collingwood's second astern; followed (09:20–09:35) by 88 to Belleisle and 267 with SW compass flag (Belleisle to bear SW of the Royal Sovereign).",
+      "sources": [
+        "nrs2 238 (Belleisle)",
+        "nrs2 202 (Collingwood's journal)",
+        "corbett 371, 458"
+      ]
+    },
+    {
+      "time": "09:36 (Téméraire's clock)",
+      "signal": "269 with Téméraire's pendants to the Leviathan",
+      "meaning": "Leviathan to take station astern of the Téméraire (i.e. move up the weather column).",
+      "sources": [
+        "corbett 374n, 458",
+        "james3 392 (Blackwood carried the same wish to the Leviathan)"
+      ]
+    },
+    {
+      "time": "09:40 (Téméraire, Revenge)",
+      "signal": "267 from the Royal Sovereign to the Revenge",
+      "meaning": "Revenge to take a station bearing from the Admiral (Moorsom: to keep a line of bearing from him).",
+      "sources": ["corbett 459", "nrs2 244 (Moorsom)"]
+    },
+    {
+      "time": "09:40 (Belleisle), 09:42 (Téméraire)",
+      "signal": "81 from the Royal Sovereign to Belleisle and Achille",
+      "meaning": "Alter course together one point to starboard, keeping relative bearings.",
+      "sources": ["nrs2 238", "corbett 371, 459"]
+    },
+    {
+      "time": "09:41 (Téméraire)",
+      "signal": "269 from the Victory with the Royal Sovereign's pendants, to the Mars",
+      "meaning": "Mars to take station astern of the Royal Sovereign.",
+      "sources": ["corbett 374, 459"]
+    },
+    {
+      "time": "09:58 (Téméraire), 10:05 (Mars's master's log; her captain's journal has 09:05, which Corbett takes for 10:05), 10:10 (Conqueror); repeated 10:45 by the Mars's journal",
+      "signal": "97 with the larboard divisional flag, from the Victory to the Mars",
+      "meaning": "Mars to lead the lee (larboard) column. The Mars's master's log says she answered it at 10:05; her journal, as tabulated by Corbett, logs a repeat at 10:45, after which she crowded on studding sails. Corbett's own remark on the schedule is that it was not answered, which the Mars's master's log contradicts. Collingwood kept the lead.",
+      "sources": [
+        "nrs2 246 (Mars)",
+        "nrs2 258 (Conqueror)",
+        "corbett 375, 459 and n. 2, 460 and n. 2"
+      ]
+    },
+    {
+      "time": "10:00 (Minotaur and Pickle logs)",
+      "signal": "13 (repeated)",
+      "meaning": "Prepare for battle, made again as a general signal; the Pickle's log adds that a number of other signals went up with it.",
+      "sources": ["corbett 459", "nicolas7 145n (Pickle's log)"]
+    },
+    {
+      "time": "about 09:40 by James (hail); Blackwood's account about 10:00",
+      "signal": "Hail / order to the Téméraire to pass ahead of the Victory",
+      "meaning": "Nelson allowed Téméraire to try to lead; she could not pass; revoked about noon by signal 269.",
+      "sources": ["james3 391", "nicolas7 146–148", "clowes5 134"]
+    },
+    {
+      "time": "10:40 (Browne, Victory)",
+      "signal": "Telegraph from the Royal Sovereign",
+      "meaning": "The enemy's commander-in-chief appears to command in a frigate.",
+      "sources": [
+        "nrs2 196 (Browne)",
+        "james3 394 (a few minutes before the action)"
+      ]
+    },
+    {
+      "time": "To the Africa: 10:53 (Africa), 11:05 (Naiad), 11:15–11:25 (Orion), 11:55 (Téméraire); repeated to her 12:25–12:30 (Conqueror 12:25, Téméraire 12:26, Achille and Naiad 12:30). Also logged by the Téméraire: to the Defence at 11:02, and as a general signal at 11:55",
+      "signal": "307 to the Africa (also to the Defence and general)",
+      "meaning": "Make all sail possible with safety to the masts.",
+      "sources": [
+        "nrs2 297",
+        "nicolas7 146",
+        "corbett 461",
+        "corbett 463",
+        "nrs2 258 (Conqueror: 307 and 16 to the Africa at 12.25)"
+      ]
+    },
+    {
+      "time": "11:30 by James (Victory); 11:00 Collingwood's journal; 11:32 Africa, 11:46 Neptune, 11:53 Belleisle, 12:00 Naiad, Orion, Euryalus, Dreadnought and others. The Conqueror's log has ‘62’ (glossed by the NRS editor as each squadron to anchor separately) at 12:10, which Corbett lists under No. 63 as a mis-entry.",
+      "signal": "63 with preparative (8)",
+      "meaning": "Prepare to anchor after the close of day.",
+      "sources": [
+        "james3 392",
+        "nicolas7 146, 148n",
+        "corbett 462",
+        "nrs2 202 (Collingwood), 238, 235, 258 (Conqueror)"
+      ]
+    },
+    {
+      "time": "11:40 (Euryalus)",
+      "signal": "Telegraph from the Victory",
+      "meaning": "Nelson's message that he intended to push or go through the end of the enemy's line to keep them from Cádiz (James's version: through the van of the enemy's line).",
+      "sources": ["nrs2 149 (Euryalus)", "james3 392", "corbett 381–382, 461"]
+    },
+    {
+      "time": "About 11:35–11:45 (Naiad 11:35; James 11:40; Pasco, in the Victory, ‘about a quarter to noon’); logged 11:25 Orion, 11:40 Neptune, 11:48 Defence, 11:56 Euryalus, 11:59 Spartiate, 12:00 Defiance, 12:10 Revenge",
+      "signal": "Telegraph (Popham's code): England expects that every man will do his duty",
+      "meaning": "General exhortation; Pasco substituted ‘expects’ for Nelson's ‘confides’ because it was in the vocabulary. Flag groups as recorded: 253 269 863 261 471 958 220 370 4 21 19 24 (James; Nicolas prints 374 for ‘his’).",
+      "sources": [
+        "nicolas7 146 (Naiad), 149–150 (Pasco)",
+        "james3 392–393",
+        "corbett 462",
+        "nrs2 149–150, 249"
+      ]
+    },
+    {
+      "time": "Hoisted just after the telegraph and kept up until shot away (Pasco); logged as general 11:55 Belleisle, 11:56 Neptune, 12:10 Téméraire and Ajax (captain), 12:13 Bellerophon, 12:15 Orion, Achille and Africa, 12:18 Ajax (master), 12:20 Naiad and Euryalus (repeating it), 12:25 Conqueror (her log: to the Africa and general together; Corbett's schedule: 12:25 to the Africa, 12:30 general); to the Africa alone 12:00 by her own journal",
+      "signal": "16",
+      "meaning": "Engage the enemy more closely (close action); Nelson's usual signal going into action, at the Victory's main topgallant masthead.",
+      "sources": [
+        "nicolas7 150 (Pasco)",
+        "james3 394",
+        "corbett 463",
+        "nrs2 150 (Euryalus), 238 (Belleisle), 258 (Conqueror), 272",
+        "nrs2 297–298 (Africa)"
+      ]
+    },
+    {
+      "time": "11:50 (Belleisle)",
+      "signal": "56 from the Royal Sovereign to the Belleisle",
+      "meaning": "Keep in close order.",
+      "sources": ["nrs2 238", "corbett 461"]
+    },
+    {
+      "time": "12:00 by the Téméraire's clock (about 20 minutes ahead of the Victory's), 12:15 by the Conqueror's; Captain Harvey: about 15 minutes before the Victory opened fire. The Neptune's master logs the Téméraire taking station astern of the Victory at 11:50.",
+      "signal": "269 with the Victory's pendants to the Téméraire",
+      "meaning": "Take station astern of the Victory — the end of the attempt to let Téméraire lead.",
+      "sources": [
+        "corbett 383n, 462",
+        "nicolas7 148 and 148n (Conqueror's log)",
+        "nrs2 258 (Conqueror)"
+      ]
+    }
+  ],
+  "order": {
+    "weather column (Nelson, the northern or windward column)": {
+      "summary": "Led by the Victory, followed by the three-deckers Téméraire and Neptune, then Conqueror and Leviathan; 11 ships in the wake plus the Africa coming down separately from the north, 12 in all. Places 1–3 are certain; 4–5 well supported; Britannia's place is disputed (a slow ship sailing out of the wake to windward); places 7–11 rest on two contemporary lists and are medium to low confidence. Corbett warns that no two lists agree and none is authoritative (corbett 355). This is the order at about noon, when the column ran in; it is not the order of sailing issued on 10 October (where Victory was third).",
+      "ships": [
+        {
+          "id": "victory",
+          "place": 1,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "nicolas7 150",
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "nrs2 215 (Barclay's list)",
+            "clowes5 131",
+            "corbett frontispiece (Harbin plan)"
+          ],
+          "note": "Nelson led his column himself; in the order of sailing she was third (nicolas7 94; corbett 353–355)."
+        },
+        {
+          "id": "temeraire",
+          "place": 2,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "nicolas7 150",
+            "nrs2 219 (Téméraire: within a ship's length of the Victory)",
+            "nrs2 215",
+            "clowes5 131"
+          ],
+          "note": "Tried to pass ahead from about 09:40–10:00 but could not; ordered by signal at about noon to keep astern."
+        },
+        {
+          "id": "neptune-gb",
+          "place": 3,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "roll 59 (third ship in the weather column)",
+            "nrs2 232 (Neptune following the Victory into action)",
+            "nicolas7 150",
+            "nrs2 215"
+          ],
+          "note": null
+        },
+        {
+          "id": "conqueror",
+          "place": 4,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "roll 148 (fourth, following Victory, Téméraire and Neptune)",
+            "nrs2 214 (Barclay's journal) and 215 (Barclay's list)",
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "nicolas7 150"
+          ],
+          "note": "The Craig plan and Wikipedia put Leviathan fourth and Conqueror fifth; James's table of losses and Clowes, who copies it, put her sixth, after Leviathan and Britannia; James's diagram shows the two abreast."
+        },
+        {
+          "id": "leviathan",
+          "place": 5,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "james3 392 (then the fifth ship of the weather column)",
+            "nrs2 214–215",
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "nicolas7 150"
+          ],
+          "note": "Ordered at about 09:36 (Téméraire's clock) to move up astern of the Téméraire; by noon she was hauling out abreast of or ahead of Conqueror (james3 393 diagram; Craig plan in corbett facing 384)."
+        },
+        {
+          "id": "britannia",
+          "place": 6,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "nrs2 214 (Barclay: Nelson closely followed by Téméraire, Neptune, Conqueror, Leviathan and ‘this ship’)",
+            "nrs2 215 (Barclay's list)",
+            "corbett frontispiece (Harbin plan)",
+            "corbett 354"
+          ],
+          "note": "Northesk's flagship (100). Slow; allowed to take station as convenient and shown hauled out to windward of the wake, with Agamemnon passing her (Craig plan; corbett 452). Other readings: fourth (roll 38; Magendie's plan, cited corbett 391n; the Naval Chronicle and Nicolas plans, corbett 452–453), fifth (James's table, copied by Clowes), eleventh and last (the Gazette list). See weather.britannia."
+        },
+        {
+          "id": "ajax",
+          "place": 7,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "nrs2 215 (Barclay's list)",
+            "nicolas7 150"
+          ],
+          "note": "Commanded by her first lieutenant, John Pilfold (acting) (nrs2 215; clowes5 131). The Harbin plan has her eighth; the plans of 1805–1806 put Agamemnon ahead of her."
+        },
+        {
+          "id": "orion",
+          "place": 8,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "nrs2 215",
+            "nicolas7 150"
+          ],
+          "note": "Codrington wrote a week after the battle that the ships had gone into action as best each could, not in order (letter to Lord Garlies, 28 Oct, cited corbett 343)."
+        },
+        {
+          "id": "agamemnon",
+          "place": 9,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "nrs2 215",
+            "nicolas7 150"
+          ],
+          "note": "Sixth to seventh in the Naval Chronicle and Craig plans and in Clowes; low confidence."
+        },
+        {
+          "id": "minotaur",
+          "place": 10,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "nrs2 215",
+            "nicolas7 150",
+            "corbett 391 (Minotaur and Spartiate the last two ships; Minotaur leading)"
+          ],
+          "note": "With Spartiate, did not engage until Dumanoir's ships came down after 15:00."
+        },
+        {
+          "id": "spartiate",
+          "place": 11,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "nrs2 215",
+            "nicolas7 150",
+            "corbett 380n, 391 (the last ship in the line)"
+          ],
+          "note": "Her minutes of the action were taken by a watch 34 minutes fast (nicolas7 158n, 168)."
+        },
+        {
+          "id": "africa",
+          "place": 12,
+          "squadron": "Nelson's (weather) column",
+          "sources": [
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "nrs2 216 (Barclay's list)",
+            "nicolas7 150",
+            "nrs2 297–298"
+          ],
+          "note": "Not in the wake: detached to the north at dawn, she ran down the enemy's van on the starboard tack and bore down to support the Neptune against the Santísima Trinidad at 13:00 and opened fire on her at 13:30 by her own clock (nrs2 298)."
+        }
+      ],
+      "variants": [
+        {
+          "field": "weather.order",
+          "readings": [
+            {
+              "value": "Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Britannia, Africa (the Gazette heads it as the order in which the ships attacked)",
+              "sources": [
+                "gazette-15858 p. 1366 list signed by Collingwood (nicolas7 215; navchron14 421–423)",
+                "nicolas7 150 (narrative; same order)",
+                "newbolt 65–66 (reprints it, noting it is not the order of sailing)"
+              ]
+            },
+            {
+              "value": "Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Africa",
+              "sources": [
+                "nrs2 215–216 (Lt John Barclay's list in the Britannia's journal)",
+                "nrs2 214 (Barclay's narrative for the first six)"
+              ]
+            },
+            {
+              "value": "Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Orion, Ajax, Spartiate, Agamemnon, Minotaur, Africa",
+              "sources": ["corbett frontispiece (Harbin manuscript plan, key)"]
+            },
+            {
+              "value": "Victory, Téméraire, Neptune, Britannia, Leviathan, Conqueror, Agamemnon, Ajax, Orion, Minotaur, Spartiate; Africa apart",
+              "sources": [
+                "navchron14 plate CXCIII (noon position, published 31 Dec 1805)"
+              ]
+            },
+            {
+              "value": "Victory, Téméraire, Neptune, Leviathan, Conqueror, Agamemnon (Britannia hauled out abreast), Ajax, Orion, Minotaur, Spartiate; Africa apart",
+              "sources": [
+                "Craig plan, Orme 9 Jan 1806, reproduced corbett facing 384"
+              ]
+            },
+            {
+              "value": "Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, Africa, Agamemnon, Ajax, Orion, Minotaur, Spartiate (James's table of losses, ships 'ranged in the order in which they appear to have bore down'; Clowes copies it as the intended order)",
+              "sources": [
+                "james3 442–443n",
+                "clowes5 131 and 134n (follows James; not independent)"
+              ]
+            },
+            {
+              "value": "Victory, Téméraire, Neptune, Leviathan, Conqueror, Britannia, Agamemnon, Ajax, Orion, Minotaur, Spartiate (+ Africa)",
+              "sources": [
+                "wp-en:Battle of Trafalgar order of battle (a table of the fleet shortly before the action; no source is given for the order; pointer only)"
+              ]
+            },
+            {
+              "value": "Order of battle (stations) reconstructed from the order of 10 Oct: Téméraire, Victory, Neptune, Conqueror, Leviathan, Africa(?), Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate",
+              "sources": ["corbett 354"]
+            },
+            {
+              "value": "Counts: weather 14 / lee 13",
+              "sources": [
+                "beatty 14",
+                "desbriere-annexes 134 (Contamine: left column 14 with 4 three-deckers at its head, right column 13 with 3)"
+              ]
+            },
+            {
+              "value": "Counts: Nelson 12 / Collingwood 15 (all the lists)",
+              "sources": [
+                "corbett 355–356",
+                "gazette-15858 p. 1366 list",
+                "nrs2 215–217",
+                "clowes5 131"
+              ]
+            },
+            {
+              "value": "Collingwood's journal at noon: Victory, Royal Sovereign, Britannia, Téméraire, Neptune, Conqueror, Agamemnon, Leviathan, Ajax, Orion, Minotaur, Spartiate … (a roster of the fleet with the flagships first, not a station order)",
+              "sources": ["nrs2 202"]
+            },
+            {
+              "value": "The Naval Chronicle's list of the fleet 'on the day of battle' groups the van by rate (Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia) and miscalls the Africa a 38-gun frigate; a roster, not an order",
+              "sources": ["navchron14 410"]
+            }
+          ],
+          "chosen": "Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate; Africa detached (12 ships)",
+          "why": "Places 1–5 and 7–11 follow the two independent contemporary British lists (Collingwood's official list and the table in Lieutenant Barclay's journal), which agree on them; places 4–5 are also supported by James's 'fifth ship' and the Trafalgar Roll. Britannia is put sixth on her own officer's list and narrative, the Harbin plan and Corbett's judgement of the 'most authoritative lists and plans', against the Gazette's eleventh (an order of attacking, in which a slow ship came in late) and the fourth of the Roll and Magendie. James's table and Clowes are one witness. Beatty's 14/13 count is not adopted: every ship list gives 12 and 15; the French count (Contamine) matches Beatty's, but neither names the ships, so the difference cannot be traced."
+        },
+        {
+          "field": "weather.britannia",
+          "readings": [
+            {
+              "value": "Sixth, after Leviathan",
+              "sources": [
+                "nrs2 214–215 (Barclay, Britannia's own lieutenant)",
+                "corbett frontispiece (Harbin plan)",
+                "corbett 354, 391n ('the most authoritative lists and plans')"
+              ]
+            },
+            {
+              "value": "Fourth",
+              "sources": [
+                "roll 38 (Britannia's history; the same book puts Conqueror fourth at p. 148)",
+                "corbett 391n (Magendie's plan attached to his report)",
+                "navchron14 plate CXCIII (noon position; corbett 452)",
+                "the Nicolas plan, nicolas7 p. 301 (per corbett 453; not viewed)"
+              ]
+            },
+            {
+              "value": "Fifth, after Leviathan and before Conqueror",
+              "sources": ["james3 442–443n", "clowes5 131"]
+            },
+            {
+              "value": "Eleventh, last before the Africa",
+              "sources": ["gazette-15858 p. 1366 list", "nicolas7 150"]
+            }
+          ],
+          "chosen": "Sixth",
+          "why": "Her own officer's journal names the five ships ahead of her and Corbett, who read the plans, rates that reading highest; the Roll contradicts itself, Magendie saw her from the enemy's line, and the Gazette list orders the ships by their time of attack, in which Britannia came late. Spartiate and Minotaur were certainly astern of her (corbett 391n). Added at the recheck: the Naval Chronicle and Nicolas plans also have her fourth, but the Naval Chronicle and Magendie plans probably share one original (corbett 451), while Corbett rates the Craig engraving the most authentic plan; it shows her hauled out to windward with the seventh ship, Agamemnon, passing her, as the Harbin plan does, and Corbett values the Harbin plan for Nelson's line only for Britannia's place (corbett 452)."
+        }
+      ]
+    },
+    "lee column (Collingwood, the southern or leeward column)": {
+      "summary": "Led by the Royal Sovereign, newly coppered and far ahead, with Belleisle as second (she had exchanged places with the slow Tonnant at about 09:20), then Mars, Tonnant, Bellerophon, Colossus and Achille; 15 ships. Places 1–7 are well supported. From about 08:45 Collingwood ordered his division into the larboard line of bearing, so the rear ships came down steeply on his starboard quarter and passed one another; places 8–15 are low confidence and follow James's table of the order in which the ships appear to have borne down, with the Prince last. Prince and Dreadnought were well astern or out of the wake at noon, and the Revenge, a good sailer, was in fact well ahead of her number.",
+      "ships": [
+        {
+          "id": "royal-sovereign",
+          "place": 1,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "nicolas7 151",
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "nrs2 216",
+            "clowes5 131"
+          ],
+          "note": "Collingwood's flagship; in the order of sailing her station was third (nicolas7 94; corbett 353, 355)."
+        },
+        {
+          "id": "belleisle",
+          "place": 2,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "nrs2 238 (Belleisle: exchange with Tonnant at 9.20; at noon 2 cables from the Royal Sovereign)",
+            "nicolas7 151",
+            "nrs2 216 (Barclay's list)",
+            "clowes5 131",
+            "navchron14 plate CXCIII"
+          ],
+          "note": "See lee.second variant (Mars)."
+        },
+        {
+          "id": "mars",
+          "place": 3,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "nicolas7 151",
+            "roll 120–121 (followed the Belleisle into action)",
+            "clowes5 131",
+            "navchron14 plate CXCIII",
+            "nrs2 246 (Mars: the enemy fired on Royal Sovereign, Belleisle, Mars and Tonnant)"
+          ],
+          "note": "Victory signalled her at about 09:40–10:05 to take station astern of the Royal Sovereign and then to lead the lee column (nrs2 246; corbett 374–375)."
+        },
+        {
+          "id": "tonnant",
+          "place": 4,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "roll 86 (fourth ship in the lee column)",
+            "nicolas7 151",
+            "gazette-15858 p. 1366 list (nicolas7 215)",
+            "clowes5 131"
+          ],
+          "note": "Originally Collingwood's second astern; could not keep up and changed places with Belleisle (nrs2 202, 238)."
+        },
+        {
+          "id": "bellerophon",
+          "place": 5,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "nicolas7 151",
+            "gazette-15858 p. 1366 list",
+            "nrs2 217 (Barclay's list)",
+            "clowes5 131"
+          ],
+          "note": "The Harbin plan puts her seventh, after Colossus and Achille (lee.places5to7)."
+        },
+        {
+          "id": "colossus",
+          "place": 6,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "nrs2 265 (Colossus: at 12.10 took our station between Bellerophon and Achille)",
+            "nrs2 217 (Barclay: sixth)",
+            "gazette-15858 p. 1366 list",
+            "nicolas7 151",
+            "corbett 388 (calls her the sixth ship of Collingwood's line)"
+          ],
+          "note": "The 1805–1806 plans show her abreast of Mars, to starboard of the wake. Corbett (344, 388) wrongly places Lieutenant Senhouse in the Colossus; Senhouse served in the Conqueror (roll 147; fraser 199)."
+        },
+        {
+          "id": "achille-gb",
+          "place": 7,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "roll 158 (closely followed the Colossus)",
+            "gazette-15858 p. 1366 list",
+            "nrs2 217",
+            "nicolas7 151"
+          ],
+          "note": null
+        },
+        {
+          "id": "dreadnought",
+          "place": 8,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "james3 442–443n (James's table, ranged in the order in which the ships appear to have borne down)",
+            "fraser 106–107 (follows James)",
+            "nicolas7 155n–156n (Polyphemus log: the Dreadnought on her starboard beam, asking to pass, at noon)",
+            "nrs2 293 (Polyphemus log: hailed by the Dreadnought at 12.20)",
+            "corbett 354, 453 (Corbett's probable order and the Nicolas plan: heading Collingwood's second division)"
+          ],
+          "note": "Low confidence. A slow three-decker allowed to keep station as convenient; about noon she was abreast of the Polyphemus and passed her (nicolas7 156n; nrs2 293; james3 438); engaged at 13:25 by her clock (nrs2 235). Collingwood's list puts her last (15th), Barclay 13th, the Harbin plan 14th."
+        },
+        {
+          "id": "polyphemus",
+          "place": 9,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "james3 442–443n",
+            "fraser 106–107 (follows James)",
+            "nicolas7 155n–156n (her log)",
+            "nrs2 293 (her log)"
+          ],
+          "note": "Low confidence. Her log: the Dreadnought on her starboard beam at the telegraph signal and asking to pass at noon, then hailing that she would take the three-decker (12.20 by the Polyphemus's clock); after noon, in the action, the Swiftsure close on her larboard quarter (nicolas7 155–156n; nrs2 293). Collingwood's list puts her eighth, Barclay fourteenth."
+        },
+        {
+          "id": "revenge",
+          "place": 10,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "james3 442–443n",
+            "fraser 106–107 (follows James)",
+            "nrs2 244 (Moorsom)",
+            "nrs2 241 (her journal)",
+            "newbolt 90"
+          ],
+          "note": "Low confidence, and in fact well ahead of this place. Moorsom: his station was 'the sixth ship in the rear of the lee column', most probably his place in the order of sailing; Collingwood made his signal to keep a line of bearing, which made him one of the leading ships through (nrs2 244); in action about 10 minutes after the Royal Sovereign by her own journal (nrs2 241; newbolt 90). Collingwood's list puts her ninth; Barclay and the Harbin plan eighth."
+        },
+        {
+          "id": "swiftsure-gb",
+          "place": 11,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "james3 442–443n",
+            "fraser 106–107 (follows James)",
+            "corbett 379n"
+          ],
+          "note": "Low confidence. Her course went from NE at 07:00 to ESE at 11:00 (corbett 379n). Collingwood's list puts her tenth, Barclay tenth, the Harbin plan twelfth."
+        },
+        {
+          "id": "defiance",
+          "place": 12,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "james3 442–443n",
+            "fraser 106–107 (follows James)",
+            "corbett 378n",
+            "newbolt 90"
+          ],
+          "note": "Low confidence. Her log names no course, only ‘standing for the enemy's fleet’ (corbett 378n); engaged about 75 minutes after the Royal Sovereign (newbolt 90), later than the Thunderer by the two ships' clocks. Collingwood's list puts her 13th; Barclay and the Harbin plan ninth."
+        },
+        {
+          "id": "thunderer",
+          "place": 13,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "james3 442–443n",
+            "fraser 106–107 (follows James)",
+            "nicolas7 202–203n (her log)"
+          ],
+          "note": "Low confidence. Commanded by Lt John Stockham (acting). By her own clock in action some 40–45 minutes after the Royal Sovereign, before the Defiance (nicolas7 202–203n). Collingwood's list puts her 12th, Barclay 11th, the Harbin plan tenth."
+        },
+        {
+          "id": "defence",
+          "place": 14,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "james3 442–443n",
+            "fraser 106–107 (follows James)",
+            "nrs2 261–262 (her log)",
+            "navchron14 495",
+            "corbett 379n",
+            "roll 178"
+          ],
+          "note": "Low confidence. A connecting ship on the look-out chain, she came down from the north at about one knot and had not gained her station (navchron14 495; corbett 379n); in action only at 14:20 by her log, about 2½ hours after the action began (nrs2 262; roll 178). Collingwood's list puts her 11th, Barclay 12th, the Harbin plan 11th."
+        },
+        {
+          "id": "prince",
+          "place": 15,
+          "squadron": "Collingwood's (lee) column",
+          "sources": [
+            "fraser 107–108 (the last ship of the fleet)",
+            "nrs2 228–229 (her log)",
+            "desbriere 196",
+            "newbolt 90"
+          ],
+          "note": "Not in the wake: a heavy sailer allowed to steer obliquely between the two columns (roll 77; nrs2 228 ‘steering down between the lines’); still between them when Nelson's last signal went up, and last into action, nearly three hours after the leaders (desbriere 196; newbolt 90). James omits her from his table (she had no casualties); Collingwood's list puts her 14th, ahead of the Dreadnought; Barclay and the Harbin plan last."
+        }
+      ],
+      "variants": [
+        {
+          "field": "lee.places2to4",
+          "readings": [
+            {
+              "value": "Belleisle second, Mars third, Tonnant fourth",
+              "sources": [
+                "nrs2 238 (Belleisle's log: 2 cables astern of the Royal Sovereign at noon)",
+                "nicolas7 151",
+                "james3 394 (Belleisle the Royal Sovereign's second astern) and 442–443n",
+                "clowes5 131 (follows James)",
+                "navchron14 plate CXCIII",
+                "roll 120–121 (Mars followed the Belleisle) and 86 (Tonnant fourth)",
+                "nrs2 246 (Mars's log names Royal Sovereign, Belleisle, Mars and Tonnant in that order)"
+              ]
+            },
+            {
+              "value": "Belleisle second, Tonnant third, Mars fourth",
+              "sources": ["nrs2 216–217 (the table in Barclay's journal)"]
+            },
+            {
+              "value": "Mars second, Belleisle third, Tonnant fourth",
+              "sources": [
+                "gazette-15858 p. 1366 list",
+                "corbett frontispiece (Harbin plan)",
+                "nrs2 273 (Bellerophon: Royal Sovereign followed by Mars, Belleisle and Tonnant)",
+                "nicolas7 242 (Collingwood to Pasley, 16 Dec 1805: Duff 'was next me')"
+              ]
+            },
+            {
+              "value": "Mars, Tonnant and Belleisle named, in that order, as having just broken through when the Royal Sovereign engaged the Santa Ana (an order of breaking through, not necessarily of the column)",
+              "sources": ["nrs2 202 (Collingwood's journal)"]
+            }
+          ],
+          "chosen": "Belleisle second, Mars third, Tonnant fourth",
+          "why": "Belleisle's own log times the signal that put her in Tonnant's place (09:20) and gives her distance from the Royal Sovereign at noon; Collingwood's journal confirms the exchange; the Mars's log and the Roll put Mars next. Barclay, in the weather column, saw the lee ships from a distance; Collingwood's 'next me' and the Gazette list describe who was nearest him in the fighting, not the column. The draft had cited Barclay for Mars third: his table has Tonnant third. Collingwood's journal names the Mars, Tonnant and Belleisle as just through the line at about 12:15; it lists who had broken through, not the column order."
+        },
+        {
+          "field": "lee.places5to7",
+          "readings": [
+            {
+              "value": "Bellerophon fifth, Colossus sixth, Achille seventh",
+              "sources": [
+                "gazette-15858 p. 1366 list",
+                "nrs2 217 (Barclay's list)",
+                "james3 442–443n",
+                "clowes5 131 (follows James)",
+                "nrs2 265 (Colossus: took her station between the Bellerophon and Achille at 12.10)"
+              ]
+            },
+            {
+              "value": "Colossus fifth, Achille sixth, Bellerophon seventh",
+              "sources": ["corbett-key (Harbin plan)"]
+            }
+          ],
+          "chosen": "Bellerophon, Colossus, Achille",
+          "why": "Collingwood's list, Barclay's table and James agree, and the Colossus's own log puts her between the Bellerophon and the Achille; the Harbin plan, which Corbett values for the lee line of bearing, stands alone."
+        },
+        {
+          "field": "lee.order8to15",
+          "readings": [
+            {
+              "value": "Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought",
+              "sources": [
+                "gazette-15858 p. 1366 list (nicolas7 215)",
+                "nicolas7 151",
+                "navchron14 plate CXCIII (same order for the first six; Prince and Dreadnought shown apart)",
+                "desbriere 194 (Desbrière: only the normal ('natural') order of sailing, from which several ships departed)",
+                "nrs2 202 (Collingwood's journal: the same order for these ships in his noon roster, the Prince apart)"
+              ]
+            },
+            {
+              "value": "Revenge, Defiance, Swiftsure, Thunderer, Defence, Dreadnought, Polyphemus, Prince",
+              "sources": [
+                "nrs2 217 (Barclay's list)",
+                "desbriere 195 (the same order as Lord Northesk's list of killed and wounded; Northesk flew his flag in the Britannia, so not independent)"
+              ]
+            },
+            {
+              "value": "Revenge, Defiance, Thunderer, Defence, Swiftsure, Polyphemus, Dreadnought, Prince",
+              "sources": ["corbett frontispiece (Harbin plan)"]
+            },
+            {
+              "value": "Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence (James's table of losses, 'ranged in the order in which they appear to have bore down'; he omits the Prince, who had no casualties, and Fraser adds her last; Clowes copies the table as the intended order)",
+              "sources": [
+                "james3 442–443n",
+                "fraser 106–108 (follows James; the Prince last)",
+                "clowes5 131 (follows James)"
+              ]
+            },
+            {
+              "value": "Revenge, Polyphemus, Swiftsure, Dreadnought, Defiance, Thunderer, Defence, Prince",
+              "sources": ["wp-en:Battle of Trafalgar order of battle"]
+            },
+            {
+              "value": "Order of battle (stations): Dreadnought, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance; Prince at the head of the line",
+              "sources": ["corbett 354"]
+            }
+          ],
+          "chosen": "Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence (James's order of bearing down), Prince last (low confidence)",
+          "why": "Reconciled with the ship files (gb-lee-a, gb-lee-b). Collingwood's list is the only signed order, but it is not an observed one: Desbrière treats it as no more than the normal ('natural') order of sailing, from which several ships departed (desbriere 194), and for these eight ships it repeats the roster in Collingwood's own journal at noon, with only the Prince moved (nrs2 202), which this file already reads as a roster. The ships' own logs contradict it where they are clearest: the Dreadnought was abreast the Polyphemus at noon and hailed her at 12.20 (nicolas7 155n–156n; nrs2 293), not last; the Prince steered down between the columns and engaged last of all (nrs2 228; desbriere 196; newbolt 90), not ahead of the Dreadnought; the Defence came down late from the north (nrs2 261–262). James built his table from the logs and accounts, 'ranged in the order in which they appear to have bore down' (james3 442n), and it fits those three points; the Prince, whom he omits, is added last as by Fraser and her own log. James stands alone (Clowes, Fraser and Laughton follow him), and the logs disagree with him on two points kept in the ship notes: the Revenge was in action among the first (nrs2 241, 244; newbolt 90) and the Thunderer before the Defiance (nicolas7 202–203n; newbolt 90). The scene should still show the rear as a ragged echelon on the leader's starboard quarter, with the Prince between the columns and the Dreadnought overhauling the Polyphemus."
+        },
+        {
+          "field": "lee.formation",
+          "readings": [
+            {
+              "value": "A column (line ahead) throughout, in effect: the line of bearing was ordered but could not be formed because the leader would not shorten sail; an irregular bow-and-quarter line one point off the line ahead",
+              "sources": [
+                "corbett 368–373",
+                "nrs2 139–140 (introduction: logs and letters speak of columns)",
+                "gazette-15858 p. 1365 (nicolas7 213: Collingwood led the lee column)"
+              ]
+            },
+            {
+              "value": "Began in column, then changed to a line of bearing, not kept exactly, so that the faster ships came into action nearly together",
+              "sources": [
+                "newbolt 86–92",
+                "desbriere 206 (15 ships on a more or less regular line of bearing)",
+                "nrs2 244 (Moorsom)",
+                "nrs2 202 (Collingwood's journal)"
+              ]
+            },
+            {
+              "value": "Both columns bore up together into lines of bearing from the start",
+              "sources": ["colomb 9–12"]
+            }
+          ],
+          "chosen": "Column at first, then a steep, irregular line of bearing on the Royal Sovereign's starboard quarter from about 09:00, never exactly formed",
+          "why": "The timed signals (42, 81, 267) prove the order was given; the logs prove the leading ships stayed close astern of the leader while the rear spread out to starboard; Corbett and Newbolt differ only on how far it was achieved. Colomb's simultaneous bear-up is contradicted by the Signal Book and the logs (corbett 363n; desbriere 183)."
+        }
+      ]
+    },
+    "frigates and small craft (repeating ships, not in the columns)": {
+      "summary": "The four frigates, the schooner and the cutter were not in the columns and have no place. The Euryalus kept on the Victory's larboard quarter and the Sirius within a mile of her to repeat signals; the Naiad had the fleet ahead of her; the Pickle was out between the fleet and the enemy at 08:00. After the action they towed disabled ships and took up men from the burning Achille. They are listed in the order of Collingwood's list (Euryalus, Sirius, Phoebe, Naiad, Pickle, Entreprenante), which prints them at the foot of the van; it is a list, not a station.",
+      "ships": [
+        {
+          "id": "euryalus",
+          "place": null,
+          "squadron": null,
+          "sources": [
+            "nrs2 149",
+            "nicolas7 138n",
+            "gazette-15858 p. 1366 list (nicolas7 215)"
+          ],
+          "note": "From about 08:05 on the Victory's larboard quarter repeating signals (her log); Blackwood aboard the Victory until the enemy's shot passed over her; afterwards Collingwood's flagship (gazette-15858 p. 1365)."
+        },
+        {
+          "id": "sirius",
+          "place": null,
+          "squadron": null,
+          "sources": [
+            "nicolas7 145n",
+            "nrs2 313–314",
+            "gazette-15858 p. 1366 list"
+          ],
+          "note": "At 08:00 the Admiral SW by S one mile, centre of the enemy SE by E 4 leagues; at noon the Admiral NW one mile, enemy SE by S."
+        },
+        {
+          "id": "phoebe",
+          "place": null,
+          "squadron": null,
+          "sources": [
+            "nicolas7 144n",
+            "nrs2 306–307",
+            "gazette-15858 p. 1366 list"
+          ],
+          "note": "Saw the enemy at 05:40; at noon the British van nearly within gunshot of the enemy's centre; San Sebastián N 22 E 6–7 leagues."
+        },
+        {
+          "id": "naiad",
+          "place": null,
+          "squadron": null,
+          "sources": [
+            "nicolas7 145n–146 (log and signal log)",
+            "nrs2 303–304",
+            "gazette-15858 p. 1366 list"
+          ],
+          "note": "At daylight the enemy bore SSE to E with the fleet ahead; at noon the enemy's centre ESE about 6 miles. Her signal log is the fullest record of Victory's signals."
+        },
+        {
+          "id": "pickle",
+          "place": null,
+          "squadron": null,
+          "sources": [
+            "nicolas7 145n",
+            "nrs2 317–318",
+            "gazette-15858 p. 1366 list"
+          ],
+          "note": "At 08:00 the enemy bore E 4–5 leagues and the Commander-in-Chief WSW 2–3 leagues of her, so she lay out between the fleet and the enemy; she later picked up survivors of the Achille (nrs2 244–245, Moorsom)."
+        },
+        {
+          "id": "entreprenante",
+          "place": null,
+          "squadron": null,
+          "sources": [
+            "nrs2 319–320",
+            "Craig plan (corbett facing 384)",
+            "gazette-15858 p. 1366 list"
+          ],
+          "note": "At noon the combined fleet lying to; the cutter shown well to the north-east of the weather column on the Craig plan."
+        }
+      ],
+      "variants": []
+    }
+  },
+  "noon": {
+    "summary": "About noon (fleet-average time) the two columns were running down under every stitch of sail, including studding sails, at 1½–3 knots in a dying westerly breeze with a heavy swell. They headed about east (magnetic) and converged slightly on the enemy's centre. The Royal Sovereign, well ahead of her own column, was within gunshot of the enemy line and about two miles SE (magnetic) of the Victory; the Fougueux opened fire on her at about noon and she broke through astern of the Santa Ana at about 12:10 (James), raking her. The Victory, still about a mile or more off, steered at first for the bow of the Santísima Trinidad, came under the fire of the van from about 12:20 and broke through astern of the Bucentaure at about 12:45–13:00, falling aboard the Redoutable. The rear ships of both columns were still miles astern; some engaged two to three hours after their leaders.",
+    "facts": [
+      {
+        "field": "noon.royalSovereignFromVictory",
+        "value": "When the Fougueux opened fire (about noon by James's average), the Royal Sovereign bore SE (magnetic) about two miles from the Victory, with her second astern, the Belleisle, about three-quarters of a mile behind her (James words it as the Royal Sovereign bearing W by S from the Belleisle, Clowes as nearly W; taken literally that would put the Belleisle ahead of her leader, so it is read here as the Belleisle's bearing from the Royal Sovereign, which fits the Belleisle's log and Collingwood's journal). SE magnetic ≈ 114° true.",
+        "sources": [
+          "james3 394",
+          "nicolas7 151 (quoting James)",
+          "clowes5 136 (SE by S, about two miles; Belleisle nearly W, ¾ mile)"
+        ],
+        "confidence": "medium",
+        "note": "Nicolas and Clowes follow James, so this is in effect one witness; no British log gives the bearing directly."
+      },
+      {
+        "field": "noon.belleisleFromRoyalSovereign",
+        "value": "Belleisle's log at noon: ¾ mile from the enemy's line and 2 cables (about 400 yards) from the Royal Sovereign, holding her fire with all sail set.",
+        "sources": [
+          "nrs2 238 (Belleisle)",
+          "corbett 387 (Belleisle, with Mars close at hand, first to relieve Collingwood)"
+        ],
+        "confidence": "medium",
+        "note": "Single log for the distance; conflicts with James's ¾ mile (noon.variants)."
+      },
+      {
+        "field": "noon.victoryDistance",
+        "value": "The Victory was roughly one to 1¼ miles from the enemy's line about noon: the Conqueror at noon had the Victory east 1 mile and the enemy east 2 miles; James has the Victory about 1¼ miles off when the Bucentaure's second ranging shot fell alongside, soon after 12:20. Browne: about three miles off at 11:00.",
+        "sources": [
+          "nrs2 258 (Conqueror)",
+          "james3 397",
+          "nrs2 196–197 (Browne)",
+          "corbett 378 (not more than three miles from the enemy's centre by 11:00)"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "field": "noon.targets",
+        "value": "The weather column steered for the van half of the enemy line, at first for the bow of the Santísima Trinidad (ninth from the van; the fourteenth ship had been the first intention), then for the gap astern of the Bucentaure (tenth). The lee column steered for the Santa Ana, about the twelfth to fifteenth ship from the enemy's rear. Collingwood's dispatch: Nelson broke through about the tenth ship from the van, he himself about the twelfth from the rear. Other statements of the intended point: Harvey was given leave to lead and break through about the fourteenth ship from the van; Blackwood told Fremantle that the intention was to cut through about the thirteenth or fourteenth ship and then make sail on the larboard tack for the van; Clowes reckons the Santa Ana probably the sixteenth ship from the actual van, and so the sixteenth or eighteenth from the rear.",
+        "sources": [
+          "gazette-15858 p. 1365 (nicolas7 213)",
+          "nrs2 197 (Browne)",
+          "nrs2 219 (Téméraire: steering for the fourteenth ship from the van)",
+          "nrs2 214 (Barclay: about the 14th from the van)",
+          "nrs2 202 (Collingwood's journal: fire opened on the 12th–15th ships from the rear)",
+          "james3 393–394",
+          "corbett 384–385",
+          "nrs2 225 (Harvey)",
+          "corbett 383 (Blackwood to Fremantle)",
+          "clowes5 136n"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "noon.royalSovereignBreaksLine",
+        "value": "The Royal Sovereign passed through the enemy line between the Santa Ana (astern of which she passed, raking her) and the Fougueux, at about 12:10 by James's averaged time; the logs range from 11:32 to 12:35 by their own clocks.",
+        "sources": [
+          "james3 394–395",
+          "nrs2 202 (Collingwood: ¼ past 12 altered course to port, passed close under the stern of the Santa Ana)",
+          "nrs2 238 (Belleisle: 0.05 Royal Sovereign cut the line astern of a Spanish three-decker with a vice-admiral's flag)",
+          "nrs2 272–273 (Bellerophon: 12.20, astern of a Spanish three-decker)",
+          "clowes5 137"
+        ],
+        "confidence": "high",
+        "note": "Place: high. Time: medium; see noon.variants."
+      },
+      {
+        "field": "noon.victoryBreaksLine",
+        "value": "The Victory raked the Bucentaure from astern and fell aboard the Redoutable (Browne: gave the tenth ship the stern and fell aboard the eleventh), at about 13:00 by James (who follows the Spartiate's log) or 12:20–12:45 by other clocks (12:20 in the Victory's master's log, which says she fell aboard the tenth and eleventh ships in attempting to pass through the line); first fired on at about 12:20 (James) or 11:50 (Victory's log).",
+        "sources": [
+          "james3 397–400",
+          "nicolas7 153n (Victory's log: fell on board the tenth and eleventh ships)",
+          "nrs2 197 (Browne)",
+          "corbett 385",
+          "nrs2 184 (Victory's master's log, page image: 12:20)"
+        ],
+        "confidence": "high",
+        "note": "Place: high. Time: low–medium; see noon.variants."
+      },
+      {
+        "field": "noon.speed",
+        "value": "About 2–3 knots during the morning, falling to about 1½ knots near the enemy: Victory's master's log 3 knots each hour 05:00–11:00 and 2½ at noon; James scarcely three knots after bearing up and scarcely 1½ at 12:20; Nicolas not more than 1½ miles an hour; Corbett 2 to a little over 3 (Victory and Royal Sovereign about 3 at the end; Neptune 1.4 after 09:00; Dreadnought 1 until 10:00; Prince 2).",
+        "sources": [
+          "nrs2 183–184 (Victory master's log)",
+          "james3 391, 397",
+          "nicolas7 151",
+          "corbett 378n",
+          "newbolt 68"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "noon.courses",
+        "value": "Weather column about E by N to E (magnetic) at its head: Victory E by N from 08:00; Neptune E ½ N; Conqueror E ½ S; Orion E by S at 09:00, ESE at noon; Britannia E then ESE at noon; its rear steered higher, the Spartiate NE by E until noon (and the Minotaur, Corbett supposes, the same), and the Téméraire's log gives only N 34 E. Lee column about E by S to ESE (magnetic): Royal Sovereign S 80 E; Tonnant E by S; Swiftsure ESE after 11:00. The two columns therefore converged slightly on the enemy's centre; mean course about east (magnetic), about ENE true.",
+        "sources": [
+          "nrs2 183 (Victory)",
+          "corbett 366n, 376, 379n (courses from the logs)",
+          "nicolas7 155 / james3 397 (Victory steering about east at 12:20)"
+        ],
+        "confidence": "medium",
+        "note": "Courses are from Corbett's reading of the original logs, most not printed in NRS II; Victory's is checked in nrs2 183."
+      },
+      {
+        "field": "noon.columnsNotParallel",
+        "value": "The columns were not quite parallel: they converged slightly on the enemy's centre, and the rear of the lee column, on its line of bearing, came in from further south than its head. Contemporary plans (Naval Chronicle, Craig, Moorsom's sketch) show two nearly parallel, nearly perpendicular columns; Nicolas's plan shows six rear ships of the lee column coming in from the south.",
+        "sources": [
+          "corbett 376 (appearance of converging slightly)",
+          "newbolt 85–86 (on the Nicolas plan)",
+          "navchron14 plate CXCIII",
+          "corbett 345n, 453 (Moorsom's diagram: two columns parallel, pointing to the centre)"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "field": "noon.spacing",
+        "value": "By the 1799 Signal Book the order of sailing in two columns had the columns 1½ miles apart and the ships 2 cables (400 yards) apart, the two leaders bearing from each other in the direction of the wind, the commander-in-chief's to windward and the more advanced, and the columns level when going large; the Signal Book's own plate for 15 ships shows only one mile between columns. In the event: Téméraire within a ship's length of the Victory; Belleisle 2 cables astern of the Royal Sovereign; the rear ships of each column two to three hours behind their leaders.",
+        "sources": [
+          "corbett 196n",
+          "desbriere 181 and n. 2 (citing the Signal Book, p. 101, art. IV)",
+          "colomb 11",
+          "nrs2 219 (Téméraire)",
+          "nrs2 238 (Belleisle)",
+          "nrs2 140 (introduction: two to three hours)"
+        ],
+        "confidence": "medium",
+        "note": "The Signal Book figures are the regulation, not a measurement on the day; Corbett, Desbrière and Colomb all read the same book."
+      },
+      {
+        "field": "noon.farAstern",
+        "value": "Far astern or out of the wake at noon: Prince (between the columns, last into action), Dreadnought (overhauling Polyphemus), Defence (coming down from the north), Britannia (to windward, slow), Minotaur and Spartiate (rear of the weather column, not engaged until about 15:00–15:30); Africa away to the north along the enemy's van. Moorsom: many bad sailers a long way astern, but little or no stop was made for them.",
+        "sources": [
+          "nrs2 243 (Moorsom)",
+          "roll 77 (Prince), 178 (Defence)",
+          "nicolas7 156n (Polyphemus log)",
+          "corbett 374, 391",
+          "navchron14 495",
+          "newbolt 90"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "noon.englandExpects",
+        "value": "Hoisted at the Victory's mizen topgallant masthead about 11:35–11:45 (Naiad 11:35; James 11:40; Pasco about a quarter to noon), followed at once by No. 16 (engage the enemy more closely), kept flying until shot away.",
+        "sources": [
+          "nicolas7 146, 149–150",
+          "james3 392–393",
+          "corbett 462–463",
+          "nrs2 149–150 (Euryalus repeated at 11:56)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "noon.colours",
+        "value": "When the enemy opened fire the British admirals hoisted their flags and every ship the white ensign; Euryalus logged this at 12:16. Each ship carried, or was ordered to carry, Union Jacks at the fore topgallant stay (and, by James, the main topmast stay).",
+        "sources": [
+          "nrs2 150 (Euryalus)",
+          "james3 394",
+          "nicolas7 104 (memorandum of 10 Oct on colours, cited by Nicolas 151n)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "noon.capeTrafalgar",
+        "value": "Bearings of Cape Trafalgar logged about noon disagree widely: from the Victory E by S 18 or 20 miles; Euryalus SE by E about 5 leagues; Britannia ESE 7 leagues (closing her a.m. remarks; her SE by E 7 leagues is the next day's noon); Prince East 9 leagues (Prince also logged latitude observed 36°05′N); Swiftsure ESE 4–5 leagues; Neptune E by S ½ S 5–6 leagues; the Craig plan ESE 4 leagues; the Naval Chronicle plan E by S 5 leagues, Cádiz N by E 9 leagues. Nicolas notes that hardly two logs agree and no observation was taken. The Conqueror at noon gave Cádiz north 16 leagues, the Euryalus at 11:40 the land E by N 5 or 6 leagues. The Ajax at noon had Cádiz NE 7 or 8 leagues; from the other side, Contamine put the allied fleet about three leagues from Cape Trafalgar, which bore ESE of it.",
+        "sources": [
+          "nicolas7 151 and 151n",
+          "nrs2 150 (Euryalus), 211 (Britannia), 228 (Prince), 282 (Swiftsure), 232 (Neptune)",
+          "navchron14 495",
+          "Craig plan (corbett facing 384)",
+          "nrs2 258 (Conqueror)",
+          "nrs2 149 (Euryalus)",
+          "nrs2 286 (Ajax)",
+          "desbriere-annexes 134 (Contamine)"
+        ],
+        "confidence": "low",
+        "note": "Use for the general layout only (the Cape well to the SE–E, 12–27 nm off)."
+      }
+    ],
+    "variants": [
+      {
+        "field": "noon.belleisleDistance",
+        "readings": [
+          {
+            "value": "2 cables astern of the Royal Sovereign",
+            "sources": ["nrs2 238 (Belleisle's log, at noon)"]
+          },
+          {
+            "value": "about W by S ¾ mile from the Royal Sovereign",
+            "sources": ["james3 394", "clowes5 136 (nearly W, ¾ mile)"]
+          }
+        ],
+        "chosen": "Both, at slightly different moments: about ¾ mile when the Fougueux opened fire, closing to 2–3 cables as the Royal Sovereign slowed passing through",
+        "why": "Belleisle's log is the ship's own record but its noon is its own clock; James's figure is tied to the first shot. The Royal Sovereign fought alone for about 15 minutes (James) or about 5 minutes (NRS editor's estimate from the frigates' logs), which fits a gap of a few cables to ¾ mile at 2–3 knots."
+      },
+      {
+        "field": "noon.royalSovereignTimes",
+        "readings": [
+          {
+            "value": "Enemy opened fire 11:30, Royal Sovereign replied 11:40",
+            "sources": [
+              "nicolas7 153n (Victory's log)",
+              "nrs2 141 (introduction)"
+            ]
+          },
+          {
+            "value": "Began to engage 11:50",
+            "sources": ["nrs2 199 (Royal Sovereign journal)"]
+          },
+          {
+            "value": "Fougueux opened about noon (fleet-average time); Royal Sovereign raked Santa Ana about 12:10",
+            "sources": ["james3 394", "clowes5 136–137"]
+          },
+          {
+            "value": "Enemy opened 12:15, Royal Sovereign replied 12:17, broke through 12:22",
+            "sources": ["nrs2 150 (Euryalus)"]
+          },
+          {
+            "value": "Royal Sovereign cut the line 12:05 (Belleisle's clock)",
+            "sources": ["nrs2 238"]
+          },
+          {
+            "value": "Commenced action 12:25 (Defiance, Revenge clocks); broke the line 12:25 (Dreadnought); 12:20 (Bellerophon)",
+            "sources": ["nrs2 253–254, 241, 235, 273"]
+          },
+          {
+            "value": "Enemy opened on her at 11:40; she held her fire about fifteen minutes, then broke through (about 11:55)",
+            "sources": ["nrs2 197 (Browne, in the Victory)"]
+          },
+          {
+            "value": "Commenced the action 11:32 (Africa); the enemy fired on her 11:40 (Tonnant)",
+            "sources": ["nrs2 297 (Africa)", "nrs2 237 (Tonnant)"]
+          },
+          {
+            "value": "The enemy began on her 12:05 and she replied shortly after (Phoebe)",
+            "sources": [
+              "nrs2 141 (the Phoebe's log as summarised by the NRS editor)"
+            ]
+          },
+          {
+            "value": "Opened fire 12:10 (a Bellerophon lieutenant's journal); brought the enemy to action 12:15 (Swiftsure); action commenced 12:20 (Conqueror); broke through 12:35 (Orion)",
+            "sources": ["nrs2 273", "nrs2 282", "nrs2 258", "nrs2 278"]
+          },
+          {
+            "value": "Cut through the line at noon (Spartiate, whose times the NRS editor distrusts)",
+            "sources": ["nrs2 249"]
+          }
+        ],
+        "chosen": "Fire opened on her about noon; she broke through astern of the Santa Ana at about 12:10 (James's fleet average)",
+        "why": "James averaged the British logs; the Victory's times are round numbers (nrs2 141) written up the next day, James says, after the men keeping her minutes were killed (james3 399n), and each other log runs on its own clock. Browne and the Phoebe, independent of the Victory's log, bracket James's figure (about 11:55 and 12:05)."
+      },
+      {
+        "field": "noon.victoryTimes",
+        "readings": [
+          {
+            "value": "Fired on 11:50, opened fire 12:04",
+            "sources": ["nicolas7 153n (Victory's log)"]
+          },
+          {
+            "value": "Fired on 11:47, returned fire at noon",
+            "sources": ["nrs2 197 (Browne)"]
+          },
+          {
+            "value": "Fired on 12:21, returned 12:23, broke into the line 12:24",
+            "sources": ["nrs2 150 (Euryalus)"]
+          },
+          {
+            "value": "Opened fire 12:25",
+            "sources": ["nrs2 219 (Téméraire)"]
+          },
+          {
+            "value": "Bucentaure's first shot 12:20; Victory raked Bucentaure at 1 p.m.",
+            "sources": [
+              "james3 397–399 (following the Spartiate's 12:59)",
+              "clowes5 140"
+            ]
+          },
+          {
+            "value": "Spartiate's 12:59 corrected by her own note (watch 34 minutes fast) gives about 12:25",
+            "sources": ["nicolas7 158n, 168", "corbett 380n"]
+          },
+          {
+            "value": "Victory attacked the centre 12:40; about ¼ before 1 opened both sides",
+            "sources": ["nrs2 212–214 (Britannia)"]
+          },
+          {
+            "value": "Fell on board the tenth and eleventh ships in attempting to pass through the line at 12:20",
+            "sources": [
+              "nrs2 184 (Victory's master's log; the time is not in Nicolas's print, nicolas7 153n)"
+            ]
+          },
+          {
+            "value": "Victory commenced action 12:45 (Conqueror); the enemy commenced with the Victory 12:45 (Dreadnought)",
+            "sources": ["nrs2 258", "nrs2 235"]
+          },
+          {
+            "value": "Victory opened fire 12:17 (Phoebe)",
+            "sources": ["nrs2 141"]
+          },
+          {
+            "value": "Victory fired on by the van ‘about 20 m. past 12’ as James quotes the Polyphemus's log, ‘about 20 before 12’ as Nicolas prints it",
+            "sources": ["james3 398", "nicolas7 155n"]
+          }
+        ],
+        "chosen": "Fired on from about 12:20 (fleet-average time); broke through astern of the Bucentaure about 12:45 (range 12:20–13:00)",
+        "why": "James's 13:00 rests on the Spartiate's watch, which her own journal says was 34 minutes fast; Victory's own times were written next day. The mid-value fits a run of about 1¼ miles at 1½–2 knots after 12:20. Her master's log has her falling aboard at 12:20 and the Euryalus has her breaking in at 12:24, both early clocks; 12:45 is kept as the middle of 12:20–13:00."
+      },
+      {
+        "field": "noon.distanceBetweenColumns",
+        "readings": [
+          {
+            "value": "Royal Sovereign SE about 2 miles from the Victory (at the first shot)",
+            "sources": ["james3 394", "nicolas7 151"]
+          },
+          {
+            "value": "SE by S about 2 miles",
+            "sources": ["clowes5 136"]
+          },
+          {
+            "value": "Regulation interval 1½ miles (plate: 1 mile)",
+            "sources": ["corbett 196n", "desbriere 181", "colomb 11"]
+          }
+        ],
+        "chosen": "About 1½ miles apart abeam, with the Royal Sovereign about 1–1½ miles ahead of the Victory along the line of advance (derived from 2 miles at SE magnetic and a mean course of about ENE true)",
+        "why": "The 2-mile figure is the only measured one; resolving it along and across a mean course of about 065°–070° true gives about 1.4 nm across and 1.4 nm ahead, which matches the Signal Book's 1½ miles. Derived here; medium–low confidence."
+      }
+    ]
+  },
+  "plan": {
+    "summary": "Nelson's secret memorandum, drafted aboard the Victory off Cádiz and dated 9 October 1805 (copies were issued to the admirals and captains on 9–10 October; some printed texts carry the 10th), set out how a fleet he expected to number about 40 of the line would fight a supposed 46. Because forming 40 ships into a line of battle in variable winds and thick weather would lose time and perhaps the decisive battle, the order of sailing was to be the order of battle (except for the stations of the first and second in command): two lines of sixteen and an advanced squadron of the eight fastest two-deckers, able to make either line up to twenty-four. Once Nelson's intentions were known, the second in command was to have entire direction of his line. For an enemy seen to windward, the second in command would lead through about the twelfth ship from their rear, Nelson's line through their centre, and the advanced squadron two to four ships ahead of the centre to get at the enemy commander-in-chief; the whole effort was to overpower from two or three ships ahead of him to the rear, leaving perhaps twenty enemy ships untouched, which could not come to the rescue in time. For an attack from to windward (the case on 21 October) the divisions were to be brought nearly within gunshot of the enemy's centre, and then the lee line was to bear up together, set all sail, even studding sails, and cut through beginning at the twelfth ship from the enemy's rear; whatever the enemy did, those twelve rear ships remained its object, and the remaining thirty-four were left to Nelson, who would keep them off Collingwood. Captains who could not see or understand signals could not do very wrong if they laid their ship alongside an enemy. In the battle as fought, Nelson had 27 ships against 33; there was no separate advanced squadron (its ships had been taken into the two lines); the columns were unequal, 12 and 15; Nelson did not bring the fleet into a line of bearing near gunshot and bear up together, but bore up at dawn some 10–12 miles off in succession, and both columns ran down in line ahead (the lee column in a ragged line of bearing at the end), more or less perpendicular to the enemy, with the two admirals leading in person instead of from third place; and because Villeneuve had worn and reversed his line, Collingwood's ‘rear’ was the former van and centre. Contemporaries were divided: Captain Hope wrote on his copy that the attack was made according to these instructions, and Harvey and Collingwood spoke of the plan as carried out, while Moorsom and Lieutenant Senhouse of the Conqueror, both present, Sir Charles Ekins (writing in 1824) and the Spanish chief of staff Escaño held that the attack differed from it; Corbett argued that its major ideas (concentration on part of the enemy, containing the van, concealment of the point of attack) were kept while the minor tactics changed; the Admiralty committee of 1913 (Cd. 7120) was not read here, and its conclusions are known only from search summaries.",
+    "facts": [
+      {
+        "field": "plan.memorandumDate",
+        "value": "Drafted and dated ‘Victory, off Cadiz, 9th October, 1805’; issued to the fleet on 9–10 October.",
+        "sources": [
+          "nicolas7 89 (autograph draft and Captain Hope's issued copy)",
+          "corbett 447 (Appendix D, holograph in the British Museum)",
+          "nicolas7 97 (Nelson's diary, 9 Oct: sent Collingwood ‘the Nelson touch’)"
+        ],
+        "confidence": "high",
+        "note": "See plan.variants for the 10th."
+      },
+      {
+        "field": "plan.orderOfSailingIsOrderOfBattle",
+        "value": "The fleet was to be kept in the order of sailing, which would serve as the order of battle (apart from the first and second in command), in two lines of 16 with an advanced squadron of 8 of the fastest two-deckers that could make either line 24.",
+        "sources": [
+          "nicolas7 89",
+          "james3 381",
+          "corbett 447",
+          "navchron14 503"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "plan.leewardAttack",
+        "value": "Enemy seen to windward: the second in command to lead through about the twelfth ship from the enemy's rear (or wherever he could fetch), Nelson's line through about the centre, the advanced squadron two, three or four ships ahead of the centre to secure the enemy commander-in-chief; about twenty enemy ships to be left untouched; the British to be one-fourth superior to the part cut off.",
+        "sources": ["nicolas7 90", "james3 381–382", "corbett 447–448"],
+        "confidence": "high"
+      },
+      {
+        "field": "plan.windwardAttack",
+        "value": "Attack from to windward on an enemy in line of battle: divisions brought nearly within gunshot of the enemy's centre; signal then likely for the lee line to bear up together, set all sail including studding sails and cut through beginning at the twelfth ship from the enemy's rear; if the enemy wore together or bore up, the twelve original rear ships remained the lee line's object; the other 34 left to the commander-in-chief. The memorandum included a small diagram of this case.",
+        "sources": [
+          "nicolas7 91–92",
+          "james3 382–383",
+          "corbett 448–449",
+          "clowes5 128"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "plan.alongside",
+        "value": "If signals could not be seen or understood, ‘no Captain can do very wrong if he places his Ship alongside that of an Enemy.’",
+        "sources": ["nicolas7 91", "james3 382"],
+        "confidence": "high",
+        "note": "Short public-domain quotation (Nelson, 1805), kept because the wording is the evidence."
+      },
+      {
+        "field": "plan.nelsonTouch",
+        "value": "Nelson joined the fleet late on 28 September and met his officers next morning; in a letter of 1 October he wrote that when he explained ‘the Nelson touch’ it ‘was like an electric shock’. On 9 October his diary records sending Collingwood ‘the Nelson touch’, i.e. the memorandum.",
+        "sources": [
+          "nicolas7 60 (Nelson to Lady Hamilton, 1 Oct 1805)",
+          "nicolas7 97 (diary, 9 Oct)",
+          "corbett 329–330",
+          "newbolt 29–30 (quotes the same letter, which it dates the 30th)"
+        ],
+        "confidence": "high",
+        "note": "Nicolas prints the letter under 1 October; Newbolt says it was written on 30 September. The explanation itself was on 29–30 September."
+      },
+      {
+        "field": "plan.meeting29to30Sep",
+        "value": "Nelson explained his plan to the admirals and captains in person after taking command (29–30 September); Captain Duff of the Mars wrote on 1 October that he had dined with Nelson ‘yesterday’ (30 September).",
+        "sources": [
+          "nicolas7 60 (Nelson's letter)",
+          "nicolas7 70–71n (Duff to his wife, 1 Oct)",
+          "corbett 330 (explained verbally when they assembled to greet him)"
+        ],
+        "confidence": "medium",
+        "note": "The often-repeated division of the captains into two dinners on the 29th and 30th was not found in the sources read."
+      },
+      {
+        "field": "plan.keatsConversation",
+        "value": "Earlier, at Merton (August–September 1805), Nelson told Captain Keats he would form the fleet in three divisions — one of 12–14 fast two-deckers kept to windward to throw in where he chose — and attack with the other two lines about one-third of the enemy line from its van, to bring on a ‘pell-mell Battle’ (recorded by Keats and copied by E. H. Locker in 1829).",
+        "sources": ["nicolas7 241–242n", "corbett 346–347"],
+        "confidence": "medium",
+        "note": "A recollection written down years later; Corbett suspects it was coloured by the battle."
+      },
+      {
+        "field": "plan.orderOfSailing10Oct",
+        "value": "An order of sailing signed off Cádiz on 10 October (the copy in the Royal United Service Institution, known through Corbett) placed Victory third in the van squadron behind Téméraire and Superb, and Royal Sovereign third in the rear squadron behind Prince and Mars, with blanks for expected ships. Nicolas prints an unsigned, undated 'Order of Battle and Sailing' from a copy owned by Miss Bolton, which has the same heads of squadrons and puts the Dreadnought, still with Collingwood's flag and Rotherham as captain, seventeenth in the rear squadron; Corbett thinks it an earlier draft. No order for the reduced fleet of 21 October survives. The Bolton copy also places the Britannia (tenth) and the Orion (thirteenth) in the rear squadron, whereas Corbett holds that the Britannia was certainly in Nelson's squadron.",
+        "sources": [
+          "corbett 352–354 and 353n",
+          "nicolas7 94 (Bolton copy)",
+          "corbett 354"
+        ],
+        "confidence": "medium",
+        "note": "The 10 Oct original was not seen; known only through Corbett's transcription."
+      },
+      {
+        "field": "plan.howBattleDiffered",
+        "value": "27 British against 33 allied ships of the line instead of 40 against 46; no separate advanced squadron (Newbolt: its fast ships divided between the two columns); columns of 12 and 15; bore up at dawn about 10–12 miles off, in succession, and attacked in two columns in line ahead, nearly perpendicular to the enemy, rather than deploying into line of bearing near gunshot and bearing up together; Nelson and Collingwood led their columns in person; the enemy had reversed its line, so the twelve ‘rear’ ships Collingwood attacked were mostly the former centre and van.",
+        "sources": [
+          "gazette-15858 p. 1365 (nicolas7 212–213: bear up in two columns as formed in order of sailing)",
+          "corbett 344–346, 355–357, 362–368",
+          "newbolt 67–68, 84–85",
+          "nrs2 244 (Moorsom: a regular plan was laid down but not acted upon)",
+          "nrs2 225 (Harvey: we bore down in two columns; astern instead of ahead of the Victory)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "plan.hopeEndorsement",
+        "value": "Captain George Hope of the Defence wrote on the signed copy of the memorandum issued to him that Nelson had attacked the combined fleets agreeably to these instructions, they having 33 of the line and the British 27.",
+        "sources": [
+          "nicolas7 92n",
+          "corbett 343 (quotes the same endorsement)"
+        ],
+        "confidence": "high",
+        "note": "Corbett takes the endorsement from the same document; it is one witness, written by an officer whose ship came late into action."
+      },
+      {
+        "field": "plan.contemporaryJudgements",
+        "value": "Contemporary opinion was divided. For the plan having been carried out: Collingwood (a general statement that Nelson's plan of an attack in two bodies was executed), Captain Harvey of the Téméraire ('done according to the instructions'), Codrington's recollection thirty years later, and Captain Hope's endorsement on his copy of the memorandum. Against: Moorsom (a regular plan laid down but not acted upon), Lieutenant Humphrey Senhouse of the Conqueror (line ahead put in place of line abreast; written about 1820–1830), Sir Charles Ekins (1824: a different plan had been concerted) and the Spanish chief of staff Escaño (Nelson did not deploy his columns at gunshot but ran on and broke through). The Signal Book of 1816 added a signal to cut the enemy's line in the order of sailing in two columns, in effect the Trafalgar attack. Corbett weighs the second group as the more explicit.",
+        "sources": [
+          "corbett 342–346, 445–446 (Appendix C)",
+          "nrs2 224–225 (Harvey), 244 (Moorsom)",
+          "nicolas7 92n (Hope's endorsement)",
+          "roll 147 and fraser 199 (Senhouse in the Conqueror)"
+        ],
+        "confidence": "high",
+        "note": "Corbett (344, 388) puts Senhouse in the Colossus; the Trafalgar Roll's list of the Conqueror's lieutenants and Fraser's quotation of his letter place him in the Conqueror."
+      },
+      {
+        "field": "plan.debate1905to1913",
+        "value": "In the centenary debate Colomb argued the British bore up together into lines of bearing (the memorandum carried out); Newbolt that the lee division changed from column to line of bearing while the weather division kept line ahead; Corbett that both attacked in line ahead and that this was a deliberate change of minor tactics. The Admiralty then appointed a committee whose report (Cd. 7120, HMSO 1913) is catalogued under Admiral Sir Cyprian Bridge and is said to include plans by Captain T. H. Tizard drawn to scale; a 1913 review is reported to have read it as showing that Nelson did not throw over his plan on the day. Neither the report nor the review was read here.",
+        "sources": [
+          "colomb 9–12",
+          "newbolt 83–93",
+          "corbett 344–346, 361n, 363n",
+          "rasor-2965 (catalogue entry)",
+          "spectator-1913 (search summary only)",
+          "rmg-44563 (library catalogue: HMSO 1913, 107 pp., 3 folding plans; no members named)"
+        ],
+        "confidence": "low",
+        "note": "The committee's membership beyond Bridge and its conclusions are unverified; the draft's list of members (Custance, Firth, the Admiralty Librarian) was not found in anything read and has been removed. The Royal Museums Greenwich catalogue confirms the report's existence and extent but names no members."
+      },
+      {
+        "field": "plan.diagramsByHour",
+        "value": "Contemporary and later plans of the approach: (1) Naval Chronicle plate CXCIII (published 31 Dec 1805, from a drawing said to be copied from one at the Admiralty): the British fleet at daylight, at 9 o'clock and at noon, with the allied line at noon; (2) the Craig plan (Orme, 9 Jan 1806): the moment the action began, Cape Trafalgar ESE 4 leagues; (3) the Magendie sketches (first position at daybreak, second at 9 a.m.) and Prigny's plan with stages at about 06:30, 11:30, 12:30, 15:30 and 16:00 (Desbrière; Corbett facing 360); (4) the Harbin manuscript plan (Corbett frontispiece), the only one showing Collingwood's line of bearing; (5) the Nicolas plan (vol. VII); (6) Colomb's scale reconstruction at 06:10 and 08:30 (1905); (7) the Admiralty committee's plans by Tizard (1913), not read.",
+        "sources": [
+          "navchron14 495 and plate CXCIII",
+          "corbett 450–453 (Appendix E), frontispiece, plates facing 360 and 384",
+          "desbriere 186–187 (Magendie sketches)",
+          "colomb 9–12"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "variants": [
+      {
+        "field": "plan.memorandumDate",
+        "readings": [
+          {
+            "value": "9 October 1805",
+            "sources": [
+              "nicolas7 89",
+              "corbett 447 (Appendix D)",
+              "nicolas7 97 (diary)"
+            ]
+          },
+          {
+            "value": "10 October 1805",
+            "sources": [
+              "james3 380–381",
+              "navchron14 503 (first printed text, ‘dated off Cadiz, October 10, 1805’)",
+              "beatty 11 (issued on the 10th)",
+              "clowes5 134 (memorandum of October 10th)"
+            ]
+          }
+        ],
+        "chosen": "Dated 9 October; issued to the captains 9–10 October",
+        "why": "The autograph draft and Captain Hope's issued copy bear the 9th; the 10th is the date of the issued copies printed in 1805–1807 and of the order of sailing sent with them (corbett 352)."
+      }
+    ]
+  },
+  "byHour": [
+    {
+      "time": "04:00 (Victory's clock; other logs 04:15–04:40)",
+      "description": "The fleet wears and steers N by E (magnetic, ≈350° true) under easy sail, wind WNW (magnetic). Ships are scattered over several miles: from Mars the Victory bears WSW 3–4 nm; from Ajax the C-in-C bears NE 3 nm; Spartiate has the Admiral W by S. The enemy's lights and the frigates' blue lights and guns are visible to the east and north-east.",
+      "sources": ["nicolas7 137", "james3 390", "nrs2 245, 285, 249, 265"],
+      "confidence": "high"
+    },
+    {
+      "time": "about 06:00 (Victory's clock; daylight 05:30–06:10 by other clocks)",
+      "description": "Victory about 36°07′N 6°28′W (computed from Cape Trafalgar E by S 7 leagues; ±6′). Enemy body E by S (magnetic) ≈080° true, 10–12 nm, line about NNE–SSW (magnetic) heading south. British in two loose groups spread north–south, heading N by E; Euryalus between the fleets 5–6 nm from the enemy; Africa well to the north (Cape Trafalgar SE 8–9 leagues from her).",
+      "sources": [
+        "nrs2 183",
+        "gazette-15858 p. 1365 (nicolas7 212)",
+        "james3 389–390",
+        "nrs2 149, 297",
+        "navchron14 plate CXCIII (daylight position)"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "time": "06:40–06:50 by the Naiad's clock (James's times); 05:40–06:15 by the Belleisle, Ajax, Mars, Orion and Defiance",
+      "description": "Signals 72 and 76 with ENE, then 13; each ship bears up in turn to ENE (magnetic, ≈046° true), makes all sail including royals and studding sails, and works towards her admiral's wake; the heavy ships lead. Collingwood's Royal Sovereign first steers about S 80 E (magnetic) to open out the distance from the Victory. A second No. 76 with the flag East follows within about half an hour by the Ajax's clock.",
+      "sources": [
+        "james3 390",
+        "nicolas7 137, 145–146",
+        "corbett 362–363, 363n, 455–456"
+      ],
+      "confidence": "high"
+    },
+    {
+      "time": "07:00 (Victory's clock)",
+      "description": "Victory's course ENE at 3 knots. Second bear-up signal with compass flag E (06:42–07:00 by other clocks; 07:40 by Collingwood's journal). French frigate Hermione sees the British in groups and without order. Victory's dead reckoning (computed here): about 36°09′N 6°26′W.",
+      "sources": ["nrs2 183", "corbett 366, 456", "desbriere 184"],
+      "confidence": "medium"
+    },
+    {
+      "time": "08:00 (Victory's clock)",
+      "description": "Victory steers E by N (magnetic, ≈058° true) at 3 knots; body of the enemy E by S (magnetic) 9 nm (9–10 in Nicolas's print). Euryalus: the British forming their lines, the headmost ships 8–9 nm from the enemy's centre. Pickle has the enemy E 4–5 leagues. Villeneuve signals his fleet to wear together (08:00–08:30 by the French and James), completed about 10:00. Victory's dead reckoning (computed here): about 36°11′N 6°23′W.",
+      "sources": [
+        "nrs2 183",
+        "nicolas7 153n",
+        "nrs2 149",
+        "nrs2 317",
+        "james3 390"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "time": "08:45–09:00 (Defence, Téméraire, Belleisle clocks)",
+      "description": "Royal Sovereign signals the lee division to form the larboard line of bearing (No. 42) and make more sail (No. 88): from now the lee rear spreads out to starboard of the Royal Sovereign's wake on a steep bow-and-quarter line. The weather column keeps forming in line ahead astern of the Victory, most ships coming up from her larboard quarter.",
+      "sources": ["corbett 368, 368n, 376, 457", "nrs2 238"],
+      "confidence": "medium"
+    },
+    {
+      "time": "09:00 (Naval Chronicle plan; Villeneuve; Lucas)",
+      "description": "The British fleet shown in two separate groups, each roughly V-shaped, closing on the enemy; Villeneuve first makes out two columns, one heading for his flagship and the other for his rear; Lucas sees two groups from 09:00. Enemy distance from the Victory roughly 6–8 nm (interpolated between 08:00 and 11:00; not observed).",
+      "sources": [
+        "navchron14 plate CXCIII (second position)",
+        "desbriere-annexes 129–130 (Villeneuve)",
+        "desbriere 184–185 (Lucas)"
+      ],
+      "confidence": "low"
+    },
+    {
+      "time": "09:20–10:10 (Belleisle, Téméraire, Mars, Conqueror clocks)",
+      "description": "Reshuffling at the heads of the columns: Belleisle replaces the slow Tonnant as the Royal Sovereign's second and is told to bear SW of her; Revenge ordered to a line of bearing from the admiral; Belleisle and Achille one point to starboard together; Leviathan ordered up astern of Téméraire; Téméraire told she may pass the Victory (cannot); Victory signals Mars to follow and then to lead the lee column (ignored).",
+      "sources": [
+        "nrs2 238, 246, 258",
+        "corbett 371, 374–375, 458–459",
+        "james3 391–392"
+      ],
+      "confidence": "high"
+    },
+    {
+      "time": "10:00–10:30 (Ajax, Africa, Euryalus clocks)",
+      "description": "Enemy completes its wear (Euryalus 10:00) and lies to, heads north, in a crescent sagging to leeward. Ajax at 10:15: the fleet steering ESE in two divisions towards the van of the enemy, 3–4 nm off. Africa at 10:00: enemy S ½ W 6–7 nm from her. Philibert (Algésiras) at 10:30 sees the British, who had seemed to be in three columns, close into two, one for the centre and one for the rear; the Achille's lieutenants likewise made out three columns about 10:30, after a line abreast at 09:30.",
+      "sources": ["nrs2 150, 286, 297", "desbriere 185"],
+      "confidence": "medium"
+    },
+    {
+      "time": "11:00 (Browne, Victory; Royal Sovereign)",
+      "description": "Victory about 3 nm from the enemy; the Royal Sovereign sets studding sails and draws ahead of her column. Victory's dead reckoning (computed here): about 36°16′N 6°14′W.",
+      "sources": ["nrs2 196–197", "corbett 375n, 378"],
+      "confidence": "medium"
+    },
+    {
+      "time": "11:30–11:50 (James's times and the Victory's log)",
+      "description": "Signal to prepare to anchor; Nelson's telegraph that he will go through the end of the enemy's line; ‘England expects’ and No. 16. The enemy's rear opens a long-range fire on the Royal Sovereign (11:30 by Victory's log, about noon by the fleet average).",
+      "sources": ["james3 392–393", "nicolas7 146, 148–150, 153n", "nrs2 149"],
+      "confidence": "medium"
+    },
+    {
+      "time": "12:00 (fleet-average time per James)",
+      "description": "Royal Sovereign within gunshot of the enemy's line, about 2 nm SE (magnetic, ≈114° true) of the Victory and ¾ nm (James) or 2 cables (Belleisle's log) ahead of Belleisle; derived: the columns about 1.4 nm apart abeam with the Royal Sovereign about 1.4 nm further forward. Victory about 1–1¼ nm from the enemy (Conqueror: Victory E 1 nm, enemy E 2 nm). Mean course about east (magnetic); speed 1½–3 kn. Rear ships of both columns several miles astern (they engage 1–3 hours later). Victory's dead reckoning from her log (computed here, upper bound): about 36°18′N 6°11′W, close to the conventional battle site 36°15′N 6°12′W.",
+      "sources": [
+        "james3 394",
+        "nrs2 238, 258",
+        "nrs2 140",
+        "nrs2 183–184",
+        "corbett 378"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "time": "12:10–12:25 (fleet-average 12:10; other clocks 11:32–12:35)",
+      "description": "Royal Sovereign alters to port, passes under the stern of the Santa Ana and rakes her, raking the Fougueux with her other broadside, and engages the Santa Ana from leeward; about 15 minutes alone before Belleisle and Mars come up; the lee ships then engage at intervals, the faster ones first (Belleisle +8 min, Mars +13, Revenge +10, Bellerophon +15, Achille +15, Colossus +20, Tonnant +33, Polyphemus +50, Dreadnought +73, Defiance +75, Defence +128, Prince last, by each ship's own watch).",
+      "sources": ["james3 394–396", "nrs2 202", "newbolt 90", "desbriere 206n"],
+      "confidence": "medium"
+    },
+    {
+      "time": "12:20–13:00 (James's times; Victory's log 11:50–12:04)",
+      "description": "Bucentaure opens on the Victory at 12:20 with the Victory about 1¼ nm off, steering about east with studding sails on both sides at about 1½ knots; the van's fire follows; Victory turns to starboard down the line and about 12:45–13:00 passes under the Bucentaure's stern, raking her, and falls aboard the Redoutable; Téméraire and Neptune follow close on her quarters.",
+      "sources": [
+        "james3 397–400",
+        "nicolas7 153n, 155–158",
+        "corbett 384–386"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "time": "06:10 and 08:30 (Colomb's scale reconstruction, 1905)",
+      "description": "Colomb drew the two British lines at 06:10 as two columns 1½ nm apart, ships 2 cables apart (each line about 2½ nm long), steering NNE (magnetic), with the allied line about 3½ nm long (at 1 cable intervals) 10–11 nm to the E by S; he then moved them ENE at 1½ knots, altering to E at 06:40, to positions at 08:30 (his plate II).",
+      "sources": ["colomb 9–12"],
+      "confidence": "low",
+      "note": "A theoretical diagram that assumes ships in station and a simultaneous bear-up, which Corbett and Desbrière reject; usable only as an idealised layout."
+    },
+    {
+      "time": "06:00–12:00 (Victory's clock): derived track",
+      "description": "Dead reckoning computed here from Victory's master's log (N by E 3 kn to about 06:10, when by her own log she bore up to the eastward after sighting the enemy at 6; ENE ≈046° true at 3 kn to 08:00; E by N ≈058° true at about 3 kn to noon; variation 21° W) from the computed dawn position: 06:00 36°07′N 6°28′W; 07:00 36°09′N 6°26′W; 08:00 36°11′N 6°23′W; 09:00 36°13′N 6°20′W; 10:00 36°14½′N 6°17′W; 11:00 36°16′N 6°14′W; 12:00 36°18′N 6°11′W.",
+      "sources": [
+        "nrs2 183–184",
+        "nicolas7 153n (the same log: bore up to the eastward at 6)",
+        "james3 390",
+        "gazette-15858 p. 1365 (nicolas7 212)"
+      ],
+      "confidence": "low",
+      "note": "Not in any source as positions. The logged speeds through the water are probably too high (James: scarcely 3 knots, then 1½), and the noon bearings of Cape Trafalgar in the logs do not fit this track; use for the shape of the approach only. The ENE leg formerly began at 06:50, which is James's (the Naiad's) time, not the Victory's; restarting it at 06:10 by her clock moves the track about 2′ of longitude east and ½′ south."
+    }
+  ],
+  "sources": {
+    "nrs2": {
+      "cite": "T. Sturges Jackson (ed.), Logs of the Great Sea Fights 1794–1805, vol. II, Navy Records Society vol. XVIII (London, 1900). Trafalgar logs pp. 139–320; Victory's master's log p. 183 (rotated table, read from the page image); Barclay's list pp. 215–217 (read from page images).",
+      "url": "https://archive.org/details/logsofgreatseaf02jack"
+    },
+    "nicolas7": {
+      "cite": "N. H. Nicolas (ed.), The Dispatches and Letters of Vice Admiral Lord Viscount Nelson, vol. VII (London, 1846).",
+      "url": "https://archive.org/details/dispatchesletter07nelsuoft"
+    },
+    "james3": {
+      "cite": "William James, The Naval History of Great Britain, new edition, vol. III (London: Macmillan, 1902). Diagram of the approach p. 393 (read from the page image); table of British losses with the ships 'ranged in the order in which they appear to have bore down' pp. 442–443n.",
+      "url": "https://archive.org/details/navalhistoryofgr03jameuoft"
+    },
+    "corbett": {
+      "cite": "Julian S. Corbett, The Campaign of Trafalgar (London, 1910). Frontispiece: the Harbin manuscript plan; plate facing p. 360: Prigny's plan; plate facing p. 384: the Craig plan (Orme, 1806); Appendix C (1816 signal), D (the memorandum), E (lists and plans), F (schedule of signals, pp. 454–463, read from page images).",
+      "url": "https://archive.org/details/campaignoftrafal00corb"
+    },
+    "clowes5": {
+      "cite": "W. Laird Clowes, The Royal Navy: A History, vol. V (London, 1900). Table of the fleets p. 131 (read from the page image).",
+      "url": "https://archive.org/details/royalnavyhistory05clowuoft"
+    },
+    "navchron14": {
+      "cite": "The Naval Chronicle, vol. XIV (July–December 1805). Gazette Extraordinary of 6 Nov reprinted pp. 421–423; note to plate CXCIII p. 495; plate CXCIII ‘Plan of the Action off Trafalgar’, published 31 Dec 1805 (read from the page image); memorandum printed p. 503.",
+      "url": "https://archive.org/details/navalchronicleco14londiala"
+    },
+    "gazette-15858": {
+      "cite": "London Gazette Extraordinary, Numb. 15858, Wednesday 6 November 1805: Collingwood's dispatches of 22 and 24 October, his general order, and the list 'The Order in which the Ships of the British Squadron attacked the Combined Fleets, on the 21st of October, 1805' (Van and Rear), signed C. Collingwood. Read in the issue's PDF (4 pages, printed pp. 1365–1368: the dispatch opens on p. 1365, the signed list is on p. 1366); also reprinted in nicolas7 212–215 and navchron14 421–423.",
+      "url": "https://www.thegazette.co.uk/London/issue/15858"
+    },
+    "roll": {
+      "cite": "R. H. Mackenzie, The Trafalgar Roll (London, 1913). Ship histories with their places in the columns: Britannia p. 38, Neptune p. 59, Prince p. 77, Tonnant p. 86, Mars pp. 120–121, Senhouse among the Conqueror's lieutenants p. 147, Conqueror p. 148, Achille p. 158, Defence p. 178.",
+      "url": "https://archive.org/details/trafalgarrollcon0000mack"
+    },
+    "beatty": {
+      "cite": "William Beatty, Authentic Narrative of the Death of Lord Nelson (London, 1807).",
+      "url": "https://archive.org/details/authenticnarrati00beat"
+    },
+    "desbriere": {
+      "cite": "Édouard Desbrière, La campagne maritime de 1805: Trafalgar (Paris, 1907), main part.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "desbriere-annexes": {
+      "cite": "Desbrière, same work, separately paged documents: Villeneuve's report of 15 Nov 1805 pp. 128–131; report of the adjudant-commandant Contamine (major-général of the expeditionary troops) pp. 133–134; Dumanoir p. 149; Scipion p. 155; Montañés pp. 374–375.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "newbolt": {
+      "cite": "Henry Newbolt, The Year of Trafalgar (London, 1905).",
+      "url": "https://archive.org/details/yearoftrafalgarb00newbuoft"
+    },
+    "colomb": {
+      "cite": "P. H. Colomb, The Battle of Trafalgar (1905; reprinted from the United Service Magazine).",
+      "url": "https://archive.org/details/battletrafalgar00cologoog"
+    },
+    "wp-en:Battle of Trafalgar order of battle": {
+      "cite": "Wikipedia, ‘Battle of Trafalgar order of battle’ (table of the British fleet based on Goodwin, The Ships of Trafalgar, 2005); used only as a pointer.",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar_order_of_battle"
+    },
+    "spectator-1913": {
+      "cite": "‘How Trafalgar was fought’, The Spectator, 25 October 1913, p. 6 (review of the Admiralty committee's report). Seen only as a search-result summary; the page did not load.",
+      "url": "https://archive.spectator.co.uk/article/25th-october-1913/6/how-trafalgar-was-fought"
+    },
+    "gazette-15859": {
+      "cite": "London Gazette, Numb. 15859, 5–9 November 1805 (p. 1369 ff.): the proclamation of a general thanksgiving for the victory and later notices; the research brief names this issue, but the dispatch and the order of attack are in the Extraordinary no. 15858.",
+      "url": "https://www.thegazette.co.uk/London/issue/15859"
+    },
+    "fraser": {
+      "cite": "Edward Fraser, The Enemy at Trafalgar (London, 1906).",
+      "url": "https://archive.org/details/enemyattrafalgar00frasuoft"
+    },
+    "rasor-2965": {
+      "cite": "Eugene L. Rasor, bibliography of British naval history (University of Exeter, Centre for Maritime Historical Studies, online), entry 2965: C. A. G. Bridge (ed.), Report of a Committee Appointed by the Admiralty to Examine and Consider the Evidence Relating to the Tactics Employed by Nelson at the Battle of Trafalgar, HMSO 1913, Cd. 7120. Catalogue entry only.",
+      "url": "https://cmhs-data.exeter.ac.uk/cmhs-data/rasor/2965"
+    },
+    "cd7120": {
+      "cite": "Admiralty, Report of a Committee appointed by the Admiralty to examine and consider the evidence relating to the tactics employed by Nelson at the battle of Trafalgar, HMSO 1913, Cd. 7120, with plans by Captain T. H. Tizard. Not found online and not read.",
+      "url": null
+    },
+    "rmg-44563": {
+      "cite": "Royal Museums Greenwich, Caird Library catalogue record for: Report of a committee appointed by the Admiralty to examine and consider the evidence relating to the tactics employed by Nelson at the battle of Trafalgar (London: HMSO, [1913]), 107 pp., 3 folding plans. Catalogue entry only; names no committee members.",
+      "url": "https://www.rmg.co.uk/collections/library/rmgl-44563"
+    },
+    "corbett-key": {
+      "cite": "Corbett, The Campaign of Trafalgar (1910), \"Explanation of the plan\" printed with the frontispiece (the Harbin manuscript plan), unpaged: numbered key of the British weather and lee divisions and cruisers.",
+      "url": "https://archive.org/details/campaignoftrafal00corb"
+    },
+    "gazette-15858-pages": {
+      "cite": "London Gazette Extraordinary no. 15858, 6 Nov 1805, printed pp. 1365–1368 (dispatch opening p. 1365; signed list of the order of attack p. 1366).",
+      "url": "https://www.thegazette.co.uk/London/issue/15858/page/1365"
+    }
+  },
+  "notFound": [
+    "The independent check (formation-gb.check.json) did not exist when this file was adjudicated; every ruling below rests on the adjudicator's own re-reading of the cited pages.",
+    "The 1913 Admiralty committee report (Cd. 7120), Captain Tizard's plans, the Spectator review of 25 Oct 1913 and the New Zealand newspaper reports of October–December 1913: searched on archive.org, HathiTrust and the web; the Spectator and Papers Past pages returned nothing readable. Only a catalogue entry (Bridge as editor) was read. The committee's members beyond Bridge and its findings are unverified.",
+    "The Victory's own clock time for signals 72, 76 and 13: her log gives none; James's 06:40 and 06:50 are the Naiad's times.",
+    "The Naiad's signal table also lists No. 92 at 10:00 (shorten sail and carry as little sail as possible, general, with a substitute pendant) and Nos. 420 and 642 to the Royal Sovereign at 10:50; they are not in Corbett's schedule pages checked and their purpose on the day was not found, so they are left out of the signals list.",
+    "The French reports of the Neptune and the Fougueux that saw the British forming a line of bearing before the columns (Desbrière annexes 192, 214) were not read; known only through corbett 363n.",
+    "Any primary source giving hour-by-hour positions (latitude/longitude) of individual British ships on 21 October: no ship took a noon observation except Prince's latitude (36°05′N); the byHour track for the Victory is computed here, not sourced.",
+    "The original order of sailing of 10 October 1805 (RUSI copy): not seen; known only from Corbett's transcription (corbett 353).",
+    "The division of the captains into two dinners on 29 and 30 September: not found in Nicolas VII, Corbett or James; only Nelson's letter of 1 Oct and Duff's dinner on the 30th were found.",
+    "The time of Collingwood's line-of-bearing signal in his own journal or the Royal Sovereign's log: not given there; only in the Téméraire, Defence and Agamemnon signal logs as reported by Corbett (the Defence and Téméraire master's logs are not printed in NRS II).",
+    "Thursfield's 1905 Times articles and his Nelson and Other Naval Studies; Mahan's plan; Clarke and M'Arthur's account of the Admiralty plan: not read.",
+    "The Magendie sketches (Desbrière, opposite p. 186) and the Prigny plan were not viewed as images; described from the OCR captions and Corbett.",
+    "The courses of most British ships (Neptune, Conqueror, Orion, Royal Sovereign, Tonnant, Swiftsure, Prince, Dreadnought) come from Corbett's reading of master's logs not printed in NRS II; not checked against the originals.",
+    "A measured distance between the two columns at any time: none found; the 2-mile Victory–Royal Sovereign figure is James's, followed by Nicolas and Clowes.",
+    "Recheck: the 1913 committee report (Cd. 7120) is still unread; the Royal Museums Greenwich catalogue (rmg-44563) and two Rasor entries were read, but the Spectator review and the Papers Past pages (Dominion 22 and 24 Oct, NZ Times 23 Oct, Press 3 Dec 1913) returned no readable text. Members and findings remain unverified.",
+    "The Nicolas plan (Nicolas VII, p. 301) and the Naval Chronicle plate were not re-viewed at the recheck; Britannia's fourth place in them is taken from corbett 452–453 (and navchron14 plate CXCIII as read before)."
+  ],
+  "groupNotes": "Clocks: every time is the clock of the ship that logged it; on 21 October they differ by up to an hour. Victory's own times were, by James's account, written up the next day after the two men keeping her minutes were killed (james3 399n), the NRS editor suspects their round minutes (nrs2 141), and they run early (her log has the enemy firing on the Royal Sovereign at 11:30); Téméraire's clock was about 20 minutes ahead of Victory's (corbett 383n); the Spartiate's minutes were taken by a watch 34 minutes fast (her journal, via nicolas7 168). James uses an average of the logs. Directions: all log bearings, courses and winds are magnetic; variation about 20–21° W, so true = magnetic − about 21° (E by S magnetic ≈ 080° true; ENE ≈ 046°; E by N ≈ 058°; E ≈ 069°; SE ≈ 114°). Distances in nautical miles; 1 league = 3 nm; 1 cable ≈ 200 yards (one-tenth of a mile). Dependence between sources: James's morning signal times (06:40, 06:50) are the Naiad's clock, not the Victory's; Clowes's table of the columns copies James's table of losses (james3 442–443n); Nicolas's narrative of the battle adopts James's text and his column lists follow Collingwood's Gazette list with Belleisle and Mars swapped; Clowes follows James for the noon geometry; the Naval Chronicle and Craig plans may derive from the same drawing at the Admiralty (Corbett 450–452); Newbolt reprints Collingwood's list. The two lists treated as independent are Collingwood's signed list (Gazette) and Lieutenant Barclay's list in the Britannia's journal. Order: places are the order at about noon, when the columns ran in; the column formed only gradually after 06:40–07:00, and in the lee column the order after the seventh ship was fluid because of the line-of-bearing signals. For the animation: at dawn, two loose groups heading N by E 10–12 nm west of a north–south enemy line; bear-up at 06:00–06:50 to ENE then E (magnetic); by 09:00 two V-shaped groups; from about 10:00 two lines, the weather one in line ahead astern of the Victory, the lee one steepening into an echelon on the Royal Sovereign's starboard quarter; at noon the heads about 1½ nm apart abeam, the Royal Sovereign about 1–1½ nm further forward, converging slightly on the enemy's centre at 1½–3 knots; the Royal Sovereign breaks through about 12:10, the Victory about 13:00 by James (12:20–12:45 by other clocks). The French wording quoted in the dawn facts is short public-domain period text (1805 reports printed 1907); all other text is paraphrase. Key pages were read as page images: Barclay's table in the Britannia's journal (NRS II), Corbett's signal schedule (pp. 455–463) and Clowes V 131.",
+  "rulings": [
+    {
+      "id": "group",
+      "field": "sources.gazette-15858",
+      "ruling": "draft",
+      "decision": "The dispatch and the list are cited as the London Gazette Extraordinary no. 15858 of 6 Nov 1805, now read in the issue itself; no. 15859 is recorded as the regular issue of 5–9 Nov.",
+      "why": "The issue PDF is headed Numb. 15858, Wednesday 6 November 1805, and carries the dispatch and the signed list; the issue headed 15859 (5–9 Nov, p. 1369) opens with the thanksgiving proclamation. The brief's '15859' points to the wrong number.",
+      "sources": ["gazette-15858", "gazette-15859"]
+    },
+    {
+      "id": "signals",
+      "field": "signals[72].time",
+      "ruling": "checker",
+      "decision": "No Victory-clock time; logged 05:40–06:30 by other ships; James's 06:40 noted as matching the Naiad's table, which has no No. 72.",
+      "why": "The Naiad's signal table (Nicolas VII 145–146) begins with No. 13 at 6h 40m; the draft cited it for No. 72 and called the time the Victory's. Corbett's schedule shows No. 72 logged 20–40 minutes before No. 13 in the same ships.",
+      "sources": ["nicolas7 145–146", "corbett 455", "james3 390"]
+    },
+    {
+      "id": "signals",
+      "field": "signals[13].time",
+      "ruling": "both-partly",
+      "decision": "06:40 by the Naiad's clock, with James agreeing; other clocks 06:00–07:00.",
+      "why": "The time is right but it is the Naiad's clock, not the Victory's.",
+      "sources": ["nicolas7 146", "corbett 455"]
+    },
+    {
+      "id": "signals",
+      "field": "signals[76 ENE and 76 E].time",
+      "ruling": "checker",
+      "decision": "The first hoist (ENE) is logged 06:00–06:15 with no Victory or Naiad time; the Naiad's 06:50 and James's 06:50 are placed under the second hoist (E), logged 06:42–07:00 and 07:40 by Collingwood.",
+      "why": "Corbett's schedule (p. 456) lists the Naiad's 6.50 under 'E flags' and notes that her log names no compass flag; in the Ajax's records the ENE hoist (6.10, her master's log) precedes No. 13 (6.20) and the E hoist (6.45), both from her captain's journal as tabulated by Corbett, which fits the Naiad's 13 at 6.40 and 76 at 6.50. The draft gave the Naiad's 6.50 to both hoists.",
+      "sources": [
+        "corbett 455–456",
+        "nicolas7 146",
+        "nrs2 285–286 (Ajax's master's log: 6.00 and 6.10 only)"
+      ]
+    },
+    {
+      "id": "signals",
+      "field": "signals[16].time",
+      "ruling": "both-partly",
+      "decision": "Logged times kept except the Naiad's 12:20, which is not in her table; the Euryalus's 12:20 and the Conqueror's 12:25 added with sources. [Reversed at the recheck: the Naiad's 12:20 is in Corbett's schedule (463), taken from her master's log; restored.]",
+      "why": "The Naiad's table printed by Nicolas stops at noon; the Euryalus log has the repeat at 12:20.",
+      "sources": ["nicolas7 146", "nrs2 150", "nrs2 258"]
+    },
+    {
+      "id": "signals",
+      "field": "signals[269 to Téméraire].time",
+      "ruling": "both-partly",
+      "decision": "12:00 Téméraire, 12:15 Conqueror; the Neptune's 11:50 is recorded as the Téméraire taking station, not the signal.",
+      "why": "Corbett 383n quotes the Neptune's master: at 11.50 the Téméraire took station astern of the Victory; the signal itself is in the Téméraire's and Conqueror's logs.",
+      "sources": ["corbett 383n", "nicolas7 148n"]
+    },
+    {
+      "id": "signals",
+      "field": "signals (added)",
+      "ruling": "checker",
+      "decision": "Added No. 13 repeated at 10:00 (Minotaur, Pickle) and the Mars's 10:45 repeat of No. 97; No. 63 now shows Collingwood's 11:00 and the Conqueror's No. 62.",
+      "why": "Found in Corbett's schedule (459–460) and the Pickle's, Collingwood's and Conqueror's logs; missing from the draft.",
+      "sources": ["corbett 459–460", "nicolas7 145n", "nrs2 202", "nrs2 258"]
+    },
+    {
+      "id": "signals",
+      "field": "signals[97].meaning",
+      "ruling": "both-partly",
+      "decision": "Mars's log: answered at 10:05; Corbett's schedule: not answered (Téméraire's record); repeat at 10:45.",
+      "why": "The draft's 'not acted on' is right for the outcome (Collingwood kept the lead) but the Mars did answer it by her own log.",
+      "sources": ["nrs2 246", "corbett 459–460"]
+    },
+    {
+      "id": "britannia",
+      "field": "order.weather.place",
+      "ruling": "disputed",
+      "decision": "Sixth kept; fourth (Roll 38, Magendie), fifth (James/Clowes) and eleventh (Gazette) recorded in weather.britannia.",
+      "why": "Her own lieutenant's journal and Corbett's reading of the plans favour sixth; the Roll's 'fourth ship in the weather line' and Magendie's plan were missing from the draft.",
+      "sources": [
+        "nrs2 214–215",
+        "corbett 354, 391n",
+        "roll 38",
+        "gazette-15858 p. 1366 list"
+      ]
+    },
+    {
+      "id": "weather",
+      "field": "weather.order (Clowes reading)",
+      "ruling": "checker",
+      "decision": "Relabelled as James's table of losses (ships ranged as they appear to have borne down), copied by Clowes as the intended order; one witness, not two.",
+      "why": "James III 442–443n gives exactly Clowes's order and explains it; Clowes 134n calls it 'the intended order'.",
+      "sources": ["james3 442–443n", "clowes5 131, 134n"]
+    },
+    {
+      "id": "weather",
+      "field": "weather.order (rosters)",
+      "ruling": "checker",
+      "decision": "Collingwood's noon roster (nrs2 202) and the Naval Chronicle's fleet list (navchron14 410) added as low-weight rosters, not orders.",
+      "why": "Both are contemporary lists the draft omitted; neither claims to be an order of stations.",
+      "sources": ["nrs2 202", "navchron14 410"]
+    },
+    {
+      "id": "lee",
+      "field": "lee.second (now lee.places2to4)",
+      "ruling": "both-partly",
+      "decision": "Belleisle second, Mars third, Tonnant fourth kept; Barclay's table moved to its own reading (Belleisle, Tonnant, Mars).",
+      "why": "The draft cited Barclay (nrs2 216) for Mars third, but the page image shows Royal Sovereign, Belleisle, Tonnant, then Mars at the head of p. 217. The choice still rests on the Belleisle's and Mars's own logs and the Roll.",
+      "sources": ["nrs2 216–217", "nrs2 238", "nrs2 246", "roll 86, 120–121"]
+    },
+    {
+      "id": "colossus",
+      "field": "sources (corbett 388)",
+      "ruling": "checker",
+      "decision": "Corbett 388 kept only as Corbett's own placing of the Colossus; the note records that Senhouse served in the Conqueror.",
+      "why": "The draft read Corbett's sentence as Senhouse's testimony from the Colossus; the Roll's list of the Conqueror's lieutenants and Fraser place Senhouse in the Conqueror, so Corbett's attribution is his slip.",
+      "sources": ["corbett 344, 388", "roll 147", "fraser 199"]
+    },
+    {
+      "id": "achille-gb",
+      "field": "sources (roll page)",
+      "ruling": "checker",
+      "decision": "roll 158.",
+      "why": "The Achille's history ('closely followed the Colossus') falls after the running head of p. 158.",
+      "sources": ["roll 158"]
+    },
+    {
+      "id": "revenge",
+      "field": "note",
+      "ruling": "both-partly",
+      "decision": "Moorsom's 'sixth ship in the rear of the lee column' read as probably sixth from the rear, marked ambiguous.",
+      "why": "The draft's '(i.e. tenth)' turned an ambiguous phrase into a fact.",
+      "sources": ["nrs2 244"]
+    },
+    {
+      "id": "frigates",
+      "field": "place",
+      "ruling": "checker",
+      "decision": "Euryalus 1, Sirius 2, Phoebe 3, Naiad 4, Pickle 5, Entreprenante 6.",
+      "why": "The draft said 'place' follows Collingwood's list but gave a different order; the Gazette list reads Euryalus, Sirius, Phoebe, Naiad, Pickle, Entreprenante.",
+      "sources": ["gazette-15858 p. 1366 list"]
+    },
+    {
+      "id": "frigates",
+      "field": "summary; pickle.note",
+      "ruling": "checker",
+      "decision": "Removed 'stationed to windward and astern of the weather column' and 'to the north'; the Pickle lay between the fleet and the enemy at 08:00.",
+      "why": "The Pickle's log has the enemy E 4–5 leagues and the Commander-in-Chief WSW 2–3 leagues of her; only the Euryalus and Sirius logs place frigates close to the Victory.",
+      "sources": ["nicolas7 145n", "nrs2 149"]
+    },
+    {
+      "id": "orion",
+      "field": "note (quotation)",
+      "ruling": "checker",
+      "decision": "Codrington's phrase paraphrased.",
+      "why": "The wording is colour, not evidence, so under the project's rule it should not be quoted.",
+      "sources": ["corbett 343"]
+    },
+    {
+      "id": "plan",
+      "field": "plan.contemporaryJudgements and plan.summary",
+      "ruling": "both-partly",
+      "decision": "Both sides of contemporary opinion given (Hope, Harvey, Collingwood, Codrington for; Moorsom, Senhouse, Ekins, Escaño against); Senhouse placed in the Conqueror; Harvey no longer counted among those who said the plan was departed from.",
+      "why": "Corbett 342–345 sets out the affirmative witnesses the draft left out; Harvey's letter is cited there as affirmative; the draft named Senhouse 'of the Colossus' after Corbett's slip.",
+      "sources": ["corbett 342–346", "nicolas7 92n", "roll 147", "fraser 199"]
+    },
+    {
+      "id": "plan",
+      "field": "plan.hopeEndorsement (added)",
+      "ruling": "checker",
+      "decision": "Added as a fact with Nicolas and Corbett.",
+      "why": "A contemporary written judgement on the plan by a captain present, missing from the draft.",
+      "sources": ["nicolas7 92n", "corbett 343"]
+    },
+    {
+      "id": "plan",
+      "field": "plan.debate1905to1913",
+      "ruling": "both-partly",
+      "decision": "The committee is described from its catalogue entry (Bridge, Cd. 7120, 1913); members Custance, Firth and the Admiralty Librarian and the Thursfield sentence removed; its findings marked unverified.",
+      "why": "No page read names the other members; the Spectator and Papers Past pages returned nothing; the Thursfield claim had no source read.",
+      "sources": ["rasor-2965", "spectator-1913"]
+    },
+    {
+      "id": "plan",
+      "field": "plan.orderOfSailing10Oct",
+      "ruling": "both-partly",
+      "decision": "The Bolton copy is described as Nicolas prints it: unsigned, undated, Dreadnought seventeenth in the rear squadron still with Collingwood's flag.",
+      "why": "The draft's 'Dreadnought last as Collingwood's former flagship' misread the copy, in which she is still his flagship.",
+      "sources": ["nicolas7 94", "corbett 353n"]
+    },
+    {
+      "id": "noon",
+      "field": "noon.royalSovereignFromVictory",
+      "ruling": "both-partly",
+      "decision": "SE about two miles from the Victory kept; the Belleisle given as about ¾ mile astern, with James's and Clowes's bearings reported as they stand.",
+      "why": "James's sentence can be read as the Royal Sovereign bearing W by S from the Belleisle, which would put her astern; the distance is clear, the direction is not.",
+      "sources": ["james3 394", "clowes5 136"]
+    },
+    {
+      "id": "noon",
+      "field": "noon.capeTrafalgar",
+      "ruling": "draft",
+      "decision": "Kept at low confidence, with the Conqueror's 'Cadiz north 16 leagues' and the Euryalus's land bearing added.",
+      "why": "Confirms the draft's point that the noon bearings do not agree.",
+      "sources": ["nrs2 258", "nrs2 149", "nicolas7 151n"]
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.formation",
+      "ruling": "draft",
+      "decision": "Loose cruising order in two groups kept; a reading of a line of bearing then column (French Neptune and Fougueux, via Corbett) added.",
+      "why": "Desbrière's summary of Epron, the Hermione, the Furet, the Thémis and Lucas, and the Dumanoir and Scipion reports, read here, support the draft.",
+      "sources": [
+        "desbriere 184–185",
+        "desbriere-annexes 149, 155",
+        "corbett 363n"
+      ]
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.variation",
+      "ruling": "both-partly",
+      "decision": "20° W kept, confidence lowered to medium, with the note that Corbett's figure is the same Montañés observation.",
+      "why": "Corbett 333n cites the Montañés log in Desbrière's appendix; the two sources are one observation.",
+      "sources": ["desbriere-annexes 374–375", "corbett 333n"]
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.distanceToEnemy",
+      "ruling": "disputed",
+      "decision": "10–12 nm from the Victory kept; Collingwood's 6–7 miles and the other ships' figures recorded; the Colossus's 6 miles added.",
+      "why": "Each ship measured from her own place in a fleet spread over miles; the Victory's two logs, Browne and James agree on 10–12.",
+      "sources": [
+        "nrs2 183",
+        "nicolas7 153n",
+        "james3 389–390",
+        "gazette-15858 p. 1365",
+        "nrs2 265"
+      ]
+    },
+    {
+      "id": "lee",
+      "field": "lee.order8to15",
+      "ruling": "disputed",
+      "decision": "Collingwood's order kept at low confidence; Barclay, Harbin, James/Clowes and Corbett readings recorded.",
+      "why": "The ships were on a line of bearing and overtaking one another; no source is authoritative.",
+      "sources": [
+        "gazette-15858 p. 1366 list",
+        "nrs2 217",
+        "james3 442–443n",
+        "corbett 354"
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "noon.royalSovereignTimes and noon.victoryTimes",
+      "ruling": "disputed",
+      "decision": "Royal Sovereign through about 12:10 and the Victory about 12:45 (range 12:25–13:00) by James's averaged times, with all log readings kept.",
+      "why": "Every log runs on its own clock; the Victory's entries were written up next day; the Spartiate's watch was 34 minutes fast.",
+      "sources": ["james3 394–399 and 399n", "nicolas7 158n", "nrs2 141–142"]
+    },
+    {
+      "id": "plan",
+      "field": "plan.memorandumDate",
+      "ruling": "draft",
+      "decision": "Dated 9 October; issued 9–10 October.",
+      "why": "The autograph draft and Hope's copy are dated the 9th (Nicolas); the Naval Chronicle printed it in 1805 as given out on the 10th; Beatty says issued on the 10th.",
+      "sources": ["nicolas7 89", "navchron14 503", "beatty 11"]
+    },
+    {
+      "id": "weather",
+      "field": "weather.order (wp-en reading)",
+      "ruling": "checker",
+      "decision": "The phrase quoted from Wikipedia's table heading replaced by a paraphrase; the reading kept as a pointer only.",
+      "why": "The project allows quotation only from public-domain period texts; Wikipedia is modern.",
+      "sources": ["wp-en:Battle of Trafalgar order of battle"]
+    },
+    {
+      "id": "signals",
+      "field": "clock labels (England expects, No. 16, dawn.heading, byHour 11:30–11:50)",
+      "ruling": "both-partly",
+      "decision": "Times kept; labels changed from 'Victory's clock' to the clock that actually logged them (the Naiad's, James's, Pasco's).",
+      "why": "The Naiad's signal table and James's times are not the Victory's clock; only her master's log entries (04:00, 06:00, 07:00, 08:00) are.",
+      "sources": ["nicolas7 146, 149–150", "james3 390–393", "nrs2 183"]
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.capeTrafalgarBearing",
+      "ruling": "checker",
+      "decision": "E by S about seven leagues kept at medium confidence on Collingwood's dispatch and James; the Britannia's ESE 7 leagues moved to noon; Moorsom's figure marked ambiguous; Clowes added as a follower of James.",
+      "why": "The Britannia's bearing closes her a.m. remarks after the enemy were seen forming the line, so it is her noon bearing; Moorsom's ‘saw them to leeward of Trafalgar, bearing E by S’ may give the enemy's bearing.",
+      "sources": [
+        "nrs2 211",
+        "nrs2 242",
+        "gazette-15858 p. 1365",
+        "james3 390",
+        "clowes5 133"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.distanceToEnemy",
+      "ruling": "checker",
+      "decision": "Sirius five leagues, Montañés two leagues, Clowes eleven miles, Corbett nine miles and Nelson's codicil ten miles added as readings; 10–12 nm from the Victory still chosen.",
+      "why": "All five are on the cited pages; none is a better witness for the Victory's distance than her own logs.",
+      "sources": [
+        "nicolas7 145n",
+        "desbriere-annexes 370, 375",
+        "clowes5 132–133",
+        "corbett 359",
+        "nicolas7 140"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.heading (Clowes page)",
+      "ruling": "checker",
+      "decision": "Cited clowes5 132.",
+      "why": "Clowes's ‘steered under easy sail to the N. by E.’ stands before the running head of p. 133.",
+      "sources": ["clowes5 132"],
+      "stage": "recheck"
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.formation (when two columns were seen)",
+      "ruling": "both-partly",
+      "decision": "The file's 09:00–10:30 is Desbrière's own conclusion and stands for when the columns were plain; the earlier sightings (Spartiate 06:40, Ajax 08:00, Montañés shortly after 07:00, Furet after 08:30) and the three-column impression at 10:30 added in a new variant.",
+      "why": "Desbrière 184–185 sets out all the observers and concludes that the separation was marked only between 9 and 10; the checker's earlier times are real but single witnesses.",
+      "sources": [
+        "desbriere 184–185",
+        "desbriere-annexes 371",
+        "nrs2 249",
+        "nrs2 286"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.variants (Montañés)",
+      "ruling": "both-partly",
+      "decision": "Both Montañés texts recorded: her log has the British in two lines about two leagues off at dawn; her report says they were seen in two columns shortly after seven. The checker's reading that the report has the British ‘sin una rigorosa formación’ is not adopted.",
+      "why": "In the report the phrase follows ‘Amanecimos a la vista de la escuadra enemiga’ and is followed by ‘la escuadra de observación a vanguardia’: it describes the allied fleet, as her log's ‘la escuadra mal formada en línea’ does. The two texts do not contradict each other on the British, but only the log claims lines at first light.",
+      "sources": ["desbriere-annexes 370–371", "desbriere-annexes 375"],
+      "stage": "recheck"
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.euryalus (frigate captains aboard)",
+      "ruling": "disputed",
+      "decision": "08:00–08:05 by the Euryalus's clock kept; Corbett's 07:40–08:00 signal times, the Sirius's 08:00, the Phoebe's 09:30, Blackwood's five and a half hours (about 06:30) and Clowes's ‘about 6’ recorded in dawn.frigateCaptainsAboard.",
+      "why": "The ship's own log and four signal logs agree; Blackwood's figure is a round recollection and Clowes seems to rest on it.",
+      "sources": [
+        "nrs2 149",
+        "corbett 456",
+        "nicolas7 144n–145n, 148",
+        "clowes5 135"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "dawn",
+      "field": "dawn.bearUp (NRS page)",
+      "ruling": "checker",
+      "decision": "Cited nrs2 139 for the meaning of ‘column’.",
+      "why": "The sentence that ‘column’ meant only a line ahead comes before the running head 140.",
+      "sources": ["nrs2 139"],
+      "stage": "recheck"
+    },
+    {
+      "id": "signals",
+      "field": "signals[76 E]",
+      "ruling": "checker",
+      "decision": "The Achille, Naiad and Defence entries are said to name no compass flag.",
+      "why": "Corbett's footnote 1 on p. 456 is attached to Achille M, Naiad M and Defence M & C.",
+      "sources": ["corbett 456"],
+      "stage": "recheck"
+    },
+    {
+      "id": "rulings",
+      "field": "rulings[3] (Ajax sources)",
+      "ruling": "checker",
+      "decision": "Ruling 3 now cites the Ajax's master's log (nrs2 285–286) only for No. 72 at 6.00 and the ENE hoist at 6.10, and Corbett's schedule (her captain's journal) for No. 13 at 6.20 and the E hoist at 6.45.",
+      "why": "The printed master's log has only the first two; the page images of Corbett 455–456 list ‘Ajax C’ at 6.20 and 6.45.",
+      "sources": ["nrs2 285–286", "corbett 455–456"],
+      "stage": "recheck"
+    },
+    {
+      "id": "signals",
+      "field": "signals[frigate captains]",
+      "ruling": "checker",
+      "decision": "Logged 07:40–07:50 by the Téméraire, Sirius and Naiad; answered by the Euryalus 08:00–08:05.",
+      "why": "Corbett 456 (page image) gives these entries; the Naiad's 07:50 was only one of them.",
+      "sources": ["corbett 456", "nrs2 149", "nicolas7 144n–145n"],
+      "stage": "recheck"
+    },
+    {
+      "id": "signals",
+      "field": "signals[50 and 42]",
+      "ruling": "checker",
+      "decision": "No. 50 at 08:45 (Defence), the Agamemnon's time unstated; No. 42 at 08:46–08:47 (Defence, Téméraire); the NRS editor's doubt on the Agamemnon's entry noted.",
+      "why": "Corbett 457 (page image) has the Agamemnon's time as ‘?’; nrs2 300 has her No. 50 without a time, with the editor's footnote.",
+      "sources": ["corbett 457", "nrs2 300"],
+      "stage": "recheck"
+    },
+    {
+      "id": "signals",
+      "field": "signals[97 to Mars]",
+      "ruling": "checker",
+      "decision": "The 10:45 repeat cited to corbett 460 (the Mars's journal); Corbett's ‘not answered’ described as his own remark, contradicted by the Mars's master's log; the captain's 09:05 noted.",
+      "why": "Corbett 459 n. 2 is a general remark, not the Téméraire's record; the 10.45 entry and ‘crowded on stunsails’ are in Corbett 460 n. 2, not in NRS.",
+      "sources": ["corbett 459–460", "nrs2 246"],
+      "stage": "recheck"
+    },
+    {
+      "id": "signals",
+      "field": "signals[307]",
+      "ruling": "checker",
+      "decision": "Added No. 307 to the Defence at 11:02, the repeat to the Africa at 12:25–12:30, and a general No. 307 at 11:55, all from Corbett's schedule.",
+      "why": "Corbett 461 and 463 (page images) list them; the Conqueror's own log has the 12.25 hoist (nrs2 258). The general hoist at 11:55 was found on the same page at the recheck.",
+      "sources": ["corbett 461, 463", "nrs2 258"],
+      "stage": "recheck"
+    },
+    {
+      "id": "signals",
+      "field": "signals[63] (Conqueror)",
+      "ruling": "both-partly",
+      "decision": "The Conqueror's log is quoted as it stands (‘62’ at 12:10), with Corbett's reading that it is a mis-entry for No. 63.",
+      "why": "The file reported the log correctly but not Corbett's footnote, which places the entry under No. 63.",
+      "sources": ["nrs2 258", "corbett 462"],
+      "stage": "recheck"
+    },
+    {
+      "id": "signals",
+      "field": "signals[16] and rulings[4]",
+      "ruling": "checker",
+      "decision": "The Naiad's 12:20 restored; the Ajax's master's 12:18 and the Africa's 12:00 (to the Africa) added; the Conqueror's 12:25 (log) and 12:25/12:30 (Corbett) given.",
+      "why": "Corbett 463 (page image) lists ‘Naiad M 12.20’ from her master's log, not from the signal table printed by Nicolas, so ruling 4 removed it in error; the Africa's journal has No. 16 to her at 12 and general at 12.15.",
+      "sources": ["corbett 463", "nrs2 297–298", "nrs2 258"],
+      "stage": "recheck"
+    },
+    {
+      "id": "conqueror",
+      "field": "order.note",
+      "ruling": "checker",
+      "decision": "Note now says that the Craig plan and Wikipedia put her fifth, James's table and Clowes sixth.",
+      "why": "Clowes's table (p. 131, page image) runs Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, as James's does.",
+      "sources": ["clowes5 131", "james3 442–443n"],
+      "stage": "recheck"
+    },
+    {
+      "id": "britannia",
+      "field": "weather.britannia (fourth)",
+      "ruling": "checker",
+      "decision": "The Naval Chronicle and Nicolas plans added to the ‘fourth’ reading, with Corbett's judgements on the Craig and Harbin plans; sixth still chosen.",
+      "why": "Corbett 452–453 names both plans as having her fourth, calls the Craig engraving the most authentic plan (which shows her hauled out with Agamemnon passing) and values the Harbin plan only for her place.",
+      "sources": ["corbett 451–453", "navchron14 plate CXCIII"],
+      "stage": "recheck"
+    },
+    {
+      "id": "africa",
+      "field": "order.note",
+      "ruling": "checker",
+      "decision": "She bore down to the Santísima Trinidad at 13:00 and opened on her at 13:30 by her own clock.",
+      "why": "Her journal (nrs2 298) gives these times; no source read gives 14:00–14:30, and James (428) gives no time.",
+      "sources": ["nrs2 298", "james3 428"],
+      "stage": "recheck"
+    },
+    {
+      "id": "lee",
+      "field": "lee.places2to4",
+      "ruling": "checker",
+      "decision": "Collingwood's journal reading (Mars, Tonnant, Belleisle as just through the line) added; choice unchanged.",
+      "why": "The journal (nrs2 202) names them in that order, but as ships that had broken through, not as a column order.",
+      "sources": ["nrs2 202"],
+      "stage": "recheck"
+    },
+    {
+      "id": "bellerophon",
+      "field": "order.place (places 5–7)",
+      "ruling": "checker",
+      "decision": "New variant lee.places5to7 with the Harbin reading (Colossus, Achille, Bellerophon); Bellerophon kept fifth.",
+      "why": "The Harbin key (Corbett's explanation of the frontispiece) gives 5 Colossus, 6 Achille, 7 Bellerophon; every list and the Colossus's own log give Bellerophon, Colossus, Achille.",
+      "sources": ["corbett-key", "nrs2 265", "gazette-15858 p. 1366 list"],
+      "stage": "recheck"
+    },
+    {
+      "id": "polyphemus",
+      "field": "order.note",
+      "ruling": "checker",
+      "decision": "The Swiftsure close on her larboard quarter placed after noon, in the action.",
+      "why": "In her log (nicolas7 155n–156n) the entry follows the Dreadnought's request to pass at noon and the sight of the dismasted Belleisle.",
+      "sources": ["nicolas7 155n–156n"],
+      "stage": "recheck"
+    },
+    {
+      "id": "lee",
+      "field": "lee.formation (NRS page)",
+      "ruling": "checker",
+      "decision": "Cited nrs2 139–140.",
+      "why": "The introduction's remark that the logs and letters describe two columns is on p. 139.",
+      "sources": ["nrs2 139–140"],
+      "stage": "recheck"
+    },
+    {
+      "id": "noon",
+      "field": "noon.royalSovereignFromVictory",
+      "ruling": "checker",
+      "decision": "James's and Clowes's bearing reported as worded (the Royal Sovereign from the Belleisle), noted as inverted if taken literally, and read as the Belleisle's bearing from her leader.",
+      "why": "Both texts are grammatically explicit; taken literally they put the Belleisle ahead of the Royal Sovereign, against her own log and Collingwood's journal. This corrects ruling 22's ‘the direction is not clear’.",
+      "sources": ["james3 394", "clowes5 136", "nrs2 238"],
+      "stage": "recheck"
+    },
+    {
+      "id": "noon",
+      "field": "noon.targets",
+      "ruling": "checker",
+      "decision": "Harvey's fourteenth ship from the van, Blackwood's thirteenth or fourteenth (to Fremantle) and Clowes's reckoning for the Santa Ana added.",
+      "why": "All three are on the cited pages.",
+      "sources": ["nrs2 225", "corbett 383", "clowes5 136n"],
+      "stage": "recheck"
+    },
+    {
+      "id": "noon",
+      "field": "noon.royalSovereignTimes",
+      "ruling": "checker",
+      "decision": "Browne's 11:40 plus fifteen minutes, the Africa's and Tonnant's 11:32–11:40, the Phoebe's 12:05, the 12:10–12:35 of the Bellerophon, Swiftsure, Conqueror and Orion, and the Spartiate's noon added; about 12:10 still chosen.",
+      "why": "These log readings were on the cited pages but not recorded; Browne and the Phoebe are independent of the Victory's log.",
+      "sources": [
+        "nrs2 197",
+        "nrs2 237",
+        "nrs2 297",
+        "nrs2 141",
+        "nrs2 249, 258, 273, 278, 282"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "noon",
+      "field": "noon.victoryTimes",
+      "ruling": "checker",
+      "decision": "The Victory's master's log 12:20 (fell aboard the tenth and eleventh ships) added; range now 12:20–13:00; the Conqueror's and Dreadnought's 12:45, the Phoebe's 12:17 and the Polyphemus's two printed times added.",
+      "why": "The 12:20 is in the master's log (nrs2 184, read in the OCR and the page image) but not in Nicolas's print; the Polyphemus entry reads ‘20 m. past 12’ in James and ‘20 before 12’ in Nicolas.",
+      "sources": [
+        "nrs2 184",
+        "nicolas7 153n, 155n",
+        "james3 398",
+        "nrs2 235, 258, 141"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "noon",
+      "field": "noon.courses",
+      "ruling": "checker",
+      "decision": "The rear of the weather column (Spartiate, probably Minotaur) NE by E until noon, and the Téméraire's N 34 E, added.",
+      "why": "Corbett 379n gives these courses after those already in the file.",
+      "sources": ["corbett 379n"],
+      "stage": "recheck"
+    },
+    {
+      "id": "noon",
+      "field": "noon.spacing",
+      "ruling": "file",
+      "decision": "‘Level when going large’ kept and cited to desbriere 181 n. 2; Desbrière's main-text rule (the commander-in-chief's leader to windward and the more advanced) added.",
+      "why": "Desbrière's footnote 2 on p. 181 says the two columns must be at the same height when sailing large (Signal Book p. 101, art. IV); the checker read only his main text, and that is on p. 181, not 182.",
+      "sources": ["desbriere 181 and n. 2"],
+      "stage": "recheck"
+    },
+    {
+      "id": "noon",
+      "field": "noon.capeTrafalgar",
+      "ruling": "checker",
+      "decision": "The Britannia's noon bearing corrected to ESE 7 leagues; the Ajax's Cádiz NE 7 or 8 leagues and Contamine's three leagues with the Cape ESE added.",
+      "why": "SE by E 7 leagues is the Britannia's noon of 22 October (nrs2 212); her 21 October noon closes the a.m. remarks on p. 211.",
+      "sources": ["nrs2 211–212", "nrs2 286", "desbriere-annexes 134"],
+      "stage": "recheck"
+    },
+    {
+      "id": "plan",
+      "field": "plan.orderOfSailing10Oct",
+      "ruling": "checker",
+      "decision": "Noted that the Bolton copy puts the Britannia (tenth) and the Orion (thirteenth) in the rear squadron, against Corbett's view.",
+      "why": "Nicolas 94 lists them so; Corbett 354 says the Britannia was certainly in Nelson's squadron.",
+      "sources": ["nicolas7 94", "corbett 354"],
+      "stage": "recheck"
+    },
+    {
+      "id": "plan",
+      "field": "plan.contemporaryJudgements (Harvey page)",
+      "ruling": "checker",
+      "decision": "Cited nrs2 224–225.",
+      "why": "‘Done according to the instructions’ is on p. 224; the two columns and ‘astern instead of ahead’ on p. 225.",
+      "sources": ["nrs2 224–225"],
+      "stage": "recheck"
+    },
+    {
+      "id": "plan",
+      "field": "plan.debate1905to1913",
+      "ruling": "checker",
+      "decision": "rmg-44563 added for the report's existence and extent; members and findings stay unverified at low confidence.",
+      "why": "The RMG catalogue (read) gives HMSO 1913, 107 pp., 3 folding plans and no members; the Spectator and Papers Past pages again returned no text.",
+      "sources": ["rmg-44563", "rasor-2965"],
+      "stage": "recheck"
+    },
+    {
+      "id": "byHour",
+      "field": "byHour[15] and the dead-reckoning positions in byHour[3], [4], [9], [11]",
+      "ruling": "both-partly",
+      "decision": "Track restarted at about 06:10 by the Victory's clock (her own ‘At 6 … bore up to the eastward’); positions recomputed: 07:00 36°09′N 6°26′W … 12:00 36°18′N 6°11′W.",
+      "why": "The checker is right that 06:50 is James's (the Naiad's) time; but recomputation moves the track about 2′ of longitude east and ½′ south, not north as the check said.",
+      "sources": ["nrs2 183", "nicolas7 153n"],
+      "stage": "recheck"
+    },
+    {
+      "id": "byHour",
+      "field": "byHour[8] (Philibert)",
+      "ruling": "checker",
+      "decision": "Added that Philibert and the Achille's officers first saw what looked like three columns.",
+      "why": "Desbrière 185.",
+      "sources": ["desbriere 185"],
+      "stage": "recheck"
+    },
+    {
+      "id": "group",
+      "field": "gazette-15858 page references",
+      "ruling": "checker",
+      "decision": "Cited as p. 1365 (dispatch) and p. 1366 (signed list) throughout; the source entry gives pp. 1365–1368.",
+      "why": "The issue's PDF text has the dispatch opening and ‘Seven Leagues’ on its first page and the Van/Rear list on its second; the Gazette site serves issue 15858 as pp. 1365–1368.",
+      "sources": ["gazette-15858-pages"],
+      "stage": "recheck"
+    },
+    {
+      "id": "group",
+      "field": "groupNotes (Victory's minutes)",
+      "ruling": "checker",
+      "decision": "The next-day writing is cited to James alone; the NRS editor is cited for his suspicion of round minutes.",
+      "why": "james3 399n states it; nrs2 141 says only that the secretary and clerk were killed and the times look rounded.",
+      "sources": ["james3 399n", "nrs2 141"],
+      "stage": "recheck"
+    },
+    {
+      "id": "lee",
+      "field": "order.lee places 8–15 (lee.order8to15)",
+      "ruling": "reconcile",
+      "decision": "James's order of bearing down adopted for places 8–14 (Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence) with the Prince 15th; Collingwood's list kept as a reading. The ship files already used this order.",
+      "why": "Collingwood's list repeats his journal's noon roster for these ships and Desbrière calls it the natural order of sailing; the Dreadnought's, Polyphemus's, Prince's and Defence's own logs contradict it and fit James. Low confidence either way.",
+      "sources": [
+        "desbriere 194",
+        "nrs2 202",
+        "nrs2 228, 261–262, 293",
+        "nicolas7 155n–156n",
+        "james3 442–443n",
+        "fraser 106–108"
+      ],
+      "stage": "reconcile-stations"
+    },
+    {
+      "id": "frigates",
+      "field": "order.frigates place (supersedes ruling 'frigates place' of the check)",
+      "ruling": "reconcile",
+      "decision": "place set to null for the six small ships; Collingwood's list order kept as the array order and in the summary.",
+      "why": "The ship file (gb-small) gives them no place: they were not in a line, and the list order was never a station.",
+      "sources": ["gazette-15858 p. 1366 list", "nrs2 149", "nicolas7 145n"],
+      "stage": "reconcile-stations"
+    },
+    {
+      "id": "order",
+      "field": "squadron labels",
+      "ruling": "reconcile",
+      "decision": "Squadron labels set to the ship files' form: Nelson's (weather) column, Collingwood's (lee) column.",
+      "why": "One label per column across the formation and ship files.",
+      "sources": ["nicolas7 215", "nrs2 215–217"],
+      "stage": "reconcile-stations"
+    },
+    {
+      "id": "weather",
+      "field": "order.weather Africa place and the column count",
+      "ruling": "reconcile",
+      "decision": "The Africa stays 12th of 12 (last in Collingwood's and Barclay's lists), not in the wake; the ship files' 'of' changed from 11 to 12 and her place from null to 12, as the lee column counts the Prince, also out of the wake.",
+      "why": "Every ship list gives 12 for Nelson's column and puts the Africa last except James (seventh in his order of bearing down).",
+      "sources": [
+        "corbett 355–356",
+        "gazette-15858 p. 1366 list (nicolas7 215)",
+        "nrs2 216",
+        "james3 442–443n"
+      ],
+      "stage": "reconcile-stations"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "patches": [
+    {
+      "file": "gb-lee-a",
+      "id": "bellerophon",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "She opened fire about 12.20 and passed through the line astern of the Monarca about 12.30. Luffing up to engage, she fell aboard the French Aigle with her fore yard locked in the Aigle's main yard, while the Monarca, Montañés, Bahama and French Swiftsure also fired into her. The Aigle's musketry and grenades swept her upper decks; her master and Captain Cooke were killed. The Aigle dropped away about 1.40, and the Monarca struck to the Bellerophon, which took possession about 3 p.m.",
+      "after": "She opened fire about 12.20 and passed through the line about 12.30: under the Monarca's stern by James, astern of the Bahama by the Bahama's own report and Desbrière. Luffing up to engage, she fell aboard the French Aigle with her fore yard locked in the Aigle's main yard, while the Monarca, Montañés, Bahama and French Swiftsure also fired into her. The Aigle's musketry and grenades swept her upper decks; her master and Captain Cooke were killed. The Aigle dropped away about 1.40, and the Monarca struck to the Bellerophon, which took possession about 3 p.m.",
+      "why": "Mirror the Bahama entry: the sources differ on where she broke through.",
+      "sources": [
+        "james3 p. 413",
+        "desbriere-annexes pp. 369–370",
+        "desbriere p. 202"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "bellerophon",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "battle.summary (where she broke through)",
+        "readings": [
+          {
+            "value": "astern of the Bahama, between her and the Aigle, which fell aboard the British ship and left the Bahama's stern open to her fire",
+            "sources": [
+              "desbriere-annexes pp. 369–370 (the Bahama's report, Ramery)",
+              "desbriere p. 202"
+            ]
+          },
+          {
+            "value": "under the stern of the Monarca, as she dropped away from the Tonnant; the Bahama fired into the Bellerophon from athwart her stern",
+            "sources": ["james3 p. 413"]
+          },
+          {
+            "value": "astern of an unnamed Spanish two-decker; then foul of the Aigle, with the Monarca on her larboard bow",
+            "sources": [
+              "nrs2 p. 273 (Bellerophon's journal)",
+              "nrs2 pp. 324–325 (log extract in Walker's letter)"
+            ]
+          }
+        ],
+        "chosen": "both given: astern of the Bahama by her own report and Desbrière, under the Monarca's stern by James",
+        "why": "The Bellerophon's own journal does not name the ship. The Bahama's report and the French reports Desbrière used put the break next ahead of the Aigle; James puts it at the Monarca, which had sagged to leeward close by. Neither can be set aside."
+      },
+      "why": "The same variant as in the Bahama entry.",
+      "sources": ["james3 p. 413", "desbriere-annexes pp. 369–370"]
+    }
+  ]
+}

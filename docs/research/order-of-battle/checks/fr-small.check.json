@@ -1,0 +1,584 @@
+{
+  "group": "fr-small",
+  "findings": [
+    {
+      "id": "group",
+      "field": "composition",
+      "verdict": "confirmed",
+      "claim": "Five French frigates (Cornélie, Hortense, Rhin, Hermione, Thémis) and two brigs (Furet, Argus); no Spanish light vessels.",
+      "evidence": "James III p. 386 (OCR line ~21154, between page heads 386 and 387): frigates all French, brigs Argus and Furet. Nicolas VII p. 143, same list. Euryalus log, NRS II p. 149: at 8 a.m. the enemy had 33 of the line, five frigates and two brigs. The Thémis's report, desbriere-annexes p. 273, gives the combined fleet as 33 ships, 5 frigates and 2 brigs. Ferrer p. 127: all five frigates and both brigs belonged to the French navy.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "Observateur left at Cádiz",
+      "verdict": "confirmed",
+      "claim": "The brig Observateur (Lieutenant de vaisseau Croizé) stayed at Cádiz by order.",
+      "evidence": "Villeneuve to the minister, 18 Oct, desbriere-annexes p. 102: he is leaving the Observateur behind because she sails badly. The line of 6 October, desbriere-annexes p. 124 (page image checked): 'Observateur resté à Cadix'. Desbrière p. 174: she stayed at the anchorage by order. Her own letter, desbriere-annexes p. 158, is headed 'le lieutenant de vaisseau Croizé'.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "stations (line of 6 October and the Spanish table)",
+      "verdict": "confirmed",
+      "claim": "Cornélie by the Formidable, Furet by the Santísima Trinidad, Hortense by the Bucentaure, Rhin by the Santa Ana, Hermione by the Algésiras, Argus by the Achille, Thémis by the Príncipe de Asturias.",
+      "evidence": "Page images checked. desbriere-annexes p. 124, left column (the line sent on 6 October, ordre renversé): Cornélie by the Formidable; Furet by the Santísima Trinidad; Hortense by the Bucentaure; Rhin by the Santa Ana; Hermione by the Algésiras; Argus by the Achille; Thémis by the Príncipe. desbriere-annexes pp. 100-101 (images checked): the same pairs. The table is in Escaño's letter to Mac-Donell of the Rayo (annexes pp. 98-101), so the draft's 'Escaño's Spanish table' is right. In Desbrière's right-hand column (the line as fought) the Argus stands by the Nepomuceno, as the draft's variant says. Fraser p. 102 gives the same stations for the five frigates but does not mention the brigs. The frigates formed a second line to leeward: James III p. 394; Clowes V p. 134 (line 10491).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes: sortie of 23 October",
+      "verdict": "corrected",
+      "claim": "Ferrer (p. 179) counts four frigates going out, the Cornélie being already at sea.",
+      "evidence": "Ferrer p. 179 does say four frigates and two brigs went out. He gives no reason for the number; the clause about the Cornélie is the drafter's own inference. It is a reasonable one, since her report (desbriere-annexes p. 161) and the Thémis's (p. 278) have her under sail outside. James III p. 455 and Fraser p. 305 say five frigates and two brigs. Clowes V pp. 162-163 says the same but follows James, so it is not an independent witness.",
+      "proposed": "Ferrer (p. 179) counts four frigates and two brigs; this fits the Cornélie's already being at sea (an inference; Ferrer gives no reason)."
+    },
+    {
+      "id": "group",
+      "field": "sources map: nrs2 p. 290",
+      "verdict": "corrected",
+      "claim": "nrs2 cite: 'Orion p. 290'.",
+      "evidence": "NRS II p. 290 is in the Ajax's log (headed 'AJAX. Log. David Donaldson, Master', OCR line ~20727). Its entry for 29 October, 4 p.m., records two French frigates and one brig arriving from Cádiz under flags of truce. The same entry mentions receiving men from the Orion, which is probably where 'Orion' came from. Other witnesses not cited by the draft: the Euryalus, NRS II p. 159 (30 Oct: joined the Sirius with a French frigate and brig, cartels from Cádiz); the Leviathan, p. 269 (30 Oct, wounded prisoners sent to a French cartel); p. 285 (31 Oct, 200 sick and wounded discharged into the French cartel); James III p. 454 (two French frigates went out under a flag of truce for the wounded Spaniards, and the Algésiras's British prize crew went back in one of them).",
+      "proposed": "nrs2: Collingwood's journal p. 208; Euryalus p. 159; Minotaur p. 276; Ajax p. 290; Sirius p. 316."
+    },
+    {
+      "id": "group",
+      "field": "copyright and quotations",
+      "verdict": "confirmed",
+      "claim": "Text in the drafter's own words; no quotations.",
+      "evidence": "No verbatim modern wording was found in the summaries. They paraphrase the French reports and the English histories, and they contain no quotations at all.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "battle.killed/wounded (all seven)",
+      "verdict": "confirmed",
+      "claim": "Null, with a note that no casualties are recorded; Ferrer says they never came under fire.",
+      "evidence": "Ferrer p. 181 (OCR line ~9880): the five frigates and two brigs had no chance to come under fire because of their special duty. None of the seven reports in desbriere-annexes mentions a man killed or wounded on the 21st. Keeping the fields null with a note is the right treatment.",
+      "proposed": null
+    },
+    {
+      "id": "cornelie",
+      "field": "name, nation, kind, rate",
+      "verdict": "confirmed",
+      "claim": "Cornélie, French frigate with an 18-pounder battery.",
+      "evidence": "desbriere-annexes pp. 86, 101, 124 and 159 (report heading 'LA CORNÉLIE'). James III p. 386. Reille in Desbrière pp. 6-7 (OCR lines ~783 and 812): the Cornélie, Rhin, Hortense and Hermione carried 18-pounders, the Sirène and Thémis 12-pounders. Threedecks (fetched): 28 French 18-pounders on the gun deck.",
+      "proposed": null
+    },
+    {
+      "id": "cornelie",
+      "field": "guns.rated / variants",
+      "verdict": "missing",
+      "claim": "Readings 40 (Fraser, Ferrer, Clowes, WP) and 44 (threedecks); 40 chosen.",
+      "evidence": "Troude III p. 374, his Trafalgar order of battle (page image troude-pages/n390.jpg checked), groups the Rhin, Hortense, Cornélie and Hermione together as frigates 'de 46', and the Thémis as '36'. The draft cites this very page for the captains' names but leaves out the gun figure. Fraser p. 59 and Ferrer p. 127 do say 40 (both checked). Clowes V pp. 89 and 112 are tables for January and July 1805, not for Trafalgar. Threedecks nominal 44 confirmed (28 x 18-pdr, 12 x 8-pdr, 4 x 36-pdr obusiers). The Hortense-class article says that class carried 44-46 in practice, which suggests Troude's 46 counts the guns actually mounted.",
+      "proposed": "Keep rated 40. Add the reading 46 (troude3 p. 374, French, the only figure tied to the Trafalgar list). Optionally put guns.carried 46, low confidence, single source."
+    },
+    {
+      "id": "cornelie",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Martinenq (signature), capitaine de vaisseau; first names André-Jules-François from threedecks only.",
+      "evidence": "Report p. 161: signed 'Martinenq, Capitaine de vaisseau' (OCR 'Martixexq'; the line before, 'Certifié conforme à mon journal', fixes the context). Desbrière p. 167 n. 2 and p. 171 n. 1 (image) print 'capitaine de vaisseau Martinenq'. Martinencq in the state of 16 Sept (p. 86), the Spanish table (p. 101, image) and Troude III p. 374 (image). Fraser p. 59 'De Martinenque'; Ferrer p. 127 'Martineng'. Threedecks (fetched): 'André Jules François de Martineng de la Farge', capitaine de vaisseau de seconde classe, 1805-1806. All the readings are correctly recorded.",
+      "proposed": null
+    },
+    {
+      "id": "cornelie",
+      "field": "station.squadron / station.note",
+      "verdict": "confirmed",
+      "claim": "3rd squadron, abreast the Formidable; close to leeward of the van from 11.30 p.m. on the 20th; at her post abreast the Formidable at 8.30; repeating signals to the San Agustín and Rayo; there at noon.",
+      "evidence": "Report p. 159: at 11.30 p.m. she took post very close to leeward of the van; after the 8.05 signal she was at her post abreast the Formidable by 8.30. Desbrière p. 174: from 8.30 she lay to leeward of the Formidable, repeating the signals Villeneuve made to bring the San Agustín and Rayo back into line. Her own report does not give her position at noon. That she was still there is an inference, though a sound one: she says she lost sight of the Formidable only at 3.30 (p. 161). The Fraser p. 102 station is confirmed.",
+      "proposed": null
+    },
+    {
+      "id": "cornelie",
+      "field": "battle.summary / battle.result",
+      "verdict": "confirmed",
+      "claim": "Signalled that van ships had no enemy abreast; went about to tow the Bucentaure; blocked by the Royal Sovereign; stood toward the Intrépide until the Rayo and San Francisco bore away; followed the remnant toward Cádiz; not engaged.",
+      "evidence": "Every step is in her report, p. 160. The Royal Sovereign is named there, flying a vice-admiral's flag at the fore. The Rhin's journal, p. 210, confirms the Cornélie's signal, made with a gun, to the unengaged van ships. Ferrer p. 181 confirms she was not under fire.",
+      "proposed": null
+    },
+    {
+      "id": "cornelie",
+      "field": "storm.summary (21-22 Oct)",
+      "verdict": "confirmed",
+      "claim": "With the Rhin she stayed under sail through the night and kept the sea through the 22nd.",
+      "evidence": "Report pp. 160-161. Thémis p. 278: 'les frégates la Cornélie et le Rhin restèrent dehors'. Troude III p. 389 (checked): all anchored at the bay entrance except the Cornélie and Rhin, which stayed under sail all night. Ferrer p. 178: two of the five frigates kept the sea. Desbrière p. 205 (not cited by the draft): Gravina came to anchor with three frigates, which fits.",
+      "proposed": null
+    },
+    {
+      "id": "cornelie",
+      "field": "storm.summary (23 Oct)",
+      "verdict": "corrected",
+      "claim": "By her account she chased British ships towing prizes until two of them let their tows go.",
+      "evidence": "Report p. 161. The first British ship let go its Spanish tow 'dans ce moment', at the moment she signalled and fired guns; the report does not say she was chasing that ship. Only the second ship, towing the Santa Ana, cast off 'se voyant chassé'. Her signal that the enemy was fleeing is timed 10.30 a.m. in her report, noon in the Thémis's margin (p. 279, image) and 1 p.m. by the Argus (p. 272): different clocks. Anchoring on the Pluton's signal, and slipping that night with the loss of an anchor and cable, are confirmed.",
+      "proposed": "In the sortie she signalled that the enemy was fleeing; as she did so one British ship let go a Spanish prize, and a second, towing the Santa Ana, cast her off when it saw itself chased."
+    },
+    {
+      "id": "cornelie",
+      "field": "storm.result / date / place",
+      "verdict": "confirmed",
+      "claim": "Reached Cádiz; 21-23 Oct; anchored in Cádiz road on the evening of the 23rd.",
+      "evidence": "Report p. 161. Furet p. 177: 'la Cornélie a rallié la division' at about 1 p.m. on the 23rd, and the division anchored at Cádiz at 7.",
+      "proposed": null
+    },
+    {
+      "id": "cornelie",
+      "field": "afterwards (citation)",
+      "verdict": "corrected",
+      "claim": "Seized by Spain at Cádiz on 14 June 1808; sources include 'clowes5 p. 197 n. 2 (in Cádiz with Rosily's ships)'.",
+      "evidence": "Clowes V p. 197 n. 2 is about the Furet's guns (OCR line ~14200) and says nothing of the Cornélie. The right citation is Clowes V p. 246 and n. 2 (OCR lines ~17004-17044): Rosily's squadron, including the 'Cornelie, frigate', surrendered to the Spaniards on 14 June 1808. The other sources check out. James IV p. 295 lists the Cornélie among Rosily's ships. Troude III p. 524 lists her under 1808, 'Prise à Cadix'. Threedecks: captured 14.6.1808, became the Spanish Cornelia. WP EN: 14 June 1808, Cornelia, sold at Havana in 1815.",
+      "proposed": "Replace 'clowes5 p. 197 n. 2' with 'clowes5 p. 246 and n. 2'."
+    },
+    {
+      "id": "cornelie",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1797, Brest; 19 September 1797 from Wikipedia.",
+      "evidence": "WP EN (fetched): launched 19 September 1797, no place given. WP FR is cited by the draft for the place (not re-read). Threedecks (fetched) gives the Brest shipyard and the year 1797 as the acquisition date, with no launch date. Modern references only, so medium confidence is right.",
+      "proposed": null
+    },
+    {
+      "id": "furet",
+      "field": "name, nation, kind, rate, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Furet, French brig-corvette of 18.",
+      "evidence": "The state of 16 Sept (desbriere-annexes p. 86) lists her under 'BRICKS'. Report heading p. 173: 'commandant le brick le Furet'. Fraser p. 59: Furet 18. Ferrer p. 127: a brig of 18 guns. Threedecks (fetched): brig-corvette, nominal 18. Clowes V p. 89 has Furet 18 in January 1805.",
+      "proposed": null
+    },
+    {
+      "id": "furet",
+      "field": "guns.note",
+      "verdict": "missing",
+      "claim": "18 long 8-pounders in Feb 1806 (James IV 120); Collingwood: ports for 20, eighteen 9-pounders (Clowes V 197 n.); 16 x 6-pdr as built.",
+      "evidence": "James IV p. 120 checked: 18 long 8-pounders and a complement of 130. Clowes V p. 197 n. 2 checked: eighteen 8-pounders, and Collingwood said ports for 20 and eighteen 9-pounders. Missing reading: Troude III p. 454 says that at her capture she fired 'sa bordée de huit coups de canon', an eight-gun broadside, which implies 16 guns rather than 18. That fits the as-built 16 (threedecks: 16 x 6-pdr in 1802; WP EN infobox 16 x 8-pdr). The primary source for Collingwood's figure, London Gazette 15905 (29 March 1806, p. 409, cited by WP EN), was not read.",
+      "proposed": "Add Troude III p. 454 (eight-gun broadside at her capture, implying 16 guns) as a reading; guns.carried stays null for 21 October."
+    },
+    {
+      "id": "furet",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Pierre-Antoine-Toussaint Demay, lieutenant de vaisseau.",
+      "evidence": "Report heading p. 173: 'M. Demay, lieutenant de vaisseau'; signed 'Demay' on p. 177. The state p. 86 has 'Demay'. Desbrière p. 160: 'lieutenant de vaisseau Demay'; p. 167 n. 2 prints 'Domay', probably OCR or a misprint. Troude III p. 454 has 'capitaine Demay' (OCR 'Deroay'); his p. 374 list leaves out the brigs. James IV p. 120: 'Lieutenant de vaisseau Pierre-Antoine-Toussaint Demai'. Threedecks gives the same as James. Fraser p. 59 'Dumay'; the Spanish table p. 101 and Ferrer p. 127 'Dumas'. One reading the draft leaves out: WP EN Furet names a 'Jourdan de la Passardière' in command for the 1806 sortie. James IV p. 120 and Troude p. 454 both name Demay at her capture, so that reading should not be adopted.",
+      "proposed": null
+    },
+    {
+      "id": "furet",
+      "field": "station.squadron / station.note",
+      "verdict": "confirmed",
+      "claim": "Abreast the Santísima Trinidad; messenger on the evening of the 20th (order to close the line; Magon's message from the Achille); to leeward of the 1st squadron with the Hortense; noon 10 leagues S by W of Cádiz, 36° N.",
+      "evidence": "Report p. 174: the 8.20 p.m. order to run down the line, the 10.20 message from Magon, and the noon reckoning '10 lieues ... S.-1/4 S.-O.', 36° N, 10°55' W. Desbrière p. 174 and n. 1. Line of 6 Oct p. 124 and Spanish table p. 101 (images).",
+      "proposed": null
+    },
+    {
+      "id": "furet",
+      "field": "battle.summary / battle.result",
+      "verdict": "confirmed",
+      "claim": "Watched from to leeward; Neptune called her at 5.30, sent to the Pluton at 6 for news of Gravina; made for Cádiz.",
+      "evidence": "Report pp. 175-176: at 5.30 the Neptune signalled her to pass under the stern; at 6 she was ordered to ask the Pluton for news of her captain and of Gravina. She steered for Cádiz with the Pluton, Neptune, Indomptable, Héros, Argonaute, '5 frégates, 2 bricks' and 6 Spanish ships.",
+      "proposed": null
+    },
+    {
+      "id": "furet",
+      "field": "storm.summary / storm.date",
+      "verdict": "confirmed",
+      "claim": "Anchored between the Puercas and the Diamante at 4 a.m. on the 22nd; went out on the 23rd as the Pluton's messenger to the frigates; anchored at 7 p.m.",
+      "evidence": "Report pp. 176-177. Argus p. 270 lists the Furet among the ships at anchor on the 22nd. Hermione p. 246: the Furet hailed her with the commander's order. Rhin p. 212: the Hortense and Furet got under way on the 23rd but had to anchor for lack of wind, which agrees with the Furet's own 9 a.m. anchoring.",
+      "proposed": null
+    },
+    {
+      "id": "furet",
+      "field": "storm.place",
+      "verdict": "corrected",
+      "claim": "Cádiz bay, between Las Puercas and El Diamante, then the inner anchorage.",
+      "evidence": "Report p. 177 says only that at 7 p.m. she anchored 'à Cadix, par les sept brasses d'eau, fond gravier' with the whole division. It does not mention an inner anchorage.",
+      "proposed": "Cádiz bay: between Las Puercas and El Diamante on the 22nd, then at Cádiz in 7 fathoms on the evening of the 23rd."
+    },
+    {
+      "id": "furet",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Left Cádiz with Lamellerie's frigates on 26 Feb 1806; taken by HMS Hydra early on the 27th.",
+      "evidence": "James IV p. 120 (checked): taken on the 27th after a chase of about two hours from 2.30 a.m. Clowes V pp. 197-198: about 4.30 a.m. on the 27th. Troude III p. 454: the Hydra opened fire at about 2.45 a.m. Threedecks (fetched): captured 27 February 1806 by the Hydra.",
+      "proposed": null
+    },
+    {
+      "id": "furet",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1801 (24 Dec, WP/Roche) vs 1802 (25 Feb, threedecks); Toulon.",
+      "evidence": "Threedecks (fetched): launched 25 February 1802 at Toulon, keel laid September 1801. WP EN (fetched): launched 24 December 1801 at Toulon, and Demay commissioned her on 25 February 1802. This supports the draft's explanation of the difference. Low confidence is right.",
+      "proposed": null
+    },
+    {
+      "id": "hortense",
+      "field": "name, nation, kind, rate",
+      "verdict": "confirmed",
+      "claim": "Hortense, 40-gun frigate with an 18-pounder battery.",
+      "evidence": "Report heading, desbriere-annexes p. 188. Reille in Desbrière pp. 6-7. James IV p. 14 (checked): 'French 40-gun frigate Hortense'. James IV p. 16 (checked): 18-pounders on the main deck.",
+      "proposed": null
+    },
+    {
+      "id": "hortense",
+      "field": "guns.rated / guns.note",
+      "verdict": "missing",
+      "claim": "Rated 40; James IV 16 gives 48 guns and carronades in Feb 1805; class 44-46 in practice.",
+      "evidence": "Troude III p. 374 (image) rates her, with the Rhin, Cornélie and Hermione, as a frigate 'de 46'. WP Hortense-class frigate (fetched): nominal 40, actual 44 or 46. James IV p. 16 gives 48.",
+      "proposed": "Add reading 46 (troude3 p. 374)."
+    },
+    {
+      "id": "hortense",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Louis-Charles-Auguste Delamare-Lamellerie, capitaine de vaisseau.",
+      "evidence": "Report heading p. 188: 'capitaine de vaisseau Delamare-Lamellerie'; signed the same on p. 191. Desbrière p. 167 n. 2. State p. 86 'Lameillerie'. Troude III p. 374 (image) 'Lamare Lameillerie'; p. 471 'capitaine de vaisseau Lamare Lameillerie'. James IV p. 14: 'Captain Louis-Charles-Auguste La Marre-la-Meillerie' (OCR 'Augusto ... le'). James IV p. 164. Clowes V p. 112. Fraser p. 59. Ferrer p. 127 implies capitán de fragata, and the draft's variant records it.",
+      "proposed": null
+    },
+    {
+      "id": "hortense",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Abreast the Bucentaure; the flagship's own repeating frigate; to leeward of the centre at noon.",
+      "evidence": "desbriere-annexes pp. 101 and 124 (images). Fraser p. 102. Nicolas VII p. 277 (checked) calls her the 'frégate amirale'. Fraser p. 138: the flagship's 'repeating frigate'. Desbrière p. 174. Ferrer p. 140 (checked): she lay to leeward of the centre and repeated the signals.",
+      "proposed": null
+    },
+    {
+      "id": "hortense",
+      "field": "battle.summary (signals)",
+      "verdict": "confirmed",
+      "claim": "1.30 p.m. signal that ten van ships were unengaged; made or repeated the 2 p.m. and 2.20 signals.",
+      "evidence": "Report p. 189. The Argus, p. 270, has the van-wear signal at 2 p.m. and the signal for unengaged ships at 2.20, both 'fait ou répété par l'Hortense'.",
+      "proposed": null
+    },
+    {
+      "id": "hortense",
+      "field": "battle.summary (Bucentaure blame)",
+      "verdict": "corrected",
+      "claim": "A French history reprinted by Nicolas blamed her captain; Fraser translates the same account.",
+      "evidence": "Nicolas VII p. 277 (checked) reprints the Monumens text, which blames the captain of the 'frégate amirale' but grants that the frigates stood too far to leeward in a weak breeze. Fraser pp. 137-138 gives the same passage in English but puts it in the mouth of 'one of the officers on board the Bucentaure'. The two attributions differ; the texts are the same. On p. 138 Fraser also quotes the Thémis's report but credits it to 'Captain Jugan, of the Hermione', a slip.",
+      "proposed": "Note that Fraser attributes the passage to a Bucentaure officer; keep medium confidence, not independent."
+    },
+    {
+      "id": "hortense",
+      "field": "storm.summary / result / date / place",
+      "verdict": "confirmed",
+      "claim": "Sent by Gravina to cruise on the 22nd, driven back, anchored near the Puercas; on the 23rd cut cables for the Bucentaure, gave up on the pilot's advice, towed the Neptuno until the hawser parted, drove onto the San Justo, anchored at the head of the bay on two kedges.",
+      "evidence": "Report pp. 190-191 checked line by line: 'à deux encâblures des Porques'; the evening anchorage opposite the town by the Pluton's order; the port cable parting; damage to stern and rigging; 'deux ancres à jet'. Her own words also confirm that she sent a kedge and hawser to the Rhin, aground. Thémis p. 279 (image): the Hortense and the Thémis, being ahead, brought about the rising of the Neptuno's crew, and the Neptuno made for port under the Hortense's escort. Furet p. 176: she took the Neptuno in tow at 12.30. Minotaur log, NRS II p. 276: at 2 p.m. a French frigate brought to close to the Neptuno and took possession. Also Fraser p. 305; James III p. 455; Clowes V p. 163.",
+      "proposed": null
+    },
+    {
+      "id": "hortense",
+      "field": "afterwards / launched",
+      "verdict": "confirmed",
+      "claim": "Led the frigates out on 26 Feb 1806; reached Bordeaux July 1806. Launched 3 July 1803 at Toulon.",
+      "evidence": "James IV pp. 120 and 164-166 (checked); Clowes V pp. 197 and 387; Troude III pp. 454 and 471. WP Hortense-class frigate (fetched): Toulon, laid down 14 Dec 1802, launched 3 July 1803.",
+      "proposed": null
+    },
+    {
+      "id": "rhin",
+      "field": "name, nation, kind, rate",
+      "verdict": "confirmed",
+      "claim": "Rhin, 40-gun frigate with an 18-pounder battery.",
+      "evidence": "Journal heading, desbriere-annexes p. 207. Reille in Desbrière pp. 6-7. Troude III p. 471 (checked): 'le Rhin était une frégate de 40 canons'.",
+      "proposed": null
+    },
+    {
+      "id": "rhin",
+      "field": "guns.rated / variants",
+      "verdict": "missing",
+      "claim": "Readings 40 (Troude 471, Fraser, Ferrer, Clowes) and 44 (threedecks); 'Troude, a French source, calls her a 40-gun frigate'.",
+      "evidence": "Troude III p. 374 (image), his Trafalgar list, groups her with the frigates 'de 46'. Troude thus gives both 40 (p. 471, for July 1806) and 46 (p. 374, for Trafalgar), and the draft's 'why' quotes only the first.",
+      "proposed": "Add reading 46 (troude3 p. 374) and say Troude gives both figures."
+    },
+    {
+      "id": "rhin",
+      "field": "guns.note",
+      "verdict": "corrected",
+      "claim": "When chased in July 1806 she threw overboard 18 guns or carronades from quarterdeck and forecastle (Troude III 471), so she then carried 46.",
+      "evidence": "Troude III p. 471 says she jettisoned her anchors and the battery of the gaillards, 18 guns or carronades, and in the same sentence calls her a 40-gun frigate. The total of 46 is the drafter's own sum (28 + 18), which Troude does not make. It is supported independently by Troude's own p. 374 ('46') and by the Hortense-class article's 44-46 in practice, but it should be presented as an inference.",
+      "proposed": "In July 1806 she threw overboard 18 quarterdeck and forecastle guns or carronades (Troude III 471); with 28 main-deck 18-pounders (threedecks) that makes 46, the figure Troude gives for her at Trafalgar (III 374). Inference, medium confidence."
+    },
+    {
+      "id": "rhin",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Michel-Jean-André Chesneau, capitaine de frégate.",
+      "evidence": "Journal heading p. 207: 'commandée par M. Chesneau, capitaine de frégate'; signed p. 212 'Chesneau, Capitaine de frégate'. State p. 86 (OCR 'CLcsneau'). Spanish table p. 101. Troude III p. 374 (image). James IV p. 164: 'Michel-Jean-André Chesneau'. Clowes V p. 387: 'M. J. A. Chesneau'. Ferrer p. 127: capitán de fragata.",
+      "proposed": null
+    },
+    {
+      "id": "rhin",
+      "field": "station / battle",
+      "verdict": "confirmed",
+      "claim": "Very close abeam of the Santa Ana at 10 a.m.; noon bearings; probably the frigate seen from the Royal Sovereign; 1.05 signal; repeated the van-wear order; turned back by a three-decker; followed the Neptune at 4.45.",
+      "evidence": "Journal pp. 209-210, including the marginal note at noon: admiral NW, Santa Ana WNW, Formidable N 1/4 NW. James III p. 394 (checked: 'believed to have been the Rhin'); Nicolas VII p. 151.",
+      "proposed": null
+    },
+    {
+      "id": "rhin",
+      "field": "storm.summary / result / date / place",
+      "verdict": "confirmed",
+      "claim": "Under sail through the night; allowed into the bay about noon on the 22nd; parted both bower cables; boats to the Bucentaure; with the Hermione forced a British ship to let the Santa Ana go; struck ground and unshipped her rudder; aground on the 24th.",
+      "evidence": "Journal pp. 211-212 checked. At 9 a.m. on the 22nd she passed the Thémis, already at anchor. At 11.50 she asked leave to anchor and was granted it, as was the Hortense; the Thémis's margin on p. 278 records the same request. Starboard cable parted at 3.30 p.m., port cable at 9 p.m. Argus p. 271 and Furet p. 176. Hortense p. 191: a kedge sent to the Rhin 'qui était touchée'. Hermione p. 247: the commander ordered help for the Rhin.",
+      "proposed": null
+    },
+    {
+      "id": "rhin",
+      "field": "afterwards variants (capture date)",
+      "verdict": "corrected",
+      "claim": "Reading '27 July 1806' cites 'clowes5 p. 387 (sighted 27 July, taken after a night's chase)'; reading '22 July 1806' cites 'roll p. 123'.",
+      "evidence": "Clowes V p. 387 (checked): sighted on 27 July, chased all night; at daylight the Rhin was astern and struck at the first shot. That means the 28th, so Clowes belongs with the 28 July reading. The Trafalgar Roll's statement (Mars captured the 40-gun Rhin on 22 July 1806) is on p. 122: the running head '122 THE TRAFALGAR ROLL' comes before it in the OCR. It also says the Mars was in Sir Samuel Hood's squadron, where James IV p. 165 and Clowes V p. 387 say Keats's. James IV p. 165: chase from 6 p.m. on the 27th, struck at 6 p.m. on the 28th. Troude III p. 471: the chase began on the evening of the 27th, and at 6 a.m. Lamellerie left her to her fate. The choice of 28 July stands.",
+      "proposed": "Move clowes5 p. 387 to the 28 July reading; cite the Roll as p. 122."
+    },
+    {
+      "id": "rhin",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Taken by HMS Mars, July 1806; HMS Rhin, 38.",
+      "evidence": "James IV pp. 164-165; Clowes V p. 387, and the table of ships added to the Royal Navy (OCR line ~38496, 'Rhin*'); Clowes V p. 508: 'Rhin, 38, Captain Charles Malcolm' in 1812; Troude III p. 471.",
+      "proposed": null
+    },
+    {
+      "id": "hermione",
+      "field": "name, nation, kind, rate, launched",
+      "verdict": "confirmed",
+      "claim": "Hermione, 40-gun frigate with an 18-pounder battery, Hortense class; launched 2 Dec 1804 at Toulon.",
+      "evidence": "Report heading p. 242. Reille in Desbrière pp. 6-7 (18-pounders). WP Hortense-class frigate (fetched): ordered as République Italienne, renamed 26 Dec 1803, launched at Toulon on 2 Dec 1804.",
+      "proposed": null
+    },
+    {
+      "id": "hermione",
+      "field": "guns.rated",
+      "verdict": "missing",
+      "claim": "Rated 40.",
+      "evidence": "Troude III p. 374 (image) rates her a frigate 'de 46', the same as the Cornélie, Hortense and Rhin.",
+      "proposed": "Add reading 46 (troude3 p. 374)."
+    },
+    {
+      "id": "hermione",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Jean-Michel Mahé, capitaine de frégate.",
+      "evidence": "Report heading p. 242: 'capitaine de frégate Mahé'; signed 'Mahé' on p. 247. State p. 86. Spanish table p. 100 (image). Troude III p. 374. James IV p. 164: 'Jean-Michel Mahé'. Ferrer p. 127 prints 'Maké' (misprint or OCR). Clowes V p. 84 names a 'Lieutenant Jean Michel Mahe' who took Gorée in January 1804. That supports the first names if he is the same officer, which is not proved.",
+      "proposed": null
+    },
+    {
+      "id": "hermione",
+      "field": "station / battle",
+      "verdict": "confirmed",
+      "claim": "To windward abeam of Magon in the night; reconnoitring with the Thémis until near 10; then about abreast the Algésiras; 33 sail (26 of the line) signalled at 7 with a gun; Argonaute's number with the signal for unengaged ships for about an hour; anchored off Cádiz at 2.30 a.m.",
+      "evidence": "Report pp. 242-245. Rhin p. 209: the Hermione signalled a squadron at 6.30 and 26 ships at 7.40. Desbrière pp. 165 and 174. James III p. 416 (checked). Nicolas VII p. 175. The Argonaute's officers (p. 254) say the frigate lay so far to leeward that none of them saw the signal; the draft records that dispute.",
+      "proposed": null
+    },
+    {
+      "id": "hermione",
+      "field": "storm.summary (23 Oct, sortie)",
+      "verdict": "missing",
+      "claim": "In the sortie she was among the frigates that closed the British ship towing the Santa Ana.",
+      "evidence": "That rests on the Rhin's journal (p. 212) alone. The Hermione's own report (p. 246) says something else: the Hortense took in tow the Neptuno, 'que nous approchâmes le premier', that is, the Hermione was first to close the Neptuno. She does not mention the Santa Ana. The draft leaves her own account out.",
+      "proposed": "In the sortie she says she was first to close the Neptuno before the Hortense took her in tow (her report, p. 246); the Rhin's journal (p. 212) also has her closing the British ship towing the Santa Ana."
+    },
+    {
+      "id": "hermione",
+      "field": "storm.summary (Argonaute's tow, 23 Oct)",
+      "verdict": "missing",
+      "claim": "Not mentioned.",
+      "evidence": "This episode is disputed among the French witnesses. The Argonaute's officers (desbriere-annexes p. 254) say that on the morning of 1 brumaire (23 Oct), at 7 a.m., their ship, cables parted and almost ashore under Rota, signalled with guns for the Hermione to tow her. The frigate, in reach, did not obey, and at 11 she passed under their stern going out with Cosmao's ships, her captain shouting insults through the speaking-trumpet. The Argus (p. 271) independently records at 6.45 that the Argonaute asked for the Hermione's tow. It also records that at 11 the Hortense ordered the Thémis to tow the Argonaute and the Thémis replied she could not. The Hermione's report (p. 246) says Lamellerie hailed her to tow the Argonaute, that she passed under the Argonaute's stern, and that the Argonaute said she needed only an anchor.",
+      "proposed": "Record as a disputed episode with all three witnesses."
+    },
+    {
+      "id": "hermione",
+      "field": "storm.summary (flag of truce)",
+      "verdict": "unverifiable",
+      "claim": "Her captain later went out to the British squadron under a flag of truce, probably in one of the two cartel frigates of 29-31 October.",
+      "evidence": "Confirmed that the Argonaute's officers (p. 255) say Mahé handed his report out to French prisoners in the British squadron 'quand il y fut en parlementaire'. The letter is dated 22 frimaire (13 Dec), per Desbrière p. 173, and gives no date for the visit. The link to the cartels of 29-31 October ('probably') is the drafter's inference. The cartels are well attested: NRS II pp. 159, 208, 269, 285, 290 (Ajax) and 316; James III p. 454; Ferrer pp. 159 and 180 n. 1. None of them names the frigates.",
+      "proposed": "Her captain went out to the British squadron under a flag of truce at some date after the battle (desbriere-annexes p. 255, single source); whether in the cartels of 29-31 October is not known."
+    },
+    {
+      "id": "hermione",
+      "field": "storm.summary (other) / result / date / place",
+      "verdict": "confirmed",
+      "claim": "Out with the Hortense on the 22nd, back between the Puercas and the Galera at 3.30; boats to the Bucentaure that night and to the Algésiras next morning; anchor and cable to the Héros; boats to the Algésiras and Indomptable on the 24th.",
+      "evidence": "Report pp. 245-247 checked. Argus p. 270 lists her at anchor on the 22nd.",
+      "proposed": null
+    },
+    {
+      "id": "hermione",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Sailed with Lamellerie 26 Feb 1806, reached Bordeaux July 1806; wrecked near Brest 1808.",
+      "evidence": "James IV pp. 120 and 166 (checked: the Hortense and Hermione reached Bordeaux). Clowes V p. 387. Troude III p. 524, under 1808: 'Naufragée près de Brest'. WP Hortense-class frigate (fetched): wrecked 18 August 1808 near Trépied, near Brest. Threedecks per the draft.",
+      "proposed": null
+    },
+    {
+      "id": "argus",
+      "field": "name, nation, kind, rate, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Argus, French brig of 16.",
+      "evidence": "Report heading p. 268 ('commandant le brick l'Argus'). State p. 86. Fraser p. 59 ('16'). Ferrer p. 127 ('de diez y seis'). Troude III p. 454: 'brigs de 16' (Argus and Observateur). James III p. 349 (checked, Diamond Rock, May 1805): '16-gun brig-corvette Argus'. Threedecks (fetched): Vigilant class, nominal 16, 16 French 4-pounders in 1799.",
+      "proposed": null
+    },
+    {
+      "id": "argus",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Yves-François Taillard, lieutenant de vaisseau; first names from threedecks only.",
+      "evidence": "Report heading p. 268: 'lieutenant de vaisseau Taillard'; signed on p. 272. Desbrière p. 160. State p. 86. Spanish table p. 100 (image). Fraser p. 59. Troude III p. 454. Threedecks (fetched): 'Lieutenant de Vaisseau Yves François Taillard, 1805-1806'. WP EN Argus names no captain. The first names have a single source, as the draft says.",
+      "proposed": null
+    },
+    {
+      "id": "argus",
+      "field": "station.squadron / station.note",
+      "verdict": "confirmed",
+      "claim": "Abreast the Achille (line of 6 Oct and Spanish table); Gravina's messenger on the 20th; near Gravina at the head of the line in the night; to leeward of the fleet by noon, with the Thémis from about 10.",
+      "evidence": "Page images, pp. 100 and 124. Report p. 269: at 7.15 p.m. Gravina sent her to tell Villeneuve that the Achille had seen 18 ships; by 9.15 p.m. she was back and told the ships astern to form on Gravina. Desbrière p. 165 (checked): Gravina at the head with the Thémis and Argus near him. Desbrière p. 174. Argus p. 269: 'j'étais sous le vent de l'armée' at 12.10.",
+      "proposed": null
+    },
+    {
+      "id": "argus",
+      "field": "battle.summary / battle.result",
+      "verdict": "confirmed",
+      "claim": "Carried Gravina's word to the Argonauta; called under Gravina's stern at 4.45; passed his pilotage order that night; not engaged.",
+      "evidence": "Report pp. 269-270 checked. Single source, as the draft says.",
+      "proposed": null
+    },
+    {
+      "id": "argus",
+      "field": "storm.summary (confidence)",
+      "verdict": "corrected",
+      "claim": "Single source for her movements (confidence medium).",
+      "evidence": "Report pp. 270-272 checked. There is an independent corroboration the draft missed. The Furet's report (p. 177) has the Pluton's commander telling the Héros at about 2.30 p.m. on the 23rd that he had no anchor to give her and had sent a brig to Cádiz to have one prepared. That matches the Argus's account of being sent in by the Pluton for anchors and cables, and the Furet was the only other brig at sea.",
+      "proposed": "Confidence high for 'sent into Cádiz by the Pluton for anchors and cables' (desbriere-annexes pp. 272 and 177); the rest of her movements stay single source."
+    },
+    {
+      "id": "argus",
+      "field": "storm.result / date / place",
+      "verdict": "confirmed",
+      "claim": "Reached Cádiz; 22-24 Oct; Cádiz bay.",
+      "evidence": "Report pp. 270-272: anchored at 5 p.m. on the 23rd in 6 fathoms, then went to the Spanish admiral and was given a letter for the captain of the port.",
+      "proposed": null
+    },
+    {
+      "id": "argus",
+      "field": "launched",
+      "verdict": "corrected",
+      "claim": "1800 (20 July 1800), from WP EN and threedecks; Le Havre, Fouache and Thibaudier.",
+      "evidence": "Threedecks (fetched) gives 20 July 1800 as the date she was acquired, keel laid July 1799, and no launch date, so it does not support a launch on 20 July 1800. Only WP EN (fetched; citing Winfield & Roberts p. 209) gives the launch as 20 July 1800 at Le Havre by Fouache and Thibaudier. Builder and place are confirmed by both.",
+      "proposed": "launched.year 1800: single source (wp-en, citing Winfield & Roberts), confidence low; place Le Havre, two sources."
+    },
+    {
+      "id": "argus",
+      "field": "afterwards (1806)",
+      "verdict": "disputed",
+      "claim": "Slipped out of Cádiz with the Observateur on 27 February 1806 for Cayenne (troude3 pp. 454-455, threedecks, wp-en).",
+      "evidence": "Troude III pp. 454-455 (checked): the two brigs stayed when the frigates sailed on 26 Feb, left on the 27th for Cayenne, and were chased on 3 March; the Observateur was off Tenerife on the 7th. Neither modern source supports this. Threedecks (fetched) and WP EN (fetched; citing Barrey 1907 and London Gazette 15941) both say she sailed from Cayenne with the Observateur on 15 March 1806. They do not mention a departure from Cádiz. The Cádiz departure therefore rests on Troude alone, and the modern date of 15 March conflicts with his timetable.",
+      "proposed": "Left Cádiz with the Observateur on 27 February 1806, bound for Cayenne (troude3 pp. 454-455, single source, medium). Record the threedecks/WP reading: sailed from Cayenne with the Observateur on 15 March 1806."
+    },
+    {
+      "id": "argus",
+      "field": "afterwards (fate) / guns.note",
+      "verdict": "confirmed",
+      "claim": "Condemned and broken up at Cayenne in 1807 (modern only); 14 brass 8-pounders reported by the British in 1807.",
+      "evidence": "WP EN (fetched): condemned and ordered broken up at Cayenne on 31 March 1807, decommissioned 21 April 1807 (Winfield & Roberts p. 209). The British report of her armament comes from the action of 27 January 1807 with the Jason and Favourite (London Gazette 16020, 14 April 1807, p. 479, not read): fourteen brass 8-pounders, crew 120. Threedecks: broken up April 1807. Troude III p. 481 (checked) has her in that action off Guiana on 26 January 1807, escaping into Sainte-Marguerite. Threedecks also gives a crew of 110 on 21 Oct 1805, a datum the draft does not use (single modern source).",
+      "proposed": null
+    },
+    {
+      "id": "themis",
+      "field": "name, nation, kind, rate, launched",
+      "verdict": "confirmed",
+      "claim": "Thémis, frigate with a 12-pounder battery; launched 1799, Rochefort (WP) vs Bayonne (threedecks).",
+      "evidence": "Report heading p. 273. Reille in Desbrière p. 7 (checked): the Sirène and Thémis 'portant du 12'. Threedecks (fetched): 28 x 12-pdr and 12 x 6-pdr, built at Bayonne to Haran's design, launched 1799. WP EN and WP FR (fetched): launched at Rochefort on 13 August 1799, citing Winfield & Roberts p. 131. The variant is correctly recorded at low confidence.",
+      "proposed": null
+    },
+    {
+      "id": "themis",
+      "field": "guns.rated / variants",
+      "verdict": "disputed",
+      "claim": "40 chosen; 'why': 36 is the British rating for a 12-pounder frigate.",
+      "evidence": "Troude III p. 374 (image), a French historian writing from French records, lists her as '36 Thémis'. He gives 46 for the other four frigates. James IV p. 164 and Clowes V p. 387 also give 36 (both checked). Fraser p. 59 and Ferrer p. 127 give 40 (checked). The draft's reason for setting 36 aside, that it is only a British rating, is contradicted by Troude.",
+      "proposed": "Keep 40 as the count of guns as built (28 x 12-pdr + 12 smaller: threedecks, WP), but record 36 with troude3 p. 374 added, and rewrite the 'why': both ratings appear in period and 19th-century sources, French as well as British."
+    },
+    {
+      "id": "themis",
+      "field": "captain.name",
+      "verdict": "disputed",
+      "claim": "Nicolas-Joseph-Pierre Jugan, confidence high (Joseph-Pierre from threedecks only).",
+      "evidence": "The surname is certain: report heading p. 273, state p. 86, Spanish table p. 100, Troude III p. 374, James IV p. 164, Fraser p. 59, Ferrer p. 127. But the report as printed by Desbrière is signed 'M. Jugan' (p. 281, page image checked). No other frigate captain's signature carries a prefix, and an initial M. does not fit 'Nicolas'. James IV p. 164 gives 'Nicolas Jugan' (and repeats it in his 1806 lists). Threedecks gives 'Nicolas Joseph Pierre Jugan' and WP EN copies it.",
+      "proposed": "Surname Jugan, high. First names Nicolas (James, threedecks) at medium and Joseph-Pierre (threedecks only) at low, noting the printed signature 'M. Jugan' (desbriere-annexes p. 281)."
+    },
+    {
+      "id": "themis",
+      "field": "captain.rank",
+      "verdict": "confirmed",
+      "claim": "Capitaine de vaisseau (Desbrière) vs capitaine de frégate (threedecks).",
+      "evidence": "Report heading p. 273: 'capitaine de vaisseau Jugan'. Desbrière pp. 160, 167 n. 2 and 173 n. 1, all from his reports. Threedecks (fetched): Capitaine de Frégate. Correctly recorded at medium.",
+      "proposed": null
+    },
+    {
+      "id": "themis",
+      "field": "station.squadron / station.note",
+      "verdict": "corrected",
+      "claim": "'desbriere-annexes p. 275 (named Gravina's frigate)'.",
+      "evidence": "The statement that she was named Gravina's frigate and took post on his port quarter is on desbriere-annexes p. 274 (the OCR shows the running head '274' before it). Page 275 has the night station 'par sa hanche'. Everything else is confirmed: to windward with the Hermione at daybreak (p. 276); took her post abeam of the Príncipe (p. 276); Desbrière p. 174 (to leeward, about 10, with the Argus); the noon position 36° N, 8°16' W of Paris (p. 276).",
+      "proposed": "Cite desbriere-annexes pp. 274-275."
+    },
+    {
+      "id": "themis",
+      "field": "battle.summary / battle.result",
+      "verdict": "confirmed",
+      "claim": "Signals at 10.30 and 10.40; lost the fight in the smoke after 1 p.m.; called by Gravina about 5 and took the Príncipe in tow; cast off at the harbour mouth; both anchored at 3.30 a.m.",
+      "evidence": "Report pp. 276-278. Argus p. 270. Troude III p. 389. Nicolas VII p. 280. Desbrière pp. 205 and 219. On the draft's citation of 'fraser pp. 244, 246 (Príncipe's journal)': p. 246 is Fraser's own narrative followed by Jugan's report, not the Príncipe's journal; p. 244 was not checked.",
+      "proposed": null
+    },
+    {
+      "id": "themis",
+      "field": "storm.summary (23 Oct, Santa Ana)",
+      "verdict": "missing",
+      "claim": "Took in tow the Santa Ana, which a British ship had let go, and brought her to anchor off Cádiz at 6.",
+      "evidence": "The French reports agree with the draft: Thémis p. 280, Cornélie p. 161 (the British ship let go when it saw itself chased), Rhin p. 212 and Furet p. 177. British witnesses name the ship. The Thunderer's journal (NRS II pp. 291-292) says that on the 23rd both tow ropes were carried away and she took all her people out of the prize. Another log (NRS II p. 280) saw the Thunderer cast off her tow, a dismasted Spanish three-decker, at 3.30 p.m. as the enemy came up. Fraser p. 305 also names the Thunderer. Ferrer p. 160 (checked) gives a different Spanish reading: the Santa Ana's own men rose against the British prize crew, retook her after a short fight, and the Thémis came to protect her and convoyed her into Cádiz bay. Troude III p. 401, not cited by the draft, has the Bucentaure's crew picked up by the boats of the Thémis and the Indomptable.",
+      "proposed": "Name the Thunderer (NRS II pp. 291-292; Fraser p. 305) and record Ferrer's version (the crew rose and retook her) as a Spanish variant."
+    },
+    {
+      "id": "themis",
+      "field": "storm.summary (other) / losses / result",
+      "verdict": "confirmed",
+      "claim": "Out with the Hortense and Hermione on the 22nd and back at noon; boats to the Bucentaure on the 23rd; with the Hortense brought about the Neptuno's recovery; lost an anchor, her launch and two boats.",
+      "evidence": "Report pp. 278-281. Page images of pp. 279 and 281 checked: the Neptuno's crew rose at the approach of the Hortense and Thémis; she lost 'une ancre, ma chaloupe, mon grand et petit canot' and did not know what had become of their crews. The losses rest on a single source, as the draft says.",
+      "proposed": null
+    },
+    {
+      "id": "themis",
+      "field": "afterwards / notFound (later fate)",
+      "verdict": "missing",
+      "claim": "Escaped the Mars in July 1806 into Rochefort (James) or Bordeaux (Clowes); later fate not covered by any period source read.",
+      "evidence": "James IV p. 291 and Clowes V p. 244 (both checked) say the Thémis and the Pénélope escaped from Bordeaux road on 21 January 1808, cruised, passed Gibraltar on 17 March and reached Toulon on 28 March 1808. Threedecks gives the same voyage. This does not settle the 1806 port. Note that James himself only says she 'appears to have entered Rochefort' (IV p. 166) and later has her leaving Bordeaux; so by 1808 she was at Bordeaux, which leans toward Clowes. Her final fate is still not found. The Corfu story in WP is unsourced.",
+      "proposed": "Add to the notes: she left Bordeaux with the Pénélope on 21 January 1808 and reached Toulon on 28 March 1808 (james4 p. 291; clowes5 p. 244). Final fate still not found."
+    }
+  ],
+  "sources": {
+    "troude3": {
+      "cite": "O. Troude, Batailles navales de la France, vol. III, Paris 1867: p. 374 (Trafalgar order of battle, frigates 'de 46' and Thémis 36), p. 389, p. 401, pp. 454-455, p. 471, p. 481, p. 524",
+      "url": "https://archive.org/details/bataillesnavale03trougoog"
+    },
+    "nrs2-ajax": {
+      "cite": "T. Sturges Jackson (ed.), Logs of the Great Sea Fights, vol. II (NRS XVIII), 1900: log of HMS Ajax (master David Donaldson), p. 290",
+      "url": "https://archive.org/details/logsofgreatseaf02jack"
+    },
+    "nrs2-thunderer": {
+      "cite": "Same, journal of HMS Thunderer (master Robert Cocks), pp. 291-292",
+      "url": "https://archive.org/details/logsofgreatseaf02jack"
+    },
+    "clowes5-246": {
+      "cite": "W. L. Clowes, The Royal Navy, vol. V, 1900, p. 246 and n. 2 (Rosily's squadron, including the Cornélie, surrenders at Cádiz, 14 June 1808); p. 244 (Thémis and Pénélope from Bordeaux to Toulon, 1808)",
+      "url": "https://archive.org/details/royalnavyhistory05clowuoft"
+    },
+    "james4-291": {
+      "cite": "William James, The Naval History of Great Britain, new ed. 1902, vol. IV, p. 291 (Thémis and Pénélope escape from Bordeaux road, 21 January 1808)",
+      "url": "https://archive.org/details/navalhistoryofgr04jameuoft"
+    },
+    "wp-en:French brig Argus (1800)": {
+      "cite": "Wikipedia (EN), French brig Argus (1800), fetched 18 Nov 2026: launch 20 July 1800 at Le Havre; sailed from Cayenne with the Observateur 15 March 1806; condemned at Cayenne 31 March 1807",
+      "url": "https://en.wikipedia.org/wiki/French_brig_Argus_(1800)"
+    }
+  },
+  "summary": "Checked every ship against the French reports in Desbrière's annexes (read in full in the OCR, with page images for pp. 100, 124, 279 and 281), Troude III, James III-IV, Clowes V, Fraser, Ferrer, Nicolas VII, NRS II, the Roll, threedecks and Wikipedia. The draft is careful and mostly accurate: names, captains, ranks, stations and storm narratives match the reports page by page, and single-source facts are mostly flagged. The main miss: Troude III p. 374, a page the draft cites for captains, rates the four 18-pounder frigates as 46 and the Thémis as 36. That reading is absent, and it overturns the draft's reason for rejecting 36 for the Thémis. Smaller faults: wrong citations (the Clowes page for the Cornélie's 1808 seizure, the Roll's page, Clowes listed under the wrong date for the Rhin's capture, 'Orion' for the Ajax's log, p. 275 for p. 274); the Rhin's 46 guns in 1806 presented as fact although it is an inference; the 'inner anchorage' for the Furet overstated; a speculative date for Mahé's flag of truce; modern sources cited for the Argus's launch and her 1806 departure from Cádiz although they do not support them. Readings missing: the Hermione's own claim to have closed the Neptuno; the Argonaute tow dispute; Ferrer's version of the Santa Ana's recapture and the Thunderer as the ship that cast her off; the Thémis signing 'M. Jugan'; the Thémis at Bordeaux and Toulon in 1808; a corroboration that raises the Argus's errand into Cádiz to two sources. Not re-checked: the launch data and deck counts of the Rhin and the Hermione's guns note (modern only), and Fraser p. 244."
+}

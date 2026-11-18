@@ -1,0 +1,2625 @@
+{
+  "patches": [
+    {
+      "file": "gb-weather",
+      "id": "victory",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "victory",
+      "op": "set",
+      "path": "facts.17",
+      "before": {
+        "field": "station.of",
+        "value": "11 (plus Africa coming in separately)",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium",
+        "note": "Beatty counts 14 in the weather line (beatty p. 14); see groupNotes."
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12 (11 in the wake, plus the Africa coming in separately)",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium",
+        "note": "Beatty counts 14 in the weather line (beatty p. 14); see groupNotes."
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "set",
+      "path": "facts.13",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "neptune-gb",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "neptune-gb",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "conqueror",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "conqueror",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "leviathan",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "leviathan",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "britannia",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "britannia",
+      "op": "set",
+      "path": "facts.15",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "ajax",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "ajax",
+      "op": "set",
+      "path": "facts.14",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "orion",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "orion",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "agamemnon",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "agamemnon",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "minotaur",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "minotaur",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "spartiate",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "spartiate",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "africa",
+      "op": "set",
+      "path": "station.of",
+      "before": 11,
+      "after": 12,
+      "why": "Nelson's column numbered 12 in every ship list, the Africa included (she is counted last, though not in the wake, as the lee column counts the Prince); 'of' is the column's count, as in formation-gb.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list: twelve under the van)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "africa",
+      "op": "set",
+      "path": "facts.11",
+      "before": {
+        "field": "station.of",
+        "value": "11",
+        "sources": ["nicolas7 p. 215", "nrs2 p. 215"],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.of",
+        "value": "12",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 pp. 215-216 (Barclay's list)",
+          "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed count (11 to 12), with its witnesses.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-216 (Barclay's list)",
+        "corbett pp. 355-356 (Nelson 12, Collingwood 15)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "africa",
+      "op": "set",
+      "path": "station.place",
+      "before": null,
+      "after": 12,
+      "why": "Counted 12th and last of Nelson's column, as in Collingwood's and Barclay's lists and formation-gb; she was not in the wake, which the note says.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 p. 216 (Barclay's list)",
+        "corbett frontispiece (Harbin plan key: last)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "africa",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "station.place",
+        "value": "12 (last of the column in the lists; never in its wake)",
+        "sources": [
+          "nicolas7 p. 215 (Collingwood's list)",
+          "nrs2 p. 216 (Barclay's list)",
+          "corbett frontispiece (Harbin plan key)"
+        ],
+        "confidence": "medium",
+        "note": "A count, not a station: she came down alone from the north along the enemy's van. James's order of bearing down puts her seventh (james3 p. 442n)."
+      },
+      "why": "Fact for the new place, with its witnesses.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 216", "james3 p. 442n"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "africa",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Nelson's (weather) column, but coming in separately from the north",
+      "after": "Nelson's (weather) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. Her separate approach is in the note.",
+      "sources": [
+        "nicolas7 p. 215 (Collingwood's list)",
+        "nrs2 pp. 215-217 (Barclay's list)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "africa",
+      "op": "set",
+      "path": "facts.23",
+      "before": {
+        "field": "station.squadron",
+        "value": "Nelson's (weather) column, but coming in separately from the north",
+        "sources": ["nicolas7 p. 215", "james3 p. 428", "desbriere p. 211"],
+        "confidence": "high"
+      },
+      "after": {
+        "field": "station.squadron",
+        "value": "Nelson's (weather) column",
+        "sources": ["nicolas7 p. 215", "james3 p. 428", "desbriere p. 211"],
+        "confidence": "high"
+      },
+      "why": "Fact value matched to the station's squadron label; her approach from the north is in station.note.",
+      "sources": ["nicolas7 p. 215", "james3 p. 428", "desbriere p. 211"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "africa",
+      "op": "set",
+      "path": "variants.1.chosen",
+      "before": "weather column, place left null",
+      "after": "weather column, counted 12th and last, though never in its wake",
+      "why": "Reconciled with formation-gb: she is counted, so that the column numbers 12 as every list gives it.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 216", "corbett pp. 355-356"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "africa",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "She fought with Nelson's column but never sailed in its line; her planned station is not documented in anything read.",
+      "after": "She fought with Nelson's column but never sailed in its line, and her planned station is not documented in anything read. She is counted 12th and last, as in Collingwood's list and the Britannia's (Barclay's) list, so that the column numbers 12 as every list gives it; James's order of bearing down puts her seventh.",
+      "why": "Reason updated for the new choice.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 216", "james3 p. 442n"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "africa",
+      "op": "set",
+      "path": "station.note",
+      "before": "She parted from the fleet in the night of 20-21 October, apparently missing the 8 p.m. signal to wear and holding on to the north (Corbett). At 6 a.m. Cape Trafalgar bore SE 8 or 9 leagues; at 8 the body of the enemy bore south and the British fleet SW by W (her journal). Collingwood saw her 'stood into the fleet to the northward' about 11 a.m. When firing began she was broad on Victory's larboard beam, nearly abreast of the allied van (James). Nicolas says she had been sent to look out; Corbett rejects this.",
+      "after": "She parted from the fleet in the night of 20-21 October, apparently missing the 8 p.m. signal to wear and holding on to the north (Corbett). At 6 a.m. Cape Trafalgar bore SE 8 or 9 leagues; at 8 the body of the enemy bore south and the British fleet SW by W (her journal). Collingwood saw her 'stood into the fleet to the northward' about 11 a.m. When firing began she was broad on Victory's larboard beam, nearly abreast of the allied van (James). Nicolas says she had been sent to look out; Corbett rejects this. She is counted 12th and last of the column, as in Collingwood's and the Britannia's lists; James's order of bearing down puts her seventh.",
+      "why": "Summary of the place readings recorded in formation-gb.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 216", "james3 p. 442n"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "conqueror",
+      "op": "set",
+      "path": "variants.0.readings",
+      "before": [
+        {
+          "value": "4 (Leviathan 5)",
+          "sources": [
+            "nicolas7 p. 215",
+            "nicolas7 p. 150",
+            "nrs2 p. 215",
+            "navchron14 p. 410",
+            "james3 pp. 392, 426 (station)"
+          ]
+        },
+        {
+          "value": "5 (Leviathan 4)",
+          "sources": [
+            "james3 p. 427 (at 1.45)",
+            "james3 p. 442n (order of bearing down)",
+            "desbriere p. 211 ('Ce dernier suivit le Leviathan')",
+            "wp-en:Battle of Trafalgar order of battle"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": "4 (Leviathan 5)",
+          "sources": [
+            "nicolas7 p. 215",
+            "nicolas7 p. 150",
+            "nrs2 p. 215",
+            "navchron14 p. 410",
+            "james3 pp. 392, 426 (station)"
+          ]
+        },
+        {
+          "value": "5 (Leviathan 4)",
+          "sources": [
+            "james3 p. 427 (at 1.45)",
+            "desbriere p. 211 ('Ce dernier suivit le Leviathan')",
+            "wp-en:Battle of Trafalgar order of battle"
+          ]
+        },
+        {
+          "value": "6 (after Leviathan and Britannia: James's order of bearing down)",
+          "sources": [
+            "james3 p. 442n (table of losses)",
+            "clowes5 p. 131 (follows James)"
+          ]
+        }
+      ],
+      "why": "James's table of losses, ranged in the order of bearing down, has Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror: she is sixth there, not fifth (checked in the OCR of james3 p. 442-443n); formation-gb records the same.",
+      "sources": ["james3 pp. 442-443n", "clowes5 p. 131"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "conqueror",
+      "op": "set",
+      "path": "station.note",
+      "before": "Astern of Nelson at daylight (Corbett). Fourth in Collingwood's and Barclay's lists and in the Naval Chronicle, with Leviathan fifth (James: Leviathan's 'station astern of the Conqueror'). After about 11.30 Leviathan crowded sail and came up abreast of her, and by about 1.45 Leviathan was ahead of her, in Neptune's wake (James). At noon her log has Victory east one mile and the enemy east two miles.",
+      "after": "Astern of Nelson at daylight (Corbett). Fourth in Collingwood's and Barclay's lists and in the Naval Chronicle, with Leviathan fifth (James: Leviathan's 'station astern of the Conqueror'). After about 11.30 Leviathan crowded sail and came up abreast of her, and by about 1.45 Leviathan was ahead of her, in Neptune's wake (James). At noon her log has Victory east one mile and the enemy east two miles. James's table, in the order of bearing down, puts her sixth, after Leviathan and Britannia.",
+      "why": "Summary of the James reading recorded in formation-gb.",
+      "sources": ["james3 p. 442n"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "royal-sovereign",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood); no. 3 of the rear squadron in both paper orders of sailing: the signed order of 10 October, where she already flies Collingwood's flag, and Nicolas's undated copy, where no captain is named for her",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "royal-sovereign",
+      "op": "set",
+      "path": "station.note",
+      "before": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon she bore roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern (James) or two cables astern (Belleisle's log). Every source puts her first.",
+      "after": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon she bore roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern (James) or two cables astern (Belleisle's log). Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "royal-sovereign",
+      "op": "set",
+      "path": "facts.34.field",
+      "before": "station.squadron",
+      "after": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": ["corbett 353", "nicolas7 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "belleisle",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood). In neither paper order: she joined on 10 October and, by Corbett's reading, was given the empty fifth place of the rear squadron; before the battle she was one of the fast ships of the chain between the frigates and the fleet",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "belleisle",
+      "op": "set",
+      "path": "station.note",
+      "before": "At daylight her log puts the enemy east, about 9 miles; at 8, south-east, 6 miles. At 9.20 the Royal Sovereign signalled her and the Tonnant to exchange places, because the Tonnant could not keep up, and then ordered her to bear SW of the flagship. About noon she was the Royal Sovereign's next astern: two cables off by her own log, three-quarters of a mile by James. The Gazette list puts the Mars second and the Belleisle third.",
+      "after": "At daylight her log puts the enemy east, about 9 miles; at 8, south-east, 6 miles. At 9.20 the Royal Sovereign signalled her and the Tonnant to exchange places, because the Tonnant could not keep up, and then ordered her to bear SW of the flagship. About noon she was the Royal Sovereign's next astern: two cables off by her own log, three-quarters of a mile by James. The Gazette list puts the Mars second and the Belleisle third. She is in neither paper order of sailing: she joined on 10 October and, by Corbett's reading, was given the empty fifth place of the rear squadron; before the battle she was one of the fast ships of the chain between the frigates and the fleet.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "belleisle",
+      "op": "set",
+      "path": "facts.28.field",
+      "before": "station.squadron (fifth place; inshore chain)",
+      "after": "station.note (fifth place; inshore chain)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "corbett 355 (fifth place)",
+        "corbett 357 (added to the connecting line when she arrived)",
+        "james3 389 (on the evening of the 19th one of six ships sent ahead toward the Straits)"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "mars",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood); no. 2 of the rear squadron in both paper orders of sailing (Nicolas's copy and the signed order of 10 October); also one of Duff's inshore ships linking the frigates to the fleet",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "mars",
+      "op": "set",
+      "path": "station.note",
+      "before": "At 4 a.m. her log has the Victory WSW, 3 or 4 miles; at daylight the enemy was on her lee beam. At about 10 a.m. (10.05 by her log as printed in NRS II; 9.05 in Nicolas's printing of the same log) the Victory signalled her to lead the lee division (her station in the order of battle, since the Prince had dropped astern), but Collingwood kept the lead. By noon she was third, astern of the Belleisle; the Gazette list puts her second.",
+      "after": "At 4 a.m. her log has the Victory WSW, 3 or 4 miles; at daylight the enemy was on her lee beam. At about 10 a.m. (10.05 by her log as printed in NRS II; 9.05 in Nicolas's printing of the same log) the Victory signalled her to lead the lee division (her station in the order of battle, since the Prince had dropped astern), but Collingwood kept the lead. By noon she was third, astern of the Belleisle; the Gazette list puts her second. On paper she was no. 2 of the rear squadron in both orders of sailing (Nicolas's copy and the signed order of 10 October), and one of Duff's inshore ships linking the frigates to the fleet.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "mars",
+      "op": "set",
+      "path": "facts.14.field",
+      "before": "station.squadron (no. 2 in the order of sailing; connecting ship)",
+      "after": "station.note (no. 2 in the order of sailing; connecting ship)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "nicolas7 94",
+        "corbett 353 (signed order of 10 Oct)",
+        "corbett 357 (Duff's inshore squadron)",
+        "james3 389 (with the Defence and Agamemnon formed the chain between the Euryalus and the Victory on 19 Oct)"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "tonnant",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood); no. 4 of the rear squadron in both paper orders of sailing, i.e. Collingwood's next astern on paper",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "tonnant",
+      "op": "set",
+      "path": "station.note",
+      "before": "Her journal has the enemy ESE at daylight. She was Collingwood's appointed second astern, but at 9.20 the Royal Sovereign ordered her and the Belleisle to exchange places because she could not keep up (about two knots, by her log as read by Corbett). About noon she was fourth, astern of the Belleisle and the Mars; all lists agree.",
+      "after": "Her journal has the enemy ESE at daylight. She was Collingwood's appointed second astern, but at 9.20 the Royal Sovereign ordered her and the Belleisle to exchange places because she could not keep up (about two knots, by her log as read by Corbett). About noon she was fourth, astern of the Belleisle and the Mars; all lists agree. On paper she was no. 4 of the rear squadron in both orders of sailing, Collingwood's next astern.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "tonnant",
+      "op": "set",
+      "path": "facts.16.field",
+      "before": "station.squadron (no. 4 on paper)",
+      "after": "station.note (no. 4 on paper)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "nicolas7 94",
+        "corbett 353 (signed order of 10 Oct)",
+        "corbett 371 (his true second, the Tonnant)"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "bellerophon",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood); no. 5 of the rear squadron in Nicolas's undated copy of the order of sailing, no. 6 in the signed order of 10 October (where no. 5 was blank) and in Corbett's probable battle order",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "bellerophon",
+      "op": "set",
+      "path": "station.note",
+      "before": "Her journal has the enemy ENE at daylight. She bore down as the Tonnant's second astern but some distance behind her in the light wind, and broke the line about fifteen minutes after the Tonnant. All lists put her fifth.",
+      "after": "Her journal has the enemy ENE at daylight. She bore down as the Tonnant's second astern but some distance behind her in the light wind, and broke the line about fifteen minutes after the Tonnant. All lists put her fifth. On paper she was no. 5 of the rear squadron in Nicolas's undated copy of the order of sailing, and no. 6 in the signed order of 10 October (where no. 5 was blank) and in Corbett's probable battle order.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "bellerophon",
+      "op": "set",
+      "path": "facts.14.field",
+      "before": "station.squadron",
+      "after": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": ["nicolas7 94", "corbett 353", "corbett 354"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "colossus",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood); no. 6 of the rear squadron in Nicolas's undated copy, no. 7 in the signed order of 10 October and in Corbett's probable order; one of Duff's inshore squadron",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "colossus",
+      "op": "set",
+      "path": "station.note",
+      "before": "At daylight her journal has the enemy ESE, 6 miles, and the rest of the British fleet on her weather bow: as one of the inshore ships she had to make all sail to close her column. At 12.10 she took her station between the Bellerophon and the Achille. All lists put her sixth.",
+      "after": "At daylight her journal has the enemy ESE, 6 miles, and the rest of the British fleet on her weather bow: as one of the inshore ships she had to make all sail to close her column. At 12.10 she took her station between the Bellerophon and the Achille. All lists put her sixth. On paper she was no. 6 of the rear squadron in Nicolas's undated copy, and no. 7 in the signed order of 10 October and in Corbett's probable order; she was one of Duff's inshore squadron.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "colossus",
+      "op": "set",
+      "path": "facts.15.field",
+      "before": "station.squadron",
+      "after": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "nicolas7 94",
+        "corbett 353-354",
+        "corbett 357",
+        "james3 389 (repeated the signal that the enemy was at sea, 19 Oct)"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "achille-gb",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood); no. 7 of the rear squadron in Nicolas's undated copy, no. 8 in the signed order of 10 October and in Corbett's probable order",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "achille-gb",
+      "op": "set",
+      "path": "station.note",
+      "before": "Her log has the combined fleet east at daylight. A good sailer, she came down close astern of the Colossus and was in action a few minutes after her. All lists put her seventh.",
+      "after": "Her log has the combined fleet east at daylight. A good sailer, she came down close astern of the Colossus and was in action a few minutes after her. All lists put her seventh. On paper she was no. 7 of the rear squadron in Nicolas's undated copy, and no. 8 in the signed order of 10 October and in Corbett's probable order.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "achille-gb",
+      "op": "set",
+      "path": "facts.14.field",
+      "before": "station.squadron",
+      "after": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": ["nicolas7 94", "corbett 353", "corbett 354"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "dreadnought",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood). Collingwood's flagship until about 10 October: no. 17 with his flag in Nicolas's undated copy of the order of sailing, no. 20 without it in the signed order of 10 October; Corbett's probable battle order makes her no. 9, heading Collingwood's second division, as on the plan in Nicolas",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "dreadnought",
+      "op": "set",
+      "path": "station.note",
+      "before": "A slow three-decker, told on 19 October to keep station as best she could. At 8 a.m. her log has the Victory NE and the enemy ENE, 6-7 miles; she made about one knot until 10 and two by noon. Her place is uncertain: 8th after the Achille (James; Corbett, from the Nicolas plan), 11th (modern Wikipedia table) or last, 15th (the Gazette list and Nicolas's text).",
+      "after": "A slow three-decker, told on 19 October to keep station as best she could. At 8 a.m. her log has the Victory NE and the enemy ENE, 6-7 miles; she made about one knot until 10 and two by noon. Her place is uncertain: 8th after the Achille (James; Corbett, from the Nicolas plan), 11th (modern Wikipedia table) or last, 15th (the Gazette list and Nicolas's text). The Britannia's list puts her 13th and the Harbin plan 14th. She had been Collingwood's flagship until about 10 October: no. 17 with his flag in Nicolas's undated copy of the order of sailing, no. 20 without it in the signed order of 10 October; Corbett's probable battle order makes her no. 9, heading Collingwood's second division, as on the plan in Nicolas.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "dreadnought",
+      "op": "set",
+      "path": "facts.14.field",
+      "before": "station.squadron",
+      "after": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "nicolas7 94",
+        "nicolas7 95 (Nelson to Collingwood, 8 and 9 Oct: change into the Royal Sovereign at leisure)",
+        "corbett 353",
+        "corbett 354 and n",
+        "corbett 453"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "dreadnought",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "station.note (other lists)",
+        "value": "13th in the Britannia's (Barclay's) list; 14th in the Harbin plan",
+        "sources": [
+          "nrs2 p. 217 (Barclay's list)",
+          "corbett frontispiece (Harbin plan key)"
+        ],
+        "confidence": "medium",
+        "note": "Two lists of the lee rear recorded in formation-gb (lee.order8to15)."
+      },
+      "why": "Fact for the readings added to the note.",
+      "sources": ["nrs2 p. 217", "corbett frontispiece"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "polyphemus",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood)",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 217"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "revenge",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood)",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 217"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "swiftsure-gb",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood)",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 217"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "defiance",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood)",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 217"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "thunderer",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood)",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 217"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "defence",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood)",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 217"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "prince",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "lee column (Collingwood); nominally leader of the lee squadron in Nelson's order of battle",
+      "after": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. Her nominal lead of the lee squadron in Nelson's order is already in the note.",
+      "sources": ["nicolas7 p. 215", "nrs2 p. 217"]
+    },
+    {
+      "file": "gb-small",
+      "id": "euryalus",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "No place in either column. Collingwood's printed order of attack lists the frigates, schooner and cutter at the foot of the van (weather) column.",
+      "after": null,
+      "why": "No squadron: the small craft were in neither column (formation-gb gives null); the field held a sentence about Collingwood's list, now in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215"]
+    },
+    {
+      "file": "gb-small",
+      "id": "euryalus",
+      "op": "set",
+      "path": "station.note",
+      "before": "At first light she lay between the fleets, the enemy's main body 5–6 miles ESE of her and the British fleet WSW. From about 8.05 she kept on the Victory's larboard (north) quarter, repeating the admiral's signals. The Harbin manuscript plan draws her close on the north side of the weather column, abreast its fourth ship; The Trafalgar Roll puts her to windward of the weather column. From about 3 p.m. (her clock) she was beside the Royal Sovereign, in the lee column's fight, towing her.",
+      "after": "At first light she lay between the fleets, the enemy's main body 5–6 miles ESE of her and the British fleet WSW. From about 8.05 she kept on the Victory's larboard (north) quarter, repeating the admiral's signals. The Harbin manuscript plan draws her close on the north side of the weather column, abreast its fourth ship; The Trafalgar Roll puts her to windward of the weather column. From about 3 p.m. (her clock) she was beside the Royal Sovereign, in the lee column's fight, towing her. Collingwood's printed list of the order of attack names her, with the other frigates, the schooner and the cutter, at the foot of the van (weather) column; it is a list, not a station.",
+      "why": "The sentence the squadron field carried, kept in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "euryalus",
+      "op": "set",
+      "path": "facts.12.field",
+      "before": "station.squadron",
+      "after": "station.note (Collingwood's list)",
+      "why": "The fact is about Collingwood's list, now in the note; squadron is null.",
+      "sources": [
+        "gazette-15858 (the original issue: all six small ships under VAN, after the Africa)",
+        "nicolas7 p. 215",
+        "navchron14 p. 423"
+      ]
+    },
+    {
+      "file": "gb-small",
+      "id": "phoebe",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "No place in either column. Listed at the foot of the van (weather) column in Collingwood's printed order of attack.",
+      "after": null,
+      "why": "No squadron: the small craft were in neither column (formation-gb gives null); the field held a sentence about Collingwood's list, now in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215"]
+    },
+    {
+      "file": "gb-small",
+      "id": "phoebe",
+      "op": "set",
+      "path": "station.note",
+      "before": "At 5.40 a.m. she had the enemy to leeward; she wore at 6.30 and bore down with the fleet under royals and studding sails. At noon San Sebastián bore N 22 E, 6 or 7 leagues, and the British van was nearly within gunshot of the enemy's centre. The Harbin manuscript plan draws her (no. 2) well out on the north side of the weather column, abreast its seventh ship; The Trafalgar Roll puts her to windward of the weather column. Just after noon she came to the wind on the starboard tack.",
+      "after": "At 5.40 a.m. she had the enemy to leeward; she wore at 6.30 and bore down with the fleet under royals and studding sails. At noon San Sebastián bore N 22 E, 6 or 7 leagues, and the British van was nearly within gunshot of the enemy's centre. The Harbin manuscript plan draws her (no. 2) well out on the north side of the weather column, abreast its seventh ship; The Trafalgar Roll puts her to windward of the weather column. Just after noon she came to the wind on the starboard tack. Collingwood's printed list of the order of attack names her, with the other frigates, the schooner and the cutter, at the foot of the van (weather) column; it is a list, not a station.",
+      "why": "The sentence the squadron field carried, kept in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "phoebe",
+      "op": "set",
+      "path": "facts.9.field",
+      "before": "station.squadron",
+      "after": "station.note (Collingwood's list)",
+      "why": "The fact is about Collingwood's list, now in the note; squadron is null.",
+      "sources": ["nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "sirius",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "No place in either column. Listed at the foot of the van (weather) column in Collingwood's printed order of attack.",
+      "after": null,
+      "why": "No squadron: the small craft were in neither column (formation-gb gives null); the field held a sentence about Collingwood's list, now in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215"]
+    },
+    {
+      "file": "gb-small",
+      "id": "sirius",
+      "op": "set",
+      "path": "station.note",
+      "before": "In the night she kept about 4 miles west of the enemy; at 5.10 she bore up to close them, and at daylight she lay between the fleets, the enemy to leeward and the British to windward. At 8 she hove to about a mile from the Victory while her captain went aboard. At noon her log puts 'the Admiral' NW of her, 1 mile, which would place her a little ahead and to the south of the Victory. The Harbin manuscript plan instead draws her (no. 3) well out on the north side of the weather column, and The Trafalgar Roll puts her to windward of it.",
+      "after": "In the night she kept about 4 miles west of the enemy; at 5.10 she bore up to close them, and at daylight she lay between the fleets, the enemy to leeward and the British to windward. At 8 she hove to about a mile from the Victory while her captain went aboard. At noon her log puts 'the Admiral' NW of her, 1 mile, which would place her a little ahead and to the south of the Victory. The Harbin manuscript plan instead draws her (no. 3) well out on the north side of the weather column, and The Trafalgar Roll puts her to windward of it. Collingwood's printed list of the order of attack names her, with the other frigates, the schooner and the cutter, at the foot of the van (weather) column; it is a list, not a station.",
+      "why": "The sentence the squadron field carried, kept in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "sirius",
+      "op": "set",
+      "path": "facts.9.field",
+      "before": "station.squadron",
+      "after": "station.note (Collingwood's list)",
+      "why": "The fact is about Collingwood's list, now in the note; squadron is null.",
+      "sources": ["nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "naiad",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "No place in either column. Listed at the foot of the van (weather) column in Collingwood's printed order of attack.",
+      "after": null,
+      "why": "No squadron: the small craft were in neither column (formation-gb gives null); the field held a sentence about Collingwood's list, now in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215"]
+    },
+    {
+      "file": "gb-small",
+      "id": "naiad",
+      "op": "set",
+      "path": "station.note",
+      "before": "At daylight the British fleet was ahead of her and the enemy's line bore SSE to E; she followed under all sail. At noon the enemy's centre bore ESE, about 6 miles. The Harbin manuscript plan draws her (no. 4) astern of the weather column, and The Trafalgar Roll puts her to windward of it. At 3.35 she bore down into the lee column's fight to tow the Belleisle.",
+      "after": "At daylight the British fleet was ahead of her and the enemy's line bore SSE to E; she followed under all sail. At noon the enemy's centre bore ESE, about 6 miles. The Harbin manuscript plan draws her (no. 4) astern of the weather column, and The Trafalgar Roll puts her to windward of it. At 3.35 she bore down into the lee column's fight to tow the Belleisle. Collingwood's printed list of the order of attack names her, with the other frigates, the schooner and the cutter, at the foot of the van (weather) column; it is a list, not a station.",
+      "why": "The sentence the squadron field carried, kept in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "naiad",
+      "op": "set",
+      "path": "facts.8.field",
+      "before": "station.squadron",
+      "after": "station.note (Collingwood's list)",
+      "why": "The fact is about Collingwood's list, now in the note; squadron is null.",
+      "sources": ["nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "pickle",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "No place in either column. Listed at the foot of the van (weather) column in Collingwood's printed order of attack.",
+      "after": null,
+      "why": "No squadron: the small craft were in neither column (formation-gb gives null); the field held a sentence about Collingwood's list, now in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215"]
+    },
+    {
+      "file": "gb-small",
+      "id": "pickle",
+      "op": "set",
+      "path": "station.note",
+      "before": "On the morning of the 19th Blackwood sent her off Cape Spartel to warn British ships that the enemy was out; by the afternoon of the 20th she was back with the inshore frigates, reconnoitring the enemy. In the night she kept with the Sirius between the fleets; at 1.30 a.m. she hove to with the enemy ENE and the Commander-in-Chief SW by W. At 8 the enemy bore E, 4 or 5 leagues, and the Commander-in-Chief WSW (2 or 3 leagues in Nicolas's printing), so she was then ahead of the British fleet towards the enemy. The Harbin manuscript plan draws her (no. 5) between the two columns; The Trafalgar Roll puts her to windward of the weather column.",
+      "after": "On the morning of the 19th Blackwood sent her off Cape Spartel to warn British ships that the enemy was out; by the afternoon of the 20th she was back with the inshore frigates, reconnoitring the enemy. In the night she kept with the Sirius between the fleets; at 1.30 a.m. she hove to with the enemy ENE and the Commander-in-Chief SW by W. At 8 the enemy bore E, 4 or 5 leagues, and the Commander-in-Chief WSW (2 or 3 leagues in Nicolas's printing), so she was then ahead of the British fleet towards the enemy. The Harbin manuscript plan draws her (no. 5) between the two columns; The Trafalgar Roll puts her to windward of the weather column. Collingwood's printed list of the order of attack names her, with the frigates and the cutter, at the foot of the van (weather) column; it is a list, not a station.",
+      "why": "The sentence the squadron field carried, kept in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "pickle",
+      "op": "set",
+      "path": "facts.11.field",
+      "before": "station.squadron",
+      "after": "station.note (Collingwood's list)",
+      "why": "The fact is about Collingwood's list, now in the note; squadron is null.",
+      "sources": ["nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "entreprenante",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "No place in either column. Listed at the foot of the van (weather) column in Collingwood's printed order of attack.",
+      "after": null,
+      "why": "No squadron: the small craft were in neither column (formation-gb gives null); the field held a sentence about Collingwood's list, now in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215"]
+    },
+    {
+      "file": "gb-small",
+      "id": "entreprenante",
+      "op": "set",
+      "path": "station.note",
+      "before": "At daylight she was with the British fleet and counted 35 enemy sail to the east, all taken for ships of the line. Her log gives no position for the approach. The Harbin manuscript plan draws her (no. 6) between the columns, astern of the Pickle and nearer Collingwood's line; The Trafalgar Roll puts her to windward of the weather column. A modern article has her with the lee column, reading Collingwood's printed list differently.",
+      "after": "At daylight she was with the British fleet and counted 35 enemy sail to the east, all taken for ships of the line. Her log gives no position for the approach. The Harbin manuscript plan draws her (no. 6) between the columns, astern of the Pickle and nearer Collingwood's line; The Trafalgar Roll puts her to windward of the weather column. A modern article has her with the lee column, reading Collingwood's printed list differently. Collingwood's printed list of the order of attack names her, with the frigates and the schooner, last at the foot of the van (weather) column; it is a list, not a station.",
+      "why": "The sentence the squadron field carried, kept in the note.",
+      "sources": ["gazette-15858", "nicolas7 p. 215", "navchron14 p. 423"]
+    },
+    {
+      "file": "gb-small",
+      "id": "entreprenante",
+      "op": "set",
+      "path": "facts.11.field",
+      "before": "station.squadron",
+      "after": "station.note (Collingwood's list)",
+      "why": "The fact is about Collingwood's list, now in the note; squadron is null.",
+      "sources": [
+        "gazette-15858 (the original issue: under VAN, last of the six)",
+        "nicolas7 p. 215",
+        "navchron14 p. 423"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "scipion",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "3e escadre (Dumanoir), the rear squadron of the natural order, which led after the wear",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "scipion",
+      "op": "set",
+      "path": "facts.7.value",
+      "before": "3e escadre (Dumanoir)",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser pp. 57–58"]
+    },
+    {
+      "file": "fr-a",
+      "id": "scipion",
+      "op": "set",
+      "path": "station.note",
+      "before": "On the night of 20–21 October she kept near the Formidable, between her and the Bucentaure, on Dumanoir's orders, and when he closed up ahead of the flagship she took post ahead of him. About noon she was second in the line, directly astern of the Spanish Neptuno, the Rayo having fallen to leeward; from about 10.10 a.m. the Intrépide kept station astern of her. Every list read puts her second.",
+      "after": "On the night of 20–21 October she kept near the Formidable, between her and the Bucentaure, on Dumanoir's orders, and when he closed up ahead of the flagship she took post ahead of him. About noon she was second in the line, directly astern of the Spanish Neptuno, the Rayo having fallen to leeward; from about 10.10 a.m. the Intrépide kept station astern of her. Every list read puts her second. Her squadron, the rear of the natural order of 6 October, led the line after the wear.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "file": "fr-a",
+      "id": "intrepide",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "2e escadre (Alava), the van squadron of the natural order; she was its head ship in the reversed list of 6 October",
+      "after": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "intrepide",
+      "op": "set",
+      "path": "facts.8.value",
+      "before": "2e escadre (Alava)",
+      "after": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "fraser p. 57",
+        "desbriere p. 172"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "intrepide",
+      "op": "set",
+      "path": "station.note",
+      "before": "During the night she came up close astern of the Bucentaure. After the wear she found herself abeam of the Formidable, and Dumanoir told her to take station astern of the Scipion, which she did about 10 a.m. So at noon she was third in the line, among the ships of the 3e escadre, far from her own squadron.",
+      "after": "During the night she came up close astern of the Bucentaure. After the wear she found herself abeam of the Formidable, and Dumanoir told her to take station astern of the Scipion, which she did about 10 a.m. So at noon she was third in the line, among the ships of the 3e escadre, far from her own squadron. She belonged to the 2nd squadron, the van of the natural order, and was its head ship in the reversed order of 6 October.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "file": "fr-a",
+      "id": "formidable",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "3e escadre (Dumanoir), flagship",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "formidable",
+      "op": "set",
+      "path": "facts.7.value",
+      "before": "3e escadre, flagship",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 58"]
+    },
+    {
+      "file": "fr-a",
+      "id": "duguay-trouin",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "3e escadre (Dumanoir)",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "duguay-trouin",
+      "op": "set",
+      "path": "facts.7.value",
+      "before": "3e escadre",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 58"]
+    },
+    {
+      "file": "fr-a",
+      "id": "mont-blanc",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "3e escadre (Dumanoir)",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "mont-blanc",
+      "op": "set",
+      "path": "facts.6.value",
+      "before": "3e escadre",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 58"]
+    },
+    {
+      "file": "fr-a",
+      "id": "heros",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "1re escadre (Villeneuve), the centre",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "heros",
+      "op": "set",
+      "path": "facts.7.value",
+      "before": "1re escadre",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 57"]
+    },
+    {
+      "file": "fr-a",
+      "id": "bucentaure",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "1re escadre (Villeneuve), flagship",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "bucentaure",
+      "op": "set",
+      "path": "facts.7.value",
+      "before": "1re escadre, flagship",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 57"]
+    },
+    {
+      "file": "fr-a",
+      "id": "neptune-fr",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "1re escadre (Villeneuve); her post was directly astern of the Bucentaure",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "neptune-fr",
+      "op": "set",
+      "path": "facts.5.value",
+      "before": "1re escadre, astern of Bucentaure",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "desbriere-annexes p. 194 (Maistral)",
+        "desbriere-annexes p. 179 (Magendie)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "neptune-fr",
+      "op": "set",
+      "path": "station.note",
+      "before": "At first she was a little to leeward of the Bucentaure's wake but within hail. The San Justo, out of her own station, then passed to windward of her and took her wind, and she sagged further to leeward; when she bore away to fire on Collingwood's leading ship, the Redoutable closed up into her place. All lists number her 13th, but at noon she was in fact to leeward of the line.",
+      "after": "At first she was a little to leeward of the Bucentaure's wake but within hail. The San Justo, out of her own station, then passed to windward of her and took her wind, and she sagged further to leeward; when she bore away to fire on Collingwood's leading ship, the Redoutable closed up into her place. All lists number her 13th, but at noon she was in fact to leeward of the line. Her post was directly astern of the Bucentaure.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "file": "fr-a",
+      "id": "redoutable",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "1re escadre (Villeneuve); her post was third astern of the Bucentaure",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "redoutable",
+      "op": "set",
+      "path": "facts.7.value",
+      "before": "1re escadre",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "fraser p. 57",
+        "desbriere-annexes p. 198 (Lucas: third astern of the flagship)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "redoutable",
+      "op": "set",
+      "path": "station.note",
+      "before": "At 11 p.m. on the 20th she was far from her post, near Gravina's ships; she went about at 7 a.m. and was in station by 8.30. After the wear she kept station leaving room for the Neptune and San Leandro, but neither came in, so just before the attack she closed up until her bowsprit touched the Bucentaure's stern. Desbrière and Fraser number her 14th; James and Troude, following Prigny, 15th behind the San Leandro.",
+      "after": "At 11 p.m. on the 20th she was far from her post, near Gravina's ships; she went about at 7 a.m. and was in station by 8.30. After the wear she kept station leaving room for the Neptune and San Leandro, but neither came in, so just before the attack she closed up until her bowsprit touched the Bucentaure's stern. Desbrière and Fraser number her 14th; James and Troude, following Prigny, 15th behind the San Leandro. Her post was third astern of the Bucentaure.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "file": "fr-a",
+      "id": "indomptable",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "2e escadre (Alava); her post was directly ahead of the Santa Ana",
+      "after": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "indomptable",
+      "op": "set",
+      "path": "facts.7.value",
+      "before": "2e escadre, ahead of Santa Ana",
+      "after": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "fraser p. 57",
+        "desbriere-annexes p. 179 (Magendie)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "fougueux",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "2nd squadron (Vice-Admiral Alava), line of battle; third ship of that squadron in the natural order of 6 October",
+      "after": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "fougueux",
+      "op": "set",
+      "path": "facts.14.value",
+      "before": "2nd squadron (Alava)",
+      "after": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "desbriere-annexes p. 101",
+        "ferrer p. 126"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "fougueux",
+      "op": "set",
+      "path": "station.note",
+      "before": "At dawn she was with the 2nd squadron, then the van of the fleet standing south. After the wear she lay, by her second captain's own account, at her post between Santa Ana ahead and Monarca astern; a gap of about a cable opened ahead of her, and Royal Sovereign broke through it. Place 19 in James, Troude, Desbrière's table and Ferrer; 18 in the modern table on English Wikipedia (from Goodwin).",
+      "after": "At dawn she was with the 2nd squadron, then the van of the fleet standing south. After the wear she lay, by her second captain's own account, at her post between Santa Ana ahead and Monarca astern; a gap of about a cable opened ahead of her, and Royal Sovereign broke through it. Place 19 in James, Troude, Desbrière's table and Ferrer; 18 in the modern table on English Wikipedia (from Goodwin). She was the third ship of her squadron in the natural order of 6 October.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "2nd squadron (Vice-Admiral Alava), line of battle; leading ship of that squadron in the natural order of 6 October",
+      "after": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "facts.14.value",
+      "before": "2nd squadron (Alava)",
+      "after": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "desbriere-annexes p. 101",
+        "ferrer p. 126"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "station.note",
+      "before": "In the reversed order at noon she followed Monarca, which was lying to, and had Algésiras, Magon's flagship, as her next astern (Cosmao's report). Place 21 in every list consulted.",
+      "after": "In the reversed order at noon she followed Monarca, which was lying to, and had Algésiras, Magon's flagship, as her next astern (Cosmao's report). Place 21 in every list consulted. In the natural order of 6 October she led her squadron.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (Gravina), 2nd division (Magon); divisional flagship",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "facts.19.value",
+      "before": "observation squadron, 2nd division (Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 100",
+        "desbriere-annexes p. 124",
+        "desbriere p. 161 n. 3"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "aigle",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (Gravina), 2nd division (Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "aigle",
+      "op": "set",
+      "path": "facts.14.value",
+      "before": "observation squadron, 2nd division (Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (Gravina), 2nd division (Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "facts.15.value",
+      "before": "observation squadron, 2nd division (Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (Gravina), 1st division (Gravina)",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "facts.14.value",
+      "before": "observation squadron, 1st division (Gravina)",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"]
+    },
+    {
+      "file": "fr-b",
+      "id": "achille-fr",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (Gravina), 1st division (Gravina)",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "achille-fr",
+      "op": "set",
+      "path": "facts.14.value",
+      "before": "observation squadron, 1st division (Gravina)",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"]
+    },
+    {
+      "file": "fr-b",
+      "id": "berwick",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (Gravina), 1st division (Gravina)",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "berwick",
+      "op": "set",
+      "path": "facts.15.value",
+      "before": "observation squadron, 1st division (Gravina)",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 100", "desbriere-annexes p. 124"]
+    },
+    {
+      "file": "es-a",
+      "id": "neptuno",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "3rd squadron (contre-amiral Dumanoir) of the order of 6 October: the rear of the natural order, the van after the wear",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "rayo",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "3rd squadron (contre-amiral Dumanoir)",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "santisima-trinidad",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "1st squadron (vice-amiral Villeneuve), the centre",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "santa-ana",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "2nd squadron (Álava): the van of the natural order, the rear of the main body after the wear",
+      "after": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "santa-ana",
+      "op": "set",
+      "path": "station.note",
+      "before": "In her berth, with the Fougueux astern of her; the Indomptable, her next ahead in the reversed order, had fallen to leeward. Collingwood's Royal Sovereign chose her as his first opponent and passed under her stern about noon.",
+      "after": "In her berth, with the Fougueux astern of her; the Indomptable, her next ahead in the reversed order, had fallen to leeward. Collingwood's Royal Sovereign chose her as his first opponent and passed under her stern about noon. Her squadron was the van of the natural order and the rear of the main body after the wear.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "file": "es-a",
+      "id": "bahama",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (teniente general Gravina), 2nd division (contre-amiral Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "bahama",
+      "op": "set",
+      "path": "facts.12.value",
+      "before": "observation squadron, 2nd division (Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 369 (heading: 2ª división)",
+        "desbriere p. 165",
+        "ferrer p. 127"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "argonauta",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (teniente general Gravina), 2nd division (contre-amiral Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "argonauta",
+      "op": "set",
+      "path": "facts.9.value",
+      "before": "observation squadron, 2nd division (Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes pp. 100, 377", "ferrer p. 127"]
+    },
+    {
+      "file": "es-a",
+      "id": "principe-de-asturias",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (Gravina), 1st division",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "principe-de-asturias",
+      "op": "set",
+      "path": "facts.17.value",
+      "before": "observation squadron, 1st division (Gravina)",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes pp. 100, 378–383", "ferrer p. 127"]
+    },
+    {
+      "file": "es-a",
+      "id": "san-juan-nepomuceno",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation (Gravina), 1st division",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "san-juan-nepomuceno",
+      "op": "set",
+      "path": "facts.9.value",
+      "before": "observation squadron, 1st division (Gravina)",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes pp. 100, 378 (1ª división heading)",
+        "ferrer p. 127"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-francisco-de-asis",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "3e escadre (Rear-Admiral Dumanoir); second ship of that squadron in the natural order of 6 and 16 October; after the 8 a.m. wear this squadron led the line",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-francisco-de-asis",
+      "op": "set",
+      "path": "facts.13.value",
+      "before": "3e escadre (Dumanoir), second in the natural order",
+      "after": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes 124",
+        "desbriere-annexes 183",
+        "fraser 58",
+        "ferrer 127"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-agustin",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "1re escadre (Vice-Admiral Villeneuve, corps de bataille); last ship of that squadron in the natural order, so its leading ship after the wear",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-agustin",
+      "op": "set",
+      "path": "facts.15.value",
+      "before": "1re escadre (Villeneuve), seventh and last in the natural order",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes 124", "fraser 57", "ferrer 127"]
+    },
+    {
+      "file": "es-b",
+      "id": "san-agustin",
+      "op": "set",
+      "path": "station.note",
+      "before": "Her own report puts her at the head of the centre, ahead of the Santísima Trinidad. Desbrière concludes she had sagged to leeward, since the Héros lay on the Bucentaure's bow at noon. Every reconstruction read gives 9.",
+      "after": "Her own report puts her at the head of the centre, ahead of the Santísima Trinidad. Desbrière concludes she had sagged to leeward, since the Héros lay on the Bucentaure's bow at noon. Every reconstruction read gives 9. She was the last ship of her squadron in the natural order of 6 October, and so its leading ship after the wear.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "file": "es-b",
+      "id": "san-leandro",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "1re escadre (Vice-Admiral Villeneuve, corps de bataille); second ship in the natural order, stationed between the Redoutable and the Neptune",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-leandro",
+      "op": "set",
+      "path": "facts.13.value",
+      "before": "1re escadre (Villeneuve), second in the natural order",
+      "after": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes 124",
+        "fraser 57",
+        "ferrer 126",
+        "desbriere-esp 367"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-justo",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "2e escadre (Vice-Admiral Alava); sixth ship in the natural order, between the Indomptable and the Intrépide",
+      "after": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-justo",
+      "op": "set",
+      "path": "facts.13.value",
+      "before": "2e escadre (Alava), sixth in the natural order, between Indomptable and Intrépide",
+      "after": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes 124",
+        "fraser 57",
+        "ferrer 126",
+        "desbriere 171"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "monarca",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "2e escadre (Vice-Admiral Alava); second ship in the natural order, between the Pluton and the Fougueux",
+      "after": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "monarca",
+      "op": "set",
+      "path": "facts.14.value",
+      "before": "2e escadre (Alava), second in the natural order",
+      "after": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes 124", "fraser 57", "ferrer 126"]
+    },
+    {
+      "file": "es-b",
+      "id": "montanes",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Escadre d'observation (Admiral Gravina), 2nd division (Rear-Admiral Magon)",
+      "after": "squadron of observation, 2nd division (Magon)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-ildefonso",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Escadre d'observation (Admiral Gravina), 1st division (Gravina)",
+      "after": "squadron of observation, 1st division (Gravina)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "cornelie",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "3rd squadron (Dumanoir's), abreast the Formidable in the line of 6 October; the van after the wear",
+      "after": "3rd squadron (Dumanoir), abreast the Formidable",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "furet",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "1st squadron (Villeneuve's), abreast the Santísima Trinidad in the line of 6 October",
+      "after": "1st squadron (Villeneuve), abreast the Santísima Trinidad",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "hortense",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "1st squadron (Villeneuve's), abreast the Bucentaure in the line of 6 October",
+      "after": "1st squadron (Villeneuve), abreast the Bucentaure",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "rhin",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "2nd squadron (Alava's), abreast the Santa Ana in the line of 6 October",
+      "after": "2nd squadron (Álava), abreast the Santa Ana",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "rhin",
+      "op": "set",
+      "path": "facts.10.value",
+      "before": "2nd squadron (Alava), abreast the Santa Ana",
+      "after": "2nd squadron (Álava), abreast the Santa Ana",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "desbriere-annexes p. 101",
+        "desbriere p. 174",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "hermione",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation, 2nd division (Magon's), abreast the Algésiras in the line of 6 October",
+      "after": "squadron of observation, 2nd division (Magon), abreast the Algésiras",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "argus",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation, 1st division (Gravina's), abreast the Achille in the line of 6 October",
+      "after": "squadron of observation, 1st division (Gravina), abreast the Achille",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "themis",
+      "op": "set",
+      "path": "station.squadron",
+      "before": "Squadron of observation, 1st division (Gravina's), abreast the Príncipe de Asturias in the line of 6 October",
+      "after": "squadron of observation, 1st division (Gravina), abreast the Príncipe de Asturias",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "indomptable",
+      "op": "set",
+      "path": "station.note",
+      "before": "At noon she was not in her post but to leeward of the Santa Ana. All lists read number her 17th.",
+      "after": "Her post was directly ahead of the Santa Ana, but at noon she was to leeward of her. All lists read number her 17th.",
+      "why": "The post the squadron field carried, merged into the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere p. 172"]
+    },
+    {
+      "file": "fr-a",
+      "id": "duguay-trouin",
+      "op": "set",
+      "path": "station.place",
+      "before": 5,
+      "after": 6,
+      "why": "Reconciled with formation-allied: Infernet (Intrépide), the Formidable's next ahead, says she placed herself fourth astern of him, and the Scipion's journal agrees; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted fifth, after her, as by Fraser. The Duguay-Trouin and Mont-Blanc follow, 6th and 7th; the San Francisco stays 8th (es-b).",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "duguay-trouin",
+      "op": "set",
+      "path": "variants.1.chosen",
+      "before": "5",
+      "after": "6",
+      "why": "Reconciled with formation-allied: Infernet (Intrépide), the Formidable's next ahead, says she placed herself fourth astern of him, and the Scipion's journal agrees; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted fifth, after her, as by Fraser. The Duguay-Trouin and Mont-Blanc follow, 6th and 7th; the San Francisco stays 8th (es-b).",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "duguay-trouin",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "The count follows Desbrière's text, built from the ships' reports, which takes the Rayo out of the van; the group files share this count. The other readings differ only by where they put the Rayo.",
+      "after": "The Formidable held fourth place in the line (Infernet; the Scipion's journal) and the Rayo, out of station, lay beside her and is counted fifth (Magendie's sketch; Fraser), as in formation-allied; the Duguay-Trouin came next. The other readings differ only by where they put the Rayo: 5th if she is left out of the van (Desbrière's text).",
+      "why": "Reason for the new choice.",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "duguay-trouin",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.place",
+        "value": "5 of 33",
+        "sources": [
+          "desbriere p. 171",
+          "desbriere p. 215 (astern of the Formidable in the first formation)",
+          "desbriere-annexes p. 156 (Scipion journal)"
+        ],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.place",
+        "value": "6 of 33",
+        "sources": [
+          "fraser p. 102",
+          "desbriere-annexes p. 124",
+          "desbriere p. 171 (astern of the Formidable)",
+          "desbriere-annexes p. 156 (Scipion journal)"
+        ],
+        "confidence": "medium",
+        "note": "Her number depends only on where the Rayo is counted; see variants."
+      },
+      "why": "Fact for the changed place.",
+      "sources": [
+        "fraser p. 102",
+        "desbriere-annexes p. 124",
+        "desbriere p. 171 (astern of the Formidable)",
+        "desbriere-annexes p. 156 (Scipion journal)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "duguay-trouin",
+      "op": "set",
+      "path": "station.note",
+      "before": "In the order of 6 October she followed the Formidable, and about noon she was still astern of her, probably rather to leeward (Desbrière's text; Prigny names her among the ships to leeward). Her number depends only on where the Rayo is counted: 5th in Desbrière's text and the Scipion's journal, 6th in Fraser (Rayo 5th) and in Desbrière's table, James and Troude (Rayo 4th).",
+      "after": "In the order of 6 October she followed the Formidable, and about noon she was still astern of her, probably rather to leeward (Desbrière's text; Prigny names her among the ships to leeward). Her number depends only on where the Rayo is counted: 6th with the Rayo out of station beside the Formidable (Fraser; Magendie's sketch) or ahead of her (Desbrière's table, James, Troude); 5th if the Rayo is left out of the van (Desbrière's text, the Scipion's journal). Magendie's sketch draws the Mont-Blanc ahead of her, and Ferrer has the Mont-Blanc taking her place to windward.",
+      "why": "Note matched to the new count; the variants are summarised.",
+      "sources": [
+        "desbriere p. 171",
+        "desbriere-annexes p. 142",
+        "fraser p. 102",
+        "desbriere-annexes-magendie-sketch",
+        "ferrer p. 137"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "mont-blanc",
+      "op": "set",
+      "path": "station.place",
+      "before": 6,
+      "after": 7,
+      "why": "Reconciled with formation-allied: Infernet (Intrépide), the Formidable's next ahead, says she placed herself fourth astern of him, and the Scipion's journal agrees; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted fifth, after her, as by Fraser. The Duguay-Trouin and Mont-Blanc follow, 6th and 7th; the San Francisco stays 8th (es-b).",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "mont-blanc",
+      "op": "set",
+      "path": "variants.2.chosen",
+      "before": "6",
+      "after": "7",
+      "why": "Reconciled with formation-allied: Infernet (Intrépide), the Formidable's next ahead, says she placed herself fourth astern of him, and the Scipion's journal agrees; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted fifth, after her, as by Fraser. The Duguay-Trouin and Mont-Blanc follow, 6th and 7th; the San Francisco stays 8th (es-b).",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "mont-blanc",
+      "op": "set",
+      "path": "variants.2.why",
+      "before": "The count of Desbrière's text and of the Scipion's journal, shared by the group files; the 7th place comes only from counting the Rayo in the van.",
+      "after": "The Formidable held fourth place and the Rayo, out of station beside her, is counted fifth (Infernet; the Scipion's journal; Magendie's sketch; Fraser), as in formation-allied, so she is two places astern of the Formidable and seventh. The 6th of Desbrière's text comes from leaving the Rayo out of the van.",
+      "why": "Reason for the new choice.",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "mont-blanc",
+      "op": "set",
+      "path": "facts.13",
+      "before": {
+        "field": "station.place",
+        "value": "6 of 33",
+        "sources": [
+          "desbriere p. 171",
+          "desbriere p. 216 (two places astern of the Formidable)",
+          "desbriere-annexes p. 156 (Scipion journal)"
+        ],
+        "confidence": "medium"
+      },
+      "after": {
+        "field": "station.place",
+        "value": "7 of 33",
+        "sources": [
+          "fraser p. 102",
+          "desbriere-annexes p. 124",
+          "desbriere p. 216 (two places astern of the Formidable)",
+          "desbriere-annexes p. 142 (Prigny)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed place.",
+      "sources": [
+        "fraser p. 102",
+        "desbriere-annexes p. 124",
+        "desbriere p. 216 (two places astern of the Formidable)",
+        "desbriere-annexes p. 142 (Prigny)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "mont-blanc",
+      "op": "set",
+      "path": "station.note",
+      "before": "She closed the 3e escadre in the order of 6 October. About noon she was two places astern of the Formidable, after the Duguay-Trouin, with the San Francisco de Asís beyond her. She seems to have been in the line itself: Desbrière's table sets her in line, and Prigny names only the Duguay-Trouin, San Francisco and San Agustín as to leeward. Fraser and the lists that follow Prigny put her 7th.",
+      "after": "She closed the 3rd squadron in the order of 6 October. About noon she was two places astern of the Formidable, after the Duguay-Trouin, with the San Francisco de Asís beyond her. She seems to have been in the line itself: Desbrière's table sets her in line, and Prigny names only the Duguay-Trouin, San Francisco and San Agustín as to leeward. She is 7th when the Rayo is counted in the van (Fraser, Desbrière's table, James, Troude), 6th in Desbrière's text, which leaves the Rayo out; Magendie's sketch draws her ahead of the Duguay-Trouin.",
+      "why": "Note matched to the new count; the variants are summarised.",
+      "sources": [
+        "desbriere p. 171",
+        "desbriere p. 216",
+        "desbriere-annexes p. 124",
+        "desbriere-annexes p. 142",
+        "fraser p. 102",
+        "desbriere-annexes-magendie-sketch"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "formidable",
+      "op": "set",
+      "path": "station.note",
+      "before": "In the night of 20–21 October Dumanoir brought her up just ahead of the Bucentaure. About noon she was fourth, directly astern of the Intrépide, by Infernet's report and the Scipion's journal. Desbrière's table and Prigny's lists (followed by James and Troude) put the Rayo ahead of her, but Desbrière's own text says the Rayo had fallen to leeward and astern.",
+      "after": "In the night of 20–21 October Dumanoir brought her up just ahead of the Bucentaure. About noon she was fourth, directly astern of the Intrépide, by Infernet's report and the Scipion's journal. Desbrière's table and Prigny's lists (followed by James and Troude) put the Rayo ahead of her, but Desbrière's own text says the Rayo had fallen to leeward and astern. The Rayo, out of station, lay beside her, a little to windward by Magendie's sketch, and is counted fifth (Fraser).",
+      "why": "Summary of the Rayo readings recorded in formation-allied.",
+      "sources": ["desbriere-annexes-magendie-sketch", "fraser p. 102"]
+    },
+    {
+      "file": "es-a",
+      "id": "rayo",
+      "op": "set",
+      "path": "station.place",
+      "before": 4,
+      "after": 5,
+      "why": "Reconciled with formation-allied: Infernet (Intrépide), the Formidable's next ahead, says she placed herself fourth astern of him, and the Scipion's journal agrees; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted fifth, after her, as by Fraser. The Duguay-Trouin and Mont-Blanc follow, 6th and 7th; the San Francisco stays 8th (es-b).",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "rayo",
+      "op": "set",
+      "path": "facts.11",
+      "before": {
+        "field": "station.place",
+        "value": "4 of 33 (nominal, after the wear)",
+        "sources": [
+          "desbriere-annexes p. 124 (right column, reconstruction)",
+          "ferrer pp. 137, 165 (ahead of the Formidable)",
+          "james3 p. 389 (order read in reverse)"
+        ],
+        "confidence": "medium",
+        "note": "James follows the same French reconstruction; in the 6 October order reversed she is 3rd"
+      },
+      "after": {
+        "field": "station.place",
+        "value": "5 of 33, out of station beside the Formidable",
+        "sources": [
+          "fraser p. 102",
+          "desbriere-annexes p. 206 (Infernet: the Formidable fourth, astern of the Intrépide)",
+          "desbriere-annexes-magendie-sketch (abreast the Formidable, a little to windward)"
+        ],
+        "confidence": "medium",
+        "note": "Desbrière's table, James, Troude and Ferrer put her 4th, ahead of the Formidable; Prigny 3rd; her berth in the 6 October order reversed was 3rd. See variants."
+      },
+      "why": "Fact for the changed place.",
+      "sources": [
+        "fraser p. 102",
+        "desbriere-annexes p. 206 (Infernet: the Formidable fourth, astern of the Intrépide)",
+        "desbriere-annexes-magendie-sketch (abreast the Formidable, a little to windward)"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "rayo",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "station.place",
+        "readings": [
+          {
+            "value": "5, out of station beside the Formidable, which held 4th place in the line",
+            "sources": [
+              "fraser p. 102",
+              "desbriere-annexes p. 206 (Infernet)",
+              "desbriere-annexes pp. 155-156 (Scipion journal)",
+              "desbriere-annexes-magendie-sketch (abreast the Formidable, a little to windward)"
+            ]
+          },
+          {
+            "value": "4, between the Intrépide and the Formidable",
+            "sources": [
+              "desbriere-annexes p. 124 (right column)",
+              "james3 p. 389 (order read in reverse)",
+              "troude3 p. 374",
+              "ferrer p. 137"
+            ]
+          },
+          {
+            "value": "3, astern of the Scipion and ahead of the Intrépide",
+            "sources": ["desbriere-annexes p. 142 (Prigny's second report)"]
+          },
+          {
+            "value": "out of the van, astern and to leeward; later near the Héros",
+            "sources": ["desbriere p. 171"]
+          },
+          {
+            "value": "3, astern of the Neptuno (her berth in the order of 6 October, reversed)",
+            "sources": ["desbriere-annexes p. 124 (left column)"]
+          }
+        ],
+        "chosen": "5",
+        "why": "Infernet, in the Intrépide just ahead of the Formidable, and the Scipion's journal have the Formidable fourth in the line; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted after her, as by Fraser. The 4th of the table, James and Troude comes from Prigny's reports, which the two adjacent ships contradict. Matches formation-allied."
+      },
+      "why": "Records the readings of her noon place, with the old value (4) as a reading.",
+      "sources": [
+        "desbriere-annexes pp. 124, 142, 155-156, 206",
+        "fraser p. 102",
+        "james3 p. 389",
+        "troude3 p. 374",
+        "ferrer p. 137",
+        "desbriere p. 171"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "rayo",
+      "op": "set",
+      "path": "station.note",
+      "before": "On the 20th she was far to leeward with the Trinidad and Bahama, and the fleet bore up for two hours to gather them; by the French chief of staff's report she was close to the Bucentaure in the night. At about 8.30 on the 21st the Cornélie was repeating Villeneuve's signals to bring her and the San Agustín back into line. After the wear her berth was fourth, ahead of the Formidable, but she sagged to leeward, the Scipion took her place astern of the Neptuno, and by noon she was well astern, near the Héros.",
+      "after": "On the 20th she was far to leeward with the Trinidad and Bahama, and the fleet bore up for two hours to gather them; by the French chief of staff's report she was close to the Bucentaure in the night. At about 8.30 on the 21st the Cornélie was repeating Villeneuve's signals to bring her and the San Agustín back into line. Her berth after the wear was third, astern of the Neptuno, but she fell off to leeward and the Scipion, Intrépide and Formidable took the places ahead of her; at 11.30 she was signalled again to close the line. About noon she lay beside the Formidable, a little to windward by Magendie's sketch, and is counted fifth, as by Fraser; Desbrière's table, James, Troude and Ferrer put her fourth, ahead of the Formidable, Prigny third, and Desbrière's text astern and to leeward. By about 2.15 p.m. she was near the Héros.",
+      "why": "Note matched to the noon place in formation-allied; the variants are summarised.",
+      "sources": [
+        "desbriere-annexes pp. 138-139, 142, 160, 206",
+        "desbriere pp. 171, 174, 214",
+        "fraser p. 102",
+        "desbriere-annexes-magendie-sketch"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-francisco-de-asis",
+      "op": "set",
+      "path": "variants.0.readings.0.value",
+      "before": "8 (Mont-Blanc, San Francisco de Asís, San Agustín; the Rayo 4th, ahead of the Formidable)",
+      "after": "8 (Mont-Blanc, San Francisco de Asís, San Agustín; the Rayo counted in the van, 4th in the table, James, Troude and Ferrer, 5th in Fraser)",
+      "why": "Fraser, one of the cited sources, has the Rayo 5th after the Formidable, and formation-allied now counts her so; the place of the San Francisco is 8th either way.",
+      "sources": ["fraser p. 102", "desbriere-annexes p. 124"]
+    },
+    {
+      "file": "es-b",
+      "id": "san-justo",
+      "op": "set",
+      "path": "station.note",
+      "before": "In the night she ran up to windward to fill a gap in the van; at dawn the fleet was in disorder, and after the wear she found herself in a crowd of ships near the Santa Ana. About noon she was well ahead of her own station and a little to leeward of the line, but to windward of the French Neptune, on that ship's port quarter within hail; passing her, she helped push the Neptune further to leeward, and she then lay near the Santa Ana. Every reconstruction read gives 16.",
+      "after": "Her post in the order of 6 October was between the Indomptable and the Intrépide. In the night she ran up to windward to fill a gap in the van; at dawn the fleet was in disorder, and after the wear she found herself in a crowd of ships near the Santa Ana. About noon she was well ahead of her own station and a little to leeward of the line, but to windward of the French Neptune, on that ship's port quarter within hail; passing her, she helped push the Neptune further to leeward. Desbrière's table, Fraser, James, Troude and Ferrer count her 16th, but her place along the line is disputed: her own report puts her next to the Santa Ana, and the San Leandro had her within hail, while Desbrière's text and plan and Magendie's sketch put her abreast the Bucentaure, ahead of the Neptune (about 13th). Low confidence; on a chart, to leeward between the Redoutable and the Santa Ana.",
+      "why": "Note matched to formation-allied, which records the readings 13th to 16th; 'every reconstruction read gives 16' was too strong.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "desbriere-esp 367-369",
+        "desbriere pp. 171-172, 209",
+        "desbriere-plate-170",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-justo",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "station.place",
+        "value": "16 of 33",
+        "sources": [
+          "desbriere-annexes 124",
+          "james3 389",
+          "troude3 374",
+          "fraser 102",
+          "ferrer 137"
+        ],
+        "confidence": "high"
+      },
+      "after": {
+        "field": "station.place",
+        "value": "16 of 33",
+        "sources": [
+          "desbriere-annexes 124",
+          "james3 389",
+          "troude3 374",
+          "fraser 102",
+          "ferrer 137"
+        ],
+        "confidence": "low",
+        "note": "The count of the table and the lists; her place along the line is disputed (about 13th to 16th): see the station note."
+      },
+      "why": "Confidence lowered: her own report and the drawings disagree on her place along the line (formation-allied ruling on the San Justo).",
+      "sources": [
+        "desbriere-esp 368-369",
+        "desbriere p. 209",
+        "desbriere-annexes-magendie-sketch"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "furet",
+      "op": "set",
+      "path": "station.note",
+      "before": "On the evening of the 20th she carried Villeneuve's order to close the line along the whole fleet and brought him Magon's message from the Achille. From about 8.30 a.m. on the 21st she and the Hortense lay to leeward of the 1st squadron. Her noon reckoning put the fleet 10 leagues S by W of Cádiz in 36° N.",
+      "after": "On the evening of the 20th she carried Villeneuve's order to close the line along the whole fleet and brought him Magon's message from the Achille. From about 8.30 a.m. on the 21st she and the Hortense lay to leeward of the 1st squadron. Her noon reckoning put the fleet 10 leagues S by W of Cádiz in 36° N. That dead reckoning does not fit the bearings in the other reports and is not used to place the fleet.",
+      "why": "Matches formation-allied's note on the Furet.",
+      "sources": [
+        "desbriere-annexes p. 174",
+        "desbriere p. 174 n. 1",
+        "desbriere-annexes p. 209"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "hermione",
+      "op": "set",
+      "path": "station.note",
+      "before": "In the night of 20-21 October she kept to windward abeam of Magon. At daybreak she was to windward of the fleet and stayed there reconnoitring with the Thémis until near 10 a.m.; Desbrière puts her roughly abreast the Algésiras when the battle began, Fraser abreast Magon. Her report places the fleet 9 leagues SSW of Cádiz at noon.",
+      "after": "In the night of 20-21 October she kept to windward abeam of Magon. At daybreak she was to windward of the fleet and stayed there reconnoitring with the Thémis until near 10 a.m.; Desbrière puts her roughly abreast the Algésiras when the battle began, Fraser abreast Magon. Her report places the fleet 9 leagues SSW of Cádiz at noon. Magendie's sketch of the line at noon draws her among the rear ships, near the Montañés, rather than in the frigates' line.",
+      "why": "Summary of the reading recorded in formation-allied (noon stations in Magendie's sketch).",
+      "sources": ["desbriere-annexes-magendie-sketch", "desbriere p. 174"]
+    }
+  ],
+  "sourcesToAdd": {
+    "desbriere-annexes-magendie-sketch": {
+      "cite": "Sketch of the French and Spanish line at the start of the battle, at noon, attached to the report of capitaine de vaisseau Magendie (Bucentaure), Archives de la Marine BB4 237; printed as a fold-out plate in Desbrière, La campagne maritime de 1805: Trafalgar (1907), annexes, between pp. 186 and 187 (archive.org leaves n460 and n462). The names in upright type were pencilled on the original.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n460"
+    },
+    "desbriere-plate-170": {
+      "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    },
+    "ferrer": {
+      "cite": "José Ferrer de Couto, Historia del combate naval de Trafalgar (Madrid, 1851); squadrons pp. 126–127, order at the opening of the battle (after Escaño) p. 137",
+      "url": "https://archive.org/details/historiadelcomba00ferr"
+    }
+  },
+  "totals": {
+    "patches": 180,
+    "patchesByFile": {
+      "gb-weather": 33,
+      "gb-lee-a": 25,
+      "gb-lee-b": 7,
+      "gb-small": 18,
+      "fr-a": 36,
+      "fr-b": 18,
+      "es-a": 17,
+      "es-b": 16,
+      "fr-small": 10
+    },
+    "patchesByOp": {
+      "set": 177,
+      "append": 3
+    },
+    "ships": {
+      "all": 73,
+      "britishLine": 27,
+      "britishWeatherColumn": 12,
+      "britishLeeColumn": 15,
+      "britishSmallCraft": 6,
+      "frenchLine": 18,
+      "spanishLine": 15,
+      "alliedLine": 33,
+      "frenchSmallCraft": 7
+    },
+    "alliedLineBySquadron": {
+      "3rd squadron (Dumanoir)": 7,
+      "1st squadron (Villeneuve)": 7,
+      "2nd squadron (Álava)": 7,
+      "squadron of observation, 1st division (Gravina)": 6,
+      "squadron of observation, 2nd division (Magon)": 6
+    },
+    "check": "Every id present once across the nine group files (27 + 6 + 18 + 15 + 7 = 73); weather places 1-12 of 12, lee 1-15 of 15, allied 1-33 of 33, each number used once; small craft have no place; after these patches every ship's formation, place, of and squadron equal the formation files (checked by applying the patches in memory).",
+    "notes": "Paths with a number (facts.N, variants.N...) index the arrays as they stand in the .final.json files of 18 Nov 12:54; 'before' guards each one."
+  },
+  "unresolved": [
+    "Lee column places 8-15 rest on James's table alone (Clowes, Fraser and Laughton follow him); the logs put the Revenge among the first into action and the Thunderer before the Defiance, so the order is approximate. Collingwood's list, Barclay's list and the Harbin plan are kept as readings in formation-gb.",
+    "Rayo and Formidable: Formidable 4th, Rayo 5th rests on Infernet and the Scipion's journal plus a counting convention for a ship out of the line; the table, James, Troude and Ferrer (all close to Prigny) have the Rayo 4th. Low to medium confidence.",
+    "San Justo: 16th kept by count, but her place along the line is disputed (about 13th to 16th); the order of the squadron of observation beyond the four fixed points is uncertain.",
+    "Allied light vessels: the Hortense and Furet may have been in the other order; the Hermione's noon spot is uncertain (frigates' line or among the rear ships).",
+    "gb-lee-a cites the Gazette list as 'gazette-15858 p. 1346' (33 times) and its sources map gives pp. 1345-1348; the issue's pages are 1365-1368 (thegazette.co.uk page navigation), with the list on p. 1366 as formation-gb has it. Not patched: it is a sources-map and citation fix for the group owner.",
+    "fr-a groupNotes still describe the old van count (Formidable 4, Duguay-Trouin 5, Mont-Blanc 6, San Francisco 7, Rayo 8); the ship stations after these patches are Formidable 4, Rayo 5, Duguay-Trouin 6, Mont-Blanc 7, San Francisco 8. groupNotes cannot be patched through ship patches.",
+    "Britannia's fact 'station.squadron' keeps the detail 'at the head of its second division (Northesk)' from Corbett's reconstructed order; the station field says only Nelson's (weather) column.",
+    "The Admiralty committee's report of 1913 (Cd. 7120) with its plans of the fleets by the hour, which might settle the noon positions, was not read."
+  ]
+}

@@ -1,0 +1,780 @@
+{
+  "group": "formation-allied",
+  "findings": [
+    {
+      "id": "allied-line-about-noon",
+      "field": "sources (missing primary plan)",
+      "verdict": "missing",
+      "claim": "The noon line is built from the reports and Desbrière's text and table; notFound says no contemporary plan of the noon line was read.",
+      "evidence": "A contemporary sketch of the allied line at noon is printed in Desbrière's annexes as a fold-out plate between pp. 186 and 187 (archive.org leaf n460; its companion leaf n462 is captioned 'Croquis joints au Rapport du capitaine de vaisseau Magendie, commandant le Bucentaure', Archives de la Marine BB4 237). Title on n460: the French and Spanish line at the start of the battle, at noon, wind very light from W or WNW. A note says the names in upright type were added in pencil on the original. The Spanish names in the rear, the Achille and the Berwick are in upright type, so those identifications were added later. What it shows, north to south: Neptuno, Scipion, Intrépide; the Rayo abreast and just to windward of the Formidable; the San Agustín far to leeward abreast the Formidable, with the Cornélie beyond her; Mont-Blanc; then the San Francisco ('Asis') abreast and to windward of the Duguay-Trouin; Héros, Santísima Trinidad, Bucentaure; the San Justo to leeward of the Trinidad; the Neptune to leeward between the Bucentaure and Redoutable; Redoutable, San Leandro and Indomptable roughly in line; Santa Ana, Fougueux, Monarca, Pluton in line; Hortense and Furet to leeward of the centre, Rhin to leeward of the Indomptable and Santa Ana. The observation squadron is not in a line but in a loose cluster to the south-east: Algésiras, Bahama, Aigle and two unnamed French ships to the west, Argonauta, Achille, Montañés and the Hermione in the middle, and the Príncipe, San Ildefonso, San Juan Nepomuceno and Berwick further east with the Thémis and Argus. It agrees with the draft on the Héros, Trinidad, Bucentaure and Redoutable group and on the Neptune to leeward. It disagrees on the Rayo, on the order of the Mont-Blanc, Duguay-Trouin and San Francisco, on the San Justo and on the shape of the rear.",
+      "proposed": "Add this sketch as a primary reading (key desbriere-annexes-magendie-sketch) in the van, centre and rear variants; treat the pencilled names as low confidence."
+    },
+    {
+      "id": "notFound[3]",
+      "field": "Desbrière's plate 'Aspect probable du combat de Trafalgar'",
+      "verdict": "corrected",
+      "claim": "The scan leaf of the plate was not located; not read.",
+      "evidence": "The plate is archive.org leaf n196 of la-campagne-maritime-de-1805, between pp. 170 and 171 (leaves 196–197 carry no page number). It is Desbrière's own reconstruction, so it is not independent of desbriere 171-173. Its order, north to south: Neptuno, Scipion, Intrépide, Formidable, Duguay-Trouin (to leeward), Mont-Blanc, San Francisco de Asís with the Rayo to leeward abreast of her, Héros with the San Agustín to leeward abreast, Santísima Trinidad, Bucentaure, Redoutable, then San Justo, Neptune and San Leandro to leeward in that order, Santa Ana with the Indomptable to leeward, Fougueux, Pluton with the Monarca to leeward, Algésiras, Bahama, Aigle with the Montañés to leeward, Swiftsure, Argonaute, San Ildefonso with the Argonauta to leeward, Achille in line, Príncipe de Asturias, Berwick, San Juan Nepomuceno. It supports the draft's chosen van (the Rayo astern and to leeward) and rear (the Achille ahead of the Príncipe; the Berwick and San Juan last). The leaves for Prigny's plans (n412–n413) and Dumanoir's figures (n422–n423) were also viewed. They are unlabelled fragments of fold-out plates and cannot be used.",
+      "proposed": "Remove the plate from notFound; cite it as desbriere-plate-170 (Desbrière's synthesis, not an independent witness)."
+    },
+    {
+      "id": "rayo",
+      "field": "place (8th, astern of the San Francisco)",
+      "verdict": "disputed",
+      "claim": "Place 8: out of station, astern and to leeward, later near the Héros; four lists put her 4th.",
+      "evidence": "Readings: (a) near the Formidable: Desbrière's table (annexes 124: 4th, between the Intrépide and the Formidable), James 389, Troude 374, Ferrer 137, Fraser 102 (5th, after the Formidable), and now Magendie's noon sketch (plate after annexes 186), which draws her abreast and just to windward of the Formidable. (b) astern and to leeward: Desbrière's text (171: 'il était en arrière') and his plate (n196, to leeward of the San Francisco). Desbrière's case rests on two inferences. One is the San Francisco's report that after the wear she passed between the Rayo and the Héros (171 n. 4), from which he concludes that both were astern of her. The other is the Héros report (214) that the Rayo, Asís and San Agustín were clumped on her starboard side, which describes about 14:15, not noon. The Cornélie's signal at 11:30 (annexes 160) shows only that the Rayo was out of the line. The only drawing made by a participant (Magendie's) puts her by the Formidable.",
+      "proposed": "Keep place 8 only as low confidence and add the Magendie reading; or move her to 'out of station near the Formidable (4th–5th), drifting astern to the Héros by about 14:00'. Confidence low either way."
+    },
+    {
+      "id": "san-justo",
+      "field": "place (16th, after the San Leandro)",
+      "verdict": "disputed",
+      "claim": "Place 16, well ahead of her nominal station and to leeward; within hail on the Neptune's port quarter.",
+      "evidence": "Maistral of the Neptune (desbriere 171) has the San Justo to windward of the Neptune, on her port quarter, within hail. Desbrière 209 says that when the Victory came up the San Justo lay abreast and a little astern of the Bucentaure, to leeward, and 'en avant et au vent du Neptune' (ahead of and to windward of the Neptune). His plate (n196) draws her to leeward just astern of the Redoutable and north of the Neptune; Magendie's sketch draws her to leeward of the Trinidad. All agree that she was to leeward of the Bucentaure and Redoutable and close to the Neptune. They disagree on whether she was ahead of or astern of the Neptune.",
+      "proposed": "For the chart, place the San Justo to leeward abreast the Bucentaure or Redoutable, between the line and the Neptune; give her place as 13–16, uncertain, and record the readings."
+    },
+    {
+      "id": "noon",
+      "field": "facts[18] Dumanoir's response (the Neptuno)",
+      "verdict": "corrected",
+      "claim": "Dumanoir hauled his wind with three French ships and the Neptuno lagging astern; the Intrépide and the Neptuno went down toward the fighting.",
+      "evidence": "Both statements are in the sources, but the draft runs them together. Scipion journal (desbriere-annexes 156): after the turn the Formidable, Duguay-Trouin, Scipion and Mont-Blanc formed in that order, with the Neptuno astern of the Mont-Blanc, hesitant and more than 300 toises behind. Dumanoir (151): of the van only the Neptuno kept to windward; the others bore away. Desbrière 216: once clear of the Mont-Blanc, the Intrépide headed south into the fire, followed by the Neptuno. James 433 and Collingwood (nicolas7 213) count five ships, four French and one Spanish, hauling their wind, and Collingwood says the sternmost of the five was taken. Desbrière 215 also says six ships tacked with their boats (Formidable, Duguay-Trouin, Scipion, Mont-Blanc, Intrépide, Neptuno) while the rest wore.",
+      "proposed": "Tell it in sequence: the Neptuno first followed Dumanoir's four, lagging well astern, then bore down after the Intrépide and was cut off and taken. Record James's and Collingwood's 'five' as a reading."
+    },
+    {
+      "id": "dawn",
+      "field": "variants[0] reading '5 to 6 leagues'",
+      "verdict": "corrected",
+      "claim": "5 to 6 leagues (5 by the Hortense, 6 by the Argus and most journals).",
+      "evidence": "The Hortense herself gives 'cinq à six lieues' (desbriere-annexes 189). In the Ministry abstract (annexes 284, page image checked) the mark (×) before '5 ou 6 lieues' refers to the Hortense. The mark (✻) placed before 'vent arrière ou largue' refers to the Argus and most journals: they are cited for the British running free, not for a distance of 6 leagues. The abstract is not independent of the Hortense.",
+      "proposed": "5 to 6 leagues (Hortense; repeated by the Ministry abstract)"
+    },
+    {
+      "id": "dawn",
+      "field": "variants[5] and signals[5]: time of the signal to wear",
+      "verdict": "corrected",
+      "claim": "Signal at 08:00; 'six independent allied logs and reports give 08:00'.",
+      "evidence": "Checked: Thémis log 08:00 (annexes 275-276), Hortense 08:00 (189), Montañés 08:00 (376), Gravina's staff log 08:00 (379), Prigny about 8 (139), Ministry abstract 08:00 (285). But the Ministry abstract compiles the Thémis and Cornélie (its authorities column). The Príncipe de Asturias diary (384) repeats the staff log almost word for word, and Fraser and Troude are secondary. Missing readings: the Hermione's report gives 08:15 (desbriere-annexes 243). Desbrière himself (167 and n. 2) puts the order 'entre 8 heures et 8 h. 30' and says that the reports of the Furet, Cornélie, Hermione, Hortense and Prigny and the Rhin's journal range from 8:05 to 8:30.",
+      "proposed": "Signal about 08:00 (08:00 to 08:30 by different allied clocks; five independent primary witnesses say 08:00); movement begun about 08:15."
+    },
+    {
+      "id": "frigates-and-brigs-about-noon",
+      "field": "furet note",
+      "verdict": "corrected",
+      "claim": "Noon dead-reckoning position ... '10 leagues SSW of Cádiz'.",
+      "evidence": "Desbrière 174 n. 1 reads '10 lieues S.-1/4 S.-O. de Cadix', i.e. S by W, not SSW (notFound[1] has it right). The quotation marks wrap an English translation, not the source's words.",
+      "proposed": "10 leagues S by W of Cádiz (no quotation marks)"
+    },
+    {
+      "id": "group",
+      "field": "groupNotes: bearings",
+      "verdict": "corrected",
+      "claim": "ESE magnetic is about E by S true.",
+      "evidence": "With 20° W variation, ESE magnetic (112.5°) is about 92.5° true, i.e. about E, as dawn.position itself says ('ESE (magnetic, about E true)'). The two statements contradict each other.",
+      "proposed": "ESE magnetic is about E true."
+    },
+    {
+      "id": "dawn",
+      "field": "position (distance from Cape Trafalgar)",
+      "verdict": "corrected",
+      "claim": "About 10 to 12 nm west of Cape Trafalgar ... which leaves about 9 to 11 nm between the allied centre and the Cape.",
+      "evidence": "The field gives two different ranges. The arithmetic from the British bearings (Cape E by S about 21 nm from the Victory: nicolas7 137 and 212, james3 390; enemy 10 to 12 miles: nicolas7 137, 153 n.) gives 9 to 11 nm. Villeneuve's 4 leagues (annexes 129) gives 12 nm.",
+      "proposed": "About 9 to 12 nm west of Cape Trafalgar."
+    },
+    {
+      "id": "line-before-the-wear-james",
+      "field": "Clowes citations",
+      "verdict": "corrected",
+      "claim": "clowes5 132-133 (follows James); Clowes notes that his table differs from James's only in the Intrépide's station (clowes5 132 n. 4).",
+      "evidence": "Clowes's table of the combined fleet is on p. 131 (page image checked), not pp. 132-133. His note (132 n. 4) says his order 'substantially agrees, save as regards the station of the Intrepide' with the Précis quoted by James. But the table also puts the Mont-Blanc after the San Francisco de Asís and keeps the Intrépide in Álava's squadron, so it is close to the nominal line of 6 October, not a copy of James. The note under the table cites Chevalier (p. 199) for a third order: the Intrépide between the Scipion and the Rayo, the San Francisco between the Mont-Blanc and the San Agustín, and the Argonaute and Argonauta transposed. Chevalier was not read; this reading is second-hand.",
+      "proposed": "Cite clowes5 131 (table) and 132 n. 4; describe Clowes as close to James, not identical; add Chevalier, via Clowes, as a second-hand reading."
+    },
+    {
+      "id": "dawn",
+      "field": "facts[13] when the reserve was folded into the line",
+      "verdict": "disputed",
+      "claim": "At dawn, finding 27 British ships, Villeneuve folded the reserve into one long line.",
+      "evidence": "James 389 puts the decision in the night of the 20th. Learning that the British were to windward and nearly equal, Villeneuve dropped the 21-ship line and ordered the three columns to form on the leewardmost division, the 12 ships under Gravina and Magon. Villeneuve's own report has the night signal (about 20:30) to form line on the leewardmost ships without regard to stations (desbriere-annexes 128). At daybreak it has the natural order and Gravina's signal for the observation squadron to take the head (129). Corbett 359 places the change at daybreak. Clowes 132 follows James.",
+      "proposed": "Say that the reserve was merged into the line by the night signal of about 20:30 (Villeneuve, James) and that daybreak confirmed it with the order for the natural order, Gravina at the head (Villeneuve, Corbett)."
+    },
+    {
+      "id": "plan",
+      "field": "summary and facts",
+      "verdict": "missing",
+      "claim": "The plan section is empty (summary null, no facts).",
+      "evidence": "Material exists in sources the draft already cites. Decrès's report (desbriere-annexes 125) quotes Villeneuve's instructions before sailing. If the enemy came from windward, the fleet would wait for him in a very close line of battle. Villeneuve expected him to try to surround the rear, break through and overwhelm separated ships, and told captains to go to the help of ships under attack and to close the flagship. The two-part plan (a line of 21 plus a reserve of 12 under Gravina and Magon, to act as needed) is in James 387-389, Corbett 359 and the Conqueror officer's note, based on papers found in the Bucentaure (fraser 104 n.). Desbrière 164 gives the order of sailing in three columns on the 20th.",
+      "proposed": "Fill 'plan' from these sources, or delete the empty section and point to dawn.facts[13]."
+    },
+    {
+      "id": "signals",
+      "field": "[0] night signal: times and origin",
+      "verdict": "missing",
+      "claim": "20:30 (Gravina's staff log; Villeneuve), 21:00 (Thémis), 22:00 (Cornélie), midnight (Prigny).",
+      "evidence": "The Ministry abstract (desbriere-annexes 284) gives 20:10 for the signal to form the line on the starboard tack, citing the Hortense, and notes that the frigates' reports disagree on the hour. Ferrer 134 says that Gravina proposed, by lantern signals, to form on the leeward ships and that the Bucentaure repeated it by gun. The staff log (379) has Gravina's own signal at 20:30 and the French admiral's at about 21:00.",
+      "proposed": "Add 20:10 (Ministry abstract, from the Hortense) and Ferrer's claim that Gravina proposed the formation."
+    },
+    {
+      "id": "signals",
+      "field": "[14] signal No. 5",
+      "verdict": "missing",
+      "claim": "Between 13:00 and 13:10 (Desbrière), 13:50 (James), 14:00 (Héros).",
+      "evidence": "The Scipion's journal (desbriere-annexes 156; Desbrière 213) saw the Bucentaure lose her main and mizzen masts at 14:30, with flag 5 then flying at the foremast. Villeneuve (annexes 130) places the signal at the moment the Victory was raking his stern.",
+      "proposed": "Add 14:30 (Scipion: the flag seen at the foremast after the dismasting)."
+    },
+    {
+      "id": "signals",
+      "field": "[15] signal for the van to wear",
+      "verdict": "missing",
+      "claim": "13:30 (Intrépide), 13:45 (Neptuno), 14:00 (Thémis), 14:15 (Héros), about 15:00 (Prigny).",
+      "evidence": "The Hortense (desbriere-annexes 189) says that at 13:30, seeing ten van ships not engaged, she signalled this to the admiral. He at once ordered the van to wear 'par la contre-marche' (in succession), and the Bucentaure was dismasted at 13:50. The Thémis log (276) records the 14:00 signal as addressed to the whole fleet ('l'amiral à l'armée').",
+      "proposed": "Add 13:30 (Hortense, as a countermarch); note the Thémis's addressee."
+    },
+    {
+      "id": "signals",
+      "field": "[12] open fire",
+      "verdict": "missing",
+      "claim": "11:15 (Cornélie) to noon (Villeneuve, Prigny, Thémis).",
+      "evidence": "Desbrière 198 states that Villeneuve's signal to open fire when in range had been flying since 11:00. This is Desbrière's statement, not a report.",
+      "proposed": "Add 11:00 (Desbrière 198) as a secondary reading."
+    },
+    {
+      "id": "signals",
+      "field": "[6] head ship to make more sail",
+      "verdict": "missing",
+      "claim": "08:30 (Ministry abstract), 08:40 (Thémis; Scipion), 08:45 (Hortense).",
+      "evidence": "The Hermione's report (desbriere-annexes 243) gives 09:15 for the order to the head ship to make sail. The same report has 09:30 for the San Agustín to haul her wind and 10:00 for the head ship to keep the wind; these independently confirm signals [7] and [8].",
+      "proposed": "Add 09:15 (Hermione)."
+    },
+    {
+      "id": "noon",
+      "field": "facts[17] ensigns",
+      "verdict": "corrected",
+      "claim": "The allied ships hoisted their ensigns at about 12:15 to 12:25.",
+      "evidence": "Gravina's staff log (desbriere-annexes 380) has the centre opening fire at 12:08 while hoisting flags and ensigns. The Fougueux hoisted the French ensign and pennant when the Royal Sovereign was within musket shot, at 11:45 by her clock (Bazin, desbriere 198). The Scipion says 12:25 (155), and the Thémis 12:15 for the admiral's colours (276); James 394 ties it to the moment the British hoisted theirs. Beatty 17 says that the allied admirals did not show their flags until the heat of the action.",
+      "proposed": "Between about 11:45 and 12:25 by allied clocks, as fire opened in each part of the line; record Beatty's contrary remark about the admirals' flags."
+    },
+    {
+      "id": "noon",
+      "field": "facts[6] wind 'NW in the Victory's log'",
+      "verdict": "corrected",
+      "claim": "NW in the Victory's log (cited as nicolas7 151).",
+      "evidence": "Nicolas 150-151 is Nicolas's own narrative ('very light from the N.W., with a heavy ground swell'), not the log. Corbett 361 n. reports that the Victory's log gives NW up to noon and that most British logs and the French reports have about W.",
+      "proposed": "Cite nicolas7 150-151 (narrative) and corbett 361 n. (Victory's log NW)."
+    },
+    {
+      "id": "noon",
+      "field": "facts[3] length of the line",
+      "verdict": "corrected",
+      "claim": "About 5 km (2.7 nm).",
+      "evidence": "Desbrière 174-175 says that the line 'ne dépassait pas 5 kilomètres', probably no more than 5 km, when firing began, and that it then lengthened at the head and shortened at the tail.",
+      "proposed": "At most about 5 km (under 2.7 nm) when fire opened; single source, medium."
+    },
+    {
+      "id": "dawn",
+      "field": "variants[0] reading '4 to 5 miles' (two sources)",
+      "verdict": "corrected",
+      "claim": "Gravina's staff log (379) and the Príncipe de Asturias diary (384) are cited as two sources.",
+      "evidence": "The two texts are almost word for word the same for the night of the 20th and the dawn: same times, the same lantern at the mizzen top, the same 28 ships. The diary differs only in the bearing (W to NNW against W to WNW). They are one witness.",
+      "proposed": "Mark them as one witness (Gravina's flagship) in two copies."
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "summary: the 'French tradition' as one lineage",
+      "verdict": "unverifiable",
+      "claim": "Prigny's second report as abstracted by the Ministry, printed by Desbrière, is followed in substance by James, Fraser, Troude and Corbett; one witness, not five.",
+      "evidence": "James names his source as the Précis des événemens, tome xiii, p. 187 (james3 389 n. 2), not Prigny. Whether the Précis drew on Prigny's report could not be checked. The lists also differ: Desbrière's table (annexes 124) has the Neptune and San Leandro to leeward of the Bucentaure and Redoutable, while James and Troude have the Bucentaure, Neptune, San Leandro and Redoutable in line. Corbett 367 copies Desbrière; Fraser 102-103 is close to James. The grouping is plausible, but it is an inference.",
+      "proposed": "Say that Corbett copies Desbrière and Fraser follows James closely; say that James's source, the Précis, may rest on the same French reports, but this was not shown."
+    },
+    {
+      "id": "notFound",
+      "field": "[1] absolute positions",
+      "verdict": "missing",
+      "claim": "Only the Thémis and Furet dead-reckoning positions are listed.",
+      "evidence": "The Hermione gives the fleet's position at the opening of the battle as nine leagues SSW of Cádiz (desbriere-annexes 243). The Euryalus had Cape Trafalgar SE by E about 5 leagues at noon and the land E by N 5 or 6 leagues at 11:40 (nicolas7 144 n.); these are positions of a British frigate, not of the allies.",
+      "proposed": "Add the Hermione's 9 leagues SSW of Cádiz as a further reading; it also fits poorly with the bearings."
+    },
+    {
+      "id": "dawn",
+      "field": "variants[1] bearing of the allies from the British",
+      "verdict": "missing",
+      "claim": "Readings from the Victory's log, Browne, Nicolas and James, Collingwood, Beatty, Nelson's diary.",
+      "evidence": "Further readings: the Britannia's first journal has the enemy fleet ESE 4 leagues at daylight (nrs2 213). The Spartiate saw them at 06:10 'to leeward, NNE quarter' (nrs2 249), which is odd and perhaps a slip. From the allied side, the Cornélie had the British to windward in the NW at daybreak (desbriere-annexes 159).",
+      "proposed": "Add the Britannia (ESE 4 leagues) and note the Spartiate's NNE as an outlier."
+    },
+    {
+      "id": "frigates-and-brigs-about-noon",
+      "field": "argus note (single source)",
+      "verdict": "corrected",
+      "claim": "Her noon station rests on Desbrière alone (medium).",
+      "evidence": "Magendie's noon sketch (plate after desbriere-annexes 186) draws the Argus to leeward of the rear near the Berwick and the Thémis, under an original label in italic. With Desbrière 174 that makes two witnesses.",
+      "proposed": "To leeward of the rear with the Thémis (Desbrière 174; Magendie's sketch); medium."
+    },
+    {
+      "id": "dawn",
+      "field": "time",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Victory's log 06:00 (nicolas7 153 n.), Spartiate 06:10 (nrs2 249), Thémis 06:20 (desbriere-annexes 275), Browne 05:30 (nrs2 196): all as stated.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "summary and heading",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve: wind W, head SSW all night (desbriere-annexes 128); signalled course SW by S (desbriere 164 n. 3; Hortense 189).",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[0] night formation",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 128; Gravina's staff log 379 ('éramos la cabeza de la línea', light at the mizzen, 20:30); Thémis 275 (21:00, formed on Gravina as head ship); Cornélie 159 (22:00); Prigny 139 (midnight; he wrote from memory because his papers were lost: annexes 138); Desbrière 165.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[1] course overnight",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 128 (SSW), Hortense 189 (SW by S, small sail), desbriere 164 n. 3.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[2] tack and heading at daybreak",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "nicolas7 137 ('standing to the Southward'), 139 (Nelson's diary: heads to the southward), beatty 11, staff log 379 ('mura estribor'), Spartiate nrs2 249, corbett 359.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[3] state of the line",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Staff log 379 ('una línea mal formada'), Montañés 375 ('la escuadra mal formada en línea', the main body astern, part of the observation squadron abeam and on the bow), Dumanoir 149-150, Thémis 275, desbriere 165.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[4] squadron of observation at the head",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Staff log 379, Scipion 155 (a little ahead and to windward), Thémis 275, corbett 359, fraser 99.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[5] nine of twelve with Gravina",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 166 lists exactly the nine named; correctly flagged as single source.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[6] Gravina's signal to take the head",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 129, Prigny 139, desbriere 166.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[7] wind and sea",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 129 (very light W, sea very heavy), staff log 379 (WNW), Thémis 275 (NW almost calm, variable to W), james3 389 (WNW, heavy westerly swell).",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[8] sail",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Montañés 375 (three topsails, mizzen and fore-topmast staysail, like the flagship), Hortense 189 (small sail).",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[9] why Villeneuve wore",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 129 (to protect the rear; the British seemed to aim at cutting off the retreat to Cádiz), Prigny 139, james3 390 ('to bring Cadiz on his lee bow'), desbriere 167-168, fraser 99.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[10] execution of the wear",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Thémis 276 (08:15), Hortense 189, staff log 379 (08:15), Ministry abstract 285 (08:15), james3 390 (near 10 a.m.), Euryalus log, nicolas7 144 n. (at 10 wearing and coming to the wind), fraser 99 (long past ten).",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[11] effect of the wear",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 129 (the Neptuno under Valdés leading; Gravina and Magon the rear), Prigny 139, Valdés 360 (wore at 09:30, at the head of the line), corbett 366, clowes5 133-134.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "facts[12] congestion",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Thémis 276 (wind weaker at the head; the rear lay to a long time), Ministry abstract 285 (citing Hermione, Thémis, Pluton, Achille, Prigny, Hortense, Héros, Argonaute, Algésiras), Hortense 189; also Hermione 243 and desbriere 173 (a local SW breeze at the tail).",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "variants[0] other readings",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 2.5 leagues (129), Dumanoir 3.5 leagues (149), staff log 4-5 miles (379), Montañés about 2 leagues (375), Troude about 15 miles (troude3 373).",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "variants[1] readings",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Victory's log E by S 10 or 11 miles (nicolas7 153 n.), Browne 10 or 12 miles in two irregular divisions (nrs2 196), Collingwood 6 or 7 miles (nicolas7 212), Beatty about twelve miles to leeward (11), Nelson's diary East to ESE (nicolas7 139).",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "variants[2] distance of the coast",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve ESE 4 leagues (129); Dumanoir land ESE 6 to 8 leagues (149); Collingwood Cape E by S about seven leagues (nicolas7 212); james3 390; Scipion at noon 8-9 leagues (155).",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "variants[3] shape",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Victory's log NNE/SSW (nicolas7 153 n., 08:00 entry), Browne two irregular divisions, Dumanoir 'un peloton assez ramassé' and shorter than the British (150), Troude without order, NW to SE (373), Beatty close line (11).",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "variants[4] length",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "james3 389 'nearly five miles' at a cable a ship (a calculation); Dumanoir 150.",
+      "proposed": null
+    },
+    {
+      "id": "dawn",
+      "field": "variants[5] British observations of the wear and other readings",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Nelson's diary 07:00 'wearing in succession' (nicolas7 139), Beatty 07:20 (16), Spartiate 08:55 (nrs2 249; the editor distrusts her times), Euryalus 10:00 (nicolas7 144 n.); Corbett 365 explains the misreading. Cornélie 08:05 (159); Scipion and Dumanoir 08:15 (155, 150); James 08:30 (390); Valdés wore at 09:30 (360).",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[1] natural order",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Cornélie 06:15 (159), Thémis 06:20 (275), Scipion 06:30 (155), Montañés 06:30 (376), staff log 06:30 (379), Dumanoir 07:00 (149), Ministry abstract 07:00 (284), Hortense 07:40 (189); also Hermione 07:00 (243) and Troude 07:00 (373).",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[3] frigates to reconnoitre",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Thémis 06:45 (275); the Ministry abstract (284) gives 07:15 citing the Rhin and 06:45 citing the Thémis.",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[4] close order",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Montañés 06:45 (376, signal by Gravina), Thémis 07:15 (275), Scipion 07:15 (155), Ministry abstract 07:20 (284); desbriere 166 (07:15).",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[7] San Agustín and Scipion",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Ministry abstract 09:30 (285); Cornélie 159-160; Hermione 243 (09:30, San Agustín to keep the wind).",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[8] head ship to haul the wind",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Dumanoir 09:30 and 11:15 (150; the 11:15 only on the signed copy), Thémis 10:00 and 11:00 (276), Ministry abstract 285, Scipion 10:30 (155), desbriere 174 (10:00, repeated 11:15).",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[9] Thémis to Gravina",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Thémis 276 (10:30 line too long in the corps de bataille; 10:40 rear too long), Ministry abstract 285.",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[10] Gravina to the rear",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Thémis 276 (10:45), desbriere 173 n. 1.",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[11] rear to keep the wind",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 11:00 (129), Prigny 11:30 (140), Dumanoir 11:30 (150), Thémis noon (276), Scipion 12:15 (155), desbriere 169-170 (the Neptune: noon). Minor missing reading: Magon's adjutant Philibert, 11:15 and 11:30 (desbriere 170).",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[13] to the Rayo",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Cornélie 11:30 (160), desbriere 171 n. 1.",
+      "proposed": null
+    },
+    {
+      "id": "signals",
+      "field": "[16] Dumanoir's own signals",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Dumanoir 150-151, james3 433 (five minutes before 13:50), Cornélie 160.",
+      "proposed": null
+    },
+    {
+      "id": "order",
+      "field": "corps-de-bataille-6-october-natural-order",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Page images checked: Escaño's table (desbriere-annexes 100-101) and the French line (124, left column, printed reversed) give exactly the 21 places and squadrons in the draft, four French and three Spanish in each squadron, with the Rhin, Hortense, Furet and Cornélie attached as stated. A third copy, the 'Ligne de bataille française et espagnole' attached to Magendie's second report (desbriere-annexes 183), numbers the same order from 1 Pluton to 21 Neptuno. desbriere 164 confirms that the Redoutable led the 1st squadron in the order of sailing.",
+      "proposed": null
+    },
+    {
+      "id": "order",
+      "field": "squadron-of-observation-6-october",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Escaño's table (100): 1st division San Juan, Berwick, Príncipe (Gravina, Escaño, Hore; Thémis), Achille (Argus), San Ildefonso, Argonaute; 2nd division Swiftsure, Argonauta, Algésiras (Magon; Hermione), Montañés, Aigle, Bahama. The same in annexes 124 (reversed) and 183 (places 22-33).",
+      "proposed": null
+    },
+    {
+      "id": "order",
+      "field": "line-before-the-wear-james (order)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "james3 389 gives exactly these 33 ships, from the Príncipe de Asturias at the south-east end to the Neptuno, from 'a credible French account' (Précis des événemens xiii 187), and 'nearly five miles' at a cable a ship.",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "places 1-3 (Neptuno, Scipion, Intrépide)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 170-171, Scipion 155 (the Intrépide hailed at 09:50 and 10:10 and placed astern of the Scipion), Valdés 360, annexes 124, james3 389, fraser 102, troude3 374, ferrer 137, the Magendie sketch, the Desbrière plate.",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "places 4-6 (Formidable, Duguay-Trouin, Mont-Blanc)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 171; desbriere 215 (the Duguay-Trouin astern of the Formidable in the morning formation) and 216 (the Intrépide the Formidable's second ahead; the Mont-Blanc two places astern of her); ferrer 137 (the Duguay-Trouin to leeward, the Mont-Blanc taking her place to windward). Magendie's sketch has the Mont-Blanc ahead of the Duguay-Trouin; see the 'missing' finding.",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "places 7 and 9 (San Francisco de Asís, San Agustín)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 171 and n. 4, n. 5; San Agustín's report (annexes 362: head of the centre, ahead of the Trinidad); Cornélie 159 (signals to the San Agustín); annexes 124 (to leeward).",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "places 10-14 (Héros, Trinidad, Bucentaure, Neptune, Redoutable)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 171-172 and 212 (the Héros on the Trinidad's port bow, close, sometimes masking her, from Conor's report); Villeneuve 130 (the Redoutable in the Neptune's place); Prigny 140 (her bowsprit on the Bucentaure's gallery); james3 393; fraser 100; annexes 124; both plates.",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "places 15, 17 (San Leandro, Indomptable)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 172 (the San Leandro a little to leeward of the Neptune, within hail of the Bucentaure, Redoutable and San Justo; the Indomptable to leeward of the Santa Ana, from Magendie's report), fraser 100, annexes 124.",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "places 18-21 (Santa Ana, Fougueux, Monarca, Pluton)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 172 (the Fougueux followed the Santa Ana at a distance; the Monarca two cables to leeward according to Bazin, hove to according to Cosmao), annexes 124 (the Monarca not indented), james3 394, ferrer 137, fraser 102.",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "places 22-26 (Algésiras, Bahama, Aigle, Swiftsure, Argonaute)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 173 (the Bahama, Aigle and Swiftsure reports agree; the Argonaute's relation of 22 frimaire), Ministry abstract 285 (the Algésiras certainly in the Pluton's wake; the Aigle between the Bahama and the Swiftsure), annexes 124, Montañés 376 (the Bahama backed her topsail to let her pass).",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "places 27-28 (Montañés, Argonauta)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "annexes 124 ('sous le vent'), desbriere 173 and n. 3 and n. 5, Hermione 244 (the Montañés among the frigates, the Argonauta too far from the line), fraser 100, the Desbrière plate; the Montañés's own claim (376) is recorded in the variant.",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "places 29-33 (San Ildefonso, Achille, Príncipe, Berwick, San Juan)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 173 (the Achille ahead of the Príncipe after fouling her; the Berwick and San Juan closed the line), staff log 380 (the Berwick and San Juan astern of the flagship at 08:30; the Achille fouled her at 10:30), San Juan's report 388 ('era el cola de la línea'), Ministry abstract 285 (the San Ildefonso and Príncipe in each other's wake; the Achille to leeward, according to the Swiftsure), ferrer 137, the Desbrière plate.",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "variants (lists of James, Fraser, Troude, Ferrer, the Relación, p. 124)",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "All lists checked against the texts: james3 389, fraser 102-103, troude3 374, ferrer 137 (rear from the staff log and Marliani's plan), relacion1851 12-14 (the nominal reversed order; its wording repeats Ferrer's, so it is not independent), annexes 124 (right column, with the N.B. that only four points in the observation squadron are known), corbett 367 (a copy of 124). wp-en is close to the nominal reversed order.",
+      "proposed": null
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "variants[3] rearmost ship",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "james3 394 and fraser 100 (the Príncipe rearmost), nicolas7 213 (Gravina's flag 'in the rear'), against the San Juan's report (388) and the staff log (380).",
+      "proposed": null
+    },
+    {
+      "id": "frigates-and-brigs-about-noon",
+      "field": "cornelie, hortense, rhin, hermione, themis",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 174; Cornélie 159 (abreast the Formidable at 08:30); fraser 102 (the Hortense abreast the Bucentaure, the Thémis abreast Gravina, the Rhin abreast the Santa Ana, the Cornélie and Hermione abreast Dumanoir and Magon); james3 394 (an inner line to leeward; a frigate believed to be the Rhin seen repeating signals); Thémis 276 (to windward with the Hermione, then abreast the Príncipe); clowes5 133-134. The Magendie sketch puts the Hortense and Furet to leeward of the Trinidad and the Rhin to leeward of the Indomptable and Santa Ana.",
+      "proposed": null
+    },
+    {
+      "id": "frigates-and-brigs-about-noon",
+      "field": "the Observateur stayed at Cádiz",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "annexes 124 ('resté à Cadix'), desbriere 174.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[0] crescent",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Collingwood 'it formed a crescent convexing to leeward' (nicolas7 212), james3 390 (curved or crescent-like), desbriere 170 (a crescent concave toward the enemy), fraser 99 (sagged to leeward in the centre), corbett 376-377.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[1] cause",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 168-170, 174; corbett 376-378; the Conqueror officer (fraser 103-104 n.: accidental; the wind shifted to the westward as the morning advanced); james3 390, 464 ('accidental irregularity'). The wind shift Corbett mentions is also in the Conqueror officer's note, so it is not Corbett's alone.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[2] direction",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Victory's log (nicolas7 153 n.), nicolas7 150 (two irregular lines, NNE to SSW), Spartiate 'north and south nearly' (nrs2 249), desbriere 168-170, corbett 376-377.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[4] doubling",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Collingwood (nicolas7 212-213: every alternate ship about a cable to windward, a kind of double line), james3 390-391 (two and in a few cases three deep), nicolas7 150, fraser 99, 103-104 n., ferrer 135-137.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[5] sail and motion",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "james3 391 (topsails and topgallants, main topsail shivering, a point or more off the wind), Montañés 376 (only topsails), Scipion 155 and Hortense 189 (the centre in panne), clowes5 133-134.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[7] the van",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Dumanoir 150 and Scipion 155 (only the five head ships in line); lists of the ten van ships in Dumanoir 151 and Scipion 156; desbriere 212.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[8] the rear",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Scipion 155 (the observation squadron still without order, forming a double line at the rear), Hortense 189, Prigny 140, desbriere 169-170, fraser 100-101.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[9] ships to leeward",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "annexes 124, desbriere 171-173, 207, fraser 100, Ministry abstract 285; both plates broadly agree.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[10]-[11] where and when the Royal Sovereign broke through",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 129 (first shots 12:15; cut astern of the Santa Ana), Prigny 140, Cornélie 160 (12:15), staff log 380 (12:20), Collingwood's journal nrs2 202 (fire on the 12th-15th ships from the rear; at a quarter past twelve passed under the Santa Ana's stern), james3 394 (about 10 minutes past noon), the Fougueux 11:45 (desbriere 198), the Victory's log 11:30 and 11:40 (nicolas7 153 n.).",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[12] ships attacked by Collingwood's column",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "annexes 124 (16), desbriere 206-207 (the Monarca, Montañés and Argonauta to leeward; 13 in line against 12 British), corbett 387 (sixteen); Collingwood 'about the twelfth from the rear' (nicolas7 213).",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[13]-[14] the Victory",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Villeneuve 130, Prigny 140, Dumanoir 150 (40 minutes' cannonade from 12:15, then cut astern of the admiral), Scipion 155-156 (the Formidable opened at 12:35; about 13:15), desbriere 208 (the Scipion, Intrépide, Formidable, Duguay-Trouin, Héros, Trinidad and Bucentaure fired in turn), Victory's log 12:04 (nicolas7 153 n.), james3 397-400 (first shot at a mile and a quarter or more, the Victory making scarcely a knot and a half).",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[15] ten van ships cut off",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "desbriere 212 (ten ships ahead of the Trinidad), Dumanoir 151, Scipion 156, Collingwood (nicolas7 213: the van left unoccupied), corbett 389 (ten or eleven ships held inactive), annexes 124 (nine 'sans combattre', with the Héros among the eight attacked by the first column).",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[16] gaps",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "fraser 103 (a wide gap astern of the Bucentaure; about five ships out of station to leeward), james3 398 (14 in the van, 19 in the rear, at least three-quarters of a mile apart), Ministry abstract 285 (the blanks in the left column of the second list mark gaps), desbriere 212 n. 1 (the Héros denies a large gap).",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "facts[19] variation",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Montañés at sunset on the 20th, 20° NW (desbriere-annexes 375); corbett 333 n. cites it as App. 374.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "variants[1] Montañés",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Montañés 376 (a cable astern of the Algésiras about 10:30), desbriere 173 (she could not pass the Aigle or the Bahama; a large gap astern of the Algésiras) and 173 n. 3 (the Hermione: far to leeward among the frigates; also Hermione 244), ferrer 137 (between the Aigle and the Algésiras). The Desbrière plate and the Magendie sketch both put her to leeward, which supports the draft's choice.",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "variants[3] where the Victory struck",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Browne, nrs2 197 (Nelson meant to cut the 14th ship, then steered for the 9th, a four-decker; the 10th and 11th were French), beatty 17 (the Trinidad and Bucentaure 9th and 10th), the Victory's log (10th and 11th), Collingwood about the tenth (nicolas7 213), Britannia (Barclay) about the 14th from the van (nrs2 214).",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "variants[4] time the Victory broke through",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "james3 399, Spartiate 12:59 (nrs2 249; her times are distrusted by the editor), Scipion about 13:15 (156), Dumanoir 150, Prigny about 13:00 (140).",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "variants[5] van signal readings",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Intrépide 13:30 and Héros 14:15 (desbriere 213), Valdés 13:45 (360-361), james3 432-433 (13:50 for signal 5), Thémis 14:00 (276), Prigny about 15:00 (140), Decrès citing the chief of staff (annexes 126).",
+      "proposed": null
+    },
+    {
+      "id": "noon",
+      "field": "variants[6] the observation squadron's conduct",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "ferrer 134-135 and relacion1851 12-13 (Gravina asked leave to act independently; Villeneuve refused), fraser 100-101 (the court of inquiry: it should have stayed to windward; Prigny's 11:30 signal).",
+      "proposed": null
+    },
+    {
+      "id": "byHour",
+      "field": "[0]-[13]",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Each entry was compared with the sources it cites (staff log 379-380, Thémis 275-276, Villeneuve 128-130, Victory's log nicolas7 153 n., Browne nrs2 196-197, corbett 378, Euryalus nicolas7 144 n., james3 394-400 and 432-434, desbriere 212-216, Dumanoir 151-152). Entry [0]: the staff log has the British signals seen from SW to WSW, not W to SW (minor). Entry [8]: James's text literally has the Royal Sovereign bearing W by S, three-quarters of a mile, from the Belleisle; the draft reproduces it.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "copyright and quotations",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Quoted phrases are short and come from period sources (Collingwood 1805, logs, Spanish and French reports, Desbrière 1907, James). A seven-word overlap test of the draft against the saved Wikipedia order-of-battle text found only a book title in common. No wording copied from modern works was found.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "ids",
+      "verdict": "confirmed",
+      "claim": "As in the draft.",
+      "evidence": "Ids checked against the ships named: neptune-fr, swiftsure-fr and achille-fr are used for the French ships, distinct from the British Neptune, Swiftsure and Achille; the Spanish Neptuno has its own id. No confusion found.",
+      "proposed": null
+    }
+  ],
+  "sources": {
+    "desbriere-annexes-magendie-sketch": {
+      "cite": "Sketch of the French and Spanish line at the start of the battle, at noon, attached to the report of capitaine de vaisseau Magendie (Bucentaure), Archives de la Marine BB4 237; printed as a fold-out plate in Desbrière, La campagne maritime de 1805: Trafalgar (1907), annexes, between pp. 186 and 187 (archive.org leaves n460 and n462). The names in upright type were pencilled on the original.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n460"
+    },
+    "desbriere-plate-170": {
+      "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    },
+    "clowes5-131": {
+      "cite": "W. L. Clowes, The Royal Navy: A History, vol. V (1900), p. 131, table 'The fleets at Trafalgar', with a note citing Chevalier, Histoire de la marine française, p. 199 (Chevalier not read).",
+      "url": "https://archive.org/details/royalnavyhistory05clowuoft/page/131"
+    }
+  },
+  "summary": "Every section was checked against the cited pages. Desbrière's annexes were read as page images for pp. 100-101, 124 and 284-285, and from the OCR for the reports. The draft is careful, and its page references are almost all right: the 6 October orders, the signal log, the Spanish and French reports, the British logs, James, Fraser, Troude, Ferrer and the Relación say what it claims. Main gaps: (1) it missed a primary plan, Magendie's sketch of the allied line at noon (a fold-out after annexes p. 186), which puts the Rayo by the Formidable, the Mont-Blanc ahead of the Duguay-Trouin and the rear in a loose cluster; (2) Desbrière's plate, listed as not found, is archive.org leaf n196 and supports the draft's chosen order; (3) the Rayo's 8th place and the San Justo's place are disputed; (4) smaller corrections: the Hortense gave 5 to 6 leagues; the Furet's bearing is S by W; the claim of six independent 08:00 witnesses for the wear signal is overstated (the Hermione says 08:15, Desbrière 08:00 to 08:30); Clowes's table is on p. 131 and is not a copy of James; the ensign times start at 11:45; the Neptuno's movements should be told in sequence; and the 'plan' section is empty."
+}

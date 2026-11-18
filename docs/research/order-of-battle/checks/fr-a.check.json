@@ -1,0 +1,852 @@
+{
+  "group": "fr-a",
+  "findings": [
+    {
+      "id": "scipion",
+      "field": "nation, kind, decks, guns.rated",
+      "verdict": "confirmed",
+      "claim": "French two-decker, 74",
+      "evidence": "Desbrière annexes p. 124 (74 Scipion, both columns); Desbrière main p. 222 table (canons 74); James III p. 386; Collingwood list, navchron14 p. 435 (74 guns).",
+      "proposed": null
+    },
+    {
+      "id": "scipion",
+      "field": "guns.note",
+      "verdict": "confirmed",
+      "claim": "Troude 86 pieces; James 80-84 for captured French 74s",
+      "evidence": "Troude III p. 374 (page image read): one bracket \"86\" covers Scipion, Intrépide and Rayo (the Rayo, a 100-gun three-decker, is obviously wrong in that bracket, so the bracket is careless). James III p. 460: French 74s mounted 58 guns on the two decks plus 16 or 20 long eights and 4 or 6 poop carronades, i.e. 78-84; James says 82 or 84 explicitly. Draft wording \"80 to 84\" is close enough; null carried is right.",
+      "proposed": null
+    },
+    {
+      "id": "scipion",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1801 (29 March), Lorient",
+      "evidence": "wp-en:French ship Scipion (1798): laid down late 1798 as Orient, launched 29 March 1801 at Lorient. threedecks:Le Scipion (1801): Lorient, keel June 1798, gives 29.3.1801 as acquisition date, no separate launch date. Two modern references only, as the draft says.",
+      "proposed": null
+    },
+    {
+      "id": "scipion",
+      "field": "captain.name/rank",
+      "verdict": "confirmed",
+      "claim": "Charles Berrenger, capitaine de vaisseau",
+      "evidence": "Desbrière annexes p. 85 (state of 16 Sept: Berrenger), p. 154 (title: commande par le capitaine de vaisseau Berrenger), p. 157 (signed Berrenger); Desbrière main p. 171 n. 2; Troude III p. 374 (Berrenger); threedecks (Capitaine de Vaisseau Charles Berrenger). Variants Berenger (James III p. 386, Nicolas VII p. 143, navchron14 p. 435) and Bellanger (Fraser p. 58; Clowes V p. 171 n. 4, which notes that Chevalier writes both Bellauger and Berrenger) all checked.",
+      "proposed": null
+    },
+    {
+      "id": "scipion",
+      "field": "captain.note",
+      "verdict": "confirmed",
+      "claim": "ill, held up on deck; wounded 4 Nov",
+      "evidence": "Scipion journal, Desbrière annexes p. 154 (his health kept him off deck) and p. 157 (he had to be held up by men on deck); Dumanoir, annexes p. 305 (Berrenger wounded 4 Nov); Clowes V p. 174.",
+      "proposed": null
+    },
+    {
+      "id": "scipion",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "2 of 33; 3e escadre; night position between Formidable and Bucentaure; Intrépide astern from about 10.10",
+      "evidence": "Desbrière annexes p. 124 (both columns); Scipion journal p. 154 (at 11 p.m. between Bucentaure and Formidable, within hail of the latter) and p. 155 (9.50 Intrépide hailed; 10.10 she announced she would take post astern of the Scipion); Infernet p. 206 (Neptuno 1st, Scipion 2nd, Intrépide 3rd); Desbrière main p. 171; Fraser p. 102; James III p. 389 and Troude III p. 374 (read in reverse). Note: the 10.10 is when Infernet announced the move, not when it was completed.",
+      "proposed": null
+    },
+    {
+      "id": "scipion",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "fire from 12.35 for 25-30 min; failed tack; wore with a boat; fought at half gunshot; ceased fire 5.15",
+      "evidence": "Scipion journal, annexes pp. 155-157: Formidable opened at 12.35, Scipion an instant later, cannonade 25-30 min; tried to tack, missed stays in calm and swell, put a boat ahead; fought the column that had cut the centre at half gunshot; at 5.15 ceased fire and followed Dumanoir hauling the wind. Desbrière main p. 216 and James III p. 433 (boats used to get round).",
+      "proposed": null
+    },
+    {
+      "id": "scipion",
+      "field": "battle.killed / wounded",
+      "verdict": "confirmed",
+      "claim": "17 killed, 22 wounded",
+      "evidence": "Desbrière main p. 222 table (page image read): officers 0 killed, 3 wounded; men 17 killed, 19 wounded, 36. Journal nota, annexes p. 157: 14 killed in action, 3 died of wounds soon after, 19 wounded (36 out of action). James IV pp. 1-2: crew lists show no other loss for the four ships (variant correctly recorded). The 3 wounded officers are in the table only, as the draft says.",
+      "proposed": null
+    },
+    {
+      "id": "scipion",
+      "field": "storm.summary (topsail yard)",
+      "verdict": "corrected",
+      "claim": "On 22 Oct she replaced her main topsail yard; cited to desbriere-annexes p. 153 (Dumanoir)",
+      "evidence": "Dumanoir, annexes p. 153, says only that all four ships had to replace topmasts, yards and sails, without naming a day or a yard. The Scipion changing her main topsail yard on 30 vendémiaire (22 Oct) is in Rigodit, annexes p. 163, written from memory in 1809; the Scipion journal p. 157 says her main topsail yard was three-quarters cut in the action. Fact stands, citation wrong.",
+      "proposed": "Cite desbriere-annexes p. 163 (Rigodit) and p. 157 (journal: yard damaged); keep p. 153 for the general refit."
+    },
+    {
+      "id": "scipion",
+      "field": "storm.result/place",
+      "verdict": "confirmed",
+      "claim": "rode out the gale at sea; rounded Cape St Vincent 29 Oct",
+      "evidence": "Dumanoir, annexes p. 153 (doubled Cape St Vincent 7 brumaire = 29 Oct); James IV p. 2 (29th, then steered north). Scipion journal p. 157: at daybreak 22 Oct Cape Spartel bore SE 7-8 leagues.",
+      "proposed": null
+    },
+    {
+      "id": "scipion",
+      "field": "afterwards",
+      "verdict": "corrected",
+      "claim": "struck at 3.10 p.m. on 4 Nov to the frigates Phoenix and Révolutionnaire",
+      "evidence": "James IV p. 8: she struck at 3.10 after the united fire of the Courageux and the frigates had shot away her fore topmast, main and mizen masts, and was taken possession of by the Phoenix and Révolutionnaire. \"Struck to the frigates\" drops the Courageux. HMS Scipion confirmed James IV p. 12; broken up January 1819 per wp-en; threedecks gives RN service 1805-1819 without a breaking-up date.",
+      "proposed": "Struck at 3.10 p.m. on 4 Nov to the Courageux and the frigates; possession taken by Phoenix and Révolutionnaire; HMS Scipion, broken up 1819."
+    },
+    {
+      "id": "intrepide",
+      "field": "nation, kind, guns.rated, ex-Spanish",
+      "verdict": "confirmed",
+      "claim": "French 74, formerly Spanish Intrépido, built Ferrol 1790",
+      "evidence": "Desbrière annexes p. 124; Desbrière main p. 222 (74); James III p. 386; Ajax log nrs2 p. 287 (French ship of 74 guns). State of 16 Sept, annexes p. 86: the Spaniards say she was once theirs. threedecks:L'Intrépide (1800): ex-Spanish Intrépido (1790), built at Ferrol, purchased 1800; wp-en gives launch 20 Nov 1790.",
+      "proposed": null
+    },
+    {
+      "id": "intrepide",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Louis-Antoine-Cyprien Infernet, capitaine de vaisseau; taken off by Orion's boat",
+      "evidence": "Infernet report, annexes p. 205 (title: capitaine de vaisseau Infernet) and p. 207 (a boat of the Orion took him off at 6); James III p. 386 (forenames); Desbrière main p. 216; Troude III p. 374; threedecks. Fraser p. 57 follows James and styles him Commodore.",
+      "proposed": null
+    },
+    {
+      "id": "intrepide",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "3 of 33; 2e escadre head ship in the list of 6 Oct; post astern of Scipion at Dumanoir's order",
+      "evidence": "Desbrière annexes p. 124 (2e escadre, first in the reversed list); Infernet p. 206 (Dumanoir hailed him to take post astern of the Scipion; Formidable 4th behind him); Scipion journal p. 155; Desbrière main pp. 171-172; Fraser p. 102. Infernet p. 205 says that in the night he took post astern of the ship ordered to keep astern of the admiral, so \"followed the Bucentaure closely\" is a fair paraphrase.",
+      "proposed": null
+    },
+    {
+      "id": "intrepide",
+      "field": "battle.summary (last ship)",
+      "verdict": "corrected",
+      "claim": "she struck at about 5 p.m., the last French ship of the centre still fighting",
+      "evidence": "James III p. 437: the Intrépide was the last French ship to strike that day (the Neptuno the last Spanish). Desbrière main p. 219: by about 5 the firing had died away except round the Intrépide, which held out some twenty minutes more. She was a van ship that came down to the centre, so \"of the centre\" is misleading. Other details confirmed: collision with Mont-Blanc and torn foresail (Infernet p. 206; Desbrière main p. 216); only the Neptuno followed (p. 206); passing fire with the Leviathan (James III p. 430; Troude III p. 396); Africa, then Orion, with Conqueror, Ajax and Agamemnon closing (James III pp. 431-432; Troude III p. 396).",
+      "proposed": "She struck at about 5 p.m., the last French ship to surrender that day."
+    },
+    {
+      "id": "intrepide",
+      "field": "battle.struck",
+      "verdict": "confirmed",
+      "claim": "about 5 p.m., chiefly to Orion; readings 4.45, 5, 5.25, after 5.35",
+      "evidence": "Orion log nrs2 p. 280 (4.45, sent Mr Croft to take possession); Conqueror log nrs2 p. 259 (5.25, a French two-decker struck); James III p. 432 (5 p.m.); Troude III p. 396 (5 p.m.); Infernet p. 207 (foremast fell 5.35; Orion's boat at 6).",
+      "proposed": null
+    },
+    {
+      "id": "intrepide",
+      "field": "battle casualties",
+      "verdict": "confirmed",
+      "claim": "no reliable split; half the crew; 5 officers killed, 7 wounded; 242 dead by roll of 8 March 1806; James nearly 200",
+      "evidence": "Infernet p. 207 (about half the crew killed or wounded, three officers killed and one wounded); Desbrière main p. 222 table (officers 5 killed, 7 wounded; men: half the crew) and p. 223 n. 2 (roll of 8 March 1806: 242 killed or drowned, from three witnesses); James III p. 432 (nearly 200, from her officers). Null is right.",
+      "proposed": null
+    },
+    {
+      "id": "intrepide",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Ajax towed her on the night of the 21st; burnt by the Britannia on the evening of 24 Oct, blew up 9.10-9.30",
+      "evidence": "Orion log nrs2 p. 280 (at 8 the Ajax took her in tow); Ajax log p. 287 (at 10 took the Intrépide in tow) and p. 289 (24 Oct: signal 241 to destroy prizes; the Intrépide was burnt); Conqueror log p. 260 (24 Oct p.m.: at 8 the Britannia set her on fire, blew up 9.10); Orion log p. 281 (fire took 8.30, blew up 9.30); Collingwood list navchron14 p. 434 (burnt by the Britannia). The NRS logs are printed by civil day (the Orion's 23 Oct a.m. entry sees the Cádiz ships getting under way at 11, which matches the French sortie), so 24 Oct stands. James III p. 457 (between the 28th and 30th) and Infernet p. 207 (two days after) correctly kept as variants.",
+      "proposed": null
+    },
+    {
+      "id": "formidable",
+      "field": "nation, kind, guns.rated",
+      "verdict": "confirmed",
+      "claim": "French two-decker, 80",
+      "evidence": "Desbrière annexes p. 124; Desbrière main p. 222 (80); James III p. 386; navchron14 p. 435 (80).",
+      "proposed": null
+    },
+    {
+      "id": "formidable",
+      "field": "guns.note",
+      "verdict": "confirmed",
+      "claim": "Troude 94; James 86; prize court 65+3+12; Dumanoir 60 on 4 Nov",
+      "evidence": "Troude III p. 374 (94); James III p. 460 (86, as ascertained for the Formidable); James IV p. 9 (65 mounted on 4 Nov; 3 dismounted at Trafalgar; 12 quarterdeck 12-pounders thrown overboard; 68 found aboard); Dumanoir, annexes p. 305 (Formidable then had only 60 guns); Clowes V p. 171 n. 3 (65; Chevalier says 60). Desbrière main p. 222 n. 1: she fired 1,090 rounds of 36-, 24- and 12-pounder shot at Trafalgar, a useful detail on calibres. See the separate finding on when the guns were thrown overboard.",
+      "proposed": null
+    },
+    {
+      "id": "formidable",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "17 March 1795, Toulon",
+      "evidence": "threedecks:Formidable (1795): launched 17.3.1795 at Toulon, ex Le Figuières, renamed Formidable May 1795; wp-en: launched 17 March 1795, briefly renamed Figuières in Dec 1794. The two disagree on which name came first; harmless for the card.",
+      "proposed": null
+    },
+    {
+      "id": "formidable",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Jean-Marie Letellier, capitaine de vaisseau",
+      "evidence": "James III p. 386; Desbrière annexes p. 85 (Letellier), p. 149 n. (Le Tellier), p. 296 (journal of capitaine de vaisseau Letellier, his flag captain); threedecks (Capitaine de Vaisseau); Clowes V p. 171 (J. M. Letellier). Captured 4 Nov and later before the court with Dumanoir and Berrenger: James IV pp. 7-8; annexes p. 333 (heading of the proceedings).",
+      "proposed": null
+    },
+    {
+      "id": "formidable",
+      "field": "flag.officer (forenames)",
+      "verdict": "disputed",
+      "claim": "Pierre-Étienne-René-Marie Dumanoir Le Pelley, citing james3 p. 386 (P.-R.-M.-E.)",
+      "evidence": "James III p. 386 prints the initials P.-R.-M.-E. (Pierre-René-Marie-Étienne), and so do Fraser p. 58 and Clowes V p. 171 (P. R. M. E.). The order Pierre-Étienne-René-Marie comes from modern references: threedecks:Formidable (1795) (Pierre Étienne René Marie Le Pelley du Manoir) and wp-fr:Pierre Dumanoir Le Pelley (Pierre Étienne René Marie, born Granville 2 Aug 1770). So James is cited as a witness for an order he does not give, and the variant is not recorded. Rank contre-amiral confirmed (Troude III p. 374; Desbrière annexes p. 149; Clowes V p. 171).",
+      "proposed": "Keep Pierre-Étienne-René-Marie (French biographical form, threedecks and wp-fr) and add a variant: P.-R.-M.-E. in James III p. 386, Fraser p. 58 and Clowes V p. 171 (Fraser and Clowes follow James)."
+    },
+    {
+      "id": "formidable",
+      "field": "flag.note",
+      "verdict": "confirmed",
+      "claim": "unhurt 21 Oct; wounded 4 Nov",
+      "evidence": "James IV p. 9 (wounded in two places); Clowes V p. 174; Dumanoir himself, annexes p. 304 (splinters in the side, then a ball in the left leg).",
+      "proposed": null
+    },
+    {
+      "id": "formidable",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "4 of 33 (variant 5); 3e escadre flagship; in the night ahead of the Bucentaure",
+      "evidence": "Infernet p. 206 (the Formidable placed herself 4th, behind the Intrépide); Fraser p. 102 (4 Formidable, 5 Rayo); Desbrière main p. 216 (the Intrépide was the Formidable's matelot d'avant); Scipion journal p. 154 (in the night Dumanoir took post ahead of the Bucentaure). Variant 5 with Rayo 4: Desbrière annexes p. 124, James III p. 389, Troude III p. 374 (Prigny's list). Desbrière main p. 171 says the Rayo had fallen to leeward and was astern near the Héros, and the San Francisco de Asís report (cited p. 171 n. 4) says she passed between the Rayo and the Héros. Caveat: the Scipion journal p. 156 is a roll-call of the ten van ships, not clearly a line order (it puts the Rayo 7th and the Héros 8th). See the group finding on numbering.",
+      "proposed": null
+    },
+    {
+      "id": "formidable",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "cannonade from 12.15 about 40 min; wore with a boat; two ships crossed her bow; hauled off SSW about 5.30",
+      "evidence": "Dumanoir, annexes pp. 150-153 (12.15, 40 minutes; wore first, with a boat; two British ships passed ahead of him at pistol shot and damaged him badly; Letellier said rigging too cut to change tack; about 5.30 held the wind and stood south); Troude III p. 398 (ran SSW); Magendie p. 181 (the van ships continued south or SSW). Dumanoir himself says only \"south\".",
+      "proposed": null
+    },
+    {
+      "id": "formidable",
+      "field": "battle casualties",
+      "verdict": "confirmed",
+      "claim": "22 killed, 45 wounded",
+      "evidence": "Desbrière main p. 222 table (page image): officers 1 killed, 2 wounded; men 21 killed, 43 wounded. Dumanoir p. 153: 65 killed or wounded. Rigodit p. 164: over 60. James IV pp. 1-2: three guns dismounted and no other loss found in the crew lists. All readings recorded correctly.",
+      "proposed": null
+    },
+    {
+      "id": "formidable",
+      "field": "storm.result (jettison)",
+      "verdict": "disputed",
+      "claim": "survived at sea, leaking; quarterdeck guns and two 24-pounders thrown overboard in the gale; sources include james4 pp. 1-2, 9 and clowes5 p. 171 n. 3",
+      "evidence": "Dumanoir, annexes p. 153: in the gale the leak rose to 7 ft an hour and he threw overboard the quarterdeck battery and two damaged 24-pounders; foremast saved by running before the wind for an hour. But James IV p. 9 (from the officers' sworn depositions in the prize court) says the 12 quarterdeck 12-pounders went overboard during Strachan's chase (2-4 Nov), and Clowes V p. 171 n. 3 repeats this (following James). The draft cites James IV and Clowes as support for a storm jettison they in fact date to the chase.",
+      "proposed": "Keep Dumanoir's account for the storm, but record a variant: James IV p. 9 and Clowes V p. 171 n. 3 put the jettison of the quarterdeck guns during the chase of 2-4 Nov. Remove james4 p. 9 and clowes5 from the storm sources."
+    },
+    {
+      "id": "formidable",
+      "field": "afterwards",
+      "verdict": "unverifiable",
+      "claim": "struck 3.05 p.m. 4 Nov, Namur took possession; HMS Brave; prison hulk at Plymouth; broken up 1816",
+      "evidence": "Struck 3.05 to the Namur: James IV p. 7 confirmed (Dumanoir, annexes p. 305, gives about 4 by his clock). HMS Brave: James IV p. 12. Prison hulk at Plymouth and broken up April 1816: wp-en only; threedecks gives only British service as Brave 1805-1816, with no hulk and no breaking-up entry. The hulk detail is single-source.",
+      "proposed": "Taken 4 Nov 1805 (struck 3.05 p.m., Namur); HMS Brave, gone from the list by 1816. Mark the hulk single source or drop it."
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "nation, kind, guns",
+      "verdict": "confirmed",
+      "claim": "74; Troude 78",
+      "evidence": "Desbrière annexes p. 124; main p. 222 (74); James III p. 386; navchron14 p. 435; Troude III p. 374 (78).",
+      "proposed": null
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1800, Rochefort",
+      "evidence": "threedecks:Le Duguay Trouin (1800): Rochefort, keel 15.11.1794, acquisition 25.3.1800 (no launch date shown); wp-en (draft) 24/25 March 1800. Modern only, as stated.",
+      "proposed": null
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Claude Touffet, capitaine de vaisseau; killed early on 4 Nov",
+      "evidence": "James III p. 386; annexes p. 85 (Touffet); Fraser p. 58; Troude III p. 374; Clowes V p. 171. Rank: threedecks (Capitaine de Vaisseau Claude Touffet, 1805-3.11.1805) is a second modern witness besides wp-en; medium confidence is fair. Killed: Rigodit, annexes p. 313 (killed at the start of the action); Dumanoir p. 305; James IV p. 9; Clowes V p. 174.",
+      "proposed": null
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "station.note",
+      "verdict": "corrected",
+      "claim": "Fraser, Desbrière, James and Troude put her 6th (with the Rayo between)",
+      "evidence": "Only Fraser p. 102 has the Rayo between the Formidable and the Duguay-Trouin (4 Formidable, 5 Rayo, 6 Duguay-Trouin). In Desbrière annexes p. 124, James III p. 389 and Troude III p. 374 she is 6th because the Rayo is 4th, ahead of the Formidable. Desbrière main p. 215 says she was astern of the Formidable in the original formation, and the Scipion journal p. 156 lists her 5th. \"Probably well to leeward\": Desbrière main p. 171 and her indented place in the right-hand column of p. 124, confirmed.",
+      "proposed": "6 (Fraser's count, Rayo 5th); variant 5 if the Rayo is counted elsewhere. Reword the note so the Rayo-between reading is Fraser's alone."
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "a few long-range broadsides, then out of range; one of four that wore and held the wind; engaged a three-decker locked with Redoutable and Fougueux; off about 5.30",
+      "evidence": "Rigodit, annexes pp. 163-164; Scipion journal p. 157; Dumanoir pp. 151-153.",
+      "proposed": null
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "battle casualties",
+      "verdict": "confirmed",
+      "claim": "12 killed, 24 wounded",
+      "evidence": "Desbrière main p. 222: officers 0 killed, 1 wounded; men 12 killed, 23 wounded (35). Rigodit p. 164: 35 out of action. James IV p. 1: one petty officer mortally and four slightly wounded. Correct.",
+      "proposed": null
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "storm.summary (damage)",
+      "verdict": "disputed",
+      "claim": "main yard broken, bowsprit damaged",
+      "evidence": "Dumanoir, annexes p. 153, says so. Rigodit, who was aboard, says at p. 164 that she had no heavy damage and had repaired everything except her sails as she went. A reading is missing.",
+      "proposed": "Keep Dumanoir and add Rigodit p. 164 as a variant."
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "storm.result",
+      "verdict": "confirmed",
+      "claim": "survived at sea with Dumanoir",
+      "evidence": "Dumanoir p. 153; James IV p. 2.",
+      "proposed": null
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "struck about 3.35 p.m. to the Hero; HMS Implacable; scuttled 1949",
+      "evidence": "James IV p. 8 (3.35, to the Hero); Clowes V p. 173 (about 3.35); James IV p. 12 (Implacable, went to sea again). threedecks: Implacable 1805-1949, renamed Foudroyant in 1943; it does not state the scuttling, which rests on wp-en. Small nuance: under the name Foudroyant from 1943.",
+      "proposed": null
+    },
+    {
+      "id": "mont-blanc",
+      "field": "nation, kind, guns",
+      "verdict": "confirmed",
+      "claim": "74; Troude 74",
+      "evidence": "Desbrière annexes p. 124; main p. 222 (74); James III p. 386; navchron14 p. 435; Troude III p. 374 (74, bracketed with San Francisco and San Agustín).",
+      "proposed": null
+    },
+    {
+      "id": "mont-blanc",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "August 1791, Rochefort, as Pyrrhus",
+      "evidence": "wp-en: launched 13 Aug 1791 at Rochefort as Pyrrhus, renamed Mont Blanc 1793, Trente-et-un Mai 1794, Républicain 1795, Mont Blanc 1796. threedecks: 19 Aug 1791, same names. Day differs as recorded.",
+      "proposed": null
+    },
+    {
+      "id": "mont-blanc",
+      "field": "captain.name",
+      "verdict": "disputed",
+      "claim": "chosen \"Guillaume-Jean-Noël La Villegris\" (James form)",
+      "evidence": "French primary documents spell him Lavillesgris: state of 16 Sept, annexes p. 85; council of 8 Oct, annexes p. 97 (\"capitaines de vaisseau Cosmao, Maistral et Lavillesgris\"); Dumanoir report p. 149 n.; Troude III p. 374. Desbrière main p. 60: Lavillegris. Collingwood's list navchron14 p. 435: le Villegries; Clowes V p. 171: Le Villegris; wp-en OOB: Guillaume-Jean-Noël de Lavillegris; threedecks: La Villegris. The forenames come from James III p. 386 (Guill.-Jean-Noël), followed by Fraser p. 58, Nicolas VII p. 143 and Clowes. The project rule asks for French names in their French form, and the French returns and his own countersignature favour one word.",
+      "proposed": "Guillaume-Jean-Noël Lavillesgris (spelling of the French returns), with La Villegris and Lavillegris as variants."
+    },
+    {
+      "id": "mont-blanc",
+      "field": "captain.rank/note",
+      "verdict": "confirmed",
+      "claim": "capitaine de vaisseau; survived; ship taken 4 Nov",
+      "evidence": "Annexes p. 97 (capitaine de vaisseau); James IV p. 8; Clowes V p. 173.",
+      "proposed": null
+    },
+    {
+      "id": "mont-blanc",
+      "field": "station.place and note",
+      "verdict": "disputed",
+      "claim": "7 of 33; \"Every list read puts her 7th\"; \"Desbrière marks both [Mont-Blanc and San Francisco] as to leeward\"",
+      "evidence": "The Scipion journal (annexes p. 156), which the draft cites for the Formidable's 4th place, lists the van as Neptuno, Scipion, Intrépide, Formidable, Duguay-Trouin, Mont-Blanc, Rayo, Héros, San Francisco, San Agustín, i.e. Mont-Blanc 6th. Desbrière main p. 216 puts her two ranks behind the Formidable, which gives 6th if the Formidable is 4th. On the page image of annexes p. 124 (right-hand column) only the Duguay-Trouin, the San Francisco de Asís and the San Agustín are indented to leeward; the Mont-Blanc is set in line, and the \"sous le vent\" brace is ambiguous. Desbrière main p. 171 names only the Duguay-Trouin as probably to leeward. 7th is Fraser p. 102 and (with the Rayo 4th) Desbrière p. 124, James III p. 389, Troude III p. 374.",
+      "proposed": "7 (Fraser count) with variant 6 (Scipion journal; Desbrière main p. 216). Drop the claim that Desbrière marks her to leeward."
+    },
+    {
+      "id": "mont-blanc",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "van cannonade; fouled the Intrépide and broke her jib-boom; formed astern of the Scipion; off with Dumanoir about 5.30",
+      "evidence": "Infernet p. 206 (collision; he gives 1.30 by his clock for the wear signal, earlier than the draft's \"after 2 p.m.\"); Desbrière main p. 216; Scipion journal p. 156 (Mont-Blanc astern of the Scipion); Dumanoir pp. 152-153.",
+      "proposed": null
+    },
+    {
+      "id": "mont-blanc",
+      "field": "battle casualties",
+      "verdict": "confirmed",
+      "claim": "20 killed, 20 wounded (single source for the split)",
+      "evidence": "Desbrière main p. 222: officers 0 killed, 2 wounded; men 20 killed, 18 wounded (38). Rigodit p. 164: about equal to the Duguay-Trouin's 35. Single source for the split, as marked.",
+      "proposed": null
+    },
+    {
+      "id": "mont-blanc",
+      "field": "storm",
+      "verdict": "corrected",
+      "claim": "new fore topmast on 22 Oct as Rigodit remembered; storm facts cite annexes p. 153 and James IV p. 2",
+      "evidence": "The fore topmast detail is Rigodit, annexes p. 163 (\"le Mont-Blanc, je crois\"), not p. 153. Survival at sea and Cape St Vincent on 29 Oct confirmed (Dumanoir p. 153; James IV p. 2).",
+      "proposed": "Add desbriere-annexes p. 163 for the topmast."
+    },
+    {
+      "id": "mont-blanc",
+      "field": "afterwards",
+      "verdict": "disputed",
+      "claim": "struck about 3.35 to the Caesar; kept her name but never commissioned; powder hulk at Plymouth; sold 1819",
+      "evidence": "Struck to the Caesar about 3.35: James IV p. 8 (Aeolus took possession, p. 10); Clowes V p. 173. On commissioning the two modern references disagree: threedecks says taken into the RN but not commissioned, laid up at Plymouth, powder hulk 1811-1815, sold 1819; wp-en says commissioned into the RN, powder hulk from 1811, sold 1819. James IV p. 12: of the four prizes only the Implacable and the Scipion afterwards went to sea.",
+      "proposed": "Kept her name in the Royal Navy but never went to sea again (James IV p. 12); powder hulk from 1811; sold 1819."
+    },
+    {
+      "id": "heros",
+      "field": "nation, kind, guns",
+      "verdict": "confirmed",
+      "claim": "74; Troude 78",
+      "evidence": "Desbrière annexes p. 124; main p. 222 (74); navchron14 p. 435 (74); Troude III p. 374 (78).",
+      "proposed": null
+    },
+    {
+      "id": "heros",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "10 May 1801, Rochefort",
+      "evidence": "wp-en:French ship Héros (1801): launched 10 May 1801, Rochefort. threedecks cited by the draft not re-read.",
+      "proposed": null
+    },
+    {
+      "id": "heros",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Jean-Baptiste-Joseph-Rémi Poulain, capitaine de vaisseau; killed about 1.20 (Héros clock); Conor took command",
+      "evidence": "Conor, annexes p. 168 (killed at 1.20 by a broadside into the stern; Conor, first lieutenant, took command); Desbrière main p. 212 and p. 222 (capitaine de vaisseau Poulain, killed); James III pp. 386, 434; Troude III p. 395 (about 1.15). Forenames: Rémi in James III p. 386, Fraser p. 57, Nicolas VII p. 143 (all one source, James); René in wp-en and the wp-en OOB, which styles him \"Commander\" without a source. Both rank witnesses are Desbrière (one author); Troude p. 374 gives just \"capitaine\".",
+      "proposed": null
+    },
+    {
+      "id": "heros",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "10 of 33; 1re escadre; next to the Bucentaure in the night; made room for the Trinidad at dawn; at noon on the Trinidad's port bow",
+      "evidence": "Conor, annexes pp. 166-167; Desbrière main pp. 171, 212 (the last of the ten ships ahead of the Trinidad); Desbrière annexes p. 124; Fraser p. 102; James III p. 389 (reversed).",
+      "proposed": null
+    },
+    {
+      "id": "heros",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "fire from 12.45; raked as one three-decker cut astern of her; could not wear because of Rayo, San Francisco and San Agustín; came round 2.35; fought until 4.15; rallied on Pluton and Gravina",
+      "evidence": "Conor, annexes pp. 168-169; Desbrière main p. 214; Troude III p. 395.",
+      "proposed": null
+    },
+    {
+      "id": "heros",
+      "field": "battle.summary (damage)",
+      "verdict": "disputed",
+      "claim": "followed Gravina towards Cádiz, lightly damaged",
+      "evidence": "James III p. 434 (no other loss of consequence and very slight damage) and p. 452 (scarcely a hole in her sails) support \"lightly\". Her own commander says otherwise: Conor, annexes p. 169 (major damage to rigging and sails stopped him wearing), p. 170 (a shot leak of 10 to 12 inches an hour; rudder much damaged), p. 172 margin (rudder stock pierced by a shot). Her losses were 12 killed and 24 wounded (Desbrière main p. 222), against James's \"no other loss of consequence\".",
+      "proposed": "Damaged in rigging, sails and rudder but still able to sail; drop \"lightly\", or record James and Conor as variants."
+    },
+    {
+      "id": "heros",
+      "field": "battle casualties",
+      "verdict": "confirmed",
+      "claim": "12 killed, 24 wounded",
+      "evidence": "Desbrière main p. 222: officers 2 killed, 2 wounded; men 10 killed, 22 wounded (32); p. 223 n. 6: nominal roll dated Cádiz 19 brumaire an XIV, i.e. 10 Nov 1805. The wp-en OOB is not independent. Single period source, correctly medium.",
+      "proposed": null
+    },
+    {
+      "id": "heros",
+      "field": "storm.summary (cables)",
+      "verdict": "corrected",
+      "claim": "anchored outside on the morning of 22 Oct, lost her cables in the gale that night and made sail to claw off the Rota shore",
+      "evidence": "Conor, annexes p. 170: anchored at 8 a.m. on the 22nd; port cable parted at noon; sheet anchor let go at 1.15 p.m. and the starboard cable parted at 1.30 p.m.; drifting onto the Rota shore, she made sail at about 4.30 and was under topsails at 5. Demay (Furet), annexes p. 176: at 5 the Héros got under way near the coast with no anchor left. Príncipe de Asturias report, annexes p. 388: her cable failed at 4. All this was the afternoon of the 22nd, not the night.",
+      "proposed": "Lost both cables on the afternoon of 22 Oct and made sail about 4.30-5 p.m. to claw off the Rota shore."
+    },
+    {
+      "id": "heros",
+      "field": "storm (sortie)",
+      "verdict": "missing",
+      "claim": "sailed with Cosmao on 23 Oct (Conor; Troude), variant James \"doubtful\"",
+      "evidence": "Confirmed by Conor pp. 171-172 (sailed at 10.30, anchored inside the passes 5.15 p.m. with two kedges), Troude III p. 398 (named), and the Príncipe de Asturias report, annexes p. 388 (named among the ships pursuing on the 23rd). A reading is missing: Fraser p. 305 lists the sortie as Pluton, Indomptable, Neptune, Rayo and San Francisco de Asís and does not name the Héros. The choice is still right.",
+      "proposed": "Add Fraser p. 305 (omits her) to the variant, and annexes p. 388 as a further witness for her sailing."
+    },
+    {
+      "id": "heros",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Rosily's flagship at Cádiz; to Spain June 1808 as Héroe",
+      "evidence": "Rosily, annexes p. 118 (25 Oct: he hoisted his flag in the Héros and gave her to Prigny, her captain being killed); Collingwood list navchron14 p. 435 (Admiral Rosily's flag on board); James IV p. 1. Seizure in 1808 and the name Héroe: wp-en (no day given); threedecks not re-read.",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "nation, kind, guns",
+      "verdict": "confirmed",
+      "claim": "80; Troude 94; James 86",
+      "evidence": "Desbrière annexes p. 124; main p. 222 (80); James III p. 386; navchron14 p. 434 (80); Troude III p. 374 (94 for both Bucentaure and Neptune); James III p. 460 (86).",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "13/14 July 1803, Toulon",
+      "evidence": "threedecks: launched 13 July 1803, Toulon Dockyard; wp-en per draft.",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Jean-Jacques Magendie, capitaine de vaisseau; wounded by a splinter; captured",
+      "evidence": "Magendie, annexes p. 177 (title), p. 180 (wounded by a splinter; Daudignon took over), p. 181 (taken to the Mars); Desbrière main p. 222 (capitaine de vaisseau Magendie, wounded); Troude III p. 393 (wounded at 2); James III pp. 386, 427; threedecks.",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "flag",
+      "verdict": "confirmed",
+      "claim": "Villeneuve, vice-amiral, C-in-C and 1re escadre; captured, to the Mars; James alone says slightly wounded; Prigny wounded",
+      "evidence": "James III p. 386; Fraser p. 57; Desbrière annexes p. 124; Mars log nrs2 p. 246 (at 4 Villeneuve came aboard); James III p. 429 (slightly wounded, with his captain); Prigny wounded: annexes p. 185 and main p. 222.",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "12 of 33; close astern of the Trinidad; Redoutable's bowsprit on her taffrail",
+      "evidence": "Desbrière annexes p. 124; main p. 171; Fraser p. 102; James III p. 389; Troude III p. 374; Lucas, annexes p. 200; Desbrière main p. 172. Night position: the Formidable ahead of her is confirmed by the Scipion journal p. 154, the Héros near her by Conor p. 167.",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "station.note (night)",
+      "verdict": "unverifiable",
+      "claim": "in the night the Rayo and Neptune were nearby",
+      "evidence": "No source read places the Rayo near the Bucentaure in the night. The Scipion journal p. 154 says the Rayo had not yet rejoined at 4.05 p.m. on the 20th, and Desbrière main p. 171 puts her astern near the Héros at noon. Infernet p. 205 says only that another ship was ordered to keep astern of the admiral.",
+      "proposed": "Drop \"the Rayo and Neptune nearby\", or cite a source."
+    },
+    {
+      "id": "bucentaure",
+      "field": "battle.summary (prisoners to the Mars)",
+      "verdict": "corrected",
+      "claim": "Villeneuve, Magendie and Prigny were taken to the Mars",
+      "evidence": "Prigny was not taken off. His own report on the recapture (annexes pp. 185-186, dated Cádiz 25 Oct) shows him aboard on 22 Oct, wounded, calling the British officers to his cabin and persuading them to hand the ship back. Fournier, annexes p. 187, says \"le général et le commandant furent transférés sur des vaisseaux ennemis\" and names Prigny as aboard for the recapture. Magendie, annexes p. 181, lists those taken to the Mars as Villeneuve, Contamine (commander of the troops), himself and two of the admiral's aides. Desbrière main p. 211, the draft's likely source, contradicts the documents Desbrière himself prints. Other witnesses: James III p. 427 (Villeneuve and his two captains, taken by Captain Atcherley to the Mars); Mars log nrs2 p. 246 (Villeneuve with \"Captain of the fleet and retinue\"); Collingwood list navchron14 p. 434 (Captains Prigny and Majendie).",
+      "proposed": "Villeneuve, Magendie, General Contamine and two aides were taken to the Mars; the wounded chief of staff Prigny stayed aboard."
+    },
+    {
+      "id": "bucentaure",
+      "field": "battle.summary (rest)",
+      "verdict": "confirmed",
+      "claim": "Victory raked her about 1 p.m.; Neptune, Leviathan, Conqueror raked; main and mizen down about 2; no boat; Conqueror's party took possession",
+      "evidence": "Magendie pp. 179-181; Fournier p. 187 (no boat; the Trinidad would not send one); James III p. 427; Troude III pp. 392-393 (main and mizen fell at 2); Conqueror log nrs2 p. 258 (1.35 engaged; at 2 shot away main and mizen; 2.05 struck, boat sent).",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "battle.struck",
+      "verdict": "confirmed",
+      "claim": "to Conqueror; 2.05 (log), 4.30 (Troude), 3 1/4 h of combat (Magendie)",
+      "evidence": "Conqueror log nrs2 p. 258 (2.5); Desbrière main p. 211 n. 3 (Atcherley); Troude III p. 393 (the OCR reads \"4h 30m\"); Magendie p. 181 (after three and a quarter hours); Mars log nrs2 p. 246 (Villeneuve aboard at 4). Note: Fournier p. 186 speaks of three hours of combat.",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "battle casualties",
+      "verdict": "confirmed",
+      "claim": "null; readings 450, over 400, table 197/85, nearly 250, 274 missing",
+      "evidence": "Magendie p. 181 (nearly 450 killed and wounded); James III p. 429 (upwards of 400, from her officers); Desbrière main p. 222 (officers 7 killed, 11 wounded; men 190 killed or drowned, 74 wounded) and p. 223 n. 7 (65 of the dead lost in the Indomptable; Magendie 450); Desbrière main p. 219 (nearly 250); Troude III p. 401 (274 missing at the Cádiz roll call). All checked; null is right.",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "storm (recapture and wreck)",
+      "verdict": "confirmed",
+      "claim": "retaken by her crew on the evening of 22 Oct; jury sail; struck the Puercas 8.15 p.m., lost her rudder; people taken off on the 23rd, many into the Indomptable; sank about 3.30 p.m.",
+      "evidence": "Prigny, annexes pp. 185-186 (4.30 p.m. on the 22nd; struck and lost her rudder; crew all off by about 1.30 p.m. on the 23rd; nearly covered by 3); Fournier pp. 187-188 (8.15 p.m.; royal set on the foremast stump; sank 3.30); Conqueror log nrs2 p. 260 (still in tow at noon on the 22nd); Neptune journal p. 193 (boats rescued her crew); Conor p. 171 margin and Troude III p. 401 (Bucentaure people put aboard the Indomptable); James III p. 454 (wrecked on the Puerques on the 22nd); navchron14 p. 434; Príncipe report, annexes p. 388 (lost on the San Sebastian reef). Desbrière main p. 220 (Puercas).",
+      "proposed": null
+    },
+    {
+      "id": "bucentaure",
+      "field": "storm (variant)",
+      "verdict": "disputed",
+      "claim": "troude3 p. 401 cited for \"retaken by her crew 22 Oct\"",
+      "evidence": "Troude III p. 401 gives a different story: the Conqueror abandoned her with the British prize crew, who anchored on the very evening of the battle, 9 miles NNW of Cádiz, and gave themselves up; the French rigged a jury sail and stood for Cádiz the next day. That dates the recapture to the evening of 21 Oct, and the rescue boats to the Thémis and the Indomptable. It contradicts Prigny and Fournier (22 Oct, 4.30 p.m.) and the Conqueror's log (tow taken again at daylight on the 22nd).",
+      "proposed": "Keep 22 Oct; record Troude p. 401 as a variant (21 Oct evening) instead of citing it in support."
+    },
+    {
+      "id": "neptune-fr",
+      "field": "id/name",
+      "verdict": "confirmed",
+      "claim": "neptune-fr, French Neptune (distinct from HMS Neptune and the Spanish Neptuno)",
+      "evidence": "The id disambiguates correctly; every fact checked belongs to Maistral's ship.",
+      "proposed": null
+    },
+    {
+      "id": "neptune-fr",
+      "field": "guns",
+      "verdict": "corrected",
+      "claim": "80 rated; variant 84 from navchron14 p. 435 and fraser p. 57",
+      "evidence": "80: Desbrière annexes p. 124, main p. 223, James III pp. 386, 433 (\"a regular 80\"). 84: Collingwood list navchron14 p. 435 and Fraser p. 57. Fraser is inconsistent: his noon list p. 102 gives her 80. Troude III p. 374: 94. threedecks: 86 (30 x 36-pdr, 32 x 24-pdr, 18 x 12-pdr, 6 obusiers of 36).",
+      "proposed": "Keep 80; note that Fraser gives 84 on p. 57 but 80 on p. 102."
+    },
+    {
+      "id": "neptune-fr",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "15 Aug 1803, Toulon",
+      "evidence": "threedecks:Le Neptune (1803): Toulon Dockyard, 15.8.1803.",
+      "proposed": null
+    },
+    {
+      "id": "neptune-fr",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Esprit-Tranquille Maistral, capitaine de vaisseau",
+      "evidence": "James III p. 386 (styled Commodore); Troude III p. 374 (Maistral (Esprit)); annexes p. 97 (capitaine de vaisseau), p. 194 (report title); threedecks (Capitaine de Vaisseau, 1804-1806).",
+      "proposed": null
+    },
+    {
+      "id": "neptune-fr",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "13 of 33, matelot d'arrière of the Bucentaure; to leeward; San Justo took her wind; Redoutable closed into her place",
+      "evidence": "Maistral, annexes p. 194; Magendie p. 179; Desbrière main pp. 171-172; annexes p. 124; Fraser p. 102; James III p. 389; Troude III pp. 393-394.",
+      "proposed": null
+    },
+    {
+      "id": "neptune-fr",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "fired on Royal Sovereign and Victory, engaged Téméraire; wore south; Belleisle and Polyphemus; helped the Príncipe at 4; to Rota, little damaged",
+      "evidence": "Neptune journal, annexes pp. 192-193 (engaged the three-deckers that cut astern of the Santa Ana; about 4 went to the Príncipe; 4.15 rallied and made for the Rota anchorage); Maistral p. 195; Magendie p. 179; Troude III p. 394 (Victory, Téméraire, Belleisle, Polyphemus; reached the Príncipe at 4); James III p. 424 (the Téméraire fired on her); Collingwood list navchron14 p. 435 (returned to Cádiz, \"and perfect\"); James III p. 452 (anchored about 1.5 miles from Rota).",
+      "proposed": null
+    },
+    {
+      "id": "neptune-fr",
+      "field": "battle casualties",
+      "verdict": "confirmed",
+      "claim": "15 killed, 39 wounded (single source)",
+      "evidence": "Desbrière main p. 223 (page image): officers 4 killed, 4 wounded; men 11 killed, 35 wounded, 46; n. 8: roll dated Cádiz 19 brumaire an XIV (10 Nov 1805). Single period source as marked.",
+      "proposed": null
+    },
+    {
+      "id": "neptune-fr",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "both cables parted on 22 Oct; boats to the Bucentaure on the 23rd; sailed 11 a.m. with Cosmao; anchored in Cádiz roads 6.30 p.m.",
+      "evidence": "Neptune journal, annexes p. 193 (port cable at 6 p.m., starboard at 9.30 p.m.; at daylight boats to the Bucentaure; sailed at 11 on Cosmao's order; anchored 6.30 in Cádiz roads); Prigny p. 186 (the Neptune's launch arrived); Conor p. 171; James III p. 455; Troude III p. 398.",
+      "proposed": null
+    },
+    {
+      "id": "neptune-fr",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "surrendered to Spain 14 June 1808; Spanish Neptuno to about 1820",
+      "evidence": "threedecks:Le Neptune (1803): surrendered to the Spanish at Cádiz 14.6.1808, Spanish Neptuno (80) in service until 1820; wp-en per draft. Modern only, as marked.",
+      "proposed": null
+    },
+    {
+      "id": "redoutable",
+      "field": "nation, kind, guns.rated",
+      "verdict": "confirmed",
+      "claim": "74; Troude 78",
+      "evidence": "Desbrière annexes p. 124; main p. 223 (74); navchron14 p. 434 (74); Troude III p. 374 (78).",
+      "proposed": null
+    },
+    {
+      "id": "redoutable",
+      "field": "guns.note (burst carronade)",
+      "verdict": "corrected",
+      "claim": "James mentions a 36-pounder carronade (obusier) that burst near her stern",
+      "evidence": "James III p. 426 does say an 18-pounder and a 36-pounder carronade \"near the stern\" burst. Lucas, annexes p. 201, says the burst pieces were an 18-pounder of the second battery and a 36-pounder carronade of the forecastle (gaillard d'avant). The site of the carronade conflicts.",
+      "proposed": "Record both readings: forecastle (Lucas p. 201) and near the stern (James p. 426)."
+    },
+    {
+      "id": "redoutable",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1791, Brest, as Suffren; renamed 1794/1795",
+      "evidence": "threedecks:Redoutable (1791): Brest, keel 1.1790, acquisition 31.5.1791, ex Le Suffren, renamed Redoutable 20.5.1794; wp-en per draft (May 1795). Variant recorded.",
+      "proposed": null
+    },
+    {
+      "id": "redoutable",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Jean-Jacques-Étienne Lucas, capitaine de vaisseau; wounded but kept his post; prisoner; on parole at Reading, report January 1806",
+      "evidence": "Lucas, annexes p. 196 (title; dated at Reading 2 Jan 1806), p. 201 (wounded by the Téméraire's broadside, stayed at his post), p. 203 (taken aboard the Swiftsure next morning); Desbrière main p. 223 (Lucas blessé); James III pp. 386, 453; threedecks. Small unrecorded variant: James III p. 453 says Lucas had been removed to the Téméraire, but Lucas p. 203 says he was taken by boat to the Swiftsure.",
+      "proposed": null
+    },
+    {
+      "id": "redoutable",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "14 of 33 (variant 15); third astern of the Bucentaure by order; near Gravina at 11 p.m.; in station by 8.30; closed up to the flagship",
+      "evidence": "Lucas, annexes pp. 197-200; Magendie p. 179; Desbrière main p. 172; annexes p. 124; Fraser p. 102; variant 15 in James III p. 389 and Troude III p. 374 (Prigny's list).",
+      "proposed": null
+    },
+    {
+      "id": "redoutable",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "opened fire 11.45; Victory ran aboard; musketry and grenades from the tops; boarding attempt; Téméraire's broadside struck down some 200; struck early afternoon; Téméraire party took possession",
+      "evidence": "Lucas, annexes pp. 199-202 (11.45; Victory ran aboard her; more than 200 grenades; Téméraire broadside, more than 200 killed or wounded; struck about 2.30; two officers and some men from the Téméraire came aboard); James III p. 424 (Lieutenant John Wallace, second of the Téméraire, about 2.20).",
+      "proposed": null
+    },
+    {
+      "id": "redoutable",
+      "field": "battle.summary (Nelson shot from her mizen top)",
+      "verdict": "missing",
+      "claim": "Nelson mortally wounded by a shot from her mizen top (no source given)",
+      "evidence": "The detail is right but uncited. Beatty pp. 32, 57 and 67 (the ball came from the Redoutable's mizen top; on p. 67 \"supposed to be fired from the mizen-top\"); Lucas, annexes p. 200, says only that Nelson fell to the Redoutable's musketry.",
+      "proposed": "Add beatty pp. 32, 57, 67 and desbriere-annexes p. 200."
+    },
+    {
+      "id": "redoutable",
+      "field": "battle.struck",
+      "verdict": "confirmed",
+      "claim": "1.30 (Victory logs), about 2.30 (Lucas), possession about 2.20 (James)",
+      "evidence": "Victory logs nrs2 pp. 185, 198 (1.30); Lucas p. 202 (about 2.30); James III p. 424 (2.20, Wallace).",
+      "proposed": null
+    },
+    {
+      "id": "redoutable",
+      "field": "battle casualties",
+      "verdict": "confirmed",
+      "claim": "300 killed, 222 wounded of 643; Desbrière table 487 dead, 81 badly wounded, 99 bruised, 35 to England",
+      "evidence": "Lucas p. 201 (643, 522 out of action, 300 killed, 222 wounded); James III p. 426 (\"according to the French official returns\", so not independent, as noted); Desbrière main p. 223 (page image: officers 13 killed or drowned, 11 badly wounded; men 474 and 70 (n. 10: badly wounded, besides 99 bruised); n. 11: of 643, 35 men only taken to England).",
+      "proposed": null
+    },
+    {
+      "id": "redoutable",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "separated from the Téméraire about 7 p.m. 21 Oct; Swiftsure towed; last mast fell at noon on the 22nd; 5 p.m. distress; sank by the stern; 50 more from rafts next morning; 169-170 survivors",
+      "evidence": "Lucas pp. 203-204 (sank at 7 p.m.; next morning 50 more from rafts; 169 aboard the Swiftsure); Swiftsure log nrs2 p. 283 (5 p.m. distress; 10.15 p.m. sank by the stern; cut the tow); James III p. 453 (5 p.m.; 10.30 cut clear; about 170); Collingwood's journal nrs2 p. 206 (a little before dark); Troude III p. 399 (7 p.m.; 196 lives lost); navchron14 p. 434. The Swiftsure log p. 283 bearing (Cape Trafalgar E by S 5-6 leagues at 6 a.m. on the 22nd) is confirmed. The 169 is on annexes p. 204, not p. 203.",
+      "proposed": null
+    },
+    {
+      "id": "indomptable",
+      "field": "nation, kind, guns",
+      "verdict": "confirmed",
+      "claim": "80; Collingwood 84; Troude 94",
+      "evidence": "Desbrière annexes p. 124; main p. 222 (80); James III pp. 386, 455 (80-gun ship); Collingwood list navchron14 p. 434 (84 guns); Troude III p. 374 (94); Fraser pp. 57, 102 (80).",
+      "proposed": null
+    },
+    {
+      "id": "indomptable",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "20 Dec 1790, Brest",
+      "evidence": "threedecks:L'Indomptable (1790): launched 20 December 1790, Brest Dockyard.",
+      "proposed": null
+    },
+    {
+      "id": "indomptable",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Jean-Joseph Hubert, capitaine de vaisseau; drowned",
+      "evidence": "James III p. 386 (styled Commodore by the ditto marks); annexes p. 85; Desbrière main p. 222 (capitaine de vaisseau Hubert, wounded and drowned); Troude III pp. 374, 401 (drowned); threedecks (Capitaine de Vaisseau, 19.7.1804-25.10.1805). Note: at Calder's action in July Hubert commanded the Aigle and the Indomptable was under Gourrège (Desbrière main p. 60), so the two are easily confused in lists for 1805.",
+      "proposed": null
+    },
+    {
+      "id": "indomptable",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "17 of 33; 2e escadre, post ahead of the Santa Ana; to leeward at noon",
+      "evidence": "Magendie p. 179 (the Indomptable, matelot d'avant of the Santa Ana, was well placed to rake but her fire was very slow); Desbrière main p. 172 (not at her post, to leeward of the Santa Ana); annexes p. 124 (indented, sous le vent); Fraser p. 102; James III p. 389.",
+      "proposed": null
+    },
+    {
+      "id": "indomptable",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Belleisle; bore away SE firing on Revenge, Dreadnought, Thunderer; followed Gravina; almost undamaged",
+      "evidence": "Troude III p. 394; Magendie p. 179; James III p. 452 (scarcely a hole in her sails); Conor p. 169 (followed the Pluton like the Indomptable and the Neptune).",
+      "proposed": null
+    },
+    {
+      "id": "indomptable",
+      "field": "battle casualties",
+      "verdict": "confirmed",
+      "claim": "null; table gives 29 officers dead, crew blank; 178 men and 2 officers saved",
+      "evidence": "Desbrière main p. 222 (officers 29, crew ?) and p. 223 n. 3. Null is right.",
+      "proposed": null
+    },
+    {
+      "id": "indomptable",
+      "field": "storm (sortie of 23 Oct)",
+      "verdict": "corrected",
+      "claim": "doubtful; probably stayed at anchor (low confidence)",
+      "evidence": "More French evidence that she stayed than the draft cites: Demay (Furet), annexes p. 176: \"Il a resté au mouillage, le vaisseau l'Indomptable et l'Argonaute\"; Conor p. 171 margin (stayed, with the Bucentaure's wounded aboard) and p. 172 (at 10.45 the Pluton signalled her to weigh, so she was still at anchor); Troude III p. 398 lists the sortie as Pluton, Héros, Neptune, San Francisco de Asís and frigates, without her; Conor p. 173 found her at anchor close to the Diamante on the morning of the 24th. Against: James III p. 455, Fraser p. 305 (the list is on p. 305, not p. 306) and the Príncipe de Asturias report, annexes p. 388. Independent French witnesses at the anchorage outweigh James and Fraser.",
+      "proposed": "Stayed at anchor in the approaches with the Bucentaure's people aboard (medium confidence); variant: sailed with Cosmao (James p. 455; Fraser p. 305; annexes p. 388)."
+    },
+    {
+      "id": "indomptable",
+      "field": "storm (wreck)",
+      "verdict": "confirmed",
+      "claim": "night of 25-26 Oct; between Rota and Puerto de Santa María; broke up at once; about 150-180 saved; Hubert drowned",
+      "evidence": "Rosily, annexes p. 118 (25 Oct: still in danger in the passes) and p. 119 (29 Oct: driven out in the night of 3-4 brumaire, lost between Rota and Santa María, broke up at once, about 150 saved); Conor p. 173 (24 Oct morning, anchored close to the Diamante); Neptune journal p. 193 (distress guns in the night of 23-24); Desbrière main p. 223 n. 3 (178 men and 2 officers saved); Troude III p. 401 (160 of 1,200, including 500 of the Bucentaure); James III pp. 455-456 (24th, off Rota, not more than 100 of 1,100-1,200 saved); Fraser p. 306 (Thursday morning, all perished); navchron14 p. 434 (all perished); threedecks (25 Oct, 150 survivors).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "station.place numbering (cross-group)",
+      "verdict": "disputed",
+      "claim": "Formidable 4, Duguay-Trouin 6, Mont-Blanc 7, following Fraser with the Rayo 5th",
+      "evidence": "The fr-a numbering only works if the Rayo is 5th (Fraser p. 102). The sibling draft es-a puts the Rayo 4th (es-a.draft.json: rayo place 4), so the merged list would have two ships at 4 and none at 5. Within fr-a the choice of Fraser's count is defensible (Infernet p. 206 confirms Formidable 4th), but Desbrière main p. 171 and the San Francisco report (p. 171 n. 4) put the Rayo astern, near the Héros, not 5th, and the Scipion journal p. 156 puts her 7th. No source gives a firm place for the Rayo.",
+      "proposed": "Agree one count across groups: either Fraser (Formidable 4, Rayo 5) or Prigny/Desbrière p. 124 (Rayo 4, Formidable 5), with the other as a variant on both ships. Mont-Blanc and Duguay-Trouin then carry their alternatives."
+    },
+    {
+      "id": "group",
+      "field": "use of james3 p. 389",
+      "verdict": "corrected",
+      "claim": "James p. 389 cited as a witness for the noon places",
+      "evidence": "James III p. 389 gives the order in which the ships formed in the night of 20 Oct on the starboard tack, van at the south-east end, beginning with the Príncipe de Asturias and ending with the Neptuno, \"according to a credible French account\". It is Prigny's list read backwards, so it gives the same sequence as Desbrière annexes p. 124 and Troude III p. 374 after the wear, but it is not a separate witness and not stated by James as the noon line.",
+      "proposed": "Cite it as \"james3 p. 389 (night order, reversed; Prigny's list)\" and do not count it as independent of Troude p. 374 and Desbrière p. 124."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes (calendar, promulgation, Dumanoir losses, ranks)",
+      "verdict": "confirmed",
+      "claim": "15 vendémiaire XIV = 7 Oct; Fraser 16 Oct; 4 Nov losses 150-200 per ship; all ten captains capitaines de vaisseau",
+      "evidence": "1 vendémiaire an XIV = 23 Sept 1805, so the 15th = 7 Oct (Desbrière annexes p. 124 prints 6 octobre). Fraser p. 57: promulgated 16 October. 4 Nov losses: Dumanoir, annexes p. 305 (Formidable 200 and more, Scipion 200, Mont-Blanc 160, Duguay-Trouin 150); James IV p. 9 (200, 200, 180, 150). Mont-Blanc 160 against 180 is a small unrecorded difference. Ranks: capitaine de vaisseau confirmed for all ten (French documents or threedecks).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "copyright and quotations",
+      "verdict": "confirmed",
+      "claim": "wording and quotations",
+      "evidence": "Embedded quotations are short and from public-domain period texts only (Ajax log, James, Desbrière 1907, Troude, Fraser 1906). No modern wording found copied; the narrative fields are paraphrased.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "required fields",
+      "verdict": "confirmed",
+      "claim": "name, nation, rate and guns, captain, flag, station, battle with casualties, storm present for all ten ships",
+      "evidence": "All ten ships have every required field. Accents are correct in the draft (Intrépide, Héros, Santísima Trinidad, San Agustín). nameFull null is acceptable; none of these ships had a longer formal name in the sources read.",
+      "proposed": null
+    }
+  ],
+  "sources": {
+    "desbriere-annexes p. 124 (image)": {
+      "cite": "Desbrière 1907, annexes p. 124, read from the page image (two columns: line of 6 Oct and line at the battle per Prigny and the journals)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "desbriere pp. 222-223 (images)": {
+      "cite": "Desbrière 1907, main text pp. 222-223, French loss table and notes, read from the page images (the OCR is empty)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "troude3 p. 374 (image)": {
+      "cite": "Troude, Batailles navales de la France III, p. 374, allied line with gun counts and captains (Prigny's order), read from the page image",
+      "url": "https://archive.org/details/bataillesnavale03trougoog"
+    },
+    "beatty": {
+      "cite": "William Beatty, Authentic Narrative of the Death of Lord Nelson, 1807",
+      "url": "https://archive.org/details/authenticnarrati00beat"
+    },
+    "wp-fr:Pierre Dumanoir Le Pelley": {
+      "cite": "French Wikipedia, Pierre Dumanoir Le Pelley (read 18 Nov 2026; pointer only)",
+      "url": "https://fr.wikipedia.org/wiki/Pierre_Dumanoir_Le_Pelley"
+    },
+    "wp-en:Jean-Baptiste-Joseph-René Poulain": {
+      "cite": "English Wikipedia, Jean-Baptiste-Joseph-René Poulain (read 18 Nov 2026; calls him Commander, unsourced)",
+      "url": "https://en.wikipedia.org/wiki/Jean-Baptiste-Joseph-Ren%C3%A9_Poulain"
+    },
+    "threedecks:Redoutable (1791)": {
+      "cite": "threedecks.org, Redoutable (1791) (read 18 Nov 2026)",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=13184"
+    },
+    "threedecks:L'Indomptable (1790)": {
+      "cite": "threedecks.org (read 18 Nov 2026)",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=1959"
+    },
+    "threedecks:Le Bucentaure (1803)": {
+      "cite": "threedecks.org (read 18 Nov 2026)",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=1940"
+    }
+  },
+  "summary": "The fr-a draft is careful and mostly right. Checked against the page images of Desbrière pp. 124 and 222-223 and Troude p. 374, the French reports in the annexes, James III-IV, Fraser, Clowes, the NRS logs, Collingwood's list and modern references. Every casualty figure, gun count, station and storm date checked matches its source. Errors that need fixing: Prigny was not taken to the Mars (he stayed aboard the Bucentaure and led her recapture); James and Clowes date the Formidable's gun jettison to Strachan's chase, not the gale; the Héros lost her cables on the afternoon of the 22nd, not that night; \"lightly damaged\" for the Héros is contradicted by Conor. Mont-Blanc's 7th place and her leeward position are overstated. Readings are missing for Dumanoir's forenames, Troude's version of the Bucentaure recapture, the Redoutable's burst carronade and the Duguay-Trouin's damage. Several facts are cited to the wrong page (Rigodit p. 163, not Dumanoir p. 153). The Indomptable's staying at anchor on the 23rd is better attested than the draft says. Across groups, the Formidable at 4 clashes with es-a's Rayo at 4."
+}

@@ -1,0 +1,1040 @@
+{
+  "group": "gb-lee-a",
+  "findings": [
+    {
+      "id": "group",
+      "field": "groupNotes.1(a) source of the signed order",
+      "verdict": "corrected",
+      "claim": "The signed order of 10 October was \"printed by Corbett 353 from the NRS Signals and Instructions\".",
+      "evidence": "Corbett 352-353 says the original signed and dated copy (\"Off Cadiz, Oct. 10, 1805\") is in the museum of the United Service Institution, with the fleet pennant board attached, and prints it from that. The footnote citing Signals and Instructions (N.R.S.) p. 73 belongs to his remark about earlier Mediterranean orders (Corbett 354n). Corbett also contrasts Nicolas's copy, with the fifth stations filled, with \"the Northesk copy\" that leaves them blank (354n). The contents of both orders as given in the note are right (Corbett 353; Nicolas VII 94).",
+      "proposed": "Say: the signed and dated original of 10 October (United Service Institution museum), printed by Corbett 353."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.1(a) contents of both paper orders and Corbett's probable order",
+      "verdict": "confirmed",
+      "claim": "Signed order: 1 Prince, 2 Mars, 3 Royal Sovereign (flag), 4 Tonnant, 5 blank, 6 Bellerophon, 7 Colossus, 8 Achille, 9 Polyphemus, 10 Revenge ... 20 Dreadnought. Nicolas copy: no gap, Dreadnought 17 with Collingwood and Rotherham. Corbett's probable order: Prince, Mars, Royal Sovereign, Tonnant, Belleisle, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance.",
+      "evidence": "Corbett 353 and 354 read so. Nicolas VII 94 (from Miss Bolton's copy) reads so, with no captain named for the Royal Sovereign and an editor's note that the Belleisle joined on the 10th.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.1(b) Mars signal at 10.05",
+      "verdict": "disputed",
+      "claim": "At 10.05 Nelson signalled the Mars to lead the lee division (Mars's log; Corbett 374-375).",
+      "evidence": "NRS II 246 (master's log) prints 10.5. Nicolas VII 166n prints the same log with \"At 9.5 answered Victory's signal for the Mars to lead the lee division\" (checked on the archive.org page image, leaf 202, not only the OCR). Corbett 374-375 gives no clock time, but places this signal a quarter of an hour after an earlier one ordering the Mars astern of the Royal Sovereign, both after Collingwood's 9.20 signal for the Belleisle and Tonnant to exchange places; with the Belleisle's 9.40 point-to-starboard signal (NRS II 238) in between, 10.05 fits his sequence better than 9.05.",
+      "proposed": "Keep about 10.05 (NRS II 246; Corbett's sequence) and record 9.05 (Nicolas VII 166n) as a variant, probably a misprint."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.1(c) Gazette list",
+      "verdict": "confirmed",
+      "claim": "Gazette 15858 p. 1346 gives the rear as Royal Sovereign, Mars, Belleisle, Tonnant, Bellerophon, Colossus, Achille, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought.",
+      "evidence": "The OCR of the Gazette PDF reads so; the entry between Defiance and Dreadnought is garbled in the OCR, and Nicolas VII 151 (same list with Belleisle and Mars swapped) reads it as Prince. Nicolas 151 is therefore not an independent witness to the order.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.1(d) James's order",
+      "verdict": "confirmed",
+      "claim": "James III 443 ranks the ships Royal Sovereign, Belleisle, Mars, Tonnant, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, Prince.",
+      "evidence": "James III 443 table (OCR): same order; the Prince appears last only by her first lieutenant's name (she had no loss).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.2 formation",
+      "verdict": "confirmed",
+      "claim": "Larboard line of bearing; Belleisle to bear SW of the flagship; Belleisle and Achille a point to starboard together; an irregular bow-and-quarter line on the Royal Sovereign's starboard quarter.",
+      "evidence": "Collingwood's journal NRS II 202 (larboard line of bearing); Belleisle's journal NRS II 238 (9.20 exchange, SW, 9.40 a point to starboard); Corbett 371-375 (same signals; the Revenge told to keep a line of bearing; an ill-formed bow-and-quarter line on his starboard quarter).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.3 speeds",
+      "verdict": "confirmed",
+      "claim": "About 2-3 knots for the leaders, about 1 knot for the slow three-deckers until 10 a.m.",
+      "evidence": "Corbett 378 and note: the leaders between two and three knots; the Dreadnought one knot till 10, two by noon; the Tonnant a little over two; the Prince one knot between 9 and 10.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.4 first printed casualty abstract",
+      "verdict": "corrected",
+      "claim": "The first printed abstract was the Gazette Extraordinary of 27 Nov (Naval Chronicle XIV 436-437), total 1587 without the Tonnant.",
+      "evidence": "A partial return was printed earlier, in the Gazette of 16 November 1805 with Collingwood's letter of 28 October (Naval Chronicle XIV 429-431). It gives Royal Sovereign 141, Dreadnought 33, Mars 98 and Bellerophon 150 (the same totals as later, seamen and marines lumped together) and marks the Belleisle, Colossus and Achille \"not received\"; the Tonnant is not in it. The 27 Nov abstract (Naval Chronicle XIV 436-437: Tonnant \"not received\", total 1587) and the later Gazette printed by Nicolas VII 222-223 (1663 with the Tonnant's 76) read as the note says; 1587 + 76 = 1663.",
+      "proposed": "Say: a partial return first appeared on 16 Nov; the full abstract, still without the Tonnant, on 27 Nov; the Tonnant's figures were added by 3 Dec (Nicolas VII 222)."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.4 James total and agreement for the eight ships",
+      "verdict": "confirmed",
+      "claim": "James III 443 totals 1690; for all eight ships James and the Gazette agree.",
+      "evidence": "James III 443: Royal Sovereign 47/94, Belleisle 33/93/126, Mars 29/69/98, Tonnant 26/50/76, Bellerophon 27/123/150, Colossus 40/160/200, Achille 13/59/72, Dreadnought 7/26/33; total 449/1211/1690. Each equals the summed Gazette breakdown in Nicolas VII 222-223 (the OCR misreads 141 as \"111\" and 160 as \"ion\").",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.5 Spartiate clock",
+      "verdict": "confirmed",
+      "claim": "The Spartiate's action watch was 34 minutes fast.",
+      "evidence": "Nicolas VII 168n says so in a note inside the log.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.6 tows, anchorages and arrivals",
+      "verdict": "confirmed",
+      "claim": "None struck or was lost; tows by Euryalus/Neptune/Mars, Naiad, Spartiate then Prince, Agamemnon; Belleisle at Gibraltar 24th; Tonnant, Bellerophon, Colossus 28th; Royal Sovereign and Mars anchored off Chipiona from the 26th, Gibraltar 2 Nov.",
+      "evidence": "All read as stated in the cited logs (NRS II 199-201, 205, 207, 237, 239-240, 247-248, 266, 274, 301-302, 304-306; Nicolas VII 167n, 169n). Another primary witness the draft did not use: Collingwood to Marsden, 28 Oct 1805 (Gazette of 16 Nov; Naval Chronicle XIV 429-430), says the Royal Sovereign and Mars had lost their foremasts and were rigging anew where the body of the squadron lay at anchor NW of San Lucar. The 2 Nov (Royal Sovereign, Mars) and 28 Oct (Tonnant) arrival dates still rest on the NRS editor's notes alone.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.7 prizes; the Algesiras retaken",
+      "verdict": "confirmed",
+      "claim": "Prizes by ship; the Algesiras prize crew under Bennett freed the French crew on the evening of the 22nd, who confined them and took her into Cadiz.",
+      "evidence": "James III 453-454 and Roll 88 (note on Bennett) read so. The prize attributions match James III 405-417 and 437 and the logs.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.8-10 flag, spelling, clock spread",
+      "verdict": "confirmed",
+      "claim": "Flag Dreadnought to ~10 Oct, Royal Sovereign, Euryalus ~6 p.m. 21st, Queen 31 Oct; the Roll spells Achilles; break-through times 12.05-12.25, Santa Ana's surrender 12.40-2.20.",
+      "evidence": "Corbett 353-354, Roll 68, NRS II 204 and 209, James III 452 and 458; Roll 158. The Royal Sovereign's own log has her engaging at 11.50, outside the 12.05-12.25 spread; the note should say \"most logs\".",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "copyright",
+      "verdict": "confirmed",
+      "claim": "All prose in own words; quotations short and from public-domain works.",
+      "evidence": "A 7-word overlap test of the final JSON against the eight ships' English Wikipedia articles (wikitext downloaded) found only a ship-class name in common. Quotations are short and from the Gazette (1805), James and Corbett (public domain).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "ids and ships of the same name",
+      "verdict": "confirmed",
+      "claim": "Ids royal-sovereign, belleisle, mars, tonnant, bellerophon, colossus, achille-gb, dreadnought; French Achille, Swiftsure and Neptune marked as French.",
+      "evidence": "No clash found. The Swiftsure that relieved the Belleisle (James III 408; Belleisle's journal, 3.25) is the British ship; the card should say so, because the French Swiftsure appears in the Bellerophon and Colossus entries.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "name, nation, kind, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Royal Sovereign, GB, ship of the line, 100.",
+      "evidence": "NRS II 144 (list: Royal Sovereign 100, Captain Edward Rotheram); James III 384.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "rate, decks",
+      "verdict": "confirmed",
+      "claim": "First rate, three decks.",
+      "evidence": "Wikipedia infobox; Corbett 375 (no three-decker but his own left to lead his line); James III 459 (a 100 is a first rate, by the Victory comparison).",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "guns.carried / guns.note",
+      "verdict": "confirmed",
+      "claim": "Carried not found; Wikipedia's nominal 28 x 32-pdr, 28 x 24-pdr, 30 + 14 x 12-pdr.",
+      "evidence": "Wikipedia infobox: gundeck 28 x 32, middle 28 x 24, upper 30 x 12, quarterdeck 10 x 12, forecastle 4 x 12 = 100. James III 459 gives actual armaments only for the Victory, Temeraire, Tonnant and Belleisle.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1786, Plymouth Dockyard; the Roll says 1787.",
+      "evidence": "Wikipedia: launched 11 September 1786, Plymouth Dockyard. Roll 25: built in Plymouth Dockyard in 1787.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "captain.name, rank, spelling",
+      "verdict": "confirmed",
+      "claim": "Captain Edward Rotheram (Rotherham in the Roll, Nicolas, Corbett).",
+      "evidence": "NRS II 144 and James III 384 spell Rotheram; Nicolas VII 94, Corbett 354 and Roll 26 spell Rotherham.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "captain.note (came from the Dreadnought ~10 Oct)",
+      "verdict": "confirmed",
+      "claim": "Flag captain; moved with Collingwood from the Dreadnought about 10 Oct.",
+      "evidence": "Nicolas VII 94 (Dreadnought: Collingwood, Captain Edward Rotherham); Nicolas VII 95 (Nelson, 8 and 9 Oct: change into her at leisure); Corbett 354 (Collingwood had just shifted his flag); Roll 68 (superseded ten days before Trafalgar); Wikipedia, HMS Dreadnought (1801) (10 Oct) and Edward Rotheram (flag captain of the Dreadnought from 1804, brought along by Collingwood).",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "captain.note (not killed or wounded)",
+      "verdict": "confirmed",
+      "claim": "Rotheram not in the official return.",
+      "evidence": "Not in the named lists, Nicolas VII 223-224.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "flag.officer, flag.rank",
+      "verdict": "confirmed",
+      "claim": "Cuthbert Collingwood, Vice-Admiral of the Blue.",
+      "evidence": "James III 384 (\"Vice-admiral (b.)\"); Clowes V 136 (then a Vice-Admiral of the Blue). Note: reprints of later letters head him \"Vice-Admiral of the Red\" (promotion of 9 Nov), e.g. Naval Chronicle XIV 429; that is not his rank on 21 Oct.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "flag.role",
+      "verdict": "confirmed",
+      "claim": "Second in command, leading the lee column.",
+      "evidence": "Collingwood's journal NRS II 202; his dispatch in Gazette 15858; James III 406.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "flag.note (Euryalus about 6 p.m.; Queen 31 Oct)",
+      "verdict": "confirmed",
+      "claim": "Shifted to the Euryalus a quarter before six; to the Queen on 31 Oct.",
+      "evidence": "NRS II 204 (a quarter before six); James III 452 (6 p.m.); NRS II 209 (31 Oct at 10 a.m.); James III 458 (morning of the 31st).",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "flag.note (Collingwood not wounded)",
+      "verdict": "corrected",
+      "claim": "\"Not named among the wounded in the official return.\"",
+      "evidence": "True of the return, but Collingwood was hurt. In his letters to his wife he wrote that his leg had been hurt by a splinter, \"a pretty severe blow\", and that he had other knocks, one in the back he put down to the wind of a shot (letter from the Queen, 29 March 1806); and later asked her not to talk about the wound in his leg (letter from the Ocean, 22 May 1806). Printed in G. L. Newnham Collingwood, A Selection from the Public and Private Correspondence of Vice-Admiral Lord Collingwood, 4th ed. 1829, pp. 159 and 176 (archive.org selectionfrompub00colluoft). Modern accounts (1805 Club, Collingwood Society pages found by search) repeat this. Single primary witness, but it is his own.",
+      "proposed": "Hurt in the leg by a splinter (and bruised in the back), by his own later letters; he kept his name out of the official return. Confidence medium."
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "station.formation, place, of",
+      "verdict": "confirmed",
+      "claim": "Lee column, 1st of 15.",
+      "evidence": "Gazette 15858 p. 1346; Nicolas VII 151; James III 443; Corbett 356 (Collingwood with fifteen); Collingwood's journal NRS II 202.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "station.squadron",
+      "verdict": "confirmed",
+      "claim": "No. 3 of the rear squadron in both paper orders; flagship in the signed one.",
+      "evidence": "Corbett 353; Nicolas VII 94.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "station.note (noon bearings; Prince astern; newly coppered)",
+      "verdict": "confirmed",
+      "claim": "About 2 miles SE of the Victory at noon; Belleisle 3/4 mile (James) or 2 cables (her journal) astern; the Prince fell astern.",
+      "evidence": "James III 394 (SE of the Victory about two miles; the Belleisle W by S three-quarters of a mile); Clowes V 136 (S.E. by S.; same distances; follows James); Belleisle's journal NRS II 238 (2 cables); Corbett 374-375 (the Prince far astern; newly coppered ship).",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "battle.summary (broke the line ~12.10; readings)",
+      "verdict": "confirmed",
+      "claim": "About 12.10, with readings 11.50, 12.05, 12.9, 12.10, 12.15, 12.20, 12.25.",
+      "evidence": "All seven readings found at the cited places: NRS II 199 (her log, 11.50 began to engage); NRS II 238 (0.5); Nicolas VII 168n (12.9, watch 34 min fast); James III 394 (about 10 past noon); NRS II 202 (a quarter past 12); NRS II 273 (12.20); NRS II 235 (12.25).",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "battle.summary (\"for some fifteen minutes she fought alone\")",
+      "verdict": "disputed",
+      "claim": "\"For some fifteen minutes she fought alone, with the Fougueux, San Leandro, San Justo and Indomptable also firing into her.\"",
+      "evidence": "The four ships and the 15 minutes are James III 395-396 (upwards of 15 minutes the only British ship in close action) and 405; the draft's facts cite no page for this. Nicolas VII 164n records that Allen's Memoir of Sir William Hargood (1841, pp. 123-129) disputes James and says not more than five minutes passed before the Belleisle supported her. The Belleisle's own journal (NRS II 238-239) has the Royal Sovereign cutting the line at 0.5 and the Belleisle at 0.13, about eight minutes later. Against this, the Royal Sovereign's own log (NRS II 199) says no other ship was in action at noon and has the Belleisle coming up only about 12.40.",
+      "proposed": "\"For a short time, five to fifteen minutes by different accounts, she fought alone\"; cite James III 395-396 for the four ships, and record Allen (via Nicolas VII 164n) and the Belleisle's journal as readings."
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "battle.summary (Santa Ana surrender times)",
+      "verdict": "confirmed",
+      "claim": "Readings 12.40, 1.00, 1.25, ~2.15, 2.20; card to say early afternoon.",
+      "evidence": "NRS II 199 (12.40); NRS II 303 (Naiad, 1.00); Nicolas VII 168n (Spartiate, 1.25); James III 405 (about 2.15); NRS II 203 (Collingwood, 2.20). All as stated.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "battle.summary (masts)",
+      "verdict": "confirmed",
+      "claim": "Main and mizen lost about the surrender or after; foremast left tottering, fell 25 Oct.",
+      "evidence": "Her log NRS II 199 (mizen ~12.40, main 3.30); James III 405; NRS II 203 (2.30); Nicolas VII 168n (2.40); NRS II 304 (2.45); James III 443 table and Roll 26 add that her fore-topsail yard was shot away.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "battle.result, struck",
+      "verdict": "confirmed",
+      "claim": "Fought and survived; did not strike.",
+      "evidence": "James III 405-406; NRS II 199-200.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "battle.killed, battle.wounded",
+      "verdict": "confirmed",
+      "claim": "47 killed, 94 wounded (141); Roll 144.",
+      "evidence": "Nicolas VII 222 (3+2+29+13 killed; 3+5+70+16 wounded); Naval Chronicle XIV 436; James III 406 and 443; also already 141 in the partial return of 16 Nov (Naval Chronicle XIV 430). Roll 26: 144 including 14 officers.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "storm.summary (tows)",
+      "verdict": "confirmed",
+      "claim": "Euryalus 21st, Neptune 22nd, Mars from 6 p.m. 23rd.",
+      "evidence": "Her log NRS II 199-200; Collingwood NRS II 203-204 (ordered the Euryalus to tow at 3); James III 452 (Euryalus took her in tow at 6.15 p.m.; Neptune at 8 a.m. on the 22nd); Mars's log NRS II 247.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "storm.summary (foremast 25 Oct; tow parted)",
+      "verdict": "confirmed",
+      "claim": "Foremast went 5.30 p.m. 25th; tow parted.",
+      "evidence": "Her log NRS II 200 (5.30, tow rope 5.40); Mars's log NRS II 248 (5.25, stream cable 5.40).",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "storm.result, date, place",
+      "verdict": "confirmed",
+      "claim": "Survived; anchored 26 Oct in 29 fathoms off Chipiona.",
+      "evidence": "Her log NRS II 200-201; Collingwood NRS II 207; James III 457; plus Collingwood's letter of 28 Oct (Naval Chronicle XIV 430: at anchor NW of San Lucar, foremast lost, rigging anew), an independent primary witness the draft did not use.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "storm.summary (spars from the Euryalus)",
+      "verdict": "confirmed",
+      "claim": "Jury masts rigged with spars sent from the Euryalus.",
+      "evidence": "Her log NRS II 201 (main topsail yard from the Euryalus, 28th); Collingwood NRS II 207-208 (two topsail yards rigged for jury masts sent on the 28th).",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "storm.summary (Gibraltar 2 Nov)",
+      "verdict": "unverifiable",
+      "claim": "Reached Gibraltar 2 Nov (single source).",
+      "evidence": "Only the NRS editor's note (NRS II 201). Not found in Collingwood's journal (NRS II 209-211), James III 457-462, the Roll or Wikipedia. Keep as single source.",
+      "proposed": null
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Renamed Captain 1825; harbour ship at Plymouth; broken up 1841.",
+      "evidence": "Roll 27 (renamed 1825, receiving ship at Plymouth, broken up 1841); Wikipedia (renamed 17 August 1825; broken up 1841).",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "name, nation, kind, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Belleisle, GB, ship of the line, 74.",
+      "evidence": "NRS II 144; James III 384.",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "rate, decks",
+      "verdict": "confirmed",
+      "claim": "Third rate (74), two decks.",
+      "evidence": "NRS II 144; James III 459 (only a 74); Corbett 355 and note (an exceptionally heavy two-decker; first listed as an 80).",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "guns.carried",
+      "verdict": "confirmed",
+      "claim": "90 (James), Corbett's itemised 96 kept as variant.",
+      "evidence": "James III 459 (90, with a whole tier of 24-pdrs on the main deck); Corbett 355n (30 x 32, 30 x 24, 18 x 9, 14 x 32-pdr carronades, 4 x 24 = 96, with no date). Both as stated; James is the only witness for 1805.",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1794, Rochefort, as the French Marat, renamed Formidable 1795; the Roll says 1793.",
+      "evidence": "Wikipedia infobox: laid down at Rochefort in August 1791 as Lion, renamed Marat 28 September 1793, launched 29 April 1794, renamed Formidable 25 May 1795, taken at Groix 23 June 1795. Roll 93: formerly the Formidable, built 1793. The card could add \"laid down as Lion\".",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "captain.name, rank",
+      "verdict": "confirmed",
+      "claim": "Captain William Hargood.",
+      "evidence": "NRS II 144; James III 384; NRS II 237 (his own journal); Roll 95.",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "captain.note (Hargood not hurt?)",
+      "verdict": "missing",
+      "claim": "\"Not named among the killed or wounded in the official return.\"",
+      "evidence": "True of the return (Nicolas VII 223-224; Naval Chronicle XIV 437-438). But Wikipedia (William Hargood) says he suffered severe bruising during the cannonade. The DNB article (vol. 24, J. K. Laughton, 1890) does not mention a wound. The likely primary source, J. Allen's Memoir of Sir William Hargood (1841), was not read (a copy is catalogued at HathiTrust, record 000037430).",
+      "proposed": "Keep \"not in the official return\" and add \"a modern account says he was badly bruised (unconfirmed)\", or leave out until Allen's Memoir is read."
+    },
+    {
+      "id": "belleisle",
+      "field": "station.formation, place, of; variant",
+      "verdict": "confirmed",
+      "claim": "Lee column, 2nd of 15; Gazette and Bellerophon's log put her 3rd.",
+      "evidence": "Nicolas VII 151; James III 394 and 443; NRS II 238; Mars's log NRS II 246; Roll 121; Gazette 15858 p. 1346 and NRS II 273 for the 3rd-place reading. Extra witnesses: Clowes V 136 (her the Royal Sovereign's next astern, follows James); DNB vol. 24 (Hargood: following in the wake of the Royal Sovereign, one of the earliest ships in action).",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "station.note (daylight and 8 a.m. bearings; 9.20 exchange; SW)",
+      "verdict": "confirmed",
+      "claim": "Enemy E 9 miles at daylight, SE 6 miles at 8; 9.20 exchange with the Tonnant; then SW of the flagship.",
+      "evidence": "Her journal NRS II 238; Collingwood NRS II 202; Corbett 371.",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "station.note (joined 10 October)",
+      "verdict": "confirmed",
+      "claim": "Joined the fleet on 10 October.",
+      "evidence": "Nicolas VII 94n; DNB vol. 24 (rejoined the fleet off Cadiz on 10 Oct, after refitting at Plymouth); Corbett 357. Two independent witnesses: can be high.",
+      "proposed": "confidence high"
+    },
+    {
+      "id": "belleisle",
+      "field": "station.squadron (fifth place; connecting line)",
+      "verdict": "confirmed",
+      "claim": "Corbett gives her the vacant fifth place and adds her to the connecting line.",
+      "evidence": "Corbett 355 (the fifth place given to her when she arrived); Corbett 357 (she and the Agamemnon added to the connecting line); James III 389 (one of six ships sent ahead on the evening of the 19th).",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "20 minutes under fire, 50-60 lost; through the line ~12.15 near the Fougueux; Santa Ana broadside; Indomptable, San Juan; Fougueux aboard at 1; Achille, Aigle, San Justo, San Leandro, Neptune; dismasted by 2.45; jack on a pike; relieved by Polyphemus, Defiance, Swiftsure; pinnace took possession of the Argonauta.",
+      "evidence": "James III 406-408 reads so point by point (the master William Hudson and Lt Owen of the marines went in the only remaining boat, the pinnace); her journal NRS II 238-239 (0.13 cut the line astern of a French 80; mizen 1.10, main 2.10, fore and bowsprit 2.45; possession of the Argonauta after 3.25); Roll 94.",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "battle.killed, battle.wounded and readings",
+      "verdict": "confirmed",
+      "claim": "33 and 93 (126); muster 34 and 94; Roll 127; Wikipedia 33/94.",
+      "evidence": "Nicolas VII 222; Naval Chronicle XIV 437; James III 409 (named officers plus 67 seamen and 19 marines = 93) and 443; her journal NRS II 240 and Nicolas VII 164n (muster: 2 lieutenants, 1 midshipman, 31 seamen and marines killed; 94 wounded); Roll 94 (127); Wikipedia table 33/94. One more mixed reading: DNB vol. 24 also gives 33 killed and 94 wounded.",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "storm.summary, result, date, place",
+      "verdict": "confirmed",
+      "claim": "Naiad's tow from ~4 p.m. on the 21st; lost on the 23rd; fell aboard the Naiad that night; near the shore E of Cape Trafalgar; towed again on the 24th; anchored off Gibraltar that afternoon.",
+      "evidence": "Naiad's log NRS II 304-306 (4 p.m. tow; 5 p.m. 23rd stream cable parted; 7.40 p.m. the Belleisle fell aboard; 5.40 a.m. 24th near the shore east of Cape Trafalgar; 7.10 tow; 1.30 p.m. anchored in 30 fathoms); her journal NRS II 239-240 (4.15; 4.10 hawser parted; 7 a.m.; 1.20 anchored); Collingwood NRS II 205; James III 462 (anchored on the third day after the battle).",
+      "proposed": null
+    },
+    {
+      "id": "belleisle",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Sailed for England with the Victory early in November; left the Navy 1814 (broken up per Wikipedia, sold per Roll).",
+      "evidence": "Collingwood NRS II 210 (5 Nov: Victory and Belleisle, jury-rigged at Gibraltar, ordered home); James III 462 (Victory sailed 3 Nov); Roll 95 (sold out of the Navy in 1814); Wikipedia (broken up 1814).",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "name, nation, kind, rate, decks, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Mars, GB, third rate 74, two decks.",
+      "evidence": "NRS II 144; James III 384; Wikipedia infobox (28 x 32 and 30 x 24 on two gundecks).",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "guns.carried",
+      "verdict": "confirmed",
+      "claim": "Not found; James says no other 74 mounted more than 82.",
+      "evidence": "James III 459 (no British 74 but the Belleisle above 82, including six poop carronades).",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1794, Deptford Dockyard.",
+      "evidence": "Roll 120 (built at Deptford Dockyard in 1794); Wikipedia (launched 25 October 1794, Deptford).",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "captain.name, rank, note",
+      "verdict": "confirmed",
+      "claim": "Captain George Duff, killed about 1.15 by a shot from the Pluton; Lt William Hennah took command.",
+      "evidence": "Her log NRS II 246 (1.15); James III 409; Nicolas VII 166 (quotes James, not independent); Roll 122-123 (Hennah was first lieutenant); Nicolas VII 223 (named among the killed); Collingwood's dispatch in Gazette 15858.",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "station.place 3 and variant",
+      "verdict": "confirmed",
+      "claim": "3rd, after the Belleisle; Gazette and Bellerophon's log put her 2nd.",
+      "evidence": "As for the Belleisle; Roll 121 (followed the Belleisle into action).",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "station.squadron",
+      "verdict": "confirmed",
+      "claim": "No. 2 in both paper orders; one of Duff's connecting ships.",
+      "evidence": "Corbett 353; Nicolas VII 94; Corbett 357 (Duff's four: Mars, Colossus, Defence, Ajax); James III 389 (with the Defence and Agamemnon formed the chain between the Euryalus and the Victory on the 19th).",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "station.note (signal to lead the lee division at 10.05)",
+      "verdict": "disputed",
+      "claim": "\"At 10.05 the Victory signalled her to lead the lee division\"; fact cites nrs2 246 and corbett 375.",
+      "evidence": "NRS II 246 prints 10.5; Nicolas VII 166n prints the same log as 9.5 (checked on the page image). See the group finding: Corbett's sequence supports about 10.05. The draft did not record the 9.05 reading.",
+      "proposed": "about 10.05, with 9.05 (Nicolas VII 166n) recorded as a variant"
+    },
+    {
+      "id": "mars",
+      "field": "station.note (4 a.m. and daylight)",
+      "verdict": "confirmed",
+      "claim": "Victory WSW 3-4 miles at 4 a.m.; enemy on her lee beam at daylight.",
+      "evidence": "Her log NRS II 245.",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "Raked by San Juan, Pluton, Monarca, Algesiras; headed off by the Pluton; luffed to avoid the Santa Ana; stern open to Monarca, Algesiras, Fougueux; Duff killed; unmanageable until the Tonnant drew fire; Villeneuve brought aboard about 4.",
+      "evidence": "James III 409-410; her log NRS II 246 (Villeneuve, the captain of the fleet and retinue came aboard at 4); Roll 121-122.",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "battle.killed, battle.wounded; muster",
+      "verdict": "confirmed",
+      "claim": "29 and 69 (98); muster 27 and 71.",
+      "evidence": "Nicolas VII 222 (1+3+17+8; 4+5+44+16); Naval Chronicle XIV 436 (and 430, partial return of 16 Nov, total 98); James III 410 and 443. Muster: NRS II 246-247 (9 a.m. on the 22nd) and the same log printed in Nicolas VII 166n.",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "storm.summary, result, date, place",
+      "verdict": "confirmed",
+      "claim": "Main topmast lost early 23rd; towed the Royal Sovereign from that evening; tow parted 25th; fore topmast lost and foremast cut away 26th; distress signal; anchored in 24 fathoms.",
+      "evidence": "Her log NRS II 247-248 (12.30 a.m. 23rd main topmast; 6 p.m. tow; 5.40 p.m. 25th; 2.25 a.m. 26th fore topmast; 6 a.m. cut away foremast; signal 331; 3 p.m. anchored in 24 fathoms); Collingwood NRS II 207; James III 457; Collingwood's letter of 28 Oct (Naval Chronicle XIV 430).",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "storm.summary (Gibraltar 2 Nov)",
+      "verdict": "unverifiable",
+      "claim": "Gibraltar on 2 Nov (single source).",
+      "evidence": "Only the NRS editor's note, NRS II 248. No second witness found.",
+      "proposed": null
+    },
+    {
+      "id": "mars",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Paid off 1813; broken up 1823 (Roll 1823-24).",
+      "evidence": "Roll 122 (paid off at Portsmouth in 1813, receiving hulk, broken up 1823-24); Wikipedia (broken up 1823).",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "name, nation, kind, guns.rated, decks",
+      "verdict": "confirmed",
+      "claim": "Tonnant, GB, 80, two decks.",
+      "evidence": "NRS II 144; James III 384; Roll 85-86; Wikipedia (lower and upper deck armament).",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "rate",
+      "verdict": "confirmed",
+      "claim": "Third rate (80), a captured French two-decker; \"third rate\" not in the cited sources in so many words.",
+      "evidence": "As the draft says; nothing found to contradict.",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "guns.carried",
+      "verdict": "confirmed",
+      "claim": "90 (James); Wikipedia's British list 84.",
+      "evidence": "James III 459 (rated 80, mounted 90, 18-pdrs instead of 24-pdrs on the main deck because of age and weakness); Wikipedia: lower 32 x 32, upper 32 x 18, quarterdeck 2 x 18 + 14 x 32-pdr carronades, forecastle 4 x 32-pdr carronades = 84.",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1789, Toulon; Roll 1791-92.",
+      "evidence": "Wikipedia (ordered 19 Oct 1787, laid down Nov 1787 at Toulon, launched 24 Oct 1789, from Winfield and Roberts); Roll 85 (built at Toulon in 1791-92).",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "captain.name, rank, note",
+      "verdict": "confirmed",
+      "claim": "Charles Tyler, severely wounded 1.20-1.40; musket ball in the right thigh; Lt John Bedford took command.",
+      "evidence": "Nicolas VII 167n (her log, 1.20); NRS II 237 (journal, 1.30, \"Captain Taylor\"); James III 411 (about 1.40; Bedford); Nicolas VII 223 (named wounded); Roll 87 (musket ball in the right thigh) and 87-88 (Bedford). The ruling cites Roll 88 for the wound; it is on p. 87.",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Lee column, 4th of 15; no. 4 in both orders; exchange with the Belleisle at 9.20.",
+      "evidence": "Gazette 15858 p. 1346; Nicolas VII 151; James III 443; Roll 86 (the fourth ship in the lee column); Corbett 353, 371; Nicolas VII 94; NRS II 202, 238.",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "Opened fire 12.15; under the Monarca's stern ~12.45; Monarca struck and rehoisted; ran the Algesiras aboard; boarders beaten off; Algesiras struck ~2.10-2.15 to Bennett's party; San Juan hailed surrender; boat swamped; Dreadnought secured her; three topmasts and main yard lost.",
+      "evidence": "NRS II 237 (12.15; 2.10); James III 410-412 (12.45; Spartiate saw the Monarca strike at 1.7; Algesiras about 2.15, Bennett with Lt Ball and about 48 men; Clement's jolly boat swamped); Nicolas VII 167n-168n (her log; Spartiate); Roll 86 (three topmasts and main yard; boat capsized); James III 443 table.",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "battle.summary (order of the two surrenders)",
+      "verdict": "missing",
+      "claim": "\"The San Juan Nepomuceno also hailed that she surrendered\" (after the Algesiras, by implication).",
+      "evidence": "Her own log (Nicolas VII 167n) has the Spanish ship strike at 1.50, hailed by \"Mr. Clements\", before Bennett boarded the Algesiras at 2.5; James III 411-412 puts the San Juan's hail a quarter of an hour after the Algesiras struck (about 2.30) and names the officer Lieutenant Benjamin Clement. The draft records neither the times nor the order.",
+      "proposed": "Record both readings; the card can say \"about the same time\"."
+    },
+    {
+      "id": "tonnant",
+      "field": "battle.killed, battle.wounded",
+      "verdict": "confirmed",
+      "claim": "26 and 50 (76); not in the 27 Nov abstract.",
+      "evidence": "Nicolas VII 222 (1+16+9; 2+2+30+16); Naval Chronicle XIV 436 (\"Tonnant, not received\"); James III 412 and 443; Roll 86 (76).",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "storm.summary (Spartiate tow)",
+      "verdict": "confirmed",
+      "claim": "Spartiate failed at 8.40 p.m. on the 21st, took her in tow at 10 a.m. on the 22nd; journal says 10.30 p.m. on the 21st.",
+      "evidence": "Nicolas VII 169n (Spartiate); Nicolas VII 167n (her log, morning of the 22nd); NRS II 237 (journal, 10.30); NRS II 205 (Collingwood, 22nd).",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "storm.result, date, place",
+      "verdict": "unverifiable",
+      "claim": "Towed by the Prince to Gibraltar, anchored 28 Oct (date single source).",
+      "evidence": "Collingwood NRS II 207 (27 Oct: Prince to take the Tonnant in tow to Gibraltar); NRS II 237 editor's note (anchored at Gibraltar 28 Oct). No second witness for the date found (Prince's log in NRS II, James, Roll, Wikipedia silent).",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Served until 1818; broken up at Plymouth 1821.",
+      "evidence": "Roll 87 (served at Cork until 1818, returned to Plymouth, broken up 1821); Wikipedia (paid off November 1818; broken up at Plymouth in March 1821).",
+      "proposed": null
+    },
+    {
+      "id": "tonnant",
+      "field": "sources map key \"wp-en:HMS Tonnant (1798)\"",
+      "verdict": "corrected",
+      "claim": "Article title HMS Tonnant (1798).",
+      "evidence": "That title is a redirect; the article is \"HMS Tonnant\" (https://en.wikipedia.org/wiki/HMS_Tonnant), which is about this ship.",
+      "proposed": "wp-en:HMS Tonnant"
+    },
+    {
+      "id": "bellerophon",
+      "field": "name, nation, kind, rate, decks, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Bellerophon, GB, third rate 74, two decks.",
+      "evidence": "NRS II 144; James III 384; Wikipedia.",
+      "proposed": null
+    },
+    {
+      "id": "bellerophon",
+      "field": "guns.carried / note",
+      "verdict": "confirmed",
+      "claim": "Not found; one of the smallest 74s; Wikipedia 18-pdrs on the upper deck.",
+      "evidence": "James III 414 (one of the best-manned, though one of the smallest, 74s); Wikipedia infobox (28 x 32, 28 x 18, 14 x 9, 4 x 9).",
+      "proposed": null
+    },
+    {
+      "id": "bellerophon",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1786, Graves's yard, Frindsbury, near Rochester.",
+      "evidence": "Roll 197 (private yard of Graves and Co. at Frindsbury in 1786); Wikipedia (launched 6 October 1786, Edward Greaves and Co., Frindsbury).",
+      "proposed": null
+    },
+    {
+      "id": "bellerophon",
+      "field": "captain.name, rank, note",
+      "verdict": "confirmed",
+      "claim": "Cooke killed 1.11; the master Overton fell 1.05; Cumby took command; \"by musket fire from the Aigle\".",
+      "evidence": "NRS II 273 (both journals: 1.5 master, 1.11 Captain Cooke); James III 413-414 (Cumby; the Aigle's musketry swept her decks); Nicolas VII 223. The manner rests on James's general statement and Roll 199 (killed in the same way as Nelson, i.e. by a musket ball); add Roll 199 to the fact.",
+      "proposed": null
+    },
+    {
+      "id": "bellerophon",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "5th of 15; no. 5 (Nicolas copy), no. 6 (signed order; Corbett); enemy ENE at daylight; through the line ~15 min after the Tonnant.",
+      "evidence": "Gazette 15858 p. 1346; Nicolas VII 151 and 94; James III 413 and 443; Corbett 353-354; NRS II 265 (Colossus between the Bellerophon and Achille); NRS II 272-273 (her journal).",
+      "proposed": null
+    },
+    {
+      "id": "bellerophon",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "Fire 12.20; through astern of the Monarca 12.30; foul of the Aigle (12.35 journal, ~12.50 James); Monarca, Montanez, Bahama, Swiftsure firing; Aigle off 1.40; Monarca struck to her, possession about 3.",
+      "evidence": "NRS II 272-274 (both journals; Saunders: possession of the Monarca at 3); James III 413-414; Roll 200.",
+      "proposed": null
+    },
+    {
+      "id": "bellerophon",
+      "field": "battle.killed, wounded; readings",
+      "verdict": "confirmed",
+      "claim": "27 and 123 (150); muster 28/127 on 25 Oct; Roll 132.",
+      "evidence": "Nicolas VII 222; Naval Chronicle XIV 436 (and 430, partial return of 16 Nov); James III 414 and 443; NRS II 274 (muster 25 Oct); Roll 200 (OCR clearly \"132, including twelve officers\"); Wikipedia table 28/127.",
+      "proposed": null
+    },
+    {
+      "id": "bellerophon",
+      "field": "storm.summary (San Agustin in tow, 23 Oct)",
+      "verdict": "corrected",
+      "claim": "Single source: her journal (NRS II 274) says she took the San Agustin in tow on the 23rd.",
+      "evidence": "A second, independent witness fits: the Leviathan's log (NRS II 268) says she took the San Augustin in tow on the morning of the 23rd and cast off the tow at 4 p.m. to bear up and close the enemy (the sortie); the Bellerophon's journal has her bear up per signal that afternoon and take the San Augustin in tow, prize in tow at 7. The Dreadnought's boats went to the same prize for prisoners on the 24th (NRS II 236).",
+      "proposed": "Two sources (NRS II 274; NRS II 268, indirect); confidence medium-high."
+    },
+    {
+      "id": "bellerophon",
+      "field": "storm.result, date, place",
+      "verdict": "confirmed",
+      "claim": "Rode out the gale; anchored in Gibraltar Bay 28 Oct.",
+      "evidence": "NRS II 274 (editor's note); Wikipedia (put into Gibraltar on 28 October 1805 and was repaired to escort the Victory home with the Belleisle).",
+      "proposed": null
+    },
+    {
+      "id": "bellerophon",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Napoleon's surrender 15 July 1815; hulk renamed Captivity (1824 or 1826); broken up 1830s.",
+      "evidence": "Roll 200-201 (convict hulk 1816-26; renamed Captivity 1826; broken up at Plymouth 1834); Wikipedia (renamed 5 October 1824; broken up 1836). Roll 200 adds that, under Rotheram, she escorted the Victory home with the Belleisle; not needed.",
+      "proposed": null
+    },
+    {
+      "id": "colossus",
+      "field": "name, nation, kind, rate, decks, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Colossus, GB, third rate 74, two decks.",
+      "evidence": "NRS II 144; James III 384; Wikipedia.",
+      "proposed": null
+    },
+    {
+      "id": "colossus",
+      "field": "guns.carried",
+      "verdict": "missing",
+      "claim": "Not found for 1805.",
+      "evidence": "Wikipedia's infobox gives an undated fit of 82 pieces (28 x 32 and 30 x 24 long guns; quarterdeck 4 x 24 + 10 x 32-pdr carronades; forecastle 2 x 24 + 2 x 24-pdr carronades; poop 6 x 18-pdr carronades), which matches James III 459's ceiling of 82 for any British 74 at Trafalgar except the Belleisle. Neither is a statement for October 1805.",
+      "proposed": "keep null; the note may say \"at most 82 (James); Wikipedia's undated establishment is 82\""
+    },
+    {
+      "id": "colossus",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "23 April 1803, Deptford.",
+      "evidence": "Roll 166; Wikipedia.",
+      "proposed": null
+    },
+    {
+      "id": "colossus",
+      "field": "captain.name, rank, note",
+      "verdict": "confirmed",
+      "claim": "James Nicoll Morris, wounded above the knee; stayed on deck with a tourniquet; landed at Gibraltar days later.",
+      "evidence": "James III 415-416 and note; Roll 168; Nicolas VII 224 and Naval Chronicle XIV 438 (named wounded); her journal NRS II 265.",
+      "proposed": null
+    },
+    {
+      "id": "colossus",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "6th of 15; no. 6 (Nicolas copy), no. 7 (signed order; Corbett); one of Duff's four; at 12.10 between the Bellerophon and Achille.",
+      "evidence": "Gazette 15858 p. 1346; Nicolas VII 151 and 94; James III 443; Corbett 353-354, 357; NRS II 265; James III 389.",
+      "proposed": null
+    },
+    {
+      "id": "colossus",
+      "field": "battle.summary (first opponent)",
+      "verdict": "corrected",
+      "claim": "Ran alongside the French Argonaute; facts cite \"roll 166\" with James and her journal.",
+      "evidence": "The draft is right, but one of its cited sources is wrong on this point: Roll 167 says her starboard ports were knocked away by running on board the Spanish 80-gun Argonauta, confusing the French Argonaute (74) with the Spanish Argonauta. James III 415-416 (Argonaute) and her own journal NRS II 265 (\"one of the French ships\") are the witnesses.",
+      "proposed": "Keep Argonaute; drop the Roll from this fact or note its error."
+    },
+    {
+      "id": "colossus",
+      "field": "battle.summary (rest) and variants",
+      "verdict": "confirmed",
+      "claim": "Swiftsure passed ~1 p.m.; Argonaute silenced in ~10 min; Swiftsure and Bahama; Bahama struck ~3 as her mast fell (mizen per journal, main per James); Swiftsure surrendered after the Orion's broadside; her mizen fell; possession disputed (Huish vs Bellerophon).",
+      "evidence": "NRS II 265-266; James III 414-415; Wikipedia (Bellerophon) for the possession reading.",
+      "proposed": null
+    },
+    {
+      "id": "colossus",
+      "field": "battle.killed, battle.wounded",
+      "verdict": "confirmed",
+      "claim": "40 and 160 (200), the highest British loss.",
+      "evidence": "Nicolas VII 222 (1+31+8; 5+9+115+31); Naval Chronicle XIV 437; James III 416 and 443; Roll 166 (forty killed and a hundred and sixty wounded).",
+      "proposed": null
+    },
+    {
+      "id": "colossus",
+      "field": "casualtyNote (\"Wikipedia agree\")",
+      "verdict": "missing",
+      "claim": "James, the Roll and Wikipedia agree.",
+      "evidence": "Wikipedia's table gives 40/160 but carries a footnote that the modern compilation \"Broadside\" (2012) gives 46 killed. A modern reading only; does not change the choice.",
+      "proposed": "Mention the 46 as a modern variant, or drop \"Wikipedia agree\"."
+    },
+    {
+      "id": "colossus",
+      "field": "storm.summary",
+      "verdict": "confirmed",
+      "claim": "Agamemnon's tow from the evening of the 21st; mainmast cut away (23rd by journal; night after battle by James); tow parted and passed again; pumps.",
+      "evidence": "NRS II 265-266 (journal; the OCR \"2$rd\" with \"rd\" is the 23rd); Agamemnon's log NRS II 301 (took the Colossus in tow, 21st; stream cable on the 22nd); Collingwood NRS II 205; James III 415.",
+      "proposed": null
+    },
+    {
+      "id": "colossus",
+      "field": "storm.result, date, place",
+      "verdict": "confirmed",
+      "claim": "Anchored abreast the Mole at Gibraltar, 28 Oct (date single source).",
+      "evidence": "NRS II 266 (journal: 10 fathoms abreast of the Mole); James III 416n and Roll 168 (Morris landed at Gibraltar). Date rests on the journal only.",
+      "proposed": null
+    },
+    {
+      "id": "colossus",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Broken up 1826 (Wikipedia) or 1827 at Chatham (Roll).",
+      "evidence": "Wikipedia (8 February 1826); Roll 167 (Chatham, 1827).",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "name and Achilles variant",
+      "verdict": "confirmed",
+      "claim": "Achille; the Roll insists on Achilles.",
+      "evidence": "NRS II 144; James III 384; Gazette 15858; her log heading NRS II 270; Roll 158 (Achilles, never a French prize).",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "nation, kind, rate, decks, guns.rated",
+      "verdict": "confirmed",
+      "claim": "GB, third rate 74, two decks.",
+      "evidence": "NRS II 144; James III 384; Wikipedia.",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1798, Cleverley's yard, Gravesend.",
+      "evidence": "Roll 158 (early in 1798); Wikipedia (16 April 1798, Cleverley, Gravesend).",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "captain.name, rank",
+      "verdict": "confirmed",
+      "claim": "Captain Richard King.",
+      "evidence": "NRS II 144; James III 384; Roll 159-160 (appointed spring 1805).",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "captain.note (baronet only from 1806)",
+      "verdict": "corrected",
+      "claim": "Single source (Roll 160).",
+      "evidence": "A second source: Wikipedia, Sir Richard King, 1st Baronet, gives his father's death on 7 November 1806 (citing the History of Parliament), when the son succeeded. Not in the killed or wounded lists (Nicolas VII 223-224) is confirmed.",
+      "proposed": "Two sources; \"succeeded his father as 2nd baronet on 7 November 1806\"."
+    },
+    {
+      "id": "achille-gb",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "7th of 15; no. 7 (Nicolas copy), no. 8 (signed; Corbett); enemy east at daylight; close astern of the Colossus.",
+      "evidence": "Gazette 15858 p. 1346; Nicolas VII 151 and 94; James III 416 and 443; Corbett 353-354; NRS II 265 and 270; Roll 158.",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "In action ~12.15; Montanez from leeward; Argonauta about an hour; French Achille in passing; Berwick between them; Berwick struck after over an hour; possession.",
+      "evidence": "NRS II 270 (a quarter past 12 to 4; took possession of the Berwick); James III 416-417; Roll 158-159 (about twelve minutes for the Montanez).",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "battle.killed, battle.wounded",
+      "verdict": "confirmed",
+      "claim": "13 and 59 (72).",
+      "evidence": "Nicolas VII 223 (1+6+6; 4+4+37+14); Naval Chronicle XIV 437; James III 417 and 443; her log NRS II 271; Roll 159.",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "storm.summary (Monarca in tow 23 Oct)",
+      "verdict": "confirmed",
+      "claim": "Took the Monarca in tow on the 23rd; saw a three-decker retaken; hawser broke at 9 p.m. (single source).",
+      "evidence": "Her log NRS II 271 reads so. Indirect support only: the Leviathan's log (NRS II 268-269) finds the Monarca loose on the 24th, sends a boat and anchors with her. Keep single-source marking.",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "storm.result, date, place; Gibraltar 1 Nov",
+      "verdict": "confirmed",
+      "claim": "Rode out the gale with the fleet; sent to Gibraltar 1 Nov.",
+      "evidence": "NRS II 271-272; Collingwood NRS II 207 (25th in sight) and 209 (1 Nov, Achille and Minotaur to replenish at Gibraltar).",
+      "proposed": null
+    },
+    {
+      "id": "achille-gb",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Sold at Sheerness 1865 for breaking up.",
+      "evidence": "Roll 159 (sold at Sheerness to Castle and Sons, 1865); Wikipedia (sold 1865).",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "name, nation, kind, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Dreadnought, GB, ship of the line, 98.",
+      "evidence": "NRS II 144; James III 384.",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "rate, decks, guns.note",
+      "verdict": "confirmed",
+      "claim": "Second rate, three decks; nominal 98 long guns.",
+      "evidence": "Wikipedia (98-gun second rate; 28 x 32, 30 x 18, 30 x 18, 8 x 12, 2 x 12); Corbett 378n (a slow three-decker); James III 459 (the Temeraire, a 98, a second rate); Roll 68 (sister ship to the Temeraire).",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "13 June 1801, Portsmouth.",
+      "evidence": "Roll 68; Wikipedia.",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "John Conn, in command from early October when Collingwood and Rotheram left.",
+      "evidence": "NRS II 144; James III 384; Roll 68-70; Wikipedia (Conn had brought the Royal Sovereign out from England); Nicolas VII 94. Not in the killed/wounded lists (Nicolas VII 223).",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "station.place (8, disputed) and readings",
+      "verdict": "confirmed",
+      "claim": "8 chosen, low; 11 (Wikipedia table), 15 (Gazette, Nicolas), \"one of the rearmost\" (Roll).",
+      "evidence": "James III 443; Corbett 354n (she cannot have stayed rearmost; Nicolas plan) and 453; Wikipedia table (11th, after Revenge, Polyphemus, Swiftsure); Gazette 15858; Nicolas VII 151; Roll 69. The ruling is sound.",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "station.squadron, station.note",
+      "verdict": "confirmed",
+      "claim": "17 (Nicolas copy, with flag), 20 (signed), 9 (Corbett); slow; 1 knot until 10; 8 a.m. Victory NE, enemy ENE 6-7 miles.",
+      "evidence": "Nicolas VII 94; Corbett 353, 354, 378n; James III 389 (one of three heavy sailers told to take stations as convenient); her log NRS II 235.",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "In action 1.25 by her log (about 2 by James); boarded and took the San Juan in ~15 min; sent an officer and boat's crew; went on to the Principe de Asturias, which escaped.",
+      "evidence": "Her log NRS II 235 (1.25; at 2 the \"St. James\" struck; boat's crew; 2.15 fire on a Spanish three-decker); James III 437 (the OCR reads \"'1 p.m.\"; Clowes V 155, who follows James, prints about 2 P.M., so the draft's \"about 2 by James\" holds); Roll 69; Nicolas VII 167n.",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "battle.summary (damage)",
+      "verdict": "missing",
+      "claim": "\"Her masts were cut by shot but none fell.\"",
+      "evidence": "True (James III 437), but her main topsail yard was shot away: James III 443 table (main-topsail-yard), Roll 69 (masts cut with shot and main topsail yard shot away), and her own log NRS II 235-236 (shifting the main topsail yard, shot away in action).",
+      "proposed": "Add: main topsail yard shot away."
+    },
+    {
+      "id": "dreadnought",
+      "field": "battle.killed, battle.wounded",
+      "verdict": "confirmed",
+      "claim": "7 and 26 (33).",
+      "evidence": "Nicolas VII 222 (6+1; 1+2+19+4); Naval Chronicle XIV 436 (and 430, 16 Nov); James III 437 and 443; Roll 69.",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "French Swiftsure in tow 22nd until the hawser broke that night; told to close on the 23rd for a possible flag shift; boats to the San Agustin on the 24th.",
+      "evidence": "Her log NRS II 236 (9 a.m. 22nd; 10.30 p.m. hawser broke; 24th boats to the San Augustin for prisoners); Collingwood NRS II 206 (23rd). Swiftsure tow single source; no second found.",
+      "proposed": null
+    },
+    {
+      "id": "dreadnought",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Seamen's Hospital Society ship at Greenwich 1831-1857; broken up.",
+      "evidence": "Roll 69 (Milford hospital ship, then Greenwich 1831-1857, then broken up); Wikipedia (lazaretto 1827; hospital ship 1831-1857; broken up 1857).",
+      "proposed": null
+    }
+  ],
+  "sources": {
+    "collingwood-corr": {
+      "cite": "G. L. Newnham Collingwood, A Selection from the Public and Private Correspondence of Vice-Admiral Lord Collingwood, interspersed with Memoirs of his Life, 4th ed., London 1829: letters to Lady Collingwood of 29 March 1806 (p. 159) and 22 May 1806 (p. 176) on the splinter wound to his leg.",
+      "url": "https://archive.org/details/selectionfrompub00colluoft"
+    },
+    "dnb24-hargood": {
+      "cite": "J. K. Laughton, \"Hargood, Sir William\", Dictionary of National Biography, vol. 24, 1890, pp. 377-378 (Belleisle rejoined off Cadiz 10 Oct; followed the Royal Sovereign; 33 killed and 94 wounded).",
+      "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Hargood,_William"
+    },
+    "allen-hargood": {
+      "cite": "J. Allen, Memoir of the Life and Services of Admiral Sir William Hargood, Greenwich 1841, pp. 123-129 (not read; cited through Nicolas VII 164n for the claim that the Royal Sovereign was alone for not more than five minutes).",
+      "url": "https://catalog.hathitrust.org/Record/000037430"
+    },
+    "wp-en:William Hargood": {
+      "cite": "Wikipedia (EN), William Hargood (says he was severely bruised at Trafalgar); pointer only.",
+      "url": "https://en.wikipedia.org/wiki/William_Hargood"
+    },
+    "wp-en:Sir Richard King, 1st Baronet": {
+      "cite": "Wikipedia (EN), Sir Richard King, 1st Baronet (died 7 November 1806; cites the History of Parliament).",
+      "url": "https://en.wikipedia.org/wiki/Sir_Richard_King,_1st_Baronet"
+    },
+    "wp-en:Edward Rotheram": {
+      "cite": "Wikipedia (EN), Edward Rotheram (flag captain of the Dreadnought from 1804; moved with Collingwood to the Royal Sovereign in October 1805).",
+      "url": "https://en.wikipedia.org/wiki/Edward_Rotheram"
+    },
+    "wp-en:HMS Tonnant": {
+      "cite": "Wikipedia (EN), HMS Tonnant (the article that \"HMS Tonnant (1798)\" redirects to).",
+      "url": "https://en.wikipedia.org/wiki/HMS_Tonnant"
+    },
+    "navchron14-16nov": {
+      "cite": "The Naval Chronicle, vol. XIV, pp. 429-431: reprint of the London Gazette of 16 November 1805, with Collingwood's letter of 28 October and the first, partial return of killed and wounded (Royal Sovereign 141, Dreadnought 33, Mars 98, Bellerophon 150; Belleisle, Colossus, Achille not received).",
+      "url": "https://archive.org/details/navalchronicleco14londiala"
+    }
+  },
+  "summary": "Checked all eight ships and the group notes against NRS II, Nicolas VII, James III, Corbett, Clowes V, the Roll, the Naval Chronicle XIV, the Gazette OCR, Wikipedia and a few new sources. The draft is accurate: the pages, numbers and log times I opened say what it claims (one page slip: the Tonnant wound is Roll 87, not 88), the casualty figures are right for all eight ships, and no copied wording was found. 18 findings are not plain confirmations. The most important: Collingwood was in fact hurt (leg, splinter) by his own letters though not in the return; the Royal Sovereign's \"fifteen minutes alone\" is disputed (Allen via Nicolas: five; the Belleisle's journal: about eight); Nicolas prints the Mars's lead-the-lee-division signal at 9.05, not 10.05; a partial casualty return was printed on 16 Nov, before the 27 Nov abstract; Corbett printed the signed order from the RUSI original, not from NRS Signals. Smaller points: a second witness for the Bellerophon's San Agustin tow (Leviathan's log) and for King's 1806 baronetcy; the Dreadnought's main topsail yard was shot away; the Roll wrongly names the Colossus's opponent Argonauta; the Tonnant's Wikipedia key is a redirect. Arrival dates at Gibraltar for the Royal Sovereign, Mars (2 Nov) and Tonnant (28 Oct) remain single-source."
+}

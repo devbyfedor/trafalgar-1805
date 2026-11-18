@@ -1,0 +1,298 @@
+{
+  "patches": [
+    {
+      "file": "gb-weather",
+      "id": "neptune-gb",
+      "op": "set",
+      "path": "variants.1.chosen",
+      "before": "Dismasted by Neptune and Conqueror and struck to them about 2.35 by Conqueror's clock; when possession was taken is for the allied file to settle.",
+      "after": "Dismasted by Neptune and Conqueror and struck to them about 2.35 by Conqueror's clock; when possession was taken is discussed under the Santísima Trinidad.",
+      "why": "Process talk ('the allied file') replaced by a plain cross-reference to the ship's own entry.",
+      "sources": ["nrs2 p. 259"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "neptune-gb",
+      "op": "set",
+      "path": "variants.2.why",
+      "before": "Independent witnesses with different clocks; the es-a Santísima Trinidad entry keeps the Spanish time as its main reading.",
+      "after": "Independent witnesses with different clocks; the Santísima Trinidad's own entry gives the Spanish time as its main reading.",
+      "why": "Process talk ('the es-a ... entry') replaced by a plain cross-reference.",
+      "sources": ["desbriere-annexes p. 364", "ferrer p. 153"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "conqueror",
+      "op": "set",
+      "path": "variants.2.why",
+      "before": "Two officers aboard wrote within three days and two other French ships saw her aground before the sortie; James also puts the wreck on the 22nd. The Conqueror's entry for the 23rd does not name the prize she left. The same readings stand in the fr-a Bucentaure entry.",
+      "after": "Two officers aboard wrote within three days and two other French ships saw her aground before the sortie; James also puts the wreck on the 22nd. The Conqueror's entry for the 23rd does not name the prize she left. The Bucentaure's own entry gives the same readings.",
+      "why": "Process talk ('the fr-a ... entry') replaced by a plain cross-reference.",
+      "sources": ["desbriere-annexes pp. 185-188"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "orion",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "She went down past the mêlée of the lee column and the centre; at 2 p.m. by her log she fired into the stern of a ship trying to get away, which was the French Swiftsure, then fighting Colossus, whose mainmast fell to Orion's broadside (James; Colossus's log). She was twice prevented from closing a Spanish three-decker. When the allied van turned she made for the Intrépide, then fighting Africa near Leviathan: about 4 p.m. she fired into her starboard quarter, wore round her stern and lay on her lee bow until her masts fell. The Intrépide struck to her at 4.45 by Orion's log (5.00 by James, 5.08 by Africa's journal), and her first lieutenant took possession.",
+      "after": "She went down past the mêlée of the lee column and the centre; at 2 p.m. by her log she fired into the stern of a ship trying to get away, which was the French Swiftsure, then fighting Colossus; Orion's broadside brought down the Swiftsure's mainmast (James; Colossus's log). She was twice prevented from closing a Spanish three-decker. When the allied van turned she made for the Intrépide, then fighting Africa near Leviathan: about 4 p.m. she fired into her starboard quarter, wore round her stern and lay on her lee bow until her masts fell. The Intrépide struck to her at 4.45 by Orion's log (5.00 by James, 5.08 by Africa's journal), and her first lieutenant took possession.",
+      "why": "Ambiguous 'whose' reads as Colossus's mainmast; the entry's own variant (Orion's 2 p.m. opponent) says it was the Swiftsure's mainmast that fell.",
+      "sources": ["nicolas7 p. 174n (Colossus's log)", "james3 p. 416"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "The Sirius towed her from the evening of the 21st until about 10 a.m. on the 23rd, when the frigate cast off the tow in a calm and was then recalled by signal; with her rudder head shot away she rode out the gale and anchored off the Spanish coast on the morning of 26 October. Defiance was ordered to stand by her (28 October), towed her from 30 October, and brought her into Gibraltar Bay on 2 November. Her prize crews were lost with the prizes: 13 men when the Redoutable sank on the 22nd and about 30 in the wreck of the Fougueux.",
+      "after": "The Sirius towed her from the evening of the 21st until about 10 a.m. on the 23rd, when the frigate cast off the tow in a calm and was then recalled by signal; with her rudder head shot away she rode out the gale and anchored off the Spanish coast on the morning of 26 October. Defiance was ordered to stand by her (28 October), towed her from the evening of 29 October (30 October in her own log), and brought her into Gibraltar Bay on 2 November. Her prize crews were lost with the prizes: 13 men when the Redoutable sank on the 22nd and about 30 in the wreck of the Fougueux.",
+      "why": "The Defiance entry (and its fact note) dates the start of this tow 29-30 October, the two logs being a day apart; the Téméraire entry said only 30 October and recorded no variant. The Defiance's log has it in the same entry as the prize that blew up that evening, which Collingwood's journal and the Ajax's log date the 29th.",
+      "sources": [
+        "nrs2 p. 256 (Defiance log, 29 Oct p.m.: took the Temeraire in tow at 4; a ship blew up at 7.30)",
+        "nrs2 pp. 222-223 (Temeraire log, 30 Oct p.m.: Defiance took us in tow)",
+        "nrs2 p. 208 (Collingwood's journal, 29 Oct)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm.summary (when the Defiance's tow began)",
+        "readings": [
+          {
+            "value": "30 October, about half past 7 p.m.",
+            "sources": ["nrs2 pp. 222-223 (Téméraire's log)"]
+          },
+          {
+            "value": "29 October, 4 p.m.",
+            "sources": ["nrs2 p. 256 (Defiance's log)"]
+          }
+        ],
+        "chosen": "the evening of 29 October",
+        "why": "The Defiance's entry for the 29th also has a prize blowing up at 7.30 that evening, which Collingwood's journal and the Ajax's log date the 29th (the San Agustín), so her date is the civil one; the Téméraire's log, a day later, probably keeps the sea day. The two logs also differ by some hours, so the hour is left open."
+      },
+      "why": "Contradiction between the Téméraire and Defiance entries, not recorded as a variant.",
+      "sources": [
+        "nrs2 pp. 222-223",
+        "nrs2 p. 256",
+        "nrs2 p. 208",
+        "nrs2 p. 290"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "set",
+      "path": "variants.3.why",
+      "before": "The towing frigate's log gives the day and hour; Harvey's dating and Collingwood's 10 a.m. order of the 23rd for the Africa to take her in tow (nrs2 p. 205) agree. The Temeraire's short entry gives no hour and may be filed under the wrong day.",
+      "after": "The towing frigate's log gives the day and hour; Harvey's dating and Collingwood's 10 a.m. order of the 23rd for the Africa to take her in tow (nrs2 p. 205) agree. The Téméraire's short entry gives no hour and may be filed under the wrong day.",
+      "why": "Missing accent on the ship's name in running text.",
+      "sources": ["nrs2 p. 144"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "_group",
+      "op": "set",
+      "path": "groupNotes",
+      "before": "1. The order of the weather column after Neptune is disputed, and no list has firm authority (Corbett pp. 354-355, 391n). The readings: Collingwood's official list in the Gazette, headed as the order in which the ships attacked (nicolas7 p. 215, repeated in Nicolas's narrative p. 150 and in Desbrière p. 195): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Britannia, Africa. Lt Barclay of the Britannia, writing aboard (nrs2 pp. 214-215): Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate. The Naval Chronicle's list (navchron14 p. 410): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia, Africa. James's casualty table, in the order in which the ships appear to have borne down (james3 p. 442n): Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, Africa, Agamemnon, Ajax, Orion, Minotaur, Spartiate. Wikipedia's table: Victory, Téméraire, Neptune, Leviathan, Conqueror, Britannia, Agamemnon, Ajax, Orion, Minotaur, Spartiate. A sixth, low-weight reading is the roster in Collingwood's journal at noon (nrs2 p. 202), which lists the flagships first and mixes the columns, but among Nelson's ships runs Téméraire, Neptune, Conqueror, Agamemnon, Leviathan, Ajax, Orion, Minotaur, Spartiate. Chosen for noon: Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate (11 ships), with Africa joining from the north. Basis: the two lists written on the spot agree on the first five; Barclay's placing of Britannia sixth is accepted by Corbett, and Collingwood's Britannia-last is contradicted by Minotaur and Spartiate being certainly astern of her. Moving parts the scene can show: Leviathan came up abreast of Conqueror after about 11.30 and went into action ahead of her (james3 pp. 426-427); the Craig plan, which Corbett thinks the most authentic, shows Neptune and Leviathan hauling out to windward as if to pass ahead of Victory, and Britannia, a slow ship, hauled out to windward with Agamemnon passing her (corbett p. 452). 2. At dawn there was no column: the fleet was in no regular order after the night's wearing (corbett p. 341). Corbett reads the logged bearings of the enemy as putting Britannia, Téméraire, Ajax and Africa ahead of Nelson and Conqueror, Spartiate, Minotaur and Agamemnon astern (corbett p. 341n); but Téméraire's own log (Admiral NNW at the 4 a.m. wear, nrs2 p. 219) and Ajax's (commander-in-chief NE 3 miles at 4 a.m., nrs2 p. 285) put those two astern of Victory once the fleet steered north by east, so their daylight places are uncertain. Africa was certainly far to the north, having missed the evening's wear. The columns formed slowly after the bear-up at about 6.40-6.50 (Victory's clock, james3 p. 390). Desbrière (pp. 208-209) describes Nelson's division at the moment of attack as a cluster rather than a line: Victory leading, Téméraire on her starboard side, Neptune, Conqueror and Leviathan astern to port, Africa far to port, Orion far astern to starboard, the rest trailing. 3. Column counts differ: Beatty gives 14 in the weather line and 13 in the lee (beatty p. 14); Collingwood's list gives 11 plus Africa against 15 (nicolas7 p. 215), which is the count used here. 4. Independence: Nicolas says he follows James for the battle (nicolas7 p. 142), Clowes follows James closely and the Roll often copies Clowes; so on battle details James, Nicolas, Clowes and the Roll are one witness. The ships' logs in NRS II and Collingwood's journal are the independent witnesses; threedecks and Wikipedia both rest on Winfield's register for launch data and later careers, while the Roll is an independent (but error-prone) 1913 source. James's 102 wounded for Victory is Beatty's figure, not a second witness. 5. Casualties: the figures used are Collingwood's official abstract (Gazette, printed in nicolas7 pp. 222-224 and navchron14 pp. 436-438), except Victory's wounded (102, the surgeon's count) and Agamemnon's wounded (8, named in her log). Victory's own return gives 54 killed and 79 wounded (nrs2 pp. 186-191). Collingwood's first return of 6 November (navchron14 p. 430) is partial (no figures yet for Victory, Britannia, Téméraire, Neptune, Agamemnon, Spartiate, Africa). 6. Acting captains: Ajax was commanded by her first lieutenant, John Pilfold, because Captain William Brown had gone home to give evidence at Sir Robert Calder's court-martial (the same reason Thunderer was under Lt John Stockham). Both were made post captains after the battle (nicolas7 pp. 305, 346n). 7. Names in printed lists contain errors: 'Sir Charles Laforey' (nrs2 p. 144) for Sir Francis; 'Pilford' (Nicolas, Naval Chronicle) for Pilfold; Barclay's 'H. J. Baynton' and 'T. M. Mansfield' for Henry William Bayntun and Charles John Moore Mansfield; the Naval Chronicle's 'Africaine 38' for Africa 64; James's 'Charles Tause' for the Gazette's 'Sause' of the Orion. 8. Prizes taken or helped by this column: Redoutable (Victory and Téméraire, possession by Téméraire), Fougueux (Téméraire), Bucentaure (Conqueror; Neptune and Leviathan raked her), Santísima Trinidad (Neptune and Conqueror, with Leviathan, Africa and Agamemnon firing; left in Africa's charge, and possession by the Prince later: about 3.30 by Desbrière, 5.30 by James), San Agustín (Leviathan, with Conqueror), Intrépide (Africa and Orion, struck to Orion; Ajax, Agamemnon and Conqueror closing), Neptuno (Minotaur and Spartiate). 9. Times are each ship's own clock and differ by up to an hour; James's times are his reconciliation of several logs. The NRS editor warns that Spartiate's times are unreliable (nrs2 p. 249) and doubts Victory's early ones (nrs2 p. 141). 10. Towing after the battle: Neptune towed Royal Sovereign (22-23 Oct) and Victory (26-27 Oct; the tow ended about 10 p.m. on the 27th and Victory reached Gibraltar on her own on the 28th); Polyphemus towed Victory (24-25 Oct); Sirius then Defiance towed Téméraire; Agamemnon towed Colossus to Gibraltar; Spartiate towed Tonnant (22-23 Oct); Conqueror towed Bucentaure (22-23 Oct) and then Africa (26-31 Oct, both reaching Gibraltar Bay on 3 Nov); Britannia towed Berwick, Leviathan San Agustín, Ajax Intrépide, Orion Bahama, Minotaur Neptuno. The Intrépide was burnt on the evening of 24 October by Britannia (James's '28-30 October' is wrong), the San Agustín on the evening of 29 October by Leviathan, and the Argonauta scuttled by Ajax on 29 October.",
+      "after": "1. The order of the weather column after Neptune is disputed, and no list has firm authority (Corbett pp. 354-355, 391n). The readings: Collingwood's official list in the Gazette, headed as the order in which the ships attacked (nicolas7 p. 215, repeated in Nicolas's narrative p. 150 and in Desbrière p. 195): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Britannia, Africa. Lt Barclay of the Britannia, writing aboard (nrs2 pp. 214-215): Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate. The Naval Chronicle's list (navchron14 p. 410): Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia, Africa. James's casualty table, in the order in which the ships appear to have borne down (james3 p. 442n): Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, Africa, Agamemnon, Ajax, Orion, Minotaur, Spartiate. Wikipedia's table: Victory, Téméraire, Neptune, Leviathan, Conqueror, Britannia, Agamemnon, Ajax, Orion, Minotaur, Spartiate. A sixth, low-weight reading is the roster in Collingwood's journal at noon (nrs2 p. 202), which lists the flagships first and mixes the columns, but among Nelson's ships runs Téméraire, Neptune, Conqueror, Agamemnon, Leviathan, Ajax, Orion, Minotaur, Spartiate. Chosen for noon: Victory, Téméraire, Neptune, Conqueror, Leviathan, Britannia, Ajax, Orion, Agamemnon, Minotaur, Spartiate (11 ships), with Africa joining from the north. Basis: the two lists written on the spot agree on the first five; Barclay's placing of Britannia sixth is accepted by Corbett, and Collingwood's Britannia-last is contradicted by Minotaur and Spartiate being certainly astern of her. Moving parts the scene can show: Leviathan came up abreast of Conqueror after about 11.30 and went into action ahead of her (james3 pp. 426-427); the Craig plan, which Corbett thinks the most authentic, shows Neptune and Leviathan hauling out to windward as if to pass ahead of Victory, and Britannia, a slow ship, hauled out to windward with Agamemnon passing her (corbett p. 452). 2. At dawn there was no column: the fleet was in no regular order after the night's wearing (corbett p. 341). Corbett reads the logged bearings of the enemy as putting Britannia, Téméraire, Ajax and Africa ahead of Nelson and Conqueror, Spartiate, Minotaur and Agamemnon astern (corbett p. 341n); but Téméraire's own log (Admiral NNW at the 4 a.m. wear, nrs2 p. 219) and Ajax's (commander-in-chief NE 3 miles at 4 a.m., nrs2 p. 285) put those two astern of Victory once the fleet steered north by east, so their daylight places are uncertain. Africa was certainly far to the north, having missed the evening's wear. The columns formed slowly after the bear-up at about 6.40-6.50 (Victory's clock, james3 p. 390). Desbrière (pp. 208-209) describes Nelson's division at the moment of attack as a cluster rather than a line: Victory leading, Téméraire on her starboard side, Neptune, Conqueror and Leviathan astern to port, Africa far to port, Orion far astern to starboard, the rest trailing. 3. Column counts differ: Beatty gives 14 in the weather line and 13 in the lee (beatty p. 14); Collingwood's list gives 11 plus Africa against 15 (nicolas7 p. 215), which is the count used here. 4. Independence: Nicolas says he follows James for the battle (nicolas7 p. 142), Clowes follows James closely and the Roll often copies Clowes; so on battle details James, Nicolas, Clowes and the Roll are one witness. The ships' logs in NRS II and Collingwood's journal are the independent witnesses; threedecks and Wikipedia both rest on Winfield's register for launch data and later careers, while the Roll is an independent (but error-prone) 1913 source. James's 102 wounded for Victory is Beatty's figure, not a second witness. 5. Casualties: the figures used are Collingwood's official abstract (Gazette, printed in nicolas7 pp. 222-224 and navchron14 pp. 436-438), except Victory's wounded (102, the surgeon's count) and Agamemnon's wounded (8, named in her log). Victory's own return gives 54 killed and 79 wounded (nrs2 pp. 186-191). Collingwood's first return of 6 November (navchron14 p. 430) is partial (no figures yet for Victory, Britannia, Téméraire, Neptune, Agamemnon, Spartiate, Africa). 6. Acting captains: Ajax was commanded by her first lieutenant, John Pilfold, because Captain William Brown had gone home to give evidence at Sir Robert Calder's court-martial (the same reason Thunderer was under Lt John Stockham). Both were made post captains after the battle (nicolas7 pp. 305, 346n). 7. Names in printed lists contain errors: 'Sir Charles Laforey' (nrs2 p. 144) for Sir Francis; 'Pilford' (Nicolas, Naval Chronicle) for Pilfold; Barclay's 'H. J. Baynton' and 'T. M. Mansfield' for Henry William Bayntun and Charles John Moore Mansfield; the Naval Chronicle's 'Africaine 38' for Africa 64; James's 'Charles Tause' for the Gazette's 'Sause' of the Orion. 8. Prizes taken or helped by this column: Redoutable (Victory and Téméraire, possession by Téméraire), Fougueux (Téméraire), Bucentaure (Conqueror; Neptune and Leviathan raked her), Santísima Trinidad (Neptune and Conqueror, with Leviathan, Africa and Agamemnon firing; left in Africa's charge, and possession by the Prince later: about 3.30 by Desbrière, 5.30 by James), San Agustín (Leviathan, with Conqueror), Intrépide (Africa and Orion, struck to Orion; Ajax, Agamemnon and Conqueror closing), Neptuno (Minotaur and Spartiate). 9. Times are each ship's own clock and differ by up to an hour; James's times are his reconciliation of several logs. The NRS editor warns that Spartiate's times are unreliable (nrs2 p. 249) and doubts Victory's early ones (nrs2 p. 141). 10. Towing after the battle: Neptune towed Royal Sovereign (22-23 Oct) and Victory (26-27 Oct; the tow ended about 10 p.m. on the 27th and Victory reached Gibraltar on her own on the 28th); Polyphemus towed Victory (24-25 Oct); Sirius then Defiance towed Téméraire; Agamemnon towed Colossus to Gibraltar; Spartiate towed Tonnant (22-23 Oct); Conqueror towed Bucentaure (from the 22nd; the French officers aboard say the tow was given up that afternoon, her log not until the 23rd) and then Africa (26-31 Oct, both reaching Gibraltar Bay on 3 Nov); Britannia towed Berwick, Leviathan San Agustín, Ajax Intrépide, Orion Bahama, Minotaur Neptuno. The Intrépide was burnt on the evening of 24 October by Britannia (James's '28-30 October' is wrong), the San Agustín on the evening of 29 October by Leviathan, and the Argonauta scuttled by Ajax on 29 October.",
+      "why": "The group note said 22-23 October, against the reading chosen in the Conqueror's own entry (tow given up on the afternoon of the 22nd).",
+      "sources": [
+        "desbriere-annexes pp. 185-188",
+        "nrs2 p. 260 (Conqueror log)"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "_group",
+      "op": "set",
+      "path": "groupNotes",
+      "before": "1) The order of the lee column. Four kinds of evidence exist and they differ. (a) Two paper orders of sailing survive and differ. The signed order issued with the memorandum on 10 October (Corbett 352-353 prints it from the signed and dated original, \"Off Cadiz, Oct. 10, 1805\", then in the museum of the United Service Institution with the fleet pennant board attached) gives the rear squadron as 1 Prince, 2 Mars, 3 Royal Sovereign with Collingwood's flag, 4 Tonnant, 5 blank, 6 Bellerophon, 7 Colossus, 8 Achille, 9 Polyphemus, 10 Revenge, then a second division under the Britannia, with the Dreadnought last at no. 20. An undated copy printed by Nicolas (VII 94, Miss Bolton's copy, placed by him at 9 October and thought by Corbett an earlier draft) leaves no gap at no. 5: 1 Prince, 2 Mars, 3 Royal Sovereign, 4 Tonnant, 5 Bellerophon, 6 Colossus, 7 Achille ... with Collingwood and Rotheram still in the Dreadnought at no. 17. The Belleisle, which joined on the 10th, is in neither; Corbett (355) thinks she took the empty fifth place, and his probable battle order (354) runs Prince, Mars, Royal Sovereign, Tonnant, Belleisle, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance. (b) What happened on the morning: the Prince fell far astern; Collingwood in the newly coppered Royal Sovereign led; at 9.20 he had the Belleisle and the Tonnant exchange places (Belleisle's journal, Collingwood's journal); at about 10 Nelson signalled the Mars to lead the lee division, which Collingwood ignored (the Mars's log reads 10.05 as printed in NRS II 246 but 9.05 as printed in Nicolas VII 166n; Corbett 374-375 gives no clock time, but his order of the signals, a quarter of an hour after Collingwood's point-to-starboard signal of 9.40 by the Belleisle's journal, fits about 10). (c) The Gazette list of 6 Nov 1805 (issue 15858, p. 1346), 'the order in which the ships attacked': Royal Sovereign, Mars, Belleisle, Tonnant, Bellerophon, Colossus, Achille, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought. Nicolas VII 151 repeats it with Belleisle and Mars swapped. (d) James III 443 ranks the ships 'in the order in which they appear to have bore down', from the logs: Royal Sovereign, Belleisle, Mars, Tonnant, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, Prince. For this group the file follows James for places 1-8, which the ships' own logs support for 1-7; only the Dreadnought's place (8 vs 11 vs 15) is really doubtful. Corbett warns that no two lists agree and all are wrong in detail. 2) Formation: the lee column was not a neat line ahead. Collingwood signalled the larboard line of bearing, then told the Belleisle to take station SW of him and the Belleisle and Achille to alter course a point to starboard together, so his division, most of it already to starboard of his wake, came down in an irregular bow-and-quarter line spread on the Royal Sovereign's starboard quarter (Collingwood's journal, NRS II 202; Belleisle's journal; Corbett 370-375). On a map the ships astern of the Royal Sovereign should be offset to the south, not strung out exactly in her wake. 3) Speeds: about 2-3 knots for the leaders, about 1 knot for the slow three-deckers until 10 a.m. (Corbett 378n). 4) Casualties: a first, partial return was printed in the Gazette of 16 Nov with Collingwood's letter of 28 Oct (Naval Chronicle XIV 429-430): it gives the Royal Sovereign 141, Dreadnought 33, Mars 98 and Bellerophon 150 (the same totals as later), marks the Belleisle, Colossus and Achille \"not received\" and does not list the Tonnant; the full abstract of the Gazette of 27 Nov (Naval Chronicle XIV 436-437) totals 1587, still without the Tonnant; the version printed by Nicolas (VII 222-223, from the Gazettes of 27 Nov and 3 Dec) adds the Tonnant's 76 for 1663; James's table (III 443) totals 1690. For all eight ships of this group James and the Gazette agree exactly; the ships' own musters, taken a day or more later, differ slightly for the Belleisle, Mars and Bellerophon, and the modern Wikipedia table uses those musters. 5) Times are ships' clocks and differ by up to an hour; the Spartiate's log even notes that her action watch was 34 minutes fast (Nicolas VII 168). 6) None of these eight ships struck and none was lost in the storm. The dismasted ones were towed: Royal Sovereign (Euryalus, Neptune, Mars), Belleisle (Naiad), Tonnant (Spartiate, then Prince), Colossus (Agamemnon). The Belleisle reached Gibraltar on the 24th; the Tonnant, Bellerophon and Colossus on the 28th; the Royal Sovereign and Mars rode out the gale at anchor off Chipiona from the 26th and reached Gibraltar on 2 November. 7) Prizes taken by this group on the 21st: Santa Ana (Royal Sovereign), Argonauta (possession by Belleisle after the English Achille's fight), Algésiras (Tonnant; on the evening of the 22nd, drifting towards the rocks, the prize officer released the French crew, who confined his party and took her into Cádiz: James III 453-454, Roll 88), Monarca (Tonnant first, finally Bellerophon), Bahama and French Swiftsure (Colossus, with Orion's help), Berwick (Achille), San Juan Nepomuceno (Dreadnought). Their fates belong to the allied group files. 8) Collingwood's flag: Dreadnought until about 10 October, Royal Sovereign in the battle, Euryalus from about 6 p.m. on the 21st, Queen from 31 October. 9) The British 'Achille' is spelt Achilles by the Trafalgar Roll. 10) Clocks: the times in the ships' logs for the moment the Royal Sovereign broke the line run from 12.05 to 12.25, and for the Santa Ana's surrender from 12.40 to 2.20; the cards should give such times as \"about\" and name whose clock.",
+      "after": "1) The order of the lee column. Four kinds of evidence exist and they differ. (a) Two paper orders of sailing survive and differ. The signed order issued with the memorandum on 10 October (Corbett 352-353 prints it from the signed and dated original, \"Off Cadiz, Oct. 10, 1805\", then in the museum of the United Service Institution with the fleet pennant board attached) gives the rear squadron as 1 Prince, 2 Mars, 3 Royal Sovereign with Collingwood's flag, 4 Tonnant, 5 blank, 6 Bellerophon, 7 Colossus, 8 Achille, 9 Polyphemus, 10 Revenge, then a second division under the Britannia, with the Dreadnought last at no. 20. An undated copy printed by Nicolas (VII 94, Miss Bolton's copy, placed by him at 9 October and thought by Corbett an earlier draft) leaves no gap at no. 5: 1 Prince, 2 Mars, 3 Royal Sovereign, 4 Tonnant, 5 Bellerophon, 6 Colossus, 7 Achille ... with Collingwood and Rotheram still in the Dreadnought at no. 17. The Belleisle, which joined on the 10th, is in neither; Corbett (355) thinks she took the empty fifth place, and his probable battle order (354) runs Prince, Mars, Royal Sovereign, Tonnant, Belleisle, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance. (b) What happened on the morning: the Prince fell far astern; Collingwood in the newly coppered Royal Sovereign led; at 9.20 he had the Belleisle and the Tonnant exchange places (Belleisle's journal, Collingwood's journal); at about 10 Nelson signalled the Mars to lead the lee division, which Collingwood ignored (the Mars's log reads 10.05 as printed in NRS II 246 but 9.05 as printed in Nicolas VII 166n; Corbett 374-375 gives no clock time, but his order of the signals, a quarter of an hour after Collingwood's point-to-starboard signal of 9.40 by the Belleisle's journal, fits about 10). (c) The Gazette list of 6 Nov 1805 (issue 15858, p. 1346), 'the order in which the ships attacked': Royal Sovereign, Mars, Belleisle, Tonnant, Bellerophon, Colossus, Achille, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought. Nicolas VII 151 repeats it with Belleisle and Mars swapped. (d) James III 443 ranks the ships 'in the order in which they appear to have bore down', from the logs: Royal Sovereign, Belleisle, Mars, Tonnant, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, Prince. James's order is used here for places 1-8, and the ships' own logs support it for 1-7; only the Dreadnought's place (8 vs 11 vs 15) is really doubtful. Corbett warns that no two lists agree and all are wrong in detail. 2) Formation: the lee column was not a neat line ahead. Collingwood signalled the larboard line of bearing, then told the Belleisle to take station SW of him and the Belleisle and Achille to alter course a point to starboard together, so his division, most of it already to starboard of his wake, came down in an irregular bow-and-quarter line spread on the Royal Sovereign's starboard quarter (Collingwood's journal, NRS II 202; Belleisle's journal; Corbett 370-375). On a map the ships astern of the Royal Sovereign should be offset to the south, not strung out exactly in her wake. 3) Speeds: about 2-3 knots for the leaders, about 1 knot for the slow three-deckers until 10 a.m. (Corbett 378n). 4) Casualties: a first, partial return was printed in the Gazette of 16 Nov with Collingwood's letter of 28 Oct (Naval Chronicle XIV 429-430): it gives the Royal Sovereign 141, Dreadnought 33, Mars 98 and Bellerophon 150 (the same totals as later), marks the Belleisle, Colossus and Achille \"not received\" and does not list the Tonnant; the full abstract of the Gazette of 27 Nov (Naval Chronicle XIV 436-437) totals 1587, still without the Tonnant; the version printed by Nicolas (VII 222-223, from the Gazettes of 27 Nov and 3 Dec) adds the Tonnant's 76 for 1663; James's table (III 443) totals 1690. For all eight ships of this group James and the Gazette agree exactly; the ships' own musters, taken a day or more later, differ slightly for the Belleisle, Mars and Bellerophon, and the modern Wikipedia table uses those musters. 5) Times are ships' clocks and differ by up to an hour; the Spartiate's log even notes that her action watch was 34 minutes fast (Nicolas VII 168). 6) None of these eight ships struck and none was lost in the storm. The dismasted ones were towed: Royal Sovereign (Euryalus, Neptune, Mars), Belleisle (Naiad), Tonnant (Spartiate; on the 27th the Prince was ordered to tow her to Gibraltar, but no log shows that she did), Colossus (Agamemnon). The Belleisle reached Gibraltar on the 24th; the Tonnant, Bellerophon and Colossus on the 28th; the Royal Sovereign and Mars rode out the gale at anchor off Chipiona from the 26th and reached Gibraltar on 2 November. 7) Prizes taken by this group on the 21st: Santa Ana (Royal Sovereign), Argonauta (possession by Belleisle after the British Achille's fight), Algésiras (Tonnant; on the evening of the 22nd, drifting towards the rocks, the prize officer released the French crew, who confined his party and took her into Cádiz: James III 453-454, Roll 88), Monarca (Tonnant first, finally Bellerophon), Bahama and French Swiftsure (Colossus, with Orion's help), Berwick (Achille), San Juan Nepomuceno (Dreadnought). Their fates are given in the entries for the French and Spanish ships. 8) Collingwood's flag: Dreadnought until about 10 October, Royal Sovereign in the battle, Euryalus from about 6 p.m. on the 21st, Queen from 31 October. 9) The British 'Achille' is spelt Achilles by the Trafalgar Roll. 10) Clocks: the times in the ships' logs for the moment the Royal Sovereign broke the line run from 12.05 to 12.25, and for the Santa Ana's surrender from 12.40 to 2.20; the cards should give such times as \"about\" and name whose clock.",
+      "why": "Process talk removed ('the file follows James', 'the allied group files'); 'Tonnant (Spartiate, then Prince)' asserted a tow that the Prince's own entry leaves unproved (its variant 'who brought the Tonnant to Gibraltar' keeps the order only; the Polyphemus was told on the 28th to stay by the Tonnant); 'English Achille' made 'British Achille' as elsewhere.",
+      "sources": [
+        "nrs2 p. 207 (Collingwood's journal, 27 Oct)",
+        "nrs2 p. 296 (Polyphemus log, 28 Oct: ordered to stay by the Tonnant)",
+        "nrs2 p. 237"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "bellerophon",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "launched.place (builder's name)",
+        "readings": [
+          {
+            "value": "Graves & Co., Frindsbury, near Rochester",
+            "sources": ["roll 197"]
+          },
+          {
+            "value": "Edward Greaves and Company, Frindsbury",
+            "sources": ["wp-en:HMS Bellerophon (1786)"]
+          }
+        ],
+        "chosen": "Frindsbury, near Rochester; the firm's name is spelt Graves by the Roll and Greaves by the modern reference",
+        "why": "Both agree on the yard and differ only in the spelling of the builder's name; no period document read settles it."
+      },
+      "why": "The two sources cited for the launch place spell the builder differently (noted only inside a source label); the entry's text gives the Roll's form without saying so.",
+      "sources": ["roll 197", "wp-en:HMS Bellerophon (1786)"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "_group",
+      "op": "set",
+      "path": "groupNotes",
+      "before": "1. Order of the rear of the lee column. No two lists agree. (a) Collingwood's 'order in which the ships attacked', enclosed with his dispatch and printed in the Gazette of 6 Nov 1805 (gazette-15858; navchron14 p. 423; nicolas7 p. 215): ... Achille, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought. Desbrière (p. 194) treats it as the normal order of sailing rather than the order of arrival. (b) James's casualty table, ranged in the order in which the ships appear to have borne down (james3 p. 443): ... Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, with the Prince left out because she had no losses; Fraser's list (pp. 106-107) follows James and adds the Prince last. (c) Desbrière's comparative table (p. 195, read from the page image) gives, for places 8 to 15 of the lee column: Lord Northesk's list - Revenge 8, Defiance 9, Swiftsure 10, Thunderer 11, Defence 12, Dreadnought 13, Polyphemus 14, Prince 15; Laughton - Dreadnought 8, Polyphemus 9, Revenge 10, Swiftsure 11, Defiance 12, Thunderer 13, Prince 14, Defence 15; Newbolt - Polyphemus 8, Revenge 9, Dreadnought 10, Swiftsure 11, Prince 12, Defence 13, Thunderer 14, Defiance 15; Desbrière's own proposal - Defence 8, Defiance 9, Dreadnought 10, Revenge 11 ('très en avance', well ahead of her station), Polyphemus 12, Swiftsure, Thunderer and Prince unknown. (d) Corbett's probable order of battle (p. 354) is Nelson's intended organisation, not the approach: Prince leading the lee squadron, then ... Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance. This file uses James's order with the Prince 15th (places 9-15), matching the gb-lee-a group (James for places 1-8). Laughton's list repeats James's order exactly for places 1-13 (adding only the Prince at 14 and moving the Defence to 15), so it is taken as derived from James, not as an independent witness. (e) The period document behind Corbett's reconstruction is Nelson's 'Order of Battle and Sailing' (nicolas7 p. 94), dated off Cadiz 10 Oct 1805 by Corbett (p. 353), who saw the signed original; the Belleisle, which joined that day, is not in it (Nicolas p. 94 n.). Its rear squadron of 17: Prince 1, Mars 2, Royal Sovereign 3, Tonnant 4, Bellerophon 5, Colossus 6, Achille 7, Polyphemus 8, Revenge 9, Britannia 10, Swiftsure 11, Defence 12, Orion 13, Zealous 14, Thunderer 15, Defiance 16, Dreadnought 17. These are assigned stations, not the order of attack; on the 21st the Britannia and Orion were in the weather column and the Zealous was absent. Confidence in every place number is low: Corbett (p. 388) and Desbrière (pp. 203, 206) both say the rear came down in a ragged line of bearing and engaged one by one at irregular intervals; by the ships' own logs, each counting the minutes from the Royal Sovereign's first fire by its own clock, the Revenge was in action 10 minutes after her, the Polyphemus about 50, the Dreadnought 73, the Defiance 75 and the Defence 128, with the Prince last, nearly three hours behind; the Swiftsure's and Thunderer's logs Newbolt used give no time (newbolt p. 90; repeated by Desbrière p. 206 n. 3). The Thunderer's log printed by Nicolas does give one: the Royal Sovereign broke the line at 12.30 and the Thunderer opened fire soon after 1.10, some 40-45 minutes later (nicolas7 pp. 202-203 n. 4; Newbolt p. 134 says about an hour). By these relative times the Thunderer was in action before the Polyphemus, Dreadnought and Defiance, which James's order does not reflect; Newbolt warns that the logs give only rough relative times. 2. Independence of sources: Clowes V and the Trafalgar Roll follow James closely for these ships, and so does Laughton's order (above); Newbolt's British list (pp. 66-67) seems to follow NRS II, whose misprints it repeats; Nicolas's narrative pp. 199-206 quotes James, with log extracts in the notes; Fraser's British list follows James. The independent witnesses are the ships' logs and journals (NRS II, the Nicolas footnotes, and the captains' logs Corbett read at the Public Record Office), Collingwood's journal and dispatches, the Belleisle's journal, the Gibraltar Chronicle, and the French and Spanish reports in Desbrière's annexes (the Achille, Aigle, French Swiftsure and San Ildefonso reports name the Prince, the Defiance and the Defence). 3. Times are each ship's own clock and differ by up to an hour; the British logs keep the sea day (noon to noon), so dated entries can be a day apart. 4. Names checked against period lists: Robert (not Richard) Redmill; William Gordon (not George) Rutherford, also spelled Rutherfurd; Philip Charles Durham (his extra surnames came later); George Johnstone Hope (1805 lists say George Hope). 5. No flag officers were aboard these seven ships. 6. Guns actually carried (carronades included) were not found for any of these ships; only rated figures are given.",
+      "after": "1. Order of the rear of the lee column. No two lists agree. (a) Collingwood's 'order in which the ships attacked', enclosed with his dispatch and printed in the Gazette of 6 Nov 1805 (gazette-15858; navchron14 p. 423; nicolas7 p. 215): ... Achille, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought. Desbrière (p. 194) treats it as the normal order of sailing rather than the order of arrival. (b) James's casualty table, ranged in the order in which the ships appear to have borne down (james3 p. 443): ... Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, with the Prince left out because she had no losses; Fraser's list (pp. 106-107) follows James and adds the Prince last. (c) Desbrière's comparative table (p. 195, read from the page image) gives, for places 8 to 15 of the lee column: Lord Northesk's list - Revenge 8, Defiance 9, Swiftsure 10, Thunderer 11, Defence 12, Dreadnought 13, Polyphemus 14, Prince 15; Laughton - Dreadnought 8, Polyphemus 9, Revenge 10, Swiftsure 11, Defiance 12, Thunderer 13, Prince 14, Defence 15; Newbolt - Polyphemus 8, Revenge 9, Dreadnought 10, Swiftsure 11, Prince 12, Defence 13, Thunderer 14, Defiance 15; Desbrière's own proposal - Defence 8, Defiance 9, Dreadnought 10, Revenge 11 ('très en avance', well ahead of her station), Polyphemus 12, Swiftsure, Thunderer and Prince unknown. (d) Corbett's probable order of battle (p. 354) is Nelson's intended organisation, not the approach: Prince leading the lee squadron, then ... Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance. James's order is used here, with the Prince 15th (places 9-15), as it is for the first eight ships of the column. Laughton's list repeats James's order exactly for places 1-13 (adding only the Prince at 14 and moving the Defence to 15), so it is taken as derived from James, not as an independent witness. (e) The period document behind Corbett's reconstruction is Nelson's 'Order of Battle and Sailing' (nicolas7 p. 94), dated off Cadiz 10 Oct 1805 by Corbett (p. 353), who saw the signed original; the Belleisle, which joined that day, is not in it (Nicolas p. 94 n.). Its rear squadron of 17: Prince 1, Mars 2, Royal Sovereign 3, Tonnant 4, Bellerophon 5, Colossus 6, Achille 7, Polyphemus 8, Revenge 9, Britannia 10, Swiftsure 11, Defence 12, Orion 13, Zealous 14, Thunderer 15, Defiance 16, Dreadnought 17. These are assigned stations, not the order of attack; on the 21st the Britannia and Orion were in the weather column and the Zealous was absent. Confidence in every place number is low: Corbett (p. 388) and Desbrière (pp. 203, 206) both say the rear came down in a ragged line of bearing and engaged one by one at irregular intervals; by the ships' own logs, each counting the minutes from the Royal Sovereign's first fire by its own clock, the Revenge was in action 10 minutes after her, the Polyphemus about 50, the Dreadnought 73, the Defiance 75 and the Defence 128, with the Prince last, nearly three hours behind; the Swiftsure's and Thunderer's logs Newbolt used give no time (newbolt p. 90; repeated by Desbrière p. 206 n. 3). The Thunderer's log printed by Nicolas does give one: the Royal Sovereign broke the line at 12.30 and the Thunderer opened fire soon after 1.10, some 40-45 minutes later (nicolas7 pp. 202-203 n. 4; Newbolt p. 134 says about an hour). By these relative times the Thunderer was in action before the Polyphemus, Dreadnought and Defiance, which James's order does not reflect; Newbolt warns that the logs give only rough relative times. 2. Independence of sources: Clowes V and the Trafalgar Roll follow James closely for these ships, and so does Laughton's order (above); Newbolt's British list (pp. 66-67) seems to follow NRS II, whose misprints it repeats; Nicolas's narrative pp. 199-206 quotes James, with log extracts in the notes; Fraser's British list follows James. The independent witnesses are the ships' logs and journals (NRS II, the Nicolas footnotes, and the captains' logs Corbett read at the Public Record Office), Collingwood's journal and dispatches, the Belleisle's journal, the Gibraltar Chronicle, and the French and Spanish reports in Desbrière's annexes (the Achille, Aigle, French Swiftsure and San Ildefonso reports name the Prince, the Defiance and the Defence). 3. Times are each ship's own clock and differ by up to an hour; the British logs keep the sea day (noon to noon), so dated entries can be a day apart. 4. Names checked against period lists: Robert (not Richard) Redmill; William Gordon (not George) Rutherford, also spelled Rutherfurd; Philip Charles Durham (his extra surnames came later); George Johnstone Hope (1805 lists say George Hope). 5. No flag officers were aboard these seven ships. 6. Guns actually carried (carronades included) were not found for any of these ships; only rated figures are given.",
+      "why": "Process talk ('This file', 'the gb-lee-a group') rewritten as a plain statement.",
+      "sources": ["james3 p. 443", "fraser pp. 106-107"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "revenge",
+      "op": "set",
+      "path": "facts.16.note",
+      "before": "Ship's clock. The draft read Newbolt's interval as after the Achille; it is measured from the Royal Sovereign.",
+      "after": "Ship's clock. Newbolt's interval is measured from the Royal Sovereign's first fire, not from the Achille's.",
+      "why": "Process talk ('The draft read ...').",
+      "sources": ["newbolt p. 90", "desbriere p. 206 n. 3"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "polyphemus",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "Kept the Argonauta in tow until about 11.30 pm on 23 Oct, when she cut her adrift to avoid collision in the gale. On 24 Oct she took in tow the crippled Victory, which had lost her mizen mast and topmasts, and held her until the evening of the 25th, when the tow was cut. On 29 Oct she took over the French Swiftsure prize from the Phoebe off San Lucar and towed her into Gibraltar, anchoring off the New Mole on 2 Nov.",
+      "after": "Kept the Argonauta in tow until about 11.30 pm on 23 Oct, when she cut her adrift to avoid collision in the gale. On 24 Oct she took in tow the crippled Victory, which had lost her mizen mast and topmasts, and held her until the evening of the 25th, when the tow was cut. On 29 Oct she took over the French Swiftsure prize from the Phoebe off Sanlúcar and towed her into Gibraltar, anchoring off the New Mole on 2 Nov.",
+      "why": "Spanish place name without its accent; the Phoebe entry spells it Sanlúcar.",
+      "sources": ["nrs2 p. 208"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "polyphemus",
+      "op": "set",
+      "path": "storm.place",
+      "before": "off Cadiz and San Lucar; anchored at Gibraltar 2 Nov",
+      "after": "off Cádiz and Sanlúcar; anchored at Gibraltar 2 Nov",
+      "why": "Spanish place names without their accents.",
+      "sources": ["nrs2 p. 208"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "defence",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "Opened fire at 2.20 by her log on a French two-decker (the Berwick per James; Desbrière thinks the Argonaute), which hauled off about 3.15 when the English Achille engaged it. She then attacked the San Ildefonso, already badly damaged by two pairs of earlier opponents, from the Spaniard's starboard quarter. After about an hour the San Ildefonso, dismasted and leaking, struck to her at about 4.25-4.30, and the Defence sent a boat to take possession. Her own damage was moderate: a wounded mainmast, cut rigging and some shot between wind and water.",
+      "after": "Opened fire at 2.20 by her log on a French two-decker (the Berwick per James; Desbrière thinks the Argonaute), which hauled off about 3.15 when the British Achille engaged it. She then attacked the San Ildefonso, already badly damaged by two pairs of earlier opponents, from the Spaniard's starboard quarter. After about an hour the San Ildefonso, dismasted and leaking, struck to her at about 4.25-4.30, and the Defence sent a boat to take possession. Her own damage was moderate: a wounded mainmast, cut rigging and some shot between wind and water.",
+      "why": "'English Achille' made 'British Achille', the form used for the ship elsewhere in the British sections.",
+      "sources": ["james3 p. 439"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "defence",
+      "op": "set",
+      "path": "variants.0.why",
+      "before": "Her log does not name it; James's identification is the usual one and fits the English Achille then fighting the Berwick, but Desbrière's case for the Argonaute is also reasoned. Clowes and the Roll copy James.",
+      "after": "Her log does not name it; James's identification is the usual one and fits the British Achille then fighting the Berwick, but Desbrière's case for the Argonaute is also reasoned. Clowes and the Roll copy James.",
+      "why": "As for battle.summary: 'British Achille'.",
+      "sources": ["james3 p. 439"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "defence",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "Only the French captain says so, and the British accounts give those ships to the Colossus; he may have mistaken the ship. Desbrière (pp. 203-204) does use this report to place the Defence just astern of the English Achille.",
+      "after": "Only the French captain says so, and the British accounts give those ships to the Colossus; he may have mistaken the ship. Desbrière (pp. 203-204) does use this report to place the Defence just astern of the British Achille.",
+      "why": "As for battle.summary: 'British Achille'.",
+      "sources": ["desbriere pp. 203-204"]
+    },
+    {
+      "file": "gb-small",
+      "id": "phoebe",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "She repeated the flagship's signals through the approach and the action and took no part in the fighting. Late in the afternoon she sent her carpenter to a prize in want of help and ten marines to a prize of the Bellerophon. At about 6 p.m. she took in tow the French Fougueux, which had been lashed to the Temeraire's starboard side.",
+      "after": "She repeated the flagship's signals through the approach and the action and took no part in the fighting. Late in the afternoon she sent her carpenter to a prize in want of help and ten marines to a prize of the Bellerophon. At about 6 p.m. she took in tow the French Fougueux, which had been lashed to the Téméraire's starboard side.",
+      "why": "Missing accent on the ship's name.",
+      "sources": ["nrs2 p. 220"]
+    },
+    {
+      "file": "gb-small",
+      "id": "phoebe",
+      "op": "set",
+      "path": "guns.note",
+      "before": "No 1805 figure found. Readings: 44 in 1801, among them eight 32-pounder carronades (James); 46 pieces as built in 1795 (26 long 18-pounders, 10 long 9-pounders, 10 32-pounder carronades; Winfield via threedecks and wp-en); 44 in the French table of the British line, a figure given to all four frigates (desbriere-annexes p. 184).",
+      "after": "No 1805 figure found. Readings: 44 in 1801, among them eight 32-pounder carronades (james3 p. 128); 46 pieces as built in 1795 (26 long 18-pounders, 10 long 9-pounders, 10 32-pounder carronades; Winfield via threedecks and wp-en); 44 in the French table of the British line, a figure given to all four frigates (desbriere-annexes p. 184).",
+      "why": "James's reading of 44 guns in 1801 is on p. 128 (the Phoebe and Africaine action), which the entry's sources for the guns did not give; p. 336 gives only her rating.",
+      "sources": ["james3 p. 128", "james3 p. 336"]
+    },
+    {
+      "file": "gb-small",
+      "id": "sirius",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "She lay off the weather column during the action and was not engaged. At about 2.30 the dismasted Temeraire signalled for a frigate to tow her; the Sirius came down, but drew off when Dumanoir's ships passed firing at about 3. At 4.40 (her clock) she sent her boats to tow the Tonnant, and after the enemy had gone she took the Temeraire in tow.",
+      "after": "She lay off the weather column during the action and was not engaged. At about 2.30 the unmanageable Téméraire signalled for a frigate to tow her; the Sirius came down, but drew off when Dumanoir's ships passed firing at about 3. At 4.40 (her clock) she sent her boats to tow the Tonnant, and after the enemy had gone she took the Téméraire in tow.",
+      "why": "The Téméraire was not dismasted: her own log calls her 'unmanageable' when she made the signal, and she kept her lower masts (Téméraire and Defiance entries). Accent restored.",
+      "sources": [
+        "nrs2 p. 220 (Téméraire's log)",
+        "nrs2 p. 256 (Defiance log: main topsail and yard sent to her, 29 Oct)"
+      ]
+    },
+    {
+      "file": "gb-small",
+      "id": "sirius",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "She kept the Temeraire in tow through the night of the 21st and all the 22nd and cast her off in a calm at 10 a.m. on the 23rd; at 11.45 the Euryalus made her recall signal, and that afternoon the enemy came out. That night a squall split all her topsails. From the 24th she lay at anchor off Cádiz and rode out the gale of the 25th–26th on her sheet anchor after parting a cable. On the 28th her boat took a flag of truce into Cádiz; from the 29th she kept company with the French frigate and brig that came out as cartels, and on the 31st her boats moved wounded prisoners from the Swiftsure into the French frigate.",
+      "after": "She kept the Téméraire in tow through the night of the 21st and all the 22nd and cast her off in a calm at 10 a.m. on the 23rd; at 11.45 the Euryalus made her recall signal, and that afternoon the enemy came out. That night a squall split all her topsails. From the 24th she lay at anchor off Cádiz and rode out the gale of the 25th–26th on her sheet anchor after parting a cable. On the 28th her boat took a flag of truce into Cádiz; from the 29th she kept company with the French frigate and brig that came out as cartels, and on the 31st her boats moved wounded prisoners from the Swiftsure into the French frigate.",
+      "why": "Missing accent on the ship's name.",
+      "sources": ["nrs2 p. 314"]
+    },
+    {
+      "file": "gb-small",
+      "id": "sirius",
+      "op": "set",
+      "path": "variants.3.field",
+      "before": "storm.summary (date the Temeraire was cast off)",
+      "after": "storm.summary (date the Téméraire was cast off)",
+      "why": "Missing accent on the ship's name.",
+      "sources": ["nrs2 p. 314"]
+    },
+    {
+      "file": "gb-small",
+      "id": "sirius",
+      "op": "set",
+      "path": "variants.3.why",
+      "before": "The Sirius's own log, supported by Harvey's two days in tow and by Collingwood's order at 10 a.m. on the 23rd for the Africa to close the Temeraire and take her in tow (nrs2 p. 205).",
+      "after": "The Sirius's own log, supported by Harvey's two days in tow and by Collingwood's order at 10 a.m. on the 23rd for the Africa to close the Téméraire and take her in tow (nrs2 p. 205).",
+      "why": "Missing accent on the ship's name.",
+      "sources": ["nrs2 p. 205"]
+    },
+    {
+      "file": "gb-small",
+      "id": "euryalus",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "Neither reading records what she carried in October 1805: one is the establishment of 1803, the other an enemy table that gives every frigate the same figure. The same rule leaves the Phoebe, Sirius and Naiad empty; the note keeps 44 as the likeliest total.",
+      "after": "Neither reading records what she carried in October 1805: one is the establishment of 1803, the other an enemy table that gives every frigate the same figure. The Phoebe, Sirius and Naiad are left empty for the same reason; 44 remains the likeliest total.",
+      "why": "Process talk ('the same rule', 'the note keeps').",
+      "sources": ["desbriere-annexes p. 184", "threedecks:Euryalus (1803)"]
+    }
+  ],
+  "unresolved": [
+    "Station variants were not touched (another agent owns the stations) but still carry process talk: gb-lee-b polyphemus variants.1.why ('keeps the file consistent with gb-lee-a'); revenge variants.0.why, defiance variants.2.why and thunderer variants.0.why ('Kept as James's order, the convention of this file and of gb-lee-a'). Suggested wording: 'James's order of bearing down is used for the places of the whole lee column'.",
+    "Build script: 'Chosen: X Why' loses its full stop when the chosen value ends in a bracket (gb-lee-a colossus variants.0; gb-lee-b swiftsure-gb variants.0 and 4, defiance variants.1; gb-small euryalus variants.2, 5 and 7). Fix in the renderer, not the data.",
+    "Cádiz is spelt both ways in the British sections: gb-weather and gb-lee-b mostly write 'Cadiz', gb-lee-a and gb-small 'Cádiz' (about 25 places). Normalise in the build or decide that the English 'Cadiz' is the house form.",
+    "Citation format differs: gb-lee-a cites pages without 'p.' ('nrs2 144', 'james3 459'), the other three groups write 'nrs2 p. 144'. Normalise in the build.",
+    "Several 'why' texts speak to the site's cards ('the card should say \"early afternoon\"', 'give Achilles as an alternative in the card', 'The card needs only the outline', 'not needed for a card': gb-lee-a royal-sovereign variants.3 and 7, tonnant variants.4, achille-gb variants.0; gb-small euryalus variants.4, phoebe variants.1). Left as they are, since the note is research for the cards; reword if it is to stand alone.",
+    "gb-lee-a tonnant facts.25.note calls the Prince 'her tow' when citing the Gibraltar Chronicle, which the Prince entry's variant does not accept; the facts are not printed in the build, so it was left.",
+    "Prince's building yard stays doubtful: wp-en (citing Lavery) says Woolwich, the Roll Chatham; no period source or register was read (already under Not found)."
+  ]
+}

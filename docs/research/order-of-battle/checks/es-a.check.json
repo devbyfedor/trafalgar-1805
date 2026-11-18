@@ -1,0 +1,840 @@
+{
+  "group": "es-a",
+  "findings": [
+    {
+      "id": "group",
+      "field": "groupNotes (Desbrière's tables pp. 225-226)",
+      "verdict": "missing",
+      "claim": "Desbrière's tables of what became of the Spanish ships (pp. 225-226) are not legible in the OCR, so they were not used.",
+      "evidence": "The tables are fully legible in the archive.org page images (leaves 264-265, saved as sources/desbriere-pages/n264.jpg and n265.jpg). Table 'Espagnols' gives for each ship: guns; officers killed or drowned / wounded; men (troupe) killed or drowned / wounded; the senior officers hit; and the fate. Rows for this group: Neptuno 80 guns, officers 1 k / 5 w, men 37 k / 30 w, Brigadier Valdés wounded, taken and retaken, lost on the coast; Rayo 100, officers 0/0, men 4 k / 14 w, 'sorti le 1er novembre' (sic), dismasted, ashore and burnt by the British; Santísima Trinidad 136, officers 6 k / 16 w (note: Cisneros reported on 31 Oct 22 officers killed, wounded or bruised), men 200 k / 100 w, taken and sunk; Santa Ana 120, officers 5 k / 10 w, men 99 k / 127 w (note: from a nominal list signed by F. Riquelme, Cádiz 30 Oct 1805, Capitanía general de Cádiz), Álava and Gardoqui wounded, taken and retaken; Bahama 74, officers 3 k / 6 w, men 72 k / 60 w, Galiano killed, 'taken, abandoned by the British, sunk' (wrong); Argonauta 80, officers 0 k / 3 w, men 100 k / 200 w, capitaine de vaisseau Pareja wounded, taken and sunk; Príncipe de Asturias 118, officers 4 k / 2 w, men 50 k / 107 w, Gravina mortally wounded, Escaño wounded, returned to Cádiz; San Juan Nepomuceno 74, officers 3 k / 1 w, men 100 k / 150 w, Brigadier Churruca killed, taken to Gibraltar. These are archival per-ship figures with officers and men split, and they are evidently the source of the 'modern table' figures the draft attributes to wp-en (75/66, 100/203, 54/109, 103/151).",
+      "proposed": "Add the Desbrière table (desbriere pp. 225-226) as a reading for guns, casualties, officers and fate of every ship; see the per-ship findings."
+    },
+    {
+      "id": "group",
+      "field": "station citations 'desbriere-annexes p. 124'",
+      "verdict": "corrected",
+      "claim": "Places are cited to 'desbriere-annexes p. 124' as one line of battle.",
+      "evidence": "Annexes p. 124 has two columns: left, the line of battle sent to the ships on 6 Oct, printed in reversed order; right, the same line 'with the changes indicated in Prigny's reports and the logs'. Left column: Neptuno 1, Rayo 3, Trinidad 10, Santa Ana 18, Bahama 22, Argonauta 26, Príncipe 31, San Juan 33. Right column: Neptuno 1, Rayo 4, Trinidad 11, Santa Ana 18, Bahama 23, Argonauta 28, San Juan 30, Príncipe 33. The draft quotes the right column for Bahama, Argonauta, Príncipe and San Juan and the left one for Rayo's 'third'. Ferrer p. 137 follows the left (reversed 6 Oct) order exactly in the observation squadron. James p. 389 read in reverse equals the right column (exc. Leandro/Redoutable), and both rest on French reconstructions, so they are not independent.",
+      "proposed": "Cite 'desbriere-annexes p. 124 (right column, reconstruction)' or '(left column, 6 Oct order reversed)'."
+    },
+    {
+      "id": "group",
+      "field": "James page for the Spanish list",
+      "verdict": "corrected",
+      "claim": "Several facts (Neptuno, Rayo, Bahama, Argonauta, San Juan guns and captains) cite 'james3 p. 387'.",
+      "evidence": "In the James III OCR the whole Spanish list (guns, ships, captains) sits before the running head of p. 387, i.e. on p. 386 (the same page the draft cites for Trinidad, Santa Ana and Príncipe).",
+      "proposed": "james3 p. 386"
+    },
+    {
+      "id": "group",
+      "field": "ranks in James and Escaño's list",
+      "verdict": "confirmed",
+      "claim": "James calls Pareja commodore and Galiano and Churruca captains in error; Escaño's list gives Commodore for the brigadiers.",
+      "evidence": "James III p. 386 (ditto marks): Commodore Macdonel, Valdés, Parejas; Captain Galiano, Churruca. Escaño's list (Nicolas VII pp. 292-293) puts Churruca, Galiano, Uriarte, Cajigal, Valdés, Vargas under 'Commodores' and Gardoqui, Olaeta, Pareja, Argumosa, Alcedo under 'Captains of Ships'.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "copyright and wording",
+      "verdict": "confirmed",
+      "claim": "Text in own words; no quotations.",
+      "evidence": "No quotation marks or copied sentences found in the draft; wording checked against Fraser, James and wp-en passages read for this check.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "ids and names",
+      "verdict": "confirmed",
+      "claim": "Ids neptuno, rayo, santisima-trinidad, santa-ana, bahama, argonauta, principe-de-asturias, san-juan-nepomuceno; accented names.",
+      "evidence": "No clash with same-named ships in the other fleet (the British Neptune and the French Neptune are kept apart in the Neptuno entry). Names carry their accents.",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "nameFull",
+      "verdict": "corrected",
+      "claim": "San Francisco Javier, single source (todoavante), confidence low.",
+      "evidence": "wp-es 'Neptuno (1795)' also gives the dedication San Francisco Javier (modern, perhaps dependent on todoavante/González-Aller). Still no period source.",
+      "proposed": "San Francisco Javier, confidence medium (two modern references, possibly not independent)"
+    },
+    {
+      "id": "neptuno",
+      "field": "rate / guns.rated",
+      "verdict": "confirmed",
+      "claim": "80-gun two-decker.",
+      "evidence": "Ferrer p. 127; Fraser p. 58; James III p. 386 (not 387); Desbrière p. 225 table '80'; Phoebe log NRS II p. 312 '80 guns'.",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "guns.carried",
+      "verdict": "missing",
+      "claim": "84 (Collingwood's list, Minotaur's log, Desbrière's line); variants 86, 74, about 92.",
+      "evidence": "Confirmed: Collingwood's list Nicolas VII p. 221 '84 guns'; Minotaur log NRS II p. 275 'Neptuno of 84 guns'; annexes p. 124 both columns '84'. Missed reading: Desbrière's table p. 225 gives 80 (the rating). Desbrière p. 134 (68 guns and 18 obusiers) comes from Lauriston's letter, not a 'state' as the note says.",
+      "proposed": "Keep 84 (medium); add 80 (desbriere p. 225) to the variants; call p. 134 Desbrière's text after Lauriston."
+    },
+    {
+      "id": "neptuno",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1795, Ferrol.",
+      "evidence": "Naufragios p. 200 'construido en Ferrol en 1795'; wp-es gives 26 Nov 1795, Ferrol.",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "captain.name / rank",
+      "verdict": "confirmed",
+      "claim": "Cayetano Valdés, brigadier.",
+      "evidence": "His report, annexes pp. 360-362; Ferrer pp. 127, 148 (brigadier), 167-168 (brigadieres heridos); Naufragios p. 200; Collingwood Nicolas VII p. 221 'Brigadier'; Desbrière p. 225 'Brigadier Valdés'. 'y Flores' only in wp-en/wp-es.",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "captain.note",
+      "verdict": "confirmed",
+      "claim": "Wounded in the head by the falling mizzen shortly before 4 pm; second, capitán de fragata Joaquín Somoza, also wounded.",
+      "evidence": "Valdés, annexes p. 361 (mizzen fell a few minutes before 4, wounded in the head and neck, carried below); Somoza 'Captain of Frigate' wounded in Escaño's list, Nicolas VII p. 293; Ferrer p. 168 capitán de fragata Joaquín Somoza.",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "station / squadron",
+      "verdict": "confirmed",
+      "claim": "1 of 33, 3rd squadron (Dumanoir); wore about 9.30 and led the line.",
+      "evidence": "Valdés annexes p. 360 (wore at 9.30, head of the line under topsails and topgallants); Desbrière p. 170 (chef de file); Ferrer p. 137; James p. 389 reversed; annexes p. 124 both columns; annexes p. 101 (3rd squadron).",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "Fought a British 74 noon-1 pm, wore early, cut off by Minotaur and Spartiate, last Spaniard to strike.",
+      "evidence": "Valdés annexes pp. 360-361 (fire from just after 11.45 to 1; wore at 1.45 before the Formidable); Ferrer pp. 148, 166 (Spartiate, Minotaur and two others); James p. 437 (considerably astern, cut off; last Spanish ship to strike); Fraser pp. 291-293; Minotaur log NRS II p. 275.",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "battle.struck",
+      "verdict": "confirmed",
+      "claim": "About 5.10 (Minotaur 5.12); Collingwood's journal 4.15; Valdés 'a few minutes before sunset'.",
+      "evidence": "Minotaur log NRS II p. 275 (5.12); James p. 437 (about 5.10); Collingwood's journal NRS II p. 204 (sternmost of the five, a Spanish two-decker, struck at a quarter past 4); Valdés annexes p. 361.",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "battle.killed / wounded",
+      "verdict": "missing",
+      "claim": "42 killed, 47 wounded (Ferrer, Fraser); variants 30/47 (Valdés), 37 (wp-en).",
+      "evidence": "Confirmed: Ferrer p. 166 (Valdés, his second, 4 officers and 41 men wounded; 2 officers and 40 men killed); Fraser pp. 293-294 (42 and 47 of 800); Valdés annexes p. 361 (30 dead, 47 wounded when she struck). Missed: Desbrière's table p. 225 gives officers 1 killed and 5 wounded, men 37 killed and 30 wounded (38 and 35 in all); wp-en's 37 is this men-only figure.",
+      "proposed": "Keep 42 / 47 (medium); add 38 / 35 (desbriere p. 225, archival table) to the variants."
+    },
+    {
+      "id": "neptuno",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Minotaur's tow parted on the 22nd; mainmast fell killing the purser; prize crew cut the cable on the 23rd and surrendered; Hortense towed briefly; anchored off Puerto de Santa María; anchors failed about midnight; ashore near Santa Catalina; about twenty drowned.",
+      "evidence": "Minotaur log NRS II p. 276 (tow rope gave way 3.25 pm on the 22nd; on the 23rd at 2 pm a French frigate took possession), p. 277 (Neptuno drove from her anchor off St Mary's and went to pieces); Valdés annexes pp. 361-362 (mainmast fell at midnight killing the contador Diego de Soto; anchored at 3; British cut the cable when the division came out and surrendered; Hortense towed a short while; anchored NNE of Cádiz off Puerto de Santa María at 4; anchors failed at 12 and she grounded; only twenty men drowned); Naufragios pp. 197-198 (aground at dawn on the 24th near the castle of Santa Catalina del Puerto with the San Francisco de Asís; 22 drowned from both ships); Fraser p. 305. Note: Valdés dates the Minotaur tow 'el 23' in the OCR, evidently the 22nd.",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "storm.place",
+      "verdict": "confirmed",
+      "claim": "Near the castle of Santa Catalina, Puerto de Santa María.",
+      "evidence": "Naufragios p. 198; Collingwood's list Nicolas VII p. 221 ('between Rota and Catolina'); Valdés p. 362. James p. 456 and Fraser p. 306 name only the San Francisco de Asís at Fort Santa Catalina, but Naufragios puts both there.",
+      "proposed": null
+    },
+    {
+      "id": "neptuno",
+      "field": "flag",
+      "verdict": "missing",
+      "claim": "flag null.",
+      "evidence": "Correct that she was no flagship, but the Minotaur's log (NRS II p. 275) calls her 'the Spanish ship with a broad pennant flying': a brigadier's broad pendant, as Collingwood says of MacDonell in the Rayo (Nicolas VII p. 217).",
+      "proposed": "Keep null; mention the brigadier's broad pendant in a note if useful for the card."
+    },
+    {
+      "id": "rayo",
+      "field": "nameFull",
+      "verdict": "unverifiable",
+      "claim": "San Pedro Apóstol (todoavante, wp-en).",
+      "evidence": "Not found in Ferrer, Naufragios, Desbrière, Fraser; modern references not re-read for this check.",
+      "proposed": null
+    },
+    {
+      "id": "rayo",
+      "field": "decks / guns.rated",
+      "verdict": "confirmed",
+      "claim": "Three-decker (rebuilt), rated 100; Lauriston: three batteries, two decks.",
+      "evidence": "Lauriston annexes p. 112 ('Rayo ou Foudroyant de 100 canons; three batteries but only two decks'); Ferrer p. 127; Fraser pp. 58, 60; Collingwood Nicolas VII p. 221; Desbrière p. 134; Desbrière p. 225 table '100'.",
+      "proposed": null
+    },
+    {
+      "id": "rayo",
+      "field": "guns.carried",
+      "verdict": "corrected",
+      "claim": "100 = 94 long guns plus 6 obusiers.",
+      "evidence": "100 total: Ferrer, Fraser, Desbrière p. 134 and p. 225, Lauriston. 94: Naufragios p. 200. The split into 6 obusiers rests only on wp-en.",
+      "proposed": "carried 100 (medium); the 94 + 6 breakdown marked single source."
+    },
+    {
+      "id": "rayo",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1749, Havana.",
+      "evidence": "Naufragios p. 200 ('construido en la Habana en 1749'); Desbrière p. 134 (1749).",
+      "proposed": null
+    },
+    {
+      "id": "rayo",
+      "field": "captain.name / rank",
+      "verdict": "confirmed",
+      "claim": "Enrique MacDonell, brigadier.",
+      "evidence": "Naufragios p. 200; Ferrer p. 165 (brigadier don Enrique Macdonel); Collingwood's list Nicolas VII p. 221 (Brigadier) and dispatch p. 217 (his broad pendant in the Rayo); annexes pp. 98, 101; Fraser pp. 58, 80 (Commodore).",
+      "proposed": null
+    },
+    {
+      "id": "rayo",
+      "field": "captain.note",
+      "verdict": "corrected",
+      "claim": "Irish-born officer recalled from retirement in 1805 (Fraser).",
+      "evidence": "Fraser p. 80 says he was born in Ireland, served first in the Hibernia regiment, transferred to the navy, had retired as a captain some time before, and volunteered his services when Gravina was short of officers. No year and no recall.",
+      "proposed": "Irish-born; had retired from the Spanish navy and volunteered to serve again (Fraser p. 80); single source."
+    },
+    {
+      "id": "rayo",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Nominal 4th after the wear; fell to leeward; Scipion took her berth; near the Héros by noon.",
+      "evidence": "Desbrière p. 171 (fell to leeward, Scipion took post astern of the Neptuno, Rayo later near the Héros; Asís passed between Rayo and Héros); Ferrer pp. 137, 165 (ahead of the Formidable); James p. 389; annexes p. 124 right column.",
+      "proposed": null
+    },
+    {
+      "id": "rayo",
+      "field": "station.note (night of 20-21 Oct near the Bucentaure)",
+      "verdict": "unverifiable",
+      "claim": "During the night of 20-21 October she had been near the Bucentaure.",
+      "evidence": "No source cited. A French general report (annexes, about line 23110) says that at noon on the 20th the fleet bore up for two hours to rally the Trinidad, Rayo and Bahama, far to leeward; Desbrière p. 174 has the Cornélie at 8.30 am on the 21st repeating Villeneuve's signals to bring the San Agustín and Rayo back into line. Nothing found placing her near the Bucentaure in the night.",
+      "proposed": "Drop the sentence, or replace with: far to leeward on the 20th and called back into line at 8.30 on the 21st (annexes general report; desbriere p. 174)."
+    },
+    {
+      "id": "rayo",
+      "field": "battle.summary",
+      "verdict": "corrected",
+      "claim": "Late, light part with the San Agustín, San Francisco and Héros; a French critique quoted by Clowes says she did not fight.",
+      "evidence": "Ferrer pp. 147, 165 (bore down late to help Trinidad and Bucentaure, some masts lost); Fraser p. 230 (with Asís, San Agustín, Intrépide, Héros; Rayo and Asís made off to Gravina), pp. 243-244 (Escaño: the Rayo, Montañés, Asís, San Leandro had suffered severely); Desbrière pp. 205, 219 (rallied to Gravina). The French critique is in Clowes V, Introduction p. xi (not 'preface'): Héros, Rayo and San Francisco did not fight and made for the rear.",
+      "proposed": "Cite 'clowes5 Introduction p. xi'."
+    },
+    {
+      "id": "rayo",
+      "field": "battle.killed / wounded",
+      "verdict": "corrected",
+      "claim": "4 killed, 14 wounded (Ferrer, Fraser), confidence medium.",
+      "evidence": "Ferrer p. 165; Fraser p. 296 (18 of 830); Desbrière p. 225 table (no officers; men 4 killed, 14 wounded). Three agreeing witnesses.",
+      "proposed": "4 / 14, confidence high"
+    },
+    {
+      "id": "rayo",
+      "field": "storm (sortie, capstan, dismasting, surrender)",
+      "verdict": "confirmed",
+      "claim": "Sailed with Cosmao on the 23rd with mainmast fished; capstan hurt 20 (4 fatally); lost masts that night; struck about 10 am on the 24th to the Donegal with Leviathan near; only two guns usable.",
+      "evidence": "Naufragios pp. 198-199 (all these details); James pp. 455-456; Fraser pp. 305-306; Leviathan log NRS II pp. 268-269 (at 10 she 'hauled down her colours' when the Leviathan fired a shot; Donegal took out the prisoners). James p. 456 adds that the Leviathan's shot was aimed at the Monarca. Desbrière p. 220 and his table p. 225 date the sortie wrongly (table: 'sorti le 1er novembre').",
+      "proposed": null
+    },
+    {
+      "id": "rayo",
+      "field": "storm.date (driven ashore) variants",
+      "verdict": "missing",
+      "claim": "Readings 23 (Troude), 25 (Naufragios), 26 (Clowes, wp-en), 27 (Leviathan), three days after (Fraser); chosen 25-27.",
+      "evidence": "Confirmed: Naufragios p. 199 (thrown ashore on the 25th at Torre Carbonera, 6 miles NW of Sanlúcar); Leviathan log p. 269 ('the Rayo parted' on the 27th); James p. 456 ('a day or two afterwards'); Fraser pp. 306-307 (three days later). Missed: Desbrière p. 220 says she had run aground and afterwards had to surrender (order reversed); Ferrer p. 165 implies she was lost at the same time as the San Francisco de Asís (22-23 Oct); Desbrière's table p. 225 says she sailed on 1 Nov and went ashore.",
+      "proposed": "Keep 25-27 Oct; add the Desbrière and Ferrer readings as errors of order/date."
+    },
+    {
+      "id": "rayo",
+      "field": "storm.place / wreck burnt",
+      "verdict": "confirmed",
+      "claim": "Torre Carbonera (Arenas Gordas), NW of Sanlúcar; wreck burnt by the Phoebe's boats 31 Oct-1 Nov.",
+      "evidence": "Naufragios p. 199; Ferrer p. 165 ('Torres Cabroneras de Arenas Gordas'); Phoebe log NRS II pp. 311-312 (Lt Dixie set fire to the Neptuno [sic] and Rayo aground west of Sanlúcar; 4 am 1 Nov Rayo in full blaze); Desbrière p. 225 ('brûlé par les Anglais'); Fraser p. 311 (wrongly 'Naiad').",
+      "proposed": null
+    },
+    {
+      "id": "rayo",
+      "field": "storm (prize crew lost)",
+      "verdict": "confirmed",
+      "claim": "25 of 107 drowned (James); 5 officers and 72 men saved and made prisoner (Naufragios).",
+      "evidence": "James p. 456; Naufragios p. 199; Fraser p. 307 (some English officers and men perished).",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "nameFull",
+      "verdict": "unverifiable",
+      "claim": "Nuestra Señora de la Santísima Trinidad (wp-en only).",
+      "evidence": "Not found in Ferrer, Desbrière, Fraser, Nicolas. Left single source as the draft says.",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "decks",
+      "verdict": "confirmed",
+      "claim": "Four-decker (fourth tier added 1795-96).",
+      "evidence": "Spartiate log NRS II p. 249 ('Spanish four-decker'); James p. 428 ('Spanish four-decker'); Fraser p. 60 (three-decker with a fourth tier along the gangways). Date of the conversion from todoavante only.",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "guns.rated",
+      "verdict": "corrected",
+      "claim": "136, confidence medium (Ferrer, Fraser p. 57).",
+      "evidence": "Desbrière's table p. 225 also gives 136 (archival, independent of Ferrer). Ferrer p. 126 ('ciento treinta y seis'); Fraser p. 57.",
+      "proposed": "136, confidence high"
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "guns.carried",
+      "verdict": "confirmed",
+      "claim": "140.",
+      "evidence": "Collingwood's list Nicolas VII p. 221 ('140 guns'); Desbrière pp. 133-134 ('armé de 140 canons'); Fraser p. 260 ('hundred-and-forty-gun four-decker'). Rated 130 in James p. 386 and annexes p. 124; Fraser p. 60 '131'.",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1769, Havana.",
+      "evidence": "Desbrière p. 134 (35 years' service); Fraser p. 260 (36 years afloat); modern references for year and place.",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Francisco Javier de Uriarte y Borja, brigadier; wounded by a splinter in the head after 4 pm.",
+      "evidence": "Escaño's list Nicolas VII p. 292 ('Don F. Uriarte y Borja', Commodores, wounded); signature 'Francisco Favier [Javier] de Uriarte', annexes p. 367; Uriarte's Noticia annexes p. 366 (splinter in the head, carried below after 4); Collingwood Nicolas VII p. 221 'Brigadier'; Desbrière p. 225 'brigadier Uriarte'; Ferrer pp. 167-168.",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "captain.note (second in command Olaeta's rank)",
+      "verdict": "corrected",
+      "claim": "His second, capitán de fragata Ignacio Olaeta, was also wounded.",
+      "evidence": "Escaño's list (Nicolas VII p. 293) places 'Don I. Olaeta, Second Captain' of the Trinidad under 'Captains of Ships', not 'Captains of Frigates'; Ferrer p. 168 lists Ignacio Olaeta among the capitanes de navío wounded.",
+      "proposed": "capitán de navío Ignacio Olaeta (her second captain), wounded"
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "flag",
+      "verdict": "confirmed",
+      "claim": "Baltasar Hidalgo de Cisneros, jefe de escuadra; wounded about 3.30; prisoner; report from Algeciras 31 Oct.",
+      "evidence": "His report annexes pp. 363-365 (heading 'Jefe de Escuadra'; retired wounded at 3.30; dated Algeciras 31 Oct); Nicolas VII pp. 221, 292 (Rear-Admiral); Ferrer pp. 126, 167.",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "station.place / squadron",
+      "verdict": "confirmed",
+      "claim": "11 of 33, next ahead of the Bucentaure, 1st squadron.",
+      "evidence": "Cisneros annexes p. 363; Desbrière p. 171; Ferrer p. 137; Fraser p. 260; James p. 389; annexes p. 124 right column (left column: 10th).",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "station.note (night and dawn)",
+      "verdict": "corrected",
+      "claim": "In the night she had sagged to leeward; at dawn the Héros backed her topsails to let her into her berth.",
+      "evidence": "The source is the Héros report (annexes pp. 166-167, not cited): in the night the Trinidad 'had dropped well astern' (s'était laissé beaucoup arriérer / culer), so the Héros passed her and took station near the Bucentaure; at 6 am the Héros manoeuvred to let the Trinidad take post between the Bucentaure and herself. It speaks of falling astern, not to leeward, and of manoeuvring, not specifically backing topsails.",
+      "proposed": "In the night she fell astern; at 6 am the Héros made room for her between the Bucentaure and herself (desbriere-annexes pp. 166-167)."
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "battle.summary / struck",
+      "verdict": "confirmed",
+      "claim": "Closed the gap; raked by Victory, Neptune, Leviathan, Conqueror, Africa; masts gone about 2.20-2.40; struck about 4 showing a British flag by hand; Prince took possession in the evening.",
+      "evidence": "Cisneros annexes pp. 363-364 (backed topsails at 11.30; struck at 4 with an enemy flag held in the hand); Uriarte annexes p. 365; Spartiate log NRS II p. 250 (main and mizzen 2.25, foremast 2.37); James pp. 428-429 (Africa's boat; Prince boarded 5.30); Prince log NRS II p. 229 ('found her not taken possession of before'); Fraser pp. 271-272 (Prince officer 6.25; MS: half an hour after the Bucentaure).",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "battle.killed / wounded",
+      "verdict": "corrected",
+      "claim": "205 killed, 108 wounded 'including Cisneros and Uriarte' (Ferrer); wounded single source.",
+      "evidence": "Ferrer p. 153 actually says Cisneros, Uriarte 'and 108 men' were wounded (110 with them) and 205 killed; p. 162 gives 313 killed and wounded besides the general and captain. Missed readings: Desbrière's table p. 225, officers 6 killed and 16 wounded, men 200 killed and 100 wounded (206 / 116), with Cisneros's own count on 31 Oct of 22 officers hit; Prince's log NRS II p. 229 ('had lost 500 men'); a Neptune midshipman, Fraser p. 272 (between 300 and 400 killed and wounded). wp-en's 216/116 is evidently Desbrière's table misadded.",
+      "proposed": "killed 205-206 (Ferrer; Desbrière table), confidence medium; wounded 110-116 (Ferrer 108 men plus the two officers; Desbrière 116), with the variants listed."
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Prince towed; destroyed by order on the 24th; boats of Prince, Neptune and Ajax took off several hundred; scuttled and sank with wounded aboard.",
+      "evidence": "Prince log NRS II pp. 230-231 (signal to destroy prizes; about 500 men taken off; began to scuttle; parted at 9 pm); Ajax log NRS II p. 289 (209 prisoners; 'the Santísima Trinidad was sunk'); James p. 457 (28 wounded lost); Cisneros p. 364 (feared over 80); Uriarte p. 367.",
+      "proposed": null
+    },
+    {
+      "id": "santisima-trinidad",
+      "field": "storm.date / place",
+      "verdict": "missing",
+      "claim": "24 Oct, sank in the night of 24-25; 7-8 leagues off Cádiz.",
+      "evidence": "Confirmed: Prince log (noon 24th Cádiz SE 7 leagues; parted from the prize at 9); Cisneros (same night as the transfer, the third day after the battle); Uriarte p. 367 (7 or 8 leagues about S of Cádiz; the wounded went down at the following dawn). Missed reading: Ferrer p. 153 has the transfer and sinking at dawn on the 24th, eight leagues S of Cádiz.",
+      "proposed": "Keep 24 Oct (night of 24-25); add Ferrer's 'dawn of 24th' as a variant."
+    },
+    {
+      "id": "santa-ana",
+      "field": "decks / guns.rated",
+      "verdict": "confirmed",
+      "claim": "Three-decker, rated 112.",
+      "evidence": "James p. 386; Fraser p. 57; Collingwood's list Nicolas VII p. 221; annexes p. 124; Ferrer p. 126.",
+      "proposed": null
+    },
+    {
+      "id": "santa-ana",
+      "field": "guns.carried",
+      "verdict": "missing",
+      "claim": "120 (Ferrer, Villeneuve, todoavante); variants 110 (Desbrière p. 134), 122 + 4 pedreros (wp-es).",
+      "evidence": "Confirmed: Ferrer p. 126 and p. 138 ('Santa Ana, de 120 cañones'); Villeneuve annexes p. 88 ('Sainte-Anne de 120'); Desbrière table p. 225 '120'. Missed: Gravina's own letter of 16 Sept 1805, annexes p. 84 ('le Santa Ana à trois pont de 118'); Lauriston annexes p. 112 ('Santa Ana de 110 canons'), which is Desbrière p. 134's source.",
+      "proposed": "120 (now Ferrer, Villeneuve and Desbrière's table), medium; add 118 (Gravina) and attribute 110 to Lauriston."
+    },
+    {
+      "id": "santa-ana",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1784, Esteiro, Ferrol.",
+      "evidence": "Desbrière p. 134 (1784); wp-es 29 Sept 1784, Esteiro, Ferrol.",
+      "proposed": null
+    },
+    {
+      "id": "santa-ana",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "José Gardoqui, capitán de navío, wounded.",
+      "evidence": "Ferrer p. 139 ('su digno capitán de bandera el de navío don José Gardoqui' wounded); Escaño's list Nicolas VII p. 293; Desbrière table p. 225 ('capit. de vaisseau Gardoqui, blessé'); annexes p. 101 ('Gardogui'). Full name from todoavante not checked.",
+      "proposed": null
+    },
+    {
+      "id": "santa-ana",
+      "field": "captain.note (Riquelme)",
+      "verdict": "confirmed",
+      "claim": "Command passed to teniente de navío Francisco Riquelme, who surrendered and signed her report.",
+      "evidence": "Fraser pp. 254-256 (senior unwounded lieutenant Francisco Riquelme gave his own sword; Álava's letter); Desbrière table p. 225 n. 2 (nominal list signed by F. Riquelme, 30 Oct). Collingwood's journal NRS II p. 203 says 'her captain' brought the admiral's sword.",
+      "proposed": null
+    },
+    {
+      "id": "santa-ana",
+      "field": "flag",
+      "verdict": "confirmed",
+      "claim": "Ignacio María de Álava, teniente general, second in command of the Spanish forces, 2nd squadron.",
+      "evidence": "Ferrer p. 126; Escaño's list Nicolas VII p. 292 ('Second in Command'); Collingwood Nicolas VII p. 221 ('Vice-Admiral'); Desbrière table p. 225 ('Lieutenant-général Alava').",
+      "proposed": null
+    },
+    {
+      "id": "santa-ana",
+      "field": "flag.note (freed by the recapture)",
+      "verdict": "corrected",
+      "claim": "Taken prisoner with the ship, he was freed when she was retaken on 23 October.",
+      "evidence": "Collingwood did not accept this: his letter of 30 Oct (Fraser p. 254; Nicolas VII p. 220) claimed Álava as an unexchanged prisoner of war; Álava replied on 23 Dec that the sword given was Riquelme's and that the recapture had restored his liberty (Fraser pp. 255-257).",
+      "proposed": "Badly wounded; recaptured with the ship on 23 Oct; Collingwood still claimed him as a prisoner, which Álava disputed."
+    },
+    {
+      "id": "santa-ana",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "18 of 33, 2nd squadron; Fougueux astern, Indomptable to leeward.",
+      "evidence": "Desbrière p. 172; Ferrer p. 137 ('en su puesto'); James p. 389; annexes p. 124 both columns; annexes p. 101.",
+      "proposed": null
+    },
+    {
+      "id": "santa-ana",
+      "field": "station.note ('about the twelfth from the rear'; 8.30 bore away)",
+      "verdict": "corrected",
+      "claim": "About 8.30 am she bore away to make room for the crowded van; she was the ship the Royal Sovereign attacked first, about the twelfth from the rear.",
+      "evidence": "Collingwood's journal (NRS II p. 202) says the Royal Sovereign opened fire on the 12th to 15th ships from the rear and then passed under the Santa Ana's stern; it does not make her the twelfth. At place 18 of 33 she was 16th from the rear. Ferrer p. 138 says Collingwood was ordered to cut at the eleventh ship and chose the Santa Ana a few places further on. The 8.30 manoeuvre has no source in the draft and was not found in Desbrière pp. 170-174 or Ferrer pp. 136-139 (unverifiable here).",
+      "proposed": "Drop 'about the twelfth from the rear'; give the 8.30 detail only with its source."
+    },
+    {
+      "id": "santa-ana",
+      "field": "battle.summary",
+      "verdict": "missing",
+      "claim": "Royal Sovereign and Santa Ana fought alone for some time; struck to the Royal Sovereign.",
+      "evidence": "Confirmed: Collingwood's journal NRS II pp. 202-203; James p. 405 (only the Belleisle's broadside besides); Desbrière p. 199; Ferrer pp. 138-139. Missed readings: Desbrière p. 200 says the Téméraire came and placed herself ahead of the Santa Ana and overwhelmed her; Ferrer p. 160 says six British ships fired on her for six hours.",
+      "proposed": "Add the two readings as variants; keep the duel as the main account (journal, James)."
+    },
+    {
+      "id": "santa-ana",
+      "field": "battle.struck",
+      "verdict": "confirmed",
+      "claim": "About 2.15-2.20 to the Royal Sovereign; variants 2.30, 1.25.",
+      "evidence": "James p. 405 (2.15); Collingwood's journal NRS II p. 203 (2.20); Desbrière p. 200 (2.20); Fraser p. 253 (2.30); Spartiate NRS II p. 250 (1.25, unreliable times); Orion NRS II p. 279 (struck by 1.30).",
+      "proposed": null
+    },
+    {
+      "id": "santa-ana",
+      "field": "battle.killed / wounded",
+      "verdict": "disputed",
+      "claim": "97 killed, 147 wounded (Ferrer); 'two independent historians agree on 97 killed' (Ferrer, Fraser).",
+      "evidence": "Fraser p. 258 gives 15 officers and 97 men killed (112) and 4 officers and 141 men wounded (145), so he does not support 97 killed in all. Desbrière's table p. 225, from Riquelme's nominal list of 30 Oct, gives officers 5 killed and 10 wounded, men 99 killed and 127 wounded (104 / 137); Desbrière's text p. 200 says 104 killed and 230 wounded; Riquelme's report (todoavante) gives 58 killed in action plus 45 dead since (103) and 181 wounded. Ferrer p. 160: 97 killed and 147 wounded including the general and captain. wp-en 95/137.",
+      "proposed": "killed 104 (Riquelme's nominal list via Desbrière; matches Riquelme's 103 and Desbrière's text), confidence medium; wounded uncertain (137 nominal list; 141-147 Fraser/Ferrer; 181 Riquelme), give the range and the readings."
+    },
+    {
+      "id": "santa-ana",
+      "field": "storm",
+      "verdict": "missing",
+      "claim": "Thunderer towed her from the 21st; on the 23rd cast her off; allies took possession that afternoon; Thémis towed her into Cádiz.",
+      "evidence": "Confirmed: Thunderer journal NRS II pp. 291-292 (took her in tow at 8 pm on the 21st; on the 23rd took all our people out); Defiance log NRS II p. 255 (Thunderer cast her off; enemy took possession at 3.30); Prince log p. 230; Orion p. 281; Phoebe p. 309; Fraser pp. 258, 305 (Thémis painting); Collingwood Nicolas VII p. 217 ('towed in by a Frigate'). Missed: Ferrer p. 160 says the Spanish crew, still aboard and set to work by the prize crew, rose against it and rehoisted their colours, while the Thémis gave convoy ('dando comboy') and both entered Cádiz bay two days after the battle; the Príncipe's diary (annexes p. 388) has her and the Neptuno coming in towed by frigates.",
+      "proposed": "Add Ferrer's account of a rising aboard as a Spanish variant; say 'towed or escorted by the Thémis'."
+    },
+    {
+      "id": "santa-ana",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "To Havana 1810; sank there 1816 for want of upkeep.",
+      "evidence": "wp-es 'Santa Ana (1784)' (moved to Havana 1810; sank 1816 for lack of careening); todoavante list per draft. Two modern references.",
+      "proposed": null
+    },
+    {
+      "id": "bahama",
+      "field": "nameFull",
+      "verdict": "corrected",
+      "claim": "San Cristóbal, single source, confidence low.",
+      "evidence": "wp-es 'Bahama (1784)' also gives the dedication San Cristóbal (modern, possibly dependent on todoavante).",
+      "proposed": "San Cristóbal, confidence medium"
+    },
+    {
+      "id": "bahama",
+      "field": "guns.rated / guns.carried",
+      "verdict": "missing",
+      "claim": "74; carried null ('no source gives her battery').",
+      "evidence": "74: Ferrer p. 127; Fraser p. 58; James p. 386; Collingwood Nicolas VII p. 220; Desbrière table p. 225. wp-es gives a battery at Trafalgar of 28 x 24-pdr, 30 x 18-pdr, 10 x 8-pdr and 16 obusiers (84 pieces): single modern source.",
+      "proposed": "Keep carried null or give 84 as single source, low."
+    },
+    {
+      "id": "bahama",
+      "field": "launched.year",
+      "verdict": "corrected",
+      "claim": "null: 'three different years and no two agree' (1784 todoavante, 1780 wp-en, 1769 Desbrière).",
+      "evidence": "wp-es gives 11 March 1784, Havana, agreeing with todoavante's 1784. Desbrière p. 134 has 1769 (she was 'remis à neuf'); wp-en 1780.",
+      "proposed": "1784 (todoavante, wp-es; modern, possibly dependent), confidence medium; keep 1780 and 1769 as variants."
+    },
+    {
+      "id": "bahama",
+      "field": "launched.place",
+      "verdict": "confirmed",
+      "claim": "Havana.",
+      "evidence": "wp-en; todoavante; wp-es (built at Havana).",
+      "proposed": null
+    },
+    {
+      "id": "bahama",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Dionisio Alcalá Galiano, brigadier, killed about 1.30 (Ramery) or about 3 (family account); colours nailed.",
+      "evidence": "Ferrer p. 127 ('brigadier'), pp. 154-156 (colours nailed; head carried away by a shot); Collingwood Nicolas VII p. 220 (Brigadier); Escaño's list p. 292; Desbrière table p. 225 ('Brigadier A. Galiano, tué'); Ramery annexes p. 370 (killed at 1.30); Fraser pp. 287-290 (about 3; colours nailed).",
+      "proposed": null
+    },
+    {
+      "id": "bahama",
+      "field": "captain.note (Ramery's rank; who surrendered)",
+      "verdict": "disputed",
+      "claim": "Command passed to capitán de fragata Tomás de Ramery, who was wounded and surrendered the ship.",
+      "evidence": "Ramery's own report (annexes pp. 369-370) says he took command, called the officers to council, struck, and was taken to the Colossus at 4.30. Rank: Escaño's list (Nicolas VII p. 293) has 'Don T. Rameri' among Captains of Frigates (capitán de fragata), wounded; Ferrer p. 168 lists 'Tomás Romery' among the capitanes de navío wounded. Missed variant: Fraser p. 290 (family papers) says the second in command was below wounded and the senior surviving lieutenant Roque Guruceta had the colours struck and was taken to the Colossus to give up his sword.",
+      "proposed": "Keep Ramery (his own report) as capitán de fragata (Escaño's list), noting Ferrer's capitán de navío and Fraser's Guruceta."
+    },
+    {
+      "id": "bahama",
+      "field": "station.place",
+      "verdict": "disputed",
+      "claim": "23 of 33, astern of the Algésiras.",
+      "evidence": "23 rests on Desbrière's reconstruction (annexes p. 124 right column; text p. 173), James p. 389 reversed, and her own report (annexes p. 369: at 9 am astern of the Algésiras, Aigle astern). Missed reading: Ferrer p. 137 puts her 22nd, astern of the Pluton and ahead of the Aigle, with the Algésiras 25th, and p. 154 'fourth astern of the point where Collingwood broke the line' (= 22nd); the reversed 6 Oct order (annexes p. 124 left column) also has her 22nd. Fraser p. 287: fifth or sixth astern of the Santa Ana.",
+      "proposed": "Keep 23 (her own report and the French reconstruction) and add 22 (Ferrer; 6 Oct order) as a variant."
+    },
+    {
+      "id": "bahama",
+      "field": "station.note (fell to leeward)",
+      "verdict": "corrected",
+      "claim": "Desbrière notes she fell away to leeward for a time, abeam of the Montañés, before regaining her berth.",
+      "evidence": "Desbrière p. 173 says that when the Bahama fell to leeward abeam of the Montañés, the Montañés warned her that she would take her place astern of the Algésiras; the Bahama hove to, the Montañés could pass neither the Aigle nor the Bahama, and a large gap opened astern of the Algésiras, which grew when the Algésiras made sail. He does not say she regained her berth. The Montañés diary (annexes p. 376) claims the Montañés did take the berth a cable astern of the Algésiras at 10.30 after the Bahama backed her topsail; the Bahama's report (p. 369) says she closed up on the Algésiras, and the Bellerophon could not pass between them (p. 370; Desbrière p. 202).",
+      "proposed": "Say: by her own report she closed up astern of the Algésiras; Desbrière (p. 173) and the Montañés diary describe her falling to leeward and a gap astern of the Algésiras."
+    },
+    {
+      "id": "bahama",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "Bellerophon raked her stern, she bore away; Colossus alongside, French Swiftsure between them for a while; Galiano fell; main and mizzen down; council struck.",
+      "evidence": "Ramery annexes pp. 369-370; Desbrière p. 202; James pp. 413-415 (Swiftsure got between Bahama and Colossus a few minutes before 3); Colossus journal NRS II pp. 265-266; Ferrer pp. 154-156; Fraser pp. 287-290.",
+      "proposed": null
+    },
+    {
+      "id": "bahama",
+      "field": "battle.struck (to whom)",
+      "verdict": "missing",
+      "claim": "About 3 by the Colossus log (3.30 Bahama's clock), to the Colossus.",
+      "evidence": "Times confirmed: Colossus journal NRS II p. 265 (at 3, mizzen falling, showed English colours); Ramery p. 370 (after 3.30; boat at 4.30). Missed readings on the captor: James p. 414 says she had struck to the Colossus's fire and was then taken possession of by the Bellerophon; Desbrière p. 202 says the Bellerophon, once clear of the Aigle, attacked her and forced her to surrender. James p. 415 also has her showing an English jack when her mainmast (not mizzen) fell. The Colossus journal (p. 266: lieutenant brought the 2nd captain of the Bahama on board) and Ramery support the Colossus.",
+      "proposed": "Keep the Colossus; add Bellerophon (James p. 414; desbriere p. 202) as a variant."
+    },
+    {
+      "id": "bahama",
+      "field": "battle.killed / wounded",
+      "verdict": "disputed",
+      "claim": "77 killed (2 officers, 75 men), 72 wounded (Ramery, 4 officers, 67 men), Ferrer, single source; Fraser's 75/67 are 'men alone'.",
+      "evidence": "Desbrière's table p. 225: officers 3 killed and 6 wounded, men 72 killed and 60 wounded = 75 killed, 66 wounded. Fraser p. 290: 75 killed and 67 wounded, 142 of all ranks out of 690 (so Fraser's are totals, not men only). Ferrer p. 156: second captain, 4 officers and 67 men wounded (72); 2 officers and 75 men killed, besides Galiano himself (77, or 78 with the captain). wp-en 75/66 = Desbrière. James p. 416 'nearly 400'.",
+      "proposed": "75 killed (Desbrière table, Fraser), 66 wounded (Desbrière table; Fraser 67), confidence medium; Ferrer 77-78 / 72 as a variant."
+    },
+    {
+      "id": "bahama",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Anchored; Orion towed from the 22nd and cast off on the 24th; anchor up from the hold; Phoebe took charge off Sanlúcar 30 Oct; handed to Donegal 1 Nov; Gibraltar.",
+      "evidence": "Desbrière p. 220 and Clowes p. 163 (anchored after the battle); Orion log NRS II pp. 280-281 (took her in tow at 8 am on the 22nd; cut the hawsers at 1.30 am on the 24th); Fraser pp. 311-312 (Codrington: anchor got up from the hold; saved by the Donegal); Phoebe log NRS II pp. 311-312 (30 Oct boats taking people out of her; Lt Hindmarsh took charge; 1 Nov given in charge of the Donegal); James p. 457; Collingwood Nicolas VII pp. 220, 235.",
+      "proposed": null
+    },
+    {
+      "id": "bahama",
+      "field": "afterwards",
+      "verdict": "corrected",
+      "claim": "To England May 1806, Medway prison hulk; broken up in 1814 or 1816.",
+      "evidence": "Fraser p. 312: arrived at Spithead 16 May 1806 under escort of the Britannia; made a prison hulk in the Medway; broken up in 1816. wp-es: broken up at Chatham in 1816. wp-en: 1814. Clowes V p. 562: added to the Royal Navy.",
+      "proposed": "Broken up in 1816 (Fraser, wp-es); 1814 (wp-en) as a variant."
+    },
+    {
+      "id": "argonauta",
+      "field": "guns.rated",
+      "verdict": "confirmed",
+      "claim": "80.",
+      "evidence": "Ferrer p. 127; Fraser p. 58; James p. 386; Collingwood Nicolas VII p. 221; Belleisle log NRS II p. 239; Desbrière table p. 226 '80'. annexes p. 124 '84' (both columns).",
+      "proposed": null
+    },
+    {
+      "id": "argonauta",
+      "field": "launched",
+      "verdict": "corrected",
+      "claim": "1798 Ferrol, single source (wp-en); todoavante 1795.",
+      "evidence": "wp-en infobox 7 July 1798 and the wp-es article (Hispanopedia mirror, seen in search results only) June 1798 at Ferrol, twin of the Neptuno. Not in period sources read.",
+      "proposed": "1798, Ferrol, confidence medium (two modern references, probably not independent)."
+    },
+    {
+      "id": "argonauta",
+      "field": "captain",
+      "verdict": "corrected",
+      "claim": "Antonio Pareja, capitán de navío; second surname not found.",
+      "evidence": "His signature on his report is 'Antonio de Pareja' (annexes p. 378). Rank: Ferrer p. 168 (capitanes de navío), Escaño's list Nicolas VII p. 293 ('Captain', Captains of Ships), Desbrière table p. 226 ('Capit. de vaisseau Pareja, blessé'), Fraser p. 58 ('Captain'). Collingwood's list p. 221 gives no rank ('Don Antonio Parejo'); James p. 386 'Commodore'. wp-en names him José Antonio Pareja (modern only).",
+      "proposed": "Antonio de Pareja (as he signed), capitán de navío, confidence high; 'José Antonio' as a modern variant."
+    },
+    {
+      "id": "argonauta",
+      "field": "captain.note",
+      "verdict": "confirmed",
+      "claim": "Wounded about 3 and carried below; second struck with his consent.",
+      "evidence": "Pareja annexes pp. 377-378 (wounded at 3; at 3.30 ordered the colours down through his second); Escaño's list p. 293; Ferrer p. 157.",
+      "proposed": null
+    },
+    {
+      "id": "argonauta",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "28 (Desbrière, James), variant 26 (Ferrer), well to leeward.",
+      "evidence": "annexes p. 124 right column 28 ('sous le vent'); James p. 389; Desbrière p. 173 (well to leeward per the Hermione; Escaño's plan places her to leeward of the Argonaute); Ferrer pp. 137, 156-157 (26, astern of the Algésiras). Also the reversed 6 Oct order, annexes p. 124 left column: 26.",
+      "proposed": null
+    },
+    {
+      "id": "argonauta",
+      "field": "battle.summary / struck",
+      "verdict": "confirmed",
+      "claim": "Finest Spanish ship; fire at noon; two or three British ships including three-deckers; an hour with the English Achille; shut her ports and showed a British flag; Belleisle took possession; about 3.30.",
+      "evidence": "Fraser p. 294 ('the most perfect man-of-war in both fleets, as it was claimed'); Villeneuve annexes p. 87 and Desbrière p. 134 ('excellent'); Pareja annexes pp. 377-378 (fire at 12; two or three, among them three-deckers; struck at 3.30); James pp. 416-417; Belleisle log NRS II p. 239 (3.25 took possession of a Spanish 80-gun ship, Argonauta); Achille log NRS II p. 270; Desbrière p. 203.",
+      "proposed": null
+    },
+    {
+      "id": "argonauta",
+      "field": "battle.killed / wounded",
+      "verdict": "missing",
+      "claim": "100 killed, 201 wounded (Ferrer); Fraser 300 with a third killed.",
+      "evidence": "Confirmed: Ferrer p. 157 (over 100 dead; captain, two officers and 198 men wounded); Fraser p. 295. Missed: Desbrière's table p. 226, officers 0 killed and 3 wounded, men 100 killed and 200 wounded (100 / 203); wp-en's 100/203 is this. Pareja (p. 378) could not give the numbers.",
+      "proposed": "100 killed; wounded 201-203 (Ferrer, Desbrière table)."
+    },
+    {
+      "id": "argonauta",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Polyphemus towed on the 21st; Defiance anchored her on the 24th; Leviathan and Ajax took men off; Ajax scuttled her 29 or 30 Oct.",
+      "evidence": "Polyphemus log NRS II p. 293; Defiance log NRS II p. 256 (could not tow; sent a lieutenant, 4 midshipmen and 20 men to anchor her); Leviathan log p. 269 (prisoners on the 26th; 'scuttled at her anchor' on the 30th); Ajax log pp. 290 (185 prisoners on the 28th; 'Sunk the Argonauta' on the 29th); James p. 457; Collingwood's list p. 221; Desbrière p. 220; Desbrière table p. 226 ('pris et coulé').",
+      "proposed": null
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "nameFull",
+      "verdict": "unverifiable",
+      "claim": "Los Santos Reyes (todoavante only).",
+      "evidence": "wp-es 'Príncipe de Asturias (1794)' gives no dedication, only that she was named for Charles IV's heir. No period source found.",
+      "proposed": null
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "guns.carried",
+      "verdict": "corrected",
+      "claim": "118, effectively single source (Ferrer), low.",
+      "evidence": "Desbrière's table p. 226 also gives 118 (archival, independent of Ferrer). Desbrière p. 133: 100 guns and 10 obusiers; wp-es: 98 guns, 14 obusiers, 4 pedreros.",
+      "proposed": "118, confidence medium"
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "guns.rated / launched",
+      "verdict": "confirmed",
+      "claim": "112; 1794 Havana.",
+      "evidence": "James p. 386; Fraser p. 58; Collingwood p. 221; annexes p. 124; Desbrière p. 133 (launched 1794 at Havana); wp-es (28 Jan 1794, Havana).",
+      "proposed": null
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Rafael de Hore, brigadier (modern references only for rank); not among the wounded.",
+      "evidence": "Ferrer p. 127; annexes pp. 98, 100. Rank brigadier in wp-en and todoavante only; Fraser p. 58 and Escaño's list name no captain for her. Agreed as stated.",
+      "proposed": null
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "flag",
+      "verdict": "confirmed",
+      "claim": "Federico Gravina, teniente general; Escaño jefe de escuadra and mayor general, wounded in the left leg about 4.",
+      "evidence": "Ferrer p. 127 (teniente general), p. 167 (jefe de escuadra Escaño); diary annexes pp. 385-386; Nicolas VII p. 292.",
+      "proposed": null
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "flag.note (amputation, death)",
+      "verdict": "disputed",
+      "claim": "Left arm shattered about 2 pm; he refused amputation and died at Cádiz on 9 March 1806 (sources include james3 p. 440).",
+      "evidence": "James p. 440 says the arm 'was afterwards amputated, but too late to save his life', so James contradicts 'refused amputation'. Fraser pp. 247-248: his doctors disagreed and he followed those who hoped to save the arm; mortification set in at the end of February and he died on 9 March. The 9 March date: Fraser p. 248 and wp-en (order of battle note); napoleon.org biography (seen in search results only) says he died of gangrene on 9 March 1806. Wound about 2: diary annexes p. 385; Desbrière p. 204.",
+      "proposed": "Arm shattered about 2 pm; died of the wound at Cádiz on 9 March 1806; whether the arm was amputated is disputed (Fraser: not; James: too late). Remove james3 p. 440 as support for refusal."
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "station.place",
+      "verdict": "missing",
+      "claim": "31 of 33 (diary, Ferrer); variant 33 (James, Desbrière table).",
+      "evidence": "Confirmed: diary annexes p. 385 (attacked by three ships that doubled the San Juan and Berwick); Ferrer p. 137; Desbrière p. 173 (Berwick and San Juan closed the line); reversed 6 Oct order (annexes p. 124 left column) 31. Missed independent British witness: Defiance log NRS II p. 254 (engaged 'a Spanish three-deck ship, the third from the enemy's rear'). The 33 reading is annexes p. 124 right column.",
+      "proposed": "Keep 31; add the Defiance log as a source."
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "battle / storm",
+      "verdict": "confirmed",
+      "claim": "Achille collided 10.30; Revenge, Defiance, Dreadnought, Thunderer, Prince; Neptune and San Justo relieved her; Thémis towed; anchored 1.15 am, entered next morning; main and mizzen lost at anchor on the evening of the 22nd.",
+      "evidence": "Diary annexes pp. 385-388 (collision 10.30; Gravina hit at 2; Escaño at 4; Neptune and San Justo about 5; union signal 5.15; anchored at 1.15; entered next morning; at 8 pm in the gale lost main then mizzen); Desbrière pp. 204-205; James pp. 437-440, 455; Fraser pp. 244-247; Prince log NRS II p. 229; Defiance log p. 254; Desbrière table p. 226 ('rentré à Cadix').",
+      "proposed": null
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "battle.killed / wounded",
+      "verdict": "missing",
+      "claim": "52 killed, 110 wounded (Fraser, 'Escaño's official return'), single source for 52.",
+      "evidence": "Missed: Desbrière's table p. 226, officers 4 killed and 2 wounded, men 50 killed and 107 wounded (54 / 109): the source of wp-en's 54/109, and its 107 men wounded agrees with James p. 440 (a lieutenant and 40 men killed, 107 wounded). Fraser p. 247 calls Escaño 'Flag-Captain', which is wrong (he was mayor general), so his attribution is loose.",
+      "proposed": "54 killed, 109 wounded (Desbrière table, itemized), confidence medium; 52/110 (Fraser), 50/110 (wp-es, todoavante), 41/107 (James) as variants."
+    },
+    {
+      "id": "principe-de-asturias",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "To Havana 1810; sank there 1814.",
+      "evidence": "wp-es (struck a rock and sank at Havana in 1814; sold for scrap 1817; hulk broken up from 1820); todoavante per draft.",
+      "proposed": null
+    },
+    {
+      "id": "san-juan-nepomuceno",
+      "field": "guns.rated",
+      "verdict": "confirmed",
+      "claim": "74.",
+      "evidence": "Ferrer p. 141; Fraser p. 58; James p. 386; Collingwood p. 220; Desbrière table p. 226.",
+      "proposed": null
+    },
+    {
+      "id": "san-juan-nepomuceno",
+      "field": "launched",
+      "verdict": "missing",
+      "claim": "1766, Guarnizo.",
+      "evidence": "wp-en (launched 18 Oct 1766 at Guarnizo; laid down 19 June 1765 — the article title says 1765); Fraser p. 312 ('in her fortieth year'). Missed loose reading: Desbrière p. 135 'thirty years of service'.",
+      "proposed": "Keep 1766; note Desbrière's 'thirty years' as approximate."
+    },
+    {
+      "id": "san-juan-nepomuceno",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Cosme Damián de Churruca, brigadier; right leg nearly shot off; second Francisco de Moyúa (capitán de fragata) killed; Núñez Falcón took command.",
+      "evidence": "Ferrer p. 141 (Marliani: 'brigadier don Cosme Damián de Churruca'; p. 127 has 'Damián Cosme'), p. 142 (right leg); Fraser pp. 281-283; Collingwood p. 220 (Brigadier); Desbrière table p. 226 ('Brigadier Churruca, tué'); Escaño's list p. 293 (Moyua among Captains of Frigates, killed); Ferrer p. 167 (capitán de fragata Moyna [Moyúa]); Núñez Falcón's report annexes p. 388 (took command about 3.20 when captain and second were dead).",
+      "proposed": null
+    },
+    {
+      "id": "san-juan-nepomuceno",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "33 of 33, tail of the line; variant 30 (James, Desbrière's line).",
+      "evidence": "Her report annexes p. 388 ('era el cola de la línea'); Ferrer pp. 137, 141; Desbrière p. 173; Clowes p. 150 n.; reversed 6 Oct order (annexes p. 124 left column) also 33. The 30 is p. 124 right column and James p. 389.",
+      "proposed": null
+    },
+    {
+      "id": "san-juan-nepomuceno",
+      "field": "battle / struck",
+      "verdict": "confirmed",
+      "claim": "Two three-deckers and two-deckers at close range; Tonnant, Bellerophon, Defiance engaged her; struck to the Dreadnought about 2; Tonnant claimed 2.30; Defiance took possession.",
+      "evidence": "Her report annexes p. 388 (a three-decker on the port bow, another on the port quarter, a two-decker to starboard, two others); James p. 437; Dreadnought log NRS II p. 235 ('At 2, the St. James [San Juan], Spanish 74, struck'); Clowes pp. 152, 155; Desbrière p. 206.",
+      "proposed": null
+    },
+    {
+      "id": "san-juan-nepomuceno",
+      "field": "battle.killed / wounded",
+      "verdict": "disputed",
+      "claim": "103 killed, 157 wounded (Ferrer via Marliani); Fraser and Desbrière 100/150 men alone; wp-en 103/151.",
+      "evidence": "Ferrer p. 141: captain, second, another officer and 100 men killed (103); 7 officers and 150 men wounded (157). Desbrière's table p. 226: officers 3 killed and 1 wounded, men 100 killed and 150 wounded (103 / 151). Desbrière p. 206 and Fraser give 100/150 for the men. Killed 103 is confirmed by two; the wounded officers differ (7 vs 1).",
+      "proposed": "killed 103 (high); wounded 151-157 (Desbrière table vs Ferrer), confidence low, both readings kept."
+    },
+    {
+      "id": "san-juan-nepomuceno",
+      "field": "storm.date",
+      "verdict": "missing",
+      "claim": "'by about 30 October' (only Cisneros); exact day not found.",
+      "evidence": "Thunderer's journal (NRS II p. 292): on the 25th 'carried away the San Juan's tow rope'; prize in tow on the 26th-27th; on the 28th 'anchored with the best bower off the Mole' with the prize in tow (editor adds [Gibraltar]). Cisneros (annexes p. 364, Algeciras 31 Oct) found only the San Juan there on arriving. James p. 457: already safe in the offing.",
+      "proposed": "Reached Gibraltar on 28 October 1805 in tow of the Thunderer (Thunderer's journal), confidence medium."
+    },
+    {
+      "id": "san-juan-nepomuceno",
+      "field": "afterwards",
+      "verdict": "disputed",
+      "claim": "British service as Berwick, then San Juan; hulk at Gibraltar; sold there in 1816 (single source wp-en).",
+      "evidence": "Clowes V p. 562 (added to the Royal Navy as Berwick); Fraser pp. 285-286: kept at Gibraltar ten years as a receiving hulk, first as Berwick then under her own name, 'and then, in 1815, was broken up'; wp-en: paid off and sold at Gibraltar 8 Jan 1816.",
+      "proposed": "Receiving hulk at Gibraltar (Berwick, then San Juan); end 1815 (Fraser, broken up) or 1816 (wp-en, sold): give both."
+    }
+  ],
+  "sources": {
+    "desbriere pp. 225-226 (images)": {
+      "cite": "Desbrière 1907, main part, pp. 225-226, table 'Espagnols' (guns, officers and men killed and wounded, fates), read from the archive.org page images (leaves 264-265)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n264"
+    },
+    "desbriere-annexes p. 84": {
+      "cite": "Gravina to the French minister of marine (headed Au même), on board the Príncipe de Asturias, Cádiz, 16 Sept 1805 (Desbrière annexes p. 84): Rayo armed with three batteries; Santa Ana a three-decker of 118",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "desbriere-annexes pp. 166-167": {
+      "cite": "Report of the Héros (lieutenant de vaisseau Conor), Desbrière annexes pp. 166-167: the Trinidad astern in the night; at 6 am room made for her between Bucentaure and Héros",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "clowes5 Introduction p. xi": {
+      "cite": "W. L. Clowes, The Royal Navy, vol. V, 1900, Introduction p. xi (French critique of the van ships)",
+      "url": "https://archive.org/details/royalnavyhistory05clowuoft"
+    },
+    "wp-es:Neptuno (1795)": {
+      "cite": "Wikipedia (Spanish), Neptuno (1795), read 18 Nov 2026",
+      "url": "https://es.wikipedia.org/wiki/Neptuno_(1795)"
+    },
+    "wp-es:Bahama (1784)": {
+      "cite": "Wikipedia (Spanish), Bahama (1784), read 18 Nov 2026",
+      "url": "https://es.wikipedia.org/wiki/Bahama_(1784)"
+    },
+    "wp-en:Spanish ship San Juan Nepomuceno (1765)": {
+      "cite": "Wikipedia (English), read 18 Nov 2026 (the draft's URL without '(1765)')",
+      "url": "https://en.wikipedia.org/wiki/Spanish_ship_San_Juan_Nepomuceno_(1765)"
+    },
+    "napoleon.org:Gravina": {
+      "cite": "Fondation Napoléon, biography of Gravina (seen only as a search-result summary, not opened): died of gangrene 9 March 1806",
+      "url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/gravina-ferdinando-carlos/"
+    }
+  },
+  "summary": "The draft is careful and mostly right: names, ranks, squadrons, places, strike times and storm fates check out against the logs (NRS II), the Spanish reports (Desbrière annexes), Ferrer, James, Fraser, Nicolas and Naufragios. Main gap: Desbrière's Spanish table (pp. 225-226) is legible in the page images and gives itemized officers/men casualties and guns for every ship; it changes or adds readings for all eight casualty figures (Bahama 75/66, Príncipe 54/109, Santa Ana 104/137, Trinidad 206/116, Argonauta 100/203, San Juan 103/151, Neptuno 38/35, Rayo 4/14). Errors: Fraser's Santa Ana figures are 112 killed (15 officers + 97 men), not 97; Ferrer's Bahama and Trinidad figures are misdescribed; James says Gravina's arm was amputated, so he cannot support 'refused amputation'; Olaeta was capitán de navío; Santa Ana was not 'twelfth from the rear'; the Trinidad fell astern, not to leeward; MacDonell was not 'recalled in 1805'. Missed readings: Bahama 22nd in Ferrer and the 6 Oct order; Bellerophon as Bahama's captor in James and Desbrière; Ferrer's Spanish rising aboard the Santa Ana; Gravina's 118 for the Santa Ana; San Juan reached Gibraltar 28 Oct (Thunderer); Bahama launched 1784 (two sources) and broken up 1816; San Juan broken up 1815 (Fraser) vs sold 1816."
+}

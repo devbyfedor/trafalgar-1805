@@ -1,0 +1,976 @@
+{
+  "group": "gb-weather",
+  "findings": [
+    {
+      "id": "group",
+      "field": "groupNotes.1 (lists)",
+      "verdict": "confirmed",
+      "claim": "Collingwood's list: Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Agamemnon, Minotaur, Spartiate, Britannia, Africa; Barclay's list with Britannia sixth; Naval Chronicle list; James's order of bearing down; Wikipedia's table.",
+      "evidence": "All five orders read as the draft gives them: nicolas7 p. 215 (headed 'the order in which the ships of the British squadron attacked'); nrs2 p. 215 (Britannia list, 11 ships, no Africa); navchron14 p. 410 (Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia, 'Africaine 38'); james3 p. 442n table (Victory, Téméraire, Neptune, Leviathan, Britannia, Conqueror, Africa, Agamemnon, Ajax, Orion, Minotaur, Spartiate); local copy of the Wikipedia wikitext (Victory, Téméraire, Neptune, Leviathan, Conqueror, Britannia, Agamemnon, Ajax, Orion, Minotaur, Spartiate). Desbrière p. 195 repeats Collingwood's order exactly. Corbett p. 391n: Collingwood put Britannia last, but Spartiate and Minotaur were certainly astern of her, and 'the most authoritative lists and plans put him sixth, with Ajax and Orion following'.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.1 (a list not mentioned)",
+      "verdict": "missing",
+      "claim": "The draft lists five orders of the weather column.",
+      "evidence": "Collingwood's own journal (nrs2 p. 202) gives a noon roster of the fleet 'in two columns': Victory, Royal Sovereign, Britannia, Téméraire, Neptune, Conqueror, Agamemnon, Leviathan, Ajax, Orion, Minotaur, Spartiate, then the lee ships, with Africa among them. It mixes the two columns and puts the flagships first, so it is a roster rather than an order of stations; but it is a contemporary list that puts Agamemnon ahead of Leviathan and should be recorded with low weight.",
+      "proposed": "Add as a sixth, low-weight reading: Collingwood's journal roster at noon (nrs2 p. 202), not a station order."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.2 (dawn)",
+      "verdict": "confirmed",
+      "claim": "At dawn there was no column; Téméraire, Britannia, Ajax and Africa ahead of Nelson (corbett p. 341n); bear-up 6.40-6.50 by Victory's clock (james3 p. 390); Desbrière pp. 208-209 describes a cluster.",
+      "evidence": "corbett p. 341n gives the logged enemy bearings and names Britannia, Téméraire, Ajax and Africa as ahead, Conqueror, Spartiate, Minotaur and Agamemnon as astern, Neptune close to Victory. james3 p. 390: signals 72 and 13 at 6.40, signal 76 ten minutes later. desbriere p. 208: Victory leading, Téméraire on her right, Neptune, Conqueror and Leviathan astern to the left, Africa far to the left, Orion far to the right and astern; p. 209: Britannia, Spartiate, Minotaur, Ajax and Agamemnon at the tail 'sans ordre précis'. Caveat: see the Téméraire and Ajax station findings, where the ships' own logs do not fit Corbett's 'ahead'.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.3 (counts)",
+      "verdict": "confirmed",
+      "claim": "Beatty: 14 weather, 13 lee (beatty p. 14).",
+      "evidence": "beatty p. 14 confirmed: the lee line 'consisting of thirteen ships', the weather line 'composed of fourteen ships'. Corbett pp. 355-356: all the lists show Nelson with twelve units and Collingwood with fifteen.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.4 (independence)",
+      "verdict": "confirmed",
+      "claim": "Nicolas follows James; Clowes and the Roll derive from James.",
+      "evidence": "nicolas7 p. 142 says James's account 'will be principally adopted'. Note also that James's figure of 102 wounded in Victory is taken from Beatty (james3 p. 425 n. 2 cites Beatty's Narrative p. 61), so James and Beatty are one witness for that number.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.5 (official abstract)",
+      "verdict": "confirmed",
+      "claim": "Collingwood's abstract from the Gazettes of 27 November and 3 December 1805 (nicolas7 pp. 222-224; navchron14 pp. 436-437); first return partial (navchron14 p. 430).",
+      "evidence": "nicolas7 p. 222 heading names those two Gazettes. navchron14 p. 430 prints the first return with 'not received' for Victory, Britannia, Téméraire, Prince, Neptune, Agamemnon, Spartiate, Africa and others; it does give Minotaur (25) and Ajax (11). Every per-ship figure for the twelve ships was recomputed from the officer / petty officer / seaman / marine breakdown in nicolas7 pp. 222-223 and navchron14 pp. 436-437 and matches the draft.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.6 (acting captains)",
+      "verdict": "confirmed",
+      "claim": "Ajax under Lt John Pilfold, Captain William Brown gone home for Calder's court-martial.",
+      "evidence": "james3 p. 384n; navchron14 p. 410n; roll p. 231; nicolas7 p. 142n (copies James).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.7 (name errors)",
+      "verdict": "confirmed",
+      "claim": "'Sir Charles Laforey' (nrs2 p. 144); 'Pilford'; Barclay's 'H. J. Baynton' and 'T. M. Mansfield'; 'Africaine 38'.",
+      "evidence": "All seen: nrs2 p. 144 and the NRS index ('Laforey, Sir Charles'); nicolas7 p. 142 and navchron14 p. 410 'Pilford'; nrs2 p. 215 'H. J. Baynton', 'T. M. Mansfield'; navchron14 p. 410 'Africaine 38 H. Digby'.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.10 (Conqueror towing Africa)",
+      "verdict": "disputed",
+      "claim": "Conqueror towed Africa 26 Oct - 3 Nov.",
+      "evidence": "Conqueror's log (nrs2 p. 261): took Africa in tow (entered under the 27th, p.m. 4.10, the same afternoon that Africa's journal enters as the 26th at 4.30), hawser carried away on the 29th and retaken, then '31st. At 9 a.m. calm. Cast off the tow'; Conqueror came to in Gibraltar Bay on 3 November. Africa's journal (nrs2 p. 299) records the tow on 26-27 Oct and her arrival on 3 Nov at 4 p.m., but says nothing of a tow after the 31st. The tow is attested only to 31 October.",
+      "proposed": "Conqueror towed Africa from the afternoon of 26 October to the morning of 31 October (cast off in a calm); both ships came to in Gibraltar Bay on 3 November."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.10 (Intrépide, San Agustín, Argonauta)",
+      "verdict": "confirmed",
+      "claim": "Intrépide burnt evening of 24 Oct by Britannia (James's '28-30 October' wrong); San Agustín burnt evening 29 Oct by Leviathan; Argonauta scuttled by Ajax 29 Oct.",
+      "evidence": "james3 p. 457 does say the Intrépide was burnt between the 28th and 30th. Against it: Britannia master's log 24th p.m. 8 (nrs2 p. 213); Barclay 'Set fire to l'Intrepide', 24th (nrs2 p. 218); Conqueror's log 24th, Britannia set her on fire at 8, blew up 9.10 (nrs2 p. 260); Orion's log 24th, blew up 9.30 (nrs2 p. 281); Ajax's log 24th (nrs2 p. 289); Collingwood's journal 24th at 10 (nrs2 p. 206). Ajax's log 29th: 'Sunk the Argonauta. The San Augustin was burnt' (nrs2 p. 290); Leviathan's log under 30th (nrs2 p. 269); Collingwood 29th at 7 (nrs2 p. 208); Neptune's log 29th p.m. at 6 (nrs2 p. 234).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "sources key wp-en:Order of battle of the Battle of Trafalgar",
+      "verdict": "corrected",
+      "claim": "Key and URL 'Order of battle of the Battle of Trafalgar'.",
+      "evidence": "The local copy of the article fetched through the Wikipedia API (sources/wp-oob/oob.json) carries the title 'Battle of Trafalgar order of battle'. The draft's URL may resolve only as a redirect, if at all.",
+      "proposed": "Key wp-en:Battle of Trafalgar order of battle, URL https://en.wikipedia.org/wiki/Battle_of_Trafalgar_order_of_battle"
+    },
+    {
+      "id": "group",
+      "field": "copyright",
+      "verdict": "confirmed",
+      "claim": "Wording and quotations.",
+      "evidence": "No passage traced to Wikipedia, threedecks or other modern wording. The short quotations used are from period sources (Neptune's log, Barclay's journal, James, Desbrière 1907), each well under 25 words.",
+      "proposed": null
+    },
+    {
+      "id": "victory",
+      "field": "name, nation, kind, rate, decks",
+      "verdict": "confirmed",
+      "claim": "Victory, GB, ship of the line, first rate, 3 decks.",
+      "evidence": "nrs2 p. 144; james3 p. 384; james3 p. 459 ('of different rates (first and second)' for Victory and Téméraire).",
+      "proposed": null
+    },
+    {
+      "id": "victory",
+      "field": "guns.rated / guns.carried",
+      "verdict": "confirmed",
+      "claim": "100 rated; 102 carried (James), 104 modern; open point.",
+      "evidence": "nrs2 p. 144, james3 p. 384, navchron14 p. 410 give 100; roll heading 'Victory, 104 guns'. james3 p. 459: 90 long 32-, 24- and 12-pounders in equal divisions, 10 long 12-pounders and two 68-pounder carronades, 102 in all. The Wikipedia order-of-battle table gives 104 citing Goodwin 2005 (not read). Draft's low confidence and open point are right.",
+      "proposed": null
+    },
+    {
+      "id": "victory",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "7 May 1765, Chatham Dockyard.",
+      "evidence": "roll p. 3 ('built in Chatham Dockyard ... launched on Sunday, the 7th May, 1765').",
+      "proposed": null
+    },
+    {
+      "id": "victory",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Thomas Masterman Hardy.",
+      "evidence": "nrs2 p. 144 and p. 186; james3 p. 384.",
+      "proposed": null
+    },
+    {
+      "id": "victory",
+      "field": "flag",
+      "verdict": "confirmed",
+      "claim": "Vice-Admiral of the White Viscount Nelson, commander-in-chief; wounded about 1.15 (log) / 1.25 (James), died about 4.30.",
+      "evidence": "nrs2 p. 186 heading of the ship's return; nicolas7 p. 223 'Vice-Admiral of the White, Commander in Chief'; Victory's log nrs2 p. 184 ('About 1.15 ... wounded') and p. 185 (died at 4.30); james3 p. 403 (1 h. 25 m.).",
+      "proposed": null
+    },
+    {
+      "id": "victory",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "First of the weather column; Téméraire hailed about 9.40; Royal Sovereign SE two miles at noon.",
+      "evidence": "nicolas7 p. 215; nrs2 p. 215; james3 p. 391 (hail at about 9 h. 40 m.); james3 p. 394 (Royal Sovereign bearing from Victory 'south-east, distant about two miles' when the Fougueux opened fire at noon).",
+      "proposed": null
+    },
+    {
+      "id": "victory",
+      "field": "battle.killed / battle.wounded (readings)",
+      "verdict": "missing",
+      "claim": "Readings: 57 killed (official abstract, 'nrs2 p. 186', James, Roll) or 55 (Beatty); wounded 75, 102 or 103. The ship's own return is cited as support for 57.",
+      "evidence": "The ship's own return printed in nrs2 pp. 186-190 ends with a summary: killed 54; dangerously wounded 25, badly wounded 12, slightly wounded 42 (= 79 wounded, 133 in all). Victory's log for 24 October (nrs2 p. 191) agrees: 'Mustered the ship's company, found 54 killed and 79 wounded in the action'. So nrs2 p. 186 does not support 57; it is a separate reading, 54 and 79, made on board. The official abstract (nicolas7 p. 222; navchron14 p. 436) gives 57 and 75 (4+3+32+18; 4+3+59+9).",
+      "proposed": "Add the reading '54 killed, 79 wounded (Victory's own return and her muster of 24 Oct, nrs2 pp. 190-191)'; remove nrs2 p. 186 from the sources for 57. Keep 57 killed (official abstract, followed by James and the Roll), but note the ship's own count of 54."
+    },
+    {
+      "id": "victory",
+      "field": "battle.wounded (independence)",
+      "verdict": "disputed",
+      "claim": "102 wounded, sources beatty p. 60 and james3 p. 425, confidence medium.",
+      "evidence": "james3 p. 425 n. 2 cites 'Beatty's Narrative, p. 61' for the 27 extra wounded, so James is not a second witness: 102 rests on Beatty alone (beatty p. 60 and note). Against it stand the official 75 (nicolas7 p. 222) and the ship's own 79 (nrs2 pp. 190-191), and the Roll's 103 (roll p. 5).",
+      "proposed": "Keep 102 if preferred, but mark it 'single witness (Beatty; James copies him)'; or choose 75 official with 79 and 102 as readings. Confidence low-medium."
+    },
+    {
+      "id": "victory",
+      "field": "variants: battle.summary (time Victory opened fire)",
+      "verdict": "disputed",
+      "claim": "Readings 12.04 (Victory's log), about 1 p.m. (James), 12.59 (Spartiate's log); chosen about 1 p.m.",
+      "evidence": "Victory's log (nrs2 p. 184) puts 12.04 for opening fire 'on the enemy's van in passing down their line' and 12.20 for falling aboard the 10th and 11th ships; it does not date the raking of the Bucentaure to 12.04, which is James's reading of it (james3 p. 399n). Other logs time Victory's opening fire: Téméraire 12.25 (nrs2 p. 219), Ajax 12.32 (nrs2 p. 286), Britannia's master 12.40 (nrs2 p. 212), Defence 12.40 (nrs2 p. 262), Conqueror 12.45 (nrs2 p. 258), Barclay about a quarter before 1 (nrs2 p. 214). James calls Spartiate's log 'one of the best kept in the fleet' (james3 p. 399n), but the NRS editor warns that 'No reliance can be placed on her times' (nrs2 p. 249).",
+      "proposed": "Separate the two events: Victory came under fire and began to fire about 12.20-12.45 by most logs; she raked the Bucentaure about 1 p.m. (James). Add the extra log readings and the NRS editor's warning on Spartiate's clock."
+    },
+    {
+      "id": "victory",
+      "field": "storm.summary (Neptune's tow)",
+      "verdict": "corrected",
+      "claim": "Towed by Polyphemus on 24 Oct and by Neptune from the afternoon of 26 Oct, and anchored in Rosia Bay at 7 p.m. on 28 Oct.",
+      "evidence": "Captain Hardy's journal, printed in nrs2 pp. 192-193 and not cited by the draft: 25th, Polyphemus drew away, the hawser being supposed parted; 26th p.m. 'Neptune took us in tow'; 27th p.m. 'At 9.40, carried away the tow rope'; 28th a.m. 'Neptune anchored', p.m. 'Steering for Gibraltar. At 7, anchored in Rosia Bay'. Neptune's log (nrs2 p. 234): 27th p.m. 'At 10, the Victory cast off the tow-rope'; 28th, Neptune lost her fore topmast and anchored. The two ships' own records agree that the tow ended about 10 p.m. on the 27th and Victory made Gibraltar under her own jury sail.",
+      "proposed": "Polyphemus towed her from 11 a.m. on 24 Oct until the hawser parted on the 25th; Neptune towed her from the afternoon of the 26th until about 10 p.m. on the 27th; she then sailed on alone and anchored in Rosia Bay, Gibraltar, at 7 p.m. on 28 October (nrs2 pp. 191-193; nrs2 p. 234; nicolas7 p. 255n)."
+    },
+    {
+      "id": "victory",
+      "field": "storm.date / storm.place",
+      "verdict": "confirmed",
+      "claim": "Arrived Gibraltar 28 October, Rosia Bay.",
+      "evidence": "nicolas7 p. 255n (Victory's journal: 'P.M. At 7 anchored in Rosia Bay, Gibraltar'); nrs2 p. 193; beatty pp. 62-63 ('arrival of the Victory at Gibraltar (on the 28th of October)').",
+      "proposed": null
+    },
+    {
+      "id": "victory",
+      "field": "afterwards",
+      "verdict": "disputed",
+      "claim": "Sailed from Gibraltar 3 November with Nelson's body; reached Spithead 4 December.",
+      "evidence": "Sailing date confirmed: nicolas7 p. 255n (journal, 3 Nov 'At 1.40 weighed'); beatty pp. 63-65; roll p. 5. Arrival: the Roll (p. 5) says Spithead on 4 December, and Lt Browne's letter is dated 'Victory, Spithead: December 4, 1805' (nrs2 p. 193); but Victory's own journal (nicolas7 p. 255n) has her anchoring at St Helens at 1.30 p.m. on 4 December and at Spithead at 10 a.m. on the 5th.",
+      "proposed": "'Reached St Helens, off Spithead, on 4 December and anchored at Spithead on the 5th (her journal); usually given as 4 December.' Better primary source: nicolas7 p. 255n and beatty pp. 63-65."
+    },
+    {
+      "id": "temeraire",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Téméraire, GB, second rate, 3 decks, 98 rated, 102 carried (James).",
+      "evidence": "nrs2 p. 144 (98); james3 p. 384; james3 p. 459 (86 long 32- and 18-pounders on three decks, four long 18-pounders and twelve 32-pounder carronades; 102). Single source for 102, as the draft says.",
+      "proposed": null
+    },
+    {
+      "id": "temeraire",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "September 1798 (threedecks 11 September), Chatham.",
+      "evidence": "roll p. 47 ('built at Chatham, and launched there in September 1798'); threedecks:Temeraire (1798): Chatham Dockyard, launched 11.9.1798.",
+      "proposed": null
+    },
+    {
+      "id": "temeraire",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Eliab Harvey.",
+      "evidence": "nrs2 p. 144; james3 p. 384; his letters nrs2 pp. 223-228.",
+      "proposed": null
+    },
+    {
+      "id": "temeraire",
+      "field": "station.note (daylight position)",
+      "verdict": "disputed",
+      "claim": "At daylight she was ahead of Victory (Corbett's reading of her bearing of the enemy, SE).",
+      "evidence": "corbett p. 341n does read her as 'still further ahead' from her enemy bearing SE. But her own log (nrs2 p. 219) for the morning reads 'Wore ship. Admiral NNW.' After the 4 a.m. wear the fleet steered north by east (james3 p. 390; corbett p. 340); a ship with the admiral to her NNW was then astern and to leeward of him, not ahead. Corbett's inference rests on one bearing and is contradicted by the ship's own entry.",
+      "proposed": "Daylight position uncertain: ahead by Corbett's inference from her enemy bearing, astern by her own log's 'Admiral NNW'. Confidence low."
+    },
+    {
+      "id": "temeraire",
+      "field": "station.note (hail and signal)",
+      "verdict": "confirmed",
+      "claim": "Hailed about 9.40 to go ahead; sent back astern by signal; at noon within a ship's length of Victory, steering for the fourteenth ship from the van.",
+      "evidence": "james3 p. 391; Harvey's letter nrs2 pp. 224-225 (leave to lead, then a signal put him astern); Conqueror's log 12.15 signal 269 to Téméraire to take station astern of Victory (nrs2 p. 258); Téméraire's log nrs2 p. 219.",
+      "proposed": null
+    },
+    {
+      "id": "temeraire",
+      "field": "battle (prizes and casualties)",
+      "verdict": "confirmed",
+      "claim": "Fougueux boarded and taken (Lt Kennedy), Redoutable taken possession of (Lt Wallace); 47 killed, 76 wounded; Harvey's 123; Roll's 121.",
+      "evidence": "james3 pp. 423-426; Téméraire's log nrs2 pp. 219-220; Harvey nrs2 p. 225 and p. 228 (47; 31 badly, 45 slightly; 123); nicolas7 p. 222 (3+1+35+8; 3+2+59+12); navchron14 p. 436; roll p. 49 (121); james3 p. 426 (stinkpot explosion).",
+      "proposed": null
+    },
+    {
+      "id": "temeraire",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Sirius towed her 21-22 Oct; anchored 26 Oct 7.30 a.m.; Defiance towed from 30 Oct, Gibraltar Bay 2 Nov; 13 men lost in Redoutable and about 30 in Fougueux; Harvey's 'The 25th, Saturday' a slip.",
+      "evidence": "Téméraire's log nrs2 pp. 220-223 (Sirius cast off by signal on the 22nd p.m.; 'Half-past 7, came to with the best bower' on the 26th; Defiance towing from the 30th; came to in Gibraltar Bay 2 Nov); Collingwood's journal 28 Oct (nrs2 p. 208); Harvey nrs2 p. 227. james3 p. 453: 13 of Téméraire's men perished in the Redoutable; 30 of her men were on board the Fougueux, which was wrecked with all but about 25 people lost, so 'about 30' is an upper bound; roll p. 49 gives 43 lost in the prizes. 21 Oct 1805 was a Monday (Barclay's journal, nrs2 p. 213), so 26 Oct was the Saturday.",
+      "proposed": null
+    },
+    {
+      "id": "temeraire",
+      "field": "afterwards",
+      "verdict": "corrected",
+      "claim": "Never in a fleet action again; in harbour service from 1820 and sold for breaking up in 1838.",
+      "evidence": "threedecks:Temeraire (1798): fitted as a prison hulk 11-12.1813, in ordinary at Plymouth 1814, fitted as a receiving ship at Plymouth 9.1819-6.1820, victualling depot 1829, receiving ship and depot at Sheerness 8.1836, sold for breaking up 16.8.1838. roll pp. 49-50: after the peace a receiving ship at Devonport until 1820, then receiving and victualling ship at Sheerness to 1836, sold in 1838. Harbour service therefore began in 1813 (prison hulk), not 1820.",
+      "proposed": "Prison hulk from 1813, then receiving and victualling ship at Plymouth and Sheerness; sold for breaking up in August 1838."
+    },
+    {
+      "id": "neptune-gb",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Neptune, GB, second rate, 3 decks, 98.",
+      "evidence": "nrs2 p. 144; james3 p. 384; threedecks:Neptune (1797).",
+      "proposed": null
+    },
+    {
+      "id": "neptune-gb",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "28 January 1797, Deptford Dockyard.",
+      "evidence": "roll p. 58 ('built in Deptford Dockyard in 1797'); threedecks:Neptune (1797): Deptford Dockyard, launched 28.1.1797.",
+      "proposed": null
+    },
+    {
+      "id": "neptune-gb",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Thomas Francis Fremantle.",
+      "evidence": "nrs2 p. 144; nrs2 p. 231 (log signed by him); james3 p. 384.",
+      "proposed": null
+    },
+    {
+      "id": "neptune-gb",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Third; 'following the Victory into action'; slowed after 9 a.m.; shortened sail for Leviathan; close action about 1.45.",
+      "evidence": "nrs2 p. 232 (log); corbett p. 378n (over 3 knots, 1.4 after 9.0); james3 p. 427; desbriere p. 210 ('troisième de la colonne de Nelson').",
+      "proposed": null
+    },
+    {
+      "id": "neptune-gb",
+      "field": "station.note (Craig plan)",
+      "verdict": "missing",
+      "claim": "Nothing on Neptune hauling out.",
+      "evidence": "corbett p. 452: the Craig plan, which Corbett thinks the most authentic, shows Neptune and Leviathan hauling out to windward as if to pass ahead of Victory, in line with the signals made to Leviathan and probably to Neptune.",
+      "proposed": "Add as a reading for the approach (corbett p. 452)."
+    },
+    {
+      "id": "neptune-gb",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Raked the Bucentaure, then fought the Santísima Trinidad, which was dismasted about 2.30; Conqueror's log: struck to Neptune and Conqueror at 2.35; damage mostly from the van bearing up.",
+      "evidence": "james3 pp. 427-428; Conqueror's log nrs2 pp. 258-259; desbriere p. 210.",
+      "proposed": null
+    },
+    {
+      "id": "neptune-gb",
+      "field": "battle.summary (Santísima Trinidad: readings missed)",
+      "verdict": "missing",
+      "claim": "Trinidad struck to Neptune and Conqueror at 2.35; Africa claims 1.58; no prize crew until the Prince at 5.30.",
+      "evidence": "Two further readings: Conqueror's log adds 'Left her in charge of the Africa' (nrs2 p. 259); Desbrière p. 211 says she fell to the Prince only about 3.30 ('vers 3 h. 30 seulement'), against James's 5.30 (james3 p. 428).",
+      "proposed": "Record both readings for the allied file to settle."
+    },
+    {
+      "id": "neptune-gb",
+      "field": "battle.casualtyNote (name)",
+      "verdict": "corrected",
+      "claim": "Wounded petty officer 'the captain's clerk, Richard Hurrell' (nicolas7 pp. 222-223; navchron14 p. 436).",
+      "evidence": "nicolas7 p. 223 and navchron14 p. 438 print only 'Hurrell, Captain's Clerk' with a blank for the first name; james3 p. 429 has only 'her captain's clerk'. The first name comes from roll p. 58 ('Richard Hurrell (29). Wounded') and clowes5 index ('Hurrell, Purser Richard').",
+      "proposed": "Cite roll p. 58 for the first name Richard; the officers' list in the Gazette (nicolas7 p. 223; navchron14 p. 438) for the surname and post."
+    },
+    {
+      "id": "neptune-gb",
+      "field": "battle.killed / wounded",
+      "verdict": "confirmed",
+      "claim": "10 killed, 34 wounded.",
+      "evidence": "nicolas7 p. 222 (10 seamen; 1 petty officer, 30 seamen, 3 marines); navchron14 p. 436; james3 p. 429; roll p. 58 (forty-four).",
+      "proposed": null
+    },
+    {
+      "id": "neptune-gb",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Towed Royal Sovereign 22-23 Oct; Villeneuve and staff on board from the Mars on the 23rd; helped scuttle the Trinidad on the 24th; towed Victory from the 26th; off Cadiz by 30 Oct.",
+      "evidence": "Neptune's log nrs2 pp. 232-234 (took Royal Sovereign in tow at 9 on the 22nd; cast off at 2.10 p.m. on the 23rd; French C-in-C came on board at 2.45; boats to the Santísima Trinidad on the 24th; Victory in tow from 4 p.m. on the 26th; off Rota on the 30th); Collingwood's journal nrs2 p. 204 and p. 207; james3 p. 457.",
+      "proposed": null
+    },
+    {
+      "id": "neptune-gb",
+      "field": "variants: storm.summary (Victory's tow)",
+      "verdict": "corrected",
+      "claim": "The logs disagree on when the tow ended: Neptune's log 10 p.m. on the 27th; James and the Roll to Gibraltar; Conqueror's log still in tow at midnight of the 28th. 'Victory's journal records only the start of the tow and the arrival.'",
+      "evidence": "Hardy's journal in nrs2 pp. 192-193 (not cited) records 'At 9.40, carried away the tow rope' on the 27th and 'Neptune anchored' on the morning of the 28th, Victory then steering alone for Gibraltar. With Neptune's own log (nrs2 p. 234) the two ships concerned agree; Conqueror's single sighting (nrs2 p. 261) and the secondary James/Roll statements are outweighed.",
+      "proposed": "Tow ended about 10 p.m. on 27 October (both ships' logs); Neptune did not take Victory into Gibraltar."
+    },
+    {
+      "id": "neptune-gb",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Martinique 1809; broken up at Plymouth 1818.",
+      "evidence": "roll p. 59; threedecks:Neptune (1797) (broken up at Plymouth 10.1818).",
+      "proposed": null
+    },
+    {
+      "id": "conqueror",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Conqueror, GB, third rate, 2 decks, 74.",
+      "evidence": "nrs2 p. 144; james3 p. 384; threedecks:Conqueror (1801).",
+      "proposed": null
+    },
+    {
+      "id": "conqueror",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "23 November 1801 (Roll: 1800), Graham's yard, Harwich.",
+      "evidence": "threedecks:Conqueror (1801): built at Harwich by Joseph Graham, launched 23.11.1801, completed at Plymouth 8.5.1803; roll p. 148 ('built at Graham's Yard, Harwich, in 1800').",
+      "proposed": null
+    },
+    {
+      "id": "conqueror",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Israel Pellew.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 148.",
+      "proposed": null
+    },
+    {
+      "id": "conqueror",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Fourth by the lists; Leviathan came abreast and went in ahead of her; at noon Victory east 1 mile, enemy east 2 miles.",
+      "evidence": "nicolas7 p. 215; nrs2 p. 215; navchron14 p. 410; james3 pp. 426-427 (Leviathan from her station astern of the Conqueror ... close in the wake of the Neptune, a short distance ahead of the Conqueror); desbriere p. 211 ('Ce dernier suivit le Leviathan'); Conqueror's log nrs2 p. 258 ('Victory east, 1 mile. Enemy's fleet east 2 miles').",
+      "proposed": null
+    },
+    {
+      "id": "conqueror",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Bucentaure struck to her at 2.05; Capt. Atcherley RM with five men; Villeneuve taken to the Mars; Trinidad struck to Neptune and Conqueror 2.35; assisted Leviathan against San Agustín (3.50 by her log); 3 killed, 9 wounded.",
+      "evidence": "Conqueror's log nrs2 pp. 258-259; james3 pp. 427, 429; desbriere p. 211 and n. 3; nicolas7 pp. 222-224 (2 officers, 1 seaman killed; 2 officers, 7 seamen wounded; Lloyd and St George killed; Wearing and Mendel wounded); navchron14 pp. 436-437.",
+      "proposed": null
+    },
+    {
+      "id": "conqueror",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Bucentaure in tow 22-23 Oct, left on the sortie; took Intrépide prisoners on the 24th; towed Africa from the 26th; Gibraltar Bay 3 Nov.",
+      "evidence": "Conqueror's log nrs2 pp. 259-261 (tow taken at night on the 21st, parted at midnight, retaken at daylight on the 22nd; stream cable parted at 11 on the 23rd, forced to leave the prize; French prisoners from the Intrépide on the 24th; Africa in tow; Gibraltar Bay 3 Nov). See the group finding on the tow ending 31 Oct.",
+      "proposed": null
+    },
+    {
+      "id": "conqueror",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "St Helena 1816-20; broken up at Chatham 1821-22.",
+      "evidence": "roll p. 150 (St Helena 1816-20, broken up at Chatham 1821); threedecks:Conqueror (1801) (flagship at St Helena from 1816; breaking up at Chatham began 7.1822, completed 2.8.1822).",
+      "proposed": null
+    },
+    {
+      "id": "leviathan",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Leviathan, GB, third rate, 2 decks, 74.",
+      "evidence": "nrs2 p. 144; james3 p. 384; threedecks:Leviathan (1790); james3 p. 431 mentions her long 32- and 18-pounders.",
+      "proposed": null
+    },
+    {
+      "id": "leviathan",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "9 October 1790 (Roll 1789), Chatham.",
+      "evidence": "threedecks:Leviathan (1790): Chatham Dockyard, launched 9.10.1790; wp-en:HMS Leviathan (1790) the same; roll p. 188 'built at Chatham in 1789'.",
+      "proposed": null
+    },
+    {
+      "id": "leviathan",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Henry William Bayntun.",
+      "evidence": "nrs2 p. 144; james3 p. 384; Barclay's list nrs2 p. 215 has 'H. J. Baynton' (an error, as the draft says).",
+      "proposed": null
+    },
+    {
+      "id": "leviathan",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Fifth when Blackwood boarded her; signal to lead; came abreast of Conqueror from about 11.30; in Neptune's wake at 1.45.",
+      "evidence": "james3 p. 392 ('then the fifth ship of the weather-column'); james3 pp. 426-427; Orion's log nrs2 p. 278 ('The Victory made the Leviathan's signal to lead the van').",
+      "proposed": null
+    },
+    {
+      "id": "leviathan",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Raked Bucentaure from 30 yards; French Neptune bore away; San Agustín carried about 3 p.m. (James), 3.30 (her log), 3.50 (Conqueror) by Lt John Baldwin; Intrépide raked her; 4 killed, 22 wounded (log 25).",
+      "evidence": "james3 pp. 427-431 (treble-shotted guns 'loaded with three shot each'; Baldwin 'third of the Leviathan'); Leviathan's log nrs2 p. 267 ('about half-past 3, laid the San Augustin aboard'; '4 men killed and 25 wounded'); Conqueror's log nrs2 p. 259; desbriere p. 211 n. 2; nicolas7 pp. 222, 224; navchron14 p. 437.",
+      "proposed": null
+    },
+    {
+      "id": "leviathan",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "San Agustín towed 22-23 Oct, cast off 4 p.m. on the 23rd; Rayo struck after her shot, Donegal took possession; Monarca's people taken off before she drove ashore; San Agustín burnt evening of 29 Oct.",
+      "evidence": "Leviathan's log nrs2 pp. 267-269; james3 p. 456 (Monarca 'in a sinking state'; Bayntun removed all the Englishmen and nearly all the Spaniards; she parted her cable in the next night's gale); Collingwood's journal nrs2 p. 206 (Leviathan among the ships at anchor) and p. 208.",
+      "proposed": null
+    },
+    {
+      "id": "leviathan",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Convict ship at Portsmouth from 1816; sold and broken up 1848.",
+      "evidence": "roll p. 191 (convict hulk at Portsmouth 1816-1844, then a target, broken up there in 1848); threedecks:Leviathan (1790) (fitted as a convict ship 10.1816; scuttled as a target 10.1846; remains sold 7.8.1848). Could add 'used as a target'.",
+      "proposed": null
+    },
+    {
+      "id": "britannia",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Britannia, GB, first rate, 3 decks, 100.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 39 ('Britannia, of 100 guns'); threedecks:Britannia (1762).",
+      "proposed": null
+    },
+    {
+      "id": "britannia",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "19 October 1762, Portsmouth Dockyard.",
+      "evidence": "roll pp. 36-37 ('built at Portsmouth in 1762'); threedecks:Britannia (1762) and wp-en:HMS Britannia (1762): Portsmouth Dockyard, launched 19.10.1762.",
+      "proposed": null
+    },
+    {
+      "id": "britannia",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Charles Bullen.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 38 (flag-captain appointed 1805).",
+      "proposed": null
+    },
+    {
+      "id": "britannia",
+      "field": "flag",
+      "verdict": "confirmed",
+      "claim": "Rear-Admiral of the White William Carnegie, 7th Earl of Northesk, third in command, at the head of Nelson's second division.",
+      "evidence": "james3 p. 384 'Rear-admiral (w.)'; roll p. 36 heading 'Rear-Admiral and Third-in-Command', p. 38 ('seventh Earl of Northesk'), p. 39 (flag rank 23 April 1804); nicolas7 p. 305 (made Rear-Admiral of the Red in the promotion of 9 Nov 1805, so of the White before it); corbett p. 354 (head of Nelson's second division, a reconstruction).",
+      "proposed": null
+    },
+    {
+      "id": "britannia",
+      "field": "variants: station.place (Naval Chronicle reading)",
+      "verdict": "corrected",
+      "claim": "Naval Chronicle list puts her tenth (navchron14 p. 410); station note: 'tenth (Naval Chronicle)'.",
+      "evidence": "navchron14 p. 410 lists Victory, Téméraire, Neptune, Conqueror, Leviathan, Ajax, Orion, Minotaur, Spartiate, Agamemnon, Britannia, Africaine: Britannia is eleventh, before Africa, as in Collingwood's list. The draft's own group note gives this order correctly. The Naval Chronicle plan (vol. XIV p. 495, per corbett p. 452), a different document, shows her fourth.",
+      "proposed": "Naval Chronicle list: 11th (second to last, before Africa); Naval Chronicle plan: 4th."
+    },
+    {
+      "id": "britannia",
+      "field": "station.place (other readings)",
+      "verdict": "confirmed",
+      "claim": "Sixth (Barclay, Corbett); last (Collingwood); fifth (James's order of bearing down); fourth (Magendie's, Nicolas's and Naval Chronicle plans; the Roll); Craig plan shows her hauled out to windward with Agamemnon passing.",
+      "evidence": "nrs2 pp. 214-215; corbett p. 354 ('in her own list and two others she is shown sixth'), p. 391n, pp. 452-453; nicolas7 p. 215; james3 p. 442n; roll p. 38 ('the fourth ship in the weather line'). Note corbett p. 354's reconstructed order of battle puts her seventh, after a doubtful Africa at sixth.",
+      "proposed": null
+    },
+    {
+      "id": "britannia",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Engaged three ships at 12.50; passed through the line at 3; opponents San Francisco de Asís and Rayo (James); dismasted ship on her larboard side thought to be the Bucentaure; Roskruge killed; 10 killed, 42 wounded.",
+      "evidence": "Master's log nrs2 p. 212 (12.50; 'At 3, passed through the line'); Barclay nrs2 pp. 214, 218; james3 p. 434 ('appears to have been engaged, a short time, with the San-Francisco-de-Asis, and subsequently with the Rayo'); corbett p. 391n ('very obscure'; misprint 'At 8.0'); nicolas7 p. 222 (1+8+1; 1+1+33+7); navchron14 p. 436; roll p. 38 (fifty-two).",
+      "proposed": null
+    },
+    {
+      "id": "britannia",
+      "field": "battle.summary (time of the dismasted ship)",
+      "verdict": "disputed",
+      "claim": "Her officers thought the dismasted ship on her larboard side 'at 1.30' was the Bucentaure.",
+      "evidence": "The OCR of Barclay's journal (nrs2 p. 214) renders the fraction as '\\ past 1', which may be a quarter or a half; the master's log (nrs2 p. 212) gives 1.10 for the ship on her larboard quarter 'totally dismasted'. The time 1.30 is not secure.",
+      "proposed": "'about 1.10-1.30 (master's log 1.10; Barclay a quarter or half past 1)'."
+    },
+    {
+      "id": "britannia",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "60 men to the Aigle on the night of the 21st; Berwick in tow 22-23 Oct, cast off at 3.30 p.m. on the 23rd; set the Intrépide on fire on the evening of the 24th; remained out destroying hulks; ordered to Gibraltar on 6 Nov.",
+      "evidence": "Master's log nrs2 pp. 212-213; Barclay nrs2 pp. 214, 218; Barclay's list nrs2 p. 215 ('Remained out destroying hulks, &c.'); Collingwood's journal nrs2 p. 206 (24th at 10, prize set on fire by Britannia blew up) and p. 210 (6 Nov, Northesk to proceed in the Britannia to Gibraltar).",
+      "proposed": null
+    },
+    {
+      "id": "britannia",
+      "field": "afterwards",
+      "verdict": "missing",
+      "claim": "Brought prizes home in 1806, then laid up; renamed St George in 1812 and Barfleur in 1819; broken up 1825-26.",
+      "evidence": "roll p. 38: escorted three prizes to Plymouth in 1806, laid up in the Hamoaze, St George 1812, Barfleur 1819, broken up at Plymouth 1826. threedecks:Britannia (1762) and wp-en:HMS Britannia (1762): first renamed Princess Royal on 6 January 1812 (Wikipedia's infobox says 1810), then St George on 18 January 1812, Barfleur on 2 June 1819, broken up 25 February 1825. The brief Princess Royal name is missing from the draft; the break-up year is 1825 by both modern references against the Roll's 1826.",
+      "proposed": "Renamed Princess Royal and then St George in January 1812, and Barfleur in 1819; broken up in 1825 (threedecks, Wikipedia; the Roll says Plymouth, 1826)."
+    },
+    {
+      "id": "ajax",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Ajax, GB, third rate, 2 decks, 74.",
+      "evidence": "nrs2 p. 144; james3 p. 384; threedecks:Ajax (1798).",
+      "proposed": null
+    },
+    {
+      "id": "ajax",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "3 March 1798, John Randall's yard, Rotherhithe.",
+      "evidence": "roll p. 230 ('launched from Randall's Yard, Rotherhithe, in 1798'); threedecks:Ajax (1798): Rotherhithe, constructor John Randall, launched 3.3.1798.",
+      "proposed": null
+    },
+    {
+      "id": "ajax",
+      "field": "captain.name / rank / note",
+      "verdict": "confirmed",
+      "claim": "Lieutenant John Pilfold, acting, first lieutenant; Captain William Brown away for Calder's court-martial.",
+      "evidence": "nrs2 p. 144 ('Lieutenant John Pilfold (acting)'); james3 p. 384 and n.; navchron14 p. 410 and n. ('Senior Lieutenants commanding in the place of Captains Brown and Lechmere'); roll pp. 231-233 (his family the Pilfolds of Horsham; 'temporarily commanded by the 1st Lieutenant, John Pilfold'); Barclay's list nrs2 p. 215 ('First Lieut. Pilfold'). The Wikipedia table writes 'John Pilford'.",
+      "proposed": null
+    },
+    {
+      "id": "ajax",
+      "field": "captain.note (promotion) source",
+      "verdict": "corrected",
+      "claim": "Posted captain in December 1805 (nicolas7 p. 140n), single source.",
+      "evidence": "Nothing on Pilfold appears on nicolas7 p. 140. The statement is in Nicolas's notes on the captains, nicolas7 p. 346n: promoted Post-Captain in December 1805, C.B. June 1815, died July 1834. nicolas7 p. 305 adds that Pilfold and Stockham were made post captains after the battle, without a date. Both are Nicolas, so still one witness for the month.",
+      "proposed": "Cite nicolas7 p. 346n (and p. 305); keep 'single source' for December 1805."
+    },
+    {
+      "id": "ajax",
+      "field": "station.note (daylight position)",
+      "verdict": "disputed",
+      "claim": "Ahead of Nelson at daylight by Corbett's reading (enemy bearing east); her log at 4 a.m.: commander-in-chief NE 3 miles.",
+      "evidence": "corbett p. 341n names Ajax as ahead but gives no bearing for her; 'enemy bearing east' is from Ajax's own log (nrs2 p. 285), and Victory saw the enemy E to ESE, so the bearing does not show her ahead. Her log puts the commander-in-chief NE 3 miles at 4 a.m., just before the fleet wore (half past 4) onto north by east: on that course she would have been some three miles astern of Victory, not ahead.",
+      "proposed": "Daylight position uncertain: Corbett says ahead without a stated bearing; her own log implies about three miles astern after the 4.30 wear. Confidence low."
+    },
+    {
+      "id": "ajax",
+      "field": "station.place",
+      "verdict": "confirmed",
+      "claim": "Seventh (Barclay), sixth (Collingwood).",
+      "evidence": "nrs2 p. 215; nicolas7 p. 215; corbett p. 391n ('with Ajax and Orion following').",
+      "proposed": null
+    },
+    {
+      "id": "ajax",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Broke through at 1.12 firing both sides; to leeward on the larboard tack; bore away at 3.26; a French two-decker struck at 4.45; took the Intrépide in tow at 10 p.m.; 2 killed, 9 wounded (log 10).",
+      "evidence": "Ajax's log nrs2 pp. 285-287 ('12 past 1, began to engage ... as we broke through the line'; 'two men were killed and ten wounded'); james3 p. 432 (approach of Ajax and Agamemnon), p. 434 (two killed, nine wounded); nicolas7 p. 222; navchron14 pp. 430, 437.",
+      "proposed": null
+    },
+    {
+      "id": "ajax",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Intrépide in tow, lost and recovered; 209 prisoners from the Santísima Trinidad on the 24th; anchored; San Agustín and Argonauta prisoners; boats and ten men lost; scuttled the Argonauta on the 29th.",
+      "evidence": "Ajax's log nrs2 pp. 287-290 ('Received from the Santisima Trinidad 209 prisoners'; 'the launch, yawl, and ten men were lost from the stern of the San Augustin'; 29th 'Sunk the Argonauta'); Orion's log nrs2 p. 280 (Ajax took Intrépide in tow at 8); Collingwood's journal nrs2 p. 206; james3 p. 457. Editor's note nrs2 p. 291: Ajax anchored in Gibraltar Bay on 10 November.",
+      "proposed": null
+    },
+    {
+      "id": "ajax",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Accidentally burnt off Tenedos, February 1807, heavy loss of life.",
+      "evidence": "roll pp. 231-232 (fire on the evening of 14 February 1807, blew up on Tenedos at 5 a.m. on the 15th; about 250 lost); threedecks:Ajax (1798) (11.2.1807, 250 killed). Day differs, as the draft notes.",
+      "proposed": null
+    },
+    {
+      "id": "orion",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Orion, GB, third rate, 2 decks, 74.",
+      "evidence": "nrs2 p. 144; james3 p. 384; wp-en:HMS Orion (1787).",
+      "proposed": null
+    },
+    {
+      "id": "orion",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1 June 1787, Barnard's yard, Deptford.",
+      "evidence": "roll p. 211 ('built on the Thames in 1787'); wp-en:HMS Orion (1787) (Barnard, Deptford; launched 1 June 1787). threedecks not reachable at the time of checking (connection reset), so the draft's threedecks remark was not re-checked.",
+      "proposed": null
+    },
+    {
+      "id": "orion",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Edward Codrington.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 213.",
+      "proposed": null
+    },
+    {
+      "id": "orion",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Courses E by N at 7, E at 8, E by S at 9, ESE at noon; bore down 'in the order of sailing'; after Ajax, before Agamemnon (Barclay, Collingwood); far astern to starboard (Desbrière).",
+      "evidence": "corbett p. 376n and p. 379n; Orion's log nrs2 p. 278; nrs2 p. 215; nicolas7 p. 215; corbett p. 354n (Orion 'finally stationed next astern of Ajax'); desbriere p. 208.",
+      "proposed": null
+    },
+    {
+      "id": "orion",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "At 2 p.m. fired into the stern of a ship escaping her opponent, bringing down her mainmast (the French Swiftsure, Colossus's prize); twice baulked of a Spanish three-decker; raked and closed the Intrépide from 4; struck at 4.45 (log), 5.00 (James), 5.08 (Africa), 5.25 (Conqueror); first lieutenant took possession; 1 killed, 23 wounded.",
+      "evidence": "Orion's log nrs2 pp. 279-280 (Dreadnought and then Britannia baulked her; 'At 4.45, he struck his colours. Sent the first lieutenant, Mr. Croft'); Colossus's journal nrs2 pp. 265-266 ('the Orion at this time giving her her first broadside, her main mast also fell'); james3 p. 432; Africa's journal nrs2 p. 298; Conqueror's log nrs2 p. 259; nicolas7 pp. 222, 224; navchron14 p. 437.",
+      "proposed": null
+    },
+    {
+      "id": "orion",
+      "field": "battle.casualtyNote (midshipman's name)",
+      "verdict": "missing",
+      "claim": "Midshipmen 'Sause or Tause' and C. P. Cable.",
+      "evidence": "nicolas7 p. 224 'Sause'; navchron14 p. 438 'Sanse' (OCR); james3 p. 432 gives 'Charles Tause and Charles P. Cable, both slightly'.",
+      "proposed": "Sause (Gazette) or Charles Tause (James); Charles P. Cable."
+    },
+    {
+      "id": "orion",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Bahama in tow from the 22nd; anchored on the 23rd, cut the cable at noon; cut the prize adrift at 1.30 a.m. on the 24th; Intrépide prisoners on the 24th; San Agustín prisoners 27-28 Oct, 450 on board.",
+      "evidence": "Orion's log and editor's note nrs2 pp. 277-282; Collingwood's journal nrs2 p. 206. Editor's note nrs2 p. 282: Orion anchored off Gibraltar on 2 November (could be added).",
+      "proposed": null
+    },
+    {
+      "id": "orion",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Copenhagen 1807, Baltic; broken up at Plymouth 1814.",
+      "evidence": "roll p. 213 ('broken up at Plymouth in June 1814'); wp-en:HMS Orion (1787) (broken up 1814).",
+      "proposed": null
+    },
+    {
+      "id": "agamemnon",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Agamemnon, GB, third rate, 2 decks, 64.",
+      "evidence": "nrs2 p. 144; james3 p. 384; threedecks:Agamemnon (1781).",
+      "proposed": null
+    },
+    {
+      "id": "agamemnon",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1781 (threedecks: completed 10 April), Buckler's Hard.",
+      "evidence": "roll p. 261 (built at Bucklershard, launched 1781); threedecks:Agamemnon (1781) (keel 5.1777, completed at Buckler's Hard 10.4.1781, no launch date); wp-en:HMS Agamemnon (1781) gives 10 April 1781 as the launch date.",
+      "proposed": null
+    },
+    {
+      "id": "agamemnon",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Sir Edward Berry (knight; baronetcy later).",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 264 (baronet after San Domingo, 1806).",
+      "proposed": null
+    },
+    {
+      "id": "agamemnon",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Joined 13 Oct; main topmast lost on the 20th; made sail 'to get in our station'; after Orion (Collingwood, Barclay); seventh (Wikipedia, Craig plan).",
+      "evidence": "nicolas7 p. 114n (sailed from England on 2 October and 'joined the Fleet on the 13th of October'); james3 p. 383 (joined between 9 and 13 October); Agamemnon's log nrs2 p. 300 (main topmast carried away in a squall at 1.40 p.m. on the 20th; 'Made all sail to get in our station'); nrs2 p. 215; nicolas7 p. 215; corbett p. 452 ('the seventh ship, Agamemnon').",
+      "proposed": null
+    },
+    {
+      "id": "agamemnon",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Opened fire 1.10; with Neptune and Conqueror against the Trinidad, kept from boarding by four ships; shot below the quarter, 3 to 4 feet of water an hour; 1,145 shot fired; 2 killed; wounded 7 (official) or 8 (log, James).",
+      "evidence": "Agamemnon's log nrs2 pp. 300-301 (eight wounded named; 'caused the ship to make 3 feet water per hour', four feet next morning); james3 p. 434 and n. ('fired 1145 shot'; two killed, eight wounded); nicolas7 p. 222 (7 seamen wounded); navchron14 p. 437.",
+      "proposed": null
+    },
+    {
+      "id": "agamemnon",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Towed Colossus from the 21st, retaking the tow on the 23rd; Colossus anchored off the Mole on 28 Oct; Agamemnon rejoined from Gibraltar on 5 Nov.",
+      "evidence": "Colossus's journal nrs2 pp. 265-266 (Agamemnon took us in tow; tow parted at 3 on the 23rd and retaken; anchored abreast of the Mole at 7 on the 28th); Agamemnon's log nrs2 p. 301; Collingwood's journal nrs2 p. 205 and p. 210. The draft rightly marks the 28 Oct arrival of Agamemnon herself as an inference.",
+      "proposed": null
+    },
+    {
+      "id": "agamemnon",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Wrecked in Maldonado Bay, River Plate, June 1809 (Roll 28 June, threedecks 16 June).",
+      "evidence": "roll p. 265 (28 June 1809); threedecks:Agamemnon (1781) and wp-en:HMS Agamemnon (1781) (16 June 1809).",
+      "proposed": null
+    },
+    {
+      "id": "minotaur",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Minotaur, GB, third rate, 2 decks, 74.",
+      "evidence": "nrs2 p. 144; james3 p. 384.",
+      "proposed": null
+    },
+    {
+      "id": "minotaur",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "6 November 1793, Woolwich.",
+      "evidence": "roll p. 141 ('built at Woolwich in 1793'); wp-en:HMS Minotaur (1793) (Woolwich Dockyard, launched 6 November 1793).",
+      "proposed": null
+    },
+    {
+      "id": "minotaur",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Charles John Moore Mansfield.",
+      "evidence": "nrs2 p. 144; james3 p. 384; Barclay's 'T. M. Mansfield' nrs2 p. 215 is an error.",
+      "proposed": null
+    },
+    {
+      "id": "minotaur",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Astern of Nelson at daylight (log 4 a.m. Victory N by E); 1.4 knots then 2; with Spartiate the rearmost, Minotaur leading until Spartiate hailed at 3 p.m.",
+      "evidence": "Minotaur's log nrs2 p. 274; corbett p. 341n and p. 378n; corbett p. 391 (Minotaur, the slower ship, was leading); Spartiate's log nrs2 p. 250; james3 p. 436.",
+      "proposed": null
+    },
+    {
+      "id": "minotaur",
+      "field": "battle.summary (time of hauling up)",
+      "verdict": "missing",
+      "claim": "Hauled up about 3.10 (James) across Dumanoir's path.",
+      "evidence": "Minotaur's own log (nrs2 p. 275) puts it at 2.10: 'observed four French and one Spanish ships bearing down towards the Victory. Hauled towards them, as did the Spartiate'. Spartiate's log gives 3.00 for hailing Minotaur (nrs2 p. 250).",
+      "proposed": "Add the reading 2.10 (Minotaur's clock) beside James's 3.10."
+    },
+    {
+      "id": "minotaur",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Neptuno struck at 5.12 (Minotaur), 5.10 (Spartiate, James), 'half past 4' (Collingwood) with mizen and fore and main topmasts gone; Minotaur took possession; 3 killed, 22 wounded.",
+      "evidence": "Minotaur's log nrs2 p. 275 (calls her 'the Neptuno of 84 guns'; sent a lieutenant, a marine officer and 25 men); Spartiate's log nrs2 p. 251; james3 p. 437; Collingwood's journal nrs2 p. 204; nicolas7 pp. 222, 224; navchron14 pp. 430, 436.",
+      "proposed": null
+    },
+    {
+      "id": "minotaur",
+      "field": "storm.summary (prize crew returned)",
+      "verdict": "corrected",
+      "claim": "The 75 men Minotaur had put aboard the Neptuno were taken with her on 23 Oct and 'were sent back from Cadiz on 3 November'.",
+      "evidence": "Minotaur's log (nrs2 pp. 276-277): 75 men in the prize after 25 more were sent on the 22nd; on 3 November 'Lieut. [name illegible] and Lieut. Reeves, of Marines, with 2 petty officers and 67 seamen and marines' came on board from HMS Swiftsure, having been taken in the Neptuno and sent out from Cadiz; the Neptuno drove from her anchor off St Mary's and went to pieces. That is 71 men returned, not 75.",
+      "proposed": "75 men were in the prize when the sortie retook her on 23 October; 71 of them (two officers, two petty officers and 67 seamen and marines) came back on 3 November after being sent out from Cadiz (single source: her log)."
+    },
+    {
+      "id": "minotaur",
+      "field": "storm (other)",
+      "verdict": "confirmed",
+      "claim": "Took the Neptuno in tow on the 22nd, tow parted 3.25 p.m.; sent to Gibraltar to replenish 1 Nov.",
+      "evidence": "Minotaur's log nrs2 p. 276; Collingwood's journal nrs2 p. 205 (tow rope broke) and p. 209 (1 Nov, Achille and Minotaur to replenish at Gibraltar); james3 p. 455.",
+      "proposed": null
+    },
+    {
+      "id": "minotaur",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Wrecked on the Haak Sands off the Texel, 22 December 1810; Roll 370 lives lost.",
+      "evidence": "roll p. 143; wp-en:HMS Minotaur (1793) (22 December 1810; death toll between 370 and 570).",
+      "proposed": null
+    },
+    {
+      "id": "spartiate",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Spartiate, GB (French-built, taken at the Nile), third rate, 2 decks, 74.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 112; threedecks:Spartiate (1798) (captured 1.8.1798, registered 9.12.1798).",
+      "proposed": null
+    },
+    {
+      "id": "spartiate",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "24 November 1797, Toulon (Roll: 1793).",
+      "evidence": "threedecks:Le Spartiate (1797): keel 11.1794, launched 24.11.1797 at Toulon; roll p. 112 ('built for the French at Toulon, and was launched in 1793').",
+      "proposed": null
+    },
+    {
+      "id": "spartiate",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Sir Francis Laforey, 2nd Baronet; NRS 'Sir Charles' a slip.",
+      "evidence": "james3 p. 384; navchron14 p. 410; roll p. 113 (bio 'Sir F. Laforey, 2nd Bart.'); nrs2 p. 215 (Barclay 'Sir F. Laforey'); nrs2 p. 144 'Sir Charles Laforey'.",
+      "proposed": null
+    },
+    {
+      "id": "spartiate",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Last of the column; 4 a.m. admiral W by S; enemy NNE at 6.10; 2 knots throughout; NRS editor warns about her times.",
+      "evidence": "Spartiate's log nrs2 p. 249; corbett p. 341n, p. 378n; nrs2 p. 249 editor's note.",
+      "proposed": null
+    },
+    {
+      "id": "spartiate",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Hailed Minotaur at 3; the two lay to across Dumanoir's track exchanging fire with five ships; engaged the Neptuno, wore at 4.10, struck 5.10; 3 killed, 20 wounded; Roll '5 killed' and Wikipedia's 22 wounded wrong.",
+      "evidence": "Spartiate's log nrs2 pp. 250-251 ('Two seamen, 1 boy killed, 2 officers and 18 seamen wounded'); james3 p. 437 (Clarke, Henry Bellairs, Edward Knapman); nicolas7 pp. 222, 224; navchron14 p. 437; roll p. 112 ('five killed and twenty wounded'); Wikipedia wikitext gives 3, 22, 25.",
+      "proposed": null
+    },
+    {
+      "id": "spartiate",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Tried to take Tonnant in tow on the 21st; had her in tow from 10 a.m. on the 22nd until the stream cable broke at 10 p.m. on the 23rd; closed the admiral on the 23rd.",
+      "evidence": "Spartiate's log nrs2 pp. 252-253; Collingwood's journal nrs2 p. 205; Barclay's list nrs2 p. 215 ('remained with the Admiral').",
+      "proposed": null
+    },
+    {
+      "id": "spartiate",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Sheer hulk at Plymouth 1842, broken up 1857.",
+      "evidence": "roll p. 113; threedecks:Spartiate (1798) (sheer hulk 8.1842; break-up completed at Plymouth 30.5.1857).",
+      "proposed": null
+    },
+    {
+      "id": "africa",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Africa, GB, third rate, 2 decks, 64; carried 18-pounders and 32-pounder carronades.",
+      "evidence": "nrs2 p. 144; james3 p. 384; Africa's journal nrs2 p. 299 (threw overboard four 18-pounders and four 32-pounder carronades on 26 Oct).",
+      "proposed": null
+    },
+    {
+      "id": "africa",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "11 April 1781, Barnard's yard, Deptford.",
+      "evidence": "roll p. 253 ('built on the Thames in 1781'); wp-en:HMS Africa (1781) (launched by William Barnard at Deptford, 11 April 1781).",
+      "proposed": null
+    },
+    {
+      "id": "africa",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Henry Digby.",
+      "evidence": "nrs2 p. 144 and p. 297 (his journal); james3 p. 384.",
+      "proposed": null
+    },
+    {
+      "id": "africa",
+      "field": "station",
+      "verdict": "confirmed",
+      "claim": "Parted company in the night; 6 a.m. Cape Trafalgar SE 8-9 leagues; 8 a.m. enemy S, fleet SW by W; stood into the fleet from the north about 11 (Collingwood); broad on Victory's larboard beam when firing began (James); Nicolas's 'sent to look out' rejected.",
+      "evidence": "Africa's journal nrs2 p. 297; Collingwood's journal nrs2 p. 202 ('The Africa, who had parted in the night, stood into the fleet to the northward'); corbett p. 340 and n. (Senhouse's letter; 'She was not sent to scout ahead'); james3 p. 428; desbriere p. 211n ('Qui s'était égaré pendant la nuit').",
+      "proposed": null
+    },
+    {
+      "id": "africa",
+      "field": "battle",
+      "verdict": "confirmed",
+      "claim": "Ran down the allied van from 11.40; Lt John Smith to the Trinidad, found she had not struck; engaged the Intrépide from 3.15 (journal) / about 3.30 (James) until Orion came; struck 5.08 by her journal; 18 killed, 44 wounded; Bender died on the 22nd.",
+      "evidence": "Africa's journal nrs2 pp. 297-298; james3 pp. 428, 431-432 ('nearly three quarters of an hour'); desbriere p. 211; roll p. 254 (about 3.20); nicolas7 pp. 222, 224 (12+6; 2+5+30+7); navchron14 p. 437.",
+      "proposed": null
+    },
+    {
+      "id": "africa",
+      "field": "variants: battle.summary (Santísima Trinidad)",
+      "verdict": "missing",
+      "claim": "Readings: struck to Africa at 1.58 (her journal); Smith found she had not surrendered (James, Desbrière).",
+      "evidence": "Conqueror's log (nrs2 p. 259), after recording the Trinidad's surrender to Neptune and Conqueror at 2.35, adds 'Left her in charge of the Africa'. A third reading, independent of Africa's journal, worth recording.",
+      "proposed": "Add Conqueror's 'left her in charge of the Africa' (nrs2 p. 259)."
+    },
+    {
+      "id": "africa",
+      "field": "variants: battle.killed (Wikipedia's 8)",
+      "verdict": "corrected",
+      "claim": "Wikipedia's 8 killed is 'a typing slip' for 18.",
+      "evidence": "The Wikipedia table gives 8 with a reference to Broadside (2012) and a note that Adkin (2005) has 18; it is a sourced figure, not a typing slip. The official abstract gives 12 seamen and 6 marines killed (nicolas7 p. 222; navchron14 p. 437), and wp-en:HMS Africa (1781) itself says 18.",
+      "proposed": "Keep 18; describe Wikipedia's 8 as a figure taken from a modern secondary list (Broadside), contradicted by the official return."
+    },
+    {
+      "id": "africa",
+      "field": "storm",
+      "verdict": "confirmed",
+      "claim": "Ordered on the 23rd to tow Téméraire; Harvey says she left in the night; main and mizen masts went on the evening of the 25th, foremast early on the 26th; Conqueror took her in tow on the 26th; Gibraltar Bay 3 Nov.",
+      "evidence": "Collingwood's journal nrs2 p. 205 (23rd at 10, Africa to take Téméraire in tow) and p. 207 (27th, Africa dismasted in tow); Harvey nrs2 p. 227 (she came on the Thursday and 'made off in the night'); Africa's journal nrs2 pp. 298-299. See the group finding on the end of Conqueror's tow (31 Oct).",
+      "proposed": null
+    },
+    {
+      "id": "africa",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Baltic 1808, Halifax 1812; paid off 1813, broken up at Portsmouth 1814.",
+      "evidence": "roll pp. 254-255 (paid off at Portsmouth March 1813 and broken up after 33 years' service); wp-en:HMS Africa (1781) (paid off March 1813, broken up at Portsmouth May 1814).",
+      "proposed": null
+    },
+    {
+      "id": "africa",
+      "field": "station.squadron (intended place)",
+      "verdict": "confirmed",
+      "claim": "Weather column, place null; Corbett's doubtful sixth; Wikipedia's 'fourth from last in the lee column'.",
+      "evidence": "corbett p. 354 ('6. Africa (?) 64'); the Wikipedia statement carries a 'citation needed' tag in the wikitext. Leaving place null is right.",
+      "proposed": null
+    }
+  ],
+  "sources": {
+    "wp-en:Battle of Trafalgar order of battle": {
+      "cite": "Wikipedia (English), 'Battle of Trafalgar order of battle' (wikitext read through the API; local copy sources/wp-oob/oob.json)",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar_order_of_battle"
+    },
+    "wp-en:HMS Britannia (1762)": {
+      "cite": "Wikipedia (English), HMS Britannia (1762)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Britannia_(1762)"
+    },
+    "wp-en:HMS Agamemnon (1781)": {
+      "cite": "Wikipedia (English), HMS Agamemnon (1781)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Agamemnon_(1781)"
+    },
+    "wp-en:HMS Minotaur (1793)": {
+      "cite": "Wikipedia (English), HMS Minotaur (1793)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Minotaur_(1793)"
+    },
+    "nrs2 (Hardy's journal)": {
+      "cite": "Extracts from Captain Thomas Masterman Hardy's journal and the Victory's log for 22-28 October 1805, and the Victory's own return of killed and wounded, in T. Sturges Jackson (ed.), Logs of the Great Sea Fights vol. II (NRS XVIII, 1900), pp. 186-193",
+      "url": "https://archive.org/details/logsofgreatseaf02jack"
+    },
+    "nicolas7 p. 346n": {
+      "cite": "N. H. Nicolas, Dispatches and Letters of Lord Nelson, vol. VII (1846), notes on the captains at Trafalgar, p. 346 (Pilfold, Stockham)",
+      "url": "https://archive.org/details/dispatchesletter07nelsuoft"
+    }
+  },
+  "summary": "The draft is careful and mostly sound: every casualty figure matches the official abstract (recomputed from the breakdowns), the captains, ratings, launch data and later fates check against NRS II, James, Nicolas, the Naval Chronicle, the Roll, threedecks and Wikipedia, and its handling of the disputed order of the column is well founded. Weak points: (1) it missed Hardy's journal and Victory's own return in NRS II pp. 186-193, which give 54 killed and 79 wounded and show that Neptune's tow of Victory ended about 10 p.m. on 27 Oct, so Victory reached Gibraltar alone; nrs2 p. 186 is wrongly cited for 57 killed; (2) Victory's 102 wounded rests on Beatty alone (James copies him); (3) the 'about 1 p.m.' opening of fire ignores several logs at 12.25-12.45 and the NRS warning on Spartiate's clock; (4) Corbett's 'ahead of Nelson at daylight' for Téméraire and Ajax is contradicted by their own logs; (5) factual slips: Britannia is 11th, not 10th, in the Naval Chronicle list; Téméraire's harbour service began in 1813, not 1820; Britannia was briefly renamed Princess Royal (1812) and broken up in 1825 by the modern registers; Minotaur's returned prize crew was 71, not 75; Conqueror's tow of Africa is attested only to 31 Oct; Pilfold's promotion is on nicolas7 p. 346n, not p. 140n; Hurrell's first name comes from the Roll; Wikipedia's article title and Africa's '8 killed' are mischaracterised. No copyright problems found."
+}

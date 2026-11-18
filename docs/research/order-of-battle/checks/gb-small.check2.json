@@ -1,0 +1,759 @@
+{
+  "group": "gb-small",
+  "findings": [
+    {
+      "id": "group",
+      "field": "groupNotes (the six vessels)",
+      "verdict": "confirmed",
+      "claim": "Six British vessels sailed with the 27 of the line: Euryalus, Naiad, Phoebe, Sirius, the schooner Pickle and the cutter Entreprenante.",
+      "evidence": "nrs2 p. 144 (list: four frigates, schooner, cutter); nrs2 p. 202 (Collingwood's journal, noon 21 October, names all six); nicolas7 p. 142; gazette-15858 (order of attack, read in the issue OCR).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes (only four frigates in the action; Melpomene, Eurydice, Scout later)",
+      "verdict": "confirmed",
+      "claim": "Collingwood: only four frigates in the action; the Melpomene joined on the 22nd, the Eurydice and Scout on the 23rd.",
+      "evidence": "navchron14 p. 425 and gazette-15858 (letter of 24 October); independently Collingwood's journal, nrs2 p. 205 (Melpomene joined at noon on the 22nd) and p. 206 (Eurydice and Scout joined on the 23rd); Euryalus log nrs2 p. 155 (Melpomene joined, 22nd p.m.).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes (Weazle)",
+      "verdict": "confirmed",
+      "claim": "The brig-sloop Weazle had been sent to Gibraltar on the 19th and missed the battle.",
+      "evidence": "No source is cited for this sentence in the notes. Euryalus log 19 October (nrs2 p. 146): telegraph message to the Weazle, intelligence to Gibraltar and Tetuan; Sirius log (nrs2 p. 312): at 9 a.m. 'Weasel and Pickle parted company'. She came back with Louis on 30 October (Collingwood's journal, nrs2 pp. 208-209). Cite these.",
+      "proposed": "Add sources: nrs2 pp. 146, 312; return with Louis nrs2 pp. 208-209."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes and ruling (frigate captains in the Victory: three logged, number left open)",
+      "verdict": "corrected",
+      "claim": "The logs record Blackwood (8.05), Prowse (about 8) and Capel (9.30); Beatty names all four captains, Corbett counts three; the number is left open.",
+      "evidence": "The Naiad's own signal record, printed by Nicolas from her log (nicolas7 p. 146 n.), has the Victory making 'Naiad's pendant, signal for Captain Dundas' at 7h 50m a.m., with the remark 'Ditto', i.e. answered and complied with immediately, as for the signal above it. So all four frigates' records show their captains called: Naiad 7.50 (signal, complied with), Sirius 7.45 signal and captain aboard at 8 (nicolas7 p. 145 n.), Euryalus 8.05 (nrs2 p. 149), Phoebe 9.30 (nrs2 p. 307). Beatty p. 16 (eyewitness, 1807) names all four; Nicolas's narrative (nicolas7 p. 138) says Blackwood and 'the Captains of the other Frigates' were called about eight. Corbett's 'three' (pp. 381, 383) names nobody and refers to the quarterdeck late in the approach, when Capel or Dundas may already have left. Clowes p. 135 says the frigate captains had been with Nelson since about 6 o'clock (see the Euryalus finding).",
+      "proposed": "All four frigate captains were called to the Victory by signal (Naiad 7.50, Sirius 7.45, Euryalus 8.05, Phoebe 9.30, each by her own clock); Nelson sent Blackwood and Prowse back as the enemy's shot began to pass over; when Capel and Dundas left is not recorded. Corbett's 'three' kept as a variant."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes (Euryalus clock 45 minutes ahead)",
+      "verdict": "confirmed",
+      "claim": "The Euryalus ran about 45 minutes ahead of the Victory on the 20th.",
+      "evidence": "corbett p. 339 n.: Euryalus's time about three-quarters of an hour ahead of the Victory's (4.10 against about 3.30 for the same signal).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes (Harbin plan)",
+      "verdict": "confirmed",
+      "claim": "The Harbin plan draws 1-3 north of Nelson's column, 4 astern of it, 5-6 between the columns; Corbett values it for the lee column only.",
+      "evidence": "Frontispiece image re-read (scratchpad sources/corbett-frontispiece/n7_full.jpg): small vessel 1 just left (north) of the weather column abreast its 4th ship; 2 and 3 well out to the left abreast its 7th-9th ships; 4 below (astern of) its 11th ship and slightly to the right; 5 and 6 between the columns, 6 lower and nearer the lee column. Corbett p. 452: for Nelson's line it is 'of no value, except for the position of Britannia'. The key's numbering (1 Euryalus ... 6 Entreprenant, Sirius 32) was not legible in my copy and is unverified by me.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes (Gazette order lists all six under the van)",
+      "verdict": "confirmed",
+      "claim": "Collingwood's printed order of attack lists all six at the foot of the van column.",
+      "evidence": "gazette-15858 OCR (issue of Wednesday 6 November 1805): under VAN after Africa: Euryalus, Sirius, Phoebe, Naiad, Pickle Schooner, Entreprenante Cutter. nicolas7 p. 215 and navchron14 p. 423 set them in two short columns under the van.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes (rescue of the Achille's men)",
+      "verdict": "confirmed",
+      "claim": "Collingwood credits 'the Tenders' with saving two hundred; the Achille's officers saw a cutter and a schooner come up.",
+      "evidence": "nicolas7 p. 213; gazette-15858; desbriere-annexes p. 265 ('un cutter et une goélette'). New independent witnesses not cited: Philibert's journal in the Algésiras (desbriere-annexes p. 236): part of the Achille's crew was saved by an English schooner and the three-decker that fought her last; Lieutenant Paul Harris Nicolas of the Belleisle's marines (fraser p. 220 n.): the tenders and boats saved only 250 in all; the Prince's log (nrs2 p. 229): her boats saved 140, 'and a schooner and cutter saving them'.",
+      "proposed": "Add desbriere-annexes p. 236 and fraser p. 220 n. (250 saved in all) as readings."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes (a possible third small British sail)",
+      "verdict": "missing",
+      "claim": "Possible extra small sail: the Orion's master and two French frigates counted a third; perhaps the Agamemnon's merchant brig; not checked again.",
+      "evidence": "Not mentioned: the Polyphemus's log as Nicolas prints it saw 'the Pickle and Guernsey Schooner picking up men from the Achille' (nicolas7 p. 156 n.). The repository note (small-craft.md) reads this as the Entreprenante misnamed, but Nelson's letters show a real Guernsey privateer schooner near the fleet days before: on 18 October the Eurydice had 'chased off a Guernsey Privateer Schooner' with a recaptured Lisbon ship (nicolas7 p. 127), and on the 19th Nelson wrote that 'by the Guernsey man' a French officer of the Magnanime had been brought on board the day before (nicolas7 p. 129). So the Polyphemus's 'Guernsey Schooner' may be literal, and a privateer schooner is a further candidate for the third small sail the Hermione and Hortense counted. Single witness for the 21st; low.",
+      "proposed": "Add to groupNotes: the Polyphemus logged the Pickle and a 'Guernsey Schooner' saving the Achille's men (nicolas7 p. 156 n.); a Guernsey privateer schooner had been with or near the fleet on 17-18 October (nicolas7 pp. 127, 129). Either the Entreprenante misnamed or a private vessel; low confidence."
+    },
+    {
+      "id": "group",
+      "field": "sources (gazette-15858)",
+      "verdict": "confirmed",
+      "claim": "Gazette Extraordinary no. 15858, 6 November 1805, dispatches received at 1 a.m.",
+      "evidence": "Issue OCR header: Wednesday, November 6, 1805; Admiralty-Office, November 6: dispatches received this day at one o'clock a.m. (No. 15859 is the ordinary issue of 5-9 November, which reprints the dispatch.)",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "name, nation, kind, rate, decks",
+      "verdict": "confirmed",
+      "claim": "HMS Euryalus, British fifth-rate frigate, one battery deck.",
+      "evidence": "nrs2 p. 144; james3 p. 384; nicolas7 p. 142; threedecks:Euryalus (1803) (26 x 18-pdr on the upper deck).",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "guns.rated and variant 38",
+      "verdict": "confirmed",
+      "claim": "36; 38 in a biographical note.",
+      "evidence": "navchron14 p. 410 (Euryalus 36); roll p. 272 (heading '36-gun frigate'); rmg-pocock (36). navchron14 p. 468: 'the Euryalus, of 38 guns, then just launched'.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "guns.carried",
+      "verdict": "disputed",
+      "claim": "carried 44 (medium), from the 1803 establishment and the French generic table.",
+      "evidence": "threedecks:Euryalus (1803), as of 6.6.1803: 26 x 18-pdr, 4 x 9-pdr, 14 x 32-pdr carronades = 44 (confirmed). But the same kind of evidence (an as-built establishment plus the French table's generic 44) is treated as 'no 1805 figure' (carried null) for the Phoebe, Sirius and Naiad. The group applies two rules to one case.",
+      "proposed": "Either set Euryalus guns.carried to null with the readings in the note, as for the other frigates, or give the others their establishment figures; do not mix."
+    },
+    {
+      "id": "euryalus",
+      "field": "launched.year",
+      "verdict": "confirmed",
+      "claim": "1803 (6 June by the modern registers).",
+      "evidence": "roll p. 273 ('launched in 1803'); threedecks:Euryalus (1803) (6.6.1803); wp-en infobox (6 June 1803).",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "launched.place and variant (builder)",
+      "verdict": "corrected",
+      "claim": "Main field: 'Henry Adams's yard, Buckler's Hard'; variant credits 'Henry Adams' to roll p. 273 and wp-en.",
+      "evidence": "roll p. 273 says only 'Adam's Yard, Bucklershard', with no forename. threedecks: constructed by Balthazar Adams. wp-en is self-contradictory (infobox 'Balthazar & Edward Adams', body 'Henry Adams's' firm). The variant's own choice is 'the Adams family yard', but the main field still names Henry.",
+      "proposed": "launched.place: 'the Adams yard at Buckler's Hard, on the Beaulieu River'; in the variant, attribute 'Henry Adams' to wp-en (body) only, 'Balthazar (and Edward) Adams' to threedecks and the wp-en infobox."
+    },
+    {
+      "id": "euryalus",
+      "field": "captain.name, captain.rank",
+      "verdict": "confirmed",
+      "claim": "Captain the Hon. Henry Blackwood.",
+      "evidence": "nrs2 p. 144; james3 p. 384; nicolas7 pp. 142, 346; roll p. 272.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "captain.note (inshore squadron)",
+      "verdict": "confirmed",
+      "claim": "Commanded the look-out squadron off Cádiz and kept touch from the 19th.",
+      "evidence": "nrs2 p. 145 (editor's note); roll p. 273; Euryalus log nrs2 pp. 145-149.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "captain.note (to the Victory at 8.05) and variant 'six o'clock'",
+      "verdict": "corrected",
+      "claim": "Aboard the Victory from about 8.05, sources incl. clowes5 p. 135; the 'six o'clock' variant is attributed to roll p. 273 only, as a round hour written a century later.",
+      "evidence": "clowes5 p. 135 does not support 8.05: it says Nelson had had his frigate captains with him 'since about 6 o'clock'. The six o'clock reading goes back to Blackwood himself: Nicolas prints his account from Clarke and M'Arthur, 'At six o'clock on the morning of the 21st ... my signal was made to repair on board the Victory' (nicolas7 p. 138), and corrects it in n. 6 from the Euryalus log (8.05), adding that no other frigate captain went before eight. 8.05 remains right (log, nrs2 p. 149; nicolas7 p. 138 n. 6).",
+      "proposed": "Remove clowes5 p. 135 from the 8.05 sources; variant 'six o'clock': Blackwood's own recollection as printed by Clarke and M'Arthur (nicolas7 p. 138), followed by clowes5 p. 135 and roll p. 273; why: Nicolas corrected it from the ship's log."
+    },
+    {
+      "id": "euryalus",
+      "field": "flag (officer, time, rank, end)",
+      "verdict": "confirmed",
+      "claim": "Collingwood's flag (Vice-Admiral of the Blue) hoisted about 5.55 p.m. on the 21st; struck 10 a.m. 31 October for the Queen.",
+      "evidence": "nrs2 p. 153 (5.55, 'blue at the fore'); nrs2 p. 204 (a quarter before six); navchron14 p. 423; james3 p. 452 (6 p.m.); clowes5 p. 161 (6 p.m.); nrs2 p. 159 and p. 209 (31 October, 10 a.m.); james3 p. 458 (31st, morning).",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "station.squadron",
+      "verdict": "confirmed",
+      "claim": "Listed at the foot of the van column in the printed order.",
+      "evidence": "gazette-15858; nicolas7 p. 215; navchron14 p. 423.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "station.note (dawn) citation",
+      "verdict": "corrected",
+      "claim": "Enemy ESE 5-6 miles, British WSW: nrs2 p. 149 and 'nicolas7 p. 134 n. (same log)'.",
+      "evidence": "The value is right (nrs2 p. 149). In Nicolas, p. 134 n. prints the Euryalus log of the 20th, not the 21st; the dawn entry of the 21st is in n. 6 on p. 138 (running heads in the OCR: p. 138 begins at the Blackwood passage). Nicolas's own cross-reference on p. 144 n. says 'p. 134', which is probably what misled the draft.",
+      "proposed": "nicolas7 p. 138 n. 6 (same log)."
+    },
+    {
+      "id": "euryalus",
+      "field": "station.note (approach, larboard quarter) and Harbin position",
+      "verdict": "confirmed",
+      "claim": "From 8.05 on the Victory's larboard quarter repeating signals; Harbin plan no. 1 just north of the weather column abreast its 4th ship; Roll: to windward of the weather column.",
+      "evidence": "nrs2 p. 149; frontispiece image; roll p. 274.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "battle.summary (telegraph messages)",
+      "verdict": "confirmed",
+      "claim": "Repeated the telegraph messages at 11.40 and 11.56 (her clock).",
+      "evidence": "nrs2 pp. 149-150; nicolas7 p. 144 n. (same log).",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "battle.summary (call to come within hail)",
+      "verdict": "confirmed",
+      "claim": "In the afternoon she answered a call to come within hail and went to the Royal Sovereign.",
+      "evidence": "Her log says 'answered Lord Nelson's signal to pass within hail' at 2.36 (nrs2 p. 152), but other witnesses make it Collingwood's: Conqueror log 2.40 'Royal Sovereign, No. 84 Euryalus [to pass within hail]' (nrs2 p. 259); Phoebe log 2.29 'Royal Sovereign made signal for the Euryalus to tow' (nrs2 p. 307); Collingwood's journal, at 3 'ordered the Euryalus to take the Royal Sovereign in tow' (nrs2 p. 203). The final's neutral wording is safe.",
+      "proposed": "If the card names who called her, say the Royal Sovereign (Collingwood); her log's 'Lord Nelson' is an error of attribution."
+    },
+    {
+      "id": "euryalus",
+      "field": "battle.summary (tow, Santa Ana, under fire)",
+      "verdict": "confirmed",
+      "claim": "Took the Royal Sovereign in tow about 3; Blackwood fetched the Santa Ana's captain and the admiral's sword; fired on by the enemy's van about 3.30; tow shot away 4.10.",
+      "evidence": "nrs2 p. 152 (log); nrs2 p. 203 (Collingwood's journal: captain returned with the Spanish admiral's sword); navchron14 p. 423; roll p. 274.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "battle.summary / battle.result (unvouched letter)",
+      "verdict": "missing",
+      "claim": "Not engaged; the unvouched letter from an 'officer of the Euryalus' is listed among the sources but its claims are not recorded.",
+      "evidence": "navchron14 pp. 468-469 (editor: 'We can by no means vouch for its authenticity'): the Euryalus hove the Royal Sovereign's head round so that her broadside crushed in the Santa Ana's side; Blackwood went in his boat down the fleet to the Victory during the action to ask after Nelson; after the action Prowse was sent into Cádiz with Collingwood's note, and Blackwood 'sent in twice' and saw the hospitals. Her own log says at 4 it was 'not possible to manage the Royal Sovereign, so as to bring her broadside to bear' (nrs2 p. 152); Collingwood's journal says Captain Hardy came to him (p. 203), not Blackwood to the Victory.",
+      "proposed": "Record the letter's claims as a rejected variant (unvouched, contradicted by her log and Collingwood's journal); result stays not-engaged."
+    },
+    {
+      "id": "euryalus",
+      "field": "battle.casualtyNote",
+      "verdict": "confirmed",
+      "claim": "No figure; the returns list only ships of the line.",
+      "evidence": "navchron14 p. 430 (Collingwood's return: ships of the line only); her log nrs2 pp. 149-154 records none.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "storm.summary (Royal Sovereign cast off, 8 a.m. 22nd)",
+      "verdict": "confirmed",
+      "claim": "Cast off the Royal Sovereign at 8 a.m. on the 22nd; the Neptune took her.",
+      "evidence": "nrs2 p. 154; nrs2 pp. 204-205; james3 p. 452; clowes5 p. 162.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "storm.summary (sortie, 'line of ten')",
+      "verdict": "disputed",
+      "claim": "Formed the line of ten that covered the prizes on the 23rd (nrs2 p. 155; james3 p. 457).",
+      "evidence": "Her log: 'formed a line of 10 sail between the prizes and the enemy' (nrs2 p. 155); James: ten sail of the line ordered to cast off prizes (james3 p. 457). Missed reading: Collingwood's own journal says he 'made the signal for eight sail of the most perfect ships to form the line ahead' (nrs2 p. 206); his letter of 24 October gives no number (navchron14 p. 425). Also, the Euryalus made the signal and led; neither source puts her in the line itself.",
+      "proposed": "Keep ten (her log, James) with eight (Collingwood's journal) as a variant; word it as 'made the signal for a line of ships of the line between the prizes and the enemy'."
+    },
+    {
+      "id": "euryalus",
+      "field": "storm.summary (Villeneuve; Santísima Trinidad)",
+      "verdict": "confirmed",
+      "claim": "Villeneuve received from the Neptune at noon 24th; Lieutenant, carpenter's crew and 30 men sent to scuttle the Santísima Trinidad that evening.",
+      "evidence": "nrs2 p. 156 (log: Lieut. Williams, carpenter and crew, 30 men; boats back 9.15); nrs2 p. 206 (journal: boats sent at 6 to assist in scuttling); navchron14 p. 425 (Villeneuve taken into this ship; the captains of the Prince and Neptune cleared and sank the Trinidad); james3 p. 457.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "storm.summary (gale damage) confidence",
+      "verdict": "corrected",
+      "claim": "Spritsail yard, head rails and boards carried away on 25 October: single source (nrs2 p. 157), medium.",
+      "evidence": "Collingwood, who was aboard, records the same in his journal for the 25th: 'Washed away the spritsail yard and sprung the spanker boom' (nrs2 p. 207). Two witnesses.",
+      "proposed": "Sources nrs2 p. 157 and nrs2 p. 207; confidence high; drop 'single source'."
+    },
+    {
+      "id": "euryalus",
+      "field": "storm.summary (Pickle dispatched 26th; 31 October)",
+      "verdict": "confirmed",
+      "claim": "Sent the Pickle home on the 26th; on the 31st Collingwood shifted to the Queen and sent her off Cádiz with a flag of truce.",
+      "evidence": "nrs2 p. 157, p. 207, p. 319; nrs2 p. 209 (journal: flag of truce to the Governor, Marquis de Solana). Her log p. 159 records only the flag shift, not the truce; cite p. 209 for that part. She rejoined on 5 November 'having delivered my letter to the Marquis of Solana' (nrs2 p. 210), not in the final.",
+      "proposed": "Optionally add: rejoined on 5 November after delivering Collingwood's letter to the governor (nrs2 p. 210)."
+    },
+    {
+      "id": "euryalus",
+      "field": "storm.result, date, place",
+      "verdict": "confirmed",
+      "claim": "Survived; 22-31 October between Cape Trafalgar, Cádiz and Sanlúcar.",
+      "evidence": "nrs2 pp. 154-159; nrs2 pp. 204-209.",
+      "proposed": null
+    },
+    {
+      "id": "euryalus",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Sailed for England 6 November with the dispatches, Villeneuve and colours; Blackwood at the Admiralty night of 26 November; convict hulk at Chatham then Gibraltar; sold 1860.",
+      "evidence": "nrs2 p. 210; navchron14 p. 433 (letter 'received last night' by Blackwood, Gazette of 27 November); navchron14 p. 507; james3 p. 465; roll p. 275 (Chatham 1826-1844, Gibraltar 1845-1859, sold to Mr Recano for £337 6s 8d); threedecks (convict ship 11.1825 Chatham; coal hulk Sheerness 1845; convict ship 2.1847, Gibraltar; renamed Africa 1859; sold to A C Recano 16.8.1860, £337 6s 8d).",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "name, nation, kind, rate, decks, guns.rated",
+      "verdict": "confirmed",
+      "claim": "HMS Phoebe, fifth-rate 18-pounder frigate of 36.",
+      "evidence": "nrs2 p. 144; james3 p. 384; navchron14 p. 410; roll heading p. 281; rmg-pocock; threedecks:Phoebe (1795).",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "guns.carried (null, with readings)",
+      "verdict": "confirmed",
+      "claim": "No 1805 figure; 44 in 1801 incl. eight 32-pdr carronades (James); 46 as built; 44 generic French.",
+      "evidence": "james3 p. 128 ('guns were in number 44'; 'her eight 32-pounder carronades'); threedecks as of 29.9.1795: 26 x 18-pdr, 8 + 2 x 9-pdr, 6 + 4 x 32-pdr carronades = 46; desbriere-annexes p. 184.",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "launched (year, place)",
+      "verdict": "confirmed",
+      "claim": "1795 (24 September), Dudman's yard, Deptford.",
+      "evidence": "roll p. 282 ('built at Dudman's Yard, Deptford, in 1795'); threedecks (launched 24.9.1795, constructor John Dudman, Deptford).",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "captain (name, rank, 9.30 visit)",
+      "verdict": "confirmed",
+      "claim": "Captain the Hon. Thomas Bladen Capel; to the Victory at 9.30; return not logged.",
+      "evidence": "nrs2 p. 144; nicolas7 pp. 142, 346; nrs2 p. 307 and nicolas7 p. 144 n. (same log).",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "captain.note (Nile)",
+      "verdict": "unverifiable",
+      "claim": "Signal officer in the Vanguard at the Nile (single source, roll p. 285).",
+      "evidence": "roll p. 285 n. 1 confirmed. No second witness found in the local texts (nicolas7 p. 346 gives his later career only). Keep as single source, medium.",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "station (morning, noon, Harbin, Roll)",
+      "verdict": "confirmed",
+      "claim": "Enemy to leeward 5.40; wore 6.30; noon San Sebastián N 22 E 6-7 leagues; Harbin no. 2 abreast the 7th ship; Roll to windward of the weather column; came to the wind on the starboard tack just after noon.",
+      "evidence": "nrs2 pp. 306-307; nicolas7 p. 144 n.; frontispiece image; roll p. 283.",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "battle.summary (signals, carpenter, marines)",
+      "verdict": "confirmed",
+      "claim": "Repeated signals; at 4 sent her carpenter to a prize and 10 marines to a Bellerophon prize (single source).",
+      "evidence": "nrs2 p. 307.",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "battle.summary (Fougueux in tow about 6 p.m.)",
+      "verdict": "confirmed",
+      "claim": "Took the Fougueux in tow about 6 p.m. (Temeraire log; Harvey; Collingwood's journal; Desbrière).",
+      "evidence": "Confirmed nrs2 p. 220, p. 226, p. 204. New source: fraser pp. 297-298: at the close of the fighting the Phoebe had taken the Fougueux in tow; she broke adrift about midnight, and the Phoebe tried in vain on the 22nd to get hold of her again. Note that the Phoebe's own log does not record the tow on the 21st ('Employed the whole night giving assistance to ships in distress', nrs2 p. 308).",
+      "proposed": "Add fraser pp. 297-298; confidence can rise to high for the fact, medium for the hour."
+    },
+    {
+      "id": "phoebe",
+      "field": "battle.result, casualtyNote",
+      "verdict": "confirmed",
+      "claim": "Not engaged; no casualties on the 21st; her master hurt weighing anchor on 29 October.",
+      "evidence": "roll p. 283 ('took no part in the engagement'); nrs2 pp. 306-308; nrs2 p. 311 (the master, who kept the log: 'I got a severe wound in my left leg' when the messenger parted).",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "storm.summary (Aigle and Fougueux, 22nd)",
+      "verdict": "confirmed",
+      "claim": "Lost three hawsers trying to tow the Aigle and the Fougueux (single source for her part).",
+      "evidence": "nrs2 p. 308. fraser p. 297 adds a second, secondary witness for the Fougueux attempt. Fates: navchron14 p. 434 (Fougueux wrecked off Trafalgar with thirty of the Temeraire's men); james3 p. 457 (Aigle stranded off Port Santa Maria).",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "storm.summary (French Swiftsure; Bahama)",
+      "verdict": "confirmed",
+      "claim": "Towed the French Swiftsure from the 23rd, anchored her the 26th, to the Polyphemus the 29th; took the Bahama off Sanlúcar 30th, out 1 November to the Donegal.",
+      "evidence": "nrs2 pp. 308-312; navchron14 p. 433 (Collingwood 4 November: Capel saved the French Swiftsure; the Phoebe with the Donegal brought out the Bahama); roll p. 283; james3 p. 457; nrs2 p. 209.",
+      "proposed": null
+    },
+    {
+      "id": "phoebe",
+      "field": "storm.summary and variant (two wrecks burnt 31 October)",
+      "verdict": "confirmed",
+      "claim": "Her barge under Lt Dixie set fire to two Spanish ships aground west of Sanlúcar, named in her log the Neptuno and the Rayo; the Neptuno doubtful.",
+      "evidence": "nrs2 pp. 311-312 (log). navchron14 p. 434 (Neptuno wrecked between Rota and Catalina; Rayo and Monarca wrecked off/near San Lucar); naufragios (Neptuno ashore by the castle of Santa Catalina del Puerto on the 24th; Rayo at Torre Carbonera 6 miles NW of Sanlúcar on the 25th; Monarca on Arenas Gordas). Not cited: fraser p. 311 quotes this same log word for word but gives it to the Naiad; it is not an independent witness, and it explains the Naiad error (see naiad).",
+      "proposed": "Add a note: fraser p. 311 prints the same log under the Naiad's name."
+    },
+    {
+      "id": "phoebe",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Took the Essex off Valparaíso 28 March 1814; broken up at Plymouth 1841.",
+      "evidence": "roll pp. 284-285; threedecks (sold for break-up 27.5.1841 at Plymouth to Joshua Crystall for £1,750).",
+      "proposed": null
+    },
+    {
+      "id": "sirius",
+      "field": "name, nation, kind, rate, decks, guns.rated",
+      "verdict": "confirmed",
+      "claim": "HMS Sirius, fifth-rate 18-pounder frigate of 36.",
+      "evidence": "nrs2 p. 144; navchron14 p. 410; james3 p. 124 ('18-pounder 36-gun frigates Sirius and Amethyst'); roll heading; threedecks:Sirius (1797).",
+      "proposed": null
+    },
+    {
+      "id": "sirius",
+      "field": "guns.rated variant 32 (Harbin key)",
+      "verdict": "unverifiable",
+      "claim": "The key to the Harbin plan gives the Sirius 32.",
+      "evidence": "The key page was not legible in the copy I had (corbett-frontispiece/n6.jpg is blank); not checked by me. The choice of 36 is unaffected.",
+      "proposed": null
+    },
+    {
+      "id": "sirius",
+      "field": "guns.carried (null) and launched",
+      "verdict": "confirmed",
+      "claim": "No 1805 figure; 26 x 18-pdr and 8 x 9-pdr as built; launched 1797 (12 April), Dudman's yard, Deptford.",
+      "evidence": "threedecks (May 1797: 26 x 18-pdr, 6 + 2 x 9-pdr, no carronades; launched 12.4.1797; John Dudman, Deptford); roll p. 300 ('built at Dudman's Yard, Deptford, in 1797').",
+      "proposed": null
+    },
+    {
+      "id": "sirius",
+      "field": "captain (name, rank, note) and variant (where Prowse was)",
+      "verdict": "confirmed",
+      "claim": "Captain William Prowse; in the Victory from about 8; dismissed with Blackwood before the action; the Roll's note rejected.",
+      "evidence": "nrs2 p. 144; nicolas7 pp. 142, 346; nicolas7 p. 145 n. (7.45 Victory made our signal for a captain; at 8 captain went on board the Admiral); nrs2 p. 313; nicolas7 p. 150 (Blackwood: Nelson desired Prowse and himself to go to their ships); clowes5 p. 135; roll p. 304 n. ('It is understood ...', resting on Davidson's picture of 1894).",
+      "proposed": null
+    },
+    {
+      "id": "sirius",
+      "field": "station.note (night, dawn, 8 a.m., noon, Harbin)",
+      "verdict": "confirmed",
+      "claim": "Night 4 miles W of the enemy; 5.10 bore up; dawn between the fleets; 8 a.m. Admiral SW by S 1 mile; noon Admiral NW 1 mile; Harbin no. 3 well north.",
+      "evidence": "nrs2 pp. 313-314; nicolas7 pp. 144-145 n.; frontispiece image. Note: the two printings may be two different logs (NRS prints the master's, William Wilkinson's; Nicolas's wording differs throughout, e.g. 'our Fleet to windward of them about five leagues'), so they may be two witnesses rather than one; the 8 a.m. bearing is in Nicolas's only.",
+      "proposed": null
+    },
+    {
+      "id": "sirius",
+      "field": "battle.summary (Temeraire, Tonnant)",
+      "verdict": "confirmed",
+      "claim": "Came down at the Temeraire's signal about 2.30, drew off about 3, later took her in tow; boats to tow the Tonnant at 4.40.",
+      "evidence": "nrs2 p. 220 (Temeraire log); nrs2 p. 226 (Harvey); nrs2 p. 314 (Sirius log). desbriere p. 200 n. 5 is cited too, but it rests on the same Temeraire log (it quotes it), so it is not an independent witness.",
+      "proposed": "Mark desbriere p. 200 n. 5 as following the Temeraire log."
+    },
+    {
+      "id": "sirius",
+      "field": "battle.result, casualtyNote",
+      "verdict": "confirmed",
+      "claim": "Not engaged; no casualties.",
+      "evidence": "roll p. 302 ('not actually engaged'); nrs2 pp. 313-314.",
+      "proposed": null
+    },
+    {
+      "id": "sirius",
+      "field": "storm.summary (tow cast off; at anchor)",
+      "verdict": "confirmed",
+      "claim": "Cast off the Temeraire in a calm 10 a.m. 23rd; recall 11.45; topsails split that night; at anchor off Cádiz from the 24th, rode out the gale on the sheet anchor after parting a cable.",
+      "evidence": "nrs2 pp. 314-315; nrs2 p. 227 (Harvey); nrs2 p. 205. Small precision: she weighed and made sail at 6 p.m. on the 27th (nrs2 p. 315), so she lay at anchor 24-27 October, not to the end of the month.",
+      "proposed": "'at anchor off Cádiz from the evening of the 24th to the evening of the 27th'."
+    },
+    {
+      "id": "sirius",
+      "field": "storm.summary (flag of truce 28th; cartels; wounded 31st)",
+      "verdict": "confirmed",
+      "claim": "Flag of truce into Cádiz on the 28th; with the French cartel frigate and brig from the 29th; wounded moved from the Swiftsure to the French frigate on the 31st.",
+      "evidence": "nrs2 p. 316; nrs2 p. 159; nrs2 p. 208. Not cited and useful: Collingwood's letter to the Marquis de Solana offering to release the Spanish wounded is dated 'Euryalus, off Cadiz, October 27, 1805' (navchron14 p. 437), the letter her boat most likely carried in on the 28th.",
+      "proposed": "Add navchron14 p. 437 as context."
+    },
+    {
+      "id": "sirius",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Burnt by her crew after grounding at Grand Port, 25 August 1810.",
+      "evidence": "roll p. 303; threedecks (grounded 24.8.1810, burnt to avoid capture 25.8.1810).",
+      "proposed": null
+    },
+    {
+      "id": "naiad",
+      "field": "name, nation, kind, rate, decks, guns.rated and variant 36",
+      "verdict": "confirmed",
+      "claim": "HMS Naiad, fifth-rate frigate of 38; the Roll's 36 a variant.",
+      "evidence": "navchron14 p. 410 ('Naiad 38 T. Dundas'); james3 p. 374 ('38-gun frigate Naiad'); clowes5 p. 253 ('Naiad, 38, Captain Thomas Dundas', 1808); rmg-pocock (38); roll p. 290 heading '36-gun frigate'.",
+      "proposed": null
+    },
+    {
+      "id": "naiad",
+      "field": "guns.carried (null) and launched",
+      "verdict": "confirmed",
+      "claim": "No 1805 figure; 46 as built; launched 1797 at Hill's yard, Limehouse.",
+      "evidence": "threedecks (3.1797: 28 x 18-pdr, 2 + 2 x 9-pdr, 10 + 4 x 32-pdr carronades; launched 27.2.1797; constructor Robert Hill, Limehouse); roll p. 291 ('built at Hill's Yard, Limehouse ... launched in April 1797').",
+      "proposed": null
+    },
+    {
+      "id": "naiad",
+      "field": "captain.name, captain.rank",
+      "verdict": "confirmed",
+      "claim": "Captain Thomas Dundas.",
+      "evidence": "nrs2 p. 144; james3 p. 384; nicolas7 pp. 142, 346; threedecks (Dundas 1804 to 6.1808).",
+      "proposed": null
+    },
+    {
+      "id": "naiad",
+      "field": "captain.note and variant (aboard the Victory?)",
+      "verdict": "corrected",
+      "claim": "Uncertain: Beatty names four captains, but 'her log does not record it' and Corbett counts three; chosen 'not settled', confidence low.",
+      "evidence": "The Naiad's log does record it, in the signal list Nicolas prints from it: Victory to 'Naiad's pendant', 'Signal for Captain Dundas', 7h 50m a.m., remark 'Ditto' = answered and complied with immediately (nicolas7 p. 146 n.; Nicolas calls the Naiad's log the only minute account of the signals, p. 145 n.). With Beatty p. 16, an eyewitness in the Victory who names the Naiad, that is two independent witnesses. The master's log printed in NRS (nrs2 p. 303) simply omits it. Corbett's 'three' (pp. 381, 383) names no ship and refers to a later moment.",
+      "proposed": "captain.note: 'Called to the Victory by signal at 7.50 (Naiad's record) and went, as Beatty also says; when he returned is not recorded.' Sources nicolas7 p. 146 n., beatty p. 16; confidence medium-high; Corbett's three kept as a variant."
+    },
+    {
+      "id": "naiad",
+      "field": "station.note (dawn, noon, Harbin, Roll)",
+      "verdict": "confirmed",
+      "claim": "Astern of the fleet at daylight; noon enemy centre ESE 6 miles; Harbin no. 4 astern of the weather column; Roll to windward of it.",
+      "evidence": "nrs2 p. 303; nicolas7 p. 145 n.; frontispiece image; roll p. 293.",
+      "proposed": null
+    },
+    {
+      "id": "naiad",
+      "field": "battle.summary (signal record)",
+      "verdict": "confirmed",
+      "claim": "Her log holds the only minute record of the morning's signals (Nicolas's judgment).",
+      "evidence": "nicolas7 pp. 145-146 n.",
+      "proposed": null
+    },
+    {
+      "id": "naiad",
+      "field": "battle.summary (Belleisle in tow)",
+      "verdict": "confirmed",
+      "claim": "Bore up 3.35, took the Belleisle in tow about 4.",
+      "evidence": "nrs2 p. 304 (at 4); nicolas7 p. 164 n. and nrs2 p. 239 (Belleisle log: 4.15); nrs2 p. 204; james3 p. 462; roll p. 293. Missed reading: James p. 462 says the Naiad was 'sent to her assistance by Captain Hardy' (single source).",
+      "proposed": "Optionally add James's 'sent by Captain Hardy' as a single-source note."
+    },
+    {
+      "id": "naiad",
+      "field": "battle.summary (Achille's men; 95 prisoners)",
+      "verdict": "confirmed",
+      "claim": "Boats sent at 4.20 to take men from the burning French ship; 95 prisoners received at 10.30 p.m.; the Spartiate saw a frigate with the Pickle and Entreprenante.",
+      "evidence": "nrs2 p. 304; nrs2 p. 251 (Spartiate log 4.27). New source: roll pp. 296-297 n. 11: Midshipman M. Anthony of the Naiad 'rescued several officers and men of the French Achille before she blew up'. Caution: the same log entry at 10.30 p.m. 'sent a petty officer and 30 men to the Achille' must be HMS Achille, since the French ship had blown up at 5.10; the card should not read it as the French ship.",
+      "proposed": "Add roll pp. 296-297 n. 11; keep the HMS Achille entry out of the rescue story."
+    },
+    {
+      "id": "naiad",
+      "field": "battle.result, casualtyNote",
+      "verdict": "confirmed",
+      "claim": "Not engaged; no casualties.",
+      "evidence": "roll p. 293 ('took no actual part in it'); nrs2 pp. 303-304.",
+      "proposed": null
+    },
+    {
+      "id": "naiad",
+      "field": "storm.summary (tow parted 23rd; retaken 24th under fire; Gibraltar)",
+      "verdict": "corrected",
+      "claim": "Tow parted on the evening of the 23rd, the Belleisle fell aboard her, retaken at dawn on the 24th under a shore battery's fire, anchored off Gibraltar 1.30 p.m. 24th; 'single source' (nrs2 p. 305), medium.",
+      "evidence": "The Belleisle's own log is a second witness (nrs2 p. 240): 23rd, 4.10 p.m. 'carried away the hawser'; at midnight the Naiad SW by S 3 miles; 24th at daylight the Naiad to windward, 'At 7, she took us in tow'; cast off and anchored off Gibraltar at 1.20 p.m. Clocks differ (Naiad: parted at 5, retook her after 7.10, anchored 1.30). The battery's fire and the Belleisle falling aboard are in the Naiad's log only. james3 p. 462 (anchored in the bay on the third day after the battle).",
+      "proposed": "Add nrs2 p. 240 (Belleisle log); confidence high for the tow, its parting and the arrival; the battery and the collision stay single source."
+    },
+    {
+      "id": "naiad",
+      "field": "variant storm.summary (Monarca)",
+      "verdict": "missing",
+      "claim": "Wikipedia's 'destroyed the grounded Monarca' has no period support; the Naiad had no part in it.",
+      "evidence": "A period-adjacent source does say so, wrongly: fraser p. 311 states that on the morning of the 31st 'the British frigate Naiad' set fire to the wrecks of the Rayo and Neptuno off Sanlúcar, quoting a log that is word for word the Phoebe's (nrs2 pp. 311-312: Lt Dixie, Neptuno blew up at 1, Rayo in full blaze at 4, Berwick parted asunder). Fraser misattributed the Phoebe's log; this is the likely root of the modern claim. The chosen reading stands.",
+      "proposed": "Add fraser p. 311 as a reading and explain it as a misattribution of the Phoebe's log."
+    },
+    {
+      "id": "naiad",
+      "field": "storm.result, afterwards",
+      "verdict": "confirmed",
+      "claim": "Reached Gibraltar 24 October; depot ship at Valparaíso and Callao from 1846; sold at Callao 1866 to the PSNC; broken up 1898.",
+      "evidence": "nrs2 p. 306; james3 p. 462; roll p. 294 (sold 1865, afloat at Callao until 1898); threedecks (coal depot Callao 10.1846; sold 2.2.1866 to the Pacific Steam Navigation Company for $2,000; broken up 1898).",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "name, nation, kind, rate, guns.rated",
+      "verdict": "confirmed",
+      "claim": "HM schooner Pickle, unrated, 10 guns.",
+      "evidence": "nrs2 p. 144; james3 p. 384; navchron14 p. 410 ('Pickle Schooner 10'); roll p. 308 ('a schooner of ten guns'); marshall-rnb (10 guns, 35 men, read on Wikisource); rmg-pocock.",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "guns.carried and variants",
+      "verdict": "confirmed",
+      "claim": "8 carronades (12-pdr by Winfield); 10 in lists and the French table; 6 a modern reading.",
+      "evidence": "fraser p. 108 (8); threedecks (8 x 12-pdr carronades); desbriere-annexes p. 184 (10 carronades; the calibre in the OCR, 'de 34', is garbled).",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "launched (1799, Bermuda; bought Jamaica December 1800)",
+      "verdict": "confirmed",
+      "claim": "Built 1799 in Bermuda as the Sting; bought at Jamaica December 1800.",
+      "evidence": "wp-en (built 1799 in Bermuda, citing Winfield p. 358 and Hore; body: bought December 1800 for £2,500; infobox: January 1801); threedecks (shipyard field Bermuda; purchased 12.1800 at Jamaica for £2,500; it gives no build year); roll p. 308 (formerly the Sting). Both modern sources rest on Winfield; medium is right.",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "captain (name, variant, rank, promotion)",
+      "verdict": "confirmed",
+      "claim": "Lieutenant John Richards Lapenotière; promoted commander on arrival, 6 November 1805.",
+      "evidence": "james3 p. 384 and nicolas7 p. 346 ('John Richards'); nrs2 p. 144 and nicolas7 p. 142 ('John Richard'); roll p. 308; desbriere-annexes p. 184 ('Lapenotière, lieutenant de vaisseau'); marshall-rnb (promoted 'immediately on his arrival', 6 November 1805); nicolas7 p. 346 (November 1805); clowes5 p. 168.",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "station.note and variants",
+      "verdict": "confirmed",
+      "claim": "With the Sirius in the night; 1.30 a.m. enemy ENE, C-in-C SW by W; 8 a.m. enemy E 4-5 leagues, C-in-C WSW (2-3 leagues); Harbin no. 5 between the columns; Roll to windward of the weather column.",
+      "evidence": "nrs2 p. 317; nicolas7 p. 145 n.; frontispiece image; roll p. 308; rmg-pocock (catalogue: Pickle 10 among the vessels nearer the viewer accompanying Nelson's line).",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "station / storm (movements on 19-21 October)",
+      "verdict": "missing",
+      "claim": "Not mentioned in the final.",
+      "evidence": "At 9 a.m. on the 19th Blackwood ordered the Pickle off Cape Spartel to warn ships that the enemy was out, to cruise there three days (Euryalus log, nrs2 p. 146; Sirius log nrs2 p. 312: Weasel and Pickle parted company at 9); she was back reconnoitring for the fleet by the afternoon of the 20th (her log, nrs2 p. 317). At midnight on the 21st 'The Commander went on board of the Victory', boat back at 2 a.m. (nrs2 p. 318).",
+      "proposed": "Add one line: sent towards Cape Spartel on the 19th, back with the fleet by the 20th (nrs2 pp. 146, 312, 317); Lapenotière aboard the Victory at midnight 21-22 October (nrs2 p. 318, single source)."
+    },
+    {
+      "id": "pickle",
+      "field": "battle.summary (Achille rescue, 120 or 130)",
+      "verdict": "confirmed",
+      "claim": "Sent boats to the Achille's men, saving 120 or 130 by her log.",
+      "evidence": "nrs2 p. 318 ('Saved one hundred and twenty or thirty men'); nrs2 p. 229; nrs2 p. 251; desbriere-annexes p. 265; james3 p. 441; clowes5 p. 157. New independent French witness: Philibert's journal of the Algésiras, desbriere-annexes p. 236 ('une goélette anglaise' saved part of the Achille's crew).",
+      "proposed": "Add desbriere-annexes p. 236."
+    },
+    {
+      "id": "pickle",
+      "field": "battle.summary (survivors passed on; 'the Revenge received nearly a hundred')",
+      "verdict": "disputed",
+      "claim": "Boats brought survivors to the Pickle, which passed them on; the Revenge received nearly a hundred (fraser pp. 221-222).",
+      "evidence": "Missed primary witness: Captain Robert Moorsom of the Revenge to his father, 4 December 1805 (nrs2 pp. 244-245): 'The Pickle schooner sent to me about fifty people saved from the Achille'. Fraser's figure comes from a Revenge lieutenant's later recollection. The passing-on itself is confirmed by both.",
+      "proposed": "Readings: about fifty (Moorsom, nrs2 p. 244, the captain, written six weeks after); nearly a hundred (a Revenge lieutenant, fraser p. 222). Prefer Moorsom or give both."
+    },
+    {
+      "id": "pickle",
+      "field": "battle.summary (Jeannette) confidence",
+      "verdict": "corrected",
+      "claim": "Brought to the Pickle; who picked her up differs (Pickle boat by Clowes, Belleisle boat by Fraser's witness); medium.",
+      "evidence": "Moorsom (nrs2 p. 245), captain of the ship she was sent to: 'She was taken up by the Pickle and sent on board the Revenge', where she found her husband. That agrees with clowes5 p. 24 n. 1. Fraser's lieutenant says only 'I have heard' it was the Belleisle's boat (fraser p. 225).",
+      "proposed": "Taken up by the Pickle and sent to the Revenge (nrs2 p. 245; clowes5 p. 24 n. 1); the Belleisle's boat as hearsay variant (fraser p. 225); confidence high."
+    },
+    {
+      "id": "pickle",
+      "field": "battle.result, casualtyNote",
+      "verdict": "confirmed",
+      "claim": "Not engaged; Marshall: none of her crew hurt; James: the Swiftsure's boats had two or three killed and wounded.",
+      "evidence": "roll p. 308 ('not actually engaged'); marshall-rnb ('none of the Pickle's little crew sustained any injury'; two or three British seamen died from the Achille's guns); james3 p. 441.",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "variant (men saved)",
+      "verdict": "confirmed",
+      "claim": "120-130 (log); about 100 men and 2 women (Marshall); 160 (anonymous letter 'Neptune', 8 November); 200 for both tenders (Collingwood).",
+      "evidence": "nrs2 p. 318; marshall-rnb ('2 women and about 100 men'); navchron14 p. 381 (signed 'Neptune', had it from Lapenotière); nicolas7 p. 213.",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "storm.summary (orders, prisoners, sailed 26th)",
+      "verdict": "confirmed",
+      "claim": "Carried orders on the 22nd; prisoners to other ships, 18 to the Euryalus; on the 26th Lapenotière received the dispatches, last prisoners into the Revenge, parted about 12.30.",
+      "evidence": "nrs2 pp. 204-205; nrs2 p. 318; nrs2 p. 154 (Euryalus: 18 French prisoners from the Pickle, part of the men saved from the Achille); nrs2 p. 319 (signal 84 to pass within hail; commander aboard the C-in-C at 9; prisoners into the Revenge at 10; parted at half past 12); nrs2 pp. 157, 207.",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "storm.summary (Falmouth 4 November; Admiralty 1 a.m. 6 November)",
+      "verdict": "confirmed",
+      "claim": "Falmouth 4 November (medium); dispatches at the Admiralty about 1 a.m. 6 November.",
+      "evidence": "gazette-15858 heading (received at one o'clock a.m.); navchron14 p. 422. Falmouth date: wp-en gives 4 November with no inline citation (closing citation Marshall, whose entry gives no date); threedecks 1.11.1805; maritimeviews from the log. No period printed source found by me either; medium stands.",
+      "proposed": null
+    },
+    {
+      "id": "pickle",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Wrecked on the shoals off Chipiona near Cádiz, 27 July 1808, carrying dispatches.",
+      "evidence": "roll p. 308 (wrecked entering Cádiz with despatches, 27 July 1808); threedecks (27.7.1808, wrecked off Cadiz); wp-en (Chipiona shoal, citing Gosset). The Chipiona detail rests on Gosset via Wikipedia only.",
+      "proposed": "Say 'near Cádiz' unless Gosset is read; or mark Chipiona single modern source."
+    },
+    {
+      "id": "entreprenante",
+      "field": "name, nation, kind, rate, name variants",
+      "verdict": "confirmed",
+      "claim": "HM cutter Entreprenante, unrated; L'Entreprenante and Entreprenant as variants.",
+      "evidence": "nrs2 p. 144; nrs2 p. 319 (log heading); nicolas7 p. 142; nicolas7 p. 346 n. (L'Entreprenante); threedecks.",
+      "proposed": null
+    },
+    {
+      "id": "entreprenante",
+      "field": "guns (rated 10, carried 10, variants 12 and 8; five thrown overboard)",
+      "verdict": "confirmed",
+      "claim": "10 x 12-pdr carronades from December 1803; 12 by Fraser and the French table; 8 by RMG and Clowes (1810); five guns overboard 25 October.",
+      "evidence": "threedecks (2.1799: 10 x 4-pdr; 12.1803: 10 x 12-pdr carronades); navchron14 p. 410 (Cutter 10); fraser p. 108 (12); desbriere-annexes p. 184 ('Un Cottre ... 12 idem'); rmg-pocock (8); clowes5 p. 476 ('Entreprenante, 8 (4-prs.)', 12 December 1810); nrs2 p. 321.",
+      "proposed": null
+    },
+    {
+      "id": "entreprenante",
+      "field": "launched / when taken",
+      "verdict": "confirmed",
+      "claim": "French privateer cutter of about 1797, taken 1798, bought November 1798; the Roll's 1801 rejected.",
+      "evidence": "threedecks (captured 1798, purchased 11.1798, registered 10.1.1799; ex-French privateer L'Entreprenante 1797-1798); roll p. 311 (captured 1801); nicolas7 p. clxxxi per the draft (not re-read by me).",
+      "proposed": null
+    },
+    {
+      "id": "entreprenante",
+      "field": "captain (name, rank, Puver error)",
+      "verdict": "confirmed",
+      "claim": "Lieutenant Robert Benjamin Young; 'John Puver' is James's error.",
+      "evidence": "nicolas7 p. 142; nicolas7 p. 346 and n. 4 (James is wrong; Young not promoted until 21 October 1810); roll pp. 311, 313 (Patriotic Fund sword of 100 guineas for Trafalgar); fraser p. 108 (Lieut. R. B. Young); threedecks (4.2.1804-10.1807); james3 p. 384, nrs2 p. 144 (Puver); navchron14 p. 410 ('J. Purer').",
+      "proposed": null
+    },
+    {
+      "id": "entreprenante",
+      "field": "station (daylight, Harbin, Roll, Gazette, lee-division reading)",
+      "verdict": "confirmed",
+      "claim": "With the fleet at daylight, 35 enemy sail counted; Harbin no. 6 between the columns; Roll to windward; printed under the van; Wikipedia's 'lee division' set aside.",
+      "evidence": "nrs2 pp. 319-320; frontispiece image; roll p. 311; gazette-15858 (under VAN); nicolas7 p. 215; navchron14 p. 423.",
+      "proposed": null
+    },
+    {
+      "id": "entreprenante",
+      "field": "battle.summary (Achille rescue) and variants",
+      "verdict": "confirmed",
+      "claim": "Made sail to the burning Achille about 4, sent boats; saved upwards of 169 men; Roll over 150.",
+      "evidence": "nrs2 p. 320 ('Preserved from different wrecks, &c., upwards of 169 men'); nrs2 p. 251 (Spartiate 4.27: a frigate, the Pickle and the Entreprenante picking up her men); nrs2 p. 229; desbriere-annexes p. 265; james3 p. 441; roll p. 311 ('over a hundred and fifty').",
+      "proposed": null
+    },
+    {
+      "id": "entreprenante",
+      "field": "battle.result, casualtyNote",
+      "verdict": "confirmed",
+      "claim": "Not engaged; no casualties found.",
+      "evidence": "roll p. 311; nrs2 p. 320.",
+      "proposed": null
+    },
+    {
+      "id": "entreprenante",
+      "field": "storm.summary (24 October: Spanish admiral to the Prince)",
+      "verdict": "confirmed",
+      "claim": "Put a Spanish admiral into the Prince on the 24th (single source; probably Cisneros).",
+      "evidence": "nrs2 p. 320 (log: 'Discharged the Spanish Admiral into H.M.S. Prince, and 5 of the prisoners into H.M.S. Ajax'). The second half is confirmed independently by the Ajax's log, 'Received 5 prisoners from the Entreprenante' (nrs2 p. 289), which supports the log entry as a whole. Cisneros was found wounded in the Santísima Trinidad by the Prince (nrs2 p. 229); the identification remains an inference.",
+      "proposed": "Add the five prisoners into the Ajax, with nrs2 p. 289 as the second witness for the day's entry."
+    },
+    {
+      "id": "entreprenante",
+      "field": "storm.summary (gale; Sanlúcar; 40 seamen; Faro)",
+      "verdict": "confirmed",
+      "claim": "Split sails, five guns overboard 25th; anchored off Sanlúcar 26th; took 40 Englishmen from a sinking hulk 27th, to the Orion, others to the Euryalus 28th; sent to Faro 28th.",
+      "evidence": "nrs2 pp. 320-321 (also: 26th p.m. returned her prisoners into the Orion); nrs2 p. 158 (Euryalus 28th: 15 Temeraires, 12 Bellerophons, 6 Phoebes from the Entreprenante); nrs2 p. 208 (Collingwood: to Faro with dispatches for the ambassador at Lisbon and the Admiralty).",
+      "proposed": null
+    },
+    {
+      "id": "entreprenante",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Paid off April 1812; sold or broken up 1812.",
+      "evidence": "threedecks (paid off 4.1812; sold 6.1812; broken up 6.1812); roll p. 312 (up the Straits to the end of 1811; gone from the list by 1813).",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "copyright and quotations",
+      "verdict": "confirmed",
+      "claim": "Text in own words; quotations short and from public-domain period sources.",
+      "evidence": "Quoted strings in the final are short and from period sources (Collingwood's 'the Tenders', 'in the Action with the Fleet'; the Entreprenante's 'upwards of 169 men'; the Roll's 'it is understood'; Marshall paraphrased as 'none of her crew hurt'). Spot-checked against wp-en (Euryalus, Pickle) and the RMG catalogue: no copied wording found; the Pickle variant 'north-west of the weather line' is attributed to wp-en and is a short factual phrase.",
+      "proposed": null
+    }
+  ],
+  "sources": {},
+  "summary": "The gb-small final is careful and mostly sound: names, ranks, guns, launches, captains, stations, the storm and the fates check out against the logs, Collingwood's journal and dispatches, the Roll, Nicolas, James, Clowes and the registers. The main error: the Naiad's own signal record (Nicolas VII p. 146 n.) has the Victory calling Captain Dundas at 7.50, answered and complied with, so Dundas's visit is recorded and all four frigate captains were called; the Naiad note and the group note should change. Also: Clowes p. 135 is cited for 8.05 but says 'since about 6 o'clock', a reading that goes back to Blackwood's own account (Nicolas VII p. 138); a Nicolas page is miscited (p. 134 n. should be p. 138 n. 6); the Euryalus builder field names Henry Adams without support; Euryalus 'carried 44' breaks the rule used for the other frigates. Missed witnesses: Collingwood's journal (eight ships in the line of the 23rd; the Euryalus's gale damage), the Belleisle's log (the Naiad's tow of 23-24 October), Moorsom's letter (about fifty Achille survivors from the Pickle; Jeannette taken up by the Pickle), the Ajax's log, the Algésiras journal, Fraser pp. 297-298 and 311 (Fraser gives the Phoebe's log to the Naiad, probably the origin of the Monarca claim), and the Polyphemus's 'Guernsey Schooner' with Nelson's letters about a Guernsey privateer schooner near the fleet. No invented facts, wrong ids or copyright problems found."
+}

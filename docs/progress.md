@@ -4,6 +4,21 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 
 **Commit hashes before 18 November 2026 belong to the old history.** In session 44 the author's and committer's e-mail was rewritten in all of `main`'s history (`decisions.md`, "Publication, part two (b)"), and every commit's hash changed. Every hash in these documents written before that day (sessions 1 to 44, up to the merge `a2c1ccf`, now `5220630`) names a commit of the old history. To find the new one: the map of all 564 old hashes of `main` to the new ones, `D:/dev/trafalgar-1805-backups/trafalgar-1805-2026-11-18-hash-map.txt` (outside the repository; a copy in `.claude/s44/hash-map.txt`), or the commit's subject with `git log --oneline --grep`. The old history itself is in the bundle beside it, and the eight `archive/*` tags and the branch `s42-publish-prep` still point into it.
 
+## Session 45 (18 November 2026): research for scene 3, the order of battle
+
+**The owner's order** (complete; it ends "Конец сообщения"). Research only; the site's code is not touched. The merged scene 3 (the fleets on the chart with a card for each ship, then Nelson's plan, the line flowing into two columns) has no brief yet; the cards' data are needed whatever the brief says. His answer to session 44's question: delete the branch `s42-publish-prep`.
+1. A branch from `main`.
+2. The fleets on the morning of 21 October 1805: the 27 British ships of the line, the 33 French and Spanish, the British frigates and small craft (the allied ones too). For each: name, nation, rate and guns, captain, flagship or not, place in Nelson's or Collingwood's column or in the allied line, fate in the battle and in the storm after it.
+3. Every fact checked against at least two sources; where they differ, both readings, the one chosen and why; nothing invented: a fact not found is written as not found.
+4. `docs/research/trafalgar-order-of-battle.md`, in our own words with links; a draft of the data in `docs/research/order-of-battle.json`, not wired into the site.
+5. A short section: where the fleets were and the order of the columns at dawn and about noon, as far as known, with links (for Nelson's plan).
+6. Commit, this file, a short report, stop. Not merged into `main`. Never push; never `npm run screenshots`.
+
+**Plan and state** (`main` at `33ca277`, clean):
+- [x] Step 1: **the branch `s45-order-of-battle`** from `main` at `33ca277`. Found already made at the session's start (created 02:06 on 18 November, its reflog says "Created from HEAD"), and **`s42-publish-prep` already gone** (no ref, no reflog; deleted with it). Nothing else changed: the archive tags as before.
+- [ ] Step 2–5: **the research**, by a workflow (`order-of-battle`): eleven groups (British weather column, lee column in two halves, British frigates and small craft, French in two, Spanish in two, French frigates and brigs, the British formation, the allied formation), each researched, checked by an independent agent against other sources, then ruled on; then a cross-check of the groups against each other, the files assembled, and a final review. Source texts (archive.org OCR of NRS II, Nicolas VII, James III and IV of 1902, Desbrière 1907, Fraser 1906, Corbett 1910, Clowes V, the Naval Chronicle XIV, the Trafalgar Roll 1913, Beatty, Troude III, Ferrer de Couto 1851, *Combate naval de Trafalgar* 1851, *Naufragios de la Armada española* 1867, Newbolt 1905, Colomb 1905) downloaded into the session's scratchpad, outside the repository; the working files of the workflow there too until the results are in `docs/research/`.
+- [ ] Step 6: commit, this file, the report.
+
 ## Session 44 (18 November 2026): publication, part two (b): FABDEM, the full check, the merge, the e-mail
 
 **The owner's order** (complete; it ends "Конец сообщения"). The last part of the first chapter's preparation; nothing else on the site changes. His answer to session 43's question: the site's address comes when he sets up a subdomain on Cloudflare; he writes `.env.production.local` himself, not needed this session. On branch `s42-publish-prep`:

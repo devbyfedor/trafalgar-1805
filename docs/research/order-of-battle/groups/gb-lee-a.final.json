@@ -1,0 +1,3856 @@
+{
+  "group": "gb-lee-a",
+  "ships": [
+    {
+      "id": "royal-sovereign",
+      "name": "Royal Sovereign",
+      "nameFull": null,
+      "nation": "GB",
+      "kind": "ship-of-the-line",
+      "rate": "First rate",
+      "decks": 3,
+      "guns": {
+        "rated": 100,
+        "carried": null,
+        "note": "Only the rating was found. Wikipedia gives a nominal establishment of 100 long guns (28 x 32-pdr, 28 x 24-pdr, 30 + 14 x 12-pdr), not dated to 1805; no source gives what she mounted at Trafalgar."
+      },
+      "launched": {
+        "year": 1786,
+        "place": "Plymouth Dockyard"
+      },
+      "captain": {
+        "name": "Edward Rotheram",
+        "rank": "Captain",
+        "note": "Flag captain to Collingwood. He came with Collingwood from the Dreadnought when the admiral moved into the Royal Sovereign about 10 October 1805. Not named among the killed or wounded in the official return."
+      },
+      "flag": {
+        "officer": "Cuthbert Collingwood",
+        "rank": "Vice-Admiral of the Blue",
+        "role": "second in command; led the lee column",
+        "note": "Not named among the wounded in the official return, but by his own letters to his wife (29 March and 22 May 1806) a splinter struck his leg hard, and he took other knocks, one in the back that he put down to the wind of a passing shot. About 6 p.m. on 21 October (a quarter before six by his journal) he shifted his flag to the frigate Euryalus, because the dismasted Royal Sovereign could not make signals; Nelson's death had made him commander-in-chief. On 31 October he moved his flag to the Queen."
+      },
+      "station": {
+        "formation": "lee column",
+        "place": 1,
+        "of": 15,
+        "squadron": "Collingwood's (lee) column",
+        "note": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon she bore roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern (James) or two cables astern (Belleisle's log). Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron."
+      },
+      "battle": {
+        "summary": "First British ship into action: about 12.10 she passed under the stern of the Santa Ana (Vice-Admiral Álava's flagship), raking her and the Fougueux, and closed alongside the Spanish three-decker. For a short time, from about five to fifteen minutes by different accounts, she was the only British ship in close action, with the Fougueux, San Leandro, San Justo and Indomptable also firing into her until they drew off as other British ships came up. The Santa Ana surrendered to her in the early afternoon (about 2.15-2.20 by James and Collingwood's journal, earlier by three ships' logs), and about then or soon after the Royal Sovereign lost her mizen and main masts, leaving the foremast shattered. Late in the afternoon the Euryalus took her in tow.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 47,
+        "wounded": 94,
+        "casualtyNote": "Official return (Gazette Extraordinary of 27 Nov 1805): 3 officers, 2 petty officers, 29 seamen, 13 marines killed; 3 officers, 5 petty officers, 70 seamen, 16 marines wounded; total 141. James gives the same totals (he counts 69 seamen and adds the boatswain). The Trafalgar Roll gives 144 killed and wounded. No muster of her own was found."
+      },
+      "storm": {
+        "summary": "The Euryalus towed her clear of the line on the night of the 21st; the Neptune took over on the 22nd, and the Mars on the evening of the 23rd. In the gale of the 25th her foremast went over the side and the tow parted. On the 26th she anchored in 29 fathoms off Chipiona and rode out the weather there, rigging jury masts with spars sent from the Euryalus; she reached Gibraltar on 2 November.",
+        "result": "survived",
+        "date": "22-31 October 1805 (anchored 26 October)",
+        "place": "at anchor off Chipiona, north-west of San Lúcar"
+      },
+      "afterwards": "Renamed Captain in 1825 and kept as a harbour ship at Plymouth; broken up there in 1841.",
+      "facts": [
+        {
+          "field": "name",
+          "value": "Royal Sovereign",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "GB",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "First rate",
+          "sources": [
+            "wp-en:HMS Royal Sovereign (1786)",
+            "james3 459 (the Victory, a 100, called a first rate; same class of rating)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "3",
+          "sources": [
+            "corbett 375 (Collingwood's own was the only three-decker left to lead his line)",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "100",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1786",
+          "sources": [
+            "wp-en:HMS Royal Sovereign (1786) (11 September 1786)",
+            "roll 25 (built at Plymouth, says 1787)"
+          ],
+          "confidence": "medium",
+          "note": "See variants."
+        },
+        {
+          "field": "launched.place",
+          "value": "Plymouth Dockyard",
+          "sources": ["roll 25", "wp-en:HMS Royal Sovereign (1786)"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "Edward Rotheram",
+          "sources": [
+            "nrs2 144",
+            "james3 384",
+            "navchron14 (Gazette list, Captain Edward Rotheram)"
+          ],
+          "confidence": "high",
+          "note": "Spelt Rotherham in the Roll and in parts of Nicolas; see variants."
+        },
+        {
+          "field": "captain.rank",
+          "value": "Captain",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "flag captain; moved from the Dreadnought with Collingwood about 10 Oct",
+          "sources": [
+            "nicolas7 94 (order of sailing: Dreadnought, Vice-Admiral Collingwood, Captain Edward Rotherham)",
+            "wp-en:HMS Dreadnought (1801) (moved to the Royal Sovereign on 10 October 1805)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "flag.officer",
+          "value": "Cuthbert Collingwood",
+          "sources": ["nrs2 144", "james3 384", "gazette-15858 p. 1346"],
+          "confidence": "high"
+        },
+        {
+          "field": "flag.rank",
+          "value": "Vice-Admiral of the Blue",
+          "sources": ["james3 384 ('Vice-admiral (b.)')", "clowes5 136"],
+          "confidence": "high"
+        },
+        {
+          "field": "flag.role",
+          "value": "second in command, leading the lee column",
+          "sources": [
+            "nrs2 202 (Collingwood's journal: the lee division led by the Royal Sovereign)",
+            "gazette-15858 (dispatch of 22 Oct: the Royal Sovereign, bearing his flag, led the lee)",
+            "james3 406"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "flag.note",
+          "value": "flag shifted to the Euryalus about 6 p.m. on 21 Oct; to the Queen on 31 Oct",
+          "sources": [
+            "nrs2 204 (journal: a quarter before six)",
+            "james3 452 (at 6 p.m.)",
+            "navchron14 423 (dispatch: after the action shifted his flag to the Euryalus)",
+            "nrs2 209 (journal, 31 Oct: shifted to the Queen)",
+            "james3 458 (31 Oct, from the Euryalus to the Queen)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "flag.note (hurt in the leg by a splinter)",
+          "value": "not in the official return; by his own letters, a hard splinter blow to the leg and a knock in the back",
+          "sources": [
+            "collingwood-corr 159-160 (letter of 29 March 1806)",
+            "collingwood-corr 176 (letter of 22 May 1806)",
+            "collingwood-society (modern; rests on the same letters)",
+            "nicolas7 222-224 (the return does not name him)"
+          ],
+          "confidence": "medium",
+          "note": "One primary witness, the admiral himself, in two letters printed by his son-in-law in 1828-29; the modern account depends on them. That he kept his own name out of the return is said only by a modern page and is not stated here."
+        },
+        {
+          "field": "station.formation",
+          "value": "lee column",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 150-151"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "1",
+          "sources": [
+            "gazette-15858 p. 1346",
+            "nicolas7 151",
+            "james3 443",
+            "nrs2 202"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.of",
+          "value": "15",
+          "sources": [
+            "gazette-15858 p. 1346 (15 ships under REAR)",
+            "nicolas7 151",
+            "corbett 356 (Collingwood with fifteen)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "about 2 miles SE of the Victory at noon; the Prince, nominal leader, fell astern",
+          "sources": ["james3 394", "clowes5 136", "corbett 374"],
+          "confidence": "medium",
+          "note": "Clowes follows James here; not independent."
+        },
+        {
+          "field": "battle.summary (broke the line)",
+          "value": "about 12.10 p.m. (James's average of the logs)",
+          "sources": [
+            "james3 394",
+            "nrs2 238 (Belleisle's journal: 12.05)",
+            "nicolas7 168n (Spartiate's log: 12.9)"
+          ],
+          "confidence": "medium",
+          "note": "Collingwood's own journal says a quarter past twelve (nrs2 202); the logs run from 12.05 to 12.25. See variants."
+        },
+        {
+          "field": "battle.summary (alone for a short time; four ships firing into her)",
+          "value": "about 5 to 15 minutes; Fougueux, San Leandro, San Justo and Indomptable",
+          "sources": [
+            "james3 395-396 (the four ships; upwards of 15 minutes)",
+            "clowes5 137 (the four ships; follows James)",
+            "nrs2 238-239 (Belleisle's journal: Royal Sovereign cut the line at 0.05, the Belleisle at 0.13)",
+            "nicolas7 164n (Allen's memoir of Hargood: not more than five minutes)"
+          ],
+          "confidence": "medium",
+          "note": "The four ships rest on James, whom Clowes follows; the length of time is disputed (see variants)."
+        },
+        {
+          "field": "battle.summary (Santa Ana surrendered to her)",
+          "value": "early afternoon; about 2.15-2.20 p.m. by James and Collingwood's journal",
+          "sources": ["james3 405", "nrs2 203 (Collingwood's journal, 2.20)"],
+          "confidence": "low",
+          "note": "Disputed: her own log (12.40), the Naiad's (1.00) and the Spartiate's (1.25) put it much earlier. See variants."
+        },
+        {
+          "field": "battle.summary (masts lost)",
+          "value": "mizen and main masts lost about the time of the Santa Ana's surrender or soon after; foremast left tottering (it fell on 25 Oct)",
+          "sources": [
+            "james3 405",
+            "nrs2 203 (Collingwood's journal: main and mizen at 2.30)",
+            "nrs2 199 (her log)",
+            "nicolas7 168n (Spartiate's log, 2.40)",
+            "nrs2 304 (Naiad's log, 2.45)",
+            "roll 26"
+          ],
+          "confidence": "high",
+          "note": "That she lost them is certain; the hour varies (see variants)."
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["james3 405-406", "nrs2 199-200"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "47",
+          "sources": [
+            "nicolas7 222 (Gazette of 27 Nov and 3 Dec)",
+            "navchron14 436",
+            "james3 443"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "94",
+          "sources": ["nicolas7 222", "navchron14 436", "james3 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (towed by Euryalus, Neptune, then Mars)",
+          "value": "Euryalus 21 Oct; Neptune 22 Oct; Mars from 6 p.m. 23 Oct",
+          "sources": [
+            "nrs2 200 (her log)",
+            "nrs2 204 (Collingwood's journal)",
+            "nrs2 247 (Mars's log)",
+            "james3 452"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (foremast lost 25 Oct)",
+          "value": "foremast went by the board at 5.30 p.m., 25 Oct; tow parted",
+          "sources": ["nrs2 200 (her log)", "nrs2 248 (Mars's log, 5.25)"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "survived",
+          "sources": [
+            "nrs2 200-201 (her log)",
+            "nrs2 207 (Collingwood's journal, 26 Oct: saw her at anchor, having ridden out the gale)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "anchored 26 October",
+          "sources": ["nrs2 200-201", "nrs2 207"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "off Chipiona",
+          "sources": [
+            "nrs2 201 (her log: the land of Chipiona from SE by E to E, 29 fathoms)",
+            "nrs2 206-207 (Collingwood: ships at anchor between San Lúcar and Rota; on the 26th saw her at anchor with the Mars and Téméraire)",
+            "james3 457 (on the 28th the British ships lay at anchor NW of San Lúcar, the Royal Sovereign with jury main and mizen only)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (reached Gibraltar 2 Nov)",
+          "value": "2 November 1805",
+          "sources": [
+            "nrs2 201 (editor's note: anchored off Gibraltar on 2 Nov)",
+            "navchron14-gibchron 486 (Supplement to the Gibraltar Chronicle of Saturday 2 Nov 1805: the Royal Sovereign among the ships just arrived)"
+          ],
+          "confidence": "high",
+          "note": "The Gibraltar Chronicle, printed at Gibraltar on 2 November, is independent of the NRS editor."
+        },
+        {
+          "field": "afterwards",
+          "value": "renamed Captain 1825; broken up 1841",
+          "sources": ["roll 27", "wp-en:HMS Royal Sovereign (1786)"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (order of sailing)",
+          "value": "no. 3 of the rear squadron in both paper orders; flagship in the signed order of 10 October",
+          "sources": ["corbett 353", "nicolas7 94"],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "launched.year",
+          "readings": [
+            {
+              "value": "1786 (11 September)",
+              "sources": ["wp-en:HMS Royal Sovereign (1786)"]
+            },
+            {
+              "value": "1787 (built at Plymouth in that year)",
+              "sources": ["roll 25"]
+            }
+          ],
+          "chosen": "1786",
+          "why": "Wikipedia gives a precise date with order and keel dates from the dockyard record (Winfield); the Roll gives only a year and may mean completion."
+        },
+        {
+          "field": "captain.name (spelling)",
+          "readings": [
+            {
+              "value": "Rotheram",
+              "sources": [
+                "nrs2 144",
+                "james3 384",
+                "navchron14 (Gazette list)",
+                "wp-en:HMS Royal Sovereign (1786)"
+              ]
+            },
+            {
+              "value": "Rotherham",
+              "sources": ["roll 24-30", "nicolas7 94", "corbett 354"]
+            }
+          ],
+          "chosen": "Rotheram",
+          "why": "The official list and most period texts use Rotheram."
+        },
+        {
+          "field": "station.note (distance of the Belleisle astern at noon)",
+          "readings": [
+            {
+              "value": "about three-quarters of a mile, W by S",
+              "sources": [
+                "james3 394",
+                "nicolas7 151 (quoting James)",
+                "clowes5 136"
+              ]
+            },
+            {
+              "value": "two cables' lengths",
+              "sources": ["nrs2 238 (Belleisle's journal, at noon)"]
+            }
+          ],
+          "chosen": "both kept; not needed as a number",
+          "why": "James averages across logs; the Belleisle's own figure may be for a few minutes later."
+        },
+        {
+          "field": "battle.summary (time the Santa Ana surrendered)",
+          "readings": [
+            {
+              "value": "12.40 p.m.",
+              "sources": ["nrs2 199 (Royal Sovereign's log)"]
+            },
+            {
+              "value": "1.00 p.m.",
+              "sources": ["nrs2 303 (Naiad's log)"]
+            },
+            {
+              "value": "1.25 p.m.",
+              "sources": [
+                "nicolas7 168n (Spartiate's log, by a watch the log says was 34 minutes fast)"
+              ]
+            },
+            {
+              "value": "about 2.15 p.m.",
+              "sources": ["james3 405"]
+            },
+            {
+              "value": "2.20 p.m., as her masts went by the board",
+              "sources": ["nrs2 203 (Collingwood's journal)"]
+            }
+          ],
+          "chosen": "early afternoon, about 2.15-2.20 p.m. by James and Collingwood's journal, with the earlier readings kept",
+          "why": "Genuinely disputed. Three logs, two of them from ships watching from outside the fight, put the surrender between 12.40 and 1.25, and the Naiad and Spartiate then see her masts fall 15-30 minutes later; James and Collingwood put the surrender at 2.15-2.20, when the masts fell. James is followed because he weighed all the logs and Collingwood was aboard the ship she fought, but the card should say \"early afternoon\" rather than a minute."
+        },
+        {
+          "field": "battle.killed / battle.wounded",
+          "readings": [
+            {
+              "value": "47 killed, 94 wounded (141)",
+              "sources": ["nicolas7 222", "navchron14 436", "james3 443"]
+            },
+            {
+              "value": "144 killed and wounded",
+              "sources": ["roll 26"]
+            }
+          ],
+          "chosen": "47 and 94",
+          "why": "The official return, repeated by James; the Roll gives no breakdown."
+        },
+        {
+          "field": "battle.summary (time she broke the line)",
+          "readings": [
+            {
+              "value": "11.50 began to engage a Spanish three-decker",
+              "sources": ["nrs2 199 (her own log)"]
+            },
+            {
+              "value": "12.05",
+              "sources": ["nrs2 238 (Belleisle's journal)"]
+            },
+            {
+              "value": "12.9",
+              "sources": [
+                "nicolas7 168n (Spartiate's log; the log itself notes that the watch used was about 34 minutes fast)"
+              ]
+            },
+            {
+              "value": "about 12.10",
+              "sources": [
+                "james3 394 (average of the logs)",
+                "nicolas7 151 (quoting James)"
+              ]
+            },
+            {
+              "value": "a quarter past twelve",
+              "sources": ["nrs2 202 (Collingwood's journal)"]
+            },
+            {
+              "value": "12.20",
+              "sources": ["nrs2 273 (Bellerophon's journal)"]
+            },
+            {
+              "value": "12.25",
+              "sources": ["nrs2 235 (Dreadnought's log)"]
+            }
+          ],
+          "chosen": "about 12.10 p.m.",
+          "why": "James averaged the fleet's logs; the spread of twenty minutes is the ordinary spread of ships' clocks, and Collingwood's quarter past twelve sits inside it."
+        },
+        {
+          "field": "battle.summary (when her masts fell)",
+          "readings": [
+            {
+              "value": "mizen lost soon after 12.40; mainmast at 3.30",
+              "sources": ["nrs2 199 (her own log)"]
+            },
+            {
+              "value": "mizen as the Santa Ana struck, mainmast just after",
+              "sources": ["james3 405"]
+            },
+            {
+              "value": "main and mizen together at 2.30",
+              "sources": ["nrs2 203 (Collingwood's journal)"]
+            },
+            {
+              "value": "main and mizen at 2.40",
+              "sources": ["nicolas7 168n (Spartiate's log)"]
+            },
+            {
+              "value": "main and mizen at 2.45",
+              "sources": ["nrs2 304 (Naiad's log)"]
+            }
+          ],
+          "chosen": "about the time of the Santa Ana's surrender or soon after",
+          "why": "Most witnesses put the two masts down together between 2.15 and 2.45; her own log is the outlier."
+        },
+        {
+          "field": "battle.summary (how long she fought alone)",
+          "readings": [
+            {
+              "value": "not more than five minutes before the Belleisle supported her",
+              "sources": ["nicolas7 164n (citing allen-hargood 123-129)"]
+            },
+            {
+              "value": "about eight minutes (she cut the line at 0.05, the Belleisle at 0.13 by the Belleisle's clock)",
+              "sources": ["nrs2 238-239 (Belleisle's journal)"]
+            },
+            {
+              "value": "upwards of 15 minutes",
+              "sources": ["james3 396", "clowes5 137 (follows James)"]
+            },
+            {
+              "value": "about fifty minutes (in action at 11.50; no other ship engaged at noon; the Belleisle came up at 12.40)",
+              "sources": ["nrs2 199 (her own journal)"]
+            }
+          ],
+          "chosen": "a short time, about five to fifteen minutes",
+          "why": "James weighed many logs; Allen wrote from Hargood's papers and the Belleisle's journal times both ships by one clock, and both put it under fifteen minutes. Her own journal is the outlier: it also puts the Santa Ana's surrender at 12.40, far earlier than most witnesses. A range is honest; the card should not give a single figure."
+        }
+      ],
+      "notFound": [
+        "guns.carried: the number of guns she actually mounted in October 1805 was not found in James III (who gives only the Victory, Téméraire, Tonnant and Belleisle, pp. 459), Corbett, the Roll or NRS II.",
+        "Her own muster of killed and wounded (her log in NRS II 199-201 gives none)."
+      ]
+    },
+    {
+      "id": "belleisle",
+      "name": "Belleisle",
+      "nameFull": null,
+      "nation": "GB",
+      "kind": "ship-of-the-line",
+      "rate": "Third rate (74)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": 90,
+        "note": "James says she mounted 90 guns although rated a 74, with a full tier of 24-pdrs on her main deck. Corbett lists 30 x 32-pdr, 30 x 24-pdr, 18 x 9-pdr, 14 x 32-pdr carronades and 4 x 24-pdr (96 pieces), which does not agree; see variants."
+      },
+      "launched": {
+        "year": 1794,
+        "place": "Rochefort dockyard (as the French Marat, renamed Formidable in 1795)"
+      },
+      "captain": {
+        "name": "William Hargood",
+        "rank": "Captain",
+        "note": "Not named among the killed or wounded in the official return."
+      },
+      "flag": null,
+      "station": {
+        "formation": "lee column",
+        "place": 2,
+        "of": 15,
+        "squadron": "Collingwood's (lee) column",
+        "note": "At daylight her log puts the enemy east, about 9 miles; at 8, south-east, 6 miles. At 9.20 the Royal Sovereign signalled her and the Tonnant to exchange places, because the Tonnant could not keep up, and then ordered her to bear SW of the flagship. About noon she was the Royal Sovereign's next astern: two cables off by her own log, three-quarters of a mile by James. The Gazette list puts the Mars second and the Belleisle third. She is in neither paper order of sailing: she joined on 10 October and, by Corbett's reading, was given the empty fifth place of the rear squadron; before the battle she was one of the fast ships of the chain between the frigates and the fleet."
+      },
+      "battle": {
+        "summary": "She came under the fire of the allied rear for some twenty minutes before she could reply, and lost 50 to 60 men on the way in. About 12.15 she broke the line near the Fougueux, gave the Santa Ana a broadside and engaged the Indomptable and the San Juan Nepomuceno. From 1 p.m. the Fougueux fell aboard her; the French Achille, the Aigle, the San Justo, the San Leandro and the French Neptune then fired into her in turn. By 2.45 she had lost all three masts and her bowsprit but never struck: a Union jack was held up on a pike. The Polyphemus, Defiance and Swiftsure relieved her after 3.15, and her last boat took possession of the Spanish Argonauta.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 33,
+        "wounded": 93,
+        "casualtyNote": "Official return (Gazette Extraordinary of 27 Nov 1805): 2 officers, 1 petty officer, 22 seamen, 8 marines killed; 3 officers, 3 petty officers, 68 seamen, 19 marines wounded; total 126. James gives the same. Her own muster on 22 Oct found 34 killed (two lieutenants, one midshipman, 31 seamen and marines) and 94 wounded. The Roll gives 127 in all."
+      },
+      "storm": {
+        "summary": "The frigate Naiad took her in tow about 4 p.m. on the 21st. Leaking and pumping, she lost the tow on the afternoon of the 23rd, fell aboard the Naiad that night and drifted towards the shore east of Cape Trafalgar; on the morning of the 24th the Naiad took her in tow again, brought her through the Strait, and she anchored off Gibraltar early that afternoon.",
+        "result": "towed-to-gibraltar",
+        "date": "24 October 1805",
+        "place": "Gibraltar"
+      },
+      "afterwards": "Jury-rigged at Gibraltar, she sailed for England with the Victory in early November 1805; she left the Navy in 1814 (broken up according to Wikipedia, sold according to the Roll).",
+      "facts": [
+        {
+          "field": "name",
+          "value": "Belleisle",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "GB",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "Third rate (74)",
+          "sources": ["nrs2 144 (74)", "james3 459 (only a 74)"],
+          "confidence": "high",
+          "note": "Corbett 355n says she was first placed on the Navy List as an 80."
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "corbett 355 (an exceptionally heavy two-decker)",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.carried",
+          "value": "90",
+          "sources": ["james3 459"],
+          "confidence": "medium",
+          "note": "single source for the total; Corbett 355n gives a different breakdown (see variants)."
+        },
+        {
+          "field": "launched.year",
+          "value": "1794",
+          "sources": [
+            "wp-en:HMS Belleisle (1795) (29 April 1794)",
+            "navypedia-temeraire (launched 29.4.1794)"
+          ],
+          "confidence": "medium",
+          "note": "The Roll says 1793; see variants."
+        },
+        {
+          "field": "launched.place",
+          "value": "Rochefort dockyard",
+          "sources": [
+            "wp-en:HMS Belleisle (1795)",
+            "navypedia-temeraire (Arsenal de Rochefort)"
+          ],
+          "confidence": "medium",
+          "note": "Two modern references; no period source for the yard was found."
+        },
+        {
+          "field": "captain.name",
+          "value": "William Hargood",
+          "sources": ["nrs2 144", "james3 384", "nrs2 237 (his own journal)"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "Captain",
+          "sources": ["nrs2 144", "roll 95"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "not in the official list of killed or wounded",
+          "sources": ["nicolas7 223-224", "navchron14 437-438"],
+          "confidence": "medium"
+        },
+        {
+          "field": "station.formation",
+          "value": "lee column",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "2",
+          "sources": [
+            "nicolas7 151",
+            "james3 394 and 443",
+            "nrs2 238 (her journal: 2 cables from the Royal Sovereign at noon)",
+            "nrs2 246 (Mars's log names Royal Sovereign, Belleisle, Mars, Tonnant in that order)",
+            "roll 121 (the Mars followed the Belleisle)"
+          ],
+          "confidence": "high",
+          "note": "The Gazette list puts her third; see variants."
+        },
+        {
+          "field": "station.of",
+          "value": "15",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151", "corbett 356"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (exchange of places with the Tonnant at 9.20)",
+          "value": "signal at 9.20 to exchange places; then to bear SW of the Royal Sovereign",
+          "sources": [
+            "nrs2 238 (her journal)",
+            "nrs2 202 (Collingwood's journal)",
+            "corbett 371, 374"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (joined 10 October)",
+          "value": "joined the fleet on 10 October",
+          "sources": [
+            "nicolas7 94 (editor's note)",
+            "corbett 357 (arrived after the memorandum)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "battle.summary (broke the line about 12.15)",
+          "value": "about a quarter past noon",
+          "sources": [
+            "james3 406",
+            "nrs2 239 (her journal: 0.13 cut the line astern of a French 80)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (opponents)",
+          "value": "Santa Ana (one broadside), Indomptable, San Juan Nepomuceno, Fougueux (aboard at about 1 p.m.), French Achille, Aigle, San Justo, San Leandro, French Neptune",
+          "sources": [
+            "james3 406-408",
+            "nrs2 239 (her journal, the times of each ship's attack)",
+            "roll 94"
+          ],
+          "confidence": "medium",
+          "note": "Her journal does not name most of the ships; the names are James's."
+        },
+        {
+          "field": "battle.summary (dismasted, never struck)",
+          "value": "mizen 1.10, main 2.10, fore and bowsprit 2.45; colours kept flying",
+          "sources": ["nrs2 239 (her journal)", "james3 407-408", "roll 94"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (took possession of the Argonauta)",
+          "value": "Spanish Argonauta (80)",
+          "sources": ["nrs2 239 (her journal)", "james3 408"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["james3 408", "nrs2 239"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "33",
+          "sources": ["nicolas7 222", "navchron14 437", "james3 409 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "93",
+          "sources": ["nicolas7 222", "navchron14 437", "james3 409 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "towed-to-gibraltar",
+          "sources": [
+            "nrs2 239-240 (her journal: Naiad's tow, anchored off Gibraltar 24 Oct)",
+            "nrs2 304-306 (Naiad's log: tow from 4 p.m. on the 21st, parted 5 p.m. on the 23rd, retaken 7.10 a.m. on the 24th, anchored 1.30 p.m.)",
+            "nrs2 205 (Collingwood: in tow of the Naiad, 22 Oct)",
+            "james3 462 (towed by the Naiad; anchored in the bay the third day after the battle)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "24 October 1805",
+          "sources": [
+            "nrs2 240",
+            "nrs2 304-306 (Naiad's log: tow from 4 p.m. on the 21st, parted 5 p.m. on the 23rd, retaken 7.10 a.m. on the 24th, anchored 1.30 p.m.)",
+            "james3 462"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "Gibraltar",
+          "sources": [
+            "nrs2 240",
+            "nrs2 304-306 (Naiad's log: tow from 4 p.m. on the 21st, parted 5 p.m. on the 23rd, retaken 7.10 a.m. on the 24th, anchored 1.30 p.m.)",
+            "james3 462"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "afterwards",
+          "value": "sailed for England with the Victory early in November 1805; out of the Navy in 1814",
+          "sources": [
+            "nrs2 210 (Collingwood's journal, 5 Nov)",
+            "roll 95 (sold 1814)",
+            "wp-en:HMS Belleisle (1795) (broken up 1814)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "station.note (fifth place; inshore chain)",
+          "value": "given the vacant fifth place of the rear squadron; one of the fast inshore ships",
+          "sources": [
+            "corbett 355 (fifth place)",
+            "corbett 357 (added to the connecting line when she arrived)",
+            "james3 389 (on the evening of the 19th one of six ships sent ahead toward the Straits)"
+          ],
+          "confidence": "medium",
+          "note": "The fifth place is Corbett's inference from the blank in the signed order; the inshore role rests on Corbett, with James showing her among the fast ships sent ahead."
+        },
+        {
+          "field": "storm.summary",
+          "value": "Naiad's tow from about 4 p.m. on 21 Oct; tow lost on the 23rd; taken in tow again on the morning of the 24th; anchored off Gibraltar that afternoon",
+          "sources": [
+            "nrs2 239-240 (her journal)",
+            "nrs2 304-306 (Naiad's log)",
+            "james3 462"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "2 (Royal Sovereign, Belleisle, Mars, Tonnant)",
+              "sources": [
+                "nicolas7 151",
+                "james3 443",
+                "nrs2 238",
+                "nrs2 246",
+                "roll 121"
+              ]
+            },
+            {
+              "value": "3 (Royal Sovereign, Mars, Belleisle, Tonnant)",
+              "sources": [
+                "gazette-15858 p. 1346",
+                "nrs2 273 (Bellerophon's log: the Royal Sovereign followed by Mars, Belleisle and Tonnant)"
+              ]
+            }
+          ],
+          "chosen": "2",
+          "why": "Her own journal (signal at 9.20 to take the Tonnant's place, two cables astern of the flagship at noon), the Mars's log and James's averaged reconstruction agree; the Gazette list was compiled after the battle and is wrong in other places (it puts the Dreadnought last)."
+        },
+        {
+          "field": "launched.year",
+          "readings": [
+            {
+              "value": "1794 (29 April, Rochefort)",
+              "sources": ["wp-en:HMS Belleisle (1795)", "navypedia-temeraire"]
+            },
+            {
+              "value": "1793",
+              "sources": ["roll 93"]
+            }
+          ],
+          "chosen": "1794",
+          "why": "Two modern references give the same precise date from French yard records; the Roll gives only a year."
+        },
+        {
+          "field": "guns.carried",
+          "readings": [
+            {
+              "value": "90",
+              "sources": ["james3 459"]
+            },
+            {
+              "value": "96 (30 x 32-pdr, 30 x 24-pdr, 18 x 9-pdr, 14 x 32-pdr carronades, 4 x 24-pdr)",
+              "sources": ["corbett 355n"]
+            }
+          ],
+          "chosen": "90",
+          "why": "James speaks of her armament at Trafalgar and sets it against the rest of the fleet; Corbett's itemised list carries no date and comes in a note on her first rating as an 80 when she entered British service."
+        },
+        {
+          "field": "battle.killed / battle.wounded",
+          "readings": [
+            {
+              "value": "33 killed, 93 wounded (126)",
+              "sources": [
+                "nicolas7 222",
+                "navchron14 437",
+                "james3 409 and 443"
+              ]
+            },
+            {
+              "value": "34 killed, 94 wounded (her own muster, 22 Oct)",
+              "sources": ["nrs2 240"]
+            },
+            {
+              "value": "127 killed and wounded",
+              "sources": ["roll 94"]
+            },
+            {
+              "value": "33 killed, 94 wounded (127)",
+              "sources": ["wp-en:Order of battle of the Battle of Trafalgar"]
+            }
+          ],
+          "chosen": "33 and 93",
+          "why": "The official return, as for every other ship; the ship's own count a day later differs by one in each column, and the modern table mixes the two."
+        },
+        {
+          "field": "afterwards (how she left the Navy in 1814)",
+          "readings": [
+            {
+              "value": "broken up",
+              "sources": ["wp-en:HMS Belleisle (1795)"]
+            },
+            {
+              "value": "sold",
+              "sources": ["roll 95"]
+            }
+          ],
+          "chosen": "left the Navy in 1814, manner uncertain",
+          "why": "Only two witnesses and they disagree."
+        }
+      ],
+      "notFound": [
+        "A period source for her launch date and yard (James I and Troude for 1795 were not read).",
+        "Whether Hargood was hurt: the official return does not name him (nicolas7 223-224; navchron14 437-438). A modern account (wp-en:William Hargood) says he was badly bruised, but no period source read says so: not James III, the Roll, Marshall's Royal Naval Biography (1823, vol. I part 1, pp. 429-430) or the DNB (1890). The likely source, J. Allen's Memoir of Sir William Hargood (1841), is full view at HathiTrust but its pages sit behind a browser check and were not read."
+      ]
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "nameFull": null,
+      "nation": "GB",
+      "kind": "ship-of-the-line",
+      "rate": "Third rate (74)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Not found for 1805. James says no British 74 except the Belleisle mounted more than 82."
+      },
+      "launched": {
+        "year": 1794,
+        "place": "Deptford Dockyard"
+      },
+      "captain": {
+        "name": "George Duff",
+        "rank": "Captain",
+        "note": "Killed about 1.15 p.m., his head taken off by a shot from the Pluton; Lieutenant William Hennah, the first lieutenant, fought the ship for the rest of the day."
+      },
+      "flag": null,
+      "station": {
+        "formation": "lee column",
+        "place": 3,
+        "of": 15,
+        "squadron": "Collingwood's (lee) column",
+        "note": "At 4 a.m. her log has the Victory WSW, 3 or 4 miles; at daylight the enemy was on her lee beam. At about 10 a.m. (10.05 by her log as printed in NRS II; 9.05 in Nicolas's printing of the same log) the Victory signalled her to lead the lee division (her station in the order of battle, since the Prince had dropped astern), but Collingwood kept the lead. By noon she was third, astern of the Belleisle; the Gazette list puts her second. On paper she was no. 2 of the rear squadron in both orders of sailing (Nicolas's copy and the signed order of 10 October), and one of Duff's inshore ships linking the frigates to the fleet."
+      },
+      "battle": {
+        "summary": "Raked on the way in by the San Juan Nepomuceno, Pluton, Monarca and Algésiras, she tried to cut the line near the San Juan, was headed off by the Pluton and had to luff up to avoid the Santa Ana, leaving her stern open to the Monarca, Algésiras and Fougueux. A shot from the Pluton killed Captain Duff about 1.15; with her braces and rigging cut she was unmanageable until the Tonnant drew the fire off. She took no prize, but about 4 p.m. Villeneuve and his staff were brought aboard her from the Bucentaure.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 29,
+        "wounded": 69,
+        "casualtyNote": "Official return (Gazette Extraordinary of 27 Nov 1805): 1 officer, 3 petty officers, 17 seamen, 8 marines killed; 4 officers, 5 petty officers, 44 seamen, 16 marines wounded; total 98. James gives the same. Her own muster at 9 a.m. on 22 Oct found 27 killed and 71 wounded (same total); the modern Wikipedia order-of-battle table uses 27 and 71."
+      },
+      "storm": {
+        "summary": "Badly wounded aloft, she lost her main topmast early on the 23rd and that evening took the dismasted Royal Sovereign in tow. In the gale of the 25th the tow parted when the flagship's foremast fell; on the 26th the Mars lost her own fore topmast, cut away her sprung foremast, signalled distress and anchored in 24 fathoms near the Royal Sovereign. She rode out the gale at anchor and reached Gibraltar on 2 November.",
+        "result": "survived",
+        "date": "22-31 October 1805 (anchored 26 October)",
+        "place": "at anchor near the Royal Sovereign off Chipiona, north-west of San Lúcar"
+      },
+      "afterwards": "Paid off in 1813 and broken up in 1823 (the Roll says 1823-24).",
+      "facts": [
+        {
+          "field": "name",
+          "value": "Mars",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "GB",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "Third rate (74)",
+          "sources": ["nrs2 144", "wp-en:HMS Mars (1794)"],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "wp-en:HMS Mars (1794) (gundeck and upper gundeck)",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1794",
+          "sources": [
+            "roll 120 (built at Deptford in 1794)",
+            "wp-en:HMS Mars (1794) (25 October 1794)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.place",
+          "value": "Deptford Dockyard",
+          "sources": ["roll 120", "wp-en:HMS Mars (1794)"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "George Duff",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "Captain",
+          "sources": [
+            "nrs2 144",
+            "nicolas7 223 (Gazette: George Duff, Captain)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "killed about 1.15 p.m. by a shot from the Pluton; Lt William Hennah took command",
+          "sources": [
+            "nrs2 246 (Mars's log, 1.15)",
+            "james3 409",
+            "roll 123",
+            "gazette-15858 (Collingwood's dispatch names Duff among the dead)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.formation",
+          "value": "lee column",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "3",
+          "sources": ["nicolas7 151", "james3 409 and 443", "roll 121"],
+          "confidence": "medium",
+          "note": "The Gazette list and the Bellerophon's log put her second; see variants."
+        },
+        {
+          "field": "station.of",
+          "value": "15",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151", "corbett 356"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (no. 2 in the order of sailing; connecting ship)",
+          "value": "second in the rear squadron on paper; one of Duff's inshore squadron",
+          "sources": [
+            "nicolas7 94",
+            "corbett 353 (signed order of 10 Oct)",
+            "corbett 357 (Duff's inshore squadron)",
+            "james3 389 (with the Defence and Agamemnon formed the chain between the Euryalus and the Victory on 19 Oct)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (signal at 10.05 to lead the lee division)",
+          "value": "answered at about 10 (10.05 in NRS II; 9.05 in Nicolas)",
+          "sources": [
+            "nrs2 246 (her log: 10.5)",
+            "nicolas7 166n (the same log: 9.5)",
+            "corbett 374-375 (no time; his sequence fits about 10)"
+          ],
+          "confidence": "medium",
+          "note": "The two prints are of the same log and are not independent; Corbett gives no clock time. See variants."
+        },
+        {
+          "field": "battle.summary (raked; Duff killed; Villeneuve brought aboard)",
+          "value": "see summary",
+          "sources": [
+            "james3 409-410",
+            "nrs2 246 (her log: Villeneuve and the captain of the fleet came aboard at 4)",
+            "roll 121-122"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["james3 410", "nrs2 246"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "29",
+          "sources": ["nicolas7 222", "navchron14 436", "james3 410 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "69",
+          "sources": ["nicolas7 222", "navchron14 436", "james3 410 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (towed the Royal Sovereign; lost fore topmast and foremast; anchored)",
+          "value": "tow 23-25 Oct; anchored 3 p.m. 26 Oct in 24 fathoms",
+          "sources": [
+            "nrs2 247-248 (her log)",
+            "nrs2 200 (Royal Sovereign's log)",
+            "nrs2 207 (Collingwood's journal, 26 Oct)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "survived",
+          "sources": ["nrs2 248", "nrs2 207", "james3 457"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "anchored 26 October",
+          "sources": ["nrs2 248", "nrs2 207"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "at anchor with the Royal Sovereign off Chipiona",
+          "sources": [
+            "nrs2 207 (Collingwood saw the Royal Sovereign, Mars and Téméraire at anchor together)",
+            "nrs2 201 (Royal Sovereign's anchorage off Chipiona)",
+            "james3 457 (on the 28th at anchor NW of San Lúcar with main and mizen masts only, having lost her foremast in the gale)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (reached Gibraltar 2 Nov)",
+          "value": "2 November 1805",
+          "sources": ["nrs2 248 (editor's note)"],
+          "confidence": "medium",
+          "note": "single source; the Gibraltar Chronicle's list of ships just arrived (Supplement of 2 Nov, navchron14-gibchron 486) does not name her, which is no evidence either way."
+        },
+        {
+          "field": "afterwards",
+          "value": "broken up 1823",
+          "sources": ["wp-en:HMS Mars (1794)", "roll 122 (1823-24)"],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "3 (after the Belleisle)",
+              "sources": [
+                "nicolas7 151",
+                "james3 443",
+                "nrs2 238 (Belleisle's journal)",
+                "nrs2 246 (her own log lists Royal Sovereign, Belleisle, Mars, Tonnant)",
+                "roll 121"
+              ]
+            },
+            {
+              "value": "2 (before the Belleisle)",
+              "sources": [
+                "gazette-15858 p. 1346",
+                "nrs2 273 (Bellerophon's log)"
+              ]
+            }
+          ],
+          "chosen": "3",
+          "why": "Her own log and the Belleisle's journal agree that the Belleisle was next astern of the flagship; the Gazette order is a post-battle list."
+        },
+        {
+          "field": "battle.killed / battle.wounded",
+          "readings": [
+            {
+              "value": "29 killed, 69 wounded",
+              "sources": ["nicolas7 222", "navchron14 436", "james3 443"]
+            },
+            {
+              "value": "27 killed, 71 wounded (her muster on 22 Oct)",
+              "sources": [
+                "nrs2 247",
+                "wp-en:Order of battle of the Battle of Trafalgar"
+              ]
+            }
+          ],
+          "chosen": "29 and 69",
+          "why": "The official return; the muster figure probably counts two men differently (the total, 98, is the same)."
+        },
+        {
+          "field": "station.note (time of the signal to lead the lee division)",
+          "readings": [
+            {
+              "value": "10.05",
+              "sources": ["nrs2 246 (her master's log)"]
+            },
+            {
+              "value": "9.05",
+              "sources": ["nicolas7 166n (the same log)"]
+            },
+            {
+              "value": "no clock time: a quarter of an hour after Nelson ordered her astern of the Royal Sovereign, both after Collingwood's 9.20 exchange signal, with his point-to-starboard signal (9.40 by the Belleisle) between",
+              "sources": ["corbett 374-375", "nrs2 238 (Belleisle's journal)"]
+            }
+          ],
+          "chosen": "about 10.05",
+          "why": "One of the two prints of the same log is a misprint by an hour; Corbett's order of the signals rules out 9.05, which would fall before the 9.20 and 9.40 signals that he puts first."
+        }
+      ],
+      "notFound": [
+        "guns.carried for October 1805.",
+        "A second source for her arrival at Gibraltar on 2 November: only the NRS II 248 editor's note. Not in Collingwood's journal (NRS II 209-211), James III 457-462, the Roll, or the Gibraltar Chronicle extract of 2 Nov reprinted in Naval Chronicle XIV 485-486."
+      ]
+    },
+    {
+      "id": "tonnant",
+      "name": "Tonnant",
+      "nameFull": null,
+      "nation": "GB",
+      "kind": "ship-of-the-line",
+      "rate": "Third rate (80), a captured French two-decker",
+      "decks": 2,
+      "guns": {
+        "rated": 80,
+        "carried": 90,
+        "note": "James: rated 80 but mounted 90, with 18-pdrs in place of 24-pdrs on the main deck because of her age. Wikipedia's British armament list (date not given) totals 84 (32 x 32-pdr, 34 x 18-pdr, 18 x 32-pdr carronades)."
+      },
+      "launched": {
+        "year": 1789,
+        "place": "Toulon dockyard (as the French Tonnant; taken at the Nile, 1798)"
+      },
+      "captain": {
+        "name": "Charles Tyler",
+        "rank": "Captain",
+        "note": "Severely wounded (a musket ball in the right thigh, per the Roll) between about 1.20 and 1.40 p.m. depending on the log; Lieutenant John Bedford took command."
+      },
+      "flag": null,
+      "station": {
+        "formation": "lee column",
+        "place": 4,
+        "of": 15,
+        "squadron": "Collingwood's (lee) column",
+        "note": "Her journal has the enemy ESE at daylight. She was Collingwood's appointed second astern, but at 9.20 the Royal Sovereign ordered her and the Belleisle to exchange places because she could not keep up (about two knots, by her log as read by Corbett). About noon she was fourth, astern of the Belleisle and the Mars; all lists agree. On paper she was no. 4 of the rear squadron in both orders of sailing, Collingwood's next astern."
+      },
+      "battle": {
+        "summary": "She opened fire about 12.15 and about 12.45 cut through astern of the Monarca, which struck to her but later rehoisted her colours. Steering hard to block the Algésiras (Rear-Admiral Magon's flagship), she ran her aboard; the two ships stayed locked together, the French boarders were beaten off, and the Algésiras struck about 2.10-2.15 p.m. to Lieutenant Charles Bennett's party. About the same time the San Juan Nepomuceno hailed that she surrendered (before the Algésiras by the Tonnant's log, a quarter of an hour after by James), but the Tonnant's boat swamped and the Dreadnought secured her later. The Tonnant lost all three topmasts and her main yard.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 26,
+        "wounded": 50,
+        "casualtyNote": "Her return was not received in time for the first two printed returns (the partial return of 16 Nov 1805 does not list her; the full abstract of 27 Nov marks her 'not received'); the later Gazette printed by Nicolas gives 1 petty officer, 16 seamen, 9 marines killed and 2 officers, 2 petty officers, 30 seamen, 16 marines wounded (total 76). James and the Roll agree."
+      },
+      "storm": {
+        "summary": "Dismasted aloft, she was taken in tow by the Spartiate on the morning of the 22nd, after the Spartiate had failed to pass a hawser on the evening of the 21st, and she kept with the fleet through the gale. Her prize, the Algésiras, drifted away with Lieutenant Charles Bennett and about fifty of her men aboard; on the evening of the 22nd the French crew took the ship back without bloodshed and brought her into Cádiz, and Bennett's party was later returned to the fleet in a French frigate under a flag of truce. On the 27th Collingwood ordered the Prince to tow her to Gibraltar, where she anchored on the 28th.",
+        "result": "towed-to-gibraltar",
+        "date": "28 October 1805",
+        "place": "Gibraltar"
+      },
+      "afterwards": "Served on until 1818 and was broken up at Plymouth in 1821.",
+      "facts": [
+        {
+          "field": "name",
+          "value": "Tonnant",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "GB",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "Third rate (80)",
+          "sources": ["nrs2 144 (80)", "james3 459 (rated 80)"],
+          "confidence": "medium",
+          "note": "The sources give the 80-gun rating; 'third rate' is the British class for two-decked 80s and is stated in neither of these two."
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "wp-en:HMS Tonnant (lower and upper deck armament)",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "80",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.carried",
+          "value": "90",
+          "sources": ["james3 459"],
+          "confidence": "medium",
+          "note": "single source; see variants."
+        },
+        {
+          "field": "launched.year",
+          "value": "1789",
+          "sources": [
+            "wp-en:HMS Tonnant (24 October 1789)",
+            "wp-fr:Tonnant (1789) (built 1787-1789)"
+          ],
+          "confidence": "medium",
+          "note": "The Roll says 1791-92; see variants."
+        },
+        {
+          "field": "launched.place",
+          "value": "Toulon",
+          "sources": ["roll 85", "wp-en:HMS Tonnant", "wp-fr:Tonnant (1789)"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "Charles Tyler",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "Captain",
+          "sources": [
+            "nrs2 144",
+            "nicolas7 223 (Gazette: Charles Tyler, Captain)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "severely wounded; Lt John Bedford took command",
+          "sources": [
+            "james3 411",
+            "nicolas7 223 (Gazette list of wounded)",
+            "nrs2 237 (her journal)",
+            "roll 87-88"
+          ],
+          "confidence": "high",
+          "note": "Time varies: 1.20 (her log in Nicolas VII 167), 1.30 (her journal, NRS II 237), about 1.40 (James)."
+        },
+        {
+          "field": "station.formation",
+          "value": "lee column",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "4",
+          "sources": [
+            "gazette-15858 p. 1346",
+            "nicolas7 151",
+            "james3 443",
+            "roll 86 (the fourth ship in the lee column)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.of",
+          "value": "15",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151", "corbett 356"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (exchange with the Belleisle)",
+          "value": "at 9.20, because she could not keep up",
+          "sources": [
+            "nrs2 202 (Collingwood's journal)",
+            "nrs2 238 (Belleisle's journal)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (no. 4 on paper)",
+          "value": "fourth of the rear squadron",
+          "sources": [
+            "nicolas7 94",
+            "corbett 353 (signed order of 10 Oct)",
+            "corbett 371 (his true second, the Tonnant)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (Monarca struck, later rehoisted)",
+          "value": "struck about 1.07 by the Spartiate's log; rehoisted",
+          "sources": [
+            "james3 410-411",
+            "nicolas7 167-168 (Spartiate's log)",
+            "roll 86"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "battle.summary (Algésiras struck to her)",
+          "value": "about 2.10-2.15 p.m., Lt Charles Bennett took possession",
+          "sources": [
+            "james3 411",
+            "nrs2 237 (her journal: 2.10, an admiral's ship struck)",
+            "nicolas7 167 (her log: about 2.05 Bennett boarded)",
+            "roll 86, 88"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (San Juan Nepomuceno hailed surrender; boat swamped; secured by Dreadnought)",
+          "value": "see summary",
+          "sources": [
+            "nicolas7 167n (her log: 1.50 the Spanish ship struck and answered Mr Clements's hail; 2.05 Lieutenant Bennett boarded the Algésiras)",
+            "james3 411-412 (the San Juan hailed a quarter of an hour after the Algésiras struck at about 2.15; Lieutenant Benjamin Clement sent in the jolly-boat)",
+            "roll 86"
+          ],
+          "confidence": "high",
+          "note": "The order of the two surrenders differs between her log and James; see variants."
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["james3 412", "nrs2 237"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "26",
+          "sources": ["nicolas7 222", "james3 412 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "50",
+          "sources": ["nicolas7 222", "james3 412 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (Spartiate's tow)",
+          "value": "taken in tow by the Spartiate at 10 a.m. on 22 Oct (Spartiate's clock), after a failed attempt at 8.40 p.m. on the 21st",
+          "sources": [
+            "nicolas7 169n (Spartiate's log)",
+            "nicolas7 167n (Tonnant's log: on the morning of the 22nd the Spartiate took us in tow)",
+            "nrs2 205 (Collingwood's journal, 22 Oct: the Tonnant in tow of the Spartiate)"
+          ],
+          "confidence": "high",
+          "note": "Lieutenant Salmon's journal (nrs2 237) puts it at 10.30 p.m. on the 21st; see variants."
+        },
+        {
+          "field": "storm.result",
+          "value": "towed-to-gibraltar",
+          "sources": [
+            "nrs2 207 (Collingwood's journal, 27 Oct: Prince to tow her to Gibraltar)",
+            "nrs2 237 (editor's note: anchored at Gibraltar 28 Oct)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.date",
+          "value": "28 October 1805",
+          "sources": ["nrs2 237 (editor's note)"],
+          "confidence": "medium",
+          "note": "single source for the date (the NRS editor); the order to tow her there on the 27th is in Collingwood's journal, and the Gibraltar Chronicle of 2 Nov reports the Prince, her tow, come in (navchron14-gibchron 486) without naming her. The Polyphemus's log for the morning of the 28th (nrs2 296) records an order to stay by the Tonnant, so she may still have been at sea at daylight that day."
+        },
+        {
+          "field": "storm.place",
+          "value": "Gibraltar",
+          "sources": ["nrs2 207", "nrs2 237"],
+          "confidence": "medium"
+        },
+        {
+          "field": "afterwards",
+          "value": "broken up at Plymouth, 1821",
+          "sources": ["roll 87", "wp-en:HMS Tonnant", "wp-fr:Tonnant (1789)"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (the Algésiras)",
+          "value": "her prize Algésiras, with Lt Charles Bennett and about 50 men aboard, was retaken by her own crew on the evening of 22 Oct and reached Cádiz; the British party was sent back under a flag of truce",
+          "sources": [
+            "james3 pp. 453-454",
+            "desbriere-annexes pp. 237-238 (Philibert)"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "launched.year",
+          "readings": [
+            {
+              "value": "1789",
+              "sources": ["wp-en:HMS Tonnant", "wp-fr:Tonnant (1789)"]
+            },
+            {
+              "value": "1791-92",
+              "sources": ["roll 85"]
+            }
+          ],
+          "chosen": "1789",
+          "why": "Two modern references built on French yard records agree; the Roll's dates are probably her completion or first commission."
+        },
+        {
+          "field": "guns.carried",
+          "readings": [
+            {
+              "value": "90",
+              "sources": ["james3 459"]
+            },
+            {
+              "value": "84 (British establishment, date not given)",
+              "sources": ["wp-en:HMS Tonnant"]
+            }
+          ],
+          "chosen": "90",
+          "why": "James speaks of her state at Trafalgar; the Wikipedia list is undated."
+        },
+        {
+          "field": "captain.note (time Tyler was wounded)",
+          "readings": [
+            {
+              "value": "1.20 p.m.",
+              "sources": ["nicolas7 167 (her log)"]
+            },
+            {
+              "value": "1.30 p.m.",
+              "sources": ["nrs2 237 (Lt Salmon's journal)"]
+            },
+            {
+              "value": "about 1.40 p.m.",
+              "sources": ["james3 411"]
+            }
+          ],
+          "chosen": "about 1.20-1.40 p.m.",
+          "why": "Ships' clocks differ; no reason to prefer one."
+        },
+        {
+          "field": "storm.summary (when the Spartiate took her in tow)",
+          "readings": [
+            {
+              "value": "10.30 p.m., 21 Oct",
+              "sources": ["nrs2 237 (Lt Salmon's journal)"]
+            },
+            {
+              "value": "morning of 22 Oct: 10 a.m. by the Spartiate, after the hawser could not be passed at 8.40 p.m. on the 21st",
+              "sources": [
+                "nicolas7 169n (Spartiate's log)",
+                "nicolas7 167n (Tonnant's log)"
+              ]
+            }
+          ],
+          "chosen": "the morning of the 22nd, after a failed attempt on the evening of the 21st",
+          "why": "Both ships' logs agree on the morning of the 22nd; the journal's 10.30 p.m. is probably the failed first attempt."
+        },
+        {
+          "field": "battle.summary (order of the San Juan's and the Algésiras's surrenders)",
+          "readings": [
+            {
+              "value": "the San Juan first: struck at 1.50 and answered the hail; Bennett boarded the Algésiras at 2.05",
+              "sources": ["nicolas7 167n (her log)"]
+            },
+            {
+              "value": "the Algésiras first, about 2.15; the San Juan hailed a quarter of an hour later",
+              "sources": [
+                "james3 411-412",
+                "nicolas7 169-170 (text taken from James)"
+              ]
+            }
+          ],
+          "chosen": "about the same time; the order left open",
+          "why": "Her own log is the primary witness but is brief and kept by her own clock; James wrote from several logs. The Dreadnought's log has the San Juan strike at 2 by her clock (nrs2 235), which fits either. The card should say \"about the same time\"."
+        }
+      ],
+      "notFound": [
+        "A second, independent source for her arrival at Gibraltar on 28 October: the Prince's log in NRS II stops on 24 Oct; not in James III 457-462, the Roll or Wikipedia; the Gibraltar Chronicle extract of 2 Nov (Naval Chronicle XIV 485-486) names the Prince but not the Tonnant.",
+        "A source stating 'third rate' for her in 1805 in so many words."
+      ]
+    },
+    {
+      "id": "bellerophon",
+      "name": "Bellerophon",
+      "nameFull": null,
+      "nation": "GB",
+      "kind": "ship-of-the-line",
+      "rate": "Third rate (74)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Not found for 1805. James calls her one of the smallest 74s in the fleet; Wikipedia gives a 74-gun establishment with 18-pdrs on the upper deck."
+      },
+      "launched": {
+        "year": 1786,
+        "place": "Graves's private yard, Frindsbury, near Rochester"
+      },
+      "captain": {
+        "name": "John Cooke",
+        "rank": "Captain",
+        "note": "Killed at 1.11 p.m. by musket fire from the Aigle; the master, Edward Overton, fell at 1.05. Lieutenant William Pryce Cumby took command."
+      },
+      "flag": null,
+      "station": {
+        "formation": "lee column",
+        "place": 5,
+        "of": 15,
+        "squadron": "Collingwood's (lee) column",
+        "note": "Her journal has the enemy ENE at daylight. She bore down as the Tonnant's second astern but some distance behind her in the light wind, and broke the line about fifteen minutes after the Tonnant. All lists put her fifth. On paper she was no. 5 of the rear squadron in Nicolas's undated copy of the order of sailing, and no. 6 in the signed order of 10 October (where no. 5 was blank) and in Corbett's probable battle order."
+      },
+      "battle": {
+        "summary": "She opened fire about 12.20 and passed through the line about 12.30: under the Monarca's stern by James, astern of the Bahama by the Bahama's own report and Desbrière. Luffing up to engage, she fell aboard the French Aigle with her fore yard locked in the Aigle's main yard, while the Monarca, Montañés, Bahama and French Swiftsure also fired into her. The Aigle's musketry and grenades swept her upper decks; her master and Captain Cooke were killed. The Aigle dropped away about 1.40, and the Monarca struck to the Bellerophon, which took possession about 3 p.m.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 27,
+        "wounded": 123,
+        "casualtyNote": "Official return (Gazette Extraordinary of 27 Nov 1805): 2 officers, 1 petty officer, 20 seamen, 4 marines killed; 2 officers, 4 petty officers, 97 seamen, 20 marines wounded; total 150. James gives the same. Her own muster on 25 Oct found 28 killed and 127 wounded (155), which the modern Wikipedia table uses. The Roll gives 132 killed and wounded (read on the page image)."
+      },
+      "storm": {
+        "summary": "She cleared her wreckage and set up a jury main topmast on the 23rd, and that afternoon took the prize San Agustín in tow; she rode out the gale under her own sail and anchored in Gibraltar Bay on the 28th.",
+        "result": "reached-gibraltar",
+        "date": "28 October 1805",
+        "place": "Gibraltar"
+      },
+      "afterwards": "Napoleon surrendered aboard her off Rochefort in July 1815; later a convict hulk renamed Captivity (1824 per Wikipedia, 1826 per the Roll), broken up in the 1830s.",
+      "facts": [
+        {
+          "field": "name",
+          "value": "Bellerophon",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "GB",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "Third rate (74)",
+          "sources": ["nrs2 144", "wp-en:HMS Bellerophon (1786)"],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "wp-en:HMS Bellerophon (1786)",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1786",
+          "sources": [
+            "roll 197",
+            "wp-en:HMS Bellerophon (1786) (6 or 7 October 1786)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.place",
+          "value": "Frindsbury, near Rochester (private yard of Graves & Co.)",
+          "sources": [
+            "roll 197",
+            "wp-en:HMS Bellerophon (1786) (Edward Greaves and Company, Frindsbury)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "John Cooke",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "Captain",
+          "sources": [
+            "nrs2 144",
+            "nicolas7 223 (Gazette: John Cooke (1st) Captain)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "killed 1.11 p.m.; Lt William Pryce Cumby took command",
+          "sources": [
+            "nrs2 273 (her journal, signed by Cumby)",
+            "james3 413-414",
+            "gazette-15858 (dispatch names Cooke among the dead)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.formation",
+          "value": "lee column",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "5",
+          "sources": [
+            "gazette-15858 p. 1346",
+            "nicolas7 151",
+            "james3 413 and 443",
+            "nrs2 265 (Colossus took station between the Bellerophon and the Achille)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.of",
+          "value": "15",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151", "corbett 356"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (order of sailing)",
+          "value": "no. 5 (Nicolas's copy); no. 6 (signed order of 10 Oct; Corbett's probable order)",
+          "sources": ["nicolas7 94", "corbett 353", "corbett 354"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (through the line; foul of the Aigle; Monarca struck to her)",
+          "value": "see summary",
+          "sources": [
+            "nrs2 272-274 (her two journals)",
+            "james3 413-414",
+            "roll 200"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["james3 414", "nrs2 273-274"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "27",
+          "sources": ["nicolas7 222", "navchron14 436", "james3 414 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "123",
+          "sources": ["nicolas7 222", "navchron14 436", "james3 414 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (jury topmast; San Agustín in tow 23 Oct)",
+          "value": "see summary",
+          "sources": [
+            "nrs2 274 (her journal: bore up per signal in the afternoon and took the San Agustín in tow; prize in tow at 7)",
+            "nrs2 268 (Leviathan's log: had the San Agustín in tow from the morning of the 23rd and cast her off at 4 p.m. to close the enemy)"
+          ],
+          "confidence": "medium",
+          "note": "The Leviathan's log corroborates indirectly: it shows the prize cast loose that afternoon, just when the Bellerophon took her in tow."
+        },
+        {
+          "field": "storm.result",
+          "value": "reached-gibraltar",
+          "sources": [
+            "nrs2 274 (editor's note)",
+            "wp-en:HMS Bellerophon (1786)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.date",
+          "value": "28 October 1805",
+          "sources": ["nrs2 274", "wp-en:HMS Bellerophon (1786)"],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.place",
+          "value": "Gibraltar Bay",
+          "sources": ["nrs2 274", "wp-en:HMS Bellerophon (1786)"],
+          "confidence": "medium"
+        },
+        {
+          "field": "afterwards",
+          "value": "Napoleon's surrender aboard her, 15 July 1815; hulk renamed Captivity; broken up in the 1830s",
+          "sources": ["roll 200-201", "wp-en:HMS Bellerophon (1786)"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "enemy ENE at daylight; broke the line about a quarter of an hour after the Tonnant",
+          "sources": [
+            "nrs2 272 (her journal: the enemy ENE at daylight)",
+            "james3 413 (full 15 minutes after the Tonnant)",
+            "nrs2 273 (her journal: 12.30 passing through the line)"
+          ],
+          "confidence": "medium"
+        }
+      ],
+      "variants": [
+        {
+          "field": "battle.killed / battle.wounded",
+          "readings": [
+            {
+              "value": "27 killed, 123 wounded (150)",
+              "sources": [
+                "nicolas7 222",
+                "navchron14 436",
+                "james3 414 and 443"
+              ]
+            },
+            {
+              "value": "28 killed, 127 wounded (155), her muster on 25 Oct",
+              "sources": [
+                "nrs2 274",
+                "wp-en:Order of battle of the Battle of Trafalgar"
+              ]
+            },
+            {
+              "value": "132 killed and wounded",
+              "sources": ["roll 200 (checked on the page image)"]
+            }
+          ],
+          "chosen": "27 and 123",
+          "why": "The official return, as for every other ship; the later muster probably adds men who died of wounds or were found wounded after the return was made."
+        },
+        {
+          "field": "afterwards (renamed Captivity; broken up)",
+          "readings": [
+            {
+              "value": "renamed 1824; broken up 1836",
+              "sources": ["wp-en:HMS Bellerophon (1786)"]
+            },
+            {
+              "value": "renamed 1826; broken up 1834",
+              "sources": ["roll 201"]
+            }
+          ],
+          "chosen": "kept vague: 1820s / 1830s",
+          "why": "Two witnesses disagree on both dates."
+        },
+        {
+          "field": "battle.summary (time she fell aboard the Aigle)",
+          "readings": [
+            {
+              "value": "12.35 p.m.",
+              "sources": ["nrs2 273 (her journals)"]
+            },
+            {
+              "value": "about 12.50 p.m.",
+              "sources": ["james3 413"]
+            }
+          ],
+          "chosen": "between 12.35 and 12.50",
+          "why": "Her own clock against James's averaged time."
+        },
+        {
+          "field": "launched.place (builder's name)",
+          "readings": [
+            {
+              "value": "Graves & Co., Frindsbury, near Rochester",
+              "sources": ["roll 197"]
+            },
+            {
+              "value": "Edward Greaves and Company, Frindsbury",
+              "sources": ["wp-en:HMS Bellerophon (1786)"]
+            }
+          ],
+          "chosen": "Frindsbury, near Rochester; the firm's name is spelt Graves by the Roll and Greaves by the modern reference",
+          "why": "Both agree on the yard and differ only in the spelling of the builder's name; no period document read settles it."
+        },
+        {
+          "field": "battle.summary (where she broke through)",
+          "readings": [
+            {
+              "value": "astern of the Bahama, between her and the Aigle, which fell aboard the British ship and left the Bahama's stern open to her fire",
+              "sources": [
+                "desbriere-annexes pp. 369–370 (the Bahama's report, Ramery)",
+                "desbriere p. 202"
+              ]
+            },
+            {
+              "value": "under the stern of the Monarca, as she dropped away from the Tonnant; the Bahama fired into the Bellerophon from athwart her stern",
+              "sources": ["james3 p. 413"]
+            },
+            {
+              "value": "astern of an unnamed Spanish two-decker; then foul of the Aigle, with the Monarca on her larboard bow",
+              "sources": [
+                "nrs2 p. 273 (Bellerophon's journal)",
+                "nrs2 pp. 324–325 (log extract in Walker's letter)"
+              ]
+            }
+          ],
+          "chosen": "both given: astern of the Bahama by her own report and Desbrière, under the Monarca's stern by James",
+          "why": "The Bellerophon's own journal does not name the ship. The Bahama's report and the French reports Desbrière used put the break next ahead of the Aigle; James puts it at the Monarca, which had sagged to leeward close by. Neither can be set aside."
+        }
+      ],
+      "notFound": ["guns.carried for October 1805."]
+    },
+    {
+      "id": "colossus",
+      "name": "Colossus",
+      "nameFull": null,
+      "nation": "GB",
+      "kind": "ship-of-the-line",
+      "rate": "Third rate (74)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Not found for October 1805. James (III 459) says that no British 74 at Trafalgar except the Belleisle mounted more than 82 guns, six of them light poop carronades; Wikipedia's undated description of her armament also comes to 82 (64 long guns and 18 carronades). An upper bound, not a count."
+      },
+      "launched": {
+        "year": 1803,
+        "place": "Deptford Dockyard"
+      },
+      "captain": {
+        "name": "James Nicoll Morris",
+        "rank": "Captain",
+        "note": "Wounded above the knee early in his fight with the Argonaute; he stayed on deck with a tourniquet until the end of the action and was landed at Gibraltar some days later."
+      },
+      "flag": null,
+      "station": {
+        "formation": "lee column",
+        "place": 6,
+        "of": 15,
+        "squadron": "Collingwood's (lee) column",
+        "note": "At daylight her journal has the enemy ESE, 6 miles, and the rest of the British fleet on her weather bow: as one of the inshore ships she had to make all sail to close her column. At 12.10 she took her station between the Bellerophon and the Achille. All lists put her sixth. On paper she was no. 6 of the rear squadron in Nicolas's undated copy, and no. 7 in the signed order of 10 October and in Corbett's probable order; she was one of Duff's inshore squadron."
+      },
+      "battle": {
+        "summary": "Under fire from the allied rear from about 12.50, she passed the French Swiftsure about 1 p.m. and, blinded by smoke, ran alongside the French Argonaute, whose fire she silenced in about ten minutes; the Argonaute then drew off. She fought the Swiftsure and the Spanish Bahama together; about 3 p.m. the Bahama struck as her mast fell, and the Swiftsure, raked by the Colossus and then by the Orion, signalled surrender. The Colossus lost her mizenmast and had the heaviest loss in the British fleet.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 40,
+        "wounded": 160,
+        "casualtyNote": "Official return (Gazette Extraordinary of 27 Nov 1805): 1 officer, 31 seamen, 8 marines killed; 5 officers, 9 petty officers, 115 seamen, 31 marines wounded; total 200, the highest of any British ship. James and the Roll agree, as does Wikipedia's order-of-battle table, which notes that a modern compilation (Broadside, 2012) gives 46 killed. No muster of her own was found."
+      },
+      "storm": {
+        "summary": "The Agamemnon took her in tow on the evening of the 21st. She cut away her badly wounded mainmast (on the 23rd by her journal, the night after the battle by James), the tow parted once and was passed again, and her people worked at the pumps; towed through the gale, she anchored off the Mole at Gibraltar on the 28th.",
+        "result": "towed-to-gibraltar",
+        "date": "28 October 1805",
+        "place": "Gibraltar"
+      },
+      "afterwards": "Broken up in 1826 (Wikipedia) or 1827 at Chatham (the Roll).",
+      "facts": [
+        {
+          "field": "name",
+          "value": "Colossus",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "GB",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "Third rate (74)",
+          "sources": ["nrs2 144", "wp-en:HMS Colossus (1803)"],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "wp-en:HMS Colossus (1803)",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.note (at most 82)",
+          "value": "at most 82 including six poop carronades; the number carried in 1805 not found",
+          "sources": [
+            "james3 459",
+            "wp-en:HMS Colossus (1803) (armament: 28 x 32-pdr, 30 x 24-pdr, 6 x 24-pdr guns; 10 x 32-pdr, 2 x 24-pdr and 6 x 18-pdr carronades; undated)"
+          ],
+          "confidence": "medium",
+          "note": "James gives a ceiling for all the British 74s, not a figure for her; Wikipedia's list is not dated to 1805."
+        },
+        {
+          "field": "launched.year",
+          "value": "1803",
+          "sources": [
+            "roll 166 (23 April 1803)",
+            "wp-en:HMS Colossus (1803) (23 April 1803)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.place",
+          "value": "Deptford Dockyard",
+          "sources": [
+            "roll 166",
+            "wp-en:HMS Colossus (1803) (laid down at Deptford)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "James Nicoll Morris",
+          "sources": ["nrs2 144", "james3 384", "nrs2 265 (his own journal)"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "Captain",
+          "sources": [
+            "nrs2 144",
+            "nicolas7 224 (Gazette: James N. Morris, Captain, wounded)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "wounded above the knee; stayed on deck; landed at Gibraltar some days later",
+          "sources": [
+            "james3 415-416 and note",
+            "roll 168",
+            "navchron14 438 (Gazette list of wounded)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.formation",
+          "value": "lee column",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "6",
+          "sources": [
+            "gazette-15858 p. 1346",
+            "nicolas7 151",
+            "james3 443",
+            "nrs2 265 (her journal: station between Bellerophon and Achille at 12.10)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.of",
+          "value": "15",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151", "corbett 356"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (order of sailing)",
+          "value": "no. 6 (Nicolas's copy); no. 7 (signed order of 10 Oct; Corbett's probable order); one of Duff's four inshore ships",
+          "sources": [
+            "nicolas7 94",
+            "corbett 353-354",
+            "corbett 357",
+            "james3 389 (repeated the signal that the enemy was at sea, 19 Oct)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (Argonaute, then Swiftsure and Bahama; both surrendered)",
+          "value": "see summary",
+          "sources": [
+            "nrs2 265-266 (her journal: alongside 'one of the French ships', then the Swiftsure and a Spaniard)",
+            "james3 415-416 (the Argonaute)",
+            "roll 166-167 (the Swiftsure and Bahama; it names the ship she ran aboard as the Spanish 80-gun Argonauta, a confusion with the French Argonaute)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["james3 415-416", "nrs2 266"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "40",
+          "sources": [
+            "nicolas7 222",
+            "navchron14 437",
+            "james3 416 and 443",
+            "roll 166"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "160",
+          "sources": [
+            "nicolas7 222",
+            "navchron14 437",
+            "james3 416 and 443",
+            "roll 166"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (Agamemnon's tow)",
+          "value": "Agamemnon from 21 Oct",
+          "sources": [
+            "nrs2 266 (her journal)",
+            "nrs2 301-302 (Agamemnon's log)",
+            "nrs2 205 (Collingwood's journal, 22 Oct)",
+            "wp-en:HMS Colossus (1803)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "towed-to-gibraltar",
+          "sources": [
+            "nrs2 266 (her journal: anchored abreast of the Mole, 28 Oct)",
+            "james3 416n (Morris landed at Gibraltar)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.date",
+          "value": "28 October 1805",
+          "sources": ["nrs2 266 (her journal)"],
+          "confidence": "medium",
+          "note": "single source for the date; the OCR reads '2%th', which the same volume uses for the 28th."
+        },
+        {
+          "field": "storm.place",
+          "value": "Gibraltar",
+          "sources": ["nrs2 266", "james3 416n", "roll 168"],
+          "confidence": "high"
+        },
+        {
+          "field": "afterwards",
+          "value": "broken up 1826 or 1827",
+          "sources": [
+            "wp-en:HMS Colossus (1803) (8 February 1826)",
+            "roll 167 (Chatham, 1827)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "station.note",
+          "value": "at daylight the enemy ESE 6 miles and the British fleet on her weather bow; at 12.10 in station between the Bellerophon and the Achille",
+          "sources": [
+            "nrs2 265 (her journal)",
+            "corbett 357 (one of Duff's inshore ships)",
+            "james3 389 (repeated the signal that the enemy was at sea, 19 Oct)"
+          ],
+          "confidence": "medium",
+          "note": "Her daylight position is from her own journal only; the other two sources support her inshore role."
+        }
+      ],
+      "variants": [
+        {
+          "field": "battle.summary (which mast fell when the Bahama struck)",
+          "readings": [
+            {
+              "value": "her mizenmast",
+              "sources": ["nrs2 265 (Colossus's journal)"]
+            },
+            {
+              "value": "her mainmast",
+              "sources": ["james3 415"]
+            }
+          ],
+          "chosen": "left unstated in the summary ('as her mast fell')",
+          "why": "Two witnesses differ and the detail is not needed."
+        },
+        {
+          "field": "battle.summary (who took possession of the Bahama)",
+          "readings": [
+            {
+              "value": "the Colossus sent Lt Huish, who brought back the Swiftsure's captain and the Bahama's second captain",
+              "sources": ["nrs2 266 (Colossus's journal)"]
+            },
+            {
+              "value": "taken possession of by the Bellerophon about the same time as the Monarca",
+              "sources": ["james3 414", "wp-en:HMS Bellerophon (1786)"]
+            }
+          ],
+          "chosen": "the Bahama struck to the Colossus; possession not attributed",
+          "why": "Both sources agree she struck to the Colossus's fire; who boarded her first is disputed."
+        },
+        {
+          "field": "afterwards",
+          "readings": [
+            {
+              "value": "broken up 8 February 1826",
+              "sources": ["wp-en:HMS Colossus (1803)"]
+            },
+            {
+              "value": "broken up at Chatham in 1827",
+              "sources": ["roll 167"]
+            }
+          ],
+          "chosen": "1826 or 1827",
+          "why": "Two witnesses only, and they differ."
+        },
+        {
+          "field": "storm.summary (when she cut away her mainmast)",
+          "readings": [
+            {
+              "value": "during the night after the battle",
+              "sources": ["james3 415"]
+            },
+            {
+              "value": "2 p.m. on the 23rd",
+              "sources": ["nrs2 266 (her own journal)"]
+            }
+          ],
+          "chosen": "the 23rd, by her own journal",
+          "why": "The ship's own record is the better witness for an event aboard her."
+        },
+        {
+          "field": "battle.summary (the ship she ran alongside)",
+          "readings": [
+            {
+              "value": "the French Argonaute (74)",
+              "sources": [
+                "james3 415-416",
+                "nrs2 265 (her journal: one of the French ships)"
+              ]
+            },
+            {
+              "value": "the Spanish Argonauta (80)",
+              "sources": ["roll 167"]
+            }
+          ],
+          "chosen": "the French Argonaute",
+          "why": "Her own journal says the ship was French, and James names the Argonaute; the Spanish Argonauta was taken in this fight by the Belleisle and the British Achille (see the group notes), and the Roll has mixed up the two names."
+        },
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "40",
+              "sources": [
+                "nicolas7 222",
+                "navchron14 437",
+                "james3 416 and 443",
+                "roll 166"
+              ]
+            },
+            {
+              "value": "46",
+              "sources": [
+                "wp-en:Order of battle of the Battle of Trafalgar (footnote citing the modern compilation Broadside, 2012; not read)"
+              ]
+            }
+          ],
+          "chosen": "40",
+          "why": "The official return and James agree; the 46 is a single modern reading whose basis was not seen."
+        }
+      ],
+      "notFound": [
+        "guns.carried for October 1805.",
+        "Her own muster of killed and wounded (her journal in NRS II gives none)."
+      ]
+    },
+    {
+      "id": "achille-gb",
+      "name": "Achille",
+      "nameFull": null,
+      "nation": "GB",
+      "kind": "ship-of-the-line",
+      "rate": "Third rate (74)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Not found for 1805."
+      },
+      "launched": {
+        "year": 1798,
+        "place": "Cleverley's yard, Gravesend"
+      },
+      "captain": {
+        "name": "Richard King",
+        "rank": "Captain",
+        "note": "Not named among the killed or wounded in the official return. He became a baronet only in November 1806, when he succeeded his father (who died on 7 November 1806)."
+      },
+      "flag": null,
+      "station": {
+        "formation": "lee column",
+        "place": 7,
+        "of": 15,
+        "squadron": "Collingwood's (lee) column",
+        "note": "Her log has the combined fleet east at daylight. A good sailer, she came down close astern of the Colossus and was in action a few minutes after her. All lists put her seventh. On paper she was no. 7 of the rear squadron in Nicolas's undated copy, and no. 8 in the signed order of 10 October and in Corbett's probable order."
+      },
+      "battle": {
+        "summary": "In action from about 12.15 by her log, she passed astern of the Montañés and engaged her from leeward until the Spaniard sheered off. Making for the dismasted Belleisle, she met the Spanish Argonauta and fought her for about an hour until the Argonauta ceased fire. The French Achille then fired into her in passing, and the French Berwick ranged up between her and the Argonauta; after more than an hour of close action the Berwick struck and the Achille took possession of her.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 13,
+        "wounded": 59,
+        "casualtyNote": "Official return (Gazette Extraordinary of 27 Nov 1805): 1 petty officer, 6 seamen, 6 marines killed; 4 officers, 4 petty officers, 37 seamen, 14 marines wounded; total 72. Her master's log (23 Oct) gives the same 13 and 59; James, the Roll and Wikipedia agree."
+      },
+      "storm": {
+        "summary": "With her masts wounded but standing, she stayed with the fleet. On the 23rd she took the prize Monarca in tow and saw the allied sortie retake a three-decker; that night the hawser parted. She rode out the gale under sail and on 1 November was sent to Gibraltar to replenish.",
+        "result": "survived",
+        "date": "22-31 October 1805",
+        "place": "at sea off Cádiz with the fleet"
+      },
+      "afterwards": "Served until 1865, when she was sold at Sheerness for breaking up.",
+      "facts": [
+        {
+          "field": "name",
+          "value": "Achille",
+          "sources": ["nrs2 144", "james3 384", "gazette-15858 p. 1346"],
+          "confidence": "high",
+          "note": "The Roll insists on Achilles; see variants."
+        },
+        {
+          "field": "nation",
+          "value": "GB",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "Third rate (74)",
+          "sources": ["nrs2 144", "wp-en:HMS Achille (1798)"],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "wp-en:HMS Achille (1798)",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1798",
+          "sources": [
+            "roll 158 (early 1798)",
+            "wp-en:HMS Achille (1798) (16 April 1798)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.place",
+          "value": "Cleverley's yard, Gravesend",
+          "sources": ["roll 158", "wp-en:HMS Achille (1798)"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "Richard King",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "Captain",
+          "sources": ["nrs2 144", "roll 159-160"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "not in the official list of wounded; baronet only from November 1806, on his father's death",
+          "sources": [
+            "nicolas7 223-224",
+            "roll 160 (succeeded to the baronetcy in 1806)",
+            "wp-en:Sir Richard King, 1st Baronet (the father died 7 November 1806; cites the History of Parliament)",
+            "wp-en:Sir Richard King, 2nd Baronet (inherited the baronetcy in November 1806)"
+          ],
+          "confidence": "high",
+          "note": "Not in the lists of killed and wounded (nicolas7 223-224). The year rests on the Roll and Wikipedia; the day of the father's death on Wikipedia alone."
+        },
+        {
+          "field": "station.formation",
+          "value": "lee column",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "7",
+          "sources": [
+            "gazette-15858 p. 1346",
+            "nicolas7 151",
+            "james3 416 and 443",
+            "nrs2 265 (Colossus's journal: station between the Bellerophon and the Achille)",
+            "wp-en:HMS Achille (1798)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.of",
+          "value": "15",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151", "corbett 356"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (order of sailing)",
+          "value": "no. 7 (Nicolas's copy); no. 8 (signed order of 10 Oct; Corbett's probable order)",
+          "sources": ["nicolas7 94", "corbett 353", "corbett 354"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (Montañés, Argonauta, French Achille, Berwick)",
+          "value": "see summary",
+          "sources": [
+            "james3 416-417",
+            "nrs2 270 (her master's log: action 12.15-4, a Spanish and a French two-decker struck, took possession of the Berwick)",
+            "roll 158-159"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["james3 417", "nrs2 270"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "13",
+          "sources": [
+            "nicolas7 223",
+            "navchron14 437",
+            "james3 417 and 443",
+            "nrs2 271 (her log)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "59",
+          "sources": [
+            "nicolas7 223",
+            "navchron14 437",
+            "james3 417 and 443",
+            "nrs2 271 (her log)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (Monarca in tow 23 Oct; hawser parted)",
+          "value": "see summary",
+          "sources": ["nrs2 271 (her log)"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "storm.result",
+          "value": "survived",
+          "sources": [
+            "nrs2 271-272 (her log)",
+            "nrs2 207 (Collingwood's journal, 25 Oct: Achille in sight)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "22-31 October 1805",
+          "sources": ["nrs2 271-272", "nrs2 207"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "at sea off Cádiz with the fleet",
+          "sources": [
+            "nrs2 271 (Cádiz east, about 4 leagues, 23 Oct)",
+            "nrs2 207"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.summary (sent to Gibraltar 1 Nov)",
+          "value": "1 November 1805",
+          "sources": ["nrs2 272 (her log)", "nrs2 209 (Collingwood's journal)"],
+          "confidence": "high"
+        },
+        {
+          "field": "afterwards",
+          "value": "sold for breaking up, 1865",
+          "sources": ["roll 159", "wp-en:HMS Achille (1798)"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "enemy east at daylight; close astern of the Colossus and in action a few minutes after her",
+          "sources": [
+            "nrs2 270 (her log)",
+            "james3 416",
+            "nrs2 265 (Colossus's journal)"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "name",
+          "readings": [
+            {
+              "value": "Achille",
+              "sources": [
+                "nrs2 144",
+                "james3 384",
+                "gazette-15858 p. 1346",
+                "nicolas7 94",
+                "wp-en:HMS Achille (1798)"
+              ]
+            },
+            {
+              "value": "Achilles (the Roll calls Achille an error, since she was British-built)",
+              "sources": [
+                "roll 158",
+                "wp-en:HMS Achille (1798) (note citing Lavery)"
+              ]
+            }
+          ],
+          "chosen": "Achille",
+          "why": "The name used in the 1805 official list, the Gazette and her own log heading; give Achilles as an alternative in the card if wanted."
+        }
+      ],
+      "notFound": [
+        "guns.carried for October 1805.",
+        "A second source for her towing the Monarca on 23 October."
+      ]
+    },
+    {
+      "id": "dreadnought",
+      "name": "Dreadnought",
+      "nameFull": null,
+      "nation": "GB",
+      "kind": "ship-of-the-line",
+      "rate": "Second rate",
+      "decks": 3,
+      "guns": {
+        "rated": 98,
+        "carried": null,
+        "note": "Not found for 1805. Wikipedia gives a nominal establishment of 98 long guns, not dated."
+      },
+      "launched": {
+        "year": 1801,
+        "place": "Portsmouth Dockyard"
+      },
+      "captain": {
+        "name": "John Conn",
+        "rank": "Captain",
+        "note": "Took command early in October 1805, when Collingwood and Rotheram left her for the Royal Sovereign. Not named among the killed or wounded in the official return."
+      },
+      "flag": null,
+      "station": {
+        "formation": "lee column",
+        "place": 8,
+        "of": 15,
+        "squadron": "Collingwood's (lee) column",
+        "note": "A slow three-decker, told on 19 October to keep station as best she could. At 8 a.m. her log has the Victory NE and the enemy ENE, 6-7 miles; she made about one knot until 10 and two by noon. Her place is uncertain: 8th after the Achille (James; Corbett, from the Nicolas plan), 11th (modern Wikipedia table) or last, 15th (the Gazette list and Nicolas's text). The Britannia's list puts her 13th and the Harbin plan 14th. She had been Collingwood's flagship until about 10 October: no. 17 with his flag in Nicolas's undated copy of the order of sailing, no. 20 without it in the signed order of 10 October; Corbett's probable battle order makes her no. 9, heading Collingwood's second division, as on the plan in Nicolas."
+      },
+      "battle": {
+        "summary": "She came into action late, about 1.25 by her log (about 2 p.m. by James), with the San Juan Nepomuceno, already badly hurt by the Tonnant, Bellerophon and others and supported by the Príncipe de Asturias, the San Justo and the Indomptable. In about a quarter of an hour she ran on board the San Juan, which struck to her (2 p.m. by her log); she put an officer and a boat's crew aboard but did not stay, and went on to exchange broadsides with Gravina's three-decker Príncipe de Asturias, which got away. Her masts were cut by shot but none fell; her main topsail yard was shot away.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 7,
+        "wounded": 26,
+        "casualtyNote": "Official return (Gazette Extraordinary of 27 Nov 1805): 6 seamen, 1 marine killed; 1 officer, 2 petty officers, 19 seamen, 4 marines wounded; total 33. James, the Roll and Wikipedia agree. No muster of her own was found."
+      },
+      "storm": {
+        "summary": "Nearly intact, she stayed with the fleet. On the 22nd she took the prize French Swiftsure in tow until the hawser parted that night; on the 23rd Collingwood ordered her to close so that he could shift his flag to her if needed; on the 24th her boats took prisoners off the San Agustín before the prizes were destroyed.",
+        "result": "survived",
+        "date": "22-31 October 1805",
+        "place": "at sea off Cádiz with the fleet"
+      },
+      "afterwards": "Hospital ship of the Seamen's Hospital Society at Greenwich from 1831 to 1857, then broken up.",
+      "facts": [
+        {
+          "field": "name",
+          "value": "Dreadnought",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "GB",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "Second rate",
+          "sources": [
+            "wp-en:HMS Dreadnought (1801)",
+            "james3 459 (the Téméraire, a 98 of the same class, called a second rate)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "3",
+          "sources": [
+            "corbett 378n (another slow three-decker)",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "98",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1801",
+          "sources": [
+            "roll 68 (13 June 1801)",
+            "wp-en:HMS Dreadnought (1801) (13 June 1801)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.place",
+          "value": "Portsmouth Dockyard",
+          "sources": ["roll 68", "wp-en:HMS Dreadnought (1801)"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "John Conn",
+          "sources": ["nrs2 144", "james3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "Captain",
+          "sources": ["nrs2 144", "roll 69-70"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "took command early in Oct 1805, when Collingwood's flag moved",
+          "sources": [
+            "wp-en:HMS Dreadnought (1801)",
+            "roll 68-69 (Collingwood's flagship until ten days before the battle; Conn commanded her in it)",
+            "nicolas7 94 (order of sailing: Dreadnought under Collingwood and Rotherham)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "station.formation",
+          "value": "lee column",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "8",
+          "sources": [
+            "james3 443 (table in the order the ships bore down)",
+            "corbett 354 (probable order: ninth, with the Prince, who fell astern, first)",
+            "corbett 453 (the Nicolas plan shows her leading Collingwood's second division)",
+            "wp-en:HMS Dreadnought (1801) (puts her eighth of the lee division into action)"
+          ],
+          "confidence": "low",
+          "note": "Strongly disputed; see variants."
+        },
+        {
+          "field": "station.of",
+          "value": "15",
+          "sources": ["gazette-15858 p. 1346", "nicolas7 151", "corbett 356"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (order of sailing)",
+          "value": "Collingwood's former flagship; no. 17 (Nicolas's copy), no. 20 (signed order of 10 Oct), no. 9 at the head of the second division (Corbett's probable order and the Nicolas plan)",
+          "sources": [
+            "nicolas7 94",
+            "nicolas7 95 (Nelson to Collingwood, 8 and 9 Oct: change into the Royal Sovereign at leisure)",
+            "corbett 353",
+            "corbett 354 and n",
+            "corbett 453"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (slow sailer; speed)",
+          "value": "one of three heavy sailers told to keep station as convenient; about 1 knot until 10 a.m.",
+          "sources": [
+            "james3 389",
+            "corbett 378n",
+            "nrs2 235 (her log, 8 a.m. bearings)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (San Juan Nepomuceno struck to her; Príncipe de Asturias escaped)",
+          "value": "see summary",
+          "sources": [
+            "nrs2 235 (her log: 1.25 in action, 2 the 'St. James' struck)",
+            "james3 437",
+            "roll 69",
+            "nicolas7 167 (Tonnant's log: the San Juan taken care of by the Dreadnought)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["james3 437", "nrs2 235-236"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "7",
+          "sources": ["nicolas7 222", "navchron14 436", "james3 437 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "26",
+          "sources": ["nicolas7 222", "navchron14 436", "james3 437 and 443"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (French Swiftsure in tow 22 Oct; boats to San Agustín 24 Oct)",
+          "value": "see summary",
+          "sources": ["nrs2 236 (her log)"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "storm.summary (Collingwood's signal to close, 23 Oct)",
+          "value": "to shift his flag to her at daylight if necessary",
+          "sources": ["nrs2 206 (Collingwood's journal)"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "storm.result",
+          "value": "survived",
+          "sources": ["nrs2 236", "nrs2 206"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "22-31 October 1805",
+          "sources": ["nrs2 236", "nrs2 206"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "at sea off Cádiz with the fleet",
+          "sources": ["nrs2 236", "nrs2 206"],
+          "confidence": "medium"
+        },
+        {
+          "field": "afterwards",
+          "value": "seamen's hospital ship at Greenwich 1831-1857; broken up 1857",
+          "sources": ["roll 69", "wp-en:HMS Dreadnought (1801)"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (prize party; went on)",
+          "value": "sent an officer and boat's crew to the San Juan, then engaged the Príncipe de Asturias",
+          "sources": [
+            "nrs2 235 (her log: sent an officer and boat's crew; 2.15 opened fire on a Spanish three-decker)",
+            "james3 437 (pursued the three-decker, apparently without staying to take possession)"
+          ],
+          "confidence": "high",
+          "note": "The two agree that she went straight on; James did not know of the boarding party."
+        },
+        {
+          "field": "battle.summary (damage: masts cut, main topsail yard shot away)",
+          "value": "masts cut by shot, none fell; main topsail yard shot away",
+          "sources": [
+            "james3 437 (masts cut, none carried away)",
+            "james3 443 (table: main-topsail-yard)",
+            "roll 69",
+            "nrs2 236 (her log, evening of the 21st: shifting the main topsail yard, shot away in action)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (other lists)",
+          "value": "13th in the Britannia's (Barclay's) list; 14th in the Harbin plan",
+          "sources": [
+            "nrs2 p. 217 (Barclay's list)",
+            "corbett frontispiece (Harbin plan key)"
+          ],
+          "confidence": "medium",
+          "note": "Two lists of the lee rear recorded in formation-gb (lee.order8to15)."
+        }
+      ],
+      "variants": [
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "8 (after the Achille)",
+              "sources": [
+                "james3 443",
+                "corbett 354, 453",
+                "wp-en:HMS Dreadnought (1801)"
+              ]
+            },
+            {
+              "value": "11",
+              "sources": ["wp-en:Order of battle of the Battle of Trafalgar"]
+            },
+            {
+              "value": "15 (last)",
+              "sources": ["gazette-15858 p. 1346", "nicolas7 151"]
+            },
+            {
+              "value": "'one of the rearmost ships' (no number)",
+              "sources": ["roll 69"]
+            }
+          ],
+          "chosen": "8",
+          "why": "James ordered his table by the ships' logs and Corbett's reading of the Nicolas plan agrees; Corbett notes she cannot have stayed rearmost. But she was very slow, and the Polyphemus had to yaw to let her pass (James 438), so her 'place' at noon is nominal: on a map she should trail well behind the Achille."
+        },
+        {
+          "field": "battle.summary (time she came into action)",
+          "readings": [
+            {
+              "value": "1.25 p.m. (San Juan struck at 2)",
+              "sources": ["nrs2 235 (her master's log)"]
+            },
+            {
+              "value": "about 2 p.m., and the San Juan taken about 15 minutes later",
+              "sources": ["james3 437", "clowes5 (follows James)"]
+            }
+          ],
+          "chosen": "about 1.25-2 p.m.",
+          "why": "Clock differences; Clowes copies James and is not independent."
+        }
+      ],
+      "notFound": [
+        "guns.carried for October 1805.",
+        "Her own muster of killed and wounded.",
+        "A second source for her towing the French Swiftsure on 22 October."
+      ]
+    }
+  ],
+  "sources": {
+    "nrs2": {
+      "cite": "T. Sturges Jackson (ed.), Logs of the Great Sea Fights 1794-1805, vol. II, Navy Records Society vol. XVIII, 1900 (list of ships p. 144; Collingwood's journal pp. 201-211; ships' logs and journals, Royal Sovereign 199-201, Dreadnought 235-236, Tonnant 237, Belleisle 237-240, Mars 245-248, Colossus 265-266, Achille 270-272, Bellerophon 272-274, Agamemnon 301-302, Naiad 302-306)",
+      "url": "https://archive.org/details/logsofgreatseaf02jack"
+    },
+    "nicolas7": {
+      "cite": "N. H. Nicolas, The Dispatches and Letters of Vice Admiral Lord Viscount Nelson, vol. VII, 1846 (order of sailing p. 94; columns pp. 150-151; ships' logs in notes pp. 163-172; Gazette abstract of killed and wounded pp. 222-224)",
+      "url": "https://archive.org/details/dispatchesletter07nelsuoft"
+    },
+    "james3": {
+      "cite": "William James, The Naval History of Great Britain, new edition (Macmillan, 1902), vol. III (British list p. 384; approach pp. 389-396; ship by ship pp. 405-418, 437-438; table of loss by column pp. 442-443; flag shift p. 452; gun force p. 459; Victory and Belleisle at Gibraltar p. 462)",
+      "url": "https://archive.org/details/navalhistoryofgr03jameuoft"
+    },
+    "clowes5": {
+      "cite": "W. L. Clowes, The Royal Navy: A History, vol. V, 1900 (Trafalgar pp. 130-162). Follows James closely; not an independent witness on most points.",
+      "url": "https://archive.org/details/royalnavyhistory05clowuoft"
+    },
+    "corbett": {
+      "cite": "Julian S. Corbett, The Campaign of Trafalgar, 1910 (the signed order of sailing of 10 Oct p. 353, with the note on Nicolas's copy; probable order of battle and the Belleisle pp. 354-355; Duff's inshore squadron p. 357; the approach pp. 370-379, speeds 378n; the Nicolas plan p. 453)",
+      "url": "https://archive.org/details/campaignoftrafal00corb"
+    },
+    "navchron14": {
+      "cite": "The Naval Chronicle, vol. XIV (July-December 1805): reprints the Gazette Extraordinary of 6 Nov 1805 (pp. 422-423, with the order of attack) and of 27 Nov 1805 (pp. 433-438, abstract of killed and wounded, total 1587, Tonnant not received)",
+      "url": "https://archive.org/details/navalchronicleco14londiala"
+    },
+    "gazette-15858": {
+      "cite": "The London Gazette (Extraordinary), issue 15858, Wednesday 6 November 1805, pp. 1345-1348: Collingwood's dispatch of 22 Oct and 'The Order in which the Ships of the British Squadron attacked the Combined Fleets' (Van and Rear columns), p. 1346. Read from the Gazette's own PDF.",
+      "url": "https://www.thegazette.co.uk/London/issue/15858"
+    },
+    "roll": {
+      "cite": "R. H. Mackenzie, The Trafalgar Roll, 1913 (Royal Sovereign pp. 24-30, Dreadnought 67-70, Tonnant 84-88, Belleisle 92-96, Mars 119-123, Achilles 157-160, Colossus 165-168, Bellerophon 196-202)",
+      "url": "https://archive.org/details/trafalgarrollcon0000mack"
+    },
+    "wp-en:Order of battle of the Battle of Trafalgar": {
+      "cite": "Wikipedia (EN), Order of battle of the Battle of Trafalgar (modern compilation from Goodwin 2005 and Adkin 2005); used only as a pointer",
+      "url": "https://en.wikipedia.org/wiki/Order_of_battle_of_the_Battle_of_Trafalgar"
+    },
+    "wp-en:HMS Royal Sovereign (1786)": {
+      "cite": "Wikipedia (EN), HMS Royal Sovereign (1786)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Royal_Sovereign_(1786)"
+    },
+    "wp-en:HMS Belleisle (1795)": {
+      "cite": "Wikipedia (EN), HMS Belleisle (1795)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Belleisle_(1795)"
+    },
+    "wp-en:HMS Mars (1794)": {
+      "cite": "Wikipedia (EN), HMS Mars (1794)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Mars_(1794)"
+    },
+    "wp-en:HMS Tonnant": {
+      "cite": "Wikipedia (EN), HMS Tonnant (the article that \"HMS Tonnant (1798)\" redirects to; about this ship, launched at Toulon)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Tonnant"
+    },
+    "wp-fr:Tonnant (1789)": {
+      "cite": "Wikipédia (FR), Tonnant (1789)",
+      "url": "https://fr.wikipedia.org/wiki/Tonnant_(1789)"
+    },
+    "wp-en:HMS Bellerophon (1786)": {
+      "cite": "Wikipedia (EN), HMS Bellerophon (1786)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Bellerophon_(1786)"
+    },
+    "wp-en:HMS Colossus (1803)": {
+      "cite": "Wikipedia (EN), HMS Colossus (1803)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Colossus_(1803)"
+    },
+    "wp-en:HMS Achille (1798)": {
+      "cite": "Wikipedia (EN), HMS Achille (1798)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Achille_(1798)"
+    },
+    "wp-en:HMS Dreadnought (1801)": {
+      "cite": "Wikipedia (EN), HMS Dreadnought (1801)",
+      "url": "https://en.wikipedia.org/wiki/HMS_Dreadnought_(1801)"
+    },
+    "navypedia-temeraire": {
+      "cite": "Navypedia, French Téméraire-class ships of the line (table: Marat / Formidable, Arsenal de Rochefort, launched 29.4.1794, taken by the British 1795 as Belleisle)",
+      "url": "https://navypedia.org/ships/france/fr_bb_temeraire.htm"
+    },
+    "collingwood-corr": {
+      "cite": "G. L. Newnham Collingwood, A Selection from the Public and Private Correspondence of Vice-Admiral Lord Collingwood, interspersed with Memoirs of his Life, 4th ed., London 1829: letters to Lady Collingwood of 29 March 1806 (pp. 158-160) and 22 May 1806, continued 28 May (pp. 175-176), on the splinter wound to his leg.",
+      "url": "https://archive.org/details/selectionfrompub00colluoft"
+    },
+    "collingwood-society": {
+      "cite": "The Collingwood Society, \"Collingwood at Trafalgar\" (modern web page; says he was badly bruised in the leg by a splinter and hurt in the back, from his letters)",
+      "url": "https://collingwoodsociety.co.uk/collingwood-at-trafalgar/"
+    },
+    "dnb24-hargood": {
+      "cite": "J. K. Laughton, \"Hargood, Sir William\", Dictionary of National Biography, vol. 24, 1890, pp. 377-378 (Belleisle rejoined off Cadiz 10 Oct; followed in the wake of the Royal Sovereign; no wound to Hargood mentioned).",
+      "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Hargood,_William"
+    },
+    "allen-hargood": {
+      "cite": "J. Allen, Memoir of the Life and Services of Admiral Sir William Hargood, Greenwich 1841, pp. 123-129 (not read: HathiTrust full view mdp.39015074812564 sits behind a browser check; cited through Nicolas VII 164n for the claim that the Royal Sovereign was alone for not more than five minutes).",
+      "url": "https://catalog.hathitrust.org/Record/000037430"
+    },
+    "marshall-rnb1": {
+      "cite": "John Marshall, Royal Naval Biography, vol. I part 1, London 1823, pp. 429-430, \"Hargood, William\" (the Belleisle at Trafalgar; no wound mentioned).",
+      "url": "https://en.wikisource.org/wiki/Royal_Naval_Biography/Hargood,_William"
+    },
+    "wp-en:William Hargood": {
+      "cite": "Wikipedia (EN), William Hargood (says he was severely bruised at Trafalgar); pointer only.",
+      "url": "https://en.wikipedia.org/wiki/William_Hargood"
+    },
+    "wp-en:Sir Richard King, 1st Baronet": {
+      "cite": "Wikipedia (EN), Sir Richard King, 1st Baronet (died 7 November 1806; cites the History of Parliament).",
+      "url": "https://en.wikipedia.org/wiki/Sir_Richard_King,_1st_Baronet"
+    },
+    "wp-en:Sir Richard King, 2nd Baronet": {
+      "cite": "Wikipedia (EN), Sir Richard King, 2nd Baronet (the Achille's captain; inherited the baronetcy in November 1806).",
+      "url": "https://en.wikipedia.org/wiki/Sir_Richard_King,_2nd_Baronet"
+    },
+    "wp-en:Edward Rotheram": {
+      "cite": "Wikipedia (EN), Edward Rotheram (flag captain of the Dreadnought from 1804; moved with Collingwood to the Royal Sovereign in October 1805).",
+      "url": "https://en.wikipedia.org/wiki/Edward_Rotheram"
+    },
+    "navchron14-16nov": {
+      "cite": "The Naval Chronicle, vol. XIV, pp. 429-430: reprint of the London Gazette of 16 November 1805, with Collingwood's letter of 28 October and the first, partial return of killed and wounded (Royal Sovereign 141, Dreadnought 33, Mars 98, Bellerophon 150; Belleisle, Colossus, Achille not received; Tonnant not listed).",
+      "url": "https://archive.org/details/navalchronicleco14londiala"
+    },
+    "navchron14-gibchron": {
+      "cite": "The Naval Chronicle, vol. XIV, pp. 485-487: a correspondent's extracts from the Supplement to the Gibraltar Chronicle of Saturday 2 November 1805, ending with the British ships come in or just arrived at Gibraltar (p. 486).",
+      "url": "https://archive.org/details/navalchronicleco14londiala"
+    },
+    "desbriere-annexes": {
+      "cite": "Desbrière, La campagne maritime de 1805, separately paged 'Documents annexes': French state of 16 Sept. (pp. 84–86), Spanish table of the line (pp. 100–101), line of battle of 6 Oct. and Desbrière's noon reconstruction (p. 124), Magendie's table of captains and fates (p. 183), French captains' reports (pp. 212–268)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "fraser": {
+      "cite": "Edward Fraser, The Enemy at Trafalgar (London: Hodder and Stoughton, 1906)",
+      "url": "https://archive.org/details/enemyattrafalgar00frasuoft"
+    },
+    "ferrer": {
+      "cite": "José Ferrer de Couto, Historia del combate naval de Trafalgar (Madrid, 1851); squadrons pp. 126–127, order at the opening of the battle (after Escaño) p. 137",
+      "url": "https://archive.org/details/historiadelcomba00ferr"
+    },
+    "desbriere-annexes-magendie-sketch": {
+      "cite": "Sketch of the French and Spanish line at the start of the battle, at noon, attached to the report of capitaine de vaisseau Magendie (Bucentaure), Archives de la Marine BB4 237; printed as a fold-out plate in Desbrière, La campagne maritime de 1805: Trafalgar (1907), annexes, between pp. 186 and 187 (archive.org leaves n460 and n462). The names in upright type were pencilled on the original.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n460"
+    },
+    "desbriere-plate-170": {
+      "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    }
+  },
+  "groupNotes": "1) The order of the lee column. Four kinds of evidence exist and they differ. (a) Two paper orders of sailing survive and differ. The signed order issued with the memorandum on 10 October (Corbett 352-353 prints it from the signed and dated original, \"Off Cadiz, Oct. 10, 1805\", then in the museum of the United Service Institution with the fleet pennant board attached) gives the rear squadron as 1 Prince, 2 Mars, 3 Royal Sovereign with Collingwood's flag, 4 Tonnant, 5 blank, 6 Bellerophon, 7 Colossus, 8 Achille, 9 Polyphemus, 10 Revenge, then a second division under the Britannia, with the Dreadnought last at no. 20. An undated copy printed by Nicolas (VII 94, Miss Bolton's copy, placed by him at 9 October and thought by Corbett an earlier draft) leaves no gap at no. 5: 1 Prince, 2 Mars, 3 Royal Sovereign, 4 Tonnant, 5 Bellerophon, 6 Colossus, 7 Achille ... with Collingwood and Rotheram still in the Dreadnought at no. 17. The Belleisle, which joined on the 10th, is in neither; Corbett (355) thinks she took the empty fifth place, and his probable battle order (354) runs Prince, Mars, Royal Sovereign, Tonnant, Belleisle, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance. (b) What happened on the morning: the Prince fell far astern; Collingwood in the newly coppered Royal Sovereign led; at 9.20 he had the Belleisle and the Tonnant exchange places (Belleisle's journal, Collingwood's journal); at about 10 Nelson signalled the Mars to lead the lee division, which Collingwood ignored (the Mars's log reads 10.05 as printed in NRS II 246 but 9.05 as printed in Nicolas VII 166n; Corbett 374-375 gives no clock time, but his order of the signals, a quarter of an hour after Collingwood's point-to-starboard signal of 9.40 by the Belleisle's journal, fits about 10). (c) The Gazette list of 6 Nov 1805 (issue 15858, p. 1346), 'the order in which the ships attacked': Royal Sovereign, Mars, Belleisle, Tonnant, Bellerophon, Colossus, Achille, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought. Nicolas VII 151 repeats it with Belleisle and Mars swapped. (d) James III 443 ranks the ships 'in the order in which they appear to have bore down', from the logs: Royal Sovereign, Belleisle, Mars, Tonnant, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, Prince. James's order is used here for places 1-8, and the ships' own logs support it for 1-7; only the Dreadnought's place (8 vs 11 vs 15) is really doubtful. Corbett warns that no two lists agree and all are wrong in detail. 2) Formation: the lee column was not a neat line ahead. Collingwood signalled the larboard line of bearing, then told the Belleisle to take station SW of him and the Belleisle and Achille to alter course a point to starboard together, so his division, most of it already to starboard of his wake, came down in an irregular bow-and-quarter line spread on the Royal Sovereign's starboard quarter (Collingwood's journal, NRS II 202; Belleisle's journal; Corbett 370-375). On a map the ships astern of the Royal Sovereign should be offset to the south, not strung out exactly in her wake. 3) Speeds: about 2-3 knots for the leaders, about 1 knot for the slow three-deckers until 10 a.m. (Corbett 378n). 4) Casualties: a first, partial return was printed in the Gazette of 16 Nov with Collingwood's letter of 28 Oct (Naval Chronicle XIV 429-430): it gives the Royal Sovereign 141, Dreadnought 33, Mars 98 and Bellerophon 150 (the same totals as later), marks the Belleisle, Colossus and Achille \"not received\" and does not list the Tonnant; the full abstract of the Gazette of 27 Nov (Naval Chronicle XIV 436-437) totals 1587, still without the Tonnant; the version printed by Nicolas (VII 222-223, from the Gazettes of 27 Nov and 3 Dec) adds the Tonnant's 76 for 1663; James's table (III 443) totals 1690. For all eight ships of this group James and the Gazette agree exactly; the ships' own musters, taken a day or more later, differ slightly for the Belleisle, Mars and Bellerophon, and the modern Wikipedia table uses those musters. 5) Times are ships' clocks and differ by up to an hour; the Spartiate's log even notes that her action watch was 34 minutes fast (Nicolas VII 168). 6) None of these eight ships struck and none was lost in the storm. The dismasted ones were towed: Royal Sovereign (Euryalus, Neptune, Mars), Belleisle (Naiad), Tonnant (Spartiate; on the 27th the Prince was ordered to tow her to Gibraltar, but no log shows that she did), Colossus (Agamemnon). The Belleisle reached Gibraltar on the 24th; the Tonnant, Bellerophon and Colossus on the 28th; the Royal Sovereign and Mars rode out the gale at anchor off Chipiona from the 26th and reached Gibraltar on 2 November. 7) Prizes taken by this group on the 21st: Santa Ana (Royal Sovereign), Argonauta (possession by Belleisle after the British Achille's fight), Algésiras (Tonnant; on the evening of the 22nd, drifting towards the rocks, the prize officer released the French crew, who confined his party and took her into Cádiz: James III 453-454, Roll 88), Monarca (Tonnant first, finally Bellerophon), Bahama and French Swiftsure (Colossus, with Orion's help), Berwick (Achille), San Juan Nepomuceno (Dreadnought). Their fates are given in the entries for the French and Spanish ships. 8) Collingwood's flag: Dreadnought until about 10 October, Royal Sovereign in the battle, Euryalus from about 6 p.m. on the 21st, Queen from 31 October. 9) The British 'Achille' is spelt Achilles by the Trafalgar Roll. 10) Clocks: the times in the ships' logs for the moment the Royal Sovereign broke the line run from 12.05 to 12.25, and for the Santa Ana's surrender from 12.40 to 2.20; the cards should give such times as \"about\" and name whose clock.",
+  "rulings": [
+    {
+      "id": "group",
+      "field": "groupNotes.1(a) order of sailing",
+      "ruling": "both-partly",
+      "decision": "The note now describes both paper orders: the signed order of 10 October (Corbett 353: Royal Sovereign already flagged at no. 3, no. 5 blank, Bellerophon 6, Colossus 7, Achille 8, Dreadnought 20) and Nicolas's undated copy (Royal Sovereign 3, Bellerophon 5, Colossus 6, Achille 7, Dreadnought 17 with Collingwood), plus Corbett's probable battle order.",
+      "why": "The draft merged the two documents into one \"order of about 10 October\" and took its numbers from Nicolas's copy, which Corbett (353n) calls unsigned, undated and probably an earlier draft; the signed order of the 10th, read on Corbett's page, differs for every ship from the Bellerophon down and already shows the Royal Sovereign as flagship. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["corbett 353 and 353n", "corbett 354-355", "nicolas7 94"]
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.2 (line of bearing)",
+      "ruling": "both-partly",
+      "decision": "The note now says Collingwood signalled the larboard line of bearing, then the Belleisle to take station SW of him, then the Belleisle and Achille a point to starboard together.",
+      "why": "Corbett 371-372 names only the Belleisle for the SW signal (and the Revenge for a line of bearing); the draft said \"ships\". No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["corbett 370-372", "nrs2 202", "nrs2 238"]
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.1(c) Gazette page",
+      "ruling": "draft",
+      "decision": "The Gazette list is on p. 1346 of issue 15858.",
+      "why": "The OCR of the Gazette's own PDF shows the running head [1346] before the list and [1347] after it; the list reads Royal Sovereign, Mars, Belleisle, Tonnant, Bellerophon, Colossus, Achille, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought, as the draft says.",
+      "sources": ["gazette-15858 p. 1346"]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "station.squadron",
+      "ruling": "both-partly",
+      "decision": "No. 3 of the rear squadron in both paper orders; already Collingwood's flagship in the signed order of 10 October.",
+      "why": "The number was right, but the draft cited one \"order of about 10 October\"; the two surviving orders are now named apart. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["corbett 353", "nicolas7 94"]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "battle.summary",
+      "ruling": "both-partly",
+      "decision": "The summary keeps the draft's story but no longer says she had already lost her main and mizen masts when the Santa Ana struck; it gives the surrender as early afternoon with both clusters of times, and records the break-through times as a variant.",
+      "why": "Collingwood's journal (cited by the draft for 12.10) actually says a quarter past twelve, and puts the main and mizen falling at 2.30, after the surrender at 2.20; James says the mizen fell as she struck and the main just after. The Naiad's log (nrs2 303-304), not used by the draft, adds a third early surrender time (1.00). No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": [
+        "nrs2 199",
+        "nrs2 202-203",
+        "nrs2 303-304",
+        "nicolas7 168n",
+        "james3 394-396",
+        "james3 405"
+      ]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "battle.summary (Santa Ana's surrender time)",
+      "ruling": "disputed",
+      "decision": "Readings 12.40, 1.00, 1.25, about 2.15 and 2.20 kept; the card says early afternoon, about 2.15-2.20 by James and Collingwood.",
+      "why": "Witnesses split into two clusters and none can be shown wrong from the British side; the Spanish reports (allied group files) may settle it.",
+      "sources": [
+        "nrs2 199",
+        "nrs2 303",
+        "nicolas7 168n",
+        "james3 405",
+        "nrs2 203"
+      ]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "flag.note (move to the Queen)",
+      "ruling": "both-partly",
+      "decision": "Collingwood moved his flag to the Queen on the morning of 31 October: two sources.",
+      "why": "The draft marked this single-source; James III 458 also gives it. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nrs2 209", "james3 458"]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "storm.place",
+      "ruling": "both-partly",
+      "decision": "At anchor off Chipiona, north-west of San Lúcar; confidence raised to high.",
+      "why": "James III 457 independently places her at anchor NW of San Lúcar with jury main and mizen after losing her foremast in the gale. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nrs2 201", "nrs2 207", "james3 457"]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "launched.year",
+      "ruling": "draft",
+      "decision": "1786 (Wikipedia: 11 September 1786, Plymouth Dockyard); the Roll's 1787 kept as a variant.",
+      "why": "Both readings confirmed as the draft reports them (roll 25: built at Plymouth in 1787).",
+      "sources": ["wp-en:HMS Royal Sovereign (1786)", "roll 25"]
+    },
+    {
+      "id": "belleisle",
+      "field": "station.squadron",
+      "ruling": "both-partly",
+      "decision": "Adds that Corbett gives her the vacant fifth place of the rear squadron and counts her in Duff's inshore chain.",
+      "why": "The draft only said she joined after the order was issued; Corbett 355 and 357 say more, and James 389 shows her among the fast ships sent ahead on the 19th. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["corbett 355", "corbett 357", "james3 389"]
+    },
+    {
+      "id": "belleisle",
+      "field": "storm",
+      "ruling": "draft",
+      "decision": "Towed by the Naiad from about 4 p.m. on the 21st; tow lost on the 23rd; retaken on the 24th; anchored off Gibraltar on the afternoon of 24 October.",
+      "why": "Confirmed, and the Naiad's own log (nrs2 303-306), not cited by the draft, is now added as an independent witness; the two ships' times differ by 10-15 minutes. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nrs2 239-240", "nrs2 304-306", "james3 462"]
+    },
+    {
+      "id": "belleisle",
+      "field": "battle.killed / battle.wounded",
+      "ruling": "draft",
+      "decision": "33 killed and 93 wounded (official return); the muster (34 and 94), the Roll (127) and the modern table (33 and 94) kept as readings.",
+      "why": "The breakdown and totals were confirmed in Nicolas VII 222 and James III 409; the modern table's mixed reading was added.",
+      "sources": ["nicolas7 222", "james3 409", "nrs2 240", "roll 94"]
+    },
+    {
+      "id": "belleisle",
+      "field": "guns.carried",
+      "ruling": "disputed",
+      "decision": "90 (James) chosen; Corbett's itemised 96 kept.",
+      "why": "Both readings confirmed on the pages (james3 459; corbett 355n). Corbett's list is undated and may be her armament on first entering British service; James speaks of Trafalgar.",
+      "sources": ["james3 459", "corbett 355n"]
+    },
+    {
+      "id": "mars",
+      "field": "storm",
+      "ruling": "draft",
+      "decision": "Towed the Royal Sovereign from the evening of the 23rd; lost her fore topmast and cut away her sprung foremast on the 26th; rode out the gale at anchor; Gibraltar 2 November (editor's note only).",
+      "why": "Her log (nrs2 246-248) reads as the draft says; James III 457 adds an independent witness for her anchoring without her foremast. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nrs2 246-248", "james3 457"]
+    },
+    {
+      "id": "mars",
+      "field": "station.squadron",
+      "ruling": "both-partly",
+      "decision": "No. 2 in both paper orders; the inshore role kept.",
+      "why": "Same number in both orders, but the draft named only one. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["corbett 353", "nicolas7 94", "corbett 357", "james3 389"]
+    },
+    {
+      "id": "tonnant",
+      "field": "storm.summary (Spartiate's tow)",
+      "ruling": "both-partly",
+      "decision": "Towed by the Spartiate from the morning of the 22nd, after a failed attempt on the evening of the 21st.",
+      "why": "The draft left it open between the two times; the Tonnant's own log printed by Nicolas (VII 167n), which the draft did not use for this, agrees with the Spartiate's log on the morning of the 22nd, two witnesses against the journal's one. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nicolas7 167n", "nicolas7 169n", "nrs2 237", "nrs2 205"]
+    },
+    {
+      "id": "tonnant",
+      "field": "captain.note (Tyler wounded)",
+      "ruling": "draft",
+      "decision": "Severely wounded between about 1.20 and 1.40 p.m. by different clocks; a musket ball in the right thigh (Roll); Lieutenant John Bedford took command.",
+      "why": "Confirmed in Nicolas VII 167n (1.20), NRS II 237 (1.30), James III 411 (about 1.40) and Roll 88 (the wound).",
+      "sources": ["nicolas7 167n", "nrs2 237", "james3 411", "roll 88"]
+    },
+    {
+      "id": "tonnant",
+      "field": "storm.date (Gibraltar 28 Oct)",
+      "ruling": "draft",
+      "decision": "Anchored at Gibraltar on 28 October: kept, marked single source.",
+      "why": "Only the NRS editor's note gives the date; Collingwood's journal gives the order of the 27th to tow her there. No second source found.",
+      "sources": ["nrs2 237", "nrs2 207"]
+    },
+    {
+      "id": "bellerophon",
+      "field": "station.squadron",
+      "ruling": "both-partly",
+      "decision": "No. 5 in Nicolas's copy, no. 6 in the signed order of 10 October and in Corbett's probable order.",
+      "why": "The draft's \"no. 5\" is Nicolas's undated copy only; in the signed order the fifth place was blank, so she was sixth there too, not only \"with the Belleisle inserted\". No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nicolas7 94", "corbett 353", "corbett 354"]
+    },
+    {
+      "id": "bellerophon",
+      "field": "battle (Roll's total)",
+      "ruling": "draft",
+      "decision": "The Roll's 132 kept as a reading, now confirmed on the page image.",
+      "why": "The page image of Roll p. 200 reads 132, including twelve officers.",
+      "sources": ["roll 200"]
+    },
+    {
+      "id": "bellerophon",
+      "field": "storm.summary (San Agustín in tow)",
+      "ruling": "draft",
+      "decision": "Kept: on the 23rd she took the San Agustín in tow (single source).",
+      "why": "Her journal (nrs2 274) says so; no second witness was found (the Dreadnought sent boats to the same prize on the 24th, nrs2 236, which fits but does not confirm the tow).",
+      "sources": ["nrs2 274", "nrs2 236"]
+    },
+    {
+      "id": "colossus",
+      "field": "station.squadron",
+      "ruling": "both-partly",
+      "decision": "No. 6 in Nicolas's copy, no. 7 in the signed order and Corbett's probable order.",
+      "why": "As for the Bellerophon: the draft gave only Nicolas's number. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nicolas7 94", "corbett 353-354"]
+    },
+    {
+      "id": "colossus",
+      "field": "storm.summary (mainmast)",
+      "ruling": "both-partly",
+      "decision": "Mainmast cut away on the 23rd by her journal; James's \"the ensuing night\" kept as a variant.",
+      "why": "The draft gave no date; the two witnesses differ. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nrs2 266", "james3 415"]
+    },
+    {
+      "id": "colossus",
+      "field": "storm.date (28 Oct)",
+      "ruling": "draft",
+      "decision": "Anchored abreast of the Mole at Gibraltar on 28 October: single source, medium.",
+      "why": "Only her journal gives the date; the OCR's \"2%th\" is the 28th (the same rendering stands for the 28th in Collingwood's journal and the Royal Sovereign's log, nrs2 201 and 207). Gibraltar itself is confirmed by James III 416n and the Roll.",
+      "sources": ["nrs2 266", "james3 416n"]
+    },
+    {
+      "id": "achille-gb",
+      "field": "station.squadron",
+      "ruling": "both-partly",
+      "decision": "No. 7 in Nicolas's copy, no. 8 in the signed order and Corbett's probable order.",
+      "why": "As for the Bellerophon. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nicolas7 94", "corbett 353-354"]
+    },
+    {
+      "id": "achille-gb",
+      "field": "storm.summary (Monarca in tow)",
+      "ruling": "draft",
+      "decision": "Kept: on the 23rd she took the Monarca in tow, saw the sortie retake a three-decker, and lost the tow at 9 p.m. (single source).",
+      "why": "Her master's log (nrs2 271) reads so; no second witness found.",
+      "sources": ["nrs2 271"]
+    },
+    {
+      "id": "dreadnought",
+      "field": "station.squadron",
+      "ruling": "both-partly",
+      "decision": "No. 17 with Collingwood's flag (Nicolas's copy), no. 20 (signed order of 10 Oct), no. 9 in Corbett's probable order.",
+      "why": "The draft gave only Nicolas's number, which describes the fleet before Collingwood shifted his flag. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nicolas7 94", "corbett 353", "corbett 354"]
+    },
+    {
+      "id": "dreadnought",
+      "field": "station.place",
+      "ruling": "disputed",
+      "decision": "8 kept, confidence low; readings 8 (James; Corbett's order once the Prince dropped astern; Wikipedia ship article), 11 (modern table), 15 (Gazette; Nicolas text) kept.",
+      "why": "All readings confirmed on the pages. Corbett (354n) argues she cannot have stayed last; James 438 shows the Polyphemus yawing to let her pass, so she overtook ships astern of her; but she made only about 1 knot until 10 a.m. (Corbett 378n), so at noon she was well astern of the Achille.",
+      "sources": [
+        "james3 443",
+        "james3 438",
+        "corbett 354",
+        "corbett 378n",
+        "gazette-15858 p. 1346",
+        "nicolas7 151"
+      ]
+    },
+    {
+      "id": "dreadnought",
+      "field": "battle.summary",
+      "ruling": "both-partly",
+      "decision": "She sent a prize party to the San Juan but went straight on to the Príncipe de Asturias.",
+      "why": "Her log records the boarding party; James (437) says she seems not to have stayed. Both are kept in one sentence. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": ["nrs2 235", "james3 437"]
+    },
+    {
+      "id": "group",
+      "field": "facts for station.note and storm.summary",
+      "ruling": "both-partly",
+      "decision": "Added facts with sources for the Belleisle's storm summary and for the station notes of the Bellerophon, Colossus and Achille.",
+      "why": "These fields were non-null in the draft without a fact entry of their own; the sources were already in the draft's other facts or were read in this re-check. No check file for this group existed when this final was written, so this ruling rests on the adjudicator's own re-reading of the sources.",
+      "sources": [
+        "nrs2 239-240",
+        "nrs2 304-306",
+        "nrs2 265",
+        "nrs2 270-273",
+        "james3 413",
+        "james3 416"
+      ]
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.1(a) source of the signed order",
+      "ruling": "checker",
+      "decision": "The note now says Corbett printed the signed order from the signed and dated original in the United Service Institution museum.",
+      "why": "Corbett 352-353 says so in his text; his footnote citing Signals and Instructions (N.R.S.) p. 73 is attached to his remark on earlier Mediterranean orders at the foot of p. 353, and the rest of that footnote (353-354n) compares Nicolas's copy. The contents of both orders in the note were already right.",
+      "sources": ["corbett 352-353", "corbett 353-354n"],
+      "stage": "recheck"
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.1(b) time of the Mars signal",
+      "ruling": "disputed",
+      "decision": "Kept about 10 (10.05), and recorded 9.05 as a variant in the note and in the Mars's variants.",
+      "why": "NRS II 246 and Nicolas VII 166n print the same master's log and differ by exactly an hour, so one is a misprint. Corbett, who gives no time, puts the signal a quarter of an hour after a Nelson signal that came after Collingwood's 9.20 exchange signal, and with Collingwood's point-to-starboard signal (9.40 by the Belleisle's journal) in between; 9.05 would come before both, so 10.05 fits better.",
+      "sources": ["nrs2 246", "nicolas7 166n", "corbett 374-375", "nrs2 238"],
+      "stage": "recheck"
+    },
+    {
+      "id": "group",
+      "field": "groupNotes.4 first printed casualty return",
+      "ruling": "checker",
+      "decision": "The note now names the partial return of 16 November before the full abstract of 27 November, and dates the Tonnant's figures to the Gazette of 3 December as Nicolas heads them. The Tonnant's casualty note was brought into line.",
+      "why": "Naval Chronicle XIV 429-430 prints, under 16 November, Collingwood's letter of 28 October and a return with these four ships and \"not received\" for the Belleisle, Colossus and Achille; Nicolas VII 222 heads his abstract \"From the London Gazette of the 27th of November and 3rd of December, 1805\".",
+      "sources": ["navchron14-16nov", "navchron14 436-437", "nicolas7 222"],
+      "stage": "recheck"
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "flag.note (Collingwood hurt)",
+      "ruling": "checker",
+      "decision": "The note keeps \"not named in the official return\" and adds that by his own letters a splinter hurt his leg and he was struck in the back. Confidence medium.",
+      "why": "Read in the 1829 edition of his correspondence: p. 159 (letter from the Queen, 29 March 1806: his leg hurt by a splinter, other knocks, one in the back) and p. 176 (letter from the Ocean, 22 May 1806: asks his wife not to talk about the wound in his leg); p. 160 adds that the Spaniards asked first about his wound. A modern page (Collingwood Society) repeats it from the same letters.",
+      "sources": [
+        "collingwood-corr 159-160, 176",
+        "collingwood-society",
+        "nicolas7 222-224"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "battle.summary (fought alone)",
+      "ruling": "disputed",
+      "decision": "The summary now says \"a short time, from about five to fifteen minutes by different accounts\"; a fact with pages and a variant with all four readings were added.",
+      "why": "James III 396 says upwards of 15 minutes; Allen, cited by Nicolas VII 164n, says not more than five; the Belleisle's journal (NRS II 238-239) gives eight minutes between the two ships cutting the line; the Royal Sovereign's own journal (NRS II 199) implies about fifty. No reading is clearly better, so the range covers the careful history and the Belleisle's witnesses.",
+      "sources": [
+        "james3 395-396",
+        "nicolas7 164n",
+        "nrs2 238-239",
+        "nrs2 199"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "storm.summary (Gibraltar 2 Nov)",
+      "ruling": "file",
+      "decision": "Kept 2 November; added a second, independent witness and raised the confidence to high.",
+      "why": "The checker found only the NRS editor's note. Naval Chronicle XIV 485-486 reprints extracts from the Supplement to the Gibraltar Chronicle of Saturday 2 November 1805, which lists the Royal Sovereign among the ships just arrived.",
+      "sources": ["nrs2 201", "navchron14-gibchron 485-486"],
+      "stage": "recheck"
+    },
+    {
+      "id": "belleisle",
+      "field": "captain.note (Hargood hurt?)",
+      "ruling": "both-partly",
+      "decision": "The captain note stays as it is (\"not named in the official return\"); the modern claim of severe bruising is recorded in notFound with where else it was sought.",
+      "why": "The checker is right that a modern source says he was bruised, but it is a single modern witness with no period support found: Marshall (1823) and the DNB (1890) mention no wound. Allen's Memoir, the probable source, could not be opened. Under the rules a Wikipedia-only statement is not put on the card.",
+      "sources": [
+        "wp-en:William Hargood",
+        "marshall-rnb1 429-430",
+        "dnb24-hargood",
+        "allen-hargood (not read)"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "mars",
+      "field": "station.note (signal to lead the lee division)",
+      "ruling": "disputed",
+      "decision": "Kept about 10 (10.05); the 9.05 reading of Nicolas is now in the note, the fact and a variant.",
+      "why": "Same evidence as the group ruling on note 1(b): NRS II 246 prints 10.5, Nicolas VII 166n prints 9.5 from the same log, and Corbett's sequence fits about 10.",
+      "sources": ["nrs2 246", "nicolas7 166n", "corbett 374-375", "nrs2 238"],
+      "stage": "recheck"
+    },
+    {
+      "id": "mars",
+      "field": "storm.summary (Gibraltar 2 Nov)",
+      "ruling": "file",
+      "decision": "Kept 2 November as a single source with medium confidence; the places searched are now listed in notFound.",
+      "why": "The checker found no second witness and neither did the recheck: the Gibraltar Chronicle's list of 2 November, which names the Royal Sovereign, does not name the Mars.",
+      "sources": ["nrs2 248", "navchron14-gibchron 485-486", "nrs2 209-211"],
+      "stage": "recheck"
+    },
+    {
+      "id": "tonnant",
+      "field": "battle.summary (order of the two surrenders)",
+      "ruling": "checker",
+      "decision": "The summary now says the San Juan hailed about the same time, with both orders in brackets; the fact gives both times and a variant records them.",
+      "why": "Read: her log in Nicolas VII 167n (Spanish ship struck 1.50, hailed by Mr Clements; Algésiras boarded 2.05) and James III 411-412 (Algésiras about 2.15, San Juan a quarter of an hour later). The two disagree on the order.",
+      "sources": ["nicolas7 167n", "james3 411-412", "nrs2 235"],
+      "stage": "recheck"
+    },
+    {
+      "id": "tonnant",
+      "field": "storm.date (Gibraltar 28 Oct)",
+      "ruling": "file",
+      "decision": "Kept 28 October as a single source with medium confidence; the note now adds the Gibraltar Chronicle's mention of the Prince and the Polyphemus's entry of the 28th.",
+      "why": "No second witness for the date was found. The Gibraltar Chronicle of 2 November confirms the Prince had come in by then; the Polyphemus's log (NRS II 296) has her told on the morning of the 28th to stay by the Tonnant, a small doubt but not a contradiction.",
+      "sources": [
+        "nrs2 237",
+        "nrs2 207",
+        "navchron14-gibchron 486",
+        "nrs2 296"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "tonnant",
+      "field": "sources key wp-en:HMS Tonnant (1798)",
+      "ruling": "checker",
+      "decision": "Renamed the key to wp-en:HMS Tonnant everywhere (6 places) and pointed its URL at the article itself.",
+      "why": "The title \"HMS Tonnant (1798)\" is a redirect to \"HMS Tonnant\", which is the article about this ship (checked on the downloaded wikitext).",
+      "sources": ["wp-en:HMS Tonnant"],
+      "stage": "recheck"
+    },
+    {
+      "id": "bellerophon",
+      "field": "storm.summary (San Agustín in tow, 23 Oct)",
+      "ruling": "checker",
+      "decision": "Added the Leviathan's log as a second, indirect witness; the \"single source\" note and the notFound entry were removed. Confidence stays medium.",
+      "why": "NRS II 268 (Leviathan, master's log) has her tow the San Augustin from the morning of the 23rd and cast her off at 4 p.m. to bear up for the enemy; NRS II 274 (Bellerophon) has her bear up per signal that afternoon and take the San Augustin in tow, with the prize in tow at 7.",
+      "sources": ["nrs2 268", "nrs2 274"],
+      "stage": "recheck"
+    },
+    {
+      "id": "colossus",
+      "field": "guns.carried",
+      "ruling": "checker",
+      "decision": "carried stays null; the guns note now gives James's ceiling of 82 and Wikipedia's undated 82, with a fact entry.",
+      "why": "James III 459 (read) says no other British 74 at Trafalgar mounted more than 82, including six light poop carronades; the Wikipedia armament (read in the wikitext) adds up to 82. Neither is a statement for October 1805.",
+      "sources": ["james3 459", "wp-en:HMS Colossus (1803)"],
+      "stage": "recheck"
+    },
+    {
+      "id": "colossus",
+      "field": "battle.summary (first opponent)",
+      "ruling": "checker",
+      "decision": "Kept the Argonaute; the fact now cites Roll 166-167 only for the Swiftsure and the Bahama and notes its error; a variant records the Roll's reading.",
+      "why": "Roll 167 (read) says four of her starboard lower-deck ports were knocked away by running aboard the Spanish 80-gun Argonauta; her journal (NRS II 265) says a French ship and James III 415-416 names the Argonaute.",
+      "sources": ["roll 167", "nrs2 265", "james3 415-416"],
+      "stage": "recheck"
+    },
+    {
+      "id": "colossus",
+      "field": "battle.casualtyNote (Wikipedia agree)",
+      "ruling": "checker",
+      "decision": "The casualty note now mentions the modern reading of 46 killed, and a variant records it; 40 is kept.",
+      "why": "Checked in the article's wikitext: the Colossus row gives 40 and 160, with a footnote that Broadside (2012) gives 46 killed. A modern reading only.",
+      "sources": [
+        "wp-en:Order of battle of the Battle of Trafalgar",
+        "nicolas7 222",
+        "james3 443"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "achille-gb",
+      "field": "captain.note (baronet only from 1806)",
+      "ruling": "checker",
+      "decision": "Added the two Wikipedia articles as second witnesses and put the month in the note; confidence raised to high.",
+      "why": "Wikipedia's article on the father gives his death on 7 November 1806 (citing the History of Parliament) and the son's article says he inherited in November 1806, agreeing with Roll 160.",
+      "sources": [
+        "roll 160",
+        "wp-en:Sir Richard King, 1st Baronet",
+        "wp-en:Sir Richard King, 2nd Baronet"
+      ],
+      "stage": "recheck"
+    },
+    {
+      "id": "dreadnought",
+      "field": "battle.summary (damage)",
+      "ruling": "checker",
+      "decision": "Added the loss of the main topsail yard to the summary, with a fact entry.",
+      "why": "Read in James III 443 (damage table: maintopsail-yard), Roll 69 (masts cut with shot, main topsail yard shot away) and her own log, NRS II 236 (shifting the main topsail yard that was shot away in action).",
+      "sources": ["james3 437", "james3 443", "roll 69", "nrs2 236"],
+      "stage": "recheck"
+    },
+    {
+      "id": "tonnant",
+      "field": "storm.summary",
+      "ruling": "reconcile",
+      "decision": "Dismasted aloft, she was taken in tow by the Spartiate on the morning of the 22nd, after the Spartiate had failed to pass a hawser on the evening of the 21st, and she kept with the fleet through the gale. Her prize, the Algésiras, drifted away with Lieutenant Charles Bennett and about fifty of her men aboard; on the evening of the 22nd the French crew took the ship back without bloodshed and brought her into Cádiz, and Bennett's party was later returned to the fleet in a French frigate under a flag of truce. On the 27th Collingwood ordered the Prince to tow her to Gibraltar, where she anchored on the 28th.",
+      "why": "The fr-b Algésiras entry tells the retaking; the captor's entry did not mention that her prize and prize crew were lost, so the two entries now tell one story.",
+      "sources": [
+        "james3 pp. 453-454",
+        "desbriere-annexes pp. 237-238 (Philibert)"
+      ]
+    },
+    {
+      "id": "tonnant",
+      "field": "facts",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "storm.summary (the Algésiras)",
+        "value": "her prize Algésiras, with Lt Charles Bennett and about 50 men aboard, was retaken by her own crew on the evening of 22 Oct and reached Cádiz; the British party was sent back under a flag of truce",
+        "sources": [
+          "james3 pp. 453-454",
+          "desbriere-annexes pp. 237-238 (Philibert)"
+        ],
+        "confidence": "high"
+      },
+      "why": "Fact for the added sentence.",
+      "sources": ["james3 pp. 453-454", "desbriere-annexes pp. 237-238"]
+    },
+    {
+      "id": "_group",
+      "field": "groupNotes",
+      "ruling": "reconcile",
+      "decision": "1) The order of the lee column. Four kinds of evidence exist and they differ. (a) Two paper orders of sailing survive and differ. The signed order issued with the memorandum on 10 October (Corbett 352-353 prints it from the signed and dated original, \"Off Cadiz, Oct. 10, 1805\", then in the museum of the United Service Institution with the fleet pennant board attached) gives the rear squadron as 1 Prince, 2 Mars, 3 Royal Sovereign with Collingwood's flag, 4 Tonnant, 5 blank, 6 Bellerophon, 7 Colossus, 8 Achille, 9 Polyphemus, 10 Revenge, then a second division under the Britannia, with the Dreadnought last at no. 20. An undated copy printed by Nicolas (VII 94, Miss Bolton's copy, placed by him at 9 October and thought by Corbett an earlier draft) leaves no gap at no. 5: 1 Prince, 2 Mars, 3 Royal Sovereign, 4 Tonnant, 5 Bellerophon, 6 Colossus, 7 Achille ... with Collingwood and Rotheram still in the Dreadnought at no. 17. The Belleisle, which joined on the 10th, is in neither; Corbett (355) thinks she took the empty fifth place, and his probable battle order (354) runs Prince, Mars, Royal Sovereign, Tonnant, Belleisle, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance. (b) What happened on the morning: the Prince fell far astern; Collingwood in the newly coppered Royal Sovereign led; at 9.20 he had the Belleisle and the Tonnant exchange places (Belleisle's journal, Collingwood's journal); at about 10 Nelson signalled the Mars to lead the lee division, which Collingwood ignored (the Mars's log reads 10.05 as printed in NRS II 246 but 9.05 as printed in Nicolas VII 166n; Corbett 374-375 gives no clock time, but his order of the signals, a quarter of an hour after Collingwood's point-to-starboard signal of 9.40 by the Belleisle's journal, fits about 10). (c) The Gazette list of 6 Nov 1805 (issue 15858, p. 1346), 'the order in which the ships attacked': Royal Sovereign, Mars, Belleisle, Tonnant, Bellerophon, Colossus, Achille, Polyphemus, Revenge, Swiftsure, Defence, Thunderer, Defiance, Prince, Dreadnought. Nicolas VII 151 repeats it with Belleisle and Mars swapped. (d) James III 443 ranks the ships 'in the order in which they appear to have bore down', from the logs: Royal Sovereign, Belleisle, Mars, Tonnant, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, Prince. James's order is used here for places 1-8, and the ships' own logs support it for 1-7; only the Dreadnought's place (8 vs 11 vs 15) is really doubtful. Corbett warns that no two lists agree and all are wrong in detail. 2) Formation: the lee column was not a neat line ahead. Collingwood signalled the larboard line of bearing, then told the Belleisle to take station SW of him and the Belleisle and Achille to alter course a point to starboard together, so his division, most of it already to starboard of his wake, came down in an irregular bow-and-quarter line spread on the Royal Sovereign's starboard quarter (Collingwood's journal, NRS II 202; Belleisle's journal; Corbett 370-375). On a map the ships astern of the Royal Sovereign should be offset to the south, not strung out exactly in her wake. 3) Speeds: about 2-3 knots for the leaders, about 1 knot for the slow three-deckers until 10 a.m. (Corbett 378n). 4) Casualties: a first, partial return was printed in the Gazette of 16 Nov with Collingwood's letter of 28 Oct (Naval Chronicle XIV 429-430): it gives the Royal Sovereign 141, Dreadnought 33, Mars 98 and Bellerophon 150 (the same totals as later), marks the Belleisle, Colossus and Achille \"not received\" and does not list the Tonnant; the full abstract of the Gazette of 27 Nov (Naval Chronicle XIV 436-437) totals 1587, still without the Tonnant; the version printed by Nicolas (VII 222-223, from the Gazettes of 27 Nov and 3 Dec) adds the Tonnant's 76 for 1663; James's table (III 443) totals 1690. For all eight ships of this group James and the Gazette agree exactly; the ships' own musters, taken a day or more later, differ slightly for the Belleisle, Mars and Bellerophon, and the modern Wikipedia table uses those musters. 5) Times are ships' clocks and differ by up to an hour; the Spartiate's log even notes that her action watch was 34 minutes fast (Nicolas VII 168). 6) None of these eight ships struck and none was lost in the storm. The dismasted ones were towed: Royal Sovereign (Euryalus, Neptune, Mars), Belleisle (Naiad), Tonnant (Spartiate; on the 27th the Prince was ordered to tow her to Gibraltar, but no log shows that she did), Colossus (Agamemnon). The Belleisle reached Gibraltar on the 24th; the Tonnant, Bellerophon and Colossus on the 28th; the Royal Sovereign and Mars rode out the gale at anchor off Chipiona from the 26th and reached Gibraltar on 2 November. 7) Prizes taken by this group on the 21st: Santa Ana (Royal Sovereign), Argonauta (possession by Belleisle after the British Achille's fight), Algésiras (Tonnant; on the evening of the 22nd, drifting towards the rocks, the prize officer released the French crew, who confined his party and took her into Cádiz: James III 453-454, Roll 88), Monarca (Tonnant first, finally Bellerophon), Bahama and French Swiftsure (Colossus, with Orion's help), Berwick (Achille), San Juan Nepomuceno (Dreadnought). Their fates are given in the entries for the French and Spanish ships. 8) Collingwood's flag: Dreadnought until about 10 October, Royal Sovereign in the battle, Euryalus from about 6 p.m. on the 21st, Queen from 31 October. 9) The British 'Achille' is spelt Achilles by the Trafalgar Roll. 10) Clocks: the times in the ships' logs for the moment the Royal Sovereign broke the line run from 12.05 to 12.25, and for the Santa Ana's surrender from 12.40 to 2.20; the cards should give such times as \"about\" and name whose clock.",
+      "why": "Process talk removed ('the file follows James', 'the allied group files'); 'Tonnant (Spartiate, then Prince)' asserted a tow that the Prince's own entry leaves unproved (its variant 'who brought the Tonnant to Gibraltar' keeps the order only; the Polyphemus was told on the 28th to stay by the Tonnant); 'English Achille' made 'British Achille' as elsewhere.",
+      "sources": [
+        "nrs2 p. 207 (Collingwood's journal, 27 Oct)",
+        "nrs2 p. 296 (Polyphemus log, 28 Oct: ordered to stay by the Tonnant)",
+        "nrs2 p. 237"
+      ]
+    },
+    {
+      "id": "bellerophon",
+      "field": "variants",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "launched.place (builder's name)",
+        "readings": [
+          {
+            "value": "Graves & Co., Frindsbury, near Rochester",
+            "sources": ["roll 197"]
+          },
+          {
+            "value": "Edward Greaves and Company, Frindsbury",
+            "sources": ["wp-en:HMS Bellerophon (1786)"]
+          }
+        ],
+        "chosen": "Frindsbury, near Rochester; the firm's name is spelt Graves by the Roll and Greaves by the modern reference",
+        "why": "Both agree on the yard and differ only in the spelling of the builder's name; no period document read settles it."
+      },
+      "why": "The two sources cited for the launch place spell the builder differently (noted only inside a source label); the entry's text gives the Roll's form without saying so.",
+      "sources": ["roll 197", "wp-en:HMS Bellerophon (1786)"]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "At daylight the enemy was sighted to leeward and the fleet bore up in two columns; the newly coppered Royal Sovereign drew ahead of her column. On paper the Prince and the Mars should have led the lee line, but the Prince fell far astern and Collingwood kept the lead. About noon she bore roughly SE of the Victory, some two miles off, with the Belleisle three-quarters of a mile astern (James) or two cables astern (Belleisle's log). Every source puts her first. In both paper orders of sailing, the signed order of 10 October (where she already flies Collingwood's flag) and Nicolas's undated copy (where no captain is named for her), she was no. 3 of the rear squadron.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "royal-sovereign",
+      "field": "facts.34.field",
+      "ruling": "reconcile",
+      "decision": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": ["corbett 353", "nicolas7 94"]
+    },
+    {
+      "id": "belleisle",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "belleisle",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "At daylight her log puts the enemy east, about 9 miles; at 8, south-east, 6 miles. At 9.20 the Royal Sovereign signalled her and the Tonnant to exchange places, because the Tonnant could not keep up, and then ordered her to bear SW of the flagship. About noon she was the Royal Sovereign's next astern: two cables off by her own log, three-quarters of a mile by James. The Gazette list puts the Mars second and the Belleisle third. She is in neither paper order of sailing: she joined on 10 October and, by Corbett's reading, was given the empty fifth place of the rear squadron; before the battle she was one of the fast ships of the chain between the frigates and the fleet.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "belleisle",
+      "field": "facts.28.field",
+      "ruling": "reconcile",
+      "decision": "station.note (fifth place; inshore chain)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "corbett 355 (fifth place)",
+        "corbett 357 (added to the connecting line when she arrived)",
+        "james3 389 (on the evening of the 19th one of six ships sent ahead toward the Straits)"
+      ]
+    },
+    {
+      "id": "mars",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "mars",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "At 4 a.m. her log has the Victory WSW, 3 or 4 miles; at daylight the enemy was on her lee beam. At about 10 a.m. (10.05 by her log as printed in NRS II; 9.05 in Nicolas's printing of the same log) the Victory signalled her to lead the lee division (her station in the order of battle, since the Prince had dropped astern), but Collingwood kept the lead. By noon she was third, astern of the Belleisle; the Gazette list puts her second. On paper she was no. 2 of the rear squadron in both orders of sailing (Nicolas's copy and the signed order of 10 October), and one of Duff's inshore ships linking the frigates to the fleet.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "mars",
+      "field": "facts.14.field",
+      "ruling": "reconcile",
+      "decision": "station.note (no. 2 in the order of sailing; connecting ship)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "nicolas7 94",
+        "corbett 353 (signed order of 10 Oct)",
+        "corbett 357 (Duff's inshore squadron)",
+        "james3 389 (with the Defence and Agamemnon formed the chain between the Euryalus and the Victory on 19 Oct)"
+      ]
+    },
+    {
+      "id": "tonnant",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "tonnant",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "Her journal has the enemy ESE at daylight. She was Collingwood's appointed second astern, but at 9.20 the Royal Sovereign ordered her and the Belleisle to exchange places because she could not keep up (about two knots, by her log as read by Corbett). About noon she was fourth, astern of the Belleisle and the Mars; all lists agree. On paper she was no. 4 of the rear squadron in both orders of sailing, Collingwood's next astern.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "tonnant",
+      "field": "facts.16.field",
+      "ruling": "reconcile",
+      "decision": "station.note (no. 4 on paper)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "nicolas7 94",
+        "corbett 353 (signed order of 10 Oct)",
+        "corbett 371 (his true second, the Tonnant)"
+      ]
+    },
+    {
+      "id": "bellerophon",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "bellerophon",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "Her journal has the enemy ENE at daylight. She bore down as the Tonnant's second astern but some distance behind her in the light wind, and broke the line about fifteen minutes after the Tonnant. All lists put her fifth. On paper she was no. 5 of the rear squadron in Nicolas's undated copy of the order of sailing, and no. 6 in the signed order of 10 October (where no. 5 was blank) and in Corbett's probable battle order.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "bellerophon",
+      "field": "facts.14.field",
+      "ruling": "reconcile",
+      "decision": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": ["nicolas7 94", "corbett 353", "corbett 354"]
+    },
+    {
+      "id": "colossus",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "colossus",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "At daylight her journal has the enemy ESE, 6 miles, and the rest of the British fleet on her weather bow: as one of the inshore ships she had to make all sail to close her column. At 12.10 she took her station between the Bellerophon and the Achille. All lists put her sixth. On paper she was no. 6 of the rear squadron in Nicolas's undated copy, and no. 7 in the signed order of 10 October and in Corbett's probable order; she was one of Duff's inshore squadron.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "colossus",
+      "field": "facts.15.field",
+      "ruling": "reconcile",
+      "decision": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "nicolas7 94",
+        "corbett 353-354",
+        "corbett 357",
+        "james3 389 (repeated the signal that the enemy was at sea, 19 Oct)"
+      ]
+    },
+    {
+      "id": "achille-gb",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "achille-gb",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "Her log has the combined fleet east at daylight. A good sailer, she came down close astern of the Colossus and was in action a few minutes after her. All lists put her seventh. On paper she was no. 7 of the rear squadron in Nicolas's undated copy, and no. 8 in the signed order of 10 October and in Corbett's probable order.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "achille-gb",
+      "field": "facts.14.field",
+      "ruling": "reconcile",
+      "decision": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": ["nicolas7 94", "corbett 353", "corbett 354"]
+    },
+    {
+      "id": "dreadnought",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "Collingwood's (lee) column",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note. The orders-of-sailing detail moves to station.note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "dreadnought",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "A slow three-decker, told on 19 October to keep station as best she could. At 8 a.m. her log has the Victory NE and the enemy ENE, 6-7 miles; she made about one knot until 10 and two by noon. Her place is uncertain: 8th after the Achille (James; Corbett, from the Nicolas plan), 11th (modern Wikipedia table) or last, 15th (the Gazette list and Nicolas's text). The Britannia's list puts her 13th and the Harbin plan 14th. She had been Collingwood's flagship until about 10 October: no. 17 with his flag in Nicolas's undated copy of the order of sailing, no. 20 without it in the signed order of 10 October; Corbett's probable battle order makes her no. 9, heading Collingwood's second division, as on the plan in Nicolas.",
+      "why": "The orders-of-sailing detail that the squadron field carried, kept in the note.",
+      "sources": ["corbett pp. 353-355", "nicolas7 p. 94"]
+    },
+    {
+      "id": "dreadnought",
+      "field": "facts.14.field",
+      "ruling": "reconcile",
+      "decision": "station.note (order of sailing)",
+      "why": "The fact describes the paper order of sailing, now in the station note, not the squadron label.",
+      "sources": [
+        "nicolas7 94",
+        "nicolas7 95 (Nelson to Collingwood, 8 and 9 Oct: change into the Royal Sovereign at leisure)",
+        "corbett 353",
+        "corbett 354 and n",
+        "corbett 453"
+      ]
+    },
+    {
+      "id": "dreadnought",
+      "field": "facts",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.note (other lists)",
+        "value": "13th in the Britannia's (Barclay's) list; 14th in the Harbin plan",
+        "sources": [
+          "nrs2 p. 217 (Barclay's list)",
+          "corbett frontispiece (Harbin plan key)"
+        ],
+        "confidence": "medium",
+        "note": "Two lists of the lee rear recorded in formation-gb (lee.order8to15)."
+      },
+      "why": "Fact for the readings added to the note.",
+      "sources": ["nrs2 p. 217", "corbett frontispiece"]
+    },
+    {
+      "id": "bellerophon",
+      "field": "battle.summary",
+      "ruling": "reconcile",
+      "decision": "She opened fire about 12.20 and passed through the line about 12.30: under the Monarca's stern by James, astern of the Bahama by the Bahama's own report and Desbrière. Luffing up to engage, she fell aboard the French Aigle with her fore yard locked in the Aigle's main yard, while the Monarca, Montañés, Bahama and French Swiftsure also fired into her. The Aigle's musketry and grenades swept her upper decks; her master and Captain Cooke were killed. The Aigle dropped away about 1.40, and the Monarca struck to the Bellerophon, which took possession about 3 p.m.",
+      "why": "Mirror the Bahama entry: the sources differ on where she broke through.",
+      "sources": [
+        "james3 p. 413",
+        "desbriere-annexes pp. 369–370",
+        "desbriere p. 202"
+      ]
+    },
+    {
+      "id": "bellerophon",
+      "field": "variants",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.summary (where she broke through)",
+        "readings": [
+          {
+            "value": "astern of the Bahama, between her and the Aigle, which fell aboard the British ship and left the Bahama's stern open to her fire",
+            "sources": [
+              "desbriere-annexes pp. 369–370 (the Bahama's report, Ramery)",
+              "desbriere p. 202"
+            ]
+          },
+          {
+            "value": "under the stern of the Monarca, as she dropped away from the Tonnant; the Bahama fired into the Bellerophon from athwart her stern",
+            "sources": ["james3 p. 413"]
+          },
+          {
+            "value": "astern of an unnamed Spanish two-decker; then foul of the Aigle, with the Monarca on her larboard bow",
+            "sources": [
+              "nrs2 p. 273 (Bellerophon's journal)",
+              "nrs2 pp. 324–325 (log extract in Walker's letter)"
+            ]
+          }
+        ],
+        "chosen": "both given: astern of the Bahama by her own report and Desbrière, under the Monarca's stern by James",
+        "why": "The Bellerophon's own journal does not name the ship. The Bahama's report and the French reports Desbrière used put the break next ahead of the Aigle; James puts it at the Monarca, which had sagged to leeward close by. Neither can be set aside."
+      },
+      "why": "The same variant as in the Bahama entry.",
+      "sources": ["james3 p. 413", "desbriere-annexes pp. 369–370"]
+    }
+  ]
+}

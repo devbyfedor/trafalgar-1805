@@ -1,0 +1,337 @@
+{
+  "patches": [
+    {
+      "file": "es-a",
+      "id": "neptuno",
+      "op": "set",
+      "path": "battle.struck",
+      "before": "About 5.10 pm by the Minotaur's clock (logged 5.12), to the Minotaur with the Spartiate in company. Collingwood's journal has 4.15; Valdés says a few minutes before sunset.",
+      "after": "About 5.10 pm (James; the Minotaur's log has 5.12), to the Minotaur with the Spartiate in company. Collingwood's journal has 4.15; Valdés says a few minutes before sunset.",
+      "why": "The line gave 5.10 as the Minotaur's clock and 5.12 as her log in the same breath; 5.10 is James's time and 5.12 the log's.",
+      "sources": ["nrs2 p. 275", "james3 p. 437"]
+    },
+    {
+      "file": "es-a",
+      "id": "neptuno",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "Leading the idle van, she traded fire from about noon to 1 pm with a British 74 passing to windward. When Villeneuve called the van back she wore, by her captain's account before Dumanoir, and stood towards the Santísima Trinidad and the Bucentaure; British accounts and Dumanoir say rather that she hesitated, fell in astern of Dumanoir's group and was cut off. The Minotaur and Spartiate closed on her from about 4 pm and pounded her from both quarters until, with her mizzen and fore and main topmasts gone and Valdés below wounded, she struck: the last Spanish ship to surrender.",
+      "after": "Leading the idle van, she traded fire from about noon to 1 pm with a British 74 passing to windward. When Villeneuve called the van back she wore, by her captain's account before Dumanoir, and stood towards the Santísima Trinidad and the Bucentaure; British accounts and Dumanoir say rather that she hesitated, fell in astern of Dumanoir's group and was cut off. The Minotaur and Spartiate closed on her from about 4 pm and pounded her from both quarters until, with her mizzen and fore and main topmasts gone and Valdés below wounded, she struck, the last Spanish ship to surrender in the battle.",
+      "why": "The Rayo, in the same group, hauled down her colours on 24 October after the sortie; the claim holds for the day of the battle only.",
+      "sources": ["james3 p. 437", "james3 p. 456", "nrs2 pp. 268–269"]
+    },
+    {
+      "file": "es-a",
+      "id": "neptuno",
+      "op": "set",
+      "path": "variants.5.why",
+      "before": "Three witnesses, one of them her own British prize crew, put her wreck inside the bay, far from Sanlúcar; the Monarca was the other Spanish ship ashore west of Sanlúcar. The gb-small Phoebe entry records the same reading.",
+      "after": "Three witnesses, one of them her own British prize crew, put her wreck inside the bay, far from Sanlúcar; the Monarca was the other Spanish ship ashore west of Sanlúcar. The Phoebe's own entry reads her log the same way.",
+      "why": "Internal file name removed.",
+      "sources": ["nrs2 pp. 311–312"]
+    },
+    {
+      "file": "es-a",
+      "id": "neptuno",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm.summary (drowned in the wreck)",
+        "readings": [
+          {
+            "value": "about twenty men of the Neptuno",
+            "sources": [
+              "desbriere-annexes p. 363 (Valdés's report, Cádiz, 2 Nov 1805)"
+            ]
+          },
+          {
+            "value": "22 men of the Neptuno and the San Francisco de Asís together, swept away swimming for the boats",
+            "sources": ["naufragios pp. 198–199"]
+          }
+        ],
+        "chosen": "about twenty of her people",
+        "why": "Her captain's own count for his ship; the Spanish record gives a single figure for the two wrecks, which the San Francisco de Asís entry uses."
+      },
+      "why": "The Neptuno entry (about twenty of her people drowned) and the San Francisco de Asís entry (22 of both ships together) gave different figures without a variant; checked in Valdés's report and Naufragios.",
+      "sources": ["desbriere-annexes p. 363", "naufragios pp. 198–199"]
+    },
+    {
+      "file": "es-a",
+      "id": "rayo",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "She sailed in Cosmao's sortie of 23 October with her damaged mainmast fished. That night her fore topmast, mainmast and mizzen went by the board, and unable to regain Cádiz she anchored off Sanlúcar. At about 10 am on the 24th, with the Donegal and Leviathan close by and only two guns able to fire, she hauled down her colours, and the Donegal took most of her people off; a day or so later she parted her cable and went ashore north-west of Sanlúcar, drowning part of the British prize crew. Boats from the frigate Phoebe burnt the wreck on the night of 31 October.",
+      "after": "She sailed in Cosmao's sortie of 23 October with her damaged mainmast fished. That night her fore topmast, mainmast and mizzen went by the board, and unable to regain Cádiz she anchored off Sanlúcar. At about 10 am on the 24th, with the Donegal and Leviathan close by and only two guns able to fire, she hauled down her colours, and the Donegal took most of her people off; one to three days later she parted her cable and went ashore north-west of Sanlúcar, drowning part of the British prize crew. Boats from the frigate Phoebe burnt the wreck on the night of 31 October.",
+      "why": "The entry's own variant settles the stranding between 25 and 27 October, after her surrender on the 24th; \"a day or so\" said less than that.",
+      "sources": ["naufragios p. 199", "nrs2 p. 269"]
+    },
+    {
+      "file": "es-a",
+      "id": "santisima-trinidad",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "Seeing Nelson steer for the gap between her stern and the Bucentaure, she backed her topsails and closed up, so the Victory had to pass astern of the French flagship. She was then raked and battered from both quarters by Victory, Neptune, Leviathan, Conqueror, Africa and others; her main and mizzen fell about 2.25 pm and her foremast soon after, leaving her a hulk. She struck about 4 pm, showing a British flag held by hand since no mast was left; no British ship boarded her until the Prince took possession in the evening.",
+      "after": "Seeing Nelson steer for the gap between her stern and the Bucentaure, she backed her topsails and closed up, so the Victory had to pass astern of the French flagship. She was then raked and battered from both quarters by Victory, Neptune, Leviathan, Conqueror, Africa and others; her main and mizzen fell about 2.25 pm and her foremast soon after, leaving her a hulk. She struck about 4 pm, showing a British flag held by hand since no mast was left; no British ship took possession of her until the Prince did so in the evening.",
+      "why": "An officer of the Africa did board her earlier and left on being told she had not struck, as the entry's own \"Struck\" line says.",
+      "sources": ["james3 p. 428"]
+    },
+    {
+      "file": "es-a",
+      "id": "santa-ana",
+      "op": "set",
+      "path": "flag.role",
+      "before": "Second in command of the Spanish forces, commanding the 2nd squadron",
+      "after": "second in command of the Spanish forces, commanding the 2nd squadron",
+      "why": "Capital after a comma in the rendered line; lower case as in Gravina's entry.",
+      "sources": []
+    },
+    {
+      "file": "es-a",
+      "id": "principe-de-asturias",
+      "op": "set",
+      "path": "flag.rank",
+      "before": "teniente general (lieutenant-general; 'Admiral' in British accounts)",
+      "after": "teniente general (vice-admiral; 'Admiral' in British accounts)",
+      "why": "Same Spanish rank as Álava, whose entry glosses teniente general as vice-admiral; the minutes of the council of 8 October call Álava vice-amiral and Gravina amiral.",
+      "sources": ["desbriere-annexes p. 97"]
+    },
+    {
+      "file": "es-a",
+      "id": "principe-de-asturias",
+      "op": "set",
+      "path": "variants.3.chosen",
+      "before": "left open in the card: died of the wound on 9 March 1806",
+      "after": "left open; he died of the wound on 9 March 1806",
+      "why": "Wording about the site's card removed.",
+      "sources": []
+    },
+    {
+      "file": "es-a",
+      "id": "principe-de-asturias",
+      "op": "set",
+      "path": "facts.8",
+      "before": {
+        "field": "captain.rank",
+        "value": "brigadier",
+        "sources": [
+          "todoavante:Principe de Asturias (1794)",
+          "wp-en:Order of battle of the Battle of Trafalgar (Commodore)"
+        ],
+        "confidence": "medium",
+        "note": "modern references only"
+      },
+      "after": {
+        "field": "captain.rank",
+        "value": "brigadier",
+        "sources": [
+          "desbriere-annexes p. 97 (minutes of the council of war held in the Bucentaure, 8 Oct 1805: \"les brigadiers Mac-Donell, Hore et Galiano\")",
+          "todoavante:Principe de Asturias (1794)",
+          "wp-en:Order of battle of the Battle of Trafalgar (Commodore)"
+        ],
+        "confidence": "high",
+        "note": "a period document printed by Desbrière gives the rank; the modern references agree"
+      },
+      "why": "A period source for Hore's rank exists: the minutes of the council of war of 8 October 1805 name him among the brigadiers.",
+      "sources": ["desbriere-annexes p. 97"]
+    },
+    {
+      "file": "es-a",
+      "id": "principe-de-asturias",
+      "op": "set",
+      "path": "notFound",
+      "before": [
+        "A period source for Hore's rank: Desbrière and Ferrer name him without rank, and Escaño's list of the wounded does not include him.",
+        "Hore's full name: modern references only, not checked here.",
+        "Her dedication confirmed by a second source."
+      ],
+      "after": [
+        "Hore's full name: modern references only, not checked here.",
+        "A second source for her dedication, Los Santos Reyes: only todoavante.es gives it."
+      ],
+      "why": "The first item was wrong (desbriere-annexes p. 97 names Hore as brigadier); the last now says plainly that the full name rests on one source.",
+      "sources": ["desbriere-annexes p. 97"]
+    },
+    {
+      "file": "es-a",
+      "id": "san-juan-nepomuceno",
+      "op": "set",
+      "path": "variants.2.why",
+      "before": "Both itemized counts agree on the killed and on the men wounded; they differ on the wounded officers, and the archival table was preferred as for the other ships of the group.",
+      "after": "Both itemized counts agree on the killed and on the men wounded; they differ on the wounded officers, and the archival table was preferred as for all the Spanish ships but the Neptuno.",
+      "why": "Internal wording (\"the group\") replaced by the plain fact.",
+      "sources": ["desbriere pp. 225–226"]
+    },
+    {
+      "file": "es-a",
+      "id": "bahama",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "Collingwood's column reached her about noon. The Bellerophon, breaking the line astern of her, raked her stern, and she bore away to bring her broadside to bear; then the Colossus engaged her, with the French Swiftsure between them for a while. Galiano fell early in the afternoon and, with her main and mizzen down, water in the hold and no help near, her officers in council hauled down the colours.",
+      "after": "Collingwood's column reached her about noon. The Bellerophon, breaking the line astern of her (by her own report and Desbrière; James has the Bellerophon pass under the Monarca's stern), raked her stern, and she bore away to bring her broadside to bear; then the Colossus engaged her, with the French Swiftsure between them for a while. Galiano fell early in the afternoon and, with her main and mizzen down, water in the hold and no help near, her officers in council hauled down the colours.",
+      "why": "The Bahama and Monarca entries each had the Bellerophon break the line under her own stern, with no variant; the sources differ (Bahama's report and Desbrière against James).",
+      "sources": [
+        "desbriere-annexes pp. 369–370",
+        "desbriere p. 202",
+        "james3 p. 413",
+        "nrs2 p. 273"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "bahama",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "battle.summary (where the Bellerophon broke through)",
+        "readings": [
+          {
+            "value": "astern of the Bahama, between her and the Aigle, which fell aboard the British ship and left the Bahama's stern open to her fire",
+            "sources": [
+              "desbriere-annexes pp. 369–370 (the Bahama's report, Ramery)",
+              "desbriere p. 202"
+            ]
+          },
+          {
+            "value": "under the stern of the Monarca, as she dropped away from the Tonnant; the Bahama fired into the Bellerophon from athwart her stern",
+            "sources": ["james3 p. 413"]
+          },
+          {
+            "value": "astern of an unnamed Spanish two-decker; then foul of the Aigle, with the Monarca on her larboard bow",
+            "sources": [
+              "nrs2 p. 273 (Bellerophon's journal)",
+              "nrs2 pp. 324–325 (log extract in Walker's letter)"
+            ]
+          }
+        ],
+        "chosen": "both given: astern of the Bahama by her own report and Desbrière, under the Monarca's stern by James",
+        "why": "The Bellerophon's own journal does not name the ship. The Bahama's report and the French reports Desbrière used put the break next ahead of the Aigle; James puts it at the Monarca, which had sagged to leeward close by. Neither can be set aside."
+      },
+      "why": "Records the disagreement between the Bahama and Monarca entries.",
+      "sources": [
+        "desbriere-annexes pp. 369–370",
+        "desbriere p. 202",
+        "james3 p. 413",
+        "nrs2 p. 273"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "_group",
+      "op": "set",
+      "path": "sources.nicolas7.cite",
+      "before": "N. H. Nicolas, The Dispatches and Letters of Vice Admiral Lord Viscount Nelson, vol. VII, 1846 (Collingwood's letter on the gale and the sortie, pp. 217–218, with the Rayo, the Príncipe and the Santa Ana on p. 218 (cited as p. 217 in the draft and the check); Collingwood's list of the combined fleet 'how disposed of', pp. 220–221, also in the London Gazette and Naval Chronicle; Collingwood to Álava, 30 Oct 1805, p. 229; Collingwood's letter p. 235; Escaño's dispatch and list of officers killed and wounded from the Madrid Gazette, pp. 292–293)",
+      "after": "N. H. Nicolas, The Dispatches and Letters of Vice Admiral Lord Viscount Nelson, vol. VII, 1846 (Collingwood's letter on the gale and the sortie, pp. 217–218, with the Rayo, the Príncipe and the Santa Ana on p. 218; Collingwood's list of the combined fleet 'how disposed of', pp. 220–221, also in the London Gazette and Naval Chronicle; Collingwood to Álava, 30 Oct 1805, p. 229; Collingwood's letter p. 235; Escaño's dispatch and list of officers killed and wounded from the Madrid Gazette, pp. 292–293)",
+      "why": "Remark about the earlier stages of the research removed from the citation.",
+      "sources": []
+    },
+    {
+      "file": "es-a",
+      "id": "_group",
+      "op": "set",
+      "path": "groupNotes",
+      "before": "Order of the ships follows their place about noon, counted from the van of the reversed allied line of 33 ships. Desbrière's annexes p. 124 prints two lines side by side: the left column is the line of battle sent on 6 October, printed in reverse; the right column is his reconstruction from Prigny's reports and the logs, which James p. 389 follows. For the first three squadrons the two agree with Ferrer's line at the opening of the battle (p. 137, from the Spanish staff diary and Marliani's plan): Neptuno 1, Rayo 4, Santísima Trinidad 11, Santa Ana 18. In the squadron of observation the line was crowded and ill-formed, Desbrière himself says the order there is uncertain, and the witnesses part: Bahama 23 (her own report; Ferrer 22), Argonauta 28 (to leeward; Ferrer 26), Príncipe de Asturias 31 (her diary and the Defiance's log; right column 33), San Juan Nepomuceno 33 (her report; right column 30). Those four places mix sources and must be reconciled with the French ships' places in the formation file before they are drawn. Squadrons are those of the order of 6 October: 3rd (Dumanoir) for Neptuno and Rayo, 1st (Villeneuve) for the Trinidad, 2nd (Álava) for the Santa Ana, and the squadron of observation (Gravina) in two divisions, the 1st under Gravina (Príncipe, San Juan) and the 2nd under Magon (Bahama, Argonauta). Guns: British and French lists give nominal ratings (130, 112, 100, 80, 74); Spanish lists count obusiers and give larger figures (136 or 140, 118 or 120); rated and carried are kept apart and carried is left empty where no reading has two witnesses. Casualties: Desbrière's table 'Espagnols' (pp. 225–226), read from the page images, splits officers from men and comes from the archive of the Capitanía general de Cádiz; it is the chosen figure for every ship but the Neptuno, where the captain's own report supports Ferrer's 47 wounded. Its column is 'killed or drowned', and for the Santa Ana it evidently counts men who died of wounds by 30 October as killed; all allied casualty figures are approximate and dated differently. Ranks: brigadier is rendered Commodore by James, Fraser and Escaño's list as printed by Nicolas; James gets several Spanish ranks wrong (Pareja as commodore, Galiano and Churruca as captains). Times are each ship's own clock and differ by up to an hour between Spanish and British witnesses. Not independent: Clowes follows James; the 1851 Relación copies Ferrer; Collingwood's list appears in the Gazette, the Naval Chronicle and Nicolas as one document; Fraser often follows Spanish published lists; James's order follows Desbrière's sources. Fraser attributes the burning of the Rayo's wreck to the Naiad, but the log he quotes is the Phoebe's (NRS II pp. 311–312); that log also calls the second wreck burnt west of Sanlúcar the Neptuno, probably a misidentification (the Neptuno was lost near Puerto de Santa María, and the Monarca went ashore at Arenas Gordas). Todoavante.es refused most requests (rate limit), so several facts rest on its ship list and three pages only, and the officers' full second surnames were not checked there. Wikipedia is used only as a second witness, except where a field says otherwise.",
+      "after": "Order of the ships follows their place about noon, counted from the van of the reversed allied line of 33 ships. Desbrière's annexes p. 124 prints two lines side by side: the left column is the line of battle sent on 6 October, printed in reverse; the right column is his reconstruction from Prigny's reports and the logs, which agrees closely with James p. 389. For the first three squadrons the two agree with Ferrer's line at the opening of the battle (p. 137, from the Spanish staff diary and Marliani's plan): Neptuno 1, Rayo 4, Santísima Trinidad 11, Santa Ana 18. In the squadron of observation the line was crowded and ill-formed, Desbrière himself says the order there is uncertain, and the witnesses part: Bahama 23 (her own report; Ferrer 22), Argonauta 28 (to leeward; Ferrer 26), Príncipe de Asturias 31 (her diary and the Defiance's log; right column 33), San Juan Nepomuceno 33 (her report; right column 30). Those four places rest on different witnesses; they agree with the line given in the section on the formations. Squadrons are those of the order of 6 October: 3rd (Dumanoir) for Neptuno and Rayo, 1st (Villeneuve) for the Trinidad, 2nd (Álava) for the Santa Ana, and the squadron of observation (Gravina) in two divisions, the 1st under Gravina (Príncipe, San Juan) and the 2nd under Magon (Bahama, Argonauta). Guns: British and French lists give nominal ratings (130, 112, 100, 80, 74); Spanish lists count obusiers and give larger figures (136 or 140, 118 or 120); rated and carried are kept apart and carried is left empty where no reading has two witnesses. Casualties: Desbrière's table 'Espagnols' (pp. 225–226), read from the page images, splits officers from men and comes from the archive of the Capitanía general de Cádiz; it is the chosen figure for every ship but the Neptuno, where the captain's own report supports Ferrer's 47 wounded. Its column is 'killed or drowned', and for the Santa Ana it evidently counts men who died of wounds by 30 October as killed; all allied casualty figures are approximate and dated differently. Ranks: brigadier is rendered Commodore by James, Fraser and Escaño's list as printed by Nicolas; James gets several Spanish ranks wrong (Pareja as commodore, Galiano and Churruca as captains). Times are each ship's own clock and differ by up to an hour between Spanish and British witnesses. Not independent: Clowes follows James; the 1851 Relación copies Ferrer; Collingwood's list appears in the Gazette, the Naval Chronicle and Nicolas as one document; Fraser often follows Spanish published lists; James's order (from Dumas's Précis) and Desbrière's reconstruction both go back to Prigny's order. Fraser attributes the burning of the Rayo's wreck to the Naiad, but the log he quotes is the Phoebe's (NRS II pp. 311–312); that log also calls the second wreck burnt west of Sanlúcar the Neptuno, probably a misidentification (the Neptuno was lost near Puerto de Santa María, and the Monarca went ashore at Arenas Gordas). Only a few pages of todoavante.es were read (its list of ships among them), so the officers' full second surnames were not checked there. Wikipedia is used only as a second witness, except where a field says otherwise.",
+      "why": "Anachronism removed (James wrote long before Desbrière; both lists go back to Prigny, James through Dumas's Précis); process talk (\"the formation file\", the website's rate limit) rewritten as statements about the sources.",
+      "sources": ["troude3 p. 374 n.", "desbriere-annexes p. 124"]
+    },
+    {
+      "file": "es-b",
+      "id": "monarca",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "She opened fire on the Royal Sovereign at about 11.45 with the Fougueux and Santa Ana, then sagged to leeward, widening the gap astern of the Fougueux. The Tonnant engaged her alongside and she hauled down her colours, then rehoisted them while the Tonnant was locked with the Algésiras. The Bellerophon broke the line under her stern and fought her and the Aigle together; after a few more shots from the Bellerophon she struck for good, and an officer and party from the Bellerophon took possession at 3 p.m.",
+      "after": "She opened fire on the Royal Sovereign at about 11.45 with the Fougueux and Santa Ana, then sagged to leeward, widening the gap astern of the Fougueux. The Tonnant engaged her alongside and she hauled down her colours, then rehoisted them while the Tonnant was locked with the Algésiras. The Bellerophon broke the line under her stern (James; the Bahama's report and Desbrière put the break astern of the Bahama) and fought her and the Aigle together; after a few more shots from the Bellerophon she struck for good, and an officer and party from the Bellerophon took possession at 3 p.m.",
+      "why": "The Bahama and Monarca entries each had the Bellerophon break the line under her own stern, with no variant; the sources differ.",
+      "sources": [
+        "james3 413",
+        "desbriere 202",
+        "desbriere-esp 369-370",
+        "nrs2 273"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "monarca",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "battle.summary (where the Bellerophon broke through)",
+        "readings": [
+          {
+            "value": "astern of the Bahama, between her and the Aigle, which fell aboard the British ship and left the Bahama's stern open to her fire",
+            "sources": [
+              "desbriere-esp 369-370 (the Bahama's report, Ramery)",
+              "desbriere 202"
+            ]
+          },
+          {
+            "value": "under the stern of the Monarca, as she dropped away from the Tonnant; the Bahama fired into the Bellerophon from athwart her stern",
+            "sources": ["james3 413"]
+          },
+          {
+            "value": "astern of an unnamed Spanish two-decker; then foul of the Aigle, with the Monarca on her larboard bow",
+            "sources": [
+              "nrs2 273 (Bellerophon journal)",
+              "nrs2 324-325 (log extract in Walker's letter)"
+            ]
+          }
+        ],
+        "chosen": "both given: astern of the Bahama by her own report and Desbrière, under the Monarca's stern by James",
+        "why": "The Bellerophon's own journal does not name the ship. The Bahama's report and the French reports Desbrière used put the break next ahead of the Aigle; James puts it at the Monarca, which had sagged to leeward close by. Neither can be set aside."
+      },
+      "why": "Records the disagreement between the Bahama and Monarca entries.",
+      "sources": [
+        "james3 413",
+        "desbriere 202",
+        "desbriere-esp 369-370",
+        "nrs2 273"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "monarca",
+      "op": "set",
+      "path": "variants.4.why",
+      "before": "Only the Phoebe's log records the burning and it gives another name; she and the Rayo were the Spanish wrecks west of Sanlúcar. Recorded so that the gb-small Phoebe entry and this one tell the same story.",
+      "after": "Only the Phoebe's log records the burning and it gives another name; she and the Rayo were the Spanish wrecks west of Sanlúcar. The Phoebe's entry reads her log the same way.",
+      "why": "Internal file name and process talk removed.",
+      "sources": ["nrs2 311-312"]
+    },
+    {
+      "file": "es-b",
+      "id": "san-leandro",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "From her place to leeward she fired on the Royal Sovereign as Collingwood came alongside the Santa Ana, then luffed up to engage the Victory and the British ships gathered to leeward of the Bucentaure and Santísima Trinidad, yawing to avoid being raked. With her sails and rigging cut up and her main and fore masts hit, at about 4.30 p.m. she bore away towards the Príncipe de Asturias, firing in passing at the dismasted Belleisle, and joined Gravina; she was unable to take the flagship in tow.",
+      "after": "From her place to leeward she fired on the Royal Sovereign as Collingwood came alongside the Santa Ana, then luffed up to engage the Victory and the British ships gathered to leeward of the Bucentaure and Santísima Trinidad, yawing to avoid being raked. With her sails and rigging cut up and her main and fore masts hit, at about 4.30 p.m. she bore away towards the Príncipe de Asturias, firing in passing at the dismasted Belleisle, and joined Gravina, though she was too damaged to give his flagship the tow he asked for.",
+      "why": "\"The flagship\" could be read as the Bucentaure; her captain's report says the Príncipe asked for a tow that she could not give.",
+      "sources": ["desbriere-esp 368"]
+    },
+    {
+      "file": "es-b",
+      "id": "_group",
+      "op": "set",
+      "path": "groupNotes",
+      "before": "1. Places count the allied line from the van (the Neptuno) after the 8 a.m. wear, as it stood about noon, in the frame of Desbrière's table of the line as fought, which is the order of 6 October altered from Prigny's reports and the ships' journals (desbriere-annexes 124), which agrees with James 389 read in reverse, Troude 374 and Fraser 102-103 for the van and centre. Ships out of station to leeward are counted next to the ships they lay nearest. These lists are not independent: Troude says his order is the one given by Villeneuve's chief of staff Prigny (troude3 374 n.), James cites Dumas's Précis des événements militaires, Desbrière's table is Prigny's order corrected from the journals, and Fraser follows James. Prigny himself said he was sure of the positions only as far as the Bahama. San Leandro (15) and San Ildefonso (29) are chosen against James and Troude, and San Francisco de Asís (8) against Desbrière's own text, which implies 7; see their variants. The allied formation draft agrees on 15 and 29 but puts the San Francisco 7th and the Rayo 8th, so the formation and French groups should settle the van and the rear once for all groups (James, Troude and Fraser: Berwick 29, San Juan Nepomuceno 30, San Ildefonso 31, Achille 32, Príncipe 33; Escaño's journal, desbriere-esp 380, puts the Berwick and San Juan astern of the Príncipe). 2. For the squadron of observation Ferrer's noon list (ferrer 137) is the nominal order of 6 October ship for ship, so it is not counted as a witness for places there; for the van and centre it differs from the nominal order and is counted. 3. Squadrons follow the order of 6 October (desbriere-annexes 124; Desbrière prints '15 vendémiaire an XIV (6 octobre)', but 15 vendémiaire XIV is 7 October; 14 vendémiaire is the 6th). The three battle squadrons had no divisions in the sources read; only the squadron of observation was split into two divisions. 4. Casualties: the Spanish table (desbriere 225-226) heads its columns 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks. This matters for the Monarca, which went ashore with about 150 Spaniards still aboard; for the other six ships the table agrees with the captains' battle reports or with Ferrer. 5. Collingwood's list of the combined fleet 'how disposed of' (Gazette of 27 Nov 1805) is printed in the Naval Chronicle (navchron14 434-435) and again by Nicolas (nicolas7 220-221); it counts as one witness. Nicolas also prints English versions of Spanish documents (nicolas7 292-295): a list of officers killed and wounded from the Madrid Gazette of 12 Nov 1805, and a list of ships that came into port and an account of the combined fleet, both from Egerton MSS 382. They serve as Spanish period witnesses for ranks, casualties among the chiefs and the ships' state after the storm. 6. Desbrière's scanned volume repeats page numbers 360-389: the French reports (annexes) and the Spanish supplement both use them, so the Spanish reports are cited as desbriere-esp. 7. 'Carried' gun totals come only from threedecks and WP-ES, which draw on modern Spanish compilations (González-Aller's Corpus documental and others, not read); they disagree by a few obuses and are low confidence. Threedecks' 1805 list for the San Ildefonso has 24-pdrs on the upper deck and is doubtful. 8. Gun-rating variants (Montañés 80 or 84, San Leandro 74, San Agustín 80, San Justo 76) come from the anonymous 1851 relación and from todoavante's modern order of battle, and are rejected. 9. Desbrière's Spanish table (p. 226) dates the Montañés's loss of her foremast to 'la sortie du 1er novembre'; read as 1er brumaire an XIV = 23 October 1805 (the same table has the Rayo 'sorti le 1er novemb.'). This is an inference. 10. Membership of Cosmao's sortie of 23 Oct is disputed: James names Pluton, Indomptable, Neptune, Rayo and San Francisco de Asís; Troude (398) Pluton, Héros, Neptune and San Francisco de Asís; the Príncipe's diary (desbriere-esp 388) Montañés, Asís, Pluton, Héros, Neptune and Indomptable; Ferrer and Naufragios San Justo, Asís, Rayo, Montañés, Pluton, Neptune, Indomptable, Argonaute and Héros. 11. Monarca casualty figures differ by a factor of almost three between the official round estimate (101 and 154) and Ferrer (37 and 64). 12. None of the seven carried a flag officer. 13. Not read: Fernández Duro, Armada española vol. VIII; González-Aller, La campaña de Trafalgar; Marliani; the Gaceta de Madrid itself (only Nicolas's English version of its list); Croquer's biography of Argumosa with the Monarca's report; the San Francisco de Asís's own report (cited by Desbrière, not printed).",
+      "after": "1. Places count the allied line from the van (the Neptuno) after the 8 a.m. wear, as it stood about noon, in the frame of Desbrière's table of the line as fought, which is the order of 6 October altered from Prigny's reports and the ships' journals (desbriere-annexes 124), which agrees with James 389 read in reverse, Troude 374 and Fraser 102-103 for the van and centre. Ships out of station to leeward are counted next to the ships they lay nearest. These lists are not independent: Troude says his order is the one given by Villeneuve's chief of staff Prigny (troude3 374 n.), James cites Dumas's Précis des événements militaires, Desbrière's table is Prigny's order corrected from the journals, and Fraser follows James. Prigny himself said he was sure of the positions only as far as the Bahama. San Leandro (15) and San Ildefonso (29) are chosen against James and Troude, and San Francisco de Asís (8) against Desbrière's own text, which implies 7; see their variants. For the rear, James, Troude and Fraser give Berwick 29, San Juan Nepomuceno 30, San Ildefonso 31, Achille 32, Príncipe 33, while Escaño's journal (desbriere-esp 380) puts the Berwick and San Juan astern of the Príncipe. 2. For the squadron of observation Ferrer's noon list (ferrer 137) is the nominal order of 6 October ship for ship, so it is not counted as a witness for places there; for the van and centre it differs from the nominal order and is counted. 3. Squadrons follow the order of 6 October (desbriere-annexes 124; Desbrière prints '15 vendémiaire an XIV (6 octobre)', but 15 vendémiaire XIV is 7 October; 14 vendémiaire is the 6th). The three battle squadrons had no divisions in the sources read; only the squadron of observation was split into two divisions. 4. Casualties: the Spanish table (desbriere 225-226) heads its columns 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks. This matters for the Monarca, which went ashore with about 150 Spaniards still aboard; for the other six ships the table agrees with the captains' battle reports or with Ferrer. 5. Collingwood's list of the combined fleet 'how disposed of' (Gazette of 27 Nov 1805) is printed in the Naval Chronicle (navchron14 434-435) and again by Nicolas (nicolas7 220-221); it counts as one witness. Nicolas also prints English versions of Spanish documents (nicolas7 292-295): a list of officers killed and wounded from the Madrid Gazette of 12 Nov 1805, and a list of ships that came into port and an account of the combined fleet, both from Egerton MSS 382. They serve as Spanish period witnesses for ranks, casualties among the chiefs and the ships' state after the storm. 6. Desbrière's scanned volume repeats page numbers 360-389: the French reports (annexes) and the Spanish supplement both use them, so the Spanish reports are cited as desbriere-esp. 7. 'Carried' gun totals come only from threedecks and WP-ES, which draw on modern Spanish compilations (González-Aller's Corpus documental and others, not read); they disagree by a few obuses and are low confidence. Threedecks' 1805 list for the San Ildefonso has 24-pdrs on the upper deck and is doubtful. 8. Gun-rating variants (Montañés 80 or 84, San Leandro 74, San Agustín 80, San Justo 76) come from the anonymous 1851 relación and from todoavante's modern order of battle, and are rejected. 9. Desbrière's Spanish table (p. 226) dates the Montañés's loss of her foremast to 'la sortie du 1er novembre'; read as 1er brumaire an XIV = 23 October 1805 (the same table has the Rayo 'sorti le 1er novemb.'). This is an inference. 10. Membership of Cosmao's sortie of 23 Oct is disputed: James names Pluton, Indomptable, Neptune, Rayo and San Francisco de Asís; Troude (398) Pluton, Héros, Neptune and San Francisco de Asís; the Príncipe's diary (desbriere-esp 388) Montañés, Asís, Pluton, Héros, Neptune and Indomptable; Ferrer and Naufragios San Justo, Asís, Rayo, Montañés, Pluton, Neptune, Indomptable, Argonaute and Héros. 11. Monarca casualty figures differ by a factor of almost three between the official round estimate (101 and 154) and Ferrer (37 and 64). 12. None of the seven carried a flag officer. 13. Not read: Fernández Duro, Armada española vol. VIII; González-Aller, La campaña de Trafalgar; Marliani; the Gaceta de Madrid itself (only Nicolas's English version of its list); Croquer's biography of Argumosa with the Monarca's report; the San Francisco de Asís's own report (cited by Desbrière, not printed).",
+      "why": "Process talk about an earlier draft removed; the remark was also out of date (the line in the section on the formations has the Rayo 4th and the San Francisco 8th).",
+      "sources": ["desbriere-annexes 124", "desbriere-esp 380"]
+    }
+  ],
+  "unresolved": [
+    "At a glance, allied van: A4 is given twice (Formidable and Rayo) and A7 is missing. The formation section's line is 4 Rayo, 5 Formidable, 6 Duguay-Trouin, 7 Mont-Blanc, so the French station places of the Formidable (4), Duguay-Trouin (5) and Mont-Blanc (6) in fr-a look one too low. Station fields, left to their owner.",
+    "At a glance, lee column L8-L15 (Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, Prince) is James's order, while the British formation section says Collingwood's signed order is kept (8 Polyphemus, 9 Revenge, 10 Swiftsure, 11 Defence, 12 Thunderer, 13 Defiance, 14 Prince, 15 Dreadnought). Either the station places in gb-lee-a (Dreadnought) and gb-lee-b or the formation text must change. Station fields, left to their owner.",
+    "Rayo, station.note (es-a): 'by noon she was well astern, near the Héros' contradicts the allied formation section, which chooses 4th and says Desbrière's inference that she was astern rests on an afternoon incident (desbriere 214-215). Station field, not patched.",
+    "Station text still holds process talk: San Francisco de Asís variants.0.why (es-b) ends 'the allied formation group should settle the van order once for all groups'; San Ildefonso variants.0.why (es-b) ends 'The whole rear must be reconciled with the French and formation groups.' Both are station.place variants and were left to the station owner; both sentences should simply be deleted (the formation section now agrees: San Francisco 8th, San Ildefonso 29th).",
+    "Station squadron labels are inconsistent between the two Spanish parts and lack accents or the period forms: es-b writes '2e escadre (Vice-Admiral Alava)' (San Justo, Monarca), '1re escadre (Vice-Admiral Villeneuve, corps de bataille)' and 'Escadre d'observation (Admiral Gravina), 2nd division (Rear-Admiral Magon)'; es-a writes 'Squadron of observation (teniente general Gravina), 2nd division (contre-amiral Magon)'. Should be one form, with Álava accented and French ranks as vice-amiral / contre-amiral. Station fields, not patched.",
+    "Citation keys for the Spanish reports in Desbrière's supplement (pages 360-389, a separate run from the French reports' pp. 360-395 in the annexes): es-b cites them as desbriere-esp, but es-a (e.g. Valdés pp. 360-363, Cisneros 363-365, Uriarte 366-367, Bahama 369-370, Argonauta 377-378, Príncipe diary 383-388, San Juan 388, Sanlúcar 389) and the allied formation section cite the same pages as desbriere-annexes, which collides with the French reports. A global rename desbriere-annexes 36x-389 -> desbriere-esp in es-a and formation-allied (for the Spanish documents only) would fix it; too many fields for single patches. My own patches follow each file's present convention.",
+    "es-a sources map: the entry 'napoleon.org:Gravina' says 'seen only as a search-result summary by the checker, not opened; not used in the final file' and is rendered in the Sources section. It is unused and should be deleted from es-a's sources (the dot in its key prevents a dot-path patch).",
+    "Rendering (assemble.mjs): sentence() treats a closing ')' as the end of a sentence, so 'Chosen: X (...)' runs straight into the 'why' without a full stop (e.g. Neptuno 'Chosen: about 5.10 pm (Minotaur's clock) The log...', Trinidad 'Chosen: 1769 (day not given) The year...', Bahama 'about 1.30 pm (Bahama's clock) The report...', San Ildefonso 'Struck: ... (Captain George Hope) Casualties:'). Fix in the assembler: add a full stop unless the text ends in . ! or ?.",
+    "Rendering: fact notes and confidence are not printed, so a reader of the document does not see that the Santísima Trinidad's full name rests on Wikipedia only (low confidence) unless he reads the Not found list; consider printing low-confidence or single-source fact notes after the field.",
+    "British formation section: 'Times are ship's clocks' should be 'ships' clocks'. The last bullet's 'Its findings are known here only from search summaries' is process talk; better 'Its findings were not read; only its catalogue entries were seen'.",
+    "Formation sections disagree slightly on the Victory: the British section has her raking the Bucentaure at about 12:45 (range 12:20-13:00, james3 397-399), the allied section has her passing under the Bucentaure's stern about 13:00 (james3 399-400). Both cite James; one time, or the same range, should be used in both.",
+    "Formation sections: distance between the fleets at dawn is 'Chosen: 10-12 nm from the Victory' in the British section and 'Chosen: about 8 to 11 nm between the centres' in the allied section. Compatible in substance (different reference points) but a reader will see two chosen figures; worth one cross-reference sentence.",
+    "Allied formation section, 'Before the wear': the key 'clowes5-131' is a separately defined key, but it reads like a typo for 'clowes5 131' beside 'clowes5 132 n. 4'; consider citing it as clowes5 131 (table) for consistency.",
+    "Bellerophon entry (gb-lee-a, not in this part) states as fact that she 'passed through the line astern of the Monarca'; the Bahama's report and Desbrière p. 202 put the break astern of the Bahama. The variant now recorded in the Bahama and Monarca entries should be mirrored there."
+  ]
+}

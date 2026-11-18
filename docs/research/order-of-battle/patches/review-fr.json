@@ -1,0 +1,628 @@
+{
+  "patches": [
+    {
+      "file": "fr-a",
+      "id": "formidable",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "From soon after noon (12.15 by Dumanoir, 12.35 by the Scipion's journal) she and the van cannonaded the head of Nelson's column at long range for about forty minutes as it passed. After Villeneuve's signals to the idle ships and to the van to wear, she came round with a boat's help about 2.30–3 p.m. and led the Duguay-Trouin, Mont-Blanc and Scipion south, keeping well to windward and exchanging fire with British ships at close and medium range; two British ships crossed her bow and raked her. Judging the centre lost and her rigging too cut to bear away, Dumanoir hauled off to the south-south-west at about 5.30 p.m.",
+      "after": "From soon after noon (12.15 by Dumanoir, 12.35 by the Scipion's journal) she and the van cannonaded the head of Nelson's column at long range for about forty minutes as it passed. After Villeneuve's signals to the idle ships and to the van to wear, she came round with a boat's help about 2.30–3 p.m. and led the Duguay-Trouin, Scipion and Mont-Blanc south, keeping well to windward and exchanging fire with British ships at close and medium range; two British ships crossed her bow and raked her. Judging the centre lost and her rigging too cut to bear away, Dumanoir hauled off to the south-south-west at about 5.30 p.m.",
+      "why": "The Mont-Blanc's own entry has her forming astern of the Scipion; the Scipion's journal and Desbrière give the order Formidable, Duguay-Trouin, Scipion, Mont-Blanc, so the list now follows it.",
+      "sources": [
+        "desbriere-annexes p. 156 (Scipion journal: the Duguay-Trouin astern of the Formidable, the Scipion in her wake, the Mont-Blanc astern of the Scipion)",
+        "desbriere p. 216 (the Mont-Blanc placed herself astern of the Scipion)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "mont-blanc",
+      "op": "set",
+      "path": "battle.casualtyNote",
+      "before": "Desbrière's table: officers none killed, 2 wounded; men 20 killed, 18 wounded. Rigodit says her losses were close to the Duguay-Trouin's 35. James IV says the crew lists show almost no loss in Dumanoir's ships.",
+      "after": "Desbrière's table, the only source for the split: officers none killed, 2 wounded; men 20 killed, 18 wounded. Rigodit says her losses were close to the Duguay-Trouin's 35. James IV says the crew lists show almost no loss in Dumanoir's ships.",
+      "why": "The 20 killed and 20 wounded rest on Desbrière's table alone (Rigodit gives only a rough total); the note now says so.",
+      "sources": ["desbriere p. 222", "desbriere-annexes p. 164 (Rigodit)"]
+    },
+    {
+      "file": "fr-a",
+      "id": "duguay-trouin",
+      "op": "set",
+      "path": "variants.2.why",
+      "before": "A broken yard can be fished and repaired at sea, so the two need not contradict each other; Dumanoir wrote within a month, Rigodit four years later but from aboard. The card should say her damage was moderate and repaired at sea.",
+      "after": "A broken yard can be fished and repaired at sea, so the two need not contradict each other; Dumanoir wrote within a month, Rigodit four years later but from aboard. Her damage was probably moderate and was repaired at sea.",
+      "why": "Process talk ('the card') rewritten as a statement about the sources.",
+      "sources": [
+        "desbriere-annexes p. 153 (Dumanoir)",
+        "desbriere-annexes p. 164 (Rigodit)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "mont-blanc",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "The spelling of the French returns of 1805 (state of 16 September, council of 8 October) and of the copy of Dumanoir's report that he signed; the site gives French names in their French form. The British forms are anglicised.",
+      "after": "The spelling of the French returns of 1805 (state of 16 September, council of 8 October) and of the copy of Dumanoir's report that he signed; French names are given in their French form. The British forms are anglicised.",
+      "why": "Process talk ('the site') removed.",
+      "sources": ["desbriere-annexes pp. 85, 97, 149 n."]
+    },
+    {
+      "file": "fr-a",
+      "id": "intrepide",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "Three ships' logs agree; James's later date is not supported by the logs he had.",
+      "after": "Three ships' logs agree; James's later date is not supported by the logs.",
+      "why": "'the logs he had' guesses at what James read; the point is only that the logs contradict him.",
+      "sources": ["nrs2 pp. 260, 281, 289", "james3 p. 457"]
+    },
+    {
+      "file": "fr-a",
+      "id": "heros",
+      "op": "set",
+      "path": "afterwards",
+      "before": "At Cádiz Admiral Rosily hoisted his flag in her; she fell to the Spanish with Rosily's squadron in June 1808 and served Spain as the Héroe.",
+      "after": "At Cádiz Vice-Admiral Rosily hoisted his flag in her; she was his flagship when his squadron struck to the Spanish on 14 June 1808 and served Spain as the Héroe.",
+      "why": "Rosily's rank was vice-admiral; James IV names the Héros as the French flagship and dates the surrender of the squadron to 14 June 1808 (the fr-b entries already cite this page for the same event).",
+      "sources": [
+        "james4 p. 295 (the Héros, the French flagship, hoisted a flag of truce on 10 June; the squadron struck on the 14th)",
+        "threedecks:Le Héros (1801)",
+        "wp-en:French ship Héros (1801)"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "heros",
+      "op": "set",
+      "path": "facts.12",
+      "before": {
+        "field": "afterwards",
+        "value": "Rosily's flagship at Cádiz; taken over by Spain June 1808 as Héroe",
+        "sources": [
+          "desbriere-annexes p. 118 (Rosily, 25 Oct)",
+          "navchron14 p. 435",
+          "james4 p. 1",
+          "threedecks:Le Héros (1801)",
+          "wp-en:French ship Héros (1801)"
+        ],
+        "confidence": "high",
+        "note": "The 1808 seizure rests on the two modern references."
+      },
+      "after": {
+        "field": "afterwards",
+        "value": "Rosily's flagship at Cádiz; taken over by Spain June 1808 as Héroe",
+        "sources": [
+          "desbriere-annexes p. 118 (Rosily, 25 Oct)",
+          "navchron14 p. 435",
+          "james4 p. 1",
+          "threedecks:Le Héros (1801)",
+          "wp-en:French ship Héros (1801)",
+          "james4 p. 295 (the Héros, Rosily's flagship, hoisted a flag of truce on 10 June 1808; the squadron struck on the 14th)"
+        ],
+        "confidence": "high",
+        "note": "The 1808 surrender: James IV p. 295 and the two modern references."
+      },
+      "why": "Adds the period-history witness for the 1808 surrender (James IV names the Héros as Rosily's flagship), which the Pluton, Algésiras and Argonaute entries already cite.",
+      "sources": ["james4 p. 295"]
+    },
+    {
+      "file": "fr-a",
+      "id": "heros",
+      "op": "set",
+      "path": "notFound",
+      "before": [
+        "Guns actually carried at Trafalgar: no ship-specific return.",
+        "The month and day of the 1808 seizure for this ship in a period source: not looked for."
+      ],
+      "after": ["Guns actually carried at Trafalgar: no ship-specific return."],
+      "why": "The entry 'not looked for' is process talk, and James IV p. 295 does give the surrender of Rosily's squadron, the Héros his flagship, on 14 June 1808.",
+      "sources": ["james4 p. 295"]
+    },
+    {
+      "file": "fr-a",
+      "id": "neptune-fr",
+      "op": "set",
+      "path": "facts.11",
+      "before": {
+        "field": "afterwards",
+        "value": "surrendered to Spain at Cádiz 14 June 1808; Spanish Neptuno",
+        "sources": [
+          "threedecks:Le Neptune (1803)",
+          "wp-en:French ship Neptune (1803)"
+        ],
+        "confidence": "medium",
+        "note": "Two modern references; no period source checked."
+      },
+      "after": {
+        "field": "afterwards",
+        "value": "surrendered to Spain at Cádiz 14 June 1808; Spanish Neptuno",
+        "sources": [
+          "threedecks:Le Neptune (1803)",
+          "wp-en:French ship Neptune (1803)",
+          "james4 p. 295 (the Neptune of 80 first among Rosily's ships; they struck on 14 June 1808)"
+        ],
+        "confidence": "medium",
+        "note": "James IV p. 295 for the surrender of 14 June 1808; the two modern references for the Spanish name and later service."
+      },
+      "why": "James IV names the Neptune among Rosily's ships that struck to the Spanish on 14 June 1808, a period-history witness that the fr-b entries already cite for the same event.",
+      "sources": ["james4 p. 295"]
+    },
+    {
+      "file": "fr-a",
+      "id": "neptune-fr",
+      "op": "set",
+      "path": "notFound",
+      "before": [
+        "Guns actually carried at Trafalgar: no ship-specific return.",
+        "A period source for the 1808 surrender date (only modern references read)."
+      ],
+      "after": ["Guns actually carried at Trafalgar: no ship-specific return."],
+      "why": "James IV p. 295 gives the surrender date of 14 June 1808 for Rosily's squadron, naming the Neptune, so the 'not found' item no longer holds.",
+      "sources": ["james4 p. 295"]
+    },
+    {
+      "file": "fr-a",
+      "id": "neptune-fr",
+      "op": "set",
+      "path": "facts.14.sources.3",
+      "before": "desbriere-annexes p. 176 (Demay: the Neptune bore up to help the Intrépide, then obeyed Gravina's rallying signal)",
+      "after": "desbriere-annexes p. 175 (Demay: the Neptune hauled her wind to go to the Intrépide's help, then obeyed Gravina's rallying signal)",
+      "why": "The French says the Neptune 'serrait le vent' (hauled her wind), not that she bore up; and the passage is on p. 175 of the annexes, not p. 176 (running heads 174, 175, 176 checked in the scan).",
+      "sources": ["desbriere-annexes p. 175 (Furet report)"]
+    },
+    {
+      "file": "fr-a",
+      "id": "neptune-fr",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "battle.summary (about 4 p.m.)",
+        "readings": [
+          {
+            "value": "she went to the help of the Príncipe de Asturias, beset by several British ships, made them haul off after a few broadsides, and at 4.15 obeyed Gravina's rallying signal",
+            "sources": [
+              "desbriere-annexes p. 193 (Neptune journal, signed by Maistral)"
+            ]
+          },
+          {
+            "value": "she hauled her wind to go to the help of the Intrépide and another French ship, signalled others to follow, and the Pluton and Héros did, until Gravina's rallying signal at 4 turned all three back",
+            "sources": ["desbriere-annexes p. 175 (Demay, Furet)"]
+          },
+          {
+            "value": "a French ship taken for the Pluton or the Neptune signalled others to follow her and hauled her wind to re-engage",
+            "sources": ["desbriere-annexes p. 160 (Martinenq, Cornélie)"]
+          }
+        ],
+        "chosen": "her own journal",
+        "why": "The journal is her captain's signed record; the Furet and the Cornélie watched from to leeward and the Cornélie was unsure of the ship. The two moves may have followed one another, and all three accounts end with the rally on Gravina."
+      },
+      "why": "The entry cites the Furet's report for a move toward the Intrépide that her own journal does not mention; the disagreement was not recorded.",
+      "sources": [
+        "desbriere-annexes p. 193",
+        "desbriere-annexes p. 175",
+        "desbriere-annexes p. 160"
+      ]
+    },
+    {
+      "file": "fr-a",
+      "id": "bucentaure",
+      "op": "set",
+      "path": "variants.0.why",
+      "before": "The captor's log is a contemporary record of the moment; Troude's hour may reflect French clocks or the later fall of the foremast. The site should say 'early afternoon' rather than a precise minute.",
+      "after": "The captor's log is a contemporary record of the moment; Troude's hour may reflect French clocks or the later fall of the foremast. 'Early afternoon' is safer than a precise minute.",
+      "why": "Process talk ('the site should say') rewritten.",
+      "sources": ["nrs2 p. 258", "troude3 p. 393"]
+    },
+    {
+      "file": "fr-a",
+      "id": "bucentaure",
+      "op": "set",
+      "path": "variants.1.chosen",
+      "before": "none (null)",
+      "after": "none",
+      "why": "'(null)' is data jargon, and a value ending in a parenthesis is printed without a full stop before the reason.",
+      "sources": ["desbriere-annexes p. 181", "desbriere p. 222"]
+    },
+    {
+      "file": "fr-a",
+      "id": "bucentaure",
+      "op": "set",
+      "path": "variants.3.why",
+      "before": "A spelling difference only; Silvestre is the form of the modern reference checked, and Fraser may have anglicised it. James gives only the initial. Low importance.",
+      "after": "A spelling difference only; Silvestre is the form of the English Wikipedia article, and Fraser may have anglicised it. James gives only the initial. Low importance.",
+      "why": "Names the reference instead of a process phrase.",
+      "sources": ["wp-en:Pierre-Charles Villeneuve", "fraser p. 57"]
+    },
+    {
+      "file": "fr-a",
+      "id": "indomptable",
+      "op": "set",
+      "path": "variants.2.chosen",
+      "before": "stayed at anchor (medium confidence)",
+      "after": "stayed at anchor, with medium confidence",
+      "why": "A value ending in a parenthesis is printed without a full stop before the reason.",
+      "sources": ["desbriere-annexes pp. 171 n., 172, 176"]
+    },
+    {
+      "file": "fr-a",
+      "id": "indomptable",
+      "op": "set",
+      "path": "battle.casualtyNote",
+      "before": "No battle figures were found in a period source. Desbrière's table gives 29 officers killed or drowned and leaves the crew blank; only 178 men and 2 officers of her company were saved from the wreck. English Wikipedia gives 20 killed and 30 wounded from a modern book (not checked).",
+      "after": "No battle figures were found in a period source. Desbrière's table gives 29 officers killed or drowned and leaves the crew blank; only 178 men and 2 officers of her company were saved from the wreck. English Wikipedia gives 20 killed and 30 wounded from a modern book that was not read.",
+      "why": "Plainer wording.",
+      "sources": ["wp-en:Order of battle of the Battle of Trafalgar"]
+    },
+    {
+      "file": "fr-a",
+      "id": "_group",
+      "op": "set",
+      "path": "groupNotes",
+      "before": "Placing: the integers follow one 33-ship count, van (Neptuno) = 1, as the line stood about noon after the wear. It is the count of Desbrière's argued text (main pp. 171–172, 215–216), built from the ships' own reports and the one proposed in the allied formation draft: Neptuno 1, Scipion 2, Intrépide 3, Formidable 4, Duguay-Trouin 5, Mont-Blanc 6, San Francisco de Asís 7, Rayo 8 (out of station, astern and to leeward), San Agustín 9, Héros 10, Santísima Trinidad 11, Bucentaure 12, Neptune 13, Redoutable 14, San Leandro 15, San Justo 16, Indomptable 17. The Spanish group's draft put the Rayo 4th; it must be brought into line with this count when the groups are merged. The lists of Prigny (annexes pp. 124, 142), James (III p. 389, his night order read backwards) and Troude (III p. 374) are one witness and put the Rayo in the van at 3rd or 4th; Fraser (p. 102) puts her 5th. The Scipion's journal (annexes p. 156) agrees with Desbrière on Formidable, Duguay-Trouin, Mont-Blanc. Every ship whose number moves with the Rayo carries the alternatives in its variants. The line was a crowded, concave crescent rather than a single file: the Duguay-Trouin, Neptune and Indomptable lay to leeward of their places (Desbrière pp. 171–173). The Intrépide belonged to Alava's 2e escadre but fought in Dumanoir's van after the wear. Squadrons: the order of battle sent to the fleet is dated by Desbrière '15 vendémiaire an XIV (6 octobre)'; by the calendar 15 vendémiaire XIV is 7 October, and Fraser says the line was promulgated on 16 October. No divisions inside the three line squadrons were found. Casualties: Desbrière's table (main pp. 222–223, from French nominal rolls) is the fullest French source but mixes battle losses with those of the wrecks; for ships that sank or were wrecked (Bucentaure, Redoutable, Indomptable, Intrépide) a battle-only figure exists only for the Redoutable (Lucas). James IV pp. 1–2 says Dumanoir's four lost almost nobody; the French returns show 35–67 killed and wounded in each. Guns 'carried': Troude's ship-by-ship counts (94 for the 80s, 78 or 86 for some 74s) and James's (86 for the 80s; 80–84 for 74s) do not agree, so carried is left null throughout. French ranks: all ten captains were capitaines de vaisseau; James and Fraser call several of them 'Commodore', a British gloss. Names: French spellings follow the French documents of 1805 (Berrenger, Lavillesgris), with the British forms as variants. Times are ships' clocks and differ by up to an hour: British logs put the Bucentaure's surrender at 2.05 and the Redoutable's at 1.30, French accounts an hour or more later. Dumanoir's four (Formidable, Duguay-Trouin, Mont-Blanc, Scipion) were all taken off Cape Ortegal on 4 November 1805 by Strachan's squadron; French losses that day were about 150–200 killed and wounded per ship (Dumanoir, Desbrière annexes p. 305; James IV p. 9). Neptune and Héros stayed at Cádiz and passed to Spain with Rosily's squadron in June 1808 (modern references only). Rigodit's report (annexes pp. 162–164) was written in 1809 from memory, his journals having been lost on 4 November; it is a witness of the second rank.",
+      "after": "Placing: the integers follow one 33-ship count, van (Neptuno) = 1, as the line stood about noon after the wear. It is the count of Desbrière's argued text (main pp. 171–172, 215–216), built from the ships' own reports: Neptuno 1, Scipion 2, Intrépide 3, Formidable 4, Duguay-Trouin 5, Mont-Blanc 6, San Francisco de Asís 7, Rayo 8 (out of station, astern and to leeward), San Agustín 9, Héros 10, Santísima Trinidad 11, Bucentaure 12, Neptune 13, Redoutable 14, San Leandro 15, San Justo 16, Indomptable 17. The lists of Prigny (annexes pp. 124, 142), James (III p. 389, his night order read backwards) and Troude (III p. 374) are one witness and put the Rayo in the van at 3rd or 4th; Fraser (p. 102) puts her 5th. The Scipion's journal (annexes p. 156) agrees with Desbrière on Formidable, Duguay-Trouin, Mont-Blanc. Every ship whose number moves with the Rayo carries the alternatives in its variants. The line was a crowded, concave crescent rather than a single file: the Duguay-Trouin, Neptune and Indomptable lay to leeward of their places (Desbrière pp. 171–173). The Intrépide belonged to Alava's 2e escadre but fought in Dumanoir's van after the wear. Squadrons: the order of battle sent to the fleet is dated by Desbrière '15 vendémiaire an XIV (6 octobre)'; by the calendar 15 vendémiaire XIV is 7 October, and Fraser says the line was promulgated on 16 October. No divisions inside the three line squadrons were found. Casualties: Desbrière's table (main pp. 222–223, from French nominal rolls) is the fullest French source but mixes battle losses with those of the wrecks; for ships that sank or were wrecked (Bucentaure, Redoutable, Indomptable, Intrépide) a battle-only figure exists only for the Redoutable (Lucas). James IV pp. 1–2 says Dumanoir's four lost almost nobody; the French returns show 35–67 killed and wounded in each. Guns 'carried': Troude's ship-by-ship counts (94 for the 80s, 78 or 86 for some 74s) and James's (86 for the 80s; 80–84 for 74s) do not agree, so carried is left null throughout. French ranks: all ten captains were capitaines de vaisseau; James and Fraser call several of them 'Commodore', a British gloss. Names: French spellings follow the French documents of 1805 (Berrenger, Lavillesgris), with the British forms as variants. Times are ships' clocks and differ by up to an hour: British logs put the Bucentaure's surrender at 2.05 and the Redoutable's at 1.30, French accounts an hour or more later. Dumanoir's four (Formidable, Duguay-Trouin, Mont-Blanc, Scipion) were all taken off Cape Ortegal on 4 November 1805 by Strachan's squadron; French losses that day were about 150–200 killed and wounded per ship (Dumanoir, Desbrière annexes p. 305; James IV p. 9). Neptune and Héros stayed at Cádiz and passed to Spain with Rosily's squadron, which struck on 14 June 1808 (James IV p. 295; modern references). Rigodit's report (annexes pp. 162–164) was written in 1809 from memory, his journals having been lost on 4 November; it is a witness of the second rank.",
+      "why": "Process talk about drafts and merging removed (the Rayo's place in the Spanish section is listed as unresolved for the stations reviewer); the 1808 surrender now has its period-history witness.",
+      "sources": ["desbriere pp. 171–172", "james4 p. 295"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "captain.rank",
+      "before": "capitaine de vaisseau (captain); styled 'Commodore' by James and Fraser",
+      "after": "capitaine de vaisseau (captain)",
+      "why": "The rank is printed before the name, so the trailing clause made the line read 'Fraser Julien-Marie Cosmao-Kerjulien'; the 'Commodore' remark moves to the note.",
+      "sources": ["james3 p. 386", "fraser p. 57"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "captain.note",
+      "before": "Not reported wounded. On 23 October, as the senior French officer fit for duty at Cádiz, he led the sortie to recover prizes: the Spanish Rayo, Brigadier Enrique MacDonell, first hoisted a command pennant and signalled to weigh, and Cosmao then hoisted his own and took the lead. He was promoted contre-amiral (rear-admiral) for the battle and the sortie.",
+      "after": "James and Fraser style him 'Commodore', a British usage. Not reported wounded. On 23 October, as the senior French officer fit for duty at Cádiz, he led the sortie to recover prizes. By his own report the Spanish Rayo (brigadier Enrique MacDonell) first hoisted a command pennant and signalled to weigh, and he then hoisted his own and took the lead. He was promoted contre-amiral (rear-admiral) for the battle and the sortie.",
+      "why": "Takes the 'Commodore' remark from the rank field; and the Rayo's first signal rests on Cosmao's own letter alone, so it is attributed.",
+      "sources": [
+        "desbriere-annexes p. 220 (Cosmao, 25 Oct)",
+        "james3 p. 386",
+        "fraser p. 57"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "Cosmao commanded the sortie and wrote within two days; Philibert, watching from Algésiras, also names Héros. James, Clowes and Fraser form one line of evidence (Clowes and Fraser follow James), and James himself doubts that Héros could put to sea.",
+      "after": "Cosmao commanded the sortie and wrote within two days; Philibert, watching from Algésiras, also names Héros. James, Clowes and Fraser form one line of evidence (Clowes and Fraser follow James), and James himself allows that the Héros, with the Montañés, may have been fit to put to sea.",
+      "why": "Misreading: James says it is doubtful that any of the ships left in Cádiz could put to sea 'unless it was the Heros and Montanez'; the Héros entry reads him correctly.",
+      "sources": ["james3 p. 455"]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "set",
+      "path": "variants.3.why",
+      "before": "Cosmao named the ships that followed him; the Spanish lists were made from inside the bay, and Ferrer's includes the Argonaute, whose captain says she lay at anchor (desbriere-annexes p. 251). The es-b Montañés and San Justo entries and the fr-a Indomptable entry carry the same disagreement.",
+      "after": "Cosmao named the ships that followed him; the Spanish lists were made from inside the bay, and Ferrer's includes the Argonaute, whose captain says she lay at anchor (desbriere-annexes p. 251). The entries for the Spanish Montañés and San Justo and for the French Indomptable record the same disagreement.",
+      "why": "Group-file keys (es-b, fr-a) replaced by plain references.",
+      "sources": ["desbriere-annexes p. 388", "ferrer pp. 178-179"]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "captain.rank",
+      "before": "capitaine de frégate (commander), commanding the ship as Magon's flag captain",
+      "after": "capitaine de frégate (commander)",
+      "why": "The rank is printed before the name, so the trailing clause ran into it ('flag captain Laurent Le Tourneur'); the clause moves to the note.",
+      "sources": [
+        "desbriere-annexes p. 227",
+        "desbriere-annexes p. 236 (Philibert)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "captain.note",
+      "before": "Severely wounded in the shoulder about 3 pm (French time); landed wounded at Cádiz on 24 October. Collingwood's list and James name a Captain Brouard instead (see variants).",
+      "after": "Commanded the ship as Magon's flag captain. Severely wounded in the shoulder about 3 pm (French time); landed wounded at Cádiz on 24 October. Collingwood's list and James name a Captain Brouard instead (see variants). His first name, Laurent, rests on English Wikipedia's order of battle and on Troude's list, where the scan garbles the word; Fraser gives the initial C.",
+      "why": "Takes the flag-captain clause from the rank field; and the first name is weakly sourced (the entry's own 'not found' says no clean period source gives it), which the card did not say.",
+      "sources": [
+        "troude3 p. 375 ('Letourneur (Lawot)' in the OCR)",
+        "fraser p. 58 (Captain C. Letourneur)",
+        "wp-en:Order of battle at the Battle of Trafalgar"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "About 12.45 (French time) she made sail to stop HMS Tonnant crossing ahead of her; the two fell foul, her bowsprit caught in Tonnant's main shrouds, and they fought locked together while other British ships raked her. A boarding party led by Lieutenant Verdreau was shot down. She lost her foremast about 2.45, Magon was killed about 3.15 and her main and mizzen masts went about 3.30 (French times); a party from Tonnant under Lieutenant Charles Bennett then took possession.",
+      "after": "About 12.45 (French time) she made sail to stop HMS Tonnant crossing ahead of her; the two fell foul, her bowsprit caught in Tonnant's main shrouds, and they fought locked together while other British ships raked her. A boarding party led by lieutenant de vaisseau Verdreau was shot down. She lost her foremast about 2.45, Magon was killed about 3.15 and her main and mizzen masts went about 3.30 (French times); a party from Tonnant under Lieutenant Charles Bennett then took possession.",
+      "why": "French rank in its own form, as elsewhere in the section.",
+      "sources": [
+        "desbriere-annexes p. 229 (Le Tourneur: lieutenant de vaisseau Verdreau among the dead)",
+        "desbriere-annexes p. 234 (Philibert: lieutenant de vaisseau Verdreau led the boarders)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "algesiras",
+      "op": "set",
+      "path": "variants.2.why",
+      "before": "The only split in print (77/142) has no source and is contradicted by both officers aboard, who themselves disagree on the dead; a card should give a range, not a pair of numbers.",
+      "after": "The only split in print (77/142) has no source and is contradicted by both officers aboard, who themselves disagree on the dead; only a range can be given, not a pair of numbers.",
+      "why": "Process talk ('a card should') rewritten.",
+      "sources": ["desbriere-annexes pp. 229, 236", "desbriere p. 201"]
+    },
+    {
+      "file": "fr-b",
+      "id": "aigle",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "On the 22nd Defiance and Phoebe failed to get her in tow; a British captain who came aboard decided to leave her to the French, and most of the prize crew were taken off, though the rising sea left a lieutenant and some men aboard. Classen took charge about noon; drifting toward the shore she anchored between Sancti Petri and the Torre de Hércules, then cut her cable, ran in through the breakers and rode out two days of gale at anchor after throwing her 18-pounders overboard. On the afternoon of the 25th she sailed for Cádiz, struck the Diamante shoal at dawn on the 26th, lost her rudder and was run aground near the mouth of the river at El Puerto de Santa María.",
+      "after": "On the 22nd Defiance and Phoebe failed to get her in tow; a British captain who came aboard decided to leave her to the French, and most of the prize crew were taken off, though the rising sea left a lieutenant and some men aboard. Classen took charge about noon; drifting toward the shore she anchored between Sancti Petri and what Classen calls the Tour d'Hercule, a long league offshore, then cut her cable, ran in through the breakers and rode out two days of gale at anchor after throwing her 18-pounders overboard. On the afternoon of the 25th she sailed for Cádiz, struck the Diamante shoal at dawn on the 26th, lost her rudder and was run aground near the mouth of the river at El Puerto de Santa María.",
+      "why": "Classen writes 'la Tour d'Hercule'; rendered as 'Torre de Hércules' it reads as the well-known lighthouse at La Coruña. His own term is kept and attributed.",
+      "sources": [
+        "desbriere-annexes p. 225 (Classen: 'entre Santi-Petri et la Tour d'Hercule, à une grande lieue de terre')"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "aigle",
+      "op": "set",
+      "path": "variants.1.chosen",
+      "before": "about 4 pm (Defiance's clock)",
+      "after": "about 4 pm by Defiance's clock",
+      "why": "A value ending in a parenthesis is printed without a full stop before the reason.",
+      "sources": ["nrs2 p. 254"]
+    },
+    {
+      "file": "fr-b",
+      "id": "swiftsure-fr",
+      "op": "set",
+      "path": "launched.place",
+      "before": "John and William Wells's yard, Deptford",
+      "after": "John and William Wells's yard, Deptford (single source for the place: English Wikipedia)",
+      "why": "The place rests on one source (todoababor gives the year only); the card did not say so.",
+      "sources": ["wp-en:HMS Swiftsure (1787)"]
+    },
+    {
+      "file": "fr-b",
+      "id": "berwick",
+      "op": "set",
+      "path": "launched.place",
+      "before": "Portsmouth Dockyard, Portsmouth",
+      "after": "Portsmouth Dockyard, Portsmouth (single source for the place: English Wikipedia)",
+      "why": "The place rests on one source (todoababor gives the year only); the card did not say so.",
+      "sources": ["wp-en:HMS Berwick (1775)"]
+    },
+    {
+      "file": "fr-b",
+      "id": "berwick",
+      "op": "set",
+      "path": "captain.rank",
+      "before": "capitaine de vaisseau (captain); 'Commodore' in Fraser",
+      "after": "capitaine de vaisseau (captain)",
+      "why": "The rank is printed before the name, so the trailing clause made the line read 'in Fraser Jean-Gilles Filhol-Camas'; the remark moves to the note.",
+      "sources": ["james3 p. 386", "fraser p. 58"]
+    },
+    {
+      "file": "fr-b",
+      "id": "berwick",
+      "op": "set",
+      "path": "captain.note",
+      "before": "Killed on his quarterdeck; his second in command was killed too (Troude names the lieutenant who replaced him as Guichard, single source).",
+      "after": "Fraser styles him 'Commodore', a British usage. Killed on his quarterdeck; his second in command was killed too (Troude names the lieutenant who replaced him as Guichard, single source).",
+      "why": "Receives the remark taken from the rank field.",
+      "sources": ["fraser p. 58"]
+    },
+    {
+      "file": "fr-b",
+      "id": "fougueux",
+      "op": "set",
+      "path": "variants.3.why",
+      "before": "The period papers spell the name every way, even two reports by the same officer (Bazin). The official French papers of 1805 lean to Baudouin; the draft's Baudoin is the form of the modern reference cited by Wikipedia and of Bazin's first report. Kept as Baudoin with medium confidence; the other spellings should stay searchable.",
+      "after": "The period papers spell the name every way, even two reports by the same officer (Bazin). The official French papers of 1805 lean to Baudouin; Baudoin is the form of Bazin's first report and of the modern dictionary of captains that Wikipedia cites. Baudoin is kept with medium confidence, and the other spellings are recorded here.",
+      "why": "Process talk ('the draft's', 'should stay searchable') rewritten.",
+      "sources": [
+        "desbriere-annexes p. 213",
+        "wp-en:French ship Fougueux (1785)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "She anchored with Gravina between the Diamante and Las Puercas at 3.30 am on 22 October. About 4 pm that day both cables parted and she drove toward the shore between Rota and El Puerto de Santa María before her sheet anchor held, losing her fore topmast; on the morning of the 23rd the frigate Hermione did not answer her signal for a tow. The gale later took her mizzen mast and her rudder. From 29 October she warped toward the road, exchanged fire on the 30th with a British division of four ships (one of them HMS Queen), and anchored in Cádiz road that day.",
+      "after": "She anchored with Gravina between the Diamante and Las Puercas at 3.30 am on 22 October. About 4 pm that day both cables parted and she drove toward the shore between Rota and El Puerto de Santa María before her sheet anchor held, losing her fore topmast; on the morning of the 23rd she signalled the frigate Hermione for a tow and got none; the two ships' accounts of why differ. The gale later took her mizzen mast and her rudder. From 29 October she warped toward the road, exchanged fire on the 30th with a British division of four ships (one of them HMS Queen), and anchored in Cádiz road that day.",
+      "why": "The sentence took the Argonaute's side in a dispute that the Hermione's entry records as unsettled (the Hermione says she was told only an anchor was needed); the two entries now agree.",
+      "sources": [
+        "desbriere-annexes p. 254 (Argonaute's officers)",
+        "desbriere-annexes p. 246 (Hermione)",
+        "desbriere-annexes p. 271 (Argus)"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm.summary (the Hermione's tow, 23 October)",
+        "readings": [
+          {
+            "value": "at 7 a.m., cables gone and close to the shore under Rota, she signalled with guns for the Hermione to tow her; the frigate, within reach, did not come, and at 11 passed under her stern going out with Cosmao's ships",
+            "sources": ["desbriere-annexes p. 254 (Argonaute's officers)"]
+          },
+          {
+            "value": "about 9.30 a.m. (her clock) Lamellerie hailed the Hermione to tow the Argonaute; she passed under the Argonaute's stern and was told the ship needed only an anchor, and a tow later if the weather allowed",
+            "sources": ["desbriere-annexes p. 246 (Hermione)"]
+          },
+          {
+            "value": "at 6.45 a.m. the Argonaute asked for the Hermione's tow; at 11 the Hortense ordered the Thémis to tow her and the Thémis answered that she could not",
+            "sources": ["desbriere-annexes p. 271 (Argus)"]
+          }
+        ],
+        "chosen": "the request is certain; why no tow came is not settled",
+        "why": "The Argus, which had no part in the quarrel, confirms the request. Whether the Hermione refused or was told a tow was not needed rests on the two ships' own accounts, written in a bitter dispute; the Hermione's entry gives the same readings."
+      },
+      "why": "Records in the Argonaute's entry the disagreement already recorded in the Hermione's.",
+      "sources": ["desbriere-annexes pp. 246, 254, 271"]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "variants.3.chosen",
+      "before": "not decided; nothing on the card",
+      "after": "not decided; no later fate is given",
+      "why": "Process talk ('nothing on the card') rewritten.",
+      "sources": ["james4 pp. 294-295", "wp-en:French ship Argonaute (1798)"]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "set",
+      "path": "variants.3.why",
+      "before": "Two lines of evidence conflict and neither is a primary record (the modern registers probably both go back to Roche). James IV p. 120 counts five French two-deckers refitted under Rosily in summer 1806, which does not settle the December exchange. Needs Roche or a Spanish register.",
+      "after": "Two lines of evidence conflict and neither is a primary record (the modern registers probably both go back to Roche). James IV p. 120 counts five French two-deckers refitted under Rosily in summer 1806, which does not settle the December exchange. Roche or a Spanish register would be needed to settle it.",
+      "why": "Plainer wording.",
+      "sources": ["james4 p. 120"]
+    },
+    {
+      "file": "fr-b",
+      "id": "_group",
+      "op": "set",
+      "path": "groupNotes",
+      "before": "1) Squadrons (order of 6 October, Desbrière annexes p. 124, and the Spanish table pp. 100-101; Ferrer pp. 126-127): Fougueux and Pluton belonged to the 2nd squadron of the line of battle under Vice-Admiral Alava; Algésiras (Magon's flag), Aigle and Swiftsure to the 2nd division of the squadron of observation under Rear-Admiral Magon; Argonaute, Achille and Berwick to its 1st division under Gravina. 2) Places in the line are numbered from the van (Neptuno = 1) as the line stood about noon after the wear, 33 ships. No single source gives that order whole, so the numbering here is composite: Fougueux 19, Pluton 21, Algésiras 22, Aigle 24 and Swiftsure 25 agree in James, Troude (Prigny) and Desbrière; Argonaute 26 follows James and Desbrière (Troude has her 28, behind Argonauta and Montañés); Achille 30 and Berwick 32 follow Desbrière's narrative, Escaño's order printed by Ferrer (p. 137) and the order of 6 October reversed. James's list (p. 389) is the order formed on the starboard tack before daybreak, from an unnamed French account, and becomes a noon order only when read in reverse; James and Troude differ at places 26-28. Ferrer's own list differs in the middle (Bahama 22, Aigle 23, Montañés 24, Algésiras 25, Argonauta 26, Swiftsure 27, Argonaute 28). Whoever assembles the full list must apply one scheme to all groups. 3) Clocks: French times for the same events run about an hour later than the British logs (Desbrière p. 201); every time above says whose. 4) Casualties: no ship in this group has a reliable French split of killed and wounded. The one split in print, Desbrière's 77 killed and 142 wounded for Algésiras, has no source and is contradicted by both officers aboard; the dépouillement tables in Desbrière's annexes (pp. 284-290) turned out to be a digest of the reports on the movements, not a loss return. Cards should give totals or ranges. 5) Collingwood's list (Gazette of 27 Nov 1805) and James name Algésiras's captain 'Brouard'; the French documents name Le Tourneur. 6) Two ships were ex-British: Berwick (taken off Cap Corse on 7 March 1795) and Swiftsure (taken by Ganteaume, June 1801); after Trafalgar the British kept Swiftsure as HMS Irresistible, while Berwick was wrecked. 7) Algésiras was retaken by her own crew on 22 October and reached Cádiz; Aigle was left to her crew the same day when the British took off most of the prize crew, and later stranded at El Puerto de Santa María. 8) Pluton led the allied sortie of 23 October. Its composition differs: Cosmao's own list has Neptune, Héros, Rayo and San Francisco de Asís (Philibert adds San Justo); James, followed by Clowes and Fraser, has Indomptable instead of Héros; Troude omits Rayo from his list. 9) Pluton, Algésiras and (by James and Clowes) Argonaute were among Rosily's ships seized by the Spaniards at Cádiz on 14 June 1808 (James IV pp. 294-295); the modern registers instead have Argonaute exchanged to Spain in December 1806, which is unresolved. The Spanish names Montañés and Algeciras rest on Wikipedia alone. 10) Wikipedia pages were used only as pointers or second witnesses, mainly for launch dates (Winfield & Roberts and Roche were not read).",
+      "after": "1) Squadrons (order of 6 October, Desbrière annexes p. 124, and the Spanish table pp. 100-101; Ferrer pp. 126-127): Fougueux and Pluton belonged to the 2nd squadron of the line of battle under Vice-Admiral Alava; Algésiras (Magon's flag), Aigle and Swiftsure to the 2nd division of the squadron of observation under Rear-Admiral Magon; Argonaute, Achille and Berwick to its 1st division under Gravina. 2) Places in the line are numbered from the van (Neptuno = 1) as the line stood about noon after the wear, 33 ships. No single source gives that order whole, so the numbering here is composite: Fougueux 19, Pluton 21, Algésiras 22, Aigle 24 and Swiftsure 25 agree in James, Troude (Prigny) and Desbrière; Argonaute 26 follows James and Desbrière (Troude has her 28, behind Argonauta and Montañés); Achille 30 and Berwick 32 follow Desbrière's narrative, Escaño's order printed by Ferrer (p. 137) and the order of 6 October reversed. James's list (p. 389) is the order formed on the starboard tack before daybreak, from an unnamed French account, and becomes a noon order only when read in reverse; James and Troude differ at places 26-28. Ferrer's own list differs in the middle (Bahama 22, Aigle 23, Montañés 24, Algésiras 25, Argonauta 26, Swiftsure 27, Argonaute 28). 3) Clocks: French times for the same events run about an hour later than the British logs (Desbrière p. 201); every time above says whose. 4) Casualties: no ship in this group has a reliable French split of killed and wounded. The one split in print, Desbrière's 77 killed and 142 wounded for Algésiras, has no source and is contradicted by both officers aboard; the dépouillement tables in Desbrière's annexes (pp. 284-290) turned out to be a digest of the reports on the movements, not a loss return. Only totals or ranges can be given. 5) Collingwood's list (Gazette of 27 Nov 1805) and James name Algésiras's captain 'Brouard'; the French documents name Le Tourneur. 6) Two ships were ex-British: Berwick (taken off Cap Corse on 7 March 1795) and Swiftsure (taken by Ganteaume, June 1801); after Trafalgar the British kept Swiftsure as HMS Irresistible, while Berwick was wrecked. 7) Algésiras was retaken by her own crew on 22 October and reached Cádiz; Aigle was left to her crew the same day when the British took off most of the prize crew, and later stranded at El Puerto de Santa María. 8) Pluton led the allied sortie of 23 October. Its composition differs: Cosmao's own list has Neptune, Héros, Rayo and San Francisco de Asís (Philibert adds San Justo); James, followed by Clowes and Fraser, has Indomptable instead of Héros; Troude omits Rayo from his list. 9) Pluton, Algésiras and (by James and Clowes) Argonaute were among Rosily's ships seized by the Spaniards at Cádiz on 14 June 1808 (James IV pp. 294-295); the modern registers instead have Argonaute exchanged to Spain in December 1806, which is unresolved. The Spanish names the Pluton and the Algésiras are said to have borne afterwards (Montañés and Algeciras) rest on Wikipedia alone and are not used. 10) Wikipedia pages were used only as pointers or second witnesses, mainly for launch dates (Winfield & Roberts and Roche were not read).",
+      "why": "Process talk about assembling and cards removed; the Spanish names were ambiguous (a Spanish Montañés fought at Trafalgar).",
+      "sources": [
+        "james4 pp. 294-295",
+        "wp-en:French ship Pluton (1805)",
+        "wp-en:French ship Algésiras (1804)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "cornelie",
+      "op": "set",
+      "path": "battle.summary",
+      "before": "She lay to leeward of the van repeating signals and, by her own account, told Villeneuve that several van ships had no enemy abreast of them. When the Bucentaure lost her masts she says she went about to try to take her in tow, but found the Royal Sovereign in her way, then stood toward the Intrépide until the Rayo and San Francisco de Asís bore away and left her within range of three British ships. She then followed the remains of the fleet toward Cádiz. No damage or losses are recorded.",
+      "after": "She lay to leeward of the van repeating signals and, by her own account, told Villeneuve that several van ships had no enemy abreast of them. When the Bucentaure lost her masts she says she went about to try to take her in tow, but found in her way a three-decker with a vice-admiral's flag at the fore, which she took for the Royal Sovereign, then stood toward the Intrépide until the Rayo and San Francisco de Asís bore away and left her within range of three British ships. She then followed the remains of the fleet toward Cádiz. No damage or losses are recorded.",
+      "why": "The identification is Martinenq's own, made by the flag; the sentence now reports what he saw and what he took it for.",
+      "sources": [
+        "desbriere-annexes p. 160 (Martinenq: 'portant pavillon de vice-amiral au mât de misaine')"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "cornelie",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "40 is the nominal rating in the period and early-20th-century lists. 44 is threedecks' count of the designed armament with obusiers. Troude's 46 stands in a list whose figures count guns mounted rather than ratings, so it goes in guns.carried, at low confidence.",
+      "after": "40 is the nominal rating in the period and early-20th-century lists. 44 is threedecks' count of the designed armament with obusiers. Troude's 46 stands in a list whose figures count guns mounted rather than ratings, so it is given as the guns carried, at low confidence.",
+      "why": "Field names (guns.carried) replaced by plain words.",
+      "sources": ["troude3 p. 374"]
+    },
+    {
+      "file": "fr-small",
+      "id": "rhin",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "Troude gives both figures: 40 when he calls her a 40-gun frigate in 1806 (p. 471) and 46 in his Trafalgar list (p. 374), whose figures count guns mounted. So 40 is kept as the rating and 46 goes in guns.carried. 44 is threedecks' designed armament with obusiers.",
+      "after": "Troude gives both figures: 40 when he calls her a 40-gun frigate in 1806 (p. 471) and 46 in his Trafalgar list (p. 374), whose figures count guns mounted. So 40 is kept as the rating and 46 is given as the guns carried. 44 is threedecks' designed armament with obusiers.",
+      "why": "Field names (guns.carried) replaced by plain words.",
+      "sources": ["troude3 pp. 374, 471"]
+    },
+    {
+      "file": "fr-small",
+      "id": "hermione",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "Troude's figures in that list count guns mounted, not ratings, so his 46 goes in guns.carried at low confidence.",
+      "after": "Troude's figures in that list count guns mounted, not ratings, so his 46 is given as the guns carried, at low confidence.",
+      "why": "Field names (guns.carried) replaced by plain words.",
+      "sources": ["troude3 p. 374"]
+    },
+    {
+      "file": "fr-small",
+      "id": "hermione",
+      "op": "set",
+      "path": "variants.0.chosen",
+      "before": "left out of the summary",
+      "after": "neither; the order is not mentioned in her storm account",
+      "why": "Process talk ('left out of the summary') rewritten.",
+      "sources": ["desbriere-annexes pp. 177, 246"]
+    },
+    {
+      "file": "fr-small",
+      "id": "argus",
+      "op": "set",
+      "path": "variants.1.chosen",
+      "before": "null for 21 October",
+      "after": "none for 21 October",
+      "why": "'null' is data jargon.",
+      "sources": ["threedecks:L'Argus (1800)", "wp-en:French brig Argus (1800)"]
+    },
+    {
+      "file": "fr-small",
+      "id": "themis",
+      "op": "set",
+      "path": "variants.3.chosen",
+      "before": "not settled; the afterwards line names no port for 1806",
+      "after": "not settled; no port is named for 1806",
+      "why": "Process talk ('the afterwards line') rewritten.",
+      "sources": ["james4 p. 166", "clowes5 p. 387"]
+    },
+    {
+      "file": "fr-small",
+      "id": "hortense",
+      "op": "set",
+      "path": "variants.2.chosen",
+      "before": "1803 (3 July)",
+      "after": "3 July 1803",
+      "why": "A value ending in a parenthesis is printed without a full stop before the reason.",
+      "sources": [
+        "wp-en:Hortense-class frigate",
+        "threedecks:La Hortense (1803)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "furet",
+      "op": "set",
+      "path": "variants.1.why",
+      "before": "Roche gives 25 February 1802 as her commissioning date, so threedecks has probably taken that date for her launch; low confidence either way.",
+      "after": "English Wikipedia, citing Roche, gives 25 February 1802 as the date she was commissioned, so threedecks has probably taken that date for her launch; low confidence either way.",
+      "why": "Roche was not read; the date comes from the Wikipedia article, which cites him.",
+      "sources": [
+        "wp-en:French brig Furet (1801) (Career: Demay commissioned her on 25 February 1802, citing Roche p. 217)"
+      ]
+    },
+    {
+      "file": "fr-small",
+      "id": "_group",
+      "op": "set",
+      "path": "groupNotes",
+      "before": "Seven French light vessels sailed with the combined fleet: the frigates Cornélie, Hortense, Rhin, Hermione and Thémis and the brigs Furet and Argus (James III 386; Nicolas VII 143; at 8 a.m. on the 21st the Euryalus counted five frigates and two brigs, NRS II 149). The Spaniards brought no frigates or small craft to sea, and none took part in the sortie of 23 October; every ship called a frigate or brig in the sortie was French. The third French brig, the Observateur (Lieutenant de vaisseau Croizé), stayed at anchor in Cádiz by Villeneuve's order and is not counted as a ship here (desbriere-annexes pp. 102, 158; desbriere p. 174). Stations: in the line of 6 October and in Escaño's Spanish table each light vessel stood abreast a named ship, on the side away from the enemy: Cornélie by the Formidable (Dumanoir), Furet by the Santísima Trinidad, Hortense by the Bucentaure, Rhin by the Santa Ana (Alava), Hermione by the Algésiras (Magon), Argus by the Achille, Thémis by the Príncipe de Asturias (Gravina) (desbriere-annexes pp. 100-101, 124). In the battle the frigates formed a second line well to leeward of the fighting line (James III 394; Clowes V 134; Desbrière p. 174), where the smoke hid most of the action from them. Guns: Fraser and Ferrer rate all five frigates 40; Troude's Trafalgar list gives the four 18-pounder frigates 46 and the Thémis 36, figures that appear to count guns mounted, so 46 is entered as guns carried (low confidence) and the Thémis's rating is disputed (40 or 36). None fought, none was damaged in the battle and no casualties are recorded for any (Ferrer p. 181: they never came under fire); the card should say so rather than show zeros as figures. Their work was repeating signals, carrying orders, reconnoitring at dawn (Hermione and Thémis to windward until about 10 a.m.), the Thémis's tow of Gravina's flagship out of the battle, and in the storm rescue and towing: boats to the stranded Bucentaure, Algésiras and Indomptable, and in Cosmao's sortie of 23 October the recovery of the Santa Ana (towed in by the Thémis) and the Neptuno (taken in hand by the Hortense, with the Thémis). James (III 455) and Fraser (p. 305) send all five frigates and both brigs out in the sortie; the Argus's own report shows her sent to the Bucentaure and then back into Cádiz for anchors, and Ferrer (p. 179) counts four frigates and two brigs going out with the ships, and in the next sentence has another French frigate towing the Príncipe de Asturias into the inner bay; he gives no reason for the count. The Cornélie was already at sea (desbriere-annexes pp. 161, 278), which may explain it, but that is our inference. No French report read mentions a frigate towing the Príncipe on the 23rd (the Hermione and Argus see her get under way and make for the inner bay, desbriere-annexes pp. 246, 271), so that tow is left out. Times are each ship's own clock and differ by up to an hour. On 29 October two French frigates and a brig came out to the British under flags of truce to fetch the wounded Spanish prisoners (Collingwood's journal, NRS II 208; Ajax, p. 290; Sirius, p. 316), and a frigate and brig were with the Sirius on the 30th (Euryalus, p. 159); James (III 454) adds that the Algésiras's British prize crew went back in one of the frigates. None of these names the frigates; only the Hermione's captain is said to have gone out under a flag of truce, at a date not given (desbriere-annexes p. 255). Afterwards: the Hortense, Hermione, Rhin and Thémis escaped from Cádiz under Lamellerie on 26 February 1806 with the Furet, which was taken next day by HMS Hydra; the Argus and Observateur followed on the 27th for Cayenne; the Cornélie stayed in Cádiz and was seized by Spain in June 1808. The order of the ships in this file follows their stations from van to rear about noon.",
+      "after": "Seven French light vessels sailed with the combined fleet: the frigates Cornélie, Hortense, Rhin, Hermione and Thémis and the brigs Furet and Argus (James III 386; Nicolas VII 143; at 8 a.m. on the 21st the Euryalus counted five frigates and two brigs, NRS II 149). The Spaniards brought no frigates or small craft to sea, and none took part in the sortie of 23 October; every ship called a frigate or brig in the sortie was French. The third French brig, the Observateur (Lieutenant de vaisseau Croizé), stayed at anchor in Cádiz by Villeneuve's order and is not counted as a ship here (desbriere-annexes pp. 102, 158; desbriere p. 174). Stations: in the line of 6 October and in Escaño's Spanish table each light vessel stood abreast a named ship, on the side away from the enemy: Cornélie by the Formidable (Dumanoir), Furet by the Santísima Trinidad, Hortense by the Bucentaure, Rhin by the Santa Ana (Alava), Hermione by the Algésiras (Magon), Argus by the Achille, Thémis by the Príncipe de Asturias (Gravina) (desbriere-annexes pp. 100-101, 124). In the battle the frigates formed a second line well to leeward of the fighting line (James III 394; Clowes V 134; Desbrière p. 174), where the smoke hid most of the action from them. Guns: Fraser and Ferrer rate all five frigates 40; Troude's Trafalgar list gives the four 18-pounder frigates 46 and the Thémis 36, figures that appear to count guns mounted, so 46 is entered as guns carried (low confidence) and the Thémis's rating is disputed (40 or 36). None fought, none was damaged in the battle and no casualties are recorded for any (Ferrer p. 181: they never came under fire); that is not a recorded nil, so no figures are given. Their work was repeating signals, carrying orders, reconnoitring at dawn (Hermione and Thémis to windward until about 10 a.m.), the Thémis's tow of Gravina's flagship out of the battle, and in the storm rescue and towing: boats to the stranded Bucentaure, Algésiras and Indomptable, and in Cosmao's sortie of 23 October the recovery of the Santa Ana (towed in by the Thémis) and the Neptuno (taken in hand by the Hortense, with the Thémis). James (III 455) and Fraser (p. 305) send all five frigates and both brigs out in the sortie; the Argus's own report shows her sent to the Bucentaure and then back into Cádiz for anchors, and Ferrer (p. 179) counts four frigates and two brigs going out with the ships, and in the next sentence has another French frigate towing the Príncipe de Asturias into the inner bay; he gives no reason for the count. The Cornélie was already at sea (desbriere-annexes pp. 161, 278), which may explain it, but that is our inference. No French report read mentions a frigate towing the Príncipe on the 23rd (the Hermione and Argus see her get under way and make for the inner bay, desbriere-annexes pp. 246, 271), so that tow is left out. Times are each ship's own clock and differ by up to an hour. On 29 October two French frigates and a brig came out to the British under flags of truce to fetch the wounded Spanish prisoners (Collingwood's journal, NRS II 208; Ajax, p. 290; Sirius, p. 316), and a frigate and brig were with the Sirius on the 30th (Euryalus, p. 159); James (III 454) adds that the Algésiras's British prize crew went back in one of the frigates. None of these names the frigates; only the Hermione's captain is said to have gone out under a flag of truce, at a date not given (desbriere-annexes p. 255). Afterwards: the Hortense, Hermione, Rhin and Thémis escaped from Cádiz under Lamellerie on 26 February 1806 with the Furet, which was taken next day by HMS Hydra; the Argus and Observateur followed on the 27th for Cayenne; the Cornélie stayed in Cádiz and was seized by Spain in June 1808. The ships are listed in the order of their stations from van to rear about noon.",
+      "why": "Process talk ('the card', 'this file') rewritten.",
+      "sources": ["ferrer p. 181"]
+    }
+  ],
+  "unresolved": [
+    "Assembler (assemble.mjs, sentence()): a value that ends in ')' gets no full stop, so 'Chosen: X (...)' runs into the reason without a stop; the four such 'chosen' values in the French groups are patched, but the test /[.!?)]$/ should be /[.!?]\\)?$/ for the whole document.",
+    "Stations (not touched, for the stations reviewer): process talk in station variants: fr-a duguay-trouin variants.1.why ('the group files share this count') and fr-a mont-blanc variants.2.why ('shared by the group files'); suggest 'the same count is used for every ship of the allied line'.",
+    "Stations (not touched): fr-b swiftsure-fr station.note ends 'Captured from the British in 1801 (see facts).': an origin note with a pointer into the data, inside the station field.",
+    "Stations: the Rayo is still 4th of 33 in es-a while every French entry counts her 8th (Desbrière's text); the process sentence about it is removed from fr-a groupNotes, so the stations reviewer must reconcile the two.",
+    "The groupNotes patches for fr-a, fr-b and fr-small are whole-field sets; if the stations reviewer also patches a groupNotes, one set of changes must be merged onto the other by hand.",
+    "Style across the French sections: fr-b writes 'am'/'pm', fr-a and fr-small 'a.m.'/'p.m.'; fr-b writes 'mizzen', fr-a 'mizen'. A global normalisation is safer than per-field patches.",
+    "Method: the French ships of the line leave guns carried null because Troude's list and James disagree, while the frigates take Troude's 46 from the same list as guns carried (low confidence). Each note explains itself, but one rule could be stated in the head of the document.",
+    "Neptune (French): her journal and the Furet's report differ on her move at about 4 p.m.; recorded as a variant, the battle summary (from her journal) is unchanged."
+  ]
+}

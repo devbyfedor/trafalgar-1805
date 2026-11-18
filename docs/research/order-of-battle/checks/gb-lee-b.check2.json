@@ -1,0 +1,688 @@
+{
+  "group": "gb-lee-b",
+  "findings": [
+    {
+      "id": "group",
+      "field": "station.place (Desbrière's comparative table)",
+      "verdict": "confirmed",
+      "claim": "Desbrière p. 195 gives Collingwood, Northesk, Laughton, Newbolt and his own proposed numbers for places 8-15 of the lee column, as listed in groupNotes and each ship's variants.",
+      "evidence": "Read from the page image (desbriere p. 195). Collingwood/Northesk/Laughton/Newbolt/proposed: Polyphemus 8/14/9/8/12; Revenge 9/8/10/9/11 ('très en avance'); Swiftsure 10/10/11/11/inconnu; Defence 11/12/15/13/8; Thunderer 12/11/13/14/inconnu; Defiance 13/9/12/15/9; Prince 14/15/14/12/inconnu; Dreadnought 15/13/8/10/10. Every figure in the draft matches. Collingwood's column also matches the Gazette list (gazette-15858 OCR) and its reprint (navchron14 p. 423). Corbett's probable order (corbett p. 354) checked: Prince 1, Mars 2, Royal Sovereign 3, Tonnant 4, Belleisle 5, Bellerophon 6, Colossus 7, Achille 8, Dreadnought 9, Polyphemus 10, Revenge 11, Swiftsure 12, Defence 13, Thunderer (Lechemere) 14, Defiance 15. James's table (james3 p. 443) checked: ... Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer, Defence, no Prince. Fraser's list (fraser pp. 106-107) follows James and adds the Prince last.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "station.place (Laughton as a second source)",
+      "verdict": "disputed",
+      "claim": "Each ship's station.place fact cites 'desbriere p. 195 (Laughton: N)' as a second source beside James, and calls Laughton's list 'a separate reading'.",
+      "evidence": "Laughton's column in Desbrière's table (p. 195) is James's casualty-table order (james3 p. 443) for every place from 1 to 13 (Royal Sovereign, Belleisle, Mars, Tonnant, Bellerophon, Colossus, Achille, Dreadnought, Polyphemus, Revenge, Swiftsure, Defiance, Thunderer), with only the Prince slotted in at 14 and the Defence moved to 15. The identity of the two orders shows it is derived from James (Laughton's book was not read; the inference rests on the table alone), so it does not add an independent witness. The draft already says Fraser and Clowes follow James; Laughton belongs with them.",
+      "proposed": "Treat Laughton as following James (not independent). Each ship's place then rests on James alone as an order of bearing down, which is consistent with the low confidence already given."
+    },
+    {
+      "id": "group",
+      "field": "station (Nelson's own order of battle and sailing)",
+      "verdict": "missing",
+      "claim": "The draft cites Corbett p. 354 for Nelson's intended order but not the period document behind it.",
+      "evidence": "nicolas7 pp. 94-95 prints Nelson's 'Order of Battle and Sailing' (from a copy owned by Miss Bolton), the order of about 10 Oct. Rear squadron: 1 Prince, 2 Mars, 3 Royal Sovereign, 4 Tonnant, 5 Bellerophon, 6 Colossus, 7 Achille, 8 Polyphemus, 9 Revenge, 10 Britannia, 11 Swiftsure, 12 Defence, 13 Orion, 14 Zealous, 15 Thunderer, 16 Defiance, 17 Dreadnought. Nicolas notes that the Belleisle joined on the 10th and is not in it. Corbett's p. 354 order is this list with the gaps closed. It is the primary witness for each ship's assigned station, and it bears directly on Moorsom's 'my station was the sixth ship in the rear' (see revenge).",
+      "proposed": "Add nicolas7 pp. 94-95 to each ship's station variants as the assigned order (primary), with Corbett p. 354 as its reconstruction."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes 1 (Newbolt's engagement times)",
+      "verdict": "missing",
+      "claim": "Newbolt's times (Revenge 10 min, Polyphemus 50, Defiance 75, Defence 128 after the Royal Sovereign) are cited only through Desbrière p. 206 n. 3.",
+      "evidence": "The original is newbolt p. 90 (The Year of Trafalgar, read locally). It confirms the figures and says they are each ship's own count of minutes after the Royal Sovereign opened fire. It adds two things the draft lacks: 'the Prince was undoubtedly last, nearly three hours behind', and the Swiftsure and Thunderer logs he used name no time. Nicolas's printed Thunderer log (nicolas7 p. 202 n. 4) does give times: the Royal Sovereign broke the line at 12.30 and the Thunderer opened fire soon after 1.10, so about 40-45 minutes after.",
+      "proposed": "Cite newbolt p. 90 directly beside desbriere p. 206 n. 3, and add the Prince (about 3 hours) and the Thunderer (about 40-45 minutes, from nicolas7 p. 202 n. 4) to the list."
+    },
+    {
+      "id": "group",
+      "field": "station.place reasoning (Defiance 12th, Thunderer 13th)",
+      "verdict": "disputed",
+      "claim": "The Defiance's 12th is said to fit her log (fire at 1.40, after the Revenge, before the Defence); the Thunderer's 13th is said to fit her lagging and opening fire about 1.15.",
+      "evidence": "By the ships' own logs and Newbolt's method, the Thunderer was in action before the Defiance. Thunderer: Royal Sovereign at 12.30, opened fire soon after 1.10 (nicolas7 p. 202 n. 4); starboard guns at the rear at 1.15 (corbett p. 392, captain's log). Defiance: Royal Sovereign at 12.25, opened fire at 1.40, 75 minutes after (nrs2 p. 254; newbolt p. 90). Relative order of first fire from the logs: Revenge (10 min), Thunderer (about 40-45), Polyphemus (about 50), Dreadnought (73), Defiance (75), Defence (128), Prince (about 3 hours). James's places for the Defiance and Thunderer (12, 13) are not supported by these times. Clocks differ, so this is not decisive, but the stated reasons point the other way.",
+      "proposed": "Keep James's numbers only as the file's convention. Delete the claim that the times support them, and record the relative-time order as a further reading for the Thunderer (about 10th-11th) and the Defiance (about 12th-13th)."
+    },
+    {
+      "id": "group",
+      "field": "rulings",
+      "verdict": "confirmed",
+      "claim": "11 adjudicator rulings.",
+      "evidence": "Re-checked each. Place readings from desbriere p. 195: correct. Polyphemus relieving the Belleisle at 3.15: the Belleisle's journal (nrs2 p. 239) records an unnamed ship, and James names her (james3 pp. 407-408). Revenge 12.35, ten minutes after the Royal Sovereign: nrs2 p. 241; newbolt p. 90 confirms the intervals are counted from the Royal Sovereign. Swiftsure's courses come from Corbett (p. 379 n.), not the NRS extract (nrs2 p. 282 has only the noon bearings): correct. Swiftsure cheering the Belleisle at 3.25: nrs2 p. 239. Aigle report: desbriere-annexes p. 225 (image) has 'il demeura 50 hommes à bord et un lieutenant de vaisseau'. Defence casting the prize off at 3 pm on 23 Oct: nrs2 p. 263. Achille fire: desbriere-annexes p. 265 says the fire was noticed 'un instant après' the Prince came up at 4. Prince's launch yard: see prince/launched.place. Argonauta: see polyphemus. The Redoutable ruling needs a reading added; see swiftsure-gb.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "copyright and quotations",
+      "verdict": "confirmed",
+      "claim": "Quotations in the file.",
+      "evidence": "Only short quotations: Moorsom's letter of 1 Nov 1805 ('My station was the sixth ship in the rear of the lee column', 13 words, nrs2 p. 244), 'a little before dark' (Collingwood's journal, nrs2 p. 206), 'très en avance' (desbriere p. 195), 'own swivels or musketry' (james3 p. 441), plus period list names. All are public domain and under 25 words. Spot-checked the summaries against the wp-en ship articles (e.g. Prince: 'passed by her whole division ... two hours'); no copied modern wording found.",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "name, nation, kind, rate, decks, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Polyphemus, GB, ship of the line, third rate of 64, two decks.",
+      "evidence": "nrs2 p. 144 list ('Polyphemus 64'); james3 p. 384; roll p. 245 ('64 guns') and p. 246 ('a third-rate'); wp-en armament 26 x 24-pdr, 26 x 18-pdr, 10 x 4-pdr, 2 x 9-pdr, matching the guns note.",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1782, Sheerness Dockyard.",
+      "evidence": "roll p. 246 ('launched at Sheerness in 1782'); wp-en: Sheerness Dockyard, launched 27 April 1782.",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "captain.name (variant 'why')",
+      "verdict": "corrected",
+      "claim": "Robert Redmill; 'NRS II stands alone' in printing Richard.",
+      "evidence": "Robert is confirmed: james3 p. 384; nicolas7 p. 142 ('Captain Robert Redmill'); nicolas7 p. 95 (order of battle and sailing: 'Robert Redmill'); navchron14 p. 67; roll p. 245. 'Richard Redmill' is in nrs2 p. 144 and its index, and also in newbolt p. 66, which seems to copy the NRS II list. Newbolt prints 'William George Rutherford' as well.",
+      "proposed": "Robert Redmill. Change the 'why' to: NRS II and Newbolt (who seems to follow it) print Richard."
+    },
+    {
+      "id": "polyphemus",
+      "field": "captain.rank",
+      "verdict": "confirmed",
+      "claim": "Captain, posted 1796.",
+      "evidence": "nrs2 p. 144; roll p. 248 ('Promoted to Captain in 1796').",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "station.note (hailed by the Dreadnought)",
+      "verdict": "confirmed",
+      "claim": "12.20 by her log, hailed by the Dreadnought that she would take the three-decker.",
+      "evidence": "nrs2 p. 293 (log). New source: newbolt p. 132 quotes a fuller version of the log. In it the Dreadnought asks to pass and the Polyphemus yawes to starboard under the three-decker's fire, which matches james3 p. 438 ('yawed to starboard').",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "battle (Belleisle, Achille, San Ildefonso)",
+      "verdict": "confirmed",
+      "claim": "About 3.15 she placed herself between the Belleisle and the French Neptune, engaged the Achille and stopped when a Union flag was waved, then made for the San Ildefonso, which struck to the Defence first.",
+      "evidence": "nrs2 p. 239 (Belleisle 3.15, ship unnamed); james3 pp. 407-408, 438, 442; nrs2 p. 293 (log: 'At 4 ... the ship engaging the Defence struck'). Independent of James: newbolt p. 132 (from the log), with the San Ildefonso hauling in her colours as the Polyphemus came up; roll pp. 246-247 (the Union Jack at the cathead).",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "battle (Argonauta in tow)",
+      "verdict": "confirmed",
+      "claim": "Took the surrendered Argonauta in tow on the evening of the 21st; single source, medium.",
+      "evidence": "nrs2 p. 293 ('Took the Spanish ship Argonauta in tow'). roll pp. 246-247 independently has the Polyphemus in charge of the Argonauta, but it wrongly says she delivered her to Collingwood, so it is a weak second witness. Newbolt (p. 132), reading the log, names the two struck ships she headed off as the Berwick and the Argonaute. That is a misreading, not another witness. Medium confidence is right.",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "battle.killed / battle.wounded",
+      "verdict": "confirmed",
+      "claim": "2 killed, 4 wounded.",
+      "evidence": "navchron14 p. 437 (official abstract: 2 seamen killed, 4 seamen wounded); navchron14 p. 438 (no officers); james3 pp. 438, 443; newbolt p. 132. The first partial return (navchron14 p. 430) has 'Polyphemus, not received'.",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "storm (Argonauta cut adrift; Victory in tow)",
+      "verdict": "confirmed",
+      "claim": "Argonauta cut adrift at 11.30 pm on 23 Oct; Victory towed from 11 am on 24 Oct to 6 pm on the 25th.",
+      "evidence": "nrs2 pp. 295-296 (Polyphemus log); nrs2 p. 191 (Victory log, 24 Oct: 'At 11, H.M. ship Polyphemus took us in tow'); nrs2 p. 192 (Hardy's journal, 25 Oct: Polyphemus increased her distance, the hawser supposed parted).",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "storm.summary ('the dismasted Victory')",
+      "verdict": "corrected",
+      "claim": "On 24 Oct she took the dismasted Victory in tow.",
+      "evidence": "The Victory was not dismasted. She had lost her mizen mast and topmasts and was rigging a jury fore topmast (nrs2 pp. 191-192, Victory log). Her fore and main lower masts stood. james3 p. 443 table: mizenmast shot away, main and fore masts left tottering.",
+      "proposed": "'took the crippled Victory (mizen mast gone) in tow'"
+    },
+    {
+      "id": "polyphemus",
+      "field": "storm (French Swiftsure to Gibraltar) / storm.result / date / place",
+      "verdict": "confirmed",
+      "claim": "Took charge of the French Swiftsure on 29 Oct and towed her into Gibraltar, anchoring off the New Mole on 2 Nov.",
+      "evidence": "nrs2 pp. 296-297 (log: 29 Oct 5.30 pm took her in tow; 2 Nov the Swiftsure cast off; anchored off the New Mole); nrs2 p. 311 (Phoebe: the Polyphemus took charge of the prize Swiftsure); nrs2 p. 208 (Collingwood, 28 Oct).",
+      "proposed": null
+    },
+    {
+      "id": "polyphemus",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Paid off Nov 1812; powder hulk at Chatham; broken up 1827 (wp-en) or 1832 (Roll).",
+      "evidence": "roll pp. 247-248 (paid off November 1812; powder ship at Chatham 1816-1832, then broken up); wp-en (paid off at Chatham Nov 1812, powder hulk 1813, broken up 1827).",
+      "proposed": null
+    },
+    {
+      "id": "revenge",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Third rate of 74; wp-en fit 28 x 32-pdr, 30 x 24-pdr, 16 x 9-pdr.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 102 ('74 guns'); wp-en (28 x 32, 30 x 24, 12 + 4 x 9-pdr).",
+      "proposed": null
+    },
+    {
+      "id": "revenge",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1805, Chatham Dockyard, Henslow design.",
+      "evidence": "roll p. 103 (built in Chatham Dockyard in 1805 to Henslow's design); wp-en (Chatham Dockyard, launched 13 April 1805).",
+      "proposed": null
+    },
+    {
+      "id": "revenge",
+      "field": "captain (name, rank, wounded)",
+      "verdict": "confirmed",
+      "claim": "Captain Robert Moorsom, slightly wounded; posted 1790.",
+      "evidence": "nrs2 pp. 144, 241; james3 pp. 384, 439; navchron14 p. 430 (first list of wounded officers: 'Robert Moorsom, Captain (slightly)'); roll p. 106 ('Captain, 1790').",
+      "proposed": null
+    },
+    {
+      "id": "revenge",
+      "field": "station.place / station.note (Moorsom's 'sixth ship in the rear')",
+      "verdict": "disputed",
+      "claim": "Moorsom's 'My station was the sixth ship in the rear of the lee column' is read as sixth from the end and taken to support James's 10th of 15.",
+      "evidence": "Moorsom speaks of his assigned station, and goes on to say the line-of-bearing signal 'made me one of the leading ships through the enemy's line' (nrs2 p. 244). His station is the one in Nelson's order of battle and sailing (nicolas7 pp. 94-95). Counting back among the ships present, that order gives Dreadnought, Defiance, Thunderer, Defence, Swiftsure, Revenge, so the Revenge is sixth from the rear. That James's order also gives sixth is a coincidence. His letter says that in the attack he was well ahead of that place. So does Newbolt's time of 10 minutes after the Royal Sovereign (newbolt p. 90), third into action after the Royal Sovereign and the Belleisle by relative time. Corbett p. 371 calls her 'the fastest ship about his centre'. The letter is evidence for her assigned station and against a late arrival, not support for James's 10th.",
+      "proposed": "Keep 10 only as James's order (low confidence). Reword the note: Moorsom's 'sixth ship in the rear' is his assigned station in Nelson's order of sailing (nicolas7 pp. 94-95); in the attack he was among the leading ships (nrs2 p. 244; newbolt p. 90)."
+    },
+    {
+      "id": "revenge",
+      "field": "station.note (line-of-bearing signal) / battle (time in action)",
+      "verdict": "confirmed",
+      "claim": "Collingwood signalled her to keep a line of bearing from him; in action at 12.35 by her journal.",
+      "evidence": "nrs2 p. 244 (Moorsom); corbett p. 371 (signal to 'the Revenge, the fastest ship about his centre'); nrs2 p. 241 (journal: Royal Sovereign 12.25, Revenge 12.35); newbolt p. 90 (10 minutes after the Royal Sovereign).",
+      "proposed": null
+    },
+    {
+      "id": "revenge",
+      "field": "battle (fouled by a French ship; Príncipe de Asturias; Aigle raked; Dumanoir)",
+      "verdict": "confirmed",
+      "claim": "A French ship's jib-boom caught her mizen topsail and she fired two broadsides into its bows (James names the Aigle; Desbrière the Berwick). She was raked by Gravina's flagship and hemmed in by three two-deckers, losing all her topsail yards. She raked the Aigle at about 1.40 (James alone) and fired on Dumanoir's four ships.",
+      "evidence": "nrs2 p. 243 (Moorsom: jib-boom, Gravina's three-decker, 'carrying away all my topsail yards', four sail going off to windward fired on by Victory, Mars, Revenge and another); james3 pp. 414, 438-439; desbriere p. 204 (the Berwick's bowsprit caught her fore shrouds); fraser p. 206 (Aigle, no source given). Her journal adds that at 4.45 she had 'four French ships and a Spanish three-decker' on her (nrs2 p. 241).",
+      "proposed": null
+    },
+    {
+      "id": "revenge",
+      "field": "battle.summary (Achille survivors 'that night')",
+      "verdict": "corrected",
+      "claim": "That night she took in survivors of the French Achille from the Pickle.",
+      "evidence": "The survivors reached her over several days. A Revenge lieutenant (fraser pp. 221-222) says the crowded Pickle passed men to nearby ships, the Revenge receiving nearly a hundred, with another boatload on the morning after the action. The Pickle's own log (nrs2 pp. 318-319) has her jolly boat carrying prisoners to different ships on 22 and 23 Oct, and on 26 Oct at 10 am she 'discharged all the prisoners into the Revenge' (nrs2 p. 319). Moorsom's letter of 4 Dec says only that the Pickle sent him about fifty (nrs2 p. 244). Collingwood's journal has the Revenge with the fleet on 26 Oct (nrs2 p. 207).",
+      "proposed": "'took in survivors of the French Achille from the Pickle, some on the 21st-22nd and the rest when the Pickle discharged all her prisoners into her on 26 Oct'"
+    },
+    {
+      "id": "revenge",
+      "field": "battle.killed / battle.wounded",
+      "verdict": "confirmed",
+      "claim": "28 killed, 51 wounded.",
+      "evidence": "navchron14 p. 436 (abstract: 2 petty officers, 18 seamen, 8 marines killed; 4 officers, 38 seamen, 9 marines wounded; total 79); navchron14 p. 430 (first partial return: 2 PO and 26 seamen and marines killed, 4 officers and 47 wounded, total 79); james3 p. 439 (names Grier and Brooks killed; Moorsom, Brokenshaw, Berry and Lily wounded); roll p. 104.",
+      "proposed": null
+    },
+    {
+      "id": "revenge",
+      "field": "storm (23-24 Oct) / storm.result / date / place",
+      "verdict": "confirmed",
+      "claim": "Ordered on 23 Oct to station next to the Euryalus; on 24 Oct towed a prize that signalled she was sinking; anchored at Gibraltar 28 Oct.",
+      "evidence": "nrs2 p. 242 (journal; editor's note: anchored at Gibraltar 28 Oct; Moorsom's letter dated 'Revenge, Gibraltar, November 1'); navchron14 p. 486 (Gibraltar Chronicle: the Revenge, Captain Moorsom, come in). Collingwood's journal has her in sight at noon on 26 Oct (nrs2 p. 207), consistent with a passage to Gibraltar on the 27th-28th. 'As the allied ships came out of Cadiz' is an inference from the hour (4 pm on the 23rd) and is not in the journal.",
+      "proposed": null
+    },
+    {
+      "id": "revenge",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Broken up 1849 (wp-en) or 1851 (Roll).",
+      "evidence": "roll p. 106 (broken up at Sheerness in 1851); wp-en (broken up 1849).",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "name, nation, kind, rate, decks, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Third rate of 74, two decks; not the French Swiftsure.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 221 (warns against confusing her with the ex-British French Swiftsure taken in 1801); fraser p. 107.",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "guns.note",
+      "verdict": "corrected",
+      "claim": "wp-en gives 28 x 32-pdr and 28 x 18-pdr 'plus carronades without numbers'.",
+      "evidence": "wp-en (HMS Swiftsure (1804), read 18 Nov 2026) does give numbers: quarterdeck 4 x 18-pdr and 10 x 32-pdr carronades, forecastle 2 x 18-pdr and 2 x 32-pdr carronades, poop 6 x 18-pdr carronades. That is the designed fit, not a Trafalgar return.",
+      "proposed": "'wp-en gives a designed fit of 28 x 32-pdr, 28 x 18-pdr, 6 x 18-pdr, and 12 x 32-pdr plus 6 x 18-pdr carronades; no 1805 return found'"
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1804, Henry Adams's yard, Buckler's Hard.",
+      "evidence": "roll p. 221 ('built at Bucklershard', 'launched in 1804'); wp-en (Henry Adams, Bucklers Hard; launched 23 July 1804; completed at Devonport).",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "captain.name",
+      "verdict": "confirmed",
+      "claim": "William Gordon Rutherford (Rutherfurd); 'William George' in James, Nicolas p. 142 and NRS II is an error.",
+      "evidence": "rmg-m4759 checked: the tablet in St Margaret's, Westminster, reads 'WILLIAM GORDON RUTHERFORD C.B.', captain of the Swiftsure at Trafalgar, d. 14 Jan 1818. roll pp. 221-223. 'William George' is in nrs2 p. 144, james3 p. 384, nicolas7 p. 142 and newbolt p. 67. Nelson's order of battle and sailing (nicolas7 p. 95) has only 'William G. Rutherford'; fraser p. 107 has 'W. G. Rutherford'.",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "captain.rank",
+      "verdict": "confirmed",
+      "claim": "Captain, posted 1796.",
+      "evidence": "nrs2 p. 144; roll p. 223 ('Promoted to Captain, 1796').",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "station.note (noon bearings; courses; speed)",
+      "verdict": "confirmed",
+      "claim": "At noon the allied line bore ENE to north about 3 miles off; courses NE at 7, NE by E at 8, ENE at 10, ESE at 11; speed from 2 to 3 knots at 11.",
+      "evidence": "nrs2 p. 282 (log: noon bearings 'from ENE to North, distant about 3 miles'); corbett p. 379 n. (courses); corbett p. 378 n. ('Swiftsure at 11.0 increased from 2 to 3').",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "battle (Belleisle and Achille; rescue boats)",
+      "verdict": "confirmed",
+      "claim": "About 3.25 she passed under the Belleisle's stern, the crews cheering, and engaged the Achille for about 40 minutes; James says her boats helped rescue the Achille's men and lost two or three men.",
+      "evidence": "nrs2 p. 239 (Belleisle journal); james3 pp. 408, 438, 441; roll pp. 221-222 (follows James); newbolt p. 132 (her log gives no account of the fighting; she seems to have fired into the Achille for forty minutes).",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "battle.summary ('the dismasted French prize Redoutable')",
+      "verdict": "corrected",
+      "claim": "That night she took the dismasted French prize Redoutable in tow.",
+      "evidence": "The Redoutable still had her foremast on the 21st. Her officers' report says it came down about noon on the 22nd (fraser pp. 156-157, with the French text). Midshipman G. A. Barker of the Swiftsure says she lost her foremast, 'the only mast she had standing', about 3 pm on the 22nd (fraser pp. 299-300).",
+      "proposed": "'took the crippled Redoutable (only her foremast standing) in tow'"
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "battle (Redoutable taken in tow)",
+      "verdict": "confirmed",
+      "claim": "About 9 pm by her log (7 pm by the Redoutable's officers).",
+      "evidence": "nrs2 p. 283 ('At 9, took the French prize in tow'); fraser p. 156 ('At seven in the evening the Swiftsure took us in tow').",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "battle.killed / battle.wounded",
+      "verdict": "confirmed",
+      "claim": "9 killed, 8 wounded (official); her log 9 and 18.",
+      "evidence": "navchron14 p. 437 (7 seamen, 2 marines killed; 1 PO, 6 seamen, 1 marine wounded; total 17); james3 p. 438 (Handcock named); nrs2 p. 283 (log: 'Killed belonging to Swiftsure 9, wounded 18'); roll p. 222 (17 killed and wounded); newbolt p. 132 (17). In navchron14 p. 430 the Swiftsure is 'not received'.",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "storm (hour the Redoutable sank) - variants",
+      "verdict": "missing",
+      "claim": "Readings: about 7 pm (French officers), 'a little before dark' (Collingwood from Rutherford), 10.15 pm (log), 10.30 pm (James). No single hour asserted.",
+      "evidence": "A further independent eyewitness was missed. Midshipman G. A. Barker of the Swiftsure, in a letter home, has the Redoutable sinking 'at about 10 p.m.', and the tow carried away with the shock (fraser p. 300). Fraser himself puts the sinking 'in the course of the night of the 22nd' (fraser p. 299). Lieutenant Thomas Sykes's memoir (fraser p. 301 n.) describes the last boat trip as darkness came on. So two eyewitnesses aboard the Swiftsure (log and Barker) and James agree on about 10-10.30 pm. The French 7 pm and Collingwood's second-hand 'before dark' are the minority.",
+      "proposed": "Add Barker (fraser p. 300, about 10 pm) to the variants. Give 'about 10 pm on 22 Oct by the Swiftsure's log and Midshipman Barker (French officers: about 7 pm)', medium confidence."
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "storm.summary (rafts 'before dawn')",
+      "verdict": "corrected",
+      "claim": "About 50 more were saved from rafts before dawn on the 23rd, some 170 in all.",
+      "evidence": "The log has part of the crew picked up from one raft after 3.30 am, and two more rafts saved 'at daylight' (nrs2 p. 284). Barker has two large rafts found from 9 am and 36 people saved (fraser p. 301). James: 50 from three rafts, about 170 in all (james3 p. 453). The officers' report: fifty brought in on the 23rd, 169 saved of 463 (fraser p. 157). The 170 total is confirmed; 'before dawn' fits only the first raft.",
+      "proposed": "'about 50 more were saved from three rafts between 3.30 am and the morning of the 23rd'"
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "storm (23 Oct sortie)",
+      "verdict": "disputed",
+      "claim": "She was one of seven British ships that bore up towards the allied sortie on 23 Oct.",
+      "evidence": "Her log says that at 5 pm 'seven sail of the British fleet bore up for them' and at 7 'the British fleet hauled their wind' (nrs2 p. 284). It does not say she was one of the seven. Collingwood's journal has eight of 'the most perfect ships' ordered to form line at 3 pm (nrs2 p. 206), and James ten (james3 p. 455). Neither names her. Her log does say that at noon she 'run alongside of the Victory to take her in tow' (nrs2 p. 284), which the draft leaves out.",
+      "proposed": "'her log records seven British ships bearing up towards the allied sortie at 5 pm on 23 Oct; it does not say whether she was among them'. Add the noon approach to the Victory."
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "storm (prisoners; Gibraltar) / storm.result / date / place",
+      "verdict": "confirmed",
+      "claim": "440 prisoners on 28 Oct; sent to Gibraltar on 2 Nov.",
+      "evidence": "nrs2 pp. 284-285 (log: 244 prisoners on 25 Oct, 440 on 28 Oct, 200 sick and wounded discharged into the French cartel 31 Oct, parted company for Gibraltar 2 Nov); nrs2 p. 209 (Collingwood, 2 Nov: Swiftsure and Etna ordered to Gibraltar Bay).",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-gb",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Receiving hulk at Portsmouth from 1816 (Roll) or 1819 (wp-en); target; sold (Roll) or broken up (wp-en) October 1845.",
+      "evidence": "roll pp. 222-223 (receiving hulk from 1816 until 1845, target, sold October 1845 for £1050); wp-en (receiving ship 1819; broken up 18 Oct 1845). wp-en also says she heeled over and sank at Portchester in September 1844 before being used as a target (Nov 1844). That detail is single-source and not needed in a one-line 'afterwards'.",
+      "proposed": null
+    },
+    {
+      "id": "defiance",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Third rate of 74; wp-en designed 28 x 32-pdr, 28 x 18-pdr, 18 x 9-pdr.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 129; wp-en (28 x 32, 28 x 18, 14 + 4 x 9).",
+      "proposed": null
+    },
+    {
+      "id": "defiance",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1783, Randall & Co., Rotherhithe.",
+      "evidence": "roll p. 130 ('launched from the building yard of Messrs. Randall and Co. on the Thames in 1783'); wp-en (Randall and Co., Rotherhithe; 10 Dec 1783).",
+      "proposed": null
+    },
+    {
+      "id": "defiance",
+      "field": "captain (name, rank, wounded, Calder, later names)",
+      "verdict": "confirmed",
+      "claim": "Captain Philip Charles Durham, slightly wounded; declined to go home for Calder's inquiry; later added Henderson (1817) and Calderwood (1840).",
+      "evidence": "nrs2 p. 144; james3 pp. 384, 441; navchron14 p. 430 (first list: 'P. C. Durham, Captain (slightly)'); nicolas7 pp. 64-65 (Nelson to Marsden, 2 Oct, and Nicolas's note that Durham declined to go home and so fought); roll pp. 133-134 ('Henderson in 1817, and Calderwood in 1840').",
+      "proposed": null
+    },
+    {
+      "id": "defiance",
+      "field": "battle (Príncipe de Asturias; Aigle boarded and taken)",
+      "verdict": "confirmed",
+      "claim": "Fired at 1.40 on the Spanish three-decker third from the rear until 2.40; alongside the Aigle at 3.10; boarders recalled 3.35; quarter called about 4.08; a lieutenant and 20 men sent.",
+      "evidence": "nrs2 p. 254 (log, every time as stated); desbriere p. 204 (1.25 from the Príncipe's journal); james3 p. 440; newbolt p. 133 (quotes the same log). Fraser pp. 206-207 quotes James verbatim, so it is not a separate witness for the times. Its footnote (fraser p. 207 n.), a Defiance officer's letter of 16 Dec 1806, independently says Lieutenant Simens boarded and hauled down the Aigle's colours. Not in the draft: her log also records receiving 14 French officers and 70 men from the Aigle that night (nrs2 p. 254).",
+      "proposed": null
+    },
+    {
+      "id": "defiance",
+      "field": "battle (San Juan Nepomuceno)",
+      "verdict": "confirmed",
+      "claim": "Took possession of the San Juan Nepomuceno after she struck to the Dreadnought; low, single source.",
+      "evidence": "james3 p. 440; her log (nrs2 pp. 254-255) does not mention it. Low confidence is right.",
+      "proposed": null
+    },
+    {
+      "id": "defiance",
+      "field": "battle.killed / battle.wounded",
+      "verdict": "confirmed",
+      "claim": "17 killed, 53 wounded; the wp-en 57/153 unsupported.",
+      "evidence": "navchron14 p. 437 (2 officers, 1 PO, 8 seamen, 6 marines killed; 1 officer, 4 PO, 39 seamen, 9 marines wounded; 70); navchron14 p. 430 (first return: 2 officers, 1 PO, 14 seamen and marines killed; 1 officer, 4 PO, 48 wounded; 70); james3 p. 441. wp-en does print 57 and 153 (checked 18 Nov 2026), so rejecting it is right.",
+      "proposed": null
+    },
+    {
+      "id": "defiance",
+      "field": "storm.summary (the Aigle after the Defiance left her)",
+      "verdict": "missing",
+      "claim": "She could not tow the Aigle and left a lieutenant and some men in her; the Aigle drifted into Cadiz Bay and went ashore near Puerto de Santa María about 25-26 Oct.",
+      "evidence": "The draft leaves out that the prize was effectively retaken by her own officers. Lieutenant de vaisseau Classen's report (desbriere-annexes p. 225, page image) says he took command about noon on 22 Oct and steered for Cadiz, with a British lieutenant and 50 men still aboard. Admiral Rosily's letter from Cadiz of 7 brumaire an XIV (29 Oct) (desbriere-annexes p. 119), a further witness the draft does not cite, says the Aigle came into port, then lost all her cables and had to run ashore near Santa María, with her whole crew saved. James has her stranded on the bar off Puerto de Santa María on the night of the 25th (james3 p. 457).",
+      "proposed": "Add: 'her own officers took charge of her again on the 22nd (Classen), with the British party aboard'. Add desbriere-annexes p. 119 (Rosily, 29 Oct) as a source for the stranding near Santa María."
+    },
+    {
+      "id": "defiance",
+      "field": "storm (prize crew left aboard the Aigle) - variants",
+      "verdict": "confirmed",
+      "claim": "Lieutenant Purchase and 12 seamen (Defiance log) or a lieutenant and 50 men (Aigle report).",
+      "evidence": "nrs2 p. 255 ('Got all on board except Lieutenant Purchase and twelve seamen'); desbriere-annexes p. 225 ('il demeura 50 hommes à bord et un lieutenant de vaisseau').",
+      "proposed": null
+    },
+    {
+      "id": "defiance",
+      "field": "notFound (fate of the men left in the Aigle)",
+      "verdict": "missing",
+      "claim": "No source read says what became of the Defiance men left in the Aigle.",
+      "evidence": "A lead, not a full answer. On 30 Oct French frigates came out under a flag of truce bringing 'several English officers and men who had been driven into Cadiz and wrecked, in some of the captured ships' (nrs2 p. 208, Collingwood's journal). On 29 Oct the Defence received 11 men 'which had been carried in to Cadiz in the prizes' (nrs2 p. 264). James describes the same return for the Algésiras party (james3 p. 454). None names the Aigle's party.",
+      "proposed": "Note: British prize crews carried into Cadiz were sent back under flag of truce on 29-30 Oct (nrs2 pp. 208, 264); whether Purchase's party was among them is not stated."
+    },
+    {
+      "id": "defiance",
+      "field": "storm (Argonauta; Téméraire in tow) / storm.result / date / place",
+      "verdict": "confirmed",
+      "claim": "On 24 Oct took prisoners from the Argonauta and sent men to anchor her; towed the Téméraire from 29-30 Oct into Gibraltar on 2 Nov.",
+      "evidence": "nrs2 p. 256 (log: receiving prisoners from the Argonauta; a lieutenant, 4 midshipmen and 20 men sent to anchor her); nrs2 pp. 256-257 (29 Oct 4 pm took the Téméraire in tow; tow cast off and retaken on 31 Oct and 1 Nov; 2 Nov 4 pm cast off at the anchorage at Gibraltar); nrs2 p. 208 (Collingwood, 28 Oct).",
+      "proposed": null
+    },
+    {
+      "id": "defiance",
+      "field": "storm.summary ('the dismasted Téméraire')",
+      "verdict": "corrected",
+      "claim": "From 29-30 Oct she towed the dismasted Téméraire.",
+      "evidence": "The Téméraire kept her three lower masts. The Phoebe's log of 26 Oct describes her anchoring with 'her three lower masts only standing' (nrs2 p. 310), and the Defiance sent her a main topsail and yard on 29 Oct (nrs2 p. 256).",
+      "proposed": "'towed the crippled Téméraire (lower masts only)'"
+    },
+    {
+      "id": "defiance",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Prison ship at Chatham from 1813; broken up 1816 (Roll) or 1817 (wp-en).",
+      "evidence": "roll p. 132 (paid off 30 Sept 1813, prison ship, broken up at Chatham in 1816); wp-en (prison ship at Chatham from 1813, broken up 1817).",
+      "proposed": null
+    },
+    {
+      "id": "thunderer",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Third rate of 74.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 238; wp-en (28 x 32, 28 x 18, 14 + 4 x 9).",
+      "proposed": null
+    },
+    {
+      "id": "thunderer",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1783, Wells's yard, Rotherhithe; the yard rests on wp-en.",
+      "evidence": "roll p. 239 ('built on the Thames in 1783'); wp-en (John and William Wells, Rotherhithe; 13 Nov 1783).",
+      "proposed": null
+    },
+    {
+      "id": "thunderer",
+      "field": "captain (Stockham acting; Lechmere absent; promoted)",
+      "verdict": "confirmed",
+      "claim": "Lieutenant John Stockham, first lieutenant, acting captain; Lechmere went home with Calder; Stockham made post.",
+      "evidence": "nrs2 p. 144; james3 p. 384; nicolas7 pp. 64-65 (Nelson to Marsden, 2 Oct, and note naming Lechemere); roll pp. 240-241; james3 p. 464 (the lieutenants acting as captains of the Ajax and Thunderer promoted to post-captain); navchron14 p. 486 ('Thunderer, 74, Lieutenant Stockam').",
+      "proposed": null
+    },
+    {
+      "id": "thunderer",
+      "field": "station.note (Naiad's signal 11.05)",
+      "verdict": "confirmed",
+      "claim": "11.05 signal to make all sail possible, apparently to the Thunderer; low.",
+      "evidence": "nicolas7 p. 146 (Naiad's signal log: 11.5, 'Make all sail possible with safety to the masts', from the Victory to 'not known, supposed Thunderer'; the Naiad repeated it to the Thunderer).",
+      "proposed": null
+    },
+    {
+      "id": "thunderer",
+      "field": "battle (opened fire; Revenge, Príncipe de Asturias, Neptune; two two-deckers; Dumanoir; Santa Ana)",
+      "verdict": "confirmed",
+      "claim": "In studding sails at 1.10 and fire soon after; about 2.30 went to help the Revenge, raked the Príncipe, fought the Neptune briefly; Corbett adds two two-deckers struck to her (single source); sent after Dumanoir's ships; a party into the Bucentaure about 5.15; Santa Ana in tow from about 8 pm.",
+      "evidence": "nicolas7 p. 202 n. 4 (her log: every point, including the Bucentaure party and the order to take the 'St. Anna'); corbett p. 392 (captain's log: 1.15, two crippled two-deckers struck at about 2.15 and 2.30); james3 pp. 439-440; nrs2 p. 291 (master's journal: 'At 8, took the Santa Ana in tow'); roll p. 240.",
+      "proposed": null
+    },
+    {
+      "id": "thunderer",
+      "field": "battle.killed / battle.wounded (log citation)",
+      "verdict": "corrected",
+      "claim": "4 killed and 12 wounded; her own log in 'nicolas7 p. 202 n.'.",
+      "evidence": "The figures are confirmed: navchron14 p. 437 (2 seamen, 2 marines killed; 2 PO, 9 seamen, 1 marine wounded); james3 p. 440 (Snell and Galloway named); roll p. 240 (sixteen). The log's own count ('only 4 men killed and 12 wounded') is in the part of footnote 4 that runs onto p. 203.",
+      "proposed": "Cite the log as nicolas7 pp. 202-203 n. 4."
+    },
+    {
+      "id": "thunderer",
+      "field": "storm (Santa Ana cast off; San Juan; Gibraltar) / result / date / place",
+      "verdict": "confirmed",
+      "claim": "Santa Ana kept through the 22nd, people taken out and cast off on 23 Oct and retaken by the Spanish; towing 'the San Juan' from about 25 Oct; anchored off the Mole at Gibraltar 28 Oct.",
+      "evidence": "nrs2 pp. 291-292 (journal); nrs2 p. 255 (Defiance: 'Observed the Thunderer cast off the Santa Ana ... saw the enemy take possession'); nrs2 p. 309 (Phoebe: Thunderer cast off her tow, a Spanish three-decker, as the enemy came up); nrs2 p. 230 (Prince: the enemy 're-took the Sta. Ana'); james3 p. 455; navchron14 p. 486 (Thunderer come in at Gibraltar).",
+      "proposed": null
+    },
+    {
+      "id": "thunderer",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Broken up at Chatham 1814.",
+      "evidence": "roll pp. 240-241 (broken up at Chatham); wp-en (broken up March 1814).",
+      "proposed": null
+    },
+    {
+      "id": "defence",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Third rate of 74.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 173; wp-en (28 x 32, 28 x 18, 14 + 4 x 9).",
+      "proposed": null
+    },
+    {
+      "id": "defence",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1763, Plymouth Dockyard (Israel Pownoll).",
+      "evidence": "roll p. 174; wp-en (Israel Pownoll, Plymouth Dockyard; launched 31 March 1763).",
+      "proposed": null
+    },
+    {
+      "id": "defence",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "George Johnstone Hope; period lists 'George Hope'; the San Ildefonso report 'G. Hope'.",
+      "evidence": "nrs2 p. 144, james3 p. 384, fraser p. 107 and newbolt p. 67 all have 'George Hope'; roll p. 173 ('George Johnstone Hope'); desbriere-annexes p. 383 ('su capitán G. Hope'). The draft's notFound for the middle name in 1805 documents stands.",
+      "proposed": null
+    },
+    {
+      "id": "defence",
+      "field": "station.note (connecting ship; dawn; approach)",
+      "verdict": "confirmed",
+      "claim": "One of the chain of ships linking the frigates and the fleet, with the Agamemnon nearest Cadiz; at daylight to the north-east of the fleet; came down from the northward at about one knot.",
+      "evidence": "james3 p. 389 (Mars, Defence and Agamemnon formed the cordon of communication on the 19th); corbett p. 334 n. ('Defence and Agamemnon were nearest Cadiz'); nrs2 p. 261 (log: enemy bearing south, fleet SW by W); corbett p. 378 n. (a connecting ship running down from the northward 'only did one') and p. 379 n. (courses SSW, S by W, SSE).",
+      "proposed": null
+    },
+    {
+      "id": "defence",
+      "field": "battle (first opponent; San Ildefonso)",
+      "verdict": "confirmed",
+      "claim": "From 2.20 a French two-decker (Berwick per James, Argonaute per Desbrière) until 3.15; then the San Ildefonso, already hurt by two pairs of opponents, struck about 4.25-4.30.",
+      "evidence": "nrs2 p. 262 (log, both versions: 2.20; 3.15 'our opponent hauled off, when the Achilles began to fire at her'; boat sent at 4.25); desbriere p. 203 (Argonaute reasoning); james3 p. 439; desbriere-annexes pp. 382-383 (captain Vargas: two ships, then the fresh Defence on the starboard quarter, struck at 4.30; second-in-command Gomendio: two ships relieved at 1.20 by two others, then the Defence from 3 pm); roll p. 178. The Spanish say the Defence 'had not yet fought' when she came on them, which differs from her log's 2.20 start against another ship. The draft's summary is fair.",
+      "proposed": null
+    },
+    {
+      "id": "defence",
+      "field": "battle.killed / battle.wounded",
+      "verdict": "confirmed",
+      "claim": "7 killed, 29 wounded.",
+      "evidence": "navchron14 p. 437; navchron14 p. 430 (first return: 7 killed, 29 wounded, total 36); james3 p. 439; nrs2 p. 262 (log '7 men killed, and 29 wounded'); roll p. 178 (36).",
+      "proposed": null
+    },
+    {
+      "id": "defence",
+      "field": "storm (anchored with her prize) and variant",
+      "verdict": "confirmed",
+      "claim": "Prize in tow 21-23 Oct; cast off 3 pm on 23 Oct; prize anchored 24 Oct and the Defence that evening 7-8 miles from Cadiz; weighed 29-30 Oct; Gibraltar 2 Nov. The variant that she anchored on the evening of the battle is rejected.",
+      "evidence": "nrs2 pp. 262-264 (log, day by day; 2 Nov: prize anchored 2.30, Defence moored with Mole Head E by S); nrs2 p. 208 (Collingwood, 29 Oct); navchron14 p. 486 (Defence arrived with the French Swiftsure and the Ildefonso). Variant checked: roll pp. 178-179 and james3 p. 457 say she anchored with the prize on the evening of the action. Her log is right to be preferred.",
+      "proposed": null
+    },
+    {
+      "id": "defence",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Wrecked on the Jutland coast 24 Dec 1811 with the St George, almost all hands lost.",
+      "evidence": "roll p. 179 ('southern coast of Jutland', Christmas Eve 1811, not half a dozen of about 530 survived); wp-en (24 Dec 1811 off the west coast of Jutland near Ringkøbing; 14 survivors of 597).",
+      "proposed": null
+    },
+    {
+      "id": "prince",
+      "field": "name, nation, kind, rate, decks, guns",
+      "verdict": "confirmed",
+      "claim": "Second rate of 98, three decks; designed as a 90; lengthened 1796.",
+      "evidence": "nrs2 p. 144 ('Prince 98'); james3 p. 384; navchron14 p. 486 ('Prince, of 98 guns'); rmg-zaz0358 and the RMG plan record rmgc-object-80148 (a 90-gun second-rate three-decker, plan dated 1 June 1796); wp-en (London class, lengthened 1796).",
+      "proposed": null
+    },
+    {
+      "id": "prince",
+      "field": "launched.place",
+      "verdict": "unverifiable",
+      "claim": "Woolwich Dockyard (wp-en via Lavery), Chatham per the Roll; low.",
+      "evidence": "roll p. 76 checked: 'The Prince was built at Chatham in 1788'. wp-en: Woolwich Dockyard, launched 4 July 1788. The RMG plan records (rmgc-object-80148, -80096) name no yard. A web search found only copies of Wikipedia (wikiwand, mirrors), which are not independent. No period record was found either way. The ruling (Woolwich, low) is reasonable but rests on one secondary source.",
+      "proposed": "Keep Woolwich at low confidence, marked single source (wp-en citing Lavery, not read), with Chatham (Roll) recorded."
+    },
+    {
+      "id": "prince",
+      "field": "launched.year",
+      "verdict": "confirmed",
+      "claim": "1788.",
+      "evidence": "roll p. 76; wp-en (4 July 1788).",
+      "proposed": null
+    },
+    {
+      "id": "prince",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Captain Richard Grindall, posted 1783; rear-admiral of the blue, 9 Nov 1805.",
+      "evidence": "nrs2 p. 144; james3 p. 384; roll p. 78 ('Captain, 1783'); gazette-15859 (local OCR: Richard Grindall among the captains 'appointed Flag-Officers', to be rear-admirals of the blue); navchron14 p. 486 ('Captain Grindall').",
+      "proposed": null
+    },
+    {
+      "id": "prince",
+      "field": "station (place 15; slow sailer; between the columns)",
+      "verdict": "confirmed",
+      "claim": "Last into action; allowed to take station as convenient; steered down between the lines; studding sails in at 3.",
+      "evidence": "nrs2 pp. 228-229 (log: 'Answered our signal to take station as most convenient'; 'Steering down between the lines'; 'At 3, in studding sails'); roll p. 77; newbolt p. 90 ('the Prince was undoubtedly last, nearly three hours behind', a new independent reading); desbriere p. 195 (Northesk 15).",
+      "proposed": null
+    },
+    {
+      "id": "prince",
+      "field": "battle (Príncipe; Achille fire; rescue)",
+      "verdict": "confirmed",
+      "claim": "Two broadsides into the Spanish three-decker; about 4 pm closed the Achille, whose foretop fire was noticed just after; her broadsides brought the masts down; boats with the Pickle and Entreprenante saved survivors (140 by her log, 144 counted next morning); the Achille blew up 5.30-5.50.",
+      "evidence": "nrs2 p. 229 (log: two broadsides, three broadsides into a French two-decker, 'Saved 140 men', blew up ten minutes before 6); desbriere-annexes pp. 265-266 (Prince at 4; fire in the foretop 'un instant après'; her second broadside brought both masts down; explosion 5.30; 144 men aboard the Prince next morning; about 300 saved); james3 pp. 441-442; nrs2 p. 318 (Pickle saved 120-130).",
+      "proposed": null
+    },
+    {
+      "id": "prince",
+      "field": "battle.killed / battle.wounded",
+      "verdict": "confirmed",
+      "claim": "None.",
+      "evidence": "navchron14 p. 436 ('Prince, none'); navchron14 p. 438 (no officers); james3 p. 442; roll p. 77. The first return (navchron14 p. 430) has 'Prince, not received'.",
+      "proposed": null
+    },
+    {
+      "id": "prince",
+      "field": "storm (Santísima Trinidad)",
+      "verdict": "confirmed",
+      "claim": "Trinidad in tow from 11 pm on the 21st; tow lost and regained; on 24 Oct, with the Neptune and boats from the Ajax, about 500 prisoners including Cisneros taken off and the ship scuttled.",
+      "evidence": "nrs2 pp. 229-231 (log: tow at 11, Cisneros aboard; tow broke 22 Oct 3.30 pm and 24 Oct 4 am; 'Neptune and Ajax came to assist with boats'; 'Got on board, supposed, 500 men'; began to scuttle her, parted at 9); gazette-15858 OCR ('Prince and Neptune cleared the Trinidad and sunk' her); james3 p. 457; navchron14 p. 486 (Cisneros, the captain and 500 men of the Trinidad aboard the Prince at Gibraltar).",
+      "proposed": null
+    },
+    {
+      "id": "prince",
+      "field": "storm (to Gibraltar towing the Tonnant)",
+      "verdict": "disputed",
+      "claim": "Collingwood then ordered her (27 Oct) to take the Tonnant in tow to Gibraltar; she arrived about 29 Oct. The tow 'rests on Collingwood's order alone'.",
+      "evidence": "The order is confirmed (nrs2 p. 207). Two readings that cast doubt on it were missed. (1) The Polyphemus's log for 28 Oct: 'Neptune made our signal that the Admiral had ordered us to stay by the Tonnant' (nrs2 p. 296). That suggests the Tonnant was not then in the Prince's charge. (2) The NRS editor's note puts the Tonnant at Gibraltar on 28 Oct (nrs2 p. 237), the day before the Prince's arrival by the Achille officers' 7 brumaire (desbriere-annexes p. 266). The Gibraltar Chronicle names the Prince's arrival with the Trinidad's people but says nothing of the Tonnant (navchron14 p. 486).",
+      "proposed": "'Collingwood ordered her on 27 Oct to tow the Tonnant to Gibraltar (nrs2 p. 207); whether she did is doubtful, since on the 28th the Polyphemus was told to stay by the Tonnant (nrs2 p. 296). She reached Gibraltar about 29 Oct (French officers) with Cisneros and the Trinidad's men.'"
+    },
+    {
+      "id": "prince",
+      "field": "storm.result / date / place; rejoined 5 Nov",
+      "verdict": "confirmed",
+      "claim": "Reached Gibraltar about 29 Oct; rejoined 5 Nov.",
+      "evidence": "desbriere-annexes p. 266 ('Le 7 brumaire, ce vaisseau nous conduisit à Gibraltar', 7 brumaire an XIV = 29 Oct); navchron14 p. 486; nrs2 p. 210 (Collingwood, 5 Nov: 'the Prince, Zealous, Agamemnon and Etna joined from Gibraltar').",
+      "proposed": null
+    },
+    {
+      "id": "prince",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "Receiving hulk at Portsmouth; broken up 1837.",
+      "evidence": "roll pp. 77-78 (receiving hulk at Portsmouth, broken up there in 1837); wp-en (broken up 1837).",
+      "proposed": null
+    }
+  ],
+  "sources": {
+    "newbolt": {
+      "cite": "Henry Newbolt, The Year of Trafalgar, 1905: the British list p. 66-67 (prints 'Richard Redmill' and 'William George Rutherford'); each lee ship's minutes after the Royal Sovereign from the logs, with the Prince 'nearly three hours behind', p. 90; the rear ships' part from their logs pp. 131-133",
+      "url": "https://archive.org/details/yearoftrafalgarb00newbuoft"
+    },
+    "nicolas7": {
+      "cite": "N. H. Nicolas, The Dispatches and Letters of Vice Admiral Lord Viscount Nelson, vol. VII, 1846; here also pp. 94-95: Nelson's 'Order of Battle and Sailing' (rear squadron), from a copy owned by Miss Bolton",
+      "url": "https://archive.org/details/dispatchesletter07nelsuoft"
+    },
+    "desbriere-annexes": {
+      "cite": "Desbrière, La campagne maritime de 1805: Trafalgar, 1907, annexes; here also p. 119: Admiral Rosily to the Minister of Marine, Cadiz, 7 brumaire an XIV (29 Oct 1805), on the Aigle running ashore near Santa María with her crew saved",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "rmg-plan-80148": {
+      "cite": "Royal Museums Greenwich, plan of the Prince (1788), dated 1 June 1796, signed by William Rule; describes her as a 90-gun second-rate three-decker and names no building yard",
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-80148"
+    }
+  },
+  "summary": "Checked all 7 ships field by field against NRS II, James, Nicolas, the Naval Chronicle (both printings of the return), the Gazette OCR, Corbett, Desbrière (main text, the p. 195 table image and the annexes), Fraser, the Trafalgar Roll, Newbolt, the RMG memorial and the wp-en ship pages. Names, rates, launch data, casualties (official return = James for all seven), the main battle narratives and the storm itineraries hold up. The weak points: (1) the station places. Laughton is not independent of James. Moorsom's 'sixth ship in the rear' is his assigned station in Nelson's order (Nicolas VII pp. 94-95, uncited), not support for James. The logs' relative times put the Thunderer before the Defiance. (2) Several small overstatements: 'dismasted' for the Victory, Téméraire and Redoutable; the Revenge taking the Achille survivors 'that night'; the Swiftsure's rafts 'before dawn'; the Swiftsure counted among the ships that bore down on the sortie. (3) Missed readings: Barker's letter (Redoutable sank about 10 pm), the Pickle's log (survivors into the Revenge on 26 Oct), the Aigle retaken by her own officers and Rosily's letter, the Polyphemus log casting doubt on the Prince towing the Tonnant. (4) The Prince's building yard stays unverifiable."
+}

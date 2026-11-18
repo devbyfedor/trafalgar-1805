@@ -1,0 +1,904 @@
+{
+  "group": "fr-b",
+  "findings": [
+    {
+      "id": "fougueux",
+      "field": "name, nation, kind, rate, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Fougueux, French 74, two-decker",
+      "evidence": "French state of 16 Sept (desbriere-annexes p. 86, 'Baudouin'); line of 6 Oct and noon table (annexes p. 124, 74); Magendie's table (annexes p. 183); Spanish table (annexes p. 101); james3 p. 386; fraser p. 57 (74); Collingwood's list nicolas7 p. 220 ('of 74 guns').",
+      "proposed": null
+    },
+    {
+      "id": "fougueux",
+      "field": "guns.note",
+      "verdict": "confirmed",
+      "claim": "upper battery of 18-pounders; number mounted not found",
+      "evidence": "Bazin's second report, desbriere-annexes p. 218 (ensign Dudrésit alone in the 18-pounder battery). No mounted total in Desbrière, James, Fraser or Troude.",
+      "proposed": null
+    },
+    {
+      "id": "fougueux",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "1785 (19 Sept), Arsenal de Lorient",
+      "evidence": "navypedia-temeraire: Arsenal de Lorient, 19.9.1785; wp-en agrees. Third, archaeological witness: the IAPH record of the wreck (iaph-fougueux) also gives Lorient (it says built 1784, probably the laying-down). Modern only, medium is right.",
+      "proposed": null
+    },
+    {
+      "id": "fougueux",
+      "field": "captain.name",
+      "verdict": "disputed",
+      "claim": "Louis-Alexis Baudoin; spelling variants only in a note",
+      "evidence": "The French official papers mostly spell Baudouin: state of 16 Sept (annexes p. 86), Magendie's table (annexes p. 183), Bazin's second report (annexes p. 217); Troude p. 375 'Beaudouin'; James p. 386 'Beaudouin' but p. 424 'Beaudoin'; Spanish table annexes p. 101 and Collingwood's list nicolas7 p. 220 'Beaudouin'. 'Baudoin' is in Bazin's first report (annexes p. 213), Fraser p. 57 and wp-en (which follows Quintin's dictionary). First names Louis-Alexis: James p. 386 and Fraser p. 57 (Fraser follows James, not independent). The choice is defensible (Quintin) but should be a proper variants entry with its reason.",
+      "proposed": "Keep 'Louis-Alexis Baudoin' with a variants entry: Baudouin (French state, Magendie, Bazin 18 Nov), Beaudouin (James, Troude, Collingwood), Baudoin (Bazin 12 Nov, Fraser, Quintin via wp-en); first names medium (James lineage)."
+    },
+    {
+      "id": "fougueux",
+      "field": "captain.rank / captain.note",
+      "verdict": "confirmed",
+      "claim": "capitaine de vaisseau; mortally wounded at the boarding; Bazin (capitaine de frégate) took command, was captured",
+      "evidence": "Bazin annexes p. 215 (wounded at the boarding at 2.30, 'je pris alors le commandement'), p. 217, p. 218 (taken aboard Téméraire); james3 p. 424 (captain mortally wounded on the quarterdeck, second captain wounded); troude3 p. 384 (killed repelling the boarders, Bazin replaced him); Magendie annexes p. 183 'Baudouin, tué'.",
+      "proposed": null
+    },
+    {
+      "id": "fougueux",
+      "field": "station.place / station.of",
+      "verdict": "confirmed",
+      "claim": "19 of 33; 18 in Goodwin's table",
+      "evidence": "James p. 389 (19 once reversed; note James gives it as the order at daybreak on the starboard tack, before the wear), Troude pp. 374-375 (Prigny), Desbrière annexes p. 124 (right column), Fraser p. 102 (numbered 19), Ferrer p. 137 (19, after Escaño's staff journal). The wp-en table (saved wp-oob) has Fougueux 18 only because it puts Intrépide at 19, behind Indomptable: an artefact, not a reading.",
+      "proposed": null
+    },
+    {
+      "id": "fougueux",
+      "field": "station.squadron",
+      "verdict": "confirmed",
+      "claim": "2nd squadron (Alava); third ship in the natural order of 6 Oct",
+      "evidence": "Spanish table annexes p. 101 and Fraser p. 57 list the 2nd squadron in natural order as Pluton, Monarca, Fougueux, Santa Ana, Indomptable, San Justo, Intrépide; the 6 Oct list on annexes p. 124 prints the same squadron in reversed order.",
+      "proposed": null
+    },
+    {
+      "id": "fougueux",
+      "field": "station.note",
+      "verdict": "confirmed",
+      "claim": "between Santa Ana ahead and Monarca astern; gap of about a cable ahead",
+      "evidence": "Bazin annexes p. 214 and p. 217; Desbrière p. 172; Servaux in Fraser p. 212 (gap of at least a cable left by Santa Ana).",
+      "proposed": null
+    },
+    {
+      "id": "fougueux",
+      "field": "battle.firstShot",
+      "verdict": "confirmed",
+      "claim": "fired the first broadside, at Royal Sovereign",
+      "evidence": "Servaux (fraser p. 213, 12.15); Philibert annexes p. 233 (noon); Bazin annexes p. 214. A witness the draft did not use: Classen (Aigle), annexes p. 224, says the centre ships opened at 12.10, 'notamment' the Fougueux, on a leading three-decker.",
+      "proposed": "Add desbriere-annexes p. 224 (Classen) as a further witness."
+    },
+    {
+      "id": "fougueux",
+      "field": "battle.summary / battle.result",
+      "verdict": "confirmed",
+      "claim": "fought Royal Sovereign, Belleisle, Mars; boarded and taken by Téméraire's first lieutenant Thomas Fortescue Kennedy",
+      "evidence": "james3 pp. 423-424 (Kennedy with a master's mate, a midshipman, 20 seamen and 6 marines; possession about 2.10); Desbrière pp. 199-200; Troude pp. 383-384 (Belleisle, Mars, Téméraire); Bazin annexes pp. 215, 218 (prize of Téméraire, Captain Eliab Harvey).",
+      "proposed": null
+    },
+    {
+      "id": "fougueux",
+      "field": "battle.struck (variants)",
+      "verdict": "confirmed",
+      "claim": "2.10 British / 2.15-2.25 Troude / 2.30 and 3.00 Bazin",
+      "evidence": "james3 p. 424 (about 2.10); troude3 p. 384 (boarders at 2.15, colours down ten minutes later); Bazin annexes p. 215 (2.30, report of 12 Nov) and p. 217 (3.00, report of 18 Nov). The clock offset is stated in Desbrière p. 201.",
+      "proposed": null
+    },
+    {
+      "id": "fougueux",
+      "field": "battle.casualtyNote",
+      "verdict": "confirmed",
+      "claim": "Bazin three quarters of the men at quarters, 682 aboard, captain and 4 officers killed, 3 wounded; Servaux more than half; Fraser captain and six officers killed, four wounded; James reputed 40; Goodwin 60/75",
+      "evidence": "Bazin annexes p. 216 (three quarters), p. 218 (682 aboard at sailing), p. 219 (commandant and 4 officers killed, 3 wounded); Servaux fraser p. 218; fraser p. 218 n. 1 (Paris returns); james3 p. 426 ('reputed amount, 40', page not given in the draft); wp-oob row: 60 killed, 75 wounded.",
+      "proposed": "Add the page: james3 p. 426."
+    },
+    {
+      "id": "fougueux",
+      "field": "storm.summary / storm.result / storm.place",
+      "verdict": "confirmed",
+      "claim": "broke adrift, abandoned about 6 am on 22 Oct, wrecked between Torre Bermeja and Sancti Petri with about 30 of Téméraire's men",
+      "evidence": "Bazin annexes p. 218 (British evacuated from 11 pm to 6 am, took off about 40 French); troude3 p. 399 (tow cast off at 6 am, ashore near the Sancti Petri tower); james3 p. 453 (rocks between Torre Bermeja and the Sancti Petri river, about 25 saved, 30 Téméraire men aboard); nicolas7 p. 220; fraser pp. 297-298. New witnesses: Classen (Aigle), annexes p. 226, saw her perish three cables from his anchorage inside the breakers south of Sancti Petri; the wreck site has been identified off Camposoto beach, San Fernando, by the Andalusian underwater archaeology centre (iaph-fougueux).",
+      "proposed": "Add desbriere-annexes p. 226 (Classen) and iaph-fougueux to storm.place."
+    },
+    {
+      "id": "fougueux",
+      "field": "storm.date (time of day)",
+      "verdict": "missing",
+      "claim": "22 October 1805; Bazin's 28 hours = evening of the 22nd",
+      "evidence": "Readings not recorded: Fraser pp. 297-298 has her driving ashore during the day of the 22nd and Servaux escaping 'next morning' as she neared the rocks; Troude p. 399 has her ashore soon after the tow was cast off at 6 am; James p. 454 has her 'then beating to pieces' on the evening of the 22nd, which fits Bazin's 28 hours (annexes p. 218). Date 22 Oct is secure; the hour is not.",
+      "proposed": "Add a variants entry storm.time: morning of 22 Oct (Troude, Servaux in Fraser) vs evening of 22 Oct (Bazin's 28 hours, James p. 454); choose 'on 22 October' without an hour."
+    },
+    {
+      "id": "fougueux",
+      "field": "facts: storm.princeCrewLost",
+      "verdict": "corrected",
+      "claim": "field name 'storm.princeCrewLost'",
+      "evidence": "Typo: the fact is about Téméraire's prize crew (nicolas7 p. 220, james3 p. 453, fraser p. 298, all confirmed).",
+      "proposed": "storm.prizeCrewLost"
+    },
+    {
+      "id": "fougueux",
+      "field": "variants storm.towedBy / storm.survivors",
+      "verdict": "confirmed",
+      "claim": "Phoebe lost her about midnight (Fraser) / unnamed ship cast off at 6 am / Phoebe failed with hawsers on the 22nd; survivors 25, 30, 110-120, 120, none",
+      "evidence": "fraser p. 297; Phoebe's log nrs2 p. 308 (lost three hawsers trying to take Aigle and Fougueux in tow on the 22nd); annexes p. 218; troude3 p. 399 (120); james3 p. 453 and clowes5 p. 162 (about 25, Clowes follows James); nicolas7 p. 220 (all perished).",
+      "proposed": null
+    },
+
+    {
+      "id": "pluton",
+      "field": "name, nation, kind, rate, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Pluton, French 74",
+      "evidence": "annexes p. 85 (state, 'Cosmao'), p. 101, p. 124, p. 183; james3 p. 386; fraser p. 57; nicolas7 p. 221 (Pluton, of 74 guns, returned to Cádiz in a sinking state).",
+      "proposed": null
+    },
+    {
+      "id": "pluton",
+      "field": "guns.note",
+      "verdict": "confirmed",
+      "claim": "nine guns of the second battery dismounted",
+      "evidence": "Cosmao annexes p. 222 ('neuf pièces étaient démontées' in the 2nd battery). Mounted total not found.",
+      "proposed": null
+    },
+    {
+      "id": "pluton",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "Toulon, 17 Jan 1805",
+      "evidence": "clowes5 p. 94: at Toulon Villeneuve turned Annibal's crew over to the 'new ship Pluton'; wp-en gives 17 January 1805 at the Arsenal de Toulon (citing Winfield & Roberts p. 95). Date rests on Wikipedia; medium is right.",
+      "proposed": null
+    },
+    {
+      "id": "pluton",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Julien-Marie Cosmao-Kerjulien, capitaine de vaisseau, styled Commodore",
+      "evidence": "Cosmao's report headed 'capitaine de vaisseau Cosmao' (annexes p. 221); clowes5 p. 162 n. 3 ('Julien Marie, Baron de Cosmao-Kerjulien'); fraser p. 57 ('Commodore Julien M. Cosmao-Kerjulien'); james3 p. 386 ('Commodore Julian-Marie').",
+      "proposed": null
+    },
+    {
+      "id": "pluton",
+      "field": "captain.note",
+      "verdict": "missing",
+      "claim": "as the senior French officer fit for duty he led the sortie of 23 Oct; promoted rear-admiral",
+      "evidence": "Seniority and promotion confirmed: james3 p. 455 ('the senior French officer in the port'), clowes5 p. 162 and n. 3 (promoted rear-admiral, grandee of Spain), fraser pp. 203-205 ('senior surviving captain'; promoted by Napoleon). Missing nuance from Cosmao's own report (annexes p. 220): the Spanish Rayo, Brigadier MacDonell, hoisted the command pennant first and signalled the fleet to weigh; Cosmao then hoisted his own and led.",
+      "proposed": "Add: the Rayo's commander signalled first; Cosmao then took the lead (annexes p. 220)."
+    },
+    {
+      "id": "pluton",
+      "field": "station.place / station.note",
+      "verdict": "confirmed",
+      "claim": "21; Monarca (lying to) ahead, Algésiras astern",
+      "evidence": "Place 21 in James p. 389, Troude p. 374, annexes p. 124, Fraser p. 103 list, Ferrer p. 137 and the wp-en table: every list agrees. Cosmao annexes pp. 221-222 (Monarca his next ahead 'en panne', Magon's Algésiras his next astern); Desbrière p. 172 and n. 6; annexes p. 124 N.B. (Algésiras in Pluton's wake); Philibert annexes p. 234 (saw only Pluton ahead of Algésiras).",
+      "proposed": null
+    },
+    {
+      "id": "pluton",
+      "field": "battle.opponent",
+      "verdict": "confirmed",
+      "claim": "HMS Mars; Duff killed by a shot from Pluton",
+      "evidence": "james3 p. 409 (Duff killed about 1.15 by a shot from Pluton); Mars's log nrs2 p. 246 (Duff killed at 1.15; no ship named); desbriere p. 201; fraser pp. 202-203 ('apparently the Mars'); troude3 p. 384; clowes5 follows James. Cosmao himself (annexes p. 222) calls his opponent an 80.",
+      "proposed": null
+    },
+    {
+      "id": "pluton",
+      "field": "battle.summary (damage to Mars)",
+      "verdict": "disputed",
+      "claim": "Pluton luffed, raked Mars and brought down her mizzen mast and main topmast",
+      "evidence": "This is Cosmao's claim (annexes p. 222), repeated by Troude p. 384. Mars's own log (nrs2 p. 246) records at the end of the action the mizzen mast 'cut half asunder' and the main topmast 'cut half in two'; the main topmast went only at 12.30 am on the 23rd (nrs2 p. 247). James p. 410 lists the main topmast and spanker boom shot away and the lower masts badly wounded; Fraser p. 203 (French official account) has Mars leaving with fore and main topmasts shot away. Cosmao's fight also lasted half an hour by his report, upwards of three quarters by Fraser p. 203.",
+      "proposed": "Write: 'raked Mars from astern, wrecking her rigging (Cosmao claimed her mizzen and main topmast; Mars's log shows them badly damaged but standing)'."
+    },
+    {
+      "id": "pluton",
+      "field": "battle.casualties (variants)",
+      "verdict": "confirmed",
+      "claim": "280 total (Cosmao, Fraser); about 200 (Desbrière); 60/132 (Goodwin); James no more than 400 effective of 700",
+      "evidence": "annexes p. 222 ('280 hommes, tant tués que blessés'); fraser p. 202 (280 of 600); desbriere p. 201 (about 200); james3 p. 410; wp-oob row 60 killed, 132 wounded.",
+      "proposed": null
+    },
+    {
+      "id": "pluton",
+      "field": "storm (result, date, place)",
+      "verdict": "confirmed",
+      "claim": "anchored off Rota 3.30 am on 22 Oct; led the sortie on the 23rd; back in the bay that evening, sinking",
+      "evidence": "Cosmao annexes p. 222 (3.30 in the night of the 21st, off the bay of Rota), p. 220 (sortie, frigates sent to take Santa Ana and Neptuno, returned 'coulant bas d'eau'); Philibert annexes p. 239 (Pluton weighed at 10 am on the 23rd with the command flag, the division back in the evening); james3 pp. 452, 455; troude3 pp. 385, 398.",
+      "proposed": null
+    },
+    {
+      "id": "pluton",
+      "field": "variants storm.sortieShips",
+      "verdict": "missing",
+      "claim": "Cosmao and Philibert vs Troude vs James and Clowes",
+      "evidence": "Readings confirmed: Cosmao annexes p. 220 (Neptune, Héros, Rayo, San Francisco de Asís); Philibert annexes p. 239 (adds San Justo, frigates and avisos); james3 p. 455 and clowes5 p. 162 (Indomptable instead of Héros). Not recorded: fraser p. 305 also gives Pluton, Indomptable, Neptune, Rayo, San Francisco de Asís (he follows James, so not independent); troude3 p. 398 lists Pluton, Héros, Neptune, San Francisco de Asís and omits Rayo, though p. 399 says Rayo stayed out. James p. 455 even doubts Héros could put to sea.",
+      "proposed": "Add Fraser p. 305 to the James reading and mark the James-Clowes-Fraser line as one witness; keep Cosmao's list."
+    },
+    {
+      "id": "pluton",
+      "field": "afterwards",
+      "verdict": "corrected",
+      "claim": "seized with Rosily's squadron 14 June 1808; renamed Montañés",
+      "evidence": "The seizure has two witnesses: clowes5 p. 246 and n. 2 (Pluton among Rosily's ships surrendered on 14 June 1808) and wp-en:Capture of the Rosily Squadron (citing James 1826 and Mahan). The renaming rests on Wikipedia alone (EN, citing Winfield et al. 2023, gives 20 April 1810; FR gives 1808); the two articles disagree on the year and are not independent of each other. Under the rules 'afterwards' needs two sources.",
+      "proposed": "Seized by the Spaniards at Cádiz with Rosily's squadron, 14 June 1808. (Renaming Montañés: single source, date uncertain; leave out of the card.)"
+    },
+
+    {
+      "id": "algesiras",
+      "field": "name, nation, kind, rate, guns.rated, guns.note",
+      "verdict": "confirmed",
+      "claim": "Algésiras, French 74; 36-pounder lower and 18-pounder upper batteries",
+      "evidence": "annexes p. 85, p. 100, p. 124, p. 183, p. 227; james3 p. 386; troude3 p. 374; nicolas7 p. 221 ('Algeziras, of 74 guns'); batteries: Le Tourneur annexes p. 228, Philibert annexes p. 235.",
+      "proposed": null
+    },
+    {
+      "id": "algesiras",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "8 July 1804, Lorient (Caudan)",
+      "evidence": "wp-en (Winfield & Roberts pp. 90-91): launched 8 July 1804, laid down at the Caudan annex of the Lorient arsenal (the article does not state the launching place separately); james3 p. 350 (one of 'the two new 74-gun ships' that sailed from Rochefort on 1 May 1805). EN and FR Wikipedia share sources; medium is right.",
+      "proposed": null
+    },
+    {
+      "id": "algesiras",
+      "field": "captain (variants Le Tourneur / Brouard)",
+      "verdict": "confirmed",
+      "claim": "Le Tourneur, capitaine de frégate; Collingwood and James name Brouard",
+      "evidence": "Le Tourneur: state of 16 Sept annexes p. 85; Spanish table p. 100; Magendie's table p. 183 ('Le Tourneur, capitaine de pavillon, blessé'); his own report p. 227; Philibert p. 236; Troude p. 375; Ferrer p. 127; Fraser pp. 58, 185. Brouard: nicolas7 p. 221 ('Captain Monsieur Bruaro'), james3 p. 386 and p. 350 (captain at Rochefort in May 1805). The draft's reasoning holds.",
+      "proposed": null
+    },
+    {
+      "id": "algesiras",
+      "field": "captain.name (first name)",
+      "verdict": "confirmed",
+      "claim": "Laurent, medium",
+      "evidence": "wp-en order-of-battle table: 'Commander Laurent Tourneur'; Troude p. 375 prints a bracketed first name garbled by the OCR ('Lawot'), compatible with Laurent but not readable. Medium is right; keep the notFound entry.",
+      "proposed": null
+    },
+    {
+      "id": "algesiras",
+      "field": "captain.note",
+      "verdict": "confirmed",
+      "claim": "severely wounded in the shoulder about 3 pm; landed at Cádiz on 24 Oct",
+      "evidence": "Le Tourneur annexes p. 228 (3 pm, shoulder); Philibert annexes p. 234; Philibert annexes p. 240 (the less badly wounded, Le Tourneur among them, landed in the morning of 2 brumaire = 24 Oct); fraser p. 185.",
+      "proposed": null
+    },
+    {
+      "id": "algesiras",
+      "field": "flag (officer, rank, role, death)",
+      "verdict": "confirmed",
+      "claim": "Charles-René Magon de Médine, contre-amiral, 2nd division of the observation squadron; killed about 3.15 by a musket ball in the chest",
+      "evidence": "clowes5 p. 130 ('Magon de Medine', second in command of the reserve); james3 pp. 386-387; fraser p. 58 ('Magon de Clos Doré'); desbriere p. 165 (Gravina's 2nd division under Magon); annexes p. 183 ('contre-amiral Magon, tué'); death: Le Tourneur p. 228 and Philibert pp. 234-235 (ball in the chest at 3.15 after two wounds), troude3 p. 385; Fraser pp. 184-185 gives three other versions. 'René' rests on Wikipedia only: medium as the draft says.",
+      "proposed": null
+    },
+    {
+      "id": "algesiras",
+      "field": "station.place / station.note",
+      "verdict": "confirmed",
+      "claim": "22 (astern of Pluton, ahead of Bahama); 25 in Ferrer and Goodwin; one of the nine with Gravina at about 7 am",
+      "evidence": "james3 p. 389, troude3 p. 374, annexes p. 124 (and its N.B.: Algésiras certainly in Pluton's wake), fraser p. 103 list (22), Cosmao p. 221, Desbrière pp. 166, 173; Ferrer p. 137 (25: Bahama, Aigle, Montañés, Algésiras); wp-oob table 25.",
+      "proposed": null
+    },
+    {
+      "id": "algesiras",
+      "field": "battle.summary",
+      "verdict": "confirmed",
+      "claim": "fouled Tonnant about 12.45, Verdreau's boarders shot down, foremast 2.45, Magon killed 3.15, main and mizzen 3.30, Bennett took possession",
+      "evidence": "Le Tourneur annexes pp. 227-229; Philibert annexes pp. 234-235; Tonnant's journal nrs2 p. 237; james3 pp. 410-411 (Lieutenant Charles Bennett with Lieutenant of marines Arthur Ball).",
+      "proposed": null
+    },
+    {
+      "id": "algesiras",
+      "field": "battle.struck",
+      "verdict": "missing",
+      "claim": "2.10 (Tonnant's journal), 2.15 (James), 3.45 (French)",
+      "evidence": "Confirmed: nrs2 p. 237 (2.10), james3 p. 411 (about 2.15), annexes p. 229 and p. 235, troude3 p. 385 (3.45). Not recorded: desbriere p. 201 gives 2.20 'by the British report', an hour earlier than the French.",
+      "proposed": "Add Desbrière p. 201 (2.20) as a reading; the choice stands."
+    },
+    {
+      "id": "algesiras",
+      "field": "battle.killed / battle.wounded",
+      "verdict": "disputed",
+      "claim": "77 killed, 142 wounded (Desbrière p. 201, Goodwin), chosen as the only split figure",
+      "evidence": "Desbrière p. 201 prints 77 and 142 with no source in his footnotes; the wp-oob row (Goodwin) has the same figures and is very likely derived from Desbrière, so this is one witness. Both officers aboard give much higher figures: Le Tourneur's report (annexes p. 229) reads clearly 'environ 160 hommes tués' and '180 blessés' (the OCR is not doubtful here); Philibert (annexes p. 236) 'environ 100 et quelques hommes de tués' and 160 wounded. Fraser p. 186: 216 out of action; James p. 412: upwards of 200; a Tonnant officer in Fraser p. 187: 300 killed, about 100 wounded. Putting 77/142 on a card as fact contradicts the ship's own commander.",
+      "proposed": "killed: null, wounded: null; casualtyNote: 'about 220 to 340 killed and wounded; her officers counted 100-160 killed and 160-180 wounded; Desbrière gives 77 and 142 without a source'. Remove '(OCR, doubtful)' from Le Tourneur's reading."
+    },
+    {
+      "id": "algesiras",
+      "field": "storm.summary (size of the prize crew)",
+      "verdict": "corrected",
+      "claim": "about 50 of Tonnant's men under Bennett",
+      "evidence": "British side: james3 p. 411 (Bennett, Ball and about 48 men), pp. 453-454 (50 British; Bennett and his 49 companions), fraser p. 302 (fifty), troude3 p. 400 (50). But a Tonnant lieutenant quoted by Fraser pp. 187-188 says the second lieutenant and sixty men were left in her; Le Tourneur annexes p. 229 says 60 men; Philibert annexes p. 235 and Desbrière p. 201 n. 4 say 66. The variants entry storm.prisoners gives only the British figures.",
+      "proposed": "'some 50 to 66 men from Tonnant under Lieutenant Charles Bennett' and add the French readings (60, 66) to the variants."
+    },
+    {
+      "id": "algesiras",
+      "field": "storm.summary (how and in what order she was retaken)",
+      "verdict": "disputed",
+      "claim": "about 7.15 pm the officers told the prize crew they considered themselves free and took her back without bloodshed; French and British together rigged jury masts",
+      "evidence": "Philibert annexes p. 237: the jury topgallant masts were rigged about 5 pm, before the retaking, by the British lieutenant with the French crew's help, to clear the Trafalgar shoal; the officers resolved at 5.30 and took the ship at 7.15 (p. 238). Troude p. 400: the British asked La Bretonnière for help in the afternoon, he declared the French free, then both worked together on the sails. James p. 454: on the evening of the 22nd Bennett had the hatches opened to save lives; the French shut the British in the after-cabin and rigged jury masts. Fraser pp. 302-303: Bennett set the prisoners free and they took the ship. The draft follows Philibert's outcome but puts the jury rig after the retaking and does not record the British version.",
+      "proposed": "Order: jury topgallant masts rigged with British and French working together about 5 pm; ship retaken without bloodshed about 7.15 pm (Philibert). Add a variants entry storm.retaking: negotiated by the officers (Philibert, Troude) vs hatches opened by Bennett and the crew rising (James, Fraser)."
+    },
+    {
+      "id": "algesiras",
+      "field": "storm.result / storm.date / storm.place",
+      "verdict": "confirmed",
+      "claim": "retaken 22 Oct, anchored near the Diamante early on the 23rd, in Cádiz road on the evening of the 24th",
+      "evidence": "Philibert annexes p. 238 (7.15 pm; footnote: La Bretonnière 7.20, Le Tourneur 7.00), p. 239 (anchored 2 am NE of the Cádiz light, near the Diamond rock at dawn), pp. 239-240 (Galera bank, night of 23-24), p. 241 (anchored in Cádiz road at 5.30 pm, 24 Oct); Hermione's report annexes p. 246 (Algésiras seen anchored near the Galera at dawn on the 23rd); Cosmao annexes p. 220 (learned on the 22nd that she had been retaken); troude3 p. 400 (entered next day); james3 p. 454; clowes5 p. 162.",
+      "proposed": null
+    },
+    {
+      "id": "algesiras",
+      "field": "afterwards",
+      "verdict": "corrected",
+      "claim": "seized by Spain 14 June 1808; served Spain as Algeciras",
+      "evidence": "Seizure: clowes5 p. 246 n. 2 and wp-en:Capture of the Rosily Squadron (two witnesses). The Spanish name rests on wp-en:French ship Algésiras (1804) alone (citing Winfield et al. 2023); the draft itself notes this. The rules ask two sources for 'afterwards'.",
+      "proposed": "Seized by the Spaniards at Cádiz with Rosily's squadron, 14 June 1808 (Spanish name Algeciras: single source, keep out of the card)."
+    },
+
+    {
+      "id": "aigle",
+      "field": "name, nation, kind, rate, guns.rated, guns.note",
+      "verdict": "confirmed",
+      "claim": "Aigle, French 74; 18-pounders thrown overboard in the storm",
+      "evidence": "annexes p. 85, p. 100, p. 124, p. 183; james3 p. 386; nicolas7 p. 221 ('Aigle, of 74 guns, Monsieur Courrege'); Classen annexes p. 226 (threw the 18-pounder battery, some quarterdeck guns and about 30 tons of ballast overboard).",
+      "proposed": null
+    },
+    {
+      "id": "aigle",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "6 July 1800, Rochefort",
+      "evidence": "navypedia-temeraire (Arsenal de Rochefort, Destouches, 6.7.1800); wp-en. Modern only, medium is right.",
+      "proposed": null
+    },
+    {
+      "id": "aigle",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Pierre-Paul Gourrège, capitaine de vaisseau",
+      "evidence": "state of 16 Sept annexes p. 85 ('Gourrège'); Classen annexes p. 224 ('le capitaine de vaisseau Gourrège'); james3 p. 386; fraser p. 58; clowes5 p. 112. First names come from James, whom Fraser and Clowes follow, so they are one witness for 'Pierre-Paul'; wp-en has 'Pierre-Paulin'. High for the surname, medium for the first names would be more honest.",
+      "proposed": "Confidence for the first names: medium."
+    },
+    {
+      "id": "aigle",
+      "field": "captain.note",
+      "verdict": "confirmed",
+      "claim": "hit five times, twice mortally; Tempié killed; L'Huissier commanded at the surrender; Classen took charge afterwards",
+      "evidence": "Classen annexes pp. 224-225; Magendie annexes p. 183 ('Gourrège, tué, et son second'); fraser p. 204; troude3 p. 386 (different order of succession, noted by the draft).",
+      "proposed": null
+    },
+    {
+      "id": "aigle",
+      "field": "station.place / station.note",
+      "verdict": "confirmed",
+      "claim": "24, astern of Bahama, ahead of Swiftsure; 23 in Ferrer and Goodwin",
+      "evidence": "Classen annexes p. 224; Villemadrin p. 248; annexes p. 124 N.B. (Prigny certain that Aigle was between Bahama and Swiftsure); troude3 p. 375 n. 1 (same); james3 p. 389; fraser p. 102 (24); Ferrer p. 137 (23); wp-oob (23).",
+      "proposed": null
+    },
+    {
+      "id": "aigle",
+      "field": "battle.opponents / battle.summary",
+      "verdict": "confirmed",
+      "claim": "Bellerophon fouled her at 12.35; Cooke killed 1.11; dropped away 1.40 raked by Bellerophon and Revenge; Defiance about 3.10",
+      "evidence": "Bellerophon's journal nrs2 p. 273 (12.35, still foul at 1.11); james3 pp. 413-414 (James gives about 12.50 for the fouling, a minor variant); james3 p. 438 and fraser p. 206: Revenge's mizzen topsail caught Aigle's jib-boom and Revenge fired two broadsides into her bows; Defiance's log nrs2 p. 254 (about 3.10 alongside, colours struck and English hoisted, boarders recalled 3.35). Troude p. 385 (two hours fouled with Revenge) is rightly not adopted.",
+      "proposed": "Optional: add James p. 413 (about 12.50) as a variant of the fouling time."
+    },
+    {
+      "id": "aigle",
+      "field": "battle.result / battle.struck",
+      "verdict": "confirmed",
+      "claim": "captured by Defiance about 4.08 pm (Defiance's clock)",
+      "evidence": "nrs2 p. 254 ('About 4.8, they called for quarter'; a lieutenant and 20 men sent); desbriere p. 205 (about 4); james3 p. 440 (alongside about 3, quarter called in less than 25 minutes after the renewed cannonade); troude3 p. 386 (4.30, OCR uncertain).",
+      "proposed": null
+    },
+    {
+      "id": "aigle",
+      "field": "battle.casualtyNote",
+      "verdict": "missing",
+      "claim": "Classen two thirds; Fraser 620 at quarters, captain mortally wounded, second captain and three lieutenants killed; James about 270 and nearly two thirds; Goodwin 70/100",
+      "evidence": "All confirmed: annexes p. 225, fraser p. 204, james3 p. 441 and p. 414, wp-oob row. Not recorded: Fraser p. 207 adds an officer count 'according to the official return': Gourrège and another officer mortally wounded, four officers killed, three wounded; Fraser p. 204 also says nine of ten junior officers were killed.",
+      "proposed": "Add the official-return officer figures (fraser p. 207)."
+    },
+    {
+      "id": "aigle",
+      "field": "storm.summary / storm.place / storm.date",
+      "verdict": "confirmed",
+      "claim": "Defiance and Phoebe failed to tow her on the 22nd; Classen took charge about noon; anchored off Sancti Petri, then inside the breakers; sailed for Cádiz on the afternoon of the 25th; struck the Diamante at dawn on the 26th and was run aground off the river at El Puerto de Santa María",
+      "evidence": "Defiance's log nrs2 p. 255; Phoebe's log nrs2 p. 308; Classen annexes pp. 225-226; troude3 pp. 400-401; james3 p. 457 and clowes5 p. 163 (night of the 25th, stranded off Port Santa Maria); fraser p. 309 (Friday night). Nicolas p. 221 (Collingwood) 'wrecked near Rota'.",
+      "proposed": null
+    },
+    {
+      "id": "aigle",
+      "field": "storm.result (sources for 'retaken by her crew')",
+      "verdict": "corrected",
+      "claim": "retaken by her crew, then stranded and lost; sources desbriere-annexes pp. 225-226, troude3 pp. 400-401, james3 p. 457, nicolas7 p. 221",
+      "evidence": "James p. 457 and Collingwood's list (nicolas7 p. 221) say only that she drifted into Cádiz Bay and stranded or was wrecked; neither says she was retaken. Troude p. 400 says the British abandoned her when the gale began. Classen (annexes p. 225) says the British evacuated most of their men, 50 and a lieutenant could not be taken off, and he took command about noon on the 22nd: the French resumed control of a ship her captors could no longer hold, without a fight. Defiance's log (p. 255) confirms the British left a lieutenant and 12 men.",
+      "proposed": "storm.result: 'left to her own crew on 22 Oct (a small British party still aboard); stranded off El Puerto de Santa María, night of 25-26 Oct'; sources: annexes pp. 225-226, troude3 pp. 400-401, nrs2 p. 255 for the handover; james3 p. 457 and nicolas7 p. 221 only for the stranding."
+    },
+    {
+      "id": "aigle",
+      "field": "variants storm.prizeCrew",
+      "verdict": "confirmed",
+      "claim": "Purchase and 12 seamen (Defiance) vs 50 men and a lieutenant (Classen); Britannia sent 60 men on the 21st",
+      "evidence": "nrs2 p. 255; annexes p. 225; Britannia's log nrs2 p. 212 (10.30 pm, an officer and 60 men to help secure l'Aigle) and journal p. 214.",
+      "proposed": null
+    },
+
+    {
+      "id": "swiftsure-fr",
+      "field": "name, nation, kind, rate, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Swiftsure (Swift-Sure), French 74, ex-British third rate",
+      "evidence": "annexes p. 86 (state), p. 124, p. 247 ('Le Swift-Sure'); james3 p. 386; nicolas7 p. 220 (Collingwood's list); Nicolas VII's note that the French Swiftsure and Berwick were formerly English ships (nicolas7, note after the signal list); fraser p. 58 n. 2.",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "history.origin",
+      "verdict": "confirmed",
+      "claim": "HMS Swiftsure, Captain Benjamin Hallowell, taken by Ganteaume's squadron on 24 June 1801",
+      "evidence": "james3 p. 76 (Hallowell's Swiftsure taken by Ganteaume; contents line 'Capture of the Swiftsure, 76'); wp-en:HMS Swiftsure (1787) (24 June 1801). Not the same as the British Swiftsure (1804) at Trafalgar; the draft keeps them apart.",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "4 April 1787, Wells's yard, Deptford",
+      "evidence": "wp-en (John and William Wells, Deptford); place single source as the draft says.",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "captain",
+      "verdict": "confirmed",
+      "claim": "Charles-Eusèbe Lhospitalier-Villemadrin, capitaine de vaisseau, unhurt, prisoner, released on parole via Algeciras",
+      "evidence": "annexes p. 86 ('Villemadrin'), report headed 'capitaine de vaisseau Villemadrin' p. 247, pp. 248-249 (boat from Colossus at 4 pm; 8 days at Gibraltar, half aboard Victory; sent to Algeciras on parole); Colossus journal nrs2 p. 266; james3 p. 386; fraser p. 58; clowes5 p. 112 ('C. E. l'Hopitalier-Villemadrin'). First names written out only in Wikipedia (wp-en: Charles-Eusebe; the wp-oob table: 'Lhospitalier de la Villemadrin'). Medium is right.",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "station.place / station.squadron",
+      "verdict": "confirmed",
+      "claim": "25; 27 in Ferrer and Goodwin; observation squadron, 2nd division",
+      "evidence": "james3 p. 389; troude3 p. 374; annexes p. 124; fraser p. 102 (25); Classen p. 224 and Villemadrin p. 248; Ferrer p. 137 (27); wp-oob (27); Spanish table annexes p. 100 (Swiftsure heads the second group of six, with Argonauta, Algésiras, Montañés, Aigle, Bahama).",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "battle.opponents / battle.result / battle.struck",
+      "verdict": "confirmed",
+      "claim": "Colossus chiefly, Defence two broadsides, Orion; struck about 3.40 French time, a little after 3 British",
+      "evidence": "Villemadrin annexes p. 248; Colossus journal nrs2 pp. 265-266; james3 p. 415; troude3 p. 386 (about 40 minutes after 3); desbriere p. 203.",
+      "proposed": null
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "battle.summary (who brought down the mainmast)",
+      "verdict": "missing",
+      "claim": "a ship passing astern (by the British logs, Orion) brought down her mainmast; Troude's Bellerophon noted in a fact",
+      "evidence": "Colossus journal nrs2 p. 266 and james3 p. 415: Colossus's broadside brought down the mizzen and Orion's broadside the mainmast. Villemadrin (annexes p. 248) says a three-decker passed astern at 2.30 and brought down his mainmast, wheel and second-battery guns; the French account printed by Nicolas (nicolas7 pp. 276-277) also has a three-decker taking her from astern; Troude p. 386 names Bellerophon. Villemadrin also says the mizzen and main topmast fell earlier, in the fight with Colossus.",
+      "proposed": "Add a variants entry battle.mainmast: Orion, a 74 (Colossus journal, James) vs an unnamed three-decker (Villemadrin, the French account in Nicolas) vs Bellerophon (Troude); keep 'a ship passing astern'."
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "battle.casualties (variants)",
+      "verdict": "missing",
+      "claim": "260-300 (Villemadrin), 255 (Fraser), nearly 400 (James), 68/123 (Goodwin)",
+      "evidence": "All confirmed: annexes p. 248, fraser p. 208, james3 p. 416, wp-oob row. Not recorded: the French account quoted by Nicolas (nicolas7 pp. 276-277) gives three officers and 250 men lost.",
+      "proposed": "Add nicolas7 pp. 276-277 as a reading; the choice 'about 255-300' stands."
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "storm (tow and dates)",
+      "verdict": "missing",
+      "claim": "Phoebe towed her from 23 Oct; Polyphemus took charge on the 29th; single source for the dates",
+      "evidence": "Phoebe's log nrs2 pp. 308-311 confirmed. A second log the draft missed: Dreadnought's log (nrs2 p. 236) has 'The Swiftsure in tow' on the afternoon of 22 Oct, the hawser breaking at 10.30 pm, and on the 23rd making sail 'to get hold of the Swiftsure'; Phoebe on the 29th put a lieutenant of Dreadnought and one of Téméraire aboard (p. 311). James p. 457 credits Donegal and Phoebe with saving her. Arrival at Gibraltar: Villemadrin (annexes p. 249) saw her brought in, leaking, the day before he left Algeciras; no exact day found.",
+      "proposed": "storm.summary: 'towed by Dreadnought on the 22nd until the hawser parted, then by Phoebe from the 23rd, by Polyphemus from the 29th; brought into Gibraltar in early November'; storm.date sources: nrs2 p. 236 and pp. 308-311 (two logs)."
+    },
+    {
+      "id": "swiftsure-fr",
+      "field": "afterwards",
+      "verdict": "confirmed",
+      "claim": "renamed HMS Irresistible; prison hulk at Chatham",
+      "evidence": "fraser p. 391 n. 1 (Bahama and the French Swiftsure, 'renamed by us the Irresistible', made prison hulks in 1806); wp-en:HMS Swiftsure (1787) (prison ship at Chatham from 1808, broken up January 1816, single source for the last).",
+      "proposed": null
+    },
+
+    {
+      "id": "argonaute",
+      "field": "name, nation, kind, rate, guns.rated, guns.note",
+      "verdict": "confirmed",
+      "claim": "Argonaute, French 74; lower battery of 36-pounders",
+      "evidence": "annexes p. 85, p. 100, p. 124, p. 183, p. 249; james3 p. 386; nicolas7 p. 221; battery: Épron annexes p. 251 ('batterie de 36').",
+      "proposed": null
+    },
+    {
+      "id": "argonaute",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "22 Dec 1798, Lorient (Caudan)",
+      "evidence": "navypedia-temeraire (Arsenal de Lorient-Caudan, 22.12.1798); wp-en (22 December 1798; laid down at Lorient; completed Sept 1799). Modern only.",
+      "proposed": null
+    },
+    {
+      "id": "argonaute",
+      "field": "captain / captain.note",
+      "verdict": "confirmed",
+      "claim": "Jacques Épron, capitaine de vaisseau, unwounded; second captain Gagny mortally wounded",
+      "evidence": "state annexes p. 85 ('Epron'); report headed 'capitaine de vaisseau Epron' p. 249, signed 'J. Epron' p. 252; troude3 p. 375 ('Epron (Jacques)'); james3 p. 386; fraser p. 58; Gagny: annexes p. 251 (Épron's nota) and p. 253 (officers' relation). wp-oob 'Épron-Desjardins' rightly not adopted.",
+      "proposed": null
+    },
+    {
+      "id": "argonaute",
+      "field": "station.place",
+      "verdict": "confirmed",
+      "claim": "26 (astern of Swiftsure, San Ildefonso next astern); 28 in Troude and Ferrer",
+      "evidence": "officers' relation annexes p. 253; Épron p. 250 (a ship tried to pass between her and Swiftsure); james3 p. 389; annexes p. 124; fraser p. 102 (26); desbriere p. 173; troude3 p. 374 (28: Argonauta and Montañés ahead of her); Ferrer p. 137 (28: Argonauta and Swiftsure ahead, Montañés at 24); wp-oob (28).",
+      "proposed": null
+    },
+    {
+      "id": "argonaute",
+      "field": "battle.summary / battle.opponent",
+      "verdict": "confirmed",
+      "claim": "fouled by a British ship for about half an hour; chosen Colossus over Achille (Desbrière) and Bellerophon (Troude)",
+      "evidence": "Épron annexes p. 250 and officers annexes p. 253 (opened at 12.45, forced the enemy aboard her larboard side, half an hour, then two ships including a three-decker passed astern); Colossus journal nrs2 p. 265 and james3 p. 415 (Colossus alongside a French ship for about ten minutes until 1.25); desbriere p. 202 (British Achille); troude3 p. 387 (Bellerophon). Note the duration conflict the draft does not mention: half an hour (French) vs about ten minutes (Colossus journal, James).",
+      "proposed": "Add to the 'why': the French give half an hour, the Colossus journal ten minutes."
+    },
+    {
+      "id": "argonaute",
+      "field": "battle.summary (Hermione's accusation)",
+      "verdict": "confirmed",
+      "claim": "Hermione's captain accused her of leaving the line undamaged; her officers rebutted it",
+      "evidence": "Mahé annexes p. 244 (signal with her number kept up about an hour); officers' relation annexes pp. 252-255, dated 21 frimaire an XIV (Desbrière p. 173 says 22 frimaire); james3 p. 416 (citing Victoires et Conquêtes).",
+      "proposed": null
+    },
+    {
+      "id": "argonaute",
+      "field": "battle.casualties",
+      "verdict": "confirmed",
+      "claim": "190 (Épron), 185 (officers), nearly 160 (James), 55/132 (Goodwin)",
+      "evidence": "annexes p. 250; annexes p. 254; james3 p. 416; wp-oob row.",
+      "proposed": null
+    },
+    {
+      "id": "argonaute",
+      "field": "storm.summary (date the cables parted)",
+      "verdict": "corrected",
+      "claim": "On the 23rd both cables parted and she drifted toward the shore between Rota and El Puerto de Santa María",
+      "evidence": "Épron (annexes p. 251): anchored with Gravina at 3.30 am on 30 vendémiaire (22 Oct); 'le jour suivant' a strong breeze rose and at 4 pm the starboard and then the port cable parted; the night that followed was terrible; at daylight he signalled Hermione at 7.30 to tow him. The officers' relation (annexes p. 254) dates that signal to 1 brumaire (23 Oct) at 7 am, and Hermione's own report (annexes p. 246) has her passing under Argonaute's stern on the 23rd before going out with Cosmao's ships. So the cables parted at about 4 pm on 22 Oct, not on the 23rd.",
+      "proposed": "'On the afternoon of 22 October both cables parted...'; storm.date 22-30 October unchanged."
+    },
+    {
+      "id": "argonaute",
+      "field": "storm.summary (masts lost)",
+      "verdict": "missing",
+      "claim": "fore topmast, then mizzen mast and rudder lost",
+      "evidence": "Épron annexes pp. 251-252: fore topmast and half the foretop on the 22nd; mizzen mast and rudder in the gale. Readings not recorded: james3 p. 458 says that on 30 Oct she lay at the entrance of the bay 'with only her foremast standing', and troude3 p. 401 says she had lost her main and mizzen masts. Hermione's report (annexes p. 246) says on the 23rd she still 'avait tous ses mâts'.",
+      "proposed": "Add a variants entry storm.masts: mizzen only (Épron) vs main and mizzen (James p. 458, Troude p. 401)."
+    },
+    {
+      "id": "argonaute",
+      "field": "storm.result (aground or not)",
+      "verdict": "missing",
+      "claim": "reached Cádiz; drifted near the shore before another anchor held",
+      "evidence": "Épron (annexes p. 251) says the sheet anchor held before she reached the shore. Troude p. 401 says she drifted ashore between Rota and Santa María, was got off and towed to Cádiz by boats; Collingwood's list (nicolas7 p. 221) has her 'on shore in the Port of Cadiz'. Two readings the draft records only in a note.",
+      "proposed": "Add a variants entry: stayed afloat (Épron) vs went aground and was refloated (Troude; Collingwood's list); choose Épron as the captain's own report."
+    },
+    {
+      "id": "argonaute",
+      "field": "storm (encounter of 30 Oct)",
+      "verdict": "confirmed",
+      "claim": "exchanged fire on the 30th with a British division of four ships, one of them HMS Queen",
+      "evidence": "Épron annexes p. 252 (8 brumaire = 30 Oct, four ships, one a three-decker); james3 p. 458 (Louis's squadron: Canopus, Queen 98, Spencer, Tigre; the Queen had 'a slight brush' with the batteries and the Argonaute); troude3 p. 401 (cannonaded by the Queen).",
+      "proposed": null
+    },
+    {
+      "id": "argonaute",
+      "field": "afterwards",
+      "verdict": "disputed",
+      "claim": "handed to Spain in Dec 1806 for the Vencedor, renamed Argonauta; chosen over Clowes's 1808 seizure",
+      "evidence": "The exchange rests on wp-en (the sentence on the exchange has no citation; the renaming cites Roche p. 33) and navypedia ('to Spain 12.1806 (Argonauta)'), both probably from Roche: one line of evidence. Against it: clowes5 p. 246 n. 2 lists Argonaute among Rosily's ships surrendered on 14 June 1808, and wp-en:Capture of the Rosily Squadron (citing James, Mahan, Foy) also lists her. james4 p. 120 counts all five French two-deckers escaped from Trafalgar repaired at Cádiz under Rosily in the summer of 1806 (which does not settle the December exchange). Two lines of evidence conflict; neither is a primary record.",
+      "proposed": "afterwards: null for the card; keep both readings in variants until Roche or a Spanish register is read."
+    },
+
+    {
+      "id": "achille-fr",
+      "field": "name, nation, kind, rate, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Achille, French 74; the Phoebe's log and a Revenge officer call her an 80",
+      "evidence": "annexes p. 85, p. 100, p. 124, p. 183, p. 261; james3 p. 386; nicolas7 p. 221 ('Achille, of 74 guns, Monsieur d'Nieuport'); Phoebe's log nrs2 p. 307 ('l'Achille, 80 guns'); Revenge lieutenant in fraser p. 221 ('the French 80-gun ship Achille'). Not to be confused with HMS Achille (King), who took Berwick.",
+      "proposed": null
+    },
+    {
+      "id": "achille-fr",
+      "field": "guns.note / decks",
+      "verdict": "confirmed",
+      "claim": "batteries of 36- and 18-pounders",
+      "evidence": "Lachasse and Clamart annexes p. 264-265 (batteries of 18 and 36); Quiot annexes p. 267.",
+      "proposed": null
+    },
+    {
+      "id": "achille-fr",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "17 Nov 1804, Rochefort",
+      "evidence": "navypedia-temeraire (Arsenal de Rochefort, 17.11.1804); wp-en; james3 p. 350 (one of the two new 74s that sailed from Rochefort with Magon on 1 May 1805).",
+      "proposed": null
+    },
+    {
+      "id": "achille-fr",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Louis-Gabriel Deniéport, capitaine de vaisseau; 'Louis' only in Wikipedia",
+      "evidence": "state annexes p. 85 ('Deniéport'); Quiot's report heading annexes p. 266 ('M. Deniéport, capitaine de vaisseau'); james3 p. 386 and fraser p. 58 ('Gabriel Denieport'); Collingwood 'd'Nieuport' (nicolas7 p. 221), Ferrer p. 127 'Newport'. Medium for the first names is right.",
+      "proposed": null
+    },
+    {
+      "id": "achille-fr",
+      "field": "captain.note",
+      "verdict": "confirmed",
+      "claim": "killed about 2.30; Montalembert mortally wounded 1.30; Jouan commanded and was killed about 3; Cauchard to the end, died with the ship by James",
+      "evidence": "Lachasse and Clamart annexes p. 264; Quiot annexes p. 267; troude3 p. 388; Magendie annexes p. 183 ('Deniéport, tué, et son second'); james3 p. 442 (Cauchard perished in the explosion); the ensigns (annexes p. 266) were unsure whether Cauchard was saved.",
+      "proposed": null
+    },
+    {
+      "id": "achille-fr",
+      "field": "station.place",
+      "verdict": "confirmed",
+      "claim": "30, astern of San Ildefonso, ahead of Príncipe; 31 in Desbrière's table; 32 in James, Troude, Fraser",
+      "evidence": "Quiot annexes p. 267 (fourth from the rear, next ahead of Príncipe); ensigns annexes p. 263; desbriere p. 173 and n. 6 (Escaño: Achille followed San Ildefonso); Ferrer p. 137 (30); annexes p. 124 (31); james3 p. 389, troude3 p. 374, fraser p. 103 (32). Supporting evidence the draft did not use: Prigny's own note in troude3 p. 375 n. 1 places Achille to windward of the gap between San Ildefonso and Príncipe, and Ferrer p. 140 has San Ildefonso ahead of Gravina. In every list Achille sits between San Ildefonso and Príncipe; only the place of Berwick and San Juan changes her number. Villemadrin's list (annexes p. 248) omits her.",
+      "proposed": "Add troude3 p. 375 n. 1 and ferrer p. 140 to the sources; say in the note that her neighbours are the same in all lists."
+    },
+    {
+      "id": "achille-fr",
+      "field": "station.note",
+      "verdict": "confirmed",
+      "claim": "signalled 18 sail on the evening of 20 Oct; fouled Príncipe during the wear",
+      "evidence": "ensigns annexes pp. 262-263; Philibert annexes p. 232; desbriere pp. 164-165. James p. 388 attributes the 18-sail signal to 'one of the advanced frigates'; a minor variant.",
+      "proposed": null
+    },
+    {
+      "id": "achille-fr",
+      "field": "battle.summary (how the fire started)",
+      "verdict": "missing",
+      "claim": "about 4 a fire broke out in her foretop; Prince's broadsides brought the burning mast down",
+      "evidence": "French: ensigns annexes p. 265 (fire seen in the foretop just after Prince came up at 4); Quiot p. 267 (fire in the foretop after Prince's broadsides); Hermione annexes p. 245. British: Prince's log nrs2 p. 229 claims her three broadsides cut away the masts and set the ship on fire; james3 p. 441 suggests her own swivels or musketry; fraser p. 219 an explosion in the arm-chest in the foretop. The cause is a reading worth keeping.",
+      "proposed": "Add a variants entry battle.fire: started in the foretop (French officers, Hermione, James, Fraser) vs set on fire by Prince's broadsides (Prince's log)."
+    },
+    {
+      "id": "achille-fr",
+      "field": "battle.explosionTime",
+      "verdict": "missing",
+      "claim": "about 5.30 (French and Entreprenante) to 5.50 (Prince); James 5.45",
+      "evidence": "Confirmed: annexes p. 265 (5.30), Quiot p. 268 (about 5.30), Entreprenante nrs2 p. 320 (5.30), Prince nrs2 p. 229 (5.50), james3 p. 442 (about 5.45), troude3 p. 389, desbriere p. 204 (about 5.30). Not recorded: Tonnant nrs2 p. 237 (5.40), Philibert annexes p. 236 (6.00), Revenge's journal nrs2 p. 241 (6.15).",
+      "proposed": "Range 'about 5.30 to 6.15 by different clocks; 5.30 by her own officers'."
+    },
+    {
+      "id": "achille-fr",
+      "field": "battle.colours",
+      "verdict": "confirmed",
+      "claim": "colours never struck (French); signs of surrender to Polyphemus (British)",
+      "evidence": "annexes p. 265, p. 268; troude3 p. 389; james3 p. 438 and p. 442; Philibert annexes p. 236 (let her flag burn without striking).",
+      "proposed": null
+    },
+    {
+      "id": "achille-fr",
+      "field": "battle.woman",
+      "verdict": "confirmed",
+      "claim": "a woman of the crew, known as Jeannette, swam from the burning ship, rescued, cared for aboard Revenge",
+      "evidence": "fraser pp. 221-226 (Revenge lieutenant's memoir: she worked in the fore-magazine passage, escaped by the rudder chains, was picked up reportedly by a Belleisle boat, passed to the Pickle, then to Revenge, and found her husband alive). Strictly she was a crewman's wife serving in the powder passage; 'of the crew' is loose but not wrong. The name Jeanne Caunant is single source (Wikipedia).",
+      "proposed": "Wording: 'a crewman's wife who had served in the powder passage'."
+    },
+    {
+      "id": "achille-fr",
+      "field": "battle.casualtyNote / variants battle.survivors",
+      "verdict": "confirmed",
+      "claim": "480 killed, wounded and drowned; about 300 saved; 144 aboard Prince; James about 200 of 700; rescuers' logs; Desbrière 114 picked up, 180 lost",
+      "evidence": "annexes pp. 265-266; Quiot p. 268 (nearly 400 out of action, 4 officers killed); troude3 p. 389 (480 and 36 drowned); james3 p. 451; nrs2 p. 229 (Prince 140), p. 318 (Pickle 120 or 130), p. 320 (Entreprenante upwards of 169); fraser p. 220 n. 1 (Lt Nicolas of Belleisle: 250); desbriere p. 204 n. 3. wp-oob gives 480 killed (no split).",
+      "proposed": null
+    },
+    {
+      "id": "achille-fr",
+      "field": "storm.summary",
+      "verdict": "confirmed",
+      "claim": "survivors spread among British ships; some landed at Gibraltar 29 Oct, back in Cádiz on parole 7 Nov",
+      "evidence": "ensigns annexes p. 266 (7 brumaire to Gibraltar in Prince, back in Cádiz on 16 brumaire = 7 Nov); Villemadrin annexes p. 249 (four or five Achille survivors from Royal Sovereign sent to Algeciras with him).",
+      "proposed": null
+    },
+
+    {
+      "id": "berwick",
+      "field": "name, nation, kind, rate, guns.rated",
+      "verdict": "confirmed",
+      "claim": "Berwick, French 74, ex-British third rate",
+      "evidence": "annexes p. 86 (state, 'Camas'), p. 100, p. 124, p. 183; james3 p. 386; nicolas7 p. 221; Achille's log nrs2 p. 270 ('the Berwick, of 74 guns'); Nicolas VII's note and navchron14 (formerly an English ship).",
+      "proposed": null
+    },
+    {
+      "id": "berwick",
+      "field": "history.origin",
+      "verdict": "confirmed",
+      "claim": "HMS Berwick, Captain Adam Littlejohn killed, taken by French frigates off Cap Corse in March 1795",
+      "evidence": "nicolas7 p. 108 n. 3 (Lieutenant Nesbit Palmer was first lieutenant of the Berwick, Captain Littlejohn, when she was captured in March 1795; the letter text p. 108 'Palmer lost the Berwick when Littlejohn was killed'); wp-en:HMS Berwick (1775) (Alceste, Minerve, Vestale; Littlejohn the only man killed); rmg-berwick not reread. The draft cites 'p. 109 n. 3': the footnote is at the foot of p. 108.",
+      "proposed": "Cite nicolas7 p. 108 n. 3."
+    },
+    {
+      "id": "berwick",
+      "field": "variants history.captureDate",
+      "verdict": "corrected",
+      "claim": "7 March 1795, from nicolas7 p. xviii (Agamemnon's log of 14 March 1795), chosen over Wikipedia's 8 March",
+      "evidence": "Nicolas VII p. xviii is in the Addenda (Agamemnon's log for January-March 1795): it mentions the Berwick only as seen dismasted on 16 January and records the fleet sighting the enemy on 9 March; it does not record or date her capture. Nicolas p. 108 n. 3 says only 'March, 1795'. The only dated source read is Wikipedia (8 March). The 7 March reading is therefore unsupported.",
+      "proposed": "history.captureDate: 'March 1795 (8 March by wp-en, single source)'; drop the 7 March reading."
+    },
+    {
+      "id": "berwick",
+      "field": "launched",
+      "verdict": "confirmed",
+      "claim": "18 April 1775, Portsmouth Dockyard",
+      "evidence": "wp-en (Portsmouth Dockyard, 18 April 1775); year also in todoababor-gb. Place single source, medium is right.",
+      "proposed": null
+    },
+    {
+      "id": "berwick",
+      "field": "captain.name / captain.rank",
+      "verdict": "confirmed",
+      "claim": "Jean-Gilles Filhol-Camas, capitaine de vaisseau; 'Commodore' in Fraser",
+      "evidence": "state annexes p. 86 ('Camas'); Spanish table p. 100; james3 p. 386; fraser p. 58 ('Commodore Jean Gilles Filhol-Camas'); clowes5 p. 112 ('J. G. Filhol-Camas', Calder's action); troude3 p. 375; Ferrer p. 127 ('Mr. Camas'); wp-oob 'Filhol de Camas'. Clowes and Fraser follow James for the first names.",
+      "proposed": null
+    },
+    {
+      "id": "berwick",
+      "field": "captain.note",
+      "verdict": "corrected",
+      "claim": "killed; his replacement Lieutenant Guichard killed too; sources annexes p. 183, james3 p. 417, troude3 p. 387",
+      "evidence": "Camas killed and his second killed: Magendie annexes p. 183 ('Camas, tué et son second'); the French account in nicolas7 p. 276-277 ('le brave Capitaine Camas et son Capitaine en second'); James p. 417 counts Camas's body among 51 dead but names no successor. The name Guichard is in Troude p. 387 only: single source.",
+      "proposed": "Keep 'captain and second captain killed' (two sources); mark the name Guichard 'single source (Troude)', confidence medium; drop james3 p. 417 as support for the successor."
+    },
+    {
+      "id": "berwick",
+      "field": "variants station.place (Villemadrin's list)",
+      "verdict": "corrected",
+      "claim": "reading '29 (ahead of San Ildefonso; Príncipe the last ship)' supported by 'desbriere-annexes p. 248 (Villemadrin's list)'",
+      "evidence": "Villemadrin (annexes p. 248) lists the nine ships he saw in order: Algésiras, Bahama, Aigle, Swiftsure, Argonaute, San Ildefonso, Nepomuceno, Berwick, and Príncipe 'en serre-file'. He puts Berwick after San Ildefonso, second from the rear, directly ahead of Príncipe; he does not put her ahead of San Ildefonso. Desbrière p. 166 repeats the same nine. This is a third reading.",
+      "proposed": "Remove Villemadrin from the '29' reading; add a third reading: '31 or 32, after San Ildefonso and San Juan, directly ahead of Príncipe (the last ship): Villemadrin annexes p. 248'."
+    },
+    {
+      "id": "berwick",
+      "field": "station.place 'why' and battle.opponents (Revenge)",
+      "verdict": "disputed",
+      "claim": "Revenge fouled Berwick's bowsprit while cutting the line astern of Gravina's flagship (desbriere p. 204); used as evidence for place 32",
+      "evidence": "Desbrière p. 204 says so but gives no source for that sentence. James p. 438 says Revenge, passing through the line, had her mizzen topsail caught by the Aigle's jib-boom and fired two broadsides into her; Fraser p. 206 agrees (Revenge entangled with the Aigle); Troude p. 385 has Aigle and Revenge fouled. Revenge's journal (nrs2 pp. 241-242) mentions no fouling. So the fouling of Berwick is a single, contested reading and cannot carry the argument for her place.",
+      "proposed": "Make 'Revenge fouled her bowsprit' a variant (Desbrière p. 204) against 'Revenge fouled the Aigle' (James p. 438, Fraser p. 206, Troude p. 385); base place 32 on the 6 Oct order reversed, Escaño's order (Ferrer p. 137), Ferrer p. 140 (San Juan closed the line) and Quiot (Achille fourth from the rear); keep medium."
+    },
+    {
+      "id": "berwick",
+      "field": "battle.opponents / battle.result / battle.struck",
+      "verdict": "confirmed",
+      "claim": "Defence (distant), then the British Achille; struck about 3.30 (Troude) / Achille in action till 4",
+      "evidence": "james3 p. 439 (Defence opened on her about 2.30; within half an hour she hauled off) and p. 417 (single combat with Achille for upwards of an hour); troude3 p. 387 (2.30 alongside Achille, struck an hour later); Achille's log nrs2 p. 270 (in action till 4, then sent a lieutenant aboard the Berwick); desbriere p. 206 (taken possession of about 4).",
+      "proposed": null
+    },
+    {
+      "id": "berwick",
+      "field": "battle.casualtyNote",
+      "verdict": "corrected",
+      "claim": "Desbrière and Fraser: over 250 lost",
+      "evidence": "desbriere p. 206 says 'ayant perdu 250 hommes' (250, not over 250); fraser p. 208 says 'over two hundred and fifty'. James p. 417: 51 dead counted and nearly 200 wounded (Fraser pp. 208-209 quotes James). wp-oob: 75 killed, 125 wounded.",
+      "proposed": "'Desbrière 250; Fraser over 250'."
+    },
+    {
+      "id": "berwick",
+      "field": "storm.towedBy",
+      "verdict": "missing",
+      "claim": "Britannia took her in tow at 11 am on 22 Oct; later at anchor off Sanlúcar",
+      "evidence": "Confirmed: Britannia's log nrs2 p. 212 and journal p. 218. Missing link: Britannia's log (nrs2 p. 212) records on the afternoon of the 23rd, when the allied sortie appeared, '3.30. Cast off the tow and made all sail to close with the Admiral' (the tow is not named; Berwick is the only prize she had taken). How Berwick then reached the anchorage off Sanlúcar was not found.",
+      "proposed": "Add: 'Britannia appears to have cast off her tow at 3.30 pm on the 23rd, when the sortie from Cádiz came out (nrs2 p. 212; prize unnamed)'."
+    },
+    {
+      "id": "berwick",
+      "field": "storm (result, date, place)",
+      "verdict": "confirmed",
+      "claim": "wrecked after prisoners cut her cables, afternoon of 27 Oct, shoals off Sanlúcar",
+      "evidence": "Leviathan's log nrs2 p. 269 ('Oct 27 p.m. ... The Berwick, a prize, run on shore'); fraser p. 309 (27th, afternoon; quoting James's wording); james3 p. 457 (between the 28th and 30th; ambiguous sentence); troude3 p. 401 (28th, mouth of the Guadalquivir); navchron14 p. 460 (Donegal anecdote); nicolas7 p. 221 ('wrecked to the Northward of San Lucar'); clowes5 p. 163.",
+      "proposed": null
+    },
+    {
+      "id": "berwick",
+      "field": "variants storm.deaths",
+      "verdict": "confirmed",
+      "claim": "about 200 (James, Troude) vs about 300 (Naval Chronicle)",
+      "evidence": "james3 p. 457; troude3 p. 401; navchron14 p. 460 ('every soul on board perished, to the number of three hundred'). A further modern reading: the wp-oob note (Adkin) says only 58 survived the loss. Fraser p. 310 repeats James.",
+      "proposed": null
+    },
+    {
+      "id": "berwick",
+      "field": "storm.wreckSeen",
+      "verdict": "confirmed",
+      "claim": "seen on 31 Oct totally lost, broken in two",
+      "evidence": "Phoebe's log nrs2 p. 312; fraser p. 311 prints the same entry as Naiad's log.",
+      "proposed": null
+    },
+
+    {
+      "id": "group",
+      "field": "groupNotes item 2 (numbering of the line)",
+      "verdict": "corrected",
+      "claim": "places numbered after Desbrière's reconstruction; James and Troude both go back to Prigny and agree up to Argonaute",
+      "evidence": "James p. 389 calls his list the order the ships took on the starboard tack at daylight (before the wear), 'according to a credible French account', unnamed; reading it reversed for noon is an inference. James and Troude do not agree at Argonaute: James has Argonaute 26, Montañés 27, Argonauta 28; Troude (Prigny) has Argonauta 26, Montañés 27, Argonaute 28. The numbering in the note (27 Montañés, 28 Argonauta, 29 San Ildefonso, 30 Achille, 31 Príncipe, 32 Berwick, 33 San Juan) matches no single source: it takes 26-28 from James and 29-33 from Desbrière's narrative and Escaño (Ferrer p. 137, where Montañés is 24 and Argonauta 26).",
+      "proposed": "Label the numbering 'composite' and give its parts and sources; say James's list is the daybreak order."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes item 8 (sortie of 23 Oct)",
+      "verdict": "missing",
+      "claim": "Cosmao (Neptune, Héros, Rayo, San Francisco de Asís) vs James (Indomptable instead of Héros)",
+      "evidence": "See pluton/variants storm.sortieShips: Fraser p. 305 follows James; Philibert annexes p. 239 adds San Justo; Troude p. 398 omits Rayo.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "groupNotes item 7 (two retaken by their crews)",
+      "verdict": "corrected",
+      "claim": "Algésiras and Aigle were retaken by their own crews after striking",
+      "evidence": "Algésiras was retaken (Philibert annexes pp. 237-238; James p. 454; Troude p. 400). Aigle was rather left to her crew when the British withdrew their men (Classen annexes p. 225; Troude p. 400; Defiance's log nrs2 p. 255).",
+      "proposed": "'Algésiras was retaken by her crew; Aigle was left to hers when the British withdrew most of the prize crew'."
+    },
+    {
+      "id": "group",
+      "field": "groupNotes item 4 (casualties)",
+      "verdict": "corrected",
+      "claim": "apart from Algésiras (77 killed, 142 wounded) no French return with a split was found",
+      "evidence": "The Algésiras split is Desbrière's unsourced figure, contradicted by both officers aboard (see algesiras/battle.killed). Shipboard estimates with a split do exist for Algésiras (Le Tourneur about 160 killed and 180 wounded, annexes p. 229; Philibert 100-odd killed and 160 wounded, p. 236).",
+      "proposed": "Treat no ship in this group as having a reliable killed/wounded split; give ranges."
+    },
+    {
+      "id": "group",
+      "field": "sources map / page citations",
+      "verdict": "corrected",
+      "claim": "nicolas7 'p. xviii (Agamemnon's log)' and 'p. 109 n. 3'",
+      "evidence": "See berwick/history.captureDate and berwick/history.origin. Other pages spot-checked were right: annexes pp. 212-268 (reports), p. 124, p. 183, pp. 85-86, pp. 100-101; james3 pp. 386, 389, 409-417, 423-424, 438-442, 451-458; nrs2 pp. 212, 218, 229, 237, 254-255, 265-266, 269-270, 273, 307-312, 318, 320; fraser pp. 57-58, 60, 102-103, 184-188, 202-209, 212-226, 297-311, 391; troude3 pp. 374-375, 383-389, 398-402; Ferrer pp. 127, 137, 140; clowes5 pp. 94, 112, 130, 162-163, 246; navchron14 p. 460.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "copyright and quotations",
+      "verdict": "confirmed",
+      "claim": "own wording; no long quotations",
+      "evidence": "No wording copied from Wikipedia, Navypedia or other modern texts was found; the only quoted fragments are single words or short phrases from public-domain works (James's 'reputed'). No quotation exceeds 25 words.",
+      "proposed": null
+    },
+    {
+      "id": "group",
+      "field": "ids and same-name ships",
+      "verdict": "confirmed",
+      "claim": "ids fougueux, pluton, algesiras, aigle, swiftsure-fr, argonaute, achille-fr, berwick",
+      "evidence": "The French Swiftsure and Achille are kept apart from HMS Swiftsure (1804) and HMS Achille; the British Achille (King) is correctly Berwick's captor; Argonaute (French) and Argonauta (Spanish) are not confused in the draft. All required fields are present for all eight ships.",
+      "proposed": null
+    }
+  ],
+  "sources": {
+    "iaph-fougueux": {
+      "cite": "N. Rodríguez Mariscal, N. C. Ciarlo, M. Alzaga García, E. Rieth, M. Izaguirre Lacoste, 'The Fougueux (1785-1805). Prototype of an 18th-19th century French construction method', Archaeonautica 21 (2021), pp. 369-372; record in the repository of the Instituto Andaluz del Patrimonio Histórico (wreck identified off Camposoto beach, San Fernando, Cádiz)",
+      "url": "https://repositorio.iaph.es/handle/11532/341039"
+    },
+    "wp-en:Capture of the Rosily Squadron": {
+      "cite": "English Wikipedia, 'Capture of the Rosily Squadron', read 18 Nov 2026 (lists Neptune, Héros, Pluton, Algésiras, Argonaute and the frigate Cornélie; cites James 1826, Mahan 1892, Foy 1827)",
+      "url": "https://en.wikipedia.org/wiki/Capture_of_the_Rosily_Squadron"
+    },
+    "james4": {
+      "cite": "William James, The Naval History of Great Britain, new edition (London: Macmillan, 1902), vol. IV; p. 120 on the five French two-deckers refitted at Cádiz under Rosily in 1806",
+      "url": "https://archive.org/details/navalhistoryofgr04jameuoft"
+    },
+    "nicolas7 pp. 276-277": {
+      "cite": "A French account of the battle quoted in French by Nicolas, Dispatches and Letters of Nelson, vol. VII, pp. 275-277 (Pluton, Algésiras, Swiftsure, Berwick)",
+      "url": "https://archive.org/details/dispatchesletter07nelsuoft"
+    }
+  },
+  "summary": "The draft is careful and its page citations are almost all right: I opened the French reports (Desbrière annexes pp. 212-268), the British logs (NRS II), James, Fraser, Troude, Ferrer, Clowes, Nicolas and the Naval Chronicle and found the claimed text in nearly every case. The weak points are of four kinds. First, a few readings are presented as fact when they are one side's claim: Cosmao's dismasting of Mars (the Mars log contradicts it), Desbrière's unsourced 77/142 for Algésiras (both officers aboard give far higher figures), and Revenge fouling Berwick (James, Fraser and Troude say Aigle), which the draft also uses to argue Berwick's place. Second, two citations do not say what is claimed: Villemadrin's list puts Berwick after San Ildefonso, not before; Nicolas p. xviii does not date Berwick's 1795 capture (7 March is unsupported). Third, readings were missed: the French prize-crew figures of 60-66 for Algésiras, Dreadnought towing Swiftsure on the 22nd, Argonaute's mainmast loss and grounding, the hour of the Fougueux wreck, other explosion times for Achille. Fourth, two 'afterwards' fields rest on one line of evidence (Pluton's and Algésiras's Spanish names; Argonaute's 1806 exchange, which conflicts with Clowes's 1808 list), and Argonaute's cables parted on 22 Oct, not the 23rd."
+}

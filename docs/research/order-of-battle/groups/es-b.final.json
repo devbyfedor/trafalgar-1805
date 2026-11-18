@@ -1,0 +1,3763 @@
+{
+  "group": "es-b",
+  "ships": [
+    {
+      "id": "san-francisco-de-asis",
+      "name": "San Francisco de Asís",
+      "nameFull": null,
+      "nation": "ES",
+      "kind": "ship-of-the-line",
+      "rate": "navío de 74 (two-decker; a third rate by British reckoning)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Rated 74 in every allied and British list. No return of the guns she actually carried in October 1805 was found: threedecks gives only an 1803 armament (82 pieces, 28 x 24-pdr, 30 x 18-pdr, 8 x 8-pdr guns and 16 obuses) and WP-ES only her armament at delivery."
+      },
+      "launched": {
+        "year": 1767,
+        "place": "Guarnizo (Santander)"
+      },
+      "captain": {
+        "name": "Luis de Flores (Luis Antonio Flórez y Pereyra)",
+        "rank": "capitán de navío (captain)",
+        "note": "Not wounded: the Spanish table records no officers killed or wounded in this ship."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 8,
+        "of": 33,
+        "squadron": "3rd squadron (Dumanoir)",
+        "note": "At dawn she was with Dumanoir's squadron while the fleet re-formed on the starboard tack. About noon she lay somewhat to leeward among the van ships, astern of the Mont-Blanc and ahead of the San Agustín: 8th from the van in Desbrière's table, James, Troude, Fraser and Ferrer. Her own report, as cited by Desbrière, says that after the wear she passed between the Rayo and the Héros, from which Desbrière infers both were astern of her; read that way she was 7th, with the Rayo 8th. Her place in the order of 6 October was 6th."
+      },
+      "battle": {
+        "summary": "Placed far up in the van, she was not attacked by either British column in the first hours. When the van turned back in mid-afternoon she exchanged fire for a short time with the Britannia and other British ships crossing the field, then bore away to join Gravina's Príncipe de Asturias, which she reached at about 5 p.m. She came out of the action with little damage.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 5,
+        "wounded": 12,
+        "casualtyNote": "Spanish table printed by Desbrière (men 5 killed, 12 wounded; no officer casualties) and Ferrer agree; Fraser gives the published total of 17 out of 677 on board. The table's columns are headed 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks that followed. For this ship the table matches Ferrer's battle figures, so they read as battle losses."
+      },
+      "storm": {
+        "summary": "She anchored off Cádiz with Gravina's ships on the night of the 21st and lay in the bay on the 22nd. On the 23rd she sailed in Cosmao's sortie, which retook the Santa Ana and Neptuno; a Spanish list says she was dismasted at the harbour mouth that day, and at dawn on the 24th, her cables having given way in the renewed gale, she lay stranded and breaking up near the castle of Santa Catalina at El Puerto de Santa María. Boats from the arsenal took off her people; 22 men of this ship and the Neptuno together drowned trying to swim to the boats.",
+        "result": "lost-in-sortie",
+        "date": "sortie 23 Oct 1805; ashore by dawn on 24 Oct",
+        "place": "Cádiz Bay, near the Castillo de Santa Catalina, El Puerto de Santa María"
+      },
+      "afterwards": null,
+      "facts": [
+        {
+          "field": "name",
+          "value": "San Francisco de Asís",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 386",
+            "ferrer 127",
+            "navchron14 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "ES",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "navío de 74, two-decker",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 386",
+            "fraser 58",
+            "ferrer 127"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "threedecks:San Francisco de Asis (1767)",
+            "wp-es:San Francisco de Asís (1767)"
+          ],
+          "confidence": "medium",
+          "note": "Two modern references; a 74 of this period was a two-decker in every navy."
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes 124",
+            "desbriere-annexes 183",
+            "james3 386",
+            "fraser 58",
+            "ferrer 127",
+            "navchron14 434",
+            "desbriere 225"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1767",
+          "sources": [
+            "naufragios 201",
+            "threedecks:San Francisco de Asis (1767)",
+            "wp-es:San Francisco de Asís (1767)"
+          ],
+          "confidence": "high",
+          "note": "Threedecks and WP-ES give 15 March 1767."
+        },
+        {
+          "field": "launched.place",
+          "value": "Guarnizo",
+          "sources": [
+            "naufragios 201",
+            "threedecks:San Francisco de Asis (1767)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "Luis de Flores; full form Luis Antonio Flórez y Pereyra",
+          "sources": [
+            "desbriere-annexes 101",
+            "james3 386",
+            "ferrer 127",
+            "ferrer 165",
+            "naufragios 201",
+            "navchron14 434",
+            "threedecks:San Francisco de Asis (1767)"
+          ],
+          "confidence": "high",
+          "note": "The full form rests on threedecks and WP-EN only (medium); the short form is in every period source."
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitán de navío",
+          "sources": [
+            "naufragios 201",
+            "ferrer 165",
+            "threedecks:San Francisco de Asis (1767)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "no officer casualties in the ship",
+          "sources": ["desbriere 225"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "station.formation",
+          "value": "allied line",
+          "sources": ["desbriere-annexes 124", "james3 389"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "8 of 33",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 389",
+            "troude3 374",
+            "fraser 102",
+            "ferrer 137"
+          ],
+          "confidence": "medium",
+          "note": "Counted from the Neptuno after the wear (James lists the line from the other end). The lists are not independent: Troude gives his order as Prigny's, James cites Dumas's Précis, and Desbrière's table is Prigny's order corrected from the journals. Desbrière's text (171 n. 4) implies 7th; see variants."
+        },
+        {
+          "field": "station.squadron",
+          "value": "3rd squadron (Dumanoir)",
+          "sources": [
+            "desbriere-annexes 124",
+            "desbriere-annexes 183",
+            "fraser 58",
+            "ferrer 127"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "passed between the Rayo and the Héros after the wear; to leeward near the Mont-Blanc and San Agustín about noon",
+          "sources": ["desbriere 171", "desbriere-annexes 124"],
+          "confidence": "medium",
+          "note": "Both readings come from Desbrière (one citing her report, one his table)."
+        },
+        {
+          "field": "battle.summary",
+          "value": "brief exchange with the Britannia and other British ships after the van turned",
+          "sources": ["james3 433-434", "troude3 396"],
+          "confidence": "medium"
+        },
+        {
+          "field": "battle.summary",
+          "value": "joined Gravina's flagship at about 5 p.m.",
+          "sources": ["desbriere 205", "desbriere-esp 381"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["desbriere 219", "ferrer 165", "troude3 396"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "5",
+          "sources": ["desbriere 225", "ferrer 165", "fraser 296"],
+          "confidence": "high",
+          "note": "Fraser gives only the total of 17."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "12",
+          "sources": ["desbriere 225", "ferrer 165", "fraser 296"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "anchored off Cádiz on the night of the 21st; in the bay on the 22nd",
+          "sources": [
+            "desbriere-esp 386",
+            "desbriere-annexes 370-371",
+            "james3 452"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "sailed in Cosmao's sortie of 23 October",
+          "sources": [
+            "james3 455",
+            "desbriere-esp 388",
+            "ferrer 178",
+            "naufragios 197",
+            "troude3 398"
+          ],
+          "confidence": "high",
+          "note": "Fraser 305 and Clowes 162 repeat James."
+        },
+        {
+          "field": "storm.result",
+          "value": "lost-in-sortie: parted her cables after the sortie and was wrecked in Cádiz Bay",
+          "sources": [
+            "james3 456",
+            "naufragios 198",
+            "clowes5 163",
+            "desbriere 225"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "sortie 23 Oct; stranded by dawn 24 Oct",
+          "sources": ["naufragios 198", "james3 455-456"],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.place",
+          "value": "near the Castillo de Santa Catalina, El Puerto de Santa María",
+          "sources": ["naufragios 198", "james3 456", "nicolas7 295"],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.summary",
+          "value": "22 men of the San Francisco de Asís and the Neptuno together drowned trying to reach the boats; the Neptuno's captain put his own ship's drowned at about twenty",
+          "sources": ["naufragios 198-199", "desbriere-esp 363"],
+          "confidence": "medium",
+          "note": "The 22 is single source (Naufragios) and covers both ships; Valdés's figure for the Neptuno suggests that few of them came from the San Francisco."
+        },
+        {
+          "field": "storm.summary",
+          "value": "dismasted at the mouth of the harbour on the 23rd and ran ashore",
+          "sources": ["nicolas7 294", "naufragios 198"],
+          "confidence": "medium",
+          "note": "A Spanish list of the ships that came into port (Egerton MSS 382, printed in English by Nicolas) is the only witness for the dismasting; Naufragios confirms the stranding."
+        }
+      ],
+      "variants": [
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "8 (Mont-Blanc, San Francisco de Asís, San Agustín; the Rayo counted in the van, 4th in the table, James, Troude and Ferrer, 5th in Fraser)",
+              "sources": [
+                "desbriere-annexes 124",
+                "james3 389",
+                "troude3 374",
+                "fraser 102",
+                "ferrer 137"
+              ]
+            },
+            {
+              "value": "7 (the Rayo astern of her and later near the Héros)",
+              "sources": ["desbriere 171"]
+            },
+            {
+              "value": "6 (the order of 6 October)",
+              "sources": ["desbriere-annexes 124"]
+            }
+          ],
+          "chosen": "8",
+          "why": "Five lists agree, but they are not independent: Troude gives Prigny's order, James cites Dumas's Précis, Desbrière's table starts from Prigny, and Fraser follows James (he puts the Formidable 4th and the Rayo 5th, which does not move her). Desbrière's 7 is his own inference from her report (which he cites but does not print) that she passed between the Rayo and the Héros after the wear. The difference is one place inside a clump of ships to leeward; the allied formation group should settle the van order once for all groups."
+        },
+        {
+          "field": "storm.date",
+          "readings": [
+            {
+              "value": "22 October, while trying to retake prizes",
+              "sources": ["ferrer 165"]
+            },
+            {
+              "value": "23 October (a Spanish list: dismasted at the harbour mouth on the 23rd and ran ashore)",
+              "sources": [
+                "threedecks:San Francisco de Asis (1767)",
+                "wp-es:San Francisco de Asís (1767)",
+                "nicolas7 294"
+              ]
+            },
+            {
+              "value": "night of 23-24 October, after the sortie (found ashore at dawn on the 24th)",
+              "sources": ["naufragios 198", "james3 456", "clowes5 163"]
+            }
+          ],
+          "chosen": "night of 23-24 October",
+          "why": "Naufragios works from the official records and agrees with James and Clowes that she was lost after sailing on the 23rd; the Spanish list's 'on the 23rd' fits a dismasting that day followed by stranding in the night. Ferrer's 22nd contradicts his own list of the ships of the sortie (ferrer 178)."
+        },
+        {
+          "field": "storm.place",
+          "readings": [
+            {
+              "value": "near Rota",
+              "sources": ["navchron14 434"]
+            },
+            {
+              "value": "Cádiz Bay near Fort Santa Catalina",
+              "sources": ["james3 456", "naufragios 198"]
+            },
+            {
+              "value": "the beach of Santa María; run aground near Puerto de Santa María",
+              "sources": ["ferrer 165", "nicolas7 295"]
+            }
+          ],
+          "chosen": "near the Castillo de Santa Catalina, El Puerto de Santa María",
+          "why": "The Spanish official account is specific and is matched by James. Collingwood's list (one document, printed in the Naval Chronicle and again by Nicolas, nicolas7 221) was written from offshore. Ferrer's beach of Santa María and the Spanish account of the fleet in Egerton MSS 382 (nicolas7 295) describe the same stretch of shore."
+        }
+      ],
+      "notFound": [
+        "Full formal name: none found beyond San Francisco de Asís (Desbrière, James, Ferrer, threedecks, WP-ES).",
+        "Guns actually carried in October 1805: no Spanish state of her armament found in Desbrière, Ferrer or Fraser; threedecks has only an 1803 list.",
+        "Her own report, cited by Desbrière (p. 171 n. 4), is not printed in his Spanish supplement; not read.",
+        "Which British ships besides the Britannia exchanged fire with her: not identified in the sources read."
+      ]
+    },
+    {
+      "id": "san-agustin",
+      "name": "San Agustín",
+      "nameFull": null,
+      "nation": "ES",
+      "kind": "ship-of-the-line",
+      "rate": "navío de 74 (two-decker; a third rate by British reckoning)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": 84,
+        "note": "Carried: threedecks lists for 21 Oct 1805 64 guns (28 x 36-pdr, 30 x 18-pdr, 6 x 8-pdr) and 20 obuses (10 x 30-pdr, 6 x 24-pdr, 4 x 4-pdr); WP-ES gives the same list with six 4-pdr obuses (86). Modern compilations only, not checked against a Spanish state."
+      },
+      "launched": {
+        "year": 1768,
+        "place": "Guarnizo (Santander)"
+      },
+      "captain": {
+        "name": "Felipe Jado Cajigal (also written Xado Cagigal; Felipe Antonio Jado de Cagigal)",
+        "rank": "brigadier (commodore)",
+        "note": "Wounded, chiefly in the head, and taken prisoner; three days later moved with his second to the Dreadnought, and reached Cádiz by way of Gibraltar (his report of 13 Nov 1805). His second, capitán de fragata José Brandariz, was also wounded. Troude and Magendie's French list wrongly say he was killed."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 9,
+        "of": 33,
+        "squadron": "1st squadron (Villeneuve)",
+        "note": "Her own report puts her at the head of the centre, ahead of the Santísima Trinidad. Desbrière concludes she had sagged to leeward, since the Héros lay on the Bucentaure's bow at noon. Every reconstruction read gives 9. She was the last ship of her squadron in the natural order of 6 October, and so its leading ship after the wear."
+      },
+      "battle": {
+        "summary": "She opened fire as Nelson's column ran along the van towards the centre. When the Santísima Trinidad was overwhelmed she bore away to support her and engaged British three-deckers; about 3 to 3.30 p.m. the Leviathan shot away her mizzen mast with a raking broadside at close range, ran aboard her, and a party led by the Leviathan's third lieutenant, John Baldwin, carried her. Her captain's report says she beat off two boarding attempts and gave way only at the third, after more than five hours.",
+        "result": "captured",
+        "struck": "About 3.30 p.m. by the Leviathan's log (about 3 p.m. in James), carried by boarding by HMS Leviathan; her captain's report puts her surrender after 5.30 p.m.",
+        "killed": 184,
+        "wounded": 201,
+        "casualtyNote": "Desbrière's Spanish table: officers 4 killed and 1 wounded, men 180 killed and 200 wounded. The men's figures are Cajigal's own estimate (about 180 dead and 200 wounded out of 711); his letter names one officer killed and four wounded (himself, his second and two others), the reverse of the table's split. Fraser repeats 180 and 200; WP-EN has 181 and 201. The table's columns are headed 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks that followed. Here the figures rest on the captain's estimate for the battle."
+      },
+      "storm": {
+        "summary": "In British hands she lost all her masts and the bowsprit on the night of the battle and leaked heavily; the Leviathan towed her, and on the 23rd the Bellerophon. The Orion and Leviathan took off her people on 27-28 October, and the empty hull was then set on fire by the Leviathan and blew up.",
+        "result": "burnt",
+        "date": "29 Oct 1805, evening (Ajax's log and Cajigal); the Leviathan's log as printed dates it 30 Oct",
+        "place": "at anchor off the coast between Cádiz and Sanlúcar"
+      },
+      "afterwards": null,
+      "facts": [
+        {
+          "field": "name",
+          "value": "San Agustín (British sources: San Augustin)",
+          "sources": [
+            "desbriere-annexes 124",
+            "ferrer 127",
+            "james3 386",
+            "navchron14 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "ES",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "navío de 74, two-decker",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 386",
+            "fraser 57",
+            "ferrer 127"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "threedecks:San Agustín (1768)",
+            "wp-es:San Agustín (1768)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes 124",
+            "desbriere-annexes 183",
+            "james3 386",
+            "fraser 57",
+            "ferrer 127",
+            "navchron14 434",
+            "desbriere 225"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.carried",
+          "value": "84",
+          "sources": [
+            "threedecks:San Agustín (1768)",
+            "wp-es:San Agustín (1768)"
+          ],
+          "confidence": "low",
+          "note": "WP-ES totals 86; both are modern compilations, probably from the same Spanish data."
+        },
+        {
+          "field": "launched.year",
+          "value": "1768",
+          "sources": [
+            "threedecks:San Agustín (1768)",
+            "wp-es:San Agustín (1768)"
+          ],
+          "confidence": "medium",
+          "note": "Both give 9 December 1768; no period source for the date was found."
+        },
+        {
+          "field": "launched.place",
+          "value": "Guarnizo",
+          "sources": [
+            "threedecks:San Agustín (1768)",
+            "wp-es:San Agustín (1768)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Felipe Jado Cajigal",
+          "sources": [
+            "desbriere-esp 363",
+            "ferrer 127",
+            "ferrer 164",
+            "james3 386",
+            "navchron14 434",
+            "threedecks:San Agustín (1768)"
+          ],
+          "confidence": "high",
+          "note": "He signs 'Felipe Jado Cajigal' (Desbrière) and 'Felipe Cajigal' (Ferrer)."
+        },
+        {
+          "field": "captain.rank",
+          "value": "brigadier",
+          "sources": [
+            "ferrer 168",
+            "desbriere 225",
+            "navchron14 434",
+            "threedecks:San Agustín (1768)",
+            "nicolas7 292"
+          ],
+          "confidence": "high",
+          "note": "Nicolas prints, from the Madrid Gazette of 12 Nov 1805, a Spanish list that places him among the commodores (brigadieres)."
+        },
+        {
+          "field": "captain.note",
+          "value": "wounded, taken prisoner",
+          "sources": [
+            "ferrer 163-164",
+            "desbriere 225",
+            "ferrer 168",
+            "nicolas7 292"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "moved to the Dreadnought after three days, reached Cádiz via Gibraltar",
+          "sources": ["ferrer 164"],
+          "confidence": "medium",
+          "note": "single source (his own report)"
+        },
+        {
+          "field": "station.formation",
+          "value": "allied line",
+          "sources": ["desbriere-annexes 124", "james3 389"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "9 of 33",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 389",
+            "troude3 374",
+            "fraser 102",
+            "ferrer 137",
+            "desbriere-esp 362"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "1st squadron (Villeneuve)",
+          "sources": ["desbriere-annexes 124", "fraser 57", "ferrer 127"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "head of the centre ahead of the Trinidad; fallen somewhat to leeward",
+          "sources": ["desbriere-esp 362", "desbriere 171"],
+          "confidence": "medium"
+        },
+        {
+          "field": "battle.summary",
+          "value": "opened fire on Nelson's column passing along the van; bore away to support the Santísima Trinidad",
+          "sources": ["desbriere-esp 362", "ferrer 163"],
+          "confidence": "medium",
+          "note": "Ferrer prints the same report; one witness."
+        },
+        {
+          "field": "battle.summary",
+          "value": "mizzen mast shot away; laid aboard and carried by the Leviathan",
+          "sources": [
+            "nrs2 267",
+            "james3 430",
+            "troude3 395-396",
+            "desbriere 225"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "captured",
+          "sources": ["navchron14 434", "desbriere 225", "james3 430"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.struck",
+          "value": "about 3.30 p.m. (Leviathan's log) to HMS Leviathan",
+          "sources": ["nrs2 267", "james3 430"],
+          "confidence": "medium",
+          "note": "Time disputed; see variants."
+        },
+        {
+          "field": "battle.killed",
+          "value": "184",
+          "sources": ["desbriere 225", "fraser 296", "ferrer 164"],
+          "confidence": "low",
+          "note": "Round figures estimated by the captain; Fraser and Ferrer give the men only (180)."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "201",
+          "sources": ["desbriere 225", "fraser 296", "ferrer 164"],
+          "confidence": "low"
+        },
+        {
+          "field": "storm.summary",
+          "value": "all masts and the bowsprit fell on the night after the battle",
+          "sources": ["ferrer 164"],
+          "confidence": "medium",
+          "note": "single source (captain's report)"
+        },
+        {
+          "field": "storm.summary",
+          "value": "towed by the Leviathan, and by the Bellerophon on the 23rd",
+          "sources": ["nrs2 267-268", "nrs2 274"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "prisoners taken off by the Orion and Leviathan on 27-28 October",
+          "sources": ["nrs2 269", "nrs2 281-282", "fraser 310"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "burnt by the Leviathan",
+          "sources": [
+            "navchron14 434",
+            "nrs2 269",
+            "nrs2 290",
+            "james3 457",
+            "ferrer 164"
+          ],
+          "confidence": "high",
+          "note": "Desbrière's table (desbriere 225) sums her up as dismasted of the fore and mizzen masts, taken and burnt."
+        },
+        {
+          "field": "storm.date",
+          "value": "29 October, evening",
+          "sources": ["nrs2 290", "ferrer 164"],
+          "confidence": "medium",
+          "note": "See variants."
+        },
+        {
+          "field": "storm.place",
+          "value": "at anchor off the coast between Cádiz and Sanlúcar",
+          "sources": ["james3 457", "ferrer 164"],
+          "confidence": "low",
+          "note": "James places the remaining prizes at anchor between Cádiz and six leagues west of Sanlúcar; Cajigal says only that she hung on off the coast."
+        },
+        {
+          "field": "captain.note",
+          "value": "his second, capitán de fragata José Brandariz (Brandaris in Nicolas), wounded",
+          "sources": ["nicolas7 293", "ferrer 168", "ferrer 164"],
+          "confidence": "high",
+          "note": "Nicolas's Spanish list ties him to the San Agustín; Ferrer lists him among the wounded capitanes de fragata; Cajigal's report says his second was wounded."
+        },
+        {
+          "field": "battle.summary",
+          "value": "boarding party led by Lieutenant John Baldwin, third of the Leviathan; the first lieutenant, Eyles Mounsher, was the first man aboard",
+          "sources": ["james3 430", "roll 192"],
+          "confidence": "medium",
+          "note": "The Trafalgar Roll (1913) names Baldwin among the boarders and may follow James; Mounsher as the first man aboard is in the Roll only (single source). The Leviathan's log (nrs2 267) names no officer."
+        },
+        {
+          "field": "battle.summary",
+          "value": "by Ferrer's account she fired the first gun of the battle, at about 11.45, and the shot fell short",
+          "sources": ["ferrer 138", "ferrer 158"],
+          "confidence": "low",
+          "note": "single source: both passages go back to the manuscript notes of Ferrer's father, who served in the Monarca. Not used in the summary."
+        }
+      ],
+      "variants": [
+        {
+          "field": "guns.rated",
+          "readings": [
+            {
+              "value": "74",
+              "sources": [
+                "desbriere-annexes 124",
+                "james3 386",
+                "fraser 57",
+                "ferrer 127",
+                "navchron14 434"
+              ]
+            },
+            {
+              "value": "80",
+              "sources": [
+                "relacion1851 13",
+                "todoavante:Trafalgar O.B. 21/X/1805"
+              ]
+            }
+          ],
+          "chosen": "74",
+          "why": "Every official and careful period source agrees on 74. The 80 is found only in the short 1851 relación (error-prone: it also misnames the Neptuno's captain) and in a modern Spanish web list that also inflates the San Justo and Montañés and is probably derivative."
+        },
+        {
+          "field": "battle.struck",
+          "readings": [
+            {
+              "value": "about 3 p.m.",
+              "sources": ["james3 430", "troude3 395"]
+            },
+            {
+              "value": "about 3.30 p.m., carried by boarding",
+              "sources": ["nrs2 267"]
+            },
+            {
+              "value": "about 4 p.m., seen from the brig Furet: dismasted of her mizzen and taken by boarding",
+              "sources": ["desbriere-annexes 175"]
+            },
+            {
+              "value": "after 5.30 p.m., after more than five hours' fighting and three boarding attempts",
+              "sources": ["desbriere-esp 363", "ferrer 163-164"]
+            }
+          ],
+          "chosen": "about 3.30 p.m. by the Leviathan's clock, with the captain's later time recorded",
+          "why": "The captor's log is a contemporary record; Cajigal wrote weeks later while recovering from head wounds, and his end-time may include resistance after the first boarding."
+        },
+        {
+          "field": "captain.note",
+          "readings": [
+            {
+              "value": "wounded",
+              "sources": [
+                "ferrer 163-164",
+                "desbriere 225",
+                "ferrer 168",
+                "nicolas7 292"
+              ]
+            },
+            {
+              "value": "killed",
+              "sources": ["troude3 395-396", "desbriere-annexes 183"]
+            }
+          ],
+          "chosen": "wounded",
+          "why": "He wrote the ship's report himself on 13 Nov 1805."
+        },
+        {
+          "field": "captain.rank",
+          "readings": [
+            {
+              "value": "brigadier",
+              "sources": [
+                "ferrer 168",
+                "desbriere 225",
+                "navchron14 434",
+                "threedecks:San Agustín (1768)",
+                "nicolas7 292"
+              ]
+            },
+            {
+              "value": "capitán de navío / Captain",
+              "sources": ["ferrer 158", "james3 386", "fraser 57"]
+            }
+          ],
+          "chosen": "brigadier",
+          "why": "Collingwood's list, the Spanish table and Ferrer's official list of wounded chiefs agree; the Monarca veteran quoted by Ferrer and the English lists use the lower or generic rank."
+        },
+        {
+          "field": "storm.date",
+          "readings": [
+            {
+              "value": "29 October",
+              "sources": ["nrs2 290", "ferrer 164", "wp-es:San Agustín (1768)"]
+            },
+            {
+              "value": "30 October (about 8, she blew up)",
+              "sources": [
+                "nrs2 269",
+                "fraser 310",
+                "threedecks:San Agustín (1768)"
+              ]
+            },
+            {
+              "value": "between 28 and 30 October",
+              "sources": ["james3 457", "clowes5 163"]
+            }
+          ],
+          "chosen": "29 October, evening",
+          "why": "Two independent witnesses (the Ajax's log, p.m. of the 29th, and Cajigal) agree; the Leviathan's undated entry may reflect the old noon-to-noon ship's day, which would put 8 p.m. on the 29th under the 30th."
+        },
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "184 killed, 201 wounded (officers included)",
+              "sources": ["desbriere 225"]
+            },
+            {
+              "value": "180 killed, 200 wounded",
+              "sources": ["fraser 296", "ferrer 164"]
+            },
+            {
+              "value": "181 killed, 201 wounded",
+              "sources": ["wp-en:Order of battle of the Battle of Trafalgar"]
+            }
+          ],
+          "chosen": "184 and 201",
+          "why": "The table adds the officers to the captain's estimate for the men; all readings derive from his approximate return."
+        },
+        {
+          "field": "battle.summary",
+          "readings": [
+            {
+              "value": "her first firing, on Nelson's column, lasted until about 2.30 p.m.",
+              "sources": ["ferrer 163"]
+            },
+            {
+              "value": "her first firing lasted until about 3 p.m.",
+              "sources": ["desbriere-esp 362"]
+            }
+          ],
+          "chosen": "about 2.30 to 3 p.m.",
+          "why": "Two printings of the same report of 13 Nov 1805 differ (Desbrière from the Cádiz archive, Ferrer from another copy); nothing decides between them, so the summary gives no clock time for it."
+        },
+        {
+          "field": "battle.summary",
+          "readings": [
+            {
+              "value": "after the raking broadside the Leviathan's boarders carried her without further opposition",
+              "sources": ["james3 430", "roll 190"]
+            },
+            {
+              "value": "two boarding attempts were beaten off and she yielded only at the third",
+              "sources": ["desbriere-esp 363", "ferrer 163"]
+            }
+          ],
+          "chosen": "carried by the Leviathan's boarders, with the captain's account of repulsed boardings given as his",
+          "why": "James writes from the British side and the Roll probably follows him; Cajigal's is the only Spanish account. The Leviathan's log (nrs2 267) says only that she laid the San Agustín aboard and carried her, so neither reading can be set aside."
+        }
+      ],
+      "notFound": [
+        "Full formal name: none found beyond San Agustín.",
+        "Exact place where she was burnt: no position found in the logs read."
+      ]
+    },
+    {
+      "id": "san-leandro",
+      "name": "San Leandro",
+      "nameFull": null,
+      "nation": "ES",
+      "kind": "ship-of-the-line",
+      "rate": "navío de 64 (two-decker; the smallest ship in the allied line)",
+      "decks": 2,
+      "guns": {
+        "rated": 64,
+        "carried": 75,
+        "note": "Carried: 64 guns (26 x 24-pdr, 28 x 18-pdr, 10 x 8-pdr) plus one 32-pdr obús, six 32-pdr carronades and four 4-pdr pedreros or obuses (threedecks, WP-ES). Modern compilations, not checked against a Spanish state."
+      },
+      "launched": {
+        "year": 1787,
+        "place": "Ferrol (Esteiro yard)"
+      },
+      "captain": {
+        "name": "José de Quevedo (José Cayetano García de Quevedo y Chiesa)",
+        "rank": "capitán de navío (captain)",
+        "note": null
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 15,
+        "of": 33,
+        "squadron": "1st squadron (Villeneuve)",
+        "note": "At dawn she worked to reach her station between the Neptune and the Redoutable. About noon she lay a little to leeward of the Neptune, within hail of the Bucentaure, Redoutable and San Justo, while the Redoutable had closed up under the Bucentaure's stern. Desbrière's table, Fraser and Ferrer give 15; James and Troude give 14; her place in the order of 6 October was 13."
+      },
+      "battle": {
+        "summary": "From her place to leeward she fired on the Royal Sovereign as Collingwood came alongside the Santa Ana, then luffed up to engage the Victory and the British ships gathered to leeward of the Bucentaure and Santísima Trinidad, yawing to avoid being raked. With her sails and rigging cut up and her main and fore masts hit, at about 4.30 p.m. she bore away towards the Príncipe de Asturias, firing in passing at the dismasted Belleisle, and joined Gravina, though she was too damaged to give his flagship the tow he asked for.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 8,
+        "wounded": 22,
+        "casualtyNote": "Captain Quevedo's report: 8 killed, 22 wounded. Desbrière's table: men 8 killed and 20 wounded, officers 2 wounded. Ferrer the same; Fraser gives the published total of 30 out of 606. The table's columns are headed 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks that followed. For this ship the table matches the captain's battle report."
+      },
+      "storm": {
+        "summary": "She anchored off Cádiz with Gravina on the night of the 21st and lay in the bay on the 22nd. That afternoon, at anchor, a heavy squall brought down her main and mizzen masts. She was not fit for Cosmao's sortie on the 23rd and stayed in port; she was later refitted at La Carraca.",
+        "result": "reached-cadiz",
+        "date": "22 Oct 1805",
+        "place": "Cádiz Bay"
+      },
+      "afterwards": "Present when Rosily's French squadron was taken at Cádiz in June 1808; her end is reported differently (struck off at Havana in 1813, or wrecked in 1814).",
+      "facts": [
+        {
+          "field": "name",
+          "value": "San Leandro",
+          "sources": [
+            "desbriere-esp 367",
+            "james3 386",
+            "ferrer 126",
+            "navchron14 435"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "ES",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "navío de 64, two-decker",
+          "sources": [
+            "desbriere 134",
+            "desbriere-annexes 124",
+            "james3 386",
+            "fraser 57",
+            "ferrer 126"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "threedecks:San Leandro (1787)",
+            "wp-es:San Leandro (1787)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "guns.rated",
+          "value": "64",
+          "sources": [
+            "desbriere 134",
+            "desbriere-annexes 124",
+            "desbriere-annexes 183",
+            "desbriere 225",
+            "james3 386",
+            "fraser 57",
+            "ferrer 126",
+            "navchron14 435"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.carried",
+          "value": "75",
+          "sources": [
+            "threedecks:San Leandro (1787)",
+            "wp-es:San Leandro (1787)"
+          ],
+          "confidence": "medium",
+          "note": "The two agree piece by piece but are not independent."
+        },
+        {
+          "field": "launched.year",
+          "value": "1787",
+          "sources": [
+            "desbriere 134",
+            "threedecks:San Leandro (1787)",
+            "wp-es:San Leandro (1787)"
+          ],
+          "confidence": "high",
+          "note": "Day differs: 3 Nov (threedecks) or 27 Nov 1787 (WP-ES)."
+        },
+        {
+          "field": "launched.place",
+          "value": "Ferrol",
+          "sources": [
+            "threedecks:San Leandro (1787)",
+            "wp-es:San Leandro (1787)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "José de Quevedo; full form José Cayetano García de Quevedo y Chiesa",
+          "sources": [
+            "desbriere-esp 368",
+            "desbriere-annexes 101",
+            "james3 386",
+            "ferrer 126",
+            "navchron14 435",
+            "threedecks:San Leandro (1787)"
+          ],
+          "confidence": "high",
+          "note": "Full form from threedecks only (WP-ES: Quevedo y Chieza); medium for the full form."
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitán de navío",
+          "sources": [
+            "fraser 57",
+            "threedecks:San Leandro (1787)",
+            "wp-es:San Leandro (1787)"
+          ],
+          "confidence": "medium",
+          "note": "Fraser has 'Captain', the English equivalent."
+        },
+        {
+          "field": "station.formation",
+          "value": "allied line",
+          "sources": ["desbriere-annexes 124", "james3 389"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "15 of 33",
+          "sources": [
+            "desbriere-annexes 124",
+            "fraser 102",
+            "ferrer 137",
+            "desbriere 172",
+            "james3 398"
+          ],
+          "confidence": "medium",
+          "note": "James and Troude list her 14th; see variants."
+        },
+        {
+          "field": "station.squadron",
+          "value": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere-annexes 124",
+            "fraser 57",
+            "ferrer 126",
+            "desbriere-esp 367"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "to leeward near the Neptune, within hail of the Bucentaure, Redoutable and San Justo",
+          "sources": ["desbriere-esp 367", "desbriere 172", "fraser 100"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "fired on the Royal Sovereign from ahead and to leeward",
+          "sources": ["james3 395", "desbriere 210", "desbriere-esp 367"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "engaged Nelson's flagship and the ships with her to leeward of the Bucentaure and Trinidad",
+          "sources": ["desbriere-esp 367-368", "desbriere 209"],
+          "confidence": "medium"
+        },
+        {
+          "field": "battle.summary",
+          "value": "joined Gravina about 4 to 4.30 p.m.; could not tow the Príncipe",
+          "sources": [
+            "desbriere-esp 368",
+            "desbriere 210",
+            "desbriere-esp 386"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "passing fire on the Belleisle with the San Justo",
+          "sources": ["james3 407"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["navchron14 435", "desbriere 225", "ferrer 168"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "8",
+          "sources": [
+            "desbriere-esp 368",
+            "desbriere 225",
+            "ferrer 162",
+            "fraser 296"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "22",
+          "sources": [
+            "desbriere-esp 368",
+            "desbriere 225",
+            "ferrer 162",
+            "fraser 296"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "anchored off Cádiz on the 21st; in the bay with Gravina on the 22nd",
+          "sources": ["desbriere-esp 386", "desbriere 205"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "main and mizzen masts fell at anchor on 22 October",
+          "sources": [
+            "desbriere-annexes 176",
+            "desbriere-esp 387",
+            "desbriere-annexes 370",
+            "nicolas7 294",
+            "james3 455"
+          ],
+          "confidence": "high",
+          "note": "The brig Furet's report names her (desbriere-annexes 176); so does the Príncipe's diary (2 p.m.); the Argus saw an unnamed Spanish ship at anchor lose these masts after 12.30. See variants for the masts and time."
+        },
+        {
+          "field": "storm.summary",
+          "value": "not in the sortie of 23 October",
+          "sources": ["james3 455", "ferrer 178", "naufragios 197"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "refitted at La Carraca",
+          "sources": ["ferrer 168", "wp-es:San Leandro (1787)"],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.result",
+          "value": "reached-cadiz",
+          "sources": ["navchron14 435", "desbriere 225"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "22 October 1805",
+          "sources": [
+            "desbriere-esp 386-387",
+            "desbriere-annexes 370",
+            "desbriere-annexes 176"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "Cádiz Bay",
+          "sources": ["desbriere-esp 386", "desbriere 225"],
+          "confidence": "high"
+        },
+        {
+          "field": "afterwards",
+          "value": "present at the taking of Rosily's squadron, Cádiz, June 1808",
+          "sources": [
+            "threedecks:San Leandro (1787)",
+            "wp-es:San Leandro (1787)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "afterwards",
+          "value": "end: struck off at Havana 1813 or wrecked 1814",
+          "sources": [
+            "wp-es:San Leandro (1787)",
+            "threedecks:San Leandro (1787)"
+          ],
+          "confidence": "low",
+          "note": "The two disagree; left open."
+        }
+      ],
+      "variants": [
+        {
+          "field": "guns.rated",
+          "readings": [
+            {
+              "value": "64",
+              "sources": [
+                "desbriere 134",
+                "desbriere-annexes 124",
+                "desbriere-annexes 183",
+                "james3 386",
+                "fraser 57",
+                "ferrer 126",
+                "navchron14 435"
+              ]
+            },
+            {
+              "value": "74",
+              "sources": [
+                "relacion1851 14",
+                "todoavante:Trafalgar O.B. 21/X/1805"
+              ]
+            }
+          ],
+          "chosen": "64",
+          "why": "The French line of battle, Magendie's table, Collingwood's list, James, Fraser and Ferrer all rate her 64. The 74 comes from the short 1851 relación and a modern Spanish web list; WP-ES says she was credited as a 74 at Trafalgar, which is probably the origin of the variant. With obuses and carronades she carried 75 pieces."
+        },
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "13 (the order of 6 October: Bucentaure, Neptune, San Leandro, Redoutable)",
+              "sources": ["desbriere-annexes 124"]
+            },
+            {
+              "value": "14 (Neptune, San Leandro, Redoutable)",
+              "sources": ["james3 389", "troude3 374"]
+            },
+            {
+              "value": "15 (Neptune, Redoutable, San Leandro)",
+              "sources": ["desbriere-annexes 124", "fraser 102", "ferrer 137"]
+            }
+          ],
+          "chosen": "15",
+          "why": "Lucas says the Redoutable closed up until her bowsprit touched the Bucentaure's stern (desbriere 172), her own report puts her to leeward within hail of the Bucentaure, Redoutable and San Justo (desbriere-esp 367), and James himself says the Redoutable came up from her station astern of the San Leandro (james3 398). Fourteen is Prigny's order as Troude prints it (troude3 374 n.) and as James gives it from Dumas's Précis; Desbrière's table corrects it from the journals. Thirteen was her nominal place. Ferrer's centre is not the nominal order, so he counts as a separate witness here."
+        },
+        {
+          "field": "storm.summary",
+          "readings": [
+            {
+              "value": "main and mizzen masts lost at anchor",
+              "sources": [
+                "desbriere-annexes 176",
+                "desbriere-esp 387",
+                "desbriere-annexes 370",
+                "nicolas7 294",
+                "james3 455"
+              ]
+            },
+            {
+              "value": "main and fore masts lost",
+              "sources": ["desbriere 225"]
+            },
+            {
+              "value": "all three masts and the bowsprit lost",
+              "sources": ["nicolas7 295"]
+            }
+          ],
+          "chosen": "main and mizzen",
+          "why": "Three eyewitness journals (the Furet, the Príncipe de Asturias and the Argus), a Spanish list of the ships that came into port and James agree on main and mizzen. Desbrière's table and another Spanish account of the fleet (Egerton MSS 382 no. 31, printed by Nicolas) stand alone."
+        },
+        {
+          "field": "storm.date",
+          "readings": [
+            {
+              "value": "soon after anchoring on the night of the 21st",
+              "sources": ["james3 455"]
+            },
+            {
+              "value": "22 October in the afternoon: after 12.30 p.m. (Argus), about 2 p.m. (Príncipe de Asturias), in the entry for 4 p.m. (Furet)",
+              "sources": [
+                "desbriere-annexes 370",
+                "desbriere-esp 387",
+                "desbriere-annexes 176"
+              ]
+            }
+          ],
+          "chosen": "afternoon of 22 October",
+          "why": "Three eyewitness journals place it on the afternoon of the 22nd; their clocks and the way they group their entries differ by up to a few hours."
+        }
+      ],
+      "notFound": [
+        "Full formal name: none found beyond San Leandro.",
+        "Her exact time of anchoring and entry into the bay beyond the Príncipe's diary.",
+        "A primary record of her later fate (1813-14): not found; the two modern sources disagree."
+      ]
+    },
+    {
+      "id": "san-justo",
+      "name": "San Justo",
+      "nameFull": null,
+      "nation": "ES",
+      "kind": "ship-of-the-line",
+      "rate": "navío de 74 (two-decker; a third rate by British reckoning)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": 86,
+        "note": "Carried: threedecks (Oct 1805) lists 76 guns (28 x 24-pdr, 30 x 18-pdr, 18 x 8-pdr) plus six 28-pdr carronades and four 4-pdr obuses; WP-ES gives the same with one 32-pdr obús more (87). Modern compilations only."
+      },
+      "launched": {
+        "year": 1779,
+        "place": "Cartagena"
+      },
+      "captain": {
+        "name": "Miguel Gastón (Miguel Gastón de Iriarte y Navarrete)",
+        "rank": "capitán de navío (captain)",
+        "note": null
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 16,
+        "of": 33,
+        "squadron": "2nd squadron (Álava)",
+        "note": "Her post in the order of 6 October was between the Indomptable and the Intrépide. In the night she ran up to windward to fill a gap in the van; at dawn the fleet was in disorder, and after the wear she found herself in a crowd of ships near the Santa Ana. About noon she was well ahead of her own station and a little to leeward of the line, but to windward of the French Neptune, on that ship's port quarter within hail; passing her, she helped push the Neptune further to leeward. Desbrière's table, Fraser, James, Troude and Ferrer count her 16th, but her place along the line is disputed: her own report puts her next to the Santa Ana, and the San Leandro had her within hail, while Desbrière's text and plan and Magendie's sketch put her abreast the Bucentaure, ahead of the Neptune (about 13th). Low confidence; on a chart, to leeward between the Redoutable and the Santa Ana."
+      },
+      "battle": {
+        "summary": "Left to leeward of the line by the confused wear, she could fight only at intervals: she fired on the Royal Sovereign alongside the Santa Ana, helped rake the Téméraire with the Neptune and San Leandro, and gave the Belleisle a passing fire as she stood south towards Gravina. Late in the day she and the French Neptune came to the help of the hard-pressed Príncipe de Asturias, whose attackers drew off, and she then kept company with the flagship. She had no one killed and seven wounded.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 0,
+        "wounded": 7,
+        "casualtyNote": "Gastón's report, Desbrière's table, Ferrer and Fraser agree: none killed, 7 wounded. WP-ES's 5 killed and 12 wounded are the San Francisco de Asís's figures. The table's columns are headed 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks that followed."
+      },
+      "storm": {
+        "summary": "She anchored off Cádiz with Gravina on the night of the 21st and lay in the bay on the 22nd. Spanish accounts based on the fleet's journal list her among the ships of the sortie of 23 October, and an officer of the Algésiras, anchored nearby, saw her sail after the Pluton, Neptune and Héros; Cosmao's report, James, Troude and the Príncipe's diary do not name her. She ended in Cádiz dismasted: Collingwood's list of early November says she had only her foremast standing, and a Spanish list that she had lost her masts.",
+        "result": "reached-cadiz",
+        "date": "22 Oct 1805 (sortie of 23 Oct per Spanish accounts)",
+        "place": "Cádiz Bay"
+      },
+      "afterwards": "Took part in the capture of Rosily's French squadron at Cádiz in June 1808; taken out of service at Cartagena about 1820 and broken up there in 1828 (one passage in WP-ES has her sinking in the harbour instead).",
+      "facts": [
+        {
+          "field": "name",
+          "value": "San Justo (Collingwood: San Juste)",
+          "sources": [
+            "desbriere-esp 368",
+            "james3 386",
+            "ferrer 126",
+            "navchron14 435"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "ES",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "navío de 74, two-decker",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 386",
+            "fraser 57",
+            "ferrer 126"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": ["threedecks:San Justo (1779)", "wp-es:San Justo (1779)"],
+          "confidence": "medium"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes 124",
+            "desbriere-annexes 183",
+            "desbriere 134",
+            "desbriere 225",
+            "james3 386",
+            "fraser 57",
+            "ferrer 126",
+            "navchron14 435"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.carried",
+          "value": "86",
+          "sources": ["threedecks:San Justo (1779)", "wp-es:San Justo (1779)"],
+          "confidence": "low",
+          "note": "86 or 87; not independent."
+        },
+        {
+          "field": "launched.year",
+          "value": "1779",
+          "sources": [
+            "desbriere 134",
+            "threedecks:San Justo (1779)",
+            "wp-es:San Justo (1779)"
+          ],
+          "confidence": "high",
+          "note": "Threedecks and WP-ES: 11 November 1779."
+        },
+        {
+          "field": "launched.place",
+          "value": "Cartagena",
+          "sources": ["threedecks:San Justo (1779)", "wp-es:San Justo (1779)"],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Miguel Gastón; full form Miguel Gastón de Iriarte y Navarrete",
+          "sources": [
+            "desbriere-esp 369",
+            "desbriere-annexes 101",
+            "james3 386",
+            "ferrer 126",
+            "ferrer 161",
+            "navchron14 435",
+            "threedecks:San Justo (1779)"
+          ],
+          "confidence": "high",
+          "note": "Full form medium (threedecks; WP-EN has Miguel María Gastón de Iriarte)."
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitán de navío",
+          "sources": [
+            "fraser 57",
+            "threedecks:San Justo (1779)",
+            "wp-es:San Justo (1779)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "station.formation",
+          "value": "allied line",
+          "sources": ["desbriere-annexes 124", "james3 389"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "16 of 33",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 389",
+            "troude3 374",
+            "fraser 102",
+            "ferrer 137"
+          ],
+          "confidence": "low",
+          "note": "The count of the table and the lists; her place along the line is disputed (about 13th to 16th): see the station note."
+        },
+        {
+          "field": "station.squadron",
+          "value": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere-annexes 124",
+            "fraser 57",
+            "ferrer 126",
+            "desbriere 171"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "night run to a gap in the van; after the wear crowded near the Santa Ana; at noon a little to leeward of the line but to windward of the Neptune, on her port quarter within hail",
+          "sources": ["desbriere-esp 368-369", "desbriere 171-172"],
+          "confidence": "medium",
+          "note": "Her own report and the Neptune's captain as quoted by Desbrière (desbriere 171: to windward, on the Neptune's port quarter); Desbrière (172) adds that she was still a little to leeward of the line."
+        },
+        {
+          "field": "battle.summary",
+          "value": "fired on the Royal Sovereign engaged with the Santa Ana",
+          "sources": ["desbriere-esp 369", "james3 395"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "raked the Téméraire with the Neptune and San Leandro",
+          "sources": ["desbriere 209"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "battle.summary",
+          "value": "came with the Neptune to the help of the Príncipe de Asturias",
+          "sources": [
+            "desbriere-esp 386",
+            "ferrer 141",
+            "ferrer 161",
+            "james3 439",
+            "fraser 244-245"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["navchron14 435", "desbriere 225", "ferrer 168"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "0",
+          "sources": [
+            "desbriere-esp 369",
+            "desbriere 225",
+            "ferrer 161",
+            "fraser 296"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "7",
+          "sources": [
+            "desbriere-esp 369",
+            "desbriere 225",
+            "ferrer 161",
+            "fraser 296"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "in the bay with Gravina's ships on the 22nd",
+          "sources": ["desbriere-esp 386", "desbriere-annexes 370-371"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "sailed in the sortie of 23 October",
+          "sources": ["ferrer 178", "naufragios 197"],
+          "confidence": "low",
+          "note": "Naufragios may follow Ferrer or the same journal; James and the Príncipe's diary leave her out. See variants."
+        },
+        {
+          "field": "storm.summary",
+          "value": "returned dismasted, foremast only",
+          "sources": ["navchron14 435", "nicolas7 294", "desbriere 225"],
+          "confidence": "medium",
+          "note": "Collingwood's list (Gazette of 27 Nov 1805; the same document is reprinted at nicolas7 221): she has a foremast only. A Spanish list of the ships in port (nicolas7 294) says she lost her masts; Desbrière's table says she came in dismasted like the San Leandro."
+        },
+        {
+          "field": "storm.result",
+          "value": "reached-cadiz",
+          "sources": ["navchron14 435", "desbriere 225"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "22 October",
+          "sources": ["desbriere-esp 386", "desbriere-annexes 370-371"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "Cádiz Bay",
+          "sources": ["desbriere-esp 386", "navchron14 435"],
+          "confidence": "high"
+        },
+        {
+          "field": "afterwards",
+          "value": "capture of Rosily's squadron, Cádiz, June 1808",
+          "sources": ["threedecks:San Justo (1779)", "wp-es:San Justo (1779)"],
+          "confidence": "medium",
+          "note": "Threedecks lists her at the action of 14 June 1808 without details; WP-ES says she took part in the capture."
+        },
+        {
+          "field": "afterwards",
+          "value": "out of service at Cartagena about 1820; broken up there in 1828 (WP-ES also says, in one passage, that she sank in the harbour)",
+          "sources": ["threedecks:San Justo (1779)", "wp-es:San Justo (1779)"],
+          "confidence": "low",
+          "note": "Two modern references; WP-ES contradicts itself on the end (infobox: broken up; body: sank)."
+        },
+        {
+          "field": "battle.summary",
+          "value": "passing fire on the Belleisle with the San Leandro as she stood south",
+          "sources": ["james3 407"],
+          "confidence": "medium",
+          "note": "single source"
+        }
+      ],
+      "variants": [
+        {
+          "field": "guns.rated",
+          "readings": [
+            {
+              "value": "74",
+              "sources": [
+                "desbriere-annexes 124",
+                "james3 386",
+                "fraser 57",
+                "ferrer 126",
+                "navchron14 435"
+              ]
+            },
+            {
+              "value": "70",
+              "sources": ["threedecks:San Justo (1779)"]
+            },
+            {
+              "value": "76",
+              "sources": [
+                "relacion1851 14",
+                "todoavante:Trafalgar O.B. 21/X/1805"
+              ]
+            }
+          ],
+          "chosen": "74",
+          "why": "All period lists rate her 74; 70 is threedecks' nominal design rating, and 76 appears only in the 1851 relación and a modern Spanish web list."
+        },
+        {
+          "field": "storm.summary",
+          "readings": [
+            {
+              "value": "in the sortie of 23 October",
+              "sources": [
+                "ferrer 178",
+                "naufragios 197",
+                "wp-es:San Justo (1779)"
+              ]
+            },
+            {
+              "value": "not named among the ships of the sortie",
+              "sources": ["james3 455", "desbriere-esp 388", "troude3 398"]
+            }
+          ],
+          "chosen": "probably in the sortie (low confidence)",
+          "why": "Ferrer says he follows the journal of the Spanish fleet's staff, and her loss of masts fits a sea-going sortie better than the anchorage; but James, Troude (who names Pluton, Héros, Neptune and San Francisco de Asís) and the Príncipe's diary do not name her."
+        },
+        {
+          "field": "storm.summary",
+          "readings": [
+            {
+              "value": "foremast only standing (main and mizzen gone)",
+              "sources": ["navchron14 435", "wp-es:San Justo (1779)"]
+            },
+            {
+              "value": "dismasted of main and fore masts ('Id.' after the San Leandro)",
+              "sources": ["desbriere 225"]
+            },
+            {
+              "value": "lost her masts (not specified)",
+              "sources": ["nicolas7 294"]
+            }
+          ],
+          "chosen": "foremast only",
+          "why": "Collingwood's list is contemporary and explicit; the table's 'Id.' may only mean that she too returned dismasted, and the Spanish list does not say which masts."
+        },
+        {
+          "field": "storm (sortie: French witnesses)",
+          "readings": [
+            {
+              "value": "sailed after the Pluton, Neptune and Héros, with the Rayo and San Francisco de Asís; she had offered the Algésiras a tow but got under way first",
+              "sources": ["desbriere-annexes 239 (Philibert, Algésiras)"]
+            },
+            {
+              "value": "not named among the ships that followed the Pluton",
+              "sources": ["desbriere-annexes 220 (Cosmao)"]
+            }
+          ],
+          "chosen": "probably sailed",
+          "why": "A French eyewitness at the anchorage agrees with the Spanish accounts; Cosmao names only the ships he saw follow him."
+        }
+      ],
+      "notFound": [
+        "Full formal name: none found. Threedecks prints 'San Luis Obispo' under her title without explanation; not confirmed anywhere else.",
+        "When and how exactly she lost her masts (in the anchorage on the 22nd or in the sortie of the 23rd).",
+        "Which British ships she fired on, beyond those named by James and Desbrière."
+      ]
+    },
+    {
+      "id": "monarca",
+      "name": "Monarca",
+      "nameFull": null,
+      "nation": "ES",
+      "kind": "ship-of-the-line",
+      "rate": "navío de 74 (two-decker; a third rate by British reckoning)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": 80,
+        "note": "Carried: threedecks lists for 1805 64 guns (28 x 24-pdr, 30 x 18-pdr, 6 x 8-pdr) and 16 obuses (10 x 30-pdr, 6 x 24-pdr); WP-ES adds six 4-pdr obuses (86). Modern compilations only."
+      },
+      "launched": {
+        "year": 1794,
+        "place": "Ferrol (Esteiro yard)"
+      },
+      "captain": {
+        "name": "Teodoro de Argumosa (Teodoro de Argumosa y Bourke)",
+        "rank": "capitán de navío (captain)",
+        "note": "Wounded (gravely, according to Ferrer); taken prisoner with the ship."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 20,
+        "of": 33,
+        "squadron": "2nd squadron (Álava)",
+        "note": "About noon she was the Fougueux's second astern and ahead of the Pluton, 20th from the van in every reconstruction read. As the lee column came down she fell off to leeward: the Fougueux's officer saw her two cables to leeward on his starboard quarter, and Cosmao of the Pluton says she was lying to."
+      },
+      "battle": {
+        "summary": "She opened fire on the Royal Sovereign at about 11.45 with the Fougueux and Santa Ana, then sagged to leeward, widening the gap astern of the Fougueux. The Tonnant engaged her alongside and she hauled down her colours, then rehoisted them while the Tonnant was locked with the Algésiras. The Bellerophon broke the line under her stern (James; the Bahama's report and Desbrière put the break astern of the Bahama) and fought her and the Aigle together; after a few more shots from the Bellerophon she struck for good, and an officer and party from the Bellerophon took possession at 3 p.m.",
+        "result": "captured",
+        "struck": "Finally to HMS Bellerophon, between about 2 and 3 p.m. by the Bellerophon's log (possession taken at 3 p.m.); an earlier surrender to HMS Tonnant (1.07 p.m. by the Spartiate's log) was withdrawn when she rehoisted her colours. Troude gives 1.50 p.m.; the Monarca's own report has her firing until about 4.",
+        "killed": 101,
+        "wounded": 154,
+        "casualtyNote": "Desbrière's table from Argumosa's report of 10 Nov 1805: officers 1 killed and 4 wounded, men about 100 killed and 150 wounded; Argumosa said he could not give exact figures. The table's columns are headed 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks that followed. About 150 Spaniards were still aboard when she went ashore (fraser 308), so the 'killed' figure may include men lost in the wreck. Fraser repeats 100 and 150 for the men; a Bellerophon officer wrote of upwards of 250 killed and wounded. Ferrer gives far lower figures: 1 officer and 36 men killed, the captain, 3 officers and 60 men wounded. James says her loss was not recorded."
+      },
+      "storm": {
+        "summary": "Her small Bellerophon prize crew and the Spaniards rolled or cut away all her masts but the foremast and threw guns overboard as she leaked; the Achille had her in tow on the 23rd until the hawser parted. On 24 October the Leviathan came up, anchored with her and took off the British and most of the Spaniards, though about 150 would not leave. That night her cable parted, or by a Spanish survivor's account was cut by the last party to leave, and she drove ashore on the Arenas Gordas coast north-west of Sanlúcar and went to pieces.",
+        "result": "wrecked",
+        "date": "night of 24-25 Oct 1805 (28 Oct in threedecks and WP-ES)",
+        "place": "Arenas Gordas, between the Torre del Sandoval and El Asperillo, north-west of Sanlúcar de Barrameda"
+      },
+      "afterwards": null,
+      "facts": [
+        {
+          "field": "name",
+          "value": "Monarca",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 386",
+            "ferrer 126",
+            "navchron14 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "ES",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "navío de 74, two-decker",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 386",
+            "fraser 57",
+            "ferrer 126",
+            "naufragios 201"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": ["threedecks:Monarca (1794)", "wp-es:Monarca (1794)"],
+          "confidence": "medium"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes 124",
+            "desbriere-annexes 183",
+            "desbriere 225",
+            "james3 386",
+            "fraser 57",
+            "ferrer 126",
+            "navchron14 434",
+            "naufragios 201"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.carried",
+          "value": "80",
+          "sources": ["threedecks:Monarca (1794)", "wp-es:Monarca (1794)"],
+          "confidence": "low",
+          "note": "WP-ES totals 86; modern, not independent."
+        },
+        {
+          "field": "launched.year",
+          "value": "1794",
+          "sources": [
+            "naufragios 201",
+            "threedecks:Monarca (1794)",
+            "wp-es:Monarca (1794)"
+          ],
+          "confidence": "high",
+          "note": "Threedecks and WP-ES: 17 March 1794."
+        },
+        {
+          "field": "launched.place",
+          "value": "Ferrol",
+          "sources": [
+            "naufragios 201",
+            "threedecks:Monarca (1794)",
+            "wp-es:Monarca (1794)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "Teodoro de Argumosa; full form Teodoro de Argumosa y Bourke",
+          "sources": [
+            "desbriere-annexes 101",
+            "james3 386",
+            "ferrer 126",
+            "ferrer 158",
+            "navchron14 434",
+            "naufragios 201",
+            "threedecks:Monarca (1794)"
+          ],
+          "confidence": "high",
+          "note": "Full form from threedecks and WP-EN (medium)."
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitán de navío",
+          "sources": [
+            "desbriere 225",
+            "ferrer 158",
+            "naufragios 201",
+            "threedecks:Monarca (1794)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "wounded",
+          "sources": [
+            "desbriere 225",
+            "ferrer 160",
+            "ferrer 168",
+            "naufragios 201",
+            "nicolas7 293"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.formation",
+          "value": "allied line",
+          "sources": ["desbriere-annexes 124", "james3 389"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "20 of 33",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 389",
+            "troude3 374",
+            "fraser 102",
+            "ferrer 137"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "2nd squadron (Álava)",
+          "sources": ["desbriere-annexes 124", "fraser 57", "ferrer 126"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "fell off to leeward of the Fougueux as the lee column attacked",
+          "sources": ["desbriere 172", "desbriere 199", "troude3 384"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "opened fire on the Royal Sovereign at about 11.45 with the Fougueux and Santa Ana",
+          "sources": ["desbriere 198", "ferrer 138"],
+          "confidence": "medium"
+        },
+        {
+          "field": "battle.summary",
+          "value": "engaged by the Tonnant; struck and rehoisted her colours",
+          "sources": ["james3 410-411", "nrs2 250", "clowes5 152-153"],
+          "confidence": "medium",
+          "note": "The Spartiate's log records 'A Spanish two-decker struck to the Tonnant' at 1.7 without naming her; the identification as the Monarca is James's (Clowes follows him)."
+        },
+        {
+          "field": "battle.summary",
+          "value": "the Bellerophon passed astern of her and engaged her and the Aigle",
+          "sources": ["nicolas7 170-171", "nrs2 324-325", "james3 413"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "captured",
+          "sources": ["navchron14 434", "desbriere 225", "nrs2 274"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.struck",
+          "value": "to HMS Bellerophon, possession taken at 3 p.m. (Bellerophon's log)",
+          "sources": ["nrs2 274", "nicolas7 170-171", "nrs2 325"],
+          "confidence": "high",
+          "note": "Times differ; see variants."
+        },
+        {
+          "field": "battle.killed",
+          "value": "101",
+          "sources": ["desbriere 225", "fraser 296", "nrs2 325-326"],
+          "confidence": "low",
+          "note": "Round estimate by the captain; see variants."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "154",
+          "sources": ["desbriere 225", "fraser 296", "nrs2 325-326"],
+          "confidence": "low"
+        },
+        {
+          "field": "storm.summary",
+          "value": "masts gone except the foremast; guns thrown overboard; leaking",
+          "sources": ["fraser 307", "ferrer 159"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "in tow of the British Achille on the 23rd until the hawser parted",
+          "sources": ["nrs2 271"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "storm.summary",
+          "value": "the Leviathan anchored with her on the 24th and took off the prize crew and most prisoners",
+          "sources": ["nrs2 268", "james3 456", "fraser 307", "ferrer 159"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "wrecked: parted her cable (or had it cut) and drove ashore",
+          "sources": [
+            "nrs2 269",
+            "james3 456",
+            "troude3 401",
+            "clowes5 163",
+            "navchron14 434",
+            "desbriere 225"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "night of 24-25 October",
+          "sources": ["nrs2 269", "james3 456", "troude3 401"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "Arenas Gordas, between the Torre del Sandoval and El Asperillo, north-west of Sanlúcar",
+          "sources": ["naufragios 200", "navchron14 434", "desbriere-esp 389"],
+          "confidence": "medium",
+          "note": "Collingwood: 'wrecked off San Lucar'; survivors were listed at Sanlúcar on 30 Oct. WP-ES names the towers La Higuera and El Asperillo."
+        }
+      ],
+      "variants": [
+        {
+          "field": "battle.struck",
+          "readings": [
+            {
+              "value": "1.07 p.m. to the Tonnant (first surrender, later withdrawn), by the Spartiate's log, whose times its editor says cannot be relied on",
+              "sources": ["nrs2 249-250", "james3 410"]
+            },
+            {
+              "value": "1.50 p.m., after being attacked also by the Revenge",
+              "sources": ["troude3 384"]
+            },
+            {
+              "value": "after 2.05 p.m. to the Bellerophon; possession at 3 p.m.",
+              "sources": ["nicolas7 170-171", "nrs2 274", "nrs2 325"]
+            },
+            {
+              "value": "fought until about 4 p.m. (her own report)",
+              "sources": ["desbriere 200"]
+            }
+          ],
+          "chosen": "struck finally to the Bellerophon, possession at 3 p.m.",
+          "why": "The captor's log and an officer of the boarding party agree; the first surrender to the Tonnant is attested but was withdrawn, and its 1.07 comes from a log whose times Jackson warns against (nrs2 249)."
+        },
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "101 killed, 154 wounded (officers 1 and 4; men about 100 and 150)",
+              "sources": ["desbriere 225", "fraser 296"]
+            },
+            {
+              "value": "upwards of 250 killed and wounded",
+              "sources": ["nrs2 325-326"]
+            },
+            {
+              "value": "37 killed, 64 wounded",
+              "sources": ["ferrer 160"]
+            },
+            {
+              "value": "not recorded",
+              "sources": ["james3 414"]
+            }
+          ],
+          "chosen": "101 and 154",
+          "why": "The captain's official return as printed by Desbrière, supported in scale by the Bellerophon's boarding officer; Ferrer's lower count cannot be traced to a document. The table's column counts the drowned as well, so the killed may be overstated as battle losses."
+        },
+        {
+          "field": "storm.date",
+          "readings": [
+            {
+              "value": "parted her cable on the night of 24-25 October and drove ashore",
+              "sources": [
+                "nrs2 269",
+                "james3 456",
+                "fraser 307",
+                "troude3 401",
+                "clowes5 163"
+              ]
+            },
+            {
+              "value": "wrecked at Arenas Gordas on 28 October",
+              "sources": ["threedecks:Monarca (1794)", "wp-es:Monarca (1794)"]
+            }
+          ],
+          "chosen": "night of 24-25 October",
+          "why": "The Leviathan, anchored beside her, logged at daylight on the 25th that she had parted and was driving ashore; the 28th may be when the hull finally broke up."
+        },
+        {
+          "field": "storm.summary",
+          "readings": [
+            {
+              "value": "her cable parted in the night and she drove ashore",
+              "sources": ["nrs2 269", "james3 456", "fraser 307"]
+            },
+            {
+              "value": "when the last Spanish party left her, about 4 p.m. on the 24th, the forecastle officer and his soldiers cut her cable or cables, and she went to pieces on the beach of Sanlúcar",
+              "sources": ["ferrer 159"]
+            }
+          ],
+          "chosen": "both given: parted or cut",
+          "why": "The Leviathan's log saw only at daylight on the 25th that she had parted and was driving ashore; the Spanish account is an eyewitness's (Ferrer's father, who left in the last boat) but survives only in a manuscript printed by his son in 1851. Neither excludes the other. The same account puts the throwing overboard of her masts on the night of the battle itself."
+        },
+        {
+          "field": "storm (end of the wreck)",
+          "readings": [
+            {
+              "value": "went to pieces on the Arenas Gordas shore",
+              "sources": [
+                "nrs2 269 (Leviathan log)",
+                "james3 456",
+                "ferrer 159"
+              ]
+            },
+            {
+              "value": "perhaps one of the two Spanish ships of the line aground west of Sanlúcar that the Phoebe's barge set on fire on 31 October; her log names them the Neptuno and the Rayo, but the Neptuno was lost inside Cádiz bay",
+              "sources": [
+                "nrs2 311-312 (Phoebe log)",
+                "nicolas7 221 (Collingwood's list)"
+              ]
+            }
+          ],
+          "chosen": "broke up on the Arenas Gordas; whether her hull was burnt by the Phoebe is not settled (low confidence)",
+          "why": "Only the Phoebe's log records the burning and it gives another name; she and the Rayo were the Spanish wrecks west of Sanlúcar. The Phoebe's entry reads her log the same way."
+        },
+        {
+          "field": "battle.summary (where the Bellerophon broke through)",
+          "readings": [
+            {
+              "value": "astern of the Bahama, between her and the Aigle, which fell aboard the British ship and left the Bahama's stern open to her fire",
+              "sources": [
+                "desbriere-esp 369-370 (the Bahama's report, Ramery)",
+                "desbriere 202"
+              ]
+            },
+            {
+              "value": "under the stern of the Monarca, as she dropped away from the Tonnant; the Bahama fired into the Bellerophon from athwart her stern",
+              "sources": ["james3 413"]
+            },
+            {
+              "value": "astern of an unnamed Spanish two-decker; then foul of the Aigle, with the Monarca on her larboard bow",
+              "sources": [
+                "nrs2 273 (Bellerophon journal)",
+                "nrs2 324-325 (log extract in Walker's letter)"
+              ]
+            }
+          ],
+          "chosen": "both given: astern of the Bahama by her own report and Desbrière, under the Monarca's stern by James",
+          "why": "The Bellerophon's own journal does not name the ship. The Bahama's report and the French reports Desbrière used put the break next ahead of the Aigle; James puts it at the Monarca, which had sagged to leeward close by. Neither can be set aside."
+        }
+      ],
+      "notFound": [
+        "Full formal name: WP-ES and todoavante (both modern, possibly drawing on the same Spanish compilation) say she was placed under the patronage of San Cayetano; no period source gives it, so no full name is given.",
+        "The Monarca's own report (published by Lieutenant Croquer in a biography of Argumosa, per Desbrière) was not found or read.",
+        "WP-EN's claim that she was recaptured on 22 Oct and foundered on 31 Oct is not supported by any source read; not used."
+      ]
+    },
+    {
+      "id": "montanes",
+      "name": "Montañés",
+      "nameFull": null,
+      "nation": "ES",
+      "kind": "ship-of-the-line",
+      "rate": "navío de 74 (two-decker; a third rate by British reckoning)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": 76,
+        "note": "Carried: 66 guns (28 x 36-pdr, 30 x 18-pdr, 8 x 8-pdr) and ten 30-pdr obuses (threedecks, WP-ES). Modern compilations, not checked against a Spanish state."
+      },
+      "launched": {
+        "year": 1794,
+        "place": "Ferrol (Esteiro yard)"
+      },
+      "captain": {
+        "name": "Francisco Alcedo y Bustamante (also spelled Alsedo)",
+        "rank": "capitán de navío (captain)",
+        "note": "Killed by a round shot in the action (about 2.30 p.m. by the ship's report). His second, capitán de fragata Antonio Castaños, was gravely wounded and died; teniente de navío Alejo Gutiérrez de Rubalcava took command."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 27,
+        "of": 33,
+        "squadron": "squadron of observation, 2nd division (Magon)",
+        "note": "At dawn she was near the head of the line with the squadron of observation, the main body astern of her. About 10.30 she tried to take the gap astern of the Algésiras (her journal says she reached it); French and British evidence puts her to leeward of the line, near the Argonauta, at noon. Desbrière's table, James and Fraser give 27; Ferrer, following Marliani, gives 24, her place in the order of 6 October."
+      },
+      "battle": {
+        "summary": "She opened fire at noon on the three-decker leading the lee column. Ships of her own line soon masked her guns, and about 1 p.m. a British three-decker raked her from the port quarter at pistol range while she was nearly foul of two allied ships. The British Achille passed astern of her and engaged her from leeward, and within some twelve minutes she drew off; she also fired on the Colossus. Her captain was killed and his second mortally wounded; under Lieutenant Rubalcava she tried to work back into the fight and at about 5 p.m. joined Gravina.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 20,
+        "wounded": 29,
+        "casualtyNote": "Desbrière's table: officers 3 killed and 4 wounded, men 17 killed and 25 wounded; Fraser gives the published total of 49 out of 715. Ferrer: both commanders and 20 others killed, 33 wounded including 4 officers. The table's columns are headed 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks that followed. She was not wrecked, so these read as battle losses."
+      },
+      "storm": {
+        "summary": "She anchored off Cádiz with Gravina on the night of the 21st and entered the bay on the 22nd. By the Spanish accounts she sailed on the 23rd in Cosmao's sortie that retook the Santa Ana and Neptuno, lost her foremast, and returned to Cádiz; Cosmao's own report does not name her among the ships that followed him.",
+        "result": "reached-cadiz",
+        "date": "22 Oct 1805; sortie 23 Oct",
+        "place": "Cádiz"
+      },
+      "afterwards": "Took part in the capture of Rosily's French squadron at Cádiz in June 1808; driven ashore on the French-held shore of Cádiz Bay in the storm of 6-7 March 1810 and burnt by French fire.",
+      "facts": [
+        {
+          "field": "name",
+          "value": "Montañés (British: Montanez)",
+          "sources": [
+            "desbriere-esp 370",
+            "desbriere-annexes 124",
+            "ferrer 127",
+            "james3 386",
+            "navchron14 435"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "ES",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "navío de 74, two-decker",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 386",
+            "fraser 58",
+            "ferrer 127",
+            "naufragios 213"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": ["threedecks:Montanes (1794)", "wp-es:Montañés (1794)"],
+          "confidence": "medium"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes 124",
+            "desbriere-annexes 183",
+            "desbriere 226",
+            "james3 386",
+            "fraser 58",
+            "ferrer 127",
+            "navchron14 435",
+            "naufragios 213"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.carried",
+          "value": "76",
+          "sources": ["threedecks:Montanes (1794)", "wp-es:Montañés (1794)"],
+          "confidence": "medium",
+          "note": "The two agree piece by piece but are not independent."
+        },
+        {
+          "field": "launched.year",
+          "value": "1794",
+          "sources": [
+            "naufragios 213",
+            "threedecks:Montanes (1794)",
+            "wp-es:Montañés (1794)"
+          ],
+          "confidence": "high",
+          "note": "Day differs: 14 May 1794 (WP-ES, citing the ship's plan) or 24 Nov 1794 (threedecks)."
+        },
+        {
+          "field": "launched.place",
+          "value": "Ferrol",
+          "sources": [
+            "naufragios 213",
+            "threedecks:Montanes (1794)",
+            "wp-es:Montañés (1794)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "Francisco Alcedo y Bustamante",
+          "sources": [
+            "desbriere 226",
+            "desbriere-annexes 100",
+            "ferrer 127",
+            "ferrer 167",
+            "navchron14 435",
+            "threedecks:Montanes (1794)",
+            "nicolas7 293"
+          ],
+          "confidence": "high",
+          "note": "The second surname is in a Spanish list of officers killed and wounded, from the Madrid Gazette of 12 Nov 1805, printed in English by Nicolas ('Don F. de Alcedo y Bustamente'), and in threedecks and WP-ES (Alsedo y Bustamante); see variants."
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitán de navío",
+          "sources": [
+            "desbriere 226",
+            "ferrer 167",
+            "threedecks:Montanes (1794)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "killed in the action",
+          "sources": [
+            "desbriere-esp 372",
+            "desbriere 226",
+            "ferrer 156",
+            "ferrer 167",
+            "nicolas7 293"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "second, Antonio Castaños, gravely wounded and died",
+          "sources": [
+            "desbriere-esp 372",
+            "ferrer 156",
+            "ferrer 167",
+            "threedecks:Montanes (1794)",
+            "nicolas7 293"
+          ],
+          "confidence": "high",
+          "note": "The ship's report says gravely wounded; Ferrer lists him among the dead (capitán de fragata)."
+        },
+        {
+          "field": "captain.note",
+          "value": "command taken by teniente de navío Alejo Gutiérrez de Rubalcava",
+          "sources": ["desbriere-esp 372", "ferrer 156"],
+          "confidence": "high",
+          "note": "WP-ES's 'Joaquín' is wrong; he signs Alejo."
+        },
+        {
+          "field": "station.formation",
+          "value": "allied line",
+          "sources": ["desbriere-annexes 124", "james3 389"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "27 of 33",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 389",
+            "fraser 102",
+            "troude3 374"
+          ],
+          "confidence": "medium",
+          "note": "James (from Dumas's Précis) and Troude (Prigny's order) rest on the same French staff account; Fraser follows James; see variants."
+        },
+        {
+          "field": "station.squadron",
+          "value": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere-annexes 124",
+            "desbriere-esp 369",
+            "ferrer 127",
+            "wp-es:Montañés (1794)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "at dawn near the head of the line; tried to take the gap astern of the Algésiras",
+          "sources": [
+            "desbriere-esp 371",
+            "desbriere-esp 375-376",
+            "desbriere 173"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "to leeward of the line at noon",
+          "sources": [
+            "desbriere 173",
+            "desbriere-annexes 124",
+            "fraser 100",
+            "troude3 386-387"
+          ],
+          "confidence": "high",
+          "note": "Desbrière cites the frigate Hermione's report: far to leeward among the frigates."
+        },
+        {
+          "field": "battle.summary",
+          "value": "opened fire at noon on the leading three-decker of the lee column; raked from the port quarter about 1 p.m.",
+          "sources": ["desbriere-esp 371", "desbriere-esp 376"],
+          "confidence": "medium",
+          "note": "Her report and her journal, one witness."
+        },
+        {
+          "field": "battle.summary",
+          "value": "engaged from leeward by the British Achille and drew off within about twelve minutes",
+          "sources": ["james3 415", "roll 158"],
+          "confidence": "medium",
+          "note": "The Trafalgar Roll and Clowes 154 follow James."
+        },
+        {
+          "field": "battle.summary",
+          "value": "fired on the Colossus",
+          "sources": ["desbriere 202"],
+          "confidence": "medium",
+          "note": "single source, from her journal"
+        },
+        {
+          "field": "battle.summary",
+          "value": "joined Gravina about 5 p.m.",
+          "sources": [
+            "desbriere-esp 372",
+            "desbriere-esp 381",
+            "desbriere 205"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought-survived",
+          "sources": ["navchron14 435", "desbriere 207", "desbriere 226"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "20",
+          "sources": ["desbriere 226", "fraser 296", "wp-es:Montañés (1794)"],
+          "confidence": "medium",
+          "note": "Fraser gives only the total of 49."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "29",
+          "sources": ["desbriere 226", "fraser 296", "wp-es:Montañés (1794)"],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.summary",
+          "value": "anchored off Cádiz on the 21st; in the bay on the 22nd",
+          "sources": ["desbriere-esp 386", "desbriere-annexes 370-371"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "sailed in the sortie of 23 October",
+          "sources": [
+            "desbriere-esp 388",
+            "ferrer 178",
+            "naufragios 197",
+            "threedecks:Montanes (1794)"
+          ],
+          "confidence": "high",
+          "note": "James (455) doubted she was fit to sail; the Príncipe's diary names her among the ships still out with Cosmao."
+        },
+        {
+          "field": "storm.summary",
+          "value": "lost her foremast in the sortie",
+          "sources": ["desbriere 226"],
+          "confidence": "medium",
+          "note": "single source for the foremast: the table prints the sortie as of '1er novembre', evidently for 1er brumaire an XIV, which is 23 October 1805. A Spanish list (nicolas7 294) says only that she lost her masts, and a Spanish account of the fleet (nicolas7 295) has her at anchor in the bay."
+        },
+        {
+          "field": "storm.result",
+          "value": "reached-cadiz",
+          "sources": ["navchron14 435", "desbriere 226"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "22 October; sortie 23 October",
+          "sources": ["desbriere-esp 386", "desbriere-esp 388"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "Cádiz",
+          "sources": ["navchron14 435", "desbriere 226"],
+          "confidence": "high"
+        },
+        {
+          "field": "afterwards",
+          "value": "capture of Rosily's squadron, June 1808",
+          "sources": ["threedecks:Montanes (1794)", "wp-es:Montañés (1794)"],
+          "confidence": "medium"
+        },
+        {
+          "field": "afterwards",
+          "value": "driven ashore on the French-held shore in the storm of 6-7 March 1810 and burnt by French fire",
+          "sources": [
+            "naufragios 206-209",
+            "naufragios 213",
+            "threedecks:Montanes (1794)"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "captain.name",
+          "readings": [
+            {
+              "value": "Francisco Alcedo (Francisco de Alcedo y Bustamante)",
+              "sources": [
+                "desbriere 226",
+                "ferrer 127",
+                "navchron14 435",
+                "nicolas7 293"
+              ]
+            },
+            {
+              "value": "José Alcedo",
+              "sources": ["fraser 58"]
+            },
+            {
+              "value": "Josef Salzedo",
+              "sources": ["james3 386", "nicolas7 143"]
+            },
+            {
+              "value": "José Galleano (Troude's list, which also prints a 'don José Alcedo, chef d'escadre' on a line of its own after the San Ildefonso)",
+              "sources": ["troude3 374"]
+            }
+          ],
+          "chosen": "Francisco Alcedo y Bustamante",
+          "why": "Collingwood's list, the Spanish table, Ferrer and a Spanish official list of the dead (with the second surname) agree on Francisco. Fraser's José Alcedo and James's Josef Salzedo are probably slips; Nicolas's list of the combined fleet copies James. Troude's list is garbled here: it gives the Montañés a 'José Galleano' (Galiano commanded the Bahama) and turns Alcedo into a flag officer."
+        },
+        {
+          "field": "guns.rated",
+          "readings": [
+            {
+              "value": "74",
+              "sources": [
+                "desbriere-annexes 124",
+                "james3 386",
+                "fraser 58",
+                "ferrer 127",
+                "navchron14 435"
+              ]
+            },
+            {
+              "value": "80",
+              "sources": ["relacion1851 14"]
+            },
+            {
+              "value": "84",
+              "sources": ["todoavante:Trafalgar O.B. 21/X/1805"]
+            }
+          ],
+          "chosen": "74",
+          "why": "All official and careful period sources agree on 74. With her ten obuses she carried 76 pieces, and a modern article cited by WP-ES describes her as a 76, which may explain the inflated ratings of the 1851 relación and the modern Spanish web list."
+        },
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "27 (to leeward, near the Argonauta)",
+              "sources": [
+                "desbriere-annexes 124",
+                "james3 389",
+                "fraser 102",
+                "troude3 374"
+              ]
+            },
+            {
+              "value": "24 (between the Aigle and the Algésiras)",
+              "sources": ["ferrer 137"]
+            },
+            {
+              "value": "astern of the Algésiras (her own journal)",
+              "sources": ["desbriere-esp 376"]
+            }
+          ],
+          "chosen": "27",
+          "why": "Desbrière's reconstruction from Prigny's reports and the journals, and the list of James and Troude, agree that she was out of station to leeward; Ferrer's list follows the nominal order of 6 October for the squadron of observation."
+        },
+        {
+          "field": "captain.note",
+          "readings": [
+            {
+              "value": "killed about 2.30 p.m.",
+              "sources": ["desbriere-esp 372"]
+            },
+            {
+              "value": "command handed over at about 1 p.m.",
+              "sources": ["desbriere-esp 376"]
+            }
+          ],
+          "chosen": "about 2.30 p.m. by the ship's report",
+          "why": "Both are Rubalcava's; the report gives a clock time, the journal only sequences the event after 1 p.m."
+        },
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "20 killed, 29 wounded",
+              "sources": ["desbriere 226", "fraser 296"]
+            },
+            {
+              "value": "22 killed, 33 wounded",
+              "sources": ["ferrer 156"]
+            }
+          ],
+          "chosen": "20 and 29",
+          "why": "Official table by category; the published total of 49 matches it."
+        },
+        {
+          "field": "storm (sortie of 23 Oct)",
+          "readings": [
+            {
+              "value": "sailed with the sortie",
+              "sources": [
+                "desbriere-esp 388 (the Príncipe de Asturias's diary: still out with Cosmao)",
+                "ferrer 178-179",
+                "naufragios 197"
+              ]
+            },
+            {
+              "value": "not among the ships that followed the Pluton",
+              "sources": [
+                "desbriere-annexes 220 (Cosmao: Neptune, Héros, Rayo, San Francisco de Asís)",
+                "desbriere-annexes 239 (Philibert of the Algésiras)",
+                "james3 455 (doubted she was fit to sail)"
+              ]
+            }
+          ],
+          "chosen": "probably sailed (medium confidence)",
+          "why": "The Spanish flagship's diary was kept in the bay that day and names her; Cosmao and Philibert name the ships they saw follow the Pluton out and may have missed a later starter. Ferrer's list is weaker: it also names the Argonaute, which stayed at anchor."
+        }
+      ],
+      "notFound": [
+        "Full formal name: none found (WP-ES says the name honours the people of the Cantabrian mountains who paid for her).",
+        "Which British three-decker raked her about 1 p.m.: not identified.",
+        "Whether she fired on the Bellerophon: James says only 'we believe' (james3 413). The Bellerophon's log (nrs2 273) does not name the ship on her larboard quarter, and an officer's letter (nrs2 324-325) calls it only a Spanish two-decker, naming the Monarca and the Bahama as the two Spanish 74s still opposed to her later. Left out of the summary.",
+        "The remainder of her journal for 22-30 October (Desbrière prints only to the 21st)."
+      ]
+    },
+    {
+      "id": "san-ildefonso",
+      "name": "San Ildefonso",
+      "nameFull": null,
+      "nation": "ES",
+      "kind": "ship-of-the-line",
+      "rate": "navío de 74 (two-decker; a third rate by British reckoning)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": 84,
+        "note": "Carried: threedecks lists for 1805 64 guns (28 x 24-pdr on the lower deck, 30 x 24-pdr on the upper deck, 6 x 8-pdr) and 20 obuses (10 x 30-pdr, 6 x 24-pdr, 4 x 4-pdr); WP-ES omits the four 4-pdr obuses (80). Threedecks does print 24-pdrs for the upper deck in 1805, against 18-pdrs in its own lists for 1785 and 1799, so that entry is doubtful. Modern compilations only."
+      },
+      "launched": {
+        "year": 1785,
+        "place": "Cartagena"
+      },
+      "captain": {
+        "name": "José de Vargas y Varáez (José Ramón de Vargas y Varáez)",
+        "rank": "brigadier (commodore)",
+        "note": "Wounded at about 12.30 p.m. by a splinter in the left arm and a bruise to the chest; his second, capitán de fragata Anselmo de Gomendio, fought the ship (Ferrer says he too was wounded). Taken prisoner."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 29,
+        "of": 33,
+        "squadron": "squadron of observation, 1st division (Gravina)",
+        "note": "In the rear group of the line. The French reports used in Desbrière's text put her astern of the Argonaute and ahead of the Achille and the Príncipe de Asturias, with the Berwick and San Juan Nepomuceno closing the line astern of the flagship. Prigny, as quoted in the notes of Troude and Desbrière, was sure only that she and the Príncipe followed each other, with the Achille to windward of the gap between them; Ferrer puts her just ahead of Gravina. James, Troude and Fraser place her 31st, Desbrière's table 32nd; her place in the order of 6 October was 29th."
+      },
+      "battle": {
+        "summary": "From 11.45 a British ship engaged her at musket shot on the port side and a second from the port quarter at pistol range; two more relieved them early in the afternoon, cutting up her rigging, holing her at the waterline and setting her quarterdeck on fire. At about 3.15 the Defence, fresh from fighting the Berwick, took up a position on her quarter. With all masts gone but a tottering foremast and the leaks beyond her four pumps, she struck to the Defence at 4.30 p.m., with the wounded captain's consent sent up from below.",
+        "result": "captured",
+        "struck": "4.30 p.m. by her own reports (about 4.25 by the Defence's log), to HMS Defence (Captain George Hope)",
+        "killed": 36,
+        "wounded": 129,
+        "casualtyNote": "Desbrière's table from a nominal state signed by Vargas on 30 Oct 1805: officers 4 killed and 4 wounded, men 32 killed and 125 wounded, and 18 more bruised. Fraser and WP-ES: 34 killed, 126 wounded. Ferrer: 4 officers and 34 men killed; both commanders, 3 officers and 126 men wounded (38 and 131). James: a full third of her crew. The table's columns are headed 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks that followed. She was not wrecked, so these read as battle losses."
+      },
+      "storm": {
+        "summary": "The Defence took her in tow on the evening of the battle and, after casting her off on the 23rd to meet Cosmao's sortie, anchored with her on the 24th some seven or eight miles from Cádiz, where both rode out the gale. On the 29th French frigates under a flag of truce took off her wounded; the Defence then towed her to Gibraltar, where she anchored on 2 November.",
+        "result": "towed-to-gibraltar",
+        "date": "anchored 24 Oct 1805; at Gibraltar 2 Nov 1805",
+        "place": "Gibraltar"
+      },
+      "afterwards": "Taken into the Royal Navy as HMS Ildefonso; brought to England in May 1806 and used as a harbour hulk at Portsmouth until broken up in 1816.",
+      "facts": [
+        {
+          "field": "name",
+          "value": "San Ildefonso (Collingwood: the Ildefonso)",
+          "sources": [
+            "desbriere-esp 381",
+            "james3 386",
+            "ferrer 127",
+            "navchron14 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "nation",
+          "value": "ES",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "kind",
+          "value": "ship-of-the-line",
+          "sources": ["james3 386", "desbriere-annexes 124"],
+          "confidence": "high"
+        },
+        {
+          "field": "rate",
+          "value": "navío de 74, two-decker",
+          "sources": [
+            "desbriere-annexes 124",
+            "james3 386",
+            "fraser 58",
+            "ferrer 127"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "decks",
+          "value": "2",
+          "sources": [
+            "threedecks:San Ildefonso (1785)",
+            "wp-es:San Ildefonso (1785)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes 124",
+            "desbriere-annexes 183",
+            "desbriere 226",
+            "james3 386",
+            "fraser 58",
+            "ferrer 127",
+            "navchron14 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.carried",
+          "value": "84",
+          "sources": [
+            "threedecks:San Ildefonso (1785)",
+            "wp-es:San Ildefonso (1785)"
+          ],
+          "confidence": "low",
+          "note": "WP-ES totals 80; modern, not independent. The upper-deck 24-pdrs in threedecks' 1805 list are doubtful."
+        },
+        {
+          "field": "launched.year",
+          "value": "1785",
+          "sources": [
+            "threedecks:San Ildefonso (1785)",
+            "wp-es:San Ildefonso (1785)"
+          ],
+          "confidence": "medium",
+          "note": "Both give 22 January 1785; no period source read gives the date."
+        },
+        {
+          "field": "launched.place",
+          "value": "Cartagena",
+          "sources": [
+            "threedecks:San Ildefonso (1785)",
+            "wp-es:San Ildefonso (1785)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "José de Vargas y Varáez",
+          "sources": [
+            "desbriere-esp 382",
+            "desbriere-annexes 100",
+            "ferrer 127",
+            "navchron14 434",
+            "james3 386",
+            "threedecks:San Ildefonso (1785)"
+          ],
+          "confidence": "high",
+          "note": "James: Josef Bargas. The middle name Ramón is from threedecks and WP-ES only."
+        },
+        {
+          "field": "captain.rank",
+          "value": "brigadier",
+          "sources": [
+            "navchron14 434",
+            "desbriere 226",
+            "ferrer 157",
+            "ferrer 168",
+            "threedecks:San Ildefonso (1785)",
+            "nicolas7 292"
+          ],
+          "confidence": "high",
+          "note": "Fraser 58 renders it 'Commodore'."
+        },
+        {
+          "field": "captain.note",
+          "value": "wounded about 12.30 p.m.; second, Anselmo de Gomendio, took over",
+          "sources": [
+            "desbriere-esp 381-382",
+            "desbriere 226",
+            "ferrer 157",
+            "ferrer 168",
+            "nicolas7 292"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.formation",
+          "value": "allied line",
+          "sources": ["desbriere-annexes 124", "james3 389"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "29 of 33",
+          "sources": [
+            "desbriere 173",
+            "desbriere-esp 380",
+            "desbriere-esp 388"
+          ],
+          "confidence": "low",
+          "note": "The number depends on counting the Montañés and Argonauta, both to leeward, ahead of her. The allied formation draft also gives 29. See variants."
+        },
+        {
+          "field": "station.squadron",
+          "value": "squadron of observation, 1st division (Gravina)",
+          "sources": [
+            "desbriere-annexes 124",
+            "ferrer 127",
+            "desbriere-esp 378"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "astern of the Argonaute, ahead of the Achille and the Príncipe de Asturias; Berwick and San Juan Nepomuceno astern of the flagship",
+          "sources": [
+            "desbriere 173",
+            "desbriere-annexes 124",
+            "troude3 374",
+            "desbriere-esp 380",
+            "ferrer 140"
+          ],
+          "confidence": "medium",
+          "note": "Prigny's note (Troude and Desbrière) is the source for her and the Príncipe following each other with the Achille to windward of the gap."
+        },
+        {
+          "field": "battle.summary",
+          "value": "engaged from 11.45 by two ships on the port side, relieved by two more; fire on her quarterdeck put out",
+          "sources": ["desbriere-esp 381-382", "desbriere 203-204"],
+          "confidence": "medium",
+          "note": "Her own reports; Desbrière paraphrases them."
+        },
+        {
+          "field": "battle.summary",
+          "value": "the Defence engaged her from about 3.15 p.m.",
+          "sources": [
+            "nrs2 262",
+            "desbriere-esp 382",
+            "james3 439",
+            "desbriere 203"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "captured",
+          "sources": ["navchron14 434", "desbriere 226", "nrs2 262"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.struck",
+          "value": "4.30 p.m. (Spanish) / about 4.25 p.m. (Defence) to HMS Defence, Captain George Hope",
+          "sources": [
+            "desbriere-esp 382",
+            "nrs2 262",
+            "james3 439",
+            "clowes5 156"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "36",
+          "sources": ["desbriere 226", "fraser 296", "ferrer 157"],
+          "confidence": "medium",
+          "note": "Readings 34 to 38; see variants."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "129",
+          "sources": ["desbriere 226", "fraser 296", "ferrer 157"],
+          "confidence": "medium",
+          "note": "Readings 126 to 131; see variants."
+        },
+        {
+          "field": "storm.summary",
+          "value": "towed by the Defence from the evening of the 21st; cast off on the 23rd; both anchored on the 24th",
+          "sources": ["nrs2 262-263"],
+          "confidence": "medium",
+          "note": "single source (the Defence's own log); see variants for James's version."
+        },
+        {
+          "field": "storm.summary",
+          "value": "French frigates under a flag of truce took her wounded on the 29th",
+          "sources": ["nrs2 264", "navchron14 433"],
+          "confidence": "high",
+          "note": "Collingwood's letter of 4 Nov mentions the frigates sent for the wounded in general."
+        },
+        {
+          "field": "storm.result",
+          "value": "towed-to-gibraltar",
+          "sources": [
+            "nrs2 264",
+            "navchron14 433",
+            "navchron14 434",
+            "fraser 311",
+            "desbriere 226"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "Gibraltar 2 November 1805",
+          "sources": ["nrs2 264", "threedecks:San Ildefonso (1785)"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "Gibraltar",
+          "sources": ["nrs2 264", "navchron14 434", "ferrer 157"],
+          "confidence": "high"
+        },
+        {
+          "field": "afterwards",
+          "value": "HMS Ildefonso; to England May 1806; hulk at Portsmouth; broken up 1816",
+          "sources": [
+            "fraser 312",
+            "threedecks:San Ildefonso (1785)",
+            "wp-es:San Ildefonso (1785)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "anchored on the 24th with Cádiz bearing SE ½ E, 7 or 8 miles, from the Defence and the prize half a mile NW by W of her",
+          "sources": ["nrs2 263"],
+          "confidence": "medium",
+          "note": "single source (the Defence's log); the bearing was checked on the page image."
+        }
+      ],
+      "variants": [
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "29 (Argonaute, San Ildefonso, Achille, Príncipe, Berwick, San Juan Nepomuceno)",
+              "sources": [
+                "desbriere 173",
+                "desbriere-esp 380",
+                "desbriere-esp 388"
+              ]
+            },
+            {
+              "value": "31 (Berwick, San Juan Nepomuceno, San Ildefonso, Achille, Príncipe)",
+              "sources": ["james3 389", "troude3 374", "fraser 103"]
+            },
+            {
+              "value": "32 (Berwick, Nepomuceno, Achille, San Ildefonso, Príncipe)",
+              "sources": ["desbriere-annexes 124"]
+            },
+            {
+              "value": "29 by the order of 6 October, which Ferrer repeats as the order at noon",
+              "sources": ["desbriere-annexes 124", "ferrer 137", "ferrer 157"]
+            }
+          ],
+          "chosen": "29 (low confidence)",
+          "why": "Primary witnesses decide it: the Argonaute's relation and the Achille's officers (desbriere 173) put her astern of the Argonaute and ahead of the Achille, Escaño's journal has the Berwick and San Juan astern of the flagship (desbriere-esp 380), and the San Juan's report calls herself the last ship of the line (desbriere-esp 388). James (from Dumas's Précis) and Troude give Prigny's order, which Prigny himself said was uncertain for the tail of the line beyond the Bahama (troude3 374 n.; the same caution in desbriere-annexes 124), and Fraser follows James; Desbrière's own table contradicts his text. Ferrer's noon list for this squadron is the nominal order and is not counted. The whole rear must be reconciled with the French and formation groups."
+        },
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "36 killed, 129 wounded, 18 bruised (nominal state of 30 Oct)",
+              "sources": ["desbriere 226"]
+            },
+            {
+              "value": "34 killed, 126 wounded",
+              "sources": ["fraser 296", "wp-es:San Ildefonso (1785)"]
+            },
+            {
+              "value": "38 killed, 131 wounded",
+              "sources": ["ferrer 157"]
+            }
+          ],
+          "chosen": "36 and 129",
+          "why": "A nominal list signed by the captain is the best witness; Fraser's figures look like the men only, and Ferrer's add a different count of officers."
+        },
+        {
+          "field": "storm.summary",
+          "readings": [
+            {
+              "value": "the Defence and her prize anchored on the evening of the action and rode out the gale",
+              "sources": ["james3 457", "desbriere 220"]
+            },
+            {
+              "value": "the Defence towed her from 10 p.m. on the 21st, cast her off on the 23rd and anchored with her on the 24th",
+              "sources": ["nrs2 262-263"]
+            }
+          ],
+          "chosen": "the Defence's log",
+          "why": "The ship's own log is the primary record; Desbrière follows James here."
+        }
+      ],
+      "notFound": [
+        "Full formal name: none found beyond San Ildefonso.",
+        "The British ships that fought her before the Defence: her own reports name none, nor does the Defence's log. Ferrer (ferrer 140) has the Dreadnought, Polyphemus and Thunderer bearing down on her and the Príncipe after she wore to help Gravina; Fraser (fraser 244-245) has the Revenge and Defiance engaging the Príncipe as she closed in, then the Dreadnought, Polyphemus and Thunderer, and the Prince firing two broadsides as the Príncipe drew clear (his wording leaves unclear which of the two ships she hit); James (james3 438) says the Polyphemus stood towards her to help the Defence, but she struck first. No log read confirms any of them."
+      ]
+    }
+  ],
+  "sources": {
+    "nrs2": {
+      "cite": "T. Sturges Jackson (ed.), Logs of the Great Sea Fights 1794-1805, vol. II, Navy Records Society vol. XVIII, 1900",
+      "url": "https://archive.org/details/logsofgreatseaf02jack"
+    },
+    "nicolas7": {
+      "cite": "N. H. Nicolas, The Dispatches and Letters of Vice Admiral Lord Viscount Nelson, vol. VII, 1846. Includes Collingwood's list of the combined fleet (pp. 220-221, the same document as navchron14 434-435) and English versions of Spanish documents: Escaño's dispatch with a list of officers killed and wounded, from the Madrid Gazette of 12 Nov 1805 (pp. 292-293), a list of ships that came into port (Egerton MSS 382, f. 7, p. 294) and an account of the combined fleet (Egerton MSS 382, no. 31, p. 295)",
+      "url": "https://archive.org/details/dispatchesletter07nelsuoft"
+    },
+    "james3": {
+      "cite": "William James, The Naval History of Great Britain, new edition (Macmillan 1902), vol. III",
+      "url": "https://archive.org/details/navalhistoryofgr03jameuoft"
+    },
+    "desbriere": {
+      "cite": "Édouard Desbrière, La campagne maritime de 1805: Trafalgar, Paris 1907, main narrative (first pagination); tables of losses and fates pp. 221-226",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "desbriere-annexes": {
+      "cite": "Desbrière, La campagne maritime de 1805, separately paged 'Documents annexes': French state of 16 Sept. (pp. 84–86), Spanish table of the line (pp. 100–101), line of battle of 6 Oct. and Desbrière's noon reconstruction (p. 124), Magendie's table of captains and fates (p. 183), French captains' reports (pp. 212–268)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "desbriere-esp": {
+      "cite": "Desbrière 1907, Supplément aux rapports particuliers: Rapports espagnols (a third run of pages numbered 360-389, archive.org leaves 643-672): reports of the San Agustín 362-363, San Leandro 367-368, San Justo 368-369, Montañés with Rubalcava's journal 370-377, extract of the Mayoría general (Escaño) journal 378-381, San Ildefonso 381-382, diary of the Príncipe de Asturias 383-388, men saved at Sanlúcar 389",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "fraser": {
+      "cite": "Edward Fraser, The Enemy at Trafalgar (London: Hodder and Stoughton, 1906)",
+      "url": "https://archive.org/details/enemyattrafalgar00frasuoft"
+    },
+    "clowes5": {
+      "cite": "W. L. Clowes, The Royal Navy: A History, vol. V, 1900 (follows James closely for this battle)",
+      "url": "https://archive.org/details/royalnavyhistory05clowuoft"
+    },
+    "navchron14": {
+      "cite": "The Naval Chronicle, vol. XIV (July-Dec 1805): London Gazette Extraordinary of 27 Nov 1805, Collingwood's letter of 4 Nov 1805 (p. 433) and his list of the combined fleet 'how disposed of' (pp. 434-435)",
+      "url": "https://archive.org/details/navalchronicleco14londiala"
+    },
+    "roll": {
+      "cite": "R. H. Mackenzie, The Trafalgar Roll, London 1913 (Achilles p. 158; Leviathan pp. 187-195)",
+      "url": "https://archive.org/details/trafalgarrollcon0000mack"
+    },
+    "troude3": {
+      "cite": "O. Troude, Batailles navales de la France, vol. III, Paris 1867",
+      "url": "https://archive.org/details/bataillesnavale03trougoog"
+    },
+    "ferrer": {
+      "cite": "José Ferrer de Couto, Historia del combate naval de Trafalgar (Madrid, 1851); squadrons pp. 126–127, order at the opening of the battle (after Escaño) p. 137",
+      "url": "https://archive.org/details/historiadelcomba00ferr"
+    },
+    "relacion1851": {
+      "cite": "Combate naval de Trafalgar (relación histórica), Madrid 1851, anonymous",
+      "url": "https://archive.org/details/A11402702"
+    },
+    "naufragios": {
+      "cite": "Naufragios de la Armada española, Madrid 1867 (Trafalgar storm pp. 196-202; Cádiz storm of March 1810 pp. 205-214)",
+      "url": "https://archive.org/details/bub_gb_0NFSAAAAcAAJ"
+    },
+    "threedecks:San Francisco de Asis (1767)": {
+      "cite": "threedecks.org, Spanish Third Rate ship of the line 'San Francisco de Asis' (1767), read 18 Nov 2026",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=2734"
+    },
+    "threedecks:San Agustín (1768)": {
+      "cite": "threedecks.org, Spanish Third Rate ship of the line 'San Agustín' (1768), read 18 Nov 2026",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=2740"
+    },
+    "threedecks:San Leandro (1787)": {
+      "cite": "threedecks.org, Spanish Third Rate ship of the line 'San Leandro' (1787), read 18 Nov 2026",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=12805"
+    },
+    "threedecks:San Justo (1779)": {
+      "cite": "threedecks.org, Spanish Third Rate ship of the line 'San Justo' (1779), read 18 Nov 2026",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=2694"
+    },
+    "threedecks:Monarca (1794)": {
+      "cite": "threedecks.org, Spanish Third Rate ship of the line 'Monarca' (1794), read 18 Nov 2026",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=2711"
+    },
+    "threedecks:Montanes (1794)": {
+      "cite": "threedecks.org, Spanish Third Rate ship of the line 'Montanes' (1794), read 18 Nov 2026",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=2708"
+    },
+    "threedecks:San Ildefonso (1785)": {
+      "cite": "threedecks.org, Spanish Third Rate ship of the line 'San Ildefonso' (1785), read 18 Nov 2026",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=2682"
+    },
+    "wp-es:Monarca (1794)": {
+      "cite": "Wikipedia (ES), Monarca (1794), read 18 Nov 2026",
+      "url": "https://es.wikipedia.org/wiki/Monarca_(1794)"
+    },
+    "wp-es:Montañés (1794)": {
+      "cite": "Wikipedia (ES), Montañés (1794), read 18 Nov 2026",
+      "url": "https://es.wikipedia.org/wiki/Monta%C3%B1%C3%A9s_(1794)"
+    },
+    "wp-es:San Agustín (1768)": {
+      "cite": "Wikipedia (ES), San Agustín (1768), read 18 Nov 2026",
+      "url": "https://es.wikipedia.org/wiki/San_Agust%C3%ADn_(1768)"
+    },
+    "wp-es:San Francisco de Asís (1767)": {
+      "cite": "Wikipedia (ES), San Francisco de Asís (1767), read 18 Nov 2026",
+      "url": "https://es.wikipedia.org/wiki/San_Francisco_de_As%C3%ADs_(1767)"
+    },
+    "wp-es:San Ildefonso (1785)": {
+      "cite": "Wikipedia (ES), San Ildefonso (1785), read 18 Nov 2026",
+      "url": "https://es.wikipedia.org/wiki/San_Ildefonso_(1785)"
+    },
+    "wp-es:San Justo (1779)": {
+      "cite": "Wikipedia (ES), San Justo (1779), read 18 Nov 2026",
+      "url": "https://es.wikipedia.org/wiki/San_Justo_(1779)"
+    },
+    "wp-es:San Leandro (1787)": {
+      "cite": "Wikipedia (ES), San Leandro (1787), read 18 Nov 2026",
+      "url": "https://es.wikipedia.org/wiki/San_Leandro_(1787)"
+    },
+    "wp-en:Order of battle of the Battle of Trafalgar": {
+      "cite": "Wikipedia (EN), Order of battle of the Battle of Trafalgar, read 18 Nov 2026",
+      "url": "https://en.wikipedia.org/wiki/Order_of_battle_of_the_Battle_of_Trafalgar"
+    },
+    "todoavante:Trafalgar O.B. 21/X/1805": {
+      "cite": "Todoavante.es (Historia Naval de España), 'Trafalgar O. B. 21/X/1805', order of battle with guns and commanders, read 18 Nov 2026",
+      "url": "https://todoavante.es/index.php?title=Trafalgar_O._B._21%2FX%2F1805"
+    },
+    "todoavante:Monarca (1794)": {
+      "cite": "Todoavante.es, 'Monarca (1794)', ship history, read 18 Nov 2026",
+      "url": "https://todoavante.es/index.php?title=Monarca_%281794%29"
+    },
+    "desbriere-annexes-magendie-sketch": {
+      "cite": "Sketch of the French and Spanish line at the start of the battle, at noon, attached to the report of capitaine de vaisseau Magendie (Bucentaure), Archives de la Marine BB4 237; printed as a fold-out plate in Desbrière, La campagne maritime de 1805: Trafalgar (1907), annexes, between pp. 186 and 187 (archive.org leaves n460 and n462). The names in upright type were pencilled on the original.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n460"
+    },
+    "desbriere-plate-170": {
+      "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    }
+  },
+  "groupNotes": "1. Places count the allied line from the van (the Neptuno) after the 8 a.m. wear, as it stood about noon, in the frame of Desbrière's table of the line as fought, which is the order of 6 October altered from Prigny's reports and the ships' journals (desbriere-annexes 124), which agrees with James 389 read in reverse, Troude 374 and Fraser 102-103 for the van and centre. Ships out of station to leeward are counted next to the ships they lay nearest. These lists are not independent: Troude says his order is the one given by Villeneuve's chief of staff Prigny (troude3 374 n.), James cites Dumas's Précis des événements militaires, Desbrière's table is Prigny's order corrected from the journals, and Fraser follows James. Prigny himself said he was sure of the positions only as far as the Bahama. San Leandro (15) and San Ildefonso (29) are chosen against James and Troude, and San Francisco de Asís (8) against Desbrière's own text, which implies 7; see their variants. For the rear, James, Troude and Fraser give Berwick 29, San Juan Nepomuceno 30, San Ildefonso 31, Achille 32, Príncipe 33, while Escaño's journal (desbriere-esp 380) puts the Berwick and San Juan astern of the Príncipe. 2. For the squadron of observation Ferrer's noon list (ferrer 137) is the nominal order of 6 October ship for ship, so it is not counted as a witness for places there; for the van and centre it differs from the nominal order and is counted. 3. Squadrons follow the order of 6 October (desbriere-annexes 124; Desbrière prints '15 vendémiaire an XIV (6 octobre)', but 15 vendémiaire XIV is 7 October; 14 vendémiaire is the 6th). The three battle squadrons had no divisions in the sources read; only the squadron of observation was split into two divisions. 4. Casualties: the Spanish table (desbriere 225-226) heads its columns 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks. This matters for the Monarca, which went ashore with about 150 Spaniards still aboard; for the other six ships the table agrees with the captains' battle reports or with Ferrer. 5. Collingwood's list of the combined fleet 'how disposed of' (Gazette of 27 Nov 1805) is printed in the Naval Chronicle (navchron14 434-435) and again by Nicolas (nicolas7 220-221); it counts as one witness. Nicolas also prints English versions of Spanish documents (nicolas7 292-295): a list of officers killed and wounded from the Madrid Gazette of 12 Nov 1805, and a list of ships that came into port and an account of the combined fleet, both from Egerton MSS 382. They serve as Spanish period witnesses for ranks, casualties among the chiefs and the ships' state after the storm. 6. Desbrière's scanned volume repeats page numbers 360-389: the French reports (annexes) and the Spanish supplement both use them, so the Spanish reports are cited as desbriere-esp. 7. 'Carried' gun totals come only from threedecks and WP-ES, which draw on modern Spanish compilations (González-Aller's Corpus documental and others, not read); they disagree by a few obuses and are low confidence. Threedecks' 1805 list for the San Ildefonso has 24-pdrs on the upper deck and is doubtful. 8. Gun-rating variants (Montañés 80 or 84, San Leandro 74, San Agustín 80, San Justo 76) come from the anonymous 1851 relación and from todoavante's modern order of battle, and are rejected. 9. Desbrière's Spanish table (p. 226) dates the Montañés's loss of her foremast to 'la sortie du 1er novembre'; read as 1er brumaire an XIV = 23 October 1805 (the same table has the Rayo 'sorti le 1er novemb.'). This is an inference. 10. Membership of Cosmao's sortie of 23 Oct is disputed: James names Pluton, Indomptable, Neptune, Rayo and San Francisco de Asís; Troude (398) Pluton, Héros, Neptune and San Francisco de Asís; the Príncipe's diary (desbriere-esp 388) Montañés, Asís, Pluton, Héros, Neptune and Indomptable; Ferrer and Naufragios San Justo, Asís, Rayo, Montañés, Pluton, Neptune, Indomptable, Argonaute and Héros. 11. Monarca casualty figures differ by a factor of almost three between the official round estimate (101 and 154) and Ferrer (37 and 64). 12. None of the seven carried a flag officer. 13. Not read: Fernández Duro, Armada española vol. VIII; González-Aller, La campaña de Trafalgar; Marliani; the Gaceta de Madrid itself (only Nicolas's English version of its list); Croquer's biography of Argumosa with the Monarca's report; the San Francisco de Asís's own report (cited by Desbrière, not printed).",
+  "rulings": [
+    {
+      "id": "group",
+      "field": "battle.killed / battle.wounded (all seven ships)",
+      "ruling": "checker",
+      "decision": "Figures kept; every casualtyNote now says that the Spanish table's columns are 'tués ou noyés' and that Desbrière could not separate battle and wreck losses; for the Monarca the note adds that about 150 Spaniards were aboard when she went ashore.",
+      "why": "Checked on the page images: the column heads read 'tués ou noyés', and Desbrière's remark is on p. 221 (under the British table), not p. 223 as the check said.",
+      "sources": ["desbriere 221", "desbriere 225-226", "fraser 307-308"]
+    },
+    {
+      "id": "group",
+      "field": "station.place (San Leandro 15, San Ildefonso 29)",
+      "ruling": "both-partly",
+      "decision": "Places 15 and 29 kept (the draft); Ferrer 137 dropped as a witness for San Ildefonso 29 and Troude added to the 14 and 31 readings (the check).",
+      "why": "Ferrer's list for the squadron of observation repeats the nominal order of 6 October ship for ship. Troude 373-374 prints a full order of the line as it fought giving San Leandro 14 and San Ildefonso 31, like James; his note (read on the page image) says it is Prigny's order and repeats Prigny's doubt about the tail of the line, and James cites Dumas's Précis, so the two are one tradition, not two witnesses. The primary witnesses (Lucas, the San Leandro's own report, James's own remark on the Redoutable; the Achille's officers, the Argonaute's relation, Escaño's journal and the San Juan's report) still favour 15 and 29.",
+      "sources": [
+        "ferrer 137",
+        "desbriere-annexes 124",
+        "troude3 373-374",
+        "james3 389",
+        "james3 398",
+        "desbriere 172-173",
+        "desbriere-esp 380",
+        "desbriere-esp 388"
+      ]
+    },
+    {
+      "id": "group",
+      "field": "sources (independence)",
+      "ruling": "checker",
+      "decision": "navchron14 434-435 and nicolas7 220-221 are treated as one witness (Collingwood's list) and cited once; the reprint is mentioned in the notes.",
+      "why": "Both print the same enclosure to Collingwood's letter of 4 Nov 1805.",
+      "sources": ["navchron14 434-435", "nicolas7 220-221"]
+    },
+    {
+      "id": "group",
+      "field": "sources (missing period source)",
+      "ruling": "checker",
+      "decision": "The Spanish documents printed by Nicolas are now used: the list of officers killed and wounded (nicolas7 292-293) for Cajigal, Vargas, Alcedo, Argumosa, Castaños and Brandariz; the list of ships in port (nicolas7 294) and the account of the fleet (nicolas7 295) for the ships' state after the storm.",
+      "why": "Read in the OCR. Page correction: the list of ships that came into port is on p. 294, not 295; p. 295 has a second Spanish account (Egerton MSS 382, no. 31), which gives the San Leandro all three masts and the bowsprit lost and has the San Francisco aground near Puerto de Santa María.",
+      "sources": [
+        "nicolas7 292",
+        "nicolas7 293",
+        "nicolas7 294",
+        "nicolas7 295"
+      ]
+    },
+    {
+      "id": "san-francisco-de-asis",
+      "field": "storm.date",
+      "ruling": "checker",
+      "decision": "The Spanish list (dismasted at the harbour mouth on the 23rd and ran ashore) added to the 23 October reading and as a fact; 'night of 23-24 October' still chosen.",
+      "why": "Confirmed at nicolas7 294 (not 295). It fits a dismasting on the 23rd and stranding in the night, which Naufragios found at dawn on the 24th.",
+      "sources": ["nicolas7 294", "naufragios 198", "james3 456"]
+    },
+    {
+      "id": "san-francisco-de-asis",
+      "field": "storm.summary (22 drowned)",
+      "ruling": "checker",
+      "decision": "The summary and fact now say the 22 drowned were from the two ships together, and that the Neptuno's captain put his own drowned at about twenty.",
+      "why": "Naufragios says 22 men of both ships; Valdés's report says about twenty of the Neptuno's people drowned.",
+      "sources": ["naufragios 198-199", "desbriere-esp 363"]
+    },
+    {
+      "id": "san-francisco-de-asis",
+      "field": "station.place",
+      "ruling": "disputed",
+      "decision": "8 kept, medium confidence; 7 (Desbrière's text) and 6 (order of 6 October) recorded as variants; Troude added to the witnesses for 8.",
+      "why": "Found while checking the rear: Desbrière (171 n. 4) infers from her report that the Rayo and Héros were astern of her, and the allied formation draft follows him with San Francisco 7th; the table, James, Troude, Fraser and Ferrer give 8. One place within a clump to leeward; to be settled by the formation group.",
+      "sources": [
+        "desbriere 171",
+        "desbriere-annexes 124",
+        "james3 389",
+        "troude3 374",
+        "fraser 102",
+        "ferrer 137"
+      ]
+    },
+    {
+      "id": "san-agustin",
+      "field": "guns.rated (variants)",
+      "ruling": "checker",
+      "decision": "74 kept; todoavante's modern order of battle added to the 80 reading.",
+      "why": "Confirmed on the web page: it lists her with 80 (and San Leandro 74, San Justo 76, Montañés 84) without citing a source for the figures; probably derivative.",
+      "sources": ["todoavante:Trafalgar O.B. 21/X/1805", "relacion1851 13"]
+    },
+    {
+      "id": "san-agustin",
+      "field": "captain.note (second in command)",
+      "ruling": "checker",
+      "decision": "Added: her second, capitán de fragata José Brandariz, was also wounded.",
+      "why": "Nicolas's Spanish list ties 'Don J. Brandaris' to the San Agustín; Ferrer lists Brandariz among the wounded capitanes de fragata; Cajigal's report says his second was wounded.",
+      "sources": ["nicolas7 293", "ferrer 168", "ferrer 164"]
+    },
+    {
+      "id": "san-agustin",
+      "field": "battle.summary (readings missed)",
+      "ruling": "checker",
+      "decision": "Added as variants: the end of her first firing (2.30 in Ferrer's printing, 3 in Desbrière's) and the boarding (without further opposition in James and the Roll, against two repulsed boardings in Cajigal). Ferrer's first gun of the battle kept as a low-confidence fact only. The brig Furet's sighting of her capture at about 4 p.m. added to the battle.struck readings.",
+      "why": "All read in the sources: desbriere-esp 362 and ferrer 163 differ on the hour; james3 430 and roll 190 against desbriere-esp 363 and ferrer 163; ferrer 138 and 158 go back to one family manuscript; the Furet's report (desbriere-annexes 175) is a further French witness found while checking.",
+      "sources": [
+        "ferrer 163",
+        "desbriere-esp 362",
+        "desbriere-esp 363",
+        "james3 430",
+        "roll 190",
+        "ferrer 138",
+        "ferrer 158",
+        "desbriere-annexes 175",
+        "nrs2 267"
+      ]
+    },
+    {
+      "id": "san-agustin",
+      "field": "notFound (boarding officer)",
+      "ruling": "checker",
+      "decision": "The notFound line is removed; the battle summary names Lieutenant John Baldwin, third of the Leviathan, as leading the boarders, with Eyles Mounsher (first lieutenant) as first man aboard in a fact marked single source.",
+      "why": "The Trafalgar Roll's notes on the Leviathan's officers (p. 192) name Baldwin among the boarders and Mounsher as the first to board; the Roll may follow James for Baldwin.",
+      "sources": ["james3 430", "roll 192"]
+    },
+    {
+      "id": "san-leandro",
+      "field": "guns.rated (variants)",
+      "ruling": "checker",
+      "decision": "64 kept; todoavante added to the 74 reading.",
+      "why": "Confirmed on the page; modern and probably derivative.",
+      "sources": ["todoavante:Trafalgar O.B. 21/X/1805", "relacion1851 14"]
+    },
+    {
+      "id": "san-leandro",
+      "field": "station.place (variant reasoning)",
+      "ruling": "checker",
+      "decision": "15 kept; the readings are now 13 (order of 6 October), 14 (James, Troude) and 15 (Desbrière's table, Fraser, Ferrer), and the 'why' no longer calls 14 her nominal place.",
+      "why": "The left column of desbriere-annexes 124 runs Bucentaure, Neptune, Leandro, Redoutable, so her nominal place was 13. James himself (398) says the Redoutable came up from her station astern of the San Leandro.",
+      "sources": [
+        "desbriere-annexes 124",
+        "james3 389",
+        "james3 398",
+        "troude3 374",
+        "desbriere 172"
+      ]
+    },
+    {
+      "id": "san-leandro",
+      "field": "storm.summary (dismasting at anchor, 22 Oct)",
+      "ruling": "checker",
+      "decision": "The brig Furet's report, which names the San Leandro, replaces the reasoning by elimination; main and mizzen rest on five witnesses; a third reading (all masts and the bowsprit, nicolas7 295) is added; time: afternoon of the 22nd (Argus after 12.30, Príncipe 2 p.m., Furet's 4 p.m. entry).",
+      "why": "Read in the OCR: the Furet's entry for 30 vendémiaire (22 Oct) says the San Leandro lost her main and mizzen masts at anchor, and it falls on p. 176 of the annexes.",
+      "sources": [
+        "desbriere-annexes 176",
+        "desbriere-annexes 370",
+        "desbriere-esp 387",
+        "nicolas7 294",
+        "nicolas7 295",
+        "desbriere 225"
+      ]
+    },
+    {
+      "id": "san-justo",
+      "field": "guns.rated (variants)",
+      "ruling": "checker",
+      "decision": "74 kept; todoavante added to the 76 reading.",
+      "why": "Confirmed on the page; modern and probably derivative.",
+      "sources": ["todoavante:Trafalgar O.B. 21/X/1805", "relacion1851 14"]
+    },
+    {
+      "id": "san-justo",
+      "field": "station.note",
+      "ruling": "checker",
+      "decision": "About noon she was a little to leeward of the line but to windward of the French Neptune, on that ship's port quarter within hail, and helped push her to leeward.",
+      "why": "Desbrière quotes Maistral of the Neptune: the San Justo was 'au vent' on his port quarter within hail; Desbrière then calls her still a little to leeward of the line.",
+      "sources": ["desbriere 171", "desbriere 172", "desbriere-esp 368-369"]
+    },
+    {
+      "id": "san-justo",
+      "field": "afterwards",
+      "ruling": "checker",
+      "decision": "In the capture of Rosily's squadron, June 1808; out of service at Cartagena about 1820 and broken up there in 1828, with WP-ES's statement that she sank noted; the end at low confidence.",
+      "why": "Re-read both pages: threedecks says broken up at Cartagena; WP-ES's infobox says broken up in 1828, its text that she sank in the harbour.",
+      "sources": ["threedecks:San Justo (1779)", "wp-es:San Justo (1779)"]
+    },
+    {
+      "id": "monarca",
+      "field": "nameFull",
+      "ruling": "both-partly",
+      "decision": "nameFull stays null; the notFound line now records that WP-ES and todoavante both give her patron saint as San Cayetano.",
+      "why": "Confirmed on todoavante, but both witnesses are modern and may share a source; no period source names her formally, and a wrong formal name on a card is worse than none.",
+      "sources": ["wp-es:Monarca (1794)", "todoavante:Monarca (1794)"]
+    },
+    {
+      "id": "monarca",
+      "field": "battle.struck (variants)",
+      "ruling": "checker",
+      "decision": "Choice unchanged (struck finally to the Bellerophon, possession at 3 p.m.); Jackson's warning about the Spartiate's times added to the 1.07 reading, and the Revenge to Troude's 1.50 reading.",
+      "why": "Both confirmed: nrs2 249 (editor's note) and troude3 384.",
+      "sources": ["nrs2 249-250", "troude3 384", "nrs2 274", "nrs2 325"]
+    },
+    {
+      "id": "monarca",
+      "field": "storm.summary (eyewitness reading)",
+      "ruling": "disputed",
+      "decision": "The summary says her cable parted, or by a Spanish survivor's account was cut by the last party to leave; both readings kept in a variant.",
+      "why": "The Leviathan's log saw only at daylight that she had parted and was driving ashore; Ferrer prints his father's eyewitness account that the forecastle officer and his soldiers cut the cable when they left at about 4 p.m. on the 24th. Neither excludes the other.",
+      "sources": ["nrs2 269", "james3 456", "fraser 307", "ferrer 159"]
+    },
+    {
+      "id": "montanes",
+      "field": "notFound (Bellerophon's log)",
+      "ruling": "checker",
+      "decision": "Rewritten: the Bellerophon's log does not name the ship on her larboard quarter; an officer's letter calls it a Spanish two-decker and later names the Monarca and Bahama as the two Spanish 74s still opposed to her. (The check filed this under the Monarca; the line is in the Montañés's notFound.)",
+      "why": "Read at nrs2 273 and nrs2 324-325.",
+      "sources": ["nrs2 273", "nrs2 324-325", "james3 413"]
+    },
+    {
+      "id": "montanes",
+      "field": "captain.name",
+      "ruling": "checker",
+      "decision": "Francisco Alcedo y Bustamante, high confidence, with the Spanish official list as the period witness for the second surname; the draft's guess about a José Justo Salcedo is removed. Troude's reading is recorded as 'José Galleano', not 'José Alcedo' as the check had it.",
+      "why": "nicolas7 293 prints 'Don F. de Alcedo y Bustamente, killed' from the Madrid Gazette list; the guess was unverified. On the page image of troude3 374 the Montañés's captain is 'don Jose Galleano', and 'don Jose Alcedo, chef d'escadre' stands on a line of its own after the San Ildefonso, so Troude's list is garbled there.",
+      "sources": [
+        "nicolas7 293",
+        "desbriere 226",
+        "ferrer 127",
+        "navchron14 435",
+        "troude3 374"
+      ]
+    },
+    {
+      "id": "montanes",
+      "field": "guns.rated (variants)",
+      "ruling": "checker",
+      "decision": "74 kept; todoavante's 84 added as a reading.",
+      "why": "Brought up by the check under the San Agustín; confirmed on the page.",
+      "sources": ["todoavante:Trafalgar O.B. 21/X/1805", "relacion1851 14"]
+    },
+    {
+      "id": "san-ildefonso",
+      "field": "guns.carried",
+      "ruling": "both-partly",
+      "decision": "84 kept at low confidence, with a note that threedecks' upper-deck 24-pdrs are doubtful.",
+      "why": "Re-read threedecks: its 1805 list does give 30 x 24-pdr on the upper deck (and a broadside weight computed from it), but its own 1785 and 1799 lists have 18-pdrs there, as the other Spanish 74s have. No period state found.",
+      "sources": [
+        "threedecks:San Ildefonso (1785)",
+        "wp-es:San Ildefonso (1785)"
+      ]
+    },
+    {
+      "id": "san-ildefonso",
+      "field": "station.place",
+      "ruling": "disputed",
+      "decision": "29 kept, now at low confidence; readings 29 (primary witnesses), 31 (James, Troude, Fraser), 32 (Desbrière's table) and the nominal 29 that Ferrer repeats; Ferrer removed from the evidence for 29.",
+      "why": "See the group ruling on places. Prigny's note, printed by both Troude and Desbrière, says she and the Príncipe followed each other with the Achille to windward of the gap between them, and Ferrer 140 puts her just ahead of Gravina; these fit 29 and 31 alike. The 31 of James and Troude is Prigny's order, which Prigny called uncertain beyond the Bahama. The allied formation draft also gives 29.",
+      "sources": [
+        "desbriere 173",
+        "desbriere-esp 380",
+        "desbriere-esp 388",
+        "desbriere-annexes 124",
+        "james3 389",
+        "troude3 373-374",
+        "fraser 103",
+        "ferrer 137",
+        "ferrer 140",
+        "ferrer 157"
+      ]
+    },
+    {
+      "id": "san-ildefonso",
+      "field": "notFound (anchorage bearing)",
+      "ruling": "checker",
+      "decision": "The notFound line is removed; a fact gives the Defence's bearing of Cádiz SE ½ E, 7 or 8 miles, with the prize half a mile NW by W (24 Oct).",
+      "why": "Checked on the page image of nrs2 263 (archive.org): the printed bearing is SE ½ E.",
+      "sources": ["nrs2 263"]
+    },
+    {
+      "id": "san-ildefonso",
+      "field": "notFound (other opponents)",
+      "ruling": "checker",
+      "decision": "Rewritten with Ferrer 140 (Dreadnought, Polyphemus, Thunderer), Fraser 244-245 (Revenge and Defiance, then the three, and the Prince) and James 438 (the Polyphemus too late); no log confirms any of them.",
+      "why": "Read in each source; Ferrer's passage is on p. 140, not 157. Fraser's sentence about the Prince does not make clear which ship she fired into.",
+      "sources": ["ferrer 140", "fraser 244-245", "james3 438", "nrs2 262"]
+    },
+    {
+      "id": "group",
+      "field": "page citations",
+      "ruling": "checker",
+      "decision": "troude3 398 for the sortie (not 399), roll 158 for the Achilles passage (not 157), desbriere-annexes 176 for the Furet's 22 October entry; and, from this adjudication, desbriere 221 for the remark on allied losses and nicolas7 294 for the list of ships in port.",
+      "why": "Running heads checked in the OCR (Troude: the sortie sentence follows the head of p. 398; the Roll: p. 158; Desbrière annexes: the Furet's 22 October entry follows the head of p. 176) and the page images for Desbrière 221.",
+      "sources": [
+        "troude3 398",
+        "roll 158",
+        "desbriere-annexes 176",
+        "desbriere 221",
+        "nicolas7 294"
+      ]
+    },
+    {
+      "id": "montanes",
+      "field": "storm.summary",
+      "ruling": "reconcile",
+      "decision": "She anchored off Cádiz with Gravina on the night of the 21st and entered the bay on the 22nd. By the Spanish accounts she sailed on the 23rd in Cosmao's sortie that retook the Santa Ana and Neptuno, lost her foremast, and returned to Cádiz; Cosmao's own report does not name her among the ships that followed him.",
+      "why": "fr-b's Pluton entry chooses a sortie list without the Montañés (Cosmao's report); this entry stated her part as certain. Both now carry the disagreement.",
+      "sources": [
+        "desbriere-esp 388",
+        "ferrer 178-179",
+        "desbriere-annexes 220 (Cosmao)",
+        "james3 455"
+      ]
+    },
+    {
+      "id": "montanes",
+      "field": "variants",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "storm (sortie of 23 Oct)",
+        "readings": [
+          {
+            "value": "sailed with the sortie",
+            "sources": [
+              "desbriere-esp 388 (the Príncipe de Asturias's diary: still out with Cosmao)",
+              "ferrer 178-179",
+              "naufragios 197"
+            ]
+          },
+          {
+            "value": "not among the ships that followed the Pluton",
+            "sources": [
+              "desbriere-annexes 220 (Cosmao: Neptune, Héros, Rayo, San Francisco de Asís)",
+              "desbriere-annexes 239 (Philibert of the Algésiras)",
+              "james3 455 (doubted she was fit to sail)"
+            ]
+          }
+        ],
+        "chosen": "probably sailed (medium confidence)",
+        "why": "The Spanish flagship's diary was kept in the bay that day and names her; Cosmao and Philibert name the ships they saw follow the Pluton out and may have missed a later starter. Ferrer's list is weaker: it also names the Argonaute, which stayed at anchor."
+      },
+      "why": "Variant matching the one added to fr-b Pluton.",
+      "sources": [
+        "desbriere-esp 388",
+        "ferrer 178-179",
+        "desbriere-annexes 220",
+        "james3 455"
+      ]
+    },
+    {
+      "id": "san-justo",
+      "field": "storm.summary",
+      "ruling": "reconcile",
+      "decision": "She anchored off Cádiz with Gravina on the night of the 21st and lay in the bay on the 22nd. Spanish accounts based on the fleet's journal list her among the ships of the sortie of 23 October, and an officer of the Algésiras, anchored nearby, saw her sail after the Pluton, Neptune and Héros; Cosmao's report, James, Troude and the Príncipe's diary do not name her. She ended in Cádiz dismasted: Collingwood's list of early November says she had only her foremast standing, and a Spanish list that she had lost her masts.",
+      "why": "Philibert's journal (cited by fr-b for the sortie) is an eyewitness for her sailing that this entry had not used.",
+      "sources": [
+        "desbriere-annexes 239 (Philibert)",
+        "ferrer 178-179",
+        "desbriere-annexes 220 (Cosmao)"
+      ]
+    },
+    {
+      "id": "san-justo",
+      "field": "variants",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "storm (sortie: French witnesses)",
+        "readings": [
+          {
+            "value": "sailed after the Pluton, Neptune and Héros, with the Rayo and San Francisco de Asís; she had offered the Algésiras a tow but got under way first",
+            "sources": ["desbriere-annexes 239 (Philibert, Algésiras)"]
+          },
+          {
+            "value": "not named among the ships that followed the Pluton",
+            "sources": ["desbriere-annexes 220 (Cosmao)"]
+          }
+        ],
+        "chosen": "probably sailed",
+        "why": "A French eyewitness at the anchorage agrees with the Spanish accounts; Cosmao names only the ships he saw follow him."
+      },
+      "why": "Adds the French evidence to the existing Spanish-only reading.",
+      "sources": ["desbriere-annexes 239", "desbriere-annexes 220"]
+    },
+    {
+      "id": "monarca",
+      "field": "variants",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "storm (end of the wreck)",
+        "readings": [
+          {
+            "value": "went to pieces on the Arenas Gordas shore",
+            "sources": ["nrs2 269 (Leviathan log)", "james3 456", "ferrer 159"]
+          },
+          {
+            "value": "perhaps one of the two Spanish ships of the line aground west of Sanlúcar that the Phoebe's barge set on fire on 31 October; her log names them the Neptuno and the Rayo, but the Neptuno was lost inside Cádiz bay",
+            "sources": [
+              "nrs2 311-312 (Phoebe log)",
+              "nicolas7 221 (Collingwood's list)"
+            ]
+          }
+        ],
+        "chosen": "broke up on the Arenas Gordas; whether her hull was burnt by the Phoebe is not settled (low confidence)",
+        "why": "Only the Phoebe's log records the burning and it gives another name; she and the Rayo were the Spanish wrecks west of Sanlúcar. Recorded so that the gb-small Phoebe entry and this one tell the same story."
+      },
+      "why": "Cross-reference to the Phoebe entry's variant on the two wrecks.",
+      "sources": ["nrs2 311-312", "nicolas7 221", "nrs2 269"]
+    },
+    {
+      "id": "monarca",
+      "field": "battle.summary",
+      "ruling": "reconcile",
+      "decision": "She opened fire on the Royal Sovereign at about 11.45 with the Fougueux and Santa Ana, then sagged to leeward, widening the gap astern of the Fougueux. The Tonnant engaged her alongside and she hauled down her colours, then rehoisted them while the Tonnant was locked with the Algésiras. The Bellerophon broke the line under her stern (James; the Bahama's report and Desbrière put the break astern of the Bahama) and fought her and the Aigle together; after a few more shots from the Bellerophon she struck for good, and an officer and party from the Bellerophon took possession at 3 p.m.",
+      "why": "The Bahama and Monarca entries each had the Bellerophon break the line under her own stern, with no variant; the sources differ.",
+      "sources": [
+        "james3 413",
+        "desbriere 202",
+        "desbriere-esp 369-370",
+        "nrs2 273"
+      ]
+    },
+    {
+      "id": "monarca",
+      "field": "variants",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.summary (where the Bellerophon broke through)",
+        "readings": [
+          {
+            "value": "astern of the Bahama, between her and the Aigle, which fell aboard the British ship and left the Bahama's stern open to her fire",
+            "sources": [
+              "desbriere-esp 369-370 (the Bahama's report, Ramery)",
+              "desbriere 202"
+            ]
+          },
+          {
+            "value": "under the stern of the Monarca, as she dropped away from the Tonnant; the Bahama fired into the Bellerophon from athwart her stern",
+            "sources": ["james3 413"]
+          },
+          {
+            "value": "astern of an unnamed Spanish two-decker; then foul of the Aigle, with the Monarca on her larboard bow",
+            "sources": [
+              "nrs2 273 (Bellerophon journal)",
+              "nrs2 324-325 (log extract in Walker's letter)"
+            ]
+          }
+        ],
+        "chosen": "both given: astern of the Bahama by her own report and Desbrière, under the Monarca's stern by James",
+        "why": "The Bellerophon's own journal does not name the ship. The Bahama's report and the French reports Desbrière used put the break next ahead of the Aigle; James puts it at the Monarca, which had sagged to leeward close by. Neither can be set aside."
+      },
+      "why": "Records the disagreement between the Bahama and Monarca entries.",
+      "sources": [
+        "james3 413",
+        "desbriere 202",
+        "desbriere-esp 369-370",
+        "nrs2 273"
+      ]
+    },
+    {
+      "id": "monarca",
+      "field": "variants.4.why",
+      "ruling": "reconcile",
+      "decision": "Only the Phoebe's log records the burning and it gives another name; she and the Rayo were the Spanish wrecks west of Sanlúcar. The Phoebe's entry reads her log the same way.",
+      "why": "Internal file name and process talk removed.",
+      "sources": ["nrs2 311-312"]
+    },
+    {
+      "id": "san-leandro",
+      "field": "battle.summary",
+      "ruling": "reconcile",
+      "decision": "From her place to leeward she fired on the Royal Sovereign as Collingwood came alongside the Santa Ana, then luffed up to engage the Victory and the British ships gathered to leeward of the Bucentaure and Santísima Trinidad, yawing to avoid being raked. With her sails and rigging cut up and her main and fore masts hit, at about 4.30 p.m. she bore away towards the Príncipe de Asturias, firing in passing at the dismasted Belleisle, and joined Gravina, though she was too damaged to give his flagship the tow he asked for.",
+      "why": "\"The flagship\" could be read as the Bucentaure; her captain's report says the Príncipe asked for a tow that she could not give.",
+      "sources": ["desbriere-esp 368"]
+    },
+    {
+      "id": "_group",
+      "field": "groupNotes",
+      "ruling": "reconcile",
+      "decision": "1. Places count the allied line from the van (the Neptuno) after the 8 a.m. wear, as it stood about noon, in the frame of Desbrière's table of the line as fought, which is the order of 6 October altered from Prigny's reports and the ships' journals (desbriere-annexes 124), which agrees with James 389 read in reverse, Troude 374 and Fraser 102-103 for the van and centre. Ships out of station to leeward are counted next to the ships they lay nearest. These lists are not independent: Troude says his order is the one given by Villeneuve's chief of staff Prigny (troude3 374 n.), James cites Dumas's Précis des événements militaires, Desbrière's table is Prigny's order corrected from the journals, and Fraser follows James. Prigny himself said he was sure of the positions only as far as the Bahama. San Leandro (15) and San Ildefonso (29) are chosen against James and Troude, and San Francisco de Asís (8) against Desbrière's own text, which implies 7; see their variants. For the rear, James, Troude and Fraser give Berwick 29, San Juan Nepomuceno 30, San Ildefonso 31, Achille 32, Príncipe 33, while Escaño's journal (desbriere-esp 380) puts the Berwick and San Juan astern of the Príncipe. 2. For the squadron of observation Ferrer's noon list (ferrer 137) is the nominal order of 6 October ship for ship, so it is not counted as a witness for places there; for the van and centre it differs from the nominal order and is counted. 3. Squadrons follow the order of 6 October (desbriere-annexes 124; Desbrière prints '15 vendémiaire an XIV (6 octobre)', but 15 vendémiaire XIV is 7 October; 14 vendémiaire is the 6th). The three battle squadrons had no divisions in the sources read; only the squadron of observation was split into two divisions. 4. Casualties: the Spanish table (desbriere 225-226) heads its columns 'tués ou noyés' (killed or drowned), and Desbrière says (desbriere 221) that the allied losses in the action could not be separated from those of the wrecks. This matters for the Monarca, which went ashore with about 150 Spaniards still aboard; for the other six ships the table agrees with the captains' battle reports or with Ferrer. 5. Collingwood's list of the combined fleet 'how disposed of' (Gazette of 27 Nov 1805) is printed in the Naval Chronicle (navchron14 434-435) and again by Nicolas (nicolas7 220-221); it counts as one witness. Nicolas also prints English versions of Spanish documents (nicolas7 292-295): a list of officers killed and wounded from the Madrid Gazette of 12 Nov 1805, and a list of ships that came into port and an account of the combined fleet, both from Egerton MSS 382. They serve as Spanish period witnesses for ranks, casualties among the chiefs and the ships' state after the storm. 6. Desbrière's scanned volume repeats page numbers 360-389: the French reports (annexes) and the Spanish supplement both use them, so the Spanish reports are cited as desbriere-esp. 7. 'Carried' gun totals come only from threedecks and WP-ES, which draw on modern Spanish compilations (González-Aller's Corpus documental and others, not read); they disagree by a few obuses and are low confidence. Threedecks' 1805 list for the San Ildefonso has 24-pdrs on the upper deck and is doubtful. 8. Gun-rating variants (Montañés 80 or 84, San Leandro 74, San Agustín 80, San Justo 76) come from the anonymous 1851 relación and from todoavante's modern order of battle, and are rejected. 9. Desbrière's Spanish table (p. 226) dates the Montañés's loss of her foremast to 'la sortie du 1er novembre'; read as 1er brumaire an XIV = 23 October 1805 (the same table has the Rayo 'sorti le 1er novemb.'). This is an inference. 10. Membership of Cosmao's sortie of 23 Oct is disputed: James names Pluton, Indomptable, Neptune, Rayo and San Francisco de Asís; Troude (398) Pluton, Héros, Neptune and San Francisco de Asís; the Príncipe's diary (desbriere-esp 388) Montañés, Asís, Pluton, Héros, Neptune and Indomptable; Ferrer and Naufragios San Justo, Asís, Rayo, Montañés, Pluton, Neptune, Indomptable, Argonaute and Héros. 11. Monarca casualty figures differ by a factor of almost three between the official round estimate (101 and 154) and Ferrer (37 and 64). 12. None of the seven carried a flag officer. 13. Not read: Fernández Duro, Armada española vol. VIII; González-Aller, La campaña de Trafalgar; Marliani; the Gaceta de Madrid itself (only Nicolas's English version of its list); Croquer's biography of Argumosa with the Monarca's report; the San Francisco de Asís's own report (cited by Desbrière, not printed).",
+      "why": "Process talk about an earlier draft removed; the remark was also out of date (the line in the section on the formations has the Rayo 4th and the San Francisco 8th).",
+      "sources": ["desbriere-annexes 124", "desbriere-esp 380"]
+    },
+    {
+      "id": "san-francisco-de-asis",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "san-francisco-de-asis",
+      "field": "facts.13.value",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes 124",
+        "desbriere-annexes 183",
+        "fraser 58",
+        "ferrer 127"
+      ]
+    },
+    {
+      "id": "san-agustin",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "san-agustin",
+      "field": "facts.15.value",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes 124", "fraser 57", "ferrer 127"]
+    },
+    {
+      "id": "san-agustin",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "Her own report puts her at the head of the centre, ahead of the Santísima Trinidad. Desbrière concludes she had sagged to leeward, since the Héros lay on the Bucentaure's bow at noon. Every reconstruction read gives 9. She was the last ship of her squadron in the natural order of 6 October, and so its leading ship after the wear.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "id": "san-leandro",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "san-leandro",
+      "field": "facts.13.value",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes 124",
+        "fraser 57",
+        "ferrer 126",
+        "desbriere-esp 367"
+      ]
+    },
+    {
+      "id": "san-justo",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "san-justo",
+      "field": "facts.13.value",
+      "ruling": "reconcile",
+      "decision": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes 124",
+        "fraser 57",
+        "ferrer 126",
+        "desbriere 171"
+      ]
+    },
+    {
+      "id": "monarca",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "monarca",
+      "field": "facts.14.value",
+      "ruling": "reconcile",
+      "decision": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes 124", "fraser 57", "ferrer 126"]
+    },
+    {
+      "id": "montanes",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "squadron of observation, 2nd division (Magon)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "san-ildefonso",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "squadron of observation, 1st division (Gravina)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "san-francisco-de-asis",
+      "field": "variants.0.readings.0.value",
+      "ruling": "reconcile",
+      "decision": "8 (Mont-Blanc, San Francisco de Asís, San Agustín; the Rayo counted in the van, 4th in the table, James, Troude and Ferrer, 5th in Fraser)",
+      "why": "Fraser, one of the cited sources, has the Rayo 5th after the Formidable, and formation-allied now counts her so; the place of the San Francisco is 8th either way.",
+      "sources": ["fraser p. 102", "desbriere-annexes p. 124"]
+    },
+    {
+      "id": "san-justo",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "Her post in the order of 6 October was between the Indomptable and the Intrépide. In the night she ran up to windward to fill a gap in the van; at dawn the fleet was in disorder, and after the wear she found herself in a crowd of ships near the Santa Ana. About noon she was well ahead of her own station and a little to leeward of the line, but to windward of the French Neptune, on that ship's port quarter within hail; passing her, she helped push the Neptune further to leeward. Desbrière's table, Fraser, James, Troude and Ferrer count her 16th, but her place along the line is disputed: her own report puts her next to the Santa Ana, and the San Leandro had her within hail, while Desbrière's text and plan and Magendie's sketch put her abreast the Bucentaure, ahead of the Neptune (about 13th). Low confidence; on a chart, to leeward between the Redoutable and the Santa Ana.",
+      "why": "Note matched to formation-allied, which records the readings 13th to 16th; 'every reconstruction read gives 16' was too strong.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "desbriere-esp 367-369",
+        "desbriere pp. 171-172, 209",
+        "desbriere-plate-170",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "id": "san-justo",
+      "field": "facts.12",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.place",
+        "value": "16 of 33",
+        "sources": [
+          "desbriere-annexes 124",
+          "james3 389",
+          "troude3 374",
+          "fraser 102",
+          "ferrer 137"
+        ],
+        "confidence": "low",
+        "note": "The count of the table and the lists; her place along the line is disputed (about 13th to 16th): see the station note."
+      },
+      "why": "Confidence lowered: her own report and the drawings disagree on her place along the line (formation-allied ruling on the San Justo).",
+      "sources": [
+        "desbriere-esp 368-369",
+        "desbriere p. 209",
+        "desbriere-annexes-magendie-sketch"
+      ]
+    }
+  ]
+}

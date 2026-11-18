@@ -1,0 +1,2999 @@
+{
+  "group": "formation-allied",
+  "dawn": {
+    "time": "First light, about 06:00 to 06:30 by the ships' clocks (Victory logged the enemy at 06:00; Spartiate at 06:10; the Thémis logged Villeneuve's first signal at 06:20). Allied and British clocks differ by up to an hour.",
+    "summary": "At first light the combined fleet was on the starboard tack, heading south or a little west of south in a very light westerly with a heavy swell. Overnight it had formed a rough line on its leewardmost ships, so Gravina's flagship was at the head (the southern end) and part of the squadron of observation lay ahead of and to windward of the main body. The line was badly formed, with ships bunched in groups. Villeneuve signalled the natural order of battle on the starboard tack and told his ships to close to a cable apart, and Gravina tried to take the head with his squadron. At about 08:00 Villeneuve ordered the whole fleet to wear together onto the larboard tack in reversed order. The turn began about 08:15 and was not finished until about 10:00 or later. It put Dumanoir's squadron in the van with the Spanish Neptuno leading northward, Villeneuve's squadron in the centre, Álava's behind it, and Gravina's squadron of observation at the rear, still partly to windward.",
+    "position": "About 9 to 12 nautical miles west (true) of Cape Trafalgar, and about 9 to 12 nm east (true) of the British fleet. Villeneuve put the Cape ESE (magnetic, about E true) 4 leagues (12 nm); the British put the Cape E by S to ESE (magnetic) about 7 leagues (21 nm) from their fleet and the enemy E by S 10 to 12 miles, which leaves about 9 to 11 nm between the allied centre and the Cape. Dumanoir (in the morning, land ESE 6 to 8 leagues) and the Scipion (at noon, 8 to 9 leagues) put the land much further off, 18 to 27 nm, so the distance to the coast is uncertain (desbriere-annexes 129, 149, 155; nicolas7 137, 212; james3 390; nrs2 211).",
+    "heading": "South to south-south-west by compass, close-hauled on the starboard tack (wind about west, light). Villeneuve says he steered SSW all night with the wind at west. Variation about 20° W, so SSW magnetic is about S true.",
+    "formation": "A badly formed line on the starboard tack, built during the night on the leewardmost ships; the squadron of observation at the head (south) and partly to windward; the rest strung out to the north in groups. Seen from the British side the enemy line ran about NNE to SSW by compass (roughly N to S true); Lieutenant Browne of the Victory saw two irregular divisions. Dumanoir thought the fleet a fairly compact mass, shorter than the British fleet.",
+    "facts": [
+      {
+        "field": "night formation (20 to 21 October)",
+        "value": "In the evening of the 20th, after the Achille reported 18 British sail, Villeneuve ordered line of battle on the starboard tack without regard to assigned stations, forming on the leewardmost ships. Gravina's Príncipe de Asturias, being to leeward, became the head ship and showed a light at the mizzen; the others formed astern of her as best they could.",
+        "sources": [
+          "desbriere-annexes 128 (Villeneuve's report, 15 Nov 1805)",
+          "desbriere-annexes 379 (extract of Gravina's staff log, Mayoría General: 20:30, light at the mizzen, 'éramos la cabeza de la línea')",
+          "desbriere-annexes 275 (Thémis, Jugan: 21:00, every ship formed on Gravina, who was head ship)",
+          "desbriere 165"
+        ],
+        "confidence": "high",
+        "note": "Times of the night signal differ: 20:30 (Villeneuve, Gravina's staff log), 21:00 (Thémis), 22:00 (Cornélie, desbriere-annexes 159), midnight (Prigny, desbriere-annexes 139; he wrote from memory after losing his papers)."
+      },
+      {
+        "field": "course overnight",
+        "value": "The fleet ran through the night on the starboard tack, heading about SSW (Villeneuve) after a signalled course of SW by S, under small sail, with the wind at west.",
+        "sources": [
+          "desbriere-annexes 128 (Villeneuve: wind W, head SSW all night)",
+          "desbriere-annexes 189 (Hortense: course SW by S signalled, small sail until daybreak)",
+          "desbriere 164 n. 3"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "heading and tack at daybreak",
+        "value": "Starboard tack, heading south (the British saw them 'standing to the Southward').",
+        "sources": [
+          "nicolas7 137 (narrative) and 139 (Nelson's private diary: the enemy with their heads to the southward)",
+          "beatty 10-11",
+          "desbriere-annexes 379 (Gravina's staff log: combined fleet 'mura estribor')",
+          "nrs2 249 (Spartiate: lying to on the starboard tack and forming their line)",
+          "corbett 359"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "state of the line at daybreak",
+        "value": "Badly formed: the night's hasty line had left ships out of their stations and bunched; the Montañés found the main body astern of her and part of the squadron of observation abeam and on her bow.",
+        "sources": [
+          "desbriere-annexes 379 (Gravina's staff log: 'una línea mal formada')",
+          "desbriere-annexes 375 (Montañés diary: 'la escuadra mal formada en línea')",
+          "desbriere-annexes 149-150 (Dumanoir: order of battle badly formed, almost without order)",
+          "desbriere-annexes 275 (Thémis: very little in order)",
+          "desbriere 165"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "squadron of observation at daybreak",
+        "value": "At the head (south end) of the line and partly ahead of and to windward of the main body; Gravina's flagship was the leading ship.",
+        "sources": [
+          "desbriere-annexes 379 (Gravina's staff log: 'nosotros a la cabeza de ella')",
+          "desbriere-annexes 155 (Scipion: the observation squadron a little ahead and to windward of our line)",
+          "desbriere-annexes 275 (Thémis: Gravina head ship)",
+          "corbett 359 (Gravina's squadron to windward of the van)",
+          "fraser 99 (leading ship of all was the Príncipe de Asturias)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "observation ships with Gravina about 07:15",
+        "value": "Nine of the twelve had rallied Gravina: Algésiras, Bahama, Aigle, Swiftsure, Argonaute, San Ildefonso, San Juan Nepomuceno, Berwick and Príncipe de Asturias. Montañés, Argonauta and Achille were still mixed with the main body.",
+        "sources": ["desbriere 166"],
+        "confidence": "medium",
+        "note": "Single source (Desbrière's synthesis of the reports). The Montañés diary (desbriere-annexes 375) fits it: she had the main body astern and only part of the observation squadron near her."
+      },
+      {
+        "field": "Gravina takes the head",
+        "value": "At daybreak Gravina signalled his squadron of observation to take station at the head of the combined fleet, while Villeneuve ordered the natural order of battle on the starboard tack.",
+        "sources": [
+          "desbriere-annexes 129 (Villeneuve's report)",
+          "desbriere-annexes 139 (Prigny: the observation squadron manoeuvred to take the head of the line)",
+          "desbriere 166"
+        ],
+        "confidence": "high",
+        "note": "No source found gives the clock time of Gravina's signal."
+      },
+      {
+        "field": "wind and sea at daybreak",
+        "value": "Very light, about west (WNW to NW in some logs, W to WSW in others), with a heavy westerly swell.",
+        "sources": [
+          "desbriere-annexes 129 (Villeneuve: very light at W, sea very heavy)",
+          "desbriere-annexes 379 (Gravina's staff log: WNW, light)",
+          "desbriere-annexes 275 (Thémis: NW, almost calm, variable to W)",
+          "james3 389 (light breeze from WNW, heavy westerly swell)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "sail at daybreak",
+        "value": "Small sail: the Montañés kept her night rig of three topsails, mizzen and fore-topmast staysail, copying the flagship; the Hortense says the fleet had sailed under small sail all night.",
+        "sources": [
+          "desbriere-annexes 375 (Montañés diary)",
+          "desbriere-annexes 189 (Hortense)"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "field": "why Villeneuve wore",
+        "value": "He saw the British heading in a mass for his rear, apparently to cut off his retreat to Cádiz; wearing together reversed the line, protected the rear and put Cádiz under his lee.",
+        "sources": [
+          "desbriere-annexes 129 (Villeneuve's report)",
+          "desbriere-annexes 139 (Prigny)",
+          "james3 390 (to bring Cadiz on his lee bow)",
+          "desbriere 167-168"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "execution of the wear",
+        "value": "The movement began about 08:15 by several French and Spanish clocks and went very slowly in the light air and swell; the British saw it complete about 10:00.",
+        "sources": [
+          "desbriere-annexes 276 (Thémis: began 08:15)",
+          "desbriere-annexes 189 (Hortense: executed 08:15)",
+          "desbriere-annexes 379 (Gravina's staff log: took the larboard tack at 08:15)",
+          "desbriere-annexes 285 (Ministry abstract: began 08:15)",
+          "james3 390 (near 10 a.m. before completed)",
+          "nicolas7 144 n. (Euryalus log: at 10 observed the enemy wearing and coming to the wind on the larboard tack)",
+          "fraser 99 (long past ten)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "effect of the wear",
+        "value": "The order was reversed: the 3rd squadron (Dumanoir) became the van with the Spanish Neptuno (Cayetano Valdés) leading, Villeneuve's 1st squadron the centre, Álava's 2nd squadron followed, and Gravina's squadron of observation, with Magon in the Algésiras, became the rear.",
+        "sources": [
+          "desbriere-annexes 129 (Villeneuve's report)",
+          "desbriere-annexes 139 (Prigny: the Neptuno became our leading ship)",
+          "desbriere-annexes 360 (Valdés: after wearing, at the head of the line)",
+          "corbett 366",
+          "clowes5 134 (follows James)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "congestion after the wear",
+        "value": "The breeze reached the new rear before the new van, so the head of the line jammed up and the rear had to lie to for a long time; the van ships found themselves hampered.",
+        "sources": [
+          "desbriere-annexes 276 (Thémis)",
+          "desbriere-annexes 285 (Ministry abstract of the reports)",
+          "desbriere-annexes 189 (Hortense)"
+        ],
+        "confidence": "high",
+        "note": "The Ministry abstract was compiled from the ships' reports, including the Thémis, so it is not fully independent of her."
+      },
+      {
+        "field": "when the reserve was folded into the line",
+        "value": "Villeneuve had planned a line of 21 ships (the corps de bataille) with a reserve of 12 under Gravina and Magon to act as circumstances required. In practice the reserve was merged into one line by his night signal of about 20:30 on the 20th, to form line on the starboard tack on the leewardmost ships without regard to stations. At daybreak, finding the British stronger than he expected (27 of the line), he kept the single line: he ordered the natural order and Gravina took the head with his squadron.",
+        "sources": [
+          "desbriere-annexes 128-129 (Villeneuve's report: the night signal, then the natural order at daybreak)",
+          "corbett 359 (the dual organisation given up at the last hour)",
+          "james3 387-389",
+          "fraser 53-54 (the planned 21 plus a reserve of 12)",
+          "fraser 104 n. (Conqueror officer, from papers found in the Bucentaure)",
+          "fraser 100-101 (Dumanoir court of inquiry: the squadron should have stayed to windward to cover the centre)"
+        ],
+        "confidence": "medium",
+        "note": "The timing differs by source: Villeneuve's own report has the merging signal at night and the natural order at daybreak; James 389 (and Clowes 132, following him) put the decision 'a little before daybreak'; Corbett 359 at daybreak. The check said James puts it in the night of the 20th; James's text does not say so."
+      },
+      {
+        "field": "Villeneuve's instructions before sailing",
+        "value": "If the enemy came from windward, the fleet was to wait for him in a very close line of battle. Villeneuve expected the British not to form a parallel line but to try to surround the rear, break through and overwhelm separated ships with groups of their own. In that case captains were to follow their own courage rather than wait for the admiral's signals, go to the help of ships under attack and close on the flagship.",
+        "sources": [
+          "desbriere-annexes 125 (Decrès's report to the Emperor, quoting the instructions)",
+          "fraser 53-55 (Villeneuve's address to his captains and the instruction)"
+        ],
+        "confidence": "high",
+        "note": "Both print the same document, so they are two printings rather than two independent witnesses of its wording. The plan section of this file stays null, as the file format asks for it only in the British group."
+      }
+    ],
+    "variants": [
+      {
+        "field": "distance of the British fleet at daybreak, seen from the allied ships",
+        "readings": [
+          {
+            "value": "about 2.5 leagues (7.5 nm) to the west",
+            "sources": ["desbriere-annexes 129 (Villeneuve)"]
+          },
+          {
+            "value": "3.5 leagues (10.5 nm) to the west",
+            "sources": ["desbriere-annexes 149 (Dumanoir)"]
+          },
+          {
+            "value": "4 to 5 miles, bearing W to WNW (W to NNW in the flagship's diary)",
+            "sources": [
+              "desbriere-annexes 379 (Gravina's staff log)",
+              "desbriere-annexes 384 (Príncipe de Asturias diary, a near copy of the staff log: one witness in two copies)"
+            ]
+          },
+          {
+            "value": "about 2 leagues to windward",
+            "sources": ["desbriere-annexes 375 (Montañés)"]
+          },
+          {
+            "value": "5 to 6 leagues",
+            "sources": [
+              "desbriere-annexes 189 (Hortense)",
+              "desbriere-annexes 284 (Ministry abstract, repeating the Hortense)"
+            ]
+          },
+          {
+            "value": "at 08:00, W by S about 3 leagues (seen from the Rhin, to leeward of the line)",
+            "sources": ["desbriere-annexes 209 (Rhin journal, marginal note)"]
+          },
+          {
+            "value": "about 15 miles to windward",
+            "sources": ["troude3 373"]
+          }
+        ],
+        "chosen": "about 2.5 to 3.5 leagues (8 to 11 nm) between the fleets' centres",
+        "why": "The two flag officers' reports agree within a league and match the British estimates of 10 to 12 miles; the Rhin's 3 leagues at 08:00 fits. Gravina's 4 to 5 miles (one witness, copied into his flagship's diary) belongs to the observation squadron, which was nearest the British. The Hortense's 5 to 6 leagues (repeated by the Ministry abstract, so one witness) and Troude's 15 miles are outliers."
+      },
+      {
+        "field": "distance and bearing of the combined fleet at daybreak, seen from the British",
+        "readings": [
+          {
+            "value": "E by S, 10 or 11 miles at 06:00",
+            "sources": ["nicolas7 153 n. (Victory's log)"]
+          },
+          {
+            "value": "10 or 12 miles at 05:30, in two irregular divisions",
+            "sources": ["nrs2 196 (Lt G. L. Browne, Victory)"]
+          },
+          {
+            "value": "E by S, 10 to 12 miles",
+            "sources": ["nicolas7 137", "james3 389-390"]
+          },
+          {
+            "value": "6 or 7 miles to the eastward",
+            "sources": [
+              "nicolas7 212 (Collingwood's dispatch, London Gazette 6 Nov 1805)"
+            ]
+          },
+          {
+            "value": "about 12 miles to leeward",
+            "sources": ["beatty 11"]
+          },
+          {
+            "value": "from East to ESE",
+            "sources": ["nicolas7 139 (Nelson's private diary)"]
+          },
+          {
+            "value": "ESE 4 leagues at daylight, 33 sail of the line",
+            "sources": ["nrs2 211 (Britannia, master's log)"]
+          },
+          {
+            "value": "to leeward, bearing from ESE to E by N",
+            "sources": ["nrs2 199 (Royal Sovereign, journal)"]
+          },
+          {
+            "value": "to leeward in the NNE quarter at 06:10 (an outlier)",
+            "sources": [
+              "nrs2 249 (Spartiate, whose times the editor distrusts)"
+            ]
+          }
+        ],
+        "chosen": "E by S (magnetic), about 10 to 12 nm from the Victory",
+        "why": "The Victory's log, her officer Browne and James agree; the Britannia's ESE 4 leagues and the Royal Sovereign's ESE to E by N bracket the same bearing. Collingwood's 6 or 7 miles was measured from the lee division, which was nearer. The Spartiate's NNE is an outlier. E by S magnetic is about E true with 20° W variation."
+      },
+      {
+        "field": "distance of the coast at daybreak",
+        "readings": [
+          {
+            "value": "Cape Trafalgar ESE, 4 leagues",
+            "sources": ["desbriere-annexes 129 (Villeneuve)"]
+          },
+          {
+            "value": "land ESE, 6 to 8 leagues",
+            "sources": ["desbriere-annexes 149 (Dumanoir)"]
+          },
+          {
+            "value": "Cape Trafalgar E by S (ESE in the Britannia) about 7 leagues from the British fleet, the enemy 10 to 12 miles inside that",
+            "sources": [
+              "nicolas7 212 (Collingwood)",
+              "james3 390",
+              "nicolas7 137 (21 miles)",
+              "nrs2 211 (Britannia: Cape Trafalgar ESE 7 leagues)"
+            ]
+          }
+        ],
+        "chosen": "allied centre about 9 to 12 nm west of Cape Trafalgar",
+        "why": "Villeneuve's bearing (12 nm) and the British bearings (21 nm less 10 to 12, so 9 to 11 nm), two independent sides, agree within a few miles. Dumanoir's figure is an estimate from the far north end of the line and is not supported by anyone else."
+      },
+      {
+        "field": "shape and orientation of the allied fleet at daybreak",
+        "readings": [
+          {
+            "value": "a line extending about NNE and SSW (by compass)",
+            "sources": [
+              "nicolas7 153 n. (Victory's log, entry for 08:00)",
+              "corbett 359"
+            ]
+          },
+          {
+            "value": "two irregular divisions, apparently forming line",
+            "sources": ["nrs2 196 (Browne)"]
+          },
+          {
+            "value": "a fairly compact mass, shorter than the British fleet, almost without order",
+            "sources": ["desbriere-annexes 150 (Dumanoir)"]
+          },
+          {
+            "value": "without order, spread from NW to SE",
+            "sources": ["troude3 373"]
+          },
+          {
+            "value": "formed in a close line of battle ahead on the starboard tack",
+            "sources": ["beatty 11", "nicolas7 137"]
+          }
+        ],
+        "chosen": "a ragged line on the starboard tack running roughly NNE to SSW by compass (about N to S true), bunched in groups, the observation squadron at the south end and partly to windward",
+        "why": "The British logs give the orientation; the allied reports agree that it was badly formed and bunched. Troude's NW to SE is not supported by any log found. Beatty's 'close line' reflects the view from 10 miles off."
+      },
+      {
+        "field": "length of the line at daybreak",
+        "readings": [
+          {
+            "value": "nearly five miles (computed at a cable between ships)",
+            "sources": ["james3 389"]
+          },
+          {
+            "value": "a fairly compact mass, shorter than the British fleet",
+            "sources": ["desbriere-annexes 150 (Dumanoir)"]
+          }
+        ],
+        "chosen": "about 4 to 5 nm, irregular",
+        "why": "James's figure is a calculation, not an observation; Dumanoir's remark says the fleet was bunched. Nothing better was found."
+      },
+      {
+        "field": "time of Villeneuve's signal to wear together",
+        "readings": [
+          {
+            "value": "08:00",
+            "sources": [
+              "desbriere-annexes 275 (Thémis)",
+              "desbriere-annexes 189 (Hortense)",
+              "desbriere-annexes 379 (Gravina's staff log; the Príncipe de Asturias diary, 384, copies it)",
+              "desbriere-annexes 376 (Montañés)",
+              "desbriere-annexes 139 (Prigny: about 8)",
+              "desbriere-annexes 285 (Ministry abstract, compiled from the Thémis and Cornélie: not independent)",
+              "fraser 99",
+              "troude3 373"
+            ]
+          },
+          {
+            "value": "08:05",
+            "sources": ["desbriere-annexes 159 (Cornélie)"]
+          },
+          {
+            "value": "08:10",
+            "sources": ["desbriere-annexes 209 (Rhin journal)"]
+          },
+          {
+            "value": "08:15",
+            "sources": [
+              "desbriere-annexes 243 (Hermione)",
+              "desbriere-annexes 155 (Scipion: at once after the British bore down at 08:15)",
+              "desbriere-annexes 150 (Dumanoir)"
+            ]
+          },
+          {
+            "value": "08:20",
+            "sources": ["desbriere-annexes 174 (Furet)"]
+          },
+          {
+            "value": "08:30",
+            "sources": [
+              "desbriere-annexes 269 (Argus)",
+              "james3 390",
+              "clowes5 134 (follows James)"
+            ]
+          },
+          {
+            "value": "between 08:00 and 08:30; the frigates' and brigs' reports range from 08:05 to 08:30",
+            "sources": ["desbriere 167 and n. 2"]
+          },
+          {
+            "value": "09:30 (when the Neptuno herself wore)",
+            "sources": ["desbriere-annexes 360 (Valdés)"]
+          },
+          {
+            "value": "seen by the British at 07:00 ('wearing in succession') and 07:20",
+            "sources": ["nicolas7 139 (Nelson's diary)", "beatty 16"]
+          },
+          {
+            "value": "seen by the British at 08:55 and 10:00",
+            "sources": [
+              "nrs2 249 (Spartiate, whose times the editor distrusts)",
+              "nicolas7 144 n. (Euryalus)"
+            ]
+          }
+        ],
+        "chosen": "signal about 08:00 (08:00 to 08:30 by different allied clocks), movement begun about 08:15, complete about 10:00",
+        "why": "Five independent primary witnesses give 08:00 (Thémis, Hortense, Montañés, Gravina's staff log, Prigny); the other allied clocks run to 08:30, which is Desbrière's range. The Ministry abstract and the Príncipe de Asturias diary repeat other witnesses and are not counted. The logs that record execution give 08:15. Corbett (365) shows that the British 'in succession' was a misreading of a turn made together."
+      }
+    ]
+  },
+  "signals": [
+    {
+      "time": "20 Oct: 20:10 (Rhin), 20:20 (Furet), 20:30 (Villeneuve; Gravina's staff log for Gravina's own signal), about 21:00 (Thémis; the French admiral's signal in Gravina's staff log), 21:15 (the Argus, carrying the order to Gravina), 22:00 (Cornélie), midnight (Prigny, from memory)",
+      "signal": "Night signal, article 40 (chapter 2 of the night signals under sail)",
+      "meaning": "Form line of battle on the starboard tack without regard to assigned stations, forming on the leewardmost ships. Gravina, the leewardmost, showed a light at his mizzen and the others formed on him. Villeneuve presents it as his own decision after the Achille's sighting of 18 British ships; Ferrer says Gravina proposed it by lantern signals after the British gun signals at about 21:00 and the Bucentaure repeated it by gun.",
+      "sources": [
+        "desbriere-annexes 128",
+        "desbriere-annexes 208 (Rhin)",
+        "desbriere-annexes 174 (Furet)",
+        "desbriere-annexes 269 (Argus)",
+        "desbriere-annexes 275",
+        "desbriere-annexes 379",
+        "desbriere-annexes 159",
+        "desbriere-annexes 139",
+        "ferrer 134"
+      ]
+    },
+    {
+      "time": "21 Oct, 06:15 (Cornélie), 06:20 (Thémis), 06:30 (Scipion; Montañés; Gravina's staff log, repeating), 07:00 (Dumanoir; Rhin; Hermione; Ministry abstract), 07:40 (Hortense)",
+      "signal": "Order of battle, natural order, starboard tack",
+      "meaning": "Re-form the line in the order of 6 October, on the starboard tack.",
+      "sources": [
+        "desbriere-annexes 275",
+        "desbriere-annexes 159",
+        "desbriere-annexes 155",
+        "desbriere-annexes 376",
+        "desbriere-annexes 379",
+        "desbriere-annexes 150",
+        "desbriere-annexes 284",
+        "desbriere-annexes 189",
+        "desbriere-annexes 209 (Rhin)",
+        "desbriere-annexes 243 (Hermione)"
+      ]
+    },
+    {
+      "time": "about daybreak (no clock time found)",
+      "signal": "Gravina to the squadron of observation",
+      "meaning": "Take station at the head of the combined fleet.",
+      "sources": [
+        "desbriere-annexes 129",
+        "desbriere-annexes 139",
+        "desbriere 166"
+      ]
+    },
+    {
+      "time": "06:45 (Thémis), 07:15 (Rhin)",
+      "signal": "Villeneuve to the frigates",
+      "meaning": "Go and reconnoitre the enemy.",
+      "sources": [
+        "desbriere-annexes 275",
+        "desbriere-annexes 209 (Rhin)",
+        "desbriere-annexes 284"
+      ]
+    },
+    {
+      "time": "06:45 (Montañés), 07:15 (Thémis; Scipion), 07:20 (Rhin; Ministry abstract)",
+      "signal": "Close order",
+      "meaning": "Each ship to keep one cable from her second ahead.",
+      "sources": [
+        "desbriere-annexes 376",
+        "desbriere-annexes 275",
+        "desbriere-annexes 155",
+        "desbriere-annexes 284",
+        "desbriere-annexes 209 (Rhin)"
+      ]
+    },
+    {
+      "time": "08:00 (Thémis, Hortense, Montañés, Gravina's staff log, Prigny 'about 8'; the Ministry abstract repeats it), 08:05 (Cornélie), 08:10 (Rhin), 08:15 (Hermione; Scipion and Dumanoir 'about'), 08:20 (Furet), 08:30 (Argus; James); executed from 08:15",
+      "signal": "Wear together (article 14 of the general sailing signals, per the Thémis: virer lof pour lof tous à la fois; virar por redondo a un tiempo)",
+      "meaning": "The whole fleet to wear at once and form the line of battle in reversed order on the larboard tack.",
+      "sources": [
+        "desbriere-annexes 275-276",
+        "desbriere-annexes 189",
+        "desbriere-annexes 379",
+        "desbriere-annexes 376",
+        "desbriere-annexes 159",
+        "desbriere-annexes 209 (Rhin)",
+        "desbriere-annexes 243 (Hermione)",
+        "desbriere-annexes 174 (Furet)",
+        "desbriere-annexes 269 (Argus)",
+        "desbriere-annexes 155",
+        "desbriere 167 n. 2",
+        "james3 390"
+      ]
+    },
+    {
+      "time": "08:30 (Rhin; Ministry abstract), 08:40 (Thémis; Scipion), 08:45 (Hortense, combined with the next signal), 09:15 (Hermione)",
+      "signal": "To the head ship",
+      "meaning": "Make more sail, to relieve the congestion at the head of the line.",
+      "sources": [
+        "desbriere-annexes 276",
+        "desbriere-annexes 155",
+        "desbriere-annexes 285",
+        "desbriere-annexes 189",
+        "desbriere-annexes 209 (Rhin)",
+        "desbriere-annexes 243 (Hermione)"
+      ]
+    },
+    {
+      "time": "09:30 (Hermione; Ministry abstract)",
+      "signal": "To San Agustín and to Scipion",
+      "meaning": "San Agustín to haul her wind (she had fallen to leeward); Scipion to make sail.",
+      "sources": [
+        "desbriere-annexes 243 (Hermione: 09:30, the San Agustín to haul her wind)",
+        "desbriere-annexes 285",
+        "desbriere-annexes 160 (Cornélie repeated signals to San Agustín and Scipion)"
+      ]
+    },
+    {
+      "time": "09:30 (Dumanoir), 10:00 (Thémis; Rhin; Hermione; Furet; Ministry abstract), 10:30 (Scipion); repeated 11:00 (Thémis; Ministry abstract) or 11:15 (Rhin; Dumanoir)",
+      "signal": "To the head ship",
+      "meaning": "Haul the wind, the others to follow in succession. This bent the van toward north or NNW and helped produce the crescent.",
+      "sources": [
+        "desbriere-annexes 150",
+        "desbriere-annexes 276",
+        "desbriere-annexes 285",
+        "desbriere-annexes 155",
+        "desbriere 174",
+        "corbett 378",
+        "desbriere-annexes 209 (Rhin)",
+        "desbriere-annexes 243 (Hermione)",
+        "desbriere-annexes 174 (Furet)"
+      ]
+    },
+    {
+      "time": "10:30 and 10:40 (Thémis)",
+      "signal": "Thémis to Gravina",
+      "meaning": "The line is stretching too far in the corps de bataille; then, the rear is stretching too far.",
+      "sources": ["desbriere-annexes 276", "desbriere-annexes 285"]
+    },
+    {
+      "time": "10:45 (Thémis)",
+      "signal": "Gravina to the rear",
+      "meaning": "Keep one cable from your second ahead.",
+      "sources": ["desbriere-annexes 276", "desbriere 173 n. 1"]
+    },
+    {
+      "time": "11:00 (Villeneuve), 11:30 (Prigny; Dumanoir), noon (Neptune; Gravina repeating per the Thémis), 12:15 (Scipion)",
+      "signal": "To the rear (Gravina's squadron)",
+      "meaning": "Keep (haul) the wind all together, to come up and cover the centre instead of bearing away into the wake of the line.",
+      "sources": [
+        "desbriere-annexes 129",
+        "desbriere-annexes 140",
+        "desbriere-annexes 150",
+        "desbriere-annexes 276",
+        "desbriere-annexes 155",
+        "desbriere 169-170"
+      ]
+    },
+    {
+      "time": "flying since 11:00 (Desbrière, secondary), 11:15 (Cornélie; Furet), 11:30 (Hortense; Montañés; Rhin), 11:40 (Scipion), 11:45 (Gravina's staff log, repeating), noon (Villeneuve; Prigny; Thémis)",
+      "signal": "Open fire",
+      "meaning": "Begin the action as soon as within range.",
+      "sources": [
+        "desbriere-annexes 160",
+        "desbriere-annexes 189",
+        "desbriere-annexes 376",
+        "desbriere-annexes 155",
+        "desbriere-annexes 380",
+        "desbriere-annexes 129",
+        "desbriere-annexes 140",
+        "desbriere-annexes 276",
+        "desbriere-annexes 174 (Furet)",
+        "desbriere-annexes 209 (Rhin)",
+        "desbriere 198 (since 11:00)"
+      ]
+    },
+    {
+      "time": "11:30 (Cornélie)",
+      "signal": "To the Rayo",
+      "meaning": "Close the line.",
+      "sources": ["desbriere-annexes 160", "desbriere 171 n. 1"]
+    },
+    {
+      "time": "between 13:00 and 13:10 (Desbrière, from many reports), 13:50 (James), 14:00 (Héros), 14:20 (Argus, as repeated by the Hortense), 14:30 (Scipion: seen at the Bucentaure's foremast after she lost her main and mizzen masts)",
+      "signal": "No. 5 (one flag, at the fore and mizzen of the Bucentaure)",
+      "meaning": "Every ship not engaged because of her position to take whatever position brings her quickest into action.",
+      "sources": [
+        "desbriere 212-213",
+        "desbriere-annexes 130 (Villeneuve)",
+        "desbriere-annexes 140 (Prigny)",
+        "james3 432-433",
+        "desbriere-annexes 270 (Argus)",
+        "desbriere-annexes 156 (Scipion journal)"
+      ]
+    },
+    {
+      "time": "13:30 (Hortense, at once after she reported ten van ships unengaged; Intrépide), 13:45 (Neptuno; Furet), 14:00 (Thémis, logged as from the admiral to the fleet, article 147; Argus, as repeated by the Hortense, to the van, article 147), 14:15 (Héros), about 15:00 (Prigny)",
+      "signal": "Article 147 of the general sailing signals (per the Thémis and the Argus)",
+      "meaning": "The van to wear and come to the help of the engaged centre. The Hortense and the Argus describe it as wearing in succession (par la contre-marche); Dumanoir says he made his own signal for the van to wear all together at the same moment. It was among the Bucentaure's last signals before her main and mizzen masts fell (13:50 by the Hortense).",
+      "sources": [
+        "desbriere 213",
+        "desbriere-annexes 189-190 (Hortense)",
+        "desbriere-annexes 174-175 (Furet)",
+        "desbriere-annexes 270 (Argus)",
+        "desbriere-annexes 360-361 (Valdés)",
+        "desbriere-annexes 276 (Thémis)",
+        "desbriere-annexes 140"
+      ]
+    },
+    {
+      "time": "no clock time in his report; James puts it five minutes before 13:50",
+      "signal": "Dumanoir's own signals",
+      "meaning": "Dumanoir says he hoisted signal 5 and the signal for the van to wear at the same moment Villeneuve did, and began turning with a boat; James says that shortly before, he had signalled Villeneuve that the van had no enemy to fight. The Cornélie also told Villeneuve that several van ships were not engaged.",
+      "sources": [
+        "desbriere-annexes 150-151",
+        "james3 433",
+        "desbriere-annexes 160"
+      ]
+    }
+  ],
+  "order": {
+    "allied-line-about-noon": {
+      "summary": "The combined fleet from the van (the northern end, the Neptuno) to the rear, as it stood when firing began, about 11:45 to 12:15 by the allied clocks. Places count along the line; a ship to leeward follows the ship she lay nearest. The van and centre rest on two eyewitnesses in the Bucentaure, Prigny (Villeneuve's chief of staff, second report of 18 November) and Magendie (her captain, whose report carries a sketch of the line at noon), on the table printed by Desbrière from Prigny's reports, and on the ships' own reports as Desbrière reads them. Corbett copies Desbrière's table; James follows the French official Précis des événements militaires (whether the Précis drew on Prigny was not shown), and Fraser and Troude are close to James. The rear rests on the San Juan Nepomuceno's report, Gravina's staff log, the four fixed points of the Ministry's note and Desbrière's text; the observation squadron was not yet in a regular line.",
+      "ships": [
+        {
+          "id": "neptuno",
+          "place": 1,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": [
+            "desbriere-annexes 124",
+            "desbriere-annexes 129 (Villeneuve: Neptuno leading)",
+            "desbriere-annexes 360 (Valdés: at the head after wearing)",
+            "desbriere 170",
+            "james3 389",
+            "desbriere-annexes 142 (Prigny: head of the line, under topsails, foresail and topgallants)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Head of the line, in station, making sail and trying to haul up as ordered."
+        },
+        {
+          "id": "scipion",
+          "place": 2,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": [
+            "desbriere 171",
+            "desbriere-annexes 155-156 (Scipion journal)",
+            "james3 389",
+            "fraser 102",
+            "desbriere-annexes 142 (Prigny)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Took the Rayo's station astern of the Neptuno when the Rayo fell to leeward."
+        },
+        {
+          "id": "intrepide",
+          "place": 3,
+          "squadron": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere 171",
+            "desbriere-annexes 155 (Scipion: Intrépide hailed at 09:50 and 10:10)",
+            "james3 389",
+            "fraser 102",
+            "troude3 374",
+            "desbriere-annexes 124 (table)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Out of her own squadron: after the wear she found herself abreast of the Formidable and Dumanoir ordered her into the van astern of the Scipion (desbriere 171, from the Scipion's journal and Infernet's report). Prigny alone puts the Rayo between the Scipion and her."
+        },
+        {
+          "id": "formidable",
+          "place": 4,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": [
+            "desbriere-annexes 206 (Infernet: the Formidable placed herself fourth, astern of the Intrépide)",
+            "desbriere 171",
+            "desbriere 216 (the Intrépide was her second ahead)",
+            "fraser 102",
+            "desbriere-annexes 156 (Scipion's list of the van)",
+            "desbriere-annexes 124 (table)",
+            "desbriere-annexes 142 (Prigny)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Flagship of contre-amiral (rear admiral) Dumanoir. Fourth, directly astern of the Intrépide, by Infernet's report from the next ship ahead (desbriere-annexes 206) and the Scipion's journal (desbriere-annexes 156); the Intrépide was her second ahead (desbriere 216). The Rayo lay near her, probably abreast (see variants)."
+        },
+        {
+          "id": "rayo",
+          "place": 5,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": [
+            "desbriere-annexes 124 (table: between the Intrépide and the Formidable)",
+            "desbriere-annexes 142 (Prigny's second report: astern of the Scipion, ahead of the Intrépide)",
+            "desbriere-annexes-magendie-sketch (abreast and a little to windward of the Formidable)",
+            "desbriere-annexes 160 (Cornélie: signal to the Rayo at 11:30 to close the line)",
+            "desbriere 171 (fell off at the wear; at noon 'en arrière')",
+            "desbriere 214 (Héros report, about 14:15)",
+            "james3 389",
+            "troude3 374",
+            "ferrer 137",
+            "desbriere-annexes 206 (Infernet: Neptuno, Scipion, Intrépide, then the Formidable fourth)",
+            "fraser 102 (Rayo fifth, after the Formidable)"
+          ],
+          "note": "Out of her station. She should have followed the Neptuno but fell off during the wear, and at 11:30 the Cornélie repeated a signal to her to close the line. She is counted after the Formidable, beside which she lay: Infernet, in the next ship ahead, has the Formidable take fourth place astern of him, Magendie's sketch draws the Rayo abreast the Formidable and a little to windward, and Fraser has her fifth. Prigny puts her ahead of the Intrépide and the table between the Intrépide and the Formidable; Desbrière's text puts her astern and to leeward. By about 14:15 she lay in a clump with the San Francisco and the San Agustín on the Héros's starboard (lee) side. Low to medium confidence; see variants."
+        },
+        {
+          "id": "duguay-trouin",
+          "place": 6,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": [
+            "desbriere 171",
+            "desbriere-annexes 124",
+            "ferrer 137",
+            "desbriere 216",
+            "desbriere-annexes 142 (Prigny: to leeward)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Probably well to leeward of her station (Desbrière; Prigny). Ferrer says the Mont-Blanc took her place to windward, and Magendie's sketch draws her astern of the Mont-Blanc; see variants."
+        },
+        {
+          "id": "mont-blanc",
+          "place": 7,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": [
+            "desbriere 171",
+            "desbriere-annexes 124",
+            "ferrer 137",
+            "desbriere 216 (two places astern of the Formidable)",
+            "desbriere-annexes 142 (Prigny)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Magendie's sketch alone puts her ahead of the Duguay-Trouin; see variants."
+        },
+        {
+          "id": "san-francisco-de-asis",
+          "place": 8,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": [
+            "desbriere-annexes 124 (to leeward)",
+            "desbriere 171",
+            "james3 389",
+            "desbriere-annexes 142 (Prigny: astern of her station and to leeward)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "To leeward and astern of her station (Prigny; table). Magendie's sketch draws her abreast and to windward of the Duguay-Trouin. Desbrière reads her report (not printed by him) as saying that after the wear she passed between the Rayo and the Héros; at p. 215 he puts the same incident in the afternoon wear."
+        },
+        {
+          "id": "san-agustin",
+          "place": 9,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere-annexes 124 (to leeward)",
+            "desbriere 171",
+            "desbriere-annexes 362 (own report: head of the centre, ahead of the Trinidad)",
+            "desbriere-annexes 142 (Prigny: to leeward)",
+            "desbriere-annexes-magendie-sketch (far to leeward, abreast the Formidable)"
+          ],
+          "note": "Nominally the leading ship of the centre, but fallen to leeward; the Héros had taken the place ahead of the Trinidad."
+        },
+        {
+          "id": "heros",
+          "place": 10,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere 171",
+            "desbriere 212 (Conor's report)",
+            "fraser 100",
+            "desbriere-annexes 124",
+            "desbriere-annexes 142 (Prigny: under the Trinidad's bowsprit a moment before the action)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "At noon close on the Trinidad's port bow, at times masking her; the last of the ten ships ahead of the Trinidad."
+        },
+        {
+          "id": "santisima-trinidad",
+          "place": 11,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere 171",
+            "james3 393 (the Bucentaure's second ahead)",
+            "fraser 100",
+            "desbriere-annexes 124",
+            "desbriere-annexes 142 (Prigny)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Flag of jefe de escuadra (rear admiral) Cisneros. Shortened sail at the start so much that no gap was left between her and the Bucentaure."
+        },
+        {
+          "id": "bucentaure",
+          "place": 12,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere 171",
+            "james3 393",
+            "fraser 100",
+            "desbriere-annexes 124",
+            "desbriere-annexes 142 (Prigny: following the Trinidad, bowsprit to stern)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Flagship of vice-amiral (vice admiral) Villeneuve."
+        },
+        {
+          "id": "neptune-fr",
+          "place": 13,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere-annexes 124 (to leeward, abreast the Bucentaure)",
+            "desbriere 171",
+            "fraser 100",
+            "desbriere-annexes 130 (Villeneuve: the Redoutable had taken the Neptune's place astern of him)",
+            "desbriere-annexes 142 (Prigny: to leeward on the Bucentaure's starboard quarter)",
+            "desbriere-annexes-magendie-sketch (to leeward, between the Bucentaure and the Redoutable)"
+          ],
+          "note": "Nominally the Bucentaure's second astern; fallen well to leeward when the action began."
+        },
+        {
+          "id": "redoutable",
+          "place": 14,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere 172",
+            "desbriere 209",
+            "desbriere-annexes 130",
+            "desbriere-annexes 140 (Prigny)",
+            "fraser 100",
+            "desbriere-annexes 143 (Prigny: bowsprit on the Bucentaure's taffrail)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Pressed up until her bowsprit touched the Bucentaure's stern, closing the gap the Neptune had left."
+        },
+        {
+          "id": "san-leandro",
+          "place": 15,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere 172",
+            "fraser 100",
+            "desbriere-annexes 124",
+            "desbriere-annexes 367 (her own report: astern of the Neptune, within hail of the Bucentaure, Redoutable and San Justo)",
+            "desbriere-annexes 142 (Prigny: to leeward)",
+            "desbriere-annexes-magendie-sketch (in line astern of the Redoutable)"
+          ],
+          "note": "A little to leeward of the Neptune, within hail of the Bucentaure, Redoutable and San Justo."
+        },
+        {
+          "id": "san-justo",
+          "place": 16,
+          "squadron": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere-annexes 368-369 (her own report: in a clump next to the Santa Ana after the wear)",
+            "desbriere-annexes 124 (table)",
+            "desbriere-annexes 142 (Prigny: to leeward)",
+            "desbriere-annexes 367 (San Leandro: within hail)",
+            "desbriere 171-172 (Maistral of the Neptune: within hail on his larboard quarter, then passing him; later near the Santa Ana)",
+            "desbriere 209 (abreast the Bucentaure, to leeward, ahead of and to windward of the Neptune)",
+            "desbriere-plate-170",
+            "desbriere-annexes-magendie-sketch (to leeward of the Trinidad)",
+            "fraser 100"
+          ],
+          "note": "To leeward of the Bucentaure–Redoutable group and well ahead of her nominal station. Her exact place is disputed (13th to 16th): her own report puts her near the Santa Ana, the drawings put her abreast the Bucentaure. Low confidence; see variants."
+        },
+        {
+          "id": "indomptable",
+          "place": 17,
+          "squadron": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere 172 (Magendie's report)",
+            "fraser 100",
+            "desbriere-annexes 124",
+            "desbriere-annexes 143 (Prigny: on the Redoutable's lee quarter)",
+            "desbriere-annexes-magendie-sketch (in line astern of the San Leandro)"
+          ],
+          "note": "Should have been the Santa Ana's second ahead; she lay to leeward of her."
+        },
+        {
+          "id": "santa-ana",
+          "place": 18,
+          "squadron": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere 172",
+            "fraser 100",
+            "ferrer 137 (in her station)",
+            "desbriere-annexes 124",
+            "desbriere-annexes 143 (Prigny: further to leeward and a little astern of the Indomptable)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Flagship of teniente general (vice admiral) Álava."
+        },
+        {
+          "id": "fougueux",
+          "place": 19,
+          "squadron": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere 172",
+            "desbriere 198-199 (Bazin's report)",
+            "james3 394",
+            "desbriere-annexes 124",
+            "desbriere-annexes 143 (Prigny)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "Followed the Santa Ana at some distance, which left the gap the Royal Sovereign used."
+        },
+        {
+          "id": "monarca",
+          "place": 20,
+          "squadron": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere 172",
+            "desbriere 207",
+            "desbriere-annexes 124",
+            "desbriere-annexes 143 (Prigny)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": "In line in the table, but lying to and falling to leeward as fire opened (Bazin: two cables to leeward of the Fougueux; Cosmao: hove to)."
+        },
+        {
+          "id": "pluton",
+          "place": 21,
+          "squadron": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere 172",
+            "desbriere-annexes 124",
+            "fraser 102",
+            "desbriere-annexes 143 (Prigny)",
+            "desbriere-annexes-magendie-sketch"
+          ],
+          "note": null
+        },
+        {
+          "id": "algesiras",
+          "place": 22,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere-annexes 124 (certainly in the Pluton's wake)",
+            "desbriere-annexes 285 (Ministry abstract)",
+            "desbriere 173",
+            "desbriere-plate-170"
+          ],
+          "note": "Flagship of contre-amiral (rear admiral) Magon. Head of the squadron of observation; a gap opened astern of her."
+        },
+        {
+          "id": "bahama",
+          "place": 23,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere 173",
+            "desbriere-annexes 376 (Montañés: the Bahama backed her topsail to let her pass)",
+            "desbriere-annexes 124",
+            "desbriere-plate-170"
+          ],
+          "note": "Followed the Algésiras, then fell to leeward."
+        },
+        {
+          "id": "aigle",
+          "place": 24,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere-annexes 124 (between the Bahama and the Swiftsure)",
+            "desbriere-annexes 285",
+            "desbriere 173",
+            "desbriere-plate-170"
+          ],
+          "note": "Ferrer has her to leeward."
+        },
+        {
+          "id": "swiftsure-fr",
+          "place": 25,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere 173",
+            "desbriere-annexes 124",
+            "james3 389",
+            "desbriere-plate-170"
+          ],
+          "note": null
+        },
+        {
+          "id": "argonaute",
+          "place": 26,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": [
+            "desbriere 173 (her own relation: astern of the Swiftsure, ahead of the San Ildefonso)",
+            "desbriere-annexes 124",
+            "james3 389",
+            "fraser 102",
+            "desbriere-plate-170"
+          ],
+          "note": "Ferrer has her to leeward."
+        },
+        {
+          "id": "montanes",
+          "place": 27,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere-annexes 124 (to leeward)",
+            "desbriere 173",
+            "desbriere 207",
+            "fraser 100",
+            "desbriere-plate-170"
+          ],
+          "note": "To leeward of the line (disputed: her own diary says she got into station a cable astern of the Algésiras at about 10:30 to 11:00)."
+        },
+        {
+          "id": "argonauta",
+          "place": 28,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere-annexes 124 (to leeward)",
+            "desbriere 173 (Hermione's report; Escaño's plan puts her to leeward of the Argonaute)",
+            "desbriere 207",
+            "fraser 100",
+            "desbriere-plate-170"
+          ],
+          "note": "Well to leeward."
+        },
+        {
+          "id": "san-ildefonso",
+          "place": 29,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": [
+            "desbriere-annexes 124 (in the wake of the Príncipe de Asturias)",
+            "desbriere 173",
+            "fraser 102",
+            "james3 389",
+            "desbriere-plate-170"
+          ],
+          "note": null
+        },
+        {
+          "id": "achille-fr",
+          "place": 30,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": [
+            "desbriere 173 (Achille's report; Escaño: she followed the San Ildefonso)",
+            "desbriere-annexes 285 (Ministry abstract: to leeward)",
+            "desbriere-annexes 380 (Gravina's staff log: she fouled the flagship at 10:30)",
+            "fraser 100 (nearly abreast the San Ildefonso)",
+            "desbriere-plate-170"
+          ],
+          "note": "Crowded out of the line, somewhat to leeward, just ahead of the Príncipe de Asturias."
+        },
+        {
+          "id": "principe-de-asturias",
+          "place": 31,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": [
+            "desbriere 173",
+            "desbriere-annexes 380",
+            "desbriere-annexes 124",
+            "desbriere-plate-170"
+          ],
+          "note": "Flagship of teniente general (vice admiral) Gravina, with mayor general Escaño aboard. James, Fraser and Collingwood make her the rearmost ship; see variants."
+        },
+        {
+          "id": "berwick",
+          "place": 32,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": [
+            "desbriere 173 (with the San Juan she closed the line)",
+            "desbriere-annexes 380 (Gravina's staff log: astern of the flagship at 08:30)",
+            "ferrer 137",
+            "desbriere-plate-170"
+          ],
+          "note": "Medium confidence."
+        },
+        {
+          "id": "san-juan-nepomuceno",
+          "place": 33,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": [
+            "desbriere-annexes 388 (her own report: 'era el cola de la línea')",
+            "desbriere 173",
+            "desbriere-annexes 380",
+            "ferrer 137",
+            "desbriere-plate-170"
+          ],
+          "note": "Last ship of the line by her own report."
+        }
+      ],
+      "variants": [
+        {
+          "field": "the van, places 1 to 9",
+          "readings": [
+            {
+              "value": "Neptuno, Scipion, Intrépide, Rayo, Formidable, Duguay-Trouin (lee), Mont-Blanc (lee), San Francisco de Asís (lee), San Agustín (lee)",
+              "sources": [
+                "desbriere-annexes 124 (table, from Prigny's reports)",
+                "james3 389 (reverse of his dawn list)",
+                "troude3 374",
+                "ferrer 137",
+                "corbett 367 (copies Desbrière's table)"
+              ]
+            },
+            {
+              "value": "Neptuno, Scipion, Rayo, Intrépide, Formidable, Duguay-Trouin (lee), Mont-Blanc; San Francisco de Asís astern of her station and to leeward; San Agustín to leeward; the Héros close under the Trinidad's bowsprit",
+              "sources": [
+                "desbriere-annexes 142 (Prigny's second report, 18 Nov 1805, positions at 12:15)"
+              ]
+            },
+            {
+              "value": "Neptuno, Scipion, Intrépide; the Rayo abreast and a little to windward of the Formidable; Mont-Blanc; Duguay-Trouin with the San Francisco abreast to windward; the San Agustín far to leeward abreast the Formidable; Héros",
+              "sources": ["desbriere-annexes-magendie-sketch"]
+            },
+            {
+              "value": "Neptuno, Scipion, Intrépide, Formidable, Rayo, Duguay-Trouin, Mont-Blanc, San Francisco de Asís, San Agustín",
+              "sources": [
+                "fraser 102",
+                "desbriere-annexes 206 (Infernet: the Formidable fourth, astern of the Intrépide)"
+              ]
+            },
+            {
+              "value": "Neptuno, Scipion, Intrépide, [Formidable], Duguay-Trouin (lee), Mont-Blanc, San Francisco de Asís with the Rayo astern of her and to leeward; San Agustín to leeward",
+              "sources": ["desbriere 171", "desbriere-plate-170"]
+            },
+            {
+              "value": "Neptuno, Scipion, Intrépide, Formidable, Duguay-Trouin, Mont-Blanc, Rayo, Héros, San Francisco de Asís, San Agustín (the ten van ships as listed at the afternoon wear, about 14:30, perhaps not in strict order)",
+              "sources": ["desbriere-annexes 156 (Scipion journal)"]
+            },
+            {
+              "value": "Neptuno, Scipion, Rayo, Formidable, Duguay-Trouin, San Francisco de Asís, Mont-Blanc, San Agustín (the nominal reversed order of 6 October)",
+              "sources": [
+                "relacion1851 13",
+                "desbriere-annexes 124 (left column)",
+                "clowes5 131 (close to it, with the Intrépide in Álava's squadron)",
+                "wp-en:Order of battle of the Battle of Trafalgar (close to it)"
+              ]
+            }
+          ],
+          "chosen": "Neptuno, Scipion, Intrépide, Formidable, Rayo (out of station, beside the Formidable), Duguay-Trouin (lee), Mont-Blanc, San Francisco de Asís (lee), San Agustín (lee)",
+          "why": "Reconciled with the ship files (fr-a, es-a, es-b). The Rayo was near the head of the van at noon, as both Bucentaure witnesses say, but out of the line: Infernet, commanding the Intrépide, the Formidable's next ahead, writes that after the wear the Neptuno led, the Scipion was second, the Intrépide third and the Formidable placed herself fourth astern of him (desbriere-annexes 206); the Scipion's journal lists the van the same way (desbriere-annexes 156); Magendie's sketch draws the Rayo abreast the Formidable, a little to windward; Fraser has Formidable fourth and Rayo fifth (fraser 102). Counting a ship out of the line next to the ship she lay nearest, the Rayo comes fifth, after the Formidable that held the berth in the line. Prigny's letter (Rayo ahead of the Intrépide) is contradicted by the two adjacent ships, and the table, James and Troude derive from Prigny's reports. Desbrière's placing of her astern rests on the San Francisco's report, which he himself places in the afternoon wear (215), and on the Héros report, which describes about 14:15. The Duguay-Trouin is kept ahead of the Mont-Blanc with Prigny, the table and Desbrière; only Magendie's sketch reverses them. Low to medium confidence for the Rayo."
+        },
+        {
+          "field": "the centre around the Bucentaure",
+          "readings": [
+            {
+              "value": "Bucentaure, Neptune, San Leandro, Redoutable",
+              "sources": [
+                "james3 389",
+                "troude3 374",
+                "relacion1851 13-14 (nominal)"
+              ]
+            },
+            {
+              "value": "Bucentaure, Neptune (lee), Redoutable, San Leandro (lee)",
+              "sources": ["desbriere-annexes 124", "fraser 100-102"]
+            },
+            {
+              "value": "Bucentaure, Neptune (lee, leaving her post empty), Redoutable (out of place but in line some cables further ahead), San Leandro (lee)",
+              "sources": ["ferrer 137"]
+            },
+            {
+              "value": "Bucentaure, Neptune (to leeward on her starboard quarter), Redoutable (closed up to her taffrail), San Leandro and San Justo (lee), Indomptable (on the Redoutable's lee quarter), Santa Ana (further to leeward and a little astern)",
+              "sources": ["desbriere-annexes 142-143 (Prigny's second report)"]
+            },
+            {
+              "value": "Trinidad (San Justo to leeward of her), Bucentaure, Neptune (lee, between the Bucentaure and the Redoutable), Redoutable, San Leandro and Indomptable in line, Santa Ana",
+              "sources": ["desbriere-annexes-magendie-sketch"]
+            },
+            {
+              "value": "Bucentaure, Redoutable, then to leeward the San Justo, Neptune and San Leandro, then Santa Ana with the Indomptable to leeward",
+              "sources": ["desbriere-plate-170"]
+            }
+          ],
+          "chosen": "Bucentaure, Neptune (lee), Redoutable, San Leandro (lee)",
+          "why": "Villeneuve, Prigny and Lucas say the Redoutable was close astern of the Bucentaure when the Victory came down (desbriere-annexes 130, 140, 143; desbriere 172), and Magendie's sketch draws the same; Desbrière, Fraser and Ferrer agree. The Neptune lay to leeward on the Bucentaure's quarter in every eyewitness account."
+        },
+        {
+          "field": "the squadron of observation, places 22 to 33",
+          "readings": [
+            {
+              "value": "Algésiras, Bahama, Aigle, Swiftsure, Argonaute, Montañés (lee), Argonauta (lee), Berwick, San Juan Nepomuceno, Achille (displaced), San Ildefonso, Príncipe de Asturias",
+              "sources": [
+                "desbriere-annexes 124 (table; note says the order beyond four fixed points is unknown)",
+                "corbett 367 (copy, 'positions uncertain')"
+              ]
+            },
+            {
+              "value": "Algésiras, Bahama, Aigle, Swiftsure, Argonaute, Montañés, Argonauta, Berwick, San Juan Nepomuceno, San Ildefonso, Achille, Príncipe de Asturias",
+              "sources": [
+                "james3 389",
+                "fraser 102-103 (Achille nearly abreast the San Ildefonso)"
+              ]
+            },
+            {
+              "value": "Algésiras, Bahama, Aigle, Swiftsure, Argonauta, Montañés, Argonaute, Berwick, San Juan Nepomuceno, San Ildefonso, Achille, Príncipe de Asturias",
+              "sources": ["troude3 374"]
+            },
+            {
+              "value": "Algésiras, Bahama, Aigle, Swiftsure, Argonaute, San Ildefonso, Achille, Príncipe de Asturias, Berwick, San Juan Nepomuceno; Montañés and Argonauta to leeward",
+              "sources": [
+                "desbriere 173 (text)",
+                "desbriere-annexes 380 (Berwick and San Juan astern of the flagship at 08:30)",
+                "desbriere-annexes 388 (San Juan the tail of the line)"
+              ]
+            },
+            {
+              "value": "Pluton, Bahama, Aigle (lee), Montañés, Algésiras, Argonauta, Swiftsure, Argonaute (lee), San Ildefonso, Achille (lee), Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+              "sources": [
+                "ferrer 137 (from Gravina's staff log and Marliani's plan)"
+              ]
+            },
+            {
+              "value": "Bahama, Aigle, Montañés, Algésiras, Argonauta, Swiftsure, Argonaute, San Ildefonso, Achille, Príncipe de Asturias, Berwick, San Juan Nepomuceno (the nominal reversed order of 6 October)",
+              "sources": [
+                "relacion1851 14",
+                "desbriere-annexes 124 (left column)"
+              ]
+            },
+            {
+              "value": "Algésiras, Bahama, Aigle (Montañés to leeward), Swiftsure, Argonaute, San Ildefonso (Argonauta to leeward), Achille, Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+              "sources": [
+                "desbriere-plate-170 (Desbrière's reconstruction, same as his text)"
+              ]
+            },
+            {
+              "value": "no regular line: a loose cluster south-east of the Pluton, with the Algésiras, Bahama and Aigle to the west, the Argonauta, Achille and Montañés in the middle, and the Príncipe de Asturias, San Ildefonso, San Juan Nepomuceno and Berwick further east; most of these names were pencilled on the original later",
+              "sources": ["desbriere-annexes-magendie-sketch"]
+            }
+          ],
+          "chosen": "Algésiras, Bahama, Aigle, Swiftsure, Argonaute, Montañés (lee), Argonauta (lee), San Ildefonso, Achille (lee), Príncipe de Asturias, Berwick, San Juan Nepomuceno",
+          "why": "The four fixed points of the Ministry's note under the table (Algésiras in the Pluton's wake; Aigle between Bahama and Swiftsure; San Ildefonso and Príncipe in each other's wake; Achille to leeward) are kept. The San Juan Nepomuceno's own report and Gravina's staff log put the Berwick and San Juan astern of the flagship, and Desbrière's text and plate accept it, so the Príncipe is 31st, not 33rd. The Spanish lists (Ferrer, Relación 1851) repeat the nominal order of 6 October for this squadron and are not evidence of actual places. Magendie's sketch shows that the squadron was still a cluster rather than a line, and its names there are later pencil additions. Medium confidence for the whole squadron; the sources themselves call it uncertain."
+        },
+        {
+          "field": "the rearmost ship",
+          "readings": [
+            {
+              "value": "Príncipe de Asturias",
+              "sources": [
+                "james3 394",
+                "fraser 100",
+                "nicolas7 213 (Collingwood: the Prince of Asturias bore Gravina's flag in the rear)",
+                "desbriere-annexes 124"
+              ]
+            },
+            {
+              "value": "San Juan Nepomuceno, with the Berwick just ahead of her and astern of the Príncipe",
+              "sources": [
+                "desbriere-annexes 388 (San Juan's own report)",
+                "desbriere-annexes 380 (Gravina's staff log, 08:30)",
+                "desbriere 173",
+                "ferrer 137",
+                "desbriere-plate-170"
+              ]
+            }
+          ],
+          "chosen": "San Juan Nepomuceno",
+          "why": "The ship's own report and her admiral's staff log are primary and agree; James and Fraser follow the French list, and Collingwood says only that Gravina was in the rear."
+        },
+        {
+          "field": "place of the San Justo",
+          "readings": [
+            {
+              "value": "16th: after the San Leandro and ahead of the Indomptable, to leeward",
+              "sources": ["desbriere-annexes 124 (table)", "fraser 100"]
+            },
+            {
+              "value": "in a clump of ships next to the Santa Ana when the Royal Sovereign broke through",
+              "sources": [
+                "desbriere-annexes 368-369 (her own report)",
+                "desbriere 172 (near the Santa Ana once the Redoutable had closed up)"
+              ]
+            },
+            {
+              "value": "to leeward, with the Neptune and the San Leandro",
+              "sources": [
+                "desbriere-annexes 142 (Prigny)",
+                "desbriere-annexes 367 (San Leandro: within hail of her)"
+              ]
+            },
+            {
+              "value": "within hail on the Neptune's larboard (windward) quarter, then passing her and pushing her to leeward",
+              "sources": ["desbriere 171 (Maistral of the Neptune)"]
+            },
+            {
+              "value": "abreast and a little astern of the Bucentaure, to leeward, ahead of and to windward of the Neptune (about 13th)",
+              "sources": [
+                "desbriere 209",
+                "desbriere-plate-170 (to leeward just astern of the Redoutable, ahead of the Neptune)",
+                "desbriere-annexes-magendie-sketch (to leeward of the Trinidad)"
+              ]
+            }
+          ],
+          "chosen": "16th, to leeward between the Bucentaure group and the Santa Ana; low confidence",
+          "why": "Every reading puts her to leeward of the line somewhere between the Bucentaure and the Santa Ana. Her own report, the only one written aboard her, places her next to the Santa Ana, and the San Leandro had her within hail; the two drawings put her further north, abreast the Bucentaure. For a chart, draw her to leeward between the Redoutable and the Santa Ana. Genuinely disputed."
+        },
+        {
+          "field": "order of the Duguay-Trouin and the Mont-Blanc",
+          "readings": [
+            {
+              "value": "Duguay-Trouin (lee), then Mont-Blanc",
+              "sources": [
+                "desbriere-annexes 124 (table)",
+                "desbriere-annexes 142 (Prigny)",
+                "desbriere 171",
+                "james3 389",
+                "fraser 102"
+              ]
+            },
+            {
+              "value": "Mont-Blanc, then Duguay-Trouin, with the San Francisco abreast her to windward",
+              "sources": ["desbriere-annexes-magendie-sketch"]
+            },
+            {
+              "value": "the Mont-Blanc took the Duguay-Trouin's place to windward",
+              "sources": ["ferrer 137"]
+            }
+          ],
+          "chosen": "Duguay-Trouin (lee), then Mont-Blanc",
+          "why": "Prigny, the table and Desbrière's text agree. Magendie's sketch and Ferrer suggest that the Mont-Blanc overlapped her to windward, which fits the Duguay-Trouin being well to leeward; the two ships were probably nearly abreast."
+        }
+      ]
+    },
+    "frigates-and-brigs-about-noon": {
+      "summary": "The French frigates and brigs repeated signals from a second, inner line to leeward of the fighting line, each near the ship or squadron she was attached to. They are listed from the van to the rear but have no place number: they were not in the line of battle, and their order among themselves is partly uncertain (the Hortense and the Furet, whose flag officers' ships lay next to each other; the Hermione, whom Magendie draws among the rear ships). 'squadron' gives the attachment in the line of 6 October.",
+      "ships": [
+        {
+          "id": "cornelie",
+          "place": null,
+          "squadron": "3rd squadron (Dumanoir), abreast the Formidable",
+          "sources": [
+            "desbriere-annexes 159 (Cornélie: on station abreast the Formidable at 08:30)",
+            "desbriere 174",
+            "fraser 102",
+            "desbriere-annexes 101",
+            "desbriere-annexes 124",
+            "desbriere-annexes-magendie-sketch (to leeward of the San Agustín, abreast the Formidable)"
+          ],
+          "note": "To leeward of the Formidable, repeating Villeneuve's signals to the San Agustín and Rayo."
+        },
+        {
+          "id": "hortense",
+          "place": null,
+          "squadron": "1st squadron (Villeneuve), abreast the Bucentaure",
+          "sources": [
+            "desbriere 174",
+            "fraser 102",
+            "desbriere-annexes 101",
+            "desbriere-annexes 124",
+            "desbriere-annexes-magendie-sketch (to leeward of the Trinidad)"
+          ],
+          "note": "To leeward of the 1st squadron, abreast the Bucentaure."
+        },
+        {
+          "id": "furet",
+          "place": null,
+          "squadron": "1st squadron (Villeneuve), abreast the Santísima Trinidad",
+          "sources": [
+            "desbriere 174",
+            "desbriere-annexes 101",
+            "desbriere-annexes 124",
+            "desbriere-annexes 173-175 (her own report)",
+            "desbriere-annexes-magendie-sketch (to leeward of the San Justo)"
+          ],
+          "note": "To leeward of the 1st squadron. Her noon dead-reckoning position (36° N, 10°55' W of Paris, 10 leagues S by W of Cádiz; desbriere-annexes 174 and desbriere 174 n. 1) does not fit the bearings and is not used."
+        },
+        {
+          "id": "rhin",
+          "place": null,
+          "squadron": "2nd squadron (Álava), abreast the Santa Ana",
+          "sources": [
+            "desbriere 174",
+            "fraser 102",
+            "james3 394 (a frigate believed to be the Rhin, near the centre, seen repeating signals by the Royal Sovereign)",
+            "desbriere-annexes 101",
+            "desbriere-annexes 207-209 (her own journal)",
+            "desbriere-annexes-magendie-sketch (to leeward of the Indomptable)"
+          ],
+          "note": "Abreast the Santa Ana, in the middle of the 2nd squadron. Her journal at noon had the Bucentaure NW, the Santa Ana WNW and the Formidable N by W (magnetic), which puts her to leeward and a little astern of the Santa Ana."
+        },
+        {
+          "id": "hermione",
+          "place": null,
+          "squadron": "squadron of observation, 2nd division (Magon), abreast the Algésiras",
+          "sources": [
+            "desbriere 174",
+            "fraser 102",
+            "desbriere-annexes 276 (Thémis: she and the Hermione had been to windward reconnoitring)",
+            "desbriere-annexes 100",
+            "desbriere-annexes 242-243 (her own report)",
+            "desbriere-annexes-magendie-sketch (within the rear cluster, near the Montañés)"
+          ],
+          "note": "To windward with the Thémis until about 10:00, then apparently with Magon's division; Magendie's sketch draws her among the rear ships. Her report puts the fleet nine leagues SSW of Cádiz when the battle began."
+        },
+        {
+          "id": "argus",
+          "place": null,
+          "squadron": "squadron of observation, 1st division (Gravina), abreast the Achille",
+          "sources": [
+            "desbriere 174",
+            "desbriere-annexes 269 (her own report: to leeward of the fleet when fire opened at 12:10)",
+            "desbriere-annexes-magendie-sketch (to leeward of the rear, near the Berwick and the Thémis)",
+            "desbriere-annexes 100",
+            "desbriere-annexes 124",
+            "desbriere-annexes 124 (line of 6 October: abreast the Achille)"
+          ],
+          "note": "To leeward of the rear with the Thémis, near Gravina's flagship (her own report, Desbrière and Magendie's sketch agree); medium confidence for the exact spot."
+        },
+        {
+          "id": "themis",
+          "place": null,
+          "squadron": "squadron of observation, 1st division (Gravina), abreast the Príncipe de Asturias",
+          "sources": [
+            "desbriere-annexes 276 (Thémis: took station abreast the Príncipe de Asturias)",
+            "desbriere 174",
+            "fraser 102",
+            "desbriere-annexes 100",
+            "desbriere-annexes-magendie-sketch (to leeward near the San Juan Nepomuceno)"
+          ],
+          "note": "To leeward of Gravina's flagship from about 10:00."
+        }
+      ],
+      "variants": [
+        {
+          "field": "general position of the frigates",
+          "readings": [
+            {
+              "value": "an inner line considerably to leeward of the fighting line",
+              "sources": ["james3 394", "clowes5 134 (follows James)"]
+            },
+            {
+              "value": "to leeward, spread along the line to repeat signals, each abreast her flag officer",
+              "sources": ["fraser 102", "desbriere 174"]
+            }
+          ],
+          "chosen": "a second line to leeward, each frigate abreast her flag officer",
+          "why": "The readings agree; Desbrière and Fraser add the detail from the frigates' own reports."
+        },
+        {
+          "field": "noon stations in Magendie's sketch",
+          "readings": [
+            {
+              "value": "Cornélie to leeward of the San Agustín abreast the Formidable; Hortense and Furet to leeward of the Trinidad and the San Justo; Rhin to leeward of the Indomptable; Argus and Thémis to leeward near the Berwick and San Juan Nepomuceno; Hermione inside the rear cluster near the Montañés",
+              "sources": ["desbriere-annexes-magendie-sketch"]
+            },
+            {
+              "value": "each frigate abreast her flag officer, in a second line to leeward",
+              "sources": ["desbriere 174", "fraser 102"]
+            }
+          ],
+          "chosen": "the order Cornélie, Hortense, Furet, Rhin, Hermione, Argus, Thémis from van to rear, each to leeward of her flag officer",
+          "why": "The sketch agrees with Desbrière's synthesis except that it draws the Hermione among the rear ships rather than in the frigates' line; her own report does not give her noon station."
+        }
+      ]
+    },
+    "corps-de-bataille-6-october-natural-order": {
+      "summary": "The line of battle of 6 October (15 vendémiaire an XIV), as sent to every ship, and the Spanish copy approved on the morning of 18 October: three squadrons of seven (four French and three Spanish each). In the natural order the 2nd squadron (Álava) was the van, the 1st (Villeneuve) the centre and the 3rd (Dumanoir) the rear. Places from the van in the natural order; the reversed order of 21 October is simply 21 to 1.",
+      "ships": [
+        {
+          "id": "pluton",
+          "place": 1,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "monarca",
+          "place": 2,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "fougueux",
+          "place": 3,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "santa-ana",
+          "place": 4,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": "Álava's flag; frigate Rhin attached."
+        },
+        {
+          "id": "indomptable",
+          "place": 5,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "san-justo",
+          "place": 6,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "intrepide",
+          "place": 7,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "redoutable",
+          "place": 8,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere-annexes 101",
+            "desbriere-annexes 124",
+            "desbriere 164 (the Redoutable led the 1st squadron in the order of sailing)"
+          ],
+          "note": null
+        },
+        {
+          "id": "san-leandro",
+          "place": 9,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "neptune-fr",
+          "place": 10,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": "The Bucentaure's second astern in the reversed order."
+        },
+        {
+          "id": "bucentaure",
+          "place": 11,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": "Villeneuve's flag; frigate Hortense attached."
+        },
+        {
+          "id": "santisima-trinidad",
+          "place": 12,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": "Cisneros's flag; brig Furet attached."
+        },
+        {
+          "id": "heros",
+          "place": 13,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "san-agustin",
+          "place": 14,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "mont-blanc",
+          "place": 15,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "san-francisco-de-asis",
+          "place": 16,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "duguay-trouin",
+          "place": 17,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "formidable",
+          "place": 18,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": "Dumanoir's flag; frigate Cornélie attached."
+        },
+        {
+          "id": "rayo",
+          "place": 19,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "scipion",
+          "place": 20,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "neptuno",
+          "place": 21,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes 101", "desbriere-annexes 124"],
+          "note": "Rear ship in the natural order, leading ship in the reversed order."
+        }
+      ],
+      "variants": [
+        {
+          "field": "which squadron led in the natural order",
+          "readings": [
+            {
+              "value": "2nd squadron (Álava) in the van, 1st (Villeneuve) in the centre, 3rd (Dumanoir) in the rear",
+              "sources": [
+                "james3 387",
+                "troude3 372",
+                "clowes5 130",
+                "desbriere-annexes 129 (in the reversed order the 3rd squadron formed the van)"
+              ]
+            }
+          ],
+          "chosen": "Álava's 2nd squadron led; Dumanoir's 3rd was the rear",
+          "why": "All sources agree; the Spanish table (desbriere-annexes 101) lists the 2nd squadron first and the French table (desbriere-annexes 124) prints the same line reversed."
+        }
+      ]
+    },
+    "squadron-of-observation-6-october": {
+      "summary": "Gravina's squadron of observation (escuadra de observación, the reserve) of 12 ships in two divisions, as listed in Escaño's table of 18 October and the French line of 6 October. Places from the head as in Escaño's table.",
+      "ships": [
+        {
+          "id": "san-juan-nepomuceno",
+          "place": 1,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "berwick",
+          "place": 2,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "principe-de-asturias",
+          "place": 3,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": "Gravina's flag, with Escaño as mayor general; frigate Thémis attached."
+        },
+        {
+          "id": "achille-fr",
+          "place": 4,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": "Brig Argus attached to this division."
+        },
+        {
+          "id": "san-ildefonso",
+          "place": 5,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "argonaute",
+          "place": 6,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "swiftsure-fr",
+          "place": 7,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "argonauta",
+          "place": 8,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "algesiras",
+          "place": 9,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": [
+            "desbriere-annexes 100",
+            "desbriere-annexes 124",
+            "desbriere 165 (Magon commanded the 2nd division)"
+          ],
+          "note": "Magon's flag; frigate Hermione attached."
+        },
+        {
+          "id": "montanes",
+          "place": 10,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "aigle",
+          "place": 11,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": null
+        },
+        {
+          "id": "bahama",
+          "place": 12,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["desbriere-annexes 100", "desbriere-annexes 124"],
+          "note": null
+        }
+      ],
+      "variants": []
+    },
+    "line-before-the-wear-james": {
+      "summary": "The order in which James says the ships formed on the starboard tack before daybreak, from the van (the south-east end) northward. It is the exact reverse of his line after the wear and comes from one French account (Précis des événements militaires, xiii 187); treat it as a schematic, not as observed places.",
+      "ships": [
+        {
+          "id": "principe-de-asturias",
+          "place": 1,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": [
+            "james3 389",
+            "clowes5 131 (table)",
+            "clowes5 132 and n. 4"
+          ],
+          "note": "Gravina as head ship at dawn is confirmed by desbriere-annexes 275 and 379."
+        },
+        {
+          "id": "achille-fr",
+          "place": 2,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "san-ildefonso",
+          "place": 3,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "san-juan-nepomuceno",
+          "place": 4,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "berwick",
+          "place": 5,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "argonauta",
+          "place": 6,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "montanes",
+          "place": 7,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "argonaute",
+          "place": 8,
+          "squadron": "squadron of observation, 1st division (Gravina)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "swiftsure-fr",
+          "place": 9,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "aigle",
+          "place": 10,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "bahama",
+          "place": 11,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "algesiras",
+          "place": 12,
+          "squadron": "squadron of observation, 2nd division (Magon)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "pluton",
+          "place": 13,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "monarca",
+          "place": 14,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "fougueux",
+          "place": 15,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "santa-ana",
+          "place": 16,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "indomptable",
+          "place": 17,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "san-justo",
+          "place": 18,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "redoutable",
+          "place": 19,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "san-leandro",
+          "place": 20,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "neptune-fr",
+          "place": 21,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "bucentaure",
+          "place": 22,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "santisima-trinidad",
+          "place": 23,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "heros",
+          "place": 24,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "san-agustin",
+          "place": 25,
+          "squadron": "1st squadron (Villeneuve)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "san-francisco-de-asis",
+          "place": 26,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "mont-blanc",
+          "place": 27,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "duguay-trouin",
+          "place": 28,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "formidable",
+          "place": 29,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "rayo",
+          "place": 30,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "intrepide",
+          "place": 31,
+          "squadron": "2nd squadron (Álava)",
+          "sources": ["james3 389"],
+          "note": "Clowes says his own table agrees in substance with James's source except for the Intrépide's station (clowes5 132 n. 4); his table also puts the Mont-Blanc after the San Francisco de Asís, so it is close to the nominal line of 6 October rather than a copy of James. The Intrépide in fact moved into the van only after the wear (desbriere 171)."
+        },
+        {
+          "id": "scipion",
+          "place": 32,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["james3 389"],
+          "note": null
+        },
+        {
+          "id": "neptuno",
+          "place": 33,
+          "squadron": "3rd squadron (Dumanoir)",
+          "sources": ["james3 389"],
+          "note": null
+        }
+      ],
+      "variants": [
+        {
+          "field": "reliability of a dawn order",
+          "readings": [
+            {
+              "value": "the ships formed in this order on the starboard tack before daybreak",
+              "sources": [
+                "james3 389",
+                "clowes5 132 (follows James's account; his table, p. 131, differs in detail)"
+              ]
+            },
+            {
+              "value": "the line was badly formed, some observation ships were mixed with the main body, and the Intrépide only reached the van after the wear",
+              "sources": [
+                "desbriere 166",
+                "desbriere 171",
+                "desbriere-annexes 375"
+              ]
+            },
+            {
+              "value": "a third order, via Clowes: the Intrépide between the Scipion and the Rayo, the San Francisco between the Mont-Blanc and the San Agustín, the Argonaute and Argonauta transposed",
+              "sources": [
+                "clowes5 131 (note citing Chevalier, p. 199; Chevalier not read)"
+              ]
+            }
+          ],
+          "chosen": "use only as a schematic for animating the wear",
+          "why": "The ships' reports show that several ships were far from these places at dawn; no allied source gives a full dawn order."
+        }
+      ]
+    }
+  },
+  "noon": {
+    "summary": "By about 11:30 to 12:15 (allied clocks) the combined fleet lay on the larboard tack heading roughly north, almost stopped, under topsails and topgallants with main topsails shivering, a point or more off the wind. The line ran about NNE to SSW by compass (roughly N to S true) and was bent into a crescent: the van, ordered to haul the wind, pointed a little west of north; the centre sagged to leeward (east); and the rear, where Gravina's squadron was still coming down from windward to take the line's wake, trailed back toward the south-west. The concave side faced the British (west, windward); Collingwood called it a crescent convexing to leeward. The ships were in clumps, often two and in places three deep, with gaps between them; about ten ships lay out of the line to leeward, and the frigates formed a second line further to leeward. The line was at most about 5 km (under 3 nm) long when firing began. Collingwood's Royal Sovereign broke through astern of the Santa Ana, ahead of the Fougueux, about 12:10 to 12:20; Nelson's Victory, after running along the van under fire, passed under the Bucentaure's stern between her and the Redoutable at about 12:45 to 13:00. The ten ships ahead of the Trinidad were cut off and stayed out of close action until Villeneuve called them back between about 13:30 and 15:00; Dumanoir turned with only four ships and passed to windward.",
+    "facts": [
+      {
+        "field": "shape of the line",
+        "value": "A crescent, convex to leeward (east) and concave toward the British (west, windward); the centre sagged to leeward.",
+        "sources": [
+          "nicolas7 212 (Collingwood's dispatch: 'it formed a crescent convexing to leeward')",
+          "james3 390 (curved or crescent-like)",
+          "desbriere 170 (a crescent whose concave side faced the enemy)",
+          "fraser 99 (sagged to leeward in the centre)",
+          "corbett 376-377"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "cause of the crescent",
+        "value": "Accident, not design: after the wear each ship bore up a little more than her leader to avoid fouling her, the signals at about 10:00 and 11:00 for the head ships to haul the wind slowed the van and pushed the following ships to leeward, and Gravina's squadron was still to windward at the rear. Corbett adds a shift of wind toward west.",
+        "sources": [
+          "desbriere 168-170",
+          "desbriere 174",
+          "corbett 376-378",
+          "fraser 104 n. (Conqueror officer: accidental)",
+          "james3 390, 464 (accidental irregularity)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "direction of the line",
+        "value": "The extremities bore about NNE and SSW of each other by compass, roughly N and S true. The van ran north or a little west of north; the rear part curved toward the south-west.",
+        "sources": [
+          "nicolas7 153 n. (Victory's log: 'the Enemy's Line extending about N.N.E. and S.S.W.')",
+          "nicolas7 150",
+          "corbett 376-377",
+          "nrs2 249 (Spartiate: north and south nearly)",
+          "desbriere 168-170 (French plans: van N or NNW; rear curve NE to SW)"
+        ],
+        "confidence": "high",
+        "note": "British and French bearings are magnetic; variation about 20° W (desbriere-annexes 375, Montañés at sunset on the 20th; corbett 333 n.)."
+      },
+      {
+        "field": "length of the line when firing began",
+        "value": "At most about 5 km (under 2.7 nm), because of the ships to leeward and the bunching; a regular line at a cable (about 180 to 200 m) apart would have been about 6.4 km. Afterwards the line lengthened at the head and shortened at the tail.",
+        "sources": ["desbriere 174-175"],
+        "confidence": "medium",
+        "note": "Single source for the 5 km estimate (Desbrière's own judgement). James's 'nearly five miles' (james3 389) is a calculation for the dawn line at a cable a ship."
+      },
+      {
+        "field": "doubling of the line",
+        "value": "Ships were out of line ahead, astern and to windward or leeward; for the most part two deep and in places three, looking from the British side like a double line with the leeward ships covering the gaps of the windward ones.",
+        "sources": [
+          "nicolas7 212 (Collingwood: every alternate ship about a cable to windward, a kind of double line)",
+          "james3 390-391",
+          "nicolas7 150 (two irregular lines)",
+          "fraser 99, 104 n.",
+          "ferrer 135-137"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "sail and motion at noon",
+        "value": "Under topsails and topgallant sails with the main topsail shivering, lying a point or more off the wind, heading about north and barely moving; the centre was lying to (en panne) when the action began.",
+        "sources": [
+          "james3 391",
+          "desbriere-annexes 376 (Montañés: no sail but the topsails)",
+          "desbriere-annexes 155 (Scipion: the centre in panne until the action began)",
+          "desbriere-annexes 189 (Hortense: the centre in panne)",
+          "clowes5 134 (follows James)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "wind and sea at noon",
+        "value": "Very light, about west: WSW to WNW in the allied reports, about W in Collingwood's dispatch and most British logs, NW in the Victory's log up to noon; a heavy swell from the west.",
+        "sources": [
+          "desbriere-annexes 155 (Scipion: WSW to W, almost calm, heavy swell abeam)",
+          "desbriere-annexes 276 (Thémis: W, very weak)",
+          "desbriere-annexes 142 (Prigny: WNW, very faint)",
+          "corbett 361 and n. 1 (the Victory's log NW up to noon; Collingwood, most British logs and the French reports about W)",
+          "nicolas7 150-151 (Nicolas's narrative: very light from NW, heavy ground swell)",
+          "james3 394"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "the van at noon",
+        "value": "Ten ships (Neptuno to Héros) ahead of the Santísima Trinidad, in a compact group; only the five leading ships were really in line.",
+        "sources": [
+          "desbriere-annexes 150 (Dumanoir: only the five head ships in line)",
+          "desbriere-annexes 155 (Scipion: the same)",
+          "desbriere 212",
+          "desbriere-annexes 151, 156 (Dumanoir's and the Scipion's lists of the ten van ships)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "the rear at noon",
+        "value": "Gravina's squadron of observation was still without order, coming down to form at the tail of the line, where it lay in a double line; Villeneuve signalled it to keep its wind and come up to cover the centre.",
+        "sources": [
+          "desbriere-annexes 155 (Scipion, 11:40)",
+          "desbriere-annexes 189 (Hortense: without order and fairly far from the rear of the 2nd squadron)",
+          "desbriere-annexes 140 (Prigny, 11:30)",
+          "desbriere 169-170",
+          "fraser 100-101"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "ships out of the line to leeward at the opening of fire",
+        "value": "Duguay-Trouin, San Francisco de Asís and San Agustín in the van (the Rayo was out of station, but whether to leeward or to windward is disputed); Neptune, San Leandro, San Justo and Indomptable around the centre; Monarca, Montañés and Argonauta in the rear; the Achille crowded out beside the San Ildefonso.",
+        "sources": [
+          "desbriere-annexes 124",
+          "desbriere 171-173, 207",
+          "fraser 100",
+          "desbriere-annexes 285 (Achille to leeward)",
+          "desbriere-annexes 142-143 (Prigny)"
+        ],
+        "confidence": "medium",
+        "note": "See the variant below; the lists differ in detail."
+      },
+      {
+        "field": "where the Royal Sovereign broke the line",
+        "value": "Astern of the Santa Ana and ahead of the Fougueux; she raked the Santa Ana's stern and ranged up on her lee side.",
+        "sources": [
+          "desbriere-annexes 129 (Villeneuve: cut the line astern of the Santa Ana)",
+          "desbriere-annexes 140 (Prigny)",
+          "desbriere 198-199 (Fougueux, Bazin's report)",
+          "nrs2 202 (Collingwood's journal: passed close under the stern of the Santa Ana)",
+          "james3 394-395",
+          "desbriere-annexes 160 (Cornélie)",
+          "desbriere-annexes 380 (Gravina's staff log: apparently through the Santa Ana)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "time the Royal Sovereign broke through",
+        "value": "About 12:10 to 12:20 by most clocks.",
+        "sources": [
+          "james3 394 (about 12:10)",
+          "nrs2 202 (Collingwood's journal: altered course at a quarter past twelve)",
+          "desbriere-annexes 160 (Cornélie: 12:15)",
+          "desbriere-annexes 129 (Villeneuve: first shots 12:15)",
+          "desbriere-annexes 380 (Gravina's staff log: 12:20)"
+        ],
+        "confidence": "high",
+        "note": "Earlier clocks: the Victory's log has the Royal Sovereign firing at 11:40 after being fired on from 11:30 (nicolas7 153 n.); the Fougueux opened at 11:45 by her clock (desbriere 198)."
+      },
+      {
+        "field": "ships attacked by Collingwood's column",
+        "value": "Sixteen, from the Santa Ana to the rear; of these the Monarca, Montañés and Argonauta had fallen to leeward, so thirteen remained in line against twelve British.",
+        "sources": [
+          "desbriere-annexes 124 (right column: ships attacked by the 2nd column, 16)",
+          "desbriere 206-207",
+          "corbett 387 (sixteen ships in all)"
+        ],
+        "confidence": "medium",
+        "note": "Corbett follows Desbrière, so this is one reading. Collingwood says he broke through about the twelfth ship from the rear (nicolas7 213) and his journal says he first fired on the 12th to 15th ships from the rear (nrs2 202)."
+      },
+      {
+        "field": "where the Victory broke the line",
+        "value": "Under the Bucentaure's stern, between the Bucentaure and the Redoutable, which had closed up so tightly that the Victory fell on board her.",
+        "sources": [
+          "desbriere-annexes 130 (Villeneuve: she seemed to aim between the Trinidad and Bucentaure, then put her helm over and passed astern of the Bucentaure)",
+          "desbriere-annexes 140 (Prigny: to cut between us and the Redoutable)",
+          "james3 399-400",
+          "desbriere 208-209",
+          "desbriere-annexes 150 (Dumanoir: cut at the centre astern of our admiral)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "the Victory's approach",
+        "value": "The northern column first steered for the van and ran along it, on the opposite tack, at about half gunshot, drawing fire in turn from the Scipion, Intrépide, Formidable, Duguay-Trouin, Héros, Santísima Trinidad and Bucentaure, before turning for the Bucentaure's stern.",
+        "sources": [
+          "desbriere 208 (from the Intrépide's report and the Scipion's journal, and the Victory's log)",
+          "desbriere-annexes 155-156 (Scipion: Formidable opened at 12:35, the column engaged the van for 25 to 30 minutes, then cut the line about 13:15)",
+          "desbriere-annexes 150 (Dumanoir: cannonade of 40 minutes from 12:15)",
+          "nicolas7 153 n. (Victory's log: 12:04 opened our larboard guns at the enemy's van)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "ships cut off ahead of the Victory",
+        "value": "The ten van ships ahead of the Santísima Trinidad (Neptuno, Scipion, Intrépide, Rayo, Formidable, Duguay-Trouin, Mont-Blanc, San Francisco de Asís, San Agustín, Héros) were left without close opponents; Collingwood says the van was left unoccupied. Prigny counts eleven ships ahead of the Bucentaure.",
+        "sources": [
+          "desbriere 212",
+          "desbriere-annexes 151 (Dumanoir's list)",
+          "desbriere-annexes 156 (Scipion's list)",
+          "nicolas7 213 (Collingwood)",
+          "corbett 389 (ten or eleven ships held inactive)",
+          "desbriere-annexes 142 (Prigny)"
+        ],
+        "confidence": "high",
+        "note": "Desbrière's table counts nine ships 'some time without fighting' and puts the Héros among the eight attacked by Nelson's column (desbriere-annexes 124); the Héros did fight the passing column (desbriere 212)."
+      },
+      {
+        "field": "gaps in the line",
+        "value": "The widest gap lay astern of the Bucentaure and Redoutable, toward the Santa Ana, where five ships were out of station to leeward; James puts at least three-quarters of a mile between the fourteen van ships and the nineteen rear ships once the ships ahead of the Victory had closed up.",
+        "sources": [
+          "fraser 103",
+          "james3 398",
+          "desbriere-annexes 285 (Ministry abstract: the blanks in Prigny's list mark the gaps)",
+          "desbriere-annexes 124"
+        ],
+        "confidence": "medium",
+        "note": "The Héros' report denies a large gap between the centre and Dumanoir's ships (desbriere 212 n. 1)."
+      },
+      {
+        "field": "ensigns",
+        "value": "The allied ships showed their colours as fire opened in each part of the line, between about 11:45 and 12:25 by allied clocks; every Spanish ship also hung a wooden cross from the spanker boom.",
+        "sources": [
+          "desbriere 198 (Fougueux: ensign and pennant hoisted when the Royal Sovereign was within musket shot, 11:45 by her clock)",
+          "desbriere-annexes 380 (Gravina's staff log: the centre opened fire at 12:08, hoisting flags and ensigns)",
+          "desbriere-annexes 276 (Thémis: the admiral hoisted his colours at 12:15)",
+          "desbriere-annexes 155 (Scipion: at 12:25 the fleet hoisted its ensigns)",
+          "james3 394 (at the moment the British hoisted theirs)"
+        ],
+        "confidence": "medium",
+        "note": "The wooden cross is in James only. Beatty 17 says the allied admirals did not show their flags until the heat of the battle had passed, so the Victory could pick out the Trinidad only by her four decks; this is a contrary British reading for the flag officers."
+      },
+      {
+        "field": "Dumanoir's response to the signal for the van",
+        "value": "The van turned slowly, six ships tacking with the help of their boats (Formidable, Duguay-Trouin, Scipion, Mont-Blanc, Intrépide, Neptuno) and the rest wearing. Dumanoir then stood south to windward of the British with the Formidable, Duguay-Trouin, Scipion and Mont-Blanc in that order and the Neptuno hesitating more than 300 toises (about 600 m) astern of the Mont-Blanc. The Intrépide, clear of the Mont-Blanc, bore down into the fighting and the Neptuno followed her, and both were cut off and taken. The Rayo, San Francisco de Asís and Héros bore away to leeward toward Gravina.",
+        "sources": [
+          "desbriere-annexes 156 (Scipion journal: the order after the turn and the Neptuno lagging)",
+          "desbriere-annexes 151-152 (Dumanoir)",
+          "desbriere 215-216",
+          "james3 433-434",
+          "nicolas7 213 (Collingwood: five ships, four French and one Spanish, hauled their wind and the sternmost was taken)",
+          "corbett 390-393",
+          "nicolas7 153 n. (Victory's log: at 15:30 four sail of the enemy's van tacked and stood along our line to windward)"
+        ],
+        "confidence": "high",
+        "note": "James and Collingwood count five ships hauling their wind (four French, one Spanish): that is Dumanoir's four with the Neptuno before she bore down. Times differ: James has the van putting about at 14:30, Corbett nearly 15:00 before it stood down, Desbrière about 15:00 for the four ships in order, the Victory 15:30."
+      },
+      {
+        "field": "magnetic variation",
+        "value": "About 20° W: the Montañés observed 20° NW at sunset on 20 October.",
+        "sources": [
+          "desbriere-annexes 375 (Montañés diary, at sunset on 20 Oct: 20° NW)",
+          "corbett 333 n. (citing the Montañés, as annexes p. 374)"
+        ],
+        "confidence": "medium",
+        "note": "One observation only: Corbett depends on the Montañés. His other figure, about 22° W from the Victory's log in August 1805, is for the waters off Finisterre and is not used. The page in the scan carrying the observation is 375."
+      },
+      {
+        "field": "ships' heads at noon",
+        "value": "With the wind very light from WNW and a heavy sea, the line on the larboard tack could only head about NNE to NE by compass (about N to NNE true), falling off from the wind; the leading and weathermost ships had to bear away to bring the leewardmost back into the line.",
+        "sources": [
+          "desbriere-annexes 142 (Prigny's second report)",
+          "james3 391 (lying a point or more off the wind)",
+          "beatty 16-17 (steering about two points from the wind, topsails shivering)"
+        ],
+        "confidence": "medium",
+        "note": "Prigny is the only allied witness to give the heading; James and Beatty describe the same falling-off from the British side."
+      }
+    ],
+    "variants": [
+      {
+        "field": "which ships lay to leeward of the line",
+        "readings": [
+          {
+            "value": "Duguay-Trouin, San Francisco de Asís, San Agustín, Neptune, San Leandro, San Justo, Indomptable, Montañés, Argonauta; Achille displaced",
+            "sources": ["desbriere-annexes 124 (table)"]
+          },
+          {
+            "value": "adds the Rayo (fallen to leeward) and the Monarca (lying to, two cables to leeward of the Fougueux)",
+            "sources": ["desbriere 171-172, 207"]
+          },
+          {
+            "value": "Neptune, San Leandro, San Justo, Indomptable, Montañés, Argonauta; Achille crowded out abreast the San Ildefonso",
+            "sources": ["fraser 100"]
+          },
+          {
+            "value": "Duguay-Trouin, Neptune, San Leandro, San Justo, Indomptable, Aigle, Argonaute, Achille (Mont-Blanc to windward)",
+            "sources": ["ferrer 135-137"]
+          },
+          {
+            "value": "Duguay-Trouin, San Francisco de Asís, San Agustín, Neptune, San Leandro, San Justo; the Santa Ana further to leeward than the Indomptable",
+            "sources": ["desbriere-annexes 142-143 (Prigny)"]
+          },
+          {
+            "value": "San Agustín, San Justo and Neptune to leeward; the Rayo and San Francisco to windward of their neighbours; the observation squadron a cluster",
+            "sources": ["desbriere-annexes-magendie-sketch"]
+          }
+        ],
+        "chosen": "Duguay-Trouin, San Francisco de Asís, San Agustín, Neptune, San Leandro, San Justo, Indomptable, Monarca, Montañés, Argonauta, with the Achille crowded out; the Rayo out of station but not certainly to leeward",
+        "why": "Desbrière's text and table, Prigny and Fraser agree on most names; Ferrer's Aigle and Argonaute are not supported by their own reports as Desbrière reads them (Aigle between Bahama and Swiftsure; Argonaute astern of the Swiftsure). The Rayo is left open because Desbrière's text puts her to leeward and Magendie's sketch to windward."
+      },
+      {
+        "field": "position of the Montañés",
+        "readings": [
+          {
+            "value": "she reached her station a cable astern of the Algésiras about 10:30 to 11:00, after the Bahama backed to let her pass",
+            "sources": ["desbriere-annexes 376 (Montañés diary)"]
+          },
+          {
+            "value": "she could not pass the Aigle or the Bahama, leaving a large gap astern of the Algésiras; she was to leeward",
+            "sources": [
+              "desbriere 173",
+              "desbriere 207",
+              "desbriere-annexes 124"
+            ]
+          },
+          {
+            "value": "far to leeward among the frigates",
+            "sources": ["desbriere 173 n. 3 (Hermione's report)"]
+          },
+          {
+            "value": "in line between the Aigle and the Algésiras",
+            "sources": ["ferrer 137"]
+          }
+        ],
+        "chosen": "to leeward of the observation squadron's line",
+        "why": "Three ships' reports (Bahama, Aigle, Swiftsure) agree that the Algésiras was followed by the Bahama, the Aigle and the Swiftsure, which leaves no room for the Montañés astern of the Algésiras; the Hermione and Desbrière put her to leeward. Low to medium confidence."
+      },
+      {
+        "field": "length of the line",
+        "readings": [
+          {
+            "value": "under 5 km when firing began (6.4 km if regular)",
+            "sources": ["desbriere 174-175"]
+          },
+          {
+            "value": "nearly five miles (computed for the dawn line)",
+            "sources": ["james3 389"]
+          }
+        ],
+        "chosen": "at most about 5 km (2.7 nm)",
+        "why": "Desbrière's estimate is for the right moment and allows for the doubled ships; James's figure assumes a regular line at a cable a ship."
+      },
+      {
+        "field": "where the Victory struck, counted from the van",
+        "readings": [
+          {
+            "value": "the four-decker was the 9th ship from the van; the 10th and 11th were French",
+            "sources": [
+              "nrs2 197 (Lt G. L. Browne, Victory)",
+              "beatty 17 (Trinidad and Bucentaure the 9th and 10th)"
+            ]
+          },
+          {
+            "value": "fell on board the 10th and 11th ships",
+            "sources": ["nicolas7 153 n. (Victory's log)"]
+          },
+          {
+            "value": "about the tenth ship from the van",
+            "sources": ["nicolas7 213 (Collingwood's dispatch)"]
+          },
+          {
+            "value": "about the 14th from the van",
+            "sources": ["nrs2 214 (Britannia, Lt Barclay)"]
+          },
+          {
+            "value": "between the 12th (Bucentaure) and the 14th (Redoutable), with the Neptune 13th to leeward",
+            "sources": ["desbriere-annexes 124", "fraser 102"]
+          }
+        ],
+        "chosen": "between the Bucentaure (12th in the reconstructed line) and the Redoutable",
+        "why": "The ships are named by both sides; the counts differ because the British, looking at a doubled line, did not count the ships lying to leeward."
+      },
+      {
+        "field": "time the Victory passed under the Bucentaure's stern",
+        "readings": [
+          {
+            "value": "about 13:00 (the forecastle carronade fired into the Bucentaure's cabin windows)",
+            "sources": ["james3 399"]
+          },
+          {
+            "value": "12:59 (Victory commenced firing)",
+            "sources": [
+              "james3 399 n. (Spartiate's log)",
+              "nrs2 249 (editor: no reliance on the Spartiate's times)"
+            ]
+          },
+          {
+            "value": "about 13:15 (the enemy cut the line astern of the admiral)",
+            "sources": ["desbriere-annexes 156 (Scipion)"]
+          },
+          {
+            "value": "after about 40 minutes' cannonade from 12:15, so about 12:55",
+            "sources": ["desbriere-annexes 150 (Dumanoir)"]
+          },
+          {
+            "value": "about 13:00, when the action around the Bucentaure began",
+            "sources": ["desbriere-annexes 140 (Prigny)"]
+          },
+          {
+            "value": "12:04 opened fire on the van, then fell on board (no separate time)",
+            "sources": ["nicolas7 153 n. (Victory's log, written up next day)"]
+          }
+        ],
+        "chosen": "about 12:45 to 13:15, call it 13:00",
+        "why": "James, Prigny, Dumanoir and the Scipion, from both sides, cluster around 13:00; James explains why the Victory's 12:04 cannot be the moment of breaking through (she still had a mile and a half to go)."
+      },
+      {
+        "field": "Villeneuve's signal for the van to wear",
+        "readings": [
+          {
+            "value": "13:30",
+            "sources": ["desbriere 213 (Intrépide)"]
+          },
+          {
+            "value": "13:45",
+            "sources": ["desbriere-annexes 360-361 (Neptuno, Valdés)"]
+          },
+          {
+            "value": "13:50 (James gives this time for the signal to ships not engaged)",
+            "sources": ["james3 432-433"]
+          },
+          {
+            "value": "14:00",
+            "sources": ["desbriere-annexes 276 (Thémis signal log)"]
+          },
+          {
+            "value": "14:15 (signal 5 at 14:00)",
+            "sources": ["desbriere 213 (Héros, Conor)"]
+          },
+          {
+            "value": "about 15:00",
+            "sources": [
+              "desbriere-annexes 140 (Prigny)",
+              "desbriere-annexes 126 (Decrès' report, citing the chief of staff)"
+            ]
+          }
+        ],
+        "chosen": "about 13:45 to 14:00",
+        "why": "The Neptuno's report and the Thémis signal log are contemporary records from two ships; Prigny wrote from memory, and Desbrière himself leaves the time open."
+      },
+      {
+        "field": "the observation squadron's conduct",
+        "readings": [
+          {
+            "value": "Gravina asked leave to act independently with his squadron and Villeneuve refused, ordering him to stay in the line",
+            "sources": ["ferrer 134-135", "relacion1851 12-13"]
+          },
+          {
+            "value": "the squadron should have stayed to windward to cover the centre, but moved to the rear to lengthen the line without a signal, and ignored the signal at 11:30 to keep its wind",
+            "sources": [
+              "fraser 100-101 (Dumanoir court of inquiry; Prigny)",
+              "desbriere-annexes 129 (Villeneuve: Gravina signalled it to take the head)"
+            ]
+          }
+        ],
+        "chosen": "record both; not needed for positions",
+        "why": "The two national traditions blame each other; the Spanish relation of 1851 and Ferrer are not independent of each other. The positions above do not depend on which is right."
+      }
+    ]
+  },
+  "plan": {
+    "summary": null,
+    "facts": [],
+    "variants": []
+  },
+  "byHour": [
+    {
+      "time": "20 Oct, 20:30 to 21:00 (Gravina's staff log; Thémis)",
+      "description": "The fleet forms line on the starboard tack on its leewardmost ships, Gravina's Príncipe de Asturias at the head with a light at the mizzen; course SSW to SE by S for a while to form; British signal lights seen to windward (W to SW).",
+      "sources": [
+        "desbriere-annexes 379",
+        "desbriere-annexes 275",
+        "desbriere-annexes 128"
+      ],
+      "confidence": "high"
+    },
+    {
+      "time": "21 Oct, 05:30 to 06:10 (Victory, Browne; Victory's log; Spartiate)",
+      "description": "From the Victory the combined fleet bears E by S (magnetic, about E true) 10 to 12 nm, heading south on the starboard tack, lying to and forming line, in two irregular divisions extending about NNE to SSW (magnetic). Cape Trafalgar bears E by S about 21 nm from the Victory, so the allied centre is about 9 to 11 nm west of the Cape. The Britannia has the enemy ESE 4 leagues and Cape Trafalgar ESE 7 leagues at daylight. From the allied side the British are 2.5 to 3.5 leagues to the west.",
+      "sources": [
+        "nrs2 196",
+        "nicolas7 153 n.",
+        "nrs2 249",
+        "nicolas7 137",
+        "desbriere-annexes 129",
+        "desbriere-annexes 149",
+        "nrs2 211"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "time": "06:20 to 07:15 (Thémis)",
+      "description": "Signals for the natural order on the starboard tack, for the frigates to reconnoitre, and for one cable between ships. Gravina's squadron at the south end, partly ahead and to windward; nine of its twelve ships with him. The Thémis and Hermione go to windward to count the British.",
+      "sources": [
+        "desbriere-annexes 275-276",
+        "desbriere 166",
+        "desbriere-annexes 155"
+      ],
+      "confidence": "high"
+    },
+    {
+      "time": "08:00 (Thémis, Victory's log, Rhin)",
+      "description": "Villeneuve signals to wear together (08:00 to 08:30 by the allied clocks). The Victory has the body of the enemy E by S (magnetic) 9 to 10 nm; from the Rhin, to leeward of the allied line, the British bear W by S about 3 leagues.",
+      "sources": [
+        "desbriere-annexes 275",
+        "nicolas7 153 n.",
+        "desbriere-annexes 209 (Rhin)"
+      ],
+      "confidence": "high"
+    },
+    {
+      "time": "08:15 to 10:00 (allied clocks; Euryalus)",
+      "description": "The ships wear one by one in their places, slowly, in very light air and heavy swell, and try to form on the larboard tack in reversed order, heading north. The Neptuno becomes the leading ship at the north end; Gravina's squadron is now the rear at the south end and still partly to windward. The van jams; the rear lies to.",
+      "sources": [
+        "desbriere-annexes 276",
+        "desbriere-annexes 285",
+        "desbriere-annexes 379",
+        "nicolas7 144 n.",
+        "james3 390"
+      ],
+      "confidence": "high"
+    },
+    {
+      "time": "10:00 to 11:00 (Thémis; Ministry abstract)",
+      "description": "Signals for the head ship to haul the wind and the others to follow in succession; the van turns a little west of north, the centre falls off to the east, and the crescent forms. The Thémis reports the line too long in the centre and in the rear. Gravina orders his rear to keep a cable apart.",
+      "sources": [
+        "desbriere-annexes 276",
+        "desbriere-annexes 285",
+        "desbriere 174",
+        "corbett 378"
+      ],
+      "confidence": "high"
+    },
+    {
+      "time": "11:00 (Victory, Browne)",
+      "description": "The Victory is about 3 nm from the enemy; Corbett estimates Nelson no more than 3 miles from the allied centre by this hour.",
+      "sources": ["nrs2 197", "corbett 378"],
+      "confidence": "medium"
+    },
+    {
+      "time": "11:30 to 12:00 (allied clocks)",
+      "description": "Villeneuve signals the rear to keep its wind and the fleet to open fire when in range. The line, at most about 5 km long, runs NNE to SSW (magnetic) in a crescent concave to the west, the ships' heads NNE to NE, the centre lying to; the frigates and brigs form a second line to leeward. The van's land bearing is ESE 8 to 9 leagues (Scipion); the Hermione puts the fleet nine leagues SSW of Cádiz when the battle begins and the Furet ten leagues S by W of Cádiz at noon. At noon the Rhin, to leeward of the centre, has the Bucentaure NW, the Santa Ana WNW and the Formidable N by W. The Euryalus has Cape Trafalgar SE by E about 5 leagues at noon.",
+      "sources": [
+        "desbriere-annexes 129",
+        "desbriere-annexes 140",
+        "desbriere-annexes 155",
+        "desbriere 174-175",
+        "nicolas7 144 n. (Euryalus)",
+        "desbriere-annexes 142 (Prigny)",
+        "desbriere-annexes 243 (Hermione)",
+        "desbriere-annexes 174 (Furet)",
+        "desbriere-annexes 209 (Rhin)"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "time": "about 12:00 (average of British clocks, James)",
+      "description": "The Fougueux opens fire on the Royal Sovereign, which bears on the Fougueux's larboard bow within gunshot, about 2 nm SE of the Victory and about three-quarters of a mile W by S of the Belleisle.",
+      "sources": ["james3 394", "desbriere 198 (Fougueux, 11:45 by her clock)"],
+      "confidence": "medium"
+    },
+    {
+      "time": "12:10 to 12:20 (James; Collingwood's journal; Cornélie; Gravina's staff log)",
+      "description": "The Royal Sovereign passes under the Santa Ana's stern, between her and the Fougueux, about the 18th ship from the allied van, and engages the Santa Ana to leeward.",
+      "sources": [
+        "james3 394-395",
+        "nrs2 202",
+        "desbriere-annexes 160",
+        "desbriere-annexes 380"
+      ],
+      "confidence": "high"
+    },
+    {
+      "time": "12:20 to 13:00 (James; Scipion; Dumanoir)",
+      "description": "The Bucentaure fires the first shot at the Victory, about 1.25 to 1.5 nm off, steering about E at about 1.5 knots. The van opens fire on the northern column as it passes along it; the Victory turns for the Bucentaure's stern.",
+      "sources": [
+        "james3 397-398",
+        "desbriere-annexes 155-156",
+        "desbriere-annexes 150",
+        "desbriere 208"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "time": "about 13:00 (James; Prigny)",
+      "description": "The Victory passes under the Bucentaure's stern and falls on board the Redoutable; the ten van ships ahead of the Trinidad are cut off.",
+      "sources": [
+        "james3 399-400",
+        "desbriere-annexes 140",
+        "desbriere 209",
+        "desbriere 212"
+      ],
+      "confidence": "high"
+    },
+    {
+      "time": "13:00 to 14:00 (Desbrière; Neptuno; Thémis)",
+      "description": "Signal 5 from the Bucentaure, then the signal for the van to wear and come to the centre.",
+      "sources": [
+        "desbriere 212-213",
+        "desbriere-annexes 360-361",
+        "desbriere-annexes 276"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "time": "14:30 to 15:30 (James; Desbrière; Victory's log)",
+      "description": "The van turns slowly, six ships tacking with the help of boats. Dumanoir with the Formidable, Duguay-Trouin, Scipion and Mont-Blanc stands south along the windward side of the battle, the Neptuno lagging astern; the Intrépide, then the Neptuno, bear down into the fight; the Rayo, San Francisco de Asís and Héros bear away toward Gravina to leeward.",
+      "sources": [
+        "james3 433-434",
+        "desbriere 215-216",
+        "nicolas7 153 n.",
+        "desbriere-annexes 151-152",
+        "desbriere-annexes 156 (Scipion)",
+        "nicolas7 213"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "sources": {
+    "desbriere": {
+      "cite": "Édouard Desbrière, La campagne maritime de 1805: Trafalgar (Paris, 1907), main part",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "desbriere-annexes": {
+      "cite": "Desbrière, La campagne maritime de 1805, Documents annexes (separately paged): Escaño's letter with the Spanish line (pp. 98-101), the line of battle of 6 October and the reconstructed line with the Ministry's note (p. 124), Decrès' report quoting Villeneuve's instructions (pp. 125-127), Villeneuve's report (pp. 128-130), Prigny's first report (pp. 138-141) and second report of 18 November (pp. 141-143), Dumanoir (pp. 149-152), Scipion journal (pp. 154-156), Cornélie (pp. 159-160), Furet (pp. 173-175), Magendie's tables (pp. 182-184), Hortense (pp. 188-190), Rhin journal (pp. 207-209), Hermione (pp. 242-243), Argus (pp. 268-270), Thémis signal log and report (pp. 271-281), Ministry abstract of the reports (pp. 283-290), Spanish reports: Neptuno (pp. 360-361), San Agustín (pp. 362-363), San Leandro (pp. 367-368), San Justo (pp. 368-369), Montañés diary (pp. 374-377), Gravina's staff log, Mayoría General (pp. 378-380), San Ildefonso (pp. 382-383), Príncipe de Asturias diary (pp. 383-385), San Juan Nepomuceno (p. 388)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "james3": {
+      "cite": "William James, The Naval History of Great Britain, new edition (London: Macmillan, 1902), vol. III",
+      "url": "https://archive.org/details/navalhistoryofgr03jameuoft"
+    },
+    "nicolas7": {
+      "cite": "N. H. Nicolas, The Dispatches and Letters of Vice Admiral Lord Viscount Nelson, vol. VII (1846): narrative and logs pp. 137-153, Collingwood's dispatch from the London Gazette of 6 Nov 1805, pp. 212-213",
+      "url": "https://archive.org/details/dispatchesletter07nelsuoft"
+    },
+    "nrs2": {
+      "cite": "T. Sturges Jackson (ed.), Logs of the Great Sea Fights 1794-1805, vol. II, Navy Records Society XVIII (1900): Lt G. L. Browne's letter pp. 196-197, Royal Sovereign journal p. 199, Collingwood's journal p. 202, Britannia master's log p. 211, Britannia journal pp. 213-214, Spartiate log p. 249",
+      "url": "https://archive.org/details/logsofgreatseaf02jack"
+    },
+    "fraser": {
+      "cite": "Edward Fraser, The Enemy at Trafalgar (London, 1906), pp. 53-55, 97-104",
+      "url": "https://archive.org/details/enemyattrafalgar00frasuoft"
+    },
+    "corbett": {
+      "cite": "Julian S. Corbett, The Campaign of Trafalgar (London, 1910), pp. 333, 359-393 (p. 361 n. 1 on the wind)",
+      "url": "https://archive.org/details/campaignoftrafal00corb"
+    },
+    "clowes5": {
+      "cite": "W. L. Clowes, The Royal Navy: A History, vol. V (1900), pp. 129-134 (the text follows James; the table on p. 131 differs in detail)",
+      "url": "https://archive.org/details/royalnavyhistory05clowuoft"
+    },
+    "troude3": {
+      "cite": "O. Troude, Batailles navales de la France, vol. III (Paris, 1867), pp. 372-374",
+      "url": "https://archive.org/details/bataillesnavale03trougoog"
+    },
+    "ferrer": {
+      "cite": "José Ferrer de Couto, Historia del combate naval de Trafalgar (Madrid, 1851), pp. 134-137 (order from Gravina's staff log and Marliani's plan)",
+      "url": "https://archive.org/details/historiadelcomba00ferr"
+    },
+    "relacion1851": {
+      "cite": "Combate naval de Trafalgar (relación histórica), Madrid 1851, anonymous, pp. 12-14",
+      "url": "https://archive.org/details/A11402702"
+    },
+    "beatty": {
+      "cite": "William Beatty, Authentic Narrative of the Death of Lord Nelson (London, 1807), pp. 10-11, 16-17",
+      "url": "https://archive.org/details/authenticnarrati00beat"
+    },
+    "wp-en:Order of battle of the Battle of Trafalgar": {
+      "cite": "Wikipedia (English), 'Order of battle of the Battle of Trafalgar', read 18 Nov 2026; pointer only",
+      "url": "https://en.wikipedia.org/wiki/Order_of_battle_of_the_Battle_of_Trafalgar"
+    },
+    "desbriere-annexes-magendie-sketch": {
+      "cite": "Sketch of the French and Spanish line at the start of the battle, at noon, attached to the report of capitaine de vaisseau Magendie (Bucentaure), Archives de la Marine BB4 237; printed as a fold-out plate in Desbrière, La campagne maritime de 1805: Trafalgar (1907), annexes, between pp. 186 and 187 (archive.org leaves n460 and n462). The names in upright type were pencilled on the original.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n460"
+    },
+    "desbriere-plate-170": {
+      "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    },
+    "clowes5 131": {
+      "cite": "W. L. Clowes, The Royal Navy: A History, vol. V (1900), p. 131, table 'The fleets at Trafalgar', with a note citing Chevalier, Histoire de la marine française, p. 199 (Chevalier not read).",
+      "url": "https://archive.org/details/royalnavyhistory05clowuoft/page/131"
+    }
+  },
+  "notFound": [
+    "No numerical speed of the allied line at noon in any allied or British source read; only 'lying to', 'main topsail shivering', 'barely moving' (James III 391; Scipion and Hortense reports).",
+    "No usable absolute position (latitude and longitude) of the allied fleet at dawn or noon. The Thémis (36° N, 8°16' W of Paris) and the Furet (36° N, 10°55' W of Paris; 10 leagues S by W of Cádiz) give dead-reckoning noon positions that contradict each other and the bearings (desbriere-annexes 174, 276; desbriere 174 n. 1); the Hermione's nine leagues SSW of Cádiz at the opening of the battle (desbriere-annexes 243) is a third, rough estimate. Positions above are relative, from bearings and distances.",
+    "Clock time of Gravina's daybreak signal for his squadron to take the head of the line: not found in Villeneuve, Prigny, the Thémis log or Gravina's staff log.",
+    "Escaño's plan of the battle and Marliani's plan (Vindicación, 1850), both cited by Desbrière (173 n. 5) and Ferrer (137 n. 2): not read. Prigny's plans (archive.org leaves n412–n413) and Dumanoir's figures (n422–n423) appear in the scan only as unlabelled fragments of fold-out plates and could not be used. Desbrière's plate 'Aspect probable du combat de Trafalgar' (leaf n196) and Magendie's noon sketch (leaves n460, n462) were read and are cited.",
+    "The Admiralty committee's report on the tactics of Trafalgar (1913, Cd. 7120) with hourly plans: not read.",
+    "Spanish Wikipedia's order-of-battle annex: the URL tried returned 404; a web search found no modern Spanish reconstruction of the noon order.",
+    "The Furet's and the Argus's own reports were read (desbriere-annexes 173-175, 268-270); the Argus says only that she was to leeward of the fleet at 12:10 and the Furet gives no station. The Rayo's report deals only with events after the battle, and the San Francisco de Asís's report (published by Croquer in a biography of Flores) was not read (desbriere-annexes 360 n. 1); so the evidence on which Desbrière puts the Rayo astern could not be checked at first hand.",
+    "Lucas's description of the allied fleet at dawn (Fraser p. 112, 'spread out from south-east to north-west', from the repository note) was not re-checked in this pass and is not used.",
+    "Chevalier, Histoire de la marine française (p. 199), cited by Clowes (131) for a third order of the allied line: not read; second-hand only.",
+    "Who pencilled the upright-type names on the original of Magendie's noon sketch, and when: not found. Ferrer's statement (134) that Gravina proposed the night formation is not confirmed by any French report read."
+  ],
+  "groupNotes": "Method. Every allied position comes from reports printed in Desbrière's annexes (French and Spanish ships' reports, the Thémis signal log, the Rhin's journal, Gravina's staff log, Prigny's two reports, the Ministry of Marine's abstract of all reports) checked against James, Nicolas, Sturges Jackson's logs, Fraser, Corbett, Troude, Clowes and Ferrer de Couto. Key tables and plates were read as page images on archive.org (Desbrière annexes pp. 100, 101, 124, 271, 275, 284, 285; Desbrière's plate between pp. 170 and 171; Magendie's sketch between annexes pp. 186 and 187; Clowes p. 131), because the OCR garbles them.\n\nWitnesses for the noon line. The primary witnesses are Prigny's second report (annexes 141-143, positions at 12:15) and Magendie's sketch of the line at noon (attached to his report as captain of the Bucentaure; names in upright type were pencilled on the original later, so its rear is weak evidence). Both men were in the Bucentaure, so they are close but not fully independent. Desbrière's table (annexes 124) says in its note that the first three squadrons come from Prigny's reports; Corbett copies the table. James names the French official Précis des événements militaires (vol. xiii, p. 187) as his source; whether the Précis drew on Prigny was not shown. Fraser and Troude are close to James; Clowes's table (p. 131) is close to the nominal line of 6 October and his text follows James. On the Spanish side, Ferrer de Couto used Gravina's staff log and Marliani's plan; the anonymous Relación of 1851 prints the nominal line of 6 October in reversed order, and Ferrer's rear repeats the same nominal order, so neither is evidence of where the observation squadron's ships actually were. The ships' own reports are the primary evidence for individual places: they overrule the lists for the Achille, Berwick and San Juan Nepomuceno. For the Rayo they were not enough to overrule the two Bucentaure witnesses, so she is placed near the Formidable.\n\nOrientation. The crescent was concave toward the British (west, to windward), not to the east: Collingwood's 'convexing to leeward' and Desbrière's 'concavité tournée vers l'ennemi' say the same thing. The centre sagged to the east.\n\nBearings. All compass bearings in the logs are magnetic; variation about 20° W (Montañés). NNE to SSW magnetic is about N to S true; E by S magnetic is about E true; ESE magnetic is also about E true (112.5° less 20° is about 92°).\n\nNames of parts of the line. After the wear the French reports keep the old names: 'arrière-garde' can mean Álava's squadron (now in the middle of the line) or Gravina's (now at the tail). The Ministry abstract (annexes 285) and Corbett (366-367) warn about this; every such word has been translated into ship names.\n\nFor the chart. Use 'allied-line-about-noon' for the line at the opening of fire, with the leeward ships offset east of the ship they follow, the Rayo drawn beside the Formidable, the San Justo to leeward between the Redoutable and the Santa Ana, the observation squadron loosely rather than as a neat line, and the frigates in a second line further east. Use the 6 October keys for the intended line, and 'line-before-the-wear-james' only as a schematic for the dawn line (the true dawn line was the same ships, heading south, Gravina's squadron at the south end and partly west of the rest). The Observateur, a French brig in the 6 October line, stayed at Cádiz by order (desbriere-annexes 124; desbriere 174).",
+  "rulings": [
+    {
+      "id": "allied-line-about-noon",
+      "field": "sources (Magendie's noon sketch)",
+      "ruling": "checker",
+      "decision": "The sketch of the line at noon attached to Magendie's report (fold-out after annexes p. 186, leaves n460 and n462) is cited as a primary reading (key desbriere-annexes-magendie-sketch) for the van, centre, rear and frigates; its upright-type names, pencilled on the original later, are treated as weak evidence.",
+      "why": "I viewed both leaves: n462 carries the caption naming Magendie's report (Archives de la Marine BB4 237), n460 the title of the noon line with very light W or WNW wind and the note on the pencilled names. It is the only drawing by a participant.",
+      "sources": ["desbriere-annexes-magendie-sketch"]
+    },
+    {
+      "id": "notFound[3]",
+      "field": "Desbrière's plate 'Aspect probable du combat de Trafalgar'",
+      "ruling": "checker",
+      "decision": "The plate (leaf n196, between pp. 170 and 171) is read and cited as desbriere-plate-170, Desbrière's own reconstruction and not independent of his text (171-173).",
+      "why": "I viewed the leaf; its order matches the check's description.",
+      "sources": ["desbriere-plate-170"]
+    },
+    {
+      "id": "rayo",
+      "field": "place",
+      "ruling": "checker",
+      "decision": "4th, between the Intrépide and the Formidable, out of station and probably abreast the Formidable; later in a clump with the San Francisco and San Agustín on the Héros's lee side (about 14:15). Low to medium confidence; Desbrière's placing of her astern and to leeward is kept as a reading.",
+      "why": "Two Bucentaure eyewitnesses put her near the head of the van at noon: Prigny's second report (annexes 142, which the draft had not used: Scipion, Rayo, Intrépide, Formidable) and Magendie's sketch (abreast the Formidable). Desbrière's table, James, Troude and Ferrer agree. Desbrière's inference that she was astern rests on the San Francisco's report, which at p. 215 he himself places in the afternoon wear, and on the Héros report of about 14:15. The Intrépide is put ahead of her because the Scipion's journal, Infernet's report and the sketch have her directly astern of the Scipion.",
+      "sources": [
+        "desbriere-annexes 142",
+        "desbriere-annexes-magendie-sketch",
+        "desbriere-annexes 124",
+        "desbriere 171",
+        "desbriere 214-215",
+        "desbriere-annexes 160",
+        "james3 389",
+        "troude3 374",
+        "ferrer 137"
+      ]
+    },
+    {
+      "id": "san-justo",
+      "field": "place",
+      "ruling": "disputed",
+      "decision": "Kept 16th, to leeward between the Bucentaure group and the Santa Ana, low confidence, with every reading in a new variant (13th to 16th).",
+      "why": "Her own report (annexes 368-369, not used by the draft or the check) says the wear left her in a clump next to the Santa Ana, and the San Leandro had her within hail; Prigny has her to leeward with the Neptune and San Leandro; Desbrière 209, his plate and Magendie's sketch put her abreast the Bucentaure, ahead of the Neptune. The sources cannot be reconciled on her place along the line, only on her being to leeward.",
+      "sources": [
+        "desbriere-annexes 368-369",
+        "desbriere-annexes 367",
+        "desbriere-annexes 142",
+        "desbriere 171-172",
+        "desbriere 209",
+        "desbriere-plate-170",
+        "desbriere-annexes-magendie-sketch",
+        "desbriere-annexes 124"
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "facts[18] Dumanoir's response",
+      "ruling": "checker",
+      "decision": "Told in sequence: six ships tacked with boats; Dumanoir stood south with the Formidable, Duguay-Trouin, Scipion and Mont-Blanc, the Neptuno lagging more than 300 toises astern; the Intrépide and then the Neptuno bore down and were taken; Collingwood's and James's 'five' recorded as a reading.",
+      "why": "Checked in the Scipion's journal (annexes 156) and Desbrière 215-216.",
+      "sources": [
+        "desbriere-annexes 156",
+        "desbriere 215-216",
+        "nicolas7 213",
+        "james3 433"
+      ]
+    },
+    {
+      "id": "dawn",
+      "field": "variants[0] reading '5 to 6 leagues'",
+      "ruling": "checker",
+      "decision": "5 to 6 leagues is the Hortense's figure, repeated by the Ministry abstract; one witness.",
+      "why": "The Hortense's own report reads 'cinq à six lieues' (annexes 189).",
+      "sources": ["desbriere-annexes 189", "desbriere-annexes 284"]
+    },
+    {
+      "id": "dawn",
+      "field": "variants[5] and signals[5]: time of the signal to wear",
+      "ruling": "checker",
+      "decision": "About 08:00, ranging to 08:30 by allied clocks (08:05 Cornélie, 08:10 Rhin, 08:15 Hermione, 08:20 Furet, 08:30 Argus); five independent witnesses give 08:00; execution from 08:15.",
+      "why": "Verified the Hermione (243) and Desbrière 167 n. 2; added the Rhin (209), Furet (174) and Argus (269), which neither file had used. The Ministry abstract and the Príncipe de Asturias diary are copies and are not counted.",
+      "sources": [
+        "desbriere-annexes 243",
+        "desbriere 167 n. 2",
+        "desbriere-annexes 209",
+        "desbriere-annexes 174",
+        "desbriere-annexes 269"
+      ]
+    },
+    {
+      "id": "frigates-and-brigs-about-noon",
+      "field": "furet note",
+      "ruling": "checker",
+      "decision": "10 leagues S by W of Cádiz, without quotation marks.",
+      "why": "The Furet's report and Desbrière's note both read 'S.-1/4 S.-O.' (S by W).",
+      "sources": ["desbriere-annexes 174", "desbriere 174 n. 1"]
+    },
+    {
+      "id": "group",
+      "field": "groupNotes: bearings",
+      "ruling": "checker",
+      "decision": "ESE magnetic is about E true (112.5° less 20° W variation).",
+      "why": "Arithmetic; the draft's position field already said so.",
+      "sources": ["desbriere-annexes 375"]
+    },
+    {
+      "id": "dawn",
+      "field": "position (distance from Cape Trafalgar)",
+      "ruling": "checker",
+      "decision": "About 9 to 12 nm west of Cape Trafalgar.",
+      "why": "The British bearings give 9 to 11 nm and Villeneuve's 4 leagues gives 12 nm; the draft gave two different ranges.",
+      "sources": [
+        "desbriere-annexes 129",
+        "nicolas7 137",
+        "nicolas7 212",
+        "james3 390",
+        "nrs2 211"
+      ]
+    },
+    {
+      "id": "line-before-the-wear-james",
+      "field": "Clowes citations",
+      "ruling": "checker",
+      "decision": "Clowes's table cited as clowes5 131 and his note as 132 n. 4; Clowes described as close to James in his text but with a table near the nominal line; Chevalier's order, via Clowes, added as a second-hand reading.",
+      "why": "I viewed p. 131 and read 132 n. 4.",
+      "sources": ["clowes5 131", "clowes5 132"]
+    },
+    {
+      "id": "dawn",
+      "field": "facts[13] when the reserve was folded into the line",
+      "ruling": "both-partly",
+      "decision": "The reserve was merged into one line in practice by the night signal of about 20:30 (Villeneuve); at daybreak Villeneuve confirmed the single line with the natural order and Gravina at the head. James's and Corbett's timing kept in the note.",
+      "why": "The checker is right that Villeneuve's report puts the merging signal at night, but wrong that James does: James 389 says 'a little before daybreak', as does Clowes 132; Corbett 359 says daybreak.",
+      "sources": [
+        "desbriere-annexes 128-129",
+        "james3 389",
+        "clowes5 132",
+        "corbett 359"
+      ]
+    },
+    {
+      "id": "plan",
+      "field": "summary and facts",
+      "ruling": "both-partly",
+      "decision": "The plan section stays null, as the file format reserves it for the British group; Villeneuve's instructions before sailing are added as a new dawn fact.",
+      "why": "The checker is right that the material exists (Decrès quoting the instructions, Fraser 53-55); the draft was right to leave the section empty under the format.",
+      "sources": ["desbriere-annexes 125", "fraser 53-55"]
+    },
+    {
+      "id": "signals",
+      "field": "[0] night signal: times and origin",
+      "ruling": "both-partly",
+      "decision": "Readings now 20:10 (Rhin), 20:20 (Furet), 20:30 (Villeneuve; Gravina's own signal), about 21:00 (Thémis; the French admiral's signal in Gravina's staff log), 21:15 (Argus), 22:00 (Cornélie), midnight (Prigny); Ferrer's claim that Gravina proposed the formation recorded.",
+      "why": "The 20:10 time is in the Rhin's journal (annexes 208), which I read; I could not confirm the check's attribution of 20:10 to the Hortense through the abstract, whose table the OCR garbles. Ferrer 134 verified.",
+      "sources": [
+        "desbriere-annexes 208",
+        "desbriere-annexes 174",
+        "desbriere-annexes 269",
+        "ferrer 134"
+      ]
+    },
+    {
+      "id": "signals",
+      "field": "[14] signal No. 5",
+      "ruling": "checker",
+      "decision": "Added 14:30 (Scipion: flag 5 at the Bucentaure's foremast after she lost her main and mizzen masts) and 14:20 (Argus, repeated by the Hortense).",
+      "why": "Verified in the Scipion's journal; the Argus reading found in her report.",
+      "sources": ["desbriere-annexes 156", "desbriere-annexes 270"]
+    },
+    {
+      "id": "signals",
+      "field": "[15] signal for the van to wear",
+      "ruling": "checker",
+      "decision": "Added 13:30 (Hortense: in succession, par la contre-marche, at once after she reported ten van ships unengaged), 13:45 (Furet) and the Argus's 14:00 (article 147); the Thémis logs the 14:00 signal as from the admiral to the fleet.",
+      "why": "Verified in the Hortense (189-190), Thémis (276), Furet (175) and Argus (270).",
+      "sources": [
+        "desbriere-annexes 189-190",
+        "desbriere-annexes 276",
+        "desbriere-annexes 175",
+        "desbriere-annexes 270"
+      ]
+    },
+    {
+      "id": "signals",
+      "field": "[12] open fire",
+      "ruling": "checker",
+      "decision": "Added Desbrière's statement that the signal had been flying since 11:00 as a secondary reading, with the Furet (11:15) and the Rhin (11:30).",
+      "why": "Desbrière 198 is his statement, not a report.",
+      "sources": [
+        "desbriere 198",
+        "desbriere-annexes 174",
+        "desbriere-annexes 209"
+      ]
+    },
+    {
+      "id": "signals",
+      "field": "[6] head ship to make more sail",
+      "ruling": "checker",
+      "decision": "Added 09:15 (Hermione) and 08:30 (Rhin).",
+      "why": "Verified in both reports.",
+      "sources": ["desbriere-annexes 243", "desbriere-annexes 209"]
+    },
+    {
+      "id": "noon",
+      "field": "facts[17] ensigns",
+      "ruling": "checker",
+      "decision": "Between about 11:45 and 12:25 by allied clocks, as fire opened in each part of the line; Beatty's remark that the admirals did not show their flags until the heat of the battle had passed recorded; confidence lowered to medium.",
+      "why": "Verified Beatty 17 and Gravina's staff log 12:08.",
+      "sources": [
+        "desbriere 198",
+        "desbriere-annexes 380",
+        "desbriere-annexes 276",
+        "desbriere-annexes 155",
+        "beatty 17"
+      ]
+    },
+    {
+      "id": "noon",
+      "field": "facts[6] wind 'NW in the Victory's log'",
+      "ruling": "checker",
+      "decision": "Nicolas 150-151 cited as his narrative; Corbett 361 n. 1 cited for the Victory's log (NW up to noon) against Collingwood, most British logs and the French reports (about W).",
+      "why": "Verified Corbett's note.",
+      "sources": ["corbett 361 n. 1", "nicolas7 150-151"]
+    },
+    {
+      "id": "noon",
+      "field": "facts[3] length of the line",
+      "ruling": "checker",
+      "decision": "At most about 5 km (under 2.7 nm) when fire opened; single source, medium.",
+      "why": "Desbrière 175 says 'ne dépassait pas 5 kilomètres' (probably no more than 5 km).",
+      "sources": ["desbriere 174-175"]
+    },
+    {
+      "id": "dawn",
+      "field": "variants[0] reading '4 to 5 miles' (two sources)",
+      "ruling": "checker",
+      "decision": "Gravina's staff log and the Príncipe de Asturias diary marked as one witness in two copies.",
+      "why": "The check compared the two texts; they match almost word for word.",
+      "sources": ["desbriere-annexes 379", "desbriere-annexes 384"]
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "summary: the 'French tradition' as one lineage",
+      "ruling": "checker",
+      "decision": "The summary and groupNotes no longer claim one lineage: Desbrière's table rests on Prigny's reports by its own note; Corbett copies it; James names the Précis, whose source was not shown; Fraser and Troude are close to James.",
+      "why": "The claim that James derives from Prigny was an inference; James 389 n. 2 names the Précis.",
+      "sources": ["desbriere-annexes 124", "james3 389", "corbett 367"]
+    },
+    {
+      "id": "notFound",
+      "field": "[1] absolute positions",
+      "ruling": "checker",
+      "decision": "Added the Hermione's nine leagues SSW of Cádiz as a third rough estimate; added the Rhin's noon bearings of three allied ships to byHour.",
+      "why": "Verified in the Hermione's report (243); the Rhin's bearings are in her journal (209).",
+      "sources": ["desbriere-annexes 243", "desbriere-annexes 209"]
+    },
+    {
+      "id": "dawn",
+      "field": "variants[1] bearing of the allies from the British",
+      "ruling": "checker",
+      "decision": "Added the Britannia (ESE 4 leagues at daylight, Cape Trafalgar ESE 7 leagues), the Royal Sovereign (ESE to E by N) and the Spartiate's NNE as an outlier.",
+      "why": "Verified in NRS II; the Britannia entry is in the master's log on p. 211, not p. 213 as the check had it.",
+      "sources": ["nrs2 211", "nrs2 199", "nrs2 249"]
+    },
+    {
+      "id": "frigates-and-brigs-about-noon",
+      "field": "argus note (single source)",
+      "ruling": "checker",
+      "decision": "To leeward of the rear with the Thémis (Desbrière 174; her own report; Magendie's sketch); medium.",
+      "why": "Besides the sketch, the Argus's own report (annexes 269), which both files missed, says she was to leeward of the fleet when fire opened.",
+      "sources": [
+        "desbriere 174",
+        "desbriere-annexes 269",
+        "desbriere-annexes-magendie-sketch"
+      ]
+    },
+    {
+      "id": "notFound",
+      "field": "[6] the Furet's and Argus's own reports",
+      "ruling": "checker",
+      "decision": "Both reports were found in Desbrière's annexes (173-175; 268-270) and are now used; the note now records what they do and do not give.",
+      "why": "Adjudicator's own finding; the draft listed them as not read.",
+      "sources": ["desbriere-annexes 173-175", "desbriere-annexes 268-270"]
+    },
+    {
+      "id": "allied-line-about-noon",
+      "field": "the Duguay-Trouin and the Mont-Blanc",
+      "ruling": "both-partly",
+      "decision": "Duguay-Trouin (lee) kept ahead of the Mont-Blanc; Magendie's reversed order and Ferrer's remark recorded in a new variant; the two ships were probably nearly abreast.",
+      "why": "The check noted that the sketch disagrees; Prigny, the table and Desbrière's text agree with the draft.",
+      "sources": [
+        "desbriere-annexes 142",
+        "desbriere-annexes 124",
+        "desbriere 171",
+        "desbriere-annexes-magendie-sketch",
+        "ferrer 137"
+      ]
+    },
+    {
+      "id": "rayo",
+      "field": "place (Rayo and Formidable; supersedes the checker's ruling 'rayo place' for the number)",
+      "ruling": "reconcile",
+      "decision": "Formidable 4th, Rayo 5th (out of station, beside the Formidable); Rayo 4th kept as a reading. The Duguay-Trouin and Mont-Blanc stay 6th and 7th.",
+      "why": "Infernet, in the Formidable's next ship ahead, and the Scipion's journal have the Formidable fourth in the line; Magendie's sketch has the Rayo abreast of her and Fraser fifth. Prigny's order is contradicted by the adjacent ships. The ship files had the Rayo 4th (es-a) and the Formidable 4th (fr-a); this settles one count for both.",
+      "sources": [
+        "desbriere-annexes 206",
+        "desbriere-annexes 156",
+        "desbriere-annexes-magendie-sketch",
+        "fraser 102",
+        "desbriere-annexes 124, 142"
+      ],
+      "stage": "reconcile-stations"
+    },
+    {
+      "id": "frigates-and-brigs-about-noon",
+      "field": "place and squadron",
+      "ruling": "reconcile",
+      "decision": "place set to null for the seven light vessels (array order kept, van to rear); squadron given as 'squadron, abreast the ship' as in the ship file, the Argus abreast the Achille.",
+      "why": "They were not in the line of battle; the ship file (fr-small) gives them no place, and the British small craft likewise have none. The Argus's attachment is from the line of 6 October.",
+      "sources": [
+        "desbriere-annexes 124",
+        "desbriere-annexes 100",
+        "desbriere 174",
+        "james3 394"
+      ],
+      "stage": "reconcile-stations"
+    },
+    {
+      "id": "order",
+      "field": "squadron labels",
+      "ruling": "reconcile",
+      "decision": "Squadron labels reduced to the squadron or division with its commander's name, as in the ship files; the flag officers moved into the notes; the 6 October observation lists given the full label.",
+      "why": "One label per squadron across the formation and ship files; each ship's flag field carries the flag officer.",
+      "sources": ["desbriere-annexes 100–101, 124"],
+      "stage": "reconcile-stations"
+    }
+  ]
+}

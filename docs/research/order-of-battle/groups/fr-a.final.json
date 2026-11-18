@@ -1,0 +1,4204 @@
+{
+  "group": "fr-a",
+  "ships": [
+    {
+      "id": "scipion",
+      "name": "Scipion",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 74",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Troude counts 86 pieces for her (an actual-gun figure that seems to include carronades); James says captured French 74s mounted 80 to 84 with quarterdeck eights and poop carronades. The two do not agree, so no carried figure is chosen."
+      },
+      "launched": {
+        "year": 1801,
+        "place": "Lorient dockyard, Lorient"
+      },
+      "captain": {
+        "name": "Charles Berrenger",
+        "rank": "capitaine de vaisseau (captain)",
+        "note": "Ill for some time before the battle and held up on deck by men; survived Trafalgar; wounded and captured off Cape Ortegal on 4 November 1805."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 2,
+        "of": 33,
+        "squadron": "3rd squadron (Dumanoir)",
+        "note": "On the night of 20–21 October she kept near the Formidable, between her and the Bucentaure, on Dumanoir's orders, and when he closed up ahead of the flagship she took post ahead of him. About noon she was second in the line, directly astern of the Spanish Neptuno, the Rayo having fallen to leeward; from about 10.10 a.m. the Intrépide kept station astern of her. Every list read puts her second. Her squadron, the rear of the natural order of 6 October, led the line after the wear."
+      },
+      "battle": {
+        "summary": "From about 12.35 by her journal she exchanged long-range fire for 25 to 30 minutes with the three-deckers leading Nelson's column as they passed down the van. When the signal to wear came after 2 p.m. her first try at tacking failed in the calm and swell, and she came round with a boat towing ahead. She then joined the Formidable, Duguay-Trouin and Mont-Blanc, which stood south well to windward of the battle, trading fire at half gunshot with the British ships that had cut the centre. At about 5.15 she ceased firing and followed Dumanoir away to the south.",
+        "result": "escaped",
+        "struck": null,
+        "killed": 17,
+        "wounded": 22,
+        "casualtyNote": "Desbrière's table (from French returns): no officers killed and 3 wounded; 17 men killed and 19 wounded. Her own journal: 14 killed in action, 3 died of wounds soon after, 19 wounded (36 out of action), which matches the men's figures. James IV says the crew lists show almost no loss in Dumanoir's four ships; the French reports contradict him."
+      },
+      "storm": {
+        "summary": "She escaped with Dumanoir's division and rode out the gale at sea, far from Cádiz. On 22 October, with the British out of sight, she shifted her main topsail yard, which shot had cut three-quarters through in the battle, and bent spare sails. The four ships kept well out to the west, rounded Cape St Vincent on 29 October and then stood north.",
+        "result": "survived",
+        "date": "22–31 October 1805",
+        "place": "At sea west of the Strait and off south-west Portugal"
+      },
+      "afterwards": "Taken off Cape Ortegal on 4 November 1805: she struck at 3.10 p.m., after the fire of the Courageux and the frigates had brought down three of her masts, and the Phoenix and Révolutionnaire took possession. As HMS Scipion she went to sea again and stayed on the Navy list until 1819.",
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere p. 222",
+            "james3 p. 386"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1801 (29 March)",
+          "sources": [
+            "threedecks:Le Scipion (1801)",
+            "wp-en:French ship Scipion (1798)"
+          ],
+          "confidence": "medium",
+          "note": "Two modern references; one modern account says she was begun under another name in 1798. No period source was found for the launch."
+        },
+        {
+          "field": "launched.place",
+          "value": "Lorient",
+          "sources": [
+            "threedecks:Le Scipion (1801)",
+            "wp-en:French ship Scipion (1798)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Charles Berrenger",
+          "sources": [
+            "desbriere-annexes pp. 85, 154, 157 (surname, signed journal)",
+            "james3 p. 386 (Charles Berenger)",
+            "threedecks:Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": [
+            "desbriere-annexes p. 154 (title of his journal)",
+            "desbriere p. 171 n. 2"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "ill at Trafalgar; wounded on 4 Nov",
+          "sources": [
+            "desbriere-annexes pp. 154, 157 (his own journal)",
+            "desbriere-annexes p. 305 (Dumanoir, 4 Nov)",
+            "clowes5 p. 174"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes p. 124", "fraser pp. 57–58"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "escaped with Dumanoir",
+          "sources": [
+            "desbriere-annexes p. 157",
+            "desbriere-annexes p. 153",
+            "navchron14 p. 435 (Collingwood's list)",
+            "james3 p. 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "17",
+          "sources": ["desbriere p. 222", "desbriere-annexes p. 157"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "22 (3 officers, 19 men)",
+          "sources": ["desbriere p. 222", "desbriere-annexes p. 157 (19 men)"],
+          "confidence": "medium",
+          "note": "The 3 wounded officers are in Desbrière's table only."
+        },
+        {
+          "field": "storm.result",
+          "value": "rode out the gale at sea with Dumanoir; rounded Cape St Vincent 29 Oct",
+          "sources": ["desbriere-annexes p. 153", "james4 p. 2"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "2 of 33",
+          "sources": [
+            "desbriere p. 171",
+            "desbriere-annexes pp. 155–156 (Scipion journal)",
+            "desbriere-annexes p. 206 (Infernet)",
+            "desbriere-annexes p. 142 (Prigny)",
+            "desbriere-annexes p. 124",
+            "fraser p. 102"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (night)",
+          "value": "between the Formidable and the Bucentaure, then ahead of the Formidable",
+          "sources": [
+            "desbriere-annexes p. 154 (Scipion journal)",
+            "desbriere-annexes p. 155 (Scipion journal: the Intrépide astern from 10.10)"
+          ],
+          "confidence": "medium",
+          "note": "single source (her own journal, sent to the Minister in 1809)."
+        },
+        {
+          "field": "storm.summary (main topsail yard)",
+          "value": "main topsail yard shifted on 22 October after battle damage",
+          "sources": [
+            "desbriere-annexes p. 163 (Rigodit, written from memory in 1809)",
+            "desbriere-annexes p. 157 (Scipion journal: the yard three-quarters cut through in the action)",
+            "desbriere-annexes p. 153 (Dumanoir: all four ships shifted topmasts, yards and sails)"
+          ],
+          "confidence": "medium",
+          "note": "Only Rigodit names the yard and the day; the journal confirms the damage."
+        },
+        {
+          "field": "afterwards",
+          "value": "struck 3.10 p.m. on 4 Nov to the Courageux and the frigates; possession taken by the Phoenix and Révolutionnaire; HMS Scipion, went to sea again; on the list until 1819",
+          "sources": [
+            "james4 pp. 8, 10, 12",
+            "clowes5 pp. 173–174",
+            "threedecks:Le Scipion (1801) (British service 1805–1819)",
+            "wp-en:French ship Scipion (1798) (broken up 1819)"
+          ],
+          "confidence": "high",
+          "note": "The end date rests on the two modern references; only Wikipedia says she was broken up."
+        },
+        {
+          "field": "storm.date",
+          "value": "22–31 October 1805, at sea",
+          "sources": [
+            "desbriere-annexes p. 153 (Dumanoir: Cape St Vincent doubled on 7 brumaire, 29 October)",
+            "james4 p. 2 (doubled Cape St Vincent on the 29th, then steered north)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "at sea west of the Strait and off south-west Portugal",
+          "sources": [
+            "desbriere-annexes p. 153 (Dumanoir: stood to the west, the south winds keeping him out of the Strait)",
+            "james4 p. 2",
+            "desbriere-annexes p. 157 (Scipion journal: Cape Spartel SE 7–8 leagues at daybreak on the 22nd)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "long-range fire from 12.35 for 25–30 minutes; failed to tack in the calm, wore with a boat ahead; fought at half gunshot to windward of the centre; ceased fire 5.15",
+          "sources": [
+            "desbriere-annexes pp. 155–157 (Scipion journal)",
+            "desbriere-annexes pp. 150–153 (Dumanoir)",
+            "desbriere-annexes p. 163 (Rigodit)"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "captain.name",
+          "readings": [
+            {
+              "value": "Berrenger",
+              "sources": [
+                "desbriere-annexes pp. 85, 154, 157",
+                "threedecks:Battle of Trafalgar"
+              ]
+            },
+            {
+              "value": "Berenger",
+              "sources": [
+                "james3 p. 386",
+                "nicolas7 p. 143",
+                "navchron14 p. 435"
+              ]
+            },
+            {
+              "value": "Bellanger",
+              "sources": [
+                "fraser p. 58",
+                "clowes5 p. 174 (following Chevalier)"
+              ]
+            }
+          ],
+          "chosen": "Charles Berrenger",
+          "why": "The spelling of the French returns and of his own signed journal."
+        },
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "17 killed, 22 wounded",
+              "sources": ["desbriere p. 222"]
+            },
+            {
+              "value": "14 killed + 3 died of wounds, 19 wounded",
+              "sources": ["desbriere-annexes p. 157"]
+            },
+            {
+              "value": "almost no loss",
+              "sources": ["james4 pp. 1–2"]
+            }
+          ],
+          "chosen": "17 killed, 22 wounded",
+          "why": "The French returns and the ship's own journal agree; James read only the crew lists."
+        }
+      ],
+      "notFound": [
+        "Guns actually carried at Trafalgar: no ship-specific return found; Troude (p. 374) and James (III p. 460) differ.",
+        "Division within the 3e escadre: the order of 6 Oct (Desbrière annexes p. 124) shows no divisions."
+      ]
+    },
+    {
+      "id": "intrepide",
+      "name": "Intrépide",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 74 (formerly the Spanish navío Intrépido)",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Troude counts 86 pieces; no return specific to the ship was found."
+      },
+      "launched": {
+        "year": 1790,
+        "place": "Ferrol (Spain), as the Spanish Intrépido"
+      },
+      "captain": {
+        "name": "Louis-Antoine-Cyprien Infernet",
+        "rank": "capitaine de vaisseau (captain)",
+        "note": "Taken prisoner when she struck; carried off in a boat from HMS Orion."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 3,
+        "of": 33,
+        "squadron": "2nd squadron (Álava)",
+        "note": "During the night she came up close astern of the Bucentaure. After the wear she found herself abeam of the Formidable, and Dumanoir told her to take station astern of the Scipion, which she did about 10 a.m. So at noon she was third in the line, among the ships of the 3e escadre, far from her own squadron. She belonged to the 2nd squadron, the van of the natural order, and was its head ship in the reversed order of 6 October."
+      },
+      "battle": {
+        "summary": "She fired at long range at Nelson's column as it passed the van. When the van was ordered to come round she tacked with a boat's help, fouled the Mont-Blanc and had her foresail torn, but pressed south towards the beset Bucentaure; only the Spanish Neptuno followed her. She gave the Leviathan a passing broadside, then fought the Africa and the Orion at close range while the Conqueror, Ajax and Agamemnon closed in. Dismasted and surrounded, she struck at about 5 p.m., the last French ship to surrender that day.",
+        "result": "captured",
+        "struck": "About 4.45 p.m. by Orion's log, about 5 p.m. in James and Troude, about 5.35–6 p.m. by Infernet's own clock. She struck chiefly to the Orion, whose boat took off Infernet.",
+        "killed": null,
+        "wounded": null,
+        "casualtyNote": "Infernet: about half the crew killed or wounded, including three officers killed and one wounded. Desbrière's table: officers 5 killed and 7 wounded; men 'half the crew'. A nominal roll of 8 March 1806 lists 242 of her people killed or drowned, which includes later losses. James: nearly 200 killed and wounded, by her officers' account. No reliable separate killed and wounded figures for the battle were found."
+      },
+      "storm": {
+        "summary": "The Ajax took her in tow on the night of the 21st. On 24 October, under Collingwood's order to destroy the prizes he could not keep, her prisoners were taken off and she was set on fire by men from the Britannia; she blew up between 9 and 9.30 that evening.",
+        "result": "burnt",
+        "date": "24 October 1805 (evening)",
+        "place": "Off the Andalusian coast near Cádiz, with the British fleet"
+      },
+      "afterwards": null,
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere p. 222",
+            "james3 p. 386",
+            "nrs2 p. 287 (Ajax log: 'French ship of 74 guns')"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "rate (ex-Spanish)",
+          "value": "built for Spain as Intrépido, passed to France c. 1800–1801",
+          "sources": [
+            "threedecks:L'Intrépide (1800)",
+            "wp-en:French ship Intrépide (1800)"
+          ],
+          "confidence": "medium",
+          "note": "Two modern references. In the state of 16 Sept 1805 Villeneuve notes that the Spaniards said the ship had once been theirs (desbriere-annexes p. 86)."
+        },
+        {
+          "field": "launched.year",
+          "value": "1790",
+          "sources": [
+            "wp-en:French ship Intrépide (1800) (20 November 1790)",
+            "threedecks:L'Intrépide (1800) (in Spanish service from 1790)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "launched.place",
+          "value": "Ferrol",
+          "sources": [
+            "wp-en:French ship Intrépide (1800)",
+            "threedecks:L'Intrépide (1800)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Louis-Antoine-Cyprien Infernet",
+          "sources": [
+            "james3 p. 386",
+            "desbriere-annexes p. 205 (surname)",
+            "threedecks:Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": ["desbriere-annexes p. 205", "desbriere p. 216"],
+          "confidence": "high",
+          "note": "James and Fraser style him Commodore."
+        },
+        {
+          "field": "captain.note",
+          "value": "captured; taken off by Orion's boat",
+          "sources": ["desbriere-annexes p. 207", "james3 p. 432"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "fraser p. 57",
+            "desbriere p. 172"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "captured",
+          "sources": [
+            "desbriere-annexes p. 207",
+            "nrs2 p. 280 (Orion log)",
+            "james3 p. 432"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.struck",
+          "value": "about 5 p.m., chiefly to Orion",
+          "sources": [
+            "nrs2 p. 280 (Orion log, 4.45)",
+            "james3 p. 432 (5 p.m.)",
+            "troude3 p. 396 (5 p.m.)",
+            "desbriere-annexes p. 207 (Infernet, after 5.35)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "burnt by Britannia's people on the evening of 24 Oct",
+          "sources": [
+            "nrs2 p. 260 (Conqueror log: set on fire 8 p.m., blew up 9.10)",
+            "nrs2 p. 281 (Orion log: blew up 9.30)",
+            "nrs2 p. 289 (Ajax log, 24 Oct)",
+            "navchron14 p. 434 (Collingwood: burnt by the Britannia)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "24 October 1805",
+          "sources": ["nrs2 p. 260", "nrs2 p. 289"],
+          "confidence": "medium",
+          "note": "The logs are dated by ships' reckoning; see the variant."
+        },
+        {
+          "field": "station.place",
+          "value": "3 of 33",
+          "sources": [
+            "desbriere p. 171",
+            "desbriere-annexes p. 206 (Infernet)",
+            "desbriere-annexes p. 155 (Scipion journal)",
+            "desbriere-annexes p. 124",
+            "fraser p. 102"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (night)",
+          "value": "close astern of the Bucentaure in the night",
+          "sources": ["desbriere-annexes p. 205 (Infernet)"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "battle.summary (last French ship to strike)",
+          "value": "the last French ship to strike on 21 October",
+          "sources": [
+            "james3 p. 437",
+            "desbriere p. 219 (the firing died down about 5 except round her, and she held out some twenty minutes more; read on the page image)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (collision; the Neptuno following)",
+          "value": "fouled the Mont-Blanc while coming round; only the Neptuno followed her",
+          "sources": [
+            "desbriere-annexes p. 206 (Infernet)",
+            "desbriere p. 216"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "towed by the Ajax from the night of the 21st; prisoners taken off and the hull burnt by the Britannia on the evening of 24 October",
+          "sources": [
+            "nrs2 p. 280 (Orion log: the Ajax took her in tow)",
+            "nrs2 p. 287 (Ajax log)",
+            "nrs2 p. 260 (Conqueror log, 24 Oct: prisoners received from her; the Britannia set her on fire at 8, she blew up at 9.10)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "with the British fleet off the coast near Cádiz",
+          "sources": ["nrs2 p. 260 (Conqueror log)", "nrs2 p. 289 (Ajax log)"],
+          "confidence": "medium",
+          "note": "The logs give no exact position for the burning."
+        }
+      ],
+      "variants": [
+        {
+          "field": "battle.struck",
+          "readings": [
+            {
+              "value": "4.45 p.m.",
+              "sources": ["nrs2 p. 280 (Orion log)"]
+            },
+            {
+              "value": "5 p.m.",
+              "sources": ["james3 p. 432", "troude3 p. 396"]
+            },
+            {
+              "value": "5.25 p.m. (a French two-decker, almost surely she)",
+              "sources": ["nrs2 p. 259 (Conqueror log)"]
+            },
+            {
+              "value": "after the foremast fell at 5.35, Infernet's clock",
+              "sources": ["desbriere-annexes p. 207"]
+            }
+          ],
+          "chosen": "about 5 p.m.",
+          "why": "Ships' clocks differ by up to an hour; the British readings cluster around 5."
+        },
+        {
+          "field": "storm.date",
+          "readings": [
+            {
+              "value": "24 October",
+              "sources": [
+                "nrs2 pp. 260, 281, 289 (Conqueror, Orion and Ajax logs)"
+              ]
+            },
+            {
+              "value": "two days after the battle",
+              "sources": ["desbriere-annexes p. 207 (Infernet)"]
+            },
+            {
+              "value": "between the 28th and 30th",
+              "sources": ["james3 p. 457", "clowes5 (follows James)"]
+            }
+          ],
+          "chosen": "24 October",
+          "why": "Three ships' logs agree; James's later date is not supported by the logs."
+        }
+      ],
+      "notFound": [
+        "Separate killed and wounded figures for the battle: only 'about half the crew' and the post-war roll of 242 killed or drowned were found.",
+        "Guns actually carried: no ship-specific return."
+      ]
+    },
+    {
+      "id": "formidable",
+      "name": "Formidable",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 80",
+      "decks": 2,
+      "guns": {
+        "rated": 80,
+        "carried": null,
+        "note": "Readings conflict. Troude counts 94 pieces. James III says the French 80s carried 86, as was established for the Formidable. James IV's prize-court figures (65 mounted on 4 November, 3 having been dismounted at Trafalgar and 12 quarterdeck 12-pounders thrown overboard in the chase; 68 found aboard) imply about 80 at Trafalgar. Dumanoir says she had only 60 guns on 4 November, after throwing her quarterdeck battery and two 24-pounders overboard in the gale."
+      },
+      "launched": {
+        "year": 1795,
+        "place": "Toulon dockyard, Toulon"
+      },
+      "captain": {
+        "name": "Jean-Marie Letellier",
+        "rank": "capitaine de vaisseau (captain, flag captain to Dumanoir)",
+        "note": "Survived Trafalgar; captured with his ship on 4 November 1805."
+      },
+      "flag": {
+        "officer": "Pierre-Étienne-René-Marie Dumanoir Le Pelley",
+        "rank": "contre-amiral (rear-admiral)",
+        "role": "commanding the 3e escadre, the rear of the natural order, which led the allied line after the wear",
+        "note": "Unhurt at Trafalgar; wounded and captured off Cape Ortegal on 4 November 1805."
+      },
+      "station": {
+        "formation": "allied line",
+        "place": 4,
+        "of": 33,
+        "squadron": "3rd squadron (Dumanoir)",
+        "note": "In the night of 20–21 October Dumanoir brought her up just ahead of the Bucentaure. About noon she was fourth, directly astern of the Intrépide, by Infernet's report and the Scipion's journal. Desbrière's table and Prigny's lists (followed by James and Troude) put the Rayo ahead of her, but Desbrière's own text says the Rayo had fallen to leeward and astern. The Rayo, out of station, lay beside her, a little to windward by Magendie's sketch, and is counted fifth (Fraser)."
+      },
+      "battle": {
+        "summary": "From soon after noon (12.15 by Dumanoir, 12.35 by the Scipion's journal) she and the van cannonaded the head of Nelson's column at long range for about forty minutes as it passed. After Villeneuve's signals to the idle ships and to the van to wear, she came round with a boat's help about 2.30–3 p.m. and led the Duguay-Trouin, Scipion and Mont-Blanc south, keeping well to windward and exchanging fire with British ships at close and medium range; two British ships crossed her bow and raked her. Judging the centre lost and her rigging too cut to bear away, Dumanoir hauled off to the south-south-west at about 5.30 p.m.",
+        "result": "escaped",
+        "struck": null,
+        "killed": 22,
+        "wounded": 45,
+        "casualtyNote": "Desbrière's table: officers 1 killed and 2 wounded; men 21 killed and 43 wounded (67 in all). Dumanoir's report: 65 killed or wounded. Rigodit (Duguay-Trouin): over 60. James IV says the crew lists show only three guns dismounted and no other loss; the French reports contradict him."
+      },
+      "storm": {
+        "summary": "She escaped with Dumanoir's division and weathered the gale at sea. Shot below the waterline made her leak four feet an hour on the night of the battle, five to six feet from the 22nd and seven once the gale set in; by Dumanoir's report he had her quarterdeck guns and two damaged 24-pounders thrown overboard to keep her afloat, and on the 22nd saved her wounded foremast only by running before the wind for an hour. James, from her officers' sworn statements, dates the loss of the quarterdeck guns to Strachan's chase of 2–4 November instead. The division rounded Cape St Vincent on 29 October and steered north.",
+        "result": "survived",
+        "date": "22–31 October 1805",
+        "place": "At sea west of the Strait and off south-west Portugal"
+      },
+      "afterwards": "Taken off Cape Ortegal on 4 November 1805: she struck at 3.05 p.m., as the Caesar was about to open fire, and the Namur took possession. Renamed HMS Brave, she never went to sea again and was broken up in 1816.",
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "80",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere p. 222",
+            "james3 p. 386",
+            "navchron14 p. 435"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1795 (17 March)",
+          "sources": [
+            "threedecks:Formidable (1795)",
+            "wp-en:French ship Formidable (1795)"
+          ],
+          "confidence": "medium",
+          "note": "Threedecks says she was launched under another name and renamed Formidable in May 1795."
+        },
+        {
+          "field": "launched.place",
+          "value": "Toulon",
+          "sources": [
+            "threedecks:Formidable (1795)",
+            "wp-en:French ship Formidable (1795)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Jean-Marie Letellier",
+          "sources": [
+            "james3 p. 386",
+            "desbriere-annexes pp. 85, 149 n. (Le Tellier)",
+            "threedecks:Formidable (1795)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": [
+            "desbriere-annexes p. 296 (Dumanoir inquiry: 'capitaine de vaisseau Letellier')",
+            "threedecks:Formidable (1795)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "survived Trafalgar; captured with his ship on 4 Nov and later tried with Dumanoir and Berrenger",
+          "sources": [
+            "james4 pp. 7–8",
+            "desbriere-annexes p. 333 (court-martial of Dumanoir, Le Tellier and Berrenger)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes p. 124", "fraser p. 58"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "escaped",
+          "sources": [
+            "desbriere-annexes pp. 151–153",
+            "navchron14 p. 435",
+            "james3 p. 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "22",
+          "sources": [
+            "desbriere p. 222",
+            "desbriere-annexes p. 153 (65 killed or wounded)"
+          ],
+          "confidence": "medium",
+          "note": "Only the table splits killed from wounded; Dumanoir gives a combined 65."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "45",
+          "sources": [
+            "desbriere p. 222",
+            "desbriere-annexes p. 164 (Rigodit: over 60 in all)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "flag.officer",
+          "value": "Pierre-Étienne-René-Marie Dumanoir Le Pelley",
+          "sources": [
+            "wp-fr:Pierre Dumanoir Le Pelley (Pierre Étienne René Marie; born Granville, 2 August 1770)",
+            "threedecks:Formidable (1795) (Pierre Étienne René Marie Le Pelley du Manoir)",
+            "desbriere-annexes p. 149 (surname: Dumanoir le Pelley)"
+          ],
+          "confidence": "medium",
+          "note": "The order of the forenames rests on the two modern references; James III p. 386 prints the initials as P.-R.-M.-E. (see variants)."
+        },
+        {
+          "field": "flag.rank",
+          "value": "contre-amiral",
+          "sources": [
+            "desbriere-annexes p. 149 (title of his report)",
+            "troude3 p. 374",
+            "james3 p. 386 (Rear-admiral)",
+            "clowes5 p. 171"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "flag.note",
+          "value": "unhurt on 21 October; wounded twice and captured on 4 November",
+          "sources": [
+            "james4 p. 9",
+            "clowes5 p. 174",
+            "desbriere-annexes p. 304 (Dumanoir)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "4 of 33",
+          "sources": [
+            "desbriere p. 171 (implied: the Intrépide put ahead of her)",
+            "desbriere pp. 215–216",
+            "desbriere-annexes p. 206 (Infernet: the Formidable placed herself fourth)",
+            "desbriere-annexes p. 156 (Scipion journal)",
+            "fraser p. 102"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "station.note (night)",
+          "value": "just ahead of the Bucentaure in the night",
+          "sources": ["desbriere-annexes p. 154 (Scipion journal)"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "storm.result",
+          "value": "survived at sea, leaking; rounded Cape St Vincent 29 Oct",
+          "sources": ["desbriere-annexes p. 153", "james4 p. 2"],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (guns thrown overboard)",
+          "value": "quarterdeck guns and two damaged 24-pounders thrown overboard in the gale",
+          "sources": ["desbriere-annexes p. 153 (Dumanoir)"],
+          "confidence": "low",
+          "note": "single source for the date; disputed, see variants."
+        },
+        {
+          "field": "afterwards",
+          "value": "struck 3.05 p.m. on 4 Nov, the Namur taking possession; HMS Brave; never went to sea again; broken up 1816",
+          "sources": [
+            "james4 pp. 7–8, 12",
+            "clowes5 pp. 173–174",
+            "threedecks:Formidable (1795) (British service to 1816)",
+            "wp-en:French ship Formidable (1795) (broken up 1816)"
+          ],
+          "confidence": "high",
+          "note": "About 4 p.m. by Dumanoir's clock (desbriere-annexes p. 305). The breaking-up rests on the modern references."
+        },
+        {
+          "field": "storm.date",
+          "value": "22–31 October 1805, at sea",
+          "sources": [
+            "desbriere-annexes p. 153 (Dumanoir: Cape St Vincent doubled on 7 brumaire, 29 October)",
+            "james4 p. 2 (doubled Cape St Vincent on the 29th, then steered north)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "at sea west of the Strait and off south-west Portugal",
+          "sources": [
+            "desbriere-annexes p. 153 (Dumanoir: stood to the west, the south winds keeping him out of the Strait)",
+            "james4 p. 2",
+            "desbriere-annexes p. 157 (Scipion journal: Cape Spartel SE 7–8 leagues at daybreak on the 22nd)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "cannonade from 12.15 for about 40 minutes; wore with a boat; two British ships crossed her bow; hauled off to the south about 5.30",
+          "sources": [
+            "desbriere-annexes pp. 150–153 (Dumanoir)",
+            "desbriere-annexes p. 156 (Scipion journal: the Formidable opened fire at 12.35)",
+            "desbriere pp. 215–216",
+            "desbriere-annexes p. 163 (Rigodit: off about 5.30)"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "22 killed, 45 wounded",
+              "sources": ["desbriere p. 222"]
+            },
+            {
+              "value": "65 killed or wounded",
+              "sources": ["desbriere-annexes p. 153"]
+            },
+            {
+              "value": "more than 60 killed or wounded",
+              "sources": ["desbriere-annexes p. 164"]
+            },
+            {
+              "value": "no loss beyond 3 guns dismounted",
+              "sources": ["james4 pp. 1–2"]
+            }
+          ],
+          "chosen": "22 killed, 45 wounded",
+          "why": "The official table; it agrees within two men with Dumanoir's own total."
+        },
+        {
+          "field": "flag.officer",
+          "readings": [
+            {
+              "value": "Pierre-Étienne-René-Marie",
+              "sources": [
+                "wp-fr:Pierre Dumanoir Le Pelley",
+                "threedecks:Formidable (1795)"
+              ]
+            },
+            {
+              "value": "P.-R.-M.-E. (Pierre-René-Marie-Étienne)",
+              "sources": [
+                "james3 p. 386",
+                "fraser p. 58 (follows James)",
+                "clowes5 p. 171 (follows James)"
+              ]
+            }
+          ],
+          "chosen": "Pierre-Étienne-René-Marie",
+          "why": "The French biographical form. The British initials come from one witness, James, copied by Fraser and Clowes. Medium confidence in the order of the forenames; the surname is certain."
+        },
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "4th, the Rayo out of the line to leeward and astern",
+              "sources": [
+                "desbriere p. 171",
+                "desbriere-annexes p. 206 (Infernet)",
+                "desbriere-annexes p. 156 (Scipion journal)"
+              ]
+            },
+            {
+              "value": "4th, with the Rayo 5th",
+              "sources": ["fraser p. 102"]
+            },
+            {
+              "value": "5th, with the Rayo 4th",
+              "sources": [
+                "desbriere-annexes p. 124",
+                "james3 p. 389 (night order, reversed; Prigny's list, not independent of desbriere-annexes p. 124 or troude3 p. 374)",
+                "troude3 p. 374"
+              ]
+            },
+            {
+              "value": "5th, with the Rayo 3rd (Neptuno, Scipion, Rayo, Intrépide, Formidable)",
+              "sources": ["desbriere-annexes p. 142 (Prigny's second report)"]
+            }
+          ],
+          "chosen": "4",
+          "why": "Two ships of the van, the Intrépide directly ahead of her and the Scipion, put her fourth, and Desbrière's argued text agrees. Every list with the Rayo ahead of her comes from Prigny, who was in the Bucentaure far astern, and Desbrière himself says the Rayo had fallen to leeward."
+        },
+        {
+          "field": "storm.summary (guns thrown overboard)",
+          "readings": [
+            {
+              "value": "in the gale after the battle, to keep her from sinking (the quarterdeck battery and two damaged 24-pounders)",
+              "sources": [
+                "desbriere-annexes p. 153 (Dumanoir's report of 16 November 1805; a copy was countersigned by Letellier: desbriere-annexes p. 149 n.)"
+              ]
+            },
+            {
+              "value": "during Strachan's chase of 2–4 November (twelve quarterdeck 12-pounders)",
+              "sources": [
+                "james4 p. 9 (sworn statements of her officers in the prize court)",
+                "clowes5 p. 171 n. 3 (follows James)"
+              ]
+            }
+          ],
+          "chosen": "in the gale, by Dumanoir's report, with James's date kept beside it",
+          "why": "Two first-hand statements disagree and no log was found to settle it. Dumanoir's report is the earlier and her captain countersigned it; the prize-court statements were made after her capture. Genuinely disputed; it does not change her fate."
+        }
+      ],
+      "notFound": [
+        "Guns actually carried at Trafalgar: the readings conflict (see guns.note).",
+        "Her later use as a prison hulk at Plymouth: only in English Wikipedia; threedecks and the period sources read do not mention it, so it is left out."
+      ]
+    },
+    {
+      "id": "duguay-trouin",
+      "name": "Duguay-Trouin",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 74",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Troude counts 78 pieces (74 plus, probably, four obusiers); no ship-specific return found."
+      },
+      "launched": {
+        "year": 1800,
+        "place": "Rochefort dockyard, Rochefort"
+      },
+      "captain": {
+        "name": "Claude Touffet",
+        "rank": "capitaine de vaisseau (captain)",
+        "note": "Survived Trafalgar; killed early in the action off Cape Ortegal on 4 November 1805."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 6,
+        "of": 33,
+        "squadron": "3rd squadron (Dumanoir)",
+        "note": "In the order of 6 October she followed the Formidable, and about noon she was still astern of her, probably rather to leeward (Desbrière's text; Prigny names her among the ships to leeward). Her number depends only on where the Rayo is counted: 6th with the Rayo out of station beside the Formidable (Fraser; Magendie's sketch) or ahead of her (Desbrière's table, James, Troude); 5th if the Rayo is left out of the van (Desbrière's text, the Scipion's journal). Magendie's sketch draws the Mont-Blanc ahead of her, and Ferrer has the Mont-Blanc taking her place to windward."
+      },
+      "battle": {
+        "summary": "She exchanged a few long-range broadsides with Nelson's column as it passed the van around noon, then lay out of range. When the van was ordered to come round about 2 p.m. she was one of only four ships that wore and kept their wind with Dumanoir, passing to windward of the broken centre. She engaged scattered British ships, among them a three-decker still locked with the surrendered Redoutable and Fougueux, and drew off with Dumanoir at about 5.30.",
+        "result": "escaped",
+        "struck": null,
+        "killed": 12,
+        "wounded": 24,
+        "casualtyNote": "Desbrière's table: officers none killed, 1 wounded; men 12 killed, 23 wounded. Ensign Rigodit (on board): 35 men out of action and only light damage. James IV, from the crew lists: one petty officer mortally and four slightly wounded."
+      },
+      "storm": {
+        "summary": "She escaped with Dumanoir and rode out the gale at sea. Dumanoir reported her main yard broken and her bowsprit damaged by shot; Rigodit, who was aboard, remembered her as the least damaged of the four, with everything but her sails repaired as she went. The division rounded Cape St Vincent on 29 October and stood north.",
+        "result": "survived",
+        "date": "22–31 October 1805",
+        "place": "At sea west of the Strait and off south-west Portugal"
+      },
+      "afterwards": "Taken off Cape Ortegal on 4 November 1805 (struck about 3.35 p.m. to the Hero, Touffet having been killed); as HMS Implacable she went to sea again, was still afloat in 1900 and was scuttled in 1949.",
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere p. 222",
+            "james3 p. 386"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1800 (24/25 March)",
+          "sources": [
+            "wp-en:French ship Duguay-Trouin (1800)",
+            "threedecks:Le Duguay Trouin (1800)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "launched.place",
+          "value": "Rochefort",
+          "sources": [
+            "wp-en:French ship Duguay-Trouin (1800)",
+            "threedecks:Le Duguay Trouin (1800)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Claude Touffet",
+          "sources": [
+            "james3 p. 386",
+            "desbriere-annexes p. 85 (surname)",
+            "fraser p. 58"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": [
+            "wp-en:Claude Touffet (citing Quintin's dictionary of Napoleon's capitaines de vaisseau)",
+            "james3 p. 386 (Captain)"
+          ],
+          "confidence": "medium",
+          "note": "The French sources read call him only 'commandant' or 'capitaine'."
+        },
+        {
+          "field": "captain.note",
+          "value": "killed 4 Nov 1805",
+          "sources": [
+            "desbriere-annexes p. 305 (Dumanoir)",
+            "desbriere-annexes p. 313 (Rigodit, 4 Nov)",
+            "clowes5 p. 174",
+            "james4 p. 9"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes p. 124", "fraser p. 58"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "escaped",
+          "sources": [
+            "desbriere-annexes p. 163",
+            "navchron14 p. 435",
+            "james3 p. 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "12",
+          "sources": [
+            "desbriere p. 222",
+            "desbriere-annexes p. 164 (35 out of action in all)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "battle.wounded",
+          "value": "24",
+          "sources": ["desbriere p. 222", "desbriere-annexes p. 164"],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.result",
+          "value": "survived at sea",
+          "sources": ["desbriere-annexes p. 153", "james4 p. 2"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "6 of 33",
+          "sources": [
+            "fraser p. 102",
+            "desbriere-annexes p. 124",
+            "desbriere p. 171 (astern of the Formidable)",
+            "desbriere-annexes p. 156 (Scipion journal)"
+          ],
+          "confidence": "medium",
+          "note": "Her number depends only on where the Rayo is counted; see variants."
+        },
+        {
+          "field": "station.note (to leeward)",
+          "value": "probably rather to leeward of the line at noon",
+          "sources": [
+            "desbriere p. 171",
+            "desbriere-annexes p. 142 (Prigny)",
+            "desbriere-annexes p. 124 (set to leeward in the table)"
+          ],
+          "confidence": "medium",
+          "note": "Desbrière notes that Rigodit's report does not mention it."
+        },
+        {
+          "field": "storm.summary (damage)",
+          "value": "battle damage: main yard broken and bowsprit damaged (Dumanoir); slight damage, repaired at sea (Rigodit)",
+          "sources": [
+            "desbriere-annexes p. 153 (Dumanoir)",
+            "desbriere-annexes p. 164 (Rigodit)"
+          ],
+          "confidence": "medium",
+          "note": "The two witnesses disagree; see variants."
+        },
+        {
+          "field": "afterwards",
+          "value": "struck about 3.35 p.m. on 4 Nov to the Hero; HMS Implacable; went to sea again; still afloat in 1900; scuttled 1949",
+          "sources": [
+            "james4 pp. 8, 12",
+            "clowes5 pp. 173–174 (still afloat at Devonport in 1900)",
+            "threedecks:Le Duguay Trouin (1800) (British service to 1949, renamed Foudroyant in 1943)",
+            "wp-en:French ship Duguay-Trouin (1800) (scuttled 1949)"
+          ],
+          "confidence": "high",
+          "note": "The 1949 scuttling rests on the modern references."
+        },
+        {
+          "field": "storm.date",
+          "value": "22–31 October 1805, at sea",
+          "sources": [
+            "desbriere-annexes p. 153 (Dumanoir: Cape St Vincent doubled on 7 brumaire, 29 October)",
+            "james4 p. 2 (doubled Cape St Vincent on the 29th, then steered north)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "at sea west of the Strait and off south-west Portugal",
+          "sources": [
+            "desbriere-annexes p. 153 (Dumanoir: stood to the west, the south winds keeping him out of the Strait)",
+            "james4 p. 2",
+            "desbriere-annexes p. 157 (Scipion journal: Cape Spartel SE 7–8 leagues at daybreak on the 22nd)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "a few long-range broadsides; one of the four that wore with Dumanoir; passed to windward of the centre; off about 5.30",
+          "sources": [
+            "desbriere-annexes pp. 163–164 (Rigodit)",
+            "desbriere-annexes p. 157 (Scipion journal)",
+            "desbriere-annexes pp. 151–153 (Dumanoir)"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "12 killed, 24 wounded",
+              "sources": ["desbriere p. 222"]
+            },
+            {
+              "value": "35 out of action",
+              "sources": ["desbriere-annexes p. 164"]
+            },
+            {
+              "value": "1 mortally and 4 slightly wounded",
+              "sources": ["james4 p. 1"]
+            }
+          ],
+          "chosen": "12 killed, 24 wounded",
+          "why": "The official table agrees with the eyewitness total (36 against 35)."
+        },
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "5 (the Rayo out of the line)",
+              "sources": [
+                "desbriere p. 171",
+                "desbriere p. 215",
+                "desbriere-annexes p. 156 (Scipion journal)"
+              ]
+            },
+            {
+              "value": "6 (the Rayo 5th)",
+              "sources": ["fraser p. 102"]
+            },
+            {
+              "value": "6 (the Rayo 4th)",
+              "sources": [
+                "desbriere-annexes p. 124",
+                "james3 p. 389 (night order, reversed; Prigny's list, not independent of desbriere-annexes p. 124 or troude3 p. 374)",
+                "troude3 p. 374"
+              ]
+            },
+            {
+              "value": "6 (the Rayo 3rd)",
+              "sources": ["desbriere-annexes p. 142 (Prigny)"]
+            }
+          ],
+          "chosen": "6",
+          "why": "The Formidable held fourth place in the line (Infernet; the Scipion's journal) and the Rayo, out of station, lay beside her and is counted fifth (Magendie's sketch; Fraser), as in formation-allied; the Duguay-Trouin came next. The other readings differ only by where they put the Rayo: 5th if she is left out of the van (Desbrière's text)."
+        },
+        {
+          "field": "storm.summary (damage)",
+          "readings": [
+            {
+              "value": "main yard broken, bowsprit damaged by shot and nearly lost",
+              "sources": [
+                "desbriere-annexes p. 153 (Dumanoir, 16 November 1805)"
+              ]
+            },
+            {
+              "value": "no heavy damage; everything but her sails repaired as she went",
+              "sources": [
+                "desbriere-annexes p. 164 (Rigodit, aboard her, writing from memory in 1809)"
+              ]
+            }
+          ],
+          "chosen": "both kept",
+          "why": "A broken yard can be fished and repaired at sea, so the two need not contradict each other; Dumanoir wrote within a month, Rigodit four years later but from aboard. Her damage was probably moderate and was repaired at sea."
+        }
+      ],
+      "notFound": [
+        "Guns actually carried at Trafalgar: no ship-specific return.",
+        "Her exact launch day (24 or 25 March 1800): the two modern references differ by a day, and no period source was found."
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "name": "Mont-Blanc",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 74",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Troude counts 74; no ship-specific return found."
+      },
+      "launched": {
+        "year": 1791,
+        "place": "Rochefort dockyard, Rochefort (launched as Pyrrhus)"
+      },
+      "captain": {
+        "name": "Guillaume-Jean-Noël Lavillesgris",
+        "rank": "capitaine de vaisseau (captain)",
+        "note": "Survived Trafalgar; his ship was taken off Cape Ortegal on 4 November 1805."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 7,
+        "of": 33,
+        "squadron": "3rd squadron (Dumanoir)",
+        "note": "She closed the 3rd squadron in the order of 6 October. About noon she was two places astern of the Formidable, after the Duguay-Trouin, with the San Francisco de Asís beyond her. She seems to have been in the line itself: Desbrière's table sets her in line, and Prigny names only the Duguay-Trouin, San Francisco and San Agustín as to leeward. She is 7th when the Rayo is counted in the van (Fraser, Desbrière's table, James, Troude), 6th in Desbrière's text, which leaves the Rayo out; Magendie's sketch draws her ahead of the Duguay-Trouin."
+      },
+      "battle": {
+        "summary": "She took part in the van's long-range cannonade of Nelson's column around noon. When the van came round in the early afternoon (1.30 by Infernet's clock, about 2 to 2.15 by others) she ran foul of the Intrépide and broke her own jib-boom. She then formed astern of the Scipion in Dumanoir's group of four, passed to windward of the centre exchanging fire, and drew off to the south with Dumanoir at about 5.30.",
+        "result": "escaped",
+        "struck": null,
+        "killed": 20,
+        "wounded": 20,
+        "casualtyNote": "Desbrière's table, the only source for the split: officers none killed, 2 wounded; men 20 killed, 18 wounded. Rigodit says her losses were close to the Duguay-Trouin's 35. James IV says the crew lists show almost no loss in Dumanoir's ships."
+      },
+      "storm": {
+        "summary": "She escaped with Dumanoir and rode out the gale at sea. On 22 October one of the four, the Mont-Blanc as Rigodit thought, sent up a new fore topmast. The division rounded Cape St Vincent on 29 October and stood north.",
+        "result": "survived",
+        "date": "22–31 October 1805",
+        "place": "At sea west of the Strait and off south-west Portugal"
+      },
+      "afterwards": "Taken off Cape Ortegal on 4 November 1805 (struck about 3.35 p.m. to the Caesar; the Aeolus took possession). She was added to the Royal Navy under her own name but never went to sea again; she became a powder hulk in 1811 and was sold in 1819.",
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere p. 222",
+            "james3 p. 386"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1791 (August)",
+          "sources": [
+            "wp-en:French ship Mont Blanc (1791) (13 August)",
+            "threedecks:Mont Blanc / Le Pyrrhus (1791) (19 August)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "launched.place",
+          "value": "Rochefort, as Pyrrhus",
+          "sources": [
+            "wp-en:French ship Mont Blanc (1791)",
+            "threedecks:Mont Blanc / Le Pyrrhus (1791)"
+          ],
+          "confidence": "medium",
+          "note": "Threedecks lists several renamings in the 1790s before she settled as Mont-Blanc in 1796."
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": [
+            "desbriere-annexes p. 97 (council of 8 Oct 1805)",
+            "james3 p. 386 (Commodore)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "survived Trafalgar; ship taken 4 Nov",
+          "sources": ["james4 p. 8", "clowes5 p. 173"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "3rd squadron (Dumanoir)",
+          "sources": ["desbriere-annexes p. 124", "fraser p. 58"],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary (collision)",
+          "value": "fouled the Intrépide while wearing",
+          "sources": [
+            "desbriere-annexes p. 206 (Infernet)",
+            "desbriere p. 216"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "escaped",
+          "sources": [
+            "desbriere-annexes p. 157",
+            "navchron14 p. 435",
+            "james3 p. 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "20",
+          "sources": ["desbriere p. 222"],
+          "confidence": "medium",
+          "note": "single source for the split; Rigodit (desbriere-annexes p. 164) gives only a rough total near 35."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "20",
+          "sources": ["desbriere p. 222"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "storm.result",
+          "value": "survived at sea",
+          "sources": ["desbriere-annexes p. 153", "james4 p. 2"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.name",
+          "value": "Guillaume-Jean-Noël Lavillesgris",
+          "sources": [
+            "desbriere-annexes pp. 85, 97, 149 n. (surname Lavillesgris; p. 149 n. is the copy of Dumanoir's report he signed)",
+            "troude3 p. 374 (Lavillesgris)",
+            "james3 p. 386 (forenames: Guill.-Jean-Noel La Villegris)",
+            "fraser p. 58 (G. J. Noel La Villegris)",
+            "wp-en:Guillaume-Jean-Noël de Lavillegris (citing Quintin)"
+          ],
+          "confidence": "medium",
+          "note": "The surname spelling is that of the French documents of 1805; the forenames rest on James (Fraser follows him) and one modern reference."
+        },
+        {
+          "field": "station.place",
+          "value": "7 of 33",
+          "sources": [
+            "fraser p. 102",
+            "desbriere-annexes p. 124",
+            "desbriere p. 216 (two places astern of the Formidable)",
+            "desbriere-annexes p. 142 (Prigny)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "station.note (in line, not to leeward)",
+          "value": "in the line itself about noon",
+          "sources": [
+            "desbriere-annexes p. 124 (set in line on the page image)",
+            "desbriere-annexes p. 142 (Prigny: not among the ships to leeward)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.summary (fore topmast)",
+          "value": "a new fore topmast on 22 October",
+          "sources": [
+            "desbriere-annexes p. 163 (Rigodit: 'le Mont-Blanc, je crois')"
+          ],
+          "confidence": "low",
+          "note": "single source, and the witness was unsure which ship it was."
+        },
+        {
+          "field": "afterwards",
+          "value": "struck about 3.35 p.m. on 4 Nov to the Caesar; kept her name; never went to sea again; powder hulk 1811; sold 1819",
+          "sources": [
+            "james4 pp. 8, 10, 12",
+            "clowes5 pp. 173–174",
+            "threedecks:Mont Blanc / Le Pyrrhus (1791)",
+            "wp-en:French ship Mont Blanc (1791)"
+          ],
+          "confidence": "high",
+          "note": "Hulk and sale rest on the two modern references, which disagree on whether she was ever commissioned (threedecks: not commissioned; Wikipedia: commissioned)."
+        },
+        {
+          "field": "storm.date",
+          "value": "22–31 October 1805, at sea",
+          "sources": [
+            "desbriere-annexes p. 153 (Dumanoir: Cape St Vincent doubled on 7 brumaire, 29 October)",
+            "james4 p. 2 (doubled Cape St Vincent on the 29th, then steered north)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "at sea west of the Strait and off south-west Portugal",
+          "sources": [
+            "desbriere-annexes p. 153 (Dumanoir: stood to the west, the south winds keeping him out of the Strait)",
+            "james4 p. 2",
+            "desbriere-annexes p. 157 (Scipion journal: Cape Spartel SE 7–8 leagues at daybreak on the 22nd)"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "afterwards (captor)",
+          "readings": [
+            {
+              "value": "struck to Caesar",
+              "sources": ["james4 p. 8"]
+            },
+            {
+              "value": "overtaken by Hero and Caesar together",
+              "sources": ["clowes5 p. 173"]
+            }
+          ],
+          "chosen": "struck to Caesar",
+          "why": "James names the ship; Clowes does not contradict him."
+        },
+        {
+          "field": "captain.name",
+          "readings": [
+            {
+              "value": "Lavillesgris",
+              "sources": [
+                "desbriere-annexes pp. 85, 97, 149 n.",
+                "troude3 p. 374"
+              ]
+            },
+            {
+              "value": "La Villegris",
+              "sources": [
+                "james3 p. 386",
+                "fraser p. 58",
+                "nicolas7 p. 143",
+                "threedecks:Battle of Trafalgar"
+              ]
+            },
+            {
+              "value": "Le Villegris / le Villegries",
+              "sources": [
+                "clowes5 p. 171",
+                "navchron14 p. 435 (Collingwood's list)"
+              ]
+            },
+            {
+              "value": "Lavillegris, de Lavillegris",
+              "sources": [
+                "desbriere p. 60",
+                "wp-en:Guillaume-Jean-Noël de Lavillegris",
+                "wp-en:Order of battle of the Battle of Trafalgar"
+              ]
+            }
+          ],
+          "chosen": "Guillaume-Jean-Noël Lavillesgris",
+          "why": "The spelling of the French returns of 1805 (state of 16 September, council of 8 October) and of the copy of Dumanoir's report that he signed; French names are given in their French form. The British forms are anglicised."
+        },
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "6",
+              "sources": [
+                "desbriere p. 171",
+                "desbriere p. 216",
+                "desbriere-annexes p. 156 (Scipion journal)"
+              ]
+            },
+            {
+              "value": "7 (the Rayo counted in the van)",
+              "sources": [
+                "fraser p. 102",
+                "desbriere-annexes p. 124",
+                "james3 p. 389 (night order, reversed; Prigny's list, not independent of desbriere-annexes p. 124 or troude3 p. 374)",
+                "troude3 p. 374",
+                "desbriere-annexes p. 142 (Prigny)"
+              ]
+            }
+          ],
+          "chosen": "7",
+          "why": "The Formidable held fourth place and the Rayo, out of station beside her, is counted fifth (Infernet; the Scipion's journal; Magendie's sketch; Fraser), as in formation-allied, so she is two places astern of the Formidable and seventh. The 6th of Desbrière's text comes from leaving the Rayo out of the van."
+        }
+      ],
+      "notFound": [
+        "Guns actually carried at Trafalgar: no ship-specific return.",
+        "A report by Lavillesgris himself on Trafalgar: none in Desbrière's annexes; he co-signed Dumanoir's report (annexes p. 149 n.)."
+      ]
+    },
+    {
+      "id": "heros",
+      "name": "Héros",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 74",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Troude counts 78 pieces (probably 74 plus four obusiers); no ship-specific return found."
+      },
+      "launched": {
+        "year": 1801,
+        "place": "Rochefort dockyard, Rochefort"
+      },
+      "captain": {
+        "name": "Jean-Baptiste-Joseph-Rémi Poulain",
+        "rank": "capitaine de vaisseau (captain)",
+        "note": "Killed at about 1.20 p.m. (Héros's clock) by a raking broadside; Lieutenant de vaisseau Conor, the first lieutenant, took command."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 10,
+        "of": 33,
+        "squadron": "1st squadron (Villeneuve)",
+        "note": "In the night of 20–21 October she kept close to the Bucentaure on Villeneuve's order, because the Santísima Trinidad had dropped astern. At dawn she made room for the Trinidad to come in between. At noon she was just ahead of the Trinidad on her port bow, the last of the ten ships ahead of the centre."
+      },
+      "battle": {
+        "summary": "She opened fire at about 12.45 on the leading three-deckers of Nelson's column as they passed, and was raked when one of them cut the line close astern of her (the other cut astern of the Trinidad); Captain Poulain fell at about 1.20. Conor could not wear at once: her rigging and sails were badly cut, and the Rayo, San Francisco de Asís and San Agustín lay bunched on her starboard side. At 2.35 he came round and fought several British ships at range until about 4.15. She then rallied on the Pluton and on Gravina's signal and followed him towards Cádiz, damaged in rigging, sails and rudder but able to sail.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 12,
+        "wounded": 24,
+        "casualtyNote": "Desbrière's table (from a nominal roll dated Cádiz, 10 November 1805): officers 2 killed, 2 wounded; men 10 killed, 22 wounded. James: her captain was killed but she suffered little other loss. The Order of battle article on English Wikipedia gives the same 12 and 24 (pointer only)."
+      },
+      "storm": {
+        "summary": "She anchored outside the passes at 8 a.m. on 22 October. In the gale that afternoon both her cables parted, and drifting onto the Rota shore she made sail at about 4.30 p.m. and clawed off, with a shot leak of 10 to 12 inches an hour and a damaged rudder. On 23 October she sailed with Cosmao's sortie and at 5.15 p.m. anchored inside the passes on two kedges, having no anchors left.",
+        "result": "reached-cadiz",
+        "date": "22–23 October 1805",
+        "place": "Cádiz bay, inside the passes"
+      },
+      "afterwards": "At Cádiz Vice-Admiral Rosily hoisted his flag in her; she was his flagship when his squadron struck to the Spanish on 14 June 1808 and served Spain as the Héroe.",
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere p. 222",
+            "navchron14 p. 435"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1801 (10 May)",
+          "sources": [
+            "wp-en:French ship Héros (1801)",
+            "threedecks:Le Héros (1801)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "launched.place",
+          "value": "Rochefort",
+          "sources": [
+            "wp-en:French ship Héros (1801)",
+            "threedecks:Le Héros (1801)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Jean-Baptiste-Joseph-Rémi Poulain",
+          "sources": [
+            "james3 p. 386",
+            "fraser p. 57",
+            "desbriere-annexes p. 85 (surname)"
+          ],
+          "confidence": "medium",
+          "note": "Fraser and Nicolas follow James; modern references give René for the last forename (see variants)."
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": ["desbriere p. 222", "desbriere p. 212"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "killed about 1.20 p.m.; Lieutenant Conor took command",
+          "sources": [
+            "desbriere-annexes p. 168 (Conor)",
+            "desbriere p. 222",
+            "james3 p. 434",
+            "troude3 p. 395"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "1st squadron (Villeneuve)",
+          "sources": ["desbriere-annexes p. 124", "fraser p. 57"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "10 of 33",
+          "sources": [
+            "desbriere-annexes p. 167 (Conor)",
+            "desbriere p. 212",
+            "desbriere-annexes p. 124",
+            "fraser p. 102",
+            "james3 p. 389 (night order, reversed; Prigny's list, not independent of desbriere-annexes p. 124 or troude3 p. 374)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought and reached Cádiz with Gravina",
+          "sources": [
+            "desbriere-annexes p. 169",
+            "desbriere p. 214",
+            "troude3 p. 395",
+            "navchron14 p. 435"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "12",
+          "sources": [
+            "desbriere p. 222",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "medium",
+          "note": "One period source; Wikipedia is not independent of it."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "24",
+          "sources": [
+            "desbriere p. 222",
+            "wp-en:Order of battle of the Battle of Trafalgar"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "afterwards",
+          "value": "Rosily's flagship at Cádiz; taken over by Spain June 1808 as Héroe",
+          "sources": [
+            "desbriere-annexes p. 118 (Rosily, 25 Oct)",
+            "navchron14 p. 435",
+            "james4 p. 1",
+            "threedecks:Le Héros (1801)",
+            "wp-en:French ship Héros (1801)",
+            "james4 p. 295 (the Héros, Rosily's flagship, hoisted a flag of truce on 10 June 1808; the squadron struck on the 14th)"
+          ],
+          "confidence": "high",
+          "note": "The 1808 surrender: James IV p. 295 and the two modern references."
+        },
+        {
+          "field": "battle.summary (damage)",
+          "value": "damaged in rigging, sails and rudder, with a shot leak, but able to sail",
+          "sources": [
+            "desbriere-annexes p. 169 (Conor: heavy damage to rigging and sails)",
+            "desbriere-annexes p. 170 (Conor: shot leak of 10–12 inches an hour; rudder much damaged)",
+            "desbriere-annexes p. 172 n. (rudder stock pierced by a shot)"
+          ],
+          "confidence": "medium",
+          "note": "single source (her commander); James says the opposite, see variants."
+        },
+        {
+          "field": "storm.summary (cables)",
+          "value": "both cables parted on the afternoon of 22 Oct; under sail from about 4.30–5 p.m.",
+          "sources": [
+            "desbriere-annexes p. 170 (Conor: port cable at noon, starboard at 1.30 p.m., made sail 4.30)",
+            "desbriere-annexes p. 176 (Demay, Furet: at 5 p.m. the Héros got under way near the coast with no anchor left)",
+            "desbriere-annexes p. 387 (Príncipe de Asturias report: her cable failed, about 4 p.m.)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "reached Cádiz after the sortie of 23 Oct",
+          "sources": [
+            "desbriere-annexes pp. 171–173 (Conor)",
+            "troude3 p. 398",
+            "desbriere-annexes p. 388 (Príncipe de Asturias report: the Héros among the ships at sea on the 23rd)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note",
+          "value": "close to the Bucentaure in the night; made room for the Trinidad at dawn; on the Trinidad's port bow at noon",
+          "sources": [
+            "desbriere-annexes pp. 166–167 (Conor)",
+            "desbriere p. 171",
+            "desbriere p. 212"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "22–23 October 1805",
+          "sources": [
+            "desbriere-annexes pp. 170–173 (Conor)",
+            "desbriere-annexes p. 176 (Demay)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "Cádiz bay, inside the passes",
+          "sources": [
+            "desbriere-annexes p. 173 (Conor: anchored inside the passes at 5.15 p.m. on the 23rd)",
+            "troude3 p. 398 (the sortie's ships followed the frigates into port)"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "captain.name",
+          "readings": [
+            {
+              "value": "Jean-Baptiste-Joseph-Rémi",
+              "sources": ["james3 p. 386", "fraser p. 57", "nicolas7 p. 143"]
+            },
+            {
+              "value": "Jean-Baptiste-Joseph-René",
+              "sources": [
+                "wp-en:French ship Héros (1801)",
+                "threedecks:Battle of Trafalgar"
+              ]
+            }
+          ],
+          "chosen": "Rémi",
+          "why": "The oldest reading; the modern references give no source for René. Low confidence in the last forename."
+        },
+        {
+          "field": "battle.summary (damage)",
+          "readings": [
+            {
+              "value": "rigging and sails badly cut, a shot leak, rudder damaged",
+              "sources": ["desbriere-annexes pp. 169–170, 172 n. (Conor)"]
+            },
+            {
+              "value": "very slight damage; scarcely a hole in her sails",
+              "sources": ["james3 pp. 434, 452"]
+            }
+          ],
+          "chosen": "Conor's account",
+          "why": "Her own commander's log against a British historian's inference from her sailing; the log is the better witness. The two agree that she could still sail well."
+        },
+        {
+          "field": "storm (sortie)",
+          "readings": [
+            {
+              "value": "sailed with Cosmao on 23 Oct",
+              "sources": [
+                "desbriere-annexes pp. 171–173 (Conor's own log)",
+                "troude3 p. 398",
+                "desbriere-annexes p. 388 (Príncipe de Asturias report)"
+              ]
+            },
+            {
+              "value": "not among the five ships of the line named as sailing",
+              "sources": [
+                "james3 p. 455 (who thought she might have been fit to sail)",
+                "fraser p. 305"
+              ]
+            }
+          ],
+          "chosen": "sailed with Cosmao",
+          "why": "Her own commander's log describes the sortie hour by hour, and Troude and the Spanish flagship's report name her. James and Fraser give a list of five without her; Fraser follows James."
+        }
+      ],
+      "notFound": [
+        "Guns actually carried at Trafalgar: no ship-specific return."
+      ]
+    },
+    {
+      "id": "bucentaure",
+      "name": "Bucentaure",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 80",
+      "decks": 2,
+      "guns": {
+        "rated": 80,
+        "carried": null,
+        "note": "Troude counts 94 pieces for her and the Neptune; James says the French 80s mounted 86 (80 long guns and six obusiers). Modern references give 80 long guns plus 6 obusiers (86). The two period readings differ, so no carried figure is chosen."
+      },
+      "launched": {
+        "year": 1803,
+        "place": "Toulon dockyard, Toulon"
+      },
+      "captain": {
+        "name": "Jean-Jacques Magendie",
+        "rank": "capitaine de vaisseau (captain, flag captain)",
+        "note": "Wounded by a splinter (Troude: at about 2 p.m.); captured with Villeneuve and taken aboard HMS Mars."
+      },
+      "flag": {
+        "officer": "Pierre-Charles-Jean-Baptiste-Silvestre de Villeneuve",
+        "rank": "vice-amiral (vice-admiral)",
+        "role": "commander-in-chief of the combined fleet, also commanding the 1re escadre (centre)",
+        "note": "Captured when the ship struck and taken aboard HMS Mars. His chief of staff, capitaine de frégate Prigny, was wounded but stayed aboard and led the recapture on the 22nd. James alone says Villeneuve was slightly wounded."
+      },
+      "station": {
+        "formation": "allied line",
+        "place": 12,
+        "of": 33,
+        "squadron": "1st squadron (Villeneuve)",
+        "note": "In the night of 20–21 October Dumanoir's Formidable took post just ahead of her, while the Héros, having passed the lagging Santísima Trinidad, kept close astern on Villeneuve's order, and the Intrépide also came up near her stern. At noon she followed close astern of the Trinidad, so close that no ship could pass between, and the Redoutable's bowsprit touched her stern after the Neptune fell to leeward."
+      },
+      "battle": {
+        "summary": "Nelson's Victory, aiming at the flagship, passed close under her stern a little before 1 p.m. and raked her with a broadside that wrecked her stern and dismounted many guns; the British Neptune, Leviathan and Conqueror then raked her in turn and lay on her quarter. By about 2 p.m. her main and mizen masts had fallen and her foremast soon followed; Magendie and then his first lieutenant were wounded. With no boat left to shift his flag to another ship, Villeneuve ordered the colours struck, and a party from the Conqueror under Captain James Atcherley of the marines took possession. Villeneuve, Magendie, Colonel Contamine of the embarked troops and two of the admiral's staff were taken to the Mars; the wounded chief of staff Prigny stayed aboard.",
+        "result": "struck-retaken",
+        "struck": "To the Conqueror (Captain Atcherley of the marines boarded her). 2.05 p.m. by Conqueror's log; 4.30 p.m. in Troude; after three and a quarter hours of fighting by Magendie's account. Villeneuve reached the Mars about 4 p.m. by Mars's log.",
+        "killed": null,
+        "wounded": null,
+        "casualtyNote": "No clean battle figures. Magendie: nearly 450 killed and wounded. James, from her officers' verbal report: over 400. Desbrière's table: officers 7 killed, 11 wounded; men 190 killed or drowned and 74 wounded — but 65 of the dead were lost later in the Indomptable, so the table mixes battle and wreck; Desbrière's narrative says nearly 250 killed or wounded. Troude: 274 of her people were missing at the muster at Cádiz."
+      },
+      "storm": {
+        "summary": "The Conqueror took her in tow but could not hold her in the gale. Late on the afternoon of 22 October (4.30 by Prigny's account), with the land under her lee and her escort hauling off, Prigny and Lieutenant Fournier persuaded the two British officers of the small prize crew to hand the ship back. They set a royal on the stump of the foremast and ran for Cádiz, but at 8.15 p.m. she struck the rocks near the San Sebastián light, lost her rudder and anchored. On the 23rd boats from the Indomptable, the Neptune, the frigate Thémis and others took off her people, many of them into the Indomptable, and the hulk filled and sank at about 3 to 3.30 that afternoon.",
+        "result": "wrecked",
+        "date": "22–23 October 1805",
+        "place": "Las Puercas rocks, off the San Sebastián point at the entrance of Cádiz"
+      },
+      "afterwards": null,
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "80",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere p. 222",
+            "james3 p. 386",
+            "navchron14 p. 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1803 (13 or 14 July)",
+          "sources": [
+            "threedecks:Le Bucentaure (1803)",
+            "wp-en:French ship Bucentaure (1803)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "launched.place",
+          "value": "Toulon",
+          "sources": [
+            "threedecks:Le Bucentaure (1803)",
+            "wp-en:French ship Bucentaure (1803)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Jean-Jacques Magendie",
+          "sources": [
+            "james3 p. 386",
+            "desbriere-annexes p. 177 (surname)",
+            "threedecks:Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": ["desbriere-annexes p. 177", "desbriere p. 222"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "wounded; captured",
+          "sources": [
+            "desbriere-annexes p. 180 (Magendie)",
+            "desbriere p. 222",
+            "troude3 p. 393",
+            "james3 p. 427"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "1st squadron (Villeneuve)",
+          "sources": ["desbriere-annexes p. 124", "fraser p. 57"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "12 of 33",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "fraser p. 102",
+            "james3 p. 389 (night order, reversed; Prigny's list, not independent of desbriere-annexes p. 124 or troude3 p. 374)",
+            "troude3 p. 374"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "struck, later retaken by her crew",
+          "sources": [
+            "desbriere-annexes pp. 181, 185",
+            "james3 pp. 427, 454",
+            "navchron14 p. 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "Puercas rocks off San Sebastián, Cádiz",
+          "sources": [
+            "desbriere p. 220",
+            "james3 p. 454",
+            "desbriere-annexes p. 388 (Príncipe report: lost on the San Sebastián reef)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "flag.officer",
+          "value": "Pierre-Charles-Jean-Baptiste-Silvestre de Villeneuve, vice-amiral, commander-in-chief",
+          "sources": [
+            "fraser p. 57 (Pierre Charles Jean Baptiste Sylvestre Villeneuve)",
+            "james3 p. 386 (P.-Ch.-J.-B.-S. Villeneuve)",
+            "wp-en:Pierre-Charles Villeneuve (Silvestre)",
+            "desbriere-annexes p. 124"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "flag.note",
+          "value": "captured; taken to the Mars with Magendie, Colonel Contamine and two of his staff",
+          "sources": [
+            "desbriere-annexes p. 181 (Magendie)",
+            "desbriere-annexes p. 141 (Prigny's first report: those the Mars's boat took off)",
+            "nrs2 p. 246 (Mars log: Villeneuve came aboard)",
+            "james3 p. 427",
+            "desbriere p. 219"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "flag.note (Prigny)",
+          "value": "Prigny wounded, stayed aboard, led the recapture",
+          "sources": [
+            "desbriere-annexes p. 185 (Prigny himself)",
+            "desbriere-annexes p. 187 (Fournier)",
+            "desbriere p. 222 (wounded)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.note (night)",
+          "value": "the Formidable just ahead, the Héros close astern",
+          "sources": [
+            "desbriere-annexes p. 154 (Scipion journal)",
+            "desbriere-annexes pp. 166–167 (Conor)",
+            "desbriere-annexes p. 205 (Infernet)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.struck",
+          "value": "to the Conqueror",
+          "sources": [
+            "nrs2 p. 258 (Conqueror log)",
+            "james3 p. 427",
+            "desbriere p. 211",
+            "troude3 p. 393 (4h 30m, read on the page image)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "wrecked off San Sebastián at the mouth of Cádiz bay; sank 23 Oct",
+          "sources": [
+            "desbriere-annexes pp. 185–186 (Prigny)",
+            "desbriere-annexes pp. 187–188 (Fournier)",
+            "desbriere-annexes p. 176 (Demay: aground near the coast on the morning of the 23rd, her people being landed)",
+            "james3 p. 454",
+            "troude3 p. 401",
+            "navchron14 p. 434 (wrecked on the Porques; some saved)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary (recapture)",
+          "value": "retaken by her own people about 4.30 p.m. on 22 Oct; struck the rocks 8.15 p.m.",
+          "sources": [
+            "desbriere-annexes p. 185 (Prigny)",
+            "desbriere-annexes p. 187 (Fournier)"
+          ],
+          "confidence": "high",
+          "note": "Two officers aboard, writing separately on 24 and 25 October; see variants for other accounts."
+        },
+        {
+          "field": "flag.rank",
+          "value": "vice-amiral, commander-in-chief of the combined fleet",
+          "sources": [
+            "james3 p. 386 (Vice-admiral)",
+            "fraser p. 57",
+            "navchron14 p. 434 (Collingwood's list: Admiral Villeneuve, Commander in Chief)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "raked by the Victory about 1 p.m., then by the Neptune, Leviathan and Conqueror; main and mizen masts down about 2; no boat to shift the flag; struck; the Conqueror's party took possession",
+          "sources": [
+            "desbriere-annexes pp. 179–181 (Magendie)",
+            "desbriere-annexes p. 186 (Fournier: no boat left, the Trinidad would not send one)",
+            "troude3 pp. 392–393",
+            "james3 p. 427",
+            "nrs2 p. 258 (Conqueror log)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "22–23 October 1805",
+          "sources": [
+            "desbriere-annexes pp. 185–186 (Prigny)",
+            "desbriere-annexes pp. 187–188 (Fournier)"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "battle.struck",
+          "readings": [
+            {
+              "value": "2.05 p.m.",
+              "sources": ["nrs2 p. 258 (Conqueror log)"]
+            },
+            {
+              "value": "4.30 p.m.",
+              "sources": ["troude3 p. 393"]
+            },
+            {
+              "value": "after 3¼ hours of combat (roughly 3.30 p.m. if counted from about 12.15)",
+              "sources": ["desbriere-annexes p. 181 (Magendie)"]
+            }
+          ],
+          "chosen": "Conqueror's log, 2.05 p.m., with the others noted",
+          "why": "The captor's log is a contemporary record of the moment; Troude's hour may reflect French clocks or the later fall of the foremast. 'Early afternoon' is safer than a precise minute."
+        },
+        {
+          "field": "battle.killed",
+          "readings": [
+            {
+              "value": "about 450 killed and wounded",
+              "sources": ["desbriere-annexes p. 181"]
+            },
+            {
+              "value": "over 400 killed and wounded",
+              "sources": ["james3 p. 429"]
+            },
+            {
+              "value": "197 killed or drowned (65 of them in the Indomptable) and 85 wounded",
+              "sources": ["desbriere p. 222"]
+            },
+            {
+              "value": "nearly 250 killed or wounded",
+              "sources": ["desbriere p. 219"]
+            }
+          ],
+          "chosen": "none",
+          "why": "The readings measure different things and cannot be reduced to one battle figure without guessing."
+        },
+        {
+          "field": "storm.date (sinking)",
+          "readings": [
+            {
+              "value": "struck the rocks 8.15 p.m. 22 Oct; sank about 3.30 p.m. 23 Oct",
+              "sources": [
+                "desbriere-annexes p. 188 (Fournier)",
+                "desbriere-annexes p. 186 (Prigny)"
+              ]
+            },
+            {
+              "value": "wrecked on the 22nd",
+              "sources": ["james3 p. 454"]
+            }
+          ],
+          "chosen": "22–23 October",
+          "why": "Both French officers on board give the two dates; James gives only the grounding."
+        },
+        {
+          "field": "flag.officer",
+          "readings": [
+            {
+              "value": "Silvestre",
+              "sources": ["wp-en:Pierre-Charles Villeneuve"]
+            },
+            {
+              "value": "Sylvestre",
+              "sources": ["fraser p. 57"]
+            }
+          ],
+          "chosen": "Silvestre",
+          "why": "A spelling difference only; Silvestre is the form of the English Wikipedia article, and Fraser may have anglicised it. James gives only the initial. Low importance."
+        },
+        {
+          "field": "battle.summary (who was taken to the Mars)",
+          "readings": [
+            {
+              "value": "Villeneuve, Magendie, Colonel Contamine and two of the admiral's staff; Prigny stayed aboard",
+              "sources": [
+                "desbriere-annexes p. 141 (Prigny)",
+                "desbriere-annexes p. 181 (Magendie)",
+                "desbriere-annexes pp. 185, 187 (Prigny and Fournier aboard on the 22nd)"
+              ]
+            },
+            {
+              "value": "Villeneuve \"and his two captains\"",
+              "sources": ["james3 p. 427"]
+            },
+            {
+              "value": "Villeneuve, Magendie and Prigny",
+              "sources": ["desbriere p. 211"]
+            },
+            {
+              "value": "Collingwood's list names Captains Prigny and Majendie with Villeneuve but does not say who was removed",
+              "sources": ["navchron14 p. 434"]
+            }
+          ],
+          "chosen": "Villeneuve, Magendie, Contamine and two of the staff; Prigny stayed",
+          "why": "The reports of Prigny and Magendie themselves, confirmed by Fournier. James and Desbrière's narrative are secondary, and Desbrière's line contradicts the documents he prints."
+        },
+        {
+          "field": "storm.summary (recapture)",
+          "readings": [
+            {
+              "value": "retaken about 4.30 p.m. on 22 Oct after the escort gave up the tow; struck the rocks 8.15 p.m.; sank 23 Oct",
+              "sources": [
+                "desbriere-annexes pp. 185–186 (Prigny)",
+                "desbriere-annexes pp. 187–188 (Fournier)"
+              ]
+            },
+            {
+              "value": "abandoned with the prize crew on the evening of the 21st; the British anchored her 9 miles NNW of Cádiz and gave themselves up; she sailed for Cádiz next day",
+              "sources": ["troude3 p. 401"]
+            },
+            {
+              "value": "drifted, anchored near San Sebastián castle and was wrecked on the 22nd; no recapture mentioned",
+              "sources": ["james3 p. 454"]
+            },
+            {
+              "value": "towed by the Conqueror until the morning of the 23rd, cast off because of the sortie, wrecked that forenoon",
+              "sources": [
+                "fraser pp. 303–304",
+                "nrs2 p. 260 (Conqueror log, 23 Oct: an unnamed prize left because of the enemy's sortie)"
+              ]
+            }
+          ],
+          "chosen": "retaken on the afternoon of 22 Oct, wrecked that night, sank on the 23rd",
+          "why": "Prigny and Fournier were aboard and wrote within three days; the Héros and the Furet saw her aground by the San Sebastián tower on the morning of the 23rd (desbriere-annexes pp. 171, 176), before the sortie, which rules out Fraser's version. The Conqueror's log has her in tow on the morning of the 22nd, which rules out Troude's."
+        }
+      ],
+      "notFound": [
+        "A battle-only split of killed and wounded.",
+        "Guns actually carried at Trafalgar: no ship-specific return."
+      ]
+    },
+    {
+      "id": "neptune-fr",
+      "name": "Neptune",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 80",
+      "decks": 2,
+      "guns": {
+        "rated": 80,
+        "carried": null,
+        "note": "Collingwood's list calls her an 84, and so does Fraser in his copy of the line of battle (p. 57), though his noon list (p. 102) gives 80; Troude counts 94 pieces; modern references give 80 long guns plus 6 obusiers. No agreed carried figure."
+      },
+      "launched": {
+        "year": 1803,
+        "place": "Toulon dockyard, Toulon"
+      },
+      "captain": {
+        "name": "Esprit-Tranquille Maistral",
+        "rank": "capitaine de vaisseau (captain)",
+        "note": null
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 13,
+        "of": 33,
+        "squadron": "1st squadron (Villeneuve)",
+        "note": "At first she was a little to leeward of the Bucentaure's wake but within hail. The San Justo, out of her own station, then passed to windward of her and took her wind, and she sagged further to leeward; when she bore away to fire on Collingwood's leading ship, the Redoutable closed up into her place. All lists number her 13th, but at noon she was in fact to leeward of the line. Her post was directly astern of the Bucentaure."
+      },
+      "battle": {
+        "summary": "She fired on the Royal Sovereign after it broke through astern of the Santa Ana, then on the Victory as it passed astern of the Bucentaure, and engaged the Téméraire. She then wore and bore away south to help the Santa Ana and the rear, exchanging fire with the Belleisle and Polyphemus on her way, and at about 4 p.m. helped drive off the ships attacking Gravina's Príncipe de Asturias. She rallied on Gravina and anchored off Rota that night, little damaged.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": 15,
+        "wounded": 39,
+        "casualtyNote": "Desbrière's table (from a nominal roll dated Cádiz, 10 November 1805): officers 4 killed, 4 wounded; men 11 killed, 35 wounded. Collingwood's list says she returned to Cádiz in perfect order. No other period figure found; Wikipedia's 15 and 39 come from the same French data."
+      },
+      "storm": {
+        "summary": "Off Rota she parted both bower cables in the gale of 22 October. On the morning of the 23rd her boats rescued men from the wrecked Bucentaure, and at 11 a.m. she sailed with Cosmao's sortie, which covered the frigates as they retook the Santa Ana and Neptuno. She anchored in Cádiz roads at 6.30 that evening.",
+        "result": "reached-cadiz",
+        "date": "22–23 October 1805",
+        "place": "Cádiz roads"
+      },
+      "afterwards": "Remained at Cádiz under Rosily; she surrendered to the Spanish with his squadron on 14 June 1808 and served Spain as the Neptuno until about 1820.",
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 pp. 386, 433"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "80",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere p. 223",
+            "james3 pp. 386, 433 ('a regular 80')"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1803 (15 August)",
+          "sources": [
+            "threedecks:Le Neptune (1803)",
+            "wp-en:French ship Neptune (1803)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "launched.place",
+          "value": "Toulon",
+          "sources": [
+            "threedecks:Le Neptune (1803)",
+            "wp-en:French ship Neptune (1803)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Esprit-Tranquille Maistral",
+          "sources": [
+            "james3 p. 386",
+            "troude3 p. 374 ('Maistral (Esprit)')",
+            "desbriere-annexes p. 194 (surname)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere-annexes p. 194 (Maistral)",
+            "desbriere-annexes p. 179 (Magendie)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "13 of 33 (to leeward)",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "fraser p. 102",
+            "james3 p. 389 (night order, reversed; Prigny's list, not independent of desbriere-annexes p. 124 or troude3 p. 374)",
+            "desbriere p. 171"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought and reached Rota/Cádiz",
+          "sources": [
+            "desbriere-annexes pp. 192–193 (Neptune journal)",
+            "troude3 p. 394",
+            "navchron14 p. 435"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "15",
+          "sources": ["desbriere p. 223"],
+          "confidence": "medium",
+          "note": "single source (modern references repeat it)."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "39",
+          "sources": ["desbriere p. 223"],
+          "confidence": "medium",
+          "note": "single source"
+        },
+        {
+          "field": "storm.result",
+          "value": "sortie of 23 Oct, then anchored in Cádiz roads",
+          "sources": [
+            "desbriere-annexes p. 193 (Neptune journal)",
+            "desbriere-annexes p. 171 (Conor)",
+            "james3 p. 455",
+            "troude3 p. 398"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "afterwards",
+          "value": "surrendered to Spain at Cádiz 14 June 1808; Spanish Neptuno",
+          "sources": [
+            "threedecks:Le Neptune (1803)",
+            "wp-en:French ship Neptune (1803)",
+            "james4 p. 295 (the Neptune of 80 first among Rosily's ships; they struck on 14 June 1808)"
+          ],
+          "confidence": "medium",
+          "note": "James IV p. 295 for the surrender of 14 June 1808; the two modern references for the Spanish name and later service."
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": [
+            "desbriere-annexes p. 97 (council of 8 October)",
+            "desbriere-annexes p. 194 (title of his report)",
+            "threedecks:Le Neptune (1803)"
+          ],
+          "confidence": "high",
+          "note": "James styles him Commodore."
+        },
+        {
+          "field": "station.note",
+          "value": "nominally the Bucentaure's second astern; to leeward at noon, the San Justo having taken her wind; the Redoutable closed into her place",
+          "sources": [
+            "desbriere-annexes p. 194 (Maistral)",
+            "desbriere p. 171",
+            "desbriere-annexes p. 179 (Magendie)",
+            "desbriere-annexes p. 198 (Lucas)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "fired on the Royal Sovereign and the Victory, engaged the Téméraire; wore south, exchanged fire with the Belleisle and Polyphemus; helped the Príncipe de Asturias about 4; rallied on Gravina",
+          "sources": [
+            "desbriere-annexes pp. 192–193 (Neptune journal)",
+            "desbriere-annexes p. 195 (Maistral)",
+            "troude3 p. 394",
+            "desbriere-annexes p. 175 (Demay: the Neptune hauled her wind to go to the Intrépide's help, then obeyed Gravina's rallying signal)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "both cables parted on 22 Oct; her launch went to the Bucentaure on the 23rd; sailed with Cosmao at 11 a.m.; anchored in Cádiz roads at 6.30 p.m.",
+          "sources": [
+            "desbriere-annexes p. 193 (Neptune journal)",
+            "desbriere-annexes p. 186 (Prigny: the Neptune's launch)",
+            "desbriere-annexes p. 171 (Conor: the Neptune at anchor at 9.30 a.m. on the 23rd)",
+            "james3 p. 455",
+            "troude3 p. 398"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "22–23 October 1805",
+          "sources": [
+            "desbriere-annexes p. 193 (Neptune journal)",
+            "james3 p. 455"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "Cádiz roads",
+          "sources": [
+            "desbriere-annexes p. 193 (Neptune journal)",
+            "troude3 p. 398"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "variants": [
+        {
+          "field": "guns.rated",
+          "readings": [
+            {
+              "value": "80",
+              "sources": [
+                "desbriere-annexes p. 124",
+                "desbriere p. 223",
+                "james3 pp. 386, 433",
+                "fraser p. 102"
+              ]
+            },
+            {
+              "value": "84",
+              "sources": [
+                "navchron14 p. 435 (Collingwood's list)",
+                "fraser p. 57"
+              ]
+            }
+          ],
+          "chosen": "80",
+          "why": "The French rating, which Fraser himself gives in his noon list; 84 is a British count that seems to include her obusiers."
+        },
+        {
+          "field": "battle.summary (about 4 p.m.)",
+          "readings": [
+            {
+              "value": "she went to the help of the Príncipe de Asturias, beset by several British ships, made them haul off after a few broadsides, and at 4.15 obeyed Gravina's rallying signal",
+              "sources": [
+                "desbriere-annexes p. 193 (Neptune journal, signed by Maistral)"
+              ]
+            },
+            {
+              "value": "she hauled her wind to go to the help of the Intrépide and another French ship, signalled others to follow, and the Pluton and Héros did, until Gravina's rallying signal at 4 turned all three back",
+              "sources": ["desbriere-annexes p. 175 (Demay, Furet)"]
+            },
+            {
+              "value": "a French ship taken for the Pluton or the Neptune signalled others to follow her and hauled her wind to re-engage",
+              "sources": ["desbriere-annexes p. 160 (Martinenq, Cornélie)"]
+            }
+          ],
+          "chosen": "her own journal",
+          "why": "The journal is her captain's signed record; the Furet and the Cornélie watched from to leeward and the Cornélie was unsure of the ship. The two moves may have followed one another, and all three accounts end with the rally on Gravina."
+        }
+      ],
+      "notFound": [
+        "Guns actually carried at Trafalgar: no ship-specific return."
+      ]
+    },
+    {
+      "id": "redoutable",
+      "name": "Redoutable",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 74",
+      "decks": 2,
+      "guns": {
+        "rated": 74,
+        "carried": null,
+        "note": "Troude counts 78 pieces. Two of her pieces burst in the fight, an 18-pounder of the second battery and a 36-pounder carronade (obusier), which Lucas puts on the forecastle and James near the stern; so she carried upper-deck pieces beyond the 74. No ship-specific total found."
+      },
+      "launched": {
+        "year": 1791,
+        "place": "Brest dockyard, Brest (launched as Suffren)"
+      },
+      "captain": {
+        "name": "Jean-Jacques-Étienne Lucas",
+        "rank": "capitaine de vaisseau (captain)",
+        "note": "Wounded when the Téméraire's broadside struck his crew, but kept his post; taken prisoner, and on parole at Reading in England when he wrote his report in January 1806."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 14,
+        "of": 33,
+        "squadron": "1st squadron (Villeneuve)",
+        "note": "At 11 p.m. on the 20th she was far from her post, near Gravina's ships; she went about at 7 a.m. and was in station by 8.30. After the wear she kept station leaving room for the Neptune and San Leandro, but neither came in, so just before the attack she closed up until her bowsprit touched the Bucentaure's stern. Desbrière and Fraser number her 14th; James and Troude, following Prigny, 15th behind the San Leandro. Her post was third astern of the Bucentaure."
+      },
+      "battle": {
+        "summary": "She opened fire at about 11.45 and closed on the Bucentaure to stop Nelson breaking through there; the Victory ran aboard her instead and the two ships drifted locked together. Her men swept the Victory's upper deck with musketry and grenades from her tops, and Nelson was mortally wounded by a shot from her mizen top; Lucas tried to board, but the Téméraire came alongside her other side and a single broadside struck down some 200 of her crew. Her masts fell, her hull was holed, and she struck in the early afternoon; a party from the Téméraire took possession.",
+        "result": "captured",
+        "struck": "1.30 p.m. by Victory's logs; about 2.30 p.m. by Lucas. A party under Lieutenant John Wallace of the Téméraire took possession about 2.20 p.m. (James). She struck to the Victory and Téméraire together.",
+        "killed": 300,
+        "wounded": 222,
+        "casualtyNote": "Lucas: of 643 men, 522 out of action, 300 killed and 222 wounded, including nearly all her officers. James gives the same as the French official return. Desbrière's table, which adds those drowned when she sank, gives 487 killed or drowned (13 officers, 474 men) and 81 seriously wounded, besides 99 bruised; 35 men only were taken to England as prisoners."
+      },
+      "storm": {
+        "summary": "Cut free of the Téméraire about 7 p.m. on the 21st, she was towed by HMS Swiftsure, her pumps barely keeping her afloat. On the 22nd she lost her last mast and at 5 p.m. signalled distress; Swiftsure's boats took off part of the crew, but she sank by the stern that evening with many wounded still aboard. Next morning about 50 more men were picked up from rafts, leaving about 169–170 survivors.",
+        "result": "sank-in-tow",
+        "date": "22 October 1805 (evening)",
+        "place": "In the offing west of Cape Trafalgar, in tow of HMS Swiftsure"
+      },
+      "afterwards": null,
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 p. 386"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "74",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere p. 223",
+            "navchron14 p. 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1791 (31 May)",
+          "sources": [
+            "wp-en:French ship Redoutable (1791)",
+            "threedecks:Redoutable (1791)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "launched.place",
+          "value": "Brest, as Suffren",
+          "sources": [
+            "wp-en:French ship Redoutable (1791)",
+            "threedecks:Redoutable (1791)"
+          ],
+          "confidence": "medium",
+          "note": "Renamed Redoutable in May 1794 (Threedecks) or May 1795 (Wikipedia)."
+        },
+        {
+          "field": "captain.name",
+          "value": "Jean-Jacques-Étienne Lucas",
+          "sources": [
+            "james3 p. 386",
+            "fraser p. 57",
+            "desbriere-annexes p. 196 (surname)"
+          ],
+          "confidence": "high",
+          "note": "Fraser follows James."
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": ["desbriere-annexes p. 196", "desbriere p. 223"],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "wounded; captured; on parole at Reading by January 1806",
+          "sources": [
+            "desbriere-annexes p. 201 (Lucas: wounded)",
+            "desbriere p. 223 (blessé)",
+            "desbriere-annexes pp. 196, 203 (taken off as prisoner; report dated at Reading)",
+            "james3 p. 453"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "1st squadron (Villeneuve)",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "fraser p. 57",
+            "desbriere-annexes p. 198 (Lucas: third astern of the flagship)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "14 of 33 (variant 15)",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "fraser p. 102",
+            "desbriere-annexes p. 179 (Magendie)",
+            "desbriere p. 172"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "battle.result",
+          "value": "captured",
+          "sources": [
+            "desbriere-annexes p. 202",
+            "james3 p. 424",
+            "nrs2 pp. 185, 198"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.struck",
+          "value": "early afternoon, to Victory and Téméraire",
+          "sources": [
+            "nrs2 pp. 185, 198 (Victory)",
+            "desbriere-annexes p. 202 (Lucas)",
+            "james3 p. 424"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.killed",
+          "value": "300",
+          "sources": ["desbriere-annexes p. 201 (Lucas)", "james3 p. 426"],
+          "confidence": "medium",
+          "note": "James repeats Lucas's return, so the two are not independent."
+        },
+        {
+          "field": "battle.wounded",
+          "value": "222",
+          "sources": ["desbriere-annexes p. 201", "james3 pp. 426, 453"],
+          "confidence": "medium",
+          "note": "not independent (James follows the French return)."
+        },
+        {
+          "field": "storm.result",
+          "value": "sank in tow of Swiftsure, 22 Oct",
+          "sources": [
+            "desbriere-annexes p. 203 (Lucas)",
+            "nrs2 p. 283 (Swiftsure log)",
+            "nrs2 p. 206 (Collingwood's journal)",
+            "james3 p. 453",
+            "troude3 p. 399",
+            "navchron14 p. 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.note (burst pieces)",
+          "value": "an 18-pounder and a 36-pounder carronade burst in the action",
+          "sources": ["desbriere-annexes p. 201 (Lucas)", "james3 p. 426"],
+          "confidence": "high",
+          "note": "They disagree on where the carronade stood; see variants."
+        },
+        {
+          "field": "battle.summary (Nelson)",
+          "value": "Nelson mortally wounded by a musket shot from her mizen top",
+          "sources": [
+            "beatty pp. 32, 57, 67",
+            "desbriere-annexes p. 200 (Lucas: Nelson fell in the musketry fight)"
+          ],
+          "confidence": "high",
+          "note": "Lucas does not name the top."
+        },
+        {
+          "field": "station.note",
+          "value": "third astern of the Bucentaure by order; near Gravina at 11 p.m. on the 20th; in station by 8.30; closed up until her bowsprit touched the flagship's stern",
+          "sources": [
+            "desbriere-annexes pp. 197–200 (Lucas)",
+            "desbriere p. 172",
+            "desbriere-annexes p. 179 (Magendie)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "cut free of the Téméraire about 7 p.m. on the 21st; towed by the Swiftsure; last mast fell at noon on the 22nd; distress at 5 p.m.; sank by the stern that evening; about 169–170 saved",
+          "sources": [
+            "desbriere-annexes pp. 203–204 (Lucas)",
+            "nrs2 p. 283 (Swiftsure log)",
+            "james3 p. 453",
+            "troude3 p. 399"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "evening of 22 October 1805",
+          "sources": [
+            "desbriere-annexes p. 203 (Lucas)",
+            "nrs2 p. 283 (Swiftsure log)",
+            "james3 p. 453",
+            "troude3 p. 399"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.place",
+          "value": "in the offing west of Cape Trafalgar, in tow of the Swiftsure",
+          "sources": [
+            "nrs2 p. 283 (Swiftsure log: Cape Trafalgar bore E by S, 5–6 leagues, on the 22nd)",
+            "desbriere-annexes p. 203 (Lucas)"
+          ],
+          "confidence": "medium"
+        }
+      ],
+      "variants": [
+        {
+          "field": "battle.struck",
+          "readings": [
+            {
+              "value": "1.30 p.m.",
+              "sources": ["nrs2 pp. 185, 198 (Victory logs)"]
+            },
+            {
+              "value": "about 2.30 p.m.",
+              "sources": ["desbriere-annexes p. 202 (Lucas)"]
+            },
+            {
+              "value": "taken possession about 2.20 p.m.",
+              "sources": ["james3 p. 424", "clowes5 (about 2.20)"]
+            }
+          ],
+          "chosen": "early afternoon, 1.30–2.30 by different clocks",
+          "why": "Ships' clocks differ by up to an hour; the Victory's log and Lucas are both first-hand."
+        },
+        {
+          "field": "storm.date (hour of sinking)",
+          "readings": [
+            {
+              "value": "about 7 p.m. 22 Oct",
+              "sources": ["desbriere-annexes p. 203 (Lucas)", "troude3 p. 399"]
+            },
+            {
+              "value": "10.15 p.m. 22 Oct",
+              "sources": ["nrs2 p. 283 (Swiftsure log)"]
+            },
+            {
+              "value": "10.30 p.m. 22 Oct, when Swiftsure cut the tow",
+              "sources": ["james3 p. 453"]
+            },
+            {
+              "value": "a little before dark on the 22nd",
+              "sources": ["nrs2 p. 206 (Collingwood)"]
+            }
+          ],
+          "chosen": "evening of 22 October",
+          "why": "All agree on the evening of the 22nd; the hour depends on whose clock and on whether it means foundering or cutting the tow."
+        },
+        {
+          "field": "station.place",
+          "readings": [
+            {
+              "value": "14 (Redoutable directly astern of the Bucentaure, San Leandro to leeward)",
+              "sources": [
+                "desbriere-annexes p. 124",
+                "fraser p. 102",
+                "desbriere-annexes pp. 179, 198"
+              ]
+            },
+            {
+              "value": "15 (San Leandro between)",
+              "sources": [
+                "james3 p. 389 (night order, reversed; Prigny's list, not independent of desbriere-annexes p. 124 or troude3 p. 374)",
+                "troude3 p. 374 (both from Prigny's list)"
+              ]
+            }
+          ],
+          "chosen": "14",
+          "why": "Lucas and Magendie both say the Redoutable closed up astern of the flagship; James and Troude are one source (Prigny)."
+        },
+        {
+          "field": "guns.note (burst carronade)",
+          "readings": [
+            {
+              "value": "on the forecastle",
+              "sources": ["desbriere-annexes p. 201 (Lucas)"]
+            },
+            {
+              "value": "near the stern",
+              "sources": ["james3 p. 426"]
+            }
+          ],
+          "chosen": "on the forecastle",
+          "why": "Her captain's own report; James wrote at second hand."
+        }
+      ],
+      "notFound": [
+        "Guns actually carried at Trafalgar: no ship-specific total.",
+        "Exact position of the sinking: only the Swiftsure's morning bearing of Cape Trafalgar (E by S, 5–6 leagues) on 22 Oct was found."
+      ]
+    },
+    {
+      "id": "indomptable",
+      "name": "Indomptable",
+      "nameFull": null,
+      "nation": "FR",
+      "kind": "ship-of-the-line",
+      "rate": "vaisseau de 80",
+      "decks": 2,
+      "guns": {
+        "rated": 80,
+        "carried": null,
+        "note": "Collingwood's list calls her an 84; Troude counts 94 pieces. No agreed carried figure."
+      },
+      "launched": {
+        "year": 1790,
+        "place": "Brest dockyard, Brest"
+      },
+      "captain": {
+        "name": "Jean-Joseph Hubert",
+        "rank": "capitaine de vaisseau (captain)",
+        "note": "Drowned when the ship was wrecked near Rota on the night of 25–26 October; Desbrière's table records him as wounded and drowned."
+      },
+      "flag": null,
+      "station": {
+        "formation": "allied line",
+        "place": 17,
+        "of": 33,
+        "squadron": "2nd squadron (Álava)",
+        "note": "Her post was directly ahead of the Santa Ana, but at noon she was to leeward of her. All lists read number her 17th."
+      },
+      "battle": {
+        "summary": "As the Royal Sovereign broke the line astern of the Santa Ana, the Indomptable lay well placed to rake her, but Magendie thought her fire very slow. She exchanged broadsides with the Belleisle, bore away to the south-east firing on the Revenge, Dreadnought and Thunderer, and then followed Gravina's signal to rally and make for Cádiz, almost undamaged.",
+        "result": "fought-survived",
+        "struck": null,
+        "killed": null,
+        "wounded": null,
+        "casualtyNote": "No battle figures were found in a period source. Desbrière's table gives 29 officers killed or drowned and leaves the crew blank; only 178 men and 2 officers of her company were saved from the wreck. English Wikipedia gives 20 killed and 30 wounded from a modern book that was not read."
+      },
+      "storm": {
+        "summary": "She anchored in the approaches with Gravina's ships on the night of the battle. On 22–23 October her boats went to the stranded Bucentaure and she took many of its people aboard, wounded among them, so that perhaps 1,100 to 1,200 people were in her. When Cosmao sailed on the 23rd she stayed at anchor, by the French accounts from the anchorage. On the 24th she lay close to the Diamante rock, and in the night of 25–26 October her cables parted and she was driven ashore between Rota and Puerto de Santa María, where she broke up at once. About 150 to 180 people were saved; Hubert was drowned.",
+        "result": "wrecked",
+        "date": "night of 25–26 October 1805",
+        "place": "Between Rota and Puerto de Santa María, on the north side of Cádiz bay"
+      },
+      "afterwards": null,
+      "facts": [
+        {
+          "field": "nation, kind, decks",
+          "value": "French two-decked ship of the line",
+          "sources": ["desbriere-annexes p. 124", "james3 pp. 386, 455"],
+          "confidence": "high"
+        },
+        {
+          "field": "guns.rated",
+          "value": "80",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "desbriere p. 222",
+            "james3 pp. 386, 455"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "launched.year",
+          "value": "1790 (20 December)",
+          "sources": [
+            "wp-en:French ship Indomptable (1790)",
+            "threedecks:L'Indomptable (1790)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "launched.place",
+          "value": "Brest",
+          "sources": [
+            "wp-en:French ship Indomptable (1790)",
+            "threedecks:L'Indomptable (1790)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "captain.name",
+          "value": "Jean-Joseph Hubert",
+          "sources": [
+            "james3 p. 386",
+            "desbriere-annexes p. 85 (surname)",
+            "threedecks:Battle of Trafalgar"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.rank",
+          "value": "capitaine de vaisseau",
+          "sources": [
+            "desbriere p. 222",
+            "fraser p. 57 (Commodore, a British gloss)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "captain.note",
+          "value": "drowned in the wreck",
+          "sources": ["desbriere p. 222", "troude3 p. 401"],
+          "confidence": "high"
+        },
+        {
+          "field": "station.squadron",
+          "value": "2nd squadron (Álava)",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "fraser p. 57",
+            "desbriere-annexes p. 179 (Magendie)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "station.place",
+          "value": "17 of 33 (to leeward)",
+          "sources": [
+            "desbriere-annexes p. 124",
+            "fraser p. 102",
+            "james3 p. 389 (night order, reversed; Prigny's list, not independent of desbriere-annexes p. 124 or troude3 p. 374)",
+            "desbriere p. 172"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.result",
+          "value": "fought and followed Gravina to Cádiz",
+          "sources": [
+            "troude3 p. 394",
+            "james3 pp. 451–452",
+            "desbriere p. 219"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.result",
+          "value": "wrecked with heavy loss of life",
+          "sources": [
+            "desbriere-annexes p. 119 (Rosily, 29 Oct)",
+            "troude3 p. 401",
+            "james3 pp. 455–456",
+            "navchron14 p. 434"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.date",
+          "value": "night of 25–26 October (3–4 brumaire an XIV)",
+          "sources": [
+            "desbriere-annexes p. 119 (Rosily, 29 Oct)",
+            "desbriere-annexes p. 118 (Rosily, 25 Oct: still in danger)",
+            "threedecks:L'Indomptable (1790) (25 Oct)",
+            "wp-en:French ship Indomptable (1790)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm.place",
+          "value": "between Rota and Santa María",
+          "sources": [
+            "desbriere-annexes p. 119",
+            "desbriere p. 222 (lost on the coast)",
+            "james3 p. 456 (off Rota)",
+            "troude3 p. 401 (near Rota)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm (sortie of 23 Oct)",
+          "value": "stayed at anchor with the Bucentaure's wounded aboard",
+          "sources": [
+            "desbriere-annexes p. 171 n. (Conor: she stayed at anchor with all the Bucentaure's wounded)",
+            "desbriere-annexes p. 176 (Demay: she and the Argonaute stayed at anchor)",
+            "desbriere-annexes p. 172 (Conor: at 10.45 the Pluton signalled her to weigh)",
+            "desbriere-annexes p. 173 (Conor: at anchor near the Diamante on the 24th)",
+            "troude3 p. 398 (not in the list of ships that sailed)"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "storm (people aboard)",
+          "value": "about 1,100–1,200 aboard, including nearly 500 from the Bucentaure",
+          "sources": ["james3 p. 456", "troude3 p. 401"],
+          "confidence": "medium",
+          "note": "Fraser p. 306 says upwards of a thousand."
+        },
+        {
+          "field": "station.note",
+          "value": "to leeward of the Santa Ana, not at her post, at noon",
+          "sources": [
+            "desbriere p. 172",
+            "desbriere-annexes p. 179 (Magendie)",
+            "desbriere-annexes p. 124 (set to leeward)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "battle.summary",
+          "value": "placed to rake the Royal Sovereign but fired slowly; engaged the Belleisle, then the Revenge, Dreadnought and Thunderer; followed Gravina to Cádiz almost undamaged",
+          "sources": [
+            "troude3 p. 394",
+            "desbriere-annexes p. 179 (Magendie)",
+            "james3 p. 452 (scarcely a hole in her sails)",
+            "desbriere-annexes p. 169 (Conor: she followed the Pluton)"
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "storm.summary",
+          "value": "took aboard many of the Bucentaure's people; stayed at anchor on the 23rd; cables parted in the night of 25–26 Oct; wrecked between Rota and Santa María; about 150–180 saved; Hubert drowned",
+          "sources": [
+            "desbriere-annexes pp. 118–119 (Rosily, 25 and 29 Oct)",
+            "desbriere-annexes pp. 171 n., 173 (Conor)",
+            "desbriere-annexes p. 176 (Demay)",
+            "troude3 p. 401",
+            "james3 pp. 455–456",
+            "desbriere p. 223 n. 3"
+          ],
+          "confidence": "high",
+          "note": "The date and the number saved vary; see variants."
+        }
+      ],
+      "variants": [
+        {
+          "field": "storm.date",
+          "readings": [
+            {
+              "value": "night of 25–26 October",
+              "sources": [
+                "desbriere-annexes pp. 118–119 (Rosily's letters of 25 and 29 Oct)"
+              ]
+            },
+            {
+              "value": "24 October",
+              "sources": ["james3 p. 455", "fraser p. 306 ('Thursday morning')"]
+            },
+            {
+              "value": "the same night as the sortie (23–24 Oct)",
+              "sources": ["troude3 p. 401"]
+            }
+          ],
+          "chosen": "night of 25–26 October",
+          "why": "Rosily wrote from Cádiz on the 25th that she was still in danger, and on the 29th dated her loss to the night of 3–4 brumaire."
+        },
+        {
+          "field": "storm (survivors)",
+          "readings": [
+            {
+              "value": "about 150 saved",
+              "sources": ["desbriere-annexes p. 119 (Rosily)"]
+            },
+            {
+              "value": "178 men and 2 officers saved",
+              "sources": ["desbriere p. 223 n. 3"]
+            },
+            {
+              "value": "160 saved of about 1,200 (500 of them from the Bucentaure)",
+              "sources": ["troude3 p. 401"]
+            },
+            {
+              "value": "not more than 100 saved of 1,100–1,200",
+              "sources": ["james3 p. 456"]
+            },
+            {
+              "value": "all perished",
+              "sources": ["navchron14 p. 434 (Collingwood)", "fraser p. 306"]
+            }
+          ],
+          "chosen": "about 150–180 saved",
+          "why": "The French figures from Cádiz; the British ones were hearsay from the offing."
+        },
+        {
+          "field": "storm (sortie of 23 Oct)",
+          "readings": [
+            {
+              "value": "stayed at anchor with the Bucentaure's wounded aboard",
+              "sources": [
+                "desbriere-annexes p. 171 n. (Conor)",
+                "desbriere-annexes p. 172 (Conor)",
+                "desbriere-annexes p. 176 (Demay)",
+                "troude3 p. 398 (omits her)"
+              ]
+            },
+            {
+              "value": "sailed with Cosmao",
+              "sources": [
+                "james3 p. 455",
+                "fraser p. 305 (follows James)",
+                "desbriere-annexes p. 388 (Príncipe de Asturias report)"
+              ]
+            }
+          ],
+          "chosen": "stayed at anchor, with medium confidence",
+          "why": "Two French officers at the anchorage say so, one of them noting that the Pluton signalled her to weigh; the Spanish flagship watched from inside the bay, and James and Fraser wrote from British accounts."
+        }
+      ],
+      "notFound": [
+        "Killed and wounded in the battle itself: no period figure; her papers were lost with her.",
+        "Guns actually carried at Trafalgar.",
+        "Exact number of people aboard at the wreck: estimates range from about 1,000 to 1,200."
+      ]
+    }
+  ],
+  "sources": {
+    "desbriere": {
+      "cite": "Édouard Desbrière, La campagne maritime de 1805: Trafalgar, Paris, Chapelot, 1907, main text",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "desbriere-annexes": {
+      "cite": "Desbrière 1907, Documents annexes (the separately paged second part: letters, the line of battle, French and Spanish reports)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "james3": {
+      "cite": "William James, The Naval History of Great Britain, new edition, Macmillan, 1902, vol. III",
+      "url": "https://archive.org/details/navalhistoryofgr03jameuoft"
+    },
+    "james4": {
+      "cite": "William James, The Naval History of Great Britain, new edition, Macmillan, 1902, vol. IV",
+      "url": "https://archive.org/details/navalhistoryofgr04jameuoft"
+    },
+    "nrs2": {
+      "cite": "T. Sturges Jackson (ed.), Logs of the Great Sea Fights 1794–1805, vol. II, Navy Records Society vol. XVIII, 1900",
+      "url": "https://archive.org/details/logsofgreatseaf02jack"
+    },
+    "navchron14": {
+      "cite": "The Naval Chronicle, vol. XIV (July–December 1805), reprinting Collingwood's list of the combined fleet 'showing how they are disposed of'",
+      "url": "https://archive.org/details/navalchronicleco14londiala"
+    },
+    "troude3": {
+      "cite": "O. Troude, Batailles navales de la France, vol. III, Paris, 1867",
+      "url": "https://archive.org/details/bataillesnavale03trougoog"
+    },
+    "fraser": {
+      "cite": "Edward Fraser, The Enemy at Trafalgar, London, 1906",
+      "url": "https://archive.org/details/enemyattrafalgar00frasuoft"
+    },
+    "clowes5": {
+      "cite": "W. L. Clowes, The Royal Navy: A History, vol. V, London, 1900",
+      "url": "https://archive.org/details/royalnavyhistory05clowuoft"
+    },
+    "nicolas7": {
+      "cite": "N. H. Nicolas, The Dispatches and Letters of Vice Admiral Lord Viscount Nelson, vol. VII, 1846",
+      "url": "https://archive.org/details/dispatchesletter07nelsuoft"
+    },
+    "wp-en:Order of battle of the Battle of Trafalgar": {
+      "cite": "English Wikipedia, Order of battle of the Battle of Trafalgar (read 18 Nov 2026; pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Order_of_battle_of_the_Battle_of_Trafalgar"
+    },
+    "wp-en:French ship Bucentaure (1803)": {
+      "cite": "English Wikipedia (read 18 Nov 2026)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_Bucentaure_(1803)"
+    },
+    "wp-en:French ship Formidable (1795)": {
+      "cite": "English Wikipedia (read 18 Nov 2026)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_Formidable_(1795)"
+    },
+    "wp-en:French ship Neptune (1803)": {
+      "cite": "English Wikipedia (read 18 Nov 2026)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_Neptune_(1803)"
+    },
+    "wp-en:French ship Indomptable (1790)": {
+      "cite": "English Wikipedia (read 18 Nov 2026)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_Indomptable_(1790)"
+    },
+    "wp-en:French ship Redoutable (1791)": {
+      "cite": "English Wikipedia (read 18 Nov 2026)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_Redoutable_(1791)"
+    },
+    "wp-en:French ship Intrépide (1800)": {
+      "cite": "English Wikipedia (read 18 Nov 2026)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_Intr%C3%A9pide_(1800)"
+    },
+    "wp-en:French ship Héros (1801)": {
+      "cite": "English Wikipedia (read 18 Nov 2026)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_H%C3%A9ros_(1801)"
+    },
+    "wp-en:French ship Mont Blanc (1791)": {
+      "cite": "English Wikipedia (read 18 Nov 2026)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_Mont_Blanc_(1791)"
+    },
+    "wp-en:French ship Duguay-Trouin (1800)": {
+      "cite": "English Wikipedia (read 18 Nov 2026)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_Duguay-Trouin_(1800)"
+    },
+    "wp-en:French ship Scipion (1798)": {
+      "cite": "English Wikipedia (read 18 Nov 2026; the article gives a launch of 29 March 1801)",
+      "url": "https://en.wikipedia.org/wiki/French_ship_Scipion_(1798)"
+    },
+    "wp-en:Claude Touffet": {
+      "cite": "English Wikipedia, citing Quintin, Dictionnaire des capitaines de vaisseau de Napoléon, 2003 (not read)",
+      "url": "https://en.wikipedia.org/wiki/Claude_Touffet"
+    },
+    "threedecks:Battle of Trafalgar": {
+      "cite": "threedecks.org, Battle of Trafalgar, 21 October 1805 (read 18 Nov 2026; its casualty figures disagree with the French returns and are not used)",
+      "url": "https://threedecks.org/index.php?display_type=show_battle&id=157"
+    },
+    "threedecks:Le Bucentaure (1803)": {
+      "cite": "threedecks.org (read 18 Nov 2026)",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=1940"
+    },
+    "threedecks:Formidable (1795)": {
+      "cite": "threedecks.org",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=13182"
+    },
+    "threedecks:Le Neptune (1803)": {
+      "cite": "threedecks.org",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=1971"
+    },
+    "threedecks:L'Indomptable (1790)": {
+      "cite": "threedecks.org (read 18 Nov 2026)",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=1959"
+    },
+    "threedecks:Redoutable (1791)": {
+      "cite": "threedecks.org, Redoutable (1791) (read 18 Nov 2026)",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=13184"
+    },
+    "threedecks:L'Intrépide (1800)": {
+      "cite": "threedecks.org",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=2090"
+    },
+    "threedecks:Le Héros (1801)": {
+      "cite": "threedecks.org",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=2083"
+    },
+    "threedecks:Mont Blanc / Le Pyrrhus (1791)": {
+      "cite": "threedecks.org",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=2132"
+    },
+    "threedecks:Le Duguay Trouin (1800)": {
+      "cite": "threedecks.org",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=13183"
+    },
+    "threedecks:Le Scipion (1801)": {
+      "cite": "threedecks.org",
+      "url": "https://threedecks.org/index.php?display_type=show_ship&id=6499"
+    },
+    "desbriere-annexes p. 124 (image)": {
+      "cite": "Desbrière 1907, annexes p. 124, read from the page image (two columns: line of 6 Oct and line at the battle per Prigny and the journals)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "desbriere pp. 222-223 (images)": {
+      "cite": "Desbrière 1907, main text pp. 222-223, French loss table and notes, read from the page images (the OCR is empty)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "troude3 p. 374 (image)": {
+      "cite": "Troude, Batailles navales de la France III, p. 374, allied line with gun counts and captains (Prigny's order), read from the page image",
+      "url": "https://archive.org/details/bataillesnavale03trougoog"
+    },
+    "beatty": {
+      "cite": "William Beatty, Authentic Narrative of the Death of Lord Nelson, 1807",
+      "url": "https://archive.org/details/authenticnarrati00beat"
+    },
+    "wp-fr:Pierre Dumanoir Le Pelley": {
+      "cite": "French Wikipedia, Pierre Dumanoir Le Pelley (read 18 Nov 2026; pointer only)",
+      "url": "https://fr.wikipedia.org/wiki/Pierre_Dumanoir_Le_Pelley"
+    },
+    "wp-en:Jean-Baptiste-Joseph-René Poulain": {
+      "cite": "English Wikipedia, Jean-Baptiste-Joseph-René Poulain (read 18 Nov 2026; calls him Commander, unsourced)",
+      "url": "https://en.wikipedia.org/wiki/Jean-Baptiste-Joseph-Ren%C3%A9_Poulain"
+    },
+    "wp-en:Guillaume-Jean-Noël de Lavillegris": {
+      "cite": "English Wikipedia, Guillaume-Jean-Noël de Lavillegris, citing D. and B. Quintin, Dictionnaire des capitaines de vaisseau de Napoléon, 2003 (read 18 Nov 2026; pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Guillaume-Jean-No%C3%ABl_de_Lavillegris"
+    },
+    "wp-en:Pierre-Charles Villeneuve": {
+      "cite": "English Wikipedia, Pierre-Charles Villeneuve (read 18 Nov 2026; pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Pierre-Charles_Villeneuve"
+    },
+    "troude3 p. 393 (image)": {
+      "cite": "Troude, Batailles navales de la France III, p. 393, read from the page image (the OCR garbles the hour of the Bucentaure's surrender)",
+      "url": "https://archive.org/details/bataillesnavale03trougoog"
+    },
+    "desbriere p. 219 (image)": {
+      "cite": "Desbrière 1907, main text p. 219, read from the page image (missing from the OCR)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "desbriere-annexes-magendie-sketch": {
+      "cite": "Sketch of the French and Spanish line at the start of the battle, at noon, attached to the report of capitaine de vaisseau Magendie (Bucentaure), Archives de la Marine BB4 237; printed as a fold-out plate in Desbrière, La campagne maritime de 1805: Trafalgar (1907), annexes, between pp. 186 and 187 (archive.org leaves n460 and n462). The names in upright type were pencilled on the original.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n460"
+    },
+    "desbriere-plate-170": {
+      "cite": "Desbrière, La campagne maritime de 1805: Trafalgar (1907), main part, plate 'Aspect probable du combat de Trafalgar', between pp. 170 and 171 (archive.org leaf n196); Desbrière's own reconstruction.",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805/page/n196"
+    },
+    "ferrer": {
+      "cite": "José Ferrer de Couto, Historia del combate naval de Trafalgar (Madrid, 1851); squadrons pp. 126–127, order at the opening of the battle (after Escaño) p. 137",
+      "url": "https://archive.org/details/historiadelcomba00ferr"
+    }
+  },
+  "groupNotes": "Placing: the integers follow one 33-ship count, van (Neptuno) = 1, as the line stood about noon after the wear. It is the count of Desbrière's argued text (main pp. 171–172, 215–216), built from the ships' own reports: Neptuno 1, Scipion 2, Intrépide 3, Formidable 4, Duguay-Trouin 5, Mont-Blanc 6, San Francisco de Asís 7, Rayo 8 (out of station, astern and to leeward), San Agustín 9, Héros 10, Santísima Trinidad 11, Bucentaure 12, Neptune 13, Redoutable 14, San Leandro 15, San Justo 16, Indomptable 17. The lists of Prigny (annexes pp. 124, 142), James (III p. 389, his night order read backwards) and Troude (III p. 374) are one witness and put the Rayo in the van at 3rd or 4th; Fraser (p. 102) puts her 5th. The Scipion's journal (annexes p. 156) agrees with Desbrière on Formidable, Duguay-Trouin, Mont-Blanc. Every ship whose number moves with the Rayo carries the alternatives in its variants. The line was a crowded, concave crescent rather than a single file: the Duguay-Trouin, Neptune and Indomptable lay to leeward of their places (Desbrière pp. 171–173). The Intrépide belonged to Alava's 2e escadre but fought in Dumanoir's van after the wear. Squadrons: the order of battle sent to the fleet is dated by Desbrière '15 vendémiaire an XIV (6 octobre)'; by the calendar 15 vendémiaire XIV is 7 October, and Fraser says the line was promulgated on 16 October. No divisions inside the three line squadrons were found. Casualties: Desbrière's table (main pp. 222–223, from French nominal rolls) is the fullest French source but mixes battle losses with those of the wrecks; for ships that sank or were wrecked (Bucentaure, Redoutable, Indomptable, Intrépide) a battle-only figure exists only for the Redoutable (Lucas). James IV pp. 1–2 says Dumanoir's four lost almost nobody; the French returns show 35–67 killed and wounded in each. Guns 'carried': Troude's ship-by-ship counts (94 for the 80s, 78 or 86 for some 74s) and James's (86 for the 80s; 80–84 for 74s) do not agree, so the guns carried are left blank throughout. French ranks: all ten captains were capitaines de vaisseau; James and Fraser call several of them 'Commodore', a British gloss. Names: French spellings follow the French documents of 1805 (Berrenger, Lavillesgris), with the British forms as variants. Times are ships' clocks and differ by up to an hour: British logs put the Bucentaure's surrender at 2.05 and the Redoutable's at 1.30, French accounts an hour or more later. Dumanoir's four (Formidable, Duguay-Trouin, Mont-Blanc, Scipion) were all taken off Cape Ortegal on 4 November 1805 by Strachan's squadron; French losses that day were about 150–200 killed and wounded per ship (Dumanoir, Desbrière annexes p. 305; James IV p. 9). Neptune and Héros stayed at Cádiz and passed to Spain with Rosily's squadron, which struck on 14 June 1808 (James IV p. 295; modern references). Rigodit's report (annexes pp. 162–164) was written in 1809 from memory, his journals having been lost on 4 November; it is a witness of the second rank.",
+  "rulings": [
+    {
+      "id": "scipion",
+      "field": "storm.summary (main topsail yard)",
+      "ruling": "checker",
+      "decision": "The yard is still shifted on 22 Oct, now cited to Rigodit (annexes p. 163) with the journal (p. 157) for the battle damage; Dumanoir p. 153 is kept only for the general refit.",
+      "why": "Dumanoir p. 153 names no yard and no day; Rigodit p. 163 does.",
+      "sources": [
+        "desbriere-annexes p. 153",
+        "desbriere-annexes p. 157",
+        "desbriere-annexes p. 163"
+      ]
+    },
+    {
+      "id": "scipion",
+      "field": "afterwards",
+      "ruling": "checker",
+      "decision": "Struck at 3.10 p.m. after the fire of the Courageux and the frigates; the Phoenix and Révolutionnaire took possession; HMS Scipion, went to sea again; on the list until 1819.",
+      "why": "James IV p. 8 names the Courageux as well as the frigates; p. 12 says she went to sea again. Only Wikipedia says broken up, so the card says on the list until 1819.",
+      "sources": [
+        "james4 pp. 8, 10, 12",
+        "clowes5 pp. 173–174",
+        "threedecks:Le Scipion (1801)",
+        "wp-en:French ship Scipion (1798)"
+      ]
+    },
+    {
+      "id": "intrepide",
+      "field": "battle.summary (last ship to strike)",
+      "ruling": "checker",
+      "decision": "She struck at about 5 p.m., the last French ship to surrender that day.",
+      "why": "James III p. 437 says so, and Desbrière p. 219 (page image) says the fire died down about 5 except round her; she was a van ship, so 'of the centre' was wrong.",
+      "sources": ["james3 p. 437", "desbriere p. 219"]
+    },
+    {
+      "id": "formidable",
+      "field": "flag.officer (forenames)",
+      "ruling": "disputed",
+      "decision": "Pierre-Étienne-René-Marie Dumanoir Le Pelley, medium confidence, with P.-R.-M.-E. (James, copied by Fraser and Clowes) as a variant; James is no longer cited for the chosen order.",
+      "why": "The French biographical form from two modern references against one British string of initials; James had been cited for an order he does not give.",
+      "sources": [
+        "james3 p. 386",
+        "fraser p. 58",
+        "clowes5 p. 171",
+        "wp-fr:Pierre Dumanoir Le Pelley",
+        "threedecks:Formidable (1795)"
+      ]
+    },
+    {
+      "id": "formidable",
+      "field": "storm.summary (guns thrown overboard)",
+      "ruling": "disputed",
+      "decision": "The storm text gives Dumanoir's dating (the gale) and names James's prize-court dating (Strachan's chase, 2–4 Nov); James IV p. 9 and Clowes are removed as support for the storm jettison and appear only in the variant.",
+      "why": "James IV p. 9 (read) dates it to the chase on the officers' sworn statements; Dumanoir p. 153 (read) dates it to the gale. Two first-hand statements; no log found.",
+      "sources": [
+        "desbriere-annexes p. 153",
+        "james4 p. 9",
+        "clowes5 p. 171 n. 3"
+      ]
+    },
+    {
+      "id": "formidable",
+      "field": "afterwards",
+      "ruling": "both-partly",
+      "decision": "Struck 3.05 p.m., the Namur took possession; HMS Brave, never went to sea again, broken up 1816. The prison hulk is dropped and recorded in notFound.",
+      "why": "The strike and the name are confirmed in James and Clowes; the hulk is in one modern reference only, so it fails the two-source rule for 'afterwards'.",
+      "sources": [
+        "james4 pp. 7–8, 12",
+        "clowes5 pp. 173–174",
+        "threedecks:Formidable (1795)",
+        "wp-en:French ship Formidable (1795)"
+      ]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "station.place",
+      "ruling": "both-partly",
+      "decision": "5 of 33 (Desbrière's text, the Scipion's journal); 6 kept as a variant in its three forms (Fraser with the Rayo 5th; Prigny's table, James and Troude with the Rayo 4th; Prigny's second report with the Rayo 3rd).",
+      "why": "The checker is right that the Rayo-between reading is Fraser's alone. The draft's 6 depended on counting the Rayo in the van, which Desbrière p. 171 rejects; the group files now share his count.",
+      "sources": [
+        "desbriere p. 171",
+        "desbriere p. 215",
+        "desbriere-annexes p. 156",
+        "fraser p. 102",
+        "desbriere-annexes p. 124",
+        "desbriere-annexes p. 142"
+      ]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "storm.summary (damage)",
+      "ruling": "disputed",
+      "decision": "Both readings kept: Dumanoir (main yard broken, bowsprit damaged) and Rigodit (no heavy damage, repaired at sea); the damage is now described as battle damage, not storm damage.",
+      "why": "Rigodit p. 164 (read) contradicts Dumanoir p. 153 (read) in emphasis; both describe the 22nd, before the gale.",
+      "sources": ["desbriere-annexes p. 153", "desbriere-annexes p. 164"]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "captain.name",
+      "ruling": "checker",
+      "decision": "Guillaume-Jean-Noël Lavillesgris; La Villegris, Le Villegris and Lavillegris kept as variants.",
+      "why": "The French returns of 1805 and the copy of Dumanoir's report he signed spell Lavillesgris; the project gives French names in their French form. The forenames rest on James (followed by Fraser) and one modern reference citing Quintin.",
+      "sources": [
+        "desbriere-annexes pp. 85, 97, 149 n.",
+        "troude3 p. 374",
+        "james3 p. 386",
+        "fraser p. 58",
+        "wp-en:Guillaume-Jean-Noël de Lavillegris"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "station.place and note",
+      "ruling": "both-partly",
+      "decision": "6 of 33 with 7 as a variant; the claims that Desbrière marks her to leeward and that every list puts her 7th are removed.",
+      "why": "On the page image of annexes p. 124 she is set in line; Prigny p. 142 names only the Duguay-Trouin, San Francisco and San Agustín as to leeward; Desbrière p. 216 puts her two places behind the Formidable. The 7 depends on counting the Rayo in the van.",
+      "sources": [
+        "desbriere-annexes p. 124 (image)",
+        "desbriere-annexes p. 142",
+        "desbriere p. 171",
+        "desbriere p. 216",
+        "desbriere-annexes p. 156",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "storm.summary (fore topmast)",
+      "ruling": "checker",
+      "decision": "The new fore topmast on 22 Oct is cited to Rigodit p. 163, single source, low confidence because Rigodit was unsure which ship it was.",
+      "why": "The detail is on p. 163, not p. 153.",
+      "sources": ["desbriere-annexes p. 163"]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "afterwards",
+      "ruling": "checker",
+      "decision": "Added to the Royal Navy under her own name but never went to sea again; powder hulk 1811; sold 1819. 'Never commissioned' is dropped.",
+      "why": "James IV p. 12: of the four prizes only the Implacable and Scipion went to sea again. The two modern references disagree on commissioning.",
+      "sources": [
+        "james4 p. 12",
+        "threedecks:Mont Blanc / Le Pyrrhus (1791)",
+        "wp-en:French ship Mont Blanc (1791)"
+      ]
+    },
+    {
+      "id": "heros",
+      "field": "battle.summary (damage)",
+      "ruling": "both-partly",
+      "decision": "'Lightly damaged' removed: damaged in rigging, sails and rudder, with a shot leak, but able to sail; James's 'very slight damage' kept as a variant.",
+      "why": "Conor's report (read) describes heavy damage aloft and a damaged rudder; James III pp. 434, 452 (read) judged from her sailing. Both agree she could sail.",
+      "sources": [
+        "desbriere-annexes pp. 169–170, 172 n.",
+        "james3 pp. 434, 452"
+      ]
+    },
+    {
+      "id": "heros",
+      "field": "storm.summary (cables)",
+      "ruling": "checker",
+      "decision": "Both cables parted on the afternoon of 22 Oct; she made sail about 4.30 p.m. to claw off the Rota shore.",
+      "why": "Conor p. 170 gives noon and 1.30 p.m. for the cables and 4.30 for making sail; Demay p. 176 sees her under way at 5 with no anchor; the Spanish flagship's report has her cable failing about 4.",
+      "sources": [
+        "desbriere-annexes p. 170",
+        "desbriere-annexes p. 176",
+        "desbriere-annexes p. 387"
+      ]
+    },
+    {
+      "id": "heros",
+      "field": "storm (sortie)",
+      "ruling": "checker",
+      "decision": "Sailed with Cosmao, now with the Príncipe de Asturias report as a further witness; the other reading is that James and Fraser do not name her among the five ships of the line that sailed (James thought she might have been fit).",
+      "why": "The draft misread James p. 455 as doubting her fitness; he names her as one of the ships that perhaps could have sailed. Fraser p. 305 (read) omits her.",
+      "sources": [
+        "desbriere-annexes pp. 171–173",
+        "troude3 p. 398",
+        "desbriere-annexes p. 388",
+        "james3 p. 455",
+        "fraser p. 305"
+      ]
+    },
+    {
+      "id": "bucentaure",
+      "field": "station.note (night)",
+      "ruling": "checker",
+      "decision": "The Rayo and Neptune are dropped from her night position; the note now says the Formidable was just ahead and the Héros (and for a time the Intrépide) close astern.",
+      "why": "No source places the Rayo near her: the Scipion journal p. 154 says the Rayo had not rejoined on the evening of the 20th.",
+      "sources": [
+        "desbriere-annexes p. 154",
+        "desbriere-annexes pp. 166–167",
+        "desbriere-annexes p. 205"
+      ]
+    },
+    {
+      "id": "bucentaure",
+      "field": "battle.summary (taken to the Mars)",
+      "ruling": "checker",
+      "decision": "Villeneuve, Magendie, Colonel Contamine and two of the admiral's staff were taken to the Mars; Prigny, wounded, stayed aboard. James's 'two captains' and Desbrière p. 211 recorded as variants.",
+      "why": "Prigny's first report (annexes p. 141) lists those the Mars's boat took off without himself; Magendie p. 181 gives the same party; Prigny and Fournier (pp. 185, 187) show him aboard on the 22nd.",
+      "sources": [
+        "desbriere-annexes p. 141",
+        "desbriere-annexes p. 181",
+        "desbriere-annexes pp. 185–187",
+        "james3 p. 427",
+        "desbriere p. 211"
+      ]
+    },
+    {
+      "id": "bucentaure",
+      "field": "storm (recapture)",
+      "ruling": "checker",
+      "decision": "Troude p. 401 is no longer cited for the recapture on 22 Oct; it is a variant (abandoned on the evening of the 21st), together with James p. 454 (no recapture) and Fraser pp. 303–304 (towed until the 23rd).",
+      "why": "Troude p. 401 (read) tells a different story. The French officers aboard, the Héros and the Furet settle the date; the Conqueror's log rules out the evening of the 21st.",
+      "sources": [
+        "desbriere-annexes pp. 185–188",
+        "desbriere-annexes pp. 171, 176",
+        "troude3 p. 401",
+        "james3 p. 454",
+        "fraser pp. 303–304",
+        "nrs2 p. 260"
+      ]
+    },
+    {
+      "id": "bucentaure",
+      "field": "flag.officer (forenames)",
+      "ruling": "draft",
+      "decision": "Pierre-Charles-Jean-Baptiste-Silvestre de Villeneuve kept, with Fraser's Sylvestre as a variant.",
+      "why": "Not raised by the check; the draft cited no source for the full forenames. Fraser p. 57 gives them all (Sylvestre); James gives initials; the English reference article spells Silvestre.",
+      "sources": [
+        "fraser p. 57",
+        "james3 p. 386",
+        "wp-en:Pierre-Charles Villeneuve"
+      ]
+    },
+    {
+      "id": "bucentaure",
+      "field": "battle.struck (Troude's hour)",
+      "ruling": "draft",
+      "decision": "Troude's 4.30 p.m. kept as a reading.",
+      "why": "The check noted that it rested on the OCR; the page image of Troude p. 393 reads 4h 30m.",
+      "sources": ["troude3 p. 393"]
+    },
+    {
+      "id": "neptune-fr",
+      "field": "guns.rated",
+      "ruling": "checker",
+      "decision": "80 kept; the note now says Fraser gives 84 on p. 57 but 80 on p. 102.",
+      "why": "Fraser p. 102 (read) gives 80.",
+      "sources": [
+        "fraser pp. 57, 102",
+        "navchron14 p. 435",
+        "desbriere-annexes p. 124"
+      ]
+    },
+    {
+      "id": "redoutable",
+      "field": "guns.note (burst carronade)",
+      "ruling": "checker",
+      "decision": "Both readings recorded: forecastle (Lucas) and near the stern (James); Lucas chosen.",
+      "why": "Lucas p. 201 and James p. 426 (both read) differ.",
+      "sources": ["desbriere-annexes p. 201", "james3 p. 426"]
+    },
+    {
+      "id": "redoutable",
+      "field": "battle.summary (Nelson)",
+      "ruling": "checker",
+      "decision": "The mizen-top detail now cites Beatty pp. 32, 57, 67 and Lucas p. 200.",
+      "why": "The detail was right but uncited.",
+      "sources": ["beatty pp. 32, 57, 67", "desbriere-annexes p. 200"]
+    },
+    {
+      "id": "indomptable",
+      "field": "storm (sortie of 23 Oct)",
+      "ruling": "checker",
+      "decision": "Stayed at anchor, medium confidence; sailing with Cosmao kept as a variant. The draft's citation of the Neptune journal p. 193 is dropped (its distress guns near the San Sebastián tower were the Bucentaure's), and Fraser's list is cited at p. 305.",
+      "why": "Demay p. 176 and Conor pp. 171 n., 172, 173 (all read) put her at anchor; Troude p. 398 omits her.",
+      "sources": [
+        "desbriere-annexes pp. 171–173",
+        "desbriere-annexes p. 176",
+        "troude3 p. 398",
+        "james3 p. 455",
+        "fraser p. 305",
+        "desbriere-annexes p. 388"
+      ]
+    },
+    {
+      "id": "group",
+      "field": "station.place numbering",
+      "ruling": "both-partly",
+      "decision": "One count: Desbrière's text (Formidable 4, Duguay-Trouin 5, Mont-Blanc 6, San Francisco 7, Rayo 8), as in the allied formation draft; every other reading is a variant on the ships it moves. The Spanish group's Rayo at 4 must follow when the groups are merged.",
+      "why": "The draft's count (Fraser's) and the Spanish group's (Prigny's, Rayo 4) clashed. Desbrière's count rests on the ships' reports, which the check and my reading of pp. 171, 215–216 confirm.",
+      "sources": [
+        "desbriere p. 171",
+        "desbriere pp. 215–216",
+        "desbriere-annexes p. 156",
+        "desbriere-annexes p. 206",
+        "fraser p. 102",
+        "desbriere-annexes p. 124"
+      ]
+    },
+    {
+      "id": "group",
+      "field": "use of james3 p. 389",
+      "ruling": "checker",
+      "decision": "Every citation of James III p. 389 is now marked as his night order read backwards (Prigny's list) and not counted as independent of Desbrière p. 124 or Troude p. 374.",
+      "why": "James gives the list for the night of 20–21 Oct from a French account, which is Prigny's.",
+      "sources": ["james3 p. 389", "desbriere-annexes p. 124", "troude3 p. 374"]
+    },
+    {
+      "id": "formidable",
+      "field": "battle.summary",
+      "ruling": "reconcile",
+      "decision": "From soon after noon (12.15 by Dumanoir, 12.35 by the Scipion's journal) she and the van cannonaded the head of Nelson's column at long range for about forty minutes as it passed. After Villeneuve's signals to the idle ships and to the van to wear, she came round with a boat's help about 2.30–3 p.m. and led the Duguay-Trouin, Scipion and Mont-Blanc south, keeping well to windward and exchanging fire with British ships at close and medium range; two British ships crossed her bow and raked her. Judging the centre lost and her rigging too cut to bear away, Dumanoir hauled off to the south-south-west at about 5.30 p.m.",
+      "why": "The Mont-Blanc's own entry has her forming astern of the Scipion; the Scipion's journal and Desbrière give the order Formidable, Duguay-Trouin, Scipion, Mont-Blanc, so the list now follows it.",
+      "sources": [
+        "desbriere-annexes p. 156 (Scipion journal: the Duguay-Trouin astern of the Formidable, the Scipion in her wake, the Mont-Blanc astern of the Scipion)",
+        "desbriere p. 216 (the Mont-Blanc placed herself astern of the Scipion)"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "battle.casualtyNote",
+      "ruling": "reconcile",
+      "decision": "Desbrière's table, the only source for the split: officers none killed, 2 wounded; men 20 killed, 18 wounded. Rigodit says her losses were close to the Duguay-Trouin's 35. James IV says the crew lists show almost no loss in Dumanoir's ships.",
+      "why": "The 20 killed and 20 wounded rest on Desbrière's table alone (Rigodit gives only a rough total); the note now says so.",
+      "sources": ["desbriere p. 222", "desbriere-annexes p. 164 (Rigodit)"]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "variants.2.why",
+      "ruling": "reconcile",
+      "decision": "A broken yard can be fished and repaired at sea, so the two need not contradict each other; Dumanoir wrote within a month, Rigodit four years later but from aboard. Her damage was probably moderate and was repaired at sea.",
+      "why": "Process talk ('the card') rewritten as a statement about the sources.",
+      "sources": [
+        "desbriere-annexes p. 153 (Dumanoir)",
+        "desbriere-annexes p. 164 (Rigodit)"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "variants.1.why",
+      "ruling": "reconcile",
+      "decision": "The spelling of the French returns of 1805 (state of 16 September, council of 8 October) and of the copy of Dumanoir's report that he signed; French names are given in their French form. The British forms are anglicised.",
+      "why": "Process talk ('the site') removed.",
+      "sources": ["desbriere-annexes pp. 85, 97, 149 n."]
+    },
+    {
+      "id": "intrepide",
+      "field": "variants.1.why",
+      "ruling": "reconcile",
+      "decision": "Three ships' logs agree; James's later date is not supported by the logs.",
+      "why": "'the logs he had' guesses at what James read; the point is only that the logs contradict him.",
+      "sources": ["nrs2 pp. 260, 281, 289", "james3 p. 457"]
+    },
+    {
+      "id": "heros",
+      "field": "afterwards",
+      "ruling": "reconcile",
+      "decision": "At Cádiz Vice-Admiral Rosily hoisted his flag in her; she was his flagship when his squadron struck to the Spanish on 14 June 1808 and served Spain as the Héroe.",
+      "why": "Rosily's rank was vice-admiral; James IV names the Héros as the French flagship and dates the surrender of the squadron to 14 June 1808 (the fr-b entries already cite this page for the same event).",
+      "sources": [
+        "james4 p. 295 (the Héros, the French flagship, hoisted a flag of truce on 10 June; the squadron struck on the 14th)",
+        "threedecks:Le Héros (1801)",
+        "wp-en:French ship Héros (1801)"
+      ]
+    },
+    {
+      "id": "heros",
+      "field": "facts.12",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "afterwards",
+        "value": "Rosily's flagship at Cádiz; taken over by Spain June 1808 as Héroe",
+        "sources": [
+          "desbriere-annexes p. 118 (Rosily, 25 Oct)",
+          "navchron14 p. 435",
+          "james4 p. 1",
+          "threedecks:Le Héros (1801)",
+          "wp-en:French ship Héros (1801)",
+          "james4 p. 295 (the Héros, Rosily's flagship, hoisted a flag of truce on 10 June 1808; the squadron struck on the 14th)"
+        ],
+        "confidence": "high",
+        "note": "The 1808 surrender: James IV p. 295 and the two modern references."
+      },
+      "why": "Adds the period-history witness for the 1808 surrender (James IV names the Héros as Rosily's flagship), which the Pluton, Algésiras and Argonaute entries already cite.",
+      "sources": ["james4 p. 295"]
+    },
+    {
+      "id": "heros",
+      "field": "notFound",
+      "ruling": "reconcile",
+      "decision": [
+        "Guns actually carried at Trafalgar: no ship-specific return."
+      ],
+      "why": "The entry 'not looked for' is process talk, and James IV p. 295 does give the surrender of Rosily's squadron, the Héros his flagship, on 14 June 1808.",
+      "sources": ["james4 p. 295"]
+    },
+    {
+      "id": "neptune-fr",
+      "field": "facts.11",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "afterwards",
+        "value": "surrendered to Spain at Cádiz 14 June 1808; Spanish Neptuno",
+        "sources": [
+          "threedecks:Le Neptune (1803)",
+          "wp-en:French ship Neptune (1803)",
+          "james4 p. 295 (the Neptune of 80 first among Rosily's ships; they struck on 14 June 1808)"
+        ],
+        "confidence": "medium",
+        "note": "James IV p. 295 for the surrender of 14 June 1808; the two modern references for the Spanish name and later service."
+      },
+      "why": "James IV names the Neptune among Rosily's ships that struck to the Spanish on 14 June 1808, a period-history witness that the fr-b entries already cite for the same event.",
+      "sources": ["james4 p. 295"]
+    },
+    {
+      "id": "neptune-fr",
+      "field": "notFound",
+      "ruling": "reconcile",
+      "decision": [
+        "Guns actually carried at Trafalgar: no ship-specific return."
+      ],
+      "why": "James IV p. 295 gives the surrender date of 14 June 1808 for Rosily's squadron, naming the Neptune, so the 'not found' item no longer holds.",
+      "sources": ["james4 p. 295"]
+    },
+    {
+      "id": "neptune-fr",
+      "field": "facts.14.sources.3",
+      "ruling": "reconcile",
+      "decision": "desbriere-annexes p. 175 (Demay: the Neptune hauled her wind to go to the Intrépide's help, then obeyed Gravina's rallying signal)",
+      "why": "The French says the Neptune 'serrait le vent' (hauled her wind), not that she bore up; and the passage is on p. 175 of the annexes, not p. 176 (running heads 174, 175, 176 checked in the scan).",
+      "sources": ["desbriere-annexes p. 175 (Furet report)"]
+    },
+    {
+      "id": "neptune-fr",
+      "field": "variants",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "battle.summary (about 4 p.m.)",
+        "readings": [
+          {
+            "value": "she went to the help of the Príncipe de Asturias, beset by several British ships, made them haul off after a few broadsides, and at 4.15 obeyed Gravina's rallying signal",
+            "sources": [
+              "desbriere-annexes p. 193 (Neptune journal, signed by Maistral)"
+            ]
+          },
+          {
+            "value": "she hauled her wind to go to the help of the Intrépide and another French ship, signalled others to follow, and the Pluton and Héros did, until Gravina's rallying signal at 4 turned all three back",
+            "sources": ["desbriere-annexes p. 175 (Demay, Furet)"]
+          },
+          {
+            "value": "a French ship taken for the Pluton or the Neptune signalled others to follow her and hauled her wind to re-engage",
+            "sources": ["desbriere-annexes p. 160 (Martinenq, Cornélie)"]
+          }
+        ],
+        "chosen": "her own journal",
+        "why": "The journal is her captain's signed record; the Furet and the Cornélie watched from to leeward and the Cornélie was unsure of the ship. The two moves may have followed one another, and all three accounts end with the rally on Gravina."
+      },
+      "why": "The entry cites the Furet's report for a move toward the Intrépide that her own journal does not mention; the disagreement was not recorded.",
+      "sources": [
+        "desbriere-annexes p. 193",
+        "desbriere-annexes p. 175",
+        "desbriere-annexes p. 160"
+      ]
+    },
+    {
+      "id": "bucentaure",
+      "field": "variants.0.why",
+      "ruling": "reconcile",
+      "decision": "The captor's log is a contemporary record of the moment; Troude's hour may reflect French clocks or the later fall of the foremast. 'Early afternoon' is safer than a precise minute.",
+      "why": "Process talk ('the site should say') rewritten.",
+      "sources": ["nrs2 p. 258", "troude3 p. 393"]
+    },
+    {
+      "id": "bucentaure",
+      "field": "variants.1.chosen",
+      "ruling": "reconcile",
+      "decision": "none",
+      "why": "'(null)' is data jargon, and a value ending in a parenthesis is printed without a full stop before the reason.",
+      "sources": ["desbriere-annexes p. 181", "desbriere p. 222"]
+    },
+    {
+      "id": "bucentaure",
+      "field": "variants.3.why",
+      "ruling": "reconcile",
+      "decision": "A spelling difference only; Silvestre is the form of the English Wikipedia article, and Fraser may have anglicised it. James gives only the initial. Low importance.",
+      "why": "Names the reference instead of a process phrase.",
+      "sources": ["wp-en:Pierre-Charles Villeneuve", "fraser p. 57"]
+    },
+    {
+      "id": "indomptable",
+      "field": "variants.2.chosen",
+      "ruling": "reconcile",
+      "decision": "stayed at anchor, with medium confidence",
+      "why": "A value ending in a parenthesis is printed without a full stop before the reason.",
+      "sources": ["desbriere-annexes pp. 171 n., 172, 176"]
+    },
+    {
+      "id": "indomptable",
+      "field": "battle.casualtyNote",
+      "ruling": "reconcile",
+      "decision": "No battle figures were found in a period source. Desbrière's table gives 29 officers killed or drowned and leaves the crew blank; only 178 men and 2 officers of her company were saved from the wreck. English Wikipedia gives 20 killed and 30 wounded from a modern book that was not read.",
+      "why": "Plainer wording.",
+      "sources": ["wp-en:Order of battle of the Battle of Trafalgar"]
+    },
+    {
+      "id": "_group",
+      "field": "groupNotes",
+      "ruling": "reconcile",
+      "decision": "Placing: the integers follow one 33-ship count, van (Neptuno) = 1, as the line stood about noon after the wear. It is the count of Desbrière's argued text (main pp. 171–172, 215–216), built from the ships' own reports: Neptuno 1, Scipion 2, Intrépide 3, Formidable 4, Duguay-Trouin 5, Mont-Blanc 6, San Francisco de Asís 7, Rayo 8 (out of station, astern and to leeward), San Agustín 9, Héros 10, Santísima Trinidad 11, Bucentaure 12, Neptune 13, Redoutable 14, San Leandro 15, San Justo 16, Indomptable 17. The lists of Prigny (annexes pp. 124, 142), James (III p. 389, his night order read backwards) and Troude (III p. 374) are one witness and put the Rayo in the van at 3rd or 4th; Fraser (p. 102) puts her 5th. The Scipion's journal (annexes p. 156) agrees with Desbrière on Formidable, Duguay-Trouin, Mont-Blanc. Every ship whose number moves with the Rayo carries the alternatives in its variants. The line was a crowded, concave crescent rather than a single file: the Duguay-Trouin, Neptune and Indomptable lay to leeward of their places (Desbrière pp. 171–173). The Intrépide belonged to Alava's 2e escadre but fought in Dumanoir's van after the wear. Squadrons: the order of battle sent to the fleet is dated by Desbrière '15 vendémiaire an XIV (6 octobre)'; by the calendar 15 vendémiaire XIV is 7 October, and Fraser says the line was promulgated on 16 October. No divisions inside the three line squadrons were found. Casualties: Desbrière's table (main pp. 222–223, from French nominal rolls) is the fullest French source but mixes battle losses with those of the wrecks; for ships that sank or were wrecked (Bucentaure, Redoutable, Indomptable, Intrépide) a battle-only figure exists only for the Redoutable (Lucas). James IV pp. 1–2 says Dumanoir's four lost almost nobody; the French returns show 35–67 killed and wounded in each. Guns 'carried': Troude's ship-by-ship counts (94 for the 80s, 78 or 86 for some 74s) and James's (86 for the 80s; 80–84 for 74s) do not agree, so the guns carried are left blank throughout. French ranks: all ten captains were capitaines de vaisseau; James and Fraser call several of them 'Commodore', a British gloss. Names: French spellings follow the French documents of 1805 (Berrenger, Lavillesgris), with the British forms as variants. Times are ships' clocks and differ by up to an hour: British logs put the Bucentaure's surrender at 2.05 and the Redoutable's at 1.30, French accounts an hour or more later. Dumanoir's four (Formidable, Duguay-Trouin, Mont-Blanc, Scipion) were all taken off Cape Ortegal on 4 November 1805 by Strachan's squadron; French losses that day were about 150–200 killed and wounded per ship (Dumanoir, Desbrière annexes p. 305; James IV p. 9). Neptune and Héros stayed at Cádiz and passed to Spain with Rosily's squadron, which struck on 14 June 1808 (James IV p. 295; modern references). Rigodit's report (annexes pp. 162–164) was written in 1809 from memory, his journals having been lost on 4 November; it is a witness of the second rank.",
+      "why": "Process talk about drafts and merging removed (the Rayo's place in the Spanish section is listed as unresolved for the stations reviewer); the 1808 surrender now has its period-history witness.",
+      "sources": ["desbriere pp. 171–172", "james4 p. 295"]
+    },
+    {
+      "id": "scipion",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "scipion",
+      "field": "facts.7.value",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser pp. 57–58"]
+    },
+    {
+      "id": "scipion",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "On the night of 20–21 October she kept near the Formidable, between her and the Bucentaure, on Dumanoir's orders, and when he closed up ahead of the flagship she took post ahead of him. About noon she was second in the line, directly astern of the Spanish Neptuno, the Rayo having fallen to leeward; from about 10.10 a.m. the Intrépide kept station astern of her. Every list read puts her second. Her squadron, the rear of the natural order of 6 October, led the line after the wear.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "id": "intrepide",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "intrepide",
+      "field": "facts.8.value",
+      "ruling": "reconcile",
+      "decision": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "fraser p. 57",
+        "desbriere p. 172"
+      ]
+    },
+    {
+      "id": "intrepide",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "During the night she came up close astern of the Bucentaure. After the wear she found herself abeam of the Formidable, and Dumanoir told her to take station astern of the Scipion, which she did about 10 a.m. So at noon she was third in the line, among the ships of the 3e escadre, far from her own squadron. She belonged to the 2nd squadron, the van of the natural order, and was its head ship in the reversed order of 6 October.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "id": "formidable",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "formidable",
+      "field": "facts.7.value",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 58"]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "facts.7.value",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 58"]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "facts.6.value",
+      "ruling": "reconcile",
+      "decision": "3rd squadron (Dumanoir)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 58"]
+    },
+    {
+      "id": "heros",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "heros",
+      "field": "facts.7.value",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 57"]
+    },
+    {
+      "id": "bucentaure",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "bucentaure",
+      "field": "facts.7.value",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": ["desbriere-annexes p. 124", "fraser p. 57"]
+    },
+    {
+      "id": "neptune-fr",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "neptune-fr",
+      "field": "facts.5.value",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "desbriere-annexes p. 194 (Maistral)",
+        "desbriere-annexes p. 179 (Magendie)"
+      ]
+    },
+    {
+      "id": "neptune-fr",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "At first she was a little to leeward of the Bucentaure's wake but within hail. The San Justo, out of her own station, then passed to windward of her and took her wind, and she sagged further to leeward; when she bore away to fire on Collingwood's leading ship, the Redoutable closed up into her place. All lists number her 13th, but at noon she was in fact to leeward of the line. Her post was directly astern of the Bucentaure.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "id": "redoutable",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "redoutable",
+      "field": "facts.7.value",
+      "ruling": "reconcile",
+      "decision": "1st squadron (Villeneuve)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "fraser p. 57",
+        "desbriere-annexes p. 198 (Lucas: third astern of the flagship)"
+      ]
+    },
+    {
+      "id": "redoutable",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "At 11 p.m. on the 20th she was far from her post, near Gravina's ships; she went about at 7 a.m. and was in station by 8.30. After the wear she kept station leaving room for the Neptune and San Leandro, but neither came in, so just before the attack she closed up until her bowsprit touched the Bucentaure's stern. Desbrière and Fraser number her 14th; James and Troude, following Prigny, 15th behind the San Leandro. Her post was third astern of the Bucentaure.",
+      "why": "Detail the squadron field carried, kept in the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere-annexes p. 101"]
+    },
+    {
+      "id": "indomptable",
+      "field": "station.squadron",
+      "ruling": "reconcile",
+      "decision": "2nd squadron (Álava)",
+      "why": "Squadron label made the same in the ship and formation files (one short label per column or squadron, names with their accents); any extra detail it carried is kept in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124 (line of 6 October)",
+        "desbriere-annexes pp. 100-101 (Spanish table)"
+      ]
+    },
+    {
+      "id": "indomptable",
+      "field": "facts.7.value",
+      "ruling": "reconcile",
+      "decision": "2nd squadron (Álava)",
+      "why": "Fact value matched to the squadron label; any detail it held is in the station note.",
+      "sources": [
+        "desbriere-annexes p. 124",
+        "fraser p. 57",
+        "desbriere-annexes p. 179 (Magendie)"
+      ]
+    },
+    {
+      "id": "indomptable",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "Her post was directly ahead of the Santa Ana, but at noon she was to leeward of her. All lists read number her 17th.",
+      "why": "The post the squadron field carried, merged into the note.",
+      "sources": ["desbriere-annexes p. 124", "desbriere p. 172"]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "station.place",
+      "ruling": "reconcile",
+      "decision": 6,
+      "why": "Reconciled with formation-allied: Infernet (Intrépide), the Formidable's next ahead, says she placed herself fourth astern of him, and the Scipion's journal agrees; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted fifth, after her, as by Fraser. The Duguay-Trouin and Mont-Blanc follow, 6th and 7th; the San Francisco stays 8th (es-b).",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "variants.1.chosen",
+      "ruling": "reconcile",
+      "decision": "6",
+      "why": "Reconciled with formation-allied: Infernet (Intrépide), the Formidable's next ahead, says she placed herself fourth astern of him, and the Scipion's journal agrees; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted fifth, after her, as by Fraser. The Duguay-Trouin and Mont-Blanc follow, 6th and 7th; the San Francisco stays 8th (es-b).",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "variants.1.why",
+      "ruling": "reconcile",
+      "decision": "The Formidable held fourth place in the line (Infernet; the Scipion's journal) and the Rayo, out of station, lay beside her and is counted fifth (Magendie's sketch; Fraser), as in formation-allied; the Duguay-Trouin came next. The other readings differ only by where they put the Rayo: 5th if she is left out of the van (Desbrière's text).",
+      "why": "Reason for the new choice.",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "facts.12",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.place",
+        "value": "6 of 33",
+        "sources": [
+          "fraser p. 102",
+          "desbriere-annexes p. 124",
+          "desbriere p. 171 (astern of the Formidable)",
+          "desbriere-annexes p. 156 (Scipion journal)"
+        ],
+        "confidence": "medium",
+        "note": "Her number depends only on where the Rayo is counted; see variants."
+      },
+      "why": "Fact for the changed place.",
+      "sources": [
+        "fraser p. 102",
+        "desbriere-annexes p. 124",
+        "desbriere p. 171 (astern of the Formidable)",
+        "desbriere-annexes p. 156 (Scipion journal)"
+      ]
+    },
+    {
+      "id": "duguay-trouin",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "In the order of 6 October she followed the Formidable, and about noon she was still astern of her, probably rather to leeward (Desbrière's text; Prigny names her among the ships to leeward). Her number depends only on where the Rayo is counted: 6th with the Rayo out of station beside the Formidable (Fraser; Magendie's sketch) or ahead of her (Desbrière's table, James, Troude); 5th if the Rayo is left out of the van (Desbrière's text, the Scipion's journal). Magendie's sketch draws the Mont-Blanc ahead of her, and Ferrer has the Mont-Blanc taking her place to windward.",
+      "why": "Note matched to the new count; the variants are summarised.",
+      "sources": [
+        "desbriere p. 171",
+        "desbriere-annexes p. 142",
+        "fraser p. 102",
+        "desbriere-annexes-magendie-sketch",
+        "ferrer p. 137"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "station.place",
+      "ruling": "reconcile",
+      "decision": 7,
+      "why": "Reconciled with formation-allied: Infernet (Intrépide), the Formidable's next ahead, says she placed herself fourth astern of him, and the Scipion's journal agrees; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted fifth, after her, as by Fraser. The Duguay-Trouin and Mont-Blanc follow, 6th and 7th; the San Francisco stays 8th (es-b).",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "variants.2.chosen",
+      "ruling": "reconcile",
+      "decision": "7",
+      "why": "Reconciled with formation-allied: Infernet (Intrépide), the Formidable's next ahead, says she placed herself fourth astern of him, and the Scipion's journal agrees; the Rayo, out of station, lay beside her (Magendie's sketch) and is counted fifth, after her, as by Fraser. The Duguay-Trouin and Mont-Blanc follow, 6th and 7th; the San Francisco stays 8th (es-b).",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "variants.2.why",
+      "ruling": "reconcile",
+      "decision": "The Formidable held fourth place and the Rayo, out of station beside her, is counted fifth (Infernet; the Scipion's journal; Magendie's sketch; Fraser), as in formation-allied, so she is two places astern of the Formidable and seventh. The 6th of Desbrière's text comes from leaving the Rayo out of the van.",
+      "why": "Reason for the new choice.",
+      "sources": [
+        "desbriere-annexes p. 206 (Infernet)",
+        "desbriere-annexes pp. 155-156 (Scipion journal)",
+        "desbriere-annexes-magendie-sketch",
+        "fraser p. 102"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "facts.13",
+      "ruling": "reconcile",
+      "decision": {
+        "field": "station.place",
+        "value": "7 of 33",
+        "sources": [
+          "fraser p. 102",
+          "desbriere-annexes p. 124",
+          "desbriere p. 216 (two places astern of the Formidable)",
+          "desbriere-annexes p. 142 (Prigny)"
+        ],
+        "confidence": "medium"
+      },
+      "why": "Fact for the changed place.",
+      "sources": [
+        "fraser p. 102",
+        "desbriere-annexes p. 124",
+        "desbriere p. 216 (two places astern of the Formidable)",
+        "desbriere-annexes p. 142 (Prigny)"
+      ]
+    },
+    {
+      "id": "mont-blanc",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "She closed the 3rd squadron in the order of 6 October. About noon she was two places astern of the Formidable, after the Duguay-Trouin, with the San Francisco de Asís beyond her. She seems to have been in the line itself: Desbrière's table sets her in line, and Prigny names only the Duguay-Trouin, San Francisco and San Agustín as to leeward. She is 7th when the Rayo is counted in the van (Fraser, Desbrière's table, James, Troude), 6th in Desbrière's text, which leaves the Rayo out; Magendie's sketch draws her ahead of the Duguay-Trouin.",
+      "why": "Note matched to the new count; the variants are summarised.",
+      "sources": [
+        "desbriere p. 171",
+        "desbriere p. 216",
+        "desbriere-annexes p. 124",
+        "desbriere-annexes p. 142",
+        "fraser p. 102",
+        "desbriere-annexes-magendie-sketch"
+      ]
+    },
+    {
+      "id": "formidable",
+      "field": "station.note",
+      "ruling": "reconcile",
+      "decision": "In the night of 20–21 October Dumanoir brought her up just ahead of the Bucentaure. About noon she was fourth, directly astern of the Intrépide, by Infernet's report and the Scipion's journal. Desbrière's table and Prigny's lists (followed by James and Troude) put the Rayo ahead of her, but Desbrière's own text says the Rayo had fallen to leeward and astern. The Rayo, out of station, lay beside her, a little to windward by Magendie's sketch, and is counted fifth (Fraser).",
+      "why": "Summary of the Rayo readings recorded in formation-allied.",
+      "sources": ["desbriere-annexes-magendie-sketch", "fraser p. 102"]
+    }
+  ]
+}

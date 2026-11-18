@@ -1,0 +1,693 @@
+{
+  "patches": [
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "The Sirius towed her from the evening of the 21st until recalled by signal on the 22nd; with her rudder head shot away she rode out the gale and anchored off the Spanish coast on the morning of 26 October. Defiance was ordered to stand by her (28 October), towed her from 30 October, and brought her into Gibraltar Bay on 2 November. Her prize crews were lost with the prizes: 13 men when the Redoutable sank on the 22nd and about 30 in the wreck of the Fougueux.",
+      "after": "The Sirius towed her from the evening of the 21st until about 10 a.m. on the 23rd, when the frigate cast off the tow in a calm and was then recalled by signal; with her rudder head shot away she rode out the gale and anchored off the Spanish coast on the morning of 26 October. Defiance was ordered to stand by her (28 October), towed her from 30 October, and brought her into Gibraltar Bay on 2 November. Her prize crews were lost with the prizes: 13 men when the Redoutable sank on the 22nd and about 30 in the wreck of the Fougueux.",
+      "why": "The Sirius's own log has the tow cast off at 10 a.m. on 23 October and the recall signal at 11.45; Harvey's letter (two days in tow, the Africa coming near 'the day after (Thursday)', i.e. 24 October) and Collingwood's order of 10 a.m. on the 23rd for the Africa to take her in tow fit the 23rd. The gb-small Sirius entry already chose the 23rd; the two entries now agree.",
+      "sources": [
+        "nrs2 p. 314 (Sirius log)",
+        "nrs2 p. 227 (Harvey's letter)",
+        "nrs2 p. 205 (Collingwood's journal, 23 Oct)"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "set",
+      "path": "storm.date",
+      "before": "21-22 October (Sirius); 30 October-2 November 1805 (Defiance)",
+      "after": "21-23 October (Sirius); 30 October-2 November 1805 (Defiance)",
+      "why": "Same correction as storm.summary: the Sirius cast off the tow on the 23rd.",
+      "sources": ["nrs2 p. 314 (Sirius log)", "nrs2 p. 227 (Harvey's letter)"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm.summary (when the Sirius cast off the tow)",
+        "readings": [
+          {
+            "value": "entered under 22 October, p.m.: 'Sirius cast off the hawser and let us go, by signal'",
+            "sources": ["nrs2 p. 220 (Temeraire log)"]
+          },
+          {
+            "value": "23 October, 10 a.m., in a calm; the Euryalus made the Sirius's recall signal at 11.45",
+            "sources": ["nrs2 p. 314 (Sirius log)"]
+          },
+          {
+            "value": "after two days in tow; the Africa came near her the day after, on Thursday (24 October)",
+            "sources": ["nrs2 p. 227 (Harvey's letter)"]
+          }
+        ],
+        "chosen": "23 October, about 10 a.m.",
+        "why": "The towing frigate's log gives the day and hour; Harvey's dating and Collingwood's 10 a.m. order of the 23rd for the Africa to take her in tow (nrs2 p. 205) agree. The Temeraire's short entry gives no hour and may be filed under the wrong day."
+      },
+      "why": "Record the old reading (the 22nd) beside the corrected one, matching the variant in gb-small's Sirius entry.",
+      "sources": ["nrs2 p. 220", "nrs2 p. 314", "nrs2 p. 227"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "storm.summary (Sirius's tow)",
+        "value": "towed by the Sirius from the evening of 21 Oct until about 10 a.m. on 23 Oct",
+        "sources": [
+          "nrs2 p. 314 (Sirius log)",
+          "nrs2 p. 227 (Harvey's letter)"
+        ],
+        "confidence": "high"
+      },
+      "why": "Fact for the changed value, with two witnesses.",
+      "sources": ["nrs2 p. 314", "nrs2 p. 227"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "temeraire",
+      "op": "set",
+      "path": "notFound",
+      "before": [
+        "Exact time Sirius cast her off on the 22nd: the log gives only 'p.m.'.",
+        "An independent second source for her carried guns (102): only James found.",
+        "A reliable bearing and distance from Victory at daylight: only her log's 4 a.m. entry (nrs2 p. 219) and Corbett's inference from her enemy bearing (corbett p. 341n) were found."
+      ],
+      "after": [
+        "An independent second source for her carried guns (102): only James found.",
+        "A reliable bearing and distance from Victory at daylight: only her log's 4 a.m. entry (nrs2 p. 219) and Corbett's inference from her enemy bearing (corbett p. 341n) were found."
+      ],
+      "why": "The hour is now found: 10 a.m. on the 23rd by the Sirius's log, so this notFound entry is obsolete.",
+      "sources": ["nrs2 p. 314 (Sirius log)"]
+    },
+    {
+      "file": "gb-weather",
+      "id": "conqueror",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "Took the dismasted Bucentaure in tow on 22 October, but the stream cable parted on the 23rd and she had to leave the prize as the allied sortie came out of Cadiz. On the 24th she took off French prisoners from the Intrépide before Britannia burnt her. From the afternoon of 26 October she towed the dismasted Africa, losing and recovering the tow once, until she cast it off in a calm on the morning of the 31st; both ships came to in Gibraltar Bay on 3 November.",
+      "after": "Took the dismasted Bucentaure in tow again at daylight on 22 October. Her log has the stream cable parting at 11 a.m. on the 23rd and the prize being left at noon as the allied sortie came out of Cadiz; but the French officers aboard the Bucentaure say the tow was given up on the afternoon of the 22nd, when their own people took the ship back, and that she struck the rocks off Cadiz that night. On the 24th she took off French prisoners from the Intrépide before Britannia burnt her. From the afternoon of 26 October she towed the dismasted Africa, losing and recovering the tow once, until she cast it off in a calm on the morning of the 31st; both ships came to in Gibraltar Bay on 3 November.",
+      "why": "The fr-a Bucentaure entry, from two officers aboard (Prigny, Fournier) and two French ships that saw her aground on the morning of the 23rd before the sortie sailed, has her retaken on the 22nd and on the rocks that night. The Conqueror entry stated her log's version as fact; it now gives both, so the two entries tell one story.",
+      "sources": [
+        "nrs2 pp. 259-260 (Conqueror log)",
+        "desbriere-annexes pp. 185-188 (Prigny, Fournier)",
+        "desbriere-annexes pp. 171, 176 (Héros, Furet)",
+        "james3 p. 454"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "conqueror",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm.summary (end of the Bucentaure's tow)",
+        "readings": [
+          {
+            "value": "stream cable parted at 11 a.m. on 23 October; the prize (not named that day) left at noon because the enemy came out",
+            "sources": ["nrs2 p. 260 (Conqueror log)", "fraser pp. 303-304"]
+          },
+          {
+            "value": "the tow given up on the afternoon of 22 October; retaken by her own people about 4.30 p.m., on the rocks off San Sebastián at 8.15 p.m., sank on the 23rd",
+            "sources": [
+              "desbriere-annexes pp. 185-188 (Prigny and Fournier, aboard)",
+              "desbriere-annexes pp. 171, 176 (Héros and Furet saw her aground on the morning of the 23rd)"
+            ]
+          },
+          {
+            "value": "a vain attempt to tow her; she anchored near San Sebastián castle and was wrecked on the Puercas on the 22nd",
+            "sources": ["james3 p. 454"]
+          }
+        ],
+        "chosen": "the French account: tow given up on the 22nd, ship on the rocks that night",
+        "why": "Two officers aboard wrote within three days and two other French ships saw her aground before the sortie; James also puts the wreck on the 22nd. The Conqueror's entry for the 23rd does not name the prize she left. The same readings stand in the fr-a Bucentaure entry."
+      },
+      "why": "Make the disagreement visible in the British entry as well as the allied one.",
+      "sources": [
+        "nrs2 p. 260",
+        "desbriere-annexes pp. 185-188",
+        "james3 p. 454"
+      ]
+    },
+    {
+      "file": "es-a",
+      "id": "santisima-trinidad",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "battle.struck (time)",
+        "readings": [
+          {
+            "value": "about 4 p.m.",
+            "sources": ["desbriere-annexes p. 364 (Cisneros)", "ferrer p. 153"]
+          },
+          {
+            "value": "2.35 p.m., to the Neptune and Conqueror, three minutes after her foremast fell (Conqueror's clock)",
+            "sources": ["nrs2 p. 259 (Conqueror log)"]
+          },
+          {
+            "value": "1.58 p.m., to the Africa",
+            "sources": ["nrs2 p. 298 (Africa's journal)"]
+          }
+        ],
+        "chosen": "about 4 p.m. by the Spanish account; the Conqueror logged 2.35",
+        "why": "Ships' clocks differ by up to an hour and the two witnesses are independent, so both are kept. The Africa's claim is set aside: James (p. 428) says her lieutenant found the ship had not struck."
+      },
+      "why": "The gb-weather Neptune entry gives the Conqueror's 2.35 as the time she struck; the Spanish entry had no variant for the time, so the two entries disagreed silently.",
+      "sources": [
+        "nrs2 p. 259",
+        "desbriere-annexes p. 364",
+        "ferrer p. 153",
+        "james3 p. 428"
+      ]
+    },
+    {
+      "file": "gb-weather",
+      "id": "neptune-gb",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "battle.summary (time the Santísima Trinidad struck)",
+        "readings": [
+          {
+            "value": "2.35 p.m., to Neptune and Conqueror (Conqueror's clock)",
+            "sources": ["nrs2 p. 259 (Conqueror log)"]
+          },
+          {
+            "value": "about 4 p.m.",
+            "sources": ["desbriere-annexes p. 364 (Cisneros)", "ferrer p. 153"]
+          }
+        ],
+        "chosen": "both kept: 2.35 by the Conqueror's clock, about 4 by the Spanish",
+        "why": "Independent witnesses with different clocks; the es-a Santísima Trinidad entry keeps the Spanish time as its main reading."
+      },
+      "why": "Same disagreement recorded in both entries.",
+      "sources": ["nrs2 p. 259", "desbriere-annexes p. 364", "ferrer p. 153"]
+    },
+    {
+      "file": "es-b",
+      "id": "montanes",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "She anchored off Cádiz with Gravina on the night of the 21st and entered the bay on the 22nd. On the 23rd she sailed in Cosmao's sortie that retook the Santa Ana and Neptuno, lost her foremast, and returned to Cádiz.",
+      "after": "She anchored off Cádiz with Gravina on the night of the 21st and entered the bay on the 22nd. By the Spanish accounts she sailed on the 23rd in Cosmao's sortie that retook the Santa Ana and Neptuno, lost her foremast, and returned to Cádiz; Cosmao's own report does not name her among the ships that followed him.",
+      "why": "fr-b's Pluton entry chooses a sortie list without the Montañés (Cosmao's report); this entry stated her part as certain. Both now carry the disagreement.",
+      "sources": [
+        "desbriere-esp 388",
+        "ferrer 178-179",
+        "desbriere-annexes 220 (Cosmao)",
+        "james3 455"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "montanes",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm (sortie of 23 Oct)",
+        "readings": [
+          {
+            "value": "sailed with the sortie",
+            "sources": [
+              "desbriere-esp 388 (the Príncipe de Asturias's diary: still out with Cosmao)",
+              "ferrer 178-179",
+              "naufragios 197"
+            ]
+          },
+          {
+            "value": "not among the ships that followed the Pluton",
+            "sources": [
+              "desbriere-annexes 220 (Cosmao: Neptune, Héros, Rayo, San Francisco de Asís)",
+              "desbriere-annexes 239 (Philibert of the Algésiras)",
+              "james3 455 (doubted she was fit to sail)"
+            ]
+          }
+        ],
+        "chosen": "probably sailed (medium confidence)",
+        "why": "The Spanish flagship's diary was kept in the bay that day and names her; Cosmao and Philibert name the ships they saw follow the Pluton out and may have missed a later starter. Ferrer's list is weaker: it also names the Argonaute, which stayed at anchor."
+      },
+      "why": "Variant matching the one added to fr-b Pluton.",
+      "sources": [
+        "desbriere-esp 388",
+        "ferrer 178-179",
+        "desbriere-annexes 220",
+        "james3 455"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "pluton",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm.sortieShips (Spanish witnesses)",
+        "readings": [
+          {
+            "value": "Montañés, San Francisco de Asís, Pluton, Héros, Neptune and Indomptable with the frigates (no Rayo)",
+            "sources": [
+              "desbriere-annexes p. 388 (diary of the Príncipe de Asturias)"
+            ]
+          },
+          {
+            "value": "San Justo, San Francisco de Asís, Rayo and Montañés, with the French Pluton, Neptune, Indomptable, Argonaute and Héros, four frigates and two brigs",
+            "sources": ["ferrer pp. 178-179"]
+          }
+        ],
+        "chosen": "the list chosen under storm.sortieShips stands; the Montañés, San Justo and Indomptable remain uncertain",
+        "why": "Cosmao named the ships that followed him; the Spanish lists were made from inside the bay, and Ferrer's includes the Argonaute, whose captain says she lay at anchor (desbriere-annexes p. 251). The es-b Montañés and San Justo entries and the fr-a Indomptable entry carry the same disagreement."
+      },
+      "why": "The Spanish evidence for the sortie was missing from this entry, while es-b relies on it.",
+      "sources": [
+        "desbriere-annexes p. 388",
+        "ferrer pp. 178-179",
+        "desbriere-annexes p. 251"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-justo",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "She anchored off Cádiz with Gravina on the night of the 21st and lay in the bay on the 22nd. Spanish accounts based on the fleet's journal list her among the ships of the sortie of 23 October; James, Troude and the Príncipe's diary do not. She ended in Cádiz dismasted: Collingwood's list of early November says she had only her foremast standing, and a Spanish list that she had lost her masts.",
+      "after": "She anchored off Cádiz with Gravina on the night of the 21st and lay in the bay on the 22nd. Spanish accounts based on the fleet's journal list her among the ships of the sortie of 23 October, and an officer of the Algésiras, anchored nearby, saw her sail after the Pluton, Neptune and Héros; Cosmao's report, James, Troude and the Príncipe's diary do not name her. She ended in Cádiz dismasted: Collingwood's list of early November says she had only her foremast standing, and a Spanish list that she had lost her masts.",
+      "why": "Philibert's journal (cited by fr-b for the sortie) is an eyewitness for her sailing that this entry had not used.",
+      "sources": [
+        "desbriere-annexes 239 (Philibert)",
+        "ferrer 178-179",
+        "desbriere-annexes 220 (Cosmao)"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "san-justo",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm (sortie: French witnesses)",
+        "readings": [
+          {
+            "value": "sailed after the Pluton, Neptune and Héros, with the Rayo and San Francisco de Asís; she had offered the Algésiras a tow but got under way first",
+            "sources": ["desbriere-annexes 239 (Philibert, Algésiras)"]
+          },
+          {
+            "value": "not named among the ships that followed the Pluton",
+            "sources": ["desbriere-annexes 220 (Cosmao)"]
+          }
+        ],
+        "chosen": "probably sailed",
+        "why": "A French eyewitness at the anchorage agrees with the Spanish accounts; Cosmao names only the ships he saw follow him."
+      },
+      "why": "Adds the French evidence to the existing Spanish-only reading.",
+      "sources": ["desbriere-annexes 239", "desbriere-annexes 220"]
+    },
+    {
+      "file": "es-a",
+      "id": "neptuno",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm (burning claimed by the Phoebe)",
+        "readings": [
+          {
+            "value": "set on fire by the Phoebe's barge on 31 October while aground west of Sanlúcar; blew up at 1 a.m. on 1 November",
+            "sources": ["nrs2 pp. 311-312 (Phoebe log)"]
+          },
+          {
+            "value": "drove from her anchor off Puerto de Santa María and went to pieces in Cádiz bay",
+            "sources": [
+              "nrs2 p. 277 (Minotaur log, 3 Nov, from her returned prize crew)",
+              "nicolas7 p. 221 (Collingwood's list: wrecked between Rota and Catalina)",
+              "naufragios p. 198"
+            ]
+          }
+        ],
+        "chosen": "wrecked in Cádiz bay; the ship the Phoebe burnt under this name was another wreck, probably the Monarca",
+        "why": "Three witnesses, one of them her own British prize crew, put her wreck inside the bay, far from Sanlúcar; the Monarca was the other Spanish ship ashore west of Sanlúcar. The gb-small Phoebe entry records the same reading."
+      },
+      "why": "The Phoebe entry names the Neptuno among the wrecks she burnt; the Neptuno's own entry was silent on it.",
+      "sources": [
+        "nrs2 pp. 311-312",
+        "nrs2 p. 277",
+        "nicolas7 p. 221",
+        "naufragios p. 198"
+      ]
+    },
+    {
+      "file": "es-b",
+      "id": "monarca",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm (end of the wreck)",
+        "readings": [
+          {
+            "value": "went to pieces on the Arenas Gordas shore",
+            "sources": ["nrs2 269 (Leviathan log)", "james3 456", "ferrer 159"]
+          },
+          {
+            "value": "perhaps one of the two Spanish ships of the line aground west of Sanlúcar that the Phoebe's barge set on fire on 31 October; her log names them the Neptuno and the Rayo, but the Neptuno was lost inside Cádiz bay",
+            "sources": [
+              "nrs2 311-312 (Phoebe log)",
+              "nicolas7 221 (Collingwood's list)"
+            ]
+          }
+        ],
+        "chosen": "broke up on the Arenas Gordas; whether her hull was burnt by the Phoebe is not settled (low confidence)",
+        "why": "Only the Phoebe's log records the burning and it gives another name; she and the Rayo were the Spanish wrecks west of Sanlúcar. Recorded so that the gb-small Phoebe entry and this one tell the same story."
+      },
+      "why": "Cross-reference to the Phoebe entry's variant on the two wrecks.",
+      "sources": ["nrs2 311-312", "nicolas7 221", "nrs2 269"]
+    },
+    {
+      "file": "gb-lee-b",
+      "id": "polyphemus",
+      "op": "set",
+      "path": "battle.casualtyNote",
+      "before": "Collingwood's official return (Gazette of 6 Nov 1805, reprinted navchron14 p. 437): 2 seamen killed, 4 seamen wounded, no officers. James gives the same (james3 pp. 438, 443). No other reading found.",
+      "after": "Collingwood's official abstract (first printed in the Gazette Extraordinary of 27 Nov 1805; reprinted navchron14 p. 437 and nicolas7 p. 223): 2 seamen killed, 4 seamen wounded, no officers. James gives the same (james3 pp. 438, 443). No other reading found.",
+      "why": "The Gazette of 6 Nov (no. 15858) carried the dispatches without any return of killed and wounded; Nicolas heads the abstract 'From the London Gazette of the 27th of November and 3rd of December, 1805', and the Naval Chronicle prints it after Collingwood's letter of 4 November from the Gazette of 27 Nov. The other British entries already say 27 Nov.",
+      "sources": [
+        "nicolas7 p. 222 (heading of the abstract)",
+        "navchron14 pp. 434-437",
+        "gazette-15858"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "aigle",
+      "op": "append",
+      "path": "variants",
+      "value": {
+        "field": "storm.date (when she was lost)",
+        "readings": [
+          {
+            "value": "stranded in the night of 25-26 October",
+            "sources": [
+              "desbriere-annexes p. 226 (Classen)",
+              "james3 p. 457",
+              "fraser p. 309"
+            ]
+          },
+          {
+            "value": "lost on 23 October",
+            "sources": ["desbriere p. 220 (narrative summary)"]
+          },
+          {
+            "value": "wrecked near Rota (no date)",
+            "sources": [
+              "nicolas7 p. 221 (Collingwood's list)",
+              "navchron14 p. 434"
+            ]
+          }
+        ],
+        "chosen": "night of 25-26 October, off El Puerto de Santa María",
+        "why": "Her commanding officer's report, printed in Desbrière's own annexes, and James agree; Desbrière's summary sentence contradicts his own document, and Collingwood's 'near Rota' describes the same north shore of the bay from the offing."
+      },
+      "why": "Desbrière's summary date (used in the totals check) was not recorded; this entry noted only that Wikipedia's 23 October was unsupported.",
+      "sources": [
+        "desbriere p. 220",
+        "desbriere-annexes p. 226",
+        "james3 p. 457"
+      ]
+    },
+    {
+      "file": "fr-b",
+      "id": "argonaute",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "storm.result (in the British count)",
+        "value": "Collingwood's list of 4 November counted her among the 16 ships destroyed ('on shore in the port of Cadiz'); Blackwood corrected this in the Gazette of 30 November, saying she was safe in Cádiz, so that 19, not 20, sail of the line were taken or destroyed",
+        "sources": [
+          "nicolas7 pp. 219n-221 (the list and Blackwood's letter)",
+          "navchron14 pp. 434-435 (the list and its abstract)"
+        ],
+        "confidence": "medium",
+        "note": "Blackwood's letter was read only as Nicolas prints it; the list itself is in both."
+      },
+      "why": "Explains why the period count of ships destroyed differs by one from the files' count (see totals).",
+      "sources": ["nicolas7 pp. 219n-221", "navchron14 pp. 434-435"]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "tonnant",
+      "op": "set",
+      "path": "storm.summary",
+      "before": "Dismasted aloft, she was taken in tow by the Spartiate on the morning of the 22nd, after the Spartiate had failed to pass a hawser on the evening of the 21st, and she kept with the fleet through the gale. On the 27th Collingwood ordered the Prince to tow her to Gibraltar, where she anchored on the 28th.",
+      "after": "Dismasted aloft, she was taken in tow by the Spartiate on the morning of the 22nd, after the Spartiate had failed to pass a hawser on the evening of the 21st, and she kept with the fleet through the gale. Her prize, the Algésiras, drifted away with Lieutenant Charles Bennett and about fifty of her men aboard; on the evening of the 22nd the French crew took the ship back without bloodshed and brought her into Cádiz, and Bennett's party was later returned to the fleet in a French frigate under a flag of truce. On the 27th Collingwood ordered the Prince to tow her to Gibraltar, where she anchored on the 28th.",
+      "why": "The fr-b Algésiras entry tells the retaking; the captor's entry did not mention that her prize and prize crew were lost, so the two entries now tell one story.",
+      "sources": [
+        "james3 pp. 453-454",
+        "desbriere-annexes pp. 237-238 (Philibert)"
+      ]
+    },
+    {
+      "file": "gb-lee-a",
+      "id": "tonnant",
+      "op": "append",
+      "path": "facts",
+      "value": {
+        "field": "storm.summary (the Algésiras)",
+        "value": "her prize Algésiras, with Lt Charles Bennett and about 50 men aboard, was retaken by her own crew on the evening of 22 Oct and reached Cádiz; the British party was sent back under a flag of truce",
+        "sources": [
+          "james3 pp. 453-454",
+          "desbriere-annexes pp. 237-238 (Philibert)"
+        ],
+        "confidence": "high"
+      },
+      "why": "Fact for the added sentence.",
+      "sources": ["james3 pp. 453-454", "desbriere-annexes pp. 237-238"]
+    }
+  ],
+  "sourcesToAdd": {
+    "desbriere-annexes": {
+      "cite": "Desbrière, La campagne maritime de 1805, separately paged 'Documents annexes': French state of 16 Sept. (pp. 84–86), Spanish table of the line (pp. 100–101), line of battle of 6 Oct. and Desbrière's noon reconstruction (p. 124), Magendie's table of captains and fates (p. 183), French captains' reports (pp. 212–268)",
+      "url": "https://archive.org/details/la-campagne-maritime-de-1805"
+    },
+    "fraser": {
+      "cite": "Edward Fraser, The Enemy at Trafalgar (London: Hodder and Stoughton, 1906)",
+      "url": "https://archive.org/details/enemyattrafalgar00frasuoft"
+    },
+    "ferrer": {
+      "cite": "José Ferrer de Couto, Historia del combate naval de Trafalgar (Madrid, 1851); squadrons pp. 126–127, order at the opening of the battle (after Escaño) p. 137",
+      "url": "https://archive.org/details/historiadelcomba00ferr"
+    }
+  },
+  "totals": {
+    "british": {
+      "perShipInFiles": {
+        "victory": [57, 102],
+        "temeraire": [47, 76],
+        "neptune-gb": [10, 34],
+        "conqueror": [3, 9],
+        "leviathan": [4, 22],
+        "britannia": [10, 42],
+        "ajax": [2, 9],
+        "orion": [1, 23],
+        "agamemnon": [2, 8],
+        "minotaur": [3, 22],
+        "spartiate": [3, 20],
+        "africa": [18, 44],
+        "royal-sovereign": [47, 94],
+        "belleisle": [33, 93],
+        "mars": [29, 69],
+        "tonnant": [26, 50],
+        "bellerophon": [27, 123],
+        "colossus": [40, 160],
+        "achille-gb": [13, 59],
+        "dreadnought": [7, 26],
+        "polyphemus": [2, 4],
+        "revenge": [28, 51],
+        "swiftsure-gb": [9, 8],
+        "defiance": [17, 53],
+        "thunderer": [4, 12],
+        "defence": [7, 29],
+        "prince": [0, 0]
+      },
+      "filesTotal": {
+        "killed": 449,
+        "wounded": 1242,
+        "total": 1691
+      },
+      "officialAbstractFirstPrinted": {
+        "killed": 423,
+        "wounded": 1164,
+        "total": 1587,
+        "note": "Collingwood's abstract as first printed (Gazette Extraordinary of 27 Nov 1805), with the Tonnant 'not received'. Its own totals: killed 21 officers, 15 petty officers, 283 seamen, 104 marines; wounded 41, 57, 870, 196.",
+        "sources": ["navchron14 pp. 436-437"]
+      },
+      "officialAbstractWithTonnant": {
+        "killed": 449,
+        "wounded": 1214,
+        "total": 1663,
+        "note": "The same abstract with the Tonnant's 26 killed and 50 wounded added (Gazettes of 27 Nov and 3 Dec 1805, as printed by Nicolas): killed 21, 16, 299, 113; wounded 43, 59, 900, 212. Recomputed ship by ship from the abstract: 449 killed, 1214 wounded.",
+        "sources": ["nicolas7 pp. 222-223"]
+      },
+      "james": {
+        "killed": 449,
+        "wounded": 1241,
+        "total": 1690,
+        "note": "James: by the official returns 1690 killed and wounded (text, p. 442); his table (p. 443) adds 27 wounded to the Victory on Beatty's authority. Read ship by ship, his table's wounded column sums to 1242, because it gives the Agamemnon 8 wounded against the official 7; his printed 1690 is one short of his own column.",
+        "sources": ["james3 pp. 442-443", "beatty p. 60"]
+      },
+      "filesAgainstPeriod": "Every British ship's killed and wounded in the files equal the official abstract except two, both carried as variants in gb-weather: victory: files 57/102, official 57/75; agamemnon: files 2/8, official 2/7. Hence files 449/1242 = official 449/1214 + 27 (Victory, Beatty) + 1 (Agamemnon, her log and James's table). Against James the files differ only by that one Agamemnon man in his printed total; they equal his table ship by ship.",
+      "frigatesAndSmallCraft": "No killed or wounded recorded for Euryalus, Phoebe, Sirius, Naiad, Pickle or Entreprenante; Collingwood's returns list only the ships of the line."
+    },
+    "allied": {
+      "shipsOfTheLine": {
+        "total": 33,
+        "french": 18,
+        "spanish": 15
+      },
+      "onTheDay": {
+        "struckToTheBritish": {
+          "count": 17,
+          "ships": [
+            "bucentaure",
+            "redoutable",
+            "fougueux",
+            "intrepide",
+            "algesiras",
+            "aigle",
+            "swiftsure-fr",
+            "berwick",
+            "santisima-trinidad",
+            "santa-ana",
+            "neptuno",
+            "bahama",
+            "argonauta",
+            "san-juan-nepomuceno",
+            "san-agustin",
+            "monarca",
+            "san-ildefonso"
+          ]
+        },
+        "destroyedInAction": {
+          "count": 1,
+          "ships": ["achille-fr"],
+          "note": "burnt and blew up about 5.30 p.m.; colours never struck by her officers' account"
+        },
+        "escapedWithDumanoir": {
+          "count": 4,
+          "ships": ["formidable", "duguay-trouin", "mont-blanc", "scipion"]
+        },
+        "withGravinaToCadiz": {
+          "count": 11,
+          "ships": [
+            "principe-de-asturias",
+            "pluton",
+            "neptune-fr",
+            "heros",
+            "argonaute",
+            "indomptable",
+            "rayo",
+            "san-francisco-de-asis",
+            "san-leandro",
+            "san-justo",
+            "montanes"
+          ]
+        }
+      },
+      "retaken": [
+        "bucentaure: by her own people, afternoon of 22 Oct (Conqueror's log has her in tow to the 23rd: variant in both entries); wrecked off San Sebastián that night, sank 23 Oct",
+        "algesiras: by her own crew, about 7.15 p.m. 22 Oct; reached Cádiz road 24 Oct",
+        "santa-ana: by Cosmao's sortie, 23 Oct (Thunderer cast her off; the frigate Thémis towed her in)",
+        "neptuno: by Cosmao's sortie, 23 Oct (her Minotaur prize crew gave themselves up; the Hortense towed her); wrecked off El Puerto de Santa María in the night of 23-24 Oct"
+      ],
+      "sortieOf23Oct": "Certain: Pluton (Cosmao), Neptune, Héros, Rayo, San Francisco de Asís, with the frigates and brigs. Disputed: Indomptable (James, the Príncipe's diary; the French at the anchorage say she stayed), Montañés (Spanish accounts; not in Cosmao), San Justo (Spanish accounts and Philibert; not in Cosmao). Retook Santa Ana and Neptuno; lost Rayo (anchored off Sanlúcar, struck to the Donegal 24 Oct, wrecked), San Francisco de Asís (ashore near Santa Catalina, night of 23-24 Oct) and, if she sailed, the Indomptable (wrecked near Rota, 24 Oct by James, night of 25-26 Oct by Rosily). James says the British formed 10 sail of the line to cover the prizes.",
+      "keptAsPrizesAtGibraltar": {
+        "count": 4,
+        "ships": [
+          "swiftsure-fr",
+          "bahama",
+          "san-juan-nepomuceno",
+          "san-ildefonso"
+        ]
+      },
+      "lostBy31Oct": {
+        "count": 15,
+        "ships": {
+          "destroyed by the British": [
+            "intrepide (burnt by Britannia, 24 Oct)",
+            "santisima-trinidad (scuttled by Prince and Neptune, sank 24 Oct)",
+            "argonauta (scuttled by Ajax, 29 or 30 Oct)",
+            "san-agustin (burnt by Leviathan, 29 or 30 Oct)"
+          ],
+          "sank or wrecked as prizes": [
+            "redoutable (sank in tow of Swiftsure, 22 Oct)",
+            "fougueux (wrecked near Sancti Petri, 22 Oct)",
+            "monarca (ashore on the Arenas Gordas, night of 24-25 Oct)",
+            "berwick (wrecked off Sanlúcar, 27 Oct)",
+            "aigle (left to her crew 22 Oct, stranded off El Puerto de Santa María, night of 25-26 Oct)"
+          ],
+          "wrecked after being retaken": ["bucentaure", "neptuno"],
+          "never taken in the battle, lost in the storm": [
+            "indomptable",
+            "san-francisco-de-asis",
+            "rayo (struck to the Donegal on 24 Oct before she went ashore)"
+          ],
+          "blew up in the battle": ["achille-fr"]
+        }
+      },
+      "takenOrDestroyedInAll": {
+        "count": 19,
+        "note": "4 kept + 15 lost; 33 - 19 = 14 left: 10 in Cádiz (Santa Ana, Príncipe de Asturias, San Leandro, San Justo, Montañés; Algésiras, Pluton, Neptune, Héros, Argonaute) and Dumanoir's 4, taken off Cape Ortegal on 4 Nov."
+      },
+      "inCadizAfterTheStorm": {
+        "count": 10,
+        "french": ["algesiras", "pluton", "neptune-fr", "heros", "argonaute"],
+        "spanish": [
+          "santa-ana",
+          "principe-de-asturias",
+          "san-leandro",
+          "san-justo",
+          "montanes"
+        ]
+      },
+      "period": [
+        {
+          "who": "Collingwood, list of 4 Nov ('how disposed of')",
+          "figures": "at Gibraltar 4; destroyed 16; in Cádiz 9 (6 wrecks, 3 serviceable); escaped to the southward 4; total 33. His letter: 'Twenty sail of the line are taken or destroyed'.",
+          "agreement": "Matches the files except that he counts the French Argonaute among the destroyed ('on shore in the port of Cadiz').",
+          "sources": ["nicolas7 pp. 219-222", "navchron14 pp. 434-435"]
+        },
+        {
+          "who": "Blackwood, letter in the Gazette of 30 Nov",
+          "figures": "the Argonaute was safe in Cádiz; the true number taken and destroyed was 19",
+          "agreement": "Equals the files' 19.",
+          "sources": ["nicolas7 pp. 219n-221n"]
+        },
+        {
+          "who": "James",
+          "figures": "17 prizes on the day (8 wholly dismasted); of 19 ships the British captured, counting the Rayo and the Achille, 1 accidentally burnt, 14 recaptured, wrecked, foundered or destroyed, 4 kept. The French kept 9 of 18, the Spaniards 'six' of 15.",
+          "agreement": "17 and 4 agree. The French 9 agrees. The Spanish 'six' does not: the files have 5 Spanish ships left (Santa Ana, Príncipe de Asturias, San Leandro, San Justo, Montañés), and 9 + 6 = 15 would leave 18 lost, against James's own count, which gives 19.",
+          "sources": ["james3 pp. 452, 458"]
+        },
+        {
+          "who": "Desbrière",
+          "figures": "four trophies taken to Gibraltar (Swiftsure, San Juan Nepomuceno, San Ildefonso, Bahama); lost: Fougueux, Bucentaure, Redoutable, Santísima Trinidad, Indomptable, San Francisco de Asís, Monarca, Berwick, Aigle, Rayo; burnt or sunk by Collingwood: Intrépide, San Agustín, Argonauta; Santa Ana and Neptuno freed by a sortie of five ships; Algésiras reached Cádiz; Dumanoir's four taken on 4 Nov.",
+          "agreement": "Same ships as the files (with the Achille, 15 lost and 4 kept). He dates the Aigle's loss to the 23rd (variant added in fr-b) and, quoting Chevalier, says the Bahama sank at Gibraltar (already a variant in es-a).",
+          "sources": ["desbriere p. 220"]
+        }
+      ]
+    }
+  },
+  "unresolved": [
+    "Bucentaure: the Conqueror's log has her in tow until 11 a.m. on 23 Oct; the French officers aboard say she was retaken on the afternoon of the 22nd. The French account is chosen; the conflict is recorded in both entries but not explained.",
+    "Santísima Trinidad: struck at 2.35 by the Conqueror's clock or about 4 p.m. by Cisneros; both kept, not reconciled.",
+    "The sortie of 23 Oct: whether the Indomptable, Montañés and San Justo sailed remains disputed between the French reports, the Spanish journal and James; recorded as variants in fr-a Indomptable, fr-b Pluton, es-b Montañés and es-b San Justo.",
+    "The second wreck burnt by the Phoebe on 31 Oct: her log says Neptuno; probably the Monarca, not proved.",
+    "Tonnant and Prince at Gibraltar: the NRS editor has the Tonnant anchored there on 28 Oct, the Achille's officers say the Prince landed them on 29 Oct (7 brumaire), and on the morning of the 28th the Polyphemus was told to stay by the Tonnant (nrs2 p. 296). Whether the Prince towed the Tonnant in, and on which day, is not settled.",
+    "Who towed the San Juan Nepomuceno from 21 to about 25 Oct, before the Thunderer took her: not found in the files or the sources read.",
+    "Which prize the Revenge took in tow on 24 Oct (one that soon signalled she was sinking): not identified.",
+    "James's printed British total (1241 wounded, 1690 in all) is one less than his own table, and his 'Spaniards kept six' should be five; neither checked against a page image.",
+    "gb-lee-b's sources map describes navchron14 as reprinting the returns of the London Gazette of 6 Nov 1805; the abstract comes from the Gazette Extraordinary of 27 Nov. Not patched, because patches touch ship objects only.",
+    "fr-b Argonaute 'afterwards' (exchanged to Spain in December 1806, or still French and seized in June 1808) is undecided in the group file and was not taken up here."
+  ]
+}

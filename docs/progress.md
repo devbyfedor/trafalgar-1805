@@ -4,6 +4,25 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 
 **Commit hashes before 18 November 2026 belong to the old history.** In session 44 the author's and committer's e-mail was rewritten in all of `main`'s history (`decisions.md`, "Publication, part two (b)"), and every commit's hash changed. Every hash in these documents written before that day (sessions 1 to 44, up to the merge `a2c1ccf`, now `5220630`) names a commit of the old history. To find the new one: the map of all 564 old hashes of `main` to the new ones, `D:/dev/trafalgar-1805-backups/trafalgar-1805-2026-11-18-hash-map.txt` (outside the repository; a copy in `.claude/s44/hash-map.txt`), or the commit's subject with `git log --oneline --grep`. The old history itself is in the bundle beside it, and the eight `archive/*` tags and the branch `s42-publish-prep` still point into it.
 
+## Session 47 (18 November 2026): scene 3, stage A, A1 part 2: the history
+
+**The owner's order** (complete; it ends "Конец сообщения"). The second part of the brief's session A1 only: the history by the brief's `<history>`. The site's code is not touched: documents, data and checks only. A2 is not begun. Never push; never `npm run screenshots`; commit after every step.
+1. Is `npm run test:unit` in `npm run check`? If not, add it. Then the type check, the linter and the public build on the current `main` (last time the build ran on `d3f47f9`, before the last fixes).
+2. Research on every point of `<history>`, in order of weight: first what A2 needs (how the fleets looked, the morning's light), then places and headings by the hour and the join with scene 2, then the signals, the memorandum, the losses. Helpers save their findings into the repository as they go.
+3. The eight lines of data checked last time by me alone (seven on the allied ships' guns, one on the Pickle) checked by a helper who did not write them.
+4. Pages for the key-only references (Troude, James, the Naval Chronicle), found on the way, half an hour at most; what is not found, written so.
+5. The result: a new section "Scene 3: the fleets and the plan" in `history-notes.md`, liberties in `decisions.md`. If the research corrects facts in `order-of-battle.json`, correct the JSON, rebuild the module with `npm run data:ships` and run `npm run test:unit`.
+6. Everything into `main` by a true merge, not squash. This file, a short report, stop.
+Every fact against at least two sources; where they differ, both readings, the one chosen and why; nothing invented; our own words with links.
+
+**Plan and state** (`main` at `a7249b8` at the start, clean; branch `s47-history` from it; local aids in `.claude/s47/`, git-ignored):
+- [x] Step 1: **`npm run test:unit` is already in `npm run check`** (after the type check; `package.json`), so nothing to add. On `a7249b8`: `npm run typecheck` clean; `npm run lint` clean (353 files, the two old infos); `npm run test:unit` 15 of 15; `npm run build` (the public build) passed, stamped `n4SuFHguKW9uj7TVAmvQu` of `a7249b8`, source `a1d6fa9c5c9e`, without the lab pages, and none of the ships' data in `out/` (the ship names in the chunks are scene 2's fleets). No server started.
+- [ ] Step 2: the research (a workflow; the notes in `docs/research/scene-03/`).
+- [ ] Step 3: the eight lines checked by a fresh helper.
+- [ ] Step 4: the key-only references' pages.
+- [ ] Step 5: the section in `history-notes.md`, the liberties in `decisions.md`; the data corrected if needed.
+- [ ] Step 6: the merge into `main`, this file, the report.
+
 ## Session 46 (18 November 2026): scene 3, stage A, A1 part 1: the data
 
 **The owner's order** (complete; it ends "Конец сообщения"). The first part of the brief's session A1 only: the data. The research of `<history>` is A1 part 2, a separate session; not done here. No timing (the owner may use the laptop). Never push; never `npm run screenshots`; commit after every step.

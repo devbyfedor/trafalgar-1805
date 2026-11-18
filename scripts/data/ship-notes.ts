@@ -120,23 +120,23 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     guns: "Rated an 80; her British captors and the French line of battle counted 84 guns, and Desbrière 86 with her obusiers.",
   },
   scipion: {
-    guns: "Rated a 74; Troude counts 86 pieces, apparently with carronades, while James says captured French 74s mounted 80 to 84.",
-    sources: { guns: ["troude3", "james3"] },
+    guns: "Rated a 74; Troude's list sets one figure, 86, against her, the Intrépide and the three-decker Rayo together, while James says many French 74s taken from the combined fleet mounted 82 or 84.",
+    sources: { guns: ["troude3 p. 374", "james3 p. 460", "james4 p. 9"] },
   },
   intrepide: {
     sources: {
       casualties: [
         "desbriere-annexes p. 206 (Infernet)",
         "desbriere-annexes p. 207",
-        "james3",
+        "james3 p. 432",
       ],
     },
     casualties:
       "No reliable figures were found: Infernet reported about half his crew killed or wounded, James nearly two hundred; a roll of 1806 lists 242 dead, later losses included.",
   },
   formidable: {
-    guns: "Rated an 80; Troude counts 94 pieces and James 86 for the French 80s, while James's prize-court figures from her capture on 4 November imply about 80.",
-    sources: { guns: ["troude3", "james3", "james4"] },
+    guns: "Rated an 80; Troude gives 94 and James 86 for her, though the guns James accounts for at her capture on 4 November, with those lost since Trafalgar, come to 80.",
+    sources: { guns: ["troude3 p. 374", "james3 p. 460", "james4 p. 9"] },
     place:
       "Infernet in the Intrépide, next ahead, and the Scipion's journal make her fourth; James and Troude, following Villeneuve's chief of staff far astern, put the Rayo fourth and her fifth.",
   },
@@ -165,14 +165,20 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     guns: "The Spanish rated her 136; four small obusiers on the poop made 140, Collingwood's figure, while James and the French line of battle give a round 130.",
   },
   bucentaure: {
-    guns: "Rated an 80; Troude counts 94 pieces, while James gives the French 80s 86, with six obusiers, as modern references do.",
-    sources: { guns: ["troude3", "james3"] },
+    guns: "Rated an 80; Troude gives 94, while James, like modern references, gives the French 80s 86: eighty long guns and six brass carronades on the poop.",
+    sources: {
+      guns: [
+        "troude3 p. 374",
+        "james3 p. 460",
+        "threedecks:Le Bucentaure (1803)",
+      ],
+    },
     casualties:
       "No clean battle figures were found: her captain reported nearly 450 killed and wounded, James over 400, and Desbrière's table counts among her dead 65 men lost later in the Indomptable.",
   },
   "neptune-fr": {
-    guns: "A regular French 80; Collingwood's list calls her an 84, probably counting her obusiers, and Troude counts 94 pieces in all.",
-    sources: { guns: ["troude3"] },
+    guns: "A regular French 80; Collingwood's list calls her an 84, probably counting her obusiers, and Troude gives 94 in all.",
+    sources: { guns: ["troude3 p. 374"] },
   },
   redoutable: {
     place:
@@ -196,9 +202,14 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     guns: "The French line of battle, Collingwood's list, James and Ferrer rate her a 74, a Spanish account of 1851 a 76; modern compilations count 86 or 87 pieces with carronades and obusiers.",
   },
   indomptable: {
-    guns: "Rated an 80; Collingwood's list calls her an 84, and Troude counts 94 pieces.",
+    guns: "Rated an 80 in the French line of battle, by James and by Ferrer; Collingwood's list of the allied ships calls her an 84, and Troude gives 94.",
     sources: {
-      guns: ["navchron14", "troude3"],
+      guns: [
+        "navchron14 p. 434",
+        "nicolas7 p. 220",
+        "troude3 p. 374",
+        "ferrer p. 126",
+      ],
       casualties: ["desbriere p. 222"],
     },
     casualties:
@@ -212,7 +223,8 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
       "No reliable split of her losses has been found; her second captain reckoned that about three quarters of the men at their stations were killed or wounded, with 682 aboard when she sailed.",
   },
   monarca: {
-    guns: "Rated a 74; modern compilations count 80 or 86 pieces with her obusiers.",
+    guns: "Rated a 74 in every list; James thought it probable that most Spanish ships carried at least four carronades beyond their rating, and modern compilations count 80 or 86 pieces with obusiers.",
+    sources: { guns: ["james3 p. 460", "troude3 p. 374"] },
   },
   pluton: {
     casualties:
@@ -248,13 +260,14 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     guns: "Collingwood's list, James and Ferrer make her a 74; modern counts give her 76 pieces, ten of them obusiers, which may explain later Spanish ratings of 80 and 84.",
   },
   argonauta: {
-    guns: "Rated an 80; the French line of battle of 6 October calls her an 84.",
-    sources: { guns: ["desbriere-annexes p. 124"] },
+    guns: "Rated an 80 by Ferrer, Collingwood's list and James; the French line of battle of 6 October calls her an 84, as does Troude's list of the line.",
+    sources: { guns: ["desbriere-annexes p. 124", "troude3 p. 374"] },
     place:
       "The French frigate Hermione and Escaño's plan both put her well to leeward of the line; Ferrer's twenty-sixth, astern of the Algésiras, only repeats the order set on 6 October.",
   },
   "san-ildefonso": {
-    guns: "Rated a 74; modern compilations count 80 or 84 pieces with her obusiers.",
+    guns: "Rated a 74; James gives the captured ship 78 guns, sixteen of them carronades, while modern compilations count 80 or 84 pieces with her obusiers.",
+    sources: { guns: ["james3 p. 460"] },
     place:
       "Her place is doubtful: the Argonaute's and the Achille's officers put her between their ships, but James and Troude, following Villeneuve's chief of staff, who was unsure of the rear, make her thirty-first.",
   },
@@ -285,7 +298,7 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
   pickle: {
     casualties:
       "None of her small crew was hurt, by Marshall's account; Collingwood's returns of killed and wounded list only the ships of the line.",
-    sources: RETURNS,
+    sources: { casualties: [...RETURNS.casualties, "nrs2 pp. 317-319"] },
   },
   entreprenante: { casualties: BRITISH_SMALL_CRAFT, sources: RETURNS },
 

@@ -419,6 +419,10 @@ export const SOURCES: Readonly<Record<string, Source>> = {
     cite: "threedecks.org, Battle of Trafalgar, 21 October 1805 (read 18 Nov 2026; its casualty figures disagree with the French returns and are not used)",
     url: "https://threedecks.org/index.php?display_type=show_battle&id=157",
   },
+  "threedecks:Le Bucentaure (1803)": {
+    cite: "threedecks.org (read 18 Nov 2026)",
+    url: "https://threedecks.org/index.php?display_type=show_ship&id=1940",
+  },
   "threedecks:Formidable (1795)": {
     cite: "threedecks.org",
     url: "https://threedecks.org/index.php?display_type=show_ship&id=13182",
@@ -4456,6 +4460,7 @@ export const SHIPS: readonly Ship[] = [
         "marshall-rnb",
         "navchron14 pp. 436-438",
         "nicolas7 pp. 222-224",
+        "nrs2 pp. 317-319",
       ],
       storm: [
         "nrs2 pp. 204–205 (Collingwood's journal: schooner and cutter sent with orders)",
@@ -4774,13 +4779,14 @@ export const SHIPS: readonly Ship[] = [
     doubts: [
       {
         about: "guns",
-        line: "Rated a 74; Troude counts 86 pieces, apparently with carronades, while James says captured French 74s mounted 80 to 84.",
+        line: "Rated a 74; Troude's list sets one figure, 86, against her, the Intrépide and the three-decker Rayo together, while James says many French 74s taken from the combined fleet mounted 82 or 84.",
         sources: [
           "desbriere-annexes p. 124",
           "desbriere p. 222",
           "james3 p. 386",
-          "troude3",
-          "james3",
+          "troude3 p. 374",
+          "james3 p. 460",
+          "james4 p. 9",
         ],
       },
     ],
@@ -4944,7 +4950,7 @@ export const SHIPS: readonly Ship[] = [
       casualties: [
         "desbriere-annexes p. 206 (Infernet)",
         "desbriere-annexes p. 207",
-        "james3",
+        "james3 p. 432",
       ],
       storm: [
         "nrs2 p. 260 (Conqueror log: set on fire 8 p.m., blew up 9.10)",
@@ -5026,15 +5032,15 @@ export const SHIPS: readonly Ship[] = [
       },
       {
         about: "guns",
-        line: "Rated an 80; Troude counts 94 pieces and James 86 for the French 80s, while James's prize-court figures from her capture on 4 November imply about 80.",
+        line: "Rated an 80; Troude gives 94 and James 86 for her, though the guns James accounts for at her capture on 4 November, with those lost since Trafalgar, come to 80.",
         sources: [
           "desbriere-annexes p. 124",
           "desbriere p. 222",
           "james3 p. 386",
           "navchron14 p. 435",
-          "troude3",
-          "james3",
-          "james4",
+          "troude3 p. 374",
+          "james3 p. 460",
+          "james4 p. 9",
         ],
       },
     ],
@@ -6084,14 +6090,15 @@ export const SHIPS: readonly Ship[] = [
     doubts: [
       {
         about: "guns",
-        line: "Rated an 80; Troude counts 94 pieces, while James gives the French 80s 86, with six obusiers, as modern references do.",
+        line: "Rated an 80; Troude gives 94, while James, like modern references, gives the French 80s 86: eighty long guns and six brass carronades on the poop.",
         sources: [
           "desbriere-annexes p. 124",
           "desbriere p. 222",
           "james3 p. 386",
           "navchron14 p. 434",
-          "troude3",
-          "james3",
+          "troude3 p. 374",
+          "james3 p. 460",
+          "threedecks:Le Bucentaure (1803)",
         ],
       },
     ],
@@ -6221,7 +6228,7 @@ export const SHIPS: readonly Ship[] = [
     doubts: [
       {
         about: "guns",
-        line: "A regular French 80; Collingwood's list calls her an 84, probably counting her obusiers, and Troude counts 94 pieces in all.",
+        line: "A regular French 80; Collingwood's list calls her an 84, probably counting her obusiers, and Troude gives 94 in all.",
         sources: [
           "desbriere-annexes p. 124",
           "desbriere p. 223",
@@ -6230,7 +6237,7 @@ export const SHIPS: readonly Ship[] = [
           "navchron14 p. 435 (Collingwood's list)",
           "fraser p. 57",
           "james3 pp. 386, 433 ('a regular 80')",
-          "troude3",
+          "troude3 p. 374",
         ],
       },
     ],
@@ -6770,13 +6777,15 @@ export const SHIPS: readonly Ship[] = [
     doubts: [
       {
         about: "guns",
-        line: "Rated an 80; Collingwood's list calls her an 84, and Troude counts 94 pieces.",
+        line: "Rated an 80 in the French line of battle, by James and by Ferrer; Collingwood's list of the allied ships calls her an 84, and Troude gives 94.",
         sources: [
           "desbriere-annexes p. 124",
           "desbriere p. 222",
           "james3 pp. 386, 455",
-          "navchron14",
-          "troude3",
+          "navchron14 p. 434",
+          "nicolas7 p. 220",
+          "troude3 p. 374",
+          "ferrer p. 126",
         ],
       },
     ],
@@ -7166,7 +7175,7 @@ export const SHIPS: readonly Ship[] = [
     doubts: [
       {
         about: "guns",
-        line: "Rated a 74; modern compilations count 80 or 86 pieces with her obusiers.",
+        line: "Rated a 74 in every list; James thought it probable that most Spanish ships carried at least four carronades beyond their rating, and modern compilations count 80 or 86 pieces with obusiers.",
         sources: [
           "desbriere-annexes p. 124",
           "desbriere-annexes p. 183",
@@ -7178,6 +7187,8 @@ export const SHIPS: readonly Ship[] = [
           "naufragios p. 201",
           "threedecks:Monarca (1794)",
           "wp-es:Monarca (1794)",
+          "james3 p. 460",
+          "troude3 p. 374",
         ],
       },
     ],
@@ -8306,7 +8317,7 @@ export const SHIPS: readonly Ship[] = [
       },
       {
         about: "guns",
-        line: "Rated an 80; the French line of battle of 6 October calls her an 84.",
+        line: "Rated an 80 by Ferrer, Collingwood's list and James; the French line of battle of 6 October calls her an 84, as does Troude's list of the line.",
         sources: [
           "ferrer p. 127",
           "fraser p. 58",
@@ -8314,6 +8325,7 @@ export const SHIPS: readonly Ship[] = [
           "nicolas7 p. 221",
           "desbriere p. 226 (table)",
           "desbriere-annexes p. 124",
+          "troude3 p. 374",
         ],
       },
     ],
@@ -8450,7 +8462,7 @@ export const SHIPS: readonly Ship[] = [
       },
       {
         about: "guns",
-        line: "Rated a 74; modern compilations count 80 or 84 pieces with her obusiers.",
+        line: "Rated a 74; James gives the captured ship 78 guns, sixteen of them carronades, while modern compilations count 80 or 84 pieces with her obusiers.",
         sources: [
           "desbriere-annexes p. 124",
           "desbriere-annexes p. 183",
@@ -8461,6 +8473,7 @@ export const SHIPS: readonly Ship[] = [
           "navchron14 p. 434",
           "threedecks:San Ildefonso (1785)",
           "wp-es:San Ildefonso (1785)",
+          "james3 p. 460",
         ],
       },
     ],

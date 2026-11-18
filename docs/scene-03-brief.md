@@ -26,6 +26,7 @@ Log:
 - 2026-11-18 — brief written; stage A not started.
 - 2026-11-18 — stage A begun (session 46, A1 part 1: the data): `s45-order-of-battle` merged into `main` by a true merge (`5d57ded`); this brief committed to `main`.
 - 2026-11-18 — A1 part 1 (the data) done on `main`: the owner's decisions in `decisions.md`; the ships' data module generated from the research (`src/scenes/03-fleets/ships.data.ts`, `npm run data:ships`) with its test (`npm run test:unit`, 15 of 15), not wired into the site; type check, lint and the public build clean. Next: A1 part 2, the history.
+- 2026-11-19 — A1 part 2 (the history) done (session 47): ten topics researched, each with an independent check and a ruling (`docs/research/scene-03/`); the join with scene 2 computed and made final by the owner's answers of 18 November (the clock from 6.00 with the sun held to about 6.50; Nelson's column onto the Bucentaure, Collingwood's onto the Santa Ana; nothing in scene 2's last frame renamed); the new section "Scene 3: the fleets and the plan" in `history-notes.md`, the liberties in `decisions.md`; the order of battle corrected and the ships' data rebuilt (`npm run test:unit` 15 of 15); type check, lint and the public build clean; merged into `main` by a true merge. Next: A2, the ships' look.
 
 ## <context>
 

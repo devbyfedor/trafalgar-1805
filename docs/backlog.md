@@ -71,3 +71,10 @@ The first chapter (scenes 1 and 2, "to be continued") goes out after the second 
 - **The site's address for the link preview** (session 43): `SITE_URL` at build time, the owner's to give once he sets up the site's subdomain on Cloudflare; he writes `.env.production.local` himself (session 44); `npm run deploy` refuses a build without it.
 - **Optional:** a `_headers` file marking `/_next/static/*` immutable for a year (Cloudflare serves static assets with `max-age=0, must-revalidate` by default).
 - **Done (session 44): the e-mail in `main`'s history** rewritten to the owner's noreply address before the first push (`decisions.md`, "Publication, part two (b)"); the commit hashes in the documents before 18 November 2026 belong to the old history.
+
+## Scene 3, from the ships' data (session 46, 18 November 2026)
+
+- **The cards' wording (B2).** The ships' data module (`src/scenes/03-fleets/ships.data.ts`) carries the research's own summaries of each ship's battle, storm and later career, about 60 to 120 words each, and the struck times with every clock's reading. A printed plate beside the ship will want them shorter; write the cards' lines in B2, in `scripts/data/ship-notes.ts` beside the lines of doubt, so the module stays generated.
+- **The faces' coverage of the cards' text (B2).** The test admits only Latin letters with their accents and the period's marks, which the full Baskervville and Bodoni Moda faces cover (`docs/fonts.md`); when the cards are HTML, check the characters against the served WOFF2 files themselves, as `check:lettering` does for the chart's names.
+- **The module's size (B2).** 411 KB of source, 80 KB gzipped, half of it each field's sources. Load it lazily with scene 3; if it weighs on the frame budget or the load, split the sources into a chunk loaded when a card opens.
+- **If the frigates and small craft get cards** (optional in the brief): their place and guns lines are not written (their casualty lines are), and the rules in `scripts/data/lib/ships.ts` exclude them.

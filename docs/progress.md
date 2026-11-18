@@ -4,6 +4,34 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 
 **Commit hashes before 18 November 2026 belong to the old history.** In session 44 the author's and committer's e-mail was rewritten in all of `main`'s history (`decisions.md`, "Publication, part two (b)"), and every commit's hash changed. Every hash in these documents written before that day (sessions 1 to 44, up to the merge `a2c1ccf`, now `5220630`) names a commit of the old history. To find the new one: the map of all 564 old hashes of `main` to the new ones, `D:/dev/trafalgar-1805-backups/trafalgar-1805-2026-11-18-hash-map.txt` (outside the repository; a copy in `.claude/s44/hash-map.txt`), or the commit's subject with `git log --oneline --grep`. The old history itself is in the bundle beside it, and the eight `archive/*` tags and the branch `s42-publish-prep` still point into it.
 
+## Session 48 (19 November 2026): scene 3, stage A, A2 part 1: the ships' look on two types
+
+**The owner's order** (complete; it ends "Конец сообщения"). The first of A2's two parts: the way the ships are drawn, on two types only (a British three-decker like the Victory, a French 74). The other types are A2 part 2, not this session. Never push; never `npm run screenshots`; commit after every step; no frame-budget timing in this part (it starts in A3). The brief's status is **not** changed ("ships' look complete" comes after part 2); nothing is merged into `main`.
+1. A new branch from `main` for stage A: A2–A4 run on it, as the brief says.
+2. A lab page with the ships: the two types, drawn from the project's geometry as hand-coloured engravings (`<concept>`); the hull's paint, the sails and the flags by A1's research.
+3. Each type at every heading the scene needs, over the chart's sea. Light: the dawn of the scene's start and about 11.00, plus one view against the sun (the allied ships in the hero view). Two sizes: the camera's pass (40 to 120 CSS px tall) and the fly-to (about 40 % of the frame's height). Beside them, for comparison, scene 1's Victory and Boulogne's craft.
+4. Screenshots at 1280×720 in `docs/screenshots/scene-03/ships/`, among them one frame with both types beside scene 1's Victory.
+5. One independent review of the look, by one helper, from the screenshots: against `docs/screenshots/scene-02/boulogne-sea/craft-vs-victory.png` and the brief's forbidden list. What matters fixed in this part if it fits; the rest recorded.
+6. Commit, this file, the report with the commands to open the lab, stop.
+Every change of the look checked by eye on a screenshot. A helper that drops on the connection is rerun once; if it drops again, the piece is done here.
+
+**Plan and state** (`main` at `ece46a1` at the start, clean; the session's local aids in `.claude/s48/`, git-ignored):
+- [x] Step 1: **the branch `scene3-stage-a`** from `main` at `ece46a1` (A2 to A4 on it; A5 merges it).
+- [ ] Step 2: the lab page and the ship painter.
+- [ ] Step 3: the headings, the lights, the sizes, the comparisons.
+- [ ] Step 4: the screenshots.
+- [ ] Step 5: the review and its fixes.
+- [ ] Step 6: commit, this file, the report.
+
+### Stage A's remaining plan (session 48)
+
+- **A2 part 2:** the other types (the four-decker, the Spanish three-deckers, the 80s, the British and Spanish 74s, the 64s, the frigates, the small craft) by the method of part 1; then the status "Stage A — ships' look complete, awaiting owner review" and a stop.
+- **A3, after the owner's word** (the fleets' movements), **begins with two checks added by the owner on 19 November 2026** (A1 lacked them):
+  1. an independent check of the final join with scene 2 (`docs/research/scene-03/continuity.md` and `scripts/research/scene3-join.ts`) by a separate helper who did not write it;
+  2. the history's licences checked across topics (`decisions.md`, the scene 3 history licences; `history-notes.md`, "Scene 3: the fleets and the plan"): repeats removed, contradictions found and ruled.
+  Then the movements as the brief's `<stage_a>` says.
+- **A4:** the camera and the beats; **A5:** the checks and the merge.
+
 ## Session 47 (18 November 2026): scene 3, stage A, A1 part 2: the history
 
 **The owner's order** (complete; it ends "Конец сообщения"). The second part of the brief's session A1 only: the history by the brief's `<history>`. The site's code is not touched: documents, data and checks only. A2 is not begun. Never push; never `npm run screenshots`; commit after every step.

@@ -54,4 +54,17 @@ Corrected in place, each text saying so (`losses.md` C6, C7, C15, C19, C22): the
 
 ## The ships' data module
 
-(Written with the second milestone.)
+`scripts/data/ship-notes.ts` (the cards' lines), each checked against the rules in `decisions.md` ("Scene 3, stage A, A1 part 1": one sentence, 21 to 33 words, our own words, no source keys or pages) and against the research:
+- **Montañés, place** (rewritten, 31 words): counted twenty-fifth, to leeward abreast the Bahama and the Aigle, as her own report and the Admiralty's plan of 1913 place her; the French lists make her twenty-seventh, her journal twenty-third. The checker's wording said only "astern of the Algésiras" for the journal; this one gives the count C9 keeps for it (23rd).
+- **French Swiftsure, place** (new, 32 words: her place fact is now medium, so the rule requires a line): her captain and the Aigle's lieutenant put her directly astern of the Aigle; with the Montañés counted ahead of her she is twenty-sixth, twenty-fifth in the French lists, twenty-seventh in Ferrer. Reworded from the checker's, which read as if she, not the Montañés, lay to leeward.
+- **Argonaute, place** (rewritten, 31 words): as the checker proposed.
+- **French Swiftsure, casualties** (rewritten, 29 words): Desbrière's table gives 68 and 123 but names no source, and its total falls well below her captain's 260 to 300.
+- **Tonnant, guns** (rewritten, 31 words): the Britannia's journal and an undated British list give 84 (the checker's wording dropped the undated list, which is still a reading).
+- **Algésiras, Pluton, Argonaute, casualties**: removed, since their killed and wounded are now known (the generator refuses a stray line). None had `sources.casualties`.
+- The ships' order in the file follows the line (Montañés, Swiftsure, Argonaute).
+
+`npm run data:ships` rebuilt `src/scenes/03-fleets/ships.data.ts`: 73 ships (60 of the line), **55 lines of doubt (was 54): 35 of place (was 34, the Swiftsure's added) and 20 of guns**; sources 178 (was 177, `rusi1913` added). Killed and wounded not known: **8 allied ships of the line (was 11)**, the Intrépide, Bucentaure, Indomptable, Fougueux, Aigle, Swiftsure, Achille and Berwick, and the 13 frigates and small craft (21 in all, was 24); the casualty lines of the ships of the line 11 → 8. Later career not known: 1 (the Argonaute), unchanged. The Montañés's, Swiftsure's and Argonaute's place lines cite Tizard's plan (`rusi1913 plan`) among their sources; the Leviathan's place line gains Corbett pp. 458 and 460n and Nicolas p. 147 through her station-note fact.
+
+`tests/unit/ships.test.ts`: the count of allied ships of the line with unknown casualties, 11 → 8, with its comment. No other count changed.
+
+Checked: `npm run test:unit` 15 of 15; `npm run lint` clean apart from the two old infos; `npm run typecheck` clean.

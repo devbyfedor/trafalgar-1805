@@ -271,12 +271,14 @@ describe("every field present or explicitly unknown", () => {
         );
       }
     }
-    // What is known not to be known: the casualties of eleven allied ships
-    // (battle and wreck mixed, or not found) and the Argonaute's later fate.
+    // What is known not to be known: the casualties of eight allied ships
+    // (battle and wreck mixed, or not found; the Algésiras's, the Pluton's and
+    // the Argonaute's were found in Desbrière's tables in session 47) and the
+    // Argonaute's later fate.
     const unknownCasualties = line
       .filter((s) => isUnknown(s.battle.killed))
       .map((s) => s.id);
-    assert.equal(unknownCasualties.length, 11, unknownCasualties.join(" "));
+    assert.equal(unknownCasualties.length, 8, unknownCasualties.join(" "));
     assert.deepEqual(
       SHIPS.filter((s) => isUnknown(s.afterwards)).map((s) => s.id),
       ["argonaute"],

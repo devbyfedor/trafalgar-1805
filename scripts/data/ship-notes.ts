@@ -80,7 +80,7 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
       "Her own log, the Belleisle's journal and James put her third; Collingwood's list in the Gazette has her second, the list in the Britannia's journal fourth.",
   },
   tonnant: {
-    guns: "Rated an 80, she mounted 90 guns by James's count, with lighter 18-pounders on her main deck because of her age; an undated British list gives 84.",
+    guns: "Rated an 80, she mounted 90 guns by James's count, with lighter 18-pounders on her main deck because of her age; the Britannia's journal and an undated British list give 84.",
   },
   dreadnought: {
     place:
@@ -226,14 +226,6 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     guns: "Rated a 74 in every list; James thought it probable that most Spanish ships carried at least four carronades beyond their rating, and modern compilations count 80 or 86 pieces with obusiers.",
     sources: { guns: ["james3 p. 460", "troude3 p. 374"] },
   },
-  pluton: {
-    casualties:
-      "Her captain, Cosmao, reported 280 killed and wounded together, and no split of the total has been found; Desbrière's narrative gives about 200.",
-  },
-  algesiras: {
-    casualties:
-      "Two officers aboard disagree: her commander counted about 160 killed and 180 wounded, Magon's aide a hundred-odd killed and 160 wounded; her total lies between about 220 and 340.",
-  },
   bahama: {
     place:
       "Her own report puts her next astern of Magon's Algésiras; Ferrer makes her twenty-second, ahead of the Algésiras, but for this squadron his list only repeats the order set on 6 October.",
@@ -242,22 +234,22 @@ export const SHIP_NOTES: Readonly<Record<string, ShipNotes>> = {
     casualties:
       "No split of her losses has been found; Lieutenant Classen, who took charge after her capture, put two thirds of her crew out of action, and James about 270 killed and wounded.",
   },
+  montanes: {
+    place:
+      "Counted twenty-fifth, to leeward abreast the Bahama and the Aigle, as her own report and the Admiralty's plan of 1913 place her; the French lists make her twenty-seventh, her journal twenty-third.",
+    guns: "Collingwood's list, James and Ferrer make her a 74; modern counts give her 76 pieces, ten of them obusiers, which may explain later Spanish ratings of 80 and 84.",
+  },
   "swiftsure-fr": {
+    place:
+      "Her captain and the Aigle's lieutenant put her directly astern of the Aigle; with the Montañés counted ahead of her she is twenty-sixth, twenty-fifth in the French lists and twenty-seventh in Ferrer.",
     casualties:
-      "Her captain, Villemadrin, gave 260 to 300 killed and wounded together, close to Fraser's 255; apart from a few officers, no split between killed and wounded has been found.",
+      "Desbrière's table gives 68 killed and 123 wounded but names no source, and its total falls well below her captain's estimate of 260 to 300 killed and wounded together.",
   },
   argonaute: {
     place:
-      "Her own officers put her next astern of the French Swiftsure; Troude and Ferrer make her twenty-eighth, behind the Montañés and Argonauta, two Spanish ships reported to leeward of the line.",
-    casualties:
-      "Her captain's report and her officers' later account give only totals, 190 and 185 killed and wounded; no period split has been found.",
+      "Her own officers put her next astern of the French Swiftsure; with the Montañés counted ahead of her she is twenty-seventh, twenty-sixth in James and Desbrière, twenty-eighth in Troude and Ferrer.",
     afterwards:
       "Two accounts conflict: modern registers have her exchanged with Spain for the Vencedor in December 1806, James among Rosily's ships seized by the Spaniards at Cádiz in June 1808.",
-  },
-  montanes: {
-    place:
-      "Her journal says she reached the gap astern of the Algésiras, but French and British evidence puts her to leeward near the Argonauta; Ferrer's twenty-fourth only repeats the order set on 6 October.",
-    guns: "Collingwood's list, James and Ferrer make her a 74; modern counts give her 76 pieces, ten of them obusiers, which may explain later Spanish ratings of 80 and 84.",
   },
   argonauta: {
     guns: "Rated an 80 by Ferrer, Collingwood's list and James; the French line of battle of 6 October calls her an 84, as does Troude's list of the line.",

@@ -201,6 +201,7 @@ export function FleetPassLab() {
         const aheadEye = new Vector3();
         const aheadTarget = new Vector3();
         let lastP = 0;
+        let primeMs = 0;
         let dir = 1;
         let frameNo = 0;
         // A recording of every ship, frame by frame (`record`).
@@ -333,6 +334,20 @@ export function FleetPassLab() {
         draw(0);
         await chart.warm();
         if (cancelled) return;
+        // The drawings' atlas written once in idle slices of at most 4 ms
+        // before the reader comes (in the scene: while scene 2 is read).
+        if (sprites) {
+          const t0 = performance.now();
+          while (!sprites.atlas.prime(4)) {
+            await new Promise<void>((r) =>
+              "requestIdleCallback" in window
+                ? requestIdleCallback(() => r(), { timeout: 100 })
+                : setTimeout(r, 0),
+            );
+            if (cancelled) return;
+          }
+          primeMs = performance.now() - t0;
+        }
 
         const jump = (p: number) => {
           const st = tl.scrollTrigger;
@@ -361,6 +376,7 @@ export function FleetPassLab() {
           stats: chart.stats,
           sprites: sprites?.stats ?? null,
           ids: fleet.ids,
+          primeMs: () => primeMs,
           pin: {
             base: st ? st.start / window.innerHeight : 0,
             length: PASS_LENGTH,
@@ -578,6 +594,7 @@ declare global {
       stats: ChartStats;
       sprites: SpriteStats | null;
       ids: string[];
+      primeMs: () => number;
       pin: { base: number; length: number; interludes: never[] };
       scrollFor: (p: number) => number;
       progress: () => number;

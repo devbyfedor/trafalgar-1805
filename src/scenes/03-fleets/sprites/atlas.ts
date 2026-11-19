@@ -67,32 +67,54 @@ export class SpriteAtlas {
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    // Every layer cleared once now, on the GPU, while the page loads: the
-    // first writes into a layer otherwise land in the reader's frames.
-    const fb = gl.createFramebuffer();
-    if (fb) {
-      const prev = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
-      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fb);
-      gl.clearColor(0, 0, 0, 0);
-      for (let l = 0; l < layers; l++) {
-        gl.framebufferTextureLayer(
-          gl.DRAW_FRAMEBUFFER,
-          gl.COLOR_ATTACHMENT0,
-          tex,
-          0,
-          l,
-        );
-        gl.clear(gl.COLOR_BUFFER_BIT);
-      }
-      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, prev);
-      gl.deleteFramebuffer(fb);
-      // three's cached clear colour and bindings no longer hold.
-      renderer.resetState();
-    }
     this.texture = new ExternalTexture(tex);
     this.layerSize = new Array(layers).fill(-1);
     this.free = CELLS.map(() => []);
     this.used = CELLS.map(() => 0);
+  }
+
+  private primed = 0;
+  private zeros: Uint8Array | null = null;
+
+  /**
+   * Writes the atlas's storage once with nothing, a strip of rows at a
+   * time (`budgetMs` a call), while the page loads: the first writes into a
+   * layer otherwise land in the reader's frames (on the first pass over the
+   * flight, the chart's GPU p95 rose from 5 to 11 ms). Not by clearing it
+   * as a framebuffer, which made the GPU process keep a second copy (about
+   * 96 MB more). Returns true once every layer is written.
+   */
+  prime(budgetMs: number): boolean {
+    const gl = this.gl;
+    const rows = 128;
+    const total = (ATLAS / rows) * this.layers;
+    if (this.primed >= total) return true;
+    if (!this.zeros) this.zeros = new Uint8Array(ATLAS * rows * 4);
+    const t0 = performance.now();
+    this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, this.glTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    while (this.primed < total && performance.now() - t0 < budgetMs) {
+      const layer = Math.floor(this.primed / (ATLAS / rows));
+      const y = (this.primed % (ATLAS / rows)) * rows;
+      gl.texSubImage3D(
+        gl.TEXTURE_2D_ARRAY,
+        0,
+        0,
+        y,
+        layer,
+        ATLAS,
+        rows,
+        1,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        this.zeros,
+      );
+      this.primed++;
+    }
+    if (this.primed >= total) this.zeros = null;
+    return this.primed >= total;
   }
 
   /** The video memory of the texture's storage, bytes. */

@@ -526,6 +526,7 @@ if (MODES.has("vram")) {
   const s = await page.evaluate(() => ({
     sprites: { ...window.__pass.sprites },
     gpuMB: window.__pass.stats.gpuMB,
+    primeMs: window.__pass.primeMs?.() ?? 0,
   }));
   await page.close();
   const bare = await open("&nosprites");
@@ -542,7 +543,7 @@ if (MODES.has("vram")) {
     sprites: s.sprites,
   };
   console.log(
-    `\nvram at p ${p}: the atlas ${s.sprites.atlasMB} MB allocated, cells in use ${s.sprites.cellsUsed.join("/")} (48/96/192/432); the chart's estimate ${s.gpuMB} MB (without the drawings ${sb} MB); the GPU process (Windows counters): with ${withSprites ? JSON.stringify(withSprites) : "-"}, without ${without ? JSON.stringify(without) : "-"}`,
+    `\nvram at p ${p}: the atlas ${s.sprites.atlasMB} MB allocated (written once in ${(s.primeMs ?? 0).toFixed(0)} ms of idle slices at load), cells in use ${s.sprites.cellsUsed.join("/")} (48/96/192/432); the chart's estimate ${s.gpuMB} MB (without the drawings ${sb} MB); the GPU process (Windows counters): with ${withSprites ? JSON.stringify(withSprites) : "-"}, without ${without ? JSON.stringify(without) : "-"}`,
   );
 }
 

@@ -733,6 +733,80 @@ function lantern(g: Gfx, base: V3, big: boolean): void {
 
 // ---- The bow and the head ---------------------------------------------------
 
+/**
+ * The figurehead as a small toned silhouette: a figure leaning forward
+ * along the knee, her head and shoulders over the trailboards, lit on the
+ * sun's side and shaded on the other (A2 part 1's review, S1). A type with
+ * a group (the Trinidad's Holy Trinity) carries three figures, the middle
+ * one highest.
+ */
+function figure(g: Gfx, x: number, y: number, hgt: number, zs: number): void {
+  const ctx = g.ctx;
+  const L = g.L;
+  const spec = g.type.figure;
+  const scale = spec?.scale ?? 1;
+  const H = Math.max(1.6, hgt) * scale;
+  const side = Math.sign(zs) || 1;
+  const lean = 0.45;
+  const one = (dx: number, dz: number, k: number) => {
+    const h = H * k;
+    const base: V3 = [x + dx - 0.35 * k, y - h * 0.5, dz];
+    const up = (t: number, w: number): V3 => [
+      base[0] + lean * h * t,
+      base[1] + h * t,
+      dz + w,
+    ];
+    // The body: broad at the base (the drapery), narrower at the shoulders.
+    const body = g.pts([
+      up(0, -0.45 * k),
+      up(0.45, -0.38 * k),
+      up(0.78, -0.3 * k),
+      up(0.84, 0),
+      up(0.78, 0.3 * k),
+      up(0.45, 0.38 * k),
+      up(0, 0.45 * k),
+    ]);
+    const lit = g.fill(
+      "hull",
+      tone(L, g.type.paint.figurehead, norm([0.7, 0.3, side * 0.6])),
+    );
+    const shade = g.fill(
+      "hull",
+      tone(L, g.type.paint.figurehead, norm([0.2, 0.1, -side * 0.9])),
+    );
+    wash(ctx, body, lit, 0.3);
+    // Its far half in shade.
+    const half = g.pts([
+      up(0, -side * 0.45 * k),
+      up(0.45, -side * 0.38 * k),
+      up(0.78, -side * 0.3 * k),
+      up(0.84, 0),
+      up(0, 0),
+    ]);
+    wash(ctx, half, shade, 0.2);
+    ink(ctx, body, L.ink, g.pen(0.45), 0.8, true);
+    // The head.
+    const c = g.P.p(up(0.95, 0));
+    const r = Math.max(0.7, 0.2 * k * g.k * (H / 2.6));
+    ctx.beginPath();
+    ctx.arc(c[0], c[1], r, 0, Math.PI * 2);
+    ctx.fillStyle = lit;
+    ctx.fill();
+    ctx.lineWidth = g.pen(0.4);
+    ctx.strokeStyle = L.ink;
+    ctx.globalAlpha = 0.8;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  };
+  if (spec?.group) {
+    one(-0.5, -side * 0.55, 0.82);
+    one(-0.5, side * 0.55, 0.82);
+    one(0, 0, 1);
+  } else {
+    one(0, 0, 1);
+  }
+}
+
 function bowItems(g: Gfx): void {
   const h = g.hull;
   const spec = h.spec;
@@ -836,28 +910,9 @@ function bowItems(g: Gfx): void {
         ink(ctx, g.pts(pts), railCol, g.pen(0.75), 1);
       }
     }
-    // The figure: a pale carved knot under the bowsprit.
-    const f = g.P.p([figX, figY, 0]);
-    const rx = 0.75 * g.k;
-    const ry = (figH / 2) * g.k;
-    ctx.beginPath();
-    ctx.ellipse(
-      f[0],
-      f[1],
-      Math.max(0.8, rx),
-      Math.max(1, ry),
-      0,
-      0,
-      Math.PI * 2,
-    );
-    ctx.fillStyle = g.fill(
-      "hull",
-      tone(L, paint.figurehead, norm([0.6, 0.2, Math.sign(zs) * 0.7])),
-    );
-    ctx.fill();
-    ctx.lineWidth = g.pen(0.5);
-    ctx.strokeStyle = L.ink;
-    ctx.stroke();
+    // The figure: a carved figure leaning out along the knee, toned by the
+    // light (a group of three for a type that carried one).
+    figure(g, figX, figY, figH, zs);
   });
 
   // Catheads, with the anchors catted under them.

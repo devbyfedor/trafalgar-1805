@@ -2,11 +2,21 @@ import {
   BRITISH_APPROACH,
   BRITISH_DAWN,
   BRITISH_FORENOON,
+  BRITISH_PAINT,
   BRITISH_THREE_DECKER,
+  BRITISH_TWO_DECK_APPROACH,
+  BRITISH_TWO_DECK_DAWN,
+  BRITISH_TWO_DECK_FORENOON,
 } from "./fleet";
-import { FRENCH_74, FRENCH_DAWN, FRENCH_FORENOON } from "./french";
-import type { PaintKind } from "./paints";
-import type { LookType, Moment } from "./types";
+import {
+  FRENCH_74,
+  FRENCH_DAWN,
+  FRENCH_FORENOON,
+  FRENCH_PAINT,
+} from "./french";
+import { inPaint, type PaintKind, SPANISH_PAINT } from "./paints";
+import { type Nation, ROSTER } from "./roster";
+import type { LookPaint, LookType, Moment } from "./types";
 
 /**
  * Scene 3's drawings by type (the brief's `<concept>`: one drawing per
@@ -45,10 +55,16 @@ export const LIT_SIDE: Record<Side, { dawn: number; forenoon: number }> = {
   allied: { dawn: 300, forenoon: 140 },
 };
 
-const FRENCH: Moments = {
+export const FRENCH: Moments = {
   dawn: FRENCH_DAWN,
   forenoon: FRENCH_FORENOON,
   approach: FRENCH_FORENOON,
+};
+
+export const BRITISH_TWO_DECK: Moments = {
+  dawn: BRITISH_TWO_DECK_DAWN,
+  forenoon: BRITISH_TWO_DECK_FORENOON,
+  approach: BRITISH_TWO_DECK_APPROACH,
 };
 
 export const CATALOG: Entry[] = [
@@ -80,4 +96,31 @@ const ALIAS: Record<string, string> = {
 export function entryOf(id: string | null | undefined): Entry {
   const key = ALIAS[id ?? ""] ?? id ?? "";
   return CATALOG.find((e) => e.id === key) ?? CATALOG[0];
+}
+
+const BASE: Record<Nation, LookPaint> = {
+  british: BRITISH_PAINT,
+  french: FRENCH_PAINT,
+  spanish: SPANISH_PAINT,
+};
+
+/**
+ * A ship of the line as the roster dresses her: her drawing, in her paint,
+ * with her own fleet's moments (a hull taken from another nation sails as
+ * her captors' ships do). Null if her drawing is not in the catalogue.
+ */
+export function shipLook(
+  id: string,
+): { entry: Entry; type: LookType; side: Side; moments: Moments } | null {
+  const r = ROSTER[id];
+  if (!r) return null;
+  const entry = CATALOG.find((e) => e.id === r.drawing);
+  if (!entry) return null;
+  const base = r.nation ? BASE[r.nation] : entry.type.paint;
+  const type = r.paint ? inPaint(entry.type, r.paint, base) : entry.type;
+  if (r.nation === "british")
+    return { entry, type, side: "british", moments: BRITISH_TWO_DECK };
+  if (r.nation === "french" && entry.side === "allied")
+    return { entry, type, side: "allied", moments: FRENCH };
+  return { entry, type, side: entry.side, moments: entry.moments };
 }

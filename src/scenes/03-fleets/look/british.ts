@@ -275,7 +275,9 @@ export const BRITISH_64: LookType = {
       rail: { y: 4.72, riseAft: 1.4, riseFwd: 0.5 },
       forecastle: { endX: 36.5, rail: 0.62 },
       quarterdeck: { startX: 22.2, rail: 0.53 },
-      poop: { startX: 8.8, rail: 0.8 },
+      // A short poop to about 0.2 L (the Polyphemus's deck plans, 0.19 L;
+      // the rail's drift at about 0.22 L on all three classes; item 5).
+      poop: { startX: 9.6, rail: 0.8 },
       tiers: [
         {
           id: "lower",

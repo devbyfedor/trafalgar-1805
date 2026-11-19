@@ -1,6 +1,6 @@
 # Ship forms for scene 3: the Santísima Trinidad, the four-decker
 
-Scene 3 research, session 49 (19 November 2026), A2 part 2. Status: **second draft**, not yet checked independently. It follows the method of `../ship-forms.md`, `spanish-74.md` and `spanish-three-decker.md`. What was not found in the time is written as not found.
+Scene 3 research, session 49 (19 November 2026), A2 part 2. Status: **final draft**, not yet checked independently. It follows the method of `../ship-forms.md`, `spanish-74.md` and `spanish-three-decker.md`. About two and a half hours of work; what was not found in that time is written as not found.
 
 What is here: the dimensions, heights, ports, decks, section, plan, stern, head, channels and rig of the Santísima Trinidad as she was after her conversion to four tiers of guns, for the 3D drawing.
 

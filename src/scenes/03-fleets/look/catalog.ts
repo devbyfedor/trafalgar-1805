@@ -23,8 +23,10 @@ import {
   SPANISH_DAWN,
   SPANISH_FORENOON,
   SPANISH_FORENOON_TOPGALLANTS,
+  TRINIDAD_FORENOON,
 } from "./spanish-moments";
 import { RAYO, SPANISH_THREE_DECKER } from "./spanish3";
+import { TRINIDAD } from "./trinidad";
 import type { LookPaint, LookType, Moment } from "./types";
 
 /**
@@ -124,6 +126,17 @@ export const CATALOG: Entry[] = [
     side: "allied",
     moments: FRENCH,
     paints: ["double", "broad-red", "black"],
+  },
+  {
+    id: "four-decker",
+    type: TRINIDAD,
+    side: "allied",
+    moments: {
+      dawn: SPANISH_DAWN,
+      forenoon: TRINIDAD_FORENOON,
+      approach: TRINIDAD_FORENOON,
+    },
+    paints: ["trinidad-red", "trinidad-yellow"],
   },
   {
     id: "spanish-three-decker",

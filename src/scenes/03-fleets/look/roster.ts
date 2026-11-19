@@ -119,7 +119,6 @@ export const ROSTER: Record<string, ShipLook> = {
   heros: { drawing: "french-74", paint: "black", why: BADCOCK },
   "santisima-trinidad": {
     drawing: "four-decker",
-    paint: "trinidad-red",
     why: "Badcock's four red bands with white ribbons (medium-low); the other reading in the lab for the owner",
   },
   bucentaure: {

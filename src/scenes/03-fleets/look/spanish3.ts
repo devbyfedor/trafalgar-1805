@@ -1,6 +1,7 @@
 import { buildSpec, type HullFigures } from "./build";
 import { SPANISH_PAINT } from "./paints";
-import { MONTANES, scaledMontanes } from "./spanish";
+import type { MastTable } from "./rigs";
+import { scaledMontanes } from "./spanish";
 import type { LookType } from "./types";
 
 /**
@@ -10,6 +11,45 @@ import type { LookType } from "./types";
  * two-decker raised to three decks in 1804. Every figure not found is a
  * licence named in docs/decisions.md, "Scene 3, stage A, A2 part 2".
  */
+
+/**
+ * The Santa Ana's own masting table, as reduced after her trials by the
+ * royal order of 8 April 1785 (Juan-García Aguado 2020, pp. 158–159, found
+ * by the Trinidad's checker; forms/four-decker.check.md item 26, ruling
+ * R5): pies de Burgos at 0.2786 m, mastheads where the table gives them,
+ * the others in the same proportion; each topmast's fid at the foot of the
+ * masthead below, as the Spanish table of the 74. It serves her class and
+ * the Trinidad, whose breadth was hers (58 pies).
+ */
+export const SANTA_ANA_MASTS: Record<"fore" | "main" | "mizzen", MastTable> = {
+  fore: {
+    lower: 36.22,
+    topmast: 21.17,
+    topgallant: 14.49,
+    heads: { lower: 4.48, topmast: 2.35 },
+    pole: 5.3,
+    block: 0,
+    yards: { course: 29.25, topsail: 22.57, topgallant: 15.42, royal: 10.17 },
+  },
+  main: {
+    lower: 39.33,
+    topmast: 22.94,
+    topgallant: 15.74,
+    heads: { lower: 4.76, topmast: 2.55 },
+    pole: 5.76,
+    block: 0,
+    yards: { course: 33.15, topsail: 25.21, topgallant: 17.04, royal: 11.14 },
+  },
+  mizzen: {
+    lower: 26.75,
+    topmast: 15.97,
+    topgallant: 10.8,
+    heads: { lower: 3.3, topmast: 1.8 },
+    pole: 3.9,
+    block: 0,
+    yards: { course: 21.75, topsail: 17.55, topgallant: 11.89 },
+  },
+};
 
 // ---- The Santa Ana class ----------------------------------------------------
 
@@ -129,42 +169,38 @@ const SANTA_ANA_HULL: HullFigures = {
  * stern under a great horseshoe arch, three tiers of lights, an open
  * balcony at the foot
  * of each of the upper two; quarter galleries of three tiers; a crowned
- * lion. No masting of the class was found: the Montañés's Spanish table
- * of 1806 scaled by 1.11, the 112's length and breadth over the 74's (a
- * licence, the check's ruling R8).
+ * lion. Her masts and yards are the Santa Ana's own table, as reduced in
+ * 1785 (found by the Trinidad's checker).
  */
 export const SPANISH_THREE_DECKER: LookType = {
   id: "spanish-three-decker",
   label: "Spanish three-decker (the Santa Ana class)",
   spec: buildSpec(SANTA_ANA_HULL, {
-    // The Montañés's Spanish table of 1806 scaled by 1.11, the 112's length
-    // and breadth over the 74's (item 12, ruling R8 of the check).
-    tables: {
-      fore: scaledMontanes(MONTANES.fore, 1.11),
-      main: scaledMontanes(MONTANES.main, 1.11),
-      mizzen: scaledMontanes(MONTANES.mizzen, 1.11),
-    },
+    // The Santa Ana's own table (above), in place of the Montañés's scaled
+    // by 1.11 that the class's check proposed before it was found.
+    tables: SANTA_ANA_MASTS,
     // Measured on the stumps (item 12); upright; the steps as the
     // Victory's for her draught (a licence).
     places: {
-      fore: { x: 51.5, deckY: 6.0, heelY: -4.9, rakeDeg: 0.3 },
-      main: { x: 24.9, deckY: 6.0, heelY: -5.0, rakeDeg: 0.3 },
+      fore: { x: 51.5, deckY: 6.0, heelY: -5.2, rakeDeg: 0.3 },
+      main: { x: 24.9, deckY: 6.0, heelY: -5.3, rakeDeg: 0.3 },
       mizzen: { x: 9.45, deckY: 8.6, heelY: 2.0, rakeDeg: 0.3 },
     },
     // Steeved about 31° on the draught (item 12, ruling R4).
-    // The table's bowsprit 24.3 m, three quarters outboard; jib-boom 15.9 m;
-    // gaff 15.3 m, spanker boom 18.6 m (item 12).
+    // The table's bowsprit 22.59 m, three quarters outboard, and jib-boom
+    // 16.16 m; the gaff and boom the Montañés's scaled by 1.11 (not in the
+    // Santa Ana's table).
     bowsprit: {
       heelX: 57.4,
       heelY: 8.0,
       steeveDeg: 31,
-      length: 24.3 * 0.75,
+      length: 22.59 * 0.75,
       diameter: 0.98,
-      jibBoom: [15.9, 5.8],
+      jibBoom: [16.16, 5.8],
       flyingJibBoom: [13.1, 7.0],
     },
     spanker: {
-      gaffThroatY: 24.6,
+      gaffThroatY: 25.6,
       gaffLength: 15.3,
       boomY: 12.4,
       boomLength: 18.6,
@@ -305,9 +341,9 @@ export const RAYO: LookType = {
     },
     {
       tables: {
-        fore: scaledMontanes(MONTANES.fore, 1.11 * 0.98),
-        main: scaledMontanes(MONTANES.main, 1.11 * 0.98),
-        mizzen: scaledMontanes(MONTANES.mizzen, 1.11 * 0.98),
+        fore: scaledMontanes(SANTA_ANA_MASTS.fore, 0.98),
+        main: scaledMontanes(SANTA_ANA_MASTS.main, 0.98),
+        mizzen: scaledMontanes(SANTA_ANA_MASTS.mizzen, 0.98),
       },
       places: {
         fore: { x: 0.88 * LR, deckY: 5.6, heelY: -5.2, rakeDeg: 0.3 },

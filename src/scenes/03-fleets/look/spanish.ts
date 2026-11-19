@@ -511,30 +511,36 @@ export const SPANISH_80: LookType = {
       // aft; the lower sills 2.25 m at the aftmost port and 1.9 m at the
       // foremost against 1.79 m amidships (item 18).
       sheer: { lowX: 28, riseAft: 1.3, riseFwd: 0.8 },
-      rail: { y: 5.3, riseAft: 0.5, riseFwd: 0.6 },
+      // The waist's top +5.3 m, the quarterdeck rail +6.45 to +6.5 m, the
+      // forecastle's +6.2 to +6.6 m, the poop's +7.8 m, the taffrail +9.15 m
+      // (item 18, corrected by the check).
+      rail: { y: 5.3, riseAft: 0.9, riseFwd: 0.6 },
       forecastle: { endX: 39.0, rail: 0.85 },
       quarterdeck: { startX: 22.6, rail: 1.15 },
-      poop: { startX: 12.8, rail: 2.45 },
+      poop: { startX: 12.8, rail: 2.2 },
       tiers: [
         {
+          // The plan's battery 1.79 m amidships, the port line rising at
+          // both ends: 2.15 m at the aftmost port, about 2.3 m at the
+          // foremost (item 18, corrected by the check).
           id: "lower",
           ports: 15,
-          sill: 1.79,
+          sill: 1.8,
           port: [1.07, 0.9],
           first: 4.6,
           last: 50.9,
           band: [0.08, 0.3, 0.3],
-          rise: { riseAft: 0.52, riseFwd: 0.2 },
+          rise: { riseAft: 0.42, riseFwd: 0.65 },
         },
         {
           id: "upper",
           ports: 16,
-          sill: 3.8,
-          port: [0.92, 0.75],
+          sill: 3.85,
+          port: [0.92, 0.8],
           first: 3.0,
           last: 52.5,
           band: [0.06, 0.26, 0.2],
-          rise: { riseAft: 0.52, riseFwd: 0.2 },
+          rise: { riseAft: 0.42, riseFwd: 0.65 },
           // As the Spanish 74's (the 1785 model, Berlinguero): open squares.
           open: "all",
         },
@@ -634,14 +640,15 @@ export const SPANISH_80: LookType = {
     bulwark: 1.45,
   },
   /**
-   * Two tiers, an open gallery before each, seen edge-on in the profile
-   * (item 23, low); the lights a tier across the stern not shown: seven, as
-   * the Spanish 74's (a licence).
+   * The Neptuno's plans in the Museo Naval: a horseshoe arch over two tiers
+   * of about eight lights, one balustrade right across the stern between
+   * them, drawn as one open gallery before the upper tier, as on the
+   * Montañés (item 23, the check's ruling R9; low for the gallery).
    */
   stern: {
     tiers: [
-      { y0: 4.45, y1: 5.5, lights: 7, balcony: true },
-      { y0: 6.85, y1: 7.6, lights: 7, balcony: true },
+      { y0: 4.4, y1: 5.4, lights: 8 },
+      { y0: 6.7, y1: 7.5, lights: 8, balcony: true },
     ],
     counter: [2.6, 3.9],
     lanterns: 3,

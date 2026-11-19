@@ -1,6 +1,6 @@
 import { buildSpec } from "./build";
 import { inPaint, SPANISH_PAINT } from "./paints";
-import type { MastTable } from "./rigs";
+import { SANTA_ANA_MASTS } from "./spanish3";
 import type { LookType } from "./types";
 
 /**
@@ -14,42 +14,6 @@ import type { LookType } from "./types";
  */
 
 const L4 = 61.4;
-
-/** The Victory's spar table (Steel's 100-gun ship; scene 1), metres. */
-const VICTORY: Record<"fore" | "main" | "mizzen", MastTable> = {
-  fore: {
-    lower: 31.55,
-    topmast: 19.15,
-    topgallant: 9.45,
-    yards: { course: 27.15, topsail: 19.66, topgallant: 13.11, royal: 9.75 },
-  },
-  main: {
-    lower: 35.66,
-    topmast: 21.34,
-    topgallant: 10.67,
-    yards: { course: 31.19, topsail: 22.25, topgallant: 14.86, royal: 10.97 },
-  },
-  mizzen: {
-    lower: 30.89,
-    topmast: 15.85,
-    topgallant: 7.92,
-    yards: { course: 19.66, topsail: 14.94, topgallant: 9.98 },
-  },
-};
-
-function scaled(t: MastTable, k: number): MastTable {
-  return {
-    lower: t.lower * k,
-    topmast: t.topmast * k,
-    topgallant: t.topgallant * k,
-    yards: {
-      course: t.yards.course * k,
-      topsail: t.yards.topsail * k,
-      topgallant: t.yards.topgallant * k,
-      royal: t.yards.royal ? t.yards.royal * k : undefined,
-    },
-  };
-}
 
 /** Ports a side along a tier, evenly from `a` to `b`. */
 function row(n: number, a: number, b: number): number[] {
@@ -85,21 +49,22 @@ const TRINIDAD_HULL: LookType = {
       sternOverhang: 4.5,
       stemOverhang: 2.2,
       sheer: { lowX: 31, riseAft: 1.3, riseFwd: 1.1 },
-      // The fourth tier's bulwark on the side platforms along the waist
-      // about +8.8 m; the quarterdeck rail about +9.5 m and the forecastle's
-      // +9.3 m, stepping up from it with scrolls; the poop rail +10.3 m at
-      // its fore end, rising aft; the taffrail about +12.5 m (item 4). The
+      // The waist's top on the side platforms about +8.5 m; the
+      // quarterdeck's top rail +9.7 m, stepping down before the waist's
+      // scroll to about +9.05 m; the forecastle's from +8.8 m aft to +9.35 m
+      // at its front; the poop rail about +10.4 m at its fore end, rising
+      // aft; the taffrail about +12.5 m (item 4, corrected by the check). The
       // poop to the mizzen, the quarterdeck to 0.46 L, the waist's opening
       // between the side platforms to 0.74 L (item 6).
-      rail: { y: 8.8, riseAft: 1.8, riseFwd: 0.6 },
-      quarterdeck: { startX: 0.46 * L4, rail: 0.7 },
-      forecastle: { endX: 0.74 * L4, rail: 0.35 },
-      poop: { startX: 10.8, rail: 0.63 },
+      rail: { y: 8.46, riseAft: 1.8, riseFwd: 0.7 },
+      quarterdeck: { startX: 0.46 * L4, rail: 0.65 },
+      forecastle: { endX: 0.74 * L4, rail: 0.17 },
+      poop: { startX: 10.8, rail: 1.04 },
       tiers: [
         {
           id: "lower",
           ports: 16,
-          sill: 1.6,
+          sill: 1.67,
           port: [1.05, 0.95],
           first: 4.5,
           last: 56.0,
@@ -110,7 +75,7 @@ const TRINIDAD_HULL: LookType = {
         {
           id: "middle",
           ports: 17,
-          sill: 3.8,
+          sill: 3.87,
           port: [0.98, 0.92],
           first: 3.0,
           last: 58.0,
@@ -121,7 +86,7 @@ const TRINIDAD_HULL: LookType = {
         {
           id: "upper",
           ports: 18,
-          sill: 5.9,
+          sill: 5.97,
           port: [0.86, 0.78],
           first: 1.0,
           last: 59.0,
@@ -131,13 +96,20 @@ const TRINIDAD_HULL: LookType = {
           open: "all",
         },
         {
+          // The plan's 14 ports and 3 poop openings a side, which hold the
+          // 34 pieces of 1805 (the check's ruling R6): three under the poop,
+          // four on the quarterdeck, five along the waist (the howitzers),
+          // five on the forecastle.
           id: "fourth",
           ports: 17,
-          sill: 7.9,
-          port: [0.72, 0.52],
-          first: 1.6,
-          last: 56.4,
-          xs: row(17, 1.6, 56.4),
+          sill: 7.85,
+          port: [0.72, 0.5],
+          first: 2.5,
+          last: 59.6,
+          xs: [
+            2.5, 5.5, 8.5, 12.6, 16.1, 19.6, 23.1, 30.3, 33.8, 37.4, 40.9, 44.5,
+            47.6, 50.6, 53.4, 57.4, 59.6,
+          ],
           band: [0.04, 0.24, 0.15],
           rise: SILL4,
           open: "all",
@@ -172,9 +144,9 @@ const TRINIDAD_HULL: LookType = {
       // The main and fore channels at the foot of the fourth tier's ports,
       // the mizzen's at the top of the side by the poop (item 11).
       channels: {
-        fore: [7.6, 45.3, 54.5],
-        main: [7.6, 19.4, 26.3],
-        mizzen: [9.6, 3.2, 10.6],
+        fore: [7.67, 45.3, 54.5],
+        main: [7.67, 13.5, 26.6],
+        mizzen: [9.67, 3.2, 10.6],
       },
       cathead: { x: 59.0, y: 10.1 },
       boats: { startX: 28.5, endX: 39.5, rise: 0.5 },
@@ -182,13 +154,8 @@ const TRINIDAD_HULL: LookType = {
       lanterns: 3,
     },
     {
-      // Not found: the Victory's spar table scaled by the breadths' ratio,
-      // 1.04, as the other drawings (item 12, a licence).
-      tables: {
-        fore: scaled(VICTORY.fore, 1.04),
-        main: scaled(VICTORY.main, 1.04),
-        mizzen: scaled(VICTORY.mizzen, 1.04),
-      },
+      // The Santa Ana's own table, the breadth hers (the check's ruling R5).
+      tables: SANTA_ANA_MASTS,
       // Measured on the plan, each at the fore end of its channel, upright
       // ("en candela"; item 12).
       places: {
@@ -196,15 +163,15 @@ const TRINIDAD_HULL: LookType = {
         main: { x: 26.6, deckY: 7.3, heelY: -5.9, rakeDeg: 0 },
         mizzen: { x: 10.8, deckY: 9.4, heelY: -4.6, rakeDeg: 0 },
       },
-      // Steeved 28° on the plan; 7/11 of the main mast by the Spanish rule,
-      // three quarters of it outboard (item 12).
+      // Steeved 28° on the plan; the Santa Ana's table's 22.59 m, three
+      // quarters of it outboard, and jib-boom 16.16 m (the check).
       bowsprit: {
         heelX: 60.4,
         heelY: 9.0,
         steeveDeg: 28,
-        length: ((35.66 * 1.04 * 7) / 11) * 0.75,
+        length: 22.59 * 0.75,
         diameter: 1.0,
-        jibBoom: [17.4, 6.2],
+        jibBoom: [16.16, 6.0],
         flyingJibBoom: [13.9, 7.3],
       },
       spanker: {

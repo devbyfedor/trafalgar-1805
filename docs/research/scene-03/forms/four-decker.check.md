@@ -21,7 +21,7 @@ I looked again at the model photograph and the 2011 details. I added a source th
 
 Units: pie de Burgos 0.2786 m (12 pulgadas; 1 pulgada 12 líneas); English foot 0.3048 m. Heights are above the load waterline (LWL) amidships. On the slide, x and y are pixels; the after perpendicular (AP) is at x ≈ 293 and 10.14–10.16 px make a metre. Verdicts: confirmed, corrected, disputed, not re-checked.
 
-Summary: 58 claims checked. 40 confirmed (twelve of them with a minor correction or an addition), 14 corrected, 2 disputed, 2 not re-checked. The plan's dimensions, the counts of the first two tiers, the section and the plan reproduce well:
+Summary: 58 claims checked. 40 confirmed (fourteen of them with a minor correction or an addition), 14 corrected, 2 disputed, 2 not re-checked. The plan's dimensions, the counts of the first two tiers, the section and the plan reproduce well:
 - the section within 0.01–0.015;
 - the plan within 0.01, and 0.03 at one station near the stem.
 
@@ -132,7 +132,7 @@ What changes the drawing:
     - Fore channel: x ≈ 751 to 848 (45.2 to 54.8 m), confirmed.
     - Mizzen channel: x ≈ 329 to 393, confirmed.
     - A first rate's main channel is usually longer than her fore channel. The Santa Ana class's measure 12.2 and 9.6 m (`spanish-three-decker.md` item 11).
-23. Item 12 and B5, the masts' places and rakes: confirmed, to ±0.5 m.
+23. Item 12 and B5, the masts' places and rakes: confirmed, with a minor correction to the error: about ±0.5 m for all three masts, not ±0.3 m for the main and fore.
     - Through every band of height, vertical lines run at x ≈ 558, 564 and 569–570 (main), 394–411 (mizzen) and 842–854 (fore). The frame stations, every 27 px, make the reading uncertain by about 5 px.
     - The rakes are as printed [fg-2011 p. 28]: mizzen 1/1065, main 1/1820, fore −1/174. The master frame's own vertical leans −1/1610, so these are drawing errors: the masts are upright.
 24. Item 12, the bowsprit: confirmed at 28°.
@@ -194,7 +194,7 @@ What changes the drawing:
     - The 1805 list's tonnage equals the plan's.
     - The US note's 204 8/10 ft is 62.42 m, 1.6% over 61.44 m.
     - The 3:1000 stretch is on p. 27.
-35. A3: confirmed.
+35. A3: confirmed, with a minor correction to the citations of Aragón Martín.
     - González-Aller p. 57 and Three Decks' dates are as quoted: new masts in 1776, the docking of 14 March 1778, La Carraca from 7 August 1778, a new main mast in 1781–82, the order of 10 January 1797 "adding 2 ft. of beam", and the careens of 1803 and 1805.
     - Aragón Martín puts the lowered cabin, the false keel and the lowered decks after the trials of 1770, and the four-decker's conversion and the sheathing-out on his p. 43.
 36. A4: confirmed, with additions.
@@ -264,6 +264,8 @@ What changes the drawing:
     - A1: the Spanish Wikipedia's keel and depth as built differ slightly.
     - D4: "cabezas" are the ends of the tier.
     - B4: the stations are 27.3 px apart.
+    - B5: the masts' places carry about ±0.5 m.
+    - A3–A4: Aragón Martín's conversion, sheathing-out and 136 pieces are on his p. 43; he puts the lowered cabin after the trials of 1770.
 
 ## Disputes
 

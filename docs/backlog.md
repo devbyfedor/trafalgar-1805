@@ -112,3 +112,12 @@ From `docs/reviews/scene-03/a2-part2-look.md` (one reviewer, on the screenshots 
 - **C3.** At dawn the Spanish crossed topgallant yards read as crosses at 40–120 px: draw the furled topgallants as a visible pale roll on the yard.
 - **C4.** The lab's frames: scene 1's Victory stands on a flat brown block (her copper below the waterline) in `lineup-one-scale.png`; `line-allied-forenoon.png` cuts its 11th and 33rd ships and their names at the right edge.
 - **C5.** The drawings make a national difference at dawn that the history does not: every French ship carries topgallants and every Spanish ship topsails alone, where the history has the French "under topsails, perhaps some with topgallants". In A3, give some French ships topsails alone.
+
+## Scene 3, the ships' look: found in A2 part 3 (session 50, 19 November 2026)
+
+Points the research and the drawing of the frigates and small craft found that this part does not take:
+- **The small craft's glyphs in scene 2 are lower than their drawings** (`docs/research/scene-03/forms/british-small-craft.md` and `french-brig.md`, item 12): the Pickle's main truck about 29.6 m against the glyph's 21.6, the cutter's about 28 against 25, the brig's about 34.4 against 24.5. Scene 2 is approved and stays; in A3/A4, where a vessel passes from her glyph to her drawing, the handover must not jump (a size at which the difference is under a pixel or two, or the glyph's height eased to the drawing's within scene 3).
+- **The Pickle's square sails on both masts.** Her ink drawing of about 1804 shows square topsails and topgallants on both masts; her log of 21-22 October handles the fore yards alone, so the drawing has them on the foremast only (her note's ruling R1). For the owner, if he prefers the picture.
+- **The Entreprenante all black.** Her model of 1805 is all black outside; the print of 1810 has the ochre bulwark band the drawing wears (R7). The alternative is one line in `look/craft.ts`.
+- **The Thémis at her size.** A 12-pounder frigate 0.90 of the French type's length; the scene's placement (A3) draws her at 0.9, the drawing otherwise the same.
+- **The frigates' and brigs' own figureheads, the Naiad's 14th port, the Phoebe's and Sirius's own lines** (each note's "Which ships"): one drawing per type.

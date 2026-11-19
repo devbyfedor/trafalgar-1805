@@ -132,3 +132,12 @@ From `docs/reviews/scene-03/a2-part3-look.md` (its helper dropped twice on the c
 - **C2.** The brig's sweep ports between the gun ports (low).
 - **C3.** A heads sheet from the bow at 11.00 (the forenoon sheet sees the figures from the quarter).
 
+
+## Scene 3, the drawings on the chart: found in A3 part 1 (session 51, 19 November 2026)
+
+What the test flight and its measurements found that this part does not take (`decisions.md`, "The drawings on the chart: built and measured"):
+- **Scene 2's crowd rule in the low views.** Low over the sea, looking along a line, scene 2's layout lays out of sight the glyphs that crowd another on screen ("the lesser ship yields", `glyphs/layout.ts`): 95–138 such fades a pass of the test flight, mostly far ships along the line of sight, which then are neither glyph nor drawing. For A4: let the glyphs overlap, nearer over farther, once the camera is low; or carry the drawings down to smaller sizes (a 24 px drawn size); or keep the rule as the chart's convention.
+- **The atlas's memory.** 96 MB of storage, about 192 MB in the GPU process once written whole (a second copy kept for updates). Set its layers by the scene's real counts in A4: four layers would halve it, a single fly-to layer and tighter cells for the pass's sizes save more.
+- **The glyph's tone against the drawing's.** At the handover a dark, side-coloured glyph gives way to a pale, hand-coloured drawing at the same size and place; a change of tone, not of size or place. For A4's eye.
+- **Not built in this part** (the method allows them; the scene needs them): the colour coming in during the descent (the engraving alone, then coloured, two images crossfaded), the light keys of the morning (two lights crossfaded), the forenoon and approach states; the haze on the drawings is the glyphs' (alpha), not the sea's tint.
+- **The test flight is not the scene's camera.** The ships at the dawn places lie loose, so it brings few of them near at once; the review at 11.00 (columns two cables apart) will want many more drawings at once: measure the plan's counts again with A3's movements and A4's camera.

@@ -180,7 +180,9 @@ async function open(extra = "") {
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
-  await page.goto(`${base}/lab/fleet-pass/?quality=${QUALITY}${extra}`);
+  await page.goto(
+    `${base}/lab/fleet-pass/?quality=${QUALITY}${process.env.EXTRA ?? ""}${extra}`,
+  );
   await page.waitForFunction(() => window.__pass?.ready === true, null, {
     timeout: 240_000,
   });
@@ -378,17 +380,22 @@ if (MODES.has("scroll")) {
       await page.evaluate(() => window.__pass.record(true, 9000));
       const gpu = await page.evaluate(() => window.__frames.start());
       const sign = Math.sign(b - a);
-      let left = Math.abs(b - a);
-      const STEP_MS = 50;
-      const each = (speed * STEP_MS) / 1000;
+      const total = Math.abs(b - a);
+      // By the clock, not by the step: each wheel turn sends what the
+      // reader's speed has covered since the last (a fixed step every 50 ms
+      // fell behind by the round trips: 180 and 470 px/s, not 300 and 800).
+      let sent = 0;
       const t0 = Date.now();
-      while (left > 0.5) {
-        const d = Math.min(each, left);
+      while (sent < total - 0.5) {
+        await page.waitForTimeout(16);
+        const due = Math.min(total, (speed * (Date.now() - t0)) / 1000);
+        const d = due - sent;
+        if (d < 1) continue;
         await page.mouse.wheel(0, sign * d * dpr);
-        left -= d;
-        await page.waitForTimeout(STEP_MS);
+        sent += d;
       }
       const secs = (Date.now() - t0) / 1000;
+      const yEnd = await page.evaluate(() => window.scrollY);
       await page.waitForTimeout(1500);
       const run = await page.evaluate(async () => {
         const rec = window.__frames;
@@ -403,7 +410,15 @@ if (MODES.has("scroll")) {
         };
       });
       const ships = await page.evaluate(() => window.__pass.record(false));
-      const sp = await page.evaluate(() => ({ ...window.__pass.sprites }));
+      const sp = await page.evaluate(() => ({
+        drawn: 0,
+        workMs: 0,
+        uploads: 0,
+        uploadMs: 0,
+        maxUploadMs: 0,
+        evicted: 0,
+        ...(window.__pass.sprites ?? {}),
+      }));
       const dt = run.frames.map((f) => f[0]).filter(Number.isFinite);
       const cpu = run.frames.map((f) => f[1]).filter(Number.isFinite);
       const g = run.frames.map((f) => f[2]).filter(Number.isFinite);
@@ -412,6 +427,8 @@ if (MODES.has("scroll")) {
         speed,
         dir,
         seconds: secs,
+        pxPerSecond: total / secs,
+        scrolledAtEnd: Math.abs(yEnd - a),
         gpuTimer: gpu,
         frames: run.frames.length,
         intervalMedian: quantile(dt, 0.5),
@@ -436,7 +453,7 @@ if (MODES.has("scroll")) {
       };
       result.scroll.push(row);
       console.log(
-        `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}); ${secs.toFixed(1)} s; drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
+        `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}); ${secs.toFixed(1)} s at ${row.pxPerSecond.toFixed(0)} px/s; drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
       );
       if (a2.examples.length)
         console.log(

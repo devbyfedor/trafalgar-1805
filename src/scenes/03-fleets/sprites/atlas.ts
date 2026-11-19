@@ -67,6 +67,28 @@ export class SpriteAtlas {
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    // Every layer cleared once now, on the GPU, while the page loads: the
+    // first writes into a layer otherwise land in the reader's frames.
+    const fb = gl.createFramebuffer();
+    if (fb) {
+      const prev = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fb);
+      gl.clearColor(0, 0, 0, 0);
+      for (let l = 0; l < layers; l++) {
+        gl.framebufferTextureLayer(
+          gl.DRAW_FRAMEBUFFER,
+          gl.COLOR_ATTACHMENT0,
+          tex,
+          0,
+          l,
+        );
+        gl.clear(gl.COLOR_BUFFER_BIT);
+      }
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, prev);
+      gl.deleteFramebuffer(fb);
+      // three's cached clear colour and bindings no longer hold.
+      renderer.resetState();
+    }
     this.texture = new ExternalTexture(tex);
     this.layerSize = new Array(layers).fill(-1);
     this.free = CELLS.map(() => []);

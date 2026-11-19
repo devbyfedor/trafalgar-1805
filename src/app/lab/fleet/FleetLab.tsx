@@ -674,7 +674,7 @@ function placements(
         x: cx - hx / dpr,
         y: cy - hy / dpr,
         pxPerM: k,
-        label: e.type.label,
+        label: e.type.label.split(",")[0],
         cell: [cw * col + 2, 40 + ch * row + 2, cw - 4, ch - 4],
       });
     });

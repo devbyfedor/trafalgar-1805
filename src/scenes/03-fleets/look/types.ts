@@ -63,8 +63,19 @@ export interface LookPaint {
   band: string;
   /** Lids on the bands: "chequer" (hull colour) or "plain" (band colour). */
   bandStyle: "chequer" | "plain";
-  /** One broad band instead of a band per tier (some allied ships). */
+  /**
+   * One broad band instead of a band per tier (some allied ships), between
+   * two heights above the waterline at the sheer's low point; it follows
+   * the lower deck's sheer and is cut off at the rail.
+   */
   broadBand?: { y0: number; y1: number } | null;
+  /**
+   * "none": the side all black, no band at all (the band's colour is kept
+   * for the head's and the stern's trim). Otherwise the bands as above.
+   */
+  bands?: "tiers" | "none";
+  /** A thin line of this colour along each band's edges (the Trinidad's white ribbons). */
+  bandEdge?: string | null;
   portLid: string;
   copper: string;
   /** Inboard works: the bulwarks' inner faces. */

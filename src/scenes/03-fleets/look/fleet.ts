@@ -136,6 +136,48 @@ export const BRITISH_FORENOON: Moment = {
   windTo: 70,
 };
 
+/**
+ * The British two-deckers (74s, 64s, the 80-gun Tonnant) bearing up at
+ * dawn: all sail with royals, studding sails on the weather (larboard)
+ * side on the fore and main masts, the lower one on the fore only (the
+ * Neptune set royals and topgallant studding sails, then lower and topmast
+ * ones; the Téméraire had lower, topmast and topgallant studding sails to
+ * larboard: history-notes, "How the British fleet looked: sails"). No
+ * admiral's flag; no colours yet.
+ */
+export const BRITISH_TWO_DECK_DAWN: Moment = {
+  ...BRITISH_DAWN,
+  id: "british-two-deck-dawn",
+  studding: [
+    { mast: "fore", side: -1, sails: ["lower", "topmast", "topgallant"] },
+    { mast: "main", side: -1, sails: ["topmast", "topgallant"] },
+  ],
+  flags: [],
+};
+
+/** About 11.00, on 058°, the wind nearly astern: the yards nearly square, larboard studding sails still set. */
+export const BRITISH_TWO_DECK_FORENOON: Moment = {
+  ...BRITISH_TWO_DECK_DAWN,
+  id: "british-two-deck-forenoon",
+  brace: BRITISH_FORENOON.brace,
+  windTo: BRITISH_FORENOON.windTo,
+};
+
+/** 11.30–11.40: the white ensign at the peak and a jack on the fore topgallant stay, a two-decker's size. */
+export const BRITISH_TWO_DECK_APPROACH: Moment = {
+  ...BRITISH_TWO_DECK_FORENOON,
+  id: "british-two-deck-approach",
+  flags: [
+    { design: "white-ensign", at: { kind: "gaffPeak" }, hoist: 5.0, fly: 9.4 },
+    {
+      design: "union-flag",
+      at: { kind: "stay", mast: "fore", along: 0.22 },
+      hoist: 2.2,
+      fly: 3.1,
+    },
+  ],
+};
+
 /** 11.30–11.40, the approach: the white ensign at the peak, a jack on the fore topgallant stay. */
 export const BRITISH_APPROACH: Moment = {
   ...BRITISH_FORENOON,

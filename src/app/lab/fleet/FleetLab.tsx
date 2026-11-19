@@ -9,20 +9,26 @@ import { buildShip } from "@/components/ship/geometry/index";
 import { ShipOfTheLine } from "@/components/ship/ShipOfTheLine";
 import { VICTORY_1805 } from "@/components/ship/specs/victory-1805";
 import { gsap } from "@/lib/gsap";
+import {
+  CATALOG,
+  type Entry,
+  entryOf,
+  HEADING,
+  LIT_SIDE,
+} from "@/scenes/03-fleets/look/catalog";
 import { drawShip, type ShipView } from "@/scenes/03-fleets/look/draw";
 import {
-  BRITISH_APPROACH,
   BRITISH_DAWN,
-  BRITISH_FORENOON,
   BRITISH_THREE_DECKER,
 } from "@/scenes/03-fleets/look/fleet";
-import {
-  FRENCH_74,
-  FRENCH_DAWN,
-  FRENCH_FORENOON,
-} from "@/scenes/03-fleets/look/french";
+import { FRENCH_74, FRENCH_DAWN } from "@/scenes/03-fleets/look/french";
 import { DAWN, FORENOON, type Light } from "@/scenes/03-fleets/look/light";
 import { lookFor } from "@/scenes/03-fleets/look/math";
+import {
+  inPaint,
+  PAINT_LABEL,
+  type PaintKind,
+} from "@/scenes/03-fleets/look/paints";
 import type { LookType, Moment } from "@/scenes/03-fleets/look/types";
 
 /**
@@ -34,49 +40,44 @@ import type { LookType, Moment } from "@/scenes/03-fleets/look/types";
  * Query: `?view=` sheet (the eight bearings at the pass size), fly (one
  * drawing at 40 % of the frame, on her lit side), sizes (40 to 120 px),
  * against (the hero view's line against the dawn sun, placed on the chart
- * in its perspective), compare (both types beside scene 1's Victory and
- * Boulogne's chaloupe at one scale), engraving (the print before its
- * colour); `?type=` british | french; `?light=` dawn | forenoon | approach
- * (11.30–11.40, the British colours up); `?bearing=` the eye's bearing
- * from her head (degrees); `?dep=` how far down the eye looks; `?panel=off`
+ * in its perspective), compare (part 1's two types beside scene 1's
+ * Victory and Boulogne's chaloupe at one scale), lineup (every type of
+ * ship of the line at one scale beside scene 1's Victory), paints (one
+ * type in the paints her ships wore, side by side), engraving (the print
+ * before its colour); `?type=` a catalogue id (`look/catalog.ts`;
+ * "british" and "french" name part 1's two); `?paint=` one of the paint
+ * kinds (`look/paints.ts`), or for `paints` a comma list; `?light=` dawn |
+ * forenoon | approach (11.30–11.40, the British colours up); `?bearing=`
+ * the eye's bearing from her head (degrees); `?dep=` how far down the eye
+ * looks; `?pxm=` canvas px a metre for compare and lineup; `?panel=off`
  * hides the labels.
  */
 
-type View = "sheet" | "fly" | "sizes" | "against" | "compare" | "engraving";
-type Which = "british" | "french";
+type View =
+  | "sheet"
+  | "fly"
+  | "sizes"
+  | "against"
+  | "compare"
+  | "lineup"
+  | "paints"
+  | "engraving";
 type LightKey = "dawn" | "forenoon" | "approach";
 
-const TYPE: Record<Which, LookType> = {
-  british: BRITISH_THREE_DECKER,
-  french: FRENCH_74,
-};
-const MOMENT: Record<Which, Record<LightKey, Moment>> = {
-  british: {
-    dawn: BRITISH_DAWN,
-    forenoon: BRITISH_FORENOON,
-    approach: BRITISH_APPROACH,
-  },
-  french: {
-    dawn: FRENCH_DAWN,
-    forenoon: FRENCH_FORENOON,
-    approach: FRENCH_FORENOON,
-  },
-};
 const LIGHT: Record<LightKey, Light> = {
   dawn: DAWN,
   forenoon: FORENOON,
   approach: FORENOON,
 };
-/** Her fleet's heading at the hour (history-notes, "Positions and headings by the hour"). */
-const HEADING: Record<Which, Record<LightKey, number>> = {
-  british: { dawn: 47, forenoon: 58, approach: 58 },
-  french: { dawn: 182, forenoon: 0, approach: 0 },
-};
-/** The fly-to's three-quarter view on her lit side (history-look map, 7). */
-const LIT_SIDE: Record<Which, Record<LightKey, number>> = {
-  british: { dawn: 52, forenoon: 125, approach: 125 },
-  french: { dawn: 300, forenoon: 140, approach: 140 },
-};
+const hourOf = (l: LightKey) => (l === "approach" ? "forenoon" : l);
+const headingOf = (e: Entry, l: LightKey) => HEADING[e.side][hourOf(l)];
+const litSideOf = (e: Entry, l: LightKey) => LIT_SIDE[e.side][hourOf(l)];
+/** The type as the query names her, in the paint it names. */
+function typeOf(e: Entry, paint: string | null): LookType {
+  return paint && paint in PAINT_LABEL
+    ? inPaint(e.type, paint as PaintKind)
+    : e.type;
+}
 const BEARINGS: readonly [number, string][] = [
   [0, "ahead"],
   [45, "starboard bow"],
@@ -120,7 +121,8 @@ export function FleetLab() {
   const overlayRef = useRef<HTMLCanvasElement>(null);
   const [setup, setSetup] = useState<{
     view: View;
-    which: Which;
+    entry: Entry;
+    paint: string | null;
     light: LightKey;
     panel: boolean;
     pxPerM: number;
@@ -129,11 +131,12 @@ export function FleetLab() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const view = (q.get("view") as View) || "sheet";
-    const which: Which = q.get("type") === "french" ? "french" : "british";
+    const entry = entryOf(q.get("type"));
+    const paint = view === "paints" ? null : q.get("paint");
     const light = (q.get("light") as LightKey) || "dawn";
     const panel = q.get("panel") !== "off";
-    const pxPerM = param(q, "pxm") ?? 7.2;
-    setSetup({ view, which, light, panel, pxPerM });
+    const pxPerM = param(q, "pxm") ?? (view === "lineup" ? 3.3 : 7.2);
+    setSetup({ view, entry, paint, light, panel, pxPerM });
     const host = hostRef.current;
     const overlay = overlayRef.current;
     if (!host || !overlay) return;
@@ -163,11 +166,12 @@ export function FleetLab() {
       // bearing (so her lit side never stands before the rising sun); the
       // sheets of eight bearings keep the chart looking east, toward the
       // allied line and the sun.
-      const oneBearing = view === "fly" || view === "sizes";
+      const oneBearing =
+        view === "fly" || view === "sizes" || view === "paints";
       const lookAz = oneBearing
         ? lookFor(
-            HEADING[which][light],
-            param(q, "bearing") ?? LIT_SIDE[which][light],
+            headingOf(entry, light),
+            param(q, "bearing") ?? litSideOf(entry, light),
           )
         : view === "against"
           ? 96
@@ -200,7 +204,8 @@ export function FleetLab() {
       chart.camera.updateMatrixWorld();
       paintOverlay(overlay, host, {
         view,
-        which,
+        entry,
+        paint,
         light,
         q,
         project: (lon, lat, upM) => {
@@ -229,8 +234,10 @@ export function FleetLab() {
   }, []);
 
   const compare = setup?.view === "compare";
+  const lineup = setup?.view === "lineup";
   const k = setup?.pxPerM ?? 7.2;
   const victory = buildShip(VICTORY_1805).viewBox;
+  const cell = lineupCell(CATALOG.length + 1, 1280, 720);
   return (
     <main data-lab className="fixed inset-0 overflow-hidden bg-deep-sea">
       <div ref={hostRef} className="absolute inset-0">
@@ -265,6 +272,25 @@ export function FleetLab() {
           </div>
         </>
       )}
+      {lineup && (
+        // Scene 1's Victory in the lineup's first cell, at its scale.
+        <div
+          className="absolute"
+          style={{
+            left: cell.x(0) - (victory.width * k) / 1.5 / 2,
+            top: cell.y(0) - ((victory.height - 8) * k) / 1.5 + 6,
+            width: (victory.width * k) / 1.5,
+          }}
+        >
+          <ShipOfTheLine
+            spec={VICTORY_1805}
+            lighting="dawn"
+            cutAtWaterline
+            showBowWave={false}
+            flying={["vice-admiral"]}
+          />
+        </div>
+      )}
       {setup?.panel && <Caption setup={setup} />}
     </main>
   );
@@ -273,7 +299,7 @@ export function FleetLab() {
 function Caption({
   setup,
 }: {
-  setup: { view: View; which: Which; light: LightKey };
+  setup: { view: View; entry: Entry; paint: string | null; light: LightKey };
 }) {
   const what: Record<View, string> = {
     sheet: "eight bearings at the pass size (120 px)",
@@ -282,6 +308,9 @@ function Caption({
     against: "against the dawn sun: the allied line from astern of the British",
     compare:
       "one scale: scene 1's Victory, Boulogne's chaloupe, scene 3's two types",
+    lineup:
+      "one scale: scene 1's Victory (first) and every type of ship of the line, each on her lit side",
+    paints: "the paints her ships wore, side by side",
     engraving: "the print before its colour, and as the colour comes in",
   };
   const hour: Record<LightKey, string> = {
@@ -290,11 +319,11 @@ function Caption({
     approach: "11.30–11.40, the British colours hoisted",
   };
   const name =
-    setup.view === "against" || setup.view === "compare"
-      ? "both types"
-      : setup.which === "british"
-        ? BRITISH_THREE_DECKER.label
-        : FRENCH_74.label;
+    setup.view === "against" ||
+    setup.view === "compare" ||
+    setup.view === "lineup"
+      ? "the types"
+      : typeOf(setup.entry, setup.paint).label;
   return (
     <div className="pointer-events-none absolute top-3 left-4 font-serif text-[13px] text-[#f3ead8]/85 leading-snug">
       <div>{name}</div>
@@ -305,9 +334,22 @@ function Caption({
   );
 }
 
+/** The lineup's grid: four columns, the waterline low in each cell (CSS px). */
+function lineupCell(n: number, w: number, h: number) {
+  const cols = 4;
+  const rows = Math.ceil(n / cols);
+  const top = 70;
+  const rowH = (h - top) / rows;
+  return {
+    x: (i: number) => (w * ((i % cols) + 0.5)) / cols,
+    y: (i: number) => top + rowH * (Math.floor(i / cols) + 0.82),
+  };
+}
+
 interface PaintSetup {
   view: View;
-  which: Which;
+  entry: Entry;
+  paint: string | null;
   light: LightKey;
   q: URLSearchParams;
   /** CSS px of a point on the chart (metres above the sea). */
@@ -322,15 +364,19 @@ function placements(
   h: number,
   dpr: number,
 ): Placed[] {
-  const { view, which, light, q } = s;
-  const type = TYPE[which];
-  const moment = MOMENT[which][light];
+  const { view, entry, paint, light, q } = s;
+  const type = typeOf(entry, paint);
+  const moment = entry.moments[light];
   const lit = LIGHT[light];
-  const heading = HEADING[which][light];
+  const heading = headingOf(entry, light);
   const dep = param(q, "dep") ?? 9;
   const truck = truckOf(type);
-  const sv = (bearing: number, depression = dep): ShipView => ({
-    type,
+  const sv = (
+    bearing: number,
+    depression = dep,
+    t: LookType = type,
+  ): ShipView => ({
+    type: t,
     moment,
     light: lit,
     heading,
@@ -354,15 +400,54 @@ function placements(
       });
     });
   } else if (view === "fly") {
-    const b = param(q, "bearing") ?? LIT_SIDE[which][light];
+    const b = param(q, "bearing") ?? litSideOf(entry, light);
     out.push({
       view: sv(b, param(q, "dep") ?? 7),
       x: w * 0.5,
       y: h * 0.86,
       pxPerM: (0.4 * h * dpr) / truck,
     });
+  } else if (view === "paints") {
+    const b = param(q, "bearing") ?? litSideOf(entry, light);
+    const listed = (q.get("paint") ?? "")
+      .split(",")
+      .filter((k) => k in PAINT_LABEL) as PaintKind[];
+    const kinds = listed.length ? listed : (entry.paints ?? []);
+    const n = Math.max(1, kinds.length);
+    const tall = n > 2 ? 0.3 : 0.4;
+    kinds.forEach((kind, i) => {
+      out.push({
+        view: sv(b, param(q, "dep") ?? 7, inPaint(entry.type, kind)),
+        x: w * ((i + 0.5) / n),
+        y: h * 0.86,
+        pxPerM: (tall * h * dpr) / truck,
+        label: PAINT_LABEL[kind],
+      });
+    });
+  } else if (view === "lineup") {
+    const cell = lineupCell(CATALOG.length + 1, w, h);
+    CATALOG.forEach((e, i) => {
+      const hd = headingOf(e, light);
+      // Near broadside on her lit side: the British from the starboard
+      // bow, the allies from the port bow (their bows face each other).
+      const bearing = param(q, "bearing") ?? (e.side === "british" ? 72 : 288);
+      out.push({
+        view: {
+          type: e.type,
+          moment: e.moments[light],
+          light: lit,
+          heading: hd,
+          look: lookFor(hd, bearing),
+          depression: 3,
+        },
+        x: cell.x(i + 1),
+        y: cell.y(i + 1),
+        pxPerM: s.pxPerM,
+        label: e.type.label,
+      });
+    });
   } else if (view === "sizes") {
-    const b = param(q, "bearing") ?? LIT_SIDE[which][light];
+    const b = param(q, "bearing") ?? litSideOf(entry, light);
     [40, 60, 90, 120].forEach((tall, i) => {
       out.push({
         view: sv(b),

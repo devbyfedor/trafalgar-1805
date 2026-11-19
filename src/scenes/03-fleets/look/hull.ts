@@ -196,21 +196,45 @@ function sideItems(g: Gfx, side: 1 | -1): void {
     // The bands along the tiers of ports, and their lids (the chequer).
     const bandFill = (y: number, xMid: number) =>
       g.fill("hull", tone(L, paint.band, h.normal(xMid, y, side)));
-    const broad = paint.broadBand;
+    // The white ribbons edging the bands (the Trinidad), a line of paint.
+    const edge = paint.bandEdge;
+    const ribbon = (pts: P2[], y: number) => {
+      if (!edge) return;
+      ink(
+        ctx,
+        pts,
+        g.fill("hull", tone(L, edge, h.normal(xm, y, side))),
+        Math.max(g.pen(0.7), 0.13 * k),
+        0.95,
+      );
+    };
+    const noBands = paint.bands === "none";
+    const broad = noBands ? null : paint.broadBand;
     if (broad) {
-      const [a, b] = ext(...spanAt((broad.y0 + broad.y1) / 2), broad.y0);
-      const xs = along(a, b, 0.8);
-      const lo = { y: broad.y0, riseAft: 1.5, riseFwd: 1.7 };
-      const up = { y: broad.y1, riseAft: 1.5, riseFwd: 1.7 };
-      const pts = g.pts([
-        ...xs.map((x) => at(x, sheerY(up, sheer, x))),
-        ...[...xs].reverse().map((x) => at(x, sheerY(lo, sheer, x))),
-      ]);
-      wash(ctx, pts, bandFill((broad.y0 + broad.y1) / 2, xm), 0.5);
-      ink(ctx, pts, L.ink, g.pen(0.45), 0.8, true);
+      // Along the lower deck's sheer; above the rail it is cut off by the side's clip.
+      const lowDeck = spec.gunDecks[0];
+      const rise = lowDeck
+        ? { riseAft: lowDeck.sill.riseAft, riseFwd: lowDeck.sill.riseFwd }
+        : { riseAft: 1.5, riseFwd: 1.7 };
+      const yTopBand = Math.min(broad.y1, h.top + 1);
+      const [a, b] = ext(
+        ...spanAt(Math.min(broad.y0 + 0.4, yTopBand)),
+        broad.y0,
+      );
+      const xs = along(a - 2, b + 2, 0.8);
+      const lo = { y: broad.y0, ...rise };
+      const up = { y: yTopBand, ...rise };
+      const top = xs.map((x) =>
+        at(x, Math.min(sheerY(up, sheer, x), h.rail(x) + 0.5)),
+      );
+      const bottom = [...xs].reverse().map((x) => at(x, sheerY(lo, sheer, x)));
+      const pts = g.pts([...top, ...bottom]);
+      wash(ctx, pts, bandFill((broad.y0 + yTopBand) / 2, xm), 0.5);
+      ink(ctx, g.pts(bottom), L.ink, g.pen(0.45), 0.8);
+      if (broad.y1 < h.top) ink(ctx, g.pts(top), L.ink, g.pen(0.5), 0.85);
     }
     for (const deck of spec.gunDecks) {
-      if (!deck.band || broad) continue;
+      if (!deck.band || broad || noBands) continue;
       const taper = deck.band.taper ?? 0;
       const lower = {
         y: deck.sill.y - deck.band.below,
@@ -227,6 +251,8 @@ function sideItems(g: Gfx, side: 1 | -1): void {
         .map((x) => at(x, sheerY(lower, sheer, x)));
       const pts = g.pts([...top, ...bottom]);
       wash(ctx, pts, bandFill(ym, xm), 0.5);
+      ribbon(g.pts(top), upper.y);
+      ribbon(g.pts(bottom), lower.y);
       // The strake above stands proud: its shadow on the band.
       ink(ctx, g.pts(top), L.ink, g.pen(0.55), 0.85);
       ink(ctx, g.pts(bottom), L.ink, g.pen(0.4), 0.6);

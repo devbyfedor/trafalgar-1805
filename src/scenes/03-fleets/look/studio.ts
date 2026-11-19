@@ -1,46 +1,34 @@
+import { CATALOG, entryOf, HEADING, LIT_SIDE } from "./catalog";
 import { drawShip, type ShipView } from "./draw";
-import {
-  BRITISH_APPROACH,
-  BRITISH_DAWN,
-  BRITISH_FORENOON,
-  BRITISH_THREE_DECKER,
-} from "./fleet";
-import { FRENCH_74, FRENCH_DAWN, FRENCH_FORENOON } from "./french";
-import { LIGHTS, type LightId } from "./light";
+import { LIGHTS } from "./light";
 import { lookFor } from "./math";
-import type { LookType, Moment } from "./types";
+import { inPaint, type PaintKind } from "./paints";
 
 /**
  * A studio for the ships' drawings, without the Next server: bundled by
  * scripts/dev/fleet-studio.mjs into a blank page, it lays a sheet of
  * drawings on a plain ground in the chart's sea colours and reports when
  * done. For quick looks while drawing; the lab page (/lab/fleet/) shows
- * them on the chart itself.
+ * them on the chart itself. Types come from the catalogue (`catalog.ts`).
  */
 
-export const TYPES: Record<string, LookType> = {
-  "british-three-decker": BRITISH_THREE_DECKER,
-  "french-74": FRENCH_74,
-};
-
-export const MOMENTS: Record<string, Moment> = {
-  "british-dawn": BRITISH_DAWN,
-  "british-forenoon": BRITISH_FORENOON,
-  "british-approach": BRITISH_APPROACH,
-  "french-dawn": FRENCH_DAWN,
-  "french-forenoon": FRENCH_FORENOON,
-};
+export const TYPE_IDS = CATALOG.map((e) => e.id);
 
 export interface StudioCell {
+  /** A catalogue id. */
   type: string;
-  moment: string;
-  light: LightId;
-  heading: number;
-  /** The eye's bearing from her head (0 ahead, 90 starboard beam, 180 astern). */
-  bearing: number;
+  /** A paint kind, or the type's own. */
+  paint?: PaintKind;
+  hour: "dawn" | "forenoon" | "approach";
+  /** Her head; by default her fleet's at the hour. */
+  heading?: number;
+  /** The eye's bearing from her head (0 ahead, 90 starboard beam, 180 astern); by default her lit side. */
+  bearing?: number;
   depression: number;
   /** Her main truck's height above the water, CSS px. */
-  tall: number;
+  tall?: number;
+  /** Or a scale shared by all: CSS px a metre. */
+  pxm?: number;
   /** The waterline amidships, CSS px. */
   x: number;
   y: number;
@@ -84,13 +72,17 @@ declare global {
 }
 
 export function viewFor(c: StudioCell): ShipView {
-  const type = TYPES[c.type];
+  const e = entryOf(c.type);
+  const type = c.paint ? inPaint(e.type, c.paint) : e.type;
+  const hour = c.hour === "approach" ? "forenoon" : c.hour;
+  const heading = c.heading ?? HEADING[e.side][hour];
+  const bearing = c.bearing ?? LIT_SIDE[e.side][hour];
   return {
     type,
-    moment: MOMENTS[c.moment],
-    light: LIGHTS[c.light],
-    heading: c.heading,
-    look: lookFor(c.heading, c.bearing),
+    moment: e.moments[c.hour],
+    light: LIGHTS[hour],
+    heading,
+    look: lookFor(heading, bearing),
     depression: c.depression,
   };
 }
@@ -118,7 +110,7 @@ function run(): void {
   for (const c of o.cells) {
     const sv = viewFor(c);
     const truck = Math.max(...sv.type.spec.rig.masts.map((m) => m.truckY));
-    const pxPerM = (c.tall * dpr) / truck;
+    const pxPerM = c.pxm ? c.pxm * dpr : ((c.tall ?? 120) * dpr) / truck;
     const t0 = performance.now();
     const share = c.colour ?? 1;
     drawShip(ctx, sv, [c.x * dpr, c.y * dpr], pxPerM, {

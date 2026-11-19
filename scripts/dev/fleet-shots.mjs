@@ -11,6 +11,7 @@ import path from "node:path";
 import { chromium } from "@playwright/test";
 
 const SHOTS = {
+  // Part 1's two types (A2 part 1), under their first names.
   "british-dawn-sheet": "view=sheet&type=british&light=dawn",
   "british-forenoon-sheet": "view=sheet&type=british&light=forenoon",
   "french-dawn-sheet": "view=sheet&type=french&light=dawn",
@@ -25,6 +26,32 @@ const SHOTS = {
   "against-the-sun": "view=against&light=dawn",
   "engraving-british-dawn": "view=engraving&type=british&light=dawn",
   "compare-one-scale": "view=compare&light=dawn",
+  // A2 part 2: every bearing at dawn and about 11.00, the fly-to at both
+  // hours, the pass's sizes; the paints; every type at one scale.
+  ...Object.fromEntries(
+    [
+      "four-decker",
+      "spanish-three-decker",
+      "french-80",
+      "spanish-80",
+      "british-74",
+      "spanish-74",
+      "british-64",
+      "spanish-64",
+    ].flatMap((t) => [
+      [`${t}-dawn-sheet`, `view=sheet&type=${t}&light=dawn`],
+      [`${t}-forenoon-sheet`, `view=sheet&type=${t}&light=forenoon`],
+      [`${t}-dawn-fly`, `view=fly&type=${t}&light=dawn`],
+      [`${t}-forenoon-fly`, `view=fly&type=${t}&light=forenoon`],
+      [`${t}-sizes`, `view=sizes&type=${t}&light=dawn`],
+    ]),
+  ),
+  "british-74-approach-fly": "view=fly&type=british-74&light=approach",
+  "four-decker-paints-dawn": "view=paints&type=four-decker&light=dawn",
+  "four-decker-paints-forenoon": "view=paints&type=four-decker&light=forenoon",
+  "french-paints": "view=paints&type=french-74&light=forenoon",
+  "spanish-paints": "view=paints&type=spanish-74&light=forenoon",
+  "lineup-one-scale": "view=lineup&light=dawn",
 };
 
 const base = process.env.BASE ?? "http://127.0.0.1:3000";

@@ -15,6 +15,7 @@ import {
   entryOf,
   HEADING,
   LIT_SIDE,
+  shipLook,
 } from "@/scenes/03-fleets/look/catalog";
 import { drawShip, type ShipView } from "@/scenes/03-fleets/look/draw";
 import {
@@ -468,42 +469,51 @@ function placements(
           (111.32 * Math.cos((eye.lat * Math.PI) / 180)),
       lat: eye.lat + (Math.cos((bearing * Math.PI) / 180) * km) / 111.32,
     });
+    // The roster's ships where their drawings exist, far to near: the
+    // allied line "sans ordre" heading south, a British 74 and the Victory
+    // nearer, bearing up (part 1's three French 74s if none of the others
+    // is drawn yet).
+    const placed: [string, number, number, number][] = [
+      ["santa-ana", 182, 91, 1.0],
+      ["santisima-trinidad", 183, 96.5, 0.88],
+      ["bucentaure", 181, 101.5, 0.76],
+      ["redoutable", 182, 106, 0.64],
+      ["fougueux", 184, 110, 0.54],
+      ["monarca", 181, 114, 0.46],
+      ["mars", 47, 80, 0.34],
+      ["victory", 47, 70, 0.3],
+    ];
     const ships: {
       type: LookType;
       moment: Moment;
       heading: number;
       bearing: number;
       km: number;
-    }[] = [
-      {
-        type: FRENCH_74,
-        moment: FRENCH_DAWN,
-        heading: 182,
-        bearing: 93,
-        km: 0.8,
-      },
-      {
-        type: FRENCH_74,
-        moment: FRENCH_DAWN,
-        heading: 184,
-        bearing: 100,
-        km: 0.58,
-      },
-      {
-        type: FRENCH_74,
-        moment: FRENCH_DAWN,
-        heading: 181,
-        bearing: 108,
-        km: 0.42,
-      },
-      {
-        type: BRITISH_THREE_DECKER,
-        moment: BRITISH_DAWN,
-        heading: 47,
-        bearing: 74,
-        km: 0.3,
-      },
-    ];
+    }[] = [];
+    for (const [id, heading, bearing, km] of placed) {
+      const lk = shipLook(id);
+      if (lk)
+        ships.push({
+          type: lk.type,
+          moment: lk.moments.dawn,
+          heading,
+          bearing,
+          km,
+        });
+    }
+    if (ships.filter((x) => x.heading > 90).length < 3)
+      for (const [bearing, km] of [
+        [93, 0.8],
+        [100, 0.58],
+        [108, 0.42],
+      ])
+        ships.push({
+          type: FRENCH_74,
+          moment: FRENCH_DAWN,
+          heading: 182,
+          bearing,
+          km,
+        });
     for (const sh of ships) {
       const p = at(sh.bearing, sh.km);
       const [x, y] = s.project(p.lon, p.lat, 0);

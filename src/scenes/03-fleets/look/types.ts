@@ -35,6 +35,12 @@ export interface HullForm {
   sternShare: number;
   /** Depth of the deck below the rail where the side has no step (bulwark height), m. */
   bulwark: number;
+  /**
+   * The stern's profile: the counter's foot (the wing transom) above the
+   * waterline and how high its sweep out to the overhang rises, m (a ship
+   * of the line's 2.6 and 2.4 by default; a small craft's lower).
+   */
+  counter?: { y: number; sweep: number };
 }
 
 export interface SternTier {

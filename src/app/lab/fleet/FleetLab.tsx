@@ -48,7 +48,9 @@ import { SHIPS } from "@/scenes/03-fleets/ships.data";
  * ship of the line at one scale beside scene 1's Victory), paints (one
  * type in the paints her ships wore, side by side), line (a column or the
  * allied line ship by ship, each in her roster's drawing and paint,
- * named; `?fleet=` allied | weather | lee), engraving (the print
+ * named; `?fleet=` allied | weather | lee, each drawn the same height,
+ * or british | combined, a whole fleet with its frigates and small craft
+ * at one scale), engraving (the print
  * before its colour); `?type=` a catalogue id (`look/catalog.ts`;
  * "british" and "french" name part 1's two); `?paint=` one of the paint
  * kinds (`look/paints.ts`), or for `paints` a comma list; `?light=` dawn |
@@ -328,7 +330,7 @@ function Caption({
     compare:
       "one scale: scene 1's Victory, Boulogne's chaloupe, scene 3's two types",
     lineup:
-      "one scale: scene 1's Victory (first) and every type of ship of the line, each on her lit side",
+      "one scale: scene 1's Victory (first) and every type, the ships of the line, the frigates and the small craft, each on her lit side",
     paints: "the paints her ships wore, side by side",
     line: "ship by ship in the roster's drawings and paints, in their order",
     engraving: "the print before its colour, and as the colour comes in",
@@ -356,9 +358,9 @@ function Caption({
   );
 }
 
-/** The lineup's grid: four columns, the waterline low in each cell (CSS px). */
+/** The lineup's grid: four columns (five past twelve cells), the waterline low in each cell (CSS px). */
 function lineupCell(n: number, w: number, h: number) {
-  const cols = 4;
+  const cols = n > 12 ? 5 : 4;
   const rows = Math.ceil(n / cols);
   const top = 70;
   const rowH = (h - top) / rows;
@@ -467,6 +469,65 @@ function placements(
         pxPerM: s.pxPerM,
         // The type's name alone: the paint's would crowd the row.
         label: e.type.label,
+      });
+    });
+  } else if (
+    view === "line" &&
+    (q.get("fleet") === "british" || q.get("fleet") === "combined")
+  ) {
+    // A whole fleet at one scale, ship by ship: the line (or both columns)
+    // in its order, then the frigates and small craft.
+    const british = q.get("fleet") === "british";
+    const inLine = (f: string) =>
+      british
+        ? f === "weather column" || f === "lee column"
+        : f === "allied line";
+    const order = (f: string) =>
+      f === "weather column" || f === "allied line"
+        ? 0
+        : f === "lee column"
+          ? 1
+          : 2;
+    const ships = SHIPS.filter(
+      (x) =>
+        inLine(x.station.formation) ||
+        x.station.formation ===
+          (british ? "with the British fleet" : "with the combined fleet"),
+    ).sort(
+      (a, b) =>
+        order(a.station.formation) - order(b.station.formation) ||
+        (a.station.place ?? 0) - (b.station.place ?? 0) ||
+        a.name.localeCompare(b.name),
+    );
+    const cols = british ? 11 : 10;
+    const rows = Math.ceil(ships.length / cols);
+    const cellW = w / cols;
+    // One scale: the longest hull with her bowsprit and boom inside a cell.
+    const pxPerM = param(q, "pxm") ?? (cellW * dpr * 0.86) / 82;
+    ships.forEach((ship, i) => {
+      const lk = shipLook(ship.id);
+      if (!lk) return;
+      const hd = HEADING[lk.side][hourOf(light)];
+      const bearing =
+        param(q, "bearing") ??
+        (LIT_SIDE[lk.side][hourOf(light)] > 180 ? 278 : 82);
+      const where =
+        ship.station.place !== null
+          ? `${ship.station.formation === "lee column" ? "L" : ""}${ship.station.place}. `
+          : "";
+      out.push({
+        view: {
+          type: lk.type,
+          moment: lk.moments[light],
+          light: lit,
+          heading: hd,
+          look: lookFor(hd, bearing),
+          depression: 3,
+        },
+        x: cellW * ((i % cols) + 0.5),
+        y: 66 + ((h - 76) / rows) * (Math.floor(i / cols) + 0.8),
+        pxPerM,
+        label: `${where}${ship.name}`,
       });
     });
   } else if (view === "line") {

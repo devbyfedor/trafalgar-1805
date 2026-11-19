@@ -42,10 +42,10 @@ export class HullModel {
   sternX(y: number): number {
     const { hull } = this.spec;
     const rake = Math.tan(hull.sternpostRakeDeg * RAD);
-    const counterY = 2.6;
+    const counterY = this.form.counter?.y ?? 2.6;
     if (y <= counterY) return -Math.max(0, y) * rake;
     const xCounter = -counterY * rake;
-    const sweep = 2.4;
+    const sweep = this.form.counter?.sweep ?? 2.4;
     const tuck = -hull.sternOverhang + 0.7;
     if (y <= counterY + sweep) {
       const t = (y - counterY) / sweep;
@@ -74,9 +74,11 @@ export class HullModel {
   /** The stern's half-width as a share of the extreme, at height y. */
   private sternWidth(y: number): number {
     const s = this.form.sternShare;
-    if (y <= 2.6) return 0.1 + 0.1 * (y / 2.6);
-    if (y <= 5) {
-      const t = (y - 2.6) / 2.4;
+    const c = this.form.counter?.y ?? 2.6;
+    const sweep = this.form.counter?.sweep ?? 2.4;
+    if (y <= c) return 0.1 + 0.1 * (y / c);
+    if (y <= c + sweep) {
+      const t = (y - c) / sweep;
       return 0.2 + (s - 0.2) * (1 - (1 - t) ** 2);
     }
     return s;

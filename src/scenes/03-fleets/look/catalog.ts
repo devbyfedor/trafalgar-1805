@@ -16,6 +16,12 @@ import {
 } from "./french";
 import { inPaint, type PaintKind, SPANISH_PAINT } from "./paints";
 import { type Nation, ROSTER } from "./roster";
+import { SPANISH_74 } from "./spanish";
+import {
+  SPANISH_DAWN,
+  SPANISH_FORENOON,
+  SPANISH_FORENOON_TOPGALLANTS,
+} from "./spanish-moments";
 import type { LookPaint, LookType, Moment } from "./types";
 
 /**
@@ -67,6 +73,18 @@ export const BRITISH_TWO_DECK: Moments = {
   approach: BRITISH_TWO_DECK_APPROACH,
 };
 
+export const SPANISH: Moments = {
+  dawn: SPANISH_DAWN,
+  forenoon: SPANISH_FORENOON,
+  approach: SPANISH_FORENOON,
+};
+
+export const SPANISH_TOPGALLANTS: Moments = {
+  dawn: SPANISH_DAWN,
+  forenoon: SPANISH_FORENOON_TOPGALLANTS,
+  approach: SPANISH_FORENOON_TOPGALLANTS,
+};
+
 export const CATALOG: Entry[] = [
   {
     id: "british-three-decker",
@@ -84,6 +102,13 @@ export const CATALOG: Entry[] = [
     side: "allied",
     moments: FRENCH,
     paints: ["double", "broad-yellow", "broad-red", "black"],
+  },
+  {
+    id: "spanish-74",
+    type: SPANISH_74,
+    side: "allied",
+    moments: SPANISH,
+    paints: ["works-red", "double", "black"],
   },
 ];
 

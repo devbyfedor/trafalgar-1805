@@ -1,0 +1,216 @@
+import { buildSpec, type RigFigures } from "./build";
+import { SPANISH_PAINT } from "./paints";
+import type { MastTable } from "./rigs";
+import type { LookType } from "./types";
+
+/**
+ * The Spanish ships of the line (A2 part 2). Their numbers and sources are
+ * in docs/research/scene-03/forms/ (each type's note and its check); every
+ * figure not found there is a licence named in docs/decisions.md, "Scene 3,
+ * stage A, A2 part 2".
+ */
+
+// ---- The Spanish 74 -------------------------------------------------------
+
+/**
+ * The Spanish 74 is drawn from the Bahama's draught, taken off at Chatham in
+ * 1814 (forms/spanish-74.md: 175 ft 1 in on the gun deck, almost the San
+ * Ildefonso's measurements, so it serves Romero Landa's class): 53.4 m on
+ * the gun deck, 14.7 m extreme; the lower sills at +1.87 m and the upper at
+ * +4.09 m; 14 ports a side below and 15 above at a pitch of 3.3 m; six on
+ * the quarterdeck, four of them under the poop, none on the forecastle; a
+ * poop to 0.20 L, the quarterdeck to 0.47 L, the waist open to 0.72 L; the
+ * side falling in to 0.79 of the greatest breadth at its top (+5.3 m); a
+ * closed flat stern of two tiers of seven lights.
+ */
+const S74 = { length: 53.4, sill: { riseAft: 0.4, riseFwd: 0.46 } } as const;
+
+/** Masts' places and the rig, provisional (the research's masting pending). */
+const VICTORY_TABLE: Record<"fore" | "main" | "mizzen", MastTable> = {
+  fore: {
+    lower: 31.55,
+    topmast: 19.15,
+    topgallant: 9.45,
+    yards: { course: 27.15, topsail: 19.66, topgallant: 13.11, royal: 9.75 },
+  },
+  main: {
+    lower: 35.66,
+    topmast: 21.34,
+    topgallant: 10.67,
+    yards: { course: 31.19, topsail: 22.25, topgallant: 14.86, royal: 10.97 },
+  },
+  mizzen: {
+    lower: 30.89,
+    topmast: 15.85,
+    topgallant: 7.92,
+    yards: { course: 19.66, topsail: 14.94, topgallant: 9.98 },
+  },
+};
+
+function scaledTable(t: MastTable, k: number): MastTable {
+  return {
+    lower: t.lower * k,
+    topmast: t.topmast * k,
+    topgallant: t.topgallant * k,
+    yards: {
+      course: t.yards.course * k,
+      topsail: t.yards.topsail * k,
+      topgallant: t.yards.topgallant * k,
+      royal: t.yards.royal ? t.yards.royal * k : undefined,
+    },
+  };
+}
+
+const RIG_74: RigFigures = {
+  tables: {
+    fore: scaledTable(VICTORY_TABLE.fore, 0.89),
+    main: scaledTable(VICTORY_TABLE.main, 0.89),
+    mizzen: scaledTable(VICTORY_TABLE.mizzen, 0.89),
+  },
+  places: {
+    fore: { x: 0.88 * S74.length, deckY: 3.77, heelY: -4.35, rakeDeg: 0.5 },
+    main: { x: 0.44 * S74.length, deckY: 3.77, heelY: -4.35, rakeDeg: 2 },
+    mizzen: { x: 0.18 * S74.length, deckY: 5.8, heelY: -3.4, rakeDeg: 3.5 },
+  },
+  bowsprit: {
+    heelX: 52.4,
+    heelY: 5.4,
+    steeveDeg: 36,
+    length: 15.6,
+    diameter: 0.85,
+    jibBoom: [14.6, 5.3],
+    flyingJibBoom: [11.8, 6.3],
+  },
+  spanker: {
+    gaffThroatY: 19.6,
+    gaffLength: 12.4,
+    boomY: 10.4,
+    boomLength: 18.6,
+  },
+};
+
+export const SPANISH_74: LookType = {
+  id: "spanish-74",
+  label: "Spanish 74 (the Bahama's lines)",
+  spec: buildSpec(
+    {
+      id: "spanish-74-look",
+      name: "Spanish 74",
+      nation: "spain",
+      guns: 74,
+      decks: 2,
+      seed: 1785,
+      length: S74.length,
+      waterline: 52.7,
+      draught: 6.3,
+      sternOverhang: 3.5,
+      stemOverhang: 1.9,
+      // The main wale's lower edge sweeps up 1.4 m at the stern and 0.85 m
+      // at the bow; the sills rise much less (forms/spanish-74.md item 4).
+      sheer: { lowX: 28, riseAft: 1.4, riseFwd: 0.85 },
+      rail: { y: 5.42, riseAft: 0.43, riseFwd: 0.72 },
+      forecastle: { endX: 38.3, rail: 0.91 },
+      quarterdeck: { startX: 25.0, rail: 1.58 },
+      poop: { startX: 10.8, rail: 3.41 },
+      tiers: [
+        {
+          id: "lower",
+          ports: 14,
+          sill: 1.87,
+          port: [1.05, 0.8],
+          first: 3.2,
+          last: 46.4,
+          band: [0.08, 0.3, 0.3],
+          rise: S74.sill,
+        },
+        {
+          id: "upper",
+          ports: 15,
+          sill: 4.09,
+          port: [0.9, 0.65],
+          first: 1.65,
+          last: 47.8,
+          band: [0.06, 0.26, 0.2],
+          rise: S74.sill,
+        },
+        {
+          id: "quarterdeck",
+          ports: 6,
+          sill: 6.2,
+          port: [0.7, 0.6],
+          first: 0.4,
+          last: 16.4,
+          xs: [0.4, 3.6, 6.8, 10.0, 13.2, 16.4],
+          rise: { riseAft: 0.43, riseFwd: 0.3 },
+        },
+      ],
+      wales: [
+        [0, 1.4],
+        [2.87, 0.9],
+      ],
+      gallery: {
+        startX: -3.0,
+        endX: 0.3,
+        bottom: 3.7,
+        top: 8.8,
+        tiers: 2,
+        lights: 1,
+      },
+      head: { length: 5.2, figureBase: 4.4, figureTop: 7.1, rails: 3 },
+      beakhead: { x: 50.7, bottom: 5.0 },
+      hawse: [
+        [51.6, 3.2],
+        [52.2, 3.05],
+      ],
+      channels: {
+        fore: [5.3, 40.0, 47.4],
+        main: [5.3, 16.0, 23.6],
+        mizzen: [6.6, 3.2, 9.4],
+      },
+      cathead: { x: 50.0, y: 6.7 },
+      boats: { startX: 28.0, endX: 36.0, rise: 0.5 },
+      sternTiers: 2,
+      lanterns: 3,
+    },
+    RIG_74,
+  ),
+  /** The Bahama's section and plans (forms/spanish-74.md items 7–9). */
+  form: {
+    beam: 14.7,
+    section: [
+      [0, 1],
+      [0.7, 1],
+      [1.0, 0.99],
+      [1.4, 0.98],
+      [1.8, 0.97],
+      [2.3, 0.95],
+      [2.7, 0.92],
+      [3.0, 0.9],
+      [3.4, 0.87],
+      [3.8, 0.85],
+      [4.1, 0.83],
+      [4.4, 0.82],
+      [4.9, 0.8],
+      [5.3, 0.79],
+      [9.0, 0.74],
+    ],
+    middle: [0.48, 0.68],
+    bowFullWater: 2.2,
+    bowFull: 2.3,
+    runFull: 1.6,
+    sternShare: 0.7,
+    bulwark: 1.4,
+  },
+  /** Closed and flat: two tiers of seven lights, a plain band between (item 10). */
+  stern: {
+    tiers: [
+      { y0: 4.85, y1: 6.0, lights: 7 },
+      { y0: 7.35, y1: 8.4, lights: 7 },
+    ],
+    counter: [2.26, 3.7],
+    lanterns: 3,
+    name: false,
+    galleryOut: 0.8,
+  },
+  paint: SPANISH_PAINT,
+};

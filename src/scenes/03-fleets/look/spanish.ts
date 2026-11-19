@@ -30,7 +30,7 @@ const S74 = { length: 53.4, sill: { riseAft: 0.4, riseFwd: 0.46 } } as const;
  * 13); on the 1785 model the trucks stand at about 1.08, 1.00 and 0.83 of
  * her length above the water, close to the Victory's 1.06, 0.95 and 0.88,
  * so the Victory's spar table (Steel's 100-gun ship, scene 1) is scaled by
- * the breadths' ratio, 0.93, and the mizzen by 0.88 (a licence, as for the
+ * the breadths' ratio, 0.93, and the mizzen by 0.87 (a licence, as for the
  * French 74). The masts at 0.88, 0.44 and 0.18 L, as the model has them and
  * the old Spanish rule puts them.
  */
@@ -73,7 +73,7 @@ const RIG_74: RigFigures = {
   tables: {
     fore: scaledTable(VICTORY_TABLE.fore, 0.93),
     main: scaledTable(VICTORY_TABLE.main, 0.93),
-    mizzen: scaledTable(VICTORY_TABLE.mizzen, 0.88),
+    mizzen: scaledTable(VICTORY_TABLE.mizzen, 0.87),
   },
   places: {
     fore: { x: 0.88 * S74.length, deckY: 3.77, heelY: -4.35, rakeDeg: 0.5 },
@@ -141,6 +141,9 @@ export const SPANISH_74: LookType = {
           last: 47.8,
           band: [0.06, 0.26, 0.2],
           rise: S74.sill,
+          // Open squares, no lids, on the 1785 model and in Berlinguero's
+          // plate (item 5; medium-low).
+          open: "all",
         },
         {
           id: "quarterdeck",
@@ -151,6 +154,17 @@ export const SPANISH_74: LookType = {
           last: 16.4,
           xs: [0.4, 3.6, 6.8, 10.0, 13.2, 16.4],
           rise: { riseAft: 0.43, riseFwd: 0.3 },
+        },
+        {
+          // None on the 1814 hulk; at least one a side on the 1785 model:
+          // two drawn (a licence).
+          id: "forecastle",
+          ports: 2,
+          sill: 5.85,
+          port: [0.7, 0.6],
+          first: 42.6,
+          last: 46.2,
+          rise: { riseAft: 0.43, riseFwd: 0.72 },
         },
       ],
       wales: [
@@ -163,7 +177,7 @@ export const SPANISH_74: LookType = {
         bottom: 3.7,
         top: 8.8,
         tiers: 2,
-        lights: 1,
+        lights: 3,
       },
       head: { length: 5.2, figureBase: 4.4, figureTop: 7.1, rails: 3 },
       beakhead: { x: 50.7, bottom: 5.0 },
@@ -210,11 +224,15 @@ export const SPANISH_74: LookType = {
     sternShare: 0.7,
     bulwark: 1.4,
   },
-  /** Closed and flat: two tiers of seven lights, a plain band between (item 10). */
+  /**
+   * Flat: two tiers of seven lights, a balustrade between them drawn as an
+   * open gallery before the upper tier (the 1785 model's "2 galleries" and
+   * the Neptuno's plan; item 10, medium-low for the balcony).
+   */
   stern: {
     tiers: [
       { y0: 4.85, y1: 6.0, lights: 7 },
-      { y0: 7.35, y1: 8.4, lights: 7 },
+      { y0: 7.35, y1: 8.4, lights: 7, balcony: true },
     ],
     counter: [2.26, 3.7],
     lanterns: 3,

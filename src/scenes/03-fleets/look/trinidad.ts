@@ -64,8 +64,9 @@ const SILL4 = { riseAft: 0.85, riseFwd: 0.7 } as const;
  * second and fourth staggered half a pitch against the first and third;
  * the sills at +1.6, +3.8, +5.9 and +7.9 m; lids on the first two tiers
  * (the 1767 model), the third and fourth open squares (a licence, as on
- * the Spanish 112). The plan's pitch of about 3.6 m does not fit 17 and 18
- * ports within her length: the rows are spread over the side instead.
+ * the Spanish 112). The first two tiers' ends as measured on the plan
+ * (about 4.5 to 56 m and 3 to 58 m from the AP), the third's by the same
+ * pitch, the fourth's spread along the side (places a licence).
  */
 const TRINIDAD_HULL: LookType = {
   id: "four-decker",
@@ -100,9 +101,9 @@ const TRINIDAD_HULL: LookType = {
           ports: 16,
           sill: 1.6,
           port: [1.05, 0.95],
-          first: 3.6,
-          last: 55.0,
-          xs: row(16, 3.6, 55.0),
+          first: 4.5,
+          last: 56.0,
+          xs: row(16, 4.5, 56.0),
           band: [0.08, 0.32, 0.3],
           rise: SILL4,
         },
@@ -111,9 +112,9 @@ const TRINIDAD_HULL: LookType = {
           ports: 17,
           sill: 3.8,
           port: [0.98, 0.92],
-          first: 1.9,
-          last: 56.6,
-          xs: row(17, 1.9, 56.6),
+          first: 3.0,
+          last: 58.0,
+          xs: row(17, 3.0, 58.0),
           band: [0.06, 0.3, 0.25],
           rise: SILL4,
         },
@@ -122,9 +123,9 @@ const TRINIDAD_HULL: LookType = {
           ports: 18,
           sill: 5.9,
           port: [0.86, 0.78],
-          first: 0.6,
-          last: 57.0,
-          xs: row(18, 0.6, 57.0),
+          first: 1.0,
+          last: 59.0,
+          xs: row(18, 1.0, 59.0),
           band: [0.05, 0.28, 0.2],
           rise: SILL4,
           open: "all",

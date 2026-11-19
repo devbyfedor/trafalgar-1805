@@ -277,9 +277,10 @@ export const SPANISH_74: LookType = {
  * gun deck (13 below, 14 above): 50.4 m on the gun deck, 14.3 m extreme.
  * Her heights and section are measured on his drawing of the San
  * Fulgencio's master frame (the lower sills +1.8 m, the upper +3.8 m, the
- * top of the side +4.9 m, a sharper bottom than the Bahama's). Her stern,
- * head, decks and masts were not found: the Spanish 74's at 0.95 (a
- * licence).
+ * cap rail +5.25 m, a sharper bottom than the Bahama's). Her masts and
+ * yards are Romero Landa's own list for his 64s (Juan-García Aguado 2020,
+ * from the naval archive; corrected by the check). Her stern, head and
+ * decks were not found: the Spanish 74's at 0.95 (a licence).
  */
 const K64 = 0.95;
 const L64 = 50.4;
@@ -301,7 +302,7 @@ export const SPANISH_64: LookType = {
       sternOverhang: 3.5 * K64,
       stemOverhang: 1.8,
       sheer: { lowX: 26.5, riseAft: 1.4 * K64, riseFwd: 0.85 * K64 },
-      rail: { y: 4.9, riseAft: 0.43, riseFwd: 0.7 },
+      rail: { y: 5.25, riseAft: 0.43, riseFwd: 0.7 },
       forecastle: { endX: 0.72 * L64, rail: 1.2 },
       quarterdeck: { startX: 0.47 * L64, rail: 1.75 },
       poop: { startX: 0.2 * L64, rail: 3.5 },
@@ -309,7 +310,7 @@ export const SPANISH_64: LookType = {
         {
           id: "lower",
           ports: 13,
-          sill: 1.8,
+          sill: 1.76,
           port: [1.0, 0.8],
           first: 3.0,
           last: 0.87 * L64,
@@ -376,25 +377,53 @@ export const SPANISH_64: LookType = {
       lanterns: 3,
     },
     {
-      // The Spanish 74's rig (the Montañés's table) at 0.95 (item 19, a
-      // licence).
+      // Romero Landa's list for his 64s, which kept his 74s' masting
+      // (forms/sixty-four.md item 20); each topmast's fid at the foot of
+      // the masthead below, as the Spanish table of the 74.
       tables: {
-        fore: scaledMontanes(MONTANES.fore, K64),
-        main: scaledMontanes(MONTANES.main, K64),
-        mizzen: scaledMontanes(MONTANES.mizzen, K64),
+        fore: {
+          lower: 30.6,
+          topmast: 18.1,
+          topgallant: 12.7,
+          heads: { lower: 4.2, topmast: 1.9 },
+          pole: 4.2,
+          block: 0,
+          yards: { course: 26.7, topsail: 20.6, topgallant: 13.8, royal: 8.7 },
+        },
+        main: {
+          lower: 33.2,
+          topmast: 19.6,
+          topgallant: 13.8,
+          heads: { lower: 4.55, topmast: 2.0 },
+          pole: 4.6,
+          block: 0,
+          yards: { course: 30.1, topsail: 23.0, topgallant: 15.2, royal: 9.7 },
+        },
+        mizzen: {
+          lower: 22.9,
+          topmast: 13.7,
+          topgallant: 9.6,
+          heads: { lower: 3.1, topmast: 1.5 },
+          pole: 3.0,
+          block: 0,
+          yards: { course: 19.5, topsail: 13.9, topgallant: 9.0 },
+        },
       },
+      // The San Ildefonso's places, the same shares for the scaled 64
+      // (item 20); the steps as the Montañés's.
       places: {
-        fore: { x: 0.889 * L64, deckY: 3.25, heelY: -4.3, rakeDeg: 0.4 },
-        main: { x: 0.439 * L64, deckY: 3.25, heelY: -4.4, rakeDeg: 0.4 },
-        mizzen: { x: 0.17 * L64, deckY: 5.5, heelY: 1.2, rakeDeg: 0.4 },
+        fore: { x: 0.89 * L64, deckY: 3.25, heelY: -4.3, rakeDeg: 0.4 },
+        main: { x: 0.452 * L64, deckY: 3.25, heelY: -4.4, rakeDeg: 0.4 },
+        mizzen: { x: 0.185 * L64, deckY: 5.5, heelY: 1.2, rakeDeg: 0.4 },
       },
       bowsprit: {
         heelX: 49.8,
         heelY: 5.1,
         steeveDeg: 33,
-        length: 16.34 * K64,
+        // 19.8 m, three quarters outboard; the jib-boom 13.8 m (item 20).
+        length: 19.8 * 0.75,
         diameter: 0.81,
-        jibBoom: [14.28 * K64, 4.9],
+        jibBoom: [13.8, 4.9],
         flyingJibBoom: [11.8 * K64, 6.0],
       },
       spanker: {

@@ -48,7 +48,7 @@ function scaledTable(t: MastTable, k: number): MastTable {
  * topmast's fid at the foot of the masthead below (no block); the
  * topgallants measured from the fid to the head, their poles a licence.
  */
-const MONTANES: Record<"fore" | "main" | "mizzen", MastTable> = {
+export const MONTANES: Record<"fore" | "main" | "mizzen", MastTable> = {
   fore: {
     lower: 31.57,
     topmast: 17.83,
@@ -83,7 +83,7 @@ const MONTANES: Record<"fore" | "main" | "mizzen", MastTable> = {
   },
 };
 
-function scaledMontanes(t: MastTable, k: number): MastTable {
+export function scaledMontanes(t: MastTable, k: number): MastTable {
   return {
     ...scaledTable(t, k),
     heads: t.heads

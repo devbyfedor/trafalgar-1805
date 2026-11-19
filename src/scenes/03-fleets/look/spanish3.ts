@@ -1,6 +1,6 @@
 import { buildSpec, type HullFigures } from "./build";
 import { SPANISH_PAINT } from "./paints";
-import type { MastTable } from "./rigs";
+import { MONTANES, scaledMontanes } from "./spanish";
 import type { LookType } from "./types";
 
 /**
@@ -10,42 +10,6 @@ import type { LookType } from "./types";
  * two-decker raised to three decks in 1804. Every figure not found is a
  * licence named in docs/decisions.md, "Scene 3, stage A, A2 part 2".
  */
-
-/** The Victory's spar table (Steel's 100-gun ship; scene 1), metres. */
-const VICTORY: Record<"fore" | "main" | "mizzen", MastTable> = {
-  fore: {
-    lower: 31.55,
-    topmast: 19.15,
-    topgallant: 9.45,
-    yards: { course: 27.15, topsail: 19.66, topgallant: 13.11, royal: 9.75 },
-  },
-  main: {
-    lower: 35.66,
-    topmast: 21.34,
-    topgallant: 10.67,
-    yards: { course: 31.19, topsail: 22.25, topgallant: 14.86, royal: 10.97 },
-  },
-  mizzen: {
-    lower: 30.89,
-    topmast: 15.85,
-    topgallant: 7.92,
-    yards: { course: 19.66, topsail: 14.94, topgallant: 9.98 },
-  },
-};
-
-function scaled(t: MastTable, k: number): MastTable {
-  return {
-    lower: t.lower * k,
-    topmast: t.topmast * k,
-    topgallant: t.topgallant * k,
-    yards: {
-      course: t.yards.course * k,
-      topsail: t.yards.topsail * k,
-      topgallant: t.yards.topgallant * k,
-      royal: t.yards.royal ? t.yards.royal * k : undefined,
-    },
-  };
-}
 
 // ---- The Santa Ana class ----------------------------------------------------
 
@@ -165,41 +129,45 @@ const SANTA_ANA_HULL: HullFigures = {
  * stern under a great horseshoe arch, three tiers of lights, an open
  * balcony at the foot
  * of each of the upper two; quarter galleries of three tiers; a crowned
- * lion. No Spanish masting was found: the Victory's spar table scaled from
- * the trucks in Berlinguero's broadside, 1.05 for the main and fore and
- * 0.96 for the mizzen (a licence).
+ * lion. No masting of the class was found: the Montañés's Spanish table
+ * of 1806 scaled by 1.11, the 112's length and breadth over the 74's (a
+ * licence, the check's ruling R8).
  */
 export const SPANISH_THREE_DECKER: LookType = {
   id: "spanish-three-decker",
   label: "Spanish three-decker (the Santa Ana class)",
   spec: buildSpec(SANTA_ANA_HULL, {
+    // The Montañés's Spanish table of 1806 scaled by 1.11, the 112's length
+    // and breadth over the 74's (item 12, ruling R8 of the check).
     tables: {
-      fore: scaled(VICTORY.fore, 1.05),
-      main: scaled(VICTORY.main, 1.05),
-      mizzen: scaled(VICTORY.mizzen, 0.96),
+      fore: scaledMontanes(MONTANES.fore, 1.11),
+      main: scaledMontanes(MONTANES.main, 1.11),
+      mizzen: scaledMontanes(MONTANES.mizzen, 1.11),
     },
     // Measured on the stumps (item 12); upright; the steps as the
     // Victory's for her draught (a licence).
     places: {
-      fore: { x: 51.5, deckY: 6.0, heelY: -4.9, rakeDeg: 0.5 },
-      main: { x: 24.9, deckY: 6.0, heelY: -4.9, rakeDeg: 1 },
-      mizzen: { x: 9.45, deckY: 8.6, heelY: -3.9, rakeDeg: 2 },
+      fore: { x: 51.5, deckY: 6.0, heelY: -4.9, rakeDeg: 0.3 },
+      main: { x: 24.9, deckY: 6.0, heelY: -5.0, rakeDeg: 0.3 },
+      mizzen: { x: 9.45, deckY: 8.6, heelY: 2.0, rakeDeg: 0.3 },
     },
     // Steeved about 31° on the draught (item 12, ruling R4).
+    // The table's bowsprit 24.3 m, three quarters outboard; jib-boom 15.9 m;
+    // gaff 15.3 m, spanker boom 18.6 m (item 12).
     bowsprit: {
       heelX: 57.4,
       heelY: 8.0,
       steeveDeg: 31,
-      length: 17.7,
+      length: 24.3 * 0.75,
       diameter: 0.98,
-      jibBoom: [17.0, 6.1],
-      flyingJibBoom: [13.6, 7.2],
+      jibBoom: [15.9, 5.8],
+      flyingJibBoom: [13.1, 7.0],
     },
     spanker: {
       gaffThroatY: 24.6,
-      gaffLength: 14.4,
+      gaffLength: 15.3,
       boomY: 12.4,
-      boomLength: 21.7,
+      boomLength: 18.6,
     },
   }),
   /** The Salvador del Mundo's section and plan (items 7, 8). */
@@ -227,15 +195,16 @@ export const SPANISH_THREE_DECKER: LookType = {
   },
   /**
    * Three tiers of lights under the great arch, at the middle deck, the
-   * upper deck and the quarterdeck (twelve, thirteen and eleven bays), an
-   * open balcony with a balustrade at the foot of each of the upper two
-   * (item 9: Berlinguero's plate of a 112; medium-low for the balconies).
+   * upper deck and the quarterdeck, each of eight lights between seven
+   * narrow pilasters, an open balcony with a balustrade at the foot of each
+   * of the upper two (item 9: Berlinguero's plate of a 112; medium-low for
+   * the balconies).
    */
   stern: {
     tiers: [
-      { y0: 5.0, y1: 6.3, lights: 12 },
-      { y0: 7.6, y1: 8.7, lights: 13, balcony: true },
-      { y0: 9.6, y1: 10.5, lights: 11, balcony: true },
+      { y0: 5.0, y1: 6.3, lights: 8 },
+      { y0: 7.6, y1: 8.7, lights: 8, balcony: true },
+      { y0: 9.6, y1: 10.5, lights: 8, balcony: true },
     ],
     counter: [2.9, 4.6],
     lanterns: 3,
@@ -247,21 +216,24 @@ export const SPANISH_THREE_DECKER: LookType = {
 
 // ---- The Rayo ---------------------------------------------------------------
 
-const LR = 54.3;
+const LR = 54.5;
 
 /**
  * The Rayo (item 14 and F): built at Havana in 1749 as an 80-gun two-decker
  * of the Gaztañeta era, given a third tier at La Carraca in 1804 by decking
  * her waist between the quarterdeck and the forecastle ("castillo y
- * alcázar corridos, formando una tercera batería"): 54.3 m by 16.25 m
+ * alcázar corridos, formando una tercera batería"): 54.5 m by 16.25 m
  * (her twin the Fénix's British measure); 15 and 16 lidded ports a side on
- * her two old gun decks and 16 small ones along the whole of the new third
- * tier, with no waist; a raised poop with carronades. Her heights from her
- * twin's draught of 1780 (the lower sills +1.8 m, the upper +4.1 m, the poop
- * rail +9.3 to +10.3 m), the third tier's sills about +6.3 m and its rail
- * about +7.5 m (a licence, low for the look); the Santa Ana class's section
- * and plan; the twin's stern (one open balcony, a lower tier of seven
- * lights); the rig the type's at 0.98: a short, high, three-tiered ship.
+ * her two old gun decks and 16 small ones along the new third tier. By
+ * Bouyón's own plan of the conversion (1804, found by the check): the
+ * third tier's sills about +6.1 m, the top of the side about +6.8 m and
+ * flush from the poop's front to the forecastle, with hammock nettings
+ * above; the main and fore channels under the third tier at about +5.8 m;
+ * the poop kept to 0.23 L, its rail +8.9 to +9.5 m; quarter galleries of
+ * three tiers; the masts at 0.18, 0.45 and 0.88 L. Her lower heights from
+ * her twin's draught of 1780; the Santa Ana class's section and plan; the
+ * twin's stern with a third tier of lights above (a licence); the rig the
+ * type's at 0.98: a short, high, three-tiered ship.
  */
 export const RAYO: LookType = {
   id: "rayo",
@@ -278,10 +250,10 @@ export const RAYO: LookType = {
       draught: 7.0,
       sternOverhang: 4.0,
       // Flush from the stern to the forecastle's front: no waist.
-      rail: { y: 7.5, riseAft: 1.0, riseFwd: 0.6 },
+      rail: { y: 6.8, riseAft: 0.5, riseFwd: 0.6 },
       quarterdeck: { startX: 0.5 * LR, rail: 0 },
       forecastle: { endX: 0.5 * LR, rail: 0 },
-      poop: { startX: 0.23 * LR, rail: 1.46 },
+      poop: { startX: 0.23 * LR, rail: 1.93 },
       tiers: [
         {
           id: "lower",
@@ -306,8 +278,8 @@ export const RAYO: LookType = {
         {
           id: "upper",
           ports: 16,
-          sill: 6.3,
-          port: [0.72, 0.6],
+          sill: 6.1,
+          port: [0.65, 0.62],
           first: 1.2,
           last: 49.2,
           band: [0.05, 0.26, 0.2],
@@ -322,24 +294,25 @@ export const RAYO: LookType = {
         [54.2, 4.1],
         [54.8, 3.95],
       ],
+      // Under the third tier (Bouyón's plan).
       channels: {
-        fore: [7.3, 39.0, 48.0],
-        main: [7.3, 12.0, 23.4],
-        mizzen: [8.0, 2.7, 9.4],
+        fore: [5.8, 39.0, 47.9],
+        main: [5.8, 13.0, 24.5],
+        mizzen: [7.0, 2.7, 9.8],
       },
       cathead: { x: 51.0, y: 9.0 },
       boats: { startX: 25.0, endX: 34.0, rise: 0.55 },
     },
     {
       tables: {
-        fore: scaled(VICTORY.fore, 1.05 * 0.98),
-        main: scaled(VICTORY.main, 1.05 * 0.98),
-        mizzen: scaled(VICTORY.mizzen, 0.96 * 0.98),
+        fore: scaledMontanes(MONTANES.fore, 1.11 * 0.98),
+        main: scaledMontanes(MONTANES.main, 1.11 * 0.98),
+        mizzen: scaledMontanes(MONTANES.mizzen, 1.11 * 0.98),
       },
       places: {
-        fore: { x: 0.889 * LR, deckY: 6.0, heelY: -5.0, rakeDeg: 0.5 },
-        main: { x: 0.429 * LR, deckY: 6.0, heelY: -5.0, rakeDeg: 1 },
-        mizzen: { x: 0.163 * LR, deckY: 8.3, heelY: -4.0, rakeDeg: 2 },
+        fore: { x: 0.88 * LR, deckY: 5.6, heelY: -5.2, rakeDeg: 0.3 },
+        main: { x: 0.45 * LR, deckY: 5.6, heelY: -5.3, rakeDeg: 0.3 },
+        mizzen: { x: 0.18 * LR, deckY: 7.6, heelY: 1.9, rakeDeg: 0.3 },
       },
       bowsprit: {
         heelX: 54.0,
@@ -383,7 +356,8 @@ export const RAYO: LookType = {
   stern: {
     tiers: [
       { y0: 4.7, y1: 5.8, lights: 7 },
-      { y0: 7.0, y1: 8.0, lights: 9, balcony: true },
+      { y0: 6.6, y1: 7.5, lights: 8, balcony: true },
+      { y0: 8.3, y1: 9.1, lights: 8 },
     ],
     counter: [2.8, 4.5],
     lanterns: 3,

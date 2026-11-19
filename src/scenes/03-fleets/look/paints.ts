@@ -26,10 +26,13 @@ export type PaintKind =
   | "works-red"
   /** Black with red-ochre bands along the tiers (the Príncipe de Asturias, by one modern text; low). */
   | "red-bands"
-  /** The Trinidad as Badcock saw her: red bands along her four tiers, each edged with a white ribbon, on black. */
-  | "trinidad-red"
-  /** The Trinidad's other reading: black with ochre-yellow bands along her tiers, the lids dark (no witness for her). */
-  | "trinidad-yellow";
+  /**
+   * The Trinidad as Badcock saw her: red bands along her four tiers, each
+   * edged with a white ribbon, on black (the owner's choice of 19 November
+   * 2026: the one reading with a witness; in ochre she could not be told
+   * from the British).
+   */
+  | "trinidad-red";
 
 /** Pigments of the print (restrained, as a colourist laid them). */
 export const PIGMENT = {
@@ -152,16 +155,6 @@ export function paintKind(
         bandEdge: PIGMENT.ribbon,
         figurehead: "#ebe6da",
       };
-    case "trinidad-yellow":
-      return {
-        ...base,
-        band: PIGMENT.ochre,
-        bandStyle: "chequer",
-        broadBand: null,
-        bands: "tiers",
-        bandEdge: null,
-        figurehead: "#ebe6da",
-      };
   }
 }
 
@@ -173,8 +166,37 @@ export const PAINT_LABEL: Record<PaintKind, string> = {
   "works-red": "almazarrón above the lower battery (1781)",
   "red-bands": "red bands",
   "trinidad-red": "four red bands, white ribbons",
-  "trinidad-yellow": "ochre bands",
 };
+
+/** The tiers' red lids on a type (the owner's answer of 19 November 2026). */
+export type RedLids = readonly GunDeckSpec["id"][];
+
+const lidded = new WeakMap<LookType, Map<string, LookType>>();
+
+/**
+ * A type with red lids on the given tiers, in almazarrón (the Spanish red
+ * earth of the 1781 order: the sources show the lids red without naming
+ * the pigment). The same object for the same type and tiers.
+ */
+export function withRedLids(type: LookType, tiers: RedLids): LookType {
+  let byTiers = lidded.get(type);
+  if (!byTiers) {
+    byTiers = new Map();
+    lidded.set(type, byTiers);
+  }
+  const key = tiers.join(",");
+  let v = byTiers.get(key);
+  if (!v) {
+    v = {
+      ...type,
+      id: `${type.id}--red-lids-${key}`,
+      label: `${type.label}, red lids`,
+      paint: { ...type.paint, redLids: tiers, lidRed: PIGMENT.redOchre },
+    };
+    byTiers.set(key, v);
+  }
+  return v;
+}
 
 const variants = new WeakMap<LookType, Map<string, LookType>>();
 

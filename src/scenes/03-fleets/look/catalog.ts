@@ -22,7 +22,13 @@ import {
   FRENCH_PAINT,
 } from "./french";
 import { FRENCH_80 } from "./french80";
-import { inPaint, type PaintKind, SPANISH_PAINT } from "./paints";
+import {
+  inPaint,
+  type PaintKind,
+  type RedLids,
+  SPANISH_PAINT,
+  withRedLids,
+} from "./paints";
 import { type Nation, ROSTER } from "./roster";
 import { SPANISH_64, SPANISH_74, SPANISH_80 } from "./spanish";
 import {
@@ -63,11 +69,14 @@ export interface Entry {
    * review, S1); none: the type's own.
    */
   paint?: PaintKind;
+  /** Red lids on these tiers, where the ship her sheets show had them. */
+  redLids?: RedLids;
 }
 
 /** The type as her sheets draw her: in her sheets' paint. */
 export function sheetType(e: Entry): LookType {
-  return e.paint ? inPaint(e.type, e.paint) : e.type;
+  const t = e.paint ? inPaint(e.type, e.paint) : e.type;
+  return e.redLids ? withRedLids(t, e.redLids) : t;
 }
 
 /** Her fleet's heading at each hour (history-notes, "Positions and headings by the hour"). */
@@ -152,7 +161,9 @@ export const CATALOG: Entry[] = [
       forenoon: TRINIDAD_FORENOON,
       approach: TRINIDAD_FORENOON,
     },
-    paints: ["trinidad-red", "trinidad-yellow"],
+    paints: ["trinidad-red"],
+    // The 1767 model's red lids on her first two tiers.
+    redLids: ["lower", "middle"],
   },
   {
     id: "spanish-three-decker",
@@ -160,8 +171,10 @@ export const CATALOG: Entry[] = [
     side: "allied",
     moments: SPANISH_TOPGALLANTS,
     paints: ["black", "red-bands", "works-red", "double"],
-    // The Santa Ana's, the class's first ship.
+    // The Santa Ana's, the class's first ship, with her models' red lids
+    // on the two lidded tiers.
     paint: "black",
+    redLids: ["lower", "middle"],
   },
   {
     id: "rayo",
@@ -228,7 +241,8 @@ export function shipLook(
   const entry = CATALOG.find((e) => e.id === r.drawing);
   if (!entry) return null;
   const base = r.nation ? BASE[r.nation] : entry.type.paint;
-  const type = r.paint ? inPaint(entry.type, r.paint, base) : entry.type;
+  const painted = r.paint ? inPaint(entry.type, r.paint, base) : entry.type;
+  const type = r.redLids ? withRedLids(painted, r.redLids) : painted;
   // A British three-decker flies her own flag officer's flag, if any.
   if (entry.id === "british-three-decker") {
     const f =

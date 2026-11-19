@@ -47,8 +47,6 @@ const SHOTS = {
     ]),
   ),
   "british-74-approach-fly": "view=fly&type=british-74&light=approach",
-  "four-decker-paints-dawn": "view=paints&type=four-decker&light=dawn",
-  "four-decker-paints-forenoon": "view=paints&type=four-decker&light=forenoon",
   "french-paints": "view=paints&type=french-74&light=forenoon",
   "spanish-paints": "view=paints&type=spanish-74&light=forenoon",
   "spanish-three-decker-paints":

@@ -240,4 +240,3 @@ const TRINIDAD_HULL: LookType = {
  * witness for her.
  */
 export const TRINIDAD = inPaint(TRINIDAD_HULL, "trinidad-red");
-export const TRINIDAD_YELLOW = inPaint(TRINIDAD_HULL, "trinidad-yellow");

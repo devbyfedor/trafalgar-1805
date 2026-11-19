@@ -326,6 +326,10 @@ function sideItems(g: Gfx, side: 1 | -1): void {
           at(cx - w / 2, sill + ph - (slope * w) / 2),
         ]);
         const isOpen = open.has(i) || g.moment.portsOpen;
+        // A Spanish ship's red lids, where a source shows them; drawn from
+        // the size the chequer comes in at, as the lids of a band are.
+        const redLid =
+          !isOpen && k >= CHEQUER_K && paint.redLids?.includes(deck.id);
         if (isOpen) {
           wash(ctx, quad, g.fill("hull", tone(L, "#1a1412", nMid)), 0.3);
           if (k > 2.5)
@@ -337,6 +341,13 @@ function sideItems(g: Gfx, side: 1 | -1): void {
               0.9,
               true,
             );
+        } else if (redLid) {
+          wash(
+            ctx,
+            quad,
+            g.fill("hull", tone(L, paint.lidRed ?? "#93533c", nMid)),
+            0.3,
+          );
         } else if (
           (paint.bandStyle === "chequer" && (k >= CHEQUER_K || !deck.band)) ||
           !deck.band
@@ -354,7 +365,7 @@ function sideItems(g: Gfx, side: 1 | -1): void {
             quad,
             L.ink,
             g.pen(0.35),
-            paint.bandStyle === "plain" ? 0.85 : 0.6,
+            paint.bandStyle === "plain" || redLid ? 0.85 : 0.6,
             true,
           );
         if (darkTier && k > 1.1) {

@@ -1,4 +1,5 @@
 import type {
+  GunDeckSpec,
   HeadsailId,
   MastId,
   ShipSpec,
@@ -77,6 +78,13 @@ export interface LookPaint {
   /** A thin line of this colour along each band's edges (the Trinidad's white ribbons). */
   bandEdge?: string | null;
   portLid: string;
+  /**
+   * Tiers whose closed lids are painted red (the Spanish ships where a
+   * source shows them so: the owner's answer of 19 November 2026), in
+   * `lidRed`; the other tiers' lids as `portLid` or the band.
+   */
+  redLids?: readonly GunDeckSpec["id"][];
+  lidRed?: string;
   copper: string;
   /** Inboard works: the bulwarks' inner faces. */
   inboard: string;

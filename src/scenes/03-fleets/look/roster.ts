@@ -1,4 +1,4 @@
-import type { PaintKind } from "./paints";
+import type { PaintKind, RedLids } from "./paints";
 
 /**
  * Which drawing and which paint each ship of the line wears (A2 part 2),
@@ -33,6 +33,12 @@ export interface ShipLook {
   nation?: Nation;
   /** A flag officer's flag, flown from first light (the British; history-notes). */
   flag?: "nelson" | "collingwood" | "northesk";
+  /**
+   * Her closed lids red on these tiers, where a source shows them so (the
+   * owner's answer of 19 November 2026; docs/history-notes.md, "How the
+   * Spanish ships looked", "Port lids").
+   */
+  redLids?: RedLids;
   why: string;
 }
 
@@ -133,7 +139,9 @@ export const ROSTER: Record<string, ShipLook> = {
   heros: { drawing: "french-74", paint: "black", why: BADCOCK },
   "santisima-trinidad": {
     drawing: "four-decker",
-    why: "Badcock's four red bands with white ribbons (medium-low); the other reading in the lab for the owner",
+    // The 1767 model: red lids on every port of the first two tiers.
+    redLids: ["lower", "middle"],
+    why: "Badcock's four red bands with white ribbons (medium-low), the owner's choice; the 1767 model's red lids on her first two tiers",
   },
   bucentaure: {
     drawing: "french-80",
@@ -160,7 +168,9 @@ export const ROSTER: Record<string, ShipLook> = {
   "santa-ana": {
     drawing: "spanish-three-decker",
     paint: "black",
-    why: "Badcock: all black (medium-low; two later models banded)",
+    // The San Fernando model: red lids on her two lidded tiers.
+    redLids: ["lower", "middle"],
+    why: "Badcock: all black (medium-low; two later models banded); her San Fernando model's red lids on the lower and middle tiers",
   },
   fougueux: { drawing: "french-74", paint: "broad-yellow", why: BADCOCK },
   monarca: { drawing: "spanish-74", paint: "works-red", why: SPANISH_MIX },
@@ -168,7 +178,13 @@ export const ROSTER: Record<string, ShipLook> = {
   algesiras: { drawing: "french-74", paint: "double", why: BADCOCK },
   bahama: { drawing: "spanish-74", paint: "black", why: SPANISH_MIX },
   aigle: { drawing: "french-74", paint: "broad-red", why: BADCOCK },
-  montanes: { drawing: "spanish-74", paint: "double", why: SPANISH_MIX },
+  montanes: {
+    drawing: "spanish-74",
+    paint: "double",
+    // Her own broadside of 1806: lids on the lower ports only, red.
+    redLids: ["lower"],
+    why: `${SPANISH_MIX}; her own plans of 1806 show the lower lids red`,
+  },
   "swiftsure-fr": {
     drawing: "british-74",
     paint: "black",

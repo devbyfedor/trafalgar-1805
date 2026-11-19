@@ -25,7 +25,15 @@ import type { LookType } from "./types";
  */
 const S74 = { length: 53.4, sill: { riseAft: 0.4, riseFwd: 0.46 } } as const;
 
-/** Masts' places and the rig, provisional (the research's masting pending). */
+/**
+ * The rig: no Spanish masting document was found (forms/spanish-74.md item
+ * 13); on the 1785 model the trucks stand at about 1.08, 1.00 and 0.83 of
+ * her length above the water, close to the Victory's 1.06, 0.95 and 0.88,
+ * so the Victory's spar table (Steel's 100-gun ship, scene 1) is scaled by
+ * the breadths' ratio, 0.93, and the mizzen by 0.88 (a licence, as for the
+ * French 74). The masts at 0.88, 0.44 and 0.18 L, as the model has them and
+ * the old Spanish rule puts them.
+ */
 const VICTORY_TABLE: Record<"fore" | "main" | "mizzen", MastTable> = {
   fore: {
     lower: 31.55,
@@ -63,9 +71,9 @@ function scaledTable(t: MastTable, k: number): MastTable {
 
 const RIG_74: RigFigures = {
   tables: {
-    fore: scaledTable(VICTORY_TABLE.fore, 0.89),
-    main: scaledTable(VICTORY_TABLE.main, 0.89),
-    mizzen: scaledTable(VICTORY_TABLE.mizzen, 0.89),
+    fore: scaledTable(VICTORY_TABLE.fore, 0.93),
+    main: scaledTable(VICTORY_TABLE.main, 0.93),
+    mizzen: scaledTable(VICTORY_TABLE.mizzen, 0.88),
   },
   places: {
     fore: { x: 0.88 * S74.length, deckY: 3.77, heelY: -4.35, rakeDeg: 0.5 },
@@ -75,7 +83,8 @@ const RIG_74: RigFigures = {
   bowsprit: {
     heelX: 52.4,
     heelY: 5.4,
-    steeveDeg: 36,
+    // Steeved about 30–33° on the 1785 model (item 13).
+    steeveDeg: 32,
     length: 15.6,
     diameter: 0.85,
     jibBoom: [14.6, 5.3],

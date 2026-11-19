@@ -49,7 +49,8 @@ export const PIGMENT = {
 /**
  * The Spanish ships' paint as a base: black with ochre bands and dark lids
  * (the banded scheme), carving in yellow and black (the arsenal ordinances
- * of 1776, low), lower masts buff with black hoops.
+ * of 1776, low), lower masts buff with black hoops, a gilded lion at the
+ * head.
  */
 export const SPANISH_PAINT: LookPaint = {
   hull: PIGMENT.black,
@@ -72,7 +73,9 @@ export const SPANISH_PAINT: LookPaint = {
   sternGround: PIGMENT.black,
   sternTrim: "#c4a064",
   glass: "#3a4553",
-  figurehead: "#ddd4c0",
+  // A crowned rampant lion, gilded, by the Spanish ordinances of the
+  // century (forms/spanish-74.md item 11, medium).
+  figurehead: "#bf9a55",
   beakhead: PIGMENT.black,
   boats: ["#d0c9b8", "#3a3632", "#8a6a44"],
 };

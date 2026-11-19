@@ -6,9 +6,9 @@ import {
   sheetType,
   shipLook,
 } from "./catalog";
-import { drawShip, type ShipView } from "./draw";
+import { anchorOf, drawShip, type ShipView } from "./draw";
 import { LIGHTS } from "./light";
-import { lookFor } from "./math";
+import { lookFor, projector, viewOf } from "./math";
 import { inPaint, type PaintKind } from "./paints";
 
 /**
@@ -41,6 +41,12 @@ export interface StudioCell {
   y: number;
   label?: string;
   colour?: number;
+  /** Centre the cell on her head (the figurehead) instead of amidships. */
+  focus?: "head";
+  /** Where to letter the label, CSS px, if not under her waterline. */
+  labelAt?: readonly [number, number];
+  /** Clip the drawing to its cell: x, y, width, height, CSS px. */
+  clip?: readonly [number, number, number, number];
 }
 
 export interface StudioOptions {
@@ -123,19 +129,52 @@ function run(): void {
     const sv = viewFor(c);
     const truck = Math.max(...sv.type.spec.rig.masts.map((m) => m.truckY));
     const pxPerM = c.pxm ? c.pxm * dpr : ((c.tall ?? 120) * dpr) / truck;
+    let ox = c.x * dpr;
+    let oy = c.y * dpr;
+    if (c.focus === "head") {
+      // Her figurehead on the cell's point, not her waterline amidships.
+      const spec = sv.type.spec;
+      const head = spec.details.head;
+      const P = projector(
+        viewOf(sv.heading, sv.look, sv.depression),
+        anchorOf(sv.type),
+        [0, 0],
+        pxPerM,
+      );
+      const [hx, hy] = P.p([
+        spec.hull.waterlineLength + spec.hull.stemOverhang + head.length * 0.6,
+        (head.figureheadBase + head.figureheadTop) / 2,
+        0,
+      ]);
+      ox -= hx;
+      oy -= hy;
+    }
+    if (c.clip) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(
+        c.clip[0] * dpr,
+        c.clip[1] * dpr,
+        c.clip[2] * dpr,
+        c.clip[3] * dpr,
+      );
+      ctx.clip();
+    }
     const t0 = performance.now();
     const share = c.colour ?? 1;
-    drawShip(ctx, sv, [c.x * dpr, c.y * dpr], pxPerM, {
+    drawShip(ctx, sv, [ox, oy], pxPerM, {
       hull: share,
       sails: share,
       flags: share,
     });
     ms.push(performance.now() - t0);
+    if (c.clip) ctx.restore();
     if (c.label) {
       ctx.font = `${12 * dpr}px Georgia, serif`;
       ctx.fillStyle = "rgba(243,234,216,0.85)";
       ctx.textAlign = "center";
-      ctx.fillText(c.label, c.x * dpr, (c.y + 18) * dpr);
+      const [lx, ly] = c.labelAt ?? [c.x, c.y + 18];
+      ctx.fillText(c.label, lx * dpr, ly * dpr);
     }
   }
   window.__fleet = { done: true, ms };

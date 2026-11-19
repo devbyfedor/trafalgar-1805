@@ -8,7 +8,9 @@
 // about 40 % of the frame on her lit side), sizes (one bearing at 40, 60,
 // 90, 120 px), paints (the paints given as a comma list, side by side at
 // the fly-to's view), lineup (the types given as a comma list, at one
-// scale, on their lit sides). Types are the catalogue's ids
+// scale, on their lit sides), heads (the types given as a comma list, each
+// cell a close look at her head and figurehead at PXM, 14 by default).
+// Types are the catalogue's ids
 // (src/scenes/03-fleets/look/catalog.ts; "british" and "french" also
 // work); hours dawn, forenoon, approach.
 // Environment: W, H, S (1280, 720, 1.5); DEP the eye's depression (12);
@@ -100,6 +102,30 @@ if (sheet === "headings") {
       x: (W * (i + 0.5)) / kinds.length,
       y: H * 0.86,
       label: k,
+    });
+  });
+} else if (sheet === "heads") {
+  const types = type.split(",");
+  const cols = Math.min(4, types.length);
+  const rows = Math.ceil(types.length / cols);
+  const cw = W / cols;
+  const ch = H / rows;
+  types.forEach((t, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    cells.push({
+      type: t,
+      hour,
+      paint: paint || undefined,
+      bearing: BEARING,
+      depression: DEP * 0.75,
+      pxm: Number(process.env.PXM ?? 14),
+      focus: "head",
+      x: cw * (col + 0.5),
+      y: ch * (row + 0.5),
+      clip: [cw * col + 2, ch * row + 2, cw - 4, ch - 4],
+      label: t,
+      labelAt: [cw * (col + 0.5), ch * (row + 1) - 12],
     });
   });
 } else if (sheet === "lineup") {

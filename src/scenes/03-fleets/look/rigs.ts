@@ -37,6 +37,14 @@ export interface MastTable {
   topgallant: number;
   /** Diameters at the partners, m (if not given, scaled from the Victory's). */
   diameters?: { lower: number; topmast: number; topgallant: number };
+  /** Masthead lengths, m, where the table gives them (French practice); else Steel's rule. */
+  heads?: { lower: number; topmast: number };
+  /**
+   * The topgallant's pole, m, where the table gives it: then `topgallant`
+   * is the whole mast with its pole (French practice). Else Steel's long
+   * pole of two thirds of the stop.
+   */
+  pole?: number;
   /** Yard lengths, m: course (crossjack on the mizzen), topsail, topgallant, royal. */
   yards: {
     course: number;
@@ -83,13 +91,15 @@ export function mastFrom(
     topgallant: tpl.diameters.topgallant * s,
   };
   const lowerHeadY = at.heelY + t.lower;
-  const topY = lowerHeadY - t.lower * HEAD.lower[id];
+  const topY = lowerHeadY - (t.heads?.lower ?? t.lower * HEAD.lower[id]);
   const block = id === "mizzen" ? 0 : 1.5 * dia.topmast;
   const topmastHeadY = topY - block + t.topmast;
-  const crosstreesY = topmastHeadY - t.topmast * HEAD.topmast[id];
-  const stop = 0.903 * t.topgallant;
+  const crosstreesY =
+    topmastHeadY - (t.heads?.topmast ?? t.topmast * HEAD.topmast[id]);
+  const stop =
+    t.pole !== undefined ? t.topgallant - t.pole : 0.903 * t.topgallant;
   const topgallantHeadY = crosstreesY + stop;
-  const truckY = topgallantHeadY + (2 / 3) * stop;
+  const truckY = topgallantHeadY + (t.pole ?? (2 / 3) * stop);
   const k = Math.sqrt(s);
   const yardY: Record<string, number> = {
     course: topY - 1.5 * k,

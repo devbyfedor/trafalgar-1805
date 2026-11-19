@@ -15,6 +15,7 @@ import {
   FRENCH_FORENOON,
   FRENCH_PAINT,
 } from "./french";
+import { FRENCH_80 } from "./french80";
 import { inPaint, type PaintKind, SPANISH_PAINT } from "./paints";
 import { type Nation, ROSTER } from "./roster";
 import { SPANISH_74 } from "./spanish";
@@ -109,6 +110,13 @@ export const CATALOG: Entry[] = [
     side: "allied",
     moments: FRENCH,
     paints: ["double", "broad-yellow", "broad-red", "black"],
+  },
+  {
+    id: "french-80",
+    type: FRENCH_80,
+    side: "allied",
+    moments: FRENCH,
+    paints: ["double", "broad-red", "black"],
   },
   {
     id: "spanish-74",

@@ -178,9 +178,17 @@ export function shipLook(
   if (!entry) return null;
   const base = r.nation ? BASE[r.nation] : entry.type.paint;
   const type = r.paint ? inPaint(entry.type, r.paint, base) : entry.type;
+  // Her own fleet's heading and sails, whoever built her hull.
   if (r.nation === "british")
-    return { entry, type, side: "british", moments: BRITISH_TWO_DECK };
-  if (r.nation === "french" && entry.side === "allied")
+    return {
+      entry,
+      type,
+      side: "british",
+      moments: entry.side === "british" ? entry.moments : BRITISH_TWO_DECK,
+    };
+  if (r.nation === "french")
     return { entry, type, side: "allied", moments: FRENCH };
+  if (r.nation === "spanish")
+    return { entry, type, side: "allied", moments: SPANISH };
   return { entry, type, side: entry.side, moments: entry.moments };
 }

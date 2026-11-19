@@ -58,6 +58,16 @@ export interface Entry {
   moments: Moments;
   /** The paints ships of this drawing wear, for the lab's comparison. */
   paints?: readonly PaintKind[];
+  /**
+   * The paint her sheets are drawn in, one her own ships wore (A2 part 2's
+   * review, S1); none: the type's own.
+   */
+  paint?: PaintKind;
+}
+
+/** The type as her sheets draw her: in her sheets' paint. */
+export function sheetType(e: Entry): LookType {
+  return e.paint ? inPaint(e.type, e.paint) : e.type;
 }
 
 /** Her fleet's heading at each hour (history-notes, "Positions and headings by the hour"). */
@@ -150,6 +160,8 @@ export const CATALOG: Entry[] = [
     side: "allied",
     moments: SPANISH_TOPGALLANTS,
     paints: ["black", "red-bands", "works-red", "double"],
+    // The Santa Ana's, the class's first ship.
+    paint: "black",
   },
   {
     id: "rayo",
@@ -157,6 +169,7 @@ export const CATALOG: Entry[] = [
     side: "allied",
     moments: SPANISH,
     paints: ["works-red"],
+    paint: "works-red",
   },
   {
     id: "spanish-80",
@@ -164,6 +177,8 @@ export const CATALOG: Entry[] = [
     side: "allied",
     moments: SPANISH_TOPGALLANTS,
     paints: ["works-red", "double", "black"],
+    // The Neptuno's and the Argonauta's.
+    paint: "works-red",
   },
   {
     id: "spanish-74",
@@ -178,6 +193,8 @@ export const CATALOG: Entry[] = [
     side: "allied",
     moments: SPANISH,
     paints: ["works-red", "double", "black"],
+    // The San Leandro's.
+    paint: "works-red",
   },
 ];
 

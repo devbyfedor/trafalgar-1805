@@ -15,6 +15,7 @@ import {
   entryOf,
   HEADING,
   LIT_SIDE,
+  sheetType,
   shipLook,
 } from "@/scenes/03-fleets/look/catalog";
 import { drawShip, type ShipView } from "@/scenes/03-fleets/look/draw";
@@ -81,7 +82,7 @@ const litSideOf = (e: Entry, l: LightKey) => LIT_SIDE[e.side][hourOf(l)];
 function typeOf(e: Entry, paint: string | null): LookType {
   return paint && paint in PAINT_LABEL
     ? inPaint(e.type, paint as PaintKind)
-    : e.type;
+    : sheetType(e);
 }
 const BEARINGS: readonly [number, string][] = [
   [0, "ahead"],
@@ -454,7 +455,7 @@ function placements(
       const bearing = param(q, "bearing") ?? (e.side === "british" ? 72 : 288);
       out.push({
         view: {
-          type: e.type,
+          type: sheetType(e),
           moment: e.moments[light],
           light: lit,
           heading: hd,
@@ -464,7 +465,7 @@ function placements(
         x: cell.x(i + 1),
         y: cell.y(i + 1),
         pxPerM: s.pxPerM,
-        label: e.type.label,
+        label: sheetType(e).label,
       });
     });
   } else if (view === "line") {

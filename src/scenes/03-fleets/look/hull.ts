@@ -246,12 +246,22 @@ function sideItems(g: Gfx, side: 1 | -1): void {
     for (const deck of spec.gunDecks) {
       if (!deck.band || broad || noBands) continue;
       const taper = deck.band.taper ?? 0;
+      // Below about 70 px tall a chequered band is drawn as a narrower
+      // streak, near the share of the side its ochre takes between the
+      // lids, so the black stays dominant (A2 part 2's review, S2).
+      const shrink =
+        k < CHEQUER_K && paint.bandStyle === "chequer"
+          ? 0.16 * (deck.band.below + deck.port.height + deck.band.above)
+          : 0;
       const lower = {
-        y: deck.sill.y - deck.band.below,
+        y: deck.sill.y - deck.band.below + shrink,
         riseAft: deck.sill.riseAft + taper,
         riseFwd: deck.sill.riseFwd + taper,
       };
-      const upper = offsetLine(deck.sill, deck.port.height + deck.band.above);
+      const upper = offsetLine(
+        deck.sill,
+        deck.port.height + deck.band.above - shrink,
+      );
       const ym = (lower.y + upper.y) / 2;
       const [a, b] = ext(...spanAt(ym), ym);
       const xs = along(a, b, 0.7);

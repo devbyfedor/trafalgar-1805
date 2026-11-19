@@ -1,4 +1,11 @@
-import { CATALOG, entryOf, HEADING, LIT_SIDE, shipLook } from "./catalog";
+import {
+  CATALOG,
+  entryOf,
+  HEADING,
+  LIT_SIDE,
+  sheetType,
+  shipLook,
+} from "./catalog";
 import { drawShip, type ShipView } from "./draw";
 import { LIGHTS } from "./light";
 import { lookFor } from "./math";
@@ -77,7 +84,7 @@ export function viewFor(c: StudioCell): ShipView {
   const e = ship?.entry ?? entryOf(c.type);
   const side = ship?.side ?? e.side;
   const moments = ship?.moments ?? e.moments;
-  const base = ship?.type ?? e.type;
+  const base = ship?.type ?? sheetType(e);
   const type = c.paint ? inPaint(e.type, c.paint) : base;
   const hour = c.hour === "approach" ? "forenoon" : c.hour;
   const heading = c.heading ?? HEADING[side][hour];

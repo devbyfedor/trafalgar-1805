@@ -121,3 +121,14 @@ Points the research and the drawing of the frigates and small craft found that t
 - **The Entreprenante all black.** Her model of 1805 is all black outside; the print of 1810 has the ochre bulwark band the drawing wears (R7). The alternative is one line in `look/craft.ts`.
 - **The Thémis at her size.** A 12-pounder frigate 0.90 of the French type's length; the scene's placement (A3) draws her at 0.9, the drawing otherwise the same.
 - **The frigates' and brigs' own figureheads, the Naiad's 14th port, the Phoebe's and Sirius's own lines** (each note's "Which ships"): one drawing per type.
+
+## Scene 3, the ships' look: left from A2 part 3's review (session 50, 19 November 2026)
+
+From `docs/reviews/scene-03/a2-part3-look.md` (its helper dropped twice on the connection; M1 is the helper's, the rest the author's). Fixed in this session: M1 (the figureheads no longer pegs and pawns: `2aa8a3b`). Left, for later:
+- **S1. The sterns' arches.** The French frigate's arched, carved taffrail (`forms/french-frigate.md` item 8) and the brig's arch over her four lights (`french-brig.md` item 8) are drawn straight, as part 2's Spanish horseshoe arch (part 2's S4, above): one arched taffrail in the stern design for the French frigate, the brig and the Spanish types.
+- **S2. The Spanish crossed topgallant yards as bare crosses**, worst over the whole allied line at dawn (`fleet-combined-dawn.png`): part 2's C3 above, now a SHOULD.
+- **S3.** Scene 2's small-craft glyphs lower than the drawings: see "found in A2 part 3" above.
+- **C1.** The boats left out: the Pickle's jolly boat and the cutter's second boat on stern davits, the British frigate's quarter boats in davits.
+- **C2.** The brig's sweep ports between the gun ports (low).
+- **C3.** A heads sheet from the bow at 11.00 (the forenoon sheet sees the figures from the quarter).
+

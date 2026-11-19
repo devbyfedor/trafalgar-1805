@@ -802,8 +802,10 @@ export class ShipSprites implements ChartLayer {
       }
       // The depression step: kept until the eye is well into the next one.
       const shown = this.depShown[i];
-      if (shown < 0) this.depShown[i] = v.dep;
-      else if (v.dep !== shown && this.fade[i] >= 2) {
+      // The fly-to's ship takes the eye's own step: she must show the
+      // drawing made for the glide's end at its end.
+      if (shown < 0 || i === this.focusShip) this.depShown[i] = v.dep;
+      else if (v.dep !== shown && this.fade[i] >= 1) {
         const mid = (DEPRESSIONS[shown] + DEPRESSIONS[v.dep]) / 2;
         if (Math.abs(v.depression - mid) > 0.6) this.depShown[i] = v.dep;
       }
@@ -899,7 +901,9 @@ export class ShipSprites implements ChartLayer {
       let gv = this.growV[i];
       gv += (GROW_W * GROW_W * (gt - g) - 2 * GROW_W * gv) * dt;
       let gn = g + gv * dt;
-      const floor = full ? smooth(hB, 2 * hB, own) : 0;
+      // (Also while she comes in: a drawing that comes late, the eye
+      // already near, comes in at her own size, not at a far glyph's.)
+      const floor = want > 0 ? smooth(hB, 2 * hB, own) : 0;
       if (gn < floor) {
         gn = floor;
         gv = Math.max(gv, 0);

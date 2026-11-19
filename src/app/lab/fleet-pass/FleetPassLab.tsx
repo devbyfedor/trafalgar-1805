@@ -222,8 +222,42 @@ export function FleetPassLab() {
             if (fly.back) {
               rig.evaluate(p, fly.toEye, fly.toTarget);
             }
-            eye.lerpVectors(fly.fromEye, fly.toEye, k);
-            target.lerpVectors(fly.fromTarget, fly.toTarget, k);
+            // About her, not through her: the eye's distance (eased in its
+            // logarithm), bearing (the shorter way round) and height from
+            // her, each eased; the aim straight between the two.
+            const sh = fleet.sprites[fly.i];
+            const polar = (v: Vector3) => {
+              const dx = v.x - sh.x;
+              const dy = v.y - sh.y;
+              return [Math.hypot(dx, dy), Math.atan2(dx, dy), v.z];
+            };
+            const [d0, a0, z0] = polar(fly.fromEye);
+            const [d1, a1, z1] = polar(fly.toEye);
+            let da = a1 - a0;
+            if (da > Math.PI) da -= 2 * Math.PI;
+            if (da < -Math.PI) da += 2 * Math.PI;
+            const dk = Math.exp(
+              Math.log(Math.max(1e-4, d0)) +
+                (Math.log(Math.max(1e-4, d1)) - Math.log(Math.max(1e-4, d0))) *
+                  k,
+            );
+            const ak = a0 + da * k;
+            eye.set(
+              sh.x + Math.sin(ak) * dk,
+              sh.y + Math.cos(ak) * dk,
+              Math.exp(
+                Math.log(Math.max(1e-4, z0)) +
+                  (Math.log(Math.max(1e-4, z1)) -
+                    Math.log(Math.max(1e-4, z0))) *
+                    k,
+              ),
+            );
+            // The aim turns to her ahead of the eye, so she stays in view.
+            target.lerpVectors(
+              fly.fromTarget,
+              fly.toTarget,
+              ease(Math.min(1, t * 1.7)),
+            );
             chart.setView(eye, target, 40);
             if (sprites && !fly.back) {
               sprites.prefetchShip(fly.i, fly.toEye, 40);
@@ -480,6 +514,8 @@ export function FleetPassLab() {
               drawAlpha: sprites.drawAlpha[i],
               glyphAlpha: glyphs.drawn.alpha[i],
               dispTruck: sprites.dispTruck[i],
+              shownKey: sprites.shownKey(i),
+              fineKey: sprites.fineKeyAt(i, chart.eye, 40),
             };
           },
         };
@@ -579,6 +615,8 @@ declare global {
         drawAlpha: number;
         glyphAlpha: number;
         dispTruck: number;
+        shownKey: number;
+        fineKey: number;
       } | null;
     };
   }

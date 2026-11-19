@@ -248,6 +248,8 @@ export const SPANISH_THREE_DECKER: LookType = {
     galleryOut: 1.0,
   },
   paint: SPANISH_PAINT,
+  // The crowned rampant lion of the Spanish ordinances, gilded.
+  figure: { kind: "lion" },
 };
 
 // ---- The Rayo ---------------------------------------------------------------
@@ -401,4 +403,6 @@ export const RAYO: LookType = {
     galleryOut: 0.95,
   },
   paint: SPANISH_PAINT,
+  // The crowned rampant lion of the Spanish ordinances, gilded.
+  figure: { kind: "lion" },
 };

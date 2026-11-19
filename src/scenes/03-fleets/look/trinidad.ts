@@ -230,7 +230,7 @@ const TRINIDAD_HULL: LookType = {
     galleryOut: 1.05,
   },
   paint: SPANISH_PAINT,
-  figure: { group: true, scale: 1 },
+  figure: { kind: "group" },
 };
 
 /**

@@ -108,11 +108,15 @@ export interface LookType {
   stern: SternDesign;
   paint: LookPaint;
   /**
-   * The figurehead: one carved figure (the default), or a group of
-   * figures (the Trinidad's Holy Trinity); `scale` its height against the
-   * head's (1 by default).
+   * The figurehead: one carved figure (the default), a group of figures
+   * (the Trinidad's Holy Trinity) or a lion (the Spanish ships' crowned
+   * lion); `scale` its height against the head's (1 by default).
    */
-  figure?: { group: boolean; scale?: number };
+  figure?: {
+    group?: boolean;
+    kind?: "figure" | "group" | "lion";
+    scale?: number;
+  };
 }
 
 /** One square sail's state. */

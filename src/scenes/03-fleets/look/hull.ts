@@ -3,7 +3,7 @@ import type { GunDeckSpec } from "@/components/ship/types";
 import { type Gfx, Layer } from "./gfx";
 import { broken, hair, hatch, ink, trace, wash } from "./kit";
 import { canvasTone, lumOf, tone } from "./light";
-import { dot, norm, type P2, type V3 } from "./math";
+import { cross, dot, norm, type P2, type V3 } from "./math";
 
 /**
  * The hull's parts: each side the eye sees, with scene 1's bands, ports,
@@ -823,76 +823,100 @@ function lantern(g: Gfx, base: V3, big: boolean): void {
 // ---- The bow and the head ---------------------------------------------------
 
 /**
- * The figurehead as a small toned silhouette: a figure leaning forward
- * along the knee, her head and shoulders over the trailboards, lit on the
- * sun's side and shaded on the other (A2 part 1's review, S1). A type with
- * a group (the Trinidad's Holy Trinity) carries three figures, the middle
- * one highest.
+ * The figurehead as a carved mass on the knee, not a pin (A2 part 2's
+ * review, M4): about a third to half as wide as it is tall, its foot on the
+ * knee's front so no sea shows between, leaning out with the head; a head
+ * and a line of shoulders; toned by the sun on its lit and shaded halves.
+ * It is laid as a flat figure turned to the eye (a carving reads by its
+ * outline at these sizes). A type may carry a group (the Trinidad's Holy
+ * Trinity, white, in St Michael's size, a pale fan of wings behind) or a
+ * lion (the Spanish ships' crowned lion, gilt, a heavier mane and head).
  */
-function figure(g: Gfx, x: number, y: number, hgt: number, zs: number): void {
+function figure(
+  g: Gfx,
+  kneeFront: (y: number) => number,
+  yBase: number,
+  yTop: number,
+): void {
   const ctx = g.ctx;
   const L = g.L;
   const spec = g.type.figure;
-  const scale = spec?.scale ?? 1;
-  const H = Math.max(1.6, hgt) * scale;
-  const side = Math.sign(zs) || 1;
-  const lean = 0.45;
-  const one = (dx: number, dz: number, k: number) => {
-    const h = H * k;
-    const base: V3 = [x + dx - 0.35 * k, y - h * 0.5, dz];
-    const up = (t: number, w: number): V3 => [
-      base[0] + lean * h * t,
-      base[1] + h * t,
-      dz + w,
-    ];
-    // The body: broad at the base (the drapery), narrower at the shoulders.
-    const body = g.pts([
-      up(0, -0.45 * k),
-      up(0.45, -0.38 * k),
-      up(0.78, -0.3 * k),
-      up(0.84, 0),
-      up(0.78, 0.3 * k),
-      up(0.45, 0.38 * k),
-      up(0, 0.45 * k),
-    ]);
-    const lit = g.fill(
-      "hull",
-      tone(L, g.type.paint.figurehead, norm([0.7, 0.3, side * 0.6])),
-    );
-    const shade = g.fill(
-      "hull",
-      tone(L, g.type.paint.figurehead, norm([0.2, 0.1, -side * 0.9])),
-    );
-    wash(ctx, body, lit, 0.3);
-    // Its far half in shade.
-    const half = g.pts([
-      up(0, -side * 0.45 * k),
-      up(0.45, -side * 0.38 * k),
-      up(0.78, -side * 0.3 * k),
-      up(0.84, 0),
-      up(0, 0),
-    ]);
-    wash(ctx, half, shade, 0.2);
-    ink(ctx, body, L.ink, g.pen(0.45), 0.8, true);
-    // The head.
-    const c = g.P.p(up(0.95, 0));
-    const r = Math.max(0.7, 0.2 * k * g.k * (H / 2.6));
-    ctx.beginPath();
-    ctx.arc(c[0], c[1], r, 0, Math.PI * 2);
-    ctx.fillStyle = lit;
-    ctx.fill();
-    ctx.lineWidth = g.pen(0.4);
-    ctx.strokeStyle = L.ink;
-    ctx.globalAlpha = 0.8;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-  };
-  if (spec?.group) {
-    one(-0.5, -side * 0.55, 0.82);
-    one(-0.5, side * 0.55, 0.82);
-    one(0, 0, 1);
-  } else {
-    one(0, 0, 1);
+  const kind = spec?.kind ?? (spec?.group ? "group" : "figure");
+  const H = Math.max(1.6, (yTop - yBase) * (spec?.scale ?? 1));
+  // The axis leans out about 22° with the head.
+  const axis = norm([0.4, 1, 0]);
+  const foot: V3 = [kneeFront(yBase) - 0.15, yBase, 0];
+  // Across: square to the axis and to the eye, so the figure shows its
+  // breadth from any bearing.
+  let across = cross(axis, g.c);
+  const len = Math.hypot(across[0], across[1], across[2]);
+  across = len < 1e-3 ? [0, 0, 1] : norm(across);
+  const at = (t: number, w: number): V3 => [
+    foot[0] + axis[0] * H * t + across[0] * w,
+    foot[1] + axis[1] * H * t + across[1] * w,
+    foot[2] + axis[2] * H * t + across[2] * w,
+  ];
+  const sunSide = Math.sign(dot(across, L.sunDir)) || 1;
+  const lit = g.fill(
+    "hull",
+    tone(L, g.type.paint.figurehead, norm([0.5, 0.4, 0.2 * sunSide])),
+  );
+  const shade = g.fill(
+    "hull",
+    tone(L, g.type.paint.figurehead, norm([-0.3, 0.1, -0.9 * sunSide])),
+  );
+  const W = H * (kind === "group" ? 0.5 : kind === "lion" ? 0.42 : 0.34);
+  // The wings: a pale fan behind the group's shoulders.
+  if (kind === "group") {
+    const fan: V3[] = [];
+    for (let i = 0; i <= 12; i++) {
+      const th = Math.PI * (0.05 + (0.9 * i) / 12);
+      fan.push(at(0.62 + 0.42 * Math.sin(th), -Math.cos(th) * W * 0.95));
+    }
+    fan.push(at(0.6, 0));
+    const wings = g.pts(fan);
+    wash(ctx, wings, shade, 0.3);
+    ink(ctx, wings, L.ink, g.pen(0.4), 0.6, true);
+  }
+  // The body: broad where it joins the knee, the drapery or the haunches,
+  // narrowing to the shoulders.
+  const half = (sgn: number): V3[] => [
+    at(0, sgn * W * 0.5),
+    at(0.3, sgn * W * 0.52),
+    at(0.55, sgn * W * 0.45),
+    at(0.72, sgn * W * 0.42),
+    at(0.8, sgn * W * 0.24),
+  ];
+  const body = g.pts([...half(-1), at(0.82, 0), ...half(1).reverse()]);
+  wash(ctx, body, lit, 0.3);
+  // The far half in shade, by the sun's side.
+  const shaded = g.pts([at(0, 0), ...half(-sunSide), at(0.82, 0)]);
+  wash(ctx, shaded, shade, 0.2);
+  ink(ctx, body, L.ink, g.pen(0.45), 0.85, true);
+  // The head (a lion's broader, with its mane).
+  const c = g.P.p(at(0.9, 0));
+  const r = Math.max(0.6, (kind === "lion" ? 0.13 : 0.085) * H * g.k);
+  ctx.beginPath();
+  ctx.arc(c[0], c[1], r, 0, Math.PI * 2);
+  ctx.fillStyle = lit;
+  ctx.fill();
+  ctx.lineWidth = g.pen(0.4);
+  ctx.strokeStyle = L.ink;
+  ctx.globalAlpha = 0.8;
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  // The group's three heads, side by side over the shoulders.
+  if (kind === "group") {
+    for (const sgn of [-1, 1]) {
+      const h = g.P.p(at(0.83, sgn * W * 0.3));
+      ctx.beginPath();
+      ctx.arc(h[0], h[1], r * 0.85, 0, Math.PI * 2);
+      ctx.fillStyle = sgn === sunSide ? lit : shade;
+      ctx.fill();
+      ctx.globalAlpha = 0.7;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
   }
 }
 
@@ -955,7 +979,6 @@ function bowItems(g: Gfx): void {
   const figX = kneeFront(yb) - 0.55;
   const figY =
     (head.figureheadBase + Math.min(head.figureheadTop, yb + 2.4)) / 2;
-  const figH = Math.min(head.figureheadTop, yb + 2.4) - head.figureheadBase;
   const nearFig = g.P.near([figX, figY, 0]);
   g.add(layer, base + nearFig, () => {
     const ctx = g.ctx;
@@ -1001,7 +1024,12 @@ function bowItems(g: Gfx): void {
     }
     // The figure: a carved figure leaning out along the knee, toned by the
     // light (a group of three for a type that carried one).
-    figure(g, figX, figY, figH, zs);
+    figure(
+      g,
+      kneeFront,
+      head.figureheadBase,
+      Math.min(head.figureheadTop, yb + 2.4),
+    );
   });
 
   // Catheads, with the anchors catted under them.

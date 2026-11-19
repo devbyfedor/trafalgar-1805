@@ -266,6 +266,8 @@ export const SPANISH_74: LookType = {
     galleryOut: 0.8,
   },
   paint: SPANISH_PAINT,
+  // The crowned rampant lion of the Spanish ordinances, gilded.
+  figure: { kind: "lion" },
 };
 
 // ---- The Spanish 64 -------------------------------------------------------
@@ -469,6 +471,8 @@ export const SPANISH_64: LookType = {
     galleryOut: 0.76,
   },
   paint: SPANISH_PAINT,
+  // The crowned rampant lion of the Spanish ordinances, gilded.
+  figure: { kind: "lion" },
 };
 
 // ---- The Spanish 80 -------------------------------------------------------
@@ -656,4 +660,6 @@ export const SPANISH_80: LookType = {
     galleryOut: 0.85,
   },
   paint: SPANISH_PAINT,
+  // The crowned rampant lion of the Spanish ordinances, gilded.
+  figure: { kind: "lion" },
 };

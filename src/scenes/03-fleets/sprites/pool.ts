@@ -106,6 +106,14 @@ export class PainterPool {
       if (frame - w.seen > keep) this.waiting.delete(key);
   }
 
+  /** Empties the queue and the drawings waiting for upload. */
+  cancel(): void {
+    this.waiting.clear();
+    for (const d of this.done) d.reply.bitmap?.close();
+    this.done.length = 0;
+    this.landed.clear();
+  }
+
   get queued(): number {
     return this.waiting.size;
   }

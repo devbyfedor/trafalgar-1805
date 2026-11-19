@@ -144,9 +144,8 @@ export const MAX_SHIPS = 80;
 const MAX_QUADS = MAX_SHIPS * 2 + 2;
 const SIZE_PX = CELLS.map((c) => c.px);
 const DEG = Math.PI / 180;
-/** Scene 2's glyph cell (glyphs/atlas.ts): the waterline FOOT over the cell's foot, and cell heights a metre. */
+/** Scene 2's glyph cell (glyphs/atlas.ts, FOOT): its waterline over the cell's foot, in cell heights. */
 const GLYPH_FOOT = 1 / 12;
-const GLYPH_UNIT = (1 - 2 * GLYPH_FOOT) / 66;
 
 const VERTEX = /* glsl */ `
 precision highp float;
@@ -242,8 +241,17 @@ export class ShipSprites implements ChartLayer {
   readonly glyphAlpha: Float32Array;
   /** Per ship: how far her drawing shows. */
   readonly drawAlpha: Float32Array;
-  /** Per ship: her main truck's height on screen this frame, device px. */
+  /** Per ship: her main truck's own height on screen this frame, device px. */
   readonly truckPx: Float32Array;
+  /** Per ship, this frame: where her drawing stands (its anchor, device px from the top left) and how tall its main truck is drawn (device px); her own place on screen; 1 if her foot is in the frame. */
+  readonly dispX: Float32Array;
+  readonly dispY: Float32Array;
+  readonly dispTruck: Float32Array;
+  readonly ownX: Float32Array;
+  readonly ownY: Float32Array;
+  readonly inFrame: Uint8Array;
+  /** Per ship: 1 if every drawing her view wants this frame is ready. */
+  readonly complete: Uint8Array;
   readonly stats: SpriteStats;
 
   private ships: SpriteShip[] = [];
@@ -259,8 +267,8 @@ export class ShipSprites implements ChartLayer {
   private readonly grow: Float32Array;
   /** The glyph's opacity handed to the glyph layer last frame. */
   private readonly glyphShown: Float32Array;
-  /** Her glyph's size against its type's (ShipMark.size). */
-  private readonly sizeOf: Float32Array;
+  /** Her glyph's ink top over its waterline, in cell heights (its type's, at its size). */
+  private readonly topOf: Float32Array;
   private link: { glyphs: Glyphs; marks: Int32Array } | null = null;
   private readonly sprites = new Map<number, Sprite>();
   private readonly geometry: InstancedBufferGeometry;
@@ -288,6 +296,7 @@ export class ShipSprites implements ChartLayer {
     size: 0,
     colour: 0,
   };
+  private wasComplete = false;
   private readonly v3 = new Vector3();
   private readonly dir = new Vector3();
   private readonly stateIndex: number;
@@ -295,6 +304,9 @@ export class ShipSprites implements ChartLayer {
   private frameNo = 0;
   private lastTime = -1;
   private readyCount = 0;
+  /** The last frame's drawing buffer, device px. */
+  private width = 1;
+  private height = 1;
 
   constructor(renderer: WebGLRenderer, options: Partial<SpriteOptions> = {}) {
     this.options = { ...SPRITE_DEFAULTS, ...options };
@@ -305,6 +317,13 @@ export class ShipSprites implements ChartLayer {
     this.glyphAlpha = new Float32Array(MAX_SHIPS).fill(1);
     this.drawAlpha = new Float32Array(MAX_SHIPS);
     this.truckPx = new Float32Array(MAX_SHIPS);
+    this.dispX = new Float32Array(MAX_SHIPS);
+    this.dispY = new Float32Array(MAX_SHIPS);
+    this.dispTruck = new Float32Array(MAX_SHIPS);
+    this.ownX = new Float32Array(MAX_SHIPS);
+    this.ownY = new Float32Array(MAX_SHIPS);
+    this.inFrame = new Uint8Array(MAX_SHIPS);
+    this.complete = new Uint8Array(MAX_SHIPS);
     this.lookOf = new Int32Array(MAX_SHIPS);
     this.truckM = new Float32Array(MAX_SHIPS);
     this.depShown = new Int32Array(MAX_SHIPS).fill(-1);
@@ -312,7 +331,7 @@ export class ShipSprites implements ChartLayer {
     this.depFade = new Float32Array(MAX_SHIPS).fill(2);
     this.grow = new Float32Array(MAX_SHIPS);
     this.glyphShown = new Float32Array(MAX_SHIPS).fill(1);
-    this.sizeOf = new Float32Array(MAX_SHIPS).fill(1);
+    this.topOf = new Float32Array(MAX_SHIPS);
     this.views = Array.from({ length: MAX_SHIPS }, newView);
     this.stats = {
       ships: 0,
@@ -399,12 +418,20 @@ export class ShipSprites implements ChartLayer {
 
   /**
    * Scene 2's glyphs of these ships (`marks[i]` the mark of ship i, or -1;
-   * `sizes[i]` its ShipMark.size): each drawing comes in at its glyph's
-   * place and scale, and `glyphAlpha` says how far each glyph shows.
+   * `types[i]` its glyph type): each drawing comes in at its glyph's place
+   * and scale (its waterline, and its trucks where the glyph's ink tops),
+   * and its glyph's drawn alpha is multiplied by `glyphAlpha` each frame.
+   * Its update must come after the glyph layout's and before the glyphs'
+   * (`chart.add` order), so the glyph shows this frame what it decides.
    */
-  linkGlyphs(glyphs: Glyphs, marks: Int32Array, sizes?: Float32Array): void {
+  linkGlyphs(
+    glyphs: Glyphs,
+    marks: Int32Array,
+    types: readonly string[],
+  ): void {
     this.link = { glyphs, marks };
-    if (sizes) this.sizeOf.set(sizes.subarray(0, MAX_SHIPS));
+    for (let i = 0; i < Math.min(MAX_SHIPS, types.length); i++)
+      this.topOf[i] = glyphs.atlas.extents.get(types[i])?.top ?? 0.8;
   }
 
   /** Moves ship i (world km, heading degrees). */
@@ -540,20 +567,14 @@ export class ShipSprites implements ChartLayer {
    * Asks ahead for what an eye at `eye` looking at `target` (world km) will
    * need, below the frame's own priority (`rank` 1, 2, ... for later points).
    */
-  prefetch(
-    eye: Vector3,
-    target: Vector3,
-    fov: number,
-    frame: FrameInfo,
-    rank: number,
-  ): void {
+  prefetch(eye: Vector3, target: Vector3, fov: number, rank: number): void {
     const v = this.scratch;
     const d = this.dir.subVectors(target, eye).normalize();
     // Within the view's diagonal half-angle and a margin.
-    const aspect = frame.width / Math.max(1, frame.height);
+    const aspect = this.width / Math.max(1, this.height);
     const half = Math.atan(Math.tan((fov * DEG) / 2) * Math.hypot(1, aspect));
     const cosMax = Math.cos(Math.min(Math.PI / 2, half + 10 * DEG));
-    const pxPerRadian = frame.height / (2 * Math.tan((fov * DEG) / 2));
+    const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
     for (let i = 0; i < this.ships.length; i++) {
       if (this.lookOf[i] < 0) continue;
       const sh = this.ships[i];
@@ -568,6 +589,44 @@ export class ShipSprites implements ChartLayer {
     }
   }
 
+  /** Asks first of all for ship i's drawings as an eye at `eye` (world km, `fov`) will see her. */
+  prefetchShip(i: number, eye: Vector3, fov: number): void {
+    const v = this.scratch;
+    const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
+    this.viewOf(i, eye, pxPerRadian, null, v);
+    this.wantView(i, v, v.dep, -1e6);
+  }
+
+  /** Ship i's index by her id, or -1. */
+  indexOf(id: string): number {
+    return this.ships.findIndex((s) => s.id === id);
+  }
+
+  /** The eye's depression step and bearing for ship i this frame (for tests). */
+  viewInfo(i: number): { dep: number; bearing: number; truckPx: number } {
+    const v = this.views[i];
+    return { dep: this.depShown[i], bearing: v.bearing, truckPx: v.truckPx };
+  }
+
+  /**
+   * Forgets every drawing (the atlas's cells freed, the queue emptied; what
+   * the workers are drawing now is thrown away when it lands): for a
+   * measurement of the preparation from nothing.
+   */
+  clear(): void {
+    for (const sp of this.sprites.values())
+      if (sp.cell) this.atlas.give(sp.cell);
+    this.sprites.clear();
+    this.readyCount = 0;
+    this.pool.cancel();
+    this.drawAlpha.fill(0);
+    this.grow.fill(0);
+    this.glyphAlpha.fill(1);
+    this.glyphShown.fill(1);
+    this.depShown.fill(-1);
+    this.depFade.fill(2);
+  }
+
   update(frame: FrameInfo): void {
     const t0 = performance.now();
     this.frameNo++;
@@ -577,6 +636,8 @@ export class ShipSprites implements ChartLayer {
         : Math.min(0.1, Math.max(0, frame.time - this.lastTime));
     this.lastTime = frame.time;
     const [hA, hB] = this.options.handover;
+    this.width = frame.width;
+    this.height = frame.height;
     const st = this.stats;
     st.shown = 0;
     st.waiting = 0;
@@ -585,8 +646,25 @@ export class ShipSprites implements ChartLayer {
     const order = this.order;
     order.length = 0;
     for (let i = 0; i < this.ships.length; i++) {
-      this.viewOf(i, frame.eye, frame.pxPerRadian, frame, this.views[i]);
-      this.truckPx[i] = this.views[i].truckPx;
+      const v = this.viewOf(
+        i,
+        frame.eye,
+        frame.pxPerRadian,
+        frame,
+        this.views[i],
+      );
+      this.truckPx[i] = v.truckPx;
+      this.ownX[i] = v.sx;
+      this.ownY[i] = v.sy;
+      this.inFrame[i] =
+        v.visible &&
+        v.sx >= 0 &&
+        v.sx <= frame.width &&
+        v.sy >= 0 &&
+        v.sy <= frame.height
+          ? 1
+          : 0;
+      this.complete[i] = 0;
       order.push(i);
     }
     // Far to near, so nearer drawings lie over farther ones.
@@ -601,6 +679,7 @@ export class ShipSprites implements ChartLayer {
         this.grow[i] = 0;
         this.glyphAlpha[i] = 1;
         this.glyphShown[i] = 1;
+        this.dispTruck[i] = 0;
         continue;
       }
       // Her glyph this frame: its waterline on screen and its scale.
@@ -616,7 +695,7 @@ export class ShipSprites implements ChartLayer {
             .project(frame.camera);
           gx = ((p.x + 1) / 2) * frame.width;
           gy = ((1 - p.y) / 2) * frame.height - GLYPH_FOOT * h;
-          gs = (h * GLYPH_UNIT) / this.sizeOf[i];
+          gs = (this.topOf[i] * h) / this.truckM[i];
         }
       }
       // The depression step: kept until the eye is well into the next one.
@@ -642,6 +721,7 @@ export class ShipSprites implements ChartLayer {
       const big = own >= hA * 0.8;
       if (big) this.wantView(i, v, dep, -own);
       const ready = big && this.readyWeights(i, v, dep, this.w4, this.refs);
+      this.complete[i] = ready && this.wasComplete ? 1 : 0;
       const want = ready && own >= hA ? 1 : 0;
       const da = this.drawAlpha[i];
       if (want > da) this.drawAlpha[i] = Math.min(1, da + dt * 4);
@@ -661,12 +741,21 @@ export class ShipSprites implements ChartLayer {
           ? 1 - smooth(0.08, 0.4, this.grow[i])
           : 1;
       this.glyphShown[i] = this.glyphAlpha[i];
+      if (link) {
+        const m = link.marks[i];
+        if (m >= 0) link.glyphs.drawn.alpha[m] *= this.glyphAlpha[i];
+      }
+      this.dispX[i] = ax;
+      this.dispY[i] = ay;
+      this.dispTruck[i] = this.drawAlpha[i] > 0.001 ? v.truckPx : 0;
       if (this.drawAlpha[i] <= 0.001) {
         if (big && own >= hA) st.waiting++;
         continue;
       }
       st.shown++;
-      const alpha = this.drawAlpha[i];
+      // The haze over the sea, as on the glyphs (the 3D distance, world km).
+      const hz = v.depth / frame.hazeVisibility;
+      const alpha = this.drawAlpha[i] * Math.exp(-hz * hz);
       if (this.depFade[i] < 2) {
         // The new step comes in over the old, then the old goes out under it.
         this.depFade[i] = Math.min(2, this.depFade[i] + dt * 6);
@@ -774,6 +863,7 @@ export class ShipSprites implements ChartLayer {
     const sum = w[0] + w[1] + w[2] + w[3];
     if (sum <= 1e-4) return false;
     for (let k = 0; k < 4; k++) w[k] /= sum;
+    this.wasComplete = complete;
     if (complete && w === this.w4) this.stats.complete++;
     return true;
   }

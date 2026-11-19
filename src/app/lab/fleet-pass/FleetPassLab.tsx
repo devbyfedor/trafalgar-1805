@@ -1,0 +1,585 @@
+"use client";
+
+import { useRef } from "react";
+import { Vector3 } from "three";
+import type { ChartStats } from "@/components/chart";
+import { type BenchResult, benchFrames } from "@/components/chart/engine/bench";
+import { DebugOverlay } from "@/components/experience/DebugOverlay";
+import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { registerChartReadout, reportProgress } from "@/lib/debug";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { isDebug } from "@/lib/media";
+import { GLYPH_TYPES } from "@/scenes/02-road/fleets";
+import { GAZETTEER } from "@/scenes/02-road/gazetteer";
+import type {
+  ShipSprites,
+  SpriteStats,
+} from "@/scenes/03-fleets/sprites/ShipSprites";
+import {
+  flyView,
+  PASS_FLIGHT,
+  PASS_LENGTH,
+  passFleet,
+  passGroups,
+} from "./pass";
+
+/**
+ * A3 part 1's test flight (`pass.ts`): scene 2's chart at the dawn of 21
+ * October with all 73 vessels at their dawn places, scene 2's glyphs laid
+ * out as the scene lays them, and scene 3's drawings coming in over them as
+ * the camera comes down (`src/scenes/03-fleets/sprites/`). Scrolled as the
+ * site scrolls (Lenis on the shared ticker, a pinned and scrubbed
+ * timeline). `?quality=` pins a level (0 the top), `?p=` jumps, `?debug`
+ * shows the readouts, `?workers=` (2), `?layers=` (the atlas's layers, 6),
+ * `?upload=` (ms a frame, 3), `?nosprites` leaves the drawings out.
+ * `window.__pass` gives the measurement scripts their hooks.
+ */
+
+const LATITUDE = 36.15;
+
+function numberParam(query: URLSearchParams, name: string): number | null {
+  const raw = query.get(name);
+  if (raw === null || raw === "") return null;
+  const value = Number(raw);
+  return Number.isFinite(value) ? value : null;
+}
+
+/** Ease in and out (power2.inOut). */
+const ease = (t: number): number =>
+  t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+
+/** Per ship and frame in a recording: see `record`. */
+const REC_SHIP = 9;
+const REC_HEAD = 4;
+
+export function FleetPassLab() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const wrapper = wrapperRef.current;
+      const section = sectionRef.current;
+      const host = hostRef.current;
+      if (!wrapper || !section || !host) return;
+      const query = new URLSearchParams(window.location.search);
+      const jumpTo = numberParam(query, "p");
+      const quality = numberParam(query, "quality") ?? undefined;
+      const withSprites = !query.has("nosprites");
+
+      const state = { p: 0 };
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          id: "fleet-pass",
+          trigger: section,
+          start: "top top",
+          end: () => `+=${window.innerHeight * PASS_LENGTH}`,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          markers: isDebug(),
+          onUpdate: (self) => reportProgress("scroll", self.progress),
+        },
+      });
+      tl.fromTo(state, { p: 0 }, { p: 1, duration: 1 }, 0);
+
+      let inView = false;
+      ScrollTrigger.create({
+        trigger: wrapper,
+        start: "top bottom",
+        end: "bottom top",
+        onToggle: (self) => {
+          inView = self.isActive;
+        },
+        onRefresh: (self) => {
+          inView = self.isActive;
+        },
+      });
+
+      const canvas = document.createElement("canvas");
+      canvas.className = "absolute inset-0 block h-full w-full";
+      host.append(canvas);
+      const controller = new AbortController();
+      let cancelled = false;
+      let dispose = () => {};
+
+      const start = async () => {
+        const engine = await import("@/components/chart");
+        const { ShipSprites } = await import(
+          "@/scenes/03-fleets/sprites/ShipSprites"
+        );
+        if (cancelled) return;
+        const chart = await engine.Chart.create({
+          canvas,
+          quality,
+          signal: controller.signal,
+          onFatal: (reason) => console.error(`chart: ${reason}`),
+        });
+        if (cancelled) {
+          chart.dispose();
+          return;
+        }
+        const resize = () => chart.resize(host.clientWidth, host.clientHeight);
+        const observer = new ResizeObserver(resize);
+        let render: ((time: number) => void) | null = null;
+        let unregister = () => {};
+        let disposeAtlas = () => {};
+        let sprites: ShipSprites | null = null;
+        const onVisibility = () => chart.pause();
+        dispose = () => {
+          if (render) gsap.ticker.remove(render);
+          document.removeEventListener("visibilitychange", onVisibility);
+          observer.disconnect();
+          unregister();
+          chart.dispose();
+          sprites?.dispose();
+          disposeAtlas();
+          window.__pass = undefined;
+        };
+
+        const fleet = passFleet();
+        const atlas = await engine.buildGlyphAtlas(GLYPH_TYPES);
+        if (cancelled) {
+          atlas.texture.dispose();
+          return;
+        }
+        disposeAtlas = () => atlas.texture.dispose();
+        const glyphs = new engine.Glyphs(atlas, fleet.marks);
+        const coast = await chart.field.readBack();
+        if (cancelled) return;
+        chart.add(new engine.GlyphLayout(coast, passGroups(fleet, glyphs)));
+        // The drawings' layer after the layout and before the glyphs: it
+        // reads where each glyph is laid and fades it under her drawing.
+        if (withSprites) {
+          sprites = new ShipSprites(chart.renderer, {
+            state: "dawn",
+            latitude: LATITUDE,
+            workers: numberParam(query, "workers") ?? 2,
+            layers: numberParam(query, "layers") ?? 6,
+            uploadMs: numberParam(query, "upload") ?? 3,
+          });
+          sprites.setShips(fleet.sprites);
+          sprites.linkGlyphs(
+            glyphs,
+            Int32Array.from(fleet.ids, (_, i) => i),
+            fleet.types,
+          );
+          chart.add(sprites, sprites.mesh);
+          chart.addGpuBytes(sprites.atlas.bytes);
+        }
+        chart.add(glyphs, glyphs.wakes, glyphs.ships);
+        chart.addGpuBytes(atlas.gpuBytes);
+        const lettering = new engine.Lettering(chart.field, GAZETTEER);
+        chart.add(lettering, lettering.batch, lettering.marks.mesh);
+        await lettering.ready;
+        if (cancelled) return;
+        const rig = new engine.CameraRig(PASS_FLIGHT);
+        await chart.planDetail(rig, controller.signal);
+        if (cancelled) return;
+
+        // The fly-to: a glide of about a second to a ship and back.
+        const fly = {
+          active: false,
+          i: -1,
+          t0: 0,
+          dur: 1,
+          back: false,
+          fromEye: new Vector3(),
+          fromTarget: new Vector3(),
+          toEye: new Vector3(),
+          toTarget: new Vector3(),
+          readyAt: -1,
+          done: null as null | ((r: FlyResult) => void),
+        };
+        const eye = new Vector3();
+        const target = new Vector3();
+        const aheadEye = new Vector3();
+        const aheadTarget = new Vector3();
+        let lastP = 0;
+        let dir = 1;
+        let frameNo = 0;
+        // A recording of every ship, frame by frame (`record`).
+        let rec: Float32Array | null = null;
+        let recFrames = 0;
+        let recMax = 0;
+        const n = fleet.ids.length;
+        const recStride = REC_HEAD + n * REC_SHIP;
+
+        const draw = (time: number) => {
+          frameNo++;
+          const p = state.p;
+          if (fly.active) {
+            const t = Math.min(
+              1,
+              (performance.now() / 1000 - fly.t0) / fly.dur,
+            );
+            const k = ease(t);
+            if (fly.back) {
+              rig.evaluate(p, fly.toEye, fly.toTarget);
+            }
+            eye.lerpVectors(fly.fromEye, fly.toEye, k);
+            target.lerpVectors(fly.fromTarget, fly.toTarget, k);
+            chart.setView(eye, target, 40);
+            if (sprites && !fly.back) {
+              sprites.prefetchShip(fly.i, fly.toEye, 40);
+              if (
+                fly.readyAt < 0 &&
+                sprites.complete[fly.i] &&
+                sprites.dispTruck[fly.i] > 300
+              )
+                fly.readyAt = performance.now();
+            }
+          } else chart.fly(rig, p);
+          chart.setLight("dawn", "dawn", 0);
+          if (sprites) {
+            // The plan: what the next stretch of scroll will need, asked
+            // ahead in the way the reader is going, every few frames.
+            if (Math.abs(p - lastP) > 1e-5) dir = p > lastP ? 1 : -1;
+            lastP = p;
+            if (!fly.active && frameNo % 3 === 0) {
+              for (let k = 1; k <= 10; k++) {
+                const q = p + dir * k * 0.01;
+                if (q < 0 || q > 1) break;
+                const fov = rig.evaluate(q, aheadEye, aheadTarget);
+                sprites.prefetch(aheadEye, aheadTarget, fov, k);
+              }
+              const q = p - dir * 0.01;
+              if (q >= 0 && q <= 1) {
+                const fov = rig.evaluate(q, aheadEye, aheadTarget);
+                sprites.prefetch(aheadEye, aheadTarget, fov, 11);
+              }
+            }
+          }
+          chart.frame(time);
+          if (rec && sprites && recFrames < recMax) {
+            const o = recFrames * recStride;
+            rec[o] = performance.now();
+            rec[o + 1] = p;
+            rec[o + 2] = sprites.stats.frameMs;
+            rec[o + 3] = sprites.stats.frameUploadMs;
+            for (let i = 0; i < n; i++) {
+              const r = o + REC_HEAD + i * REC_SHIP;
+              rec[r] = glyphs.drawn.alpha[i];
+              rec[r + 1] = sprites.drawAlpha[i];
+              rec[r + 2] = sprites.dispX[i];
+              rec[r + 3] = sprites.dispY[i];
+              rec[r + 4] = sprites.dispTruck[i];
+              rec[r + 5] = sprites.ownX[i];
+              rec[r + 6] = sprites.ownY[i];
+              rec[r + 7] = sprites.truckPx[i];
+              rec[r + 8] = sprites.inFrame[i];
+            }
+            recFrames++;
+          }
+          if (fly.active) {
+            const t = (performance.now() / 1000 - fly.t0) / fly.dur;
+            if (t >= 1) {
+              const r: FlyResult = {
+                ms: (performance.now() / 1000 - fly.t0) * 1000,
+                readyMs: fly.readyAt < 0 ? -1 : fly.readyAt - fly.t0 * 1000,
+                readyAtEnd: sprites
+                  ? sprites.complete[fly.i] === 1 &&
+                    sprites.dispTruck[fly.i] > 300
+                  : false,
+                truckPx: sprites ? sprites.dispTruck[fly.i] : 0,
+                drawAlpha: sprites ? sprites.drawAlpha[fly.i] : 0,
+              };
+              if (fly.back) fly.active = false;
+              const done = fly.done;
+              fly.done = null;
+              done?.(r);
+            }
+          }
+          reportProgress("pass", p);
+        };
+        observer.observe(host);
+        resize();
+        draw(0);
+        await chart.warm();
+        if (cancelled) return;
+
+        const jump = (p: number) => {
+          const st = tl.scrollTrigger;
+          if (!st) return;
+          const y =
+            st.start + Math.min(1, Math.max(0, p)) * (st.end - st.start);
+          if (window.__lenis)
+            window.__lenis.scrollTo(y, { immediate: true, force: true });
+          else window.scrollTo(0, y);
+          ScrollTrigger.update();
+          st.getTween()?.progress(1);
+        };
+        if (jumpTo !== null) jump(jumpTo);
+        let held = false;
+        render = (time: number) => {
+          if (inView && !document.hidden && !held) draw(time);
+        };
+        gsap.ticker.add(render);
+        document.addEventListener("visibilitychange", onVisibility);
+        unregister = registerChartReadout(() => chart.stats);
+        const nextFrame = () =>
+          new Promise<void>((r) => requestAnimationFrame(() => r()));
+        const st = tl.scrollTrigger;
+        window.__pass = {
+          ready: true,
+          stats: chart.stats,
+          sprites: sprites?.stats ?? null,
+          ids: fleet.ids,
+          pin: {
+            base: st ? st.start / window.innerHeight : 0,
+            length: PASS_LENGTH,
+            interludes: [],
+          },
+          scrollFor: (p: number) =>
+            st
+              ? st.start + Math.min(1, Math.max(0, p)) * (st.end - st.start)
+              : 0,
+          progress: () => state.p,
+          jump,
+          bench: async (frames, p, alternate, cold) => {
+            if (p !== undefined) jump(p);
+            if (cold) sprites?.clear();
+            else {
+              // Warm: everything this view wants drawn and on the GPU first.
+              for (let k = 0; k < 600; k++) {
+                draw(performance.now() / 1000);
+                await nextFrame();
+                const s = sprites?.stats;
+                if (
+                  !s ||
+                  (s.queued === 0 &&
+                    s.inFlight === 0 &&
+                    sprites?.pool.done.length === 0)
+                )
+                  break;
+              }
+            }
+            held = true;
+            try {
+              const gl = chart.renderer.getContext() as WebGL2RenderingContext;
+              return await benchFrames(
+                gl,
+                draw,
+                frames,
+                alternate
+                  ? (i) => chart.showNamed(alternate, i % 2 === 0)
+                  : undefined,
+              );
+            } finally {
+              held = false;
+              if (alternate) chart.showNamed(alternate, true);
+            }
+          },
+          prep: async (p: number) => {
+            jump(p);
+            sprites?.clear();
+            const t0 = performance.now();
+            const drawn0 = sprites?.stats.drawn ?? 0;
+            held = true;
+            let frames = 0;
+            let worst = 0;
+            let last = t0;
+            try {
+              for (; frames < 1200; frames++) {
+                draw(performance.now() / 1000);
+                await nextFrame();
+                const now = performance.now();
+                worst = Math.max(worst, now - last);
+                last = now;
+                const s = sprites?.stats;
+                if (!s || !sprites) break;
+                let all = true;
+                for (let i = 0; i < n; i++)
+                  if (
+                    sprites.inFrame[i] &&
+                    sprites.truckPx[i] >= sprites.options.handover[0] &&
+                    (!sprites.complete[i] || sprites.drawAlpha[i] < 0.999)
+                  )
+                    all = false;
+                if (all && s.queued === 0 && s.inFlight === 0) break;
+              }
+            } finally {
+              held = false;
+            }
+            return {
+              ms: performance.now() - t0,
+              frames,
+              worstFrameMs: worst,
+              drawn: (sprites?.stats.drawn ?? 0) - drawn0,
+              cells: sprites ? [...sprites.atlas.used] : [],
+            };
+          },
+          record: (on: boolean, frames = 7200) => {
+            if (on) {
+              recMax = frames;
+              rec = new Float32Array(frames * recStride);
+              recFrames = 0;
+              return null;
+            }
+            const out = rec
+              ? Array.from(rec.subarray(0, recFrames * recStride))
+              : [];
+            const r = {
+              frames: recFrames,
+              stride: recStride,
+              head: REC_HEAD,
+              ship: REC_SHIP,
+              data: out,
+            };
+            rec = null;
+            return r;
+          },
+          flyTo: (id: string) =>
+            new Promise<FlyResult>((resolve) => {
+              if (!sprites)
+                return resolve({
+                  ms: 0,
+                  readyMs: -1,
+                  readyAtEnd: false,
+                  truckPx: 0,
+                  drawAlpha: 0,
+                });
+              const i = sprites.indexOf(id);
+              const ship = fleet.sprites[i];
+              const side =
+                fleet.ships[i].side === "british" ? "british" : "allied";
+              fly.fromEye.copy(chart.eye);
+              fly.fromTarget.copy(chart.target);
+              flyView(ship, side, LATITUDE, 40, fly.toEye, fly.toTarget);
+              sprites.prefetchShip(i, fly.toEye, 40);
+              window.__lenis?.stop();
+              fly.i = i;
+              fly.back = false;
+              fly.readyAt = -1;
+              fly.t0 = performance.now() / 1000;
+              fly.active = true;
+              fly.done = resolve;
+            }),
+          flyBack: () =>
+            new Promise<FlyResult>((resolve) => {
+              fly.fromEye.copy(chart.eye);
+              fly.fromTarget.copy(chart.target);
+              fly.back = true;
+              fly.t0 = performance.now() / 1000;
+              fly.active = true;
+              fly.done = (r) => {
+                window.__lenis?.start();
+                resolve(r);
+              };
+            }),
+          clear: () => sprites?.clear(),
+          view: (id: string) => {
+            if (!sprites) return null;
+            const i = sprites.indexOf(id);
+            return {
+              ...sprites.viewInfo(i),
+              drawAlpha: sprites.drawAlpha[i],
+              glyphAlpha: glyphs.drawn.alpha[i],
+              dispTruck: sprites.dispTruck[i],
+            };
+          },
+        };
+      };
+      start().catch((error: unknown) => {
+        if (!cancelled) console.error("fleet pass:", error);
+      });
+
+      return () => {
+        cancelled = true;
+        controller.abort();
+        dispose();
+        canvas.remove();
+      };
+    },
+    { scope: sectionRef },
+  );
+
+  return (
+    <SmoothScroll>
+      <main data-lab="fleet-pass" className="bg-deep-sea">
+        <div ref={wrapperRef}>
+          <section
+            ref={sectionRef}
+            data-chart-stage
+            className="relative h-screen w-full overflow-hidden bg-deep-sea"
+          >
+            <div
+              ref={hostRef}
+              data-layer="chart"
+              aria-hidden="true"
+              className="absolute inset-0"
+            />
+          </section>
+        </div>
+        <div className="flex h-screen items-center justify-center text-ink">
+          <p>End of the pass.</p>
+        </div>
+      </main>
+      <DebugOverlay progress={["scroll", "pass"]} />
+    </SmoothScroll>
+  );
+}
+
+interface FlyResult {
+  /** The glide's length, ms. */
+  ms: number;
+  /** When her large drawing was ready and shown, ms from the glide's start; -1 if not by its end. */
+  readyMs: number;
+  readyAtEnd: boolean;
+  truckPx: number;
+  drawAlpha: number;
+}
+
+declare global {
+  interface Window {
+    /** The fleet pass lab's hooks, for the measurement scripts (scripts/dev/pass-*.mjs). */
+    __pass?: {
+      ready: boolean;
+      stats: ChartStats;
+      sprites: SpriteStats | null;
+      ids: string[];
+      pin: { base: number; length: number; interludes: never[] };
+      scrollFor: (p: number) => number;
+      progress: () => number;
+      jump: (p: number) => void;
+      bench: (
+        frames: number,
+        p?: number,
+        alternate?: string,
+        cold?: boolean,
+      ) => Promise<BenchResult>;
+      prep: (p: number) => Promise<{
+        ms: number;
+        frames: number;
+        worstFrameMs: number;
+        drawn: number;
+        cells: number[];
+      }>;
+      record: (
+        on: boolean,
+        frames?: number,
+      ) => null | {
+        frames: number;
+        stride: number;
+        head: number;
+        ship: number;
+        data: number[];
+      };
+      flyTo: (id: string) => Promise<FlyResult>;
+      flyBack: () => Promise<FlyResult>;
+      clear: () => void;
+      view: (id: string) => {
+        dep: number;
+        bearing: number;
+        truckPx: number;
+        drawAlpha: number;
+        glyphAlpha: number;
+        dispTruck: number;
+      } | null;
+    };
+  }
+}

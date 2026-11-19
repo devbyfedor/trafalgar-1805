@@ -1,0 +1,126 @@
+import { VICTORY_1805 } from "@/components/ship/specs/victory-1805";
+import type { LookPaint, LookType, Moment } from "./types";
+
+/**
+ * Scene 3's types and their moments (A2 part 1: the British three-decker
+ * and the French 74). The look follows docs/history-notes.md, "Scene 3:
+ * the fleets and the plan": "How the British fleet looked" (hulls, flags,
+ * sails), "How the French ships looked", "Wind, swell and sea" and "The
+ * light on the ships and the views". Every choice the history leaves open
+ * is recorded in docs/decisions.md, "Scene 3, stage A, A2".
+ */
+
+// ---- The British three-decker: the Victory as at Trafalgar ----------------
+
+const V = VICTORY_1805.paint;
+
+/**
+ * Scene 1's paint (the museum's survey, `victory-1805.ts`) given as the
+ * pigments the print lays: the ochre and the black are scene 1's, the
+ * canvas a warm white the light and the paper bring down to scene 1's
+ * tone.
+ */
+export const BRITISH_PAINT: LookPaint = {
+  hull: V.hull,
+  band: V.band,
+  bandStyle: "chequer",
+  broadBand: null,
+  portLid: V.portLid,
+  copper: V.copper,
+  inboard: "#9a4630",
+  deck: "#a99779",
+  hammocks: "#d6cfbf",
+  lowerMast: V.lowerMast,
+  hoops: V.lowerMast,
+  spar: V.spar,
+  sparDark: V.sparDark,
+  canvas: "#f3eee3",
+  seam: V.canvas.seam,
+  rope: V.rigging.standing,
+  running: V.rigging.running,
+  sternGround: V.sternBase,
+  sternTrim: V.sternTrim,
+  glass: V.glass,
+  figurehead: V.figurehead,
+  beakhead: V.beakhead,
+  boats: ["#d9d4c7", "#c9a253", "#56603f"],
+};
+
+export const BRITISH_THREE_DECKER: LookType = {
+  id: "british-three-decker",
+  label: "British three-decker (the Victory)",
+  spec: VICTORY_1805,
+  form: {
+    beam: 15.8,
+    breadthY: 2.3,
+    railShare: 0.78,
+    waterShare: 0.95,
+    middle: [0.3, 0.6],
+    bowFull: 2.4,
+    runFull: 1.5,
+    sternShare: 0.62,
+    bulwark: 1.7,
+  },
+  stern: {
+    tiers: [
+      { y0: 5.35, y1: 6.75, lights: 10 },
+      { y0: 7.75, y1: 9.15, lights: 9 },
+      { y0: 10.15, y1: 11.45, lights: 9 },
+    ],
+    counter: [2.6, 4.95],
+    lanterns: 3,
+    name: true,
+    galleryOut: 1.0,
+  },
+  paint: BRITISH_PAINT,
+};
+
+/**
+ * Bearing up, about 6.00–6.45 and through the first hour (history-notes,
+ * "How the British fleet looked: sails"): all sail, studding sails on the
+ * weather (larboard) side first, the Victory's on her foremast only. The
+ * wind about 280° (from), on her larboard quarter on 047°: the yards
+ * braced a quarter round, the lee (starboard) yardarms aft. Ports closed;
+ * Nelson's flag at the fore from first light; no colours yet.
+ */
+export const BRITISH_DAWN: Moment = {
+  id: "british-dawn",
+  brace: { fore: 24, main: 24, mizzen: 28 },
+  square: {},
+  headsails: {},
+  spanker: true,
+  studding: [{ mast: "fore", side: -1, sails: ["lower", "topmast", "topgallant"] }],
+  flags: [
+    { design: "vice-admiral-white", at: { kind: "masthead", mast: "fore" }, hoist: 3.6, fly: 5.4 },
+  ],
+  windTo: 100,
+  portsOpen: false,
+};
+
+/**
+ * About 11.00, on 058°: the wind backed toward 250° (from), nearly astern;
+ * the yards nearly square; the Victory's studding sails on both sides of
+ * her foremast by late morning (James). Still no colours (hoisted
+ * 11.30–11.40).
+ */
+export const BRITISH_FORENOON: Moment = {
+  ...BRITISH_DAWN,
+  id: "british-forenoon",
+  brace: { fore: 8, main: 8, mizzen: 12 },
+  studding: [
+    { mast: "fore", side: -1, sails: ["lower", "topmast", "topgallant"] },
+    { mast: "fore", side: 1, sails: ["lower", "topmast", "topgallant"] },
+  ],
+  windTo: 70,
+};
+
+/** 11.30–11.40, the approach: the white ensign at the peak, a jack on the fore topgallant stay. */
+export const BRITISH_APPROACH: Moment = {
+  ...BRITISH_FORENOON,
+  id: "british-approach",
+  flags: [
+    ...BRITISH_FORENOON.flags,
+    { design: "white-ensign", at: { kind: "gaffPeak" }, hoist: 5.6, fly: 10.4 },
+    { design: "union-flag", at: { kind: "stay", mast: "fore", along: 0.22 }, hoist: 2.3, fly: 3.3 },
+  ],
+};

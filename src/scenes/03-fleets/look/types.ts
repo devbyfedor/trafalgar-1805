@@ -1,0 +1,144 @@
+import type { HeadsailId, MastId, ShipSpec, YardId } from "@/components/ship/types";
+
+/**
+ * A type of ship as scene 3 draws her: scene 1's side elevation (a
+ * `ShipSpec`, drawn by `components/ship/geometry`) plus what a drawing from
+ * any heading needs and the elevation lacks: the hull's breadths and plan,
+ * the stern seen from astern, the deck seen from above, and her nation's
+ * paint (docs/history-notes.md, "Scene 3: the fleets and the plan", the
+ * sections on how each fleet looked).
+ */
+
+export interface HullForm {
+  /** Extreme breadth, m. */
+  beam: number;
+  /** Height of the extreme breadth above the waterline (about the main wale). */
+  breadthY: number;
+  /** Half-breadth at the waist's rail as a share of the extreme (the tumblehome). */
+  railShare: number;
+  /** Half-breadth at the waterline, as a share of the extreme. */
+  waterShare: number;
+  /** The parallel middle body: shares of the hull's length from the stern. */
+  middle: readonly [number, number];
+  /** The bow's plan: a superellipse's exponent (2 round, higher fuller). */
+  bowFull: number;
+  /** The run aft's plan exponent (lower is finer). */
+  runFull: number;
+  /** Half-width of the stern above the counter, as a share of the extreme. */
+  sternShare: number;
+  /** Depth of the deck below the rail where the side has no step (bulwark height), m. */
+  bulwark: number;
+}
+
+export interface SternTier {
+  /** Heights of the window band (bottom and top) above the waterline. */
+  y0: number;
+  y1: number;
+  /** Lights across the stern. */
+  lights: number;
+  /** An open gallery (a balcony) in front of this tier. */
+  balcony?: boolean;
+}
+
+export interface SternDesign {
+  tiers: readonly SternTier[];
+  /** The counter: from the wing transom to the lowest tier. */
+  counter: readonly [number, number];
+  /** Lanterns on the taffrail. */
+  lanterns: number;
+  /** A painted name on the counter (drawn as a band of letters). */
+  name: boolean;
+  /** How far the quarter galleries stand out from the side, m. */
+  galleryOut: number;
+}
+
+export interface LookPaint {
+  hull: string;
+  band: string;
+  /** Lids on the bands: "chequer" (hull colour) or "plain" (band colour). */
+  bandStyle: "chequer" | "plain";
+  /** One broad band instead of a band per tier (some allied ships). */
+  broadBand?: { y0: number; y1: number } | null;
+  portLid: string;
+  copper: string;
+  /** Inboard works: the bulwarks' inner faces. */
+  inboard: string;
+  deck: string;
+  hammocks: string;
+  lowerMast: string;
+  /** Mast hoops: the British had them yellow, the allies black. */
+  hoops: string;
+  spar: string;
+  sparDark: string;
+  canvas: string;
+  /** Canvas seams and linings (a little darker than the cloth). */
+  seam: string;
+  rope: string;
+  running: string;
+  sternGround: string;
+  sternTrim: string;
+  glass: string;
+  figurehead: string;
+  beakhead: string;
+  boats: readonly string[];
+}
+
+export interface LookType {
+  id: string;
+  label: string;
+  spec: ShipSpec;
+  form: HullForm;
+  stern: SternDesign;
+  paint: LookPaint;
+}
+
+/** One square sail's state. */
+export interface SquareState {
+  /** Set and drawing; otherwise furled on its yard. */
+  set: boolean;
+  /** Pressed back against the mast (lying to). */
+  aback?: boolean;
+  /** Reefs taken in (the sail shorter, its yard lower). */
+  reefs?: number;
+  /** Shivering: set but lifting, its belly lost. */
+  shiver?: boolean;
+}
+
+export type StuddingSail = "lower" | "topmast" | "topgallant";
+
+export type FlagDesign =
+  | "vice-admiral-white"
+  | "white-ensign"
+  | "union-flag"
+  | "french-ensign";
+
+export interface FlagShow {
+  design: FlagDesign;
+  at:
+    | { kind: "masthead"; mast: MastId }
+    | { kind: "gaffPeak" }
+    | { kind: "stay"; mast: MastId; along: number };
+  hoist: number;
+  fly: number;
+}
+
+/**
+ * How a ship is rigged and dressed at one moment: her yards' bracing, the
+ * sails set, the studding sails, the flags flying, and the wind.
+ */
+export interface Moment {
+  id: string;
+  /** Degrees from square; positive brings the starboard yardarms aft. */
+  brace: Record<MastId, number>;
+  /** Per sail, keyed `${mast}.${yard}`; a sail not named here is set. */
+  square: Partial<Record<`${MastId}.${YardId}`, SquareState>>;
+  headsails: Partial<Record<HeadsailId, boolean>>;
+  spanker: boolean;
+  /** Studding sails: on which masts, on which sides (1 starboard, -1 port). */
+  studding: readonly { mast: MastId; side: 1 | -1; sails: readonly StuddingSail[] }[];
+  flags: readonly FlagShow[];
+  /** Where the wind blows toward, degrees from north (it comes from the opposite). */
+  windTo: number;
+  /** Ports open (the red linings show) or closed. */
+  portsOpen: boolean;
+}

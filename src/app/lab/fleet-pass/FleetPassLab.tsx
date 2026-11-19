@@ -49,7 +49,7 @@ const ease = (t: number): number =>
   t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 
 /** Per ship and frame in a recording: see `record`. */
-const REC_SHIP = 9;
+const REC_SHIP = 10;
 const REC_HEAD = 4;
 
 export function FleetPassLab() {
@@ -272,6 +272,7 @@ export function FleetPassLab() {
               rec[r + 6] = sprites.ownY[i];
               rec[r + 7] = sprites.truckPx[i];
               rec[r + 8] = sprites.inFrame[i];
+              rec[r + 9] = sprites.layoutAlpha[i];
             }
             recFrames++;
           }
@@ -467,6 +468,7 @@ export function FleetPassLab() {
               fly.t0 = performance.now() / 1000;
               fly.active = true;
               fly.done = (r) => {
+                sprites?.unfocus();
                 window.__lenis?.start();
                 resolve(r);
               };

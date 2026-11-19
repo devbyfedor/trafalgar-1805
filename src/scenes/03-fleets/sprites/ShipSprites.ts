@@ -6,6 +6,7 @@ import {
   Mesh,
   NormalBlending,
   RawShaderMaterial,
+  Sphere,
   Vector3,
   type WebGLRenderer,
 } from "three";
@@ -13,7 +14,9 @@ import type { ChartLayer, FrameInfo, Glyphs } from "@/components/chart";
 import { CELLS, type Cell, SpriteAtlas } from "./atlas";
 import {
   BEARING_STEP,
+  BEARING_UNIT,
   BEARINGS,
+  binUnits,
   DEPRESSIONS,
   depressionBin,
   HEADING_STEP,
@@ -144,6 +147,14 @@ export const MAX_SHIPS = 80;
 const MAX_QUADS = MAX_SHIPS * 2 + 2;
 const SIZE_PX = CELLS.map((c) => c.px);
 const DEG = Math.PI / 180;
+/**
+ * A ship is shown by one drawing at her own bearing from this height of her
+ * main truck on screen (device px), when her bearing turns slower than
+ * FINE_RATE degrees a second: there a mix of two bearings 11.25° apart
+ * would show two ships a few px apart.
+ */
+const FINE_PX = 36;
+const FINE_RATE = 20;
 /** Scene 2's glyph cell (glyphs/atlas.ts, FOOT): its waterline over the cell's foot, in cell heights. */
 const GLYPH_FOOT = 1 / 12;
 
@@ -250,6 +261,8 @@ export class ShipSprites implements ChartLayer {
   readonly ownX: Float32Array;
   readonly ownY: Float32Array;
   readonly inFrame: Uint8Array;
+  /** Per ship: her glyph's alpha as the layout gave it, before her drawing took it. */
+  readonly layoutAlpha: Float32Array;
   /** Per ship: 1 if every drawing her view wants this frame is ready. */
   readonly complete: Uint8Array;
   readonly stats: SpriteStats;
@@ -261,8 +274,25 @@ export class ShipSprites implements ChartLayer {
   private readonly scratch = newView();
   /** The depression step each ship's drawing shows, the one it leaves, and the crossing (0 to 2). */
   private readonly depShown: Int32Array;
-  private readonly depOld: Int32Array;
-  private readonly depFade: Float32Array;
+  /**
+   * What each ship shows: the coarse mix at her depression step (its id the
+   * step's, negative) or one drawing at her own bearing (its key); the
+   * last frame's drawings and weights, and the ones fading out under a new
+   * choice, with the crossing's progress (0 to 2; 2 when none).
+   */
+  private readonly shownId: Float64Array;
+  private readonly curRefs: (Sprite | null)[];
+  private readonly curW: Float32Array;
+  private readonly oldRefs: (Sprite | null)[];
+  private readonly oldW: Float32Array;
+  private readonly fade: Float32Array;
+  /** Her bearing last frame and how fast it turns, degrees a second (smoothed). */
+  private readonly lastBearing: Float32Array;
+  private readonly turnRate: Float32Array;
+  /** A ship whose own-bearing drawing is wanted whatever her motion (the fly-to's). */
+  private focusShip = -1;
+  private readonly fineRefs: (Sprite | null)[] = [null, null, null, null];
+  private readonly fineW = new Float32Array([1, 0, 0, 0]);
   /** How far her handover from the glyph's scale to her own has gone, 0 to 1. */
   private readonly grow: Float32Array;
   /** The glyph's opacity handed to the glyph layer last frame. */
@@ -284,9 +314,7 @@ export class ShipSprites implements ChartLayer {
   private readonly byDepth = (p: number, q: number) =>
     this.views[q].depth - this.views[p].depth;
   private readonly w4 = new Float32Array(4);
-  private readonly w4b = new Float32Array(4);
   private readonly refs: (Sprite | null)[] = [null, null, null, null];
-  private readonly refsB: (Sprite | null)[] = [null, null, null, null];
   private readonly parts: KeyParts = {
     look: 0,
     state: 0,
@@ -323,12 +351,19 @@ export class ShipSprites implements ChartLayer {
     this.ownX = new Float32Array(MAX_SHIPS);
     this.ownY = new Float32Array(MAX_SHIPS);
     this.inFrame = new Uint8Array(MAX_SHIPS);
+    this.layoutAlpha = new Float32Array(MAX_SHIPS);
     this.complete = new Uint8Array(MAX_SHIPS);
     this.lookOf = new Int32Array(MAX_SHIPS);
     this.truckM = new Float32Array(MAX_SHIPS);
     this.depShown = new Int32Array(MAX_SHIPS).fill(-1);
-    this.depOld = new Int32Array(MAX_SHIPS).fill(-1);
-    this.depFade = new Float32Array(MAX_SHIPS).fill(2);
+    this.shownId = new Float64Array(MAX_SHIPS).fill(Number.NaN);
+    this.curRefs = new Array(MAX_SHIPS * 4).fill(null);
+    this.curW = new Float32Array(MAX_SHIPS * 4);
+    this.oldRefs = new Array(MAX_SHIPS * 4).fill(null);
+    this.oldW = new Float32Array(MAX_SHIPS * 4);
+    this.fade = new Float32Array(MAX_SHIPS).fill(2);
+    this.lastBearing = new Float32Array(MAX_SHIPS).fill(Number.NaN);
+    this.turnRate = new Float32Array(MAX_SHIPS);
     this.grow = new Float32Array(MAX_SHIPS);
     this.glyphShown = new Float32Array(MAX_SHIPS).fill(1);
     this.topOf = new Float32Array(MAX_SHIPS);
@@ -379,6 +414,8 @@ export class ShipSprites implements ChartLayer {
     }
     this.aAlpha = attr("aAlpha", 1);
     g.instanceCount = 0;
+    // Placed in screen space by its own vertex shader: never culled, never measured.
+    g.boundingSphere = new Sphere(new Vector3(), Number.POSITIVE_INFINITY);
     this.geometry = g;
     this.material = new RawShaderMaterial({
       glslVersion: GLSL3,
@@ -547,7 +584,7 @@ export class ShipSprites implements ChartLayer {
       ship,
       state: STATES[p.state],
       heading: p.heading * HEADING_STEP,
-      bearing: p.bearing * BEARING_STEP,
+      bearing: p.bearing * BEARING_UNIT,
       depression: DEPRESSIONS[p.depression],
       truckPx: SIZE_PX[p.size],
       colour: p.colour,
@@ -558,8 +595,9 @@ export class ShipSprites implements ChartLayer {
     for (let bi = 0; bi < 2; bi++) {
       if (bi === 1 && v.wb <= 0) continue;
       const b = bi === 0 ? v.b0 : v.b1;
-      this.want(this.keyOf(i, v.hdg, b, dep, v.c0), priority);
-      if (v.wc > 0) this.want(this.keyOf(i, v.hdg, b, dep, v.c1), priority + 5);
+      this.want(this.keyOf(i, v.hdg, binUnits(b), dep, v.c0), priority);
+      if (v.wc > 0)
+        this.want(this.keyOf(i, v.hdg, binUnits(b), dep, v.c1), priority + 5);
     }
   }
 
@@ -595,6 +633,28 @@ export class ShipSprites implements ChartLayer {
     const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
     this.viewOf(i, eye, pxPerRadian, null, v);
     this.wantView(i, v, v.dep, -1e6);
+    this.want(this.fineKey(i, v, v.dep), -2e6);
+    this.focusShip = i;
+  }
+
+  /** Ends the fly-to's hold on ship i's own-bearing drawing. */
+  unfocus(): void {
+    this.focusShip = -1;
+  }
+
+  /**
+   * The key of ship i's drawing at her own bearing, at the drawn size above
+   * her size on screen: the bearing in steps small enough that a change
+   * moves her ends by under two device px (191° over her drawn height in
+   * px, between half a degree and six).
+   */
+  private fineKey(i: number, v: View, dep: number): number {
+    const step = Math.min(6, Math.max(0.5, 191 / Math.max(1, v.truckPx)));
+    const units = Math.max(2, Math.round(step / BEARING_UNIT));
+    const full = 360 / BEARING_UNIT;
+    const b = (Math.round(v.bearing / BEARING_UNIT / units) * units) % full;
+    const size = v.wc > 0 ? v.c1 : v.c0;
+    return this.keyOf(i, v.hdg, b, dep, size);
   }
 
   /** Ship i's index by her id, or -1. */
@@ -624,7 +684,10 @@ export class ShipSprites implements ChartLayer {
     this.glyphAlpha.fill(1);
     this.glyphShown.fill(1);
     this.depShown.fill(-1);
-    this.depFade.fill(2);
+    this.shownId.fill(Number.NaN);
+    this.curRefs.fill(null);
+    this.oldRefs.fill(null);
+    this.fade.fill(2);
   }
 
   update(frame: FrameInfo): void {
@@ -701,15 +764,19 @@ export class ShipSprites implements ChartLayer {
       // The depression step: kept until the eye is well into the next one.
       const shown = this.depShown[i];
       if (shown < 0) this.depShown[i] = v.dep;
-      else if (v.dep !== shown && this.depFade[i] >= 2) {
+      else if (v.dep !== shown && this.fade[i] >= 2) {
         const mid = (DEPRESSIONS[shown] + DEPRESSIONS[v.dep]) / 2;
-        if (Math.abs(v.depression - mid) > 0.6) {
-          this.depOld[i] = shown;
-          this.depShown[i] = v.dep;
-          this.depFade[i] = 0;
-        }
+        if (Math.abs(v.depression - mid) > 0.6) this.depShown[i] = v.dep;
       }
       const dep = this.depShown[i];
+      // How fast her bearing turns (the eye passing her), degrees a second.
+      const lb = this.lastBearing[i];
+      if (dt > 0 && !Number.isNaN(lb)) {
+        let d = Math.abs(v.bearing - lb);
+        if (d > 180) d = 360 - d;
+        this.turnRate[i] += (d / dt - this.turnRate[i]) * Math.min(1, dt * 8);
+      }
+      this.lastBearing[i] = v.bearing;
       // The handover: shown at her glyph's scale and place when she comes
       // in, then grown to her own as the eye comes nearer.
       const own = v.truckPx;
@@ -743,49 +810,92 @@ export class ShipSprites implements ChartLayer {
       this.glyphShown[i] = this.glyphAlpha[i];
       if (link) {
         const m = link.marks[i];
-        if (m >= 0) link.glyphs.drawn.alpha[m] *= this.glyphAlpha[i];
+        if (m >= 0) {
+          this.layoutAlpha[i] = link.glyphs.drawn.alpha[m];
+          link.glyphs.drawn.alpha[m] *= this.glyphAlpha[i];
+        }
       }
       this.dispX[i] = ax;
       this.dispY[i] = ay;
       this.dispTruck[i] = this.drawAlpha[i] > 0.001 ? v.truckPx : 0;
       if (this.drawAlpha[i] <= 0.001) {
         if (big && own >= hA) st.waiting++;
+        this.shownId[i] = Number.NaN;
+        this.fade[i] = 2;
         continue;
       }
       st.shown++;
+      // What she shows: one drawing at her own bearing when she is large
+      // and seen steadily (or flown to), else the coarse mix. A new choice
+      // comes in over the last one, which then goes out under it.
+      let refs = this.refs;
+      let w = this.w4;
+      let id = -1 - dep;
+      const focus = i === this.focusShip;
+      if (
+        (v.truckPx >= FINE_PX && this.turnRate[i] < FINE_RATE) ||
+        (focus && v.truckPx >= FINE_PX)
+      ) {
+        const fk = this.fineKey(i, v, dep);
+        this.want(fk, focus ? -2e6 : 100 - v.truckPx);
+        const sp = this.sprites.get(fk);
+        let pick: Sprite | null = sp?.ready ? sp : null;
+        // While the next one is drawn, the one shown stays if still near.
+        if (!pick && this.shownId[i] >= 0) {
+          const cur = this.sprites.get(this.shownId[i]);
+          if (cur?.ready && this.nearBearing(cur.key, v, dep)) pick = cur;
+        }
+        if (pick) {
+          this.fineRefs[0] = pick;
+          refs = this.fineRefs;
+          w = this.fineW;
+          id = pick.key;
+          this.complete[i] = 1;
+        }
+      }
+      if (this.shownId[i] !== id) {
+        if (!Number.isNaN(this.shownId[i])) {
+          // The last frame's drawings fade out under the new choice.
+          for (let k = 0; k < 4; k++) {
+            this.oldRefs[i * 4 + k] = this.curRefs[i * 4 + k];
+            this.oldW[i * 4 + k] = this.curW[i * 4 + k];
+          }
+          this.fade[i] = 0;
+        }
+        this.shownId[i] = id;
+      }
+      for (let k = 0; k < 4; k++) {
+        this.curRefs[i * 4 + k] = refs[k];
+        this.curW[i * 4 + k] = w[k];
+      }
       // The haze over the sea, as on the glyphs (the 3D distance, world km).
       const hz = v.depth / frame.hazeVisibility;
       const alpha = this.drawAlpha[i] * Math.exp(-hz * hz);
-      if (this.depFade[i] < 2) {
-        // The new step comes in over the old, then the old goes out under it.
-        this.depFade[i] = Math.min(2, this.depFade[i] + dt * 6);
-        const f = this.depFade[i];
-        const old = this.depOld[i];
-        if (
-          old >= 0 &&
-          f < 2 &&
-          this.readyWeights(i, v, old, this.w4b, this.refsB)
-        )
+      if (this.fade[i] < 2) {
+        this.fade[i] = Math.min(2, this.fade[i] + dt * 6);
+        const f = this.fade[i];
+        if (f < 2)
           quads = this.writeQuad(
             quads,
             ax,
             ay,
             sDisp,
-            this.w4b,
-            this.refsB,
+            this.oldW,
+            this.oldRefs,
             alpha * Math.min(1, 2 - f),
+            i * 4,
           );
         quads = this.writeQuad(
           quads,
           ax,
           ay,
           sDisp,
-          this.w4,
-          this.refs,
+          w,
+          refs,
           alpha * smooth(0, 1, Math.min(1, f)),
+          0,
         );
-      } else
-        quads = this.writeQuad(quads, ax, ay, sDisp, this.w4, this.refs, alpha);
+      } else quads = this.writeQuad(quads, ax, ay, sDisp, w, refs, alpha, 0);
     }
     this.geometry.instanceCount = quads;
     for (const at of this.attrs) {
@@ -810,6 +920,16 @@ export class ShipSprites implements ChartLayer {
     st.workMs = ps.workMs;
     st.maxWorkMs = ps.maxMs;
     st.frameMs = performance.now() - t0;
+  }
+
+  /** Is a drawing's key at her depression step and within three of her fine steps of her bearing? */
+  private nearBearing(key: number, v: View, dep: number): boolean {
+    const p = unpackKey(key, this.parts);
+    if (p.depression !== dep) return false;
+    let d = Math.abs(p.bearing * BEARING_UNIT - v.bearing);
+    if (d > 180) d = 360 - d;
+    const step = Math.min(6, Math.max(0.5, 191 / Math.max(1, v.truckPx)));
+    return d <= 3 * step;
   }
 
   /** The drawn sizes around a height on screen (device px of the main truck). */
@@ -848,9 +968,11 @@ export class ShipSprites implements ChartLayer {
     for (let bi = 0; bi < 2; bi++) {
       const b = bi === 0 ? v.b0 : v.b1;
       const bw = bi === 0 ? 1 - v.wb : v.wb;
-      const s0 = this.sprites.get(this.keyOf(i, v.hdg, b, dep, v.c0));
+      const s0 = this.sprites.get(this.keyOf(i, v.hdg, binUnits(b), dep, v.c0));
       const s1 =
-        v.wc > 0 ? this.sprites.get(this.keyOf(i, v.hdg, b, dep, v.c1)) : s0;
+        v.wc > 0
+          ? this.sprites.get(this.keyOf(i, v.hdg, binUnits(b), dep, v.c1))
+          : s0;
       const r0 = s0?.ready ? s0 : null;
       const r1 = s1?.ready ? s1 : null;
       if (bw > 0 && (!r0 || !r1)) complete = false;
@@ -876,6 +998,7 @@ export class ShipSprites implements ChartLayer {
     w: Float32Array,
     refs: (Sprite | null)[],
     alpha: number,
+    base: number,
   ): number {
     if (q >= MAX_QUADS) return q;
     // The quad covers every drawing it mixes, device px about the anchor.
@@ -884,10 +1007,10 @@ export class ShipSprites implements ChartLayer {
     let top = 0;
     let bottom = 0;
     for (let r = 0; r < 4; r++) {
-      const sp = refs[r];
+      const sp = refs[base + r];
       const R = this.aR[r];
       const B = this.aB[r];
-      if (!sp?.cell || w[r] <= 0) {
+      if (!sp?.cell || w[base + r] <= 0) {
         R[q * 4 + 2] = 0;
         continue;
       }
@@ -907,7 +1030,8 @@ export class ShipSprites implements ChartLayer {
       bottom = Math.max(bottom, (sp.h - sp.oy) / tpp);
     }
     const W = this.aW;
-    for (let r = 0; r < 4; r++) W[q * 4 + r] = refs[r]?.cell ? w[r] : 0;
+    for (let r = 0; r < 4; r++)
+      W[q * 4 + r] = refs[base + r]?.cell ? w[base + r] : 0;
     this.aRect[q * 4] = sx + left;
     this.aRect[q * 4 + 1] = sy + top;
     this.aRect[q * 4 + 2] = sx + right;

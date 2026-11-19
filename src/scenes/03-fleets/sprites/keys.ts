@@ -6,16 +6,23 @@ import type { SpriteState } from "./protocol";
  * What one drawing is, packed into a number: the look (a drawing in one
  * paint with one set of flags, shared by every ship that wears it), the
  * state of the morning, her heading (by 15°, for the side the sun and the
- * wind come from), the eye's bearing from her head (by 22.5°, sixteen
- * around), how far down the eye looks (a few steps), the size, and the
+ * wind come from), the eye's bearing from her head (in quarter degrees: the
+ * plan's 32 bins of 11.25°, or a finer bearing for a large ship seen
+ * steadily), how far down the eye looks (a few steps), the size, and the
  * colour (the finished print or the engraving alone). Ships that share a
- * look and see the eye from the same bin share one image.
+ * look and see the eye from the same bearing share one image.
  */
 
 export const STATES: readonly SpriteState[] = ["dawn", "forenoon", "approach"];
 export const HEADING_STEP = 15;
-export const BEARINGS = 16;
+export const BEARINGS = 32;
 export const BEARING_STEP = 360 / BEARINGS;
+/** A bearing's unit in a key, degrees. */
+export const BEARING_UNIT = 0.25;
+const BEARING_UNITS = 360 / BEARING_UNIT;
+/** A coarse bin's bearing in key units. */
+export const binUnits = (bin: number): number =>
+  ((bin % BEARINGS) * BEARING_STEP) / BEARING_UNIT;
 /** The eye's depression, degrees, at each step. */
 export const DEPRESSIONS: readonly number[] = [3, 6, 10, 15, 21, 28];
 
@@ -82,12 +89,11 @@ export function packKey(
   colour: number,
 ): number {
   return (
-    ((((((look * 4 + state) * 32 + heading) * 16 + bearing) * 8 + depression) *
-      4 +
-      size) *
-      2 +
-      colour) |
-    0
+    ((((look * 4 + state) * 32 + heading) * BEARING_UNITS + bearing) * 8 +
+      depression) *
+      8 +
+    size * 2 +
+    colour
   );
 }
 
@@ -109,8 +115,8 @@ export function unpackKey(key: number, out: KeyParts): KeyParts {
   k = Math.floor(k / 4);
   out.depression = k % 8;
   k = Math.floor(k / 8);
-  out.bearing = k % 16;
-  k = Math.floor(k / 16);
+  out.bearing = k % BEARING_UNITS;
+  k = Math.floor(k / BEARING_UNITS);
   out.heading = k % 32;
   k = Math.floor(k / 32);
   out.state = k % 4;

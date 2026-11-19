@@ -75,7 +75,7 @@ Scene 3, stage A, A3 part 1 (session 51, 19 November 2026). An independent check
 ### G8. A third allied light is left out. Severity: low.
 
 - **The claim.** "For the scene": the last frame shows the combined fleet's stern lights and the top lights of six flagships, at 55 %; scene 3 puts them out in beat 1. `decisions.md` ("Positions and the join" 2) and the history notes say the same.
-- **Scene 2's code.** `lanterns.ts` also lights Gravina's light at the Príncipe de Asturias's mizzen, from about 8 p.m. on the 20th (`MIZZEN_FROM`; added for her in `lanternSpecs`). It is one of the combined fleet's lights, so it burns at the same 55 % into the last frame.
+- **Scene 2's code.** `lanterns.ts` also lights Gravina's light at the Príncipe de Asturias's mizzen, from about 8 p.m. on the 20th (`MIZZEN_FROM`; added for her in `lanternSpecs`). It is one of the combined fleet's lights, so it burns at the same 55 % into the last frame, as scene 2's own record says (`decisions.md`, "The combined fleet's lights at dawn": every stern light, the six flagships' top lights and Gravina's mizzen light, dimmed to 0.55 and burning so to the end).
 - **Remedy.** Add it: scene 3 puts out three lights on her (stern, top and mizzen).
 
 ### G9. C12's last bullet is out of date. Severity: low.

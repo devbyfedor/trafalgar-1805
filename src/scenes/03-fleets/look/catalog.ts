@@ -1,10 +1,13 @@
 import { BRITISH_64, BRITISH_74 } from "./british";
 import {
+  BRIG_DAWN,
+  BRIG_FORENOON,
   BRITISH_CUTTER,
   BRITISH_SCHOONER,
   CUTTER_APPROACH,
   CUTTER_DAWN,
   CUTTER_FORENOON,
+  FRENCH_BRIG,
   SCHOONER_APPROACH,
   SCHOONER_DAWN,
   SCHOONER_FORENOON,
@@ -265,6 +268,16 @@ CATALOG.push(
       dawn: CUTTER_DAWN,
       forenoon: CUTTER_FORENOON,
       approach: CUTTER_APPROACH,
+    },
+  },
+  {
+    id: "french-brig",
+    type: FRENCH_BRIG,
+    side: "allied",
+    moments: {
+      dawn: BRIG_DAWN,
+      forenoon: BRIG_FORENOON,
+      approach: BRIG_FORENOON,
     },
   },
 );

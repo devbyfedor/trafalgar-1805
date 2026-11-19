@@ -1,5 +1,6 @@
 import { buildSpec } from "./build";
 import { BRITISH_DAWN, BRITISH_FORENOON, BRITISH_PAINT } from "./fleet";
+import { FRENCH_DAWN, FRENCH_FORENOON, FRENCH_PAINT } from "./french";
 import { paintKind } from "./paints";
 import type { LookType, Moment } from "./types";
 
@@ -435,4 +436,232 @@ export const CUTTER_APPROACH: Moment = {
       fly: 1.9,
     },
   ],
+};
+
+// ---- The French brig --------------------------------------------------------
+
+/** Her ten ports a side, measured on the Curieux's sheer (item 4). */
+const BRIG_PORTS = [
+  2.5, 5.17, 8.02, 10.92, 13.72, 16.56, 19.47, 22.2, 25.17, 27.42,
+];
+
+/**
+ * The Curieux, Pestel's Abeille class, as the British drew her in 1805
+ * (forms/french-brig.md, ruling R1): a French brig of 16 to 18 guns of
+ * the Furet's class, measured on her Admiralty draughts: 97 ft by 28 ft
+ * 6 in (29.57 × 8.69 m), a flush deck, ten ports a side, the rail rising
+ * 0.42 m aft and 0.75 m forward; a sharp rising floor and little
+ * tumblehome; a square stern of four lights under an arched taffrail,
+ * carved quarter pieces; a knee of the head with two rails; two masts, the
+ * main raked 5.5°, the fore upright; Steel's brig of 200 tons by his own
+ * rule (×1.237), the main boom and gaff on the mainmast (a licence: the
+ * brigs' own masting not found). She serves the Furet (her class) and the
+ * Argus (Vigilant class, 29.2 × 8.4 m, within 3 %).
+ */
+const BRIG_SPEC = buildSpec(
+  {
+    id: "french-brig-look",
+    name: "French brig",
+    nation: "france",
+    guns: 18,
+    decks: 2,
+    seed: 1801,
+    length: 29.57,
+    waterline: 28.2,
+    draught: 3.74,
+    sternOverhang: 1.2,
+    stemOverhang: 1.0,
+    sternpostRakeDeg: 8,
+    // The wale's lower edge: +0.37 m at its low point, +0.73 at the AP,
+    // +1.06 at 0.94 L.
+    sheer: { lowX: 11.5, riseAft: 0.36, riseFwd: 0.69 },
+    // The rail +2.29 m at its low point, +2.71 at the AP, +3.03 at 0.94 L.
+    rail: { y: 2.29, riseAft: 0.42, riseFwd: 0.75 },
+    forecastle: { endX: 60, rail: 0 },
+    quarterdeck: { startX: -20, rail: 0 },
+    copperAbove: 0.3,
+    tiers: [
+      {
+        id: "upper",
+        ports: 10,
+        sill: 1.51,
+        port: [0.65, 0.56],
+        first: BRIG_PORTS[0],
+        last: BRIG_PORTS[9],
+        xs: BRIG_PORTS,
+        // One ochre band from the moulding (+1.3 m) to the rail (item 14).
+        band: [0.21, 0.2, 0],
+        open: "all",
+        rise: { riseAft: 0.32, riseFwd: 0.82 },
+      },
+    ],
+    wales: [[0.37, 0.4]],
+    // A carved quarter piece with one light at each quarter (item 8).
+    gallery: {
+      startX: -1.0,
+      endX: 1.4,
+      bottom: 1.8,
+      top: 2.45,
+      tiers: 1,
+      lights: 1,
+    },
+    // A knee 2.8 m before the stem, two rails, the figure about +2.6 to
+    // +3.4 m (torn from the draught; low).
+    head: { length: 2.8, figureBase: 2.6, figureTop: 3.4, rails: 2 },
+    beakhead: { x: 29.7, bottom: 2.95 },
+    hawse: [
+      [28.5, 1.7],
+      [28.85, 1.65],
+    ],
+    // On the moulding at about the sills' height (item 10).
+    channels: {
+      fore: [1.6, 21.2, 24.8],
+      main: [1.4, 6.9, 11.8],
+    },
+    cathead: { x: 28.4, y: 2.9 },
+    // One boat on the main hatch, between the masts (a licence).
+    boats: { startX: 13.6, endX: 18.0, rise: -0.45 },
+    sternTiers: 1,
+    lanterns: 0,
+    hammockNettings: false,
+  },
+  {
+    // Steel's "Brigs of 200 Tons" (1794) ×1.237 (item 12): the topgallant
+    // masts read as topgallant and royal pole in one.
+    tables: {
+      fore: {
+        lower: 18.47,
+        topmast: 11.68,
+        topgallant: 8.86,
+        pole: 3.0,
+        diameters: { lower: 0.53, topmast: 0.31, topgallant: 0.2 },
+        yards: { course: 15.83, topsail: 11.87, topgallant: 8.86, royal: 5.65 },
+        shrouds: 4,
+      },
+      main: {
+        lower: 21.11,
+        topmast: 11.68,
+        topgallant: 8.86,
+        pole: 3.0,
+        diameters: { lower: 0.6, topmast: 0.31, topgallant: 0.2 },
+        yards: { course: 15.83, topsail: 11.87, topgallant: 8.86, royal: 5.94 },
+        shrouds: 4,
+      },
+    },
+    // Measured on the sheer and the deck plan (item 11).
+    places: {
+      fore: { x: 24.7, deckY: 0.82, heelY: -2.9, rakeDeg: 0 },
+      main: { x: 11.55, deckY: 0.82, heelY: -3.0, rakeDeg: 5.5 },
+    },
+    // 12.82 m, three quarters outboard, steeved about 20°; the jib-boom
+    // 9.05; the flying jib-boom by Steel's rule for ships (licences).
+    bowsprit: {
+      heelX: 29.7,
+      heelY: 3.2,
+      steeveDeg: 20,
+      length: 12.82 * 0.75,
+      diameter: 0.53,
+      jibBoom: [9.05, 3.2],
+      flyingJibBoom: [9.2, 4.6],
+    },
+  },
+);
+
+export const FRENCH_BRIG: LookType = {
+  id: "french-brig",
+  label: "French brig (the Furet's class)",
+  spec: BRIG_SPEC,
+  form: {
+    beam: 8.69,
+    section: [
+      [-2.1, 0.53],
+      [-1.7, 0.69],
+      [-1.25, 0.8],
+      [-0.85, 0.87],
+      [-0.4, 0.94],
+      [0, 0.985],
+      [0.3, 1],
+      [1.1, 1],
+      [1.3, 0.99],
+      [1.6, 0.975],
+      [2.0, 0.965],
+      [2.25, 0.94],
+      [2.35, 0.91],
+      [3.5, 0.9],
+    ],
+    middle: [0.5, 0.7],
+    bowFullWater: 1.65,
+    bowFull: 2.4,
+    runFull: 1.9,
+    sternShare: 0.6,
+    bulwark: 1.47,
+    counter: { y: 1.0, sweep: 0.9 },
+  },
+  // Four lights, two each side of the name board, under the arched
+  // taffrail; the counter below to +1.0 m (item 8).
+  stern: {
+    tiers: [{ y0: 2.15, y1: 2.85, lights: 4, spread: 0.7 }],
+    counter: [1.0, 1.9],
+    lanterns: 0,
+    name: true,
+    galleryOut: 0.25,
+  },
+  paint: FRENCH_PAINT,
+  // The brig's main sail: the gaff and boom on the mainmast (item 12).
+  gaffs: [
+    {
+      mast: "main",
+      throatY: 14.7,
+      gaffLength: 10.55,
+      gaffAngleDeg: 35,
+      boom: { y: 4.0, length: 16.96, rise: 0.4 },
+    },
+  ],
+};
+
+/**
+ * About 6.00 (a licence; neither brig's report records her sails; R5):
+ * the fore and main topsails with a reef in, the fore course, the jib and
+ * the fore topmast staysail, the main (gaff) sail; the topgallants and the
+ * main course furled; braced sharp on the starboard tack as the line.
+ */
+export const BRIG_DAWN: Moment = {
+  ...FRENCH_DAWN,
+  id: "brig-dawn",
+  square: {
+    "fore.topsail": { set: true, reefs: 1 },
+    "main.topsail": { set: true, reefs: 1 },
+    "fore.topgallant": { set: false },
+    "main.topgallant": { set: false },
+    "main.course": { set: false },
+    "fore.royal": { set: false, crossed: false },
+    "main.royal": { set: false, crossed: false },
+  },
+  headsails: {
+    jib: true,
+    foreTopmastStaysail: true,
+    flyingJib: false,
+    foreStaysail: false,
+  },
+};
+
+/** About 11.00 to 11.40, near her flag officer to leeward of the line: the topsails, the main topsail aback, the fore course hauled up, the jib, the main sail; no reefs; no colours. */
+export const BRIG_FORENOON: Moment = {
+  ...FRENCH_FORENOON,
+  id: "brig-forenoon",
+  square: {
+    "main.topsail": { set: true, aback: true },
+    "fore.topgallant": { set: false },
+    "main.topgallant": { set: false },
+    "fore.course": { set: false },
+    "main.course": { set: false },
+    "fore.royal": { set: false, crossed: false },
+    "main.royal": { set: false, crossed: false },
+  },
+  headsails: {
+    jib: true,
+    foreTopmastStaysail: true,
+    flyingJib: false,
+    foreStaysail: false,
+  },
 };

@@ -242,6 +242,15 @@ Object.assign(ROSTER, {
     paint: "double",
     why: `${FR_FRIGATE}; a 12-pounder frigate 0.90 of the type's length, drawn at her size by the scene (A3)`,
   },
+  // The French brigs as the line: one ochre band (forms/french-brig.md item 14).
+  argus: {
+    drawing: "french-brig",
+    why: "the French brig (forms/french-brig.md): the Curieux's lines; as the line, a licence",
+  },
+  furet: {
+    drawing: "french-brig",
+    why: "the French brig (forms/french-brig.md): her own class, the Curieux's lines; as the line, a licence",
+  },
   pickle: {
     drawing: "british-schooner",
     why: "her own drawing (forms/british-small-craft.md A): the 1804 drawing's pale band at the ports",

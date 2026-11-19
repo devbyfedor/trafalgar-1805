@@ -1,7 +1,7 @@
 import type { Gfx } from "./gfx";
-import { hatch, ink, wash } from "./kit";
+import { hatch, ink, trace, wash } from "./kit";
 import { lin, mixRgb, tone } from "./light";
-import { add, cross, dot, mul, norm, type P2, type V3 } from "./math";
+import { add, cross, dot, mul, norm, type P2, sub, type V3 } from "./math";
 
 /**
  * The figurehead, carved and engraved (the owner's note of 19 November
@@ -55,8 +55,8 @@ const DRAPED: Shape = {
     [0.6, 1.08],
     [0.68, 1.02],
     [0.75, 0.9],
-    [0.79, 0.62],
-    [0.82, 0.34],
+    [0.8, 0.66],
+    [0.86, 0.46],
   ],
   back: [
     [0, -1.02],
@@ -65,8 +65,8 @@ const DRAPED: Shape = {
     [0.52, -0.72],
     [0.66, -0.78],
     [0.75, -0.82],
-    [0.79, -0.56],
-    [0.82, -0.3],
+    [0.8, -0.6],
+    [0.86, -0.42],
   ],
   sym: [
     [0, 0.92],
@@ -75,10 +75,10 @@ const DRAPED: Shape = {
     [0.52, 0.74],
     [0.66, 0.84],
     [0.75, 0.92],
-    [0.79, 0.62],
-    [0.82, 0.3],
+    [0.8, 0.64],
+    [0.86, 0.42],
   ],
-  head: { t: 0.9, fwd: 0.18, r: 0.085 },
+  head: { t: 0.91, fwd: 0.22, r: 0.08 },
 };
 
 /** A rampant lion: haunches on the knee, the forelegs raised ahead, the maned head over them. */
@@ -189,7 +189,7 @@ export function figurehead(
   const fillAt = (s: number, up = 0) => {
     const base = tone(L, colour, normal(s, up));
     const d = darkness(s);
-    return g.fill("hull", d > 0 ? mixRgb(base, hatchRgb, 0.3 * d) : base);
+    return g.fill("hull", mixRgb(base, hatchRgb, 0.07 + 0.3 * d));
   };
   const rng = g.rng(`figure-${kind}`);
   const screen = (a: V3, b: V3): number => {
@@ -198,6 +198,7 @@ export function figurehead(
     return (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI;
   };
   const axisDeg = screen(at(0, 0), at(H, 0));
+  const axisRad = (axisDeg * Math.PI) / 180;
   const strips = px < 8 ? 1 : px < 18 ? 3 : 6;
   const graver = px >= 10;
   const fine = px >= 20;
@@ -249,8 +250,13 @@ export function figurehead(
     const c = at(hd.t * b.h, b.u + hd.fwd * fwd * b.hw);
     const cp = g.P.p(c);
     const r = Math.max(0.6, r0 * g.k);
-    ctx.beginPath();
-    ctx.arc(cp[0], cp[1], r, 0, Math.PI * 2);
+    // Below about 14 px the head is the body's rounded top, not a ball.
+    if (px < 14) return;
+    const oval = () => {
+      ctx.beginPath();
+      ctx.ellipse(cp[0], cp[1], r * 1.08, r * 0.82, axisRad, 0, Math.PI * 2);
+    };
+    oval();
     ctx.fillStyle = fillAt(0.15 * sunSide, 0.3);
     ctx.fill();
     if (graver) {
@@ -278,8 +284,7 @@ export function figurehead(
       const n1 = at(y, b.u + r0 * 0.6);
       ink(ctx, g.pts([n0, n1]), L.ink, g.pen(0.5), 0.75);
     }
-    ctx.beginPath();
-    ctx.arc(cp[0], cp[1], r, 0, Math.PI * 2);
+    oval();
     ctx.lineWidth = g.pen(0.38);
     ctx.strokeStyle = L.ink;
     ctx.globalAlpha = 0.85;
@@ -287,8 +292,41 @@ export function figurehead(
     ctx.globalAlpha = 1;
   };
 
+  /**
+   * An arm raised forward from the near shoulder (toward the bow seen
+   * abeam, to the sun's side seen from ahead), so the figure is not a
+   * turned peg: a stroke of the carving's tone inside a stroke of ink.
+   */
+  const arm = (b: Body): void => {
+    if (px < 12) return;
+    // Reaching forward over the knee (seen abeam), across the breast (seen
+    // from ahead): a figurehead's gesture, not a wave.
+    const across0 = (1 - side) * sunSide;
+    const pts: V3[] = [
+      at(0.78 * b.h, b.u + (fwd * 0.6 + across0 * 0.55) * b.hw),
+      at(0.76 * b.h, b.u + (fwd * 1.2 + across0 * 0.75) * b.hw),
+      at(0.73 * b.h, b.u + (fwd * 1.75 + across0 * 0.35) * b.hw),
+    ];
+    const w = Math.max(1.1, 0.3 * b.hw * g.k);
+    const p2 = g.pts(pts);
+    ink(ctx, p2, L.ink, w + g.pen(0.9), 0.9);
+    ink(ctx, p2, fillAt(0.35 * sunSide, 0.4), w, 1);
+    if (fine)
+      ink(
+        ctx,
+        g.pts(pts.map((v) => add(v, mul(axis, -0.07 * b.hw)))),
+        L.hatch,
+        Math.max(0.6, w * 0.3),
+        0.55,
+      );
+  };
+
   /** A body modelled in faces across its breadth, hatched in its shade. */
-  const body = (b: Body, folds: boolean): void => {
+  const body = (
+    b: Body,
+    folds: boolean,
+    opts: { head?: boolean; arm?: boolean } = {},
+  ): void => {
     for (let i = 0; i < strips; i++) {
       const s0 = -1 + (2 * i) / strips;
       const s1 = -1 + (2 * (i + 1)) / strips;
@@ -302,7 +340,22 @@ export function figurehead(
         const s0 = -1 + (2 * i) / strips;
         const s1 = -1 + (2 * (i + 1)) / strips;
         const d = darkness((s0 + s1) / 2);
-        if (d < 0.12) continue;
+        if (d < 0.12) {
+          // The lit faces engraved too, lightly, so a white carving keeps
+          // its form in the sun.
+          if (fine)
+            hatch(
+              ctx,
+              g.pts(band(b, s0, s1)),
+              axisDeg + 4,
+              3.0,
+              g.pen(0.3),
+              L.hatch,
+              0.24,
+              rng,
+            );
+          continue;
+        }
         const clip = g.pts(band(b, s0, s1));
         const spacing = Math.max(1.1, (fine ? 2.2 : 1.9) - d * 1.0);
         hatch(
@@ -366,7 +419,8 @@ export function figurehead(
     ink(ctx, g.pts(band(b, -1, 1)), L.ink, g.pen(0.38), 0.85, true);
     if (graver)
       ink(ctx, g.pts(edge(b, sunSide > 0 ? -1 : 1)), L.ink, g.pen(0.62), 0.9);
-    head(b);
+    if (opts.head !== false) head(b);
+    if (opts.arm) arm(b);
   };
 
   if (kind === "group") {
@@ -431,31 +485,184 @@ export function figurehead(
     });
     body(flank(-sunSide * H * 0.17), true);
     body(flank(sunSide * H * 0.17), true);
-    body({ u: 0, h: H, hw: H * 0.15, shape: DRAPED }, true);
+    body({ u: 0, h: H, hw: H * 0.15, shape: DRAPED }, true, { arm: true });
+    // A cloud of drapery in front of their lower halves, so the three read
+    // as one carved group, not three posts.
+    const cloud: V3[] = [];
+    // Four round billows along the top, the sides narrowing to the knee.
+    const billows = 4;
+    for (let k = 0; k < billows; k++) {
+      const s0 = -1 + (2 * k) / billows;
+      for (let i = 0; i <= 8; i++) {
+        const th = (Math.PI * i) / 8;
+        const s = s0 + ((1 - Math.cos(th)) / 2) * (2 / billows);
+        const lift = Math.sin(th) * 0.06 + 0.02 * (1 - Math.abs(s));
+        cloud.push(at(H * (0.34 + lift), s * H * 0.34));
+      }
+    }
+    cloud.push(at(H * 0.16, H * 0.3), at(0, H * 0.14), at(0, -H * 0.14));
+    cloud.push(at(H * 0.16, -H * 0.3));
+    const cp = g.pts(cloud);
+    wash(ctx, cp, fillAt(0.2 * sunSide, 0.2), 0.3);
+    if (graver) {
+      const shadeHalf = g.pts([
+        at(H * 0.42, 0),
+        at(H * 0.42, -sunSide * H * 0.36),
+        at(H * 0.16, -sunSide * H * 0.3),
+        at(0, -sunSide * H * 0.14),
+        at(0, 0),
+      ]);
+      ctx.save();
+      trace(ctx, cp);
+      ctx.clip();
+      hatch(ctx, shadeHalf, axisDeg + 20, 1.6, g.pen(0.38), L.hatch, 0.6, rng);
+      if (fine) {
+        hatch(ctx, cp, axisDeg - 35, 2.8, g.pen(0.3), L.hatch, 0.25, rng);
+        // The folds of the cloud, curling across.
+        for (const t of [0.18, 0.3]) {
+          const fold: V3[] = [];
+          for (let s = -0.9; s <= 0.91; s += 0.15)
+            fold.push(at(H * (t + 0.04 * Math.sin(s * 7)), s * H * 0.34));
+          ink(ctx, g.pts(fold), L.ink, g.pen(0.35), 0.55);
+        }
+      }
+      ctx.restore();
+    }
+    ink(ctx, cp, L.ink, g.pen(0.45), 0.85, true);
     return;
   }
 
   if (kind === "lion") {
     const b: Body = { u: 0, h: H, hw: H * 0.2, shape: LION };
-    body(b, false);
+    body(b, false, { head: false });
     const hd = LION.head;
     const c = at(H * hd.t, hd.fwd * fwd * b.hw);
-    // The mane: a ruff of short strokes about the head; the crown above it.
+    // The maned head: a mass of locks in five lobes, flowing aft and down
+    // from the face, the muzzle forward out of it.
+    const back = -fwd; // aft, in `across` units, seen abeam
+    const mane: V3[] = [];
+    for (let i = 0; i < 40; i++) {
+      const th = (Math.PI * 2 * i) / 40;
+      const lobe = 1 + 0.16 * Math.max(0, Math.cos(th * 5 + 0.4));
+      // Fuller aft and below, where the mane falls.
+      const aftward = Math.max(0, Math.cos(th) * back) * 0.45;
+      const rr = H * hd.r * (1.2 * lobe + aftward);
+      mane.push(
+        add(
+          c,
+          add(
+            mul(axis, Math.sin(th) * rr * 1.05),
+            mul(across, Math.cos(th) * rr),
+          ),
+        ),
+      );
+    }
+    const mp = g.pts(mane);
+    wash(ctx, mp, fillAt(-0.1 * sunSide, 0.2), 0.3);
     if (graver) {
-      const n = fine ? 18 : 10;
+      ctx.save();
+      trace(ctx, mp);
+      ctx.clip();
+      // The locks: curved strokes falling aft from the face.
+      const n = fine ? 14 : 8;
       for (let i = 0; i < n; i++) {
-        const th = (Math.PI * 2 * i) / n;
-        const r0 = H * hd.r * 0.95;
-        const r1 = H * hd.r * (1.45 + 0.12 * Math.sin(i * 2.7));
-        const a = add(
-          c,
-          add(mul(axis, Math.sin(th) * r0), mul(across, Math.cos(th) * r0)),
+        const th = Math.PI * (0.15 + (1.7 * i) / n);
+        const r0 = H * hd.r * 0.55;
+        const r1 = H * hd.r * 1.5;
+        const lock: V3[] = [];
+        for (let k = 0; k <= 4; k++) {
+          const rr = r0 + ((r1 - r0) * k) / 4;
+          const tt = th + 0.25 * back * (k / 4);
+          lock.push(
+            add(
+              c,
+              add(mul(axis, Math.sin(tt) * rr), mul(across, Math.cos(tt) * rr)),
+            ),
+          );
+        }
+        ink(ctx, g.pts(lock), L.ink, g.pen(0.34), 0.6);
+      }
+      const shadeHalf = mane.filter(
+        (v) => dot(sub(v, c), across) * sunSide <= 0,
+      );
+      if (shadeHalf.length > 2)
+        hatch(
+          ctx,
+          g.pts([c, ...shadeHalf]),
+          axisDeg + 30,
+          1.5,
+          g.pen(0.36),
+          L.hatch,
+          0.55,
+          rng,
         );
-        const e = add(
-          c,
-          add(mul(axis, Math.sin(th) * r1), mul(across, Math.cos(th) * r1)),
+      ctx.restore();
+    }
+    ink(ctx, mp, L.ink, g.pen(0.42), 0.85, true);
+    if (px >= 14) {
+      // The face and muzzle, forward and a little down.
+      const fc = add(
+        c,
+        add(mul(across, fwd * H * hd.r * 0.55), mul(axis, -H * hd.r * 0.15)),
+      );
+      const muzzle: V3[] = [];
+      for (let i = 0; i < 16; i++) {
+        const th = (Math.PI * 2 * i) / 16;
+        const rx =
+          H *
+          hd.r *
+          (0.62 + 0.18 * Math.max(0, Math.cos(th) * Math.sign(fwd || 1)));
+        const ry = H * hd.r * 0.55;
+        muzzle.push(
+          add(
+            fc,
+            add(mul(axis, Math.sin(th) * ry), mul(across, Math.cos(th) * rx)),
+          ),
         );
-        ink(ctx, g.pts([a, e]), L.ink, g.pen(0.36), 0.65);
+      }
+      const fp = g.pts(muzzle);
+      wash(ctx, fp, fillAt(0.4 * sunSide, 0.1), 0.3);
+      ink(ctx, fp, L.ink, g.pen(0.38), 0.85, true);
+      if (fine) {
+        // The eye and the mouth's line.
+        const eye = g.P.p(
+          add(
+            fc,
+            add(mul(axis, H * hd.r * 0.15), mul(across, fwd * H * hd.r * 0.1)),
+          ),
+        );
+        ctx.beginPath();
+        ctx.arc(
+          eye[0],
+          eye[1],
+          Math.max(0.6, H * hd.r * 0.09 * g.k),
+          0,
+          Math.PI * 2,
+        );
+        ctx.fillStyle = L.ink;
+        ctx.fill();
+        ink(
+          ctx,
+          g.pts([
+            add(
+              fc,
+              add(
+                mul(axis, -H * hd.r * 0.25),
+                mul(across, fwd * H * hd.r * 0.15),
+              ),
+            ),
+            add(
+              fc,
+              add(
+                mul(axis, -H * hd.r * 0.2),
+                mul(across, fwd * H * hd.r * 0.7),
+              ),
+            ),
+          ]),
+          L.ink,
+          g.pen(0.35),
+          0.75,
+        );
       }
     }
     const top = H * (hd.t + hd.r);
@@ -494,5 +701,5 @@ export function figurehead(
     return;
   }
 
-  body({ u: 0, h: H, hw: H * 0.17, shape: DRAPED }, true);
+  body({ u: 0, h: H, hw: H * 0.17, shape: DRAPED }, true, { arm: true });
 }

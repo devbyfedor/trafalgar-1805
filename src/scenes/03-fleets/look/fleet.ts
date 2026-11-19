@@ -1,5 +1,5 @@
 import { VICTORY_1805 } from "@/components/ship/specs/victory-1805";
-import type { LookPaint, LookType, Moment } from "./types";
+import type { FlagShow, LookPaint, LookType, Moment } from "./types";
 
 /**
  * Scene 3's types and their moments (A2 part 1: the British three-decker
@@ -178,6 +178,44 @@ export const BRITISH_TWO_DECK_APPROACH: Moment = {
   ],
 };
 
+/**
+ * The three-deckers' hours without an admiral's flag: the roster hoists each
+ * flag officer's own (history-notes, "How the British fleet looked: flags":
+ * Nelson's at the Victory's fore, Collingwood's plain blue at the Royal
+ * Sovereign's fore, Northesk's white with the red cross at the Britannia's
+ * mizzen; none in the Téméraire, Neptune, Dreadnought or Prince).
+ */
+export const BRITISH_THREE_DECK_DAWN: Moment = {
+  ...BRITISH_DAWN,
+  id: "british-three-deck-dawn",
+  flags: [],
+};
+export const BRITISH_THREE_DECK_FORENOON: Moment = {
+  ...BRITISH_FORENOON,
+  id: "british-three-deck-forenoon",
+  flags: [],
+};
+
+/** The admirals' flags, by the roster (sizes as Nelson's, 3.6 by 5.4 m). */
+export const FLAG_NELSON = {
+  design: "vice-admiral-white",
+  at: { kind: "masthead", mast: "fore" },
+  hoist: 3.6,
+  fly: 5.4,
+} as const satisfies FlagShow;
+export const FLAG_COLLINGWOOD = {
+  design: "admiral-blue",
+  at: { kind: "masthead", mast: "fore" },
+  hoist: 3.6,
+  fly: 5.4,
+} as const satisfies FlagShow;
+export const FLAG_NORTHESK = {
+  design: "vice-admiral-white",
+  at: { kind: "masthead", mast: "mizzen" },
+  hoist: 3.2,
+  fly: 4.8,
+} as const satisfies FlagShow;
+
 /** 11.30–11.40, the approach: the white ensign at the peak, a jack on the fore topgallant stay. */
 export const BRITISH_APPROACH: Moment = {
   ...BRITISH_FORENOON,
@@ -192,4 +230,13 @@ export const BRITISH_APPROACH: Moment = {
       fly: 3.3,
     },
   ],
+};
+
+/** 11.30–11.40 for a three-decker, her colours up, the admiral's flag left to the roster. */
+export const BRITISH_THREE_DECK_APPROACH: Moment = {
+  ...BRITISH_APPROACH,
+  id: "british-three-deck-approach",
+  flags: BRITISH_APPROACH.flags.filter(
+    (f) => f.design !== "vice-admiral-white",
+  ),
 };

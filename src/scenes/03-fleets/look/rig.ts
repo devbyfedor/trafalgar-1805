@@ -1239,6 +1239,8 @@ function design(
   switch (d) {
     case "vice-admiral-white":
       return cross(0.5, 0.5, 0.2) ? RED : WHITE;
+    case "admiral-blue":
+      return BLUE;
     case "french-ensign":
       return u < 1 / 3 ? BLUE : u < 2 / 3 ? WHITE : RED;
     case "white-ensign": {

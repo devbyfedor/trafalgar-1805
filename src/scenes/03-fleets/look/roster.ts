@@ -31,6 +31,8 @@ export interface ShipLook {
   paint?: PaintKind;
   /** Whose pigments the kind is laid in, if not her drawing's own nation's. */
   nation?: Nation;
+  /** A flag officer's flag, flown from first light (the British; history-notes). */
+  flag?: "nelson" | "collingwood" | "northesk";
   why: string;
 }
 
@@ -41,7 +43,11 @@ const SPANISH_MIX = "the Spanish mix, a licence ship by ship";
 
 export const ROSTER: Record<string, ShipLook> = {
   // ---- Nelson's column ----
-  victory: { drawing: "british-three-decker", why: "her own survey (scene 1)" },
+  victory: {
+    drawing: "british-three-decker",
+    flag: "nelson",
+    why: "her own survey (scene 1)",
+  },
   temeraire: { drawing: "british-three-decker", why: CHEQUER },
   "neptune-gb": {
     drawing: "british-three-decker",
@@ -49,7 +55,11 @@ export const ROSTER: Record<string, ShipLook> = {
   },
   conqueror: { drawing: "british-74", why: CHEQUER },
   leviathan: { drawing: "british-74", why: CHEQUER },
-  britannia: { drawing: "british-three-decker", why: CHEQUER },
+  britannia: {
+    drawing: "british-three-decker",
+    flag: "northesk",
+    why: CHEQUER,
+  },
   ajax: { drawing: "british-74", why: CHEQUER },
   orion: { drawing: "british-74", why: CHEQUER },
   agamemnon: { drawing: "british-64", why: CHEQUER },
@@ -62,7 +72,11 @@ export const ROSTER: Record<string, ShipLook> = {
   },
   africa: { drawing: "british-64", why: CHEQUER },
   // ---- Collingwood's column ----
-  "royal-sovereign": { drawing: "british-three-decker", why: CHEQUER },
+  "royal-sovereign": {
+    drawing: "british-three-decker",
+    flag: "collingwood",
+    why: CHEQUER,
+  },
   belleisle: {
     drawing: "french-74",
     paint: "double",

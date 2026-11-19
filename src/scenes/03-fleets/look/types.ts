@@ -132,7 +132,10 @@ export interface SquareState {
 export type StuddingSail = "lower" | "topmast" | "topgallant";
 
 export type FlagDesign =
+  /** The White squadron's flag: white with the red cross (Nelson at the fore, Northesk at the mizzen). */
   | "vice-admiral-white"
+  /** The Blue squadron's flag: plain blue (Collingwood at the fore). */
+  | "admiral-blue"
   | "white-ensign"
   | "union-flag"
   | "french-ensign";

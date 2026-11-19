@@ -4,10 +4,16 @@ import {
   BRITISH_DAWN,
   BRITISH_FORENOON,
   BRITISH_PAINT,
+  BRITISH_THREE_DECK_APPROACH,
+  BRITISH_THREE_DECK_DAWN,
+  BRITISH_THREE_DECK_FORENOON,
   BRITISH_THREE_DECKER,
   BRITISH_TWO_DECK_APPROACH,
   BRITISH_TWO_DECK_DAWN,
   BRITISH_TWO_DECK_FORENOON,
+  FLAG_COLLINGWOOD,
+  FLAG_NELSON,
+  FLAG_NORTHESK,
 } from "./fleet";
 import {
   FRENCH_74,
@@ -206,6 +212,31 @@ export function shipLook(
   if (!entry) return null;
   const base = r.nation ? BASE[r.nation] : entry.type.paint;
   const type = r.paint ? inPaint(entry.type, r.paint, base) : entry.type;
+  // A British three-decker flies her own flag officer's flag, if any.
+  if (entry.id === "british-three-decker") {
+    const f =
+      r.flag === "nelson"
+        ? FLAG_NELSON
+        : r.flag === "collingwood"
+          ? FLAG_COLLINGWOOD
+          : r.flag === "northesk"
+            ? FLAG_NORTHESK
+            : null;
+    const fly = (m: Moment): Moment => ({
+      ...m,
+      flags: f ? [f, ...m.flags] : m.flags,
+    });
+    return {
+      entry,
+      type,
+      side: "british",
+      moments: {
+        dawn: fly(BRITISH_THREE_DECK_DAWN),
+        forenoon: fly(BRITISH_THREE_DECK_FORENOON),
+        approach: fly(BRITISH_THREE_DECK_APPROACH),
+      },
+    };
+  }
   // Her own fleet's heading and sails, whoever built her hull.
   if (r.nation === "british")
     return {

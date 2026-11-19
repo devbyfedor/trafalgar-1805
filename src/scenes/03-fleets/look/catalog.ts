@@ -24,6 +24,7 @@ import {
   SPANISH_FORENOON,
   SPANISH_FORENOON_TOPGALLANTS,
 } from "./spanish-moments";
+import { RAYO, SPANISH_THREE_DECKER } from "./spanish3";
 import type { LookPaint, LookType, Moment } from "./types";
 
 /**
@@ -123,6 +124,20 @@ export const CATALOG: Entry[] = [
     side: "allied",
     moments: FRENCH,
     paints: ["double", "broad-red", "black"],
+  },
+  {
+    id: "spanish-three-decker",
+    type: SPANISH_THREE_DECKER,
+    side: "allied",
+    moments: SPANISH_TOPGALLANTS,
+    paints: ["black", "red-bands", "works-red", "double"],
+  },
+  {
+    id: "rayo",
+    type: RAYO,
+    side: "allied",
+    moments: SPANISH,
+    paints: ["works-red"],
   },
   {
     id: "spanish-80",

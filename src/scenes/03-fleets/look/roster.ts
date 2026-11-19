@@ -104,7 +104,7 @@ export const ROSTER: Record<string, ShipLook> = {
   },
   formidable: { drawing: "french-80", paint: "black", why: BADCOCK },
   rayo: {
-    drawing: "spanish-three-decker",
+    drawing: "rayo",
     paint: "works-red",
     why: SPANISH_MIX,
   },

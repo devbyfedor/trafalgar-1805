@@ -325,7 +325,12 @@ export const RAYO: LookType = {
           open: "all",
         },
       ],
-      gallery: { ...SANTA_ANA_HULL.gallery, top: 10.4, tiers: 3 },
+      // The Santa Ana's galleries (always given), a tier higher.
+      gallery: {
+        ...(SANTA_ANA_HULL.gallery as NonNullable<HullFigures["gallery"]>),
+        top: 10.4,
+        tiers: 3,
+      },
       head: { length: 5.2, figureBase: 4.4, figureTop: 9.0, rails: 3 },
       beakhead: { x: 0.95 * LR, bottom: 6.9 },
       hawse: [

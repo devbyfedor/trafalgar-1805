@@ -763,7 +763,8 @@ function bowspritLayout(g: Gfx) {
 function headsails(g: Gfx): void {
   const spec = g.hull.spec;
   const rig = bowspritLayout(g);
-  const fore = rig.masts.get("fore");
+  // The foremost mast's stays (a cutter's one mast is her main).
+  const fore = rig.masts.get("fore") ?? rig.masts.get("main");
   if (!fore) return;
   const m = fore.spec;
   const lee = leeSide(g);
@@ -858,9 +859,12 @@ function headsails(g: Gfx): void {
 interface SpankerPlace {
   layer: Layer;
   near: number;
+  /** The gaff's peak, where the ensign is bent on. */
+  peak: V3;
 }
 
 function spanker(g: Gfx, masts: MastPlace[]): SpankerPlace | null {
+  if (g.type.gaffs) return gaffSails(g, masts);
   const spec = g.hull.spec;
   const sp = spec.rig.spanker;
   const miz = masts.find((m) => m.id === "mizzen");
@@ -920,7 +924,79 @@ function spanker(g: Gfx, masts: MastPlace[]): SpankerPlace | null {
     spar(g, throat, peak, 0.32, 0.2, paint.sparDark);
     spar(g, boomHeel, boomEnd, 0.36, 0.26, paint.sparDark);
   });
-  return { layer, near };
+  return { layer, near, peak };
+}
+
+/**
+ * The small craft's gaff sails (`LookType.gaffs`): each on its mast's
+ * after side, its gaff peaked up and its boom (or loose foot) eased to
+ * leeward as the spanker's, set as the moment says. Returns the aftermost
+ * one's place, whose peak carries the ensign.
+ */
+function gaffSails(g: Gfx, masts: MastPlace[]): SpankerPlace | null {
+  const lee = leeSide(g);
+  const paint = g.type.paint;
+  let last: SpankerPlace | null = null;
+  let lastX = Number.POSITIVE_INFINITY;
+  for (const gs of g.type.gaffs ?? []) {
+    const m = masts.find((x) => x.id === gs.mast);
+    if (!m) continue;
+    const set = g.moment.gaffs?.[gs.mast] ?? g.moment.spanker;
+    const ease = 22 * RAD * lee;
+    const throat = v3(m.lay.lowerAt(gs.throatY));
+    const ga = gs.gaffAngleDeg * RAD;
+    const gaffDir = norm([
+      -Math.cos(ga) * Math.cos(ease),
+      Math.sin(ga),
+      Math.cos(ga) * Math.sin(ease),
+    ]);
+    const peak = add(throat, mul(gaffDir, gs.gaffLength));
+    const footY = gs.boom?.y ?? gs.foot?.y ?? gs.throatY * 0.3;
+    const footLen = gs.boom?.length ?? gs.foot?.length ?? gs.gaffLength;
+    const rise = gs.boom?.rise ?? (gs.foot ? gs.foot.clewY - gs.foot.y : 0);
+    const heel = v3(m.lay.lowerAt(footY));
+    const footDir = norm([-Math.cos(ease), rise / footLen, Math.sin(ease)]);
+    const clewEnd = add(heel, mul(footDir, footLen));
+    const near = g.P.near(lerp3(throat, clewEnd, 0.5));
+    const layer = g.c[0] < -0.25 ? Layer.NearOut : Layer.Rig;
+    g.add(layer, near, () => {
+      if (set) {
+        const tack = add(heel, [0, 0.3, 0]);
+        const clew = add(clewEnd, mul(footDir, -0.4));
+        const pk = add(peak, mul(gaffDir, -0.3));
+        const th = add(throat, [0, -0.2, 0]);
+        const n0 = norm(cross(sub(pk, th), sub(tack, th)));
+        const n = n0[2] * lee >= 0 ? n0 : mul(n0, -1);
+        const depth = gs.throatY - footY;
+        const sheet: Sheet = {
+          n,
+          height: depth,
+          at(u, v) {
+            const top = lerp3(th, pk, u);
+            const bot = lerp3(tack, clew, u);
+            const p = lerp3(top, bot, v);
+            const b =
+              0.07 * depth * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+            return add(p, mul(n, b));
+          },
+        };
+        paintSheet(g, sheet, {
+          cloths: 10,
+          reefs: 0,
+          reefStep: 0,
+          middle: false,
+          seed: `gaff-${gs.mast}`,
+        });
+      }
+      spar(g, throat, peak, 0.26, 0.16, paint.sparDark);
+      if (gs.boom) spar(g, heel, clewEnd, 0.3, 0.22, paint.sparDark);
+    });
+    if (m.spec.x < lastX) {
+      lastX = m.spec.x;
+      last = { layer, near, peak };
+    }
+  }
+  return last;
 }
 
 // ---- Standing and running rigging -------------------------------------------
@@ -1065,10 +1141,12 @@ function stays(g: Gfx, masts: MastPlace[]): void {
       0,
     ];
   };
-  if (fore) {
-    const s = fore.spec;
-    list.push([v3(fore.lay.lowerAt(s.topY - 0.6)), along(0.42), 0.75]);
-    list.push([v3(fore.lay.topmastAt(s.crosstreesY - 0.2)), v3(bs.cap), 0.6]);
+  // The foremost mast stays to the bowsprit (a cutter's one mast is her main).
+  const head = fore ?? main;
+  if (head) {
+    const s = head.spec;
+    list.push([v3(head.lay.lowerAt(s.topY - 0.6)), along(0.42), 0.75]);
+    list.push([v3(head.lay.topmastAt(s.crosstreesY - 0.2)), v3(bs.cap), 0.6]);
   }
   if (main && fore) {
     const s = main.spec;
@@ -1174,14 +1252,16 @@ function bowsprit(g: Gfx): void {
   const layer = g.c[0] > 0.25 ? Layer.NearOut : Layer.Rig;
   g.add(layer, g.P.near(lerp3(heel, v3(jib.end), 0.5)), () => {
     spar(g, heel, cap, spec.diameter, spec.diameter * 0.66, paint.spar);
-    spar(
-      g,
-      v3(jib.start),
-      v3(jib.end),
-      spec.diameter * 0.5,
-      spec.diameter * 0.3,
-      paint.spar,
-    );
+    // A cutter's running bowsprit carries no jib-boom.
+    if (spec.jibBoom.length > 0.2)
+      spar(
+        g,
+        v3(jib.start),
+        v3(jib.end),
+        spec.diameter * 0.5,
+        spec.diameter * 0.3,
+        paint.spar,
+      );
     if (fj)
       spar(
         g,
@@ -1191,7 +1271,8 @@ function bowsprit(g: Gfx): void {
         spec.diameter * 0.2,
         paint.spar,
       );
-    spar(g, v3(ds.top), v3(ds.bottom), 0.22, 0.18, paint.sparDark);
+    if (spec.dolphinStriker > 0.2)
+      spar(g, v3(ds.top), v3(ds.bottom), 0.22, 0.18, paint.sparDark);
     // Bobstays to the cutwater, the martingale to the jib-boom's end.
     const cut: V3 = [g.hull.stemX(3) + 0.6, 3, 0];
     for (const t of [0.35, 0.62]) {
@@ -1202,7 +1283,8 @@ function bowsprit(g: Gfx): void {
       ];
       line(g, cut, p, 0.55, 0.9);
     }
-    line(g, v3(ds.bottom), v3(jib.end), 0.4, 0.85);
+    if (spec.dolphinStriker > 0.2)
+      line(g, v3(ds.bottom), v3(jib.end), 0.4, 0.85);
     if (fj) line(g, v3(ds.bottom), v3(fj.end), 0.35, 0.8);
     // The spritsail yard across under the bowsprit, its sail furled.
     const sy = spec.spritsailYard;
@@ -1289,18 +1371,8 @@ function flags(
       if (!m) continue;
       top = v3(m.lay.topgallantAt(m.spec.truckY - 0.35));
     } else if (f.at.kind === "gaffPeak") {
-      const sp = g.hull.spec.rig.spanker;
-      const miz = masts.find((x) => x.id === "mizzen");
-      if (!miz) continue;
-      const lee = leeSide(g);
-      const ease = (sp.easeDeg || 20) * RAD * lee;
-      const ga = sp.gaffAngleDeg * RAD;
-      const dir = norm([
-        -Math.cos(ga) * Math.cos(ease),
-        Math.sin(ga),
-        Math.cos(ga) * Math.sin(ease),
-      ]);
-      top = add(v3(miz.lay.lowerAt(sp.gaffThroatY)), mul(dir, sp.gaffLength));
+      if (!spankerAt) continue;
+      top = spankerAt.peak;
     } else {
       const at = f.at;
       const m = masts.find((x) => x.id === at.mast);

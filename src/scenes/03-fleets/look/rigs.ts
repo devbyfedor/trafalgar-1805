@@ -47,13 +47,17 @@ export interface MastTable {
   pole?: number;
   /** The block under the topmast's heel, m (Steel's 1.5 diameters if not given). */
   block?: number;
-  /** Yard lengths, m: course (crossjack on the mizzen), topsail, topgallant, royal. */
+  /** Yard lengths, m: course (crossjack on the mizzen), topsail, topgallant, royal; a yard not given is not crossed. */
   yards: {
-    course: number;
-    topsail: number;
-    topgallant: number;
+    course?: number;
+    topsail?: number;
+    topgallant?: number;
     royal?: number;
   };
+  /** Lower shrouds a side, if not scaled from the Victory's (a small craft's few). */
+  shrouds?: number;
+  /** The top's fore-and-aft width, m (a small craft's crosstrees: small). */
+  top?: number;
 }
 
 export interface MastPlace {
@@ -166,13 +170,12 @@ export function mastFrom(
     crosstreesY,
     topgallantHeadY,
     truckY,
-    topWidth: (t.topmast / 4) * 1.0,
+    topWidth: t.top ?? t.topmast / 4,
     diameters: dia,
     yards,
-    shroudsPerSide: Math.max(
-      5,
-      Math.round(tpl.shroudsPerSide * Math.min(1, s * 1.05)),
-    ),
+    shroudsPerSide:
+      t.shrouds ??
+      Math.max(5, Math.round(tpl.shroudsPerSide * Math.min(1, s * 1.05))),
     topmastShroudsPerSide: Math.max(
       3,
       Math.round(tpl.topmastShroudsPerSide * Math.min(1, s * 1.1)),
@@ -185,16 +188,24 @@ export function mastFrom(
   };
 }
 
-/** A whole rig's masts from tables and places, for a spec whose hull is set. */
+/**
+ * A whole rig's masts from tables and places, for a spec whose hull is
+ * set: the masts given, fore to aft (a brig's or a schooner's two, a
+ * cutter's one).
+ */
 export function mastsFrom(
   spec: ShipSpec,
-  tables: Record<MastId, MastTable>,
-  places: Record<MastId, MastPlace>,
+  tables: Partial<Record<MastId, MastTable>>,
+  places: Partial<Record<MastId, MastPlace>>,
 ): MastSpec[] {
   const rail = (x: number) => railY(spec, x);
-  return (["fore", "main", "mizzen"] as const).map((id) =>
-    mastFrom(id, tables[id], places[id], rail),
-  );
+  const out: MastSpec[] = [];
+  for (const id of ["fore", "main", "mizzen"] as const) {
+    const t = tables[id];
+    const at = places[id];
+    if (t && at) out.push(mastFrom(id, t, at, rail));
+  }
+  return out;
 }
 
 /** A table in feet and inches as Steel prints it: [feet, inches]. */

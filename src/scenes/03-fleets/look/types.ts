@@ -108,6 +108,23 @@ export interface LookPaint {
   boats: readonly string[];
 }
 
+/**
+ * A fore-and-aft sail on a gaff (the brig's boom mainsail, the schooner's
+ * foresail and mainsail, the cutter's mainsail), standing on its mast's
+ * after side; heights above the waterline, m.
+ */
+export interface GaffSail {
+  mast: MastId;
+  throatY: number;
+  gaffLength: number;
+  /** The gaff's peak above the horizontal, degrees. */
+  gaffAngleDeg: number;
+  /** Its boom: the jaws' height, its length and how far its end rises. */
+  boom?: { y: number; length: number; rise: number };
+  /** Loose-footed (no boom): the foot's height at the mast and at the clew. */
+  foot?: { y: number; clewY: number; length: number };
+}
+
 export interface LookType {
   id: string;
   label: string;
@@ -125,6 +142,11 @@ export interface LookType {
     kind?: "figure" | "group" | "lion";
     scale?: number;
   };
+  /**
+   * Gaff sails in place of the ship's spanker on the mizzen (the small
+   * craft); the last is the aftermost, whose peak carries the ensign.
+   */
+  gaffs?: readonly GaffSail[];
 }
 
 /** One square sail's state. */
@@ -174,6 +196,8 @@ export interface Moment {
   square: Partial<Record<`${MastId}.${YardId}`, SquareState>>;
   headsails: Partial<Record<HeadsailId, boolean>>;
   spanker: boolean;
+  /** Which gaff sails are set, by mast (a type with `gaffs`); by default as `spanker`. */
+  gaffs?: Partial<Record<MastId, boolean>>;
   /** Studding sails: on which masts, on which sides (1 starboard, -1 port). */
   studding: readonly {
     mast: MastId;

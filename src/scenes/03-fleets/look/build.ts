@@ -61,7 +61,8 @@ export interface HullFigures {
   tiers: readonly DeckFigures[];
   /** The wales: bottom edge above the waterline at the low point, thickness. */
   wales: readonly (readonly [number, number])[];
-  gallery: {
+  /** The quarter galleries; none on a small craft. */
+  gallery?: {
     startX: number;
     endX: number;
     bottom: number;
@@ -78,7 +79,8 @@ export interface HullFigures {
   /** The beakhead bulkhead: where it stands and its foot; null for a round bow. */
   beakhead: { x: number; bottom: number } | null;
   hawse: readonly (readonly [number, number])[];
-  channels: Record<MastId, readonly [number, number, number]>;
+  /** Each mast's channel: its height, from and to; the masts she has. */
+  channels: Partial<Record<MastId, readonly [number, number, number]>>;
   cathead: { x: number; y: number };
   boats?: { startX: number; endX: number; rise: number };
   sternTiers: number;
@@ -87,8 +89,8 @@ export interface HullFigures {
 }
 
 export interface RigFigures {
-  tables: Record<MastId, MastTable>;
-  places: Record<MastId, MastPlace>;
+  tables: Partial<Record<MastId, MastTable>>;
+  places: Partial<Record<MastId, MastPlace>>;
   bowsprit: {
     heelX: number;
     heelY: number;
@@ -98,7 +100,8 @@ export interface RigFigures {
     jibBoom: readonly [number, number];
     flyingJibBoom?: readonly [number, number];
   };
-  spanker: {
+  /** A ship's spanker on the mizzen; a small craft's gaff sails are her type's `gaffs`. */
+  spanker?: {
     gaffThroatY: number;
     gaffLength: number;
     boomY: number;
@@ -165,14 +168,16 @@ export function buildSpec(h: HullFigures, r: RigFigures): ShipSpec {
     })),
     details: {
       ...base.details,
-      quarterGallery: {
-        startX: h.gallery.startX,
-        endX: h.gallery.endX,
-        bottom: h.gallery.bottom,
-        top: h.gallery.top,
-        tiers: h.gallery.tiers,
-        windowsPerTier: h.gallery.lights,
-      },
+      quarterGallery: h.gallery
+        ? {
+            startX: h.gallery.startX,
+            endX: h.gallery.endX,
+            bottom: h.gallery.bottom,
+            top: h.gallery.top,
+            tiers: h.gallery.tiers,
+            windowsPerTier: h.gallery.lights,
+          }
+        : undefined,
       head: {
         length: h.head.length,
         figureheadBase: h.head.figureBase,
@@ -182,12 +187,10 @@ export function buildSpec(h: HullFigures, r: RigFigures): ShipSpec {
       entryPort: undefined,
       beakhead: h.beakhead ?? undefined,
       hawse: h.hawse.map(([x, y]) => ({ x, y })),
-      channels: (["fore", "main", "mizzen"] as const).map((m) => ({
-        mast: m,
-        y: h.channels[m][0],
-        startX: h.channels[m][1],
-        endX: h.channels[m][2],
-      })),
+      channels: (["fore", "main", "mizzen"] as const).flatMap((m) => {
+        const c = h.channels[m];
+        return c ? [{ mast: m, y: c[0], startX: c[1], endX: c[2] }] : [];
+      }),
       cathead: h.cathead,
       sternTiers: h.sternTiers,
       lanterns: h.lanterns,
@@ -213,18 +216,18 @@ export function buildSpec(h: HullFigures, r: RigFigures): ShipSpec {
         flyingJibBoom: b.flyingJibBoom
           ? { length: b.flyingJibBoom[0], overlap: b.flyingJibBoom[1] }
           : undefined,
-        spritsailYard: spec.rig.bowsprit.spritsailYard
-          ? {
-              ...spec.rig.bowsprit.spritsailYard,
-              along: b.length * 0.65,
-              length: r.tables.fore.yards.topsail,
-            }
-          : undefined,
+        spritsailYard:
+          spec.rig.bowsprit.spritsailYard && r.tables.fore?.yards.topsail
+            ? {
+                ...spec.rig.bowsprit.spritsailYard,
+                along: b.length * 0.65,
+                length: r.tables.fore.yards.topsail,
+              }
+            : undefined,
       },
-      spanker: {
-        ...spec.rig.spanker,
-        ...r.spanker,
-      },
+      spanker: r.spanker
+        ? { ...spec.rig.spanker, ...r.spanker }
+        : { ...spec.rig.spanker, set: false },
     },
   };
 }

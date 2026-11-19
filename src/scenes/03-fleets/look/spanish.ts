@@ -31,9 +31,9 @@ function scaledTable(t: MastTable, k: number): MastTable {
     topmast: t.topmast * k,
     topgallant: t.topgallant * k,
     yards: {
-      course: t.yards.course * k,
-      topsail: t.yards.topsail * k,
-      topgallant: t.yards.topgallant * k,
+      course: t.yards.course ? t.yards.course * k : undefined,
+      topsail: t.yards.topsail ? t.yards.topsail * k : undefined,
+      topgallant: t.yards.topgallant ? t.yards.topgallant * k : undefined,
       royal: t.yards.royal ? t.yards.royal * k : undefined,
     },
   };

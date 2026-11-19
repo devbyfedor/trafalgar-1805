@@ -117,8 +117,8 @@ From `docs/reviews/scene-03/a2-part2-look.md` (one reviewer, on the screenshots 
 
 Points the research and the drawing of the frigates and small craft found that this part does not take:
 - **The small craft's glyphs in scene 2 are lower than their drawings** (`docs/research/scene-03/forms/british-small-craft.md` and `french-brig.md`, item 12): the Pickle's main truck about 29.6 m against the glyph's 21.6, the cutter's about 28 against 25, the brig's about 34.4 against 24.5. Scene 2 is approved and stays; in A3/A4, where a vessel passes from her glyph to her drawing, the handover must not jump (a size at which the difference is under a pixel or two, or the glyph's height eased to the drawing's within scene 3).
-- **The Pickle's square sails on both masts.** Her ink drawing of about 1804 shows square topsails and topgallants on both masts; her log of 21-22 October handles the fore yards alone, so the drawing has them on the foremast only (her note's ruling R1). For the owner, if he prefers the picture.
-- **The Entreprenante all black.** Her model of 1805 is all black outside; the print of 1810 has the ochre bulwark band the drawing wears (R7). The alternative is one line in `look/craft.ts`.
+- ~~**The Pickle's square sails on both masts.**~~ Decided by the owner on 19 November 2026 (session 51): the foremast only, as her log of 1805 (`decisions.md`, "Scene 3, stage A, A3 part 1").
+- ~~**The Entreprenante all black.**~~ Decided by the owner on 19 November 2026 (session 51): all black, as her model of 1805; drawn so (`look/craft.ts`; `decisions.md`, "Scene 3, stage A, A3 part 1").
 - **The Thémis at her size.** A 12-pounder frigate 0.90 of the French type's length; the scene's placement (A3) draws her at 0.9, the drawing otherwise the same.
 - **The frigates' and brigs' own figureheads, the Naiad's 14th port, the Phoebe's and Sirius's own lines** (each note's "Which ships"): one drawing per type.
 

@@ -275,8 +275,8 @@ const CUTTER_SPEC = buildSpec(
         first: 3.1,
         last: 18.0,
         xs: [3.1, 6.9, 11.2, 15.7, 18.0],
-        // The bulwark yellow ochre, its ports dark in it, the cap rail
-        // black (the 1810 print; ruling R7).
+        // The band's extent of the 1810 print's yellow-ochre bulwark (ruling
+        // R7's alternative), not painted: her side is all black (`paint`).
         band: [0.3, 0.1, 0],
         open: "all",
         rise: { riseAft: 0.35, riseFwd: 0.25 },
@@ -372,13 +372,15 @@ export const BRITISH_CUTTER: LookType = {
     name: false,
     galleryOut: 0,
   },
-  // Black, with a yellow-ochre band along the bulwark and the ports dark
-  // in it, the transom yellow, white inside the bulwarks (the 1810 print;
-  // ruling R7; her model of 1805 all black is the alternative).
+  // All black outside, the transom too, white inside the bulwarks: her own
+  // model of 1805, the nearer witness to the battle (the owner's choice of
+  // 19 November 2026; the 1810 print's yellow-ochre bulwark and transom,
+  // ruling R7, are the alternative).
   paint: {
     ...BRITISH_PAINT,
+    bands: "none",
     inboard: "#d8d2c4",
-    sternGround: BRITISH_PAINT.band,
+    sternGround: BRITISH_PAINT.hull,
     sternTrim: BRITISH_PAINT.hull,
   },
   figure: { kind: "none" },

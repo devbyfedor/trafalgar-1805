@@ -25,36 +25,6 @@ import type { LookType } from "./types";
  */
 const S74 = { length: 53.4, sill: { riseAft: 0.4, riseFwd: 0.46 } } as const;
 
-/**
- * The rig: no Spanish masting document was found (forms/spanish-74.md item
- * 13); on the 1785 model the trucks stand at about 1.08, 1.00 and 0.83 of
- * her length above the water, close to the Victory's 1.06, 0.95 and 0.88,
- * so the Victory's spar table (Steel's 100-gun ship, scene 1) is scaled by
- * the breadths' ratio, 0.93, and the mizzen by 0.87 (a licence, as for the
- * French 74). The masts at 0.88, 0.44 and 0.18 L, as the model has them and
- * the old Spanish rule puts them.
- */
-const VICTORY_TABLE: Record<"fore" | "main" | "mizzen", MastTable> = {
-  fore: {
-    lower: 31.55,
-    topmast: 19.15,
-    topgallant: 9.45,
-    yards: { course: 27.15, topsail: 19.66, topgallant: 13.11, royal: 9.75 },
-  },
-  main: {
-    lower: 35.66,
-    topmast: 21.34,
-    topgallant: 10.67,
-    yards: { course: 31.19, topsail: 22.25, topgallant: 14.86, royal: 10.97 },
-  },
-  mizzen: {
-    lower: 30.89,
-    topmast: 15.85,
-    topgallant: 7.92,
-    yards: { course: 19.66, topsail: 14.94, topgallant: 9.98 },
-  },
-};
-
 function scaledTable(t: MastTable, k: number): MastTable {
   return {
     lower: t.lower * k,
@@ -69,32 +39,86 @@ function scaledTable(t: MastTable, k: number): MastTable {
   };
 }
 
+/**
+ * The rig of the Montañés, a Spanish 74 of the type's size, from her own
+ * plans of 1806 (plate XI, a masting table in pies de Burgos; forms/
+ * spanish-74.md item 13, as corrected by its check): the masts square to
+ * the keel; the main and fore stepped on the keelson, the main's heel about
+ * 1.8 m above the keel's bottom, the mizzen on the lower deck; each
+ * topmast's fid at the foot of the masthead below (no block); the
+ * topgallants measured from the fid to the head, their poles a licence.
+ */
+const MONTANES: Record<"fore" | "main" | "mizzen", MastTable> = {
+  fore: {
+    lower: 31.57,
+    topmast: 17.83,
+    topgallant: 12.93,
+    heads: { lower: 4.57, topmast: 2.58 },
+    pole: 3.6,
+    block: 0,
+    yards: { course: 26.84, topsail: 21.78, topgallant: 14.32, royal: 9.1 },
+  },
+  main: {
+    lower: 33.78,
+    topmast: 19.83,
+    topgallant: 14.37,
+    heads: { lower: 5.08, topmast: 2.86 },
+    pole: 4.0,
+    block: 0,
+    yards: {
+      course: 29.81,
+      topsail: 24.19,
+      topgallant: 15.9,
+      royal: 10.08,
+    },
+  },
+  mizzen: {
+    lower: 22.71,
+    topmast: 13.98,
+    topgallant: 10.31,
+    heads: { lower: 3.57, topmast: 2.07 },
+    pole: 2.9,
+    block: 0,
+    yards: { course: 20.62, topsail: 16.72, topgallant: 10.8 },
+  },
+};
+
+function scaledMontanes(t: MastTable, k: number): MastTable {
+  return {
+    ...scaledTable(t, k),
+    heads: t.heads
+      ? { lower: t.heads.lower * k, topmast: t.heads.topmast * k }
+      : undefined,
+    pole: t.pole !== undefined ? t.pole * k : undefined,
+    block: t.block,
+  };
+}
+
 const RIG_74: RigFigures = {
-  tables: {
-    fore: scaledTable(VICTORY_TABLE.fore, 0.93),
-    main: scaledTable(VICTORY_TABLE.main, 0.93),
-    mizzen: scaledTable(VICTORY_TABLE.mizzen, 0.87),
-  },
+  tables: MONTANES,
+  // Her table of the masts' centres: 0.889, 0.439 and 0.170 of the length.
   places: {
-    fore: { x: 0.88 * S74.length, deckY: 3.77, heelY: -4.35, rakeDeg: 0.5 },
-    main: { x: 0.44 * S74.length, deckY: 3.77, heelY: -4.35, rakeDeg: 2 },
-    mizzen: { x: 0.18 * S74.length, deckY: 5.8, heelY: -3.4, rakeDeg: 3.5 },
+    fore: { x: 0.889 * S74.length, deckY: 3.6, heelY: -4.5, rakeDeg: 0.4 },
+    main: { x: 0.439 * S74.length, deckY: 3.6, heelY: -4.6, rakeDeg: 0.4 },
+    mizzen: { x: 0.17 * S74.length, deckY: 5.8, heelY: 1.34, rakeDeg: 0.4 },
   },
+  // 21.92 m, 16.34 m of it outboard of the stem, at 33° to the keel; the
+  // jib-boom 14.28 m.
   bowsprit: {
     heelX: 52.4,
     heelY: 5.4,
-    // Steeved about 30–33° on the 1785 model (item 13).
-    steeveDeg: 32,
-    length: 15.6,
+    steeveDeg: 33,
+    length: 16.34,
     diameter: 0.85,
-    jibBoom: [14.6, 5.3],
+    jibBoom: [14.28, 5.1],
     flyingJibBoom: [11.8, 6.3],
   },
+  // The gaff 13.79 m and the spanker boom 16.72 m, by her table.
   spanker: {
-    gaffThroatY: 19.6,
-    gaffLength: 12.4,
+    gaffThroatY: 19.4,
+    gaffLength: 13.79,
     boomY: 10.4,
-    boomLength: 18.6,
+    boomLength: 16.72,
   },
 };
 
@@ -146,24 +170,26 @@ export const SPANISH_74: LookType = {
           open: "all",
         },
         {
+          // Five gun ports at 0.21 to 0.40 L and three small cabin lights
+          // under the poop, as on the Montañés's plans (item 5, ruling R8).
           id: "quarterdeck",
-          ports: 6,
+          ports: 8,
           sill: 6.2,
           port: [0.7, 0.6],
-          first: 0.4,
-          last: 16.4,
-          xs: [0.4, 3.6, 6.8, 10.0, 13.2, 16.4],
+          first: 4.3,
+          last: 21.4,
+          xs: [4.3, 5.9, 8.0, 11.2, 13.9, 16.6, 19.2, 21.4],
           rise: { riseAft: 0.43, riseFwd: 0.3 },
         },
         {
-          // None on the 1814 hulk; at least one a side on the 1785 model:
-          // two drawn (a licence).
+          // Three guns a side on the Montañés's plan of the forecastle.
           id: "forecastle",
-          ports: 2,
+          ports: 3,
           sill: 5.85,
           port: [0.7, 0.6],
-          first: 42.6,
-          last: 46.2,
+          first: 40.2,
+          last: 47.2,
+          xs: [40.2, 43.7, 47.2],
           rise: { riseAft: 0.43, riseFwd: 0.72 },
         },
       ],
@@ -231,8 +257,8 @@ export const SPANISH_74: LookType = {
    */
   stern: {
     tiers: [
-      { y0: 4.85, y1: 6.0, lights: 7 },
-      { y0: 7.35, y1: 8.4, lights: 7, balcony: true },
+      { y0: 4.85, y1: 6.0, lights: 8 },
+      { y0: 7.35, y1: 8.4, lights: 6, balcony: true },
     ],
     counter: [2.26, 3.7],
     lanterns: 3,
@@ -350,31 +376,32 @@ export const SPANISH_64: LookType = {
       lanterns: 3,
     },
     {
-      // The Spanish 74's rig at 0.95 (item 19, a licence).
+      // The Spanish 74's rig (the Montañés's table) at 0.95 (item 19, a
+      // licence).
       tables: {
-        fore: scaledTable(VICTORY_TABLE.fore, 0.93 * K64),
-        main: scaledTable(VICTORY_TABLE.main, 0.93 * K64),
-        mizzen: scaledTable(VICTORY_TABLE.mizzen, 0.87 * K64),
+        fore: scaledMontanes(MONTANES.fore, K64),
+        main: scaledMontanes(MONTANES.main, K64),
+        mizzen: scaledMontanes(MONTANES.mizzen, K64),
       },
       places: {
-        fore: { x: 0.88 * L64, deckY: 3.25, heelY: -4.1, rakeDeg: 0.5 },
-        main: { x: 0.44 * L64, deckY: 3.25, heelY: -4.1, rakeDeg: 2 },
-        mizzen: { x: 0.18 * L64, deckY: 5.5, heelY: -3.2, rakeDeg: 3.5 },
+        fore: { x: 0.889 * L64, deckY: 3.25, heelY: -4.3, rakeDeg: 0.4 },
+        main: { x: 0.439 * L64, deckY: 3.25, heelY: -4.4, rakeDeg: 0.4 },
+        mizzen: { x: 0.17 * L64, deckY: 5.5, heelY: 1.2, rakeDeg: 0.4 },
       },
       bowsprit: {
         heelX: 49.8,
         heelY: 5.1,
-        steeveDeg: 32,
-        length: 15.6 * K64,
+        steeveDeg: 33,
+        length: 16.34 * K64,
         diameter: 0.81,
-        jibBoom: [14.6 * K64, 5.0],
+        jibBoom: [14.28 * K64, 4.9],
         flyingJibBoom: [11.8 * K64, 6.0],
       },
       spanker: {
-        gaffThroatY: 19.6 * K64,
-        gaffLength: 12.4 * K64,
+        gaffThroatY: 19.4 * K64,
+        gaffLength: 13.79 * K64,
         boomY: 9.9,
-        boomLength: 18.6 * K64,
+        boomLength: 16.72 * K64,
       },
     },
   ),

@@ -45,6 +45,8 @@ export interface MastTable {
    * pole of two thirds of the stop.
    */
   pole?: number;
+  /** The block under the topmast's heel, m (Steel's 1.5 diameters if not given). */
+  block?: number;
   /** Yard lengths, m: course (crossjack on the mizzen), topsail, topgallant, royal. */
   yards: {
     course: number;
@@ -92,7 +94,7 @@ export function mastFrom(
   };
   const lowerHeadY = at.heelY + t.lower;
   const topY = lowerHeadY - (t.heads?.lower ?? t.lower * HEAD.lower[id]);
-  const block = id === "mizzen" ? 0 : 1.5 * dia.topmast;
+  const block = t.block ?? (id === "mizzen" ? 0 : 1.5 * dia.topmast);
   const topmastHeadY = topY - block + t.topmast;
   const crosstreesY =
     topmastHeadY - (t.heads?.topmast ?? t.topmast * HEAD.topmast[id]);

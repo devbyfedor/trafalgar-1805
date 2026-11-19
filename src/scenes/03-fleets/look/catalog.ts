@@ -1,3 +1,4 @@
+import { BRITISH_74 } from "./british";
 import {
   BRITISH_APPROACH,
   BRITISH_DAWN,
@@ -95,6 +96,12 @@ export const CATALOG: Entry[] = [
       forenoon: BRITISH_FORENOON,
       approach: BRITISH_APPROACH,
     },
+  },
+  {
+    id: "british-74",
+    type: BRITISH_74,
+    side: "british",
+    moments: BRITISH_TWO_DECK,
   },
   {
     id: "french-74",

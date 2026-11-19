@@ -17,8 +17,8 @@ If something does not come after a few tries, and above all if the numbers miss 
 
 **Plan and state** (the branch `scene3-stage-a` at `f634098` at the start, clean; this machine is the owner's laptop's class, Core Ultra 5 125H with Intel Arc; the session's local aids in `.claude/s51/`, git-ignored):
 - [x] Step 0: the brief's status "Stage A — ships' look approved by owner" and its log; this entry; the waterline's water in "Stage A's remaining plan".
-- [ ] Step 1: the answers (the Pickle as drawn; the Entreprenante all black); the cutter's frames retaken.
-- [ ] Step 2: the two checks by two helpers (running in the background while steps 1, 3 and 4 go on; done before step 5).
+- [ ] Step 1: the answers: **done in the code and the documents** (`978c055`: the Entreprenante all black, the transom too, `look/craft.ts`; the Pickle as already drawn; `decisions.md`, "Scene 3, stage A, A3 part 1"; backlog's two items closed). **Still to do:** the cutter's frames retaken (`british-cutter-*`, `lineup-one-scale`, `fleet-british-*`) from a labs build.
+- [ ] Step 2: the two checks, **running** in the workflow `a3p1-a1-checks` (run `wf_c590f48c-fe2`; script under `C:/Users/User/.claude/projects/d--dev-trafalgar-1805/f2ee8d78-9619-4df9-9ee8-e84feb692170/workflows/scripts/`): the join's final check writes `docs/research/scene-03/continuity.final-check.md`; the licences' check writes `docs/research/scene-03/licences-cross-check.md` and edits `decisions.md` (A1 part 2's section, and a subsection at the end) and `history-notes.md`. Each commits its own paths; each is rerun once if it drops. Until both are done the author does not edit `decisions.md` or `history-notes.md`. If the session dies: `git log` shows what landed; resume the run or redo the missing check.
 - [ ] Step 3: the paper comparison and the choice.
 - [ ] Step 4: the chosen way built on the chart, in a lab page.
 - [ ] Step 5: the measurements.

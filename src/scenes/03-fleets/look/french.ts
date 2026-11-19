@@ -1,6 +1,7 @@
 import { deriveSpec } from "@/components/ship/specs/derive";
 import { VICTORY_1805 } from "@/components/ship/specs/victory-1805";
-import type { MastSpec, ShipSpec } from "@/components/ship/types";
+import type { ShipSpec } from "@/components/ship/types";
+import { type MastPlace, type MastTable, mastsFrom } from "./rigs";
 import type { LookPaint, LookType, Moment } from "./types";
 
 /**
@@ -16,9 +17,9 @@ import type { LookPaint, LookType, Moment } from "./types";
 const LENGTH_SCALE = 55.87 / VICTORY_1805.hull.gunDeckLength;
 
 /**
- * Heights of the rig: from her upper deck, the Victory's scaled by the
- * breadths' ratio (0.94; ship-forms.md item 11: the French mast and yard
- * lengths were not found, a licence).
+ * The spanker's heights: from her quarterdeck, the Victory's scaled by the
+ * breadths' ratio (0.94), as part 1 drew the whole rig before Forfait's
+ * masting was found (below).
  */
 const RIG = 0.94;
 const DECK = 3.3;
@@ -26,42 +27,57 @@ const QD_DECK = 4.75;
 /** Masts by the model (ship-forms.md item 11), m from the aft perpendicular. */
 const MAST_X: Record<string, number> = { fore: 49.2, main: 24.6, mizzen: 10.1 };
 
-function mastOf(m: MastSpec, base: MastSpec): MastSpec {
-  const deck = m.id === "mizzen" ? QD_DECK : DECK;
-  const lift = (y: number) => deck + (y - base.deckY) * RIG;
-  return {
-    ...m,
-    x: MAST_X[m.id] ?? base.x * LENGTH_SCALE,
-    deckY: deck,
-    topY: lift(base.topY),
-    lowerHeadY: lift(base.lowerHeadY),
-    crosstreesY: lift(base.crosstreesY),
-    topmastHeadY: lift(base.topmastHeadY),
-    topgallantHeadY: lift(base.topgallantHeadY),
-    truckY: lift(base.truckY),
-    topWidth: base.topWidth * 0.94,
-    diameters: {
-      lower: base.diameters.lower * 0.93,
-      topmast: base.diameters.topmast * 0.93,
-      topgallant: base.diameters.topgallant * 0.93,
+/**
+ * Forfait's actual masting of the Téméraire, Sané's 74 herself (1788,
+ * reprinted unchanged in 1815; forms/eighty.md item 14, high): the main
+ * and fore topmasts equal and the topsail yards equal, the topgallant masts
+ * 13.0 m with a pole of 3.25 m, mastheads of 12, 11 and 8 pieds and
+ * topmast heads of 7. The mizzen's topgallant pole and yard not given:
+ * in the same proportion (a licence). The main and fore stepped on the
+ * keelson, the short mizzen on the lower deck (a licence: no steps given).
+ */
+const P = 0.3248;
+const FORFAIT_74: Record<"fore" | "main" | "mizzen", MastTable> = {
+  fore: {
+    lower: 96 * P,
+    topmast: 63 * P,
+    topgallant: 40 * P,
+    heads: { lower: 11 * P, topmast: 7 * P },
+    pole: 10 * P,
+    yards: {
+      course: 84 * P,
+      topsail: 62 * P,
+      topgallant: 40 * P,
+      royal: 29 * P,
     },
-    yards: base.yards.map((y) => ({
-      ...y,
-      y: lift(y.y),
-      length: y.length * RIG,
-      diameter: y.diameter * 0.93,
-      sail: y.sail
-        ? {
-            ...y.sail,
-            set: true,
-            drop: y.sail.drop ? y.sail.drop * RIG : undefined,
-          }
-        : undefined,
-    })),
-    shroudsPerSide: Math.max(6, base.shroudsPerSide - 2),
-    topmastShroudsPerSide: 4,
-  };
-}
+  },
+  main: {
+    lower: 104 * P,
+    topmast: 63 * P,
+    topgallant: 40 * P,
+    heads: { lower: 12 * P, topmast: 7 * P },
+    pole: 10 * P,
+    yards: {
+      course: 92 * P,
+      topsail: 62 * P,
+      topgallant: 40 * P,
+      royal: 29 * P,
+    },
+  },
+  mizzen: {
+    lower: 73 * P,
+    topmast: 45 * P,
+    topgallant: 30 * P,
+    heads: { lower: 8 * P, topmast: 5 * P },
+    pole: 7.5 * P,
+    yards: { course: 61 * P, topsail: 45 * P, topgallant: 29 * P },
+  },
+};
+const FORFAIT_74_PLACES: Record<"fore" | "main" | "mizzen", MastPlace> = {
+  fore: { x: MAST_X.fore, deckY: DECK, heelY: -4.6, rakeDeg: 0 },
+  main: { x: MAST_X.main, deckY: DECK, heelY: -4.8, rakeDeg: 0.5 },
+  mizzen: { x: MAST_X.mizzen, deckY: QD_DECK, heelY: 1.0, rakeDeg: 1 },
+};
 
 function french74Spec(): ShipSpec {
   const base = deriveSpec(VICTORY_1805, {
@@ -75,7 +91,7 @@ function french74Spec(): ShipSpec {
     seed: 1074,
   });
   const sheer = { riseAft: 1.4, riseFwd: 1.6 };
-  return {
+  const spec: ShipSpec = {
     ...base,
     hull: {
       ...base.hull,
@@ -170,15 +186,17 @@ function french74Spec(): ShipSpec {
     },
     rig: {
       ...base.rig,
-      masts: VICTORY_1805.rig.masts.map((m) => mastOf(m, m)),
+      masts: [],
       bowsprit: {
         ...base.rig.bowsprit,
         heelX: 57.0,
         heelY: 5.6,
-        steeveDeg: 36,
-        length: 16.4,
+        // Forfait: 62 pieds (three quarters outboard), steeved 7 pouces a
+        // foot, about 30°; the jib-boom 50 pieds (forms/eighty.md item 14).
+        steeveDeg: 30,
+        length: 62 * P * 0.75,
         diameter: 0.88,
-        jibBoom: { length: 15.4, overlap: 5.6 },
+        jibBoom: { length: 50 * P, overlap: 5.6 },
         flyingJibBoom: { length: 12.4, overlap: 6.6 },
       },
       spanker: {
@@ -191,6 +209,15 @@ function french74Spec(): ShipSpec {
       },
     },
     flags: [],
+  };
+  // Forfait's masting of the Téméraire herself, 1788 (forms/eighty.md
+  // item 14; part 1 had scaled the Victory's for want of it).
+  return {
+    ...spec,
+    rig: {
+      ...spec.rig,
+      masts: mastsFrom(spec, FORFAIT_74, FORFAIT_74_PLACES),
+    },
   };
 }
 

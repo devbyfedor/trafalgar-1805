@@ -154,6 +154,8 @@ const DEG = Math.PI / 180;
  * would show two ships a few px apart.
  */
 const FINE_PX = 36;
+/** The handover's spring, radians a second (critically damped: settles in about 0.4 s). */
+const GROW_W = 12;
 const FINE_RATE = 20;
 /** The id of a ship's held choice (`update`): never a key, never a step's. */
 const HELD = -1000;
@@ -297,6 +299,8 @@ export class ShipSprites implements ChartLayer {
   private readonly fineW = new Float32Array([1, 0, 0, 0]);
   /** How far her handover from the glyph's scale to her own has gone, 0 to 1. */
   private readonly grow: Float32Array;
+  /** The handover's speed (its spring's). */
+  private readonly growV: Float32Array;
   /** The glyph's opacity handed to the glyph layer last frame. */
   private readonly glyphShown: Float32Array;
   /** Her glyph's scale over her own, and its waterline's offset from her own place (device px), eased. */
@@ -371,6 +375,7 @@ export class ShipSprites implements ChartLayer {
     this.lastBearing = new Float32Array(MAX_SHIPS).fill(Number.NaN);
     this.turnRate = new Float32Array(MAX_SHIPS);
     this.grow = new Float32Array(MAX_SHIPS);
+    this.growV = new Float32Array(MAX_SHIPS);
     this.glyphShown = new Float32Array(MAX_SHIPS).fill(1);
     this.topOf = new Float32Array(MAX_SHIPS);
     this.gRatio = new Float32Array(MAX_SHIPS).fill(Number.NaN);
@@ -690,6 +695,7 @@ export class ShipSprites implements ChartLayer {
     this.pool.cancel();
     this.drawAlpha.fill(0);
     this.grow.fill(0);
+    this.growV.fill(0);
     this.glyphAlpha.fill(1);
     this.glyphShown.fill(1);
     this.depShown.fill(-1);
@@ -750,6 +756,7 @@ export class ShipSprites implements ChartLayer {
       if (this.lookOf[i] < 0 || !v.visible) {
         this.drawAlpha[i] = 0;
         this.grow[i] = 0;
+        this.growV[i] = 0;
         this.glyphAlpha[i] = 1;
         this.glyphShown[i] = 1;
         this.dispTruck[i] = 0;
@@ -883,11 +890,23 @@ export class ShipSprites implements ChartLayer {
         if (this.glyphShown[i] >= 0.999)
           this.drawAlpha[i] = Math.max(0, da - dt * 6);
       }
-      // She grows only once wholly in; she shrinks back with the eye.
-      const gt =
-        want > 0 && this.drawAlpha[i] >= 0.999 ? smooth(hA, hB, own) : 0;
-      this.grow[i] =
-        gt > g ? Math.min(gt, g + dt * 2.5) : Math.max(gt, g - dt * 2.5);
+      // She grows only once wholly in, and shrinks back with the eye, on a
+      // critically damped spring (so the growth's speed never steps); and
+      // never stays smaller than her own size allows once she is well past
+      // the handover (a fast glide toward her).
+      const full = want > 0 && this.drawAlpha[i] >= 0.999;
+      const gt = full ? smooth(hA, hB, own) : 0;
+      let gv = this.growV[i];
+      gv += (GROW_W * GROW_W * (gt - g) - 2 * GROW_W * gv) * dt;
+      let gn = g + gv * dt;
+      const floor = full ? smooth(hB, 2 * hB, own) : 0;
+      if (gn < floor) {
+        gn = floor;
+        gv = Math.max(gv, 0);
+      }
+      if (gn <= 0 || gn >= 1) gv = 0;
+      this.grow[i] = Math.min(1, Math.max(0, gn));
+      this.growV[i] = gv;
       // The glyph goes out under her once she is wholly in and growing; it
       // comes back at once whenever she is not.
       this.glyphAlpha[i] =

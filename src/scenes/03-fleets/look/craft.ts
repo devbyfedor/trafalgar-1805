@@ -38,7 +38,7 @@ const PICKLE_SPEC = buildSpec(
     stemOverhang: 0.85,
     sternpostRakeDeg: 17,
     sheer: { lowX: 12.5, riseAft: 0.3, riseFwd: 0.5 },
-    rail: { y: 1.9, riseAft: 0.3, riseFwd: 0.5 },
+    rail: { y: 1.8, riseAft: 0.3, riseFwd: 0.5 },
     // Flush: no quarterdeck or forecastle (the breaks beyond her ends).
     forecastle: { endX: 60, rail: 0 },
     quarterdeck: { startX: -20, rail: 0 },
@@ -47,7 +47,7 @@ const PICKLE_SPEC = buildSpec(
       {
         id: "upper",
         ports: 5,
-        sill: 1.3,
+        sill: 1.15,
         port: [0.6, 0.5],
         first: 3.6,
         last: 19.1,
@@ -59,10 +59,10 @@ const PICKLE_SPEC = buildSpec(
         rise: { riseAft: 0.3, riseFwd: 0.5 },
       },
     ],
-    wales: [[0.3, 0.25]],
+    wales: [[0.25, 0.25]],
     // A plain knee and a small billet; no rails.
-    head: { length: 1.1, figureBase: 1.25, figureTop: 2.0, rails: 0 },
-    beakhead: { x: 22.6, bottom: 2.05 },
+    head: { length: 1.1, figureBase: 1.2, figureTop: 1.9, rails: 0 },
+    beakhead: { x: 22.6, bottom: 1.95 },
     hawse: [
       [21.4, 1.15],
       [21.8, 1.1],
@@ -70,10 +70,10 @@ const PICKLE_SPEC = buildSpec(
     // No channels: the shrouds to chain plates outside the bulwark, the
     // deadeyes at the rail.
     channels: {
-      fore: [1.9, 15.6, 17.4],
-      main: [1.9, 7.6, 9.6],
+      fore: [1.8, 15.6, 17.4],
+      main: [1.8, 7.6, 9.6],
     },
-    cathead: { x: 21.0, y: 2.1 },
+    cathead: { x: 21.0, y: 2.0 },
     // Her cutter on deck between the masts.
     boats: { startX: 10.8, endX: 14.4, rise: -0.6 },
     sternTiers: 0,
@@ -109,8 +109,8 @@ const PICKLE_SPEC = buildSpec(
       },
     },
     places: {
-      fore: { x: 16.4, deckY: 0.85, heelY: -2.2, rakeDeg: 8 },
-      main: { x: 8.6, deckY: 0.85, heelY: -2.6, rakeDeg: 10 },
+      fore: { x: 16.4, deckY: 0.7, heelY: -2.2, rakeDeg: 8 },
+      main: { x: 8.6, deckY: 0.7, heelY: -2.6, rakeDeg: 10 },
     },
     // 16.0 m, about 9.6 m outboard, steeved about 12°; her "middle jib
     // boom" about 8 m (a licence).
@@ -144,8 +144,8 @@ export const BRITISH_SCHOONER: LookType = {
       [-0.7, 0.94],
       [-0.3, 1],
       [0.3, 1],
-      [0.85, 0.98],
-      [1.9, 0.95],
+      [0.7, 0.98],
+      [1.8, 0.95],
       [3.0, 0.94],
     ],
     middle: [0.42, 0.56],
@@ -153,12 +153,12 @@ export const BRITISH_SCHOONER: LookType = {
     bowFull: 2.1,
     runFull: 1.4,
     sternShare: 0.6,
-    bulwark: 1.05,
+    bulwark: 1.1,
     transom: { rakeDeg: 17, low: 0.3 },
   },
   // A plain raked transom, two small lights near its top.
   stern: {
-    tiers: [{ y0: 1.35, y1: 1.62, lights: 2, spread: 0.42 }],
+    tiers: [{ y0: 1.25, y1: 1.52, lights: 2, spread: 0.42 }],
     counter: [0.5, 1.2],
     lanterns: 0,
     name: false,
@@ -262,7 +262,7 @@ const CUTTER_SPEC = buildSpec(
     stemOverhang: 0.45,
     sternpostRakeDeg: 14,
     sheer: { lowX: 11, riseAft: 0.35, riseFwd: 0.25 },
-    rail: { y: 2.1, riseAft: 0.35, riseFwd: 0.25 },
+    rail: { y: 2.0, riseAft: 0.35, riseFwd: 0.25 },
     forecastle: { endX: 60, rail: 0 },
     quarterdeck: { startX: -20, rail: 0 },
     copperAbove: 0.25,
@@ -270,8 +270,8 @@ const CUTTER_SPEC = buildSpec(
       {
         id: "upper",
         ports: 5,
-        sill: 1.35,
-        port: [0.6, 0.55],
+        sill: 1.2,
+        port: [0.6, 0.6],
         first: 3.1,
         last: 18.0,
         xs: [3.1, 6.9, 11.2, 15.7, 18.0],
@@ -282,15 +282,15 @@ const CUTTER_SPEC = buildSpec(
     ],
     wales: [[0.35, 0.25]],
     // No knee, rails or figure: the stem's head stands above the bulwark.
-    head: { length: 0.25, figureBase: 1.6, figureTop: 2.2, rails: 0 },
-    beakhead: { x: 20.6, bottom: 2.3 },
+    head: { length: 0.25, figureBase: 1.6, figureTop: 2.1, rails: 0 },
+    beakhead: { x: 20.6, bottom: 2.2 },
     hawse: [
       [19.8, 1.25],
       [20.1, 1.2],
     ],
     // Short channels at the rail by the mast (the 10-gun cutter model).
-    channels: { main: [2.1, 11.2, 13.9] },
-    cathead: { x: 19.4, y: 2.3 },
+    channels: { main: [2.0, 11.6, 13.9] },
+    cathead: { x: 19.4, y: 2.2 },
     // A boat on deck abaft the mast (her own model of 1805).
     boats: { startX: 6.2, endX: 10.2, rise: -0.7 },
     sternTiers: 0,
@@ -317,7 +317,7 @@ const CUTTER_SPEC = buildSpec(
       },
     },
     places: {
-      main: { x: 12.9, deckY: 0.9, heelY: -2.7, rakeDeg: 2.4 },
+      main: { x: 12.9, deckY: 0.75, heelY: -2.7, rakeDeg: 2.4 },
     },
     // The running bowsprit, 16.2 m, about 10.5 m outboard, nearly level;
     // no jib-boom.
@@ -351,8 +351,8 @@ export const BRITISH_CUTTER: LookType = {
       [-0.8, 0.95],
       [-0.3, 1],
       [0.5, 1],
-      [0.9, 0.98],
-      [2.1, 0.95],
+      [0.75, 0.98],
+      [2.0, 0.95],
       [3.2, 0.94],
     ],
     middle: [0.35, 0.6],
@@ -360,11 +360,11 @@ export const BRITISH_CUTTER: LookType = {
     bowFull: 2.7,
     runFull: 1.6,
     sternShare: 0.55,
-    bulwark: 1.2,
+    bulwark: 1.25,
     transom: { rakeDeg: 14, low: 0.32 },
   },
   stern: {
-    tiers: [{ y0: 1.55, y1: 1.85, lights: 2, spread: 0.4 }],
+    tiers: [{ y0: 1.45, y1: 1.75, lights: 2, spread: 0.4 }],
     counter: [0.6, 1.3],
     lanterns: 0,
     name: false,
@@ -384,7 +384,7 @@ export const BRITISH_CUTTER: LookType = {
       throatY: 18.5,
       gaffLength: 12.5,
       gaffAngleDeg: 29,
-      boom: { y: 2.3, length: 16.7, rise: 0.5 },
+      boom: { y: 2.2, length: 16.7, rise: 0.5 },
     },
   ],
 };

@@ -17,11 +17,12 @@ Every change of the look checked by eye on a screenshot. A helper that drops on 
 
 **Plan and state** (`main` at `ece46a1` at the start, clean; the session's local aids in `.claude/s48/`, git-ignored):
 - [x] Step 1: **the branch `scene3-stage-a`** from `main` at `ece46a1` (A2 to A4 on it; A5 merges it).
-- [ ] Step 2: the lab page and the ship painter.
-- [ ] Step 3: the headings, the lights, the sizes, the comparisons.
-- [ ] Step 4: the screenshots.
-- [ ] Step 5: the review and its fixes.
+- [x] Step 2: **the painter and the lab** (`decisions.md`, "Scene 3, stage A, A2 part 1"). Readers' maps of the code and the history first (workflow `a2-understand`, local `.claude/s48/maps/`). The hull forms researched and independently checked: `docs/research/scene-03/ship-forms.md` and `ship-forms.check.md` (workflow `a2-ship-forms`; `bc2c014`, `57ff0bd`, `3e7891d`): Sané's 74 (55.87 × 14.9 m, the section, the plan, the stern, the decks, the ports, the masts' places) and the Victory's breadths. The painter `src/scenes/03-fleets/look/` (`cca3ec7`, `1ff67d5`, `61662d9`): a 3D armature from scene 1's geometry plus the breadths, projected orthographically and painted on a 2D canvas as a hand-coloured engraving, in five layers back to front; the two types (`fleet.ts`, `french.ts`) and their moments at dawn, about 11.00 and 11.30–11.40. The lab `/lab/fleet/` on the chart's own sea (views sheet, fly, sizes, against, compare, engraving); `scripts/dev/fleet-shots.mjs` shoots it; `scripts/dev/fleet-studio.mjs` draws without a server for quick looks.
+- [x] Step 3: every bearing (eight), both lights and the 11.40 colours, the sizes 40–120 px and the fly-to 40 %, against the dawn sun (the hero view's allied line placed on the chart in its perspective), one scale with scene 1's Victory (its own component) and Boulogne's chaloupe (its own component).
+- [x] Step 4: **14 screenshots** in `docs/screenshots/scene-03/ships/` (`91a0631`), from the labs build of `61662d9` served on 4180, `served.mjs` OK (build `KR1snlt7SBUhNNSL5XW9B`, source `eab9feba6dab`). The general frame with both types beside scene 1's Victory: `compare-one-scale.png`.
+- [ ] Step 5: the review (one helper, read-only, writing `docs/reviews/scene-03/a2-part1-look.md`) is running; then its MUST findings fixed if they fit, the rest recorded.
 - [ ] Step 6: commit, this file, the report.
+- If the session dies here: the work is committed; the review file shows whether the review finished (`git log -- docs/reviews/scene-03`); if not, run one reviewer again on the screenshots. A server may be left on 4180 (`node scripts/dev/served.mjs --free 4180` tells).
 
 ### Stage A's remaining plan (session 48)
 

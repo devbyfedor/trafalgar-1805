@@ -19,7 +19,10 @@ const LOWER_X = [
   ...Array.from({ length: 7 }, (_, i) => 4.6 + i * PITCH),
   ...Array.from({ length: 7 }, (_, i) => 4.6 + 6 * PITCH + 3.67 + i * PITCH),
 ];
+/** The main wale's sweep into the counter and to the stem (item 3). */
 const MARS_SHEER = { riseAft: 1.5, riseFwd: 0.85 } as const;
+/** The decks and port tiers rise much less: about 0.6 m aft and 0.45 m forward (item 3, corrected by the check). */
+const MARS_TIERS = { riseAft: 0.6, riseFwd: 0.45 } as const;
 
 /**
  * The type ship is the Mars of 1794, Henslow's large class (forms/
@@ -68,6 +71,7 @@ export const BRITISH_74: LookType = {
           last: LOWER_X[13],
           xs: LOWER_X,
           band: [0.08, 0.3, 0.3],
+          rise: MARS_TIERS,
         },
         {
           id: "upper",
@@ -77,6 +81,7 @@ export const BRITISH_74: LookType = {
           first: 3.1,
           last: 50.3,
           band: [0.06, 0.28, 0.2],
+          rise: MARS_TIERS,
         },
         {
           // Six or seven a side by 1805 (12 to 14 quarterdeck guns): seven
@@ -123,7 +128,7 @@ export const BRITISH_74: LookType = {
       ],
       // Above the upper-deck ports at the top of the side (item 10).
       channels: {
-        fore: [5.0, 42.9, 48.2],
+        fore: [5.0, 41.9, 48.2],
         main: [5.0, 16.9, 24.4],
         mizzen: [6.1, 3.5, 8.6],
       },

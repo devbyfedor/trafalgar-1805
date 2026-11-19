@@ -1,0 +1,6 @@
+renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0
+
+scroll: the wheel through Lenis from p 0.04 to 0.98 (11.28 screens) and back
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished, yields, handovers in/out, jerks place/size (max)
+    300 fwd |   1718 | 16.70 16.80 17.10   0 | 1.20 1.80 3.10 | 3.66 4.83 7.30 | 0 0.00 | 0.00 || 0, 0, 0/0, 0/0 (0.000, 0.000); 27.1 s at 299 px/s; drawn 0 (worker mean 0.0 ms), uploads 0 (mean 0.00 ms, max 0.00 ms), evicted 0
+    300 back|   1719 | 16.70 16.90 17.10   0 | 1.30 2.00 3.20 | 3.65 5.55 8.30 | 0 0.00 | 0.00 || 0, 0, 0/0, 0/0 (0.000, 0.000); 27.1 s at 299 px/s; drawn 0 (worker mean 0.0 ms), uploads 0 (mean 0.00 ms, max 0.00 ms), evicted 0

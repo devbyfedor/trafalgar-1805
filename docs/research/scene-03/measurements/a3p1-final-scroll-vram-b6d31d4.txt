@@ -1,0 +1,10 @@
+renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0
+
+scroll: the wheel through Lenis from p 0.04 to 0.98 (11.28 screens) and back
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished, yields, handovers in/out, jerks place/size (max)
+    300 fwd |   1719 | 16.70 16.80 17.10   0 | 1.30 2.00 4.60 | 3.71 5.14 7.96 | 0 0.00 | 0.00 || 0, 112, 63/62, 0/10 (0.008, 0.108); 27.1 s at 299 px/s; drawn 868 (worker mean 10.7 ms), uploads 852 (mean 0.04 ms, max 0.40 ms), evicted 358
+    300 back|   1719 | 16.70 16.80 17.00   0 | 1.40 2.10 4.50 | 3.67 5.67 8.75 | 0 0.00 | 0.00 || 0, 138, 62/63, 0/6 (0.009, 0.080); 27.1 s at 299 px/s; drawn 1313 (worker mean 11.1 ms), uploads 1276 (mean 0.04 ms, max 0.40 ms), evicted 712
+    800 fwd |    703 | 16.70 16.80 16.90   0 | 1.30 2.10 3.10 | 3.82 5.44 7.51 | 0 0.00 | 0.00 || 0, 95, 49/48, 0/22 (0.007, 0.107); 10.2 s at 795 px/s; drawn 1590 (worker mean 11.3 ms), uploads 1546 (mean 0.04 ms, max 0.40 ms), evicted 982
+    800 back|    704 | 16.70 16.80 17.10   0 | 1.30 2.10 4.40 | 3.54 6.03 7.70 | 0 0.00 | 0.00 || 0, 132, 47/48, 0/14 (0.006, 0.065); 10.2 s at 795 px/s; drawn 1801 (worker mean 11.6 ms), uploads 1748 (mean 0.04 ms, max 0.40 ms), evicted 1184
+
+vram at p 0.72: the atlas 96 MB allocated (written once in 117 ms of idle slices at load), cells in use 408/96/48/12 (48/96/192/432); the chart's estimate 165.8 MB (without the drawings 65.1 MB); the GPU process (Windows counters): with {"pid":10620,"dedicatedMB":0,"sharedMB":446.0546875}, without {"pid":10620,"dedicatedMB":0,"sharedMB":253.6171875}

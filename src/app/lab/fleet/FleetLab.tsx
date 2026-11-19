@@ -282,8 +282,12 @@ export function FleetLab() {
         <div
           className="absolute"
           style={{
-            left: cell.x(0) - (victory.width * k) / 1.5 / 2,
-            top: cell.y(0) - ((victory.height - 8) * k) / 1.5 + 6,
+            // Her waterline amidships on the cell's anchor, as the
+            // drawings are anchored (the viewBox is in metres, y down).
+            left:
+              cell.x(0) -
+              ((VICTORY_1805.hull.waterlineLength / 2 - victory.x) * k) / 1.5,
+            top: cell.y(0) + (victory.y * k) / 1.5,
             width: (victory.width * k) / 1.5,
           }}
         >

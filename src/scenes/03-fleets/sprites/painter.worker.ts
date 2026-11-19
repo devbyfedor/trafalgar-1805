@@ -39,19 +39,29 @@ scope.onmessage = ({ data: r }) => {
     const w = Math.ceil(ext.right) + ox + 2;
     const h = Math.ceil(ext.bottom) + oy + 2;
     const canvas = new OffscreenCanvas(w, h);
-    const ctx = canvas.getContext("2d");
+    // Drawn on the CPU, as it is read back whole.
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) throw new Error("no 2d context");
     drawShip(ctx as unknown as CanvasRenderingContext2D, sv, [ox, oy], k, {
       hull: r.colour,
       sails: r.colour,
       flags: r.colour,
     });
-    const bitmap = canvas.transferToImageBitmap();
+    const data = ctx.getImageData(0, 0, w, h).data;
+    // Premultiplied here, so the page uploads the bytes as they are.
+    for (let i = 0; i < data.length; i += 4) {
+      const a = data[i + 3];
+      if (a === 255) continue;
+      data[i] = (data[i] * a + 127) / 255;
+      data[i + 1] = (data[i + 1] * a + 127) / 255;
+      data[i + 2] = (data[i + 2] * a + 127) / 255;
+    }
+    const pixels = data.buffer;
     scope.postMessage(
       {
         job: r.job,
         ok: true,
-        bitmap,
+        pixels,
         w,
         h,
         ox,
@@ -59,7 +69,7 @@ scope.onmessage = ({ data: r }) => {
         k,
         ms: performance.now() - t0,
       },
-      [bitmap],
+      [pixels],
     );
   } catch (e) {
     scope.postMessage({

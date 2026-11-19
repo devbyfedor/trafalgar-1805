@@ -11,8 +11,8 @@ import { ExternalTexture, type WebGLRenderer } from "three";
  * memory... once allocated: the texture's storage is fixed at its making
  * (`texStorage3D`), and that is the video memory reported (`bytes`).
  *
- * Drawings arrive as ImageBitmaps from the painters' workers and go up
- * with `texSubImage3D`, premultiplied, never flipped; the page calls
+ * Drawings arrive as premultiplied RGBA bytes from the painters' workers
+ * and go up with `texSubImage3D` as they are, never flipped; the page calls
  * `upload` only within its slice of the frame.
  */
 
@@ -117,30 +117,29 @@ export class SpriteAtlas {
     this.used[cell.size]--;
   }
 
-  /** Puts a drawing into its cell; returns the main thread's time, ms. */
-  upload(cell: Cell, bitmap: ImageBitmap): number {
+  /** Puts a drawing (premultiplied RGBA, w × h) into its cell; returns the main thread's time, ms. */
+  upload(cell: Cell, pixels: ArrayBuffer, w: number, h: number): number {
     const t0 = performance.now();
     const gl = this.gl;
     const c = CELLS[cell.size];
-    const w = Math.min(bitmap.width, c.w);
-    const h = Math.min(bitmap.height, c.h);
+    if (w > c.w || h > c.h || pixels.byteLength < w * h * 4) return -1;
     this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, this.glTex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    if (w === bitmap.width && h === bitmap.height)
-      gl.texSubImage3D(
-        gl.TEXTURE_2D_ARRAY,
-        0,
-        cell.x,
-        cell.y,
-        cell.layer,
-        w,
-        h,
-        1,
-        gl.RGBA,
-        gl.UNSIGNED_BYTE,
-        bitmap,
-      );
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    gl.texSubImage3D(
+      gl.TEXTURE_2D_ARRAY,
+      0,
+      cell.x,
+      cell.y,
+      cell.layer,
+      w,
+      h,
+      1,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      new Uint8Array(pixels, 0, w * h * 4),
+    );
     return performance.now() - t0;
   }
 

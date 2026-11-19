@@ -299,6 +299,10 @@ export class ShipSprites implements ChartLayer {
   private readonly grow: Float32Array;
   /** The glyph's opacity handed to the glyph layer last frame. */
   private readonly glyphShown: Float32Array;
+  /** Her glyph's scale over her own, and its waterline's offset from her own place (device px), eased. */
+  private readonly gRatio: Float32Array;
+  private readonly gOffX: Float32Array;
+  private readonly gOffY: Float32Array;
   /** Her glyph's ink top over its waterline, in cell heights (its type's, at its size). */
   private readonly topOf: Float32Array;
   private link: { glyphs: Glyphs; marks: Int32Array } | null = null;
@@ -369,6 +373,9 @@ export class ShipSprites implements ChartLayer {
     this.grow = new Float32Array(MAX_SHIPS);
     this.glyphShown = new Float32Array(MAX_SHIPS).fill(1);
     this.topOf = new Float32Array(MAX_SHIPS);
+    this.gRatio = new Float32Array(MAX_SHIPS).fill(Number.NaN);
+    this.gOffX = new Float32Array(MAX_SHIPS);
+    this.gOffY = new Float32Array(MAX_SHIPS);
     this.views = Array.from({ length: MAX_SHIPS }, newView);
     this.stats = {
       ships: 0,
@@ -690,6 +697,7 @@ export class ShipSprites implements ChartLayer {
     this.curRefs.fill(null);
     this.oldRefs.fill(null);
     this.fade.fill(2);
+    this.gRatio.fill(Number.NaN);
   }
 
   update(frame: FrameInfo): void {
@@ -745,23 +753,45 @@ export class ShipSprites implements ChartLayer {
         this.glyphAlpha[i] = 1;
         this.glyphShown[i] = 1;
         this.dispTruck[i] = 0;
+        this.gRatio[i] = Number.NaN;
+        this.shownId[i] = Number.NaN;
+        this.fade[i] = 2;
         continue;
       }
-      // Her glyph this frame: its waterline on screen and its scale.
-      let gx = v.sx;
-      let gy = v.sy;
-      let gs = v.s;
+      // Her glyph this frame, as her drawing takes its scale and place:
+      // its scale over her own and its waterline from her own place, eased
+      // over a few frames while she shows and kept as they were while the
+      // layout lays her glyph out of sight, so neither ever steps.
+      const eGlyph = this.drawAlpha[i] > 0.001 ? 1 - Math.exp(-dt / 0.12) : 1;
       if (link) {
         const m = link.marks[i];
         const h = m >= 0 ? link.glyphs.drawn.height[m] : 0;
-        if (h > 0.5) {
+        const laid = h > 0.5 && link.glyphs.drawn.alpha[m] >= 0.05;
+        if (laid) {
           const p = this.v3
             .set(link.glyphs.drawn.x[m], link.glyphs.drawn.y[m], 0)
             .project(frame.camera);
-          gx = ((p.x + 1) / 2) * frame.width;
-          gy = ((1 - p.y) / 2) * frame.height - GLYPH_FOOT * h;
-          gs = (this.topOf[i] * h) / this.truckM[i];
+          const gx = ((p.x + 1) / 2) * frame.width;
+          const gy = ((1 - p.y) / 2) * frame.height - GLYPH_FOOT * h;
+          const ratio = (this.topOf[i] * h) / this.truckM[i] / v.s;
+          if (Number.isNaN(this.gRatio[i])) {
+            this.gRatio[i] = ratio;
+            this.gOffX[i] = gx - v.sx;
+            this.gOffY[i] = gy - v.sy;
+          } else {
+            this.gRatio[i] += (ratio - this.gRatio[i]) * eGlyph;
+            this.gOffX[i] += (gx - v.sx - this.gOffX[i]) * eGlyph;
+            this.gOffY[i] += (gy - v.sy - this.gOffY[i]) * eGlyph;
+          }
+        } else if (Number.isNaN(this.gRatio[i])) {
+          this.gRatio[i] = 1;
+          this.gOffX[i] = 0;
+          this.gOffY[i] = 0;
         }
+      } else {
+        this.gRatio[i] = 1;
+        this.gOffX[i] = 0;
+        this.gOffY[i] = 0;
       }
       // The depression step: kept until the eye is well into the next one.
       const shown = this.depShown[i];
@@ -783,9 +813,10 @@ export class ShipSprites implements ChartLayer {
       // in, then grown to her own as the eye comes nearer.
       const own = v.truckPx;
       const g = this.grow[i];
-      const sDisp = gs + (v.s - gs) * g;
-      const ax = gx + (v.sx - gx) * g;
-      const ay = gy + (v.sy - gy) * g;
+      const ratio = this.gRatio[i] + (1 - this.gRatio[i]) * g;
+      const sDisp = v.s * ratio;
+      const ax = v.sx + this.gOffX[i] * (1 - g);
+      const ay = v.sy + this.gOffY[i] * (1 - g);
       this.sizeView(v, this.truckM[i] * sDisp);
       // Where her glyph is laid out of sight (a lesser ship yields to
       // another on screen, scene 2's rule), her drawing stays down to a
@@ -797,18 +828,52 @@ export class ShipSprites implements ChartLayer {
       const from = yielded ? hA * 0.55 : hA;
       const big = own >= from * 0.8;
       if (big) this.wantView(i, v, dep, -own);
-      let ready = big && this.readyWeights(i, v, dep, this.w4, this.refs);
-      this.complete[i] = ready && this.wasComplete ? 1 : 0;
-      // Not ready at her bearing yet (the eye turning about her faster than
-      // the painters draw): she keeps what she shows until it is.
-      let held = false;
+      // What she can show: one drawing at her own bearing when she is large
+      // and seen steadily (or flown to); else the coarse mix; else, while
+      // her new bearing is drawn, what she showed last frame.
+      let refs = this.refs;
+      let w = this.w4;
+      let id = -1 - dep;
+      let ready = false;
+      const focus = i === this.focusShip;
+      if (
+        big &&
+        v.truckPx >= FINE_PX &&
+        (this.turnRate[i] < FINE_RATE || focus)
+      ) {
+        const fk = this.fineKey(i, v, dep);
+        this.want(fk, focus ? -2e6 : 100 - v.truckPx);
+        const sp = this.sprites.get(fk);
+        let pick: Sprite | null = sp?.ready ? sp : null;
+        // While the next one is drawn, the one shown stays if still near.
+        if (!pick && this.shownId[i] >= 0) {
+          const cur = this.sprites.get(this.shownId[i]);
+          if (cur?.ready && cur.cell && this.nearBearing(cur.key, v, dep))
+            pick = cur;
+        }
+        if (pick) {
+          this.fineRefs[0] = pick;
+          refs = this.fineRefs;
+          w = this.fineW;
+          id = pick.key;
+          ready = true;
+          this.complete[i] = 1;
+        }
+      }
+      if (!ready && big) {
+        ready = this.readyWeights(i, v, dep, this.w4, this.refs);
+        this.complete[i] = ready && this.wasComplete ? 1 : 0;
+      }
       if (!ready && big && this.drawAlpha[i] > 0.001 && this.holdable(i, v)) {
+        // A held choice is a choice of its own: the fresh one crosses over it.
         for (let k = 0; k < 4; k++) {
           this.refs[k] = this.curRefs[i * 4 + k];
           this.w4[k] = this.curW[i * 4 + k];
         }
+        refs = this.refs;
+        w = this.w4;
+        id = HELD;
         ready = true;
-        held = true;
       }
       const want = ready && own >= from ? 1 : 0;
       const da = this.drawAlpha[i];
@@ -840,43 +905,24 @@ export class ShipSprites implements ChartLayer {
       this.dispX[i] = ax;
       this.dispY[i] = ay;
       this.dispTruck[i] = this.drawAlpha[i] > 0.001 ? v.truckPx : 0;
-      if (this.drawAlpha[i] <= 0.001) {
-        if (big && own >= hA) st.waiting++;
-        this.shownId[i] = Number.NaN;
-        this.fade[i] = 2;
-        continue;
+      if (this.drawAlpha[i] <= 0.001 || !ready) {
+        if (this.drawAlpha[i] <= 0.001) {
+          if (big && own >= hA) st.waiting++;
+          this.shownId[i] = Number.NaN;
+          this.fade[i] = 2;
+          this.gRatio[i] = Number.NaN;
+          continue;
+        }
+        // Going out with nothing to show this frame: what she showed.
+        for (let k = 0; k < 4; k++) {
+          this.refs[k] = this.curRefs[i * 4 + k];
+          this.w4[k] = this.curW[i * 4 + k];
+        }
+        refs = this.refs;
+        w = this.w4;
+        id = this.shownId[i];
       }
       st.shown++;
-      // What she shows: one drawing at her own bearing when she is large
-      // and seen steadily (or flown to), else the coarse mix. A new choice
-      // comes in over the last one, which then goes out under it.
-      let refs = this.refs;
-      let w = this.w4;
-      // A held choice is a choice of its own: the fresh one crosses over it.
-      const id0 = held ? HELD : -1 - dep;
-      let id = id0;
-      const focus = i === this.focusShip;
-      if (
-        (v.truckPx >= FINE_PX && this.turnRate[i] < FINE_RATE) ||
-        (focus && v.truckPx >= FINE_PX)
-      ) {
-        const fk = this.fineKey(i, v, dep);
-        this.want(fk, focus ? -2e6 : 100 - v.truckPx);
-        const sp = this.sprites.get(fk);
-        let pick: Sprite | null = sp?.ready ? sp : null;
-        // While the next one is drawn, the one shown stays if still near.
-        if (!pick && this.shownId[i] >= 0) {
-          const cur = this.sprites.get(this.shownId[i]);
-          if (cur?.ready && this.nearBearing(cur.key, v, dep)) pick = cur;
-        }
-        if (pick) {
-          this.fineRefs[0] = pick;
-          refs = this.fineRefs;
-          w = this.fineW;
-          id = pick.key;
-          this.complete[i] = 1;
-        }
-      }
       if (this.shownId[i] !== id) {
         if (!Number.isNaN(this.shownId[i])) {
           // The last frame's drawings fade out under the new choice.
@@ -1115,23 +1161,17 @@ export class ShipSprites implements ChartLayer {
       const { key, reply } = done[n++];
       this.pool.landed.delete(key);
       const sp = this.sprites.get(key);
-      if (!sp || sp.ready || !reply.ok || !reply.bitmap) {
-        reply.bitmap?.close();
-        continue;
-      }
+      if (!sp || sp.ready || !reply.ok || !reply.pixels) continue;
       const size = unpackKey(key, this.parts).size;
       const c = CELLS[size];
-      if (reply.w > c.w || reply.h > c.h) {
-        reply.bitmap.close();
-        continue;
-      }
+      if (reply.w > c.w || reply.h > c.h) continue;
       const cell = this.atlas.take(size) ?? this.evict(size);
-      if (!cell) {
-        reply.bitmap.close();
+      if (!cell) continue;
+      const ms = this.atlas.upload(cell, reply.pixels, reply.w, reply.h);
+      if (ms < 0) {
+        this.atlas.give(cell);
         continue;
       }
-      const ms = this.atlas.upload(cell, reply.bitmap);
-      reply.bitmap.close();
       sp.cell = cell;
       sp.ready = true;
       sp.w = reply.w;

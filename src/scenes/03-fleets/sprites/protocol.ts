@@ -2,8 +2,10 @@
  * The messages between the page and the painters' workers (scene 3's ships,
  * A3 part 1; docs/research/scene-03/sprites-method.md). The page asks for
  * one drawing at a time per worker, so that it can reorder what waits as
- * the reader scrolls; the worker answers with the drawing as an
- * ImageBitmap, transferred, not copied.
+ * the reader scrolls; the worker answers with the drawing's pixels,
+ * premultiplied, in a transferred ArrayBuffer (not an ImageBitmap: putting
+ * a bitmap from a worker's canvas on the GPU cost the page 16 ms an image
+ * on the owner's laptop's class, a typed array a fraction of a millisecond).
  */
 
 export type SpriteState = "dawn" | "forenoon" | "approach";
@@ -29,7 +31,8 @@ export interface PaintReply {
   job: number;
   ok: boolean;
   error?: string;
-  bitmap?: ImageBitmap;
+  /** RGBA, premultiplied by alpha, w × h, rows top down. */
+  pixels?: ArrayBuffer;
   w: number;
   h: number;
   /** The anchor (her waterline amidships) in the image, px from its top left. */

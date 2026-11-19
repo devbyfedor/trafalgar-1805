@@ -302,11 +302,14 @@ function analyse(rec, dpr) {
       const presPrev = 1 - (1 - gp) * (1 - dp);
       if (dp < 0.5 && d >= 0.5) handIn++;
       if (dp >= 0.5 && d < 0.5) handOut++;
-      if (inF && pres < 0.5 && (lay >= 0.5 || dp >= 0.5)) {
+      // Vanished: in the frame, her glyph laid out to show, and neither it
+      // nor her drawing at half. A fade the layout began (her glyph laid
+      // out of sight: scene 2's rule for a crowd) is counted apart.
+      if (inF && lay >= 0.5 && pres < 0.5) {
         vanished++;
         if (examples.length < 12)
           examples.push({ frame: k, ship: i, g, d, lay, presPrev });
-      } else if (inF && pres < 0.5 && presPrev >= 0.5) yields++;
+      } else if (inF && lay < 0.5 && pres < 0.5 && presPrev >= 0.5) yields++;
       if (
         k + 1 < frames &&
         inF &&

@@ -109,7 +109,6 @@ export class PainterPool {
   /** Empties the queue and the drawings waiting for upload. */
   cancel(): void {
     this.waiting.clear();
-    for (const d of this.done) d.reply.bitmap?.close();
     this.done.length = 0;
     this.landed.clear();
   }
@@ -150,10 +149,7 @@ export class PainterPool {
     const key = this.jobs.get(reply.job);
     this.jobs.delete(reply.job);
     this.busy[i] = -1;
-    if (key === undefined) {
-      reply.bitmap?.close();
-      return;
-    }
+    if (key === undefined) return;
     this.stats.workMs += reply.ms;
     this.stats.maxMs = Math.max(this.stats.maxMs, reply.ms);
     if (reply.ok) this.stats.drawn++;
@@ -171,7 +167,6 @@ export class PainterPool {
 
   dispose(): void {
     for (const w of this.workers) w.terminate();
-    for (const d of this.done) d.reply.bitmap?.close();
     this.done.length = 0;
     this.landed.clear();
     this.waiting.clear();

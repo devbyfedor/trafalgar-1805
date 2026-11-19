@@ -444,34 +444,6 @@ export const SPANISH_64: LookType = {
 
 // ---- The Spanish 80 -------------------------------------------------------
 
-/** The French 80's masting (the Foudroyant's of 1814; forms/eighty.md item 13). */
-const F80_MASTS = {
-  fore: {
-    lower: 34.1,
-    topmast: 20.8,
-    topgallant: 14.0,
-    head: 4.9,
-    top: 2.5,
-    pole: 4.9,
-  },
-  main: {
-    lower: 37.4,
-    topmast: 22.7,
-    topgallant: 15.9,
-    head: 5.2,
-    top: 2.8,
-    pole: 5.5,
-  },
-  mizzen: {
-    lower: 24.7,
-    topmast: 15.9,
-    topgallant: 12.3,
-    head: 3.25,
-    top: 1.8,
-    pole: 3.25,
-  },
-} as const;
-
 /**
  * The Neptuno and the Argonauta, Retamosa's 80, measured on his own plan of
  * the two ships (forms/eighty.md items 17–25): 55.72 m between the rabbets
@@ -481,12 +453,14 @@ const F80_MASTS = {
  * French 80 all along; a poop to 0.23 L, the quarterdeck to 0.405 L, the
  * waist open to 0.70 L; less tumblehome than the French (0.82 at the rail)
  * and a finer bow; quarter galleries of two tiers, with open galleries
- * before both tiers of the stern seen edge-on in the profile. No Spanish
- * masting was found: the French 80's, the masts scaled by the moulded
- * breadth (0.985) and the yards by the length (0.94), a licence.
+ * before both tiers of the stern seen edge-on in the profile. Her own
+ * masting was not found: the Montañés's Spanish table of 1806 (the Spanish
+ * 74's check), scaled by the moulded breadths' ratio, 1.04, a licence (in
+ * place of the 80s' note's stand-in, the French 80's, chosen before the
+ * Spanish table was found).
  */
-const MK = 0.985;
-const YK = 0.94;
+/** The Spanish 80 against the Montañés: her moulded breadth's ratio. */
+const K80 = 1.04;
 
 export const SPANISH_80: LookType = {
   id: "spanish-80",
@@ -577,75 +551,31 @@ export const SPANISH_80: LookType = {
     },
     {
       tables: {
-        fore: {
-          lower: F80_MASTS.fore.lower * MK,
-          topmast: F80_MASTS.fore.topmast * MK,
-          topgallant: F80_MASTS.fore.topgallant * MK,
-          heads: {
-            lower: F80_MASTS.fore.head * MK,
-            topmast: F80_MASTS.fore.top * MK,
-          },
-          pole: F80_MASTS.fore.pole * MK,
-          yards: {
-            course: 29.6 * YK,
-            topsail: 22.1 * YK,
-            topgallant: 13.6 * YK,
-            royal: 11.0 * YK,
-          },
-        },
-        main: {
-          lower: F80_MASTS.main.lower * MK,
-          topmast: F80_MASTS.main.topmast * MK,
-          topgallant: F80_MASTS.main.topgallant * MK,
-          heads: {
-            lower: F80_MASTS.main.head * MK,
-            topmast: F80_MASTS.main.top * MK,
-          },
-          pole: F80_MASTS.main.pole * MK,
-          yards: {
-            course: 32.5 * YK,
-            topsail: 24.4 * YK,
-            topgallant: 15.3 * YK,
-            royal: 11.7 * YK,
-          },
-        },
-        mizzen: {
-          lower: F80_MASTS.mizzen.lower * MK,
-          topmast: F80_MASTS.mizzen.topmast * MK,
-          topgallant: F80_MASTS.mizzen.topgallant * MK,
-          heads: {
-            lower: F80_MASTS.mizzen.head * MK,
-            topmast: F80_MASTS.mizzen.top * MK,
-          },
-          pole: F80_MASTS.mizzen.pole * MK,
-          yards: {
-            course: 22.1 * YK,
-            topsail: 16.9 * YK,
-            topgallant: 11.7 * YK,
-          },
-        },
+        fore: scaledMontanes(MONTANES.fore, K80),
+        main: scaledMontanes(MONTANES.main, K80),
+        mizzen: scaledMontanes(MONTANES.mizzen, K80),
       },
       // Measured on the plan, the lower masts upright (item 24); the steps
-      // as the French 80's (a licence).
+      // as the Montañés's (the main's heel 1.8 m above the keel's bottom).
       places: {
-        fore: { x: 49.4, deckY: 3.3, heelY: -5.4, rakeDeg: 0 },
-        main: { x: 24.45, deckY: 3.3, heelY: -5.6, rakeDeg: 0 },
+        fore: { x: 49.4, deckY: 3.3, heelY: -5.0, rakeDeg: 0 },
+        main: { x: 24.45, deckY: 3.3, heelY: -5.2, rakeDeg: 0 },
         mizzen: { x: 9.4, deckY: 5.3, heelY: 1.1, rakeDeg: 0.5 },
       },
       bowsprit: {
         heelX: 55.6,
         heelY: 5.9,
         steeveDeg: 32,
-        length: 21.1 * 0.75 * YK,
+        length: 16.34 * K80,
         diameter: 0.88,
-        jibBoom: [17.2 * YK, 5.8],
-        flyingJibBoom: [16.6 * YK, 7.6],
+        jibBoom: [14.28 * K80, 5.3],
+        flyingJibBoom: [11.8 * K80, 6.6],
       },
       spanker: {
         gaffThroatY: 21.6,
-        gaffLength: 17.5 * YK,
+        gaffLength: 13.79 * K80,
         boomY: 9.0,
-        boomLength: 19.5 * YK,
+        boomLength: 16.72 * K80,
       },
     },
   ),

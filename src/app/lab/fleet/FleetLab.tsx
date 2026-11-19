@@ -181,7 +181,16 @@ export function FleetLab() {
         : view === "against"
           ? 96
           : 84;
-      const dep = view === "against" ? 1.6 : view === "fly" ? 4 : 5.5;
+      // The sheets of many ships look down on the sea, so that none of
+      // them stands against the sky.
+      const dep =
+        view === "against"
+          ? 1.6
+          : view === "fly"
+            ? 4
+            : view === "lineup" || view === "line"
+              ? 26
+              : 5.5;
       const E = view === "against" ? HERO_EYE : EYE;
       const eye = new Vector3(worldX(E.lon), worldY(E.lat), E.km);
       const dist = E.km / Math.tan((dep * Math.PI) / 180);

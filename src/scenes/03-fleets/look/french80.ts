@@ -16,8 +16,9 @@ const F80_SILL = { riseAft: 0.3, riseFwd: 0.48 } as const;
  * poop to 13.6 m, the quarterdeck to 0.45 L, the waist open to 0.715 L, the
  * forecastle to a flat beakhead bulkhead; the section the Sané 74's within
  * 0.02; a closed flat stern of two tiers of eight lights. Her masts and
- * yards are Forfait's actual masting of the Auguste, an 80, in 1788,
- * scaled to Sané's 80 by his own ratios (item 13).
+ * yards are the Foudroyant's, a Sané 80 masted to Sané's own plans in 1814
+ * (Babron 1817; item 13, ruling R5); Forfait's 1788 equal topmasts are the
+ * alternative (item 14).
  */
 export const FRENCH_80: LookType = {
   id: "french-80",
@@ -120,70 +121,71 @@ export const FRENCH_80: LookType = {
       lanterns: 3,
     },
     {
-      // Forfait 1788, the Auguste's masting scaled to Sané's 80 (item 13):
-      // the main and fore topmasts equal, the topgallants with long poles.
+      // The Foudroyant's, a Sané 80 masted to Sané's own plans in 1814
+      // (Babron 1817; item 13, ruling R5): the main topmast and topsail yard
+      // longer than the fore's; topgallants with long poles.
       tables: {
         fore: {
-          lower: 32.3,
-          topmast: 21.8,
-          topgallant: 14.2,
-          heads: { lower: 3.9, topmast: 2.6 },
-          pole: 3.9,
+          lower: 34.1,
+          topmast: 20.8,
+          topgallant: 14.0,
+          heads: { lower: 4.9, topmast: 2.5 },
+          pole: 4.9,
           yards: {
-            course: 30.6,
-            topsail: 23.1,
-            topgallant: 14.6,
-            royal: 10.2,
+            course: 29.6,
+            topsail: 22.1,
+            topgallant: 13.6,
+            royal: 11.0,
           },
         },
         main: {
-          lower: 35.4,
-          topmast: 21.8,
-          topgallant: 14.2,
-          heads: { lower: 4.2, topmast: 2.6 },
-          pole: 3.9,
+          lower: 37.4,
+          topmast: 22.7,
+          topgallant: 15.9,
+          heads: { lower: 5.2, topmast: 2.8 },
+          pole: 5.5,
           yards: {
-            course: 33.3,
-            topsail: 23.1,
-            topgallant: 14.6,
-            royal: 10.2,
+            course: 32.5,
+            topsail: 24.4,
+            topgallant: 15.3,
+            royal: 11.7,
           },
         },
         mizzen: {
-          lower: 24.0,
-          topmast: 14.5,
-          topgallant: 11.1,
-          heads: { lower: 2.9, topmast: 1.7 },
-          pole: 3.0,
-          yards: { course: 21.0, topsail: 15.3, topgallant: 10.0 },
+          lower: 24.7,
+          topmast: 15.9,
+          topgallant: 12.3,
+          heads: { lower: 3.25, topmast: 1.8 },
+          pole: 3.25,
+          yards: { course: 22.1, topsail: 16.9, topgallant: 11.7 },
         },
       },
-      // Measured on the Tonnant (item 12); the main and fore stepped on the
-      // keelson, the short mizzen on the lower deck (a licence: Forfait
-      // gives no steps).
+      // Measured on the Tonnant (item 12), upright; the main and fore
+      // stepped on the keelson about 5.8 m below the water (the note's
+      // estimate), the short mizzen on the lower deck (a licence: no steps
+      // given).
       places: {
-        fore: { x: 51.5, deckY: 3.55, heelY: -5.0, rakeDeg: 0 },
-        main: { x: 24.7, deckY: 3.55, heelY: -5.3, rakeDeg: 0.5 },
-        mizzen: { x: 9.1, deckY: 6.0, heelY: 1.2, rakeDeg: 1 },
+        fore: { x: 51.5, deckY: 3.55, heelY: -5.6, rakeDeg: 0 },
+        main: { x: 24.7, deckY: 3.55, heelY: -5.8, rakeDeg: 0 },
+        mizzen: { x: 9.1, deckY: 6.0, heelY: 1.2, rakeDeg: 0 },
       },
-      // 20.9 m, three quarters outboard; steeved 7 pouces a foot (about
-      // 30°, Forfait for the 74); jib-boom 15.8 m (item 13).
+      // 21.1 m, three quarters outboard; steeved 7 pouces a foot (about
+      // 30°, Forfait); jib-boom 17.2 m, flying jib-boom 16.6 m (item 13).
       bowsprit: {
         heelX: 59.0,
         heelY: 6.4,
         steeveDeg: 30,
-        length: 20.9 * 0.75,
+        length: 21.1 * 0.75,
         diameter: 0.92,
-        jibBoom: [15.8, 5.6],
-        flyingJibBoom: [12.6, 6.6],
+        jibBoom: [17.2, 6.0],
+        flyingJibBoom: [16.6, 8.0],
       },
-      // Not in Forfait's list: Steel's rule of 1797 (the boom as the main
-      // topsail yard, the gaff five-eighths of it), a licence.
+      // The 1814 table: the spanker boom 19.5 m, the gaff 17.5 m (item 13).
       spanker: {
-        gaffThroatY: 21.6,
-        gaffLength: 14.4,
+        gaffThroatY: 22.4,
+        gaffLength: 17.5,
         boomY: 10.3,
-        boomLength: 23.1,
+        boomLength: 19.5,
       },
     },
   ),

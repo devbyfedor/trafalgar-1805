@@ -417,11 +417,32 @@ export const SPANISH_64: LookType = {
 
 // ---- The Spanish 80 -------------------------------------------------------
 
-/** The French 80's masting (Forfait's Auguste, scaled; forms/eighty.md item 13). */
+/** The French 80's masting (the Foudroyant's of 1814; forms/eighty.md item 13). */
 const F80_MASTS = {
-  fore: { lower: 32.3, topmast: 21.8, topgallant: 14.2, head: 3.9 },
-  main: { lower: 35.4, topmast: 21.8, topgallant: 14.2, head: 4.2 },
-  mizzen: { lower: 24.0, topmast: 14.5, topgallant: 11.1, head: 2.9 },
+  fore: {
+    lower: 34.1,
+    topmast: 20.8,
+    topgallant: 14.0,
+    head: 4.9,
+    top: 2.5,
+    pole: 4.9,
+  },
+  main: {
+    lower: 37.4,
+    topmast: 22.7,
+    topgallant: 15.9,
+    head: 5.2,
+    top: 2.8,
+    pole: 5.5,
+  },
+  mizzen: {
+    lower: 24.7,
+    topmast: 15.9,
+    topgallant: 12.3,
+    head: 3.25,
+    top: 1.8,
+    pole: 3.25,
+  },
 } as const;
 
 /**
@@ -533,62 +554,71 @@ export const SPANISH_80: LookType = {
           lower: F80_MASTS.fore.lower * MK,
           topmast: F80_MASTS.fore.topmast * MK,
           topgallant: F80_MASTS.fore.topgallant * MK,
-          heads: { lower: F80_MASTS.fore.head * MK, topmast: 2.6 * MK },
-          pole: 3.9 * MK,
+          heads: {
+            lower: F80_MASTS.fore.head * MK,
+            topmast: F80_MASTS.fore.top * MK,
+          },
+          pole: F80_MASTS.fore.pole * MK,
           yards: {
-            course: 30.6 * YK,
-            topsail: 23.1 * YK,
-            topgallant: 14.6 * YK,
-            royal: 10.2 * YK,
+            course: 29.6 * YK,
+            topsail: 22.1 * YK,
+            topgallant: 13.6 * YK,
+            royal: 11.0 * YK,
           },
         },
         main: {
           lower: F80_MASTS.main.lower * MK,
           topmast: F80_MASTS.main.topmast * MK,
           topgallant: F80_MASTS.main.topgallant * MK,
-          heads: { lower: F80_MASTS.main.head * MK, topmast: 2.6 * MK },
-          pole: 3.9 * MK,
+          heads: {
+            lower: F80_MASTS.main.head * MK,
+            topmast: F80_MASTS.main.top * MK,
+          },
+          pole: F80_MASTS.main.pole * MK,
           yards: {
-            course: 33.3 * YK,
-            topsail: 23.1 * YK,
-            topgallant: 14.6 * YK,
-            royal: 10.2 * YK,
+            course: 32.5 * YK,
+            topsail: 24.4 * YK,
+            topgallant: 15.3 * YK,
+            royal: 11.7 * YK,
           },
         },
         mizzen: {
           lower: F80_MASTS.mizzen.lower * MK,
           topmast: F80_MASTS.mizzen.topmast * MK,
           topgallant: F80_MASTS.mizzen.topgallant * MK,
-          heads: { lower: F80_MASTS.mizzen.head * MK, topmast: 1.7 * MK },
-          pole: 3.0 * MK,
+          heads: {
+            lower: F80_MASTS.mizzen.head * MK,
+            topmast: F80_MASTS.mizzen.top * MK,
+          },
+          pole: F80_MASTS.mizzen.pole * MK,
           yards: {
-            course: 21.0 * YK,
-            topsail: 15.3 * YK,
-            topgallant: 10.0 * YK,
+            course: 22.1 * YK,
+            topsail: 16.9 * YK,
+            topgallant: 11.7 * YK,
           },
         },
       },
       // Measured on the plan, the lower masts upright (item 24); the steps
       // as the French 80's (a licence).
       places: {
-        fore: { x: 49.4, deckY: 3.3, heelY: -4.8, rakeDeg: 0 },
-        main: { x: 24.45, deckY: 3.3, heelY: -5.1, rakeDeg: 0 },
+        fore: { x: 49.4, deckY: 3.3, heelY: -5.4, rakeDeg: 0 },
+        main: { x: 24.45, deckY: 3.3, heelY: -5.6, rakeDeg: 0 },
         mizzen: { x: 9.4, deckY: 5.3, heelY: 1.1, rakeDeg: 0.5 },
       },
       bowsprit: {
         heelX: 55.6,
         heelY: 5.9,
         steeveDeg: 32,
-        length: 20.9 * 0.75 * YK,
+        length: 21.1 * 0.75 * YK,
         diameter: 0.88,
-        jibBoom: [15.8 * YK, 5.4],
-        flyingJibBoom: [12.6 * YK, 6.4],
+        jibBoom: [17.2 * YK, 5.8],
+        flyingJibBoom: [16.6 * YK, 7.6],
       },
       spanker: {
-        gaffThroatY: 20.8,
-        gaffLength: 14.4 * YK,
+        gaffThroatY: 21.6,
+        gaffLength: 17.5 * YK,
         boomY: 9.0,
-        boomLength: 23.1 * YK,
+        boomLength: 19.5 * YK,
       },
     },
   ),

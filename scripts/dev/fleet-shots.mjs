@@ -47,6 +47,39 @@ const SHOTS = {
     ]),
   ),
   "british-74-approach-fly": "view=fly&type=british-74&light=approach",
+  // A2 part 3: the frigates and small craft by the same method (their
+  // fly-to only a close look: they have no cards), the figureheads close,
+  // the Spanish red lids, every type at one scale, each fleet ship by ship.
+  ...Object.fromEntries(
+    [
+      "british-frigate",
+      "french-frigate",
+      "british-schooner",
+      "british-cutter",
+      "french-brig",
+    ].flatMap((t) => [
+      [`${t}-dawn-sheet`, `view=sheet&type=${t}&light=dawn`],
+      [`${t}-forenoon-sheet`, `view=sheet&type=${t}&light=forenoon`],
+      [`${t}-dawn-fly`, `view=fly&type=${t}&light=dawn`],
+      [`${t}-forenoon-fly`, `view=fly&type=${t}&light=forenoon`],
+      [`${t}-sizes`, `view=sizes&type=${t}&light=dawn`],
+    ]),
+  ),
+  "british-frigate-approach-fly":
+    "view=fly&type=british-frigate&light=approach",
+  "british-schooner-approach-fly":
+    "view=fly&type=british-schooner&light=approach",
+  "heads-dawn": "view=heads&light=dawn",
+  "heads-forenoon": "view=heads&light=forenoon",
+  "spanish-red-lids-forenoon":
+    "view=ships&ids=montanes,santa-ana,santisima-trinidad&light=forenoon",
+  "spanish-red-lids-dawn":
+    "view=ships&ids=montanes,santa-ana,santisima-trinidad&light=dawn",
+  "fleet-british-dawn": "view=line&fleet=british&light=dawn",
+  "fleet-british-forenoon": "view=line&fleet=british&light=forenoon",
+  "fleet-british-approach": "view=line&fleet=british&light=approach",
+  "fleet-combined-dawn": "view=line&fleet=combined&light=dawn",
+  "fleet-combined-forenoon": "view=line&fleet=combined&light=forenoon",
   "french-paints": "view=paints&type=french-74&light=forenoon",
   "spanish-paints": "view=paints&type=spanish-74&light=forenoon",
   "spanish-three-decker-paints":

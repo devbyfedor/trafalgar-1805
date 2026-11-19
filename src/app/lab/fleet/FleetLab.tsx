@@ -18,14 +18,18 @@ import {
   sheetType,
   shipLook,
 } from "@/scenes/03-fleets/look/catalog";
-import { drawShip, type ShipView } from "@/scenes/03-fleets/look/draw";
+import {
+  anchorOf,
+  drawShip,
+  type ShipView,
+} from "@/scenes/03-fleets/look/draw";
 import {
   BRITISH_DAWN,
   BRITISH_THREE_DECKER,
 } from "@/scenes/03-fleets/look/fleet";
 import { FRENCH_74, FRENCH_DAWN } from "@/scenes/03-fleets/look/french";
 import { DAWN, FORENOON, type Light } from "@/scenes/03-fleets/look/light";
-import { lookFor } from "@/scenes/03-fleets/look/math";
+import { lookFor, projector, viewOf } from "@/scenes/03-fleets/look/math";
 import {
   inPaint,
   PAINT_LABEL,
@@ -69,7 +73,9 @@ type View =
   | "lineup"
   | "paints"
   | "line"
-  | "engraving";
+  | "engraving"
+  | "heads"
+  | "ships";
 type LightKey = "dawn" | "forenoon" | "approach";
 
 const LIGHT: Record<LightKey, Light> = {
@@ -122,6 +128,8 @@ interface Placed {
   pxPerM: number;
   label?: string;
   colour?: number;
+  /** Clip the drawing to its cell (CSS px) and letter the label at its foot. */
+  cell?: readonly [number, number, number, number];
 }
 
 export function FleetLab() {
@@ -334,6 +342,9 @@ function Caption({
     paints: "the paints her ships wore, side by side",
     line: "ship by ship in the roster's drawings and paints, in their order",
     engraving: "the print before its colour, and as the colour comes in",
+    heads: "the figureheads close, each type on her lit side",
+    ships:
+      "the ships named, each in her own drawing and paint, on her lit side",
   };
   const hour: Record<LightKey, string> = {
     dawn: "dawn, the sun held 4.1° up at 102.5°",
@@ -568,6 +579,82 @@ function placements(
         label: `${ship.station.place}. ${ship.name}`,
       });
     });
+  } else if (view === "ships") {
+    // Ships of the roster by id, side by side at the fly-to's scale.
+    const ids = (q.get("ids") ?? "").split(",").filter(Boolean);
+    const n = Math.max(1, ids.length);
+    ids.forEach((id, i) => {
+      const lk = shipLook(id);
+      if (!lk) return;
+      const hd = HEADING[lk.side][hourOf(light)];
+      const t = truckOf(lk.type);
+      out.push({
+        view: {
+          type: lk.type,
+          moment: lk.moments[light],
+          light: lit,
+          heading: hd,
+          look: lookFor(
+            hd,
+            param(q, "bearing") ?? LIT_SIDE[lk.side][hourOf(light)],
+          ),
+          depression: param(q, "dep") ?? 7,
+        },
+        x: w * ((i + 0.5) / n),
+        y: h * 0.86,
+        pxPerM: ((n > 2 ? 0.34 : 0.4) * h * dpr) / t,
+        label: SHIPS.find((x) => x.id === id)?.name ?? id,
+      });
+    });
+  } else if (view === "heads") {
+    // Each type's head close (`?pxm=`, canvas px a metre; 21 by default),
+    // the figurehead on the cell's middle, on her lit side.
+    const ids = (q.get("types") ?? "").split(",").filter(Boolean);
+    const list = ids.length
+      ? CATALOG.filter((e) => ids.includes(e.id))
+      : CATALOG.filter((e) => e.type.figure?.kind !== "none");
+    const cols = Math.min(4, list.length);
+    const rows = Math.ceil(list.length / cols);
+    const cw = w / cols;
+    const ch = (h - 40) / rows;
+    const k = param(q, "pxm") ?? 21;
+    list.forEach((e, i) => {
+      const t = sheetType(e);
+      const hd = headingOf(e, light);
+      const view: ShipView = {
+        type: t,
+        moment: e.moments[light],
+        light: lit,
+        heading: hd,
+        look: lookFor(hd, param(q, "bearing") ?? litSideOf(e, light)),
+        depression: dep * 0.75,
+      };
+      const spec = t.spec;
+      const head = spec.details.head;
+      const P = projector(
+        viewOf(view.heading, view.look, view.depression),
+        anchorOf(t),
+        [0, 0],
+        k,
+      );
+      const [hx, hy] = P.p([
+        spec.hull.waterlineLength + spec.hull.stemOverhang + head.length * 0.6,
+        (head.figureheadBase + head.figureheadTop) / 2,
+        0,
+      ]);
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const cx = cw * (col + 0.5);
+      const cy = 40 + ch * (row + 0.5);
+      out.push({
+        view,
+        x: cx - hx / dpr,
+        y: cy - hy / dpr,
+        pxPerM: k,
+        label: e.type.label,
+        cell: [cw * col + 2, 40 + ch * row + 2, cw - 4, ch - 4],
+      });
+    });
   } else if (view === "sizes") {
     const b = param(q, "bearing") ?? litSideOf(entry, light);
     [40, 60, 90, 120].forEach((tall, i) => {
@@ -700,17 +787,32 @@ function paintOverlay(
   for (const p of placed) {
     const t0 = performance.now();
     const c = p.colour ?? 1;
+    if (p.cell) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(
+        p.cell[0] * dpr,
+        p.cell[1] * dpr,
+        p.cell[2] * dpr,
+        p.cell[3] * dpr,
+      );
+      ctx.clip();
+    }
     drawShip(ctx, p.view, [p.x * dpr, p.y * dpr], p.pxPerM, {
       hull: c,
       sails: c,
       flags: c,
     });
+    if (p.cell) ctx.restore();
     ms.push(performance.now() - t0);
     if (p.label && s.q.get("panel") !== "off") {
       ctx.font = `${12 * dpr}px Georgia, serif`;
       ctx.fillStyle = "rgba(243,234,216,0.85)";
       ctx.textAlign = "center";
-      ctx.fillText(p.label, p.x * dpr, (p.y + 22) * dpr);
+      const [lx, ly] = p.cell
+        ? [p.cell[0] + p.cell[2] / 2, p.cell[1] + p.cell[3] - 10]
+        : [p.x, p.y + 22];
+      ctx.fillText(p.label, lx * dpr, ly * dpr);
     }
   }
   window.__fleetTimes = ms;

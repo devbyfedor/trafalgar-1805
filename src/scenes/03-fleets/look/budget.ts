@@ -43,7 +43,12 @@ export function looks(): Look[] {
   for (const id of Object.keys(ROSTER)) {
     const s = shipLook(id);
     if (!s) continue;
-    const flags = s.moments.dawn.flags.map((f) => f.design).join("+");
+    const flags = s.moments.dawn.flags
+      .map(
+        (f) =>
+          `${f.design}@${f.at.kind === "masthead" ? f.at.mast : f.at.kind}`,
+      )
+      .join("+");
     const key = `${s.type.id}|${s.side}|${flags}`;
     const had = out.get(key);
     if (had) had.ships.push(id);
@@ -119,7 +124,9 @@ export interface Sample {
   w: number;
   h: number;
   ms: number;
-  /** The longest single part's time, ms. */
+  /** Building the parts (the geometry, before any drawing), ms. */
+  build: number;
+  /** The longest single part's drawing, ms. */
   maxPart: number;
   parts: number;
   /** The share of the sprite's pixels with any ink or colour. */
@@ -151,7 +158,7 @@ function drawTimed(
   origin: [number, number],
   pxPerM: number,
   colour: ColourShare,
-): { ms: number; maxPart: number; parts: number } {
+): { ms: number; build: number; maxPart: number; parts: number } {
   const t0 = performance.now();
   const hull = modelOf(type);
   const view = viewOf(heading, look, depression);
@@ -176,7 +183,7 @@ function drawTimed(
   rigItems(g);
   const build = performance.now() - t0;
   g.items.sort((a, b) => a.layer - b.layer || a.near - b.near || a.seq - b.seq);
-  let maxPart = build;
+  let maxPart = 0;
   for (const it of g.items) {
     const a = performance.now();
     ctx.save();
@@ -184,7 +191,12 @@ function drawTimed(
     ctx.restore();
     maxPart = Math.max(maxPart, performance.now() - a);
   }
-  return { ms: performance.now() - t0, maxPart, parts: g.items.length };
+  return {
+    ms: performance.now() - t0,
+    build,
+    maxPart,
+    parts: g.items.length,
+  };
 }
 
 async function bytes(

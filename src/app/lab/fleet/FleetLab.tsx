@@ -31,6 +31,7 @@ import {
   type PaintKind,
 } from "@/scenes/03-fleets/look/paints";
 import type { LookType, Moment } from "@/scenes/03-fleets/look/types";
+import { SHIPS } from "@/scenes/03-fleets/ships.data";
 
 /**
  * Dev page for scene 3's ships (A2): the drawings by type, heading, light
@@ -44,7 +45,9 @@ import type { LookType, Moment } from "@/scenes/03-fleets/look/types";
  * in its perspective), compare (part 1's two types beside scene 1's
  * Victory and Boulogne's chaloupe at one scale), lineup (every type of
  * ship of the line at one scale beside scene 1's Victory), paints (one
- * type in the paints her ships wore, side by side), engraving (the print
+ * type in the paints her ships wore, side by side), line (a column or the
+ * allied line ship by ship, each in her roster's drawing and paint,
+ * named; `?fleet=` allied | weather | lee), engraving (the print
  * before its colour); `?type=` a catalogue id (`look/catalog.ts`;
  * "british" and "french" name part 1's two); `?paint=` one of the paint
  * kinds (`look/paints.ts`), or for `paints` a comma list; `?light=` dawn |
@@ -62,6 +65,7 @@ type View =
   | "compare"
   | "lineup"
   | "paints"
+  | "line"
   | "engraving";
 type LightKey = "dawn" | "forenoon" | "approach";
 
@@ -312,6 +316,7 @@ function Caption({
     lineup:
       "one scale: scene 1's Victory (first) and every type of ship of the line, each on her lit side",
     paints: "the paints her ships wore, side by side",
+    line: "ship by ship in the roster's drawings and paints, in their order",
     engraving: "the print before its colour, and as the colour comes in",
   };
   const hour: Record<LightKey, string> = {
@@ -324,7 +329,9 @@ function Caption({
     setup.view === "compare" ||
     setup.view === "lineup"
       ? "the types"
-      : typeOf(setup.entry, setup.paint).label;
+      : setup.view === "line"
+        ? "the fleets as painted"
+        : typeOf(setup.entry, setup.paint).label;
   return (
     <div className="pointer-events-none absolute top-3 left-4 font-serif text-[13px] text-[#f3ead8]/85 leading-snug">
       <div>{name}</div>
@@ -445,6 +452,44 @@ function placements(
         y: cell.y(i + 1),
         pxPerM: s.pxPerM,
         label: e.type.label,
+      });
+    });
+  } else if (view === "line") {
+    const fleet = q.get("fleet") ?? "allied";
+    const formation =
+      fleet === "weather"
+        ? "weather column"
+        : fleet === "lee"
+          ? "lee column"
+          : "allied line";
+    const ships = SHIPS.filter((x) => x.station.formation === formation).sort(
+      (a, b) => (a.station.place ?? 0) - (b.station.place ?? 0),
+    );
+    const cols = ships.length > 15 ? 11 : 6;
+    const rows = Math.ceil(ships.length / cols);
+    const tall = param(q, "tall") ?? (rows > 2 ? 64 : 92);
+    ships.forEach((ship, i) => {
+      const lk = shipLook(ship.id);
+      if (!lk) return;
+      const hd = HEADING[lk.side][hourOf(light)];
+      // Broadside on her lit side.
+      const bearing =
+        param(q, "bearing") ??
+        (LIT_SIDE[lk.side][hourOf(light)] > 180 ? 278 : 82);
+      const t = truckOf(lk.type);
+      out.push({
+        view: {
+          type: lk.type,
+          moment: lk.moments[light],
+          light: lit,
+          heading: hd,
+          look: lookFor(hd, bearing),
+          depression: 3,
+        },
+        x: (w * ((i % cols) + 0.5)) / cols,
+        y: 60 + ((h - 70) / rows) * (Math.floor(i / cols) + 0.8),
+        pxPerM: (tall * dpr) / t,
+        label: `${ship.station.place}. ${ship.name}`,
       });
     });
   } else if (view === "sizes") {

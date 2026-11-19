@@ -52,6 +52,9 @@ const SHOTS = {
   "french-paints": "view=paints&type=french-74&light=forenoon",
   "spanish-paints": "view=paints&type=spanish-74&light=forenoon",
   "lineup-one-scale": "view=lineup&light=dawn",
+  "line-allied-forenoon": "view=line&fleet=allied&light=forenoon",
+  "line-weather-forenoon": "view=line&fleet=weather&light=forenoon",
+  "line-lee-forenoon": "view=line&fleet=lee&light=forenoon",
 };
 
 const base = process.env.BASE ?? "http://127.0.0.1:3000";

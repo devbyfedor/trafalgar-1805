@@ -1021,6 +1021,8 @@ function deckItems(g: Gfx): void {
     const deckTone = g.fill("hull", tone(L, paint.deck, up));
     const waistTone = g.fill("hull", tone(L, paint.deck, up, 0.35));
     for (const [a, b] of levels) {
+      // A flush deck over the waist (the Trinidad's) has no waist level.
+      if (b - a < 0.3) continue;
       const ys = along(a, b, 0.4);
       const pts = g.pts([
         ...ys.map((x): V3 => [x, deckY(x), inner(x)]),

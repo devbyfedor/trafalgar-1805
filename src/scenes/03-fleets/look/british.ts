@@ -237,3 +237,198 @@ export const BRITISH_74: LookType = {
   },
   paint: BRITISH_PAINT,
 };
+
+// ---- The British 64 -------------------------------------------------------
+
+/**
+ * The British 64, for the Agamemnon, the Africa and the Polyphemus (forms/
+ * sixty-four.md): the Ardent class (Slade, on the lines of the captured
+ * Fougueux), measured on three Admiralty draughts and the Polyphemus's own
+ * plans: 160 ft by 44 ft 4 in (48.8 × 13.5 m), 0.86 of the Victory both
+ * ways; 13 ports a side on each gun deck at a pitch of 3.4 m, lids below
+ * and open squares above (the 1775 model); the lower sills at +1.50 m and
+ * the upper at +3.54 m, the waist's top at +4.72 m; a short poop, the
+ * quarterdeck to 0.455 L, the waist open to 0.75 L; the French 74's
+ * tumblehome over a sharper bottom; a flat stern with its upper tier an
+ * open gallery behind a balustrade, roofed by the poop; Steel's 64-gun
+ * spars (1794).
+ */
+export const BRITISH_64: LookType = {
+  id: "british-64",
+  label: "British 64 (the Ardent class)",
+  spec: buildSpec(
+    {
+      id: "british-64-look",
+      name: "British 64",
+      nation: "britain",
+      guns: 64,
+      decks: 2,
+      seed: 1781,
+      length: 48.8,
+      waterline: 48.1,
+      draught: 5.8,
+      sternOverhang: 2.9,
+      stemOverhang: 1.5,
+      sheer: { lowX: 27, riseAft: 1.2, riseFwd: 0.8 },
+      // The waist's top +4.72 m; the quarterdeck's side +5.3 at its break,
+      // +6.1 at 0.24 L, +7.15 over the AP; the forecastle's +5.45 (item 3).
+      rail: { y: 4.72, riseAft: 1.4, riseFwd: 0.5 },
+      forecastle: { endX: 36.5, rail: 0.62 },
+      quarterdeck: { startX: 22.2, rail: 0.53 },
+      poop: { startX: 8.8, rail: 0.8 },
+      tiers: [
+        {
+          id: "lower",
+          ports: 13,
+          sill: 1.5,
+          port: [0.96, 0.83],
+          first: 3.35,
+          last: 44.3,
+          band: [0.08, 0.28, 0.28],
+          rise: { riseAft: 0.4, riseFwd: 0.3 },
+        },
+        {
+          id: "upper",
+          ports: 13,
+          sill: 3.54,
+          port: [0.83, 0.77],
+          first: 1.8,
+          last: 42.6,
+          band: [0.05, 0.26, 0.2],
+          rise: { riseAft: 0.4, riseFwd: 0.3 },
+          open: "all",
+        },
+        {
+          id: "quarterdeck",
+          ports: 6,
+          sill: 5.55,
+          port: [0.68, 0.58],
+          first: 3.7,
+          last: 18.6,
+          xs: [3.7, 6.5, 9.9, 12.8, 15.7, 18.6],
+          rise: { riseAft: 1.4, riseFwd: 0.5 },
+        },
+        {
+          id: "forecastle",
+          ports: 2,
+          sill: 4.95,
+          port: [0.66, 0.55],
+          first: 38.3,
+          last: 42.5,
+          rise: { riseAft: 1.4, riseFwd: 0.5 },
+        },
+      ],
+      wales: [
+        [-0.2, 1.2],
+        [2.45, 0.8],
+      ],
+      gallery: {
+        startX: -1.7,
+        endX: 1.9,
+        bottom: 3.0,
+        top: 7.2,
+        tiers: 2,
+        lights: 3,
+      },
+      // The Polyphemus's figure from about +2.9 to +5.6 m; the knee 3.5 to
+      // 4.5 m before the stem; a flat bulkhead above the head (item 9).
+      head: { length: 4.2, figureBase: 2.9, figureTop: 5.6, rails: 3 },
+      beakhead: { x: 47.3, bottom: 5.0 },
+      hawse: [
+        [48.3, 2.4],
+        [48.9, 2.3],
+      ],
+      channels: {
+        fore: [4.72, 38.6, 44.6],
+        main: [4.72, 14.8, 22.0],
+        mizzen: [5.9, 3.0, 8.4],
+      },
+      cathead: { x: 47.0, y: 5.9 },
+      boats: { startX: 24.5, endX: 33.5, rise: 0.45 },
+      sternTiers: 2,
+      lanterns: 3,
+    },
+    {
+      // Steel 1794, the 64-gun column (item 12).
+      tables: {
+        fore: {
+          lower: 27.3,
+          topmast: 16.2,
+          topgallant: 8.1,
+          yards: { course: 24.2, topsail: 17.5, topgallant: 10.5, royal: 8.7 },
+        },
+        main: {
+          lower: 30.8,
+          topmast: 17.8,
+          topgallant: 8.9,
+          yards: { course: 27.5, topsail: 19.9, topgallant: 11.9, royal: 9.8 },
+        },
+        mizzen: {
+          lower: 26.2,
+          topmast: 13.3,
+          topgallant: 6.6,
+          yards: { course: 17.5, topsail: 13.2, topgallant: 8.8 },
+        },
+      },
+      // Measured (item 11); heels as the Mars's, for her draught (a licence).
+      places: {
+        fore: { x: 43.5, deckY: 3.0, heelY: -3.7, rakeDeg: 0.5 },
+        main: { x: 21.3, deckY: 3.0, heelY: -3.9, rakeDeg: 2 },
+        mizzen: { x: 7.7, deckY: 5.1, heelY: -3.0, rakeDeg: 3.5 },
+      },
+      bowsprit: {
+        heelX: 48.9,
+        heelY: 5.3,
+        steeveDeg: 31,
+        length: 18.4 * 0.75,
+        diameter: 0.74,
+        jibBoom: [13.3, 4.8],
+        flyingJibBoom: [13.1, 6.0],
+      },
+      // Steel's rules for 1805: the driver boom 19.9 m, the gaff 12.4 m.
+      spanker: {
+        gaffThroatY: 19.6,
+        gaffLength: 12.4,
+        boomY: 7.9,
+        boomLength: 19.9,
+      },
+    },
+  ),
+  /** The Ardent class's section and plan (items 6, 7). */
+  form: {
+    beam: 13.5,
+    section: [
+      [0, 1],
+      [1.2, 1],
+      [1.5, 0.99],
+      [2.1, 0.96],
+      [2.8, 0.91],
+      [3.4, 0.855],
+      [4.05, 0.81],
+      [4.75, 0.77],
+      [7.5, 0.72],
+    ],
+    middle: [0.4, 0.72],
+    bowFullWater: 2.0,
+    bowFull: 2.4,
+    runFull: 1.6,
+    sternShare: 0.7,
+    bulwark: 1.5,
+  },
+  /**
+   * Flat: a lower tier of seven lights; the upper tier an open gallery at
+   * the quarterdeck behind a balustrade, roofed by the poop (item 8; low
+   * for 1805).
+   */
+  stern: {
+    tiers: [
+      { y0: 3.8, y1: 4.8, lights: 7 },
+      { y0: 5.7, y1: 6.9, lights: 7, balcony: true },
+    ],
+    counter: [2.3, 3.6],
+    lanterns: 3,
+    name: true,
+    galleryOut: 0.8,
+  },
+  paint: BRITISH_PAINT,
+};

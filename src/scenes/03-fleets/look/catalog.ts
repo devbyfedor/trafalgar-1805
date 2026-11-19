@@ -1,4 +1,4 @@
-import { BRITISH_74 } from "./british";
+import { BRITISH_64, BRITISH_74 } from "./british";
 import {
   BRITISH_APPROACH,
   BRITISH_DAWN,
@@ -18,7 +18,7 @@ import {
 import { FRENCH_80 } from "./french80";
 import { inPaint, type PaintKind, SPANISH_PAINT } from "./paints";
 import { type Nation, ROSTER } from "./roster";
-import { SPANISH_74 } from "./spanish";
+import { SPANISH_64, SPANISH_74 } from "./spanish";
 import {
   SPANISH_DAWN,
   SPANISH_FORENOON,
@@ -105,6 +105,12 @@ export const CATALOG: Entry[] = [
     moments: BRITISH_TWO_DECK,
   },
   {
+    id: "british-64",
+    type: BRITISH_64,
+    side: "british",
+    moments: BRITISH_TWO_DECK,
+  },
+  {
     id: "french-74",
     type: FRENCH_74,
     side: "allied",
@@ -121,6 +127,13 @@ export const CATALOG: Entry[] = [
   {
     id: "spanish-74",
     type: SPANISH_74,
+    side: "allied",
+    moments: SPANISH,
+    paints: ["works-red", "double", "black"],
+  },
+  {
+    id: "spanish-64",
+    type: SPANISH_64,
     side: "allied",
     moments: SPANISH,
     paints: ["works-red", "double", "black"],

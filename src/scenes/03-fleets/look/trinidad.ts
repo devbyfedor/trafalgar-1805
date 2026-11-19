@@ -84,14 +84,16 @@ const TRINIDAD_HULL: LookType = {
       sternOverhang: 4.5,
       stemOverhang: 2.2,
       sheer: { lowX: 31, riseAft: 1.3, riseFwd: 1.1 },
-      // The fourth tier's bulwark along the waist about +8.8 m; the
-      // quarterdeck's and forecastle's rails +9.3 to +9.5 m, stepping up at
-      // the waist's ends; the poop rail +10.6 m at its fore end; the
-      // taffrail +12.9 m (item 4).
-      rail: { y: 8.8, riseAft: 1.4, riseFwd: 0.6 },
-      quarterdeck: { startX: 0.42 * L4, rail: 0.6 },
-      forecastle: { endX: 0.68 * L4, rail: 0.52 },
-      poop: { startX: 11.6, rail: 1.17 },
+      // The fourth tier's bulwark on the side platforms along the waist
+      // about +8.8 m; the quarterdeck rail about +9.5 m and the forecastle's
+      // +9.3 m, stepping up from it with scrolls; the poop rail +10.3 m at
+      // its fore end, rising aft; the taffrail about +12.5 m (item 4). The
+      // poop to the mizzen, the quarterdeck to 0.46 L, the waist's opening
+      // between the side platforms to 0.74 L (item 6).
+      rail: { y: 8.8, riseAft: 1.8, riseFwd: 0.6 },
+      quarterdeck: { startX: 0.46 * L4, rail: 0.7 },
+      forecastle: { endX: 0.74 * L4, rail: 0.35 },
+      poop: { startX: 10.8, rail: 0.63 },
       tiers: [
         {
           id: "lower",
@@ -158,19 +160,20 @@ const TRINIDAD_HULL: LookType = {
         tiers: 3,
         lights: 3,
       },
-      // A great white figure group about 5 m tall, leaning out with the
-      // head (item 10, ruling R3).
-      head: { length: 6.0, figureBase: 5.0, figureTop: 10.2, rails: 3 },
+      // A great white figure group, about 6 m from +3.5 to +9.4 m, leaning
+      // out with the head (item 10, ruling R3).
+      head: { length: 6.0, figureBase: 3.8, figureTop: 9.4, rails: 3 },
       beakhead: { x: 59.6, bottom: 7.6 },
       hawse: [
         [60.6, 4.6],
         [61.2, 4.45],
       ],
-      // Above the fourth tier's ports, at the top of the side (item 11).
+      // The main and fore channels at the foot of the fourth tier's ports,
+      // the mizzen's at the top of the side by the poop (item 11).
       channels: {
-        fore: [8.85, 46.0, 56.2],
-        main: [8.85, 14.5, 27.0],
-        mizzen: [9.6, 4.0, 12.6],
+        fore: [7.6, 45.3, 54.5],
+        main: [7.6, 19.4, 26.3],
+        mizzen: [9.6, 3.2, 10.6],
       },
       cathead: { x: 59.0, y: 10.1 },
       boats: { startX: 28.5, endX: 39.5, rise: 0.5 },
@@ -185,11 +188,12 @@ const TRINIDAD_HULL: LookType = {
         main: scaled(VICTORY.main, 1.04),
         mizzen: scaled(VICTORY.mizzen, 1.04),
       },
-      // Measured on the plan's stumps, upright ("en candela"; item 12).
+      // Measured on the plan, each at the fore end of its channel, upright
+      // ("en candela"; item 12).
       places: {
-        fore: { x: 55.2, deckY: 7.3, heelY: -5.8, rakeDeg: -0.3 },
-        main: { x: 26.1, deckY: 7.3, heelY: -5.9, rakeDeg: 0 },
-        mizzen: { x: 11.6, deckY: 9.4, heelY: -4.6, rakeDeg: 0 },
+        fore: { x: 55.1, deckY: 7.3, heelY: -5.8, rakeDeg: -0.3 },
+        main: { x: 26.6, deckY: 7.3, heelY: -5.9, rakeDeg: 0 },
+        mizzen: { x: 10.8, deckY: 9.4, heelY: -4.6, rakeDeg: 0 },
       },
       // Steeved 28° on the plan; 7/11 of the main mast by the Spanish rule,
       // three quarters of it outboard (item 12).
@@ -230,8 +234,8 @@ const TRINIDAD_HULL: LookType = {
       [6.8, 0.76],
       [7.3, 0.75],
       [8.2, 0.74],
-      [8.8, 0.72],
-      [12.5, 0.68],
+      [8.8, 0.73],
+      [12.5, 0.69],
     ],
     middle: [0.51, 0.68],
     bowFullWater: 2.6,
@@ -242,15 +246,15 @@ const TRINIDAD_HULL: LookType = {
   },
   /**
    * The stern face is on neither plan: Spanish three-decker practice, a
-   * flat raked stern, three tiers of lights at the second, third and fourth
-   * tiers' levels, an open balcony at the foot of the upper two, the
-   * counter below (item 9; low for the face).
+   * flat raked stern, a closed tier of lights and above it two tiers of
+   * about eight, fronted by the two open balconies (stern walks) the 1796
+   * plan's details show, the counter below (item 9; low for the face).
    */
   stern: {
     tiers: [
-      { y0: 4.5, y1: 5.6, lights: 12 },
-      { y0: 6.7, y1: 7.7, lights: 13, balcony: true },
-      { y0: 8.7, y1: 9.7, lights: 13, balcony: true },
+      { y0: 4.5, y1: 5.6, lights: 9 },
+      { y0: 6.7, y1: 7.7, lights: 8, balcony: true },
+      { y0: 8.7, y1: 9.7, lights: 8, balcony: true },
     ],
     counter: [2.6, 4.1],
     lanterns: 3,

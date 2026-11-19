@@ -1,7 +1,6 @@
 import { buildSpec } from "./build";
 import { BRITISH_DAWN, BRITISH_FORENOON, BRITISH_PAINT } from "./fleet";
 import { FRENCH_DAWN, FRENCH_FORENOON, FRENCH_PAINT } from "./french";
-import { paintKind } from "./paints";
 import type { LookType, Moment } from "./types";
 
 /**
@@ -276,7 +275,9 @@ const CUTTER_SPEC = buildSpec(
         first: 3.1,
         last: 18.0,
         xs: [3.1, 6.9, 11.2, 15.7, 18.0],
-        band: [0.1, 0.05, 0],
+        // The bulwark yellow ochre, its ports dark in it, the cap rail
+        // black (the 1810 print; ruling R7).
+        band: [0.3, 0.1, 0],
         open: "all",
         rise: { riseAft: 0.35, riseFwd: 0.25 },
       },
@@ -371,12 +372,14 @@ export const BRITISH_CUTTER: LookType = {
     name: false,
     galleryOut: 0,
   },
-  // All black outside (her model of 1805), white inside the bulwarks.
+  // Black, with a yellow-ochre band along the bulwark and the ports dark
+  // in it, the transom yellow, white inside the bulwarks (the 1810 print;
+  // ruling R7; her model of 1805 all black is the alternative).
   paint: {
-    ...paintKind(BRITISH_PAINT, CUTTER_SPEC, "black"),
+    ...BRITISH_PAINT,
     inboard: "#d8d2c4",
-    sternGround: BRITISH_PAINT.hull,
-    sternTrim: "#3a3633",
+    sternGround: BRITISH_PAINT.band,
+    sternTrim: BRITISH_PAINT.hull,
   },
   figure: { kind: "none" },
   gaffs: [
@@ -467,10 +470,10 @@ const BRIG_SPEC = buildSpec(
     decks: 2,
     seed: 1801,
     length: 29.57,
-    waterline: 28.2,
+    waterline: 28.5,
     draught: 3.74,
     sternOverhang: 1.2,
-    stemOverhang: 1.0,
+    stemOverhang: 0.7,
     sternpostRakeDeg: 8,
     // The wale's lower edge: +0.37 m at its low point, +0.73 at the AP,
     // +1.06 at 0.94 L.
@@ -518,7 +521,7 @@ const BRIG_SPEC = buildSpec(
       fore: [1.6, 21.2, 24.8],
       main: [1.4, 6.9, 11.8],
     },
-    cathead: { x: 28.4, y: 2.9 },
+    cathead: { x: 29.2, y: 3.1 },
     // One boat on the main hatch, between the masts (a licence).
     boats: { startX: 13.6, endX: 18.0, rise: -0.45 },
     sternTiers: 1,
@@ -550,8 +553,8 @@ const BRIG_SPEC = buildSpec(
     },
     // Measured on the sheer and the deck plan (item 11).
     places: {
-      fore: { x: 24.7, deckY: 0.82, heelY: -2.9, rakeDeg: 0 },
-      main: { x: 11.55, deckY: 0.82, heelY: -3.0, rakeDeg: 5.5 },
+      fore: { x: 24.7, deckY: 1.4, heelY: -2.15, rakeDeg: 0 },
+      main: { x: 11.55, deckY: 0.85, heelY: -2.5, rakeDeg: 5.4 },
     },
     // 12.82 m, three quarters outboard, steeved about 20°; the jib-boom
     // 9.05; the flying jib-boom by Steel's rule for ships (licences).

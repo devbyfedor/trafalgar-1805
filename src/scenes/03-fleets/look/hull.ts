@@ -112,6 +112,34 @@ function sideItems(g: Gfx, side: 1 | -1): void {
       g.fill("hull", tone(L, paint.hull, h.normal(xm, yTop - 0.5, side))),
     );
     wash(ctx, poly, grad, 0.6);
+    // Before its colour comes in, the black side is the engraver's: close
+    // strokes along the sheer and a crossing set, as dark as the paint.
+    const bare = 1 - g.colour.hull;
+    if (bare > 0.01) {
+      const rng = g.rng(`eng${side}`);
+      const sheerAngle =
+        Math.atan2(hi[1] - lo[1], hi[0] - lo[0]) * (180 / Math.PI) + 90;
+      hatch(
+        ctx,
+        poly,
+        sheerAngle,
+        Math.max(1.3, k * 0.22),
+        g.pen(0.5),
+        L.ink,
+        0.85 * bare,
+        rng,
+      );
+      hatch(
+        ctx,
+        poly,
+        sheerAngle + 62,
+        Math.max(1.6, k * 0.3),
+        g.pen(0.4),
+        L.ink,
+        0.55 * bare,
+        rng,
+      );
+    }
     ctx.save();
     trace(ctx, poly);
     ctx.clip();

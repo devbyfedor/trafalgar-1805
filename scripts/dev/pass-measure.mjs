@@ -1,0 +1,534 @@
+// The measurements of A3 part 1 (the owner's order of 19 November 2026,
+// step 5) on the fleet pass lab (/lab/fleet-pass/): scene 3's drawings
+// prepared in workers, on scene 2's chart at dawn, along the test flight.
+// Run on a labs build (`npm run build:labs`, a production build) served
+// with node_modules/.bin/serve and confirmed by served.mjs; on a quiet
+// machine, no helper running. Development only.
+//   node scripts/dev/pass-measure.mjs <out.json>
+// BASE (http://127.0.0.1:4180), MODE (a comma list of bench, prep, scroll,
+// fly, vram; all by default), W, H, S (1280, 720, 1.5), QUALITY (0),
+// POINTS (the bench's p list), SPEEDS ("300,800" CSS px a second).
+//
+// bench: at each point the chart's own frames (benchFrames: GPU p95, CPU
+//   p95), warm (every drawing the view wants ready) and cold (the drawings
+//   forgotten first, so they are drawn and put on the GPU while it times);
+//   and the drawings' layer A/B (its mesh drawn on even frames only).
+// prep: from nothing at each point, the time until every drawing the frame
+//   wants is ready and shown.
+// scroll: a reader's wheel through Lenis at each speed, forward over the
+//   flight and back: the page's frames (interval, main thread, the chart's
+//   GPU, long tasks) and every ship each frame (`__pass.record`): a ship
+//   vanished (in the frame, meant to show, neither glyph nor drawing at
+//   half), a drawing's jerk (her place or size against her own, second
+//   differences), the drawings' handovers.
+// fly: the fly-to to a ship and back, warm and cold: the glide's length,
+//   when her large drawing was ready.
+// vram: the atlas's storage and its cells in use; the GPU process's memory
+//   by the Windows counters, with the drawings and without (?nosprites).
+import { execFileSync } from "node:child_process";
+import { writeFile } from "node:fs/promises";
+import { chromium } from "@playwright/test";
+
+const base = process.env.BASE ?? "http://127.0.0.1:4180";
+const [out] = process.argv.slice(2);
+if (!out) {
+  console.log("usage: node scripts/dev/pass-measure.mjs <out.json>");
+  process.exit(1);
+}
+const W = Number(process.env.W ?? 1280);
+const H = Number(process.env.H ?? 720);
+const S = Number(process.env.S ?? 1.5);
+const QUALITY = process.env.QUALITY ?? "0";
+const MODES = new Set(
+  (process.env.MODE ?? "bench,prep,scroll,fly,vram").split(","),
+);
+const POINTS = (
+  process.env.POINTS ?? "0.12,0.2,0.27,0.35,0.41,0.6,0.66,0.72,0.8,0.88,0.95"
+)
+  .split(",")
+  .map(Number);
+const SPEEDS = (process.env.SPEEDS ?? "300,800").split(",").map(Number);
+const LATE_MS = 25;
+const SKIP = 6;
+
+const quantile = (v, q) => {
+  if (!v.length) return Number.NaN;
+  const s = [...v].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.floor(q * s.length))];
+};
+const f2 = (v) => (Number.isFinite(v) ? v.toFixed(2) : "-");
+
+/** The page's frames, recorded from before its scripts run (as road-bench.mjs). */
+function frameRecorder() {
+  const rec = {
+    on: false,
+    t0: 0,
+    t1: 0,
+    frames: [],
+    longTasks: [],
+    loafs: [],
+    gl: null,
+    ext: null,
+    query: null,
+    queryFrame: -1,
+    pending: [],
+  };
+  window.__frames = rec;
+  const channel = new MessageChannel();
+  channel.port1.onmessage = (e) => {
+    const f = rec.frames[e.data];
+    if (f) f.cpu = performance.now() - f.start;
+  };
+  const collect = () => {
+    const { gl, ext } = rec;
+    if (!gl || !ext || !rec.pending.length) return;
+    const lost = gl.getParameter(ext.GPU_DISJOINT_EXT);
+    while (rec.pending.length) {
+      const [query, k] = rec.pending[0];
+      if (!lost && !gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE))
+        break;
+      if (!lost && rec.frames[k])
+        rec.frames[k].gpu = gl.getQueryParameter(query, gl.QUERY_RESULT) / 1e6;
+      gl.deleteQuery(query);
+      rec.pending.shift();
+    }
+  };
+  const close = () => {
+    if (!rec.query) return;
+    rec.gl.endQuery(rec.ext.TIME_ELAPSED_EXT);
+    rec.pending.push([rec.query, rec.queryFrame]);
+    rec.query = null;
+  };
+  let lastTs = Number.NaN;
+  const tick = (ts) => {
+    requestAnimationFrame(tick);
+    collect();
+    if (!rec.on) {
+      lastTs = Number.NaN;
+      return;
+    }
+    const start = performance.now();
+    const i = rec.frames.length;
+    rec.frames.push({
+      ts,
+      dt: ts - lastTs,
+      start,
+      y: window.scrollY,
+      cpu: Number.NaN,
+      gpu: Number.NaN,
+    });
+    lastTs = ts;
+    channel.port2.postMessage(i);
+    if (rec.gl && rec.ext) {
+      close();
+      rec.query = rec.gl.createQuery();
+      rec.queryFrame = i;
+      rec.gl.beginQuery(rec.ext.TIME_ELAPSED_EXT, rec.query);
+      rec.gl.flush();
+    }
+  };
+  requestAnimationFrame(tick);
+  const observe = (type, push) => {
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) push(entry);
+      }).observe({ type, buffered: true });
+    } catch {}
+  };
+  observe("longtask", (e) =>
+    rec.longTasks.push({ start: e.startTime, duration: e.duration }),
+  );
+  observe("long-animation-frame", (e) =>
+    rec.loafs.push({
+      start: e.startTime,
+      duration: e.duration,
+      blocking: e.blockingDuration ?? 0,
+    }),
+  );
+  rec.start = () => {
+    const canvas = document.querySelector("[data-layer=chart] canvas");
+    const gl = canvas?.getContext("webgl2") ?? null;
+    rec.gl = gl;
+    rec.ext = gl?.getExtension("EXT_disjoint_timer_query_webgl2") ?? null;
+    rec.frames = [];
+    rec.pending = [];
+    rec.query = null;
+    rec.t0 = performance.now();
+    rec.on = true;
+    return rec.ext !== null;
+  };
+  rec.stop = () => {
+    rec.on = false;
+    rec.t1 = performance.now();
+    if (rec.gl && rec.ext) {
+      close();
+      rec.gl.flush();
+    }
+  };
+}
+
+const browser = await chromium.launch({ channel: "chromium" });
+const context = await browser.newContext({
+  viewport: { width: W, height: H },
+  deviceScaleFactor: S,
+});
+await context.addInitScript(frameRecorder);
+const errors = [];
+async function open(extra = "") {
+  const page = await context.newPage();
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.goto(`${base}/lab/fleet-pass/?quality=${QUALITY}${extra}`);
+  await page.waitForFunction(() => window.__pass?.ready === true, null, {
+    timeout: 240_000,
+  });
+  await page.waitForTimeout(1500);
+  return page;
+}
+const page = await open();
+const renderer = await page.evaluate(() => {
+  const gl = document
+    .querySelector("[data-layer=chart] canvas")
+    ?.getContext("webgl2");
+  const ext = gl?.getExtension("WEBGL_debug_renderer_info");
+  return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "?";
+});
+console.log(`renderer: ${renderer}; ${W}x${H} at ${S}, quality ${QUALITY}`);
+const result = { renderer, base, W, H, S, quality: QUALITY };
+const settle = async (p) => {
+  let calm = 0;
+  for (let k = 0; k < 600 && calm < 15; k++) {
+    await p.waitForTimeout(50);
+    const s = await p.evaluate(() => window.__pass.sprites);
+    calm = s && s.queued === 0 && s.inFlight === 0 ? calm + 1 : 0;
+  }
+};
+
+if (MODES.has("bench")) {
+  console.log(
+    "\nbench: the chart's own frames (benchFrames), ms\n    p  warm: GPU med  p95  max | CPU med  p95  max || cold: GPU p95  max | CPU p95  max | drawn uploads || A/B sprites: GPU p95 with/without",
+  );
+  result.bench = [];
+  for (const p of POINTS) {
+    const warm = await page.evaluate(
+      ([q, k]) => window.__pass.bench(k, q, undefined, false),
+      [p, 60 + SKIP],
+    );
+    const ab = await page.evaluate(
+      ([q, k]) => window.__pass.bench(k, q, "ship-sprites", false),
+      [p, 120 + SKIP],
+    );
+    const s0 = await page.evaluate(() => ({ ...window.__pass.sprites }));
+    const cold = await page.evaluate(
+      (q) => window.__pass.bench(90, q, undefined, true),
+      p,
+    );
+    const s1 = await page.evaluate(() => ({ ...window.__pass.sprites }));
+    const g = warm.gpu.slice(SKIP);
+    const c = warm.cpu.slice(SKIP);
+    const abWith = ab.gpu.slice(SKIP).filter((_, i) => (i + SKIP) % 2 === 0);
+    const abWithout = ab.gpu.slice(SKIP).filter((_, i) => (i + SKIP) % 2 === 1);
+    const row = {
+      p,
+      warm: {
+        gpuMedian: quantile(g, 0.5),
+        gpuP95: quantile(g, 0.95),
+        gpuMax: Math.max(...g),
+        cpuMedian: quantile(c, 0.5),
+        cpuP95: quantile(c, 0.95),
+        cpuMax: Math.max(...c),
+      },
+      cold: {
+        gpuP95: quantile(cold.gpu, 0.95),
+        gpuMax: Math.max(...cold.gpu),
+        cpuP95: quantile(cold.cpu, 0.95),
+        cpuMax: Math.max(...cold.cpu),
+        drawn: s1.drawn - s0.drawn,
+        uploads: s1.uploads - s0.uploads,
+        maxUploadMs: s1.maxUploadMs,
+      },
+      ab: {
+        withP95: quantile(abWith, 0.95),
+        withoutP95: quantile(abWithout, 0.95),
+      },
+      disjoint: warm.disjoint + cold.disjoint,
+    };
+    result.bench.push(row);
+    console.log(
+      `${p.toFixed(2).padStart(5)}  ${f2(row.warm.gpuMedian).padStart(6)} ${f2(row.warm.gpuP95).padStart(5)} ${f2(row.warm.gpuMax).padStart(5)} | ${f2(row.warm.cpuMedian).padStart(5)} ${f2(row.warm.cpuP95).padStart(5)} ${f2(row.warm.cpuMax).padStart(5)} || ${f2(row.cold.gpuP95).padStart(5)} ${f2(row.cold.gpuMax).padStart(5)} | ${f2(row.cold.cpuP95).padStart(5)} ${f2(row.cold.cpuMax).padStart(5)} | ${String(row.cold.drawn).padStart(4)} ${String(row.cold.uploads).padStart(4)} || ${f2(row.ab.withP95)} / ${f2(row.ab.withoutP95)}`,
+    );
+  }
+  await settle(page);
+}
+
+if (MODES.has("prep")) {
+  console.log(
+    "\nprep: from nothing, until the frame's drawings are all ready and shown",
+  );
+  result.prep = [];
+  for (const p of POINTS) {
+    const r = await page.evaluate((q) => window.__pass.prep(q), p);
+    result.prep.push({ p, ...r });
+    console.log(
+      `${p.toFixed(2).padStart(5)}: ${r.ms.toFixed(0)} ms, ${r.frames} frames (worst ${r.worstFrameMs.toFixed(1)} ms), ${r.drawn} drawings; cells ${r.cells.join("/")}`,
+    );
+  }
+}
+
+function analyse(rec, dpr) {
+  const { frames, stride, head, ship, data } = rec;
+  const n = (stride - head) / ship;
+  const at = (k, i, f) => data[k * stride + head + i * ship + f];
+  let vanished = 0;
+  let yields = 0;
+  let handIn = 0;
+  let handOut = 0;
+  let jerks = 0;
+  let sizeJerks = 0;
+  let maxMove = 0;
+  let maxSize = 0;
+  const examples = [];
+  for (let i = 0; i < n; i++) {
+    for (let k = 1; k < frames; k++) {
+      const inF = at(k, i, 8);
+      const g = at(k, i, 0);
+      const d = at(k, i, 1);
+      const lay = at(k, i, 9);
+      const pres = 1 - (1 - g) * (1 - d);
+      const gp = at(k - 1, i, 0);
+      const dp = at(k - 1, i, 1);
+      const presPrev = 1 - (1 - gp) * (1 - dp);
+      if (dp < 0.5 && d >= 0.5) handIn++;
+      if (dp >= 0.5 && d < 0.5) handOut++;
+      if (inF && pres < 0.5 && (lay >= 0.5 || dp >= 0.5)) {
+        vanished++;
+        if (examples.length < 12)
+          examples.push({ frame: k, ship: i, g, d, lay, presPrev });
+      } else if (inF && pres < 0.5 && presPrev >= 0.5) yields++;
+      if (
+        k + 1 < frames &&
+        inF &&
+        d >= 0.5 &&
+        dp >= 0.5 &&
+        at(k + 1, i, 1) >= 0.5
+      ) {
+        const h = Math.max(1, at(k, i, 4));
+        const ox = (j) => at(j, i, 2) - at(j, i, 5);
+        const oy = (j) => at(j, i, 3) - at(j, i, 6);
+        const ddx = ox(k + 1) - 2 * ox(k) + ox(k - 1);
+        const ddy = oy(k + 1) - 2 * oy(k) + oy(k - 1);
+        const move = Math.hypot(ddx, ddy) / h;
+        const r = (j) =>
+          Math.log(Math.max(1, at(j, i, 4)) / Math.max(1, at(j, i, 7)));
+        const size = Math.abs(r(k + 1) - 2 * r(k) + r(k - 1));
+        maxMove = Math.max(maxMove, move);
+        maxSize = Math.max(maxSize, size);
+        if (move > 0.1) jerks++;
+        if (size > 0.05) sizeJerks++;
+      }
+    }
+  }
+  void dpr;
+  return {
+    frames,
+    vanished,
+    yields,
+    handIn,
+    handOut,
+    jerks,
+    sizeJerks,
+    maxMove,
+    maxSize,
+    examples,
+  };
+}
+
+if (MODES.has("scroll")) {
+  result.scroll = [];
+  const vh = await page.evaluate(() => window.innerHeight);
+  const dpr = await page.evaluate(() => window.devicePixelRatio);
+  const from = Number(process.env.FROM ?? 0.04);
+  const to = Number(process.env.TO ?? 0.98);
+  const y0 = await page.evaluate((q) => window.__pass.scrollFor(q), from);
+  const y1 = await page.evaluate((q) => window.__pass.scrollFor(q), to);
+  console.log(
+    `\nscroll: the wheel through Lenis from p ${from} to ${to} (${((y1 - y0) / vh).toFixed(2)} screens) and back`,
+  );
+  console.log(
+    "  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished, yields, handovers in/out, jerks place/size (max)",
+  );
+  for (const speed of SPEEDS) {
+    for (const [dir, a, b] of [
+      ["fwd", y0, y1],
+      ["back", y1, y0],
+    ]) {
+      await page.evaluate((y) => {
+        if (window.__lenis)
+          window.__lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo(0, y);
+      }, a);
+      await page.waitForTimeout(2500);
+      await settle(page);
+      await page.mouse.move(W / 2, H / 2);
+      await page.evaluate(() => window.__pass.record(true, 9000));
+      const gpu = await page.evaluate(() => window.__frames.start());
+      const sign = Math.sign(b - a);
+      let left = Math.abs(b - a);
+      const STEP_MS = 50;
+      const each = (speed * STEP_MS) / 1000;
+      const t0 = Date.now();
+      while (left > 0.5) {
+        const d = Math.min(each, left);
+        await page.mouse.wheel(0, sign * d * dpr);
+        left -= d;
+        await page.waitForTimeout(STEP_MS);
+      }
+      const secs = (Date.now() - t0) / 1000;
+      await page.waitForTimeout(1500);
+      const run = await page.evaluate(async () => {
+        const rec = window.__frames;
+        rec.stop();
+        for (let i = 0; i < 60 && rec.pending.length; i++)
+          await new Promise((r) => requestAnimationFrame(r));
+        const within = (e) => e.start >= rec.t0 && e.start <= rec.t1;
+        return {
+          frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu]),
+          longTasks: rec.longTasks.filter(within),
+          loafs: rec.loafs.filter(within),
+        };
+      });
+      const ships = await page.evaluate(() => window.__pass.record(false));
+      const sp = await page.evaluate(() => ({ ...window.__pass.sprites }));
+      const dt = run.frames.map((f) => f[0]).filter(Number.isFinite);
+      const cpu = run.frames.map((f) => f[1]).filter(Number.isFinite);
+      const g = run.frames.map((f) => f[2]).filter(Number.isFinite);
+      const a2 = analyse(ships, dpr);
+      const row = {
+        speed,
+        dir,
+        seconds: secs,
+        gpuTimer: gpu,
+        frames: run.frames.length,
+        intervalMedian: quantile(dt, 0.5),
+        intervalP95: quantile(dt, 0.95),
+        intervalMax: Math.max(...dt),
+        late: dt.filter((v) => v > LATE_MS).length,
+        mainMedian: quantile(cpu, 0.5),
+        mainP95: quantile(cpu, 0.95),
+        mainMax: Math.max(...cpu),
+        gpuMedian: quantile(g, 0.5),
+        gpuP95: quantile(g, 0.95),
+        gpuMax: g.length ? Math.max(...g) : Number.NaN,
+        longTasks: run.longTasks.length,
+        longest: run.longTasks.length
+          ? Math.max(...run.longTasks.map((t) => t.duration))
+          : 0,
+        loafWorst: run.loafs.length
+          ? Math.max(...run.loafs.map((t) => t.blocking))
+          : 0,
+        ships: a2,
+        sprites: sp,
+      };
+      result.scroll.push(row);
+      console.log(
+        `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}); ${secs.toFixed(1)} s; drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
+      );
+      if (a2.examples.length)
+        console.log(
+          `     vanish examples: ${JSON.stringify(a2.examples.slice(0, 4))}`,
+        );
+    }
+  }
+}
+
+if (MODES.has("fly")) {
+  result.fly = [];
+  const FLIES = (
+    process.env.FLIES ??
+    "0.38:victory,0.41:victory,0.72:santisima-trinidad,0.62:formidable,0.88:principe-de-asturias"
+  ).split(",");
+  console.log("\nfly: the glide to her and back (about a second each)");
+  for (const spec of FLIES) {
+    const [ps, id] = spec.split(":");
+    for (const cold of [false, true]) {
+      await page.evaluate((q) => window.__pass.jump(q), Number(ps));
+      await page.waitForTimeout(800);
+      await settle(page);
+      if (cold) await page.evaluate(() => window.__pass.clear());
+      const r = await page.evaluate((s) => window.__pass.flyTo(s), id);
+      await page.waitForTimeout(500);
+      const view = await page.evaluate((s) => window.__pass.view(s), id);
+      const back = await page.evaluate(() => window.__pass.flyBack());
+      result.fly.push({ p: Number(ps), id, cold, ...r, view, back });
+      console.log(
+        `  ${id.padEnd(22)} p ${ps} ${cold ? "cold" : "warm"}: glide ${r.ms.toFixed(0)} ms, her large drawing ready at ${r.readyMs.toFixed(0)} ms, ready at the end: ${r.readyAtEnd}, her truck ${(r.truckPx / S).toFixed(0)} CSS px; back ${back.ms.toFixed(0)} ms`,
+      );
+    }
+  }
+}
+
+function gpuProcessMemory() {
+  if (process.platform !== "win32") return null;
+  try {
+    const pid = browser.process?.()?.pid;
+    const ps = `
+$all = Get-CimInstance Win32_Process
+$gpu = $all | Where-Object { $_.CommandLine -like '*--type=gpu-process*' -and $_.CommandLine -like '*ms-playwright*' } | Select-Object -First 1
+if (-not $gpu) { 'none'; exit }
+$c = Get-Counter -Counter "\\GPU Process Memory(pid_$($gpu.ProcessId)*)\\Dedicated Usage","\\GPU Process Memory(pid_$($gpu.ProcessId)*)\\Shared Usage" -ErrorAction SilentlyContinue
+$d = ($c.CounterSamples | Where-Object { $_.Path -like '*dedicated*' } | Measure-Object -Property CookedValue -Sum).Sum
+$s = ($c.CounterSamples | Where-Object { $_.Path -like '*shared*' } | Measure-Object -Property CookedValue -Sum).Sum
+"$($gpu.ProcessId) $d $s"`;
+    void pid;
+    const outp = execFileSync("powershell", ["-NoProfile", "-Command", ps], {
+      encoding: "utf8",
+    }).trim();
+    if (outp === "none") return null;
+    const [gpid, ded, sh] = outp.split(/\s+/);
+    return {
+      pid: Number(gpid),
+      dedicatedMB: Number(ded) / 1048576,
+      sharedMB: Number(sh) / 1048576,
+    };
+  } catch (e) {
+    return { error: String(e?.message ?? e) };
+  }
+}
+
+if (MODES.has("vram")) {
+  const p = Number(process.env.VRAM_P ?? 0.72);
+  await page.evaluate((q) => window.__pass.jump(q), p);
+  await settle(page);
+  await page.waitForTimeout(1000);
+  const withSprites = gpuProcessMemory();
+  const s = await page.evaluate(() => ({
+    sprites: { ...window.__pass.sprites },
+    gpuMB: window.__pass.stats.gpuMB,
+  }));
+  await page.close();
+  const bare = await open("&nosprites");
+  await bare.evaluate((q) => window.__pass.jump(q), p);
+  await bare.waitForTimeout(2500);
+  const without = gpuProcessMemory();
+  const sb = await bare.evaluate(() => window.__pass.stats.gpuMB);
+  result.vram = {
+    p,
+    withSprites,
+    without,
+    chartGpuMB: s.gpuMB,
+    chartGpuMBWithout: sb,
+    sprites: s.sprites,
+  };
+  console.log(
+    `\nvram at p ${p}: the atlas ${s.sprites.atlasMB} MB allocated, cells in use ${s.sprites.cellsUsed.join("/")} (48/96/192/432); the chart's estimate ${s.gpuMB} MB (without the drawings ${sb} MB); the GPU process (Windows counters): with ${withSprites ? JSON.stringify(withSprites) : "-"}, without ${without ? JSON.stringify(without) : "-"}`,
+  );
+}
+
+await writeFile(out, JSON.stringify(result, null, 1));
+if (errors.length)
+  console.log(
+    `page errors:\n  ${[...new Set(errors)].slice(0, 10).join("\n  ")}`,
+  );
+await browser.close();

@@ -155,6 +155,8 @@ const DEG = Math.PI / 180;
  */
 const FINE_PX = 36;
 const FINE_RATE = 20;
+/** The id of a ship's held choice (`update`): never a key, never a step's. */
+const HELD = -1000;
 /** Scene 2's glyph cell (glyphs/atlas.ts, FOOT): its waterline over the cell's foot, in cell heights. */
 const GLYPH_FOOT = 1 / 12;
 
@@ -785,11 +787,30 @@ export class ShipSprites implements ChartLayer {
       const ax = gx + (v.sx - gx) * g;
       const ay = gy + (v.sy - gy) * g;
       this.sizeView(v, this.truckM[i] * sDisp);
-      const big = own >= hA * 0.8;
+      // Where her glyph is laid out of sight (a lesser ship yields to
+      // another on screen, scene 2's rule), her drawing stays down to a
+      // smaller size rather than hand her back to nothing.
+      const yielded =
+        link && link.marks[i] >= 0
+          ? link.glyphs.drawn.alpha[link.marks[i]] < 0.5
+          : false;
+      const from = yielded ? hA * 0.55 : hA;
+      const big = own >= from * 0.8;
       if (big) this.wantView(i, v, dep, -own);
-      const ready = big && this.readyWeights(i, v, dep, this.w4, this.refs);
+      let ready = big && this.readyWeights(i, v, dep, this.w4, this.refs);
       this.complete[i] = ready && this.wasComplete ? 1 : 0;
-      const want = ready && own >= hA ? 1 : 0;
+      // Not ready at her bearing yet (the eye turning about her faster than
+      // the painters draw): she keeps what she shows until it is.
+      let held = false;
+      if (!ready && big && this.drawAlpha[i] > 0.001 && this.holdable(i, v)) {
+        for (let k = 0; k < 4; k++) {
+          this.refs[k] = this.curRefs[i * 4 + k];
+          this.w4[k] = this.curW[i * 4 + k];
+        }
+        ready = true;
+        held = true;
+      }
+      const want = ready && own >= from ? 1 : 0;
       const da = this.drawAlpha[i];
       if (want > da) this.drawAlpha[i] = Math.min(1, da + dt * 4);
       else if (want < da) {
@@ -800,7 +821,8 @@ export class ShipSprites implements ChartLayer {
       // She grows only once wholly in; she shrinks back with the eye.
       const gt =
         want > 0 && this.drawAlpha[i] >= 0.999 ? smooth(hA, hB, own) : 0;
-      this.grow[i] = gt > g ? Math.min(gt, g + dt * 2.5) : gt;
+      this.grow[i] =
+        gt > g ? Math.min(gt, g + dt * 2.5) : Math.max(gt, g - dt * 2.5);
       // The glyph goes out under her once she is wholly in and growing; it
       // comes back at once whenever she is not.
       this.glyphAlpha[i] =
@@ -830,7 +852,9 @@ export class ShipSprites implements ChartLayer {
       // comes in over the last one, which then goes out under it.
       let refs = this.refs;
       let w = this.w4;
-      let id = -1 - dep;
+      // A held choice is a choice of its own: the fresh one crosses over it.
+      const id0 = held ? HELD : -1 - dep;
+      let id = id0;
       const focus = i === this.focusShip;
       if (
         (v.truckPx >= FINE_PX && this.turnRate[i] < FINE_RATE) ||
@@ -920,6 +944,45 @@ export class ShipSprites implements ChartLayer {
     st.workMs = ps.workMs;
     st.maxWorkMs = ps.maxMs;
     st.frameMs = performance.now() - t0;
+  }
+
+  /**
+   * Can she keep what she showed last frame: every drawing of it still on
+   * the GPU, and the nearest of them within three coarse bins of her bearing?
+   */
+  private holdable(i: number, v: View): boolean {
+    let any = false;
+    let near = 360;
+    for (let k = 0; k < 4; k++) {
+      const sp = this.curRefs[i * 4 + k];
+      if (!sp || this.curW[i * 4 + k] <= 0) continue;
+      if (!sp.cell || !sp.ready) return false;
+      any = true;
+      const b = unpackKey(sp.key, this.parts).bearing * BEARING_UNIT;
+      let d = Math.abs(b - v.bearing);
+      if (d > 180) d = 360 - d;
+      near = Math.min(near, d);
+    }
+    return any && near <= 3 * BEARING_STEP;
+  }
+
+  /** The key of ship i's own-bearing drawing as an eye at `eye` (world km, `fov`) will see her. */
+  fineKeyAt(i: number, eye: Vector3, fov: number): number {
+    const v = this.scratch;
+    const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
+    this.viewOf(i, eye, pxPerRadian, null, v);
+    return this.fineKey(i, v, v.dep);
+  }
+
+  /** Is this drawing on the GPU? */
+  isReady(key: number): boolean {
+    return this.sprites.get(key)?.ready === true;
+  }
+
+  /** The key of the one drawing ship i shows, or -1 if she shows a mix or none. */
+  shownKey(i: number): number {
+    const id = this.shownId[i];
+    return id >= 0 ? id : -1;
   }
 
   /** Is a drawing's key at her depression step and within three of her fine steps of her bearing? */

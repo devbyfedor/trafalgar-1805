@@ -193,6 +193,7 @@ export function FleetPassLab() {
           toEye: new Vector3(),
           toTarget: new Vector3(),
           readyAt: -1,
+          key: -1,
           done: null as null | ((r: FlyResult) => void),
         };
         const eye = new Vector3();
@@ -226,11 +227,7 @@ export function FleetPassLab() {
             chart.setView(eye, target, 40);
             if (sprites && !fly.back) {
               sprites.prefetchShip(fly.i, fly.toEye, 40);
-              if (
-                fly.readyAt < 0 &&
-                sprites.complete[fly.i] &&
-                sprites.dispTruck[fly.i] > 300
-              )
+              if (fly.readyAt < 0 && sprites.isReady(fly.key))
                 fly.readyAt = performance.now();
             }
           } else chart.fly(rig, p);
@@ -283,8 +280,8 @@ export function FleetPassLab() {
                 ms: (performance.now() / 1000 - fly.t0) * 1000,
                 readyMs: fly.readyAt < 0 ? -1 : fly.readyAt - fly.t0 * 1000,
                 readyAtEnd: sprites
-                  ? sprites.complete[fly.i] === 1 &&
-                    sprites.dispTruck[fly.i] > 300
+                  ? sprites.isReady(fly.key) &&
+                    sprites.shownKey(fly.i) === fly.key
                   : false,
                 truckPx: sprites ? sprites.dispTruck[fly.i] : 0,
                 drawAlpha: sprites ? sprites.drawAlpha[fly.i] : 0,
@@ -452,6 +449,7 @@ export function FleetPassLab() {
               fly.fromTarget.copy(chart.target);
               flyView(ship, side, LATITUDE, 40, fly.toEye, fly.toTarget);
               sprites.prefetchShip(i, fly.toEye, 40);
+              fly.key = sprites.fineKeyAt(i, fly.toEye, 40);
               window.__lenis?.stop();
               fly.i = i;
               fly.back = false;

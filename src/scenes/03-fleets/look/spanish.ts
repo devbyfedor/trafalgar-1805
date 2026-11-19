@@ -414,3 +414,223 @@ export const SPANISH_64: LookType = {
   },
   paint: SPANISH_PAINT,
 };
+
+// ---- The Spanish 80 -------------------------------------------------------
+
+/** The French 80's masting (Forfait's Auguste, scaled; forms/eighty.md item 13). */
+const F80_MASTS = {
+  fore: { lower: 32.3, topmast: 21.8, topgallant: 14.2, head: 3.9 },
+  main: { lower: 35.4, topmast: 21.8, topgallant: 14.2, head: 4.2 },
+  mizzen: { lower: 24.0, topmast: 14.5, topgallant: 11.1, head: 2.9 },
+} as const;
+
+/**
+ * The Neptuno and the Argonauta, Retamosa's 80, measured on his own plan of
+ * the two ships (forms/eighty.md items 17–25): 55.72 m between the rabbets
+ * and 15.04 m moulded; 15 ports a side below and 16 above, seven on the
+ * quarterdeck, none on the forecastle; the lower sills at +1.79 m, the
+ * upper at +3.8 m, the waist's top at +5.3 m, about 0.5 m lower than the
+ * French 80 all along; a poop to 0.23 L, the quarterdeck to 0.405 L, the
+ * waist open to 0.70 L; less tumblehome than the French (0.82 at the rail)
+ * and a finer bow; quarter galleries of two tiers, with open galleries
+ * before both tiers of the stern seen edge-on in the profile. No Spanish
+ * masting was found: the French 80's, the masts scaled by the moulded
+ * breadth (0.985) and the yards by the length (0.94), a licence.
+ */
+const MK = 0.985;
+const YK = 0.94;
+
+export const SPANISH_80: LookType = {
+  id: "spanish-80",
+  label: "Spanish 80 (Retamosa's Neptuno)",
+  spec: buildSpec(
+    {
+      id: "spanish-80-look",
+      name: "Spanish 80",
+      nation: "spain",
+      guns: 80,
+      decks: 2,
+      seed: 1795,
+      length: 55.72,
+      waterline: 55.0,
+      draught: 7.0,
+      sternOverhang: 3.1,
+      stemOverhang: 2.0,
+      // The heavy wale about 0.8 m above the water amidships, sweeping up
+      // aft; the lower sills 2.25 m at the aftmost port and 1.9 m at the
+      // foremost against 1.79 m amidships (item 18).
+      sheer: { lowX: 28, riseAft: 1.3, riseFwd: 0.8 },
+      rail: { y: 5.3, riseAft: 0.5, riseFwd: 0.6 },
+      forecastle: { endX: 39.0, rail: 0.85 },
+      quarterdeck: { startX: 22.6, rail: 1.15 },
+      poop: { startX: 12.8, rail: 2.45 },
+      tiers: [
+        {
+          id: "lower",
+          ports: 15,
+          sill: 1.79,
+          port: [1.07, 0.9],
+          first: 4.6,
+          last: 50.9,
+          band: [0.08, 0.3, 0.3],
+          rise: { riseAft: 0.52, riseFwd: 0.2 },
+        },
+        {
+          id: "upper",
+          ports: 16,
+          sill: 3.8,
+          port: [0.92, 0.75],
+          first: 3.0,
+          last: 52.5,
+          band: [0.06, 0.26, 0.2],
+          rise: { riseAft: 0.52, riseFwd: 0.2 },
+          // As the Spanish 74's (the 1785 model, Berlinguero): open squares.
+          open: "all",
+        },
+        {
+          id: "quarterdeck",
+          ports: 7,
+          sill: 5.85,
+          port: [0.7, 0.6],
+          first: 1.3,
+          last: 21.1,
+          rise: { riseAft: 0.5, riseFwd: 0.6 },
+        },
+      ],
+      wales: [
+        [0.8, 0.85],
+        [2.85, 0.85],
+      ],
+      gallery: {
+        startX: -2.8,
+        endX: 0.6,
+        bottom: 3.4,
+        top: 8.2,
+        tiers: 2,
+        lights: 3,
+      },
+      // Three curved headrails with stanchions, a small figure on the knee
+      // (item 24).
+      head: { length: 5.6, figureBase: 4.0, figureTop: 6.4, rails: 3 },
+      beakhead: { x: 53.9, bottom: 5.25 },
+      hawse: [
+        [54.8, 3.4],
+        [55.4, 3.25],
+      ],
+      channels: {
+        fore: [5.45, 39.2, 48.8],
+        main: [5.65, 12.8, 25.9],
+        mizzen: [6.1, 2.9, 9.1],
+      },
+      cathead: { x: 53.2, y: 6.9 },
+      boats: { startX: 26.0, endX: 35.6, rise: 0.5 },
+      sternTiers: 2,
+      lanterns: 3,
+    },
+    {
+      tables: {
+        fore: {
+          lower: F80_MASTS.fore.lower * MK,
+          topmast: F80_MASTS.fore.topmast * MK,
+          topgallant: F80_MASTS.fore.topgallant * MK,
+          heads: { lower: F80_MASTS.fore.head * MK, topmast: 2.6 * MK },
+          pole: 3.9 * MK,
+          yards: {
+            course: 30.6 * YK,
+            topsail: 23.1 * YK,
+            topgallant: 14.6 * YK,
+            royal: 10.2 * YK,
+          },
+        },
+        main: {
+          lower: F80_MASTS.main.lower * MK,
+          topmast: F80_MASTS.main.topmast * MK,
+          topgallant: F80_MASTS.main.topgallant * MK,
+          heads: { lower: F80_MASTS.main.head * MK, topmast: 2.6 * MK },
+          pole: 3.9 * MK,
+          yards: {
+            course: 33.3 * YK,
+            topsail: 23.1 * YK,
+            topgallant: 14.6 * YK,
+            royal: 10.2 * YK,
+          },
+        },
+        mizzen: {
+          lower: F80_MASTS.mizzen.lower * MK,
+          topmast: F80_MASTS.mizzen.topmast * MK,
+          topgallant: F80_MASTS.mizzen.topgallant * MK,
+          heads: { lower: F80_MASTS.mizzen.head * MK, topmast: 1.7 * MK },
+          pole: 3.0 * MK,
+          yards: {
+            course: 21.0 * YK,
+            topsail: 15.3 * YK,
+            topgallant: 10.0 * YK,
+          },
+        },
+      },
+      // Measured on the plan, the lower masts upright (item 24); the steps
+      // as the French 80's (a licence).
+      places: {
+        fore: { x: 49.4, deckY: 3.3, heelY: -4.8, rakeDeg: 0 },
+        main: { x: 24.45, deckY: 3.3, heelY: -5.1, rakeDeg: 0 },
+        mizzen: { x: 9.4, deckY: 5.3, heelY: 1.1, rakeDeg: 0.5 },
+      },
+      bowsprit: {
+        heelX: 55.6,
+        heelY: 5.9,
+        steeveDeg: 32,
+        length: 20.9 * 0.75 * YK,
+        diameter: 0.88,
+        jibBoom: [15.8 * YK, 5.4],
+        flyingJibBoom: [12.6 * YK, 6.4],
+      },
+      spanker: {
+        gaffThroatY: 20.8,
+        gaffLength: 14.4 * YK,
+        boomY: 9.0,
+        boomLength: 23.1 * YK,
+      },
+    },
+  ),
+  /** Retamosa's section and plan (items 21, 22). */
+  form: {
+    beam: 15.4,
+    section: [
+      [0, 1],
+      [1.0, 1],
+      [1.8, 0.975],
+      [2.0, 0.965],
+      [2.4, 0.945],
+      [2.8, 0.915],
+      [3.2, 0.885],
+      [3.6, 0.865],
+      [4.0, 0.845],
+      [4.4, 0.835],
+      [4.8, 0.83],
+      [5.3, 0.82],
+      [8.0, 0.78],
+    ],
+    middle: [0.43, 0.6],
+    bowFullWater: 2.5,
+    bowFull: 2.6,
+    runFull: 1.7,
+    sternShare: 0.7,
+    bulwark: 1.45,
+  },
+  /**
+   * Two tiers, an open gallery before each, seen edge-on in the profile
+   * (item 23, low); the lights a tier across the stern not shown: seven, as
+   * the Spanish 74's (a licence).
+   */
+  stern: {
+    tiers: [
+      { y0: 4.45, y1: 5.5, lights: 7, balcony: true },
+      { y0: 6.85, y1: 7.6, lights: 7, balcony: true },
+    ],
+    counter: [2.6, 3.9],
+    lanterns: 3,
+    name: false,
+    galleryOut: 0.85,
+  },
+  paint: SPANISH_PAINT,
+};

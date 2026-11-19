@@ -70,12 +70,12 @@ const SANTA_ANA_HULL: HullFigures = {
   sheer: { lowX: 29, riseAft: 1.15, riseFwd: 0.95 },
   // The waist's top +8.3 m; the quarterdeck rail +9.5 at its fore end,
   // rising steadily to +10.85 at the stern; the taffrail +11.65; the
-  // forecastle rail +8.95 to +9.3 (item 4). The poop a light open rail
-  // over the after part (low): a short rise to the taffrail.
+  // forecastle rail +8.95 to +9.3 (item 4). The poop's light open rail,
+  // about 0.5 m over the quarterdeck's, from the taffrail to 6.9 m (item 6).
   rail: { y: 8.3, riseAft: 1.17, riseFwd: 0.55 },
   quarterdeck: { startX: 0.43 * L3, rail: 1.2 },
   forecastle: { endX: 0.71 * L3, rail: 0.55 },
-  poop: { startX: 6.7, rail: 1.6 },
+  poop: { startX: 6.9, rail: 1.7 },
   tiers: [
     {
       id: "lower",
@@ -112,15 +112,15 @@ const SANTA_ANA_HULL: HullFigures = {
     {
       id: "quarterdeck",
       ports: 8,
-      sill: 8.75,
+      sill: 8.5,
       port: [0.7, 0.62],
       first: -0.7,
       last: 22.5,
-      rise: { riseAft: 1.17, riseFwd: 0.55 },
+      rise: { riseAft: 0.75, riseFwd: 0.55 },
     },
   ],
   wales: [
-    [0.45, 1.55],
+    [0.45, 1.15],
     [3.3, 0.9],
     [5.4, 0.9],
   ],
@@ -134,9 +134,9 @@ const SANTA_ANA_HULL: HullFigures = {
     tiers: 3,
     lights: 3,
   },
-  // A crowned rampant lion, full length, about 5.8 m tall from +4.0 m to
-  // +9.8 m, its fore side 5.4 m before the stem (item 10).
-  head: { length: 5.6, figureBase: 4.6, figureTop: 9.6, rails: 3 },
+  // A crowned rampant lion, full length, about 5.5 m tall from +4.3 m to
+  // +9.7 m, its fore side 5.3 m before the stem (item 10).
+  head: { length: 5.3, figureBase: 4.3, figureTop: 9.7, rails: 3 },
   beakhead: { x: 0.94 * L3, bottom: 7.0 },
   hawse: [
     [57.6, 4.2],
@@ -144,8 +144,8 @@ const SANTA_ANA_HULL: HullFigures = {
   ],
   // Above the third tier's ports; the mizzen's higher (item 11).
   channels: {
-    fore: [7.45, 41.4, 51.0],
-    main: [7.45, 12.7, 24.9],
+    fore: [7.3, 41.4, 51.0],
+    main: [7.3, 12.7, 24.9],
     mizzen: [8.2, 2.9, 10.0],
   },
   cathead: { x: 53.6, y: 9.4 },
@@ -160,12 +160,14 @@ const SANTA_ANA_HULL: HullFigures = {
  * same yard), measured, drawn at the class's 210 pies (58.5 m), 16.55 m
  * extreme: 15, 16 and 16 ports a side and eight on the quarterdeck, none on
  * the forecastle; the third tier open squares; the quarterdeck rail rising
- * to the stern with no step for a poop; fuller than the 74s up to the
- * upper deck, falling in to 0.75 at the waist rail; a flat stern under a
- * great horseshoe arch, two tiers of lights, an open balcony at the foot
- * of the upper; quarter galleries of three tiers; a crowned lion. No
- * Spanish masting was found: the Victory's spar table scaled by the
- * breadths' ratio, 1.05, the mizzen as the Victory's (a licence).
+ * to the stern, a poop's light rail over the after part; fuller than the
+ * 74s up to the upper deck, falling in to 0.75 at the waist rail; a flat
+ * stern under a great horseshoe arch, three tiers of lights, an open
+ * balcony at the foot
+ * of each of the upper two; quarter galleries of three tiers; a crowned
+ * lion. No Spanish masting was found: the Victory's spar table scaled from
+ * the trucks in Berlinguero's broadside, 1.05 for the main and fore and
+ * 0.96 for the mizzen (a licence).
  */
 export const SPANISH_THREE_DECKER: LookType = {
   id: "spanish-three-decker",
@@ -174,7 +176,7 @@ export const SPANISH_THREE_DECKER: LookType = {
     tables: {
       fore: scaled(VICTORY.fore, 1.05),
       main: scaled(VICTORY.main, 1.05),
-      mizzen: scaled(VICTORY.mizzen, 1.0),
+      mizzen: scaled(VICTORY.mizzen, 0.96),
     },
     // Measured on the stumps (item 12); upright; the steps as the
     // Victory's for her draught (a licence).
@@ -224,14 +226,16 @@ export const SPANISH_THREE_DECKER: LookType = {
     bulwark: 1.6,
   },
   /**
-   * Two tiers of lights under the great arch: the lower (middle-deck level)
-   * twelve bays, the upper (upper-deck level, the general's cabin) thirteen,
-   * an open balcony at its foot (item 9; medium-low for the balcony).
+   * Three tiers of lights under the great arch, at the middle deck, the
+   * upper deck and the quarterdeck (twelve, thirteen and eleven bays), an
+   * open balcony with a balustrade at the foot of each of the upper two
+   * (item 9: Berlinguero's plate of a 112; medium-low for the balconies).
    */
   stern: {
     tiers: [
       { y0: 5.0, y1: 6.3, lights: 12 },
       { y0: 7.6, y1: 8.7, lights: 13, balcony: true },
+      { y0: 9.6, y1: 10.5, lights: 11, balcony: true },
     ],
     counter: [2.9, 4.6],
     lanterns: 3,
@@ -243,18 +247,21 @@ export const SPANISH_THREE_DECKER: LookType = {
 
 // ---- The Rayo ---------------------------------------------------------------
 
-const LR = 55.0;
+const LR = 54.3;
 
 /**
  * The Rayo (item 14 and F): built at Havana in 1749 as an 80-gun two-decker
  * of the Gaztañeta era, given a third tier at La Carraca in 1804 by decking
  * her waist between the quarterdeck and the forecastle ("castillo y
- * alcázar corridos, formando una tercera batería"): about 55 m by 15.8 m;
- * 15 and 16 lidded ports a side on her two old gun decks and 16 small ones
- * along the whole of the new third tier, with no waist; carronades on the
- * roundhouse. Her own heights and form were not found: the Santa Ana
- * class's at 0.94 in length and the heights a little lower, the third tier
- * flush from stern to bow (a licence, low for the look).
+ * alcázar corridos, formando una tercera batería"): 54.3 m by 16.25 m
+ * (her twin the Fénix's British measure); 15 and 16 lidded ports a side on
+ * her two old gun decks and 16 small ones along the whole of the new third
+ * tier, with no waist; a raised poop with carronades. Her heights from her
+ * twin's draught of 1780 (the lower sills +1.8 m, the upper +4.1 m, the poop
+ * rail +9.3 to +10.3 m), the third tier's sills about +6.3 m and its rail
+ * about +7.5 m (a licence, low for the look); the Santa Ana class's section
+ * and plan; the twin's stern (one open balcony, a lower tier of seven
+ * lights); the rig the type's at 0.98: a short, high, three-tiered ship.
  */
 export const RAYO: LookType = {
   id: "rayo",
@@ -271,28 +278,28 @@ export const RAYO: LookType = {
       draught: 7.0,
       sternOverhang: 4.0,
       // Flush from the stern to the forecastle's front: no waist.
-      rail: { y: 8.0, riseAft: 1.0, riseFwd: 0.6 },
+      rail: { y: 7.5, riseAft: 1.0, riseFwd: 0.6 },
       quarterdeck: { startX: 0.5 * LR, rail: 0 },
       forecastle: { endX: 0.5 * LR, rail: 0 },
-      poop: { startX: 8.5, rail: 1.4 },
+      poop: { startX: 0.23 * LR, rail: 1.46 },
       tiers: [
         {
           id: "lower",
           ports: 15,
-          sill: 2.1,
+          sill: 1.8,
           port: [0.95, 0.85],
           first: 4.2,
-          last: 48.4,
+          last: 48.0,
           band: [0.08, 0.32, 0.3],
           rise: SILL3,
         },
         {
           id: "middle",
           ports: 16,
-          sill: 4.25,
+          sill: 4.1,
           port: [0.88, 0.78],
           first: 2.4,
-          last: 50.0,
+          last: 49.6,
           band: [0.06, 0.3, 0.25],
           rise: SILL3,
         },
@@ -300,9 +307,9 @@ export const RAYO: LookType = {
           id: "upper",
           ports: 16,
           sill: 6.3,
-          port: [0.72, 0.62],
+          port: [0.72, 0.6],
           first: 1.2,
-          last: 49.6,
+          last: 49.2,
           band: [0.05, 0.26, 0.2],
           rise: SILL3,
           open: "all",
@@ -325,9 +332,9 @@ export const RAYO: LookType = {
     },
     {
       tables: {
-        fore: scaled(VICTORY.fore, 1.0),
-        main: scaled(VICTORY.main, 1.0),
-        mizzen: scaled(VICTORY.mizzen, 0.95),
+        fore: scaled(VICTORY.fore, 1.05 * 0.98),
+        main: scaled(VICTORY.main, 1.05 * 0.98),
+        mizzen: scaled(VICTORY.mizzen, 0.96 * 0.98),
       },
       places: {
         fore: { x: 0.889 * LR, deckY: 6.0, heelY: -5.0, rakeDeg: 0.5 },
@@ -352,7 +359,7 @@ export const RAYO: LookType = {
     },
   ),
   form: {
-    beam: 15.9,
+    beam: 16.25,
     section: [
       [0, 1],
       [1.3, 1],
@@ -375,8 +382,8 @@ export const RAYO: LookType = {
   },
   stern: {
     tiers: [
-      { y0: 4.9, y1: 6.1, lights: 10 },
-      { y0: 7.3, y1: 8.3, lights: 11, balcony: true },
+      { y0: 4.7, y1: 5.8, lights: 7 },
+      { y0: 7.0, y1: 8.0, lights: 9, balcony: true },
     ],
     counter: [2.8, 4.5],
     lanterns: 3,

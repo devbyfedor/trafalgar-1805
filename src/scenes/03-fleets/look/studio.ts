@@ -1,4 +1,4 @@
-import { CATALOG, entryOf, HEADING, LIT_SIDE } from "./catalog";
+import { CATALOG, entryOf, HEADING, LIT_SIDE, shipLook } from "./catalog";
 import { drawShip, type ShipView } from "./draw";
 import { LIGHTS } from "./light";
 import { lookFor } from "./math";
@@ -72,14 +72,19 @@ declare global {
 }
 
 export function viewFor(c: StudioCell): ShipView {
-  const e = entryOf(c.type);
-  const type = c.paint ? inPaint(e.type, c.paint) : e.type;
+  // A catalogue id, or a ship of the roster in her own drawing and paint.
+  const ship = CATALOG.some((e) => e.id === c.type) ? null : shipLook(c.type);
+  const e = ship?.entry ?? entryOf(c.type);
+  const side = ship?.side ?? e.side;
+  const moments = ship?.moments ?? e.moments;
+  const base = ship?.type ?? e.type;
+  const type = c.paint ? inPaint(e.type, c.paint) : base;
   const hour = c.hour === "approach" ? "forenoon" : c.hour;
-  const heading = c.heading ?? HEADING[e.side][hour];
-  const bearing = c.bearing ?? LIT_SIDE[e.side][hour];
+  const heading = c.heading ?? HEADING[side][hour];
+  const bearing = c.bearing ?? LIT_SIDE[side][hour];
   return {
     type,
-    moment: e.moments[c.hour],
+    moment: moments[c.hour],
     light: LIGHTS[hour],
     heading,
     look: lookFor(heading, bearing),

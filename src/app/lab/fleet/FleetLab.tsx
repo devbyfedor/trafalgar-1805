@@ -21,6 +21,7 @@ import {
 import {
   anchorOf,
   drawShip,
+  extentOf,
   type ShipView,
 } from "@/scenes/03-fleets/look/draw";
 import {
@@ -309,6 +310,9 @@ export function FleetLab() {
               ((VICTORY_1805.hull.waterlineLength / 2 - victory.x) * k) / 1.5,
             top: cell.y(0) + (victory.y * k) / 1.5,
             width: (victory.width * k) / 1.5,
+            // Cut at her waterline, as the drawings are.
+            height: (-victory.y * k) / 1.5,
+            overflow: "hidden",
           }}
         >
           <ShipOfTheLine
@@ -354,11 +358,14 @@ function Caption({
   const name =
     setup.view === "against" ||
     setup.view === "compare" ||
-    setup.view === "lineup"
+    setup.view === "lineup" ||
+    setup.view === "heads"
       ? "the types"
       : setup.view === "line"
         ? "the fleets as painted"
-        : typeOf(setup.entry, setup.paint).label;
+        : setup.view === "ships"
+          ? "the ships named"
+          : typeOf(setup.entry, setup.paint).label;
   return (
     <div className="pointer-events-none absolute top-3 left-4 font-serif text-[13px] text-[#f3ead8]/85 leading-snug">
       <div>{name}</div>
@@ -479,7 +486,7 @@ function placements(
         y: cell.y(i + 1),
         pxPerM: s.pxPerM,
         // The type's name alone: the paint's would crowd the row.
-        label: e.type.label,
+        label: e.type.label.split(",")[0],
       });
     });
   } else if (
@@ -514,7 +521,7 @@ function placements(
     const rows = Math.ceil(ships.length / cols);
     const cellW = w / cols;
     // One scale: the longest hull with her bowsprit and boom inside a cell.
-    const pxPerM = param(q, "pxm") ?? (cellW * dpr * 0.86) / 82;
+    const pxPerM = param(q, "pxm") ?? (cellW * dpr * 0.9) / 82;
     ships.forEach((ship, i) => {
       const lk = shipLook(ship.id);
       if (!lk) return;
@@ -526,16 +533,19 @@ function placements(
         ship.station.place !== null
           ? `${ship.station.formation === "lee column" ? "L" : ""}${ship.station.place}. `
           : "";
+      const view: ShipView = {
+        type: lk.type,
+        moment: lk.moments[light],
+        light: lit,
+        heading: hd,
+        look: lookFor(hd, bearing),
+        depression: 3,
+      };
+      // Her drawing's extent (bowsprit to boom) centred in the cell.
+      const ext = extentOf(view, pxPerM);
       out.push({
-        view: {
-          type: lk.type,
-          moment: lk.moments[light],
-          light: lit,
-          heading: hd,
-          look: lookFor(hd, bearing),
-          depression: 3,
-        },
-        x: cellW * ((i % cols) + 0.5),
+        view,
+        x: cellW * ((i % cols) + 0.5) - (ext.left + ext.right) / 2 / dpr,
         y: 66 + ((h - 76) / rows) * (Math.floor(i / cols) + 0.8),
         pxPerM,
         label: `${where}${ship.name}`,
@@ -607,7 +617,7 @@ function placements(
       });
     });
   } else if (view === "heads") {
-    // Each type's head close (`?pxm=`, canvas px a metre; 21 by default),
+    // Each type's head close (`?pxm=`, canvas px a metre; 30 by default),
     // the figurehead on the cell's middle, on her lit side.
     const ids = (q.get("types") ?? "").split(",").filter(Boolean);
     const list = ids.length
@@ -617,7 +627,7 @@ function placements(
     const rows = Math.ceil(list.length / cols);
     const cw = w / cols;
     const ch = (h - 40) / rows;
-    const k = param(q, "pxm") ?? 21;
+    const k = param(q, "pxm") ?? 30;
     list.forEach((e, i) => {
       const t = sheetType(e);
       const hd = headingOf(e, light);

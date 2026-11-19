@@ -27,7 +27,7 @@ export const BRITISH_PAINT: LookPaint = {
   broadBand: null,
   portLid: V.portLid,
   copper: V.copper,
-  inboard: "#9a4630",
+  inboard: "#734535",
   deck: "#a99779",
   hammocks: "#d6cfbf",
   lowerMast: V.lowerMast,
@@ -42,7 +42,9 @@ export const BRITISH_PAINT: LookPaint = {
   sternTrim: V.sternTrim,
   glass: V.glass,
   figurehead: V.figurehead,
-  beakhead: V.beakhead,
+  // The beakhead bulkhead's blue (victory-hull.md, medium-low), as a
+  // print's restrained wash rather than scene 1's full colour.
+  beakhead: "#4b5d74",
   boats: ["#d9d4c7", "#c9a253", "#56603f"],
 };
 
@@ -50,15 +52,28 @@ export const BRITISH_THREE_DECKER: LookType = {
   id: "british-three-decker",
   label: "British three-decker (the Victory)",
   spec: VICTORY_1805,
+  /**
+   * Her breadths (docs/research/scene-03/ship-forms.md, items 12–14): the
+   * extreme 15.8 m at the main wale; about 0.75 of it at the upper deck and
+   * 0.7 at the top of the side; the deck's plan full from 0.42 to 0.76 of
+   * her length, 0.73 at the transom; the bow full at the deck, rounder at
+   * the water.
+   */
   form: {
     beam: 15.8,
-    breadthY: 2.3,
-    railShare: 0.78,
-    waterShare: 0.95,
-    middle: [0.3, 0.6],
-    bowFull: 2.4,
-    runFull: 1.5,
-    sternShare: 0.62,
+    section: [
+      [0, 0.985],
+      [2.3, 1],
+      [3.9, 0.9],
+      [5.5, 0.76],
+      [8.8, 0.71],
+      [13.4, 0.66],
+    ],
+    middle: [0.42, 0.76],
+    bowFullWater: 2.2,
+    bowFull: 4,
+    runFull: 1.6,
+    sternShare: 0.73,
     bulwark: 1.7,
   },
   stern: {
@@ -89,9 +104,16 @@ export const BRITISH_DAWN: Moment = {
   square: {},
   headsails: {},
   spanker: true,
-  studding: [{ mast: "fore", side: -1, sails: ["lower", "topmast", "topgallant"] }],
+  studding: [
+    { mast: "fore", side: -1, sails: ["lower", "topmast", "topgallant"] },
+  ],
   flags: [
-    { design: "vice-admiral-white", at: { kind: "masthead", mast: "fore" }, hoist: 3.6, fly: 5.4 },
+    {
+      design: "vice-admiral-white",
+      at: { kind: "masthead", mast: "fore" },
+      hoist: 3.6,
+      fly: 5.4,
+    },
   ],
   windTo: 100,
   portsOpen: false,
@@ -121,6 +143,11 @@ export const BRITISH_APPROACH: Moment = {
   flags: [
     ...BRITISH_FORENOON.flags,
     { design: "white-ensign", at: { kind: "gaffPeak" }, hoist: 5.6, fly: 10.4 },
-    { design: "union-flag", at: { kind: "stay", mast: "fore", along: 0.22 }, hoist: 2.3, fly: 3.3 },
+    {
+      design: "union-flag",
+      at: { kind: "stay", mast: "fore", along: 0.22 },
+      hoist: 2.3,
+      fly: 3.3,
+    },
   ],
 };

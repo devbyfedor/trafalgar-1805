@@ -117,14 +117,17 @@ export function broken(
     while (seg > 0) {
       const step = Math.min(seg, left);
       const t = step / seg;
-      const q: P2 = [from[0] + (p[0] - from[0]) * t, from[1] + (p[1] - from[1]) * t];
+      const q: P2 = [
+        from[0] + (p[0] - from[0]) * t,
+        from[1] + (p[1] - from[1]) * t,
+      ];
       if (on) ctx.lineTo(q[0], q[1]);
       seg -= step;
       left -= step;
       from = q;
       if (left <= 1e-6) {
         on = !on;
-        left = (on ? dash * (0.45 + rng() * 1.1) : gap * (0.4 + rng() * 1.2));
+        left = on ? dash * (0.45 + rng() * 1.1) : gap * (0.4 + rng() * 1.2);
         if (on) ctx.moveTo(q[0], q[1]);
       }
     }

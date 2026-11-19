@@ -1,4 +1,9 @@
-import type { HeadsailId, MastId, ShipSpec, YardId } from "@/components/ship/types";
+import type {
+  HeadsailId,
+  MastId,
+  ShipSpec,
+  YardId,
+} from "@/components/ship/types";
 
 /**
  * A type of ship as scene 3 draws her: scene 1's side elevation (a
@@ -12,15 +17,16 @@ import type { HeadsailId, MastId, ShipSpec, YardId } from "@/components/ship/typ
 export interface HullForm {
   /** Extreme breadth, m. */
   beam: number;
-  /** Height of the extreme breadth above the waterline (about the main wale). */
-  breadthY: number;
-  /** Half-breadth at the waist's rail as a share of the extreme (the tumblehome). */
-  railShare: number;
-  /** Half-breadth at the waterline, as a share of the extreme. */
-  waterShare: number;
+  /**
+   * The midship section: half-breadth as a share of the extreme, by height
+   * above the waterline (m), from the lowest to the highest; between the
+   * points it is interpolated (the tumblehome).
+   */
+  section: readonly (readonly [number, number])[];
   /** The parallel middle body: shares of the hull's length from the stern. */
   middle: readonly [number, number];
-  /** The bow's plan: a superellipse's exponent (2 round, higher fuller). */
+  /** The bow's plan at the waterline and at the rail: a superellipse's exponent (2 round, higher fuller). */
+  bowFullWater: number;
   bowFull: number;
   /** The run aft's plan exponent (lower is finer). */
   runFull: number;
@@ -102,6 +108,8 @@ export interface SquareState {
   reefs?: number;
   /** Shivering: set but lifting, its belly lost. */
   shiver?: boolean;
+  /** False: the yard is not crossed at all (sent down on deck). */
+  crossed?: boolean;
 }
 
 export type StuddingSail = "lower" | "topmast" | "topgallant";
@@ -135,7 +143,11 @@ export interface Moment {
   headsails: Partial<Record<HeadsailId, boolean>>;
   spanker: boolean;
   /** Studding sails: on which masts, on which sides (1 starboard, -1 port). */
-  studding: readonly { mast: MastId; side: 1 | -1; sails: readonly StuddingSail[] }[];
+  studding: readonly {
+    mast: MastId;
+    side: 1 | -1;
+    sails: readonly StuddingSail[];
+  }[];
   flags: readonly FlagShow[];
   /** Where the wind blows toward, degrees from north (it comes from the opposite). */
   windTo: number;

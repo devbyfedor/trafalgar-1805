@@ -15,17 +15,23 @@ import type { LookPaint, LookType, Moment } from "./types";
 /** Sané's 74: length 172 pieds (55.87 m) on the gun deck. */
 const LENGTH_SCALE = 55.87 / VICTORY_1805.hull.gunDeckLength;
 
-/** Heights of the rig: from her upper deck, by this share of the Victory's. */
-const RIG = 0.93;
+/**
+ * Heights of the rig: from her upper deck, the Victory's scaled by the
+ * breadths' ratio (0.94; ship-forms.md item 11: the French mast and yard
+ * lengths were not found, a licence).
+ */
+const RIG = 0.94;
 const DECK = 3.3;
-const QD_DECK = 5.6;
+const QD_DECK = 4.75;
+/** Masts by the model (ship-forms.md item 11), m from the aft perpendicular. */
+const MAST_X: Record<string, number> = { fore: 49.2, main: 24.6, mizzen: 10.1 };
 
 function mastOf(m: MastSpec, base: MastSpec): MastSpec {
   const deck = m.id === "mizzen" ? QD_DECK : DECK;
   const lift = (y: number) => deck + (y - base.deckY) * RIG;
   return {
     ...m,
-    x: base.x * LENGTH_SCALE,
+    x: MAST_X[m.id] ?? base.x * LENGTH_SCALE,
     deckY: deck,
     topY: lift(base.topY),
     lowerHeadY: lift(base.lowerHeadY),
@@ -42,10 +48,14 @@ function mastOf(m: MastSpec, base: MastSpec): MastSpec {
     yards: base.yards.map((y) => ({
       ...y,
       y: lift(y.y),
-      length: y.length * 0.95,
+      length: y.length * RIG,
       diameter: y.diameter * 0.93,
       sail: y.sail
-        ? { ...y.sail, set: true, drop: y.sail.drop ? y.sail.drop * RIG : undefined }
+        ? {
+            ...y.sail,
+            set: true,
+            drop: y.sail.drop ? y.sail.drop * RIG : undefined,
+          }
         : undefined,
     })),
     shroudsPerSide: Math.max(6, base.shroudsPerSide - 2),
@@ -70,53 +80,60 @@ function french74Spec(): ShipSpec {
     hull: {
       ...base.hull,
       gunDeckLength: 55.87,
-      waterlineLength: 55.4,
-      draught: 7.1,
+      waterlineLength: 55.05,
+      draught: 6.7,
       sternOverhang: 3.3,
       stemOverhang: 2.1,
-      sheer: { lowX: 27, aftX: 2, fwdX: 54.4 },
-      rail: { y: 6.3, riseAft: 0.7, riseFwd: 0.8 },
-      forecastle: { endX: 41.2, rail: 1.0 },
-      quarterdeck: { startX: 25.4, rail: 1.05 },
-      poop: { startX: 9.6, rail: 2.25 },
+      sheer: { lowX: 28, aftX: 2, fwdX: 54.2 },
+      rail: { y: 5.2, riseAft: 0.6, riseFwd: 0.8 },
+      // The decks by the 1789 model (ship-forms.md item 8): a poop over the
+      // after quarter, the quarterdeck to 0.53 L, the waist to 0.76 L.
+      forecastle: { endX: 42.5, rail: 1.15 },
+      quarterdeck: { startX: 29.6, rail: 1.15 },
+      poop: { startX: 14.0, rail: 2.3 },
       copperAbove: 0.35,
     },
+    // Ports (ship-forms.md item 7): 15 a side on each gun deck, the upper
+    // deck's without lids as the model has them; about four a side on the
+    // quarterdeck and the forecastle. The lower sill by Roberts's "height of
+    // the lower battery", 1.78 m.
     gunDecks: [
       {
         id: "lower",
-        portsPerSide: 14,
-        sill: { y: 1.72, ...sheer },
-        port: { width: 1.0, height: 0.92 },
-        firstX: 5.9,
-        lastX: 48.4,
+        portsPerSide: 15,
+        sill: { y: 1.78, ...sheer },
+        port: { width: 0.98, height: 0.9 },
+        firstX: 4.6,
+        lastX: 50.1,
         band: { below: 0.08, above: 0.3, taper: 0.3 },
       },
       {
         id: "upper",
         portsPerSide: 15,
         sill: { y: 3.92, ...sheer },
-        port: { width: 0.86, height: 0.8 },
-        firstX: 4.3,
-        lastX: 50.3,
-        band: { below: 0.05, above: 0.28, taper: 0.2 },
+        port: { width: 0.84, height: 0.78 },
+        firstX: 5.0,
+        lastX: 50.6,
+        band: { below: 0.05, above: 0.26, taper: 0.2 },
+        openPorts: Array.from({ length: 15 }, (_, i) => i),
       },
       {
         id: "quarterdeck",
-        portsPerSide: 6,
-        sill: { y: 6.25, riseAft: 1.6, riseFwd: 1.6 },
-        port: { width: 0.72, height: 0.64 },
-        firstX: 4.2,
-        lastX: 22.4,
-        xs: [4.2, 7.8, 11.5, 15.1, 18.8, 22.4],
+        portsPerSide: 4,
+        sill: { y: 5.45, riseAft: 1.4, riseFwd: 1.4 },
+        port: { width: 0.7, height: 0.62 },
+        firstX: 16.6,
+        lastX: 27.4,
+        xs: [16.6, 20.2, 23.8, 27.4],
       },
       {
         id: "forecastle",
-        portsPerSide: 2,
-        sill: { y: 6.3, riseAft: 1.6, riseFwd: 1.9 },
-        port: { width: 0.72, height: 0.64 },
-        firstX: 43.4,
-        lastX: 47.0,
-        xs: [43.4, 47.0],
+        portsPerSide: 4,
+        sill: { y: 5.45, riseAft: 1.6, riseFwd: 1.8 },
+        port: { width: 0.7, height: 0.62 },
+        firstX: 43.8,
+        lastX: 52.6,
+        xs: [43.8, 46.7, 49.6, 52.4],
       },
     ],
     wales: [
@@ -125,22 +142,30 @@ function french74Spec(): ShipSpec {
     ],
     details: {
       ...base.details,
-      quarterGallery: { startX: -3.2, endX: 1.5, bottom: 3.2, top: 8.6, tiers: 2, windowsPerTier: 3 },
-      head: { length: 5.6, figureheadTop: 8.0, figureheadBase: 5.4, rails: 2 },
-      beakhead: { x: 55.0, bottom: 5.2 },
+      quarterGallery: {
+        startX: -3.2,
+        endX: 1.5,
+        bottom: 3.3,
+        top: 8.0,
+        tiers: 2,
+        windowsPerTier: 3,
+      },
+      head: { length: 5.6, figureheadTop: 7.6, figureheadBase: 4.8, rails: 3 },
+      beakhead: { x: 54.6, bottom: 5.0 },
       hawse: [
         { x: 55.2, y: 3.4 },
         { x: 55.8, y: 3.25 },
       ],
+      // Channels above the upper-deck ports (ship-forms.md item 10).
       channels: [
-        { mast: "fore", y: 5.35, startX: 41.0, endX: 49.4 },
-        { mast: "main", y: 5.35, startX: 15.6, endX: 24.4 },
-        { mast: "mizzen", y: 7.0, startX: 1.2, endX: 7.8 },
+        { mast: "fore", y: 5.0, startX: 41.4, endX: 49.6 },
+        { mast: "main", y: 5.0, startX: 15.8, endX: 24.6 },
+        { mast: "mizzen", y: 6.15, startX: 3.4, endX: 9.8 },
       ],
-      cathead: { x: 53.4, y: 7.3 },
+      cathead: { x: 53.6, y: 6.9 },
       sternTiers: 2,
       lanterns: 3,
-      boats: { startX: 29.6, endX: 37.4, rise: 0.5 },
+      boats: { startX: 31.2, endX: 39.4, rise: 0.5 },
       hammockNettings: true,
     },
     rig: {
@@ -158,7 +183,8 @@ function french74Spec(): ShipSpec {
       },
       spanker: {
         ...VICTORY_1805.rig.spanker,
-        gaffThroatY: QD_DECK + (VICTORY_1805.rig.spanker.gaffThroatY - 7.5) * RIG,
+        gaffThroatY:
+          QD_DECK + (VICTORY_1805.rig.spanker.gaffThroatY - 7.5) * RIG,
         gaffLength: VICTORY_1805.rig.spanker.gaffLength * 0.95,
         boomY: QD_DECK + (VICTORY_1805.rig.spanker.boomY - 7.5) * RIG,
         boomLength: VICTORY_1805.rig.spanker.boomLength * 0.95,
@@ -182,7 +208,7 @@ export const FRENCH_PAINT: LookPaint = {
   broadBand: null,
   portLid: "#302d2a",
   copper: "#8c6649",
-  inboard: "#8e3f2b",
+  inboard: "#6e4434",
   deck: "#a99779",
   hammocks: "#d3ccbc",
   lowerMast: "#bfa47c",
@@ -205,26 +231,45 @@ export const FRENCH_74: LookType = {
   id: "french-74",
   label: "French 74 (Sané's design)",
   spec: french74Spec(),
+  /**
+   * Her breadths (ship-forms.md items 2–6): 14.9 m extreme, greatest from
+   * about 1 m above the water to just below it, falling in to 0.78 at the
+   * waist rail (+5.2 m); the plan full from 0.45 to 0.75 of her length, the
+   * bow bluff; the stern 0.69 of the extreme at the lower tier.
+   */
   form: {
-    beam: 14.46,
-    breadthY: 2.0,
-    railShare: 0.8,
-    waterShare: 0.95,
-    middle: [0.3, 0.62],
-    bowFull: 2.3,
+    beam: 14.9,
+    section: [
+      [0, 1],
+      [1.0, 1],
+      [1.4, 0.99],
+      [2.45, 0.94],
+      [3.45, 0.86],
+      [4.35, 0.8],
+      [5.2, 0.78],
+      [8.6, 0.72],
+    ],
+    middle: [0.45, 0.75],
+    bowFullWater: 2,
+    bowFull: 2.4,
     runFull: 1.6,
-    sternShare: 0.6,
-    bulwark: 1.55,
+    sternShare: 0.86,
+    bulwark: 1.45,
   },
+  /**
+   * A closed flat stern (ship-forms.md item 6): two tiers of eight or nine
+   * lights with a carved band between, the name on a band under the lower
+   * tier, an arched taffrail; quarter galleries of two tiers.
+   */
   stern: {
     tiers: [
-      { y0: 4.55, y1: 5.8, lights: 8, balcony: true },
-      { y0: 6.85, y1: 7.95, lights: 8 },
+      { y0: 4.35, y1: 5.45, lights: 9 },
+      { y0: 6.25, y1: 7.3, lights: 8 },
     ],
-    counter: [2.6, 4.15],
+    counter: [2.6, 3.9],
     lanterns: 3,
-    name: false,
-    galleryOut: 0.9,
+    name: true,
+    galleryOut: 0.85,
   },
   paint: FRENCH_PAINT,
 };
@@ -241,8 +286,8 @@ export const FRENCH_DAWN: Moment = {
   square: {
     "fore.course": { set: false },
     "main.course": { set: false },
-    "fore.royal": { set: false },
-    "main.royal": { set: false },
+    "fore.royal": { set: false, crossed: false },
+    "main.royal": { set: false, crossed: false },
   },
   headsails: { flyingJib: false },
   spanker: true,
@@ -266,8 +311,8 @@ export const FRENCH_FORENOON: Moment = {
     "main.course": { set: false },
     "main.topsail": { set: true, aback: true },
     "main.topgallant": { set: true, aback: true },
-    "fore.royal": { set: false },
-    "main.royal": { set: false },
+    "fore.royal": { set: false, crossed: false },
+    "main.royal": { set: false, crossed: false },
   },
   headsails: { flyingJib: false },
   spanker: true,

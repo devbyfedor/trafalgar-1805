@@ -1,8 +1,22 @@
 import { buildRig, type MastLayout } from "@/components/ship/geometry/rig";
-import type { HeadsailId, MastId, MastSpec, YardId, YardSpec } from "@/components/ship/types";
+import type {
+  HeadsailId,
+  MastId,
+  MastSpec,
+  YardId,
+  YardSpec,
+} from "@/components/ship/types";
 import { type Gfx, Layer } from "./gfx";
 import { hair, ink, wash } from "./kit";
-import { canvasTone, css, lin, mixRgb, printed, irradiance, type RGB, tone } from "./light";
+import {
+  canvasTone,
+  css,
+  irradiance,
+  lin,
+  printed,
+  type RGB,
+  tone,
+} from "./light";
 import {
   add,
   cross,
@@ -15,7 +29,7 @@ import {
   sub,
   type V3,
 } from "./math";
-import type { FlagShow, SquareState, StuddingSail } from "./types";
+import type { FlagShow, SquareState } from "./types";
 
 /**
  * The rig, drawn in three dimensions from scene 1's masts and yards
@@ -78,27 +92,39 @@ function places(g: Gfx): MastPlace[] {
   for (const m of g.hull.spec.rig.masts) {
     const lay = rig.masts.get(m.id);
     if (!lay) continue;
-    const yards = m.yards.map((y): YardPlace => {
-      const onLower = y.id === "course" || y.id === "crossjack";
-      const onTop = y.id === "topsail" || y.id === "mizzenTopsail";
-      const st = stateOf(g, m.id, y.id);
-      let yy = y.y;
-      if (st.reefs && y.sail?.reefStep) {
-        const below = m.yards[m.yards.indexOf(y) - 1];
-        const depth = below ? y.y - below.y : 8;
-        yy -= st.reefs * y.sail.reefStep * depth;
-      }
-      if (!st.set && onTop) {
-        // A topsail yard comes down on its cap when the sail is furled.
-        yy = Math.max(m.topY + 1.2, yy - (yy - m.topY) * 0.65);
-      }
-      const axis = onLower ? lay.lowerAt(yy) : onTop ? lay.topmastAt(yy) : lay.topgallantAt(yy);
-      const b = braceOf(g, m.id, y.id) * RAD;
-      const s: V3 = [-Math.sin(b), 0, Math.cos(b)];
-      const n: V3 = [Math.cos(b), 0, Math.sin(b)];
-      const fwd = 0.15 + y.diameter / 2;
-      return { spec: { ...y, y: yy }, centre: [axis[0] + fwd, yy, 0], s, n, half: y.length / 2 };
-    });
+    const yards = m.yards
+      .filter((y) => stateOf(g, m.id, y.id).crossed !== false)
+      .map((y): YardPlace => {
+        const onLower = y.id === "course" || y.id === "crossjack";
+        const onTop = y.id === "topsail" || y.id === "mizzenTopsail";
+        const st = stateOf(g, m.id, y.id);
+        let yy = y.y;
+        if (st.reefs && y.sail?.reefStep) {
+          const below = m.yards[m.yards.indexOf(y) - 1];
+          const depth = below ? y.y - below.y : 8;
+          yy -= st.reefs * y.sail.reefStep * depth;
+        }
+        if (!st.set && onTop) {
+          // A topsail yard comes down on its cap when the sail is furled.
+          yy = Math.max(m.topY + 1.2, yy - (yy - m.topY) * 0.65);
+        }
+        const axis = onLower
+          ? lay.lowerAt(yy)
+          : onTop
+            ? lay.topmastAt(yy)
+            : lay.topgallantAt(yy);
+        const b = braceOf(g, m.id, y.id) * RAD;
+        const s: V3 = [-Math.sin(b), 0, Math.cos(b)];
+        const n: V3 = [Math.cos(b), 0, Math.sin(b)];
+        const fwd = 0.15 + y.diameter / 2;
+        return {
+          spec: { ...y, y: yy },
+          centre: [axis[0] + fwd, yy, 0],
+          s,
+          n,
+          half: y.length / 2,
+        };
+      });
     out.push({ id: m.id, spec: m, lay, yards, topBreadth: m.topWidth * 1.3 });
   }
   return out;
@@ -120,7 +146,14 @@ export function rigItems(g: Gfx): void {
 // ---- Spars ------------------------------------------------------------------
 
 /** A round spar from a to b, its diameters at each end, shaded across. */
-function spar(g: Gfx, a: V3, b: V3, da: number, db: number, pigment: string): void {
+function spar(
+  g: Gfx,
+  a: V3,
+  b: V3,
+  da: number,
+  db: number,
+  pigment: string,
+): void {
   const ctx = g.ctx;
   const pa = g.P.p(a);
   const pb = g.P.p(b);
@@ -148,7 +181,12 @@ function spar(g: Gfx, a: V3, b: V3, da: number, db: number, pigment: string): vo
     // Which flank lies on the quad's +n side on screen.
     const sp = g.P.p(add(a, side));
     const on = (sp[0] - pa[0]) * nx + (sp[1] - pa[1]) * ny > 0;
-    const gr = ctx.createLinearGradient(pa[0] + nx * wa, pa[1] + ny * wa, pa[0] - nx * wa, pa[1] - ny * wa);
+    const gr = ctx.createLinearGradient(
+      pa[0] + nx * wa,
+      pa[1] + ny * wa,
+      pa[0] - nx * wa,
+      pa[1] - ny * wa,
+    );
     gr.addColorStop(0, on ? c1 : c2);
     gr.addColorStop(1, on ? c2 : c1);
     wash(ctx, quad, gr, 0.3);
@@ -173,8 +211,22 @@ function mastGroup(g: Gfx, m: MastPlace): void {
     const dG = spec.diameters.topgallant;
     const deck = g.hull.rail(spec.x) - g.type.form.bulwark;
     // Lower mast (its own colour), masthead dark above the top.
-    spar(g, v3(lay.lowerAt(deck)), v3(lay.lowerAt(spec.topY)), dL, dL * 0.86, paint.lowerMast);
-    spar(g, v3(lay.lowerAt(spec.topY)), v3(lay.lowerAt(spec.lowerHeadY)), dL * 0.8, dL * 0.74, paint.sparDark);
+    spar(
+      g,
+      v3(lay.lowerAt(deck)),
+      v3(lay.lowerAt(spec.topY)),
+      dL,
+      dL * 0.86,
+      paint.lowerMast,
+    );
+    spar(
+      g,
+      v3(lay.lowerAt(spec.topY)),
+      v3(lay.lowerAt(spec.lowerHeadY)),
+      dL * 0.8,
+      dL * 0.74,
+      paint.sparDark,
+    );
     // Hoops: yellow on the British (with the mast), black on the allies.
     if (g.k > 1.6) {
       for (let y = spec.deckY + 4.5; y < spec.topY - 1; y += 3.2) {
@@ -182,12 +234,40 @@ function mastGroup(g: Gfx, m: MastPlace): void {
         const side = norm(cross([0, 1, 0], g.c));
         const a = g.P.p(add(c, mul(side, dL * 0.5)));
         const b = g.P.p(add(c, mul(side, -dL * 0.5)));
-        hair(ctx, a, b, g.fill("hull", tone(L, paint.hoops, g.c)), Math.max(0.6, 0.13 * g.k), 0.95);
+        hair(
+          ctx,
+          a,
+          b,
+          g.fill("hull", tone(L, paint.hoops, g.c)),
+          Math.max(0.6, 0.13 * g.k),
+          0.95,
+        );
       }
     }
-    spar(g, v3(lay.topmastAt(spec.topY - 0.6)), v3(lay.topmastAt(spec.topmastHeadY)), dT, dT * 0.7, paint.spar);
-    spar(g, v3(lay.topmastAt(spec.crosstreesY)), v3(lay.topmastAt(spec.topmastHeadY)), dT * 0.75, dT * 0.68, paint.sparDark);
-    spar(g, v3(lay.topgallantAt(spec.crosstreesY - 0.5)), v3(lay.topgallantAt(spec.truckY)), dG, dG * 0.5, paint.spar);
+    spar(
+      g,
+      v3(lay.topmastAt(spec.topY - 0.6)),
+      v3(lay.topmastAt(spec.topmastHeadY)),
+      dT,
+      dT * 0.7,
+      paint.spar,
+    );
+    spar(
+      g,
+      v3(lay.topmastAt(spec.crosstreesY)),
+      v3(lay.topmastAt(spec.topmastHeadY)),
+      dT * 0.75,
+      dT * 0.68,
+      paint.sparDark,
+    );
+    spar(
+      g,
+      v3(lay.topgallantAt(spec.crosstreesY - 0.5)),
+      v3(lay.topgallantAt(spec.truckY)),
+      dG,
+      dG * 0.5,
+      paint.spar,
+    );
     // The top: a D-shaped platform on the trestle trees.
     const cx = lay.lowerAt(spec.topY)[0];
     const tw = spec.topWidth;
@@ -201,7 +281,10 @@ function mastGroup(g: Gfx, m: MastPlace): void {
     rim.push([cx - 0.3 * tw, spec.topY, B]);
     const topFace = g.pts(rim);
     const under = g.pts(rim.map((p): V3 => [p[0], p[1] - 0.38, p[2]]));
-    const topCol = g.fill("hull", tone(L, paint.sparDark, [0, g.c[1] >= 0 ? 1 : -1, 0]));
+    const topCol = g.fill(
+      "hull",
+      tone(L, paint.sparDark, [0, g.c[1] >= 0 ? 1 : -1, 0]),
+    );
     if (g.c[1] < 0.3) {
       // Its rim seen edge-on: draw the band between the two outlines.
       const band: P2[] = [...topFace, ...[...under].reverse()];
@@ -213,8 +296,26 @@ function mastGroup(g: Gfx, m: MastPlace): void {
     const ct = spec.crosstreesY;
     const cc = v3(lay.topmastAt(ct));
     const ctB = B * 0.55;
-    ink(ctx, g.pts([[cc[0], ct, -ctB], [cc[0], ct, ctB]]), L.ink, Math.max(g.pen(0.7), 0.22 * g.k), 0.9);
-    ink(ctx, g.pts([[cc[0] - 0.39 * tw * 0.5, ct, 0], [cc[0] + 0.39 * tw * 0.5, ct, 0]]), L.ink, Math.max(g.pen(0.6), 0.2 * g.k), 0.9);
+    ink(
+      ctx,
+      g.pts([
+        [cc[0], ct, -ctB],
+        [cc[0], ct, ctB],
+      ]),
+      L.ink,
+      Math.max(g.pen(0.7), 0.22 * g.k),
+      0.9,
+    );
+    ink(
+      ctx,
+      g.pts([
+        [cc[0] - 0.39 * tw * 0.5, ct, 0],
+        [cc[0] + 0.39 * tw * 0.5, ct, 0],
+      ]),
+      L.ink,
+      Math.max(g.pen(0.6), 0.2 * g.k),
+      0.9,
+    );
   };
 
   const sails = () => {
@@ -262,7 +363,10 @@ function furled(g: Gfx, y: YardPlace): void {
   const pb = g.P.p(add(b, up));
   const pc = g.P.p(add(y.centre, add(up, [0, 0.15, 0])));
   const w = Math.max(1.1, y.spec.diameter * 2.2 * g.k);
-  const col = g.fill("sails", canvasTone(g.L, g.type.paint.canvas, [0, 1, 0], 0.1));
+  const col = g.fill(
+    "sails",
+    canvasTone(g.L, g.type.paint.canvas, [0, 1, 0], 0.1),
+  );
   ctx.beginPath();
   ctx.moveTo(pa[0], pa[1]);
   ctx.quadraticCurveTo(pc[0], pc[1], pb[0], pb[1]);
@@ -302,8 +406,14 @@ function sheetOf(
       const p = lerp3(top, bot, v);
       const su = Math.sin(Math.PI * u);
       let b =
-        belly * height * (Math.sin(Math.PI * v ** 0.8) + 0.25 * v ** 4 * su) * (0.62 + 0.38 * su);
-      if (shiver) b = b * 0.25 + 0.08 * height * Math.sin(u * 9 + v * 4) * su * Math.sin(Math.PI * v);
+        belly *
+        height *
+        (Math.sin(Math.PI * v ** 0.8) + 0.25 * v ** 4 * su) *
+        (0.62 + 0.38 * su);
+      if (shiver)
+        b =
+          b * 0.25 +
+          0.08 * height * Math.sin(u * 9 + v * 4) * su * Math.sin(Math.PI * v);
       const lift = roach * v ** 6 * su;
       return [p[0] + n[0] * b, p[1] + n[1] * b + lift, p[2] + n[2] * b];
     },
@@ -330,7 +440,10 @@ function squareSail(g: Gfx, m: MastPlace, i: number, st: SquareState): void {
     F0 = [y.centre[0] - y.s[0] * flare, footY, -y.s[2] * flare];
     F1 = [y.centre[0] + y.s[0] * flare, footY, y.s[2] * flare];
   } else {
-    const mf = below.spec.id === "course" || below.spec.id === "crossjack" ? 0.05 : 0.062;
+    const mf =
+      below.spec.id === "course" || below.spec.id === "crossjack"
+        ? 0.05
+        : 0.062;
     const fh = below.half * (1 - 2 * mf);
     const fu: V3 = [0, 0.16, 0];
     F0 = add(add(below.centre, mul(below.s, -fh)), fu);
@@ -339,7 +452,14 @@ function squareSail(g: Gfx, m: MastPlace, i: number, st: SquareState): void {
   const nAvg = norm(below && !isCourse ? add(y.n, below.n) : y.n);
   const n = st.aback ? mul(nAvg, -1) : nAvg;
   const belly = (BELLY[y.spec.id] ?? 0.055) * (st.aback ? 0.7 : 1);
-  const sheet = sheetOf([H0, H1], [F0, F1], n, belly, sail.footRoach, !!st.shiver);
+  const sheet = sheetOf(
+    [H0, H1],
+    [F0, F1],
+    n,
+    belly,
+    sail.footRoach,
+    !!st.shiver,
+  );
   paintSheet(g, sheet, {
     cloths: Math.max(4, Math.round((hh * 2) / 0.57)),
     reefs: sail.reefBands,
@@ -385,7 +505,7 @@ function paintSheet(g: Gfx, sheet: Sheet, dress: SheetDress): void {
     const row: number[] = [];
     for (let i = 0; i < nu; i++) {
       const n = faceN(i, j);
-      const col = canvasTone(L, pigment, n);
+      const col = canvasTone(L, pigment, n, 0.2);
       row.push(dot(n, L.sunDir));
       const q: P2[] = [P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]];
       wash(ctx, q, g.fill("sails", col), 0.7);
@@ -402,20 +522,26 @@ function paintSheet(g: Gfx, sheet: Sheet, dress: SheetDress): void {
   const k = g.k;
   const every = k > 4.2 ? 1 : k > 2.6 ? 2 : k > 1.6 ? 3 : 0;
   if (every) {
-    const seam = g.type.paint.seam;
-    const sc = css(printed(L, lin(seam), irradiance(L, g.c)));
     for (let c = 1; c < dress.cloths; c += every) {
       const u = c / dress.cloths;
       const line: P2[] = [];
       for (let v = 0; v <= 1.0001; v += 0.125) line.push(g.P.p(sheet.at(u, v)));
       const s = shade(u, 0.5);
       const dark = s < 0.05;
-      ink(ctx, line, backlit ? L.ink : dark ? L.hatch : sc, g.pen(dark || backlit ? 0.4 : 0.32), backlit ? 0.42 : dark ? 0.5 : 0.55);
+      // The seams: fine in the light, firmer in the shade, and dark where
+      // the sun shines through the cloth (the seams are double canvas).
+      ink(
+        ctx,
+        line,
+        backlit ? L.ink : L.hatch,
+        g.pen(dark || backlit ? 0.42 : 0.34),
+        backlit ? 0.5 : dark ? 0.55 : 0.32,
+      );
     }
   }
   // Shade hatching across the cloths where the sail turns away from the sun.
   if (k > 1.4 && !backlit) {
-    const rows = Math.max(3, Math.round(sheet.height * k / 2.2));
+    const rows = Math.max(3, Math.round((sheet.height * k) / 2.2));
     for (let r = 1; r < rows; r++) {
       const v = r / rows;
       let run: P2[] = [];
@@ -445,6 +571,20 @@ function paintSheet(g: Gfx, sheet: Sheet, dress: SheetDress): void {
       const v = (dress.reefs * dress.reefStep + 1) / 2;
       for (let u = 0; u <= 1.0001; u += 0.1) line.push(g.P.p(sheet.at(u, v)));
       ink(ctx, line, L.hatch, g.pen(0.4), 0.5);
+    }
+  }
+  // The leech linings: a cloth's width of doubled canvas down each side.
+  if (k > 3) {
+    for (const u of [0.035, 0.965]) {
+      const line: P2[] = [];
+      for (let v = 0; v <= 1.0001; v += 0.125) line.push(g.P.p(sheet.at(u, v)));
+      ink(
+        ctx,
+        line,
+        L.hatch,
+        Math.max(g.pen(0.6), 0.5 * k * 0.5),
+        backlit ? 0.38 : 0.16,
+      );
     }
   }
   // The bolt rope round it.
@@ -511,15 +651,33 @@ function studding(g: Gfx, masts: MastPlace[]): void {
       const mid = sheet.at(0.5, 0.5);
       const nearSide = Math.sign(g.c[2]) === s;
       const layer =
-        which === "lower" ? (nearSide ? Layer.NearOut : Layer.FarOut) : Layer.Rig;
+        which === "lower"
+          ? nearSide
+            ? Layer.NearOut
+            : Layer.FarOut
+          : Layer.Rig;
       g.add(layer, g.P.near(mid), () => {
-        paintSheet(g, sheet, { cloths: 9, reefs: 0, reefStep: 0, middle: false, seed: `st${which}${s}` });
+        paintSheet(g, sheet, {
+          cloths: 9,
+          reefs: 0,
+          reefStep: 0,
+          middle: false,
+          seed: `st${which}${s}`,
+        });
         // Its boom out along the yard below.
-        const yd = which === "lower" ? course : which === "topmast" ? course : topsail;
+        const yd =
+          which === "lower" ? course : which === "topmast" ? course : topsail;
         if (yd) {
           const a = add(yd.centre, mul(yd.s, s * yd.half * 0.8));
           const b = add(yd.centre, mul(yd.s, s * yd.half * 1.9));
-          spar(g, a, b, yd.spec.diameter * 0.5, yd.spec.diameter * 0.4, g.type.paint.spar);
+          spar(
+            g,
+            a,
+            b,
+            yd.spec.diameter * 0.5,
+            yd.spec.diameter * 0.4,
+            g.type.paint.spar,
+          );
         }
       });
     }
@@ -559,12 +717,24 @@ function headsails(g: Gfx): void {
     const dir = rig.bowsprit.dir;
     switch (id) {
       case "foreStaysail":
-        return [v3(fore.lowerAt(m.topY - 0.6)), v3([rig.bowsprit.heel[0] + dir[0] * bs.length * 0.4, rig.bowsprit.heel[1] + dir[1] * bs.length * 0.4])];
+        return [
+          v3(fore.lowerAt(m.topY - 0.6)),
+          v3([
+            rig.bowsprit.heel[0] + dir[0] * bs.length * 0.4,
+            rig.bowsprit.heel[1] + dir[1] * bs.length * 0.4,
+          ]),
+        ];
       case "foreTopmastStaysail":
         return [v3(fore.topmastAt(m.crosstreesY - 0.2)), v3(rig.bowsprit.cap)];
       case "jib": {
         const j = rig.jibBoom;
-        return [v3(fore.topmastAt(m.crosstreesY - 0.2)), v3([j.start[0] + (j.end[0] - j.start[0]) * 0.86, j.start[1] + (j.end[1] - j.start[1]) * 0.86])];
+        return [
+          v3(fore.topmastAt(m.crosstreesY - 0.2)),
+          v3([
+            j.start[0] + (j.end[0] - j.start[0]) * 0.86,
+            j.start[1] + (j.end[1] - j.start[1]) * 0.86,
+          ]),
+        ];
       }
       case "flyingJib": {
         const f = rig.flyingJibBoom;
@@ -606,14 +776,24 @@ function headsails(g: Gfx): void {
         const onLuff = lerp3(tack, head, u);
         const onLeech = lerp3(clew, head, u);
         const p = lerp3(onLuff, onLeech, v);
-        const b = 0.07 * luffLen * Math.sin(Math.PI * v) * Math.sin(Math.PI * (u * 0.85 + 0.1));
+        const b =
+          0.07 *
+          luffLen *
+          Math.sin(Math.PI * v) *
+          Math.sin(Math.PI * (u * 0.85 + 0.1));
         return add(p, mul(n, b));
       },
     };
     const mid = sheet.at(0.4, 0.4);
     const layer = g.c[0] > 0.25 ? Layer.NearOut : Layer.Rig;
     g.add(layer, g.P.near(mid), () => {
-      paintSheet(g, sheet, { cloths: 8, reefs: 0, reefStep: 0, middle: false, seed: hs.id });
+      paintSheet(g, sheet, {
+        cloths: 8,
+        reefs: 0,
+        reefStep: 0,
+        middle: false,
+        seed: hs.id,
+      });
       hair(g.ctx, g.P.p(from), g.P.p(to), g.L.ink, g.pen(0.55), 0.9);
     });
   }
@@ -628,10 +808,18 @@ function spanker(g: Gfx, masts: MastPlace[]): void {
   const ease = (sp.easeDeg || 20) * RAD * lee;
   const throat = v3(miz.lay.lowerAt(sp.gaffThroatY));
   const ga = sp.gaffAngleDeg * RAD;
-  const gaffDir = norm([-Math.cos(ga) * Math.cos(ease), Math.sin(ga), Math.cos(ga) * Math.sin(ease)]);
+  const gaffDir = norm([
+    -Math.cos(ga) * Math.cos(ease),
+    Math.sin(ga),
+    Math.cos(ga) * Math.sin(ease),
+  ]);
   const peak = add(throat, mul(gaffDir, sp.gaffLength));
   const boomHeel = v3(miz.lay.lowerAt(sp.boomY));
-  const boomDir = norm([-Math.cos(ease), sp.boomRise / sp.boomLength, Math.sin(ease)]);
+  const boomDir = norm([
+    -Math.cos(ease),
+    sp.boomRise / sp.boomLength,
+    Math.sin(ease),
+  ]);
   const boomEnd = add(boomHeel, mul(boomDir, sp.boomLength));
   const near = g.P.near(lerp3(throat, boomEnd, 0.5));
   const layer = g.c[0] < -0.25 ? Layer.NearOut : Layer.Rig;
@@ -651,11 +839,21 @@ function spanker(g: Gfx, masts: MastPlace[]): void {
           const top = lerp3(th, pk, u);
           const bot = lerp3(tack, clew, u);
           const p = lerp3(top, bot, v);
-          const b = 0.06 * (sp.gaffThroatY - sp.boomY) * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+          const b =
+            0.06 *
+            (sp.gaffThroatY - sp.boomY) *
+            Math.sin(Math.PI * u) *
+            Math.sin(Math.PI * v);
           return add(p, mul(n, b));
         },
       };
-      paintSheet(g, sheet, { cloths: 12, reefs: 0, reefStep: 0, middle: false, seed: "spanker" });
+      paintSheet(g, sheet, {
+        cloths: 12,
+        reefs: 0,
+        reefStep: 0,
+        middle: false,
+        seed: "spanker",
+      });
     }
     const paint = g.type.paint;
     spar(g, throat, peak, 0.32, 0.2, paint.sparDark);
@@ -665,7 +863,14 @@ function spanker(g: Gfx, masts: MastPlace[]): void {
 
 // ---- Standing and running rigging -------------------------------------------
 
-function line(g: Gfx, a: V3, b: V3, px: number, alpha: number, colour?: string): void {
+function line(
+  g: Gfx,
+  a: V3,
+  b: V3,
+  px: number,
+  alpha: number,
+  colour?: string,
+): void {
   hair(g.ctx, g.P.p(a), g.P.p(b), colour ?? g.L.ink, g.pen(px), alpha);
 }
 
@@ -686,10 +891,15 @@ function shrouds(g: Gfx, m: MastPlace): void {
     const nearSide = Math.sign(g.c[2]) === side;
     const feet: V3[] = [];
     for (let i = 0; i < n + nb; i++) {
-      const x = ch.startX + 0.4 + ((ch.endX - ch.startX - 0.8) * i) / Math.max(1, n + nb - 1);
+      const x =
+        ch.startX +
+        0.4 +
+        ((ch.endX - ch.startX - 0.8) * i) / Math.max(1, n + nb - 1);
       feet.push([x, ch.y + 0.36, side * (h.hb(x, ch.y) + 0.8)]);
     }
-    const lowerHeads: V3[] = feet.slice(nb).map(() => [hounds[0] - 0.45 * dL, hounds[1], side * (dL / 2 + 0.1)]);
+    const lowerHeads: V3[] = feet
+      .slice(nb)
+      .map(() => [hounds[0] - 0.45 * dL, hounds[1], side * (dL / 2 + 0.1)]);
     const lowers = feet.slice(nb);
     const backs = feet.slice(0, nb);
     const railTop = (x: number) => h.rail(x) + 1.1;
@@ -701,16 +911,26 @@ function shrouds(g: Gfx, m: MastPlace): void {
       return lerp3(a, b, t);
     };
     g.add(footLayer, g.P.near(feet[Math.floor(feet.length / 2)]), () => {
-      lowers.forEach((f, i) => line(g, f, cut(f, lowerHeads[i]), 0.6, 0.9));
+      for (let i = 0; i < lowers.length; i++)
+        line(g, lowers[i], cut(lowers[i], lowerHeads[i]), 0.6, 0.9);
     });
     // Lower shrouds above the rail, with their ratlines.
-    const mid = lerp3(lowers[Math.floor(lowers.length / 2)], lowerHeads[0], 0.5);
+    const mid = lerp3(
+      lowers[Math.floor(lowers.length / 2)],
+      lowerHeads[0],
+      0.5,
+    );
     g.add(Layer.Rig, g.P.near(mid), () => {
-      lowers.forEach((f, i) => line(g, cut(f, lowerHeads[i]), lowerHeads[i], 0.6, 0.9));
+      for (let i = 0; i < lowers.length; i++)
+        line(g, cut(lowers[i], lowerHeads[i]), lowerHeads[i], 0.6, 0.9);
       if (k > 4.2) {
         const ctx = g.ctx;
         const step = h.spec.rig.ratlineSpacing * (k > 6 ? 1 : 2);
-        for (let y = railTop(lowers[0][0]) + 0.6; y < hounds[1] - 1.2; y += step) {
+        for (
+          let y = railTop(lowers[0][0]) + 0.6;
+          y < hounds[1] - 1.2;
+          y += step
+        ) {
           const pts: P2[] = [];
           for (let i = 0; i < lowers.length; i++) {
             const f = lowers[i];
@@ -723,25 +943,51 @@ function shrouds(g: Gfx, m: MastPlace): void {
       // Futtock shrouds under the top.
       for (let i = 0; i < 4; i++) {
         const x = cx - 0.3 * tw + (i / 3) * 0.6 * tw;
-        line(g, [x, spec.topY, side * B * 0.92], [m.lay.lowerAt(spec.topY - 2.4)[0], spec.topY - 2.4, side * dL * 0.5], 0.45, 0.85);
+        line(
+          g,
+          [x, spec.topY, side * B * 0.92],
+          [m.lay.lowerAt(spec.topY - 2.4)[0], spec.topY - 2.4, side * dL * 0.5],
+          0.45,
+          0.85,
+        );
       }
       // Topmast shrouds from the top's rim; topgallant from the crosstrees.
       const tmHead = m.lay.topmastAt(spec.crosstreesY - 0.35);
       for (let i = 0; i < spec.topmastShroudsPerSide; i++) {
-        const x = cx - 0.25 * tw + (i / Math.max(1, spec.topmastShroudsPerSide - 1)) * 0.5 * tw;
-        line(g, [x, spec.topY, side * B * 0.95], [tmHead[0], tmHead[1], side * spec.diameters.topmast * 0.5], 0.45, 0.85);
+        const x =
+          cx -
+          0.25 * tw +
+          (i / Math.max(1, spec.topmastShroudsPerSide - 1)) * 0.5 * tw;
+        line(
+          g,
+          [x, spec.topY, side * B * 0.95],
+          [tmHead[0], tmHead[1], side * spec.diameters.topmast * 0.5],
+          0.45,
+          0.85,
+        );
       }
       const ct = m.lay.topmastAt(spec.crosstreesY);
       const tgHead = m.lay.topgallantAt(spec.topgallantHeadY);
       for (let i = 0; i < spec.topgallantShroudsPerSide; i++)
-        line(g, [ct[0] - 0.3 + i * 0.3, spec.crosstreesY, side * B * 0.55], v3(tgHead, side * 0.1), 0.38, 0.8);
+        line(
+          g,
+          [ct[0] - 0.3 + i * 0.3, spec.crosstreesY, side * B * 0.55],
+          v3(tgHead, side * 0.1),
+          0.38,
+          0.8,
+        );
     });
     // Backstays from the channel aft to the topmast and topgallant heads.
     backs.forEach((f, i) => {
-      const head = i % 2 === 0 ? m.lay.topgallantAt(spec.topgallantHeadY) : m.lay.topmastAt(spec.topmastHeadY - 0.3);
+      const head =
+        i % 2 === 0
+          ? m.lay.topgallantAt(spec.topgallantHeadY)
+          : m.lay.topmastAt(spec.topmastHeadY - 0.3);
       const top: V3 = [head[0], head[1], side * 0.15];
       g.add(footLayer, g.P.near(f), () => line(g, f, cut(f, top), 0.55, 0.85));
-      g.add(Layer.Rig, g.P.near(lerp3(f, top, 0.5)), () => line(g, cut(f, top), top, 0.55, 0.8));
+      g.add(Layer.Rig, g.P.near(lerp3(f, top, 0.5)), () =>
+        line(g, cut(f, top), top, 0.55, 0.8),
+      );
     });
   }
 }
@@ -757,7 +1003,11 @@ function stays(g: Gfx, masts: MastPlace[]): void {
   const bs = rig.bowsprit;
   const along = (t: number): V3 => {
     const len = h.spec.rig.bowsprit.length;
-    return [bs.heel[0] + bs.dir[0] * len * t, bs.heel[1] + bs.dir[1] * len * t, 0];
+    return [
+      bs.heel[0] + bs.dir[0] * len * t,
+      bs.heel[1] + bs.dir[1] * len * t,
+      0,
+    ];
   };
   if (fore) {
     const s = fore.spec;
@@ -767,15 +1017,39 @@ function stays(g: Gfx, masts: MastPlace[]): void {
   if (main && fore) {
     const s = main.spec;
     const fx = fore.lay.lowerAt(h.rail(fore.spec.x) + 0.6);
-    list.push([v3(main.lay.lowerAt(s.topY - 0.6)), [fx[0] + 2.4, fx[1], 0], 0.75]);
-    list.push([v3(main.lay.topmastAt(s.crosstreesY - 0.2)), v3(fore.lay.lowerAt(fore.spec.topY)), 0.6]);
-    list.push([v3(main.lay.topgallantAt(s.topgallantHeadY - 0.2)), v3(fore.lay.topmastAt(fore.spec.crosstreesY)), 0.45]);
+    list.push([
+      v3(main.lay.lowerAt(s.topY - 0.6)),
+      [fx[0] + 2.4, fx[1], 0],
+      0.75,
+    ]);
+    list.push([
+      v3(main.lay.topmastAt(s.crosstreesY - 0.2)),
+      v3(fore.lay.lowerAt(fore.spec.topY)),
+      0.6,
+    ]);
+    list.push([
+      v3(main.lay.topgallantAt(s.topgallantHeadY - 0.2)),
+      v3(fore.lay.topmastAt(fore.spec.crosstreesY)),
+      0.45,
+    ]);
   }
   if (miz && main) {
     const s = miz.spec;
-    list.push([v3(miz.lay.lowerAt(s.topY - 0.6)), v3(main.lay.lowerAt(h.rail(main.spec.x) + 2.4)), 0.6]);
-    list.push([v3(miz.lay.topmastAt(s.crosstreesY - 0.2)), v3(main.lay.lowerAt(main.spec.topY)), 0.5]);
-    list.push([v3(miz.lay.topgallantAt(s.topgallantHeadY - 0.2)), v3(main.lay.topmastAt(main.spec.crosstreesY)), 0.4]);
+    list.push([
+      v3(miz.lay.lowerAt(s.topY - 0.6)),
+      v3(main.lay.lowerAt(h.rail(main.spec.x) + 2.4)),
+      0.6,
+    ]);
+    list.push([
+      v3(miz.lay.topmastAt(s.crosstreesY - 0.2)),
+      v3(main.lay.lowerAt(main.spec.topY)),
+      0.5,
+    ]);
+    list.push([
+      v3(miz.lay.topgallantAt(s.topgallantHeadY - 0.2)),
+      v3(main.lay.topmastAt(main.spec.crosstreesY)),
+      0.4,
+    ]);
   }
   for (const [a, b, px] of list) {
     g.add(Layer.Rig, g.P.near(lerp3(a, b, 0.5)), () => line(g, a, b, px, 0.9));
@@ -786,9 +1060,16 @@ function running(g: Gfx, masts: MastPlace[]): void {
   if (g.k < 1.6) return;
   const h = g.hull;
   const get = (id: MastId) => masts.find((m) => m.id === id);
-  const runningCol = css(printed(g.L, lin(g.type.paint.running), irradiance(g.L, g.c)));
+  const runningCol = css(
+    printed(g.L, lin(g.type.paint.running), irradiance(g.L, g.c)),
+  );
   for (const m of masts) {
-    const aft = m.id === "fore" ? get("main") : m.id === "main" ? get("mizzen") : get("main");
+    const aft =
+      m.id === "fore"
+        ? get("main")
+        : m.id === "main"
+          ? get("mizzen")
+          : get("main");
     for (const y of m.yards) {
       for (const s of [-1, 1]) {
         const arm = add(y.centre, mul(y.s, s * y.half * 0.97));
@@ -800,7 +1081,9 @@ function running(g: Gfx, masts: MastPlace[]): void {
               ? m.lay.topmastAt(m.spec.topmastHeadY - 0.2)
               : m.lay.topgallantAt(m.spec.truckY - 0.6);
         const top = v3(lifting);
-        g.add(Layer.Rig, g.P.near(lerp3(arm, top, 0.5)), () => line(g, arm, top, 0.32, 0.55, runningCol));
+        g.add(Layer.Rig, g.P.near(lerp3(arm, top, 0.5)), () =>
+          line(g, arm, top, 0.32, 0.55, runningCol),
+        );
         // Braces: aft to the next mast, or to the quarter for the main yard.
         let to: V3 | null = null;
         if (m.id === "main" && y.spec.id === "course") {
@@ -812,7 +1095,9 @@ function running(g: Gfx, masts: MastPlace[]): void {
         }
         if (to) {
           const end = to;
-          g.add(Layer.Rig, g.P.near(lerp3(arm, end, 0.5)), () => line(g, arm, end, 0.3, 0.5, runningCol));
+          g.add(Layer.Rig, g.P.near(lerp3(arm, end, 0.5)), () =>
+            line(g, arm, end, 0.3, 0.5, runningCol),
+          );
         }
       }
     }
@@ -833,13 +1118,32 @@ function bowsprit(g: Gfx): void {
   const layer = g.c[0] > 0.25 ? Layer.NearOut : Layer.Rig;
   g.add(layer, g.P.near(lerp3(heel, v3(jib.end), 0.5)), () => {
     spar(g, heel, cap, spec.diameter, spec.diameter * 0.66, paint.spar);
-    spar(g, v3(jib.start), v3(jib.end), spec.diameter * 0.5, spec.diameter * 0.3, paint.spar);
-    if (fj) spar(g, v3(fj.start), v3(fj.end), spec.diameter * 0.32, spec.diameter * 0.2, paint.spar);
+    spar(
+      g,
+      v3(jib.start),
+      v3(jib.end),
+      spec.diameter * 0.5,
+      spec.diameter * 0.3,
+      paint.spar,
+    );
+    if (fj)
+      spar(
+        g,
+        v3(fj.start),
+        v3(fj.end),
+        spec.diameter * 0.32,
+        spec.diameter * 0.2,
+        paint.spar,
+      );
     spar(g, v3(ds.top), v3(ds.bottom), 0.22, 0.18, paint.sparDark);
     // Bobstays to the cutwater, the martingale to the jib-boom's end.
     const cut: V3 = [g.hull.stemX(3) + 0.6, 3, 0];
     for (const t of [0.35, 0.62]) {
-      const p: V3 = [heel[0] + (cap[0] - heel[0]) * t, heel[1] + (cap[1] - heel[1]) * t, 0];
+      const p: V3 = [
+        heel[0] + (cap[0] - heel[0]) * t,
+        heel[1] + (cap[1] - heel[1]) * t,
+        0,
+      ];
       line(g, cut, p, 0.55, 0.9);
     }
     line(g, v3(ds.bottom), v3(jib.end), 0.4, 0.85);
@@ -847,7 +1151,11 @@ function bowsprit(g: Gfx): void {
     // The spritsail yard across under the bowsprit, its sail furled.
     const sy = spec.spritsailYard;
     if (sy) {
-      const c: V3 = [heel[0] + rig.bowsprit.dir[0] * sy.along, heel[1] + rig.bowsprit.dir[1] * sy.along - 0.5, 0];
+      const c: V3 = [
+        heel[0] + rig.bowsprit.dir[0] * sy.along,
+        heel[1] + rig.bowsprit.dir[1] * sy.along - 0.5,
+        0,
+      ];
       const a: V3 = [c[0], c[1], -sy.length / 2];
       const b: V3 = [c[0], c[1], sy.length / 2];
       spar(g, a, b, sy.diameter * 0.6, sy.diameter * 0.6, paint.sparDark);
@@ -862,7 +1170,12 @@ const RED = "#B3261E";
 const BLUE = "#1F2F5C";
 
 /** A flag's colour at (u along the fly, v down the hoist), both 0..1. */
-function design(d: FlagShow["design"], u: number, v: number, aspect: number): string {
+function design(
+  d: FlagShow["design"],
+  u: number,
+  v: number,
+  aspect: number,
+): string {
   // Distances in hoists.
   const x = u * aspect;
   const cross = (cx: number, cy: number, w: number) =>
@@ -920,7 +1233,11 @@ function flags(g: Gfx, masts: MastPlace[]): void {
       const lee = leeSide(g);
       const ease = (sp.easeDeg || 20) * RAD * lee;
       const ga = sp.gaffAngleDeg * RAD;
-      const dir = norm([-Math.cos(ga) * Math.cos(ease), Math.sin(ga), Math.cos(ga) * Math.sin(ease)]);
+      const dir = norm([
+        -Math.cos(ga) * Math.cos(ease),
+        Math.sin(ga),
+        Math.cos(ga) * Math.sin(ease),
+      ]);
       top = add(v3(miz.lay.lowerAt(sp.gaffThroatY)), mul(dir, sp.gaffLength));
     } else {
       const at = f.at;
@@ -941,9 +1258,16 @@ function flags(g: Gfx, masts: MastPlace[]): void {
       const row: V3[] = [];
       for (let i = 0; i <= nu; i++) {
         const u = i / nu;
-        const wave = 0.1 * f.fly * u ** 1.1 * Math.sin(2 * Math.PI * (1.25 * u) + seed + v * 0.6);
+        const wave =
+          0.1 *
+          f.fly *
+          u ** 1.1 *
+          Math.sin(2 * Math.PI * (1.25 * u) + seed + v * 0.6);
         const droop = 0.32 * f.hoist * u * u;
-        const p = add(add(add(top, mul(down, v * f.hoist)), mul(wind, u * f.fly * 0.92)), add(mul(side, wave), [0, -droop, 0]));
+        const p = add(
+          add(add(top, mul(down, v * f.hoist)), mul(wind, u * f.fly * 0.92)),
+          add(mul(side, wave), [0, -droop, 0]),
+        );
         row.push(p);
       }
       grid.push(row);
@@ -954,12 +1278,27 @@ function flags(g: Gfx, masts: MastPlace[]): void {
       const P = grid.map((r) => r.map((p) => g.P.p(p)));
       for (let j = 0; j < nv; j++) {
         for (let i = 0; i < nu; i++) {
-          let n = norm(cross(sub(grid[j][i + 1], grid[j][i]), sub(grid[j + 1][i], grid[j][i])));
+          let n = norm(
+            cross(
+              sub(grid[j][i + 1], grid[j][i]),
+              sub(grid[j + 1][i], grid[j][i]),
+            ),
+          );
           if (dot(n, g.c) < 0) n = mul(n, -1);
-          const pig = design(f.design, (i + 0.5) / nu, (j + 0.5) / nv, f.fly / f.hoist);
+          const pig = design(
+            f.design,
+            (i + 0.5) / nu,
+            (j + 0.5) / nv,
+            f.fly / f.hoist,
+          );
           const c: RGB = canvasTone(L, pig, n, 0.25);
           const col = g.fill("flags", c);
-          wash(ctx, [P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]], col, 0.6);
+          wash(
+            ctx,
+            [P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]],
+            col,
+            0.6,
+          );
         }
       }
       const edge: P2[] = [

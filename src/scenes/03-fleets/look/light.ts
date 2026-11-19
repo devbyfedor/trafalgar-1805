@@ -57,7 +57,11 @@ export const mulRgb = (a: RGB, b: RGB): RGB => [
   a[1] * b[1],
   a[2] * b[2],
 ];
-export const scaleRgb = (a: RGB, k: number): RGB => [a[0] * k, a[1] * k, a[2] * k];
+export const scaleRgb = (a: RGB, k: number): RGB => [
+  a[0] * k,
+  a[1] * k,
+  a[2] * k,
+];
 export const lumOf = (c: RGB): number =>
   0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
@@ -127,7 +131,10 @@ export const FORENOON: Light = {
   wash: 0.55,
 };
 
-export const LIGHTS: Record<LightId, Light> = { dawn: DAWN, forenoon: FORENOON };
+export const LIGHTS: Record<LightId, Light> = {
+  dawn: DAWN,
+  forenoon: FORENOON,
+};
 
 /** The light's working values, computed once per drawing. */
 export interface Lit {
@@ -138,6 +145,9 @@ export interface Lit {
   sky: RGB;
   sea: RGB;
   paper: RGB;
+  /** The inks, as CSS colours. */
+  ink: string;
+  hatch: string;
 }
 
 export function litFor(light: Light, sunDir: V3): Lit {
@@ -148,6 +158,8 @@ export function litFor(light: Light, sunDir: V3): Lit {
     sky: lin(light.sky),
     sea: lin(light.sea),
     paper: lin(light.paper),
+    ink: light.ink,
+    hatch: light.hatch,
   };
 }
 
@@ -211,10 +223,16 @@ export function canvasTone(
   const facing = dot(n, L.sunDir);
   const base = irradiance(L, n);
   if (facing < 0) {
+    // The face away from the sun: the print's fill withdrawn by how far it
+    // turns away (so the canvas reads in shade against the light, as the
+    // history has the British after faces and the allied line at dawn),
+    // and the sun coming through the cloth, warm.
+    const away = Math.min(1, -facing * 2.2);
+    const less = L.light.strength.fill * 0.5 * away;
     const t = -facing * L.light.strength.sun * through;
-    base[0] += L.sun[0] * t;
-    base[1] += L.sun[1] * t * 0.93;
-    base[2] += L.sun[2] * t * 0.8;
+    base[0] += L.sun[0] * t - less;
+    base[1] += L.sun[1] * t * 0.9 - less;
+    base[2] += L.sun[2] * t * 0.72 - less;
   }
   return printed(L, lin(pigment), base);
 }

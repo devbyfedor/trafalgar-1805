@@ -18,7 +18,9 @@ const repo = path.resolve(here, "../..");
 const [out, sheet = "headings", type = "british-three-decker", light = "dawn"] =
   process.argv.slice(2);
 if (!out) {
-  console.log("usage: node scripts/dev/fleet-studio.mjs <out.png> <sheet> [type] [light]");
+  console.log(
+    "usage: node scripts/dev/fleet-studio.mjs <out.png> <sheet> [type] [light]",
+  );
   process.exit(1);
 }
 const W = Number(process.env.W ?? 1280);
@@ -30,12 +32,27 @@ const british = type.startsWith("british");
 const moment = `${british ? "british" : "french"}-${light === "approach" ? "approach" : light}`;
 const lightId = light === "approach" ? "forenoon" : light;
 // Headings by fleet and hour (history-notes, "Positions and headings by the hour").
-const heading = british ? (lightId === "dawn" ? 47 : 58) : lightId === "dawn" ? 180 : 0;
+const heading = british
+  ? lightId === "dawn"
+    ? 47
+    : 58
+  : lightId === "dawn"
+    ? 180
+    : 0;
 
 const cells = [];
 if (sheet === "headings") {
   const bearings = [0, 45, 90, 135, 180, 225, 270, 315];
-  const names = ["ahead", "starboard bow", "starboard beam", "starboard quarter", "astern", "port quarter", "port beam", "port bow"];
+  const names = [
+    "ahead",
+    "starboard bow",
+    "starboard beam",
+    "starboard quarter",
+    "astern",
+    "port quarter",
+    "port beam",
+    "port bow",
+  ];
   bearings.forEach((b, i) => {
     const col = i % 4;
     const row = Math.floor(i / 4);
@@ -54,11 +71,32 @@ if (sheet === "headings") {
   });
 } else if (sheet === "fly") {
   const bearing = Number(process.env.BEARING ?? 55);
-  cells.push({ type, moment, light: lightId, heading, bearing, depression: DEP * 0.75, tall: 288, x: 640, y: 560 });
+  cells.push({
+    type,
+    moment,
+    light: lightId,
+    heading,
+    bearing,
+    depression: DEP * 0.75,
+    tall: 288,
+    x: 640,
+    y: 560,
+  });
 } else if (sheet === "sizes") {
   const bearing = Number(process.env.BEARING ?? 60);
   [40, 60, 90, 120].forEach((t, i) => {
-    cells.push({ type, moment, light: lightId, heading, bearing, depression: DEP, tall: t, x: 150 + i * 300, y: 420, label: `${t} px` });
+    cells.push({
+      type,
+      moment,
+      light: lightId,
+      heading,
+      bearing,
+      depression: DEP,
+      tall: t,
+      x: 150 + i * 300,
+      y: 420,
+      label: `${t} px`,
+    });
   });
 }
 
@@ -75,7 +113,10 @@ const bundle = await build({
 const code = bundle.outputFiles[0].text;
 await mkdir(path.dirname(path.resolve(out)), { recursive: true });
 const browser = await chromium.launch({ channel: "chromium" });
-const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: S });
+const context = await browser.newContext({
+  viewport: { width: W, height: H },
+  deviceScaleFactor: S,
+});
 const tab = await context.newPage();
 const errors = [];
 tab.on("pageerror", (e) => errors.push(e.message));
@@ -85,16 +126,23 @@ tab.on("console", (m) => {
 await tab.setContent(
   `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#1b2529}#root{position:absolute;inset:0}</style></head><body><div id="root"></div></body></html>`,
 );
-await tab.evaluate((o) => {
-  window.__fleetOptions = o;
-}, { ground: lightId === "forenoon" ? "forenoon" : "dawn", cells });
+await tab.evaluate(
+  (o) => {
+    window.__fleetOptions = o;
+  },
+  { ground: lightId === "forenoon" ? "forenoon" : "dawn", cells },
+);
 await tab.addScriptTag({ content: code });
-await tab.waitForFunction(() => window.__fleet?.done === true, null, { timeout: 60000 });
+await tab.waitForFunction(() => window.__fleet?.done === true, null, {
+  timeout: 60000,
+});
 const result = await tab.evaluate(() => window.__fleet);
 if (result.error) errors.push(result.error);
 await tab.screenshot({ path: out });
 await browser.close();
-console.log(`${sheet} ${type} ${light}: ${result.ms.map((m) => m.toFixed(1)).join(" ")} ms -> ${out}`);
+console.log(
+  `${sheet} ${type} ${light}: ${result.ms.map((m) => m.toFixed(1)).join(" ")} ms -> ${out}`,
+);
 if (errors.length) {
   console.log(`page errors:\n  ${errors.join("\n  ")}`);
   process.exit(2);

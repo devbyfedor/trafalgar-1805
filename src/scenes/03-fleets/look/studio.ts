@@ -1,5 +1,10 @@
 import { drawShip, type ShipView } from "./draw";
-import { BRITISH_APPROACH, BRITISH_DAWN, BRITISH_FORENOON, BRITISH_THREE_DECKER } from "./fleet";
+import {
+  BRITISH_APPROACH,
+  BRITISH_DAWN,
+  BRITISH_FORENOON,
+  BRITISH_THREE_DECKER,
+} from "./fleet";
 import { FRENCH_74, FRENCH_DAWN, FRENCH_FORENOON } from "./french";
 import { LIGHTS, type LightId } from "./light";
 import { lookFor } from "./math";
@@ -50,8 +55,24 @@ export interface StudioOptions {
 
 const GROUNDS: Record<StudioOptions["ground"], string[]> = {
   // Sampled from scene 2's last frame (the chart's dawn sea), top to bottom.
-  dawn: ["#d8b48a", "#8d8779", "#68706f", "#506165", "#44575c", "#35474e", "#28383e"],
-  forenoon: ["#b9bcb3", "#8f9a98", "#6d7d80", "#5a6c71", "#4a5c62", "#3d4f55", "#33444a"],
+  dawn: [
+    "#d8b48a",
+    "#8d8779",
+    "#68706f",
+    "#506165",
+    "#44575c",
+    "#35474e",
+    "#28383e",
+  ],
+  forenoon: [
+    "#b9bcb3",
+    "#8f9a98",
+    "#6d7d80",
+    "#5a6c71",
+    "#4a5c62",
+    "#3d4f55",
+    "#33444a",
+  ],
   dark: ["#1b2529", "#1b2529"],
 };
 
@@ -89,7 +110,8 @@ function run(): void {
   if (!ctx) throw new Error("no 2d context");
   const stops = GROUNDS[o.ground];
   const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  stops.forEach((s, i) => grad.addColorStop(i / Math.max(1, stops.length - 1), s));
+  for (let i = 0; i < stops.length; i++)
+    grad.addColorStop(i / Math.max(1, stops.length - 1), stops[i]);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   const ms: number[] = [];
@@ -99,7 +121,11 @@ function run(): void {
     const pxPerM = (c.tall * dpr) / truck;
     const t0 = performance.now();
     const share = c.colour ?? 1;
-    drawShip(ctx, sv, [c.x * dpr, c.y * dpr], pxPerM, { hull: share, sails: share, flags: share });
+    drawShip(ctx, sv, [c.x * dpr, c.y * dpr], pxPerM, {
+      hull: share,
+      sails: share,
+      flags: share,
+    });
     ms.push(performance.now() - t0);
     if (c.label) {
       ctx.font = `${12 * dpr}px Georgia, serif`;
@@ -114,5 +140,9 @@ function run(): void {
 try {
   run();
 } catch (e) {
-  window.__fleet = { done: true, ms: [], error: String((e as Error)?.stack ?? e) };
+  window.__fleet = {
+    done: true,
+    ms: [],
+    error: String((e as Error)?.stack ?? e),
+  };
 }

@@ -58,7 +58,10 @@ function sideItems(g: Gfx, side: 1 | -1): void {
   }
   if (rows.length < 3) return;
   const spanAt = (y: number): [number, number] => {
-    const i = Math.min(rows.length - 1, Math.max(0, Math.round((y - 0.02) / dy)));
+    const i = Math.min(
+      rows.length - 1,
+      Math.max(0, Math.round((y - 0.02) / dy)),
+    );
     return [rows[i].a, rows[i].b];
   };
   const trueStern = (x: number, y: number) => x <= h.sternX(y) + 0.02;
@@ -100,8 +103,14 @@ function sideItems(g: Gfx, side: 1 | -1): void {
     const lo = g.P.p(at(xm, 0.3));
     const hi = g.P.p(at(xm, yTop));
     const grad = ctx.createLinearGradient(lo[0], lo[1], hi[0], hi[1]);
-    grad.addColorStop(0, g.fill("hull", tone(L, paint.hull, h.normal(xm, 0.5, side))));
-    grad.addColorStop(1, g.fill("hull", tone(L, paint.hull, h.normal(xm, yTop - 0.5, side))));
+    grad.addColorStop(
+      0,
+      g.fill("hull", tone(L, paint.hull, h.normal(xm, 0.5, side))),
+    );
+    grad.addColorStop(
+      1,
+      g.fill("hull", tone(L, paint.hull, h.normal(xm, yTop - 0.5, side))),
+    );
     wash(ctx, poly, grad, 0.6);
     ctx.save();
     trace(ctx, poly);
@@ -130,10 +139,25 @@ function sideItems(g: Gfx, side: 1 | -1): void {
       const rng = g.rng(`plank${side}`);
       const shade = sunOn < 0.15;
       for (let y = 0.45; y < spec.hull.rail.y + 2; y += 0.62) {
-        const line = { y, riseAft: wale.riseAft * 1.6, riseFwd: wale.riseFwd * 1.6 };
+        const line = {
+          y,
+          riseAft: wale.riseAft * 1.6,
+          riseFwd: wale.riseFwd * 1.6,
+        };
         const [a, b] = ext(...spanAt(y), y);
-        const pts = g.pts(along(a, b, 0.8).map((x) => at(x, sheerY(line, sheer, x))));
-        broken(ctx, pts, L.ink, g.pen(0.42), shade ? 0.62 : 0.45, k * 4.5, k * 0.25, rng);
+        const pts = g.pts(
+          along(a, b, 0.8).map((x) => at(x, sheerY(line, sheer, x))),
+        );
+        broken(
+          ctx,
+          pts,
+          L.ink,
+          g.pen(0.42),
+          shade ? 0.62 : 0.45,
+          k * 4.5,
+          k * 0.25,
+          rng,
+        );
       }
     }
 
@@ -166,14 +190,25 @@ function sideItems(g: Gfx, side: 1 | -1): void {
       const [a, b] = ext(...spanAt(ym), ym);
       const xs = along(a, b, 0.7);
       const top = xs.map((x) => at(x, sheerY(upper, sheer, x)));
-      const bottom = [...xs].reverse().map((x) => at(x, sheerY(lower, sheer, x)));
+      const bottom = [...xs]
+        .reverse()
+        .map((x) => at(x, sheerY(lower, sheer, x)));
       const pts = g.pts([...top, ...bottom]);
       wash(ctx, pts, bandFill(ym, xm), 0.5);
       // The strake above stands proud: its shadow on the band.
       ink(ctx, g.pts(top), L.ink, g.pen(0.55), 0.85);
       ink(ctx, g.pts(bottom), L.ink, g.pen(0.4), 0.6);
       if (sunOn < 0.2 && k > 1.2)
-        hatch(ctx, pts, -12, Math.max(1.6, k * 0.32), g.pen(0.35), L.hatch, 0.5, g.rng(`bh${deck.id}${side}`));
+        hatch(
+          ctx,
+          pts,
+          -12,
+          Math.max(1.6, k * 0.32),
+          g.pen(0.35),
+          L.hatch,
+          0.5,
+          g.rng(`bh${deck.id}${side}`),
+        );
     }
 
     // Ports: closed lids, or open with their red linings.
@@ -185,7 +220,9 @@ function sideItems(g: Gfx, side: 1 | -1): void {
         const ph = deck.port.height;
         const [a, b] = spanAt(sill + ph / 2);
         if (cx - w / 2 < a || cx + w / 2 > b) return;
-        const slope = sheerY(deck.sill, sheer, cx + 0.5) - sheerY(deck.sill, sheer, cx - 0.5);
+        const slope =
+          sheerY(deck.sill, sheer, cx + 0.5) -
+          sheerY(deck.sill, sheer, cx - 0.5);
         const quad = g.pts([
           at(cx - w / 2, sill - (slope * w) / 2),
           at(cx + w / 2, sill + (slope * w) / 2),
@@ -196,7 +233,14 @@ function sideItems(g: Gfx, side: 1 | -1): void {
         if (isOpen) {
           wash(ctx, quad, g.fill("hull", tone(L, "#1a1412", nMid)), 0.3);
           if (k > 2.5)
-            ink(ctx, quad, g.fill("hull", tone(L, spec.paint.portLining, nMid)), Math.max(0.6, w * k * 0.16), 0.9, true);
+            ink(
+              ctx,
+              quad,
+              g.fill("hull", tone(L, spec.paint.portLining, nMid)),
+              Math.max(0.6, w * k * 0.16),
+              0.9,
+              true,
+            );
         } else if (paint.bandStyle === "chequer" || !deck.band) {
           wash(ctx, quad, g.fill("hull", tone(L, paint.portLid, nMid)), 0.3);
         }
@@ -215,7 +259,16 @@ function sideItems(g: Gfx, side: 1 | -1): void {
 
     // The side in the sun's shade: an even, open hatching.
     if (sunOn < 0.08 && k > 1.4) {
-      hatch(ctx, poly, 58, Math.max(1.8, k * 0.5), g.pen(0.32), L.ink, 0.22, g.rng(`sh${side}`));
+      hatch(
+        ctx,
+        poly,
+        58,
+        Math.max(1.8, k * 0.5),
+        g.pen(0.32),
+        L.ink,
+        0.22,
+        g.rng(`sh${side}`),
+      );
     }
     ctx.restore();
 
@@ -243,7 +296,10 @@ function sideItems(g: Gfx, side: 1 | -1): void {
         const mast = spec.rig.masts.find((m) => m.id === ch.mast);
         const n = (mast?.shroudsPerSide ?? 8) + (mast?.backstaysPerSide ?? 3);
         for (let i = 0; i < n; i++) {
-          const x = ch.startX + 0.4 + ((ch.endX - ch.startX - 0.8) * i) / Math.max(1, n - 1);
+          const x =
+            ch.startX +
+            0.4 +
+            ((ch.endX - ch.startX - 0.8) * i) / Math.max(1, n - 1);
           if (x < a || x > b) continue;
           const foot = g.P.p(at(x, ch.y + 0.36, out - 0.05));
           const low = g.P.p(at(x - 0.25, ch.y - 2.1, 0.05));
@@ -268,12 +324,25 @@ function sideItems(g: Gfx, side: 1 | -1): void {
     const contour = g.pts(rim.map(([x, y]) => at(x, y)));
     ink(ctx, contour, L.ink, g.pen(1.05), 0.95);
     const water = g.pts(along(rows[0].a, rows[0].b, 0.5).map((x) => at(x, 0)));
-    broken(ctx, water, L.ink, g.pen(1.1), 0.9, k * 3, k * 0.18, g.rng(`wl${side}`));
+    broken(
+      ctx,
+      water,
+      L.ink,
+      g.pen(1.1),
+      0.9,
+      k * 3,
+      k * 0.18,
+      g.rng(`wl${side}`),
+    );
   });
 }
 
 /** The quarter gallery: a box of windows on the quarter, standing out from the side. */
-function gallery(g: Gfx, side: 1 | -1, spanAt: (y: number) => [number, number]): void {
+function gallery(
+  g: Gfx,
+  side: 1 | -1,
+  spanAt: (y: number) => [number, number],
+): void {
   const h = g.hull;
   const gs = h.spec.details.quarterGallery;
   if (!gs) return;
@@ -301,7 +370,8 @@ function gallery(g: Gfx, side: 1 | -1, spanAt: (y: number) => [number, number]):
     [x0, yt],
   ];
   const bulge = (x: number) => out * Math.min(1, Math.max(0.2, (x1 - x) / 1.2));
-  const at = (x: number, y: number, extra = 0): V3 => h.point(x, y, side, bulge(x) + extra);
+  const at = (x: number, y: number, extra = 0): V3 =>
+    h.point(x, y, side, bulge(x) + extra);
   const body = g.pts(outline.map(([x, y]) => at(x, y)));
   wash(ctx, body, g.fill("hull", tone(L, paint.sternGround, n)), 0.4);
   // The drop under it and the finishing over it.
@@ -317,7 +387,12 @@ function gallery(g: Gfx, side: 1 | -1, spanAt: (y: number) => [number, number]):
     at(x1 - 0.6, yt),
     at((x0 + x1) / 2 - 0.3, yt + H * 0.12, -0.35),
   ]);
-  wash(ctx, finish, g.fill("hull", tone(L, paint.hull, [0, 0.7, side * 0.7])), 0.3);
+  wash(
+    ctx,
+    finish,
+    g.fill("hull", tone(L, paint.hull, [0, 0.7, side * 0.7])),
+    0.3,
+  );
   ink(ctx, finish, L.ink, g.pen(0.45), 0.85, true);
   // Tiers of lights, with carved rails between.
   const glass = g.fill("hull", tone(L, paint.glass, n));
@@ -327,13 +402,23 @@ function gallery(g: Gfx, side: 1 | -1, spanAt: (y: number) => [number, number]):
     const y1 = y0 + (H * 0.82) / gs.tiers;
     const wy0 = y0 + (y1 - y0) * 0.22;
     const wy1 = y0 + (y1 - y0) * 0.86;
-    const band = g.pts([at(x0, y0), at(x1 - 0.2, y0), at(x1 - 0.2, wy0), at(x0, wy0)]);
+    const band = g.pts([
+      at(x0, y0),
+      at(x1 - 0.2, y0),
+      at(x1 - 0.2, wy0),
+      at(x0, wy0),
+    ]);
     wash(ctx, band, trim, 0.3);
     const lights = gs.windowsPerTier;
     for (let i = 0; i < lights; i++) {
       const xa = x0 + 0.3 + ((x1 - x0 - 0.6) * i) / lights;
       const xb = xa + ((x1 - x0 - 0.6) / lights) * 0.78;
-      const win = g.pts([at(xa, wy0 + 0.08), at(xb, wy0 + 0.08), at(xb, wy1), at(xa, wy1)]);
+      const win = g.pts([
+        at(xa, wy0 + 0.08),
+        at(xb, wy0 + 0.08),
+        at(xb, wy1),
+        at(xa, wy1),
+      ]);
       wash(ctx, win, glass, 0.2);
       if (g.k > 2.5) ink(ctx, win, L.ink, g.pen(0.3), 0.7, true);
     }
@@ -369,25 +454,55 @@ function nettings(
   const p = (x: number, y: number, dz = 0): V3 => [x, y, side * (z(x) + dz)];
   const face = g.pts([
     ...xs.map((x) => p(x, h.rail(x))),
-    ...[...xs].reverse().map((x, i) => p(x, h.rail(x) + tall + bumps[xs.length - 1 - i])),
+    ...[...xs]
+      .reverse()
+      .map((x, i) => p(x, h.rail(x) + tall + bumps[xs.length - 1 - i])),
   ]);
   const topFace = g.pts([
     ...xs.map((x, i) => p(x, h.rail(x) + tall + bumps[i])),
-    ...[...xs].reverse().map((x, i) => p(x, h.rail(x) + tall * 0.92 + bumps[xs.length - 1 - i], -0.62)),
+    ...[...xs]
+      .reverse()
+      .map((x, i) =>
+        p(x, h.rail(x) + tall * 0.92 + bumps[xs.length - 1 - i], -0.62),
+      ),
   ]);
   const nOut: V3 = [0, 0, side];
   const show = dot(nOut, g.c) > 0 !== far;
   const hammock = g.type.paint.hammocks;
-  if (show || far) wash(ctx, face, g.fill("hull", canvasTone(L, hammock, far ? [0, 0, -side] : nOut, 0.1)), 0.3);
-  wash(ctx, topFace, g.fill("hull", canvasTone(L, hammock, [0, 1, 0], 0.1)), 0.3);
+  if (show || far)
+    wash(
+      ctx,
+      face,
+      g.fill("hull", canvasTone(L, hammock, far ? [0, 0, -side] : nOut, 0.1)),
+      0.3,
+    );
+  wash(
+    ctx,
+    topFace,
+    g.fill("hull", canvasTone(L, hammock, [0, 1, 0], 0.1)),
+    0.3,
+  );
   if (g.k > 1.2) {
-    ink(ctx, g.pts(xs.map((x, i) => p(x, h.rail(x) + tall + bumps[i]))), L.ink, g.pen(0.45), 0.7);
+    ink(
+      ctx,
+      g.pts(xs.map((x, i) => p(x, h.rail(x) + tall + bumps[i]))),
+      L.ink,
+      g.pen(0.45),
+      0.7,
+    );
     ink(ctx, g.pts(xs.map((x) => p(x, h.rail(x)))), L.ink, g.pen(0.4), 0.6);
   }
   if (g.k > 3.5) {
     // The cranes that hold the netting, every couple of metres.
     for (let x = x0 + 0.8; x < x1; x += 1.9)
-      hair(ctx, g.P.p(p(x, h.rail(x))), g.P.p(p(x, h.rail(x) + tall)), L.hatch, g.pen(0.35), 0.45);
+      hair(
+        ctx,
+        g.P.p(p(x, h.rail(x))),
+        g.P.p(p(x, h.rail(x) + tall)),
+        L.hatch,
+        g.pen(0.35),
+        0.45,
+      );
   }
 }
 
@@ -404,7 +519,11 @@ function sternItems(g: Gfx): void {
   const paint = g.type.paint;
   const sx = (y: number) => h.sternX(y);
   const half = (y: number) => h.hb(sx(y) + 0.02, y);
-  const at = (y: number, s: number, aft = 0): V3 => [sx(y) - aft, y, s * half(y)];
+  const at = (y: number, s: number, aft = 0): V3 => [
+    sx(y) - aft,
+    y,
+    s * half(y),
+  ];
 
   // The rudder and the sternpost, below the counter.
   if (g.c[0] < 0.2) {
@@ -429,7 +548,9 @@ function sternItems(g: Gfx): void {
     for (let i = 0; i < n; i++) {
       const s = n === 1 ? 0 : -1 + (2 * i) / (n - 1);
       const base: V3 = [sx(yTop) + 0.2, yTop, s * half(yTop) * 0.62];
-      g.add(Layer.Rig, g.P.near(base), () => lantern(g, base, i === (n - 1) / 2));
+      g.add(Layer.Rig, g.P.near(base), () =>
+        lantern(g, base, i === (n - 1) / 2),
+      );
     }
   }
 
@@ -437,8 +558,12 @@ function sternItems(g: Gfx): void {
   g.add(Layer.Outside, -1e6, () => {
     const ctx = g.ctx;
     const ys = along(yLow, yTop, 0.25);
-    const face = g.pts([...ys.map((y) => at(y, -1)), ...[...ys].reverse().map((y) => at(y, 1))]);
-    const ground = (y: number) => g.fill("hull", tone(L, paint.sternGround, h.sternNormal(y)));
+    const face = g.pts([
+      ...ys.map((y) => at(y, -1)),
+      ...[...ys].reverse().map((y) => at(y, 1)),
+    ]);
+    const ground = (y: number) =>
+      g.fill("hull", tone(L, paint.sternGround, h.sternNormal(y)));
     const lo = g.P.p(at(yLow, 0));
     const hi = g.P.p(at(yTop, 0));
     const grad = ctx.createLinearGradient(lo[0], lo[1], hi[0], hi[1]);
@@ -448,7 +573,8 @@ function sternItems(g: Gfx): void {
     ctx.save();
     trace(ctx, face);
     ctx.clip();
-    const trim = (y: number) => g.fill("hull", tone(L, paint.sternTrim, h.sternNormal(y)));
+    const trim = (y: number) =>
+      g.fill("hull", tone(L, paint.sternTrim, h.sternNormal(y)));
     const band = (y0: number, y1: number, colour: string, inset = 0) => {
       const yy = along(y0, y1, 0.2);
       const pts = g.pts([
@@ -467,7 +593,10 @@ function sternItems(g: Gfx): void {
       // The carved rail under the lights, the lights, the cornice over them.
       const railPts = band(tier.y0 - 0.38, tier.y0, trim(tier.y0));
       ink(ctx, railPts, L.ink, g.pen(0.35), 0.6, true);
-      const glass = g.fill("hull", tone(L, paint.glass, h.sternNormal(tier.y0)));
+      const glass = g.fill(
+        "hull",
+        tone(L, paint.glass, h.sternNormal(tier.y0)),
+      );
       const n = tier.lights;
       for (let i = 0; i < n; i++) {
         const s0 = -0.86 + (1.72 * i) / n;
@@ -493,14 +622,24 @@ function sternItems(g: Gfx): void {
         ink(ctx, balc, trim(tier.y0), g.pen(0.9), 0.95, true);
         if (g.k > 2.4)
           for (let s = -0.85; s <= 0.85; s += 0.12)
-            hair(ctx, g.P.p(at(tier.y0 - 0.45, s, 0.9)), g.P.p(at(tier.y0 + 0.85, s, 0.9)), trim(tier.y0), g.pen(0.45), 0.9);
+            hair(
+              ctx,
+              g.P.p(at(tier.y0 - 0.45, s, 0.9)),
+              g.P.p(at(tier.y0 + 0.85, s, 0.9)),
+              trim(tier.y0),
+              g.pen(0.45),
+              0.9,
+            );
       }
     }
     // The taffrail's carving.
     const taff = band(yTop - 0.75, yTop, trim(yTop - 0.4));
     ink(ctx, taff, L.ink, g.pen(0.35), 0.6, true);
     ctx.restore();
-    const edge = g.pts([...ys.map((y) => at(y, -1)), ...[...ys].reverse().map((y) => at(y, 1))]);
+    const edge = g.pts([
+      ...ys.map((y) => at(y, -1)),
+      ...[...ys].reverse().map((y) => at(y, 1)),
+    ]);
     ink(ctx, edge, L.ink, g.pen(1), 0.95, true);
   });
 }
@@ -524,7 +663,14 @@ function lantern(g: Gfx, base: V3, big: boolean): void {
   wash(ctx, body, g.fill("hull", canvasTone(L, "#d8c48f", g.c, 0.15)), 0.3);
   ink(ctx, body, L.ink, g.pen(0.45), 0.85, true);
   // Its post down to the rail.
-  hair(ctx, foot, g.P.p([base[0], base[1] - 0.6, base[2]]), L.ink, g.pen(0.6), 0.9);
+  hair(
+    ctx,
+    foot,
+    g.P.p([base[0], base[1] - 0.6, base[2]]),
+    L.ink,
+    g.pen(0.6),
+    0.9,
+  );
 }
 
 // ---- The bow and the head ---------------------------------------------------
@@ -549,18 +695,32 @@ function bowItems(g: Gfx): void {
       const yt = h.rail(x);
       const ys = along(yb, yt, 0.25);
       const at = (y: number, s: number): V3 => [x, y, s * h.hb(x, y)];
-      const pts = g.pts([...ys.map((y) => at(y, -1)), ...[...ys].reverse().map((y) => at(y, 1))]);
+      const pts = g.pts([
+        ...ys.map((y) => at(y, -1)),
+        ...[...ys].reverse().map((y) => at(y, 1)),
+      ]);
       wash(ctx, pts, g.fill("hull", tone(L, paint.beakhead, [1, 0, 0])), 0.4);
       // Two round-houses and the doors between them.
       if (g.k > 1.8) {
         for (const s of [-0.62, 0.62, -0.16, 0.16]) {
           const w = s === -0.16 || s === 0.16 ? 0.11 : 0.2;
-          const door = g.pts([at(yb + 0.15, s - w), at(yb + 0.15, s + w), at(yb + 1.6, s + w), at(yb + 1.6, s - w)]);
+          const door = g.pts([
+            at(yb + 0.15, s - w),
+            at(yb + 0.15, s + w),
+            at(yb + 1.6, s + w),
+            at(yb + 1.6, s - w),
+          ]);
           wash(ctx, door, g.fill("hull", tone(L, paint.hull, [1, 0, 0])), 0.2);
         }
       }
       const trim = g.pts(along(-1, 1, 0.1).map((s) => at(yt - 0.3, s)));
-      ink(ctx, trim, g.fill("hull", tone(L, paint.band, [1, 0, 0])), g.pen(1.2), 0.9);
+      ink(
+        ctx,
+        trim,
+        g.fill("hull", tone(L, paint.band, [1, 0, 0])),
+        g.pen(1.2),
+        0.9,
+      );
       ink(ctx, pts, L.ink, g.pen(0.8), 0.95, true);
     });
   }
@@ -572,7 +732,8 @@ function bowItems(g: Gfx): void {
     return h.stemX(y) + kneeLen * (0.25 + 0.75 * Math.sin((t * Math.PI) / 2));
   };
   const figX = kneeFront(yb) - 0.55;
-  const figY = (head.figureheadBase + Math.min(head.figureheadTop, yb + 2.4)) / 2;
+  const figY =
+    (head.figureheadBase + Math.min(head.figureheadTop, yb + 2.4)) / 2;
   const figH = Math.min(head.figureheadTop, yb + 2.4) - head.figureheadBase;
   const nearFig = g.P.near([figX, figY, 0]);
   g.add(layer, base + nearFig, () => {
@@ -594,7 +755,10 @@ function bowItems(g: Gfx): void {
     }
     ink(ctx, knee, L.ink, g.pen(0.6), 0.9, true);
     // Head rails, curving from the bow to the figure's back.
-    const railCol = g.fill("hull", tone(L, paint.band, [0.4, 0.3, Math.sign(zs)]));
+    const railCol = g.fill(
+      "hull",
+      tone(L, paint.band, [0.4, 0.3, Math.sign(zs)]),
+    );
     for (const s of [-1, 1] as const) {
       if (!ahead && s !== Math.sign(zs)) continue;
       for (let r = 0; r < head.rails; r++) {
@@ -619,8 +783,19 @@ function bowItems(g: Gfx): void {
     const rx = 0.75 * g.k;
     const ry = (figH / 2) * g.k;
     ctx.beginPath();
-    ctx.ellipse(f[0], f[1], Math.max(0.8, rx), Math.max(1, ry), 0, 0, Math.PI * 2);
-    ctx.fillStyle = g.fill("hull", tone(L, paint.figurehead, norm([0.6, 0.2, Math.sign(zs) * 0.7])));
+    ctx.ellipse(
+      f[0],
+      f[1],
+      Math.max(0.8, rx),
+      Math.max(1, ry),
+      0,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fillStyle = g.fill(
+      "hull",
+      tone(L, paint.figurehead, norm([0.6, 0.2, Math.sign(zs) * 0.7])),
+    );
     ctx.fill();
     ctx.lineWidth = g.pen(0.5);
     ctx.strokeStyle = L.ink;
@@ -636,15 +811,43 @@ function bowItems(g: Gfx): void {
     const tip: V3 = [cat.x + 0.7, cat.y + 0.35, s * (h.hb(cat.x, cat.y) + 1.5)];
     g.add(Layer.Outside, 1e5 + g.P.near(tip), () => {
       const ctx = g.ctx;
-      ink(ctx, g.pts([root, tip]), L.ink, Math.max(g.pen(1.1), 0.42 * g.k + 0.8), 0.95);
-      ink(ctx, g.pts([root, tip]), g.fill("hull", tone(L, paint.band, [0, 0.6, s * 0.8])), Math.max(g.pen(0.5), 0.42 * g.k - 0.4), 1);
+      ink(
+        ctx,
+        g.pts([root, tip]),
+        L.ink,
+        Math.max(g.pen(1.1), 0.42 * g.k + 0.8),
+        0.95,
+      );
+      ink(
+        ctx,
+        g.pts([root, tip]),
+        g.fill("hull", tone(L, paint.band, [0, 0.6, s * 0.8])),
+        Math.max(g.pen(0.5), 0.42 * g.k - 0.4),
+        1,
+      );
       // The anchor's shank down the bow, its stock across.
-      const crown: V3 = [cat.x - 1.6, cat.y - 4.2, s * (h.hb(cat.x - 1.6, cat.y - 4.2) + 0.25)];
+      const crown: V3 = [
+        cat.x - 1.6,
+        cat.y - 4.2,
+        s * (h.hb(cat.x - 1.6, cat.y - 4.2) + 0.25),
+      ];
       const ring: V3 = [tip[0] - 0.2, tip[1] - 0.5, tip[2] - s * 0.1];
-      ink(ctx, g.pts([ring, crown]), L.ink, Math.max(g.pen(0.8), 0.2 * g.k), 0.95);
+      ink(
+        ctx,
+        g.pts([ring, crown]),
+        L.ink,
+        Math.max(g.pen(0.8), 0.2 * g.k),
+        0.95,
+      );
       const stockA: V3 = [ring[0] - 0.4, ring[1] - 0.3, ring[2] - s * 1.2];
       const stockB: V3 = [ring[0] + 0.3, ring[1] - 0.2, ring[2] + s * 0.4];
-      ink(ctx, g.pts([stockA, stockB]), L.ink, Math.max(g.pen(0.7), 0.16 * g.k), 0.9);
+      ink(
+        ctx,
+        g.pts([stockA, stockB]),
+        L.ink,
+        Math.max(g.pen(0.7), 0.16 * g.k),
+        0.9,
+      );
     });
   }
 }
@@ -671,9 +874,16 @@ function deckItems(g: Gfx): void {
     const xs = along(x0, x1, 0.4);
     const far = g.pts([
       ...xs.map((x): V3 => [x, deckY(x), farSide * inner(x)]),
-      ...[...xs].reverse().map((x): V3 => [x, h.rail(x), farSide * (inner(x) - 0.05)]),
+      ...[...xs]
+        .reverse()
+        .map((x): V3 => [x, h.rail(x), farSide * (inner(x) - 0.05)]),
     ]);
-    wash(ctx, far, g.fill("hull", tone(L, paint.inboard, [0, 0.2, -farSide])), 0.4);
+    wash(
+      ctx,
+      far,
+      g.fill("hull", tone(L, paint.inboard, [0, 0.2, -farSide])),
+      0.4,
+    );
     ink(ctx, far, L.ink, g.pen(0.45), 0.7, true);
     // The far hammocks.
     nettings(g, farSide, null, true);
@@ -683,7 +893,8 @@ function deckItems(g: Gfx): void {
     const fc = spec.hull.forecastle.endX;
     const levels: [number, number][] = [];
     const poop = spec.hull.poop?.startX;
-    if (poop !== undefined) levels.push([x0, poop - 0.05], [poop + 0.05, qd - 0.05]);
+    if (poop !== undefined)
+      levels.push([x0, poop - 0.05], [poop + 0.05, qd - 0.05]);
     else levels.push([x0, qd - 0.05]);
     levels.push([qd + 0.05, fc - 0.05], [fc + 0.05, x1]);
     const deckTone = g.fill("hull", tone(L, paint.deck, up));
@@ -697,8 +908,26 @@ function deckItems(g: Gfx): void {
       const waist = a > qd && b < fc;
       wash(ctx, pts, waist ? waistTone : deckTone, 0.4);
       if (g.k > 3.2 && !waist) {
-        for (let z = -inner((a + b) / 2) + 0.6; z < inner((a + b) / 2); z += 0.7)
-          ink(ctx, g.pts(ys.map((x): V3 => [x, deckY(x) + 0.01, Math.max(-inner(x), Math.min(inner(x), z))])), L.hatch, g.pen(0.3), 0.3);
+        for (
+          let z = -inner((a + b) / 2) + 0.6;
+          z < inner((a + b) / 2);
+          z += 0.7
+        )
+          ink(
+            ctx,
+            g.pts(
+              ys.map(
+                (x): V3 => [
+                  x,
+                  deckY(x) + 0.01,
+                  Math.max(-inner(x), Math.min(inner(x), z)),
+                ],
+              ),
+            ),
+            L.hatch,
+            g.pen(0.3),
+            0.3,
+          );
       }
     }
     // The breaks: the fronts of the raised decks.
@@ -709,9 +938,19 @@ function deckItems(g: Gfx): void {
       const hi = Math.max(yTop, yLow);
       const lo = Math.min(yTop, yLow);
       const w = inner(x);
-      const pts = g.pts([[x, lo, -w], [x, lo, w], [x, hi, w], [x, hi, -w]]);
+      const pts = g.pts([
+        [x, lo, -w],
+        [x, lo, w],
+        [x, hi, w],
+        [x, hi, -w],
+      ]);
       if (facing * g.c[0] <= 0) return;
-      wash(ctx, pts, g.fill("hull", tone(L, paint.inboard, [facing, 0, 0])), 0.3);
+      wash(
+        ctx,
+        pts,
+        g.fill("hull", tone(L, paint.inboard, [facing, 0, 0])),
+        0.3,
+      );
       ink(ctx, pts, L.ink, g.pen(0.4), 0.7, true);
     };
     if (poop !== undefined) breakFace(poop, 1);
@@ -726,7 +965,12 @@ function deckItems(g: Gfx): void {
           for (const s of [-1, 1] as const) {
             const w = inner(x);
             const y = deckY(x) + 0.45;
-            const gun = g.pts([[x - 0.22, y, s * (w - 0.1)], [x + 0.22, y, s * (w - 0.1)], [x + 0.2, y, s * (w - 1.9)], [x - 0.2, y, s * (w - 1.9)]]);
+            const gun = g.pts([
+              [x - 0.22, y, s * (w - 0.1)],
+              [x + 0.22, y, s * (w - 0.1)],
+              [x + 0.2, y, s * (w - 1.9)],
+              [x - 0.2, y, s * (w - 1.9)],
+            ]);
             wash(ctx, gun, g.fill("hull", tone(L, "#2a2826", up)), 0.3);
           }
         }
@@ -738,9 +982,24 @@ function deckItems(g: Gfx): void {
     if (boats) {
       const yb = h.rail((boats.startX + boats.endX) / 2) + boats.rise - 0.55;
       const lay = [
-        { z: 0, l: boats.endX - boats.startX, w: 2.7, c: paint.boats[0] ?? "#d9d4c7" },
-        { z: -2.4, l: (boats.endX - boats.startX) * 0.78, w: 2.0, c: paint.boats[1] ?? "#c9a253" },
-        { z: 2.4, l: (boats.endX - boats.startX) * 0.72, w: 1.9, c: paint.boats[2] ?? "#2d2c2b" },
+        {
+          z: 0,
+          l: boats.endX - boats.startX,
+          w: 2.7,
+          c: paint.boats[0] ?? "#d9d4c7",
+        },
+        {
+          z: -2.4,
+          l: (boats.endX - boats.startX) * 0.78,
+          w: 2.0,
+          c: paint.boats[1] ?? "#c9a253",
+        },
+        {
+          z: 2.4,
+          l: (boats.endX - boats.startX) * 0.72,
+          w: 1.9,
+          c: paint.boats[2] ?? "#2d2c2b",
+        },
       ];
       const order = [...lay].sort((p, q) => q.z * farSide - p.z * farSide);
       for (const bt of order) {
@@ -753,14 +1012,38 @@ function deckItems(g: Gfx): void {
           ring.push([cx + (sx * bt.l) / 2, yb, bt.z + (sz * bt.w) / 2]);
         }
         const outer = g.pts(ring);
-        const keel = g.pts(ring.map((p): V3 => [cx + (p[0] - cx) * 0.9, yb - 0.7, bt.z + (p[2] - bt.z) * 0.6]));
+        const keel = g.pts(
+          ring.map(
+            (p): V3 => [
+              cx + (p[0] - cx) * 0.9,
+              yb - 0.7,
+              bt.z + (p[2] - bt.z) * 0.6,
+            ],
+          ),
+        );
         wash(ctx, keel, g.fill("hull", tone(L, bt.c, [0, 0, -farSide])), 0.3);
         wash(ctx, outer, g.fill("hull", tone(L, "#7b6a52", up, 0.8)), 0.3);
-        ink(ctx, outer, g.fill("hull", tone(L, bt.c, up)), Math.max(g.pen(0.8), 0.18 * g.k), 1, true);
+        ink(
+          ctx,
+          outer,
+          g.fill("hull", tone(L, bt.c, up)),
+          Math.max(g.pen(0.8), 0.18 * g.k),
+          1,
+          true,
+        );
         ink(ctx, outer, L.ink, g.pen(0.4), 0.85, true);
         if (g.k > 3)
           for (let t = -0.3; t <= 0.31; t += 0.15)
-            ink(ctx, g.pts([[cx + t * bt.l, yb - 0.05, bt.z - bt.w * 0.42], [cx + t * bt.l, yb - 0.05, bt.z + bt.w * 0.42]]), L.hatch, g.pen(0.4), 0.6);
+            ink(
+              ctx,
+              g.pts([
+                [cx + t * bt.l, yb - 0.05, bt.z - bt.w * 0.42],
+                [cx + t * bt.l, yb - 0.05, bt.z + bt.w * 0.42],
+              ]),
+              L.hatch,
+              g.pen(0.4),
+              0.6,
+            );
       }
     }
   });

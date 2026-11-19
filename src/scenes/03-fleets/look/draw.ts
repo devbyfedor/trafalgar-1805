@@ -52,7 +52,11 @@ export function drawShip(
   const hull = modelOf(sv.type);
   const view = viewOf(sv.heading, sv.look, sv.depression);
   const P = projector(view, anchorOf(sv.type), origin, pxPerM);
-  const sunDir = shipDirection(sv.heading, sv.light.sunAzimuth, sv.light.sunElevation);
+  const sunDir = shipDirection(
+    sv.heading,
+    sv.light.sunAzimuth,
+    sv.light.sunElevation,
+  );
   const wind = shipDirection(sv.heading, sv.moment.windTo, 0);
   const L = litFor(sv.light, sunDir);
   const g = makeGfx(
@@ -86,9 +90,15 @@ export function extentOf(
   const P = projector(view, anchorOf(sv.type), [0, 0], pxPerM);
   const h = modelOf(sv.type);
   const pts: V3[] = [];
-  const reach = spec.rig.masts.reduce((r, m) => Math.max(r, ...m.yards.map((y) => y.length)), 0);
+  const reach = spec.rig.masts.reduce(
+    (r, m) => Math.max(r, ...m.yards.map((y) => y.length)),
+    0,
+  );
   const truck = Math.max(...spec.rig.masts.map((m) => m.truckY));
-  const bow = spec.hull.waterlineLength + spec.rig.bowsprit.length + spec.rig.bowsprit.jibBoom.length;
+  const bow =
+    spec.hull.waterlineLength +
+    spec.rig.bowsprit.length +
+    spec.rig.bowsprit.jibBoom.length;
   const stern = h.taffrailX - spec.rig.spanker.boomLength * 0.8;
   for (const x of [stern, bow, spec.hull.waterlineLength / 2])
     for (const y of [0, truck + 2])

@@ -16,8 +16,16 @@ export type P2 = readonly [number, number];
 
 export const RAD = Math.PI / 180;
 
-export const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-export const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+export const add = (a: V3, b: V3): V3 => [
+  a[0] + b[0],
+  a[1] + b[1],
+  a[2] + b[2],
+];
+export const sub = (a: V3, b: V3): V3 => [
+  a[0] - b[0],
+  a[1] - b[1],
+  a[2] - b[2],
+];
 export const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
 export const dot = (a: V3, b: V3): number =>
   a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -56,7 +64,11 @@ export function shipDirection(
   const rel = (azimuth - heading) * RAD;
   const e = elevation * RAD;
   // Ahead is +x, starboard (90° clockwise of ahead) is +z.
-  return [Math.cos(rel) * Math.cos(e), Math.sin(e), Math.sin(rel) * Math.cos(e)];
+  return [
+    Math.cos(rel) * Math.cos(e),
+    Math.sin(e),
+    Math.sin(rel) * Math.cos(e),
+  ];
 }
 
 /**

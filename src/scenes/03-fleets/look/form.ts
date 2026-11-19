@@ -82,16 +82,18 @@ export class HullModel {
     return s;
   }
 
-  /** The side's narrowing with height: the extreme breadth at `breadthY`. */
+  /** The side's narrowing with height: the midship section, interpolated. */
   tumble(y: number): number {
-    const f = this.form;
-    const yr = this.spec.hull.rail.y;
-    if (y >= f.breadthY) {
-      const t = (y - f.breadthY) / Math.max(1, yr - f.breadthY);
-      return Math.max(0.55, 1 - (1 - f.railShare) * t ** 1.5);
+    const sec = this.form.section;
+    if (y <= sec[0][0]) return sec[0][1];
+    for (let i = 1; i < sec.length; i++) {
+      const [y1, s1] = sec[i];
+      if (y <= y1) {
+        const [y0, s0] = sec[i - 1];
+        return s0 + ((s1 - s0) * (y - y0)) / (y1 - y0);
+      }
     }
-    const t = (f.breadthY - y) / Math.max(0.5, f.breadthY);
-    return 1 - (1 - f.waterShare) * t * t;
+    return sec[sec.length - 1][1];
   }
 
   /** Half-breadth of the side at station x and height y, m. */
@@ -104,7 +106,9 @@ export class HullModel {
     let p = 1;
     if (t > m1) {
       const u = (t - m1) / (1 - m1);
-      p = (1 - u ** f.bowFull) ** (1 / f.bowFull);
+      const k = Math.min(1, Math.max(0, y / this.spec.hull.rail.y));
+      const n = f.bowFullWater + (f.bowFull - f.bowFullWater) * k;
+      p = (1 - u ** n) ** (1 / n);
     } else if (t < m0) {
       const u = (m0 - t) / m0;
       const s = this.sternWidth(y);

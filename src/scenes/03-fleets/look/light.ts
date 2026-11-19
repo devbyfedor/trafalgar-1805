@@ -89,6 +89,8 @@ export interface Light {
   hatch: string;
   /** How far the print's colour is held toward the paper in the light. */
   wash: number;
+  /** The hour's warmth on canvas that faces the sun: a colour and its share. */
+  glow: { colour: string; share: number };
 }
 
 /**
@@ -109,6 +111,8 @@ export const DAWN: Light = {
   ink: "#2a221c",
   hatch: "#5b4a38",
   wash: 0.6,
+  // Scene 1's warm light on the canvas at dawn (`warmLight`).
+  glow: { colour: "#f4c27c", share: 0.3 },
 };
 
 /**
@@ -129,6 +133,7 @@ export const FORENOON: Light = {
   ink: "#2a221c",
   hatch: "#5b4a38",
   wash: 0.55,
+  glow: { colour: "#f6e2b8", share: 0.08 },
 };
 
 export const LIGHTS: Record<LightId, Light> = {
@@ -204,9 +209,22 @@ export function printed(L: Lit, pigment: RGB, light: RGB): RGB {
   ];
 }
 
+/**
+ * The print's fill withdrawn from a face turned away from the sun, by how
+ * far it turns, so the shaded side of a hull or a sail reads in shade
+ * against the light (the history's dark allied line at dawn, the British
+ * after faces).
+ */
+function shaded(L: Lit, n: V3, base: RGB): RGB {
+  const facing = dot(n, L.sunDir);
+  if (facing >= 0) return base;
+  const less = L.light.strength.fill * 0.5 * Math.min(1, -facing * 2.2);
+  return [base[0] - less, base[1] - less, base[2] - less];
+}
+
 /** A pigment on a surface facing `n`, printed. */
 export function tone(L: Lit, pigment: string, n: V3, sunShare = 1): RGB {
-  return printed(L, lin(pigment), irradiance(L, n, sunShare));
+  return printed(L, lin(pigment), shaded(L, n, irradiance(L, n, sunShare)));
 }
 
 /**
@@ -221,18 +239,23 @@ export function canvasTone(
   through = 0.32,
 ): RGB {
   const facing = dot(n, L.sunDir);
-  const base = irradiance(L, n);
+  const base = shaded(L, n, irradiance(L, n));
   if (facing < 0) {
-    // The face away from the sun: the print's fill withdrawn by how far it
-    // turns away (so the canvas reads in shade against the light, as the
-    // history has the British after faces and the allied line at dawn),
-    // and the sun coming through the cloth, warm.
-    const away = Math.min(1, -facing * 2.2);
-    const less = L.light.strength.fill * 0.5 * away;
+    // The sun coming through the cloth, warm.
     const t = -facing * L.light.strength.sun * through;
-    base[0] += L.sun[0] * t - less;
-    base[1] += L.sun[1] * t * 0.9 - less;
-    base[2] += L.sun[2] * t * 0.72 - less;
+    base[0] += L.sun[0] * t;
+    base[1] += L.sun[1] * t * 0.9;
+    base[2] += L.sun[2] * t * 0.72;
   }
-  return printed(L, lin(pigment), base);
+  const out = printed(L, lin(pigment), base);
+  if (facing <= 0) return out;
+  // The hour's warmth on the sunlit canvas.
+  const w = lin(L.light.glow.colour);
+  const m = Math.max(w[0], w[1], w[2]);
+  const k = L.light.glow.share * facing ** 0.7;
+  return [
+    out[0] * (1 - k + (k * w[0]) / m),
+    out[1] * (1 - k + (k * w[1]) / m),
+    out[2] * (1 - k + (k * w[2]) / m),
+  ];
 }

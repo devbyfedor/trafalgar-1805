@@ -159,7 +159,19 @@ export function FleetLab() {
       }
       chart.resize(host.clientWidth, host.clientHeight);
       const lightId = light === "dawn" ? "dawn" : "campaign";
-      const lookAz = view === "against" ? 96 : 84;
+      // The chart looks where the drawing's eye looks in the views of one
+      // bearing (so her lit side never stands before the rising sun); the
+      // sheets of eight bearings keep the chart looking east, toward the
+      // allied line and the sun.
+      const oneBearing = view === "fly" || view === "sizes";
+      const lookAz = oneBearing
+        ? lookFor(
+            HEADING[which][light],
+            param(q, "bearing") ?? LIT_SIDE[which][light],
+          )
+        : view === "against"
+          ? 96
+          : 84;
       const dep = view === "against" ? 1.6 : view === "fly" ? 4 : 5.5;
       const E = view === "against" ? HERO_EYE : EYE;
       const eye = new Vector3(worldX(E.lon), worldY(E.lat), E.km);

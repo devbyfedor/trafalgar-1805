@@ -114,8 +114,11 @@ function sideItems(g: Gfx, side: 1 | -1): void {
     wash(ctx, poly, grad, 0.6);
     // Before its colour comes in, the black side is the engraver's: close
     // strokes along the sheer and a crossing set, as dark as the paint.
+    // The engraver's strokes along the sheer stay under the colour too
+    // (the ink is on top of the print); the crossing set and their full
+    // weight only before the colour comes in.
     const bare = 1 - g.colour.hull;
-    if (bare > 0.01) {
+    {
       const rng = g.rng(`eng${side}`);
       const sheerAngle =
         Math.atan2(hi[1] - lo[1], hi[0] - lo[0]) * (180 / Math.PI) + 90;
@@ -126,19 +129,20 @@ function sideItems(g: Gfx, side: 1 | -1): void {
         Math.max(1.3, k * 0.22),
         g.pen(0.5),
         L.ink,
-        0.85 * bare,
+        0.22 + 0.63 * bare,
         rng,
       );
-      hatch(
-        ctx,
-        poly,
-        sheerAngle + 62,
-        Math.max(1.6, k * 0.3),
-        g.pen(0.4),
-        L.ink,
-        0.55 * bare,
-        rng,
-      );
+      if (bare > 0.01)
+        hatch(
+          ctx,
+          poly,
+          sheerAngle + 62,
+          Math.max(1.6, k * 0.3),
+          g.pen(0.4),
+          L.ink,
+          0.55 * bare,
+          rng,
+        );
     }
     ctx.save();
     trace(ctx, poly);

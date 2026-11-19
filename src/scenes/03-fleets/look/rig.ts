@@ -74,12 +74,21 @@ interface MastPlace {
   lay: MastLayout;
   yards: YardPlace[];
   topBreadth: number;
+  /** Its shrouds and backstays above the rail, laid with its sails. */
+  rigging: (() => void)[];
 }
 
-function braceOf(g: Gfx, mast: MastId, yard: YardId): number {
-  const st = g.moment.square[`${mast}.${yard}`];
+/**
+ * A yard's bracing. A mast whose sails lie aback (a ship lying to) has all
+ * its yards braced aback together, so a topsail and the yard that holds its
+ * sheets never twist apart.
+ */
+function braceOf(g: Gfx, mast: MastId, _yard: YardId): number {
   const base = g.moment.brace[mast];
-  return st?.aback && mast === "main" ? -base * 0.35 : base;
+  const aback = Object.entries(g.moment.square).some(
+    ([key, st]) => key.startsWith(`${mast}.`) && st?.aback,
+  );
+  return aback ? -base * 0.35 : base;
 }
 
 function stateOf(g: Gfx, mast: MastId, yard: YardId): SquareState {
@@ -125,22 +134,29 @@ function places(g: Gfx): MastPlace[] {
           half: y.length / 2,
         };
       });
-    out.push({ id: m.id, spec: m, lay, yards, topBreadth: m.topWidth * 1.3 });
+    out.push({
+      id: m.id,
+      spec: m,
+      lay,
+      yards,
+      topBreadth: m.topWidth * 1.3,
+      rigging: [],
+    });
   }
   return out;
 }
 
 export function rigItems(g: Gfx): void {
   const masts = places(g);
-  for (const m of masts) mastGroup(g, m);
   for (const m of masts) shrouds(g, m);
+  for (const m of masts) mastGroup(g, m);
   stays(g, masts);
   running(g, masts);
   bowsprit(g);
   headsails(g);
-  spanker(g, masts);
+  const sp = spanker(g, masts);
   studding(g, masts);
-  flags(g, masts);
+  flags(g, masts, sp);
 }
 
 // ---- Spars ------------------------------------------------------------------
@@ -340,14 +356,22 @@ function mastGroup(g: Gfx, m: MastPlace): void {
     }
   };
 
+  // Shrouds and backstays stand abaft the mast: behind the sails when the
+  // eye sees their fore faces, in front of them when it sees their after
+  // faces (from abaft).
+  const rigging = () => {
+    for (const r of m.rigging) r();
+  };
   g.add(Layer.Rig, near, () => {
     if (foreFace) {
+      rigging();
       masts();
       sails();
       yards();
     } else {
       sails();
       masts();
+      rigging();
       yards();
     }
   });
@@ -356,27 +380,42 @@ function mastGroup(g: Gfx, m: MastPlace): void {
 /** A furled sail: a pale roll along the top of its yard, with its gaskets. */
 function furled(g: Gfx, y: YardPlace): void {
   const ctx = g.ctx;
-  const a = add(y.centre, mul(y.s, -y.half * 0.86));
-  const b = add(y.centre, mul(y.s, y.half * 0.86));
-  const up: V3 = [0, y.spec.diameter * 0.7, 0];
-  const pa = g.P.p(add(a, up));
-  const pb = g.P.p(add(b, up));
-  const pc = g.P.p(add(y.centre, add(up, [0, 0.15, 0])));
-  const w = Math.max(1.1, y.spec.diameter * 2.2 * g.k);
-  const col = g.fill(
+  const L = g.L;
+  // The roll, lumpy where the gaskets bind it, toned as the canvas facing
+  // the eye (not lit from above as a white capsule), with butt ends.
+  const n = norm(add(g.c, [0, 0.35, 0]));
+  const col = g.fill("sails", canvasTone(L, g.type.paint.canvas, n, 0.1));
+  const shade = g.fill(
     "sails",
-    canvasTone(g.L, g.type.paint.canvas, [0, 1, 0], 0.1),
+    canvasTone(L, g.type.paint.canvas, norm(add(g.c, [0, -0.6, 0])), 0.1),
   );
-  ctx.beginPath();
-  ctx.moveTo(pa[0], pa[1]);
-  ctx.quadraticCurveTo(pc[0], pc[1], pb[0], pb[1]);
-  ctx.strokeStyle = g.L.ink;
-  ctx.lineWidth = w + g.pen(0.9);
-  ctx.lineCap = "round";
-  ctx.stroke();
-  ctx.strokeStyle = col;
-  ctx.lineWidth = w;
-  ctx.stroke();
+  const steps = 14;
+  const top: P2[] = [];
+  const bot: P2[] = [];
+  const d = y.spec.diameter;
+  for (let i = 0; i <= steps; i++) {
+    const t = -0.86 + (1.72 * i) / steps;
+    const c = add(y.centre, mul(y.s, y.half * t));
+    const bulge =
+      d * (1.15 + 0.35 * Math.cos(i * 2.3)) * (1 - 0.45 * Math.abs(t));
+    top.push(g.P.p(add(c, [0, d * 0.45 + bulge, 0])));
+    bot.push(g.P.p(add(c, [0, d * 0.1, 0])));
+  }
+  const roll: P2[] = [...top, ...[...bot].reverse()];
+  wash(ctx, roll, col, 0.4);
+  if (g.k > 2.4) {
+    const under: P2[] = [
+      ...bot,
+      ...[...bot]
+        .reverse()
+        .map(([x, yy]): P2 => [x, yy - Math.max(0.6, d * 0.4 * g.k)]),
+    ];
+    wash(ctx, under, shade, 0.2);
+  }
+  ink(ctx, roll, L.ink, g.pen(0.5), 0.85, true);
+  if (g.k > 2.6)
+    for (let i = 2; i < steps; i += 3)
+      hair(ctx, top[i], bot[i], L.hatch, g.pen(0.4), 0.6);
 }
 
 // ---- Square sails ------------------------------------------------------------
@@ -409,7 +448,8 @@ function sheetOf(
         belly *
         height *
         (Math.sin(Math.PI * v ** 0.8) + 0.25 * v ** 4 * su) *
-        (0.62 + 0.38 * su);
+        su ** 0.75 *
+        1.55;
       if (shiver)
         b =
           b * 0.25 +
@@ -539,19 +579,22 @@ function paintSheet(g: Gfx, sheet: Sheet, dress: SheetDress): void {
       );
     }
   }
-  // Shade hatching across the cloths where the sail turns away from the sun.
+  // Shade: strokes down the cloths, between the seams, where the canvas
+  // turns from the sun (more of them as it turns further), so the belly is
+  // modelled by the graver along the form, never by ruled lines across it.
   if (k > 1.4 && !backlit) {
-    const rows = Math.max(3, Math.round((sheet.height * k) / 2.2));
-    for (let r = 1; r < rows; r++) {
-      const v = r / rows;
+    const per = k > 4.2 ? 2 : 1;
+    const n = dress.cloths * per;
+    for (let c = 0; c < n; c++) {
+      const u = (c + 0.5) / n;
+      const cut = c % 2 === 0 ? 0.04 : -0.08;
       let run: P2[] = [];
       const flush = () => {
-        if (run.length > 1) ink(ctx, run, L.hatch, g.pen(0.32), 0.45);
+        if (run.length > 1) ink(ctx, run, L.hatch, g.pen(0.32), 0.42);
         run = [];
       };
-      for (let u = 0; u <= 1.0001; u += 0.05) {
-        const s = shade(u, v);
-        if (s < -0.02 - (r % 2) * 0.12) run.push(g.P.p(sheet.at(u, v)));
+      for (let v = 0.02; v <= 0.98; v += 0.06) {
+        if (shade(u, v) < cut) run.push(g.P.p(sheet.at(u, v)));
         else flush();
       }
       flush();
@@ -630,10 +673,12 @@ function studding(g: Gfx, masts: MastPlace[]): void {
         const out = course.half * 0.9;
         const hiOut = add(arm, mul(course.s, s * out));
         head = [add(arm, mul(course.s, s * 0.6)), add(hiOut, [0, -0.6, 0])];
-        const footY = 3.2;
+        // Its foot on the swinging boom, out from the fore channel.
+        const footY =
+          g.hull.spec.details.channels.find((c) => c.mast === st.mast)?.y ?? 7;
         const side = g.hull.hb(arm[0], footY) + 0.4;
         foot = [
-          [arm[0] - 0.8, footY + 1.5, s * side],
+          [arm[0] - 0.8, footY + 1.0, s * side],
           [arm[0] - 1.8, footY, s * (side + course.half * 0.95)],
         ];
         n = course.n;
@@ -664,6 +709,16 @@ function studding(g: Gfx, masts: MastPlace[]): void {
           middle: false,
           seed: `st${which}${s}`,
         });
+        // The lower one's swinging boom, out from the side.
+        if (which === "lower" && foot) {
+          const outer = s > 0 ? foot[1] : foot[1];
+          const root: V3 = [
+            outer[0] + 0.4,
+            outer[1],
+            s * (g.hull.hb(outer[0], outer[1]) + 0.2),
+          ];
+          spar(g, root, outer, 0.24, 0.18, g.type.paint.spar);
+        }
         // Its boom out along the yard below.
         const yd =
           which === "lower" ? course : which === "topmast" ? course : topsail;
@@ -799,11 +854,17 @@ function headsails(g: Gfx): void {
   }
 }
 
-function spanker(g: Gfx, masts: MastPlace[]): void {
+/** Where the spanker is laid: the ensign at its peak is ordered against it. */
+interface SpankerPlace {
+  layer: Layer;
+  near: number;
+}
+
+function spanker(g: Gfx, masts: MastPlace[]): SpankerPlace | null {
   const spec = g.hull.spec;
   const sp = spec.rig.spanker;
   const miz = masts.find((m) => m.id === "mizzen");
-  if (!miz) return;
+  if (!miz) return null;
   const lee = leeSide(g);
   const ease = (sp.easeDeg || 20) * RAD * lee;
   const throat = v3(miz.lay.lowerAt(sp.gaffThroatY));
@@ -859,6 +920,7 @@ function spanker(g: Gfx, masts: MastPlace[]): void {
     spar(g, throat, peak, 0.32, 0.2, paint.sparDark);
     spar(g, boomHeel, boomEnd, 0.36, 0.26, paint.sparDark);
   });
+  return { layer, near };
 }
 
 // ---- Standing and running rigging -------------------------------------------
@@ -914,13 +976,9 @@ function shrouds(g: Gfx, m: MastPlace): void {
       for (let i = 0; i < lowers.length; i++)
         line(g, lowers[i], cut(lowers[i], lowerHeads[i]), 0.6, 0.9);
     });
-    // Lower shrouds above the rail, with their ratlines.
-    const mid = lerp3(
-      lowers[Math.floor(lowers.length / 2)],
-      lowerHeads[0],
-      0.5,
-    );
-    g.add(Layer.Rig, g.P.near(mid), () => {
+    // Lower shrouds above the rail, with their ratlines: laid with the
+    // mast, behind its sails when their fore faces show, else in front.
+    m.rigging.push(() => {
       for (let i = 0; i < lowers.length; i++)
         line(g, cut(lowers[i], lowerHeads[i]), lowerHeads[i], 0.6, 0.9);
       if (k > 4.2) {
@@ -985,9 +1043,7 @@ function shrouds(g: Gfx, m: MastPlace): void {
           : m.lay.topmastAt(spec.topmastHeadY - 0.3);
       const top: V3 = [head[0], head[1], side * 0.15];
       g.add(footLayer, g.P.near(f), () => line(g, f, cut(f, top), 0.55, 0.85));
-      g.add(Layer.Rig, g.P.near(lerp3(f, top, 0.5)), () =>
-        line(g, cut(f, top), top, 0.55, 0.8),
-      );
+      m.rigging.push(() => line(g, cut(f, top), top, 0.55, 0.8));
     });
   }
 }
@@ -1213,7 +1269,11 @@ function union(u: number, v: number, aspect: number): string {
   return BLUE;
 }
 
-function flags(g: Gfx, masts: MastPlace[]): void {
+function flags(
+  g: Gfx,
+  masts: MastPlace[],
+  spankerAt: SpankerPlace | null,
+): void {
   const rig = bowspritLayout(g);
   const L = g.L;
   // The wind's lie, slack: flags stream to leeward and droop.
@@ -1245,11 +1305,13 @@ function flags(g: Gfx, masts: MastPlace[]): void {
       if (!m) continue;
       const from = v3(m.lay.topgallantAt(m.spec.topgallantHeadY - 0.2));
       const to = v3(rig.flyingJibBoom?.end ?? rig.jibBoom.end);
+      // Seized to the stay at its head, its hoist hanging plumb from there.
       top = lerp3(from, to, at.along);
-      down = norm(sub(to, from));
+      down = [0, -1, 0];
     }
-    const nu = g.k > 3 ? 22 : 12;
-    const nv = g.k > 3 ? 10 : 6;
+    // A fine mesh: the designs are sampled per cell (the Union's crosses).
+    const nu = g.k > 3 ? 48 : 16;
+    const nv = g.k > 3 ? 22 : 8;
     const side = norm(cross(wind, [0, 1, 0]));
     const seed = f.design.length * 7.3 + f.fly;
     const grid: V3[][] = [];
@@ -1258,12 +1320,14 @@ function flags(g: Gfx, masts: MastPlace[]): void {
       const row: V3[] = [];
       for (let i = 0; i <= nu; i++) {
         const u = i / nu;
+        // Slack in a light air: a deep, slow wave that twists down the
+        // hoist, and the fly drooping.
         const wave =
-          0.1 *
+          0.17 *
           f.fly *
-          u ** 1.1 *
-          Math.sin(2 * Math.PI * (1.25 * u) + seed + v * 0.6);
-        const droop = 0.32 * f.hoist * u * u;
+          u ** 1.05 *
+          Math.sin(2 * Math.PI * (1.15 * u) + seed + v * 0.9);
+        const droop = 0.42 * f.hoist * u * u;
         const p = add(
           add(add(top, mul(down, v * f.hoist)), mul(wind, u * f.fly * 0.92)),
           add(mul(side, wave), [0, -droop, 0]),
@@ -1273,7 +1337,16 @@ function flags(g: Gfx, masts: MastPlace[]): void {
       grid.push(row);
     }
     const mid = grid[Math.floor(nv / 2)][Math.floor(nu / 2)];
-    g.add(Layer.Rig, g.P.near(mid) + 0.5, () => {
+    // The ensign at the peak is laid with the spanker, on whichever side of
+    // it it streams; the others with the rig, by depth.
+    let layer: Layer = Layer.Rig;
+    let near = g.P.near(mid) + 0.5;
+    if (f.at.kind === "gaffPeak" && spankerAt) {
+      const off = dot(sub(mid, top), g.c);
+      layer = spankerAt.layer;
+      near = spankerAt.near + (off >= 0 ? 0.01 : -0.01);
+    }
+    g.add(layer, near, () => {
       const ctx = g.ctx;
       const P = grid.map((r) => r.map((p) => g.P.p(p)));
       for (let j = 0; j < nv; j++) {

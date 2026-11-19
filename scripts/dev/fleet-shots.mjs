@@ -51,6 +51,8 @@ const SHOTS = {
   "four-decker-paints-forenoon": "view=paints&type=four-decker&light=forenoon",
   "french-paints": "view=paints&type=french-74&light=forenoon",
   "spanish-paints": "view=paints&type=spanish-74&light=forenoon",
+  "spanish-three-decker-paints":
+    "view=paints&type=spanish-three-decker&light=forenoon",
   "lineup-one-scale": "view=lineup&light=dawn",
   "line-allied-forenoon": "view=line&fleet=allied&light=forenoon",
   "line-weather-forenoon": "view=line&fleet=weather&light=forenoon",

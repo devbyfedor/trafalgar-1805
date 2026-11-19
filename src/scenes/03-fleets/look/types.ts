@@ -41,6 +41,13 @@ export interface HullForm {
    * of the line's 2.6 and 2.4 by default; a small craft's lower).
    */
   counter?: { y: number; sweep: number };
+  /**
+   * A small craft's raked square transom in place of a ship's counter
+   * stern: its rake aft from the post's foot (degrees) and its width at
+   * the waterline as a share of the extreme breadth (it widens to
+   * `sternShare` at the rail).
+   */
+  transom?: { rakeDeg: number; low: number };
 }
 
 export interface SternTier {
@@ -51,6 +58,8 @@ export interface SternTier {
   lights: number;
   /** An open gallery (a balcony) in front of this tier. */
   balcony?: boolean;
+  /** How far across the stern the lights spread, a share of its half-width (0.86 by default). */
+  spread?: number;
 }
 
 export interface SternDesign {
@@ -145,7 +154,7 @@ export interface LookType {
    */
   figure?: {
     group?: boolean;
-    kind?: "figure" | "group" | "lion";
+    kind?: "figure" | "group" | "lion" | "billet" | "none";
     scale?: number;
   };
   /**

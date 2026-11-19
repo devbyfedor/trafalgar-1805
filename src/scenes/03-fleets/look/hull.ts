@@ -767,9 +767,10 @@ function sternItems(g: Gfx): void {
         tone(L, paint.glass, h.sternNormal(tier.y0)),
       );
       const n = tier.lights;
+      const spread = tier.spread ?? 0.86;
       for (let i = 0; i < n; i++) {
-        const s0 = -0.86 + (1.72 * i) / n;
-        const s1 = s0 + (1.72 / n) * 0.72;
+        const s0 = -spread + (2 * spread * i) / n;
+        const s1 = s0 + ((2 * spread) / n) * 0.72;
         const win = g.pts([
           at(tier.y0 + 0.1, s0),
           at(tier.y0 + 0.1, s1),
@@ -959,13 +960,19 @@ function bowItems(g: Gfx): void {
     );
   });
 
-  // Catheads, with the anchors catted under them.
+  // Catheads, with the anchors catted under them (a small craft's smaller:
+  // a ship of the line's from a rail of 4.5 m up).
   const cat = spec.details.cathead;
+  const ks = Math.min(1, spec.hull.rail.y / 4.5);
   for (const s of [-1, 1] as const) {
     const nearSide = Math.sign(g.c[2]) === s;
     if (!nearSide && g.c[0] < 0.35) continue;
-    const root: V3 = [cat.x - 0.4, cat.y, s * (h.hb(cat.x, cat.y) - 0.1)];
-    const tip: V3 = [cat.x + 0.7, cat.y + 0.35, s * (h.hb(cat.x, cat.y) + 1.5)];
+    const root: V3 = [cat.x - 0.4 * ks, cat.y, s * (h.hb(cat.x, cat.y) - 0.1)];
+    const tip: V3 = [
+      cat.x + 0.7 * ks,
+      cat.y + 0.35 * ks,
+      s * (h.hb(cat.x, cat.y) + 1.5 * ks),
+    ];
     g.add(Layer.Outside, 1e5 + g.P.near(tip), () => {
       const ctx = g.ctx;
       ink(
@@ -984,11 +991,15 @@ function bowItems(g: Gfx): void {
       );
       // The anchor's shank down the bow, its stock across.
       const crown: V3 = [
-        cat.x - 1.6,
-        cat.y - 4.2,
-        s * (h.hb(cat.x - 1.6, cat.y - 4.2) + 0.25),
+        cat.x - 1.6 * ks,
+        cat.y - 4.2 * ks,
+        s * (h.hb(cat.x - 1.6 * ks, cat.y - 4.2 * ks) + 0.25 * ks),
       ];
-      const ring: V3 = [tip[0] - 0.2, tip[1] - 0.5, tip[2] - s * 0.1];
+      const ring: V3 = [
+        tip[0] - 0.2 * ks,
+        tip[1] - 0.5 * ks,
+        tip[2] - s * 0.1 * ks,
+      ];
       ink(
         ctx,
         g.pts([ring, crown]),
@@ -996,8 +1007,16 @@ function bowItems(g: Gfx): void {
         Math.max(g.pen(0.8), 0.2 * g.k),
         0.95,
       );
-      const stockA: V3 = [ring[0] - 0.4, ring[1] - 0.3, ring[2] - s * 1.2];
-      const stockB: V3 = [ring[0] + 0.3, ring[1] - 0.2, ring[2] + s * 0.4];
+      const stockA: V3 = [
+        ring[0] - 0.4 * ks,
+        ring[1] - 0.3 * ks,
+        ring[2] - s * 1.2 * ks,
+      ];
+      const stockB: V3 = [
+        ring[0] + 0.3 * ks,
+        ring[1] - 0.2 * ks,
+        ring[2] + s * 0.4 * ks,
+      ];
       ink(
         ctx,
         g.pts([stockA, stockB]),
@@ -1056,7 +1075,11 @@ function deckItems(g: Gfx): void {
     levels.push([qd + 0.05, fc - 0.05], [fc + 0.05, x1]);
     const deckTone = g.fill("hull", tone(L, paint.deck, up));
     const waistTone = g.fill("hull", tone(L, paint.deck, up, 0.35));
-    for (const [a, b] of levels) {
+    for (const [a0, b0] of levels) {
+      // Within the hull's ends (a small craft's flush deck has its breaks
+      // beyond them).
+      const a = Math.max(a0, x0);
+      const b = Math.min(b0, x1);
       // A flush deck over the waist (the Trinidad's) has no waist level.
       if (b - a < 0.3) continue;
       const ys = along(a, b, 0.4);
@@ -1140,26 +1163,29 @@ function deckItems(g: Gfx): void {
     const boats = spec.details.boats;
     if (boats) {
       const yb = h.rail((boats.startX + boats.endX) / 2) + boats.rise - 0.55;
+      // A ship of the line's three boats abreast on the skids; a narrower
+      // hull's smaller, and a small craft's one boat on deck.
+      const bk = Math.min(1, g.type.form.beam / 13);
       const lay = [
         {
           z: 0,
           l: boats.endX - boats.startX,
-          w: 2.7,
+          w: 2.7 * bk,
           c: paint.boats[0] ?? "#d9d4c7",
         },
         {
-          z: -2.4,
+          z: -2.4 * bk,
           l: (boats.endX - boats.startX) * 0.78,
-          w: 2.0,
+          w: 2.0 * bk,
           c: paint.boats[1] ?? "#c9a253",
         },
         {
-          z: 2.4,
+          z: 2.4 * bk,
           l: (boats.endX - boats.startX) * 0.72,
-          w: 1.9,
+          w: 1.9 * bk,
           c: paint.boats[2] ?? "#2d2c2b",
         },
-      ];
+      ].slice(0, g.type.form.beam < 9 ? 1 : 3);
       const order = [...lay].sort((p, q) => q.z * farSide - p.z * farSide);
       for (const bt of order) {
         const cx = (boats.startX + boats.endX) / 2;

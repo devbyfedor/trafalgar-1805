@@ -30,7 +30,7 @@ import { add, cross, dot, mul, norm, type P2, type V3 } from "./math";
  * graver's work comes in with the size.
  */
 
-type Kind = "figure" | "group" | "lion";
+type Kind = "figure" | "group" | "lion" | "billet" | "none";
 type Contour = readonly (readonly [number, number])[];
 
 /**
@@ -148,6 +148,7 @@ export function figurehead(
   const L = g.L;
   const spec = g.type.figure;
   const kind: Kind = spec?.kind ?? (spec?.group ? "group" : "figure");
+  if (kind === "none") return;
   const H = Math.max(1.6, (yTop - yBase) * (spec?.scale ?? 1));
   const colour = g.type.paint.figurehead;
   // The axis leans out about 22° with the head.
@@ -472,6 +473,24 @@ export function figurehead(
     const cp = g.pts(crown);
     wash(ctx, cp, fillAt(0.3 * sunSide, 0.5), 0.3);
     ink(ctx, cp, L.ink, g.pen(0.35), 0.85, true);
+    return;
+  }
+
+  if (kind === "billet") {
+    // A small craft's billet head: a scroll curling over on the knee.
+    const pts: V3[] = [];
+    for (let i = 0; i <= 14; i++) {
+      const a = (i / 14) * Math.PI * 1.6;
+      const r = H * 0.32 * (1 - i / 22);
+      pts.push(
+        at(
+          H * 0.55 + Math.sin(a) * r,
+          Math.max(-0.5, fwd) * H * 0.1 + Math.cos(a) * r * 0.9,
+        ),
+      );
+    }
+    ink(ctx, g.pts(pts), L.ink, g.pen(0.9), 0.9);
+    ink(ctx, g.pts(pts), fillAt(0.2 * sunSide, 0.3), g.pen(0.5), 0.9);
     return;
   }
 

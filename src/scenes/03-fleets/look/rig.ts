@@ -1274,7 +1274,9 @@ function bowsprit(g: Gfx): void {
     if (spec.dolphinStriker > 0.2)
       spar(g, v3(ds.top), v3(ds.bottom), 0.22, 0.18, paint.sparDark);
     // Bobstays to the cutwater, the martingale to the jib-boom's end.
-    const cut: V3 = [g.hull.stemX(3) + 0.6, 3, 0];
+    // A small craft's bobstays to her stem lower down.
+    const yCut = Math.min(3, g.hull.spec.hull.rail.y * 0.7);
+    const cut: V3 = [g.hull.stemX(yCut) + 0.6, yCut, 0];
     for (const t of [0.35, 0.62]) {
       const p: V3 = [
         heel[0] + (cap[0] - heel[0]) * t,

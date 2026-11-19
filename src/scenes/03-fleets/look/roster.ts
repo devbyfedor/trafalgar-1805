@@ -217,6 +217,22 @@ export const ROSTER: Record<string, ShipLook> = {
   },
 };
 
+/**
+ * The frigates and small craft (A2 part 3): drawn by type, no cards. Their
+ * paint is the scene's choice where no source gives it (docs/decisions.md,
+ * "Scene 3, stage A, A2 part 3").
+ */
+Object.assign(ROSTER, {
+  pickle: {
+    drawing: "british-schooner",
+    why: "her own drawing (forms/british-small-craft.md A): the 1804 drawing's pale band at the ports",
+  },
+  entreprenante: {
+    drawing: "british-cutter",
+    why: "her own drawing (forms/british-small-craft.md B): all black, her model of 1805",
+  },
+} satisfies Record<string, ShipLook>);
+
 /** The allied line from its van, as the research orders it about noon. */
 export const ALLIED_LINE = [
   "neptuno",

@@ -30,7 +30,11 @@ export class HullModel {
     };
     this.beakX = beak.x;
     this.beakBottom = beak.bottom;
-    this.taffrailX = this.sternX(13);
+    // The taffrail: high on a ship's counter stern; at the rail's after end
+    // on a small craft's raked transom.
+    this.taffrailX = this.sternX(
+      form.transom ? spec.hull.rail.y + spec.hull.rail.riseAft + 0.2 : 13,
+    );
     this.taffrailY = railY(spec, this.taffrailX) + 0.15;
     let top = 0;
     for (let x = this.taffrailX; x <= this.beakX; x += 0.5)
@@ -41,6 +45,9 @@ export class HullModel {
   /** x of the stern's aft face at height y (scene 1's sternX). */
   sternX(y: number): number {
     const { hull } = this.spec;
+    // A small craft's transom: one raked line from the post's foot.
+    const tr = this.form.transom;
+    if (tr) return -Math.max(0, y) * Math.tan(tr.rakeDeg * RAD);
     const rake = Math.tan(hull.sternpostRakeDeg * RAD);
     const counterY = this.form.counter?.y ?? 2.6;
     if (y <= counterY) return -Math.max(0, y) * rake;
@@ -74,6 +81,11 @@ export class HullModel {
   /** The stern's half-width as a share of the extreme, at height y. */
   private sternWidth(y: number): number {
     const s = this.form.sternShare;
+    const tr = this.form.transom;
+    if (tr) {
+      const t = clamp(y / Math.max(0.5, this.spec.hull.rail.y));
+      return tr.low + (s - tr.low) * t ** 0.7;
+    }
     const c = this.form.counter?.y ?? 2.6;
     const sweep = this.form.counter?.sweep ?? 2.4;
     if (y <= c) return 0.1 + 0.1 * (y / c);

@@ -1,5 +1,15 @@
 import { BRITISH_64, BRITISH_74 } from "./british";
 import {
+  BRITISH_CUTTER,
+  BRITISH_SCHOONER,
+  CUTTER_APPROACH,
+  CUTTER_DAWN,
+  CUTTER_FORENOON,
+  SCHOONER_APPROACH,
+  SCHOONER_DAWN,
+  SCHOONER_FORENOON,
+} from "./craft";
+import {
   BRITISH_APPROACH,
   BRITISH_DAWN,
   BRITISH_FORENOON,
@@ -210,6 +220,30 @@ export const CATALOG: Entry[] = [
     paint: "works-red",
   },
 ];
+
+/** The small craft (A2 part 3), each her own drawing. */
+CATALOG.push(
+  {
+    id: "british-schooner",
+    type: BRITISH_SCHOONER,
+    side: "british",
+    moments: {
+      dawn: SCHOONER_DAWN,
+      forenoon: SCHOONER_FORENOON,
+      approach: SCHOONER_APPROACH,
+    },
+  },
+  {
+    id: "british-cutter",
+    type: BRITISH_CUTTER,
+    side: "british",
+    moments: {
+      dawn: CUTTER_DAWN,
+      forenoon: CUTTER_FORENOON,
+      approach: CUTTER_APPROACH,
+    },
+  },
+);
 
 /** Old names of the lab's two first types. */
 const ALIAS: Record<string, string> = {

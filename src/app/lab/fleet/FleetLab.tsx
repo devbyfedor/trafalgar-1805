@@ -329,14 +329,27 @@ export function FleetLab() {
   );
 }
 
+/** The types with no cards (the frigates and small craft). */
+const NO_CARD = new Set([
+  "british-frigate",
+  "french-frigate",
+  "british-schooner",
+  "british-cutter",
+  "french-brig",
+]);
+
 function Caption({
   setup,
 }: {
   setup: { view: View; entry: Entry; paint: string | null; light: LightKey };
 }) {
+  // The frigates and small craft have no cards, so no fly-to in the scene.
+  const noCard = NO_CARD.has(setup.entry.id);
   const what: Record<View, string> = {
     sheet: "eight bearings at the pass size (120 px)",
-    fly: "the fly-to: 40 % of the frame, on her lit side",
+    fly: noCard
+      ? "a close look at the fly-to's scale, on her lit side (no card, so no fly-to in the scene)"
+      : "the fly-to: 40 % of the frame, on her lit side",
     sizes: "the pass: 40, 60, 90 and 120 px",
     against: "against the dawn sun: the allied line from astern of the British",
     compare:

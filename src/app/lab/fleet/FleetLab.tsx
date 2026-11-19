@@ -465,7 +465,8 @@ function placements(
         x: cell.x(i + 1),
         y: cell.y(i + 1),
         pxPerM: s.pxPerM,
-        label: sheetType(e).label,
+        // The type's name alone: the paint's would crowd the row.
+        label: e.type.label,
       });
     });
   } else if (view === "line") {

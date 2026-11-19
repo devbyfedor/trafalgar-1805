@@ -36,7 +36,7 @@ export const PIGMENT = {
   /** The French and Spanish yellow ochre, a little yellower than the Victory's buff. */
   ochre: "#c6a066",
   /** Almazarrón (almagre): a red to orange earth, not a bright red. */
-  redOchre: "#9b5238",
+  redOchre: "#93533c",
   /** The Trinidad's ribbons: a warm white. */
   ribbon: "#e2dccd",
   /** Lower masts of light wood or buff, so the black hoops read. */

@@ -310,7 +310,17 @@ function sideItems(g: Gfx, side: 1 | -1): void {
           // (A2 part 1's review, S9); the chequer comes in above it.
           wash(ctx, quad, g.fill("hull", tone(L, paint.portLid, nMid)), 0.3);
         }
-        if (k > 2.2) ink(ctx, quad, L.ink, g.pen(0.35), 0.6, true);
+        // A lid in a band of its own colour (a broad streak, red bands)
+        // shows by its outline only, so that is drawn a little firmer.
+        if (k > 2.2)
+          ink(
+            ctx,
+            quad,
+            L.ink,
+            g.pen(0.35),
+            paint.bandStyle === "plain" ? 0.85 : 0.6,
+            true,
+          );
       });
     }
 

@@ -1,0 +1,151 @@
+import { ExternalTexture, type WebGLRenderer } from "three";
+
+/**
+ * The ships' drawings on the GPU: one array texture of 2048 × 2048 layers,
+ * each layer cut into equal cells for one size of drawing (the main
+ * truck's height: 48, 96 and 192 device px for the pass, 432 for the
+ * fly-to). A cell is as large as the largest drawing of its size (session
+ * 50's bench: 109 × 75, 213 × 145, 421 × 286 px at most), so a drawing
+ * always fits and a cell is freed and reused whole. A layer is given to a
+ * size when that size first needs room, so only the layers in use cost
+ * memory... once allocated: the texture's storage is fixed at its making
+ * (`texStorage3D`), and that is the video memory reported (`bytes`).
+ *
+ * Drawings arrive as ImageBitmaps from the painters' workers and go up
+ * with `texSubImage3D`, premultiplied, never flipped; the page calls
+ * `upload` only within its slice of the frame.
+ */
+
+export const ATLAS = 2048;
+
+export interface CellSize {
+  /** The main truck's height drawn, device px. */
+  px: number;
+  w: number;
+  h: number;
+}
+
+export const CELLS: readonly CellSize[] = [
+  { px: 48, w: 120, h: 84 },
+  { px: 96, w: 232, h: 160 },
+  { px: 192, w: 456, h: 312 },
+  { px: 432, w: 1024, h: 680 },
+];
+
+export interface Cell {
+  id: number;
+  size: number;
+  layer: number;
+  x: number;
+  y: number;
+}
+
+export class SpriteAtlas {
+  readonly texture: ExternalTexture;
+  readonly layers: number;
+  private readonly gl: WebGL2RenderingContext;
+  private readonly glTex: WebGLTexture;
+  private readonly layerSize: number[];
+  private readonly free: Cell[][];
+  readonly cells: Cell[] = [];
+  /** Cells handed out, by size. */
+  readonly used: number[];
+
+  constructor(
+    private readonly renderer: WebGLRenderer,
+    layers: number,
+  ) {
+    this.layers = layers;
+    const gl = renderer.getContext() as WebGL2RenderingContext;
+    this.gl = gl;
+    const tex = gl.createTexture();
+    if (!tex) throw new Error("no texture");
+    this.glTex = tex;
+    renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RGBA8, ATLAS, ATLAS, layers);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    this.texture = new ExternalTexture(tex);
+    this.layerSize = new Array(layers).fill(-1);
+    this.free = CELLS.map(() => []);
+    this.used = CELLS.map(() => 0);
+  }
+
+  /** The video memory of the texture's storage, bytes. */
+  get bytes(): number {
+    return ATLAS * ATLAS * 4 * this.layers;
+  }
+
+  get layersInUse(): number {
+    return this.layerSize.filter((s) => s >= 0).length;
+  }
+
+  /** A free cell for a drawing of this size, or null if the atlas is full for it. */
+  take(size: number): Cell | null {
+    let list = this.free[size];
+    if (!list.length) {
+      const layer = this.layerSize.indexOf(-1);
+      if (layer < 0) return null;
+      this.layerSize[layer] = size;
+      const c = CELLS[size];
+      const cols = Math.floor(ATLAS / c.w);
+      const rows = Math.floor(ATLAS / c.h);
+      // Pushed in reverse, so cells are taken from the layer's top left.
+      for (let r = rows - 1; r >= 0; r--)
+        for (let q = cols - 1; q >= 0; q--) {
+          const cell: Cell = {
+            id: this.cells.length,
+            size,
+            layer,
+            x: q * c.w,
+            y: r * c.h,
+          };
+          this.cells.push(cell);
+          list.push(cell);
+        }
+      list = this.free[size];
+    }
+    const cell = list.pop() ?? null;
+    if (cell) this.used[size]++;
+    return cell;
+  }
+
+  give(cell: Cell): void {
+    this.free[cell.size].push(cell);
+    this.used[cell.size]--;
+  }
+
+  /** Puts a drawing into its cell; returns the main thread's time, ms. */
+  upload(cell: Cell, bitmap: ImageBitmap): number {
+    const t0 = performance.now();
+    const gl = this.gl;
+    const c = CELLS[cell.size];
+    const w = Math.min(bitmap.width, c.w);
+    const h = Math.min(bitmap.height, c.h);
+    this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, this.glTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    if (w === bitmap.width && h === bitmap.height)
+      gl.texSubImage3D(
+        gl.TEXTURE_2D_ARRAY,
+        0,
+        cell.x,
+        cell.y,
+        cell.layer,
+        w,
+        h,
+        1,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        bitmap,
+      );
+    return performance.now() - t0;
+  }
+
+  dispose(): void {
+    this.gl.deleteTexture(this.glTex);
+    this.texture.dispose();
+  }
+}

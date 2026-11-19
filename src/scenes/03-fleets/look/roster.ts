@@ -222,7 +222,13 @@ export const ROSTER: Record<string, ShipLook> = {
  * paint is the scene's choice where no source gives it (docs/decisions.md,
  * "Scene 3, stage A, A2 part 3").
  */
+const GB_FRIGATE =
+  "the British frigate (forms/british-frigate.md): the Euryalus's half model's band and black lids, the fleet's scheme";
 Object.assign(ROSTER, {
+  euryalus: { drawing: "british-frigate", why: GB_FRIGATE },
+  naiad: { drawing: "british-frigate", why: GB_FRIGATE },
+  phoebe: { drawing: "british-frigate", why: GB_FRIGATE },
+  sirius: { drawing: "british-frigate", why: GB_FRIGATE },
   pickle: {
     drawing: "british-schooner",
     why: "her own drawing (forms/british-small-craft.md A): the 1804 drawing's pale band at the ports",

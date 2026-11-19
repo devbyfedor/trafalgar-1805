@@ -33,6 +33,12 @@ import {
 } from "./french";
 import { FRENCH_80 } from "./french80";
 import {
+  BRITISH_FRIGATE,
+  BRITISH_FRIGATE_APPROACH,
+  BRITISH_FRIGATE_DAWN,
+  BRITISH_FRIGATE_FORENOON,
+} from "./frigates";
+import {
   inPaint,
   type PaintKind,
   type RedLids,
@@ -221,8 +227,18 @@ export const CATALOG: Entry[] = [
   },
 ];
 
-/** The small craft (A2 part 3), each her own drawing. */
+/** The frigates and the small craft (A2 part 3), drawn by type, no cards. */
 CATALOG.push(
+  {
+    id: "british-frigate",
+    type: BRITISH_FRIGATE,
+    side: "british",
+    moments: {
+      dawn: BRITISH_FRIGATE_DAWN,
+      forenoon: BRITISH_FRIGATE_FORENOON,
+      approach: BRITISH_FRIGATE_APPROACH,
+    },
+  },
   {
     id: "british-schooner",
     type: BRITISH_SCHOONER,

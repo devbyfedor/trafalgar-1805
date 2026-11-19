@@ -279,9 +279,26 @@ function sideItems(g: Gfx, side: 1 | -1): void {
         );
     }
 
+    // On a dark ground (an all-black side, a tier below or above a broad
+    // streak, the decks with no band), a closed lid and a sill are cut as a
+    // print cuts them on black: a hairline of light along the top, the
+    // lower edge darker, so each tier reads as a row of squares (A2 part
+    // 2's review, M2).
+    const lightEdge = g.fill(
+      "hull",
+      tone(L, "#cbc2b1", [0, 0.75, side * 0.66]),
+    );
+    const onDark = (y0: number, y1: number, banded: boolean) =>
+      noBands || !banded || (broad ? y1 < broad.y0 || y0 > broad.y1 : false);
+
     // Ports: closed lids, or open with their red linings.
     for (const deck of spec.gunDecks) {
       const open = new Set(deck.openPorts ?? []);
+      const darkTier = onDark(
+        deck.sill.y,
+        deck.sill.y + deck.port.height,
+        !!deck.band,
+      );
       portCentres(deck).forEach((cx, i) => {
         const sill = sheerY(deck.sill, sheer, cx);
         const w = deck.port.width;
@@ -329,7 +346,53 @@ function sideItems(g: Gfx, side: 1 | -1): void {
             paint.bandStyle === "plain" ? 0.85 : 0.6,
             true,
           );
+        if (darkTier && k > 1.1) {
+          // The light catches the lid's top edge (or an open port's sill);
+          // its lower edge falls into shade.
+          const yEdge = isOpen ? sill : sill + ph;
+          hair(
+            ctx,
+            g.P.p(at(cx - w / 2, yEdge - (slope * w) / 2)),
+            g.P.p(at(cx + w / 2, yEdge + (slope * w) / 2)),
+            lightEdge,
+            Math.max(g.pen(0.55), 0.09 * k),
+            0.75,
+          );
+          if (!isOpen)
+            hair(
+              ctx,
+              g.P.p(at(cx - w / 2, sill - (slope * w) / 2)),
+              g.P.p(at(cx + w / 2, sill + (slope * w) / 2)),
+              L.ink,
+              Math.max(g.pen(0.6), 0.1 * k),
+              0.95,
+            );
+        }
       });
+    }
+
+    // The wales on a dark ground: a hairline of light along each one's top
+    // (the strake stands proud of the side), its lower edge in shade; below
+    // about 70 px a faint grey streak along it, so the tiers still read.
+    for (const wl of spec.wales) {
+      const yTop = wl.line.y + wl.thickness;
+      // Only where the side has lost its bands: all black, or outside a
+      // broad streak (the banded sides keep the look part 1 fixed).
+      if (!noBands && !broad) continue;
+      if (broad && yTop > broad.y0 - 0.05 && wl.line.y < broad.y1) continue;
+      const [a, b] = ext(...spanAt(Math.max(0.1, wl.line.y)), wl.line.y);
+      const xs = along(a, b, 0.6);
+      const topLine = offsetLine(wl.line, wl.thickness);
+      const upper = g.pts(
+        xs.map((x) => at(x, sheerY(topLine, sheer, x), 0.04)),
+      );
+      if (k >= CHEQUER_K) {
+        ink(ctx, upper, lightEdge, Math.max(g.pen(0.55), 0.08 * k), 0.6);
+        const lower = g.pts(xs.map((x) => at(x, sheerY(wl.line, sheer, x))));
+        ink(ctx, lower, L.ink, g.pen(0.5), 0.75);
+      } else {
+        ink(ctx, upper, lightEdge, Math.max(0.8, 0.3 * k), 0.38);
+      }
     }
 
     // Rail mouldings and the sheer rail.

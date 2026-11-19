@@ -14,6 +14,8 @@ import { dot, norm, type P2, type V3 } from "./math";
 
 type Q = readonly [number, number];
 const SIDES = [1, -1] as const;
+/** Canvas px a metre under which a band's lids are not drawn (about 70 CSS px tall at 1.5). */
+const CHEQUER_K = 1.8;
 
 function portCentres(deck: GunDeckSpec): number[] {
   if (deck.xs) return [...deck.xs];
@@ -299,7 +301,13 @@ function sideItems(g: Gfx, side: 1 | -1): void {
               0.9,
               true,
             );
-        } else if (paint.bandStyle === "chequer" || !deck.band) {
+        } else if (
+          (paint.bandStyle === "chequer" && (k >= CHEQUER_K || !deck.band)) ||
+          !deck.band
+        ) {
+          // Below about 70 px tall the lids are left out and each band
+          // reads as a pale streak, as an engraver draws a small ship
+          // (A2 part 1's review, S9); the chequer comes in above it.
           wash(ctx, quad, g.fill("hull", tone(L, paint.portLid, nMid)), 0.3);
         }
         if (k > 2.2) ink(ctx, quad, L.ink, g.pen(0.35), 0.6, true);

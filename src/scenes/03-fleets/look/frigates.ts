@@ -4,6 +4,8 @@ import {
   BRITISH_PAINT,
   BRITISH_TWO_DECK_FORENOON,
 } from "./fleet";
+import { FRENCH_PAINT } from "./french";
+import { PIED } from "./rigs";
 import type { LookType, Moment } from "./types";
 
 /**
@@ -267,4 +269,222 @@ export const BRITISH_FRIGATE_APPROACH: Moment = {
       fly: 2.7,
     },
   ],
+};
+
+// ---- The French frigate ---------------------------------------------------
+
+/** The battery's ports at the Virginie's pitch of 9 pieds, 3.6 to 41.7 m (ruling R3). */
+const FR_PORTS = Array.from({ length: 14 }, (_, i) => 3.6 + i * 2.93);
+const FR_SILLS = { riseAft: 0.3, riseFwd: 0.4 } as const;
+
+/**
+ * The Rhin, Sané's Virginie class (forms/french-frigate.md, rulings R1,
+ * R2): measured on her own Admiralty lines (1817), with the Virginie's
+ * French upper works as taken in 1796: 152 ft 1 in by 39 ft 11½ in (46.36
+ * × 12.18 m), 14 ports a side on the battery (lids, a licence), six on the
+ * quarterdeck and three on the forecastle, open; more tumblehome than the
+ * British frigate; a full-length figure on the knee, a light beakhead
+ * bulkhead; a flat stern of eight lights under an arched taffrail, quarter
+ * galleries of one tier; Sané's masting of 1814 for an 18-pounder frigate
+ * (Babron 1817; ruling R8). She serves the Cornélie and, within 1.3 %, the
+ * Hortense and the Hermione; the Thémis, a 12-pounder frigate 10 % shorter,
+ * is drawn the same (a licence: 2 to 5 px at the scene's sizes).
+ */
+export const FRENCH_FRIGATE: LookType = {
+  id: "french-frigate",
+  label: "French frigate (the Rhin)",
+  spec: buildSpec(
+    {
+      id: "french-frigate-look",
+      name: "French frigate",
+      nation: "france",
+      guns: 40,
+      decks: 2,
+      seed: 1802,
+      length: 46.36,
+      waterline: 46.4,
+      draught: 5.4,
+      sternOverhang: 3.5,
+      stemOverhang: 0.5,
+      sternpostRakeDeg: 5,
+      // The main wale: +0.4 m amidships, +0.9 at the stern, +1.3 at the stem.
+      sheer: { lowX: 24, riseAft: 0.5, riseFwd: 0.9 },
+      // The top of the side at the gangways +3.55 m; the gaillards'
+      // bulwarks about +4.5 m at their ends toward the waist, the
+      // quarterdeck's rising aft to about +6 m at the taffrail.
+      rail: { y: 3.55, riseAft: 1.0, riseFwd: 0.45 },
+      forecastle: { endX: 33.2, rail: 0.95 },
+      quarterdeck: { startX: 22.0, rail: 0.95 },
+      tiers: [
+        {
+          id: "upper",
+          ports: 14,
+          sill: 1.94,
+          port: [0.9, 0.85],
+          first: FR_PORTS[0],
+          last: FR_PORTS[13],
+          xs: FR_PORTS,
+          band: [0.12, 0.25, 0.2],
+          rise: FR_SILLS,
+        },
+        {
+          id: "quarterdeck",
+          ports: 6,
+          sill: 3.95,
+          port: [0.7, 0.55],
+          first: 5.1,
+          last: 19.7,
+          xs: [5.1, 8.1, 10.9, 13.7, 16.8, 19.7],
+          open: "all",
+          rise: { riseAft: 0.6, riseFwd: 0.45 },
+        },
+        {
+          id: "forecastle",
+          ports: 3,
+          sill: 3.95,
+          port: [0.7, 0.55],
+          first: 34.4,
+          last: 40.3,
+          xs: [34.4, 37.5, 40.3],
+          open: "all",
+          rise: { riseAft: 0.6, riseFwd: 0.45 },
+        },
+      ],
+      wales: [[0.4, 0.8]],
+      gallery: {
+        startX: -2.9,
+        endX: 1.4,
+        bottom: 2.2,
+        top: 4.0,
+        tiers: 1,
+        lights: 4,
+      },
+      // A full-length figure from about +3.2 to +5.1 m, its fore end about
+      // 4.9 m before the stem (item 9).
+      head: { length: 4.9, figureBase: 3.2, figureTop: 5.1, rails: 3 },
+      beakhead: { x: 45.7, bottom: 4.0 },
+      hawse: [
+        [45.1, 2.3],
+        [45.6, 2.3],
+      ],
+      channels: {
+        fore: [3.7, 33.4, 39.9],
+        main: [3.7, 10.2, 19.9],
+        mizzen: [4.2, 1.9, 6.8],
+      },
+      cathead: { x: 44.8, y: 4.4 },
+      boats: { startX: 22.5, endX: 32.0, rise: 0.45 },
+      sternTiers: 1,
+      lanterns: 1,
+    },
+    {
+      // Sané's masting of 1814 for an 18-pounder frigate (Babron 1817,
+      // pp. 72-73; item 12): the topgallants with their poles, French
+      // practice; a fid block of 0.6 m (not given).
+      tables: {
+        fore: {
+          lower: 79 * PIED,
+          topmast: 52 * PIED,
+          topgallant: 40 * PIED,
+          heads: { lower: 11.5 * PIED, topmast: 6.75 * PIED },
+          pole: 14 * PIED,
+          block: 0.6,
+          yards: {
+            course: 70 * PIED,
+            topsail: 51 * PIED,
+            topgallant: 33.5 * PIED,
+            royal: 26 * PIED,
+          },
+        },
+        main: {
+          lower: 88.5 * PIED,
+          topmast: 57 * PIED,
+          topgallant: 45 * PIED,
+          heads: { lower: 12.5 * PIED, topmast: 7.5 * PIED },
+          pole: 16 * PIED,
+          block: 0.6,
+          yards: {
+            course: 80 * PIED,
+            topsail: 58 * PIED,
+            topgallant: 38 * PIED,
+            royal: 28 * PIED,
+          },
+        },
+        mizzen: {
+          lower: 63 * PIED,
+          topmast: 42 * PIED,
+          topgallant: 30 * PIED,
+          heads: { lower: 9 * PIED, topmast: 6 * PIED },
+          pole: 10 * PIED,
+          yards: {
+            course: 55 * PIED,
+            topsail: 45 * PIED,
+            topgallant: 29 * PIED,
+          },
+        },
+      },
+      // Measured on both draughts; the heels and rakes as the French 74's
+      // (ruling R7).
+      places: {
+        fore: { x: 40.2, deckY: 3.75, heelY: -4.6, rakeDeg: 0 },
+        main: { x: 20.2, deckY: 3.6, heelY: -4.6, rakeDeg: 1 },
+        mizzen: { x: 6.65, deckY: 3.9, heelY: -0.3, rakeDeg: 1 },
+      },
+      // 52 pieds, three quarters outboard, steeved about 25° (a licence
+      // between the British frigate's 20° and the French 74's 30°); the
+      // jib-boom 40 pieds, the flying jib-boom 50 (rigged alongside).
+      bowsprit: {
+        heelX: 46.0,
+        heelY: 4.2,
+        steeveDeg: 25,
+        length: 52 * PIED * 0.75,
+        diameter: 0.72,
+        jibBoom: [40 * PIED, 4.6],
+        flyingJibBoom: [50 * PIED * 0.75, 5.2],
+      },
+      // The table's spanker boom 54 pieds and gaff 43; their heights as
+      // the British frigate's (a licence).
+      spanker: {
+        gaffThroatY: 17.2,
+        gaffLength: 43 * PIED,
+        boomY: 6.0,
+        boomLength: 54 * PIED,
+      },
+    },
+  ),
+  form: {
+    beam: 12.18,
+    section: [
+      [0, 0.995],
+      [0.5, 1],
+      [0.66, 0.986],
+      [0.98, 0.973],
+      [1.15, 0.955],
+      [1.48, 0.932],
+      [1.8, 0.909],
+      [2.13, 0.882],
+      [2.46, 0.864],
+      [2.79, 0.845],
+      [3.11, 0.832],
+      [3.45, 0.82],
+      [6.2, 0.79],
+    ],
+    middle: [0.44, 0.72],
+    bowFullWater: 2.1,
+    bowFull: 2.4,
+    runFull: 1.5,
+    sternShare: 0.62,
+    bulwark: 1.9,
+    counter: { y: 1.6, sweep: 1.4 },
+  },
+  // One tier of eight lights under an arched taffrail, the name in a
+  // cartouche below (the Virginie's stern board).
+  stern: {
+    tiers: [{ y0: 2.9, y1: 4.2, lights: 8 }],
+    counter: [1.6, 2.9],
+    lanterns: 1,
+    name: true,
+    galleryOut: 0.55,
+  },
+  paint: FRENCH_PAINT,
 };

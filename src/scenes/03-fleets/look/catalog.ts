@@ -37,6 +37,7 @@ import {
   BRITISH_FRIGATE_APPROACH,
   BRITISH_FRIGATE_DAWN,
   BRITISH_FRIGATE_FORENOON,
+  FRENCH_FRIGATE,
 } from "./frigates";
 import {
   inPaint,
@@ -238,6 +239,13 @@ CATALOG.push(
       forenoon: BRITISH_FRIGATE_FORENOON,
       approach: BRITISH_FRIGATE_APPROACH,
     },
+  },
+  {
+    id: "french-frigate",
+    type: FRENCH_FRIGATE,
+    side: "allied",
+    moments: FRENCH,
+    paints: ["double", "broad-yellow", "broad-red", "black"],
   },
   {
     id: "british-schooner",

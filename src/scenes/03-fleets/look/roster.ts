@@ -224,11 +224,24 @@ export const ROSTER: Record<string, ShipLook> = {
  */
 const GB_FRIGATE =
   "the British frigate (forms/british-frigate.md): the Euryalus's half model's band and black lids, the fleet's scheme";
+const FR_FRIGATE =
+  "the French frigate (forms/french-frigate.md): as the French line, a licence";
 Object.assign(ROSTER, {
   euryalus: { drawing: "british-frigate", why: GB_FRIGATE },
   naiad: { drawing: "british-frigate", why: GB_FRIGATE },
   phoebe: { drawing: "british-frigate", why: GB_FRIGATE },
   sirius: { drawing: "british-frigate", why: GB_FRIGATE },
+  // The French frigates as the line: one ochre band, the lids dark (their
+  // paint not found: forms/french-frigate.md item 14).
+  cornelie: { drawing: "french-frigate", paint: "double", why: FR_FRIGATE },
+  hermione: { drawing: "french-frigate", paint: "double", why: FR_FRIGATE },
+  hortense: { drawing: "french-frigate", paint: "double", why: FR_FRIGATE },
+  rhin: { drawing: "french-frigate", paint: "double", why: FR_FRIGATE },
+  themis: {
+    drawing: "french-frigate",
+    paint: "double",
+    why: `${FR_FRIGATE}; a 12-pounder frigate 0.90 of the type's length, drawn at her size by the scene (A3)`,
+  },
   pickle: {
     drawing: "british-schooner",
     why: "her own drawing (forms/british-small-craft.md A): the 1804 drawing's pale band at the ports",

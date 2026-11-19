@@ -55,10 +55,13 @@ function sideItems(g: Gfx, side: 1 | -1): void {
   const rows: Span[] = [];
   for (let y = 0.02; y <= h.top + 0.01; y += dy) {
     const r = h.visible(y, side, g.c);
-    if (!r) break;
+    // A stretch only slivers wide (the far side at the sternpost, seen
+    // from the quarter) is not a side seen (A2 part 2's review, M3).
+    if (!r || r[1] - r[0] < 0.2) break;
     rows.push({ y, a: r[0], b: r[1] });
   }
   if (rows.length < 3) return;
+  if (Math.max(...rows.map((r) => r.b - r.a)) < 0.3) return;
   const spanAt = (y: number): [number, number] => {
     const i = Math.min(
       rows.length - 1,
@@ -83,7 +86,12 @@ function sideItems(g: Gfx, side: 1 | -1): void {
   }
   const xr = right[right.length - 1][0];
   const xl = left[left.length - 1][0];
-  const top: Q[] = along(xr, xl, 0.2).map((x): Q => [x, h.rail(x)]);
+  // Closed along the rail, or at the last row seen where the rows stop
+  // below it, so a side seen only low down is not drawn up to the rail.
+  const yLast = rows[rows.length - 1].y;
+  const top: Q[] = along(xr, xl, 0.2).map(
+    (x): Q => [x, Math.min(h.rail(x), yLast)],
+  );
   // The waterline, sampled: it bulges toward the eye amidships.
   const bottom: Q[] = along(left[0][0], right[0][0], 0.5).map((x): Q => [x, 0]);
   const rim: Q[] = [...right, ...top, ...[...left].reverse()];

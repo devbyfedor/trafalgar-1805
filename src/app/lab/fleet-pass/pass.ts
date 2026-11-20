@@ -3,6 +3,7 @@ import { aim, type Lla } from "@/components/chart/camera/aim";
 import type { CameraKey } from "@/components/chart/camera/rig";
 import { worldX, worldY } from "@/components/chart/geo/mercator";
 import { DAWN, type Ship } from "@/scenes/02-road/fleets";
+import { shipId } from "@/scenes/03-fleets/ids";
 import { LIT_SIDE } from "@/scenes/03-fleets/look/catalog";
 import { lookRegistry } from "@/scenes/03-fleets/sprites/keys";
 import type { SpriteShip } from "@/scenes/03-fleets/sprites/ShipSprites";
@@ -56,18 +57,6 @@ export const PASS_FLIGHT: readonly CameraKey[] = [
 /** The flight's scroll, in screens. */
 export const PASS_LENGTH = 12;
 
-/** Scene 3's id of a scene 2 ship (the namesakes by side). */
-export function idOf(ship: Ship): string {
-  const base = ship.name
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z]+/g, "-")
-    .replace(/^-|-$/g, "");
-  const twin = base === "neptune" || base === "achille" || base === "swiftsure";
-  return twin ? `${base}-${ship.side === "british" ? "gb" : "fr"}` : base;
-}
-
 export interface PassFleet {
   /** In DAWN's order. */
   ships: Ship[];
@@ -84,7 +73,7 @@ export function passFleet(): PassFleet {
   const sprites: SpriteShip[] = [];
   const types: string[] = [];
   for (const [ship, b] of DAWN) {
-    const id = idOf(ship);
+    const id = shipId(ship);
     ships.push(ship);
     ids.push(id);
     types.push(ship.rig.sail);

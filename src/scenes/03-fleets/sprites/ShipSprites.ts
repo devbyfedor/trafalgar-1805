@@ -110,7 +110,11 @@ interface Sprite {
   ox: number;
   oy: number;
   k: number;
+  /** The last frame that asked for it or showed it for itself (the frame's own view, or a hold on a ship). */
   used: number;
+  /** The last frame in which the plan asked for it ahead, and how far ahead: the asking's priority, the larger the farther (`evict`). */
+  plan: number;
+  far: number;
 }
 
 /** One ship's view, as numbers (no allocation). */
@@ -291,6 +295,15 @@ const UPLOAD_BYTES = 3 * 1048576;
 /** And of the one drawing of a ship the plan asks for `first` (`prefetchAt`: the views within a close-up's glide), as of a close-up's closest frame's ships: after those, before the frame's own. */
 const NEXT_PRIORITY = -5e4;
 /**
+ * A drawing the plan asked for ahead is kept while the plan has asked for
+ * it within this many frames (it asks every third frame, or every frame by
+ * a close-up's glide): until session 60 a drawing was kept only in the
+ * frame that asked and the next, so what the plan alone wanted was free to
+ * be given up two frames in three, 1,348 of the 1,906 drawn in a pass of
+ * the review at 300 px/s (`evict`).
+ */
+const PLAN_HOLD = 4;
+/**
  * A drawing comes in over its glyph at four a second, and faster as she
  * grows faster: IN_GROW times the rate of her size's logarithm (from the
  * handover's 36 px to 40 px is 0.105 of it: half in by then at 4.75 times),
@@ -408,8 +421,13 @@ const smooth = (e0: number, e1: number, x: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-/** Why a drawing was not put in the atlas. */
-export type Refusal = "painter" | "over" | "cell";
+/**
+ * Why a drawing was not put in the atlas. "room": one the plan alone asked
+ * for, for a point farther than every drawing it would have pushed out
+ * (`evict`): dropped quietly, asked for again by the frame at once or by
+ * the plan once a cell is free (`retryNoCell`).
+ */
+export type Refusal = "painter" | "over" | "cell" | "room";
 
 export interface SpriteStats {
   ships: number;
@@ -435,6 +453,8 @@ export interface SpriteStats {
   overCell: number;
   noCell: number;
   refused: number;
+  /** Drawn for the plan alone and dropped for want of room (`Refusal` "room"): not a refusal of the frame's. */
+  planDropped: number;
   /** Drawn, then thrown away by `clear` (a measurement's) before their upload. */
   discarded: number;
   /** Drawn for a key the layer no longer wanted when it landed (never, by design). */
@@ -761,6 +781,7 @@ export class ShipSprites implements ChartLayer {
       overCell: 0,
       noCell: 0,
       refused: 0,
+      planDropped: 0,
       discarded: 0,
       stale: 0,
       pending: 0,
@@ -1028,10 +1049,26 @@ export class ShipSprites implements ChartLayer {
     );
   }
 
-  /** Asks for a drawing unless it is ready; keeps it from eviction this frame and the next. */
+  /**
+   * Asks for a drawing unless it is ready. The frame's own asking (and a
+   * hold's, at a priority under 0) keeps it from eviction this frame and
+   * the next; the plan's ordinary asking ahead marks it the plan's, with
+   * how far ahead (`evict`).
+   */
   private want(key: number, priority: number): void {
     if (!this.atlas.ok) return;
-    if (this.refused.size > 0 && this.refused.has(key)) return;
+    const ahead = this.planning && priority >= 0;
+    if (this.refused.size > 0) {
+      const why = this.refused.get(key);
+      if (why !== undefined) {
+        // (Dropped for the plan for want of room: the frame's own asking
+        // has it drawn again at once.)
+        if (why !== "room" || ahead) return;
+        this.refused.delete(key);
+        this.noCellKeys--;
+        this.stats.refused = this.refused.size;
+      }
+    }
     let sp = this.sprites.get(key);
     if (!sp) {
       sp = {
@@ -1043,11 +1080,17 @@ export class ShipSprites implements ChartLayer {
         ox: 0,
         oy: 0,
         k: 0,
-        used: this.frameNo,
+        used: -1,
+        plan: -1,
+        far: 0,
       };
       this.sprites.set(key, sp);
     }
-    sp.used = this.frameNo;
+    if (!ahead) sp.used = this.frameNo;
+    else if (sp.plan !== this.frameNo) {
+      sp.plan = this.frameNo;
+      sp.far = priority;
+    } else sp.far = Math.min(sp.far, priority);
     if (sp.ready) return;
     if (this.pool.touch(key, priority, this.frameNo)) return;
     const p = unpackKey(key, this.parts);
@@ -2779,9 +2822,14 @@ export class ShipSprites implements ChartLayer {
       this.refuse(sp.key, "over");
       return true;
     }
-    const cell = this.atlas.take(size) ?? this.evict(size);
+    // (The plan's alone: no frame has asked for it or shown it in this
+    // frame or the last.)
+    const ahead = sp.used < this.frameNo - 1;
+    const cell =
+      this.atlas.take(size) ??
+      this.evict(size, ahead ? sp.far : Number.POSITIVE_INFINITY);
     if (!cell) {
-      this.refuse(sp.key, "cell");
+      this.refuse(sp.key, ahead ? "room" : "cell");
       return true;
     }
     const ms = this.atlas.upload(cell, reply.pixels, reply.w, reply.h);
@@ -2821,7 +2869,10 @@ export class ShipSprites implements ChartLayer {
     const st = this.stats;
     if (why === "painter") st.painterErrors++;
     else if (why === "over") st.overCell++;
-    else {
+    else if (why === "room") {
+      st.planDropped++;
+      this.noCellKeys++;
+    } else {
       st.noCell++;
       st.noCellOf[unpackKey(key, this.parts).size]++;
       this.noCellKeys++;
@@ -2866,7 +2917,10 @@ export class ShipSprites implements ChartLayer {
           }
       if (!room) continue;
       for (const [key, why] of this.refused)
-        if (why === "cell" && unpackKey(key, this.parts).size === size) {
+        if (
+          (why === "cell" || why === "room") &&
+          unpackKey(key, this.parts).size === size
+        ) {
           this.refused.delete(key);
           this.noCellKeys--;
         }
@@ -2875,17 +2929,32 @@ export class ShipSprites implements ChartLayer {
   }
 
   /**
-   * Frees the cell of the drawing of this size used longest ago: never one
-   * asked for or on screen in this frame or the last (`want` and
-   * `writeQuad` mark both).
+   * Frees a cell of this size, by who needs its drawing (session 60): never
+   * one the frame asked for or showed in this frame or the last (`want` and
+   * `writeQuad` mark both); first the one nobody has asked for longest, of
+   * those the plan has not asked for within PLAN_HOLD frames; then, of the
+   * plan's, the one for its farthest point, and only for a drawing wanted
+   * nearer than it (`far`, the asking's priority: the frame's own wants
+   * any). Until session 60 the oldest by its last asking alone, so the
+   * plan's drawings went between its askings and were drawn again.
    */
-  private evict(size: number): Cell | null {
+  private evict(size: number, far: number): Cell | null {
     let oldest: Sprite | null = null;
+    let oldestAt = Number.POSITIVE_INFINITY;
+    let farthest: Sprite | null = null;
+    const held = this.frameNo - PLAN_HOLD;
     for (const sp of this.sprites.values()) {
       if (!sp.ready || !sp.cell || sp.cell.size !== size) continue;
       if (sp.used >= this.frameNo - 1) continue;
-      if (!oldest || sp.used < oldest.used) oldest = sp;
+      if (sp.plan < held) {
+        const at = Math.max(sp.used, sp.plan);
+        if (at < oldestAt) {
+          oldest = sp;
+          oldestAt = at;
+        }
+      } else if (!farthest || sp.far > farthest.far) farthest = sp;
     }
+    if (!oldest && farthest && farthest.far > far) oldest = farthest;
     if (!oldest?.cell) return null;
     const cell = oldest.cell;
     oldest.cell = null;

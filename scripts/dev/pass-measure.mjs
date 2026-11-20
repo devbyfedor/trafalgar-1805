@@ -452,7 +452,13 @@ const tally = async (p, at, strict = true) => {
   // recorded, not a failure.
   const kept =
     s.uploads + s.pending + s.discarded + (ALLOW_NO_CELL ? s.noCell : 0);
-  const dropped = s.overCell + (ALLOW_NO_CELL ? 0 : s.noCell) + s.stale;
+  // (planDropped: drawn for the plan alone and dropped for want of room,
+  // from session 60: not a refusal of the frame's.)
+  const dropped =
+    s.overCell +
+    (ALLOW_NO_CELL ? 0 : s.noCell) +
+    s.stale +
+    (s.planDropped ?? 0);
   const t = {
     where: at,
     drawn: s.drawn,
@@ -1102,6 +1108,7 @@ if (MODES.has("scroll")) {
           uploadMs: gained("uploadMs"),
           evicted: gained("evicted"),
           noCell: gained("noCell"),
+          planDropped: gained("planDropped"),
         };
         const row = {
           speed,
@@ -1165,7 +1172,7 @@ if (MODES.has("scroll")) {
         }
         result.scroll.push(row);
         console.log(
-          `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished} (${a2.underDrawn}), ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px), over ${NEAR_PX} px drawn at least ${a2.nearLeast.toFixed(2)} of her own (${a2.nearUnder} of ${a2.nearFrames} ship-frames under 0.9); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); in this pass: drawn ${pass.drawn} (worker mean ${(pass.workMs / Math.max(1, pass.drawn)).toFixed(1)} ms), uploads ${pass.uploads} (mean ${(pass.uploadMs / Math.max(1, pass.uploads)).toFixed(2)} ms; the longest since the page loaded ${sp.maxUploadMs.toFixed(2)} ms), evicted ${pass.evicted}, refused for want of a cell ${pass.noCell}`,
+          `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished} (${a2.underDrawn}), ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px), over ${NEAR_PX} px drawn at least ${a2.nearLeast.toFixed(2)} of her own (${a2.nearUnder} of ${a2.nearFrames} ship-frames under 0.9); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); in this pass: drawn ${pass.drawn} (worker mean ${(pass.workMs / Math.max(1, pass.drawn)).toFixed(1)} ms), uploads ${pass.uploads} (mean ${(pass.uploadMs / Math.max(1, pass.uploads)).toFixed(2)} ms; the longest since the page loaded ${sp.maxUploadMs.toFixed(2)} ms), evicted ${pass.evicted}, refused for want of a cell ${pass.noCell}, dropped for the plan for want of room ${pass.planDropped}`,
         );
         for (const l of row.lateFrames)
           console.log(

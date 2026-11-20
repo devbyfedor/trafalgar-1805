@@ -1,0 +1,11 @@
+pass-0.000.png: the same to the pixel
+pass-0.100.png: the same to the pixel
+pass-0.200.png: the same to the pixel
+pass-0.300.png: the same to the pixel
+pass-0.400.png: the same to the pixel
+pass-0.500.png: the same to the pixel
+pass-0.650.png: the same to the pixel
+pass-0.750.png: the same to the pixel
+pass-0.850.png: the same to the pixel
+pass-0.950.png: the same to the pixel
+10 frames, 0 px differ in all

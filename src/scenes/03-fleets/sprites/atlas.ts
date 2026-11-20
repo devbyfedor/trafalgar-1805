@@ -187,9 +187,7 @@ export class SpriteAtlas {
     if (!this.zeros) this.zeros = new Uint8Array(ATLAS * rows * 4);
     const t0 = performance.now();
     this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, this.glTex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    this.unpack();
     while (this.primed < total && performance.now() - t0 < budgetMs) {
       const layer = Math.floor(this.primed / (ATLAS / rows));
       const y = (this.primed % (ATLAS / rows)) * rows;
@@ -210,6 +208,22 @@ export class SpriteAtlas {
     }
     if (this.primed >= total) this.zeros = null;
     return this.primed >= total;
+  }
+
+  /**
+   * How the pixels are read for a write into the atlas: as they are (not
+   * flipped, not multiplied: they come premultiplied), rows aligned to four
+   * bytes. Set through three's own state, which remembers what it last set
+   * and skips a call it thinks is not needed: set behind its back, the next
+   * texture three uploads with other values (a `DataTexture`'s alignment of
+   * 1, a `flipY`) would go up with the atlas's (review 1.4).
+   */
+  private unpack(): void {
+    const gl = this.gl;
+    const state = this.renderer.state;
+    state.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    state.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    state.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
   }
 
   /** Has `prime` written every strip? */
@@ -264,9 +278,7 @@ export class SpriteAtlas {
     if (w > c.w || h > c.h || pixels.byteLength < w * h * 4) return OVER;
     if (!this.ok || !this.glTex || !this.written(cell)) return WAIT;
     this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, this.glTex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    this.unpack();
     gl.texSubImage3D(
       gl.TEXTURE_2D_ARRAY,
       0,

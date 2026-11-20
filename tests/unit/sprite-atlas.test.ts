@@ -76,8 +76,14 @@ function stand(refuseStorage = false): {
   renderer: unknown;
   writes: Write[];
   made: object[];
+  /** How the pixels' reading was set: through three's state, and behind its back. */
+  unpack: { state: [number, number | boolean][]; raw: number };
 } {
   const made: object[] = [];
+  const unpack: { state: [number, number | boolean][]; raw: number } = {
+    state: [],
+    raw: 0,
+  };
   // The GL's error flag: read once, then clear.
   let error = 0;
   const writes: Write[] = [];
@@ -99,7 +105,12 @@ function stand(refuseStorage = false): {
       if (refuseStorage) error = 0x0505;
     },
     texParameteri: () => {},
-    pixelStorei: () => {},
+    UNPACK_FLIP_Y_WEBGL: 0x9240,
+    UNPACK_PREMULTIPLY_ALPHA_WEBGL: 0x9241,
+    UNPACK_ALIGNMENT: 0x0cf5,
+    pixelStorei: () => {
+      unpack.raw++;
+    },
     texSubImage3D: (
       _target: number,
       _level: number,
@@ -118,9 +129,14 @@ function stand(refuseStorage = false): {
   };
   const renderer = {
     getContext: () => gl,
-    state: { bindTexture: () => {} },
+    state: {
+      bindTexture: () => {},
+      pixelStorei: (name: number, value: number | boolean) => {
+        unpack.state.push([name, value]);
+      },
+    },
   };
-  return { renderer, writes, made };
+  return { renderer, writes, made, unpack };
 }
 
 const ink = (w: number, h: number): ArrayBuffer =>
@@ -132,6 +148,31 @@ const covers = (a: Write, b: Write): boolean =>
   b.x < a.x + a.w &&
   a.y < b.y + b.h &&
   b.y < a.y + a.h;
+
+describe("scene 3: the atlas sets how pixels are read through three's state (review 1.4)", () => {
+  test("priming and an upload: never behind three's back, and the three values each time", () => {
+    const { renderer, writes, unpack } = stand();
+    const atlas = new S.SpriteAtlas(renderer, 1);
+    while (!atlas.prime(1000));
+    const cell = atlas.take(0);
+    assert.ok(cell);
+    const before = unpack.state.length;
+    assert.ok(atlas.upload(cell, ink(40, 30), 40, 30) >= 0);
+    assert.equal(writes.at(-1)?.nothing, false);
+    assert.equal(unpack.raw, 0, "no raw gl.pixelStorei");
+    // Not flipped, not multiplied, rows aligned to four bytes.
+    assert.deepEqual(unpack.state.slice(before), [
+      [0x9240, false],
+      [0x9241, false],
+      [0x0cf5, 4],
+    ]);
+    assert.deepEqual(unpack.state.slice(0, 3), [
+      [0x9240, false],
+      [0x9241, false],
+      [0x0cf5, 4],
+    ]);
+  });
+});
 
 describe("scene 3: the atlas's priming and its uploads never cross", () => {
   test("an upload into a cell not yet primed is refused and writes nothing", () => {

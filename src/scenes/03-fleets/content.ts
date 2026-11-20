@@ -17,6 +17,12 @@
  * memorandum's attack from windward leaves him the rest of the enemy's
  * ships); the columns' has the bearing up before the signal for East; the
  * approach's names no ship for the Victory and no motive of her course.
+ *
+ * The two close-ups' captions (`victory`, `trinidad`) are **drafts for the
+ * owner's approval** (A4 part 3): her name, her guns by her rate
+ * (`ships.data.ts`), whose flagship she is and her captain, and one thing
+ * of her the close-up shows; the sources are named in docs/decisions.md,
+ * "Scene 3, A4 part 3", "The close-ups' captions".
  */
 export const fleetsContent = {
   chapter: "III. The fleets and the plan",
@@ -30,6 +36,10 @@ export const fleetsContent = {
     plan: "Nelson's plan, given to his captains twelve days earlier: no single line of battle. The fleet attacks as it sails, in two columns. Collingwood is to cut off the enemy's rear and overwhelm it; Nelson is to keep the rest from coming to its help. “No Captain can do very wrong if he places his Ship alongside that of an Enemy.”",
     british:
       "Eleven o'clock. The British come down at two or three knots, under every sail they can set. Collingwood in the Royal Sovereign leads the lee column, fifteen ships; Nelson in the Victory leads the weather column, twelve.",
+    victory:
+      "The Victory, 100 guns: Vice-Admiral Lord Nelson's flagship, Thomas Masterman Hardy her captain. Black, with ochre bands and black port lids: the Nelson chequer.",
+    trinidad:
+      "The Santísima Trinidad, 136 guns: Rear-Admiral Cisneros's flagship, Brigadier Uriarte her captain. A three-decker given a fourth tier of guns in 1795; at her head, a white carving of the Holy Trinity.",
     allied:
       "The combined fleet waits, almost without way: thirty-three ships of the line, eighteen French and fifteen Spanish, under Villeneuve in the Bucentaure. Not one shows her colours yet.",
     approach:

@@ -9,7 +9,7 @@ This sub-brief adds two pieces to scene 3: the sea in the low views, and two clo
 Keep this section current. Change only the status lines and append to the log. Never rewrite past log entries.
 
 Sea: **approved by owner**
-Close-ups: **not started**
+Close-ups: **in progress**
 Caption words: **not drafted**
 
 Allowed values for the sea and the close-ups, in order:
@@ -30,6 +30,7 @@ Log:
 - 2026-11-20 — the sea begun (session 54, A3 part 2), in the fleet-pass lab; the sub-brief committed to `scene3-stage-a` as the owner wrote it (`75bc965`). Status "Sea — in progress".
 - 2026-11-20 — the sea done in the fleet pass lab (session 54; `decisions.md`, "A3 part 2: the engraved sea"): a layer of scene 3 over the chart's sea (`src/scenes/03-fleets/sea/`): the westerly swell as light and shade and as strokes that close up toward the horizon, a little chop, the sun's road in broken light strokes, strokes and a shade under each hull, all running east with the scroll, given up between 1.1 and 3.2 km of the eye's height; the ships at their dawn places, in the light of dawn and of 11.00 (a new light state of the chart). Two departures recorded: the strokes are of eight families, of which a view shows those across its line of sight (the swell stays in the wash and the strokes' weight); the strokes are smeared by the eye's motion in the live scene (not at rest). Frames in `docs/screenshots/scene-03/sea/`. Every done criterion met on the production labs build of `0f7e57d`, confirmed by `served.mjs`: the low views read as the open sea by the frames; no shimmer at 300 and 800 px/s both ways by the measure (at most 0.903 levels of 255, the slow glide's 0.967; unsmeared 1.7 to 2.8) and no moiré in the frames; one scroll position one frame at rest (0 px at ten places); the handoff frame without the layer (0 px) and scene 2 within its own noise (`look-diff.mjs`); the frame budget held (GPU p95 at most 3.65 ms of 11, CPU p95 at most 1.40 of 5), the sea's own cost 0.60 to 0.73 ms of GPU. Status "Sea — complete, awaiting owner review". Not merged.
 - 2026-11-20 — the owner looked at the sea and approved it in his message of 20 November 2026 (session 55). His answers: the strokes across the line of sight stay (furrows along the swell read worse); the water at a hull is enough as it is; the sky's and the sea's colours for 11.00 are A4's, with the light of the whole morning. Status "Sea — approved by owner".
+- 2026-11-20 — the close-ups begun (session 58, A4 part 3, by the owner's order of that day). Status "Close-ups — in progress".
 
 ## <context>
 

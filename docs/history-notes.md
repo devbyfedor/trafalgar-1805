@@ -1261,6 +1261,7 @@ All hours are **fleet time**, the middle of the British logs, close to local app
   - **From the logs:** "in chase", how two ships saw the bearing up [nrs2 pp. 199, 257] (`signals.md` C33; medium).
 
   The manuscript itself was not seen. High for the wording as printed.
+  - **In the scene (session 58).** The plan's caption carries the "no Captain" clause as the owner gave it, "No Captain can do very wrong if he places his Ship alongside that of an Enemy": the words are those of the 1805 printing [navchron14 p. 504], as `memorandum.md` C24 compared them (the scan was not opened again in session 58); the capitals are Nicolas's (Captain, Ship, Enemy) [nicolas7 p. 91], the Naval Chronicle's own being "Captain", "Ship", "enemy", with a comma after "wrong". The clause stands in the middle of a sentence in every printing; its first word takes a capital in the caption, where it stands alone.
 
 ### How the British fleet looked: hulls, masts and boats
 

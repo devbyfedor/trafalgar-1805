@@ -372,7 +372,9 @@ export function Scene03Fleets() {
                 <p
                   key={id}
                   data-caption={id}
-                  className="absolute top-0 left-0 max-w-[30em] text-ink opacity-0"
+                  // (The plan's, with the memorandum's line, runs the card's
+                  // whole width, so it is five lines and not six.)
+                  className={`absolute top-0 left-0 text-ink opacity-0 ${id === "plan" ? "w-full" : "max-w-[30em]"}`}
                 >
                   {text}
                 </p>

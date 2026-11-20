@@ -96,7 +96,13 @@ export function Scene03Fleets() {
             defaults: { ease: "none" },
           });
           // The chapter marker changes while scene 2's last frame is held:
-          // scene 2's out, then this scene's in, in its place.
+          // scene 2's out, then this scene's in, in its place. The scrim
+          // under it does not change with it: this scene's box (its scrim)
+          // comes in as scene 2's goes out, the two shares summing to one
+          // (a cosine and its complement), and this scene's words come in
+          // on it after. (With the box and its words as one, the words at a
+          // third of their strength stood on a third of the scrim: 2.60:1
+          // at screen 0.35.)
           const [, joinEnd] = FLEETS_BEATS.join;
           if (theirs)
             tl.fromTo(
@@ -105,13 +111,22 @@ export function Scene03Fleets() {
               { opacity: 0, ease: "sine.in", duration: joinEnd * 0.4 },
               joinEnd * 0.12,
             );
-          if (own)
+          if (own) {
             tl.fromTo(
               own,
               { opacity: 0 },
-              { opacity: 1, ease: "sine.out", duration: joinEnd * 0.4 },
-              joinEnd * 0.5,
+              { opacity: 1, ease: "sine.in", duration: joinEnd * 0.4 },
+              joinEnd * 0.12,
             );
+            const words = own.querySelector<HTMLElement>("[data-el=chapter]");
+            if (words)
+              tl.fromTo(
+                words,
+                { opacity: 0 },
+                { opacity: 1, ease: "sine.out", duration: joinEnd * 0.4 },
+                joinEnd * 0.5,
+              );
+          }
           // Its scrim: under the low views' sky as in scene 2's last frame;
           // stronger over the views from above, where the pale land of Cape
           // Trafalgar lies under the marker (scene 2's strength over land).

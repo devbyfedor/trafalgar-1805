@@ -241,6 +241,8 @@ export type Refusal = "painter" | "over" | "cell";
 
 export interface SpriteStats {
   ships: number;
+  /** Ships given to the layer whose id has no look in the roster: they stay their glyphs. None, by the lists' test (review 3.1). */
+  noLook: number;
   /** Ships whose drawing shows this frame (wholly or coming in). */
   shown: number;
   /** Ships large enough for a drawing that still show their glyph alone. */
@@ -404,6 +406,8 @@ export class ShipSprites implements ChartLayer {
   private readonly geometry: InstancedBufferGeometry;
   private readonly material: RawShaderMaterial;
   private readonly attrs: InstancedBufferAttribute[] = [];
+  /** Each attribute's update range (what of it goes to the GPU a frame), kept. */
+  private readonly ranges: { start: number; count: number }[] = [];
   private readonly aRect: Float32Array;
   private readonly aAnchor: Float32Array;
   private readonly aW: Float32Array;
@@ -483,6 +487,7 @@ export class ShipSprites implements ChartLayer {
     this.views = Array.from({ length: MAX_SHIPS }, newView);
     this.stats = {
       ships: 0,
+      noLook: 0,
       shown: 0,
       waiting: 0,
       sprites: 0,
@@ -525,6 +530,7 @@ export class ShipSprites implements ChartLayer {
       at.setUsage(35048); // DYNAMIC_DRAW
       g.setAttribute(name, at);
       this.attrs.push(at);
+      this.ranges.push({ start: 0, count: 0 });
       return array;
     };
     this.aRect = attr("aRect", 4);
@@ -580,9 +586,11 @@ export class ShipSprites implements ChartLayer {
   setShips(ships: SpriteShip[]): void {
     const reg = lookRegistry();
     this.ships = ships.slice(0, MAX_SHIPS);
+    this.stats.noLook = 0;
     for (let i = 0; i < this.ships.length; i++) {
       const info = reg.byShip.get(this.ships[i].id);
       this.lookOf[i] = info ? info.index : -1;
+      if (!info) this.stats.noLook++;
       this.scaleOf[i] = this.ships[i].scale;
       this.truckM[i] = (info?.truck ?? 50) * this.ships[i].scale;
     }
@@ -1210,9 +1218,14 @@ export class ShipSprites implements ChartLayer {
         if (m >= 0) veil[m] = this.glyphAlpha[i];
       }
     this.geometry.instanceCount = quads;
-    for (const at of this.attrs) {
-      at.clearUpdateRanges();
-      at.addUpdateRange(0, Math.max(1, quads) * at.itemSize);
+    // Each attribute's one range, kept and set: three's `addUpdateRange`
+    // makes a new object a call, twelve a frame (review 1.9).
+    for (let k = 0; k < this.attrs.length; k++) {
+      const at = this.attrs[k];
+      const range = this.ranges[k];
+      range.count = Math.max(1, quads) * at.itemSize;
+      at.updateRanges.length = 0;
+      at.updateRanges.push(range);
       at.needsUpdate = true;
     }
     const vp = this.material.uniforms.uViewport.value as number[];
@@ -1222,7 +1235,7 @@ export class ShipSprites implements ChartLayer {
     this.uploadSlice();
     if (this.noCellKeys > 0 && this.frameNo - this.roomChecked >= 30)
       this.retryNoCell();
-    this.pool.prune(this.frameNo, 20);
+    this.pool.prune(this.frameNo, 20, this.forget);
     this.pool.pump();
     const ps = this.pool.stats;
     st.sprites = this.sprites.size;
@@ -1484,7 +1497,11 @@ export class ShipSprites implements ChartLayer {
       n++;
       this.pool.landed.delete(key);
     }
-    if (n > 0) done.splice(0, n);
+    // (Moved down in place: `splice` would make an array of what it took.)
+    if (n > 0) {
+      done.copyWithin(0, n);
+      done.length -= n;
+    }
     st.frameUploadMs = performance.now() - t0;
   }
 
@@ -1547,6 +1564,17 @@ export class ShipSprites implements ChartLayer {
     }
     st.refused = this.refused.size;
   }
+
+  /**
+   * A drawing the plan stopped asking for before it was drawn: its entry
+   * goes with its place in the queue. Before, every key ever asked for
+   * kept an entry (a fine bearing has 1,440 a turn), and each eviction
+   * walked them all (review 1.7).
+   */
+  private readonly forget = (key: number): void => {
+    const sp = this.sprites.get(key);
+    if (sp && !sp.ready) this.sprites.delete(key);
+  };
 
   /** Why this key's drawing was refused, or undefined (for tests and the lab). */
   refusalOf(key: number): Refusal | undefined {

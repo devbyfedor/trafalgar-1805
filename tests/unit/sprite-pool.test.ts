@@ -199,6 +199,26 @@ describe("scene 3: a painter that fails is made again (review 1.8)", () => {
     assert.equal(s.fakes[0].posts.length, 1);
   });
 
+  test("what the plan stops asking for is dropped from the queue, and the page told (review 1.7)", () => {
+    const s = stand(1);
+    s.pool.ask(1, ask("victory"), 0, 1);
+    s.pool.pump();
+    // Two more wait behind the one being drawn; one is asked for again later.
+    s.pool.ask(2, ask("temeraire"), 1, 1);
+    s.pool.ask(3, ask("neptune-gb"), 2, 1);
+    assert.equal(s.pool.touch(3, 2, 15), true);
+    const dropped: number[] = [];
+    s.pool.prune(20, 20, (key) => dropped.push(key));
+    assert.equal(dropped.length, 0, "none is old enough yet");
+    s.pool.prune(22, 20, (key) => dropped.push(key));
+    assert.equal(dropped.join(), "2", "the one not asked for since frame 1");
+    assert.equal(s.pool.queued, 1);
+    assert.equal(s.pool.has(1), true, "the one being drawn is not dropped");
+    // Without a listener it still drops.
+    s.pool.prune(60, 20);
+    assert.equal(s.pool.queued, 0);
+  });
+
   test("cancel forgets what is in flight: its answer is dropped, and a failure does not ask again", () => {
     const s = stand(1);
     s.pool.ask(4, ask("victory"), 0, 1);

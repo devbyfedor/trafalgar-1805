@@ -192,11 +192,36 @@ export class PainterPool {
     this.waiting.set(key, { ask, priority, seen: frame, failures: 0 });
   }
 
-  /** Drops what the plan stopped asking for `keep` frames ago. */
-  prune(frame: number, keep: number): void {
-    for (const [key, w] of this.waiting)
-      if (frame - w.seen > keep) this.waiting.delete(key);
+  /**
+   * Drops what the plan stopped asking for `keep` frames ago; `dropped`
+   * hears of each key, so the page can forget it too (review 1.7).
+   */
+  prune(frame: number, keep: number, dropped?: (key: number) => void): void {
+    this.pruneFrame = frame;
+    this.pruneKeep = keep;
+    this.pruneTell = dropped;
+    this.waiting.forEach(this.pruneOne);
+    this.pruneTell = undefined;
   }
+
+  // The queue is walked every frame: with functions made once and their
+  // arguments in fields, so a frame allocates nothing here (review 1.9).
+  private pruneFrame = 0;
+  private pruneKeep = 0;
+  private pruneTell: ((key: number) => void) | undefined;
+  private readonly pruneOne = (w: Waiting, key: number): void => {
+    if (this.pruneFrame - w.seen <= this.pruneKeep) return;
+    this.waiting.delete(key);
+    this.pruneTell?.(key);
+  };
+  private best = -1;
+  private bestP = Number.POSITIVE_INFINITY;
+  private readonly pickOne = (w: Waiting, key: number): void => {
+    if (w.priority < this.bestP) {
+      this.bestP = w.priority;
+      this.best = key;
+    }
+  };
 
   /**
    * Empties the queue and the drawings waiting for upload (counted as
@@ -236,13 +261,10 @@ export class PainterPool {
     for (let i = 0; i < this.painters.length; i++) {
       const painter = this.painters[i];
       if (!painter || this.busy[i] >= 0) continue;
-      let best = -1;
-      let bestP = Number.POSITIVE_INFINITY;
-      for (const [key, w] of this.waiting)
-        if (w.priority < bestP) {
-          bestP = w.priority;
-          best = key;
-        }
+      this.best = -1;
+      this.bestP = Number.POSITIVE_INFINITY;
+      this.waiting.forEach(this.pickOne);
+      const best = this.best;
       if (best < 0) return;
       const w = this.waiting.get(best);
       this.waiting.delete(best);

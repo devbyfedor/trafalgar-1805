@@ -10,7 +10,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 
 **Plan and state** (the branch `scene3-stage-a` at `3b29265` at the start, clean):
 - [x] **Item 1, the captions** (`c171c48`): the approach's "the Victory on the centre of the line"; the Victory's "a la Nelson" without "the Nelson chequer". Checked on the build of `c171c48` (frames looked at, contrast 0 of 99 rows under 4.5:1). The caption words' status stays "drafted".
-- [ ] **Item 2:** the late frame at 300 px/s forward in the review: the pass five times on the quiet machine.
+- [x] **Item 2, the late frame** (`884089a`): the review at 300 px/s forward five times on the quiet machine: 0 late frames, 0 long tasks in all five. The machine's, as read. The pass script prints a late frame with the layer's writes about it now. The glyphs in the same runs 3.4 to 8.7 % (item 5).
 - [ ] **Item 3:** the drawings' light: the dawn's until the rise over the wear, the change to 11.00's while the ships are glyphs.
 - [ ] **Item 4:** the caption card in the plan's view not over the ships.
 - [ ] **Item 5:** the glyphs: the plan's drawings given up between its askings; then four painters on the quiet machine.

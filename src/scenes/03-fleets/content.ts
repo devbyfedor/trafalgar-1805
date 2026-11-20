@@ -25,7 +25,7 @@ export const fleetsContent = {
     allied:
       "The combined fleet waits, almost without way: thirty-three ships of the line, eighteen French and fifteen Spanish, under Villeneuve in the Bucentaure. Not one shows her colours yet.",
     approach:
-      "Twenty to twelve. The columns are a mile and a half from the line, the Royal Sovereign steering for the Santa Ana, the Victory for the Bucentaure. Within half an hour the first gun will fire.",
+      "The columns come on. By twenty to twelve they are a mile and a half from the line, the Royal Sovereign steering for the Santa Ana, the Victory for the Bucentaure. Within half an hour the first gun will fire.",
   },
 } as const;
 

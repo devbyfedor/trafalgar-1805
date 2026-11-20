@@ -1,0 +1,83 @@
+﻿OK: http://127.0.0.1:4180 serves build I8SUWZua4QW4fmoF4SedU, made from 9113afe (source e7d431a80510, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 21008: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+      0.10  dateline 8.76
+      0.35  chapter 4.95@0.32  dateline 8.76
+      0.60  chapter 4.95  dateline 8.76
+      0.85  chapter 4.83  dateline 8.79
+      1.10  chapter 4.96  dateline 8.97  dawn 9.06@0.50
+      1.35  chapter 5.08  dateline 9.11  dawn 9.13
+      1.60  chapter 5.48  dateline 9.09  dawn 9.11
+      1.85  chapter 5.75  dateline 9.06  dawn 9.08
+      2.10  chapter 5.93  dateline 8.94  dawn 8.97
+      2.35  chapter 6.23  dateline 8.67  dawn 8.95
+      2.60  chapter 6.07  dateline 8.65  dawn 8.97
+      2.85  chapter 6.25  dateline 9.02  dawn 9.22
+      3.10  chapter 7.06  dateline 8.63  dawn 8.93@0.59
+      3.35  chapter 7.03  dateline 8.79
+      3.60  chapter 6.93  dateline 7.62  columns 7.88@0.97
+      3.85  chapter 6.72  dateline 8.38  columns 8.91
+      4.10  chapter 6.49  dateline 8.50  columns 8.70
+      4.35  chapter 6.39  dateline 7.88  columns 8.13
+      4.60  chapter 6.20  dateline 8.15  columns 8.68
+      4.85  chapter 5.93  dateline 7.08  columns 7.43
+      5.10  chapter 5.77  dateline 8.27  columns 8.18
+      5.35  chapter 5.88  dateline 8.27  columns 8.02@0.26
+      5.60  chapter 5.82  dateline 7.94
+      5.85  chapter 5.27  dateline 7.74  wear 7.74@0.50
+      6.10  chapter 4.93  dateline 7.60  wear 7.63
+      6.35  chapter 4.81  dateline 7.38  wear 7.27
+      6.60  chapter 4.82  dateline 7.18  wear 6.99
+      6.85  chapter 4.82  dateline 6.98  wear 6.86
+      7.10  chapter 4.82  dateline 6.86  wear 6.69
+      7.35  chapter 4.76  dateline 6.77  wear 6.57
+      7.60  chapter 4.77  dateline 6.67  wear 6.66
+      7.85  route:fleet-british 5.91@0.26  route:fleet-combined 4.81@0.25  chapter 4.77  dateline 6.78  wear 6.55@0.50
+      8.10  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 5.72  dateline 6.78
+      8.35  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 6.29  dateline 6.78  plan 6.49
+      8.60  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 6.29  dateline 6.78  plan 6.49
+      8.85  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 6.29  dateline 6.77  plan 6.49
+      9.10  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 6.29  dateline 6.77  plan 6.49
+      9.35  route:fleet-british 5.26@0.91  route:fleet-combined 4.79@0.89  chapter 6.19  dateline 6.78  plan 6.49@0.59
+      9.60  chapter 4.73  dateline 6.77
+      9.85  chapter 5.16  dateline 6.25
+     10.10  chapter 5.20  dateline 6.16  british 6.36@0.87
+     10.35  chapter 4.97  dateline 6.24  british 6.57
+     10.60  chapter 4.97  dateline 6.14  british 6.07
+     10.85  chapter 5.03  dateline 5.99  british 6.17
+     11.10  chapter 5.03  dateline 6.08  british 6.27
+     11.35  chapter 4.96  dateline 6.44  british 5.91
+     11.60  chapter 5.03  dateline 5.98  british 6.16@0.97
+     11.85  chapter 5.05  dateline 6.07
+     12.10  chapter 5.05  dateline 5.96
+     12.35  chapter 5.05  dateline 5.96
+     12.60  chapter 5.05  dateline 5.98
+     12.85  chapter 5.05  dateline 5.98
+     13.10  chapter 6.20  dateline 5.98  allied 6.37@0.50
+     13.35  chapter 4.80  dateline 6.34  allied 6.35
+     13.60  chapter 5.03  dateline 5.85  allied 6.08
+     13.85  chapter 5.03  dateline 6.44  allied 6.45
+     14.10  chapter 5.03  dateline 5.94  allied 5.98
+     14.35  chapter 5.05  dateline 5.89  allied 5.90@0.71
+     14.60  chapter 5.05  dateline 6.05
+     14.85  chapter 5.05  dateline 5.82
+     15.10  chapter 5.05  dateline 5.67
+     15.35  chapter 5.05  dateline 6.08
+     15.60  chapter 5.05  dateline 5.98
+     15.85  chapter 5.05  dateline 5.66  approach 5.71@0.97
+     16.10  chapter 4.97  dateline 5.97  approach 5.99
+     16.35  chapter 4.89  dateline 5.70  approach 5.71
+     16.60  chapter 4.80  dateline 6.28  approach 6.28
+     16.85  chapter 4.66  dateline 6.15  approach 6.74
+worst per element:
+  chapter                      4.66 at 16.85
+  route:fleet-combined         4.79 at 9.35 (opacity 0.89) "Villeneuve, 33 sail"
+  route:fleet-british          5.26 at 8.10 (opacity 0.98) "Nelson, 27 sail"
+  dateline                     5.66 at 15.85
+  approach                     5.71 at 15.85 (opacity 0.97)
+  allied                       5.90 at 14.35 (opacity 0.71)
+  british                      5.91 at 11.35
+  plan                         6.49 at 8.35
+  wear                         6.55 at 7.85 (opacity 0.50)
+  columns                      7.43 at 4.85
+  dawn                         8.93 at 3.10 (opacity 0.59)
+route labels below 4.5:1: 0 of 14; across a coast: 0
+below 4.5:1: 0 of 198

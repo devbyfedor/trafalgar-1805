@@ -89,7 +89,8 @@ export const FLEETS_CAPTIONS = {
   columns: [3.35, 3.65, 5.1, 5.4],
   wear: [5.75, 6.05, 7.65, 7.95],
   plan: [8.1, 8.35, 9.2, 9.45],
-  british: [9.9, 10.2, 11.55, 11.85],
+  // ("Eleven o'clock": whole as the clock comes to 11.00, at REVIEW.down's end.)
+  british: [10.05, 10.3, 11.55, 11.85],
   allied: [13.0, 13.3, 14.2, 14.5],
   approach: [15.6, 15.9, FLEETS_LENGTH, FLEETS_LENGTH],
 } as const;

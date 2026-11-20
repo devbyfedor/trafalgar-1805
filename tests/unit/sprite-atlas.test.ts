@@ -100,7 +100,9 @@ function stand(refuseStorage = false): {
       return t;
     },
     deleteTexture: () => {},
-    texStorage3D: () => {
+    // (The storage is asked for with `texImage3D` and no pixels since
+    // session 59: `sprites/atlas.ts`, the note at the top.)
+    texImage3D: () => {
       // OUT_OF_MEMORY
       if (refuseStorage) error = 0x0505;
     },

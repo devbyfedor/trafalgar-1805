@@ -94,7 +94,7 @@ export const SPRITE_DEFAULTS: SpriteOptions = {
   state: "dawn",
   colour: 1,
   latitude: 36.2,
-  layers: 6,
+  layers: 7,
   workers: 2,
   uploadMs: 3,
   handover: [36, 58],
@@ -251,12 +251,59 @@ const UNSEEN = 0.02;
 /**
  * The most the growth may change the speed of her drawn size's logarithm, a
  * second squared: 0.03 in a frame of a sixtieth of a second, where the
- * measurement's threshold for a jerk of size is 0.05 (`pass-measure.mjs`).
+ * measurement's threshold for a jerk of size is 0.05 (`pass-measure.mjs`);
+ * 0.018 since session 59, with the glyph's share below.
  */
-const GROW_JERK = 0.03 * 3600;
+const GROW_JERK = 0.018 * 3600;
+/**
+ * And the most her glyph's scale may change it by while her drawing follows
+ * it (her glyph laid out again at another size, or laid out of sight and
+ * back): 0.01 in a frame. The two together, and the square of the speed
+ * her size's logarithm has while it catches up (0.01 at a tenth a frame),
+ * stay under the threshold; the glyph's spring had no such hold, and a
+ * glyph laid again in the frame her growth turned made a step of 0.056 to
+ * 0.11 (the review's jerks of size).
+ */
+const GLYPH_JERK = 0.01 * 3600;
+/**
+ * A large ship with nothing of her view ready and nothing shown to keep
+ * shows the nearest drawing of hers on the GPU instead of her glyph
+ * (`nearestOf`): one within this many degrees of her bearing, drawn at most
+ * NEAR_SMALLER times smaller than it was made (the atlas has no mip levels)
+ * and at most NEAR_LARGER times larger; a step of the drawn size counts as
+ * NEAR_SIZE degrees. Looked for again every NEAR_EVERY frames while none is
+ * found.
+ */
+const NEAR_BEARING = 17;
+const NEAR_SMALLER = 4.6;
+const NEAR_LARGER = 4;
+const NEAR_SIZE = 6;
+const NEAR_EVERY = 4;
+/** The priority of the first drawing of a ship that shows nothing (the frame's own are minus her size; a close-up's ship's and the large drawing's come before). */
+const FIRST_PRIORITY = -1e5;
+/**
+ * The most a frame writes into the atlas after its first drawing, bytes: a
+ * drawing of the largest size is up to 2.8 MB, and two or three landing in
+ * one frame are a write the GPU's side feels, as the atlas's strips were
+ * when several were written a frame (`director.ts`, the priming).
+ */
+const UPLOAD_BYTES = 3 * 1048576;
+/** And of the one drawing of a ship the plan asks for `first` (`prefetchAt`: the views within a close-up's glide), as of a close-up's closest frame's ships: after those, before the frame's own. */
+const NEXT_PRIORITY = -5e4;
+/**
+ * A drawing comes in over its glyph at four a second, and faster as she
+ * grows faster: IN_GROW times the rate of her size's logarithm (from the
+ * handover's 36 px to 40 px is 0.105 of it: half in by then at 4.75 times),
+ * at most IN_MOST a second. The large drawing's two the same by LARGE_GROW.
+ */
+const IN_GROW = 6;
+const IN_MOST = 24;
+const LARGE_GROW = 3;
 /** How much stiffer the growth's spring is once she is twice past the handover's end (a fast eye). */
 const GROW_FAST = 1.5;
 const FINE_RATE = 20;
+/** Under this share of FINE_RATE a ship showing her own-bearing drawing asks for no mix behind it. */
+const FINE_STEADY = 0.6;
 /** The id of a ship's held choice (`update`): never a key, never a step's. */
 const HELD = -100000;
 /**
@@ -623,6 +670,15 @@ export class ShipSprites implements ChartLayer {
     colour: 0,
   };
   private wasComplete = false;
+  /** Per ship: she showed her own-bearing drawing in the last frame; the drawing `nearOf` found for her, and the frame it last looked. */
+  private readonly fineShown = new Uint8Array(MAX_SHIPS);
+  private readonly nearRef: (Sprite | null)[] = new Array(MAX_SHIPS).fill(null);
+  private readonly nearAt = new Int32Array(MAX_SHIPS).fill(-1000);
+  /** The frame the last drawing went up into the atlas. */
+  private lastPut = -1;
+  /** Per ship: her size on screen in the last frame (device px), and how fast its logarithm grows, a second. */
+  private readonly lastOwn = new Float32Array(MAX_SHIPS);
+  private readonly ownRate = new Float32Array(MAX_SHIPS);
   private readonly v3 = new Vector3();
   private readonly dir = new Vector3();
   private stateIndex: number;
@@ -1064,6 +1120,8 @@ export class ShipSprites implements ChartLayer {
     heading: ArrayLike<number>,
     states?: ArrayLike<number>,
     lean = false,
+    most = 3,
+    first = false,
   ): void {
     const v = this.scratch;
     const d = this.dir.subVectors(target, eye).normalize();
@@ -1092,16 +1150,17 @@ export class ShipSprites implements ChartLayer {
       if (v.truckPx >= this.options.handover[0] * 0.8) {
         if (lean)
           // The one drawing she will show most of: the nearer bearing, at
-          // the size under her own.
+          // the size under her own. `first`: before the frame's own second
+          // and third of each ship, not after them.
           this.want(
             this.keyOf(
               i,
               v.hdg,
               binUnits(v.wb > 0.5 ? v.b1 : v.b0),
               v.dep,
-              v.c0,
+              Math.min(v.c0, most),
             ),
-            1000 * rank - v.truckPx,
+            first ? NEXT_PRIORITY - v.truckPx : 1000 * rank - v.truckPx,
           );
         else this.wantView(i, v, v.dep, 1000 * rank - v.truckPx);
       }
@@ -1144,7 +1203,11 @@ export class ShipSprites implements ChartLayer {
     const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
     this.viewOf(i, eye, pxPerRadian, null, v);
     this.planning = true;
-    this.wantView(i, v, v.dep, -1e6);
+    // Her own-bearing drawing there alone: it is what she shows at that
+    // rest, and what she shows coming to it if nothing else is ready
+    // (`nearestOf`). The mix of two bearings behind it, asked for here
+    // too until session 59, held two more cells of the largest size through
+    // most of the review, of the atlas's twelve.
     this.want(this.fineKey(i, v, v.dep), -2e6);
     this.planning = false;
     sh.x = x0;
@@ -1519,6 +1582,10 @@ export class ShipSprites implements ChartLayer {
     this.oldRefs.fill(null);
     this.fade.fill(2);
     this.gRatio.fill(Number.NaN);
+    this.fineShown.fill(0);
+    this.nearRef.fill(null);
+    this.lastOwn.fill(0);
+    this.ownRate.fill(0);
   }
 
   update(frame: FrameInfo): void {
@@ -1584,6 +1651,10 @@ export class ShipSprites implements ChartLayer {
         this.fade[i] = 2;
         this.hdgShown[i] = -1;
         this.stateShown[i] = -1;
+        this.fineShown[i] = 0;
+        this.nearRef[i] = null;
+        this.lastOwn[i] = 0;
+        this.ownRate[i] = 0;
         continue;
       }
       // Her glyph this frame, as her drawing takes its scale and place:
@@ -1625,11 +1696,18 @@ export class ShipSprites implements ChartLayer {
           this.gOffXV[i] = 0;
           this.gOffYV[i] = 0;
         } else if (!unseen) {
-          this.gRatio[i] = this.spring(
+          // (Held to what her drawn size's logarithm may change its speed
+          // by, as the growth is: GLYPH_JERK.)
+          const gw = this.grow[i];
+          const was = this.gRatio[i] + (1 - this.gRatio[i]) * gw;
+          this.gRatio[i] = this.follow(
             this.gRatio[i],
             this.gRatioV[i],
             this.gRatioT[i],
             GLYPH_W,
+            gw < 0.98
+              ? (GLYPH_JERK * was) / (1 - gw)
+              : Number.POSITIVE_INFINITY,
             dt,
           );
           this.gRatioV[i] = this.springV;
@@ -1708,6 +1786,15 @@ export class ShipSprites implements ChartLayer {
       // The handover: shown at her glyph's scale and place when she comes
       // in, then grown to her own as the eye comes nearer.
       const own = v.truckPx;
+      // How fast she grows on screen (the eye coming at her, a lens
+      // narrowing), a second, of her size's logarithm.
+      const lo = this.lastOwn[i];
+      if (dt > 0 && lo > 0)
+        this.ownRate[i] +=
+          (Math.log(own / lo) / dt - this.ownRate[i]) * Math.min(1, dt * 10);
+      this.lastOwn[i] = own;
+      if (rest) this.ownRate[i] = 0;
+      const growing = Math.max(0, this.ownRate[i]);
       const g = this.grow[i];
       const ratio = this.gRatio[i] + (1 - this.gRatio[i]) * g;
       const sDisp = v.s * ratio;
@@ -1723,7 +1810,33 @@ export class ShipSprites implements ChartLayer {
           : false;
       const from = yielded ? hA * 0.55 : hA;
       const big = own >= from * 0.8;
-      if (big) {
+      // A ship that shows her own-bearing drawing, seen steadily, does not
+      // ask for the mix of two bearings behind it: four drawings a ship
+      // that nothing showed, and at rest in a close-up's closest frame
+      // three cells of the largest size a ship where the atlas has twelve
+      // (the drawings refused for want of a cell). Once the eye turns
+      // about her faster, or her own-bearing drawing is not to be had, the
+      // mix is asked for again, and she keeps what she shows meanwhile.
+      const steady =
+        this.fineShown[i] === 1 &&
+        v.truckPx >= FINE_PX &&
+        (this.turnRate[i] < FINE_RATE * FINE_STEADY || i === this.focusShip);
+      // A ship that shows nothing has the one drawing she will show most
+      // of asked for before any other ship's second, third and fourth: by
+      // her size alone, the largest ships' four each came before the first
+      // of a ship that had only her glyph.
+      if (big && Number.isNaN(this.shownId[i]))
+        this.want(
+          this.keyOf(
+            i,
+            v.hdg,
+            binUnits(v.wb > 0.5 ? v.b1 : v.b0),
+            dep,
+            v.wc > 0.5 ? v.c1 : v.c0,
+          ),
+          FIRST_PRIORITY - own,
+        );
+      if (big && !steady) {
         this.wantView(i, v, dep, -own);
         // The step her heading is coming to, asked for behind this one's.
         if (hdgOwn !== v.hdg) {
@@ -1740,6 +1853,7 @@ export class ShipSprites implements ChartLayer {
       // The coarse mix's id: its depression step, her heading's step and her hour.
       let id = -1 - (dep + 8 * (v.hdg + 32 * this.stateShown[i]));
       let ready = false;
+      let own1 = 0;
       const focus = i === this.focusShip;
       if (
         big &&
@@ -1762,9 +1876,11 @@ export class ShipSprites implements ChartLayer {
           w = this.fineW;
           id = pick.key;
           ready = true;
+          own1 = 1;
           this.complete[i] = 1;
         }
       }
+      this.fineShown[i] = own1;
       if (!ready && big) {
         ready = this.readyWeights(i, v, dep, this.w4, this.refs);
         this.complete[i] = ready && this.wasComplete ? 1 : 0;
@@ -1786,8 +1902,15 @@ export class ShipSprites implements ChartLayer {
       // is on the GPU, which the close-up keeps there (`prefetchShipAt`),
       // rather than her glyph at four hundred metres; her own crosses over
       // it when it comes.
-      if (!ready && big && focus) {
-        const near = this.nearestOf(i, v);
+      // And any ship large enough for a drawing, the same within bounds
+      // (NEAR_BEARING and after): a close-up's long lens brings ships two
+      // kilometres off to two hundred pixels in a second, the eye that
+      // rounds a bow has every ship about it on a new bearing every few
+      // frames, and one that had not been on screen had nothing to keep:
+      // her glyph stood for up to 0.8 s while the painters went after views
+      // already past (the review at 300 px a second, screens 15.0 to 15.5).
+      if (!ready && big && (focus || own >= from)) {
+        const near = focus ? this.nearestOf(i, v, true) : this.nearOf(i, v);
         if (near) {
           this.fineRefs[0] = near;
           refs = this.fineRefs;
@@ -1825,8 +1948,19 @@ export class ShipSprites implements ChartLayer {
       if (rest) this.drawAlpha[i] = want;
       // (A close-up's ship comes in faster: the eye turns to her and
       // glides in at once, a quarter of a second at 800 px a second.)
+      // And any ship as fast as she grows: her drawing begins to come in
+      // at the handover's size, and at a quarter of a second for it she was
+      // past the size at which a glyph is small for her before it was half
+      // in, on every fast pass and in every close-up's glide (some six
+      // frames a ship: most of the share of large ships seen as glyphs at
+      // 800 px a second before the close-ups were made).
       else if (want > da)
-        this.drawAlpha[i] = Math.min(1, da + dt * (focus ? 10 : 4));
+        this.drawAlpha[i] = Math.min(
+          1,
+          da +
+            dt *
+              (focus ? 10 : Math.min(IN_MOST, Math.max(4, IN_GROW * growing))),
+        );
       else if (want < da) {
         // Her glyph back first (it shows from the next frame), then she goes.
         if (this.glyphShown[i] >= 0.999)
@@ -1846,7 +1980,12 @@ export class ShipSprites implements ChartLayer {
       const least = want > 0 ? smooth(hB, 2 * hB, own) : 0;
       let g0 = g;
       let gv = this.growV[i];
-      if (da <= UNSEEN && g0 < least) {
+      // (Set, not only raised: a ship whose drawing had gone out and came
+      // back kept the growth she went out with, so a drawing that came in
+      // again under the handover's end came in at her own size and was
+      // drawn down to her glyph's while it came: thirteen jerks of size at
+      // one place of a pass, session 59.)
+      if (da <= UNSEEN) {
         g0 = least;
         gv = 0;
       }
@@ -1945,8 +2084,14 @@ export class ShipSprites implements ChartLayer {
       let partShown = 0;
       if (i === large.ship) {
         const [whole, part] = large.levels;
-        const twin = id === large.key && this.fade[i] >= 2;
-        const step = dt * LARGE_RATE;
+        // (Her twin wholly in: from the middle of a crossing to it, where
+        // what she showed before only goes out under it. Waited for to its
+        // end, a third of a second, the closest frame's part was whole 0.13
+        // to 0.2 s after the camera had come at 800 px a second.)
+        const twin = id === large.key && this.fade[i] >= 1;
+        // (Faster as she grows faster: at 800 px a second back the part
+        // was whole one frame after the camera had come.)
+        const step = dt * Math.max(LARGE_RATE, LARGE_GROW * growing);
         const toWide =
           twin && whole.tex.ready
             ? smooth(LARGE_FROM[0], LARGE_FROM[1], v.truckPx / SIZE_PX[3])
@@ -2157,7 +2302,7 @@ export class ShipSprites implements ChartLayer {
    * depression), or null. Walks every drawing: only for a close-up's ship
    * that has nothing else to show.
    */
-  private nearestOf(i: number, v: View): Sprite | null {
+  private nearestOf(i: number, v: View, focus: boolean): Sprite | null {
     const code =
       this.stateShown[i] < 0 ? this.stateWant[i] : this.stateShown[i];
     const state = code & 3;
@@ -2171,12 +2316,21 @@ export class ShipSprites implements ChartLayer {
         p.look !== this.lookOf[i] ||
         p.state !== state ||
         p.colour !== colour ||
-        p.heading !== v.hdg ||
-        p.size < 2
+        p.heading !== v.hdg
       )
         continue;
       let d = Math.abs(p.bearing * BEARING_UNIT - v.bearing);
       if (d > 180) d = 360 - d;
+      if (focus) {
+        if (p.size < 2) continue;
+      } else {
+        // Any ship: near her bearing, and not drawn so much smaller than
+        // it was made that its lines break up, nor so much larger.
+        const scale = SIZE_PX[p.size] / Math.max(1, v.truckPx);
+        if (d > NEAR_BEARING || scale > NEAR_SMALLER || scale * NEAR_LARGER < 1)
+          continue;
+        d += NEAR_SIZE * Math.abs(Math.log2(scale));
+      }
       d += Math.abs(DEPRESSIONS[p.depression] - v.depression);
       if (d < least) {
         least = d;
@@ -2184,6 +2338,40 @@ export class ShipSprites implements ChartLayer {
       }
     }
     return best;
+  }
+
+  /**
+   * `nearestOf` for any ship, kept from frame to frame: the drawing found
+   * is shown while it is still on the GPU and within the bounds, and one is
+   * looked for again only every NEAR_EVERY frames (the walk is of every
+   * drawing).
+   */
+  private nearOf(i: number, v: View): Sprite | null {
+    const kept = this.nearRef[i];
+    if (kept?.ready && kept.cell) {
+      const p = unpackKey(kept.key, this.parts);
+      let d = Math.abs(p.bearing * BEARING_UNIT - v.bearing);
+      if (d > 180) d = 360 - d;
+      const scale = SIZE_PX[p.size] / Math.max(1, v.truckPx);
+      if (
+        p.heading === v.hdg &&
+        d <= NEAR_BEARING &&
+        scale <= NEAR_SMALLER &&
+        scale * NEAR_LARGER >= 1
+      )
+        return kept;
+    }
+    this.nearRef[i] = null;
+    // (At once if a drawing has gone up since the last look.)
+    if (
+      this.frameNo - this.nearAt[i] < NEAR_EVERY &&
+      this.nearAt[i] > this.lastPut
+    )
+      return null;
+    this.nearAt[i] = this.frameNo;
+    const found = this.nearestOf(i, v, false);
+    this.nearRef[i] = found;
+    return found;
   }
 
   /** Is every drawing she showed last frame still on the GPU? */
@@ -2480,7 +2668,14 @@ export class ShipSprites implements ChartLayer {
     // ahead: half the slice a frame, and the drawings wait their turn.
     if (!this.atlas.primedAll) this.atlas.prime(this.options.uploadMs / 2);
     let n = 0;
-    while (n < done.length && performance.now() - t0 < this.options.uploadMs) {
+    // (And within UPLOAD_BYTES a frame, after the first: the slice was by
+    // the main thread's time alone, and a write is the GPU's work too.)
+    let bytes = 0;
+    while (
+      n < done.length &&
+      performance.now() - t0 < this.options.uploadMs &&
+      bytes < UPLOAD_BYTES
+    ) {
       const { key, reply } = done[n];
       const sp = this.sprites.get(key);
       if (key >= LARGE_KEY) this.landLarge(key, reply);
@@ -2489,6 +2684,7 @@ export class ShipSprites implements ChartLayer {
       } else if (!reply.ok || !reply.pixels)
         this.refuse(key, reply.over ? "over" : "painter");
       else if (!this.put(sp, reply)) break;
+      else bytes += reply.w * reply.h * 4;
       n++;
       this.pool.landed.delete(key);
     }
@@ -2558,6 +2754,7 @@ export class ShipSprites implements ChartLayer {
       return true;
     }
     sp.cell = cell;
+    this.lastPut = this.frameNo;
     st.cellsMost[size] = Math.max(st.cellsMost[size], this.atlas.used[size]);
     sp.ready = true;
     sp.w = reply.w;

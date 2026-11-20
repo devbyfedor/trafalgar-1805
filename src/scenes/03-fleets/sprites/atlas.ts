@@ -48,6 +48,10 @@ export const WAIT = -2;
  * their cells are the fewest (6 and 24 a layer, against 96 and 408). Six
  * layers: 48, 96, 192, 192, 432, 432 px, which holds 408, 96, 48 and 12
  * drawings: the layout session 51's passes ended in and were measured on.
+ * Seven (the scene's own, from session 59): a third layer of 432 px,
+ * eighteen drawings of the largest size, for a close-up's long lens shows
+ * more ships over 192 px at once than twelve cells hold (drawings were
+ * refused for want of a cell); 112 MB.
  */
 export function layerPlan(layers: number): number[] {
   const last = CELLS.length - 1;

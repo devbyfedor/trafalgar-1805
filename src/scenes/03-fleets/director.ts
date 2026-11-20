@@ -133,6 +133,12 @@ const M_PER_KM = 1000 * Math.cos((LATITUDE * Math.PI) / 180);
  */
 const LARGE_LEAD = 2.5;
 const FOCUS_LEAD = 0.5;
+/** And one drawing of every ship its closest frame shows is asked for from this many screens before the glide (a second and a quarter of a reader's 800 px a second). */
+const CLOSE_LEAD = 1.4;
+/** Their place among the painters' work, as a point of the plan (1000 a point, the frame's own at 0 and below). */
+const CLOSE_RANK = -50;
+/** The plan runs every frame within this many screens of a close-up's glide (its reach ahead is twice that for the points asked whole). */
+const GLIDE_NEAR = 0.4;
 const NO_HANDOVER = (): number => 0;
 const NO_TRAIL = new Float64Array(0);
 
@@ -257,6 +263,11 @@ export class FleetsDirector implements FleetsTakeover {
     fov: number;
     /** The eye where the flight rests about the close-up. */
     restEye: Vector3;
+    /** Every ship while the clock stands there (world km, degrees) and the code she shows. */
+    xs: Float64Array;
+    ys: Float64Array;
+    headings: Float64Array;
+    states: Int32Array;
   }[] = [];
   private focused = -1;
 
@@ -323,6 +334,14 @@ export class FleetsDirector implements FleetsTakeover {
         target: new Vector3(),
         fov: 40,
         restEye: new Vector3(),
+        xs: Float64Array.from(this.aheadPlaces.lon, worldX),
+        ys: Float64Array.from(this.aheadPlaces.lat, worldY),
+        headings: Float64Array.from(this.aheadPlaces.heading),
+        states: Int32Array.from(
+          this.spread,
+          (share) =>
+            STATES.indexOf(morningState(clock, share)) + 4 * STAGE.full,
+        ),
       };
       this.closes.push(close);
       close.fov = this.viewAt(middle, close.eye, close.target);
@@ -407,6 +426,31 @@ export class FleetsDirector implements FleetsTakeover {
         c.heading,
         c.state,
       );
+      // And, nearer the glide, one drawing of every ship the closest frame
+      // shows, as it shows her (of the third size at the largest): its
+      // long lens draws ships two and three kilometres off large enough
+      // for a drawing within a second, faster than the painters can follow
+      // every size on the way, and the drawings' layer shows a ship with
+      // nothing of her view ready the nearest drawing of hers it has
+      // (`ShipSprites.nearOf`). Every frame: a drawing asked for less often
+      // is given up between the askings.
+      const [from, , , to] = c.spec.span;
+      if (s >= from - CLOSE_LEAD && s <= to + CLOSE_LEAD)
+        sprites.prefetchAt(
+          c.eye,
+          c.target,
+          c.fov,
+          // (Before the frame's own drawings, not after them as the plan's
+          // are: asked for as the plan's they waited behind every frame's
+          // for the whole of the allied line's pass and were not drawn.)
+          CLOSE_RANK,
+          c.xs,
+          c.ys,
+          c.headings,
+          c.states,
+          true,
+          2,
+        );
     }
     const ship = focus >= 0 ? this.closes[focus].index : -1;
     if (ship !== this.focused) {
@@ -461,7 +505,11 @@ export class FleetsDirector implements FleetsTakeover {
     this.lastScreens = screens;
     if (own) {
       this.view.fov = this.viewAt(screens, this.view.eye, this.view.target);
-      if (!this.options.noPlan && this.frameNo % 3 === 0) this.plan();
+      // (Every frame about a close-up's glide: there the plan asks, beside
+      // the glide's end, for what the scroll's own next points show, and a
+      // drawing asked for every third frame is given up between askings.)
+      if (!this.options.noPlan && (this.frameNo % 3 === 0 || this.byGlide()))
+        this.plan();
       if (this.sprites && this.made === "made") this.closeUps(this.sprites);
     }
     this.stage.draw(
@@ -637,7 +685,45 @@ export class FleetsDirector implements FleetsTakeover {
         this.aheadState,
         k > PLAN_FULL,
       );
+      // And, for a point within a glide, one drawing of every ship the
+      // scroll's own view there shows (of the third size at the largest),
+      // before the frame's own second and third of each ship: the glide's
+      // end has a narrow lens, and the ships seen only while the lens is
+      // still wide (the Santísima Trinidad's neighbours as the eye comes
+      // round her bow into the glide) were asked for by nobody until they
+      // were on screen; with the drawings' layer's nearest drawing
+      // (`ShipSprites.nearOf`) one of theirs is enough to show.
+      if (at !== s && k <= PLAN_FULL + 1) {
+        const own = this.viewAt(s, this.aheadEye, this.aheadTarget);
+        sprites.prefetchAt(
+          this.aheadEye,
+          this.aheadTarget,
+          own,
+          k,
+          this.aheadX,
+          this.aheadY,
+          places.heading,
+          this.aheadState,
+          true,
+          2,
+          true,
+        );
+      }
     }
+  }
+
+  /** Is the scroll within a close-up's glide, or within GLIDE_NEAR screens of one? */
+  private byGlide(): boolean {
+    const s = this.screens;
+    for (let c = 0; c < this.closes.length; c++) {
+      const [in0, in1, out0, out1] = this.closes[c].spec.span;
+      if (
+        (s > in0 - GLIDE_NEAR && s < in1 + GLIDE_NEAR) ||
+        (s > out0 - GLIDE_NEAR && s < out1 + GLIDE_NEAR)
+      )
+        return true;
+    }
+    return false;
   }
 
   /** Scene 3's layers on (its own frames) or standing by (scene 2's frames, and the join). */
@@ -730,7 +816,7 @@ export class FleetsDirector implements FleetsTakeover {
       state: "dawn",
       latitude: LATITUDE,
       workers: this.options.workers ?? 2,
-      layers: this.options.layers ?? 6,
+      layers: this.options.layers ?? 7,
       uploadMs: this.options.uploadMs ?? 3,
       deferStorage: idle,
     });

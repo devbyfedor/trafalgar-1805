@@ -1,0 +1,74 @@
+The night's measurement after the second session of fixes after the code review (session 53, 20 November 2026, about 03:08 to 03:14), at the owner's laptop's size.
+Build: npm run build:labs at cdd9711 (a clean tree): build Qc4xF7-d8uaxkvJkkl61G, source 2d17602b781b, with the lab pages; served from out/ on 127.0.0.1:4180 by node_modules/.bin/serve; node scripts/dev/served.mjs 4180 said OK before and after (review-fixes-2-night-served-cdd9711.txt).
+A quiet machine: no other node, browser or helper running (the serve process alone). This machine is the owner's laptop's class (Core Ultra 5 125H, Intel Arc through ANGLE D3D11), headless Chromium: not the owner's own laptop, and a late frame is by the page's own ticks, not a screen's refresh.
+Command: node scripts/dev/pass-measure.mjs <out.json>   (every default: MODE=bench,prep,scroll,pixels,fly,vram; 1280x720 at 1.5; quality 0)   exit code 0
+In prep, the points 0.05, 0.48 and 0.53 are the flight's high points, where no ship is large enough for a drawing: nothing to prepare (0 drawings).
+
+build Qc4xF7-d8uaxkvJkkl61G at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0; headless Chromium: a late frame is a tick over 25 ms after the last by the page's own clock, not by a screen's refresh
+
+bench: the chart's own frames (benchFrames), ms
+    p  warm: GPU med  p95  max | CPU med  p95  max || cold: GPU p95  max | CPU p95  max | drawn uploads || A/B sprites: GPU p95 with/without
+ 0.05    3.76  4.30  4.38 |  1.20  1.70  2.00 ||  4.88  5.30 |  1.70  1.90 |   42   42 || 4.80 / 4.77
+ 0.12    1.73  2.36  2.58 |  0.90  1.30  1.60 ||  2.21  2.47 |  1.10  1.40 |   59   59 || 2.30 / 2.59
+ 0.20    1.77  2.43  2.62 |  0.80  1.10  1.30 ||  2.31  2.57 |  1.10  1.30 |   61   61 || 2.05 / 2.19
+ 0.27    1.75  2.36  2.65 |  0.80  1.10  1.10 ||  2.25  2.78 |  1.20  1.90 |   49   49 || 2.39 / 2.12
+ 0.35    1.77  2.50  2.75 |  0.70  0.90  1.20 ||  2.22  2.27 |  1.20  1.40 |   59   59 || 2.14 / 2.39
+ 0.41    1.99  2.25  2.36 |  0.60  1.30  1.30 ||  2.27  2.79 |  1.00  1.30 |   26   26 || 2.24 / 2.37
+ 0.48    2.43  2.91  3.21 |  0.90  1.20  1.20 ||  2.94  3.36 |  1.30  2.00 |   23   23 || 2.93 / 2.99
+ 0.50    2.75  3.13  3.71 |  0.80  1.20  1.50 ||  3.39  3.78 |  1.30  1.80 |   33   33 || 2.95 / 3.32
+ 0.53    2.67  3.08  3.16 |  0.70  1.00  1.20 ||  3.52  3.75 |  1.20  1.30 |   47   47 || 3.35 / 3.32
+ 0.60    1.86  2.55  2.70 |  0.90  1.10  1.30 ||  2.22  2.58 |  1.50  1.80 |   83   83 || 2.27 / 2.48
+ 0.66    1.73  2.31  2.69 |  0.90  1.10  1.20 ||  2.19  2.32 |  1.30  1.70 |   67   67 || 2.22 / 2.42
+ 0.72    2.01  2.47  2.69 |  0.60  1.40  1.70 ||  2.40  2.44 |  1.20  1.50 |   50   50 || 2.61 / 2.58
+ 0.80    1.74  2.30  2.86 |  0.90  1.50  1.80 ||  2.20  2.43 |  1.40  1.50 |   75   75 || 2.20 / 2.32
+ 0.88    1.79  2.36  2.60 |  0.70  1.20  1.70 ||  2.29  2.67 |  1.20  1.30 |   59   59 || 2.28 / 2.42
+ 0.95    1.82  2.39  2.68 |  0.70  1.20  1.50 ||  2.22  2.53 |  1.00  1.70 |   26   26 || 2.38 / 2.49
+
+prep: from nothing, until the frame's drawings are all ready and shown
+ 0.05: 2 ms, 0 frames (worst 1.7 ms), 0 drawings; cells 0/0/0/0
+ 0.12: 296 ms, 17 frames (worst 16.9 ms), 53 drawings; cells 27/20/6/0
+ 0.20: 312 ms, 18 frames (worst 16.8 ms), 39 drawings; cells 17/12/8/2
+ 0.27: 245 ms, 14 frames (worst 16.9 ms), 49 drawings; cells 26/17/6/0
+ 0.35: 297 ms, 17 frames (worst 16.8 ms), 46 drawings; cells 22/18/6/0
+ 0.41: 296 ms, 17 frames (worst 17.0 ms), 18 drawings; cells 10/6/2/0
+ 0.48: 13 ms, 0 frames (worst 12.5 ms), 0 drawings; cells 0/0/0/0
+ 0.50: 162 ms, 9 frames (worst 17.4 ms), 33 drawings; cells 18/11/4/0
+ 0.53: 14 ms, 0 frames (worst 14.3 ms), 0 drawings; cells 0/0/0/0
+ 0.60: 330 ms, 19 frames (worst 16.9 ms), 71 drawings; cells 28/31/12/0
+ 0.66: 297 ms, 17 frames (worst 16.8 ms), 62 drawings; cells 30/23/9/0
+ 0.72: 281 ms, 16 frames (worst 16.9 ms), 44 drawings; cells 26/13/5/0
+ 0.80: 312 ms, 18 frames (worst 17.0 ms), 67 drawings; cells 34/25/6/2
+ 0.88: 297 ms, 17 frames (worst 16.9 ms), 43 drawings; cells 18/15/8/2
+ 0.95: 295 ms, 17 frames (worst 17.2 ms), 24 drawings; cells 9/11/4/0
+
+scroll: the wheel through Lenis from p 0.04 to 0.98 (11.28 screens) and back
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished by what is drawn (ship-frames drawn under what the layer meant), yields, handovers in/out, jerks of place (over 0.1 of her height) / of size (over 0.05) (the largest of each; the largest size jerk in device px)
+    300 fwd |   1718 | 16.70 16.80 17.10   0 | 1.30 1.90 4.90 | 3.58 5.05 8.46 | 0 0.00 | 0.00 || 0 (0), 110, 63/62, 0/0 (0.003, 0.020; 0.0 px), over 116 px drawn at least 1.00 of her own (0 of 190 ship-frames under 0.9); 27.1 s, asked 300 px/s, measured 298 px/s (99.4 % of 8122 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 724 (worker mean 11.0 ms), uploads 724 (mean 0.03 ms; the longest since the page loaded 0.30 ms), evicted 365, refused for want of a cell 0
+    300 back|   1719 | 16.70 16.80 20.30   0 | 1.40 2.10 4.60 | 3.69 5.81 8.52 | 0 0.00 | 0.00 || 0 (0), 136, 62/63, 0/0 (0.003, 0.031; 0.0 px), over 116 px drawn at least 1.00 of her own (0 of 68 ship-frames under 0.9); 27.1 s, asked 300 px/s, measured 298 px/s (99.5 % of 8122 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 433 (worker mean 12.3 ms), uploads 433 (mean 0.04 ms; the longest since the page loaded 0.30 ms), evicted 369, refused for want of a cell 0
+    800 fwd |    702 | 16.70 16.80 17.00   0 | 1.30 1.90 3.30 | 3.68 5.04 8.00 | 0 0.00 | 0.00 || 0 (0), 95, 49/48, 0/0 (0.003, 0.043; 0.0 px), over 116 px drawn at least 0.83 of her own (6 of 70 ship-frames under 0.9); 10.2 s, asked 800 px/s, measured 784 px/s (98.3 % of 8122 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 265 (worker mean 12.9 ms), uploads 265 (mean 0.04 ms; the longest since the page loaded 0.30 ms), evicted 265, refused for want of a cell 0
+    800 back|    702 | 16.70 16.80 17.00   0 | 1.40 2.00 2.60 | 3.88 6.31 7.92 | 0 0.00 | 0.00 || 0 (0), 130, 47/48, 0/0 (0.003, 0.035; 0.0 px), over 116 px drawn at least 1.00 of her own (0 of 1 ship-frames under 0.9); 10.2 s, asked 800 px/s, measured 784 px/s (98.4 % of 8122 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 199 (worker mean 14.1 ms), uploads 199 (mean 0.05 ms; the longest since the page loaded 0.30 ms), evicted 199, refused for want of a cell 0
+
+pixels: 27 frames of a pass at 800 px/s read back with the drawings' layer and without: 37 drawn ships judged (of 51 in the frames; her truck 24 device px or more, her box in the frame), the layer changed at least 56 % of a ship's box (median 83 %; the least allowed 5 %); ships the record calls drawn with nothing on screen: 0
+
+fly: the glide to her, half a second by her, and the glide back, by frames
+  ship, p, case | glide, back ms | her large drawing: on the GPU at the start, on the GPU at, shown at ms, shown at the end, her truck CSS px | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst
+  victory                0.38 ready | 1015 1005 | no, 81, 931, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  172 | 16.70 16.80 17.10   0 | 1.10 1.70 2.80 | 3.46 4.32 5.37 | 0 0.00 | 0.00
+  victory                0.38 cold  | 1009 1014 | no, 58, 942, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  171 | 16.70 16.80 16.90   0 | 1.00 1.80 2.10 | 3.45 4.46 5.40 | 0 0.00 | 0.00
+  victory                0.38 again | 1012 1003 | no, 62, 929, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  170 | 16.70 16.90 17.10   0 | 1.10 1.50 2.50 | 3.42 4.13 4.77 | 0 0.00 | 0.00
+  victory                0.41 ready | 1007 1010 | no, 56, 957, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  170 | 16.70 16.90 17.10   0 | 1.10 1.90 2.40 | 3.47 4.62 5.57 | 0 0.00 | 0.00
+  victory                0.41 cold  | 1008 1016 | no, 58, 959, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  171 | 16.70 16.80 16.90   0 | 1.10 1.80 2.10 | 3.46 4.32 5.39 | 0 0.00 | 0.00
+  victory                0.41 again | 1002 1004 | yes, 2, 952, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  171 | 16.70 16.90 17.00   0 | 1.10 1.70 2.20 | 3.45 4.40 5.30 | 0 0.00 | 0.00
+  santisima-trinidad     0.72 ready | 1010 1013 | no, 60, 978, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  171 | 16.70 16.80 17.00   0 | 1.10 1.90 3.00 | 3.62 4.46 5.81 | 0 0.00 | 0.00
+  santisima-trinidad     0.72 cold  | 1009 1013 | no, 58, 976, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  171 | 16.70 16.80 16.90   0 | 1.10 1.90 2.10 | 3.59 4.54 5.24 | 0 0.00 | 0.00
+  santisima-trinidad     0.72 again | 1011 1004 | no, 61, 978, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  170 | 16.70 16.80 16.90   0 | 1.20 1.80 3.90 | 3.59 4.33 4.94 | 0 0.00 | 0.00
+  formidable             0.62 ready | 1009 1013 | no, 59, 976, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  171 | 16.70 16.80 17.00   0 | 1.20 1.90 3.90 | 3.61 4.47 6.29 | 0 0.00 | 0.00
+  formidable             0.62 cold  | 1013 1003 | no, 63, 980, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  170 | 16.70 16.80 17.00   0 | 1.10 1.80 2.20 | 3.54 4.49 5.20 | 0 0.00 | 0.00
+  formidable             0.62 again | 1002 1004 | no, 52, 969, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  170 | 16.70 16.80 17.10   0 | 1.20 1.80 2.10 | 3.64 4.49 5.41 | 0 0.00 | 0.00
+  principe-de-asturias   0.88 ready | 1002 1008 | no, 51, 969, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  171 | 16.70 16.80 17.00   0 | 1.00 1.70 2.50 | 3.44 4.21 5.01 | 0 0.00 | 0.00
+  principe-de-asturias   0.88 cold  | 1002 1006 | no, 52, 969, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  170 | 16.70 16.80 16.90   0 | 1.00 1.60 1.90 | 3.56 4.47 4.88 | 0 0.00 | 0.00
+  principe-de-asturias   0.88 again | 1003 1003 | no, 52, 969, true, 290 (435 device px from the 432 px drawing: 1.01 of its size) |  170 | 16.70 16.90 17.10   0 | 1.30 1.90 2.20 | 3.63 4.42 5.18 | 0 0.00 | 0.00
+  all 15 flights: 2559 frames, 0 late (over 25 ms), the longest interval 17.10 ms; 0 long tasks; main thread p95 at most 1.90 ms, max 3.90; the chart's GPU p95 at most 4.62 ms, max 6.29; her large drawing shown at the glide's end in 15 of 15, on the GPU at the start (warm) in 1
+
+vram at p 0.72: the atlas 96 MB allocated (written once in 71 ms of idle slices at load), cells in use 138/73/40/12 (48/96/192/432); the chart's estimate 165.8 MB (without the drawings 65.1 MB); the GPU process (Windows counters): with {"pid":20488,"dedicatedMB":0,"sharedMB":328.4140625}, without {"pid":20488,"dedicatedMB":0,"sharedMB":252.1328125}
+
+drawings counted at 50 steps: every one drawn is on the GPU, waiting for its upload or cleared by the measurement

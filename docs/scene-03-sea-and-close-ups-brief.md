@@ -8,7 +8,7 @@ This sub-brief adds two pieces to scene 3: the sea in the low views, and two clo
 
 Keep this section current. Change only the status lines and append to the log. Never rewrite past log entries.
 
-Sea: **not started**
+Sea: **in progress**
 Close-ups: **not started**
 Caption words: **not drafted**
 
@@ -27,6 +27,7 @@ Never mark anything as approved on your own judgement. "Complete" means every do
 
 Log:
 - 2026-11-19 — sub-brief written from the owner's review of the fleet-pass lab; nothing started.
+- 2026-11-20 — the sea begun (session 54, A3 part 2), in the fleet-pass lab; the sub-brief committed to `scene3-stage-a` as the owner wrote it (`75bc965`). Status "Sea — in progress".
 
 ## <context>
 

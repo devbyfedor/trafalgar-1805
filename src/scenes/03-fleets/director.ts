@@ -256,6 +256,11 @@ export class FleetsDirector implements FleetsTakeover {
     fov: number;
     /** The eye where the flight rests about the close-up. */
     restEye: Vector3;
+    /** Every ship while the clock stands there (world km, degrees) and the code she shows. */
+    xs: Float64Array;
+    ys: Float64Array;
+    headings: Float64Array;
+    states: Int32Array;
   }[] = [];
   private focused = -1;
 
@@ -322,6 +327,14 @@ export class FleetsDirector implements FleetsTakeover {
         target: new Vector3(),
         fov: 40,
         restEye: new Vector3(),
+        xs: Float64Array.from(this.aheadPlaces.lon, worldX),
+        ys: Float64Array.from(this.aheadPlaces.lat, worldY),
+        headings: Float64Array.from(this.aheadPlaces.heading),
+        states: Int32Array.from(
+          this.spread,
+          (share) =>
+            STATES.indexOf(morningState(clock, share)) + 4 * STAGE.full,
+        ),
       };
       this.closes.push(close);
       close.fov = this.viewAt(middle, close.eye, close.target);
@@ -396,6 +409,23 @@ export class FleetsDirector implements FleetsTakeover {
         c.heading,
         c.state,
       );
+      // And one drawing of every ship the closest frame shows, as it shows
+      // her: its long lens draws ships two and three kilometres astern of
+      // her large enough for a drawing, which were their glyphs until the
+      // glide began, and with the workers behind they stayed so for up to
+      // 0.8 s (the review's pass at 300 px a second).
+      if (this.frameNo % 3 === 1)
+        sprites.prefetchAt(
+          c.eye,
+          c.target,
+          c.fov,
+          1,
+          c.xs,
+          c.ys,
+          c.headings,
+          c.states,
+          true,
+        );
       sprites.wantLarge(
         c.index,
         c.eye,

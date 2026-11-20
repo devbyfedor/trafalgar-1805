@@ -4,6 +4,22 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 
 **Commit hashes before 18 November 2026 belong to the old history.** In session 44 the author's and committer's e-mail was rewritten in all of `main`'s history (`decisions.md`, "Publication, part two (b)"), and every commit's hash changed. Every hash in these documents written before that day (sessions 1 to 44, up to the merge `a2c1ccf`, now `5220630`) names a commit of the old history. To find the new one: the map of all 564 old hashes of `main` to the new ones, `D:/dev/trafalgar-1805-backups/trafalgar-1805-2026-11-18-hash-map.txt` (outside the repository; a copy in `.claude/s44/hash-map.txt`), or the commit's subject with `git log --oneline --grep`. The old history itself is in the bundle beside it, and the eight `archive/*` tags and the branch `s42-publish-prep` still point into it.
 
+## Session 60 (21 November 2026, night): scene 3, stage A, A4 part 4, second half
+
+**The owner's order** (complete; it ends "Конец сообщения"; `decisions.md`, "Scene 3, stage A, A4 part 4, second half", has it and his answers). At night, the machine quiet the whole session, no stop before the measurements, no answers until the morning. **Four hours from 00:04:57** (`Get-Date`): the measurements (item 8) begun by 02:55 whatever is done; no new step after 03:35; by 04:05 all committed, this file current, the report written. **Not allowed:** the ships' drawings, the sea, the Victory's figure; scenes 1 and 2; lowering a threshold; subagents (none run, nor a workflow); push; `npm run screenshots`; merging into `main`.
+
+**Plan and state** (the branch `scene3-stage-a` at `3b29265` at the start, clean):
+- [x] **Item 1, the captions** (`c171c48`): the approach's "the Victory on the centre of the line"; the Victory's "a la Nelson" without "the Nelson chequer". Checked on the build of `c171c48` (frames looked at, contrast 0 of 99 rows under 4.5:1). The caption words' status stays "drafted".
+- [ ] **Item 2:** the late frame at 300 px/s forward in the review: the pass five times on the quiet machine.
+- [ ] **Item 3:** the drawings' light: the dawn's until the rise over the wear, the change to 11.00's while the ships are glyphs.
+- [ ] **Item 4:** the caption card in the plan's view not over the ships.
+- [ ] **Item 5:** the glyphs: the plan's drawings given up between its askings; then four painters on the quiet machine.
+- [ ] **Item 6:** the quality's smooth step and its measurement.
+- [ ] **Item 7:** the join's wandering pixel on the build before part 3.
+- [ ] **Item 8:** the measurements (by 02:55 at the latest).
+- [ ] **Item 9:** the beats' screenshots in `docs/screenshots/scene-03/stage-a/beats/`.
+- [ ] **Item 10:** the close-ups' status if every criterion is met and proven; commit, this file, the report, stop.
+
 ## Session 59 (20 November 2026, late evening): scene 3, stage A, A4 part 4, first half: the hardest items
 
 **The owner's order** (complete; it ends "Конец сообщения"). After a deliberate stop. **His answers on part 3** (`decisions.md`, "Scene 3, stage A, A4 part 4, first half"): (1) the beats' captions approved with one edit (the approach's: "the Victory on the centre of the line", not "on its centre"); the Santísima Trinidad's caption approved; the Victory's loses "the Nelson chequer" (a modern name; in 1805 "a la Nelson", by Nelson's liking, without an order); her figurehead drawn again by the research (the crowned royal arms and two cupids) in a day session of its own after his look; **the night session makes the captions' edits; this session touches neither the captions nor the figurehead**; (2) the way round the Trinidad's bow stays for now, he decides at his look at the whole scene; (3) the narrowing lens accepted, and it is not to be taken out if the review is mended. **Two and a half hours; started 22:24** (`Get-Date`): no new step after 130 minutes (00:34), by 150 (00:54) all committed, this file current, the report written. **Not allowed:** to change the ships' drawings or the sea (approved); to change scenes 1 and 2; to lower a check's threshold; to run subagents (none was run, nor a workflow); to push; `npm run screenshots`; to merge into `main`. Chrome is closed and nothing heavy runs: frame times may be read to find causes, as a diagnosis, not as the closing measurement (the night's).

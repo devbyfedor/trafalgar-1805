@@ -55,8 +55,12 @@ import { ShipSprites, type SpriteShip } from "./sprites/ShipSprites";
 const LATITUDE = 36.15;
 /** A point among the fleets (the sea's strokes are reckoned from it): 6°21′ W, 36°08′ N. */
 const SEA_ORIGIN: readonly [number, number] = [-6.35, 36.13];
-/** Scene 2's p from which scene 3 makes ready: its last two screens and a half. */
-export const APPROACH_P = 0.915;
+/**
+ * Scene 2's p from which scene 3 makes ready: its last three screens and
+ * a half (the making takes about two seconds and a half, most of it the
+ * atlas's writing: a reader at 800 px a second is three seconds off).
+ */
+export const APPROACH_P = 0.885;
 /**
  * The plan ahead: the points of the scroll asked for and their spacing,
  * screens (1.4 screens in all: about a second and a quarter of a reader's
@@ -104,6 +108,8 @@ export interface FleetsOptions {
   noSea?: boolean;
   /** Without the plan ahead (a measurement: what it is worth). */
   noPlan?: boolean;
+  /** A measurement: scene 2's p from which the layers are made (over 1: never before the join, so scene 2's frames are its own alone). */
+  approach?: number;
   /** A check: parts of scene 3's own left out, by bits (1 the ships' places, 2 the layers, 4 the labels' hiding, 8 the camera). */
   skip?: number;
 }
@@ -127,6 +133,8 @@ export class FleetsDirector implements FleetsTakeover {
   active = false;
   /** How long the atlas's writing took in idle slices, ms (0 if the layer wrote it in its frames). */
   primeMs = 0;
+  /** The making's steps as they went, each the main thread's ms in its own task (checks). */
+  readonly makeSteps: [string, number][] = [];
   /** After each frame drawn (the checks' recorder). */
   onFrame: (() => void) | null = null;
 
@@ -163,6 +171,7 @@ export class FleetsDirector implements FleetsTakeover {
     private readonly options: FleetsOptions = {},
   ) {
     const moves = this.moves;
+    this.approach = options.approach ?? APPROACH_P;
     this.rig = new CameraRig(fleetsFlight(moves));
     const n = moves.ids.length;
     this.places = moves.places();
@@ -193,7 +202,7 @@ export class FleetsDirector implements FleetsTakeover {
   near(p: number): void {
     if (this.active) this.setActive(false);
     if (this.labelsOut) this.handBack();
-    if (p >= APPROACH_P && this.made === "none") void this.make(true);
+    if (p >= this.approach && this.made === "none") void this.make(true);
   }
 
   /** Scene 3's frame at a screen of its scroll. */
@@ -381,6 +390,12 @@ export class FleetsDirector implements FleetsTakeover {
     const { fleets, layout } = this.stage.handoff;
     await pause();
     if (this.disposed) return;
+    let t0 = performance.now();
+    const step = (name: string) => {
+      const now = performance.now();
+      this.makeSteps.push([name, now - t0]);
+      t0 = now;
+    };
     const sprites = new ShipSprites(chart.renderer, {
       state: "dawn",
       latitude: LATITUDE,
@@ -388,7 +403,9 @@ export class FleetsDirector implements FleetsTakeover {
       layers: this.options.layers ?? 6,
       uploadMs: this.options.uploadMs ?? 3,
     });
+    step("the drawings' layer, its atlas and painters");
     await pause();
+    t0 = performance.now();
     if (this.disposed) {
       sprites.dispose();
       return;
@@ -407,8 +424,10 @@ export class FleetsDirector implements FleetsTakeover {
     const spritesGate = new Gated(sprites);
     chart.addAfter(layout, spritesGate, sprites.mesh);
     chart.addGpuBytes(sprites.atlas.bytes);
+    step("the ships and their looks");
     await pause();
     if (this.disposed) return;
+    t0 = performance.now();
     let sea: EngravedSea | null = null;
     let seaGate: Gated | null = null;
     if (!this.options.noSea) {
@@ -438,24 +457,18 @@ export class FleetsDirector implements FleetsTakeover {
       // drawing does this frame.
       chart.addAfter(spritesGate, seaGate, sea.surface, sea.hulls);
     }
+    step("the sea");
     await pause();
     if (this.disposed) return;
-    // The new layers' programs made now, off the frame (three compiles what
-    // is visible).
-    const meshes = sea
-      ? [sprites.mesh, sea.surface, sea.hulls]
-      : [sprites.mesh];
-    for (const m of meshes) m.visible = true;
-    try {
-      await chart.renderer.compileAsync(sprites.mesh, chart.camera);
-      if (sea) {
-        await chart.renderer.compileAsync(sea.surface, chart.camera);
-        await chart.renderer.compileAsync(sea.hulls, chart.camera);
-      }
-    } catch {
-      // Compiled at their first frame instead.
-    }
-    for (const m of meshes) m.visible = false;
+    t0 = performance.now();
+    // The new layers' programs made now, off the frame and with the layers
+    // hidden, as the chart's own were while it was hidden: drawn before
+    // its program was ready, the sea's was made in one task of 1.15 s in a
+    // frame of scene 2's.
+    await chart.warmObjects(
+      sea ? [sprites.mesh, sea.surface, sea.hulls] : [sprites.mesh],
+    );
+    step("the programs, waited for");
     if (this.disposed) return;
     this.sprites = sprites;
     this.sea = sea;
@@ -464,10 +477,23 @@ export class FleetsDirector implements FleetsTakeover {
     this.placedClock = Number.NaN;
     this.made = "made";
     if (idle) {
-      // The atlas's storage written once, in idle slices of at most 4 ms.
+      // The atlas's storage written once, a strip (a megabyte) a frame, in
+      // the frame's idle time: 96 strips, a second and a half. Written
+      // faster (as many strips as fit 4 ms of an idle slice, the whole in a
+      // quarter of a second), the uploads held up scene 2's frames on the
+      // GPU's side: 14 frames late by 33 to 150 ms, with no long task.
       const t0 = performance.now();
-      while (!sprites.atlas.prime(4)) {
-        await pause();
+      const frame = () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => {
+            if ("requestIdleCallback" in window)
+              window.requestIdleCallback(() => resolve(), { timeout: 100 });
+            else resolve();
+          }),
+        );
+      // (A budget under a strip's own time: one strip a call.)
+      while (!sprites.atlas.prime(0.02)) {
+        await frame();
         if (this.disposed) return;
         // The reader has come into scene 3: the layer goes on in its frames.
         if (this.active) break;
@@ -476,6 +502,9 @@ export class FleetsDirector implements FleetsTakeover {
     }
     this.primed = true;
   }
+
+  /** Scene 2's p from which the layers are made (a measurement may hold the making back and let it go: `FleetsOptions.approach`). */
+  approach: number;
 
   /** Are the layers made (and, made ahead, the atlas written)? */
   get ready(): boolean {

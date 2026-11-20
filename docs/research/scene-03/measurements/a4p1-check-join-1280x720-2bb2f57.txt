@@ -1,0 +1,10 @@
+﻿build SNlEE1Md6bSHgGZRxI58Z at http://127.0.0.1:4180; 1280x720 at 1.5
+the join at scroll 27648.0 px (scene 2's story ends there; 38.40 screens down the page)
+scene 2's last frame at rest (the same to the pixel in two shots 0.4 s apart, after 1 tries)
+scene 2's last frame: scroll 27648.0, scene 3's screens 0 (0: scene 2 draws); back at it from scene 3: 0 pixels differ
+for scale, scene 2's own frame 3 px before its end against its last: 1657 pixels differ (the largest step 169): scene 2's own
+scene 3 at +1 px (its scroll at 0.00139 screens): 0 pixels of the page differ from scene 2's last frame (the largest step 0 of 255)
+scene 3 at +3 px (its scroll at 0.00417 screens): 0 pixels of the page differ from scene 2's last frame (the largest step 0 of 255)
+scene 3 at +40 px (its scroll at 0.05556 screens): 0 pixels of the page differ from scene 2's last frame (the largest step 0 of 255)
+the chart's own pixels, scene 2's last frame against scene 3's at a screen of its join, one clock: 0: 0, 0.001: 1, 0.2: 0, 0.4: 0, 0.6: 0, 0: 0, 0.3: 0, 0.6: 0; scene 2's last frame against itself drawn again, the same way: at most 1
+past the join, where scene 3's director takes the frame up (its first frame, then the camera leaving), the chart's pixels against scene 2's last frame at one clock: 0.6000001: 2, 0.6001: 390, 0.601: 15556, 0.62: 297418, 0.7: 1495387, 1: 2072319

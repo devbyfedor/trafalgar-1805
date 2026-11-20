@@ -177,6 +177,7 @@ export function Scene03Fleets() {
               noSea: query.has("nosea"),
               noPlan: query.has("noplan"),
               skip: number("skip"),
+              approach: number("approach"),
             });
             roadHandoff.takeover = director;
             const hooks = fleetsHooks(director, stage);

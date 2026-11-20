@@ -914,6 +914,18 @@ if (MODES.has("scroll")) {
           else window.scrollTo(0, y);
         }, a);
         await page.waitForTimeout(2500);
+        // On the site the drawings' layer is made as the reader nears scene
+        // 3, and its atlas written in idle time: the pass begins once that
+        // is done, as a reader's does who came through scene 2 (a page that
+        // lands in the scene writes the atlas in its first frames instead).
+        doing = "waiting for scene 3's layers to be made";
+        await page
+          .waitForFunction(
+            () => !window.__fleets || window.__fleets.state().made,
+            null,
+            { timeout: 60_000 },
+          )
+          .catch(() => {});
         doing = "waiting for the drawings to settle at the pass's start";
         await settle(page);
         await page.mouse.move(W / 2, H / 2);

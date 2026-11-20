@@ -1,0 +1,135 @@
+// Scene 3 on the site: where a reader's first pass through it has its late
+// frames. A fresh page, the wheel through Lenis at SPEED px a second from
+// FROM to TO of the scene's scroll (under 0: back in scene 2), and every
+// frame over LATE ms after the last by the page's own clock, with the
+// scene's screen and the clock there, the drawings waiting, and the long
+// tasks. Development only.
+//   node scripts/dev/fleets-late.mjs [out.json]
+// BASE (http://127.0.0.1:4180), W, H, S (1280, 720, 1.5), QUALITY (0),
+// QUERY, SPEED (300), FROM (-0.2), TO (1), LATE (25). WARM=1: the stretch is
+// scrolled once first and come back to, with the layers' making held back
+// (the page opened with &approach=2), so scene 2's own first-pass costs on
+// a fresh page (27 frames late in its last stretch here) are out of the
+// way; then the making is let go (ARM=1, the scene's own p) or still held
+// (ARM=0: scene 2's frames alone, for comparison), and the pass recorded.
+import { writeFile } from "node:fs/promises";
+import { chromium } from "@playwright/test";
+
+const base = process.env.BASE ?? "http://127.0.0.1:4180";
+const W = Number(process.env.W ?? 1280);
+const H = Number(process.env.H ?? 720);
+const S = Number(process.env.S ?? 1.5);
+const SPEED = Number(process.env.SPEED ?? 300);
+const FROM = Number(process.env.FROM ?? -0.2);
+const TO = Number(process.env.TO ?? 1);
+const LATE = Number(process.env.LATE ?? 25);
+const browser = await chromium.launch({ channel: "chromium" });
+const page = await (
+  await browser.newContext({
+    viewport: { width: W, height: H },
+    deviceScaleFactor: S,
+  })
+).newPage();
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+await page.goto(
+  `${base}/?quality=${process.env.QUALITY ?? 0}${process.env.QUERY ?? ""}`,
+);
+await page.waitForFunction(
+  () => window.__road?.ready === true && window.__fleets?.ready === true,
+  null,
+  { timeout: 240_000 },
+);
+const html = await (await fetch(`${base}/`)).text();
+const buildId =
+  html.match(/\\?"b\\?":\\?"([A-Za-z0-9_-]{6,64})\\?"/)?.[1] ?? "dev";
+const [y0, y1] = await page.evaluate(
+  ([a, b]) => [window.__fleets.scrollFor(a), window.__fleets.scrollFor(b)],
+  [FROM, TO],
+);
+const wheel = async (from, to) => {
+  const total = Math.abs(to - from);
+  const sign = Math.sign(to - from);
+  let sent = 0;
+  const t0 = Date.now();
+  while (sent < total - 0.5) {
+    await page.waitForTimeout(16);
+    const due = Math.min(total, (SPEED * (Date.now() - t0)) / 1000);
+    const d = due - sent;
+    if (d < 1 && due < total) continue;
+    await page.mouse.wheel(0, sign * d * S);
+    sent += d;
+  }
+  await page.waitForTimeout(1500);
+};
+const toStart = async () => {
+  await page.evaluate((y) => {
+    window.__lenis.scrollTo(y, { immediate: true, force: true });
+  }, y0);
+  await page.waitForTimeout(3000);
+};
+await toStart();
+await page.mouse.move(W / 2, H / 2);
+if (process.env.WARM === "1") {
+  await wheel(y0, y1);
+  await toStart();
+  if (process.env.ARM !== "0")
+    await page.evaluate(() => window.__fleets.setApproach());
+}
+const made0 = await page.evaluate(() => window.__fleets.state().made);
+await page.mouse.move(W / 2, H / 2);
+await page.evaluate((late) => {
+  const rec = { frames: 0, late: [], tasks: [], last: 0, on: true };
+  window.__late = rec;
+  new PerformanceObserver((list) => {
+    for (const e of list.getEntries())
+      rec.tasks.push([e.startTime, e.duration]);
+  }).observe({ entryTypes: ["longtask"] });
+  const tick = (t) => {
+    if (!rec.on) return;
+    if (rec.last && t - rec.last > late) {
+      const f = window.__fleets;
+      const st = f.state();
+      rec.late.push({
+        ms: t - rec.last,
+        screens: st.screens,
+        roadP: st.roadP,
+        clock: f.clock(),
+        made: st.made,
+        active: st.active,
+        queued: f.sprites ? f.sprites.queued + f.sprites.inFlight : -1,
+      });
+    }
+    rec.last = t;
+    rec.frames++;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}, LATE);
+const total = Math.abs(y1 - y0);
+await wheel(y0, y1);
+const rec = await page.evaluate(() => {
+  window.__late.on = false;
+  return window.__late;
+});
+console.log(
+  `build ${buildId} at ${base}; ${W}x${H} at ${S}; a fresh page, the wheel at ${SPEED} px/s from ${FROM} to ${TO} of scene 3's scroll (${(total / H).toFixed(1)} screens); the layers made before the pass: ${made0}`,
+);
+console.log(
+  `${rec.frames} frames, ${rec.late.length} over ${LATE} ms, ${rec.tasks.length} long tasks${rec.tasks.length ? ` (the longest ${Math.max(...rec.tasks.map((t) => t[1])).toFixed(0)} ms)` : ""}`,
+);
+for (const l of rec.late)
+  console.log(
+    `  ${l.ms.toFixed(1)} ms at ${l.screens > 0 ? `${l.screens.toFixed(2)} screens of scene 3 (${l.clock.toFixed(2)} h)` : `scene 2's p ${l.roadP.toFixed(4)}`}; layers made ${l.made}, on ${l.active}, drawings waiting ${l.queued}`,
+  );
+const made = await page.evaluate(() => ({
+  steps: window.__fleets.madeMs?.() ?? [],
+  primeMs: window.__fleets.primeMs(),
+}));
+console.log(
+  `the layers' making, the main thread's ms a step: ${made.steps.map(([n, ms]) => `${n} ${ms.toFixed(0)}`).join("; ")}; the atlas written in idle slices over ${made.primeMs.toFixed(0)} ms`,
+);
+if (process.argv[2])
+  await writeFile(process.argv[2], JSON.stringify({ buildId, rec }, null, 1));
+if (errors.length) console.log(`page errors:\n  ${errors.join("\n  ")}`);
+await browser.close();

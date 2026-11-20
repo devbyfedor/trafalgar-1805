@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import type { RoadStage } from "../02-road/stage";
 import { FLEETS_JOIN, FLEETS_LENGTH, roadHandoff } from "../handoff";
 import { FLEETS_BEATS, fleetsClock, REVIEW } from "./beats";
-import type { FleetsDirector } from "./director";
+import { APPROACH_P, type FleetsDirector } from "./director";
 import { shipLook } from "./look/catalog";
 import { MORNING } from "./movements";
 import type { SpriteStats } from "./sprites/ShipSprites";
@@ -44,6 +44,10 @@ export interface FleetsHooks {
   readonly sprites: SpriteStats | null;
   ids: string[];
   primeMs: () => number;
+  /** A measurement: scene 2's p from which the layers are made (none: the scene's own; over 1: held back). */
+  setApproach: (p?: number) => void;
+  /** The steps of the layers' making, each the main thread's ms in its own task. */
+  madeMs: () => (string | number)[][];
   pin: { base: number; length: number; interludes: never[] };
   beats: typeof FLEETS_BEATS;
   review: typeof REVIEW;
@@ -225,6 +229,10 @@ export function fleetsHooks(
     },
     ids,
     primeMs: () => director.primeMs,
+    setApproach: (p) => {
+      director.approach = p ?? APPROACH_P;
+    },
+    madeMs: () => director.makeSteps.map(([name, ms]) => [name, ms]),
     pin: { base: 0, length: FLEETS_LENGTH, interludes: [] },
     beats: FLEETS_BEATS,
     review: REVIEW,

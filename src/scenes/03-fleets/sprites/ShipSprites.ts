@@ -11,6 +11,7 @@ import {
   type WebGLRenderer,
 } from "three";
 import type { ChartLayer, FrameInfo, Glyphs } from "@/components/chart";
+import { chartPixelRatio } from "@/components/chart/engine/quality";
 import { CELLS, type Cell, SpriteAtlas, WAIT } from "./atlas";
 import {
   BEARING_STEP,
@@ -716,6 +717,12 @@ export class ShipSprites implements ChartLayer {
   /** The last frame's drawing buffer, device px. */
   private width = 1;
   private height = 1;
+  /**
+   * The top rung's device px over this frame's (1 at the chart's top
+   * quality rung): the drawings' sizes are reckoned in the top rung's px,
+   * whatever rung draws (session 60, `update`).
+   */
+  private ref = 1;
 
   constructor(renderer: WebGLRenderer, options: Partial<SpriteOptions> = {}) {
     this.options = { ...SPRITE_DEFAULTS, ...options };
@@ -1665,8 +1672,17 @@ export class ShipSprites implements ChartLayer {
         : Math.min(0.1, Math.max(0, frame.time - this.lastTime));
     this.lastTime = frame.time;
     const [hA, hB] = this.options.handover;
-    this.width = frame.width;
-    this.height = frame.height;
+    // A step of the chart's quality ladder changes the frame's pixel ratio
+    // (1.5 to 1.25, 1.0, 0.85 at most) and with it every ship's size in
+    // device px at once: the drawings' sizes, the handover, the near
+    // drawing's bounds and the large drawing's own size all followed, so a
+    // step showed some ships another drawing, sent some back to their
+    // glyphs, and had the large drawing made again (scripts/dev/quality-
+    // step.mjs, session 60). They are reckoned in the top rung's px; only
+    // the quads are the frame's own. At the top rung `ref` is exactly 1.
+    this.ref = frame.dpr > 0 ? chartPixelRatio(0) / frame.dpr : 1;
+    this.width = frame.width * this.ref;
+    this.height = frame.height * this.ref;
     const st = this.stats;
     st.shown = 0;
     st.waiting = 0;
@@ -1678,7 +1694,7 @@ export class ShipSprites implements ChartLayer {
       const v = this.viewOf(
         i,
         frame.eye,
-        frame.pxPerRadian,
+        frame.pxPerRadian * this.ref,
         frame,
         this.views[i],
       );
@@ -1746,7 +1762,10 @@ export class ShipSprites implements ChartLayer {
             .project(frame.camera);
           const gx = ((p.x + 1) / 2) * frame.width;
           const gy = ((1 - p.y) / 2) * frame.height - GLYPH_FOOT * h;
-          this.gRatioT[i] = (this.topOf[i] * h) / this.truckM[i] / v.s;
+          // (Her glyph's height is the frame's own px; her scale the top
+          // rung's.)
+          this.gRatioT[i] =
+            (this.topOf[i] * h * this.ref) / this.truckM[i] / v.s;
           this.gOffXT[i] = gx - v.sx;
           this.gOffYT[i] = gy - v.sy;
         } else if (fresh || rest) {
@@ -2237,7 +2256,8 @@ export class ShipSprites implements ChartLayer {
       // drawing's type (the Thémis, 0.9 of the French frigate) is drawn that
       // much smaller, as her own truck's height on screen already is
       // (review 1.14: she was drawn the type's size, 11 % too large).
-      const sQuad = sDisp * this.scaleOf[i];
+      // (In the frame's own px: her sizes are the top rung's, `ref`.)
+      const sQuad = (sDisp * this.scaleOf[i]) / this.ref;
       // Her atlas drawing goes out under the large one of the whole of her
       // once that is wholly in (and is not drawn at all then: a quad
       // larger than the screen, for nothing).

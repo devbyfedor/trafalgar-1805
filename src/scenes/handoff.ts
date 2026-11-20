@@ -44,6 +44,8 @@ export const ROAD_HANDOFF = {
   section: "[data-scene=road]",
   /** Its chapter marker; scene 3 fades the box it stands in, which scene 2's timeline never touches. */
   chapter: "[data-el=chapter]",
+  /** Its card (the date line and the captions); scene 3 swaps its own in over it, which scene 2's timeline never touches as a whole. */
+  card: "[data-el=card]",
 } as const;
 
 /** What scene 3 gives scene 2's frame loop to call. */

@@ -75,6 +75,25 @@ export const COLOUR = {
   flags: 3.08,
 } as const;
 
+/**
+ * Where each caption shows, in screens of the scroll: coming in between the
+ * first two, whole between the inner two, going out between the last two
+ * (as scene 2's, `02-road/beats.ts`, CAPTIONS: in once the beat's camera
+ * is on its way to rest, out before the next beat). The review has two,
+ * one for each fleet's pass; through the two places kept for the close-ups
+ * (REVIEW.victory, REVIEW.trinidad) the card is empty, for their own
+ * captions (A4 part 3). The last stays to the scene's end.
+ */
+export const FLEETS_CAPTIONS = {
+  dawn: [1.0, 1.3, 2.95, 3.2],
+  columns: [3.35, 3.65, 5.1, 5.4],
+  wear: [5.75, 6.05, 7.65, 7.95],
+  plan: [8.1, 8.35, 9.2, 9.45],
+  british: [9.9, 10.2, 11.55, 11.85],
+  allied: [13.0, 13.3, 14.2, 14.5],
+  approach: [15.6, 15.9, FLEETS_LENGTH, FLEETS_LENGTH],
+} as const;
+
 /** The screen at which the clock reads 8.00, the allied signal to wear. */
 const WEAR_SIGNAL_AT = 6;
 

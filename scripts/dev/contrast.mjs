@@ -58,11 +58,36 @@ import {
 } from "./road-scroll.mjs";
 
 const base = process.env.BASE ?? "http://127.0.0.1:3000";
-const points = pointsFromArgs(process.argv.slice(2), {
-  order: ["from", "to", "step"],
-  defaults: { from: 0.085, to: 1, step: 0.01 },
-  fallback: "0.085..1:0.01 dive:0..1:0.05 hold:0..1:0.25 rise:0..1:0.05",
-});
+// SCENE=fleets: scene 3's text (its chapter marker, date line and captions)
+// and the fleets' labels over scene 3's views. The points are screens of
+// scene 3's scroll, 0 to 17: numbers, or from..to:step (0.1..17:0.25 with
+// no arguments); each is jumped to by the scene's own hook
+// (`__fleets.jump`), the drawings' queue waited for, and measured the same
+// way.
+const fleets = process.env.SCENE === "fleets";
+const ROOT = fleets ? "#fleets" : "#road";
+const FLEETS_LENGTH = 17;
+function fleetsPoints(args) {
+  const out = [];
+  for (const arg of args.length ? args : ["0.1..17:0.25"]) {
+    const m = arg.match(/^([\d.]+)\.\.([\d.]+):([\d.]+)$/);
+    if (!m) {
+      out.push({ s: Number(arg) });
+      continue;
+    }
+    for (let s = Number(m[1]); s <= Number(m[2]) + 1e-9; s += Number(m[3]))
+      out.push({ s: Math.round(s * 1e4) / 1e4 });
+  }
+  return out;
+}
+const points = fleets
+  ? fleetsPoints(process.argv.slice(2))
+  : pointsFromArgs(process.argv.slice(2), {
+      order: ["from", "to", "step"],
+      defaults: { from: 0.085, to: 1, step: 0.01 },
+      fallback: "0.085..1:0.01 dive:0..1:0.05 hold:0..1:0.25 rise:0..1:0.05",
+    });
+const inLude = (point) => !fleets && inInterlude(point);
 const width = Number(process.env.W ?? 1280);
 const height = Number(process.env.H ?? 720);
 const scale = Number(process.env.S ?? 1.5);
@@ -94,7 +119,14 @@ const context = await browser.newContext({
 const page = await context.newPage();
 await page.goto(`${base}/?quality=0`);
 let pin;
-if (noWebGL) {
+if (fleets) {
+  await page.waitForFunction(
+    () => window.__road?.ready === true && window.__fleets?.ready === true,
+    null,
+    { timeout: 240_000 },
+  );
+  pin = { base: 0, interludes: [] };
+} else if (noWebGL) {
   // The chart fails and the stills take its place; every still loaded.
   await page.waitForSelector("#road [data-still=boulogne]", {
     state: "attached",
@@ -112,8 +144,8 @@ if (noWebGL) {
   pin = { base: 30, interludes: [{ id: "boulogne", at: 0.21 }] };
 } else {
   await waitForRoad(page, {
-    sea: points.some(inInterlude),
-    timeout: points.some(inInterlude) ? 240_000 : 120_000,
+    sea: points.some(inLude),
+    timeout: points.some(inLude) ? 240_000 : 120_000,
   });
   pin = await roadPin(page);
 }
@@ -126,7 +158,7 @@ const hideText = (on) =>
       style = document.createElement("style");
       style.id = "contrast-hide";
       style.textContent =
-        "#road [data-layer=text] h2, #road [data-layer=text] p { color: transparent !important; }";
+        "#road [data-layer=text] h2, #road [data-layer=text] p, #fleets [data-layer=text] h2, #fleets [data-layer=text] p { color: transparent !important; }";
       document.head.append(style);
     }
     style.disabled = !on;
@@ -134,55 +166,83 @@ const hideText = (on) =>
 
 const rows = [];
 for (const point of points) {
-  await scrollToPoint(page, point);
-  await page.waitForTimeout(SETTLE_MS);
-  const at = {
-    point: pointName(point),
-    p: pointP(pin, point),
-    ...(inInterlude(point) ? { phase: point.phase, t: point.t } : {}),
-  };
+  if (fleets) {
+    await page.evaluate(
+      (q) => window.__fleets.jump(q),
+      point.s / FLEETS_LENGTH,
+    );
+    // The drawings this view wants drawn, then the frame at rest.
+    await page.waitForTimeout(700);
+    for (let k = 0, calm = 0; k < 300 && calm < 8; k++) {
+      await page.waitForTimeout(50);
+      const busy = await page.evaluate(() => {
+        const sp = window.__fleets.sprites;
+        const st = window.__fleets.state();
+        return (
+          (sp ? sp.queued + sp.inFlight : 0) +
+          (st.screens > 0.6 && !st.made ? 1 : 0)
+        );
+      });
+      calm = busy === 0 ? calm + 1 : 0;
+    }
+    await page.evaluate(() => window.__fleets.rest(true));
+    await page.waitForTimeout(600);
+  } else {
+    await scrollToPoint(page, point);
+    await page.waitForTimeout(SETTLE_MS);
+  }
+  const at = fleets
+    ? { point: point.s.toFixed(2), p: point.s / FLEETS_LENGTH }
+    : {
+        point: pointName(point),
+        p: pointP(pin, point),
+        ...(inInterlude(point) ? { phase: point.phase, t: point.t } : {}),
+      };
   // The texts that show, their opacity as they show, and their line boxes
   // (CSS px).
-  const texts = await page.evaluate((hidden) => {
-    const out = [];
-    const root = document.querySelector("#road [data-layer=text]");
-    if (!root) return out;
-    for (const el of root.querySelectorAll(
-      "[data-el=chapter], [data-el=dateline], [data-caption]",
-    )) {
-      const style = getComputedStyle(el);
-      let opacity = Number(style.opacity);
-      for (let a = el.parentElement; a; a = a.parentElement)
-        opacity *= Number(getComputedStyle(a).opacity);
-      if (
-        opacity < hidden ||
-        style.visibility !== "visible" ||
-        !el.textContent?.trim()
-      )
-        continue;
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      const boxes = [...range.getClientRects()]
-        .filter((r) => r.width > 2 && r.height > 2)
-        .map((r) => [r.left, r.top, r.width, r.height]);
-      const [r, g, b] = style.color.match(/[\d.]+/g).map(Number);
-      out.push({
-        id: el.getAttribute("data-caption") ?? el.getAttribute("data-el"),
-        size: Number.parseFloat(style.fontSize),
-        color: [r, g, b],
-        opacity,
-        boxes,
-      });
-    }
-    return out;
-  }, HIDDEN);
+  const texts = await page.evaluate(
+    ([hidden, rootSelector]) => {
+      const out = [];
+      const root = document.querySelector(`${rootSelector} [data-layer=text]`);
+      if (!root) return out;
+      for (const el of root.querySelectorAll(
+        "[data-el=chapter], [data-el=dateline], [data-caption]",
+      )) {
+        const style = getComputedStyle(el);
+        let opacity = Number(style.opacity);
+        for (let a = el.parentElement; a; a = a.parentElement)
+          opacity *= Number(getComputedStyle(a).opacity);
+        if (
+          opacity < hidden ||
+          style.visibility !== "visible" ||
+          !el.textContent?.trim()
+        )
+          continue;
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const boxes = [...range.getClientRects()]
+          .filter((r) => r.width > 2 && r.height > 2)
+          .map((r) => [r.left, r.top, r.width, r.height]);
+        const [r, g, b] = style.color.match(/[\d.]+/g).map(Number);
+        out.push({
+          id: el.getAttribute("data-caption") ?? el.getAttribute("data-el"),
+          size: Number.parseFloat(style.fontSize),
+          color: [r, g, b],
+          opacity,
+          boxes,
+        });
+      }
+      return out;
+    },
+    [HIDDEN, ROOT],
+  );
   await hideText(true);
   await page.waitForTimeout(150);
   const shot = await page.screenshot();
   await hideText(false);
   if (process.env.SHOTS)
     await writeFile(
-      `${process.env.SHOTS}/contrast-${pointFile(point)}.png`,
+      `${process.env.SHOTS}/contrast-${fleets ? `fleets-${point.s.toFixed(2)}` : pointFile(point)}.png`,
       shot,
     );
   const { data, info } = await sharp(shot)

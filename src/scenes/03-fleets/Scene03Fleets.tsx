@@ -7,8 +7,8 @@ import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
 import { type Falls, softPatch } from "../02-road/ink";
 import type { RoadStage } from "../02-road/stage";
 import { FLEETS_LENGTH, ROAD_HANDOFF, roadHandoff } from "../handoff";
-import { FLEETS_BEATS } from "./beats";
-import { fleetsContent } from "./content";
+import { FLEETS_BEATS, FLEETS_CAPTIONS, fleetsClock } from "./beats";
+import { type FleetsCaption, fleetsContent, hourText } from "./content";
 import type { FleetsDirector } from "./director";
 import type { FleetsHooks } from "./hooks";
 
@@ -48,6 +48,8 @@ const CHAPTER_INSET = CHAPTER_FALLS.map(
 /** Its strength under this scene's marker: scene 2's in its last frame, which this one takes up (not yet measured over this scene's views: stage B's contrast). */
 const CHAPTER_SCRIM = 0.68;
 const CHAPTER_SCRIM_LAND = 0.88;
+/** On the way down from the chart, the dawn's horizon under the marker. */
+const CHAPTER_SCRIM_DOWN = 0.82;
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */
 function idle(timeout: number): Promise<void> {
@@ -117,6 +119,26 @@ export function Scene03Fleets() {
           if (scrim) {
             const [wearFrom] = FLEETS_BEATS.wear;
             const [reviewFrom] = FLEETS_BEATS.review;
+            // On the way down the dawn's bright horizon passes under the
+            // marker (4.40:1 at screen 1.6 with the join's strength).
+            tl.fromTo(
+              scrim,
+              { opacity: CHAPTER_SCRIM },
+              {
+                opacity: CHAPTER_SCRIM_DOWN,
+                ease: "sine.inOut",
+                duration: 0.5,
+                immediateRender: false,
+              },
+              0.9,
+            );
+            tl.to(
+              scrim,
+              { opacity: CHAPTER_SCRIM, ease: "sine.inOut", duration: 0.6 },
+              2.3,
+            );
+            // (From before the camera rises: the morning's horizon was
+            // under it at the wear's first screen, 4.46:1.)
             tl.fromTo(
               scrim,
               { opacity: CHAPTER_SCRIM },
@@ -124,8 +146,9 @@ export function Scene03Fleets() {
                 opacity: CHAPTER_SCRIM_LAND,
                 ease: "sine.inOut",
                 duration: 0.9,
+                immediateRender: false,
               },
-              wearFrom,
+              wearFrom - 0.7,
             );
             tl.to(
               scrim,
@@ -133,10 +156,74 @@ export function Scene03Fleets() {
               reviewFrom,
             );
           }
+          // The card: scene 2's stands through the join with its date line
+          // ("21 October 1805", no caption at its end); this scene's takes
+          // its place in one step, the same words in the same place, once
+          // the join's first frames are past and before the chapter marker
+          // begins to change; then the hour comes in after the date.
+          const theirCard =
+            document
+              .querySelector<HTMLElement>(ROAD_HANDOFF.section)
+              ?.querySelector<HTMLElement>(ROAD_HANDOFF.card) ?? null;
+          const card = el.querySelector<HTMLElement>("[data-el=card]");
+          const hour = el.querySelector<HTMLElement>("[data-el=hour]");
+          const swap = joinEnd * 0.11;
+          if (card) {
+            if (theirCard)
+              tl.fromTo(
+                theirCard,
+                { opacity: 1 },
+                { opacity: 0, duration: 1e-4, immediateRender: false },
+                swap,
+              );
+            tl.fromTo(
+              card,
+              { opacity: 0 },
+              { opacity: 1, duration: 1e-4, immediateRender: false },
+              swap,
+            );
+          }
+          if (hour)
+            tl.fromTo(
+              hour,
+              { opacity: 0 },
+              { opacity: 1, ease: "sine.out", duration: joinEnd * 0.4 },
+              joinEnd * 0.5,
+            );
+          // The captions: in as each beat's camera comes to rest, out
+          // before the next.
+          for (const [id, [a, b, c, d]] of Object.entries(FLEETS_CAPTIONS) as [
+            FleetsCaption,
+            readonly [number, number, number, number],
+          ][]) {
+            const caption = el.querySelector<HTMLElement>(
+              `[data-caption=${id}]`,
+            );
+            if (!caption) continue;
+            tl.fromTo(
+              caption,
+              { opacity: 0 },
+              { opacity: 1, ease: "sine.out", duration: b - a },
+              a,
+            );
+            if (d > c)
+              tl.to(
+                caption,
+                { opacity: 0, ease: "sine.in", duration: d - c },
+                c,
+              );
+          }
           tl.set({}, {}, FLEETS_LENGTH);
+          let shownHour = "";
           const tick = () => {
             const screens = roadHandoff.screens;
             tl.time(screens);
+            // The date line's hour runs with the story's clock.
+            const text = hourText(fleetsClock(screens));
+            if (hour && text !== shownHour) {
+              hour.textContent = text;
+              shownHour = text;
+            }
             reportProgress("fleets", screens / FLEETS_LENGTH);
           };
           gsap.ticker.add(tick);
@@ -195,6 +282,7 @@ export function Scene03Fleets() {
             release(roadHandoff.stage !== null);
             tl.kill();
             if (theirs) theirs.style.opacity = "";
+            if (theirCard) theirCard.style.opacity = "";
             outer.style.marginTop = "";
             outer.style.height = "";
           };
@@ -240,6 +328,39 @@ export function Scene03Fleets() {
             >
               {fleetsContent.chapter}
             </h2>
+          </div>
+          {/* The card, set as scene 2's (layers/RoadText.tsx): the date
+              line at a fixed place (hidden from assistive technology, as
+              scene 2's: the captions say the hours) and the captions under
+              it, one at a time. Scene 2's scrim lies under it still. */}
+          <div
+            data-el="card"
+            className="absolute bottom-[6.2vh] left-[4.6vw] w-[min(80vh,58vw)] opacity-0"
+          >
+            <p
+              data-el="dateline"
+              aria-hidden="true"
+              className="mb-[1vh] text-[clamp(14px,2vh,21px)] leading-snug text-ink [font-variant-numeric:lining-nums_tabular-nums]"
+            >
+              {fleetsContent.date}
+              <span data-el="hour" className="opacity-0" />
+            </p>
+            <div className="relative h-[5.8em] text-[clamp(16px,2.35vh,27px)] leading-[1.45]">
+              {(
+                Object.entries(fleetsContent.captions) as [
+                  FleetsCaption,
+                  string,
+                ][]
+              ).map(([id, text]) => (
+                <p
+                  key={id}
+                  data-caption={id}
+                  className="absolute top-0 left-0 max-w-[30em] text-ink opacity-0"
+                >
+                  {text}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
       </section>

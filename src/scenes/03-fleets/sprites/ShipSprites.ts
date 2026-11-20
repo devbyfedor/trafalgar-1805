@@ -166,6 +166,8 @@ const GROW_W = 12;
  * fifth of her size moves her drawing by under 0.035 of her height.
  */
 const GLYPH_W = 12;
+/** The most her glyph's opacity changes under her drawing, a second (the crossings' own rate). */
+const GLYPH_RATE = 6;
 /** Up to this opacity her drawing is not yet seen: its size may be set at once. */
 const UNSEEN = 0.02;
 /**
@@ -1230,12 +1232,24 @@ export class ShipSprites implements ChartLayer {
       gv = gn <= 0 || gn >= 1 ? 0 : this.springV;
       this.grow[i] = rest ? gt : Math.min(1, Math.max(0, gn));
       this.growV[i] = rest ? 0 : gv;
-      // The glyph goes out under her once she is wholly in and growing; it
-      // comes back at once whenever she is not.
-      this.glyphAlpha[i] =
+      // The glyph goes out under her once she is wholly in and growing, and
+      // comes back whenever she is not: as the other changes do, never by
+      // more than a tenth in a frame of a sixtieth of a second. (A drawing
+      // that came late, the eye already near, is whole with its growth
+      // far gone: its glyph went out in the one frame, 1 to 0, under a
+      // drawing larger than itself; found in session 53.) A glyph coming
+      // back is whole before her drawing begins to go (above). At rest, at
+      // once.
+      const glyphTo =
         want > 0 && this.drawAlpha[i] >= 0.999
           ? 1 - smooth(0.08, 0.4, this.grow[i])
           : 1;
+      const glyphNow = this.glyphShown[i];
+      const glyphStep = dt * GLYPH_RATE;
+      this.glyphAlpha[i] = rest
+        ? glyphTo
+        : glyphNow +
+          Math.max(-glyphStep, Math.min(glyphStep, glyphTo - glyphNow));
       this.glyphShown[i] = this.glyphAlpha[i];
       if (link) {
         const m = link.marks[i];

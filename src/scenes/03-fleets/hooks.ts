@@ -108,6 +108,10 @@ export interface FleetsHooks {
     spans: [string, number, number][];
     flags: number[][];
   } | null;
+  /** A check's own frames: scene 2's loop stands by (true) or draws again. */
+  hold: (on: boolean) => void;
+  /** Draws scene 3's frame at a screen of its scroll (past the join), whatever the page's scroll (with `hold`). */
+  frameAt: (screens: number) => void;
   /** The far line this frame: how many silhouettes, and the ships shown. */
   farLine: () => { count: number; shown: string[] } | null;
   seaOn: (on: boolean) => void;
@@ -354,6 +358,12 @@ export function fleetsHooks(
       for (let k = 0; k < g.count; k++)
         flags.push(Array.from(g.rows.subarray(k * 7, k * 7 + 7)));
       return { spans: g.spans(), flags };
+    },
+    hold: (on) => {
+      roadHandoff.held = on;
+    },
+    frameAt: (screens) => {
+      director.draw(screens, gsap.ticker.time);
     },
     farLine: () =>
       director.far

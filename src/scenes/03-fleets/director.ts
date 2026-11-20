@@ -2,7 +2,7 @@ import { Vector3 } from "three";
 import type { ChartLayer, FrameInfo } from "@/components/chart";
 import { CameraRig } from "@/components/chart/camera/rig";
 import { worldX, worldY } from "@/components/chart/geo/mercator";
-import type { InterludeView } from "../02-road/director";
+import { type InterludeView, roadHeads } from "../02-road/director";
 import { BRITISH, COMBINED } from "../02-road/fleets";
 import type { RoadStage } from "../02-road/stage";
 import { FLEETS_LENGTH, type FleetsTakeover } from "../handoff";
@@ -89,6 +89,29 @@ const GATES_OPEN = 0.5;
  * ships are the chart's glyphs.
  */
 const FAR_UNTIL: readonly [number, number] = [7.9, 8.4];
+/**
+ * The fleets' labels (scene 2's own: "Nelson, 27 sail", "Villeneuve, 33
+ * sail") in scene 3's far views: the heads' ids and the strengths lettered;
+ * the eye's heights between which they come in, world km (the wear is seen
+ * from 2.8 to 3.2 km, the plan from about 5; the low views have none); and
+ * the screens between which they come in and go out, the plan's own (the
+ * camera all but at rest there and the clock standing, so a label keeps its
+ */
+const HEAD_IDS = ["fleet-british", "fleet-combined"] as const;
+const HEAD_COUNTS = ["27 sail", "33 sail"] as const;
+const LABELS_KM: readonly [number, number] = [1.7, 2.5];
+const LABELS_IN: readonly [number, number] = [7.75, 8.05];
+const LABELS_OUT: readonly [number, number] = [9.3, 9.6];
+/**
+ * The bearings the eye looks along (degrees from north, either way)
+ * between which the labels go out: the chart's lettering runs east, so an
+ * eye looking east sees it run up the screen. The plan is seen along 048°
+ * (the labels lie along the British columns' course there); the wear along
+ * 082° to 086° (no labels: `backlog.md`).
+ */
+const LABELS_LOOK: readonly [number, number] = [56, 70];
+const NO_HANDOVER = (): number => 0;
+const NO_TRAIL = new Float64Array(0);
 
 const smooth = (a: number, b: number, x: number): number => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -185,6 +208,9 @@ export class FleetsDirector implements FleetsTakeover {
   private readonly aheadTarget = new Vector3();
   private placedClock = Number.NaN;
   private placedStage = -1;
+  /** Each fleet's ships of the line (the ships' indices), and its label's strengths' shares (the one lettered). */
+  private readonly lineShips: [number[], number[]] = [[], []];
+  private readonly headCounts: Float64Array[] = [];
   /** Scene 3's own is set on scene 2's layers (the gates, the lanterns, the labels). */
   private labelsOut = false;
   private lastScreens = 0;
@@ -209,6 +235,20 @@ export class FleetsDirector implements FleetsTakeover {
     this.spread = moves.ids.map((_, i) => {
       const x = Math.sin((i + 1) * 12.9898) * 43758.5453;
       return x - Math.floor(x);
+    });
+    moves.ships.forEach((ship, i) => {
+      if (ship.group !== "frigates")
+        this.lineShips[ship.side === "british" ? 0 : 1].push(i);
+    });
+    const heads = roadHeads();
+    HEAD_IDS.forEach((id, f) => {
+      const counts = heads.find((spec) => spec.id === id)?.counts ?? [];
+      const at = counts.indexOf(HEAD_COUNTS[f]);
+      if (at < 0)
+        throw new Error(`scene 3: the label ${id} has no "${HEAD_COUNTS[f]}"`);
+      const shares = new Float64Array(counts.length);
+      shares[at] = 1;
+      this.headCounts.push(shares);
     });
     moves.at(MORNING.from, this.places);
     moves.ids.forEach((id, i) => {
@@ -271,11 +311,12 @@ export class FleetsDirector implements FleetsTakeover {
     layout.gateFloor = own ? smooth(join, join + GATES_OPEN, s) : 0;
     lanterns.dim = own ? 1 - smooth(join, FLEETS_BEATS.dawn[1] - 0.6, s) : 1;
     // The fleets' labels have given way to the ships in scene 2's last
-    // frame; they stand where scene 2 left the fleets, so they stay out
-    // while the fleets sail on (the labels of the far views are A4 part 2's).
+    // frame, by the layout's gates. While scene 3 draws they are its own:
+    // they go with the fleets and show by the view alone (below), never by
+    // the gates, which scene 3 holds open.
     if (own !== this.labelsOut && !((this.options.skip ?? 0) & 4)) {
       this.labelsOut = own;
-      heads.setHidden(own);
+      heads.setHandover(own ? NO_HANDOVER : this.roadHandover);
     }
     if (!own) return;
     // Scene 3's views are not in scene 2's baked tables: each frame is laid
@@ -318,6 +359,43 @@ export class FleetsDirector implements FleetsTakeover {
         if (this.marks[i] >= 0)
           fleets.place(this.marks[i], sh.x, sh.y, (sh.heading * Math.PI) / 180);
       }
+    // The fleets' labels in the far views (the rise over the wear, the
+    // plan): each by the middle of its ships of the line where the clock
+    // has them, as far as the eye is high over them; placed, kept clear of
+    // the ships and judged by the chart under them by scene 2's own rules
+    // (lettering/HeadLabels.ts).
+    if (!((this.options.skip ?? 0) & 4)) {
+      // (The chart's lettering runs east: seen by an eye that looks east
+      // it would run up the screen, so it shows only as far as the eye
+      // looks north of that.)
+      const { eye, target } = this.view;
+      const looks = Math.abs(
+        (Math.atan2(target.x - eye.x, target.y - eye.y) * 180) / Math.PI,
+      );
+      const far =
+        smooth(LABELS_IN[0], LABELS_IN[1], s) *
+        (1 - smooth(LABELS_OUT[0], LABELS_OUT[1], s)) *
+        smooth(LABELS_KM[0], LABELS_KM[1], eye.z) *
+        (1 - smooth(LABELS_LOOK[0], LABELS_LOOK[1], looks));
+      for (let f = 0; f < 2; f++) {
+        const line = this.lineShips[f];
+        let x = 0;
+        let y = 0;
+        for (let k = 0; k < line.length; k++) {
+          x += this.ships[line[k]].x;
+          y += this.ships[line[k]].y;
+        }
+        heads.set(
+          HEAD_IDS[f],
+          x / line.length,
+          y / line.length,
+          NO_TRAIL,
+          0,
+          far,
+          this.headCounts[f],
+        );
+      }
+    }
     // The light of the morning by the clock: the dawn's held to 6.50 as the
     // join has the sun, then the computed sun, the sky and the sea through
     // the morning's to the forenoon's (`light.ts`).
@@ -413,9 +491,24 @@ export class FleetsDirector implements FleetsTakeover {
     layout.gateFloor = 0;
     layout.release = 0;
     lanterns.dim = 1;
-    heads.setHidden(false);
+    heads.setHandover(this.roadHandover);
     this.labelsOut = false;
   }
+
+  /**
+   * Scene 2's own rule for the fleets' labels, as its stage sets it
+   * (02-road/stage.ts, `heads.setHandover`): each gives way to its ships of
+   * the line as the layout's gate lets them in. Given back to the labels
+   * whenever scene 2 draws.
+   */
+  private readonly roadHandover = (id: string): number => {
+    const { layout } = this.stage.handoff;
+    return id === HEAD_IDS[0]
+      ? layout.gateShown(0)
+      : id === HEAD_IDS[1]
+        ? layout.gateShown(1)
+        : 0;
+  };
 
   /**
    * Makes the drawings' layer and the sea and puts them into scene 2's

@@ -66,7 +66,8 @@ const ease = (t: number): number =>
 
 /** Per ship and frame in a recording: see `record`. */
 const REC_SHIP = 11;
-const REC_HEAD = 4;
+/** A frame's own numbers in a recording: its time, the scroll's place, the layer's and the uploads' ms, the drawings asked for and not yet begun, and those with the workers. */
+const REC_HEAD = 6;
 /**
  * The check by pixels (`__pass.pixels`): a ship's box about her drawing's
  * middle, in her drawn truck's heights (0.36 wide, from 0.05 to 0.85 above
@@ -489,6 +490,8 @@ export function FleetPassLab() {
             rec[o + 1] = p;
             rec[o + 2] = sprites.stats.frameMs;
             rec[o + 3] = sprites.stats.frameUploadMs;
+            rec[o + 4] = sprites.stats.queued;
+            rec[o + 5] = sprites.stats.inFlight;
             for (let i = 0; i < n; i++) {
               const r = o + REC_HEAD + i * REC_SHIP;
               // Her glyph as it shows: what the layout laid, under her drawing's veil.

@@ -720,6 +720,41 @@ function analyse(rec, dpr) {
   // The ship-frames where her drawing was drawn less than the layer meant
   // (a quad without its drawings: a cell given up, a quad not written).
   let underDrawn = 0;
+  // How the workers keep up (the lab's record from A3 part 3 on: the
+  // drawings asked for and not yet begun, and those with the workers, each
+  // frame): the most waiting at once, the frames with any, and the longest
+  // run of frames with any; and the ships large enough for a drawing (her
+  // own truck 40 device px or more, in the frame) that show as their glyph
+  // alone meanwhile, in ship-frames, and the longest any one ship did.
+  const queue = { most: 0, frames: 0, longest: 0, known: head >= 6 };
+  if (queue.known) {
+    let run = 0;
+    for (let k = 0; k < frames; k++) {
+      const q = data[k * stride + 4] + data[k * stride + 5];
+      queue.most = Math.max(queue.most, q);
+      if (q > 0) {
+        queue.frames++;
+        run++;
+        queue.longest = Math.max(queue.longest, run);
+      } else run = 0;
+    }
+  }
+  const asGlyph = { shipFrames: 0, longest: 0, large: 0 };
+  for (let i = 0; i < n; i++) {
+    let run = 0;
+    for (let k = 0; k < frames; k++) {
+      if (!at(k, i, 8) || at(k, i, 7) < 40) {
+        run = 0;
+        continue;
+      }
+      asGlyph.large++;
+      if (at(k, i, 10) < 0.5) {
+        asGlyph.shipFrames++;
+        run++;
+        asGlyph.longest = Math.max(asGlyph.longest, run);
+      } else run = 0;
+    }
+  }
   for (let i = 0; i < n; i++) {
     for (let k = 1; k < frames; k++) {
       const inF = at(k, i, 8);
@@ -813,6 +848,8 @@ function analyse(rec, dpr) {
   void dpr;
   return {
     frames,
+    queue,
+    asGlyph,
     vanished,
     underDrawn,
     yields,
@@ -893,7 +930,10 @@ if (MODES.has("scroll")) {
           await page.waitForTimeout(16);
           const due = Math.min(total, (speed * (Date.now() - t0)) / 1000);
           const d = due - sent;
-          if (d < 1) continue;
+          // (The last turn sends what is left, were it under a pixel: left
+          // unsent, a remainder between half a pixel and one kept this loop
+          // turning for ever: session 52's run that did not end.)
+          if (d < 1 && due < total) continue;
           await page.mouse.wheel(0, sign * d * dpr);
           sent += d;
         }
@@ -954,6 +994,10 @@ if (MODES.has("scroll")) {
         if (paths)
           console.log(
             `     the paths by these frames: a ship's step over the sea is at most ${paths.step.toFixed(1)} m a frame and changes by at most ${paths.move.toFixed(2)} m in a frame (${paths.moveShip}), of which the path's own bend, the scroll's changes of speed taken out, ${paths.ownMove.toFixed(2)} m (${(paths.ownMove / 60).toFixed(3)} of a hull's length; ${paths.ownMoveShip}); her turn is at most ${paths.spin.toFixed(1)} deg a frame and changes by at most ${paths.turn.toFixed(2)} deg in a frame (${paths.turnShip}), the path's own ${paths.ownTurn.toFixed(2)} deg (${paths.ownTurnShip})`,
+          );
+        if (MORNING && a2.queue.known)
+          console.log(
+            `     the workers: ${pass.drawn} drawings asked for and drawn in the pass (${(pass.drawn / secs).toFixed(0)} a second; a drawing ${(pass.workMs / Math.max(1, pass.drawn)).toFixed(1)} ms of a worker); at most ${a2.queue.most} waiting or being drawn at once; some waiting in ${a2.queue.frames} of ${a2.frames} frames, the longest run ${a2.queue.longest} frames (${((a2.queue.longest * 1000) / 60).toFixed(0)} ms); ships large enough for a drawing (40 device px) shown as their glyph alone: ${a2.asGlyph.shipFrames} of ${a2.asGlyph.large} ship-frames, the longest ${a2.asGlyph.longest} frames (${((a2.asGlyph.longest * 1000) / 60).toFixed(0)} ms)`,
           );
         if (a2.examples.length)
           console.log(

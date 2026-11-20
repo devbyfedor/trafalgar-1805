@@ -5,6 +5,8 @@
 // (1280×720 at 1.5), each once its drawings have settled, at rest.
 // Development only; not `npm run screenshots`.
 //   node scripts/dev/pass-sea.mjs <out-dir> [name ...]
+// A name of the form p=0.05 or forenoon:p=0.05 is a frame of the flight
+// there.
 // BASE (http://127.0.0.1:3000), W, H, S, QUALITY (0), NOSEA=1 (the same
 // frames without the engraved sea, for comparison).
 import { mkdir } from "node:fs/promises";
@@ -98,6 +100,15 @@ await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch({ channel: "chromium" });
 const errors = [];
 const shots = SHOTS.filter((s) => !only.length || only.includes(s.name));
+for (const name of only) {
+  const m = /^(?:(dawn|forenoon):)?p=([\d.]+)$/.exec(name);
+  if (m)
+    shots.push({
+      name: `${m[1] ?? "dawn"}-pass-${Number(m[2]).toFixed(3)}`,
+      state: m[1] ?? "dawn",
+      p: Number(m[2]),
+    });
+}
 for (const state of ["dawn", "forenoon"]) {
   const mine = shots.filter((s) => s.state === state);
   if (!mine.length) continue;

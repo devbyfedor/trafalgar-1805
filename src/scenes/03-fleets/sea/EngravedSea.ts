@@ -113,6 +113,8 @@ export class EngravedSea implements ChartLayer {
   phase = 0;
   /** Each frame by its view alone (no smear by the eye's motion): for frames and checks. */
   resting = false;
+  /** Measurement only: false leaves the whole layer undrawn (its cost A/B, a frame with and without). */
+  enabled = true;
   /** How far the engraved water shows this frame (0 above the band). */
   strength = 0;
   /** Hulls with their water drawn this frame. */
@@ -250,9 +252,8 @@ export class EngravedSea implements ChartLayer {
     const z = frame.eye.z;
     const strength = 1 - smooth(BAND[0], BAND[1], z);
     this.strength = strength;
-    const shown = strength > 0;
-    this.surface.visible = shown;
-    if (!shown) {
+    if (strength <= 0) {
+      this.surface.visible = false;
       this.hulls.visible = false;
       this.hullCount = 0;
       this.hasPrev = false;
@@ -274,6 +275,15 @@ export class EngravedSea implements ChartLayer {
     this.up.set(e[4], e[5], e[6]);
     this.fwd.set(-e[8], -e[9], -e[10]);
     this.eye.set(frame.eye.x - ox, frame.eye.y - oy, z);
+
+    // (Switched off for a measurement, it still follows the view, so the
+    // next frame drawn with it has its "before".)
+    this.surface.visible = this.enabled;
+    if (!this.enabled) {
+      this.hulls.visible = false;
+      this.hullCount = 0;
+      return;
+    }
 
     const light = frame.light;
     // The strokes' inks and the washes, from the chart's own light: the

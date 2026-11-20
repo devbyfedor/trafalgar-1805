@@ -268,9 +268,13 @@ export function FleetPassLab() {
         const n = fleet.ids.length;
         const recStride = REC_HEAD + n * REC_SHIP;
 
+        // A place on the flight given by a measurement (`shimmer`), not the scroll.
+        let forcedP: number | null = null;
+        // Frames kept by `keep` for `differ`.
+        const kept: (Uint8Array | null)[] = [null, null];
         const draw = (time: number) => {
           frameNo++;
-          const p = state.p;
+          const p = forcedP ?? state.p;
           if (fly.active) {
             const t = Math.min(
               1,
@@ -490,12 +494,19 @@ export function FleetPassLab() {
                 draw,
                 frames,
                 alternate
-                  ? (i) => chart.showNamed(alternate, i % 2 === 0)
+                  ? (i) => {
+                      // The engraved sea shows and hides itself each
+                      // frame, so it is switched by its own flag.
+                      if (alternate === "engraved-sea") {
+                        if (sea) sea.enabled = i % 2 === 0;
+                      } else chart.showNamed(alternate, i % 2 === 0);
+                    }
                   : undefined,
               );
             } finally {
               held = false;
               if (alternate) chart.showNamed(alternate, true);
+              if (sea) sea.enabled = true;
             }
           },
           prep: async (p: number) => {
@@ -610,6 +621,121 @@ export function FleetPassLab() {
           },
           sea: () =>
             sea ? { strength: sea.strength, hulls: sea.hullCount } : null,
+          seaOn: (on: boolean) => {
+            if (sea) sea.enabled = on;
+          },
+          keep: (slot: 0 | 1) => {
+            const gl = chart.renderer.getContext() as WebGL2RenderingContext;
+            const w = gl.drawingBufferWidth;
+            const h = gl.drawingBufferHeight;
+            const was = held;
+            held = true;
+            try {
+              // The frame the reader sees now, drawn once more at its own time.
+              draw(gsap.ticker.time);
+              const px = new Uint8Array(w * h * 4);
+              gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+              kept[slot] = px;
+            } finally {
+              held = was;
+            }
+          },
+          differ: () => {
+            const [a, b] = kept;
+            if (!a || !b || a.length !== b.length) return -1;
+            let n = 0;
+            for (let o = 0; o < a.length; o += 4)
+              if (
+                a[o] !== b[o] ||
+                a[o + 1] !== b[o + 1] ||
+                a[o + 2] !== b[o + 2]
+              )
+                n++;
+            return n;
+          },
+          shimmer: (p0, dp, frames, still = false) => {
+            const gl = chart.renderer.getContext() as WebGL2RenderingContext;
+            const w = gl.drawingBufferWidth;
+            const h = gl.drawingBufferHeight;
+            const sw = w >> 1;
+            const sh = h >> 1;
+            const px = new Uint8Array(w * h * 4);
+            const own = [0, 1, 2].map(() => new Float32Array(sw * sh));
+            const sq = new Float32Array(sw * sh);
+            const peak = new Float32Array(sw * sh);
+            const was = held;
+            const restWas = sea?.resting ?? false;
+            held = true;
+            if (sea && still) sea.resting = true;
+            let time = gsap.ticker.time;
+            try {
+              for (let k = 0; k < frames; k++) {
+                forcedP = p0 + k * dp;
+                time += 1 / 60;
+                const now = own[k % 3];
+                // The frame with the engraved sea, then the same frame
+                // without it: their difference is the sea's own light.
+                for (let pass = 0; pass < 2; pass++) {
+                  if (sea) sea.enabled = pass === 0;
+                  draw(time);
+                  gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+                  for (let y = 0; y < sh; y++)
+                    for (let x = 0; x < sw; x++) {
+                      const o = (y * 2 * w + x * 2) * 4;
+                      const l =
+                        0.2126 * px[o] +
+                        0.7152 * px[o + 1] +
+                        0.0722 * px[o + 2];
+                      const i = y * sw + x;
+                      now[i] = pass === 0 ? l : now[i] - l;
+                    }
+                }
+                for (let i = 0; i < peak.length; i++) {
+                  const v = Math.abs(now[i]);
+                  if (v > peak[i]) peak[i] = v;
+                }
+                if (k >= 2) {
+                  const a = own[(k - 2) % 3];
+                  const b = own[(k - 1) % 3];
+                  for (let i = 0; i < sq.length; i++) {
+                    const d = (a[i] - 2 * b[i] + now[i]) * 0.25;
+                    sq[i] += d * d;
+                  }
+                }
+              }
+            } finally {
+              forcedP = null;
+              held = was;
+              if (sea) {
+                sea.enabled = true;
+                sea.resting = restWas;
+              }
+            }
+            const m = Math.max(1, frames - 2);
+            let sum = 0;
+            let over = 0;
+            let worst = 0;
+            let n = 0;
+            let strong = 0;
+            // The sea's pixels: where it changed the frame at all.
+            for (let i = 0; i < sq.length; i++) {
+              if (peak[i] < 0.5) continue;
+              n++;
+              strong += peak[i];
+              const r = Math.sqrt(sq[i] / m);
+              sum += r;
+              if (r > 5) over++;
+              if (r > worst) worst = r;
+            }
+            const d = Math.max(1, n);
+            return {
+              pixels: n,
+              mean: sum / d,
+              share: over / d,
+              worst,
+              peak: strong / d,
+            };
+          },
           lookAt: (id, bearing, distKm, heightKm, aimKm = 0.02) => {
             const i = fleet.ids.indexOf(id);
             if (i < 0) return false;
@@ -824,6 +950,35 @@ declare global {
       rest: (on: boolean) => void;
       /** The engraved sea this frame: how far it shows (0 above its band) and the hulls with their water drawn; null without it. */
       sea: () => { strength: number; hulls: number } | null;
+      /** Measurement only: the engraved sea drawn or left out. */
+      seaOn: (on: boolean) => void;
+      /** The frame as it stands, read back and kept in a slot; `differ`: the pixels in which the two kept frames differ (-1 without both). */
+      keep: (slot: 0 | 1) => void;
+      differ: () => number;
+      /**
+       * The sea's shimmer over frames of a reader's scroll: `frames`
+       * frames at p0, p0 + dp ... a sixtieth of a second apart, each drawn
+       * with the engraved sea and without it and read back at once: the
+       * difference is the sea's own light. For every second pixel the sea
+       * touched: the root mean square of that light's second difference in
+       * time, a quarter of it (what changes from one frame to the next and
+       * back), in levels of 255: its mean, the share of pixels over 5
+       * levels, the worst; `peak`: the mean of the pixels' strongest
+       * light from the sea. `still`: without the strokes' smear, to see
+       * the measure find a strobing sea.
+       */
+      shimmer: (
+        p0: number,
+        dp: number,
+        frames: number,
+        still?: boolean,
+      ) => {
+        pixels: number;
+        mean: number;
+        share: number;
+        worst: number;
+        peak: number;
+      };
       /**
        * A view of the lab's own until the next `jump`: the eye `distKm`
        * from a ship on a bearing from her (degrees from north), `heightKm`

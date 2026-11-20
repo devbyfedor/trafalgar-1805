@@ -240,9 +240,11 @@ void main() {
   familyAt(0, q, px, py, Us, Vs, gUs, gVs);
   float aU = max(length(gUs), 1e-9);
   float crossing = abs(dot(motion, gUs / aU)) * aU;
-  float ph = 6.2831853 * Us / LAMBDA + 1.1 * sin(Vs * 1.7 + q.x * 0.6);
+  float ph = 6.2831853 * Us / LAMBDA + 1.1 * sin(Vs * 1.7 + q.x * 0.6) + 0.8 * sin(Vs * 4.3 + q.x * 0.9 + 2.0);
+  // No two swells of one height: each rises and falls along its crest.
+  float height = 0.62 + 0.38 * sin(Vs * 1.1 + 2.0 * sin(q.x * 0.7) + floor((ph - uLit) / 6.2831853) * 2.4);
   float band = smoothstep(3.0, 9.0, LAMBDA / aU) * (1.0 - smoothstep(0.1, 0.3, crossing / LAMBDA));
-  float L1 = sin(ph - uLit) * band;
+  float L1 = sin(ph - uLit) * band * height;
   float ph2 = 6.2831853 * Us / LAMBDA2 + 2.3 * sin(Vs * 0.9 + 0.4);
   float band2 = smoothstep(3.0, 9.0, LAMBDA2 / aU) * (1.0 - smoothstep(0.1, 0.3, crossing / LAMBDA2));
   float L2 = sin(ph2 - uLit) * band2;
@@ -265,9 +267,12 @@ void main() {
   vec3 refl = vec3(dir.xy, -dir.z);
   float dAz = abs(mod(atan(refl.x, refl.y) - atan(uSunDir.x, uSunDir.y) + 3.14159265, 6.2831853) - 3.14159265);
   float sunEl = asin(clamp(uSunDir.z, 0.0, 1.0));
-  float halfWidth = radians(2.2) + 0.42 * below + 0.25 * sunEl;
-  float off = max(below - sunEl, 0.0) / (radians(11.0) + 0.5 * sunEl);
-  float road = exp(-dAz * dAz / (halfWidth * halfWidth)) * exp(-off * off) * uSunPath;
+  float halfWidth = radians(2.2) + 0.42 * below + 0.12 * sunEl;
+  float off = abs(below - sunEl) / (radians(11.0) + 0.5 * sunEl);
+  // A low sun lays a road to the eye; a high one only a scatter of light
+  // under itself, most of it below the low views' frame.
+  float high = smoothstep(radians(10.0), radians(40.0), sunEl);
+  float road = exp(-dAz * dAz / (halfWidth * halfWidth)) * exp(-off * off) * uSunPath * mix(1.0, 0.5, high);
 
   // Water seen low shows the waves that lie across the line of sight: of
   // the eight families, the one whose strokes lie most nearly across this
@@ -395,7 +400,7 @@ void main() {
   float under = smoothstep(-0.3, 0.7, dot(normalize(offset + 1e-9), toEye));
   // Away from the sun her shade lies a little deeper.
   float shadeSide = 0.85 + 0.25 * clamp(dot(normalize(offset + 1e-9), -uSunXY), -1.0, 1.0);
-  float shade = 0.72 * exp(-2.6 * max(u, 0.0)) * fall * mix(0.4, 1.0, under) * shadeSide;
+  float shade = 0.85 * exp(-2.1 * max(u, 0.0)) * fall * mix(0.4, 1.0, under) * shadeSide;
 
   // The ripple strokes: every few pixels below her waterline, the first
   // on it, light and dark by turns, each broken into strokes along her.

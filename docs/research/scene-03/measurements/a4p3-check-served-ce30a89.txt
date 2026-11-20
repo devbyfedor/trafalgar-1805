@@ -1,0 +1,3 @@
+OK: http://127.0.0.1:4180 serves build g_isx18ccu0HWBwF5UqWY, made from ce30a89 (source 25770bd0bfc1, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 18180: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+
+exit 0

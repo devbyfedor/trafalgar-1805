@@ -103,6 +103,8 @@ const POINTS = (
   .split(",")
   .map(Number);
 const SPEEDS = (process.env.SPEEDS ?? "300,800").split(",").map(Number);
+// The ways of each speed's scroll pass: "fwd", "back" or both (the default).
+const DIRS = (process.env.DIRS ?? "fwd,back").split(",");
 // The window of the scroll's GPU timer (EXT_disjoint_timer_query): "frame",
 // as ever, from one tick of the page to the next, so it holds the frame's
 // drawing and the idle time after it; "draw", from the tick to just after
@@ -1015,6 +1017,8 @@ if (MODES.has("scroll")) {
       ["fwd", y0, y1],
       ["back", y1, y0],
     ]) {
+      // DIRS ("fwd,back"): the ways of each speed's pass.
+      if (!DIRS.includes(dir)) continue;
       const total = Math.abs(b - a);
       // The pass's own time, the waits around it (35 s at most) and a margin.
       await step(`scroll ${speed} ${dir}`, total / speed + 120, async () => {
@@ -1119,10 +1123,54 @@ if (MODES.has("scroll")) {
           pass,
           sprites: sp,
         };
+        // Each late frame with what the page's layer did in the frames just
+        // before it (its record's head: the layer's main-thread ms, its
+        // uploads' ms, the drawings waiting and being drawn, the atlas's
+        // bytes written, and the other writes: 1 a large drawing's strip, 2
+        // its mip levels, 4 its storage, 8 the atlas's priming): whether a
+        // late frame falls with a write (the owner's item 2 of session 60).
+        row.lateFrames = [];
+        {
+          const at = screenAtOf(run, y00, vh);
+          const { stride, head, data } = ships;
+          for (let i = 1; i < run.frames.length; i++) {
+            const f = run.frames[i];
+            if (!(f[0] > LATE_MS)) continue;
+            const from = run.frames[Math.max(0, i - 3)][3] - 1;
+            const to = f[3] + 20;
+            const near = [];
+            for (let k = 0; k < ships.frames; k++) {
+              const t = data[k * stride];
+              if (t < from || t > to) continue;
+              const o = k * stride;
+              near.push({
+                ms: t - f[3],
+                layerMs: data[o + 2],
+                uploadMs: data[o + 3],
+                queued: data[o + 4],
+                inFlight: data[o + 5],
+                bytes: head >= 8 ? data[o + 6] : Number.NaN,
+                writes: head >= 8 ? data[o + 7] : Number.NaN,
+              });
+            }
+            const prev = run.frames[i - 1];
+            row.lateFrames.push({
+              screen: at(f[3]),
+              dt: f[0],
+              mainBefore: prev[1],
+              gpuBefore: prev[2],
+              near,
+            });
+          }
+        }
         result.scroll.push(row);
         console.log(
           `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished} (${a2.underDrawn}), ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px), over ${NEAR_PX} px drawn at least ${a2.nearLeast.toFixed(2)} of her own (${a2.nearUnder} of ${a2.nearFrames} ship-frames under 0.9); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); in this pass: drawn ${pass.drawn} (worker mean ${(pass.workMs / Math.max(1, pass.drawn)).toFixed(1)} ms), uploads ${pass.uploads} (mean ${(pass.uploadMs / Math.max(1, pass.uploads)).toFixed(2)} ms; the longest since the page loaded ${sp.maxUploadMs.toFixed(2)} ms), evicted ${pass.evicted}, refused for want of a cell ${pass.noCell}`,
         );
+        for (const l of row.lateFrames)
+          console.log(
+            `     a late frame: ${l.dt.toFixed(1)} ms at screen ${l.screen.toFixed(2)}, the frame before it main thread ${f2(l.mainBefore)} ms, GPU ${f2(l.gpuBefore)} ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): ${l.near.map((x) => `${x.ms.toFixed(0)}: ${x.layerMs.toFixed(1)}, ${x.uploadMs.toFixed(1)}, ${x.queued}+${x.inFlight}, ${x.bytes}, ${x.writes}`).join("; ")}`,
+          );
         if (paths)
           console.log(
             `     the paths by these frames: a ship's step over the sea is at most ${paths.step.toFixed(1)} m a frame and changes by at most ${paths.move.toFixed(2)} m in a frame (${paths.moveShip}), of which the path's own bend, the scroll's changes of speed taken out, ${paths.ownMove.toFixed(2)} m (${(paths.ownMove / 60).toFixed(3)} of a hull's length; ${paths.ownMoveShip}); her turn is at most ${paths.spin.toFixed(1)} deg a frame and changes by at most ${paths.turn.toFixed(2)} deg in a frame (${paths.turnShip}), the path's own ${paths.ownTurn.toFixed(2)} deg (${paths.ownTurnShip})`,

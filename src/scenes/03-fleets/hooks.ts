@@ -22,7 +22,7 @@ import type { SpriteStats } from "./sprites/ShipSprites";
 
 /** Per ship and frame in a recording, and a frame's own numbers (as the lab's). */
 const REC_SHIP = 11;
-const REC_HEAD = 6;
+const REC_HEAD = 8;
 /** The check by pixels: a ship's box about her drawing's middle, in her drawn truck's heights. */
 const PIXEL_BOX = { half: 0.18, foot: 0.05, top: 0.85 };
 const PIXEL_STEP = 3;
@@ -240,6 +240,11 @@ export function fleetsHooks(
       rec[o + 3] = sprites.stats.frameUploadMs;
       rec[o + 4] = sprites.stats.queued;
       rec[o + 5] = sprites.stats.inFlight;
+      // What the frame wrote (the atlas's bytes; the large drawing's strip,
+      // mip levels or storage, the atlas's priming): for a late frame's
+      // cause.
+      rec[o + 6] = sprites.stats.frameUploadBytes;
+      rec[o + 7] = sprites.stats.frameWrites;
       for (let i = 0; i < n; i++) {
         const r = o + REC_HEAD + i * REC_SHIP;
         const m = director.marks[i];

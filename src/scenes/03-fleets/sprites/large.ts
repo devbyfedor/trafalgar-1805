@@ -35,6 +35,10 @@ export class LargeTexture {
   k = 0;
   /** Written whole, its mip levels made: it may be shown. */
   ready = false;
+  /** Every strip written: the next step makes the mip levels. */
+  get written(): boolean {
+    return this.rows >= this.h;
+  }
   /** The main thread's time in its making so far, ms, and the longest call's; of them, the asking for the storage and the making of the mip levels. */
   uploadMs = 0;
   maxMs = 0;

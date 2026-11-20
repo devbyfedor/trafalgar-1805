@@ -455,6 +455,10 @@ export interface SpriteStats {
   frameMs: number;
   /** This frame's upload time, ms. */
   frameUploadMs: number;
+  /** This frame's drawings written into the atlas, bytes. */
+  frameUploadBytes: number;
+  /** What else this frame wrote: 1 a large drawing's strip, 2 its mip levels, 4 its storage, 8 the atlas's priming (a sum). */
+  frameWrites: number;
   atlasMB: number;
   cellsUsed: number[];
   /** By the drawings' size (`cells.ts`, CELLS), since the page loaded: the most cells in use at once; the drawings given up for another's cell; those refused for want of one. */
@@ -770,6 +774,8 @@ export class ShipSprites implements ChartLayer {
       maxUploadMs: 0,
       frameMs: 0,
       frameUploadMs: 0,
+      frameUploadBytes: 0,
+      frameWrites: 0,
       atlasMB: this.atlas.bytes / 1048576,
       cellsUsed: this.atlas.used,
       cellsMost: CELLS.map(() => 0),
@@ -2689,9 +2695,14 @@ export class ShipSprites implements ChartLayer {
     const done = this.pool.done;
     const st = this.stats;
     const t0 = performance.now();
+    // (What this frame writes, for the pass script's record of a late frame.)
+    let writes = 0;
     // The atlas written with nothing first, if the page has not done it
     // ahead: half the slice a frame, and the drawings wait their turn.
-    if (!this.atlas.primedAll) this.atlas.prime(this.options.uploadMs / 2);
+    if (!this.atlas.primedAll) {
+      this.atlas.prime(this.options.uploadMs / 2);
+      writes |= 8;
+    }
     let n = 0;
     // (And within UPLOAD_BYTES a frame, after the first: the slice was by
     // the main thread's time alone, and a write is the GPU's work too.)
@@ -2703,8 +2714,10 @@ export class ShipSprites implements ChartLayer {
     ) {
       const { key, reply } = done[n];
       const sp = this.sprites.get(key);
-      if (key >= LARGE_KEY) this.landLarge(key, reply);
-      else if (!sp || sp.ready) {
+      if (key >= LARGE_KEY) {
+        this.landLarge(key, reply);
+        writes |= 4;
+      } else if (!sp || sp.ready) {
         if (reply.ok) st.stale++;
       } else if (!reply.ok || !reply.pixels)
         this.refuse(key, reply.over ? "over" : "painter");
@@ -2735,6 +2748,7 @@ export class ShipSprites implements ChartLayer {
         // (`director.ts`): several a frame held the frames up on the GPU's
         // side (frames of 30 to 90 ms at the first making in a page, with
         // 3 ms of the main thread).
+        writes |= next.tex.written ? 2 : 1;
         next.tex.step(0);
         st.largeUploadMs = whole.tex.uploadMs + part.tex.uploadMs;
         st.largeUploadMaxMs = Math.max(whole.tex.maxMs, part.tex.maxMs);
@@ -2748,6 +2762,8 @@ export class ShipSprites implements ChartLayer {
       }
     }
     st.frameUploadMs = performance.now() - t0;
+    st.frameUploadBytes = bytes;
+    st.frameWrites = writes;
   }
 
   /**

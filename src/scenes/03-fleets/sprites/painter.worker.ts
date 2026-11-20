@@ -1,4 +1,4 @@
-import { OverCell, paintSprite } from "./paint";
+import { OverCell, paintLarge, paintSprite } from "./paint";
 import type { PaintReply, PaintRequest } from "./protocol";
 
 /**
@@ -19,7 +19,7 @@ const scope = self as unknown as WorkerScope;
 scope.onmessage = ({ data: r }) => {
   const t0 = performance.now();
   try {
-    const p = paintSprite(r);
+    const p = r.crop ? paintLarge(r) : paintSprite(r);
     scope.postMessage(
       { job: r.job, ok: true, ...p, ms: performance.now() - t0 },
       [p.pixels],

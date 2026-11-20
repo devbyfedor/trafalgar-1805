@@ -25,6 +25,12 @@ export interface PaintRequest {
   truckPx: number;
   /** 1 the finished print, 0 the engraving alone, 2 the hulls and sails painted and the flags still the paper's. */
   colour: number;
+  /**
+   * The large drawing (`large.ts`): only this part of her, canvas px about
+   * her anchor (x to the right, y down) at this request's size; no cell is
+   * asked of it. The answer is the part of it her own box covers.
+   */
+  crop?: { x: number; y: number; w: number; h: number };
 }
 
 export interface PaintReply {

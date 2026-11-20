@@ -66,6 +66,8 @@ export type MakePainter = (
 
 /** A drawing takes 10 to 40 ms; a painter silent this long is taken for lost. */
 export const JOB_LIMIT_MS = 4000;
+/** The large drawing (`large.ts`) is a screen's size or more: it has longer. */
+export const LARGE_LIMIT_MS = 20000;
 /** Times one painter is made again. */
 export const MAX_RESTARTS = 3;
 
@@ -254,7 +256,11 @@ export class PainterPool {
   pump(): void {
     const t = this.now();
     for (let i = 0; i < this.painters.length; i++)
-      if (this.busy[i] >= 0 && t - this.since[i] > JOB_LIMIT_MS) {
+      if (
+        this.busy[i] >= 0 &&
+        t - this.since[i] >
+          (this.held[i]?.ask.crop ? LARGE_LIMIT_MS : JOB_LIMIT_MS)
+      ) {
         this.stats.timeouts++;
         this.fail(i, false);
       }

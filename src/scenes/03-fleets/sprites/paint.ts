@@ -45,6 +45,50 @@ export function viewFor(r: Omit<PaintRequest, "job">): {
   return { sv, k: r.truckPx / truck };
 }
 
+/** Premultiplies a canvas's pixels by their alpha in place, so the page uploads the bytes as they are. */
+function premultiply(data: Uint8ClampedArray): void {
+  for (let i = 0; i < data.length; i += 4) {
+    const a = data[i + 3];
+    if (a === 255) continue;
+    data[i] = (data[i] * a + 127) / 255;
+    data[i + 1] = (data[i + 1] * a + 127) / 255;
+    data[i + 2] = (data[i + 2] * a + 127) / 255;
+  }
+}
+
+/**
+ * The large drawing (`large.ts`): the same drawing by the same painter at
+ * the request's size, on a canvas of the asked part alone (what of it her
+ * own box covers), her anchor where it falls about that part; so the
+ * canvas is the closest frame's size and not the whole ship's at that
+ * scale (some 80 MB for a first rate at a close-up's).
+ */
+export function paintLarge(r: Omit<PaintRequest, "job">): Painting {
+  const crop = r.crop;
+  if (!crop) throw new Error("the large drawing needs its part");
+  const { sv, k } = viewFor(r);
+  const f = frameOf(sv, k);
+  const x0 = Math.max(f.x - f.ox, Math.floor(crop.x));
+  const y0 = Math.max(f.y - f.oy, Math.floor(crop.y));
+  const x1 = Math.min(f.x - f.ox + f.cw, Math.ceil(crop.x + crop.w));
+  const y1 = Math.min(f.y - f.oy + f.ch, Math.ceil(crop.y + crop.h));
+  const w = x1 - x0;
+  const h = y1 - y0;
+  if (w < 1 || h < 1) throw new Error(`nothing of ${r.ship} in the part asked`);
+  const canvas = new OffscreenCanvas(w, h);
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("no 2d context");
+  const painted = r.colour === 0 ? 0 : 1;
+  drawShip(ctx as unknown as CanvasRenderingContext2D, sv, [-x0, -y0], k, {
+    hull: painted,
+    sails: painted,
+    flags: r.colour === 1 ? 1 : 0,
+  });
+  const data = ctx.getImageData(0, 0, w, h).data;
+  premultiply(data);
+  return { pixels: data.buffer, w, h, ox: -x0, oy: -y0, k };
+}
+
 export function paintSprite(r: Omit<PaintRequest, "job">): Painting {
   const { sv, k } = viewFor(r);
   const f = frameOf(sv, k);
@@ -66,14 +110,7 @@ export function paintSprite(r: Omit<PaintRequest, "job">): Painting {
     flags: r.colour === 1 ? 1 : 0,
   });
   const data = ctx.getImageData(f.x, f.y, f.cw, f.ch).data;
-  // Premultiplied here, so the page uploads the bytes as they are.
-  for (let i = 0; i < data.length; i += 4) {
-    const a = data[i + 3];
-    if (a === 255) continue;
-    data[i] = (data[i] * a + 127) / 255;
-    data[i + 1] = (data[i + 1] * a + 127) / 255;
-    data[i + 2] = (data[i + 2] * a + 127) / 255;
-  }
+  premultiply(data);
   return {
     pixels: data.buffer,
     w: f.cw,

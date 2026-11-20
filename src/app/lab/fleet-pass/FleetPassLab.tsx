@@ -443,6 +443,11 @@ export function FleetPassLab() {
             chart.setView(eye, target, 40);
             if (sprites && !fly.back) {
               sprites.prefetchShip(fly.i, fly.toEye, 40);
+              // The large drawing by the screen's size (`sprites/large.ts`),
+              // the close-ups' own: asked for only where the glide's end
+              // shows her larger than the atlas's largest drawing (a screen
+              // over 1920 × 1080 device px), and let go after the way back.
+              sprites.wantLarge(fly.i, fly.toEye, fly.toTarget, 40);
               if (fly.readyAt < 0 && sprites.isReady(fly.key))
                 fly.readyAt = performance.now();
             }

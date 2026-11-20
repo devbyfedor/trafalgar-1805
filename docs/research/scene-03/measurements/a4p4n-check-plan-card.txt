@@ -1,0 +1,19 @@
+Session 60, item 4: the caption card in the plan's view. The production build hbDMaiZK79TfpGeD5bJVE (the code of the commit above, built before it was committed: served.mjs OK, 'with uncommitted changes' = this diff), 1280x720 at 1.5.
+
+Frames looked at (fleets-closeups.mjs shots): 8.1, 8.5, 9.3 (the plan), 7.4, 7.75 (the rise), 9.7, 10.0 (the way down): no ship under the card; both fleets whole in the frame.
+tests/unit/fleets-camera.test.ts: 4 of 4 (the eye 100 m and more from every ship's box).
+label-flicker (SCENE=fleets 7.2 10.2 300, on the build before the scrim's change, the same camera): 433 frames, 0 jerks, 0 blinks, 0 flicks.
+
+The contrast, screens 5.4 to 11.0 by 0.1 (SCENE=fleets node scripts/dev/contrast.mjs 5.4..11.0:0.1):
+worst per element:
+  chapter                      4.75 at 7.30
+  route:fleet-combined         4.81 at 9.50 (opacity 0.25) "Villeneuve, 33 sail"
+  route:fleet-british          5.11 at 7.90 (opacity 0.49) "Nelson, 27 sail"
+  dateline                     6.04 at 10.80
+  british                      6.08 at 10.20 (opacity 0.81)
+  plan                         6.09 at 8.20 (opacity 0.59)
+  wear                         6.50 at 7.90 (opacity 0.26)
+route labels below 4.5:1: 0 of 36; across a coast: 0
+below 4.5:1: 0 of 195
+
+Before the scrim's change (the same camera): below 4.5:1: 1 of 99 (screens 7.6 to 9.8), the chapter marker 4.46 at 9.70.

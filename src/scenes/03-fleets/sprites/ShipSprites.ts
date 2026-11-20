@@ -252,6 +252,8 @@ export interface SpriteStats {
   pending: number;
   /** Frames in which a drawing waited for the atlas's priming to pass its cell. */
   primeWaits: number;
+  /** Times a quad meant to show a drawing whose cell had been given up (a ship gone or pale for a frame): never, since a drawing on screen is not evicted. */
+  shownLost: number;
   evicted: number;
   workMs: number;
   maxWorkMs: number;
@@ -430,6 +432,7 @@ export class ShipSprites implements ChartLayer {
       stale: 0,
       pending: 0,
       primeWaits: 0,
+      shownLost: 0,
       evicted: 0,
       workMs: 0,
       maxWorkMs: 0,
@@ -605,7 +608,7 @@ export class ShipSprites implements ChartLayer {
     );
   }
 
-  /** Asks for a drawing unless it is ready; keeps it from eviction this frame. */
+  /** Asks for a drawing unless it is ready; keeps it from eviction this frame and the next. */
   private want(key: number, priority: number): void {
     if (this.refused.size > 0 && this.refused.has(key)) return;
     let sp = this.sprites.get(key);
@@ -1189,9 +1192,15 @@ export class ShipSprites implements ChartLayer {
       const R = this.aR[r];
       const B = this.aB[r];
       if (!sp?.cell || w[base + r] <= 0) {
+        // Meant to show, and its cell given up: must never happen.
+        if (sp && w[base + r] > 0) this.stats.shownLost++;
         R[q * 4 + 2] = 0;
         continue;
       }
+      // On screen this frame: not to be given up (`evict`), whether she
+      // asked for it this frame or shows it while another is drawn, holds
+      // it, or lets it go out under a new one (review 1.5).
+      sp.used = this.frameNo;
       // Atlas texels a screen px: the drawing's px a metre over the screen's.
       const tpp = sp.k / s;
       R[q * 4] = sp.cell.x + sp.ox;
@@ -1338,7 +1347,11 @@ export class ShipSprites implements ChartLayer {
     this.stats.refused = this.refused.size;
   }
 
-  /** Frees the cell of the drawing of this size used longest ago (not in the last frame). */
+  /**
+   * Frees the cell of the drawing of this size used longest ago: never one
+   * asked for or on screen in this frame or the last (`want` and
+   * `writeQuad` mark both).
+   */
   private evict(size: number): Cell | null {
     let oldest: Sprite | null = null;
     for (const sp of this.sprites.values()) {

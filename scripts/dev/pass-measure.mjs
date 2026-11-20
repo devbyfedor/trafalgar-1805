@@ -254,12 +254,19 @@ const tally = async (p, where, strict = true) => {
     stale: s.stale,
     failed: s.failed,
     refused: s.refused,
+    shownLost: s.shownLost,
     unaccounted: s.drawn - kept - dropped,
   };
   tallies.push(t);
   const bad =
     t.unaccounted !== 0 ||
     (strict && (s.drawn !== kept || s.painterErrors > 0 || s.failed > 0));
+  if (strict && s.shownLost > 0) {
+    console.log(
+      `\nFAILED at ${where}: ${s.shownLost} times a ship's quad meant to show a drawing whose cell had been given up (a drawing on screen was evicted)`,
+    );
+    await finish(1);
+  }
   if (bad) {
     console.log(
       `\nFAILED at ${where}: drawn ${s.drawn} is not uploads ${s.uploads} + waiting ${s.pending} + cleared ${s.discarded} = ${kept}; the painter's errors ${s.painterErrors} (workers' failures ${s.failed}), over their cell ${s.overCell}, no cell ${s.noCell}, landed unwanted ${s.stale}, unaccounted ${t.unaccounted}; keys refused now ${s.refused}`,

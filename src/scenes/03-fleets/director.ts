@@ -53,9 +53,10 @@ import { ShipSprites, type SpriteShip } from "./sprites/ShipSprites";
  *
  * The atlas of the drawings (96 MB of video memory) is asked for only as
  * the reader nears scene 2's end (`near`), each step of the making in an
- * idle slice of its own and the atlas's storage written in idle slices of
- * at most 4 ms, so scene 2's last frames are left alone; a reader who
- * lands in scene 3 gets it made in the scene's own frames.
+ * idle slice of its own, the storage itself asked for at the head of a
+ * frame (`atHead`) and written a strip a frame in the frame's idle time,
+ * so scene 2's last frames are left alone; a reader who lands in scene 3
+ * gets it made in the scene's own frames.
  *
  * The drawings are asked for ahead by the scroll (`plan`): every few
  * frames, for points of the scroll up to PLAN_AHEAD screens on in the way
@@ -415,8 +416,29 @@ export class FleetsDirector implements FleetsTakeover {
     }
   }
 
+  /**
+   * What the making has for the head of a frame, before the frame's
+   * drawing, one a frame: there the GPU's side has done the last frame and
+   * has nothing waiting, so a call that waits for it (`SpriteAtlas.ask`,
+   * the GL's answer) does not wait long. Both frame loops run it (`near`,
+   * `draw`).
+   */
+  private readonly heads: { work: () => void; done: () => void }[] = [];
+  private head(): void {
+    const next = this.heads.shift();
+    if (!next) return;
+    next.work();
+    next.done();
+  }
+  private atHead(work: () => void): Promise<void> {
+    return new Promise((done) => {
+      this.heads.push({ work, done });
+    });
+  }
+
   /** Scene 2 draws its own frame at p: scene 3's layers stand by, and are made as the reader nears. */
   near(p: number): void {
+    this.head();
     if (this.active) this.setActive(false);
     if (this.labelsOut) this.handBack();
     if (p >= this.approach && this.made === "none") void this.make(true);
@@ -425,6 +447,7 @@ export class FleetsDirector implements FleetsTakeover {
   /** Scene 3's frame at a screen of its scroll. */
   draw(screens: number, time: number): void {
     if (this.disposed) return;
+    this.head();
     this.frameNo++;
     this.screens = screens;
     this.clock = fleetsClock(screens);
@@ -698,8 +721,20 @@ export class FleetsDirector implements FleetsTakeover {
       workers: this.options.workers ?? 2,
       layers: this.options.layers ?? 6,
       uploadMs: this.options.uploadMs ?? 3,
+      deferStorage: idle,
     });
-    step("the drawings' layer, its atlas and painters");
+    step("the drawings' layer and its painters");
+    if (idle) {
+      // The atlas's storage asked for at the head of a frame of scene 2's,
+      // not here: the GL's answer waits for the GPU's side, which in an
+      // idle slice is still busy with the frame just drawn (5 to 21 ms of
+      // the main thread, in scene 2's last stretch).
+      await this.atHead(() => {
+        t0 = performance.now();
+        sprites.atlas.ask();
+        step("the atlas's storage asked for, at a frame's head");
+      });
+    }
     await pause();
     t0 = performance.now();
     if (this.disposed) {
@@ -904,6 +939,9 @@ export class FleetsDirector implements FleetsTakeover {
     this.setActive(false);
     if (alive) this.handBack();
     this.disposed = true;
+    // (A making that waits for a frame's head goes on, to find the scene
+    // gone and let go of what it made; its work there is not done.)
+    for (const waiting of this.heads.splice(0)) waiting.done();
     if (!alive) return;
     const { chart } = this.stage;
     if (this.seaGate && this.sea) {

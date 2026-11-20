@@ -14,8 +14,19 @@ import { ATLAS, CELLS } from "./cells";
  * two for 192 and two for 432), so the atlas's layout is the same
  * whatever the reader did before, and a size that fills up gives up its
  * own oldest drawing, never another size's room (review 1.2). The
- * texture's storage is fixed at its making (`texStorage3D`), and that is
- * the video memory reported (`bytes`).
+ * texture's storage is one level of that size, asked for once (`make`), and
+ * that is the video memory reported (`bytes`).
+ *
+ * How it is asked for matters to the frame it lands in (session 59;
+ * docs/decisions.md, "Scene 3, A4 part 4, first half", "Scene 2's late
+ * frame"). Asked for with `texStorage3D`, the first strip written into it
+ * cost the GPU's side 36 to 55 ms at once on the owner's laptop (ANGLE on
+ * Direct3D 11: the storage made, then made a second time as one that can be
+ * cleared, the first copied into it, and all six layers cleared, at the
+ * first write that does not cover the whole of it): the one frame late by
+ * 33 ms in scene 2's last stretch. Asked for with `texImage3D` and no
+ * pixels, the storage is made once, at that first write, as one that can be
+ * cleared: 1 to 2 ms there.
  *
  * Drawings arrive as premultiplied RGBA bytes from the painters' workers
  * and go up with `texSubImage3D` as they are, never flipped; the page calls
@@ -73,9 +84,18 @@ export class SpriteAtlas {
   /** Cells handed out, by size. */
   readonly used: number[];
 
+  /** `make` has run (the storage asked for, and the GL's answer read). */
+  private asked = false;
+
+  /**
+   * `defer`: the storage is not asked for here but by `ask`, where the
+   * caller chooses (the head of a frame); until then nothing is written or
+   * shown.
+   */
   constructor(
     private readonly renderer: WebGLRenderer,
     layers: number,
+    defer = false,
   ) {
     this.layers = layers;
     const gl = renderer.getContext() as WebGL2RenderingContext;
@@ -101,7 +121,19 @@ export class SpriteAtlas {
           });
     }
     this.freeAll();
-    this.make();
+    if (!defer) this.make();
+  }
+
+  /**
+   * Asks for the storage of an atlas made with `defer`, once. The GL's
+   * answer is read in the same call (`make`), and `getError` waits until
+   * the GPU's side has done all that was sent before it: in an idle slice
+   * just after a frame's drawing that was 5 to 21 ms of the main thread
+   * (38 once); at the head of a frame, before its drawing, the GPU's side
+   * has nothing waiting. So the page calls this there.
+   */
+  ask(): void {
+    if (!this.asked) this.make();
   }
 
   /** Every cell free: taken from a size's first layer first, from its top left. */
@@ -115,11 +147,14 @@ export class SpriteAtlas {
   /**
    * Makes the texture and asks for its storage; `ok` by the GL's own
    * answer (its error after the asking: the errors others left before are
-   * read off first, so they are not taken for this one's).
+   * read off first, so they are not taken for this one's). The answer is
+   * the asking's alone (a size the GL cannot have): Direct3D makes the
+   * storage itself at the first write.
    */
   private make(): void {
     const gl = this.gl;
     const tex = gl.createTexture();
+    this.asked = true;
     this.ok = false;
     this.glTex = tex;
     this.texture.sourceTexture = tex;
@@ -127,14 +162,21 @@ export class SpriteAtlas {
     let left = 8;
     while (left-- > 0 && gl.getError() !== gl.NO_ERROR);
     this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
-    gl.texStorage3D(
+    // One level, with no pixels (not `texStorage3D`: the note at the top).
+    gl.texImage3D(
       gl.TEXTURE_2D_ARRAY,
-      1,
+      0,
       gl.RGBA8,
       ATLAS,
       ATLAS,
       this.layers,
+      0,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      null,
     );
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_BASE_LEVEL, 0);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAX_LEVEL, 0);
     if (gl.getError() !== gl.NO_ERROR) {
       gl.deleteTexture(tex);
       this.glTex = null;

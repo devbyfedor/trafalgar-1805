@@ -82,6 +82,12 @@ export interface SpriteOptions {
    * has grown to her own (the glyph gone out under it on the way).
    */
   handover: [number, number];
+  /**
+   * The atlas's storage is not asked for at the layer's making: the page
+   * calls `atlas.ask()` at the head of a frame (`atlas.ts`, `ask`). Until
+   * then every ship stays her glyph.
+   */
+  deferStorage: boolean;
 }
 
 export const SPRITE_DEFAULTS: SpriteOptions = {
@@ -92,6 +98,7 @@ export const SPRITE_DEFAULTS: SpriteOptions = {
   workers: 2,
   uploadMs: 3,
   handover: [36, 58],
+  deferStorage: false,
 };
 
 interface Sprite {
@@ -627,7 +634,11 @@ export class ShipSprites implements ChartLayer {
     this.options = { ...SPRITE_DEFAULTS, ...options };
     this.stateIndex = STATES.indexOf(this.options.state);
     this.mPerKm = 1000 * Math.cos(this.options.latitude * DEG);
-    this.atlas = new SpriteAtlas(renderer, this.options.layers);
+    this.atlas = new SpriteAtlas(
+      renderer,
+      this.options.layers,
+      this.options.deferStorage,
+    );
     this.pool = new PainterPool(this.options.workers);
     this.glyphAlpha = new Float32Array(MAX_SHIPS).fill(1);
     this.drawAlpha = new Float32Array(MAX_SHIPS);

@@ -2190,3 +2190,43 @@ On the production builds confirmed by `served.mjs` before and after, at 1280×72
 - **The signals** (`fleets-signals.mjs`): the Victory's four hoists and the Bucentaure's shown whole at their middles; the far line 39 silhouettes in the hero view.
 - **The join** (`fleets-check.mjs join`): the page at 1, 3 and 40 px into scene 3 against scene 2's last frame, each at rest: 0 pixels; back at scene 2's end: 0. (On the last build the script's first run ended with exit 1 on its second question, the chart's own read-back at one clock: 1 pixel at two of eight samples with scene 2's own frame-to-frame noise read as 0 that run; run again once, all 0, exit 0. Scene 2's chart read twice the same way differs from itself in a pixel now and then: part 1's finding.)
 - **The frames** (`docs/screenshots/scene-03/stage-a/light/`, fifteen, from the build of `8002b6c`, at rest): dawn from above at 6.10; the engraving alone at 6.32; the hulls painted at 6.36; the print finished at 6.40; No. 76 with East on the Victory at 6.52, the enemy's line dark against the light; the hero view at 7.15; the wear's signal at 8.10 and the crescent forming at 9.35; the plan at 10.30 with the fleets' labels; the review's four places at 11.00; the approach at 11.18 and 11.40. Each looked at.
+
+### The measurement (item 9)
+
+After the owner's "да" (19:07), on a quiet machine (the serve process alone, nothing else of the session's running), on the production build of `8002b6c` (`nciQdDZBtibaz5qeFtcRn`), `served.mjs` OK before, between and after, at 1280×720 at 1.5. The records: `docs/research/scene-03/measurements/a4p2-measure-*-8002b6c.txt`. **One run repeated, as allowed:** the whole scene's pass (below).
+
+- **The frame budget** (`fleets-bench.mjs`: the chart's own frames at rest, the drawings ready, the layers made as a reader has them; the limits 11 ms of the GPU and 5 of the CPU at p95):
+
+  | the place | screen | GPU p95, ms | CPU p95, ms |
+  | --- | --- | --- | --- |
+  | the way down, the sea's wash coming in | 2.0 | 5.55 | 3.00 |
+  | the way down, the engraving alone | 2.85 | 3.83 | 2.60 |
+  | the way down, the hulls painted | 3.02 | 3.61 | 2.30 |
+  | the print finished, on the Victory's quarter | 3.2 | 3.37 | 2.70 |
+  | the hero view, No. 76 with East flying | 3.7 | 4.34 | 2.50 |
+  | the hero view | 4.0 | 3.81 | 2.30 |
+  | the hero view | 4.5 | 3.67 | 2.70 |
+  | the rise over the wear | 5.6 | 5.37 | 2.50 |
+  | the rise, the wear's signal | 6.16 | 6.24 | 2.50 |
+  | over the wear | 7.1 | 4.30 | 2.60 |
+  | the review, the lee column | 11.0 | 3.48 | 2.60 |
+  | the review, the weather column | 12.4 | 3.52 | 2.50 |
+  | the review, the allied line | 13.9 | 3.57 | 2.50 |
+  | the review, the allied centre | 15.0 | 3.45 | 2.40 |
+
+  **Within the budget at every place:** the GPU at most 6.24 ms, the CPU at most 3.00. (Part 1 at its four places: 7.15, 4.41, 5.95 and 3.75 of the GPU.)
+- **The two new layers' own cost** (each shown on even frames and hidden on odd ones of one run, at the same fourteen places): the far line between 0.42 ms less and 0.15 more of the GPU's p95 with it than without, the signals between 0.28 less and 0.29 more; the CPU within 0.3 ms either way. Not to be told from the run's own scatter: a draw call of at most 40 small quads and one of at most 48.
+- **A reader's scroll through the way down alone**, the colour coming in (the pass script, screens 0.6 to 3.4): at 300 px/s forward and back **0 late frames** (the longest interval 17.1 ms), 0 long tasks, the main thread p95 3.4 ms, 0 jerks of place or of size, 0 ships vanished, a large ship as her glyph alone in 0 and 0.8 % of the frames (the longest 0.05 s). The chart's GPU time there on the scroll: 8.2 ms median and **11.1 p95 forward, 8.6 and 16.5 back**, with no frame late: the reading that part 1 left unexplained on the slow pass back (16.0 and 17.1 over the whole scene then), on this stretch too; part 4's. **At 800 px/s the script refused the stretch**: over 2.8 screens the wheel does not carry the speed asked (737 px/s measured for 800, 93.5 % of the way when the last turn was sent, under its 97 %); its one pass forward before it stopped had 0 late frames and 10.9 ms of the GPU at p95. The whole scene's passes at 800 px/s go through the way down at the speed asked.
+- **A reader's scroll through the whole scene** (from half a screen before scene 2's end to 0.99 of scene 3: 17.3 screens, 299 and 790 px/s measured, forward and back, two painters; the script's own counts pass in both runs, exit 0):
+
+  | the pass | late frames | long tasks | main thread p95 | GPU median and p95 | jerks of size by 0.05 | a large ship as her glyph alone |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 300 px/s forward | 0 | 0 | 3.6 ms | 6.8 and 9.7 | 2 (the largest 0.069) | 0.6 % (the longest 0.07 s) |
+  | 300 px/s back | 0 | 0 | 3.6 | 5.9 and 8.7 | 0 | 2.4 % (0.10 s) |
+  | 800 px/s forward | 0 | 0 | 3.6 | 7.2 and 9.7 | 0 | 7.5 % (0.53 s) |
+  | 800 px/s back | 0 | 0 | 3.5 | 7.1 and 10.1 | 1 (0.051) | 14.0 % (0.18 s) |
+
+  These are the second run's. **The first run** had the same in three passes (0 late frames; 3 and 1 jerks of size; 0.6, 6.7 and 13.9 % as glyphs) and **two late frames of 33.6 ms in the pass back at 300 px/s**, with that pass's main thread at 3.4 ms median and 5.9 p95 where every other pass of the day reads 2.2 and 3.6, and one frame of 34 ms on the GPU: something else on the machine through those forty seconds. Repeated once, as the order allows for the machine's noise: none. 0 ships vanished by what is drawn and the pixels' check passed in both.
+- **Against part 1's three unmet criteria** (part 4's, by the owner's order): the glyphs' share at 800 px/s is where it was (7.5 and 14.0 % for 5; part 1: 6.4 and 14.5), and **forward its longest run is 0.53 s, over the 0.3 s it kept in part 1** (0.10 s there): the colour's three drawings a ship and the hour's change spread over half an hour are the new load there; at 300 px/s it is met (0.6 and 2.4 %, 0.07 and 0.10 s). Jerks of a drawing's size: 2 and 1 (6 and 1). Scene 2's last stretch while the layers are made was not timed apart (`fleets-late.mjs`: part 4's).
+
+**What the criteria of this part come to.** Met: the finished print unchanged by the colour's coming in; the sun by the computation and held to 6.50; the enemy dark against the light in the hero view; the four hoists and the wear's seen where the camera shows them; the date line with the hour; the captions' and the date line's contrast (0 of 198 rows under 4.5:1); the fleets' labels without a jerk, a blink or a flick; the join still 0 pixels; no late frame and no long task on a reader's scroll through the whole scene at both speeds both ways; the frame budget at every place measured. **Not as the order has it:** the frigates' repeats are in the data and all but unseen (the camera never has a repeating frigate large enough); the fleets' labels show in the plan's view and not in the wear's; the colour's stages cross in time, started by the scroll, not mixed by the scroll. Part 1's three unmet criteria stand, one of them a little worse at 800 px/s forward.

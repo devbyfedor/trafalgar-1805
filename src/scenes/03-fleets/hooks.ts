@@ -47,6 +47,8 @@ export interface FleetsHooks {
   primeMs: () => number;
   /** A measurement: scene 2's p from which the layers are made (none: the scene's own; over 1: held back). */
   setApproach: (p?: number) => void;
+  /** A measurement: the chart's quality rung forced (its ladder's own step, scripts/dev/quality-step.mjs); the pixel ratio it draws at then. */
+  quality: (level: number) => number;
   /** The steps of the layers' making, each the main thread's ms in its own task. */
   madeMs: () => (string | number)[][];
   pin: { base: number; length: number; interludes: never[] };
@@ -275,6 +277,14 @@ export function fleetsHooks(
     primeMs: () => director.primeMs,
     setApproach: (p) => {
       director.approach = p ?? APPROACH_P;
+    },
+    quality: (level) => {
+      // (The ladder is the chart's own and private to it: reached here, for
+      // the measurement alone, as the chart's `quality` option forces it.)
+      (
+        chart as unknown as { quality: { force: (l: number) => void } }
+      ).quality.force(level);
+      return chart.renderer.getPixelRatio();
     },
     madeMs: () => director.makeSteps.map(([name, ms, at]) => [name, ms, at]),
     pin: { base: 0, length: FLEETS_LENGTH, interludes: [] },

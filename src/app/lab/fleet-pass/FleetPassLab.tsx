@@ -40,7 +40,12 @@ import {
  * forenoon` shows the ships and the chart in the light of about 11.00.
  * `?morning=top` and `?morning=low` (A3 part 3): the scroll is the story's
  * clock from 6.00 to 11.40, the ships on their paths, a test camera from
- * above or low and at a slant (`morning.ts`).
+ * above or low and at a slant (`morning.ts`). From above every ship also
+ * has a plan mark, a small wedge at her true place on her heading (light
+ * for the British, dark for the combined fleet, the six leaders larger):
+ * the chart's glyphs are many times a ship's size from there, and its rule
+ * "the smaller yields" hides most of a close column. `&noplan` leaves the
+ * marks out.
  * `window.__pass` gives the measurement scripts their hooks.
  */
 
@@ -127,6 +132,16 @@ export function FleetPassLab() {
       const canvas = document.createElement("canvas");
       canvas.className = "absolute inset-0 block h-full w-full";
       host.append(canvas);
+      // The plan marks' own canvas, over the chart (the morning from above).
+      const planCanvas =
+        morning === "top" && !query.has("noplan")
+          ? document.createElement("canvas")
+          : null;
+      if (planCanvas) {
+        planCanvas.className =
+          "pointer-events-none absolute inset-0 block h-full w-full";
+        host.append(planCanvas);
+      }
       const controller = new AbortController();
       let cancelled = false;
       let dispose = () => {};
@@ -300,6 +315,60 @@ export function FleetPassLab() {
           glyphs.place(i, x, y, heading);
           sea?.place(i, x, y, heading);
         };
+        // The plan marks: each ship a wedge at her own place on screen
+        // (the drawings' layer's, device px of the chart's buffer), turned
+        // to her heading (north is up in the view from above).
+        const LEADERS = new Set([
+          "victory",
+          "royal-sovereign",
+          "bucentaure",
+          "santa-ana",
+          "principe-de-asturias",
+          "santisima-trinidad",
+        ]);
+        const drawPlan = (cv: HTMLCanvasElement, layer: ShipSprites) => {
+          const dpr = window.devicePixelRatio || 1;
+          const w = Math.round(host.clientWidth * dpr);
+          const h = Math.round(host.clientHeight * dpr);
+          if (cv.width !== w || cv.height !== h) {
+            cv.width = w;
+            cv.height = h;
+          }
+          const ctx = cv.getContext("2d");
+          if (!ctx) return;
+          const gl = chart.renderer.getContext();
+          const kx = w / gl.drawingBufferWidth;
+          const ky = h / gl.drawingBufferHeight;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          ctx.lineWidth = dpr;
+          ctx.lineJoin = "round";
+          for (let i = 0; i < n; i++) {
+            if (!layer.inFrame[i]) continue;
+            const british = fleet.ships[i].side === "british";
+            const line = fleet.ships[i].group !== "frigates";
+            const l = (LEADERS.has(fleet.ids[i]) ? 9 : line ? 6.5 : 4.5) * dpr;
+            const a = (fleet.sprites[i].heading * Math.PI) / 180;
+            ctx.setTransform(
+              Math.cos(a),
+              Math.sin(a),
+              -Math.sin(a),
+              Math.cos(a),
+              layer.ownX[i] * kx,
+              layer.ownY[i] * ky,
+            );
+            ctx.beginPath();
+            ctx.moveTo(0, -l);
+            ctx.lineTo(l * 0.42, l * 0.7);
+            ctx.lineTo(0, l * 0.4);
+            ctx.lineTo(-l * 0.42, l * 0.7);
+            ctx.closePath();
+            ctx.fillStyle = british ? "#f1e8d2" : "#17232b";
+            ctx.strokeStyle = british ? "#17232b" : "#f1e8d2";
+            ctx.fill();
+            ctx.stroke();
+          }
+        };
         // A place on the flight given by a measurement (`shimmer`), not the scroll.
         let forcedP: number | null = null;
         // Frames kept by `keep` for `differ`.
@@ -405,6 +474,7 @@ export function FleetPassLab() {
             }
           }
           chart.frame(time);
+          if (planCanvas && sprites) drawPlan(planCanvas, sprites);
           if (
             fly.active &&
             !fly.back &&
@@ -1030,6 +1100,7 @@ export function FleetPassLab() {
         controller.abort();
         dispose();
         canvas.remove();
+        planCanvas?.remove();
       };
     },
     { scope: sectionRef },

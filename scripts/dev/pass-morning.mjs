@@ -24,17 +24,19 @@ const W = Number(process.env.W ?? 1280);
 const H = Number(process.env.H ?? 720);
 const S = Number(process.env.S ?? 1.5);
 const views = (process.env.VIEWS ?? "top,low").split(",");
-// The order's six moments (hours of the clock as decimals).
+// The order's six moments (hours of the clock as decimals), by the clock:
+// the two columns read as lines from about 9.30 (the research: 9 to 10),
+// the allied line as a crescent from about 10.30.
 const moments = (
   asked.length
     ? asked
     : [
-        "dawn=6",
-        "two-columns=8.05",
-        "wear-middle=8.5",
-        "crescent=10",
-        "eleven=11",
-        "end=11.6667",
+        "0600-dawn=6",
+        "0830-wear-middle=8.5",
+        "0936-two-columns=9.6",
+        "1030-crescent=10.5",
+        "1100-eleven=11",
+        "1140-end=11.6667",
       ]
 ).map((a) => {
   const [name, hour] = a.split("=");

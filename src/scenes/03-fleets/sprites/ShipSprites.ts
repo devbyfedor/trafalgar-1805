@@ -219,6 +219,9 @@ const smooth = (e0: number, e1: number, x: number): number => {
   return t * t * (3 - 2 * t);
 };
 
+/** Why a drawing was not put in the atlas. */
+export type Refusal = "painter" | "over" | "cell";
+
 export interface SpriteStats {
   ships: number;
   /** Ships whose drawing shows this frame (wholly or coming in). */
@@ -231,6 +234,22 @@ export interface SpriteStats {
   inFlight: number;
   drawn: number;
   failed: number;
+  /**
+   * Drawings not put in the atlas, by cause, since the page loaded: the
+   * painter's error; a drawing larger than its cell; no cell to be had
+   * (the atlas full for its size, nothing of that size to give up). Such a
+   * key is not asked for again (`refused`: the keys so marked now).
+   */
+  painterErrors: number;
+  overCell: number;
+  noCell: number;
+  refused: number;
+  /** Drawn, then thrown away by `clear` (a measurement's) before their upload. */
+  discarded: number;
+  /** Drawn for a key the layer no longer wanted when it landed (never, by design). */
+  stale: number;
+  /** Drawn and waiting for their upload. */
+  pending: number;
   evicted: number;
   workMs: number;
   maxWorkMs: number;
@@ -311,6 +330,15 @@ export class ShipSprites implements ChartLayer {
   private readonly topOf: Float32Array;
   private link: { glyphs: Glyphs; marks: Int32Array } | null = null;
   private readonly sprites = new Map<number, Sprite>();
+  /**
+   * Keys whose drawing could not be put in the atlas, and why: never asked
+   * for again (they were drawn, thrown away and asked for again without
+   * end: review 1.3), but for "cell", asked again once a cell of the size
+   * can be had (`retryNoCell`).
+   */
+  private readonly refused = new Map<number, Refusal>();
+  private noCellKeys = 0;
+  private roomChecked = 0;
   private readonly geometry: InstancedBufferGeometry;
   private readonly material: RawShaderMaterial;
   private readonly attrs: InstancedBufferAttribute[] = [];
@@ -392,6 +420,13 @@ export class ShipSprites implements ChartLayer {
       inFlight: 0,
       drawn: 0,
       failed: 0,
+      painterErrors: 0,
+      overCell: 0,
+      noCell: 0,
+      refused: 0,
+      discarded: 0,
+      stale: 0,
+      pending: 0,
       evicted: 0,
       workMs: 0,
       maxWorkMs: 0,
@@ -569,6 +604,7 @@ export class ShipSprites implements ChartLayer {
 
   /** Asks for a drawing unless it is ready; keeps it from eviction this frame. */
   private want(key: number, priority: number): void {
+    if (this.refused.size > 0 && this.refused.has(key)) return;
     let sp = this.sprites.get(key);
     if (!sp) {
       sp = {
@@ -692,6 +728,9 @@ export class ShipSprites implements ChartLayer {
       if (sp.cell) this.atlas.give(sp.cell);
     this.sprites.clear();
     this.readyCount = 0;
+    this.refused.clear();
+    this.noCellKeys = 0;
+    this.stats.refused = 0;
     this.pool.cancel();
     this.drawAlpha.fill(0);
     this.grow.fill(0);
@@ -1001,6 +1040,8 @@ export class ShipSprites implements ChartLayer {
     vp[1] = frame.height;
 
     this.uploadSlice();
+    if (this.noCellKeys > 0 && this.frameNo - this.roomChecked >= 30)
+      this.retryNoCell();
     this.pool.prune(this.frameNo, 20);
     this.pool.pump();
     const ps = this.pool.stats;
@@ -1010,6 +1051,8 @@ export class ShipSprites implements ChartLayer {
     st.inFlight = this.pool.inFlight;
     st.drawn = ps.drawn;
     st.failed = ps.failed;
+    st.discarded = ps.discarded;
+    st.pending = this.pool.done.length;
     st.workMs = ps.workMs;
     st.maxWorkMs = ps.maxMs;
     st.frameMs = performance.now() - t0;
@@ -1184,15 +1227,29 @@ export class ShipSprites implements ChartLayer {
       const { key, reply } = done[n++];
       this.pool.landed.delete(key);
       const sp = this.sprites.get(key);
-      if (!sp || sp.ready || !reply.ok || !reply.pixels) continue;
+      if (!sp || sp.ready) {
+        if (reply.ok) st.stale++;
+        continue;
+      }
+      if (!reply.ok || !reply.pixels) {
+        this.refuse(key, reply.over ? "over" : "painter");
+        continue;
+      }
       const size = unpackKey(key, this.parts).size;
       const c = CELLS[size];
-      if (reply.w > c.w || reply.h > c.h) continue;
+      if (reply.w > c.w || reply.h > c.h) {
+        this.refuse(key, "over");
+        continue;
+      }
       const cell = this.atlas.take(size) ?? this.evict(size);
-      if (!cell) continue;
+      if (!cell) {
+        this.refuse(key, "cell");
+        continue;
+      }
       const ms = this.atlas.upload(cell, reply.pixels, reply.w, reply.h);
       if (ms < 0) {
         this.atlas.give(cell);
+        this.refuse(key, "over");
         continue;
       }
       sp.cell = cell;
@@ -1209,6 +1266,58 @@ export class ShipSprites implements ChartLayer {
     }
     if (n > 0) done.splice(0, n);
     st.frameUploadMs = performance.now() - t0;
+  }
+
+  /**
+   * Marks a key as one whose drawing could not be put in the atlas: it is
+   * not asked for again, and her ship shows what else she has (the plan's
+   * mix, what she showed, or her glyph).
+   */
+  private refuse(key: number, why: Refusal): void {
+    this.refused.set(key, why);
+    this.sprites.delete(key);
+    const st = this.stats;
+    if (why === "painter") st.painterErrors++;
+    else if (why === "over") st.overCell++;
+    else {
+      st.noCell++;
+      this.noCellKeys++;
+    }
+    st.refused = this.refused.size;
+  }
+
+  /** Why this key's drawing was refused, or undefined (for tests and the lab). */
+  refusalOf(key: number): Refusal | undefined {
+    return this.refused.get(key);
+  }
+
+  /**
+   * The atlas being full passes: every half second, the keys refused for
+   * want of a cell may be asked for again where a cell of their size is
+   * free or held by a drawing nobody has used since the last frame.
+   */
+  private retryNoCell(): void {
+    this.roomChecked = this.frameNo;
+    for (let size = 0; size < CELLS.length; size++) {
+      let room = this.atlas.room(size);
+      if (!room)
+        for (const sp of this.sprites.values())
+          if (
+            sp.ready &&
+            sp.cell?.size === size &&
+            sp.used < this.frameNo - 1
+          ) {
+            room = true;
+            break;
+          }
+      if (!room) continue;
+      for (const [key, why] of this.refused)
+        if (why === "cell" && unpackKey(key, this.parts).size === size) {
+          this.refused.delete(key);
+          this.noCellKeys--;
+        }
+    }
+    this.stats.refused = this.refused.size;
   }
 
   /** Frees the cell of the drawing of this size used longest ago (not in the last frame). */

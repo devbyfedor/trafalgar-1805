@@ -145,6 +145,11 @@ export class SpriteAtlas {
     return cell;
   }
 
+  /** Is a cell of this size to be had without giving one up: a free one, or a layer not yet given to a size? */
+  room(size: number): boolean {
+    return this.free[size].length > 0 || this.layerSize.includes(-1);
+  }
+
   give(cell: Cell): void {
     this.free[cell.size].push(cell);
     this.used[cell.size]--;

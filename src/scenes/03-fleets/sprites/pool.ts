@@ -29,6 +29,8 @@ export interface Painted {
 export interface PoolStats {
   drawn: number;
   failed: number;
+  /** Drawn, then thrown away unused by `cancel` (a measurement's clear). */
+  discarded: number;
   /** The workers' drawing time, ms, summed. */
   workMs: number;
   maxMs: number;
@@ -42,9 +44,15 @@ export class PainterPool {
   private readonly jobs = new Map<number, number>();
   private nextJob = 1;
   readonly done: Painted[] = [];
-  /** Keys drawn and waiting in `done` for their upload. */
+  /** Keys answered (drawn or refused) and waiting in `done` for the page. */
   readonly landed = new Set<number>();
-  readonly stats: PoolStats = { drawn: 0, failed: 0, workMs: 0, maxMs: 0 };
+  readonly stats: PoolStats = {
+    drawn: 0,
+    failed: 0,
+    discarded: 0,
+    workMs: 0,
+    maxMs: 0,
+  };
   readonly available: boolean;
 
   constructor(count: number) {
@@ -106,11 +114,17 @@ export class PainterPool {
       if (frame - w.seen > keep) this.waiting.delete(key);
   }
 
-  /** Empties the queue and the drawings waiting for upload. */
+  /**
+   * Empties the queue and the drawings waiting for upload (counted as
+   * `discarded`), and forgets what the workers are drawing now: its answer
+   * is dropped when it lands, uncounted.
+   */
   cancel(): void {
     this.waiting.clear();
+    for (const d of this.done) if (d.reply.ok) this.stats.discarded++;
     this.done.length = 0;
     this.landed.clear();
+    this.jobs.clear();
   }
 
   get queued(): number {
@@ -155,7 +169,8 @@ export class PainterPool {
     if (reply.ok) this.stats.drawn++;
     else this.stats.failed++;
     this.done.push({ key, reply });
-    if (reply.ok) this.landed.add(key);
+    // Refused ones too: the page must hear of them before it may ask again.
+    this.landed.add(key);
     this.pump();
   }
 

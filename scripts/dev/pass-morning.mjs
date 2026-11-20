@@ -30,7 +30,7 @@ const moments = (
     ? asked
     : [
         "dawn=6",
-        "two-columns=7.5",
+        "two-columns=8.05",
         "wear-middle=8.5",
         "crescent=10",
         "eleven=11",

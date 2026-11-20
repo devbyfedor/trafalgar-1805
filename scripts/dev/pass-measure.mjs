@@ -629,29 +629,43 @@ function pathJerks(rec) {
   });
   // Ten-thousandths of a nautical mile to metres.
   const M = 0.1852;
+  // A run's slope at a knot's place (per knot).
+  const slope = (a, u) => (eased(a, u + 0.01) - eased(a, u - 0.01)) / 0.02;
   const worst = {
+    // The whole change of a ship's step in a frame: the scroll's own
+    // changes of speed (the wheel's turns, its start and its end) and the
+    // path's bend together.
     move: 0,
     moveShip: "",
     step: 0,
     turn: 0,
     turnShip: "",
     spin: 0,
+    // The path's own share: what is left once the scroll's change of speed
+    // along the path is taken out (a straight path at an even speed has
+    // none, however the wheel turns).
+    ownMove: 0,
+    ownMoveShip: "",
+    ownTurn: 0,
+    ownTurnShip: "",
   };
   for (const r of RUNS) {
-    let x0 = eased(r.x, us[0]);
-    let y0 = eased(r.y, us[0]);
-    let h0 = eased(r.h, us[0]);
-    let x1 = eased(r.x, us[Math.min(1, frames - 1)]);
-    let y1 = eased(r.y, us[Math.min(1, frames - 1)]);
-    let h1 = eased(r.h, us[Math.min(1, frames - 1)]);
     for (let k = 2; k < frames; k++) {
-      const x2 = eased(r.x, us[k]);
-      const y2 = eased(r.y, us[k]);
-      const h2 = eased(r.h, us[k]);
-      const move = Math.hypot(x2 - 2 * x1 + x0, y2 - 2 * y1 + y0) * M;
-      const step = Math.hypot(x2 - x1, y2 - y1) * M;
-      const turn = Math.abs(h2 - 2 * h1 + h0) / 10;
-      const spin = Math.abs(h2 - h1) / 10;
+      const u0 = us[k - 2];
+      const u1 = us[k - 1];
+      const u2 = us[k];
+      const ddu = u2 - 2 * u1 + u0;
+      const x = [eased(r.x, u0), eased(r.x, u1), eased(r.x, u2)];
+      const y = [eased(r.y, u0), eased(r.y, u1), eased(r.y, u2)];
+      const h = [eased(r.h, u0), eased(r.h, u1), eased(r.h, u2)];
+      const ddx = x[2] - 2 * x[1] + x[0];
+      const ddy = y[2] - 2 * y[1] + y[0];
+      const ddh = h[2] - 2 * h[1] + h[0];
+      const move = Math.hypot(ddx, ddy) * M;
+      const turn = Math.abs(ddh) / 10;
+      const ownMove =
+        Math.hypot(ddx - slope(r.x, u1) * ddu, ddy - slope(r.y, u1) * ddu) * M;
+      const ownTurn = Math.abs(ddh - slope(r.h, u1) * ddu) / 10;
       if (move > worst.move) {
         worst.move = move;
         worst.moveShip = r.id;
@@ -660,14 +674,19 @@ function pathJerks(rec) {
         worst.turn = turn;
         worst.turnShip = r.id;
       }
-      worst.step = Math.max(worst.step, step);
-      worst.spin = Math.max(worst.spin, spin);
-      x0 = x1;
-      y0 = y1;
-      h0 = h1;
-      x1 = x2;
-      y1 = y2;
-      h1 = h2;
+      if (ownMove > worst.ownMove) {
+        worst.ownMove = ownMove;
+        worst.ownMoveShip = r.id;
+      }
+      if (ownTurn > worst.ownTurn) {
+        worst.ownTurn = ownTurn;
+        worst.ownTurnShip = r.id;
+      }
+      worst.step = Math.max(
+        worst.step,
+        Math.hypot(x[2] - x[1], y[2] - y[1]) * M,
+      );
+      worst.spin = Math.max(worst.spin, Math.abs(h[2] - h[1]) / 10);
     }
   }
   return worst;
@@ -934,7 +953,7 @@ if (MODES.has("scroll")) {
         );
         if (paths)
           console.log(
-            `     the paths by these frames: a ship's step over the sea changes by at most ${paths.move.toFixed(2)} m in a frame (${(paths.move / 60).toFixed(3)} of a hull's length; ${paths.moveShip}), the longest step ${paths.step.toFixed(1)} m; her turn by at most ${paths.turn.toFixed(2)} deg in a frame (${paths.turnShip}), the quickest turn ${paths.spin.toFixed(1)} deg a frame`,
+            `     the paths by these frames: a ship's step over the sea is at most ${paths.step.toFixed(1)} m a frame and changes by at most ${paths.move.toFixed(2)} m in a frame (${paths.moveShip}), of which the path's own bend, the scroll's changes of speed taken out, ${paths.ownMove.toFixed(2)} m (${(paths.ownMove / 60).toFixed(3)} of a hull's length; ${paths.ownMoveShip}); her turn is at most ${paths.spin.toFixed(1)} deg a frame and changes by at most ${paths.turn.toFixed(2)} deg in a frame (${paths.turnShip}), the path's own ${paths.ownTurn.toFixed(2)} deg (${paths.ownTurnShip})`,
           );
         if (a2.examples.length)
           console.log(

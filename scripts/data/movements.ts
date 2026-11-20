@@ -216,7 +216,8 @@ function mover(ship: Ship): Mover {
     }
     // A ship of the line after her leader (positions-british.md C33): her
     // offset from the leader eased from scene 2's to the end's, across the
-    // column's axis by about 9.45 (the lines read as lines from 9 to 10)
+    // column's axis by about 9.00 (the lines read as lines from 9 to 10;
+    // seven tenths of it by 8.00, so two loose columns stand before the wear)
     // and along it evenly to 12.00 (the slow ships fall astern all
     // morning); a ship that drops far back swings a little to windward of
     // the column on her way.
@@ -234,7 +235,7 @@ function mover(ship: Ship): Mover {
       ...base,
       at: (t) => {
         const ea = (t - T0) / (TE - T0);
-        const ec = ramp(t, 6.25, 9.75);
+        const ec = ramp(t, 6.25, 9);
         return add(
           lead(t),
           add(

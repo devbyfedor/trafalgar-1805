@@ -45,11 +45,13 @@ await page.goto(
 await page.waitForFunction(() => window.__pass?.ready === true, null, {
   timeout: 300_000,
 });
-const build = await (await fetch(`${base}/build.json`).catch(() => null))
-  ?.json()
-  .catch(() => null);
+// The build the page is of, read as served.mjs reads it (pass-measure.mjs).
+const build =
+  (await (await fetch(`${base}/`)).text()).match(
+    /\\?"b\\?":\\?"([A-Za-z0-9_-]{6,64})\\?"/,
+  )?.[1] ?? null;
 console.log(
-  `the paths' checks on ${base} (${build ? `build ${build.buildId ?? "?"}, commit ${String(build.commit ?? "?").slice(0, 7)}` : "no build stamp: a dev server"}), ${W}x${H} at ${S}`,
+  `the paths' checks on ${base} (${build ? `build ${build}` : "no build id: a dev server"}), ${W}x${H} at ${S}`,
 );
 
 /** The gap between two hulls as boxes (m): 0 if they overlap. */

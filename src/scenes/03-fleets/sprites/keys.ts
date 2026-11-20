@@ -59,7 +59,13 @@ export function lookRegistry(): {
       )
       .join("+");
     const key = `${s.type.id}|${s.side}|${flags}`;
-    let info = byKey.get(key);
+    // What tells two looks apart is the paint itself too, not its name
+    // alone: a type's variant in a kind of paint has one id whatever
+    // colours it was made from (`look/paints.ts`, `inPaint`), so two ships
+    // of one side with one hull and kind on different colours would have
+    // shared the first's drawing (review 4.1; none does in this roster).
+    const full = `${key}|${JSON.stringify(s.type.paint)}`;
+    let info = byKey.get(full);
     if (!info) {
       info = {
         index: looks.length,
@@ -70,7 +76,7 @@ export function lookRegistry(): {
         side: s.side,
       };
       looks.push(info);
-      byKey.set(key, info);
+      byKey.set(full, info);
     }
     info.ships.push(id);
     byShip.set(id, info);

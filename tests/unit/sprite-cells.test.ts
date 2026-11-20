@@ -36,6 +36,7 @@ interface Bundle {
   BEARINGS: number;
   HEADING_STEP: number;
   looks: { ship: string; key: string; truck: number }[];
+  painted: { id: string; type: string; paint: string; look: number }[][];
   reach(ship: string, state: string, heading: number): unknown;
   frame(
     ship: string,
@@ -56,6 +57,13 @@ import { BEARINGS, DEPRESSIONS, HEADING_STEP, lookRegistry, STATES } from "./src
 import { viewFor } from "./src/scenes/03-fleets/sprites/paint";
 export { BEARINGS, CELLS, DEPRESSIONS, HEADING_STEP, STATES };
 export const looks = lookRegistry().looks.map((l) => ({ ship: l.ship, key: l.key, truck: l.truck }));
+// Each look's ships, each with what she is painted as: her type's id and her paint.
+export const painted = lookRegistry().looks.map((l) =>
+  l.ships.map((id) => {
+    const s = shipLook(id);
+    return { id, type: s.type.id, paint: JSON.stringify(s.type.paint), look: lookRegistry().byShip.get(id).index };
+  }),
+);
 export function reach(ship, state, heading) {
   const look = shipLook(ship);
   return reachOf(look.type, look.moments[state], heading);
@@ -85,6 +93,27 @@ describe("scene 3: a ship's drawing fits its cell of the atlas", () => {
     assert.ok(S.looks.length >= 16, `${S.looks.length} looks`);
     assert.equal(S.CELLS.length, 4);
     assert.equal(S.BEARINGS, 32);
+  });
+
+  test("ships share a drawing only if they are painted alike (review 4.1)", () => {
+    let ships = 0;
+    S.painted.forEach((look, index) => {
+      for (const ship of look) {
+        ships++;
+        assert.equal(ship.look, index);
+        assert.equal(ship.type, look[0].type, `${ship.id} and ${look[0].id}`);
+        assert.equal(
+          ship.paint,
+          look[0].paint,
+          `${ship.id} shares ${look[0].id}'s drawing in another paint`,
+        );
+      }
+    });
+    // All 73 vessels of the roster have a look.
+    assert.equal(ships, 73);
+    // As measured: the roster's 32 looks (a change here changes what the
+    // atlas holds; see decisions.md, session 53, finding 4.1).
+    assert.equal(S.looks.length, 32);
   });
 
   test("every look, state, heading, depression, bearing and size", () => {

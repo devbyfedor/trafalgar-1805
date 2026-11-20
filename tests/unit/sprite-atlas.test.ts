@@ -28,6 +28,10 @@ interface Atlas {
   take(size: number): Cell | null;
   give(cell: Cell): void;
   upload(cell: Cell, pixels: ArrayBuffer, w: number, h: number): number;
+  restore(): void;
+  readonly ok: boolean;
+  readonly used: number[];
+  readonly texture: { sourceTexture: unknown };
 }
 interface Bundle {
   ATLAS: number;
@@ -65,12 +69,32 @@ interface Write {
 }
 
 /** A renderer whose context records every write into the array texture. */
-function stand(): { renderer: unknown; writes: Write[] } {
+function stand(refuseStorage = false): {
+  renderer: unknown;
+  writes: Write[];
+  made: object[];
+} {
+  const made: object[] = [];
+  // The GL's error flag: read once, then clear.
+  let error = 0;
   const writes: Write[] = [];
   const gl = {
-    createTexture: () => ({}),
+    NO_ERROR: 0,
+    getError: () => {
+      const e = error;
+      error = 0;
+      return e;
+    },
+    createTexture: () => {
+      const t = { n: made.length };
+      made.push(t);
+      return t;
+    },
     deleteTexture: () => {},
-    texStorage3D: () => {},
+    texStorage3D: () => {
+      // OUT_OF_MEMORY
+      if (refuseStorage) error = 0x0505;
+    },
     texParameteri: () => {},
     pixelStorei: () => {},
     texSubImage3D: (
@@ -93,7 +117,7 @@ function stand(): { renderer: unknown; writes: Write[] } {
     getContext: () => gl,
     state: { bindTexture: () => {} },
   };
-  return { renderer, writes };
+  return { renderer, writes, made };
 }
 
 const ink = (w: number, h: number): ArrayBuffer =>
@@ -196,5 +220,49 @@ describe("scene 3: the atlas's priming and its uploads never cross", () => {
           rows.add(y);
       assert.equal(rows.size, d.h, "a drawing went up over unprimed rows");
     }
+  });
+
+  test("the storage refused: nothing written, nothing to wait for (review 1.1)", () => {
+    const { renderer, writes } = stand(true);
+    const atlas = new S.SpriteAtlas(renderer, 6);
+    assert.equal(atlas.ok, false);
+    assert.equal(atlas.texture.sourceTexture, null);
+    // Its priming is over at once, so a page's loop on it ends.
+    assert.equal(atlas.prime(4), true);
+    assert.equal(atlas.primedAll, true);
+    const cell = atlas.take(0);
+    assert.ok(cell);
+    assert.equal(atlas.upload(cell, ink(40, 30), 40, 30), S.WAIT);
+    assert.equal(writes.length, 0);
+  });
+
+  test("a lost context restored: a new texture, every cell free, primed anew (review 1.1)", () => {
+    const { renderer, writes, made } = stand();
+    const atlas = new S.SpriteAtlas(renderer, 2);
+    assert.equal(atlas.ok, true);
+    assert.equal(atlas.texture.sourceTexture, made[0]);
+    while (!atlas.prime(1000));
+    const a = atlas.take(2);
+    const b = atlas.take(2);
+    assert.ok(a && b);
+    assert.ok(atlas.upload(a, ink(50, 40), 50, 40) >= 0);
+    assert.deepEqual(atlas.used, [0, 0, 2, 0]);
+    const before = writes.length;
+
+    atlas.restore();
+    assert.equal(made.length, 2);
+    assert.equal(atlas.ok, true);
+    assert.equal(atlas.texture.sourceTexture, made[1]);
+    assert.deepEqual(atlas.used, [0, 0, 0, 0]);
+    assert.equal(atlas.primedAll, false);
+    // The first cell of a size is the layer's first again, not yet written.
+    const c = atlas.take(2);
+    assert.ok(c);
+    assert.deepEqual([c.layer, c.x, c.y], [a.layer, a.x, a.y]);
+    assert.equal(atlas.upload(c, ink(50, 40), 50, 40), S.WAIT);
+    assert.equal(writes.length, before);
+    while (!atlas.prime(1000));
+    assert.equal(writes.length - before, (S.ATLAS / 128) * 2);
+    assert.ok(atlas.upload(c, ink(50, 40), 50, 40) >= 0);
   });
 });

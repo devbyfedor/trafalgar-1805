@@ -39,7 +39,13 @@ export class SpriteAtlas {
   readonly texture: ExternalTexture;
   readonly layers: number;
   private readonly gl: WebGL2RenderingContext;
-  private readonly glTex: WebGLTexture;
+  private glTex: WebGLTexture | null = null;
+  /**
+   * False if the storage could not be had (out of memory, or the context
+   * already lost): then nothing is written or shown, and the ships stay
+   * as their glyphs rather than as the black an empty texture samples.
+   */
+  ok = false;
   private readonly layerSize: number[];
   private readonly free: Cell[][];
   readonly cells: Cell[] = [];
@@ -53,19 +59,62 @@ export class SpriteAtlas {
     this.layers = layers;
     const gl = renderer.getContext() as WebGL2RenderingContext;
     this.gl = gl;
+    this.texture = new ExternalTexture(null);
+    this.layerSize = new Array(layers).fill(-1);
+    this.free = CELLS.map(() => []);
+    this.used = CELLS.map(() => 0);
+    this.make();
+  }
+
+  /**
+   * Makes the texture and asks for its storage; `ok` by the GL's own
+   * answer (its error after the asking: the errors others left before are
+   * read off first, so they are not taken for this one's).
+   */
+  private make(): void {
+    const gl = this.gl;
     const tex = gl.createTexture();
-    if (!tex) throw new Error("no texture");
+    this.ok = false;
     this.glTex = tex;
-    renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
-    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RGBA8, ATLAS, ATLAS, layers);
+    this.texture.sourceTexture = tex;
+    if (!tex) return;
+    let left = 8;
+    while (left-- > 0 && gl.getError() !== gl.NO_ERROR);
+    this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+    gl.texStorage3D(
+      gl.TEXTURE_2D_ARRAY,
+      1,
+      gl.RGBA8,
+      ATLAS,
+      ATLAS,
+      this.layers,
+    );
+    if (gl.getError() !== gl.NO_ERROR) {
+      gl.deleteTexture(tex);
+      this.glTex = null;
+      this.texture.sourceTexture = null;
+      return;
+    }
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    this.texture = new ExternalTexture(tex);
-    this.layerSize = new Array(layers).fill(-1);
-    this.free = CELLS.map(() => []);
-    this.used = CELLS.map(() => 0);
+    this.ok = true;
+  }
+
+  /**
+   * After a lost context came back: a new texture and storage, every cell
+   * free again and the priming from its start. What the old one held went
+   * with its context; the layer forgets its drawings (`ShipSprites.restore`).
+   */
+  restore(): void {
+    this.make();
+    this.primed = 0;
+    this.zeros = null;
+    this.layerSize.fill(-1);
+    for (const list of this.free) list.length = 0;
+    this.used.fill(0);
+    this.cells.length = 0;
   }
 
   /** Strips written by `prime`, in order: layer by layer, top down. */
@@ -91,7 +140,7 @@ export class SpriteAtlas {
     const gl = this.gl;
     const rows = PRIME_ROWS;
     const total = (ATLAS / rows) * this.layers;
-    if (this.primed >= total) return true;
+    if (!this.ok || !this.glTex || this.primed >= total) return true;
     if (!this.zeros) this.zeros = new Uint8Array(ATLAS * rows * 4);
     const t0 = performance.now();
     this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, this.glTex);
@@ -122,7 +171,7 @@ export class SpriteAtlas {
 
   /** Has `prime` written every strip? */
   get primedAll(): boolean {
-    return this.primed >= (ATLAS / PRIME_ROWS) * this.layers;
+    return !this.ok || this.primed >= (ATLAS / PRIME_ROWS) * this.layers;
   }
 
   /** Has `prime` passed every row of this cell? */
@@ -192,7 +241,7 @@ export class SpriteAtlas {
     const gl = this.gl;
     const c = CELLS[cell.size];
     if (w > c.w || h > c.h || pixels.byteLength < w * h * 4) return OVER;
-    if (!this.written(cell)) return WAIT;
+    if (!this.ok || !this.glTex || !this.written(cell)) return WAIT;
     this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, this.glTex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -214,7 +263,9 @@ export class SpriteAtlas {
   }
 
   dispose(): void {
-    this.gl.deleteTexture(this.glTex);
+    if (this.glTex) this.gl.deleteTexture(this.glTex);
+    this.glTex = null;
+    this.ok = false;
     this.texture.dispose();
   }
 }

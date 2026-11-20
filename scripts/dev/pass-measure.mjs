@@ -6,7 +6,7 @@
 // machine, no helper running. Development only.
 //   node scripts/dev/pass-measure.mjs <out.json>
 // BASE (http://127.0.0.1:4180), MODE (a comma list of bench, prep, scroll,
-// fly, vram; all by default; and refuse and land, only when named), W, H, S (1280,
+// fly, vram; all by default; and refuse, land and lost, only when named), W, H, S (1280,
 // 720, 1.5), QUALITY (0), POINTS (the bench's p list), SPEEDS ("300,800"
 // CSS px a second).
 //
@@ -25,6 +25,11 @@
 // land: a reader landing in the flight's middle before the atlas is written
 //   (&noprime&p=...): the layer writes it in its own frames, the drawings
 //   wait for it (counted) and then all go up; none is lost or wiped.
+// lost: the WebGL context lost and restored under the page (the
+//   WEBGL_lose_context extension): the same ships must show their drawings
+//   again, drawn anew; and a page whose atlas cannot have its storage
+//   (&layers=4000, more than a texture may have): every ship stays her glyph.
+//   LOST_SHOTS: a folder for the frames before, after and without storage.
 //
 // bench: at each point the chart's own frames (benchFrames: GPU p95, CPU
 //   p95), warm (every drawing the view wants ready) and cold (the drawings
@@ -662,6 +667,71 @@ if (MODES.has("refuse")) {
     await finish(1);
   }
   await small.close();
+}
+
+if (MODES.has("lost")) {
+  console.log(
+    "\nlost: the WebGL context lost and restored; and an atlas without its storage",
+  );
+  const p = Number(process.env.LOST_P ?? 0.41);
+  if (!page.isClosed()) await page.close();
+  const shots = process.env.LOST_SHOTS;
+  const lostPage = await open(`&p=${p}`);
+  await settle(lostPage);
+  await lostPage.waitForTimeout(1000);
+  const s0 = await lostPage.evaluate(() => ({ ...window.__pass.sprites }));
+  if (shots) await lostPage.screenshot({ path: `${shots}/lost-before.png` });
+  const had = await lostPage.evaluate(async () => {
+    const gl = document
+      .querySelector("[data-layer=chart] canvas")
+      ?.getContext("webgl2");
+    const ext = gl?.getExtension("WEBGL_lose_context");
+    if (!ext) return false;
+    ext.loseContext();
+    await new Promise((r) => setTimeout(r, 500));
+    const lost = gl.isContextLost();
+    ext.restoreContext();
+    return lost;
+  });
+  await lostPage.waitForTimeout(2500);
+  await settle(lostPage);
+  await lostPage.waitForTimeout(1000);
+  const s1 = await lostPage.evaluate(() => ({ ...window.__pass.sprites }));
+  if (shots) await lostPage.screenshot({ path: `${shots}/lost-after.png` });
+  result.lost = { p, contextWasLost: had, before: s0, after: s1 };
+  console.log(
+    `${p.toFixed(2).padStart(5)}: the context lost: ${had}; before: ${s0.shown} ships show a drawing, ${s0.ready} drawings on the GPU, uploads ${s0.uploads}; after its return: ${s1.shown} ships show a drawing, ${s1.ready} on the GPU, uploads ${s1.uploads}, still waiting ${s1.waiting}`,
+  );
+  await tally(lostPage, `lost p ${p}`);
+  if (
+    !had ||
+    s0.shown === 0 ||
+    s1.shown !== s0.shown ||
+    s1.uploads - s0.uploads < s1.ready ||
+    s1.ready === 0 ||
+    s1.waiting > 0
+  ) {
+    console.log(
+      `\nFAILED at lost p ${p}: ${!had ? "the context was not lost (the case was not exercised)" : "the drawings did not come back as they were after the context's return"}`,
+    );
+    await finish(1);
+  }
+  await lostPage.close();
+  const bare = await open(`&layers=4000&p=${p}`);
+  await bare.waitForTimeout(2500);
+  const sb = await bare.evaluate(() => ({ ...window.__pass.sprites }));
+  if (shots) await bare.screenshot({ path: `${shots}/lost-no-storage.png` });
+  result.lost.noStorage = sb;
+  console.log(
+    `${p.toFixed(2).padStart(5)}, no storage for the atlas: ${sb.shown} ships show a drawing, ${sb.drawn} drawn, ${sb.queued} asked for (the ships as their glyphs)`,
+  );
+  if (sb.shown !== 0 || sb.drawn !== 0 || sb.queued !== 0) {
+    console.log(
+      "\nFAILED at lost, no storage: drawings asked for or shown with no atlas to hold them",
+    );
+    await finish(1);
+  }
+  await bare.close();
 }
 
 if (MODES.has("land")) {

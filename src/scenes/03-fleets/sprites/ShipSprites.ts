@@ -493,8 +493,21 @@ export class ShipSprites implements ChartLayer {
     this.mesh.renderOrder = 25.5;
   }
 
+  /** Can drawings be made and shown: the workers there, and the atlas's storage had? If not, every ship stays as her glyph. */
   get available(): boolean {
-    return this.pool.available;
+    return this.pool.available && this.atlas.ok;
+  }
+
+  /**
+   * After a lost context came back (the chart calls every layer's): the
+   * atlas made again and every drawing forgotten, for what was on the GPU
+   * went with the old context. The ships stand as their glyphs until the
+   * workers have drawn what the eye wants again (review 1.1: before, the
+   * layer went on showing drawings out of a dead texture).
+   */
+  restore(): void {
+    this.clear();
+    this.atlas.restore();
   }
 
   setShips(ships: SpriteShip[]): void {
@@ -610,6 +623,7 @@ export class ShipSprites implements ChartLayer {
 
   /** Asks for a drawing unless it is ready; keeps it from eviction this frame and the next. */
   private want(key: number, priority: number): void {
+    if (!this.atlas.ok) return;
     if (this.refused.size > 0 && this.refused.has(key)) return;
     let sp = this.sprites.get(key);
     if (!sp) {
@@ -794,11 +808,13 @@ export class ShipSprites implements ChartLayer {
     // Far to near, so nearer drawings lie over farther ones.
     order.sort(this.byDepth);
     const link = this.link;
+    // Without the atlas's storage no drawing can be shown: glyphs alone.
+    const usable = this.atlas.ok;
 
     for (let n = 0; n < order.length; n++) {
       const i = order[n];
       const v = this.views[i];
-      if (this.lookOf[i] < 0 || !v.visible) {
+      if (!usable || this.lookOf[i] < 0 || !v.visible) {
         this.drawAlpha[i] = 0;
         this.grow[i] = 0;
         this.growV[i] = 0;

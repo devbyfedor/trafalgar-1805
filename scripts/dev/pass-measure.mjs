@@ -10,6 +10,16 @@
 // 720, 1.5), QUALITY (0), POINTS (the bench's p list), SPEEDS ("300,800"
 // CSS px a second).
 //
+// Every step has a time limit (`step`: a bench point, a pass of the wheel,
+// a fly-to, the opening of a page): a step that does not end in its time
+// stops the script with an error that names the step, what it was doing
+// and what the page still answers, the JSON written with what there is,
+// exit code 1; so a run never hangs (one did, for ten minutes, in session
+// 52). The same for a page that crashes (a wheel sent to a crashed page is
+// never answered) and for any error a step throws. LIMITS scales every
+// limit (1; 0.02 to see a step fail), TOTAL_LIMIT is the whole run's,
+// seconds (5400).
+//
 // After every step the drawings are counted (`tally`): every drawing the
 // workers drew must be on the GPU, waiting for its upload, or thrown away
 // by the measurement's own clear; and none refused (the painter's error, a
@@ -90,6 +100,13 @@ const MIN_SCROLLED = Number(process.env.MIN_SCROLLED ?? 0.97);
 const JERK_PLACE = 0.1;
 const JERK_SIZE = 0.05;
 const SKIP = 6;
+/** Every step's limit is multiplied by this (0.02 to see a step fail). */
+const LIMITS = Number(process.env.LIMITS ?? 1);
+/** The whole run's limit, seconds. */
+const TOTAL_LIMIT = Number(process.env.TOTAL_LIMIT ?? 5400);
+/** The limits, seconds: a page's opening; a step at one point of the flight. */
+const OPEN_LIMIT = 300;
+const POINT_LIMIT = 120;
 
 const quantile = (v, q) => {
   if (!v.length) return Number.NaN;
@@ -214,48 +231,154 @@ const context = await browser.newContext({
 });
 await context.addInitScript(frameRecorder);
 const errors = [];
-async function open(extra = "") {
-  const page = await context.newPage();
-  page.on("pageerror", (e) => errors.push(e.message));
-  page.on("crash", () => errors.push("the page crashed"));
-  page.on("console", (m) => {
-    if (m.type() === "error") errors.push(m.text());
-  });
-  await page.goto(
-    `${base}/lab/fleet-pass/?quality=${QUALITY}${process.env.EXTRA ?? ""}${extra}`,
-  );
-  await page.waitForFunction(() => window.__pass?.ready === true, null, {
-    timeout: 240_000,
-  });
-  await page.waitForTimeout(1500);
-  return page;
-}
-const page = await open();
-const renderer = await page.evaluate(() => {
-  const gl = document
-    .querySelector("[data-layer=chart] canvas")
-    ?.getContext("webgl2");
-  const ext = gl?.getExtension("WEBGL_debug_renderer_info");
-  return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "?";
-});
-console.log(`renderer: ${renderer}; ${W}x${H} at ${S}, quality ${QUALITY}`);
-const result = { renderer, base, W, H, S, quality: QUALITY };
+const result = { base, W, H, S, quality: QUALITY };
 /**
  * The drawings counted on a page: drawn = on the GPU + waiting for upload +
  * thrown away by a clear (+ refused or unwanted, which `strict` forbids).
  */
 const tallies = [];
+/** The step the script is in and what it is doing there, for a failure's message. */
+let where = "the start";
+let doing = "";
+/** The page the script last opened (asked what it still answers when a step hangs). */
+let current = null;
+let finishing = false;
 const finish = async (code) => {
+  // Once only: a step stopped by its limit may still be running behind.
+  if (finishing) return new Promise(() => {});
+  finishing = true;
   result.tallies = tallies;
   await writeFile(out, JSON.stringify(result, null, 1));
   if (errors.length)
     console.log(
       `page errors:\n  ${[...new Set(errors)].slice(0, 10).join("\n  ")}`,
     );
-  await browser.close();
+  // A browser whose page hangs may not close either: five seconds, no more.
+  await Promise.race([
+    browser.close().catch(() => {}),
+    new Promise((r) => setTimeout(r, 5000)),
+  ]);
   process.exit(code);
 };
-const tally = async (p, where, strict = true) => {
+const HUNG = Symbol("hung");
+/** A step that did not end in its time: say where, write what there is, stop. */
+const hung = async (name, seconds) => {
+  console.log(
+    `\nFAILED at ${name}: the step did not end in ${seconds.toFixed(0)} s (its limit) and was stopped; it was ${doing || "at its start"}`,
+  );
+  // What the page says, if it still answers (three seconds for it).
+  const state = await Promise.race([
+    current && !current.isClosed()
+      ? current
+          .evaluate(() => {
+            const s = window.__pass?.sprites;
+            return {
+              ready: window.__pass?.ready ?? false,
+              p: window.__pass?.progress?.(),
+              scrollY: window.scrollY,
+              hidden: document.hidden,
+              lenisStopped: window.__lenis?.isStopped,
+              recording: window.__frames?.on,
+              sprites: s
+                ? {
+                    queued: s.queued,
+                    inFlight: s.inFlight,
+                    pending: s.pending,
+                    drawn: s.drawn,
+                    uploads: s.uploads,
+                  }
+                : null,
+            };
+          })
+          .catch((e) => `its answer failed: ${e.message}`)
+      : "no page open",
+    new Promise((r) => setTimeout(() => r("the page does not answer"), 3000)),
+  ]);
+  console.log(`  the page: ${JSON.stringify(state)}`);
+  result.hung = { step: name, limitSeconds: seconds, doing, page: state };
+  await finish(1);
+};
+/**
+ * Runs one step within its limit (seconds, times LIMITS). A step that does
+ * not end, or throws, stops the script with an error naming it.
+ */
+async function step(name, seconds, fn) {
+  where = name;
+  doing = "";
+  const limit = seconds * LIMITS;
+  let timer;
+  const late = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(HUNG), limit * 1000);
+  });
+  let r;
+  try {
+    r = await Promise.race([fn(), late]);
+  } catch (e) {
+    clearTimeout(timer);
+    if (finishing) return new Promise(() => {});
+    console.log(
+      `\nFAILED at ${name}${doing ? ` (${doing})` : ""}: ${e?.message ?? e}`,
+    );
+    result.failed = { step: name, doing, error: String(e?.message ?? e) };
+    await finish(1);
+  }
+  clearTimeout(timer);
+  if (r === HUNG) await hung(name, limit);
+  return r;
+}
+const whole = setTimeout(
+  () => hung("the whole run", TOTAL_LIMIT),
+  1000 * TOTAL_LIMIT,
+);
+whole.unref();
+
+async function open(extra = "") {
+  return step(
+    `opening the page${extra ? ` with ${extra}` : ""}`,
+    OPEN_LIMIT,
+    async () => {
+      const page = await context.newPage();
+      current = page;
+      page.on("pageerror", (e) => errors.push(e.message));
+      // A crashed page answers nothing more (a wheel sent to it would wait
+      // for ever): stop at once, and say where.
+      page.on("crash", async () => {
+        errors.push("the page crashed");
+        console.log(
+          `\nFAILED at ${where}: the page crashed${doing ? ` (${doing})` : ""}`,
+        );
+        result.failed = { step: where, doing, error: "the page crashed" };
+        await finish(1);
+      });
+      page.on("console", (m) => {
+        if (m.type() === "error") errors.push(m.text());
+      });
+      doing = "loading the page";
+      await page.goto(
+        `${base}/lab/fleet-pass/?quality=${QUALITY}${process.env.EXTRA ?? ""}${extra}`,
+      );
+      doing = "waiting for the lab to be ready (window.__pass.ready)";
+      await page.waitForFunction(() => window.__pass?.ready === true, null, {
+        timeout: 240_000,
+      });
+      await page.waitForTimeout(1500);
+      return page;
+    },
+  );
+}
+const page = await open();
+const renderer = await step("reading the renderer", 30, () =>
+  page.evaluate(() => {
+    const gl = document
+      .querySelector("[data-layer=chart] canvas")
+      ?.getContext("webgl2");
+    const ext = gl?.getExtension("WEBGL_debug_renderer_info");
+    return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "?";
+  }),
+);
+console.log(`renderer: ${renderer}; ${W}x${H} at ${S}, quality ${QUALITY}`);
+result.renderer = renderer;
+const tally = async (p, at, strict = true) => {
   const s = await p.evaluate(() =>
     window.__pass.sprites ? { ...window.__pass.sprites } : null,
   );
@@ -263,7 +386,7 @@ const tally = async (p, where, strict = true) => {
   const kept = s.uploads + s.pending + s.discarded;
   const dropped = s.overCell + s.noCell + s.stale;
   const t = {
-    where,
+    where: at,
     drawn: s.drawn,
     uploads: s.uploads,
     pending: s.pending,
@@ -283,13 +406,13 @@ const tally = async (p, where, strict = true) => {
     (strict && (s.drawn !== kept || s.painterErrors > 0 || s.failed > 0));
   if (strict && s.shownLost > 0) {
     console.log(
-      `\nFAILED at ${where}: ${s.shownLost} times a ship's quad meant to show a drawing whose cell had been given up (a drawing on screen was evicted)`,
+      `\nFAILED at ${at}: ${s.shownLost} times a ship's quad meant to show a drawing whose cell had been given up (a drawing on screen was evicted)`,
     );
     await finish(1);
   }
   if (bad) {
     console.log(
-      `\nFAILED at ${where}: drawn ${s.drawn} is not uploads ${s.uploads} + waiting ${s.pending} + cleared ${s.discarded} = ${kept}; the painter's errors ${s.painterErrors} (workers' failures ${s.failed}), over their cell ${s.overCell}, no cell ${s.noCell}, landed unwanted ${s.stale}, unaccounted ${t.unaccounted}; keys refused now ${s.refused}`,
+      `\nFAILED at ${at}: drawn ${s.drawn} is not uploads ${s.uploads} + waiting ${s.pending} + cleared ${s.discarded} = ${kept}; the painter's errors ${s.painterErrors} (workers' failures ${s.failed}), over their cell ${s.overCell}, no cell ${s.noCell}, landed unwanted ${s.stale}, unaccounted ${t.unaccounted}; keys refused now ${s.refused}`,
     );
     await finish(1);
   }
@@ -310,56 +433,64 @@ if (MODES.has("bench")) {
   );
   result.bench = [];
   for (const p of POINTS) {
-    const warm = await page.evaluate(
-      ([q, k]) => window.__pass.bench(k, q, undefined, false),
-      [p, 60 + SKIP],
-    );
-    const ab = await page.evaluate(
-      ([q, k]) => window.__pass.bench(k, q, "ship-sprites", false),
-      [p, 120 + SKIP],
-    );
-    const s0 = await page.evaluate(() => ({ ...window.__pass.sprites }));
-    const cold = await page.evaluate(
-      (q) => window.__pass.bench(90, q, undefined, true),
-      p,
-    );
-    const s1 = await page.evaluate(() => ({ ...window.__pass.sprites }));
-    await tally(page, `bench p ${p}`);
-    const g = warm.gpu.slice(SKIP);
-    const c = warm.cpu.slice(SKIP);
-    const abWith = ab.gpu.slice(SKIP).filter((_, i) => (i + SKIP) % 2 === 0);
-    const abWithout = ab.gpu.slice(SKIP).filter((_, i) => (i + SKIP) % 2 === 1);
-    const row = {
-      p,
-      warm: {
-        gpuMedian: quantile(g, 0.5),
-        gpuP95: quantile(g, 0.95),
-        gpuMax: Math.max(...g),
-        cpuMedian: quantile(c, 0.5),
-        cpuP95: quantile(c, 0.95),
-        cpuMax: Math.max(...c),
-      },
-      cold: {
-        gpuP95: quantile(cold.gpu, 0.95),
-        gpuMax: Math.max(...cold.gpu),
-        cpuP95: quantile(cold.cpu, 0.95),
-        cpuMax: Math.max(...cold.cpu),
-        drawn: s1.drawn - s0.drawn,
-        uploads: s1.uploads - s0.uploads,
-        maxUploadMs: s1.maxUploadMs,
-      },
-      ab: {
-        withP95: quantile(abWith, 0.95),
-        withoutP95: quantile(abWithout, 0.95),
-      },
-      disjoint: warm.disjoint + cold.disjoint,
-    };
-    result.bench.push(row);
-    console.log(
-      `${p.toFixed(2).padStart(5)}  ${f2(row.warm.gpuMedian).padStart(6)} ${f2(row.warm.gpuP95).padStart(5)} ${f2(row.warm.gpuMax).padStart(5)} | ${f2(row.warm.cpuMedian).padStart(5)} ${f2(row.warm.cpuP95).padStart(5)} ${f2(row.warm.cpuMax).padStart(5)} || ${f2(row.cold.gpuP95).padStart(5)} ${f2(row.cold.gpuMax).padStart(5)} | ${f2(row.cold.cpuP95).padStart(5)} ${f2(row.cold.cpuMax).padStart(5)} | ${String(row.cold.drawn).padStart(4)} ${String(row.cold.uploads).padStart(4)} || ${f2(row.ab.withP95)} / ${f2(row.ab.withoutP95)}`,
-    );
+    await step(`bench p ${p}`, POINT_LIMIT, async () => {
+      doing = "timing the warm frames";
+      const warm = await page.evaluate(
+        ([q, k]) => window.__pass.bench(k, q, undefined, false),
+        [p, 60 + SKIP],
+      );
+      doing = "timing the frames with and without the drawings' layer";
+      const ab = await page.evaluate(
+        ([q, k]) => window.__pass.bench(k, q, "ship-sprites", false),
+        [p, 120 + SKIP],
+      );
+      const s0 = await page.evaluate(() => ({ ...window.__pass.sprites }));
+      doing = "timing the cold frames";
+      const cold = await page.evaluate(
+        (q) => window.__pass.bench(90, q, undefined, true),
+        p,
+      );
+      const s1 = await page.evaluate(() => ({ ...window.__pass.sprites }));
+      doing = "counting the drawings";
+      await tally(page, `bench p ${p}`);
+      const g = warm.gpu.slice(SKIP);
+      const c = warm.cpu.slice(SKIP);
+      const abWith = ab.gpu.slice(SKIP).filter((_, i) => (i + SKIP) % 2 === 0);
+      const abWithout = ab.gpu
+        .slice(SKIP)
+        .filter((_, i) => (i + SKIP) % 2 === 1);
+      const row = {
+        p,
+        warm: {
+          gpuMedian: quantile(g, 0.5),
+          gpuP95: quantile(g, 0.95),
+          gpuMax: Math.max(...g),
+          cpuMedian: quantile(c, 0.5),
+          cpuP95: quantile(c, 0.95),
+          cpuMax: Math.max(...c),
+        },
+        cold: {
+          gpuP95: quantile(cold.gpu, 0.95),
+          gpuMax: Math.max(...cold.gpu),
+          cpuP95: quantile(cold.cpu, 0.95),
+          cpuMax: Math.max(...cold.cpu),
+          drawn: s1.drawn - s0.drawn,
+          uploads: s1.uploads - s0.uploads,
+          maxUploadMs: s1.maxUploadMs,
+        },
+        ab: {
+          withP95: quantile(abWith, 0.95),
+          withoutP95: quantile(abWithout, 0.95),
+        },
+        disjoint: warm.disjoint + cold.disjoint,
+      };
+      result.bench.push(row);
+      console.log(
+        `${p.toFixed(2).padStart(5)}  ${f2(row.warm.gpuMedian).padStart(6)} ${f2(row.warm.gpuP95).padStart(5)} ${f2(row.warm.gpuMax).padStart(5)} | ${f2(row.warm.cpuMedian).padStart(5)} ${f2(row.warm.cpuP95).padStart(5)} ${f2(row.warm.cpuMax).padStart(5)} || ${f2(row.cold.gpuP95).padStart(5)} ${f2(row.cold.gpuMax).padStart(5)} | ${f2(row.cold.cpuP95).padStart(5)} ${f2(row.cold.cpuMax).padStart(5)} | ${String(row.cold.drawn).padStart(4)} ${String(row.cold.uploads).padStart(4)} || ${f2(row.ab.withP95)} / ${f2(row.ab.withoutP95)}`,
+      );
+    });
   }
-  await settle(page);
+  await step("bench, the drawings settling after it", 60, () => settle(page));
 }
 
 if (MODES.has("prep")) {
@@ -368,12 +499,16 @@ if (MODES.has("prep")) {
   );
   result.prep = [];
   for (const p of POINTS) {
-    const r = await page.evaluate((q) => window.__pass.prep(q), p);
-    result.prep.push({ p, ...r });
-    console.log(
-      `${p.toFixed(2).padStart(5)}: ${r.ms.toFixed(0)} ms, ${r.frames} frames (worst ${r.worstFrameMs.toFixed(1)} ms), ${r.drawn} drawings; cells ${r.cells.join("/")}`,
-    );
-    await tally(page, `prep p ${p}`);
+    await step(`prep p ${p}`, POINT_LIMIT, async () => {
+      doing = "preparing the frame's drawings from nothing";
+      const r = await page.evaluate((q) => window.__pass.prep(q), p);
+      result.prep.push({ p, ...r });
+      console.log(
+        `${p.toFixed(2).padStart(5)}: ${r.ms.toFixed(0)} ms, ${r.frames} frames (worst ${r.worstFrameMs.toFixed(1)} ms), ${r.drawn} drawings; cells ${r.cells.join("/")}`,
+      );
+      doing = "counting the drawings";
+      await tally(page, `prep p ${p}`);
+    });
   }
 }
 
@@ -472,12 +607,22 @@ function analyse(rec, dpr) {
 
 if (MODES.has("scroll")) {
   result.scroll = [];
-  const vh = await page.evaluate(() => window.innerHeight);
-  const dpr = await page.evaluate(() => window.devicePixelRatio);
-  const from = Number(process.env.FROM ?? 0.04);
-  const to = Number(process.env.TO ?? 0.98);
-  const y0 = await page.evaluate((q) => window.__pass.scrollFor(q), from);
-  const y1 = await page.evaluate((q) => window.__pass.scrollFor(q), to);
+  const { vh, dpr, y0, y1, from, to } = await step(
+    "scroll, the flight's ends",
+    30,
+    async () => {
+      const from = Number(process.env.FROM ?? 0.04);
+      const to = Number(process.env.TO ?? 0.98);
+      return {
+        from,
+        to,
+        vh: await page.evaluate(() => window.innerHeight),
+        dpr: await page.evaluate(() => window.devicePixelRatio),
+        y0: await page.evaluate((q) => window.__pass.scrollFor(q), from),
+        y1: await page.evaluate((q) => window.__pass.scrollFor(q), to),
+      };
+    },
+  );
   console.log(
     `\nscroll: the wheel through Lenis from p ${from} to ${to} (${((y1 - y0) / vh).toFixed(2)} screens) and back`,
   );
@@ -489,110 +634,122 @@ if (MODES.has("scroll")) {
       ["fwd", y0, y1],
       ["back", y1, y0],
     ]) {
-      await page.evaluate((y) => {
-        if (window.__lenis)
-          window.__lenis.scrollTo(y, { immediate: true, force: true });
-        else window.scrollTo(0, y);
-      }, a);
-      await page.waitForTimeout(2500);
-      await settle(page);
-      await page.mouse.move(W / 2, H / 2);
-      await page.evaluate(() => window.__pass.record(true, 9000));
-      const gpu = await page.evaluate(() => window.__frames.start());
-      const sign = Math.sign(b - a);
       const total = Math.abs(b - a);
-      // By the clock, not by the step: each wheel turn sends what the
-      // reader's speed has covered since the last (a fixed step every 50 ms
-      // fell behind by the round trips: 180 and 470 px/s, not 300 and 800).
-      let sent = 0;
-      const t0 = Date.now();
-      while (sent < total - 0.5) {
-        await page.waitForTimeout(16);
-        const due = Math.min(total, (speed * (Date.now() - t0)) / 1000);
-        const d = due - sent;
-        if (d < 1) continue;
-        await page.mouse.wheel(0, sign * d * dpr);
-        sent += d;
-      }
-      const secs = (Date.now() - t0) / 1000;
-      const yEnd = await page.evaluate(() => window.scrollY);
-      await page.waitForTimeout(1500);
-      const yRest = await page.evaluate(() => window.scrollY);
-      const run = await page.evaluate(async () => {
-        const rec = window.__frames;
-        rec.stop();
-        for (let i = 0; i < 60 && rec.pending.length; i++)
-          await new Promise((r) => requestAnimationFrame(r));
-        const within = (e) => e.start >= rec.t0 && e.start <= rec.t1;
-        return {
-          frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu]),
-          longTasks: rec.longTasks.filter(within),
-          loafs: rec.loafs.filter(within),
+      // The pass's own time, the waits around it (35 s at most) and a margin.
+      await step(`scroll ${speed} ${dir}`, total / speed + 120, async () => {
+        doing = "moving the page to the pass's start";
+        await page.evaluate((y) => {
+          if (window.__lenis)
+            window.__lenis.scrollTo(y, { immediate: true, force: true });
+          else window.scrollTo(0, y);
+        }, a);
+        await page.waitForTimeout(2500);
+        doing = "waiting for the drawings to settle at the pass's start";
+        await settle(page);
+        await page.mouse.move(W / 2, H / 2);
+        doing = "starting the recordings";
+        await page.evaluate(() => window.__pass.record(true, 9000));
+        const gpu = await page.evaluate(() => window.__frames.start());
+        const sign = Math.sign(b - a);
+        // By the clock, not by the step: each wheel turn sends what the
+        // reader's speed has covered since the last (a fixed step every 50 ms
+        // fell behind by the round trips: 180 and 470 px/s, not 300 and 800).
+        let sent = 0;
+        const t0 = Date.now();
+        while (sent < total - 0.5) {
+          doing = `turning the wheel (${sent.toFixed(0)} of ${total.toFixed(0)} px sent)`;
+          await page.waitForTimeout(16);
+          const due = Math.min(total, (speed * (Date.now() - t0)) / 1000);
+          const d = due - sent;
+          if (d < 1) continue;
+          await page.mouse.wheel(0, sign * d * dpr);
+          sent += d;
+        }
+        const secs = (Date.now() - t0) / 1000;
+        doing = "waiting for the page to come to rest";
+        const yEnd = await page.evaluate(() => window.scrollY);
+        await page.waitForTimeout(1500);
+        const yRest = await page.evaluate(() => window.scrollY);
+        doing = "reading the page's frames";
+        const run = await page.evaluate(async () => {
+          const rec = window.__frames;
+          rec.stop();
+          for (let i = 0; i < 60 && rec.pending.length; i++)
+            await new Promise((r) => requestAnimationFrame(r));
+          const within = (e) => e.start >= rec.t0 && e.start <= rec.t1;
+          return {
+            frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu]),
+            longTasks: rec.longTasks.filter(within),
+            loafs: rec.loafs.filter(within),
+          };
+        });
+        doing = "reading the ships' record";
+        const ships = await page.evaluate(() => window.__pass.record(false));
+        const sp = await page.evaluate(() => ({
+          drawn: 0,
+          workMs: 0,
+          uploads: 0,
+          uploadMs: 0,
+          maxUploadMs: 0,
+          evicted: 0,
+          ...(window.__pass.sprites ?? {}),
+        }));
+        doing = "reckoning the pass";
+        const dt = run.frames.map((f) => f[0]).filter(Number.isFinite);
+        const cpu = run.frames.map((f) => f[1]).filter(Number.isFinite);
+        const g = run.frames.map((f) => f[2]).filter(Number.isFinite);
+        const a2 = analyse(ships, dpr);
+        const row = {
+          speed,
+          dir,
+          seconds: secs,
+          // Asked, and measured: what the page had scrolled when the last
+          // turn of the wheel was sent (Lenis's smoothing still behind it),
+          // over the time the wheel turned; and where it came to rest.
+          pxPerSecondAsked: speed,
+          asked: total,
+          pxPerSecond: Math.abs(yEnd - a) / secs,
+          scrolledAtEnd: Math.abs(yEnd - a),
+          scrolledAtRest: Math.abs(yRest - a),
+          gpuTimer: gpu,
+          frames: run.frames.length,
+          intervalMedian: quantile(dt, 0.5),
+          intervalP95: quantile(dt, 0.95),
+          intervalMax: Math.max(...dt),
+          late: dt.filter((v) => v > LATE_MS).length,
+          mainMedian: quantile(cpu, 0.5),
+          mainP95: quantile(cpu, 0.95),
+          mainMax: Math.max(...cpu),
+          gpuMedian: quantile(g, 0.5),
+          gpuP95: quantile(g, 0.95),
+          gpuMax: g.length ? Math.max(...g) : Number.NaN,
+          longTasks: run.longTasks.length,
+          longest: run.longTasks.length
+            ? Math.max(...run.longTasks.map((t) => t.duration))
+            : 0,
+          loafWorst: run.loafs.length
+            ? Math.max(...run.loafs.map((t) => t.blocking))
+            : 0,
+          ships: a2,
+          sprites: sp,
         };
+        result.scroll.push(row);
+        console.log(
+          `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
+        );
+        if (a2.examples.length)
+          console.log(
+            `     vanish examples: ${JSON.stringify(a2.examples.slice(0, 4))}`,
+          );
+        if (row.scrolledAtEnd < MIN_SCROLLED * total) {
+          console.log(
+            `\nFAILED at scroll ${speed} ${dir}: the page had scrolled ${row.scrolledAtEnd.toFixed(0)} of ${total.toFixed(0)} px (${((100 * row.scrolledAtEnd) / total).toFixed(1)} %) when the last turn of the wheel was sent, under ${100 * MIN_SCROLLED} %: the wheel did not carry the speed asked (${speed} px/s asked, ${row.pxPerSecond.toFixed(0)} measured), so this pass measures another speed`,
+          );
+          await finish(1);
+        }
+        doing = "counting the drawings";
+        await tally(page, `scroll ${speed} ${dir}`);
       });
-      const ships = await page.evaluate(() => window.__pass.record(false));
-      const sp = await page.evaluate(() => ({
-        drawn: 0,
-        workMs: 0,
-        uploads: 0,
-        uploadMs: 0,
-        maxUploadMs: 0,
-        evicted: 0,
-        ...(window.__pass.sprites ?? {}),
-      }));
-      const dt = run.frames.map((f) => f[0]).filter(Number.isFinite);
-      const cpu = run.frames.map((f) => f[1]).filter(Number.isFinite);
-      const g = run.frames.map((f) => f[2]).filter(Number.isFinite);
-      const a2 = analyse(ships, dpr);
-      const row = {
-        speed,
-        dir,
-        seconds: secs,
-        // Asked, and measured: what the page had scrolled when the last
-        // turn of the wheel was sent (Lenis's smoothing still behind it),
-        // over the time the wheel turned; and where it came to rest.
-        pxPerSecondAsked: speed,
-        asked: total,
-        pxPerSecond: Math.abs(yEnd - a) / secs,
-        scrolledAtEnd: Math.abs(yEnd - a),
-        scrolledAtRest: Math.abs(yRest - a),
-        gpuTimer: gpu,
-        frames: run.frames.length,
-        intervalMedian: quantile(dt, 0.5),
-        intervalP95: quantile(dt, 0.95),
-        intervalMax: Math.max(...dt),
-        late: dt.filter((v) => v > LATE_MS).length,
-        mainMedian: quantile(cpu, 0.5),
-        mainP95: quantile(cpu, 0.95),
-        mainMax: Math.max(...cpu),
-        gpuMedian: quantile(g, 0.5),
-        gpuP95: quantile(g, 0.95),
-        gpuMax: g.length ? Math.max(...g) : Number.NaN,
-        longTasks: run.longTasks.length,
-        longest: run.longTasks.length
-          ? Math.max(...run.longTasks.map((t) => t.duration))
-          : 0,
-        loafWorst: run.loafs.length
-          ? Math.max(...run.loafs.map((t) => t.blocking))
-          : 0,
-        ships: a2,
-        sprites: sp,
-      };
-      result.scroll.push(row);
-      console.log(
-        `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
-      );
-      if (a2.examples.length)
-        console.log(
-          `     vanish examples: ${JSON.stringify(a2.examples.slice(0, 4))}`,
-        );
-      if (row.scrolledAtEnd < MIN_SCROLLED * total) {
-        console.log(
-          `\nFAILED at scroll ${speed} ${dir}: the page had scrolled ${row.scrolledAtEnd.toFixed(0)} of ${total.toFixed(0)} px (${((100 * row.scrolledAtEnd) / total).toFixed(1)} %) when the last turn of the wheel was sent, under ${100 * MIN_SCROLLED} %: the wheel did not carry the speed asked (${speed} px/s asked, ${row.pxPerSecond.toFixed(0)} measured), so this pass measures another speed`,
-        );
-        await finish(1);
-      }
-      await tally(page, `scroll ${speed} ${dir}`);
     }
   }
 }
@@ -607,18 +764,28 @@ if (MODES.has("fly")) {
   for (const spec of FLIES) {
     const [ps, id] = spec.split(":");
     for (const cold of [false, true]) {
-      await page.evaluate((q) => window.__pass.jump(q), Number(ps));
-      await page.waitForTimeout(800);
-      await settle(page);
-      if (cold) await page.evaluate(() => window.__pass.clear());
-      const r = await page.evaluate((s) => window.__pass.flyTo(s), id);
-      await page.waitForTimeout(500);
-      const view = await page.evaluate((s) => window.__pass.view(s), id);
-      const back = await page.evaluate(() => window.__pass.flyBack());
-      result.fly.push({ p: Number(ps), id, cold, ...r, view, back });
-      await tally(page, `fly ${id} p ${ps} ${cold ? "cold" : "warm"}`);
-      console.log(
-        `  ${id.padEnd(22)} p ${ps} ${cold ? "cold" : "warm"}: glide ${r.ms.toFixed(0)} ms, her large drawing ready at ${r.readyMs.toFixed(0)} ms, ready at the end: ${r.readyAtEnd}, her truck ${(r.truckPx / S).toFixed(0)} CSS px; back ${back.ms.toFixed(0)} ms`,
+      await step(
+        `fly ${id} p ${ps} ${cold ? "cold" : "warm"}`,
+        POINT_LIMIT,
+        async () => {
+          doing = "moving to the point and waiting for its drawings";
+          await page.evaluate((q) => window.__pass.jump(q), Number(ps));
+          await page.waitForTimeout(800);
+          await settle(page);
+          if (cold) await page.evaluate(() => window.__pass.clear());
+          doing = "flying to her";
+          const r = await page.evaluate((s) => window.__pass.flyTo(s), id);
+          await page.waitForTimeout(500);
+          const view = await page.evaluate((s) => window.__pass.view(s), id);
+          doing = "flying back";
+          const back = await page.evaluate(() => window.__pass.flyBack());
+          result.fly.push({ p: Number(ps), id, cold, ...r, view, back });
+          doing = "counting the drawings";
+          await tally(page, `fly ${id} p ${ps} ${cold ? "cold" : "warm"}`);
+          console.log(
+            `  ${id.padEnd(22)} p ${ps} ${cold ? "cold" : "warm"}: glide ${r.ms.toFixed(0)} ms, her large drawing ready at ${r.readyMs.toFixed(0)} ms, ready at the end: ${r.readyAtEnd}, her truck ${(r.truckPx / S).toFixed(0)} CSS px; back ${back.ms.toFixed(0)} ms`,
+          );
+        },
       );
     }
   }
@@ -637,8 +804,10 @@ $d = ($c.CounterSamples | Where-Object { $_.Path -like '*dedicated*' } | Measure
 $s = ($c.CounterSamples | Where-Object { $_.Path -like '*shared*' } | Measure-Object -Property CookedValue -Sum).Sum
 "$($gpu.ProcessId) $d $s"`;
     void pid;
+    // It blocks this script while it runs, so its own limit: 60 s.
     const outp = execFileSync("powershell", ["-NoProfile", "-Command", ps], {
       encoding: "utf8",
+      timeout: 60_000,
     }).trim();
     if (outp === "none") return null;
     const [gpid, ded, sh] = outp.split(/\s+/);
@@ -654,32 +823,44 @@ $s = ($c.CounterSamples | Where-Object { $_.Path -like '*shared*' } | Measure-Ob
 
 if (MODES.has("vram")) {
   const p = Number(process.env.VRAM_P ?? 0.72);
-  await page.evaluate((q) => window.__pass.jump(q), p);
-  await settle(page);
-  await page.waitForTimeout(1000);
-  const withSprites = gpuProcessMemory();
-  const s = await page.evaluate(() => ({
-    sprites: { ...window.__pass.sprites },
-    gpuMB: window.__pass.stats.gpuMB,
-    primeMs: window.__pass.primeMs?.() ?? 0,
-  }));
-  if (!page.isClosed()) await page.close();
-  const bare = await open("&nosprites");
-  await bare.evaluate((q) => window.__pass.jump(q), p);
-  await bare.waitForTimeout(2500);
-  const without = gpuProcessMemory();
-  const sb = await bare.evaluate(() => window.__pass.stats.gpuMB);
-  result.vram = {
-    p,
-    withSprites,
-    without,
-    chartGpuMB: s.gpuMB,
-    chartGpuMBWithout: sb,
-    sprites: s.sprites,
-  };
-  console.log(
-    `\nvram at p ${p}: the atlas ${s.sprites.atlasMB} MB allocated (written once in ${(s.primeMs ?? 0).toFixed(0)} ms of idle slices at load), cells in use ${s.sprites.cellsUsed.join("/")} (48/96/192/432); the chart's estimate ${s.gpuMB} MB (without the drawings ${sb} MB); the GPU process (Windows counters): with ${withSprites ? JSON.stringify(withSprites) : "-"}, without ${without ? JSON.stringify(without) : "-"}`,
+  const { withSprites, s } = await step(
+    "vram, with the drawings",
+    POINT_LIMIT + 60,
+    async () => {
+      doing = "moving to the point and waiting for its drawings";
+      await page.evaluate((q) => window.__pass.jump(q), p);
+      await settle(page);
+      await page.waitForTimeout(1000);
+      doing = "reading the GPU process's memory (Windows counters)";
+      const withSprites = gpuProcessMemory();
+      const s = await page.evaluate(() => ({
+        sprites: { ...window.__pass.sprites },
+        gpuMB: window.__pass.stats.gpuMB,
+        primeMs: window.__pass.primeMs?.() ?? 0,
+      }));
+      if (!page.isClosed()) await page.close();
+      return { withSprites, s };
+    },
   );
+  const bare = await open("&nosprites");
+  await step("vram, without the drawings", POINT_LIMIT + 60, async () => {
+    await bare.evaluate((q) => window.__pass.jump(q), p);
+    await bare.waitForTimeout(2500);
+    doing = "reading the GPU process's memory (Windows counters)";
+    const without = gpuProcessMemory();
+    const sb = await bare.evaluate(() => window.__pass.stats.gpuMB);
+    result.vram = {
+      p,
+      withSprites,
+      without,
+      chartGpuMB: s.gpuMB,
+      chartGpuMBWithout: sb,
+      sprites: s.sprites,
+    };
+    console.log(
+      `\nvram at p ${p}: the atlas ${s.sprites.atlasMB} MB allocated (written once in ${(s.primeMs ?? 0).toFixed(0)} ms of idle slices at load), cells in use ${s.sprites.cellsUsed.join("/")} (48/96/192/432); the chart's estimate ${s.gpuMB} MB (without the drawings ${sb} MB); the GPU process (Windows counters): with ${withSprites ? JSON.stringify(withSprites) : "-"}, without ${without ? JSON.stringify(without) : "-"}`,
+    );
+  });
 }
 
 if (MODES.has("refuse")) {
@@ -691,23 +872,27 @@ if (MODES.has("refuse")) {
   for (const p of (process.env.REFUSE_POINTS ?? "0.41,0.72")
     .split(",")
     .map(Number)) {
-    await small.evaluate((q) => window.__pass.jump(q), p);
-    await small.waitForTimeout(800);
-    await settle(small);
-    const a = await tally(small, `refuse p ${p}`, false);
-    await small.waitForTimeout(3000);
-    const b = await tally(small, `refuse p ${p}, 3 s on`, false);
-    const s = await small.evaluate(() => ({ ...window.__pass.sprites }));
-    result.refuse.push({ p, a, b, cellsUsed: s.cellsUsed });
-    console.log(
-      `${p.toFixed(2).padStart(5)}: drawn ${a.drawn}, uploads ${a.uploads}, no cell ${a.noCell}, over their cell ${a.overCell}, the painter's errors ${a.painterErrors}, keys refused ${a.refused}; 3 s on: drawn ${b.drawn}, no cell ${b.noCell}; cells ${s.cellsUsed.join("/")}`,
-    );
-    if (b.drawn !== a.drawn || s.queued !== 0 || s.inFlight !== 0) {
+    await step(`refuse p ${p}`, POINT_LIMIT, async () => {
+      await small.evaluate((q) => window.__pass.jump(q), p);
+      await small.waitForTimeout(800);
+      doing = "waiting for the drawings to settle";
+      await settle(small);
+      const a = await tally(small, `refuse p ${p}`, false);
+      doing = "resting three seconds";
+      await small.waitForTimeout(3000);
+      const b = await tally(small, `refuse p ${p}, 3 s on`, false);
+      const s = await small.evaluate(() => ({ ...window.__pass.sprites }));
+      result.refuse.push({ p, a, b, cellsUsed: s.cellsUsed });
       console.log(
-        `\nFAILED at refuse p ${p}: the eye at rest, and ${b.drawn - a.drawn} more drawings drawn in 3 s (queued ${s.queued}, with the workers ${s.inFlight}): a refused drawing is asked for again`,
+        `${p.toFixed(2).padStart(5)}: drawn ${a.drawn}, uploads ${a.uploads}, no cell ${a.noCell}, over their cell ${a.overCell}, the painter's errors ${a.painterErrors}, keys refused ${a.refused}; 3 s on: drawn ${b.drawn}, no cell ${b.noCell}; cells ${s.cellsUsed.join("/")}`,
       );
-      await finish(1);
-    }
+      if (b.drawn !== a.drawn || s.queued !== 0 || s.inFlight !== 0) {
+        console.log(
+          `\nFAILED at refuse p ${p}: the eye at rest, and ${b.drawn - a.drawn} more drawings drawn in 3 s (queued ${s.queued}, with the workers ${s.inFlight}): a refused drawing is asked for again`,
+        );
+        await finish(1);
+      }
+    });
   }
   const last = result.refuse.at(-1);
   if (!last || last.b.noCell === 0) {
@@ -727,61 +912,68 @@ if (MODES.has("lost")) {
   if (!page.isClosed()) await page.close();
   const shots = process.env.LOST_SHOTS;
   const lostPage = await open(`&p=${p}`);
-  await settle(lostPage);
-  await lostPage.waitForTimeout(1000);
-  const s0 = await lostPage.evaluate(() => ({ ...window.__pass.sprites }));
-  if (shots) await lostPage.screenshot({ path: `${shots}/lost-before.png` });
-  const had = await lostPage.evaluate(async () => {
-    const gl = document
-      .querySelector("[data-layer=chart] canvas")
-      ?.getContext("webgl2");
-    const ext = gl?.getExtension("WEBGL_lose_context");
-    if (!ext) return false;
-    ext.loseContext();
-    await new Promise((r) => setTimeout(r, 500));
-    const lost = gl.isContextLost();
-    ext.restoreContext();
-    return lost;
+  await step(`lost p ${p}`, POINT_LIMIT, async () => {
+    doing = "waiting for the drawings to settle";
+    await settle(lostPage);
+    await lostPage.waitForTimeout(1000);
+    const s0 = await lostPage.evaluate(() => ({ ...window.__pass.sprites }));
+    if (shots) await lostPage.screenshot({ path: `${shots}/lost-before.png` });
+    doing = "losing and restoring the context";
+    const had = await lostPage.evaluate(async () => {
+      const gl = document
+        .querySelector("[data-layer=chart] canvas")
+        ?.getContext("webgl2");
+      const ext = gl?.getExtension("WEBGL_lose_context");
+      if (!ext) return false;
+      ext.loseContext();
+      await new Promise((r) => setTimeout(r, 500));
+      const lost = gl.isContextLost();
+      ext.restoreContext();
+      return lost;
+    });
+    await lostPage.waitForTimeout(2500);
+    doing = "waiting for the drawings to come back";
+    await settle(lostPage);
+    await lostPage.waitForTimeout(1000);
+    const s1 = await lostPage.evaluate(() => ({ ...window.__pass.sprites }));
+    if (shots) await lostPage.screenshot({ path: `${shots}/lost-after.png` });
+    result.lost = { p, contextWasLost: had, before: s0, after: s1 };
+    console.log(
+      `${p.toFixed(2).padStart(5)}: the context lost: ${had}; before: ${s0.shown} ships show a drawing, ${s0.ready} drawings on the GPU, uploads ${s0.uploads}; after its return: ${s1.shown} ships show a drawing, ${s1.ready} on the GPU, uploads ${s1.uploads}, still waiting ${s1.waiting}`,
+    );
+    await tally(lostPage, `lost p ${p}`);
+    if (
+      !had ||
+      s0.shown === 0 ||
+      s1.shown !== s0.shown ||
+      s1.uploads - s0.uploads < s1.ready ||
+      s1.ready === 0 ||
+      s1.waiting > 0
+    ) {
+      console.log(
+        `\nFAILED at lost p ${p}: ${!had ? "the context was not lost (the case was not exercised)" : "the drawings did not come back as they were after the context's return"}`,
+      );
+      await finish(1);
+    }
+    await lostPage.close();
   });
-  await lostPage.waitForTimeout(2500);
-  await settle(lostPage);
-  await lostPage.waitForTimeout(1000);
-  const s1 = await lostPage.evaluate(() => ({ ...window.__pass.sprites }));
-  if (shots) await lostPage.screenshot({ path: `${shots}/lost-after.png` });
-  result.lost = { p, contextWasLost: had, before: s0, after: s1 };
-  console.log(
-    `${p.toFixed(2).padStart(5)}: the context lost: ${had}; before: ${s0.shown} ships show a drawing, ${s0.ready} drawings on the GPU, uploads ${s0.uploads}; after its return: ${s1.shown} ships show a drawing, ${s1.ready} on the GPU, uploads ${s1.uploads}, still waiting ${s1.waiting}`,
-  );
-  await tally(lostPage, `lost p ${p}`);
-  if (
-    !had ||
-    s0.shown === 0 ||
-    s1.shown !== s0.shown ||
-    s1.uploads - s0.uploads < s1.ready ||
-    s1.ready === 0 ||
-    s1.waiting > 0
-  ) {
-    console.log(
-      `\nFAILED at lost p ${p}: ${!had ? "the context was not lost (the case was not exercised)" : "the drawings did not come back as they were after the context's return"}`,
-    );
-    await finish(1);
-  }
-  await lostPage.close();
   const bare = await open(`&layers=4000&p=${p}`);
-  await bare.waitForTimeout(2500);
-  const sb = await bare.evaluate(() => ({ ...window.__pass.sprites }));
-  if (shots) await bare.screenshot({ path: `${shots}/lost-no-storage.png` });
-  result.lost.noStorage = sb;
-  console.log(
-    `${p.toFixed(2).padStart(5)}, no storage for the atlas: ${sb.shown} ships show a drawing, ${sb.drawn} drawn, ${sb.queued} asked for (the ships as their glyphs)`,
-  );
-  if (sb.shown !== 0 || sb.drawn !== 0 || sb.queued !== 0) {
+  await step("lost, no storage for the atlas", POINT_LIMIT, async () => {
+    await bare.waitForTimeout(2500);
+    const sb = await bare.evaluate(() => ({ ...window.__pass.sprites }));
+    if (shots) await bare.screenshot({ path: `${shots}/lost-no-storage.png` });
+    result.lost.noStorage = sb;
     console.log(
-      "\nFAILED at lost, no storage: drawings asked for or shown with no atlas to hold them",
+      `${p.toFixed(2).padStart(5)}, no storage for the atlas: ${sb.shown} ships show a drawing, ${sb.drawn} drawn, ${sb.queued} asked for (the ships as their glyphs)`,
     );
-    await finish(1);
-  }
-  await bare.close();
+    if (sb.shown !== 0 || sb.drawn !== 0 || sb.queued !== 0) {
+      console.log(
+        "\nFAILED at lost, no storage: drawings asked for or shown with no atlas to hold them",
+      );
+      await finish(1);
+    }
+    await bare.close();
+  });
 }
 
 if (MODES.has("land")) {
@@ -797,35 +989,38 @@ if (MODES.has("land")) {
     // A thin slice for the uploads (and half of it for the atlas), so the
     // atlas is still being written when the first drawings land.
     const landed = await open(`&noprime&upload=0.5&p=${p}`);
-    await settle(landed);
-    await landed.waitForTimeout(1000);
-    const t = await tally(landed, `land p ${p}`);
-    const s = await landed.evaluate(() => ({ ...window.__pass.sprites }));
-    // What the page shows: the ships meant to show a drawing, and whether
-    // any of them is still an empty quad (a drawing wiped after it went up
-    // would be: ready, its glyph out, nothing in its cell).
-    const shot = await landed.screenshot();
-    result.land.push({
-      p,
-      tally: t,
-      primeWaits: s.primeWaits,
-      shown: s.shown,
-      waiting: s.waiting,
-      ready: s.ready,
-      png: shot.length,
-    });
-    console.log(
-      `${p.toFixed(2).padStart(5)}: drawn ${t.drawn}, uploads ${t.uploads}, frames a drawing waited for the atlas ${s.primeWaits}; ships showing a drawing ${s.shown}, still waiting ${s.waiting}; ready ${s.ready}`,
-    );
-    if (process.env.LAND_SHOTS)
-      await writeFile(`${process.env.LAND_SHOTS}/land-${p}.png`, shot);
-    if (s.primeWaits === 0 || s.uploads === 0 || s.waiting > 0) {
+    await step(`land p ${p}`, POINT_LIMIT, async () => {
+      doing = "waiting for the drawings to settle";
+      await settle(landed);
+      await landed.waitForTimeout(1000);
+      const t = await tally(landed, `land p ${p}`);
+      const s = await landed.evaluate(() => ({ ...window.__pass.sprites }));
+      // What the page shows: the ships meant to show a drawing, and whether
+      // any of them is still an empty quad (a drawing wiped after it went up
+      // would be: ready, its glyph out, nothing in its cell).
+      const shot = await landed.screenshot();
+      result.land.push({
+        p,
+        tally: t,
+        primeWaits: s.primeWaits,
+        shown: s.shown,
+        waiting: s.waiting,
+        ready: s.ready,
+        png: shot.length,
+      });
       console.log(
-        `\nFAILED at land p ${p}: ${s.primeWaits === 0 ? "no drawing waited for the atlas (the case was not exercised)" : s.uploads === 0 ? "no drawing went up" : `${s.waiting} ships still wait for their drawing`}`,
+        `${p.toFixed(2).padStart(5)}: drawn ${t.drawn}, uploads ${t.uploads}, frames a drawing waited for the atlas ${s.primeWaits}; ships showing a drawing ${s.shown}, still waiting ${s.waiting}; ready ${s.ready}`,
       );
-      await finish(1);
-    }
-    await landed.close();
+      if (process.env.LAND_SHOTS)
+        await writeFile(`${process.env.LAND_SHOTS}/land-${p}.png`, shot);
+      if (s.primeWaits === 0 || s.uploads === 0 || s.waiting > 0) {
+        console.log(
+          `\nFAILED at land p ${p}: ${s.primeWaits === 0 ? "no drawing waited for the atlas (the case was not exercised)" : s.uploads === 0 ? "no drawing went up" : `${s.waiting} ships still wait for their drawing`}`,
+        );
+        await finish(1);
+      }
+      await landed.close();
+    });
   }
 }
 

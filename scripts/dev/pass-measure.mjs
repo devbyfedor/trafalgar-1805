@@ -1049,6 +1049,7 @@ if (MODES.has("pixels")) {
   const least = Number(process.env.PIXELS_MIN ?? 0.05);
   const minPx = Number(process.env.PIXELS_PX ?? 24);
   const blind = process.env.PIXELS_BLIND === "1";
+  const remainder = Number(process.env.PIXELS_REMAINDER ?? 0);
   const ends = await step("pixels, the flight's ends", 30, async () => ({
     dpr: await page.evaluate(() => window.devicePixelRatio),
     y0: await page.evaluate(
@@ -1083,9 +1084,17 @@ if (MODES.has("pixels")) {
       await page.waitForTimeout(16);
       clock += Date.now() - t;
       t = Date.now();
-      const due = Math.min(total, (speed * clock) / 1000);
+      let due = Math.min(total, (speed * clock) / 1000);
+      // PIXELS_REMAINDER (0.7): the turn before the last leaves this much
+      // of a pixel unsent, to see the wheel end on it (it did not: below).
+      if (remainder > 0 && sent < total - remainder && due > total - remainder)
+        due = total - remainder;
       const d = due - sent;
-      if (d >= 1) {
+      // (The last turn sends what is left, were it under a pixel, as the
+      // scroll step's wheel does: left unsent, a remainder between half a
+      // pixel and one kept this loop turning until the step's limit, at
+      // 5,572 of 5,573 px in session 58.)
+      if (d >= 1 || (due >= total && d > 0)) {
         await page.mouse.wheel(0, d * ends.dpr);
         sent += d;
       }

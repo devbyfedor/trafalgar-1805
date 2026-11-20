@@ -1,0 +1,21 @@
+The pass script's step by pixels: its wheel stood at its last pixel (session 58: "5,572 of 5,573 px" until the step's limit).
+Session 59, 20 November 2026. The production build of d60feae (jZyX1DHrZFbxM6oKLS8kd) on 127.0.0.1:4180, served.mjs OK before. 1280x720 at 1.5. A check, not a measurement.
+The cause: the last turn of the wheel was sent only if it was a pixel or more; a remainder between half a pixel and one was never sent, and the loop turned until the limit.
+PIXELS_REMAINDER=0.7 makes the turn before the last leave 0.7 px (the case itself); LIMITS=0.25 shortens the step's limit to 62 s.
+  PAGE=/ EXTRA="&morning=scene" MODE=pixels FROM=0.52 TO=0.95 ALLOW_NO_CELL=1 PIXELS_REMAINDER=0.7 LIMITS=0.25 node scripts/dev/pass-measure.mjs out.json
+First the script with the old loop (a copy with the one line as it was), then the script as it is now. Before both, one run of the new loop with no remainder forced (41 ships judged, exit 0).
+--- the old loop, the remainder 0.7 px, limits x0.25 ---
+build jZyX1DHrZFbxM6oKLS8kd at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0; headless Chromium: a late frame is a tick over 25 ms after the last by the page's own clock, not by a screen's refresh
+
+FAILED at pixels 800 fwd: the step did not end in 62 s (its limit) and was stopped; it was turning the wheel (5572 of 5573 px sent, 137 frames read)
+  the page: {"ready":true,"p":0.9499228395061728,"scrollY":39959,"hidden":false,"lenisStopped":false,"recording":false,"sprites":{"queued":0,"inFlight":0,"pending":0,"drawn":341,"uploads":341}}
+exit 1
+--- the new loop, the same ---
+build jZyX1DHrZFbxM6oKLS8kd at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0; headless Chromium: a late frame is a tick over 25 ms after the last by the page's own clock, not by a screen's refresh
+
+pixels: 18 frames of a pass at 800 px/s read back with the drawings' layer and without: 52 drawn ships judged (of 92 in the frames; her truck 24 device px or more, her box in the frame), the layer changed at least 55 % of a ship's box (median 98 %; the least allowed 5 %); ships the record calls drawn with nothing on screen: 0
+
+drawings counted at 1 steps: every one drawn is on the GPU, waiting for its upload or cleared by the measurement
+exit 0
+22:29:00
+

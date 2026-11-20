@@ -1,0 +1,17 @@
+Session 60, item 3: on the rise over the wear, which screens show no ship's drawing (every ship her glyph). Production build ZvE0WoKz58VWJD942LM2i of c01e53f, served.mjs OK; .claude/s60/glyph-rise.mjs (a jump to each screen, the drawings settled, each ship's drawAlpha). First 1280x720 at 1.5, then 2560x1440 at 1.
+length 18 screens, 73 ships
+screen 5.70 clock 7.847: drawings shown 1 (belleisle 1.00 47px), the largest truck of a laid glyph 16.5 CSS px (device px: 24.8)
+screen 5.75 clock 7.863: drawings shown 0 (), the largest truck of a laid glyph 12.8 CSS px (device px: 19.2)
+screen 5.80 clock 7.881: drawings shown 0 (), the largest truck of a laid glyph 13.8 CSS px (device px: 20.7)
+screen 5.85 clock 7.903: drawings shown 0 (), the largest truck of a laid glyph 15.0 CSS px (device px: 22.5)
+screen 5.90 clock 7.930: drawings shown 0 (), the largest truck of a laid glyph 16.7 CSS px (device px: 25.1)
+screen 5.95 clock 7.962: drawings shown 0 (), the largest truck of a laid glyph 18.2 CSS px (device px: 27.3)
+screen 6.00 clock 8.000: drawings shown 0 (), the largest truck of a laid glyph 19.2 CSS px (device px: 28.8)
+length 18 screens, 73 ships
+screen 5.75 clock 7.863: drawings shown 0 (), the largest truck of a laid glyph 12.8 CSS px (device px: 12.8)
+screen 5.80 clock 7.881: drawings shown 0 (), the largest truck of a laid glyph 13.8 CSS px (device px: 13.8)
+screen 5.85 clock 7.903: drawings shown 0 (), the largest truck of a laid glyph 15.1 CSS px (device px: 15.1)
+screen 5.90 clock 7.930: drawings shown 0 (), the largest truck of a laid glyph 16.7 CSS px (device px: 16.7)
+screen 5.95 clock 7.962: drawings shown 0 (), the largest truck of a laid glyph 18.2 CSS px (device px: 18.2)
+
+On the build of 884089a (before the change), 1280x720 at 1.5, screens 4.8 to 7.2: drawings shown at 4.8 to 5.7 (5, 4, 4, 3, 4, 3, 5, 5, 5, 1), none from 5.8 to 7.2; 2560x1440 at 1, 5.6 to 6.3: none from 5.75 to 5.95, one or two from 6.0 (the Principe de Asturias, the Algésiras, the Achille, the Berwick, the Argonaute).

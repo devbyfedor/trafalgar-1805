@@ -1919,6 +1919,31 @@ export class ShipSprites implements ChartLayer {
           ready = true;
         }
       }
+      // And a ship well past the handover (twice its end) that still has
+      // nothing keeps what she showed, however far the eye has gone round
+      // her, as a close-up's own ship does: without it she was handed back
+      // to her glyph, and a drawing goes out at its glyph's size, so the
+      // Bucentaure, 278 px tall as the eye rounded the Santísima
+      // Trinidad's bow, was drawn down to 84 px and grew again when her
+      // new bearing's drawings came (25 jerks of size in one pass, and a
+      // ship "drawn at 0.35 of her own" in the pass script's words; seen
+      // in part 3's records too, at 0.45).
+      if (
+        !ready &&
+        big &&
+        own >= 2 * hB &&
+        this.drawAlpha[i] > 0.001 &&
+        this.kept(i)
+      ) {
+        for (let k = 0; k < 4; k++) {
+          this.refs[k] = this.curRefs[i * 4 + k];
+          this.w4[k] = this.curW[i * 4 + k];
+        }
+        refs = this.refs;
+        w = this.w4;
+        id = HELD;
+        ready = true;
+      }
       // One crossing at a time (review 1.15): a new choice waits until the
       // crossing under way is done, she keeping what she shows meanwhile (a
       // third of a second at most). Cut short, a crossing let go in one

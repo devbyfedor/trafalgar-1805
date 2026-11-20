@@ -71,7 +71,9 @@ const toStart = async () => {
 await toStart();
 await page.mouse.move(W / 2, H / 2);
 if (process.env.WARM === "1") {
-  await wheel(y0, y1);
+  // (Not past the join: scene 3's own frames would make the layers.)
+  const hold = await page.evaluate(() => window.__fleets.scrollFor(0.03));
+  await wheel(y0, Math.min(y1, hold));
   await toStart();
   if (process.env.ARM !== "0")
     await page.evaluate(() => window.__fleets.setApproach());

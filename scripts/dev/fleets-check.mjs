@@ -14,7 +14,7 @@
 //     The closing card after the scene: the page's end.
 // BASE (http://127.0.0.1:3000), W, H, S (1280, 720, 1.5), QUALITY (0),
 // QUERY (more of the page's query).
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
@@ -221,10 +221,6 @@ if (mode === "join") {
   );
   console.log(
     `past the join, where scene 3's director takes the frame up (its first frame, then the camera leaving), the chart's pixels against scene 2's last frame at one clock: ${after.map(([s, d]) => `${s}: ${d}`).join(", ")}`,
-  );
-  await writeFile(
-    path.join(outDir, "join.json"),
-    JSON.stringify({ buildId, join, before, rows, chart, after }, null, 1),
   );
 }
 

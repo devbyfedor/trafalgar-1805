@@ -317,7 +317,8 @@ export function FleetPassLab() {
             rec[o + 3] = sprites.stats.frameUploadMs;
             for (let i = 0; i < n; i++) {
               const r = o + REC_HEAD + i * REC_SHIP;
-              rec[r] = glyphs.drawn.alpha[i];
+              // Her glyph as it shows: what the layout laid, under her drawing's veil.
+              rec[r] = glyphs.drawn.alpha[i] * sprites.glyphAlpha[i];
               rec[r + 1] = sprites.drawAlpha[i];
               rec[r + 2] = sprites.dispX[i];
               rec[r + 3] = sprites.dispY[i];
@@ -630,7 +631,8 @@ export function FleetPassLab() {
             return {
               ...sprites.viewInfo(i),
               drawAlpha: sprites.drawAlpha[i],
-              glyphAlpha: glyphs.drawn.alpha[i],
+              glyphAlpha: glyphs.drawn.alpha[i] * sprites.glyphAlpha[i],
+              layoutAlpha: glyphs.drawn.alpha[i],
               dispTruck: sprites.dispTruck[i],
               shownKey: sprites.shownKey(i),
               fineKey: sprites.fineKeyAt(i, chart.eye, 40),
@@ -769,7 +771,9 @@ declare global {
         bearing: number;
         truckPx: number;
         drawAlpha: number;
+        /** Her glyph as it shows, and as the layout laid it (`drawn.alpha`, which her drawing must leave alone). */
         glyphAlpha: number;
+        layoutAlpha: number;
         dispTruck: number;
         shownKey: number;
         fineKey: number;

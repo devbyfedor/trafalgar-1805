@@ -394,6 +394,14 @@ export class Glyphs implements ChartLayer {
   readonly atlas: GlyphAtlas;
   readonly intent: GlyphIntent;
   readonly drawn: GlyphDrawn;
+  /**
+   * Per mark, the share of its drawn alpha that shows, or null (all of it:
+   * scene 2). Another layer that draws a ship over her glyph (scene 3's
+   * drawings) takes the glyph out through this, each frame before this
+   * layer's update, so `drawn` stays what the layout laid and its other
+   * readers still see the ship as shown.
+   */
+  veil: Float32Array | null = null;
   /** Per mark, the side's index (0 british, 1 combined). */
   readonly side: Uint8Array;
   private readonly attrs: Record<AttributeName, InstancedBufferAttribute>;
@@ -705,6 +713,7 @@ export class Glyphs implements ChartLayer {
     const pos = this.attrs.iPos.array as Float32Array;
     const style = this.attrs.iStyle.array as Float32Array;
     const form = this.attrs.iForm.array as Float32Array;
+    const veil = this.veil;
     for (let i = 0; i < n; i++) {
       const k = order[i];
       const o = i * 4;
@@ -714,7 +723,7 @@ export class Glyphs implements ChartLayer {
       pos[o + 3] = d.height[k];
       style[o] = it.cell[k];
       style[o + 1] = this.side[k];
-      style[o + 2] = d.alpha[k];
+      style[o + 2] = veil ? d.alpha[k] * veil[k] : d.alpha[k];
       style[o + 3] = it.wake[k];
       form[o] = it.cell2[k];
       form[o + 1] = it.turn[k];

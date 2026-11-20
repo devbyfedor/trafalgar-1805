@@ -325,6 +325,8 @@ export class ShipSprites implements ChartLayer {
   private ships: SpriteShip[] = [];
   private readonly lookOf: Int32Array;
   private readonly truckM: Float32Array;
+  /** Per ship: her size against her drawing's (`SpriteShip.scale`). */
+  private readonly scaleOf: Float32Array;
   private readonly views: View[];
   private readonly scratch = newView();
   /** The depression step each ship's drawing shows, the one it leaves, and the crossing (0 to 2). */
@@ -455,6 +457,7 @@ export class ShipSprites implements ChartLayer {
     this.complete = new Uint8Array(MAX_SHIPS);
     this.lookOf = new Int32Array(MAX_SHIPS);
     this.truckM = new Float32Array(MAX_SHIPS);
+    this.scaleOf = new Float32Array(MAX_SHIPS).fill(1);
     this.depShown = new Int32Array(MAX_SHIPS).fill(-1);
     this.shownId = new Float64Array(MAX_SHIPS).fill(Number.NaN);
     this.curRefs = new Array(MAX_SHIPS * 4).fill(null);
@@ -580,6 +583,7 @@ export class ShipSprites implements ChartLayer {
     for (let i = 0; i < this.ships.length; i++) {
       const info = reg.byShip.get(this.ships[i].id);
       this.lookOf[i] = info ? info.index : -1;
+      this.scaleOf[i] = this.ships[i].scale;
       this.truckM[i] = (info?.truck ?? 50) * this.ships[i].scale;
     }
     this.stats.ships = this.ships.length;
@@ -589,9 +593,11 @@ export class ShipSprites implements ChartLayer {
    * Scene 2's glyphs of these ships (`marks[i]` the mark of ship i, or -1;
    * `types[i]` its glyph type): each drawing comes in at its glyph's place
    * and scale (its waterline, and its trucks where the glyph's ink tops),
-   * and its glyph's drawn alpha is multiplied by `glyphAlpha` each frame.
-   * Its update must come after the glyph layout's and before the glyphs'
-   * (`chart.add` order), so the glyph shows this frame what it decides.
+   * and its glyph shows `glyphAlpha` of what the layout laid, each frame,
+   * through the glyph layer's veil (`Glyphs.veil`; the layout's data are
+   * not touched). Its update must come after the glyph layout's and before
+   * the glyphs' (`chart.add` order), so the glyph shows this frame what it
+   * decides.
    */
   linkGlyphs(
     glyphs: Glyphs,
@@ -599,6 +605,7 @@ export class ShipSprites implements ChartLayer {
     types: readonly string[],
   ): void {
     this.link = { glyphs, marks };
+    glyphs.veil = new Float32Array(glyphs.drawn.alpha.length).fill(1);
     for (let i = 0; i < Math.min(MAX_SHIPS, types.length); i++)
       this.topOf[i] = glyphs.atlas.extents.get(types[i])?.top ?? 0.8;
   }
@@ -1116,10 +1123,7 @@ export class ShipSprites implements ChartLayer {
       this.glyphShown[i] = this.glyphAlpha[i];
       if (link) {
         const m = link.marks[i];
-        if (m >= 0) {
-          this.layoutAlpha[i] = link.glyphs.drawn.alpha[m];
-          link.glyphs.drawn.alpha[m] *= this.glyphAlpha[i];
-        }
+        if (m >= 0) this.layoutAlpha[i] = link.glyphs.drawn.alpha[m];
       }
       this.dispX[i] = ax;
       this.dispY[i] = ay;
@@ -1163,6 +1167,11 @@ export class ShipSprites implements ChartLayer {
       const hz = v.depth / frame.hazeVisibility;
       this.hazeAlpha[i] = Math.exp(-hz * hz);
       const alpha = this.drawAlpha[i] * this.hazeAlpha[i];
+      // Her quad in screen px a metre of her drawing: a ship smaller than her
+      // drawing's type (the Thémis, 0.9 of the French frigate) is drawn that
+      // much smaller, as her own truck's height on screen already is
+      // (review 1.14: she was drawn the type's size, 11 % too large).
+      const sQuad = sDisp * this.scaleOf[i];
       if (this.fade[i] < 2) {
         this.fade[i] = Math.min(2, this.fade[i] + dt * 6);
         const f = this.fade[i];
@@ -1174,7 +1183,7 @@ export class ShipSprites implements ChartLayer {
             quads,
             ax,
             ay,
-            sDisp,
+            sQuad,
             this.oldW,
             this.oldRefs,
             alpha * share,
@@ -1183,14 +1192,23 @@ export class ShipSprites implements ChartLayer {
           bare *= 1 - share * this.quadW;
         }
         const share = smooth(0, 1, Math.min(1, f));
-        quads = this.writeQuad(quads, ax, ay, sDisp, w, refs, alpha * share, 0);
+        quads = this.writeQuad(quads, ax, ay, sQuad, w, refs, alpha * share, 0);
         bare *= 1 - share * this.quadW;
         this.drawnAlpha[i] = this.drawAlpha[i] * (1 - bare);
       } else {
-        quads = this.writeQuad(quads, ax, ay, sDisp, w, refs, alpha, 0);
+        quads = this.writeQuad(quads, ax, ay, sQuad, w, refs, alpha, 0);
         this.drawnAlpha[i] = this.drawAlpha[i] * this.quadW;
       }
     }
+    // Scene 2's glyphs go out under the drawings through the glyph layer's
+    // own veil, never by changing what the layout laid (`drawn.alpha`,
+    // which the fleets' labels and scene 2's checks read: review 1.12).
+    const veil = link?.glyphs.veil;
+    if (link && veil)
+      for (let i = 0; i < this.ships.length; i++) {
+        const m = link.marks[i];
+        if (m >= 0) veil[m] = this.glyphAlpha[i];
+      }
     this.geometry.instanceCount = quads;
     for (const at of this.attrs) {
       at.clearUpdateRanges();
@@ -1597,6 +1615,8 @@ export class ShipSprites implements ChartLayer {
   }
 
   dispose(): void {
+    // The glyphs show whole again.
+    if (this.link) this.link.glyphs.veil = null;
     this.pool.dispose();
     this.atlas.dispose();
     this.geometry.dispose();

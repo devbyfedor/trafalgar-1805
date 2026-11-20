@@ -1992,7 +1992,16 @@ export class ShipSprites implements ChartLayer {
         quads = this.writeQuad(quads, ax, ay, sQuad, w, refs, below, 0);
         this.drawnAlpha[i] = this.drawAlpha[i] * this.quadW;
       }
-      if (wideShown > 0.002)
+      // (The whole is not drawn where the part, wholly in, covers all the
+      // screen shows of it: the closest frame, where it would be a second
+      // quad the screen's size for nothing.)
+      if (
+        wideShown > 0.002 &&
+        !(
+          partShown >= 0.999 &&
+          this.partCovers(ax, ay, sQuad, frame.width, frame.height)
+        )
+      )
         quads = this.writeLarge(
           quads,
           ax,
@@ -2348,6 +2357,41 @@ export class ShipSprites implements ChartLayer {
     this.aAlpha[q] = alpha;
     this.aMode[q] = this.mode;
     return q + 1;
+  }
+
+  /**
+   * Does the large drawing's part, within its soft edge, cover all that
+   * the screen shows of the whole of her? (Where the part ends at her own
+   * box's edge, as the whole does, there is nothing beyond it.)
+   */
+  private partCovers(
+    sx: number,
+    sy: number,
+    s: number,
+    width: number,
+    height: number,
+  ): boolean {
+    const [whole, part] = this.large.levels;
+    const a = whole.tex;
+    const b = part.tex;
+    const ta = a.k / s;
+    const tb = b.k / s;
+    const soft = 2 * Math.max(1, this.large.feather / tb);
+    const near = 6;
+    const al = sx - a.ox / ta;
+    const at = sy - a.oy / ta;
+    const ar = sx + (a.w - a.ox) / ta;
+    const ab = sy + (a.h - a.oy) / ta;
+    const bl = sx - b.ox / tb;
+    const bt = sy - b.oy / tb;
+    const br = sx + (b.w - b.ox) / tb;
+    const bb = sy + (b.h - b.oy) / tb;
+    return (
+      (Math.abs(bl - al) < near || bl + soft <= Math.max(0, al)) &&
+      (Math.abs(bt - at) < near || bt + soft <= Math.max(0, at)) &&
+      (Math.abs(br - ar) < near || br - soft >= Math.min(width, ar)) &&
+      (Math.abs(bb - ab) < near || bb - soft >= Math.min(height, ab))
+    );
   }
 
   /**

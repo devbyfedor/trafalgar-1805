@@ -85,6 +85,12 @@ const W = Number(process.env.W ?? 1280);
 const H = Number(process.env.H ?? 720);
 const S = Number(process.env.S ?? 1.5);
 const QUALITY = process.env.QUALITY ?? "0";
+// The page measured: the fleet pass lab, or with PAGE=/ the site itself,
+// where scene 3 gives the same hooks (src/scenes/03-fleets/hooks.ts: p 0 is
+// scene 2's last frame, 1 the scene's end, under 0 that far back into
+// scene 2) and its record carries the clock's share of the morning, so
+// EXTRA="&morning=scene" reckons the paths' own bend there too.
+const PAGE = process.env.PAGE ?? "/lab/fleet-pass/";
 const MODES = new Set(
   (process.env.MODE ?? "bench,prep,scroll,pixels,fly,vram").split(","),
 );
@@ -375,7 +381,7 @@ async function open(extra = "") {
       });
       doing = "loading the page";
       await page.goto(
-        `${base}/lab/fleet-pass/?quality=${QUALITY}${process.env.EXTRA ?? ""}${extra}`,
+        `${base}${PAGE}?quality=${QUALITY}${process.env.EXTRA ?? ""}${extra}`,
       );
       doing = "waiting for the lab to be ready (window.__pass.ready)";
       await page.waitForFunction(() => window.__pass?.ready === true, null, {

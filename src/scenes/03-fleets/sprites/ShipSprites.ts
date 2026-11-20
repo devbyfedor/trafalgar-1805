@@ -825,7 +825,10 @@ export class ShipSprites implements ChartLayer {
    * where they will be then (`x`, `y` world km, `heading` degrees, in the
    * ships' order) and, with `states`, in the hour each will show (an index
    * of STATES). Nothing of the layer's own state changes: each ship is put
-   * there for the reckoning and back.
+   * there for the reckoning and back. `lean`: only each ship's one main
+   * drawing there (a far point of the plan: the whole set of every point
+   * ahead is more than the atlas holds, and the drawings then pushed each
+   * other out before they were shown).
    */
   prefetchAt(
     eye: Vector3,
@@ -836,6 +839,7 @@ export class ShipSprites implements ChartLayer {
     y: ArrayLike<number>,
     heading: ArrayLike<number>,
     states?: ArrayLike<number>,
+    lean = false,
   ): void {
     const v = this.scratch;
     const d = this.dir.subVectors(target, eye).normalize();
@@ -861,8 +865,22 @@ export class ShipSprites implements ChartLayer {
       sh.heading = heading[i];
       if (states) this.stateWant[i] = states[i];
       this.viewOf(i, eye, pxPerRadian, null, v);
-      if (v.truckPx >= this.options.handover[0] * 0.8)
-        this.wantView(i, v, v.dep, 1000 * rank - v.truckPx);
+      if (v.truckPx >= this.options.handover[0] * 0.8) {
+        if (lean)
+          // The one drawing she will show most of: the nearer bearing, at
+          // the size under her own.
+          this.want(
+            this.keyOf(
+              i,
+              v.hdg,
+              binUnits(v.wb > 0.5 ? v.b1 : v.b0),
+              v.dep,
+              v.c0,
+            ),
+            1000 * rank - v.truckPx,
+          );
+        else this.wantView(i, v, v.dep, 1000 * rank - v.truckPx);
+      }
       sh.x = x0;
       sh.y = y0;
       sh.heading = h0;

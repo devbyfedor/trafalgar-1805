@@ -57,9 +57,22 @@ const LATITUDE = 36.15;
 const SEA_ORIGIN: readonly [number, number] = [-6.35, 36.13];
 /** Scene 2's p from which scene 3 makes ready: its last two screens and a half. */
 export const APPROACH_P = 0.915;
-/** The plan ahead: points of the scroll asked for, their spacing and how far they reach, screens. */
-const PLAN_POINTS = 12;
-const PLAN_STEP = 0.16;
+/**
+ * The plan ahead: the points of the scroll asked for and their spacing,
+ * screens (1.4 screens in all: about a second and a quarter of a reader's
+ * 800 px a second at 1280x720). The first PLAN_FULL points are asked for
+ * whole (both bearings about each ship's, both sizes about hers); the rest
+ * lean, one drawing a ship (`ShipSprites.prefetchAt`): twelve points whole
+ * asked for more than the atlas holds at a size (96 and 48 cells), and the
+ * drawings pushed each other out before they were shown (in a pass at 800
+ * px a second all 873 drawn were given up again, and 31 % of the large
+ * ships' frames showed glyphs). With over PLAN_BUSY drawings waiting only
+ * the whole points are asked for.
+ */
+const PLAN_POINTS = 8;
+const PLAN_FULL = 2;
+const PLAN_STEP = 0.175;
+const PLAN_BUSY = 90;
 /** The stretch of scroll after the join over which the gates open, screens. */
 const GATES_OPEN = 0.5;
 
@@ -284,8 +297,10 @@ export class FleetsDirector implements FleetsTakeover {
   private plan(): void {
     const sprites = this.sprites;
     if (!sprites || this.made !== "made") return;
+    const busy = sprites.stats.queued > PLAN_BUSY;
     for (let k = 1; k <= PLAN_POINTS + 1; k++) {
       const back = k > PLAN_POINTS;
+      if (busy && k > PLAN_FULL) break;
       const s = this.screens + (back ? -this.dir : this.dir * k) * PLAN_STEP;
       if (s <= FLEETS_BEATS.join[1] || s > FLEETS_LENGTH) continue;
       const clock = fleetsClock(s);
@@ -312,6 +327,7 @@ export class FleetsDirector implements FleetsTakeover {
         this.aheadY,
         places.heading,
         this.aheadState,
+        k > PLAN_FULL,
       );
     }
   }

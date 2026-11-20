@@ -207,7 +207,9 @@ if (mode === "join") {
   );
   // The page's first frames of scene 3 and the chart's own within the
   // join must be scene 2's to the pixel.
-  if (rows.some((r) => r.n !== 0) || chart.some(([, d]) => d !== 0))
+  // (The chart read back twice the same way differs from itself in a pixel
+  // now and then, scene 2's own: the join may differ by no more.)
+  if (rows.some((r) => r.n !== 0) || chart.some(([, d]) => d > ownNoise))
     failed = true;
   // Past the join's hold: how the frame moves on from it (not a failure:
   // the camera has left).

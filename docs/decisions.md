@@ -2311,3 +2311,28 @@ After the owner's "да" (19:07), on a quiet machine (the serve process alone, n
 - **The join and scenes 1 and 2** (`fleets-check.mjs join`): the page's frames at scene 2's end and 1, 3 and 40 px into scene 3 are the same to the pixel, and back at scene 2's end 0 pixels differ, in both runs (`ce30a89` and, the one repeat the owner's rule allows, `3160f92`). **The script exits 1 in both:** of its eight readings of the chart's own pixels, scene 2's last frame against scene 3's frame in the join at one clock, two differ by one pixel (of 2,073,600) in the first run and one in the second, at other screens each time (0.2 and 0.6; 0.3). Session 57 read 0 in all. A control on the base (`ede3dbc`, two runs, `a4p3-check-join-base-ede3dbc-*.txt`) reads 0 in all sixteen and, in one of the two, **one pixel between scene 2's own last frame and itself drawn again the same way**: a pixel of scene 2's frame wanders from one drawing to the next at one clock before this session's changes too. So it is read as scene 2's own, which the script counts where it falls; not proven (the base's sixteen readings of the join are clean, this session's sixteen have three). Nothing in scene 2's or scene 1's code is changed (`git diff ede3dbc --stat` names no file of theirs but `scenes/handoff.ts`, the scene's length). `look-diff.mjs` on scene 2 was not run (A5's).
 - **The builds.** The pass, the scroll check, the frames and the first contrast run are of `ce30a89`; the last commit's code differs from it by the chapter marker's scrim through the close-ups (a style on the page, not the chart) and by comments.
 - **The scroll check's own late frames** (`fleets-closeups.mjs scroll`, which records in the page frame by frame): its first pass of a run (300 px/s forward, begun at once after a jump into the plan's view) had 5 to 12 frames of 26 to 87 ms about screens 8.8 to 9.9 in every run, and its later passes none or one to four of 26 to 28 ms. The pass script, on the same builds and the same stretch, has none in any pass. So they are read as that script's start after a jump, not as the large drawing's making; part 4's measurement on a quiet machine settles it.
+
+## Scene 3, stage A, A4 part 4, first half: the hardest items (session 59, 20 November 2026, late evening)
+
+**The owner's answers on part 3 (his message of 20 November 2026).**
+- **The beats' captions as corrected are approved, with one edit.** In the approach's, "the Victory on its centre" reads as the centre of the Santa Ana: it is to be "the Victory on the centre of the line".
+- **The Santísima Trinidad's caption is approved as it stands.**
+- **The Victory's caption loses "the Nelson chequer".** By `history-notes.md` ("Paint", "The name") it is a modern name: in 1805 the phrase was "a la Nelson", and the captains painted so by Nelson's liking, without an order.
+- **The Victory's figurehead is to be drawn again by the research** (the crowned royal arms held by two cupids: `history-notes.md`, "HMS Victory as of October 1805", Bow), in a day session of its own, after he has looked at the whole scene.
+- **Who changes the words and when:** the night session (part 4's second half) makes the two edits to the captions. This session touches neither the captions nor the figurehead (`content.ts` is as session 58 left it).
+- **The way round the Santísima Trinidad's bow stays for now:** he decides when he looks at the whole scene.
+- **The narrowing lens is accepted.** If the review is mended, the narrowing itself is not to be taken out.
+
+**The plan changed again, to end stage A sooner (the same message).**
+- **Part 4 is in two.** This session: only the hardest items (below). At night, a session of its own: the rest of part 4's plan (the drawings' light, the caption card in the plan's view, the quality's steps, the join's wandering pixel, the closing measurements and the beats' screenshots), the captions by the answers above, and every measurement on a quiet machine.
+- **In the morning** he looks at the whole scene.
+- **Then a day session:** the Victory's figurehead by the research, his edits after the look, and what is left.
+- **Then stage A's review, and A5 at night.**
+
+**This session's items, in his order, each its own commit, each proven on the production build confirmed by `served.mjs` with figures before and after** (the frame times are for finding causes: a diagnosis, not the closing measurement, which is the night's):
+1. the pass script's step by pixels, whose wheel stood at its last pixel;
+2. the late frame of 33 ms at the end of the approved scene 2, where the atlas's storage is asked for: 0 late frames and 0 long tasks in scene 2's last stretch (`fleets-late.mjs`);
+3. part 3's regressions in the review, mended before the merge: the share of frames in which a large ship is still her glyph (at most 5 % and 0.3 s at 300 and 800 px/s both ways, and no worse than before part 3), the jerks of size (0 by the threshold of 0.05), the atlas's refusals at the largest size (none at his laptop's size), the closest frame's sharp part ready before the camera comes at 800 px/s;
+4. the pass back worse than the pass forward (more glyphs, the GPU's 16.5 ms on the way down, two late frames once): the cause, not noise; and room for the GPU on the way down forward (11.1 ms against the limit of 11).
+
+**Not allowed:** to change the ships' drawings or the sea; to change scenes 1 and 2; to lower a check's threshold; to run subagents.

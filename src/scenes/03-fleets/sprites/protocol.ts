@@ -31,6 +31,8 @@ export interface PaintReply {
   job: number;
   ok: boolean;
   error?: string;
+  /** Not drawn: its box is larger than its size's cell (`paint.ts`). */
+  over?: boolean;
   /** RGBA, premultiplied by alpha, w × h, rows top down. */
   pixels?: ArrayBuffer;
   w: number;

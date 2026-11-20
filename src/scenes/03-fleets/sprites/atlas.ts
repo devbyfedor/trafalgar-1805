@@ -1,12 +1,15 @@
 import { ExternalTexture, type WebGLRenderer } from "three";
+import { ATLAS, CELLS } from "./cells";
 
 /**
  * The ships' drawings on the GPU: one array texture of 2048 × 2048 layers,
  * each layer cut into equal cells for one size of drawing (the main
  * truck's height: 48, 96 and 192 device px for the pass, 432 for the
- * fly-to). A cell is as large as the largest drawing of its size (session
- * 50's bench: 109 × 75, 213 × 145, 421 × 286 px at most), so a drawing
- * always fits and a cell is freed and reused whole. A layer is given to a
+ * fly-to). A cell holds the largest drawing of its size: its own box
+ * (`look/draw.ts`, `frameOf`), which at every look, state, heading,
+ * depression and bearing takes at most 0.78 of the cell's width and 0.88
+ * of its height (tests/unit/sprite-cells.test.ts), so a drawing always
+ * fits and a cell is freed and reused whole. A layer is given to a
  * size when that size first needs room, so only the layers in use cost
  * memory... once allocated: the texture's storage is fixed at its making
  * (`texStorage3D`), and that is the video memory reported (`bytes`).
@@ -16,21 +19,7 @@ import { ExternalTexture, type WebGLRenderer } from "three";
  * `upload` only within its slice of the frame.
  */
 
-export const ATLAS = 2048;
-
-export interface CellSize {
-  /** The main truck's height drawn, device px. */
-  px: number;
-  w: number;
-  h: number;
-}
-
-export const CELLS: readonly CellSize[] = [
-  { px: 48, w: 120, h: 84 },
-  { px: 96, w: 232, h: 160 },
-  { px: 192, w: 456, h: 312 },
-  { px: 432, w: 1024, h: 680 },
-];
+export { ATLAS, CELLS, type CellSize } from "./cells";
 
 export interface Cell {
   id: number;

@@ -58,6 +58,9 @@ const BELLY: Partial<Record<YardId, number>> = {
 
 const v3 = (p: readonly [number, number], z = 0): V3 => [p[0], p[1], z];
 
+/** What the rig's reach is computed from: a drawing's givens, without its canvas. */
+export type Reach = Pick<Gfx, "hull" | "moment" | "type" | "wind">;
+
 interface YardPlace {
   spec: YardSpec;
   centre: V3;
@@ -83,7 +86,7 @@ interface MastPlace {
  * its yards braced aback together, so a topsail and the yard that holds its
  * sheets never twist apart.
  */
-function braceOf(g: Gfx, mast: MastId, _yard: YardId): number {
+function braceOf(g: Reach, mast: MastId, _yard: YardId): number {
   const base = g.moment.brace[mast];
   const aback = Object.entries(g.moment.square).some(
     ([key, st]) => key.startsWith(`${mast}.`) && st?.aback,
@@ -91,11 +94,11 @@ function braceOf(g: Gfx, mast: MastId, _yard: YardId): number {
   return aback ? -base * 0.35 : base;
 }
 
-function stateOf(g: Gfx, mast: MastId, yard: YardId): SquareState {
+function stateOf(g: Reach, mast: MastId, yard: YardId): SquareState {
   return g.moment.square[`${mast}.${yard}`] ?? { set: true };
 }
 
-function places(g: Gfx): MastPlace[] {
+function places(g: Reach): MastPlace[] {
   const rig = buildRig(g.hull.spec);
   const out: MastPlace[] = [];
   for (const m of g.hull.spec.rig.masts) {
@@ -741,7 +744,7 @@ function studding(g: Gfx, masts: MastPlace[]): void {
 
 // ---- Headsails and the spanker ------------------------------------------------
 
-function leeSide(g: Gfx): 1 | -1 {
+function leeSide(g: Reach): 1 | -1 {
   return g.wind[2] >= 0 ? 1 : -1;
 }
 
@@ -997,6 +1000,210 @@ function gaffSails(g: Gfx, masts: MastPlace[]): SpankerPlace | null {
     }
   }
   return last;
+}
+
+// ---- The rig's reach ----------------------------------------------------------
+
+/**
+ * The points that bound the rig as it is drawn, ship space: each mast's
+ * truck over its own mast, each yard's two arms as braced, the studding
+ * sails and their booms where the moment sets them, the bowsprit's spars,
+ * the headsails' clews, the spanker's (or the gaff sails') gaff and boom
+ * as eased to leeward, and each flag's cloth as it streams. The drawing's
+ * box in the atlas is cut by these (`draw.ts`, `reachOf`), so they follow
+ * the parts above number for number: a part moved there is moved here, and
+ * scripts/dev/sprite-crop-check.mjs shows whether any ink falls outside.
+ */
+export function rigReach(g: Reach): V3[] {
+  const pts: V3[] = [];
+  const spec = g.hull.spec;
+  const masts = places(g);
+  const rig = buildRig(spec);
+  const lee = leeSide(g);
+  for (const m of masts) {
+    pts.push(v3(m.lay.lowerAt(m.spec.deckY)));
+    pts.push(v3(m.lay.topgallantAt(m.spec.truckY)));
+    for (const y of m.yards) {
+      pts.push(add(y.centre, mul(y.s, y.half)));
+      pts.push(add(y.centre, mul(y.s, -y.half)));
+    }
+  }
+  // The studding sails (as `studding`): the heads, the feet and the booms.
+  for (const st of g.moment.studding) {
+    const m = masts.find((x) => x.id === st.mast);
+    if (!m) continue;
+    const yard = (id: YardId) => m.yards.find((y) => y.spec.id === id);
+    const course = yard("course");
+    const topsail = yard("topsail");
+    const tg = yard("topgallant");
+    const s = st.side;
+    const out = (y: YardPlace, f: number) =>
+      pts.push(add(y.centre, mul(y.s, s * y.half * f)));
+    for (const which of st.sails) {
+      if (which === "topmast" && topsail && course) {
+        out(topsail, 1.62);
+        out(course, 1.9);
+      } else if (which === "topgallant" && tg && topsail) {
+        out(tg, 1.6);
+        out(topsail, 1.9);
+      } else if (which === "lower" && course) {
+        out(course, 1.9);
+        const arm = add(course.centre, mul(course.s, s * course.half));
+        const footY =
+          spec.details.channels.find((c) => c.mast === st.mast)?.y ?? 7;
+        const side = g.hull.hb(arm[0], footY) + 0.4;
+        pts.push([arm[0] - 1.8, footY, s * (side + course.half * 0.95)]);
+        pts.push([arm[0] - 0.8, footY + 1.0, s * side]);
+      }
+    }
+  }
+  // The bowsprit, its booms, the dolphin striker and the spritsail yard.
+  const heel = v3(rig.bowsprit.heel);
+  pts.push(heel, v3(rig.bowsprit.cap), v3(rig.jibBoom.end));
+  if (rig.flyingJibBoom) pts.push(v3(rig.flyingJibBoom.end));
+  if (spec.rig.bowsprit.dolphinStriker > 0.2)
+    pts.push(v3(rig.dolphinStriker.bottom));
+  const sy = spec.rig.bowsprit.spritsailYard;
+  if (sy) {
+    const cx = heel[0] + rig.bowsprit.dir[0] * sy.along;
+    const cy = heel[1] + rig.bowsprit.dir[1] * sy.along - 0.5;
+    pts.push([cx, cy, -sy.length / 2], [cx, cy, sy.length / 2]);
+  }
+  // The headsails (as `headsails`): each one's foot swung to leeward.
+  const fore = rig.masts.get("fore") ?? rig.masts.get("main");
+  if (fore) {
+    const fm = fore.spec;
+    const bs = spec.rig.bowsprit;
+    const dir = rig.bowsprit.dir;
+    for (const hs of spec.rig.headsails) {
+      if (!(g.moment.headsails[hs.id] ?? hs.set)) continue;
+      let from: V3;
+      let to: V3;
+      if (hs.id === "foreStaysail") {
+        from = v3(fore.lowerAt(fm.topY - 0.6));
+        to = v3([
+          rig.bowsprit.heel[0] + dir[0] * bs.length * 0.4,
+          rig.bowsprit.heel[1] + dir[1] * bs.length * 0.4,
+        ]);
+      } else if (hs.id === "foreTopmastStaysail") {
+        from = v3(fore.topmastAt(fm.crosstreesY - 0.2));
+        to = v3(rig.bowsprit.cap);
+      } else if (hs.id === "jib") {
+        const j = rig.jibBoom;
+        from = v3(fore.topmastAt(fm.crosstreesY - 0.2));
+        to = v3([
+          j.start[0] + (j.end[0] - j.start[0]) * 0.86,
+          j.start[1] + (j.end[1] - j.start[1]) * 0.86,
+        ]);
+      } else {
+        const f = rig.flyingJibBoom;
+        if (!f) continue;
+        from = v3(fore.topgallantAt(fm.topgallantHeadY - 0.2));
+        to = v3(f.end);
+      }
+      const tack = lerp3(to, from, 0.03);
+      const head = lerp3(to, from, hs.luffFraction);
+      const luff = norm(sub(head, tack));
+      const luffLen = Math.hypot(...sub(head, tack));
+      const a = hs.tackAngleDeg * RAD;
+      const l2 = norm([luff[0], luff[1], 0]);
+      const footDir: V3 = [
+        l2[0] * Math.cos(a) - l2[1] * Math.sin(a),
+        l2[0] * Math.sin(a) + l2[1] * Math.cos(a),
+        0,
+      ];
+      const flat = add(tack, mul(footDir, luffLen * hs.footRatio));
+      const c1 = rotate(flat, tack, luff, 22 * RAD);
+      const c2 = rotate(flat, tack, luff, -22 * RAD);
+      const clew = c1[2] * lee > c2[2] * lee ? c1 : c2;
+      // Its belly (7 % of the luff) stands off to leeward of the clew's side.
+      pts.push(from, to, clew, add(clew, [0, 0, lee * 0.07 * luffLen]));
+    }
+  }
+  // The spanker, or a small craft's gaff sails: the gaff and the boom eased.
+  let peakAt: V3 | null = null;
+  if (g.type.gaffs) {
+    let lastX = Number.POSITIVE_INFINITY;
+    for (const gs of g.type.gaffs) {
+      const m = masts.find((x) => x.id === gs.mast);
+      if (!m) continue;
+      const ease = 22 * RAD * lee;
+      const throat = v3(m.lay.lowerAt(gs.throatY));
+      const ga = gs.gaffAngleDeg * RAD;
+      const gaffDir = norm([
+        -Math.cos(ga) * Math.cos(ease),
+        Math.sin(ga),
+        Math.cos(ga) * Math.sin(ease),
+      ]);
+      const peak = add(throat, mul(gaffDir, gs.gaffLength));
+      const footY = gs.boom?.y ?? gs.foot?.y ?? gs.throatY * 0.3;
+      const footLen = gs.boom?.length ?? gs.foot?.length ?? gs.gaffLength;
+      const rise = gs.boom?.rise ?? (gs.foot ? gs.foot.clewY - gs.foot.y : 0);
+      const heelAt = v3(m.lay.lowerAt(footY));
+      const footDir = norm([-Math.cos(ease), rise / footLen, Math.sin(ease)]);
+      const clewEnd = add(heelAt, mul(footDir, footLen));
+      const belly = lee * 0.07 * (gs.throatY - footY);
+      pts.push(peak, clewEnd, add(peak, [0, 0, belly]));
+      pts.push(add(clewEnd, [0, 0, belly]));
+      if (m.spec.x < lastX) {
+        lastX = m.spec.x;
+        peakAt = peak;
+      }
+    }
+  } else {
+    const sp = spec.rig.spanker;
+    const miz = masts.find((m) => m.id === "mizzen");
+    if (miz) {
+      const ease = (sp.easeDeg || 20) * RAD * lee;
+      const throat = v3(miz.lay.lowerAt(sp.gaffThroatY));
+      const ga = sp.gaffAngleDeg * RAD;
+      const gaffDir = norm([
+        -Math.cos(ga) * Math.cos(ease),
+        Math.sin(ga),
+        Math.cos(ga) * Math.sin(ease),
+      ]);
+      const peak = add(throat, mul(gaffDir, sp.gaffLength));
+      const boomHeel = v3(miz.lay.lowerAt(sp.boomY));
+      const boomDir = norm([
+        -Math.cos(ease),
+        sp.boomRise / sp.boomLength,
+        Math.sin(ease),
+      ]);
+      const boomEnd = add(boomHeel, mul(boomDir, sp.boomLength));
+      const belly = lee * 0.06 * (sp.gaffThroatY - sp.boomY);
+      pts.push(peak, boomEnd, add(peak, [0, 0, belly]));
+      pts.push(add(boomEnd, [0, 0, belly]));
+      peakAt = peak;
+    }
+  }
+  // The flags (as `flags`): the hoist, and the fly streamed, waved and drooped.
+  const side = norm(cross(g.wind, [0, 1, 0]));
+  for (const f of g.moment.flags) {
+    let top: V3;
+    if (f.at.kind === "masthead") {
+      const at = f.at;
+      const m = masts.find((x) => x.id === at.mast);
+      if (!m) continue;
+      top = v3(m.lay.topgallantAt(m.spec.truckY - 0.35));
+    } else if (f.at.kind === "gaffPeak") {
+      if (!peakAt) continue;
+      top = peakAt;
+    } else {
+      const at = f.at;
+      const m = masts.find((x) => x.id === at.mast);
+      if (!m) continue;
+      const from = v3(m.lay.topgallantAt(m.spec.topgallantHeadY - 0.2));
+      const to = v3(rig.flyingJibBoom?.end ?? rig.jibBoom.end);
+      top = lerp3(from, to, at.along);
+    }
+    const end = add(top, mul(g.wind, f.fly * 0.92));
+    const wave = mul(side, 0.17 * f.fly);
+    pts.push(top, add(top, [0, -f.hoist, 0]));
+    for (const w of [wave, mul(wave, -1)]) {
+      pts.push(add(end, w), add(add(end, w), [0, -1.42 * f.hoist, 0]));
+    }
+  }
+  return pts;
 }
 
 // ---- Standing and running rigging -------------------------------------------

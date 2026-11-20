@@ -154,7 +154,12 @@ export interface FleetsHooks {
    * (`join`), and for scale those in which scene 2's last frame differs from
    * itself drawn twice the same way (`own`).
    */
-  joinDiffer: (screens: number) => { join: number; own: number };
+  joinDiffer: (screens: number) => {
+    join: number;
+    own: number;
+    joinAt: string;
+    ownAt: string;
+  };
   pixels: (blind?: boolean) => PixelRow[];
   view: (id: string) => Record<string, number> | null;
   /**
@@ -227,6 +232,17 @@ export function fleetsHooks(
     for (let o = 0; o < a.length; o += 4)
       if (a[o] !== b[o] || a[o + 1] !== b[o + 1] || a[o + 2] !== b[o + 2]) d++;
     return d;
+  };
+  /** The first pixel in which two read-backs differ, as "x,y" from the drawing buffer's bottom left, with its two colours; "" if none (the join's wandering pixel, session 60). */
+  const where = (a: Uint8Array, b: Uint8Array) => {
+    if (a.length !== b.length) return "";
+    const w = gl().drawingBufferWidth;
+    for (let o = 0; o < a.length; o += 4)
+      if (a[o] !== b[o] || a[o + 1] !== b[o + 1] || a[o + 2] !== b[o + 2]) {
+        const p = o / 4;
+        return `${p % w},${Math.floor(p / w)} (${a[o]} ${a[o + 1]} ${a[o + 2]} / ${b[o]} ${b[o + 1]} ${b[o + 2]})`;
+      }
+    return "";
   };
 
   director.onFrame = () => {
@@ -474,7 +490,12 @@ export function fleetsHooks(
         const b = read();
         // Scene 2's own again, for the frame after.
         stage.draw(1, time);
-        return { join: count(a, b), own: count(first, a) };
+        return {
+          join: count(a, b),
+          own: count(first, a),
+          joinAt: where(a, b),
+          ownAt: where(first, a),
+        };
       } finally {
         roadHandoff.held = was;
       }

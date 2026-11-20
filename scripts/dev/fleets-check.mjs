@@ -182,11 +182,20 @@ if (mode === "join") {
   // 3's through its join.
   const chart = [];
   let ownNoise = 0;
+  // (Where a reading's pixel is, on builds from session 60 on: the join's
+  // wandering pixel, scene 2's own or the join's.)
+  const places = [];
   for (const s of [0, 0.001, 0.2, 0.4, 0.6, 0, 0.3, 0.6]) {
     const d = await page.evaluate((q) => window.__fleets.joinDiffer(q), s);
     chart.push([s, d.join]);
     ownNoise = Math.max(ownNoise, d.own);
+    if (d.joinAt) places.push(`the join at ${s}: ${d.joinAt}`);
+    if (d.ownAt) places.push(`scene 2 against itself at ${s}: ${d.ownAt}`);
   }
+  if (places.length)
+    console.log(
+      `the pixels that differ (x,y from the bottom left; the two colours): ${places.join("; ")}`,
+    );
   // For scale: scene 2's own frame 3 px before its end against its last.
   await scrollTo(join - 3);
   await settle();

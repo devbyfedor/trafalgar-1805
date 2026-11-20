@@ -21,8 +21,10 @@ export const continuedContent = {
 } as const;
 
 /**
- * The close of the published story, after scene 2's last frame (the dawn
- * of 21 October, the fleets in sight of each other): a title card in the
+ * The close of the story so far, after the last scene's last frame (scene
+ * 3's since A4 part 1: the fleets a mile and a half apart, minutes before
+ * the first gun; its words are still part one's, to be adapted with the
+ * owner before scenes 3 and 4 go out): a title card in the
  * place and the type of scene 1's opening one (a small line, the title in
  * Bodoni Moda, a caption in Baskervville, lower left), so the story ends
  * as it began. The chart's sea runs into the page's deep sea above it.
@@ -61,8 +63,8 @@ export function ToBeContinued() {
             end: () => ScrollTrigger.maxScroll(window),
             scrub: 0.6,
             invalidateOnRefresh: true,
-            // After scene 2's pin (refreshPriority -1), whose spacer moves
-            // this card down the page.
+            // After scene 2's pin (refreshPriority -1), whose spacer (with
+            // scene 3's screens in it) moves this card down the page.
             refreshPriority: -2,
           });
           // Words, then letters: the words keep the spaces between them as

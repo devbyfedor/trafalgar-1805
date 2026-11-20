@@ -109,6 +109,10 @@ const JERK_PLACE = 0.1;
 const JERK_SIZE = 0.05;
 /** Twice the handover's end (58 device px): from here a drawing is to be her own size. */
 const NEAR_PX = 116;
+/** ALLOW_NO_CELL=1: drawings refused for want of a cell are counted, not a failure (a larger screen). */
+const ALLOW_NO_CELL = process.env.ALLOW_NO_CELL === "1";
+/** The drawn sizes (the main truck, device px), as `sprites/cells.ts` has them. */
+const DRAWN_PX = [48, 96, 192, 432];
 const SKIP = 6;
 /** Every step's limit is multiplied by this (0.02 to see a step fail). */
 const LIMITS = Number(process.env.LIMITS ?? 1);
@@ -386,15 +390,28 @@ const renderer = await step("reading the renderer", 30, () =>
     return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "?";
   }),
 );
-console.log(`renderer: ${renderer}; ${W}x${H} at ${S}, quality ${QUALITY}`);
+// The build the page is of, read as served.mjs reads it, so the numbers
+// carry their build themselves (review 2.6).
+const buildId = await step("reading the build's id", 30, async () => {
+  const html = await (await fetch(`${base}/`)).text();
+  return html.match(/\\?"b\\?":\\?"([A-Za-z0-9_-]{6,64})\\?"/)?.[1] ?? "?";
+});
+console.log(
+  `build ${buildId} at ${base}; renderer: ${renderer}; ${W}x${H} at ${S}, quality ${QUALITY}; headless Chromium: a late frame is a tick over ${LATE_MS} ms after the last by the page's own clock, not by a screen's refresh`,
+);
 result.renderer = renderer;
+result.buildId = buildId;
 const tally = async (p, at, strict = true) => {
   const s = await p.evaluate(() =>
     window.__pass.sprites ? { ...window.__pass.sprites } : null,
   );
   if (!s) return null;
-  const kept = s.uploads + s.pending + s.discarded;
-  const dropped = s.overCell + s.noCell + s.stale;
+  // With ALLOW_NO_CELL a drawing refused for want of a cell (the atlas full
+  // for its size: a screen larger than it was sized for) is counted and
+  // recorded, not a failure.
+  const kept =
+    s.uploads + s.pending + s.discarded + (ALLOW_NO_CELL ? s.noCell : 0);
+  const dropped = s.overCell + (ALLOW_NO_CELL ? 0 : s.noCell) + s.stale;
   const t = {
     where: at,
     drawn: s.drawn,
@@ -414,6 +431,12 @@ const tally = async (p, at, strict = true) => {
   const bad =
     t.unaccounted !== 0 ||
     (strict && (s.drawn !== kept || s.painterErrors > 0 || s.failed > 0));
+  if (s.noLook > 0) {
+    console.log(
+      `\nFAILED at ${at}: ${s.noLook} of the ${s.ships} ships have no look in the roster (their ids do not name one): they would stay glyphs for ever`,
+    );
+    await finish(1);
+  }
   if (strict && s.shownLost > 0) {
     console.log(
       `\nFAILED at ${at}: ${s.shownLost} times a ship's quad meant to show a drawing whose cell had been given up (a drawing on screen was evicted)`,
@@ -744,6 +767,11 @@ if (MODES.has("scroll")) {
         await settle(page);
         await page.mouse.move(W / 2, H / 2);
         doing = "starting the recordings";
+        // The layer's counters run from the page's load: this pass's own
+        // are what they gained in it (review 2.6).
+        const sp0 = await page.evaluate(() => ({
+          ...(window.__pass.sprites ?? {}),
+        }));
         await page.evaluate(() => window.__pass.record(true, 9000));
         const gpu = await page.evaluate(() => window.__frames.start());
         const sign = Math.sign(b - a);
@@ -781,6 +809,15 @@ if (MODES.has("scroll")) {
         }));
         doing = "reckoning the pass";
         const a2 = analyse(ships, dpr);
+        const gained = (key) => (sp[key] ?? 0) - (sp0[key] ?? 0);
+        const pass = {
+          drawn: gained("drawn"),
+          workMs: gained("workMs"),
+          uploads: gained("uploads"),
+          uploadMs: gained("uploadMs"),
+          evicted: gained("evicted"),
+          noCell: gained("noCell"),
+        };
         const row = {
           speed,
           dir,
@@ -796,11 +833,13 @@ if (MODES.has("scroll")) {
           gpuTimer: gpu,
           ...frameStats(run),
           ships: a2,
+          // In this pass, and since the page loaded.
+          pass,
           sprites: sp,
         };
         result.scroll.push(row);
         console.log(
-          `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished} (${a2.underDrawn}), ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px), over ${NEAR_PX} px drawn at least ${a2.nearLeast.toFixed(2)} of her own (${a2.nearUnder} of ${a2.nearFrames} ship-frames under 0.9); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
+          `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished} (${a2.underDrawn}), ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px), over ${NEAR_PX} px drawn at least ${a2.nearLeast.toFixed(2)} of her own (${a2.nearUnder} of ${a2.nearFrames} ship-frames under 0.9); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); in this pass: drawn ${pass.drawn} (worker mean ${(pass.workMs / Math.max(1, pass.drawn)).toFixed(1)} ms), uploads ${pass.uploads} (mean ${(pass.uploadMs / Math.max(1, pass.uploads)).toFixed(2)} ms; the longest since the page loaded ${sp.maxUploadMs.toFixed(2)} ms), evicted ${pass.evicted}, refused for want of a cell ${pass.noCell}`,
         );
         if (a2.examples.length)
           console.log(
@@ -963,6 +1002,14 @@ if (MODES.has("fly")) {
         await page.waitForTimeout(300);
         doing = "reading the page's frames";
         const f = frameStats(await page.evaluate(stopFrames));
+        // The drawing she shows by her (its size is in its key, `keys.ts`),
+        // and how far it is stretched to her size on screen: over 1 it is
+        // drawn larger than it was made (a screen taller than the largest
+        // drawing was sized for).
+        const drawnPx =
+          view && view.shownKey >= 0
+            ? DRAWN_PX[Math.floor(view.shownKey / 2) % 4]
+            : 0;
         result.fly.push({
           p: Number(ps),
           id,
@@ -970,13 +1017,15 @@ if (MODES.has("fly")) {
           ...r,
           view,
           back,
+          drawnPx,
+          stretch: drawnPx ? r.truckPx / drawnPx : null,
           gpuTimer: gpu,
           ...f,
         });
         doing = "counting the drawings";
         await tally(page, `fly ${id} p ${ps} ${kind}`);
         console.log(
-          `  ${id.padEnd(22)} ${ps} ${kind.padEnd(5)} | ${r.ms.toFixed(0)} ${back.ms.toFixed(0)} | ${r.readyAtStart ? "yes" : "no"}, ${r.readyMs.toFixed(0)}, ${r.shownMs.toFixed(0)}, ${r.readyAtEnd}, ${(r.truckPx / S).toFixed(0)} | ${String(f.frames).padStart(4)} | ${f2(f.intervalMedian)} ${f2(f.intervalP95)} ${f2(f.intervalMax)} ${String(f.late).padStart(3)} | ${f2(f.mainMedian)} ${f2(f.mainP95)} ${f2(f.mainMax)} | ${f2(f.gpuMedian)} ${f2(f.gpuP95)} ${f2(f.gpuMax)} | ${f.longTasks} ${f2(f.longest)} | ${f2(f.loafWorst)}`,
+          `  ${id.padEnd(22)} ${ps} ${kind.padEnd(5)} | ${r.ms.toFixed(0)} ${back.ms.toFixed(0)} | ${r.readyAtStart ? "yes" : "no"}, ${r.readyMs.toFixed(0)}, ${r.shownMs.toFixed(0)}, ${r.readyAtEnd}, ${(r.truckPx / S).toFixed(0)} (${r.truckPx.toFixed(0)} device px from the ${drawnPx} px drawing: ${drawnPx ? (r.truckPx / drawnPx).toFixed(2) : "-"} of its size) | ${String(f.frames).padStart(4)} | ${f2(f.intervalMedian)} ${f2(f.intervalP95)} ${f2(f.intervalMax)} ${String(f.late).padStart(3)} | ${f2(f.mainMedian)} ${f2(f.mainP95)} ${f2(f.mainMax)} | ${f2(f.gpuMedian)} ${f2(f.gpuP95)} ${f2(f.gpuMax)} | ${f.longTasks} ${f2(f.longest)} | ${f2(f.loafWorst)}`,
         );
       });
     }

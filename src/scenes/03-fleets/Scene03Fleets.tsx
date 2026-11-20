@@ -56,7 +56,7 @@ const CHAPTER_SCRIM_DOWN = 0.82;
 const CHAPTER_SCRIM_CLOSE = 1;
 const CHAPTER_CLOSE: readonly (readonly [number, number])[] = [
   [11.85, 13.45],
-  [15.05, 16.95],
+  [14.7, 16.95],
 ];
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */

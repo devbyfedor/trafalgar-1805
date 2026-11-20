@@ -3,6 +3,7 @@ import {
   LinearSRGBColorSpace,
   type Material,
   Matrix4,
+  type Object3D,
   PerspectiveCamera,
   Scene,
   Texture,
@@ -635,6 +636,63 @@ export class Chart {
     r.clear();
     await slicer.next();
     this.quality.reset();
+  }
+
+  /**
+   * `warm` for objects added to the scene after it (a later scene's
+   * layers, made while this one is on screen): their programs made off the
+   * frame, then each drawn once alone into a target of a few pixels, so
+   * its buffers are uploaded and its program has run before its first
+   * frame. The frames drawn meanwhile are left as they are: the objects are
+   * shown only inside this call's own synchronous steps, and in the frames
+   * between they draw nothing (the caller gives them no instances, or a
+   * strength of nothing, until they are used).
+   */
+  async warmObjects(objects: readonly Object3D[]): Promise<void> {
+    if (this.disposed || this.lost) return;
+    const all = [...this.scene.children];
+    const visible = all.map((o) => o.visible);
+    const restore = () => {
+      all.forEach((o, i) => {
+        o.visible = visible[i];
+      });
+    };
+    // Only the new objects: three makes the programs of what is visible.
+    let compiling: Promise<unknown>;
+    try {
+      for (const o of all) o.visible = objects.includes(o);
+      compiling = this.renderer.compileAsync(this.scene, this.camera);
+    } finally {
+      restore();
+    }
+    try {
+      await compiling;
+    } catch {
+      return;
+    }
+    if (this.disposed || this.lost) return;
+    const r = this.renderer;
+    const target = new WebGLRenderTarget(4, 4, { samples: 4 });
+    const slicer = new Slicer(SLICE_MS);
+    try {
+      for (const object of objects) {
+        if (this.disposed || this.lost) return;
+        const was = all.map((o) => o.visible);
+        try {
+          for (const o of all) o.visible = o === object;
+          r.setRenderTarget(target);
+          r.render(this.scene, this.camera);
+        } finally {
+          r.setRenderTarget(null);
+          all.forEach((o, i) => {
+            o.visible = was[i];
+          });
+        }
+        await slicer.next();
+      }
+    } finally {
+      target.dispose();
+    }
   }
 
   /** Forget frame timing after a pause (scroll out of view, hidden tab). */

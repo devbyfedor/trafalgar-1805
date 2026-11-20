@@ -99,6 +99,8 @@ const LATE_MS = 25;
 const MIN_SCROLLED = Number(process.env.MIN_SCROLLED ?? 0.97);
 const JERK_PLACE = 0.1;
 const JERK_SIZE = 0.05;
+/** Twice the handover's end (58 device px): from here a drawing is to be her own size. */
+const NEAR_PX = 116;
 const SKIP = 6;
 /** Every step's limit is multiplied by this (0.02 to see a step fail). */
 const LIMITS = Number(process.env.LIMITS ?? 1);
@@ -524,6 +526,12 @@ function analyse(rec, dpr) {
   let sizeJerks = 0;
   let maxMove = 0;
   let maxSize = 0;
+  // How far a drawing wholly in is drawn under her own size once she is
+  // well past the handover (her own truck over NEAR_PX device px): the
+  // growth's lag behind a fast eye. The least share, and the frames under 0.9.
+  let nearLeast = 1;
+  let nearUnder = 0;
+  let nearFrames = 0;
   const sizeSteps = [];
   const examples = [];
   for (let i = 0; i < n; i++) {
@@ -546,6 +554,12 @@ function analyse(rec, dpr) {
         if (examples.length < 12)
           examples.push({ frame: k, ship: i, g, d, lay, presPrev });
       } else if (inF && lay < 0.5 && pres < 0.5 && presPrev >= 0.5) yields++;
+      if (inF && d >= 0.999 && at(k, i, 7) >= NEAR_PX) {
+        const share = at(k, i, 4) / at(k, i, 7);
+        nearFrames++;
+        if (share < 0.9) nearUnder++;
+        nearLeast = Math.min(nearLeast, share);
+      }
       if (
         k + 1 < frames &&
         inF &&
@@ -584,6 +598,16 @@ function analyse(rec, dpr) {
             lay: [at(k - 1, i, 9), at(k, i, 9), at(k + 1, i, 9)].map((v) =>
               Number(v.toFixed(2)),
             ),
+            // Six frames each side: her own truck, her drawn one, her
+            // drawing's and her glyph's opacity.
+            around: Array.from({ length: 13 }, (_, j) => k - 6 + j)
+              .filter((j) => j >= 0 && j < frames)
+              .map((j) => [
+                Number(at(j, i, 7).toFixed(1)),
+                Number(at(j, i, 4).toFixed(1)),
+                Number(at(j, i, 1).toFixed(2)),
+                Number(at(j, i, 0).toFixed(2)),
+              ]),
           });
       }
     }
@@ -599,6 +623,9 @@ function analyse(rec, dpr) {
     sizeJerks,
     maxMove,
     maxSize,
+    nearLeast,
+    nearUnder,
+    nearFrames,
     maxSizePx: sizeSteps.reduce((m, s) => Math.max(m, s.px), 0),
     sizeSteps: sizeSteps.sort((a, b) => b.size - a.size).slice(0, 12),
     examples,
@@ -735,7 +762,7 @@ if (MODES.has("scroll")) {
         };
         result.scroll.push(row);
         console.log(
-          `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
+          `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px), over ${NEAR_PX} px drawn at least ${a2.nearLeast.toFixed(2)} of her own (${a2.nearUnder} of ${a2.nearFrames} ship-frames under 0.9); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
         );
         if (a2.examples.length)
           console.log(

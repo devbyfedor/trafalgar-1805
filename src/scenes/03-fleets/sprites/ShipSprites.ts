@@ -156,6 +156,23 @@ const DEG = Math.PI / 180;
 const FINE_PX = 36;
 /** The handover's spring, radians a second (critically damped: settles in about 0.4 s). */
 const GROW_W = 12;
+/**
+ * The spring on which a drawing follows her glyph's scale and place
+ * (critically damped, as the growth's): at most 0.04 of the way's whole
+ * length in a frame's change of speed, so a glyph laid out again at a
+ * fifth of her size moves her drawing by under 0.035 of her height.
+ */
+const GLYPH_W = 12;
+/** Up to this opacity her drawing is not yet seen: its size may be set at once. */
+const UNSEEN = 0.02;
+/**
+ * The most the growth may change the speed of her drawn size's logarithm, a
+ * second squared: 0.03 in a frame of a sixtieth of a second, where the
+ * measurement's threshold for a jerk of size is 0.05 (`pass-measure.mjs`).
+ */
+const GROW_JERK = 0.03 * 3600;
+/** How much stiffer the growth's spring is once she is twice past the handover's end (a fast eye). */
+const GROW_FAST = 1.5;
 const FINE_RATE = 20;
 /** The id of a ship's held choice (`update`): never a key, never a step's. */
 const HELD = -1000;
@@ -326,10 +343,22 @@ export class ShipSprites implements ChartLayer {
   private readonly growV: Float32Array;
   /** The glyph's opacity handed to the glyph layer last frame. */
   private readonly glyphShown: Float32Array;
-  /** Her glyph's scale over her own, and its waterline's offset from her own place (device px), eased. */
+  /**
+   * Her glyph's scale over her own, and its waterline's offset from her own
+   * place (device px), as her drawing follows them: each on a spring (its
+   * speed, `V`) toward the glyph as last laid out (`T`).
+   */
   private readonly gRatio: Float32Array;
   private readonly gOffX: Float32Array;
   private readonly gOffY: Float32Array;
+  private readonly gRatioV: Float32Array;
+  private readonly gOffXV: Float32Array;
+  private readonly gOffYV: Float32Array;
+  private readonly gRatioT: Float32Array;
+  private readonly gOffXT: Float32Array;
+  private readonly gOffYT: Float32Array;
+  /** The speed `spring` left its value with. */
+  private springV = 0;
   /** Her glyph's ink top over its waterline, in cell heights (its type's, at its size). */
   private readonly topOf: Float32Array;
   private link: { glyphs: Glyphs; marks: Int32Array } | null = null;
@@ -413,6 +442,12 @@ export class ShipSprites implements ChartLayer {
     this.gRatio = new Float32Array(MAX_SHIPS).fill(Number.NaN);
     this.gOffX = new Float32Array(MAX_SHIPS);
     this.gOffY = new Float32Array(MAX_SHIPS);
+    this.gRatioV = new Float32Array(MAX_SHIPS);
+    this.gOffXV = new Float32Array(MAX_SHIPS);
+    this.gOffYV = new Float32Array(MAX_SHIPS);
+    this.gRatioT = new Float32Array(MAX_SHIPS).fill(1);
+    this.gOffXT = new Float32Array(MAX_SHIPS);
+    this.gOffYT = new Float32Array(MAX_SHIPS);
     this.views = Array.from({ length: MAX_SHIPS }, newView);
     this.stats = {
       ships: 0,
@@ -827,34 +862,66 @@ export class ShipSprites implements ChartLayer {
         continue;
       }
       // Her glyph this frame, as her drawing takes its scale and place:
-      // its scale over her own and its waterline from her own place, eased
-      // over a few frames while she shows and kept as they were while the
-      // layout lays her glyph out of sight, so neither ever steps.
-      const eGlyph = this.drawAlpha[i] > 0.001 ? 1 - Math.exp(-dt / 0.12) : 1;
+      // its scale over her own and its waterline from her own place. While
+      // she shows, her drawing follows them on a critically damped spring,
+      // which starts from rest: a first-order ease starts at full speed,
+      // and stepped her size by up to a tenth of her height in the frame
+      // the layout laid her glyph out again (review 2.3, its first cause).
+      // While the layout lays her glyph out of sight the spring's aim
+      // stays where the glyph was last seen; while she does not show she
+      // takes her glyph's at once.
+      const unseen = this.drawAlpha[i] <= 0.001;
       if (link) {
         const m = link.marks[i];
         const h = m >= 0 ? link.glyphs.drawn.height[m] : 0;
         const laid = h > 0.5 && link.glyphs.drawn.alpha[m] >= 0.05;
+        const fresh = Number.isNaN(this.gRatio[i]);
         if (laid) {
           const p = this.v3
             .set(link.glyphs.drawn.x[m], link.glyphs.drawn.y[m], 0)
             .project(frame.camera);
           const gx = ((p.x + 1) / 2) * frame.width;
           const gy = ((1 - p.y) / 2) * frame.height - GLYPH_FOOT * h;
-          const ratio = (this.topOf[i] * h) / this.truckM[i] / v.s;
-          if (Number.isNaN(this.gRatio[i])) {
-            this.gRatio[i] = ratio;
-            this.gOffX[i] = gx - v.sx;
-            this.gOffY[i] = gy - v.sy;
-          } else {
-            this.gRatio[i] += (ratio - this.gRatio[i]) * eGlyph;
-            this.gOffX[i] += (gx - v.sx - this.gOffX[i]) * eGlyph;
-            this.gOffY[i] += (gy - v.sy - this.gOffY[i]) * eGlyph;
-          }
-        } else if (Number.isNaN(this.gRatio[i])) {
-          this.gRatio[i] = 1;
-          this.gOffX[i] = 0;
-          this.gOffY[i] = 0;
+          this.gRatioT[i] = (this.topOf[i] * h) / this.truckM[i] / v.s;
+          this.gOffXT[i] = gx - v.sx;
+          this.gOffYT[i] = gy - v.sy;
+        } else if (fresh) {
+          this.gRatioT[i] = 1;
+          this.gOffXT[i] = 0;
+          this.gOffYT[i] = 0;
+        }
+        if (fresh || (unseen && laid)) {
+          this.gRatio[i] = this.gRatioT[i];
+          this.gOffX[i] = this.gOffXT[i];
+          this.gOffY[i] = this.gOffYT[i];
+          this.gRatioV[i] = 0;
+          this.gOffXV[i] = 0;
+          this.gOffYV[i] = 0;
+        } else if (!unseen) {
+          this.gRatio[i] = this.spring(
+            this.gRatio[i],
+            this.gRatioV[i],
+            this.gRatioT[i],
+            GLYPH_W,
+            dt,
+          );
+          this.gRatioV[i] = this.springV;
+          this.gOffX[i] = this.spring(
+            this.gOffX[i],
+            this.gOffXV[i],
+            this.gOffXT[i],
+            GLYPH_W,
+            dt,
+          );
+          this.gOffXV[i] = this.springV;
+          this.gOffY[i] = this.spring(
+            this.gOffY[i],
+            this.gOffYV[i],
+            this.gOffYT[i],
+            GLYPH_W,
+            dt,
+          );
+          this.gOffYV[i] = this.springV;
         }
       } else {
         this.gRatio[i] = 1;
@@ -954,22 +1021,40 @@ export class ShipSprites implements ChartLayer {
           this.drawAlpha[i] = Math.max(0, da - dt * 6);
       }
       // She grows only once wholly in, and shrinks back with the eye, on a
-      // critically damped spring (so the growth's speed never steps); and
-      // never stays smaller than her own size allows once she is well past
-      // the handover (a fast glide toward her).
+      // critically damped spring (so the growth's speed never steps). Well
+      // past the handover she is not to stay smaller than her own size
+      // allows (a fast glide toward her): while she comes in, the spring's
+      // aim is that least growth, and a drawing that comes late, the eye
+      // already near, starts from it while it is not yet seen (so it
+      // comes in at her own size, not at a far glyph's). The least growth
+      // is an aim and not a stop: as a stop it followed the eye, and at
+      // 800 px/s it carried her size up in six frames and let it go at
+      // once (5 to 9 device px in a frame: review 2.3, its second cause).
       const full = want > 0 && this.drawAlpha[i] >= 0.999;
-      const gt = full ? smooth(hA, hB, own) : 0;
+      const least = want > 0 ? smooth(hB, 2 * hB, own) : 0;
+      let g0 = g;
       let gv = this.growV[i];
-      gv += (GROW_W * GROW_W * (gt - g) - 2 * GROW_W * gv) * dt;
-      let gn = g + gv * dt;
-      // (Also while she comes in: a drawing that comes late, the eye
-      // already near, comes in at her own size, not at a far glyph's.)
-      const floor = want > 0 ? smooth(hB, 2 * hB, own) : 0;
-      if (gn < floor) {
-        gn = floor;
-        gv = Math.max(gv, 0);
+      if (da <= UNSEEN && g0 < least) {
+        g0 = least;
+        gv = 0;
       }
-      if (gn <= 0 || gn >= 1) gv = 0;
+      const gt = full ? smooth(hA, hB, own) : least;
+      // The spring is stiffer the further she is past the handover (a fast
+      // eye must not leave her small as she passes), and its pull is held
+      // to what her drawn size's logarithm may change its speed by.
+      const most =
+        this.gRatio[i] < 0.999
+          ? (GROW_JERK * ratio) / (1 - this.gRatio[i])
+          : Number.POSITIVE_INFINITY;
+      const gn = this.follow(
+        g0,
+        gv,
+        gt,
+        GROW_W * (1 + GROW_FAST * least),
+        most,
+        dt,
+      );
+      gv = gn <= 0 || gn >= 1 ? 0 : this.springV;
       this.grow[i] = Math.min(1, Math.max(0, gn));
       this.growV[i] = gv;
       // The glyph goes out under her once she is wholly in and growing; it
@@ -1078,6 +1163,61 @@ export class ShipSprites implements ChartLayer {
     st.workMs = ps.workMs;
     st.maxWorkMs = ps.maxMs;
     st.frameMs = performance.now() - t0;
+  }
+
+  /**
+   * One step of a critically damped spring, exact for any `dt`: from `x`
+   * moving at `v` toward `to`; returns the new value, its speed in
+   * `springV`. It never passes its aim from rest, and its speed never steps.
+   */
+  private spring(
+    x: number,
+    v: number,
+    to: number,
+    w: number,
+    dt: number,
+  ): number {
+    const c1 = x - to;
+    const c2 = v + w * c1;
+    const e = Math.exp(-w * dt);
+    this.springV = (c2 - w * (c1 + c2 * dt)) * e;
+    return to + (c1 + c2 * dt) * e;
+  }
+
+  /**
+   * A critically damped spring whose pull is held to `most` (a change of
+   * speed, a second squared), and which never moves toward its aim faster
+   * than it can stop by it: from `x` moving at `v` toward `to`, in steps of
+   * a hundred-and-twentieth of a second; the new speed in `springV`.
+   */
+  private follow(
+    x: number,
+    v: number,
+    to: number,
+    w: number,
+    most: number,
+    dt: number,
+  ): number {
+    const n = Math.max(1, Math.ceil(dt * 120));
+    const h = dt / n;
+    let p = x;
+    let s = v;
+    for (let k = 0; k < n && h > 0; k++) {
+      const gap = to - p;
+      let acc = w * w * gap - 2 * w * s;
+      if (acc > most) acc = most;
+      else if (acc < -most) acc = -most;
+      const toward = gap >= 0 ? s : -s;
+      if (toward > 0 && toward * toward > 2 * most * Math.abs(gap)) {
+        // Too fast to stop by its aim on the spring alone: the brake.
+        const brake = Math.min(most, toward / h);
+        acc = gap >= 0 ? Math.min(acc, -brake) : Math.max(acc, brake);
+      }
+      s += acc * h;
+      p += s * h;
+    }
+    this.springV = s;
+    return p;
   }
 
   /**

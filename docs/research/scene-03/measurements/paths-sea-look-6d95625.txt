@@ -59,3 +59,49 @@ hull-victory-fly-crop.png: 228 of 540000 px differ (by up to 1 levels)
 hull-victory-fly.png: 0 of 2073600 px differ
 hull-victory-forenoon-fly-crop.png: 0 of 540000 px differ
 19 frames compared, 560 px differ in all
+
+--- the base (the labs build of 3cadd25, VNemg4EIBG5hnLEhu1VO0, source 56f661466ae7: the code before this session), six of the frames shot three times, each run against the committed frames:
+base run 1:
+dawn-toward-the-sun.png: 20 of 2073600 px differ (by up to 1 levels)
+hull-near-crop.png: 14 of 648000 px differ (by up to 1 levels)
+hull-santa-ana-fly-crop.png: 60 of 540000 px differ (by up to 1 levels)
+hull-victory-fly-crop.png: 308 of 540000 px differ (by up to 1 levels)
+hull-victory-fly.png: 282 of 2073600 px differ (by up to 1 levels)
+hull-victory-forenoon-fly-crop.png: 60 of 540000 px differ (by up to 1 levels)
+6 frames compared, 744 px differ in all
+base run 2:
+dawn-toward-the-sun.png: 17 of 2073600 px differ (by up to 1 levels)
+hull-near-crop.png: 180 of 648000 px differ (by up to 2 levels)
+hull-santa-ana-fly-crop.png: 160 of 540000 px differ (by up to 1 levels)
+hull-victory-fly-crop.png: 270 of 540000 px differ (by up to 1 levels)
+hull-victory-fly.png: 282 of 2073600 px differ (by up to 1 levels)
+hull-victory-forenoon-fly-crop.png: 267 of 540000 px differ (by up to 1 levels)
+6 frames compared, 1176 px differ in all
+base run 3:
+dawn-toward-the-sun.png: 17 of 2073600 px differ (by up to 1 levels)
+hull-near-crop.png: 75 of 648000 px differ (by up to 2 levels)
+hull-santa-ana-fly-crop.png: 88 of 540000 px differ (by up to 1 levels)
+hull-victory-fly-crop.png: 0 of 540000 px differ
+hull-victory-fly.png: 0 of 2073600 px differ
+hull-victory-forenoon-fly-crop.png: 267 of 540000 px differ (by up to 1 levels)
+6 frames compared, 447 px differ in all
+
+--- this session's build (6d95625), the four frames shot three more times, each run against the committed frames:
+run 3:
+dawn-toward-the-sun.png: 0 of 2073600 px differ
+hull-near-crop.png: 119 of 648000 px differ (by up to 1 levels)
+hull-victory-fly.png: 282 of 2073600 px differ (by up to 1 levels)
+hull-victory-forenoon-fly-crop.png: 287 of 540000 px differ (by up to 1 levels)
+4 frames compared, 688 px differ in all
+run 4:
+dawn-toward-the-sun.png: 0 of 2073600 px differ
+hull-near-crop.png: 180 of 648000 px differ (by up to 2 levels)
+hull-victory-fly.png: 282 of 2073600 px differ (by up to 1 levels)
+hull-victory-forenoon-fly-crop.png: 81 of 540000 px differ (by up to 1 levels)
+4 frames compared, 543 px differ in all
+run 5:
+dawn-toward-the-sun.png: 17 of 2073600 px differ (by up to 1 levels)
+hull-near-crop.png: 105 of 648000 px differ (by up to 1 levels)
+hull-victory-fly.png: 282 of 2073600 px differ (by up to 1 levels)
+hull-victory-forenoon-fly-crop.png: 90 of 540000 px differ (by up to 1 levels)
+4 frames compared, 494 px differ in all

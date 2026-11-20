@@ -44,8 +44,9 @@ import type { Movements } from "./movements";
  * - The approach: back and up between the two British leaders as they come
  *   on, to end astern of them, looking east at the line they are to break.
  *
- * The eye never comes within 0.3 km of a ship's middle
- * (tests/unit/fleets-camera.test.ts), four times her half-length.
+ * The flight keeps 100 m and more from every ship's hull, sails and
+ * rigging (her box: tests/unit/fleets-camera.test.ts); a close-up's glide,
+ * laid over it (`closeups.ts`), 45 m and more, in open water off her bow.
  */
 
 /** Real kilometres a degree here (36.15° N), as the lab's morning has them. */

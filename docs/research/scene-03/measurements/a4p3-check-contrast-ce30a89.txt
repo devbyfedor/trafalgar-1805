@@ -1,0 +1,128 @@
+      0.10  dateline 8.76
+      0.35  chapter 4.95@0.32  dateline 8.76
+      0.60  chapter 4.95  dateline 8.76
+      0.85  chapter 4.83  dateline 8.79
+      1.10  chapter 4.96  dateline 8.97  dawn 9.06@0.50
+      1.35  chapter 5.08  dateline 9.11  dawn 9.13
+      1.60  chapter 5.48  dateline 9.09  dawn 9.11
+      1.85  chapter 5.75  dateline 9.06  dawn 9.08
+      2.10  chapter 5.93  dateline 8.94  dawn 8.97
+      2.35  chapter 6.23  dateline 8.67  dawn 8.95
+      2.60  chapter 6.07  dateline 8.65  dawn 8.97
+      2.85  chapter 6.25  dateline 9.02  dawn 9.22
+      3.10  chapter 7.06  dateline 8.63  dawn 8.93@0.59
+      3.35  chapter 7.03  dateline 8.79
+      3.60  chapter 6.93  dateline 7.62  columns 8.09@0.97
+      3.85  chapter 6.72  dateline 8.38  columns 9.06
+      4.10  chapter 6.49  dateline 8.50  columns 8.95
+      4.35  chapter 6.39  dateline 7.88  columns 8.27
+      4.60  chapter 6.20  dateline 8.15  columns 8.96
+      4.85  chapter 5.93  dateline 7.08  columns 7.64
+      5.10  chapter 5.77  dateline 8.27  columns 8.45
+      5.35  chapter 5.88  dateline 8.27  columns 8.28@0.26
+      5.60  chapter 5.82  dateline 7.94
+      5.85  chapter 5.27  dateline 7.74  wear 7.74@0.50
+      6.10  chapter 4.93  dateline 7.60  wear 7.63
+      6.35  chapter 4.81  dateline 7.38  wear 7.27
+      6.60  chapter 4.82  dateline 7.18  wear 6.99
+      6.85  chapter 4.82  dateline 6.98  wear 6.86
+      7.10  chapter 4.82  dateline 6.86  wear 6.69
+      7.35  chapter 4.76  dateline 6.77  wear 6.57
+      7.60  chapter 4.77  dateline 6.67  wear 6.66
+      7.85  route:fleet-british 5.91@0.26  route:fleet-combined 4.81@0.25  chapter 4.77  dateline 6.78  wear 6.55@0.50
+      8.10  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 5.72  dateline 6.78
+      8.35  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 6.29  dateline 6.78  plan 6.20
+      8.60  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 6.29  dateline 6.78  plan 6.20
+      8.85  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 6.29  dateline 6.77  plan 6.20
+      9.10  route:fleet-british 5.26@0.98  route:fleet-combined 4.80@0.96  chapter 6.29  dateline 6.77  plan 6.20
+      9.35  route:fleet-british 5.26@0.91  route:fleet-combined 4.79@0.89  chapter 6.19  dateline 6.78  plan 6.20@0.59
+      9.60  chapter 4.73  dateline 6.77
+      9.85  chapter 5.16  dateline 6.25
+     10.10  chapter 5.20  dateline 6.16  british 6.36@0.31
+     10.35  chapter 4.97  dateline 6.24  british 6.57
+     10.60  chapter 4.97  dateline 6.14  british 6.07
+     10.85  chapter 5.03  dateline 5.99  british 6.17
+     11.10  chapter 5.03  dateline 6.08  british 6.27
+     11.35  chapter 4.96  dateline 6.43  british 5.99
+     11.60  chapter 5.03  dateline 6.35  british 6.17@0.97
+     11.85  chapter 4.89  dateline 6.56
+     12.10  chapter 4.24  dateline 5.84
+     12.35  chapter 4.67  dateline 7.51  victory 7.27@0.92
+     12.60  chapter 4.82  dateline 4.98  victory 7.44
+     12.85  chapter 4.82  dateline 4.93  victory 7.40
+     13.10  chapter 3.24  dateline 5.85  victory 5.70@0.38
+     13.35  chapter 3.85  dateline 6.25
+     13.60  chapter 4.73  dateline 5.89  allied 6.47@0.50
+     13.85  chapter 4.89  dateline 6.08  allied 6.16
+     14.10  chapter 5.03  dateline 6.28  allied 6.44
+     14.35  chapter 5.03  dateline 6.34  allied 6.57
+     14.60  chapter 4.97  dateline 6.06  allied 6.00@0.87
+     14.85  chapter 4.80  dateline 5.98
+     15.10  chapter 4.58  dateline 5.84
+     15.35  chapter 3.74  dateline 5.86
+     15.60  chapter 3.40  dateline 8.95  trinidad 7.78
+     15.85  chapter 3.40  dateline 8.98  trinidad 7.79
+     16.10  chapter 3.50  dateline 5.24  trinidad 5.58@0.71
+     16.35  chapter 4.59  dateline 6.07
+     16.60  chapter 4.88  dateline 6.36
+     16.85  chapter 3.61  dateline 6.69  approach 6.78@0.97
+     17.10  chapter 4.80  dateline 5.85  approach 6.08
+     17.35  chapter 4.96  dateline 6.07  approach 6.18
+     17.60  chapter 4.80  dateline 5.87  approach 5.90
+     17.85  chapter 4.66  dateline 6.16  approach 6.65
+     12.20  chapter 3.16  dateline 5.54
+     12.25  chapter 4.32  dateline 5.77  victory 5.52@0.38
+     12.30  chapter 4.47  dateline 6.15  victory 6.31@0.71
+     12.35  chapter 4.67  dateline 7.51  victory 7.27@0.92  chapter 4.67  dateline 7.51  victory 7.27@0.92
+     12.40  chapter 4.82  dateline 5.02  victory 7.50
+     12.45  chapter 4.82  dateline 5.00  victory 7.51
+     12.50  chapter 4.82  dateline 5.02  victory 7.50
+     12.55  chapter 4.82  dateline 5.00  victory 7.44
+     12.60  chapter 4.82  dateline 4.98  victory 7.44  chapter 4.82  dateline 4.98  victory 7.44
+     12.65  chapter 4.82  dateline 4.98  victory 7.49
+     12.70  chapter 4.82  dateline 4.98  victory 7.44
+     12.75  chapter 4.82  dateline 4.93  victory 7.42
+     12.80  chapter 4.82  dateline 4.98  victory 7.42
+     12.85  chapter 4.82  dateline 4.93  victory 7.40  chapter 4.82  dateline 4.93  victory 7.40
+     12.90  chapter 4.82  dateline 4.99  victory 7.40
+     12.95  chapter 4.82  dateline 4.92  victory 7.32
+     13.00  chapter 4.67  dateline 7.20  victory 6.99@0.92
+     13.05  chapter 4.80  dateline 5.85  victory 5.94@0.71
+     13.10  chapter 3.24  dateline 5.85  victory 5.70@0.38  chapter 3.24  dateline 5.85  victory 5.70@0.38
+     13.15  chapter 3.73  dateline 5.69
+     15.35  chapter 3.74  dateline 5.86  chapter 3.74  dateline 5.86
+     15.40  chapter 5.24  dateline 5.45  trinidad 5.36@0.38
+     15.45  chapter 3.44  dateline 5.91  trinidad 6.02@0.71
+     15.50  chapter 3.40  dateline 8.34  trinidad 7.60@0.92
+     15.55  chapter 3.40  dateline 8.96  trinidad 7.72
+     15.60  chapter 3.40  dateline 8.95  trinidad 7.78  chapter 3.40  dateline 8.95  trinidad 7.78
+     15.65  chapter 3.40  dateline 9.00  trinidad 7.78
+     15.70  chapter 3.40  dateline 8.98  trinidad 7.82
+     15.75  chapter 3.40  dateline 8.96  trinidad 7.77
+     15.80  chapter 3.40  dateline 8.87  trinidad 7.83
+     15.85  chapter 3.40  dateline 8.98  trinidad 7.79  chapter 3.40  dateline 8.98  trinidad 7.79
+     15.90  chapter 3.40  dateline 8.98  trinidad 7.84
+     15.95  chapter 3.40  dateline 8.96  trinidad 7.79
+     16.00  chapter 3.40  dateline 8.96  trinidad 7.82
+     16.05  chapter 3.40  dateline 6.63  trinidad 7.43@0.92
+     16.10  chapter 3.50  dateline 5.24  trinidad 5.58@0.71  chapter 3.50  dateline 5.24  trinidad 5.58@0.71
+     16.15  chapter 3.61  dateline 5.44  trinidad 5.44@0.38
+     16.20  chapter 3.92  dateline 6.03
+worst per element:
+  chapter                      3.16 at 12.20
+  route:fleet-combined         4.79 at 9.35 (opacity 0.89) "Villeneuve, 33 sail"
+  dateline                     4.92 at 12.95
+  route:fleet-british          5.26 at 8.10 (opacity 0.98) "Nelson, 27 sail"
+  trinidad                     5.36 at 15.40 (opacity 0.38)
+  victory                      5.52 at 12.25 (opacity 0.38)
+  approach                     5.90 at 17.60
+  british                      5.99 at 11.35
+  allied                       6.00 at 14.60 (opacity 0.87)
+  plan                         6.20 at 8.35
+  wear                         6.55 at 7.85 (opacity 0.50)
+  columns                      7.64 at 4.85
+  dawn                         8.93 at 3.10 (opacity 0.59)
+route labels below 4.5:1: 0 of 14; across a coast: 0
+below 4.5:1: 30 of 322
+
+exit 0

@@ -52,6 +52,12 @@ const CHAPTER_SCRIM = 0.68;
 const CHAPTER_SCRIM_LAND = 0.88;
 /** On the way down from the chart, the dawn's horizon under the marker. */
 const CHAPTER_SCRIM_DOWN = 0.82;
+/** Through the close-ups (A4 part 3): the screens at which it comes up to this strength and from which it goes back. */
+const CHAPTER_SCRIM_CLOSE = 1;
+const CHAPTER_CLOSE: readonly (readonly [number, number])[] = [
+  [11.85, 13.45],
+  [15.05, 16.95],
+];
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */
 function idle(timeout: number): Promise<void> {
@@ -172,6 +178,28 @@ export function Scene03Fleets() {
               { opacity: CHAPTER_SCRIM, ease: "sine.inOut", duration: 0.9 },
               reviewFrom,
             );
+            // Through the two close-ups, and the way from the Santísima
+            // Trinidad's bow into the approach: pale sails and the forenoon's
+            // sky lie under the marker (3.16:1 at screen 12.2 and 3.40:1
+            // through the Trinidad's closest view with the pass's strength).
+            for (const [up, down] of CHAPTER_CLOSE) {
+              tl.fromTo(
+                scrim,
+                { opacity: CHAPTER_SCRIM },
+                {
+                  opacity: CHAPTER_SCRIM_CLOSE,
+                  ease: "sine.inOut",
+                  duration: 0.25,
+                  immediateRender: false,
+                },
+                up,
+              );
+              tl.to(
+                scrim,
+                { opacity: CHAPTER_SCRIM, ease: "sine.inOut", duration: 0.3 },
+                down,
+              );
+            }
           }
           // The card: scene 2's stands through the join with its date line
           // ("21 October 1805", no caption at its end); this scene's takes

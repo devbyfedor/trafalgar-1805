@@ -11,7 +11,9 @@ import { build } from "esbuild";
  * screen of the scroll it keeps clear of every ship's hull, sails and
  * rigging (a box about her: her length with her bowsprit and boom, her
  * yards' breadth with her studding sails, her trucks' height), by 100 m at
- * the least. `npm run test:unit`.
+ * the least, and by 45 m within a close-up's glide (A4 part 3;
+ * `closeups.ts`), where it also keeps one bearing and depression from her
+ * and its speed never steps. `npm run test:unit`.
  *
  * Scene 2's modules use the bundler's paths, so the scene's are bundled
  * here with esbuild and imported from memory (as tests/unit/movements.test.ts).

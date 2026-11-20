@@ -162,6 +162,8 @@ interface WayView {
   target: Vector3;
   fov: number;
 }
+/** (No allocation a frame.) */
+const NO_WAY: readonly WayView[] = [];
 /** The plan runs every frame within this many screens of a close-up's glide (its reach ahead is twice that for the points asked whole). */
 const GLIDE_NEAR = 0.4;
 const NO_HANDOVER = (): number => 0;
@@ -498,7 +500,7 @@ export class FleetsDirector implements FleetsTakeover {
         // (every other frame: a drawing the plan asked for is kept four).
         const way =
           (this.frameNo & 1) === 1
-            ? []
+            ? NO_WAY
             : this.dir > 0
               ? s < from
                 ? c.before

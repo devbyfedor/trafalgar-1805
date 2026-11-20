@@ -103,6 +103,18 @@ const POINTS = (
   .split(",")
   .map(Number);
 const SPEEDS = (process.env.SPEEDS ?? "300,800").split(",").map(Number);
+// The window of the scroll's GPU timer (EXT_disjoint_timer_query): "frame",
+// as ever, from one tick of the page to the next, so it holds the frame's
+// drawing and the idle time after it; "draw", from the tick to just after
+// the frame's own drawing is sent; "both", the two on alternate frames of
+// one pass, each reported apart. Found in session 59: the "frame" window
+// reads 5 to 8 ms in one pass and 16 ms, the frame's whole interval, in
+// another over the same screens of the same build, with no frame late (the
+// timer runs through the idle time whenever the GPU does not sleep between
+// frames): docs/decisions.md, "Scene 3, A4 part 4, first half", "The pass
+// back".
+const GPU_WINDOW = process.env.GPU_WINDOW ?? "frame";
+const MAIN_WINDOW = GPU_WINDOW === "draw" ? 1 : 0;
 const LATE_MS = 25;
 // A drawing's jerk: the second difference, from one frame to the next, of
 // her place against her own (in her drawn heights) and of her drawn size
@@ -157,10 +169,20 @@ function frameRecorder() {
     pending: [],
   };
   window.__frames = rec;
+  // GPU_WINDOW (below): which frames' query ends after the frame's own
+  // drawing ("draw": all; "both": the odd ones; "frame": none).
+  const afterDraw = (i) =>
+    window.__gpuWindow === "draw" ||
+    (window.__gpuWindow === "both" && i % 2 === 1);
   const channel = new MessageChannel();
   channel.port1.onmessage = (e) => {
     const f = rec.frames[e.data];
     if (f) f.cpu = performance.now() - f.start;
+    // (This task runs after the frame's callbacks: its drawing is sent.)
+    if (rec.query && rec.queryFrame === e.data && afterDraw(e.data)) {
+      close();
+      rec.gl.flush();
+    }
   };
   const collect = () => {
     const { gl, ext } = rec;
@@ -199,6 +221,7 @@ function frameRecorder() {
       y: window.scrollY,
       cpu: Number.NaN,
       gpu: Number.NaN,
+      win: afterDraw(i) ? 1 : 0,
     });
     lastTs = ts;
     channel.port2.postMessage(i);
@@ -207,7 +230,8 @@ function frameRecorder() {
       rec.query = rec.gl.createQuery();
       rec.queryFrame = i;
       rec.gl.beginQuery(rec.ext.TIME_ELAPSED_EXT, rec.query);
-      rec.gl.flush();
+      // (A query that ends after the drawing begins with it, in one batch.)
+      if (!afterDraw(i)) rec.gl.flush();
     }
   };
   requestAnimationFrame(tick);
@@ -255,6 +279,9 @@ const context = await browser.newContext({
   viewport: { width: W, height: H },
   deviceScaleFactor: S,
 });
+await context.addInitScript((w) => {
+  window.__gpuWindow = w;
+}, GPU_WINDOW);
 await context.addInitScript(frameRecorder);
 const errors = [];
 const result = { base, W, H, S, quality: QUALITY };
@@ -472,7 +499,7 @@ async function stopFrames() {
   const within = (e) => e.start >= rec.t0 && e.start <= rec.t1;
   return {
     // (With each frame's time and the page's scroll then: `screenAtOf`.)
-    frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu, f.start, f.y]),
+    frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu, f.start, f.y, f.win]),
     longTasks: rec.longTasks.filter(within),
     loafs: rec.loafs.filter(within),
   };
@@ -481,8 +508,25 @@ async function stopFrames() {
 const frameStats = (run) => {
   const dt = run.frames.map((f) => f[0]).filter(Number.isFinite);
   const cpu = run.frames.map((f) => f[1]).filter(Number.isFinite);
-  const g = run.frames.map((f) => f[2]).filter(Number.isFinite);
+  const of = (w) =>
+    run.frames
+      .filter((f) => (f[5] ?? 0) === w)
+      .map((f) => f[2])
+      .filter(Number.isFinite);
+  // The columns are the main window's; with "both", the other window's
+  // frames are reported apart (`gpuDraw`).
+  const g = of(MAIN_WINDOW);
+  const gd = GPU_WINDOW === "both" ? of(1) : [];
   return {
+    gpuWindow: GPU_WINDOW,
+    gpuDraw: gd.length
+      ? {
+          frames: gd.length,
+          median: quantile(gd, 0.5),
+          p95: quantile(gd, 0.95),
+          max: Math.max(...gd),
+        }
+      : null,
     frames: run.frames.length,
     intervalMedian: quantile(dt, 0.5),
     intervalP95: quantile(dt, 0.95),
@@ -1100,6 +1144,37 @@ if (MODES.has("scroll")) {
           };
           console.log(
             `     the atlas's cells by size (${DRAWN_PX.join("/")} px): the most in use since the page loaded ${sp.cellsMost.join("/")}; given up in this pass ${row.cells.evicted.join("/")}; refused for want of a cell ${row.cells.noCell.join("/")}`,
+          );
+        }
+        if (row.gpuDraw)
+          console.log(
+            `     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median ${f2(row.gpuMedian)}, p95 ${f2(row.gpuP95)}, most ${f2(row.gpuMax)} ms; the frame's own drawing alone median ${f2(row.gpuDraw.median)}, p95 ${f2(row.gpuDraw.p95)}, most ${f2(row.gpuDraw.max)} ms (${row.gpuDraw.frames} frames)`,
+          );
+        // The chart's GPU time and the main thread's by half a screen of
+        // the scroll (the median and the most of each): where a pass is
+        // dear, and whether the way back is dear in the same places.
+        {
+          const at = screenAtOf(run, y00, vh);
+          const bins = new Map();
+          for (const f of run.frames) {
+            if (!Number.isFinite(f[2]) || (f[5] ?? 0) !== MAIN_WINDOW) continue;
+            const bin = Math.floor(at(f[3]) * 2) / 2;
+            const b = bins.get(bin) ?? { gpu: [], cpu: [] };
+            bins.set(bin, b);
+            b.gpu.push(f[2]);
+            if (Number.isFinite(f[1])) b.cpu.push(f[1]);
+          }
+          row.byScreen = [...bins.entries()]
+            .sort((a, b) => a[0] - b[0])
+            .map(([screen, b]) => ({
+              screen,
+              gpuMedian: quantile(b.gpu, 0.5),
+              gpuMax: Math.max(...b.gpu),
+              mainMedian: quantile(b.cpu, 0.5),
+              mainMax: b.cpu.length ? Math.max(...b.cpu) : Number.NaN,
+            }));
+          console.log(
+            `     by half a screen, GPU median/most | main thread most, ms: ${row.byScreen.map((b) => `${b.screen.toFixed(1)}: ${b.gpuMedian.toFixed(1)}/${b.gpuMax.toFixed(1)} | ${f2(b.mainMax)}`).join(", ")}`,
           );
         }
         if (MORNING && a2.asGlyph.shipFrames) {

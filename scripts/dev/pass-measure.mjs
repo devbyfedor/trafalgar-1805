@@ -58,8 +58,11 @@
 // pixels: the same question asked of the screen: on frames of a pass, each
 //   ship the record calls drawn must have changed the pixels of her box
 //   (the frame read back with the drawings' layer and without).
-// fly: the fly-to to a ship and back, warm and cold: the glide's length,
-//   when her large drawing was ready.
+// fly: the fly-to to a ship and back, three ways each (the point's
+//   drawings ready, from nothing, and straight again), by frames from
+//   before the glide to her until after the glide back: the intervals, the
+//   main thread, the chart's GPU, the long tasks (review 2.4); the glide's
+//   length, when her large drawing was on the GPU and when she showed it.
 // vram: the atlas's storage and its cells in use; the GPU process's memory
 //   by the Windows counters, with the drawings and without (?nosprites).
 import { execFileSync } from "node:child_process";
@@ -425,6 +428,45 @@ const tally = async (p, at, strict = true) => {
   }
   return t;
 };
+/** In the page: ends the frames' record (`__frames`) and gives it back, with the long tasks in its time. */
+async function stopFrames() {
+  const rec = window.__frames;
+  rec.stop();
+  for (let i = 0; i < 60 && rec.pending.length; i++)
+    await new Promise((r) => requestAnimationFrame(r));
+  const within = (e) => e.start >= rec.t0 && e.start <= rec.t1;
+  return {
+    frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu]),
+    longTasks: rec.longTasks.filter(within),
+    loafs: rec.loafs.filter(within),
+  };
+}
+/** A record's frames in numbers: the intervals, the main thread, the chart's GPU, the long tasks. */
+const frameStats = (run) => {
+  const dt = run.frames.map((f) => f[0]).filter(Number.isFinite);
+  const cpu = run.frames.map((f) => f[1]).filter(Number.isFinite);
+  const g = run.frames.map((f) => f[2]).filter(Number.isFinite);
+  return {
+    frames: run.frames.length,
+    intervalMedian: quantile(dt, 0.5),
+    intervalP95: quantile(dt, 0.95),
+    intervalMax: Math.max(...dt),
+    late: dt.filter((v) => v > LATE_MS).length,
+    mainMedian: quantile(cpu, 0.5),
+    mainP95: quantile(cpu, 0.95),
+    mainMax: Math.max(...cpu),
+    gpuMedian: quantile(g, 0.5),
+    gpuP95: quantile(g, 0.95),
+    gpuMax: g.length ? Math.max(...g) : Number.NaN,
+    longTasks: run.longTasks.length,
+    longest: run.longTasks.length
+      ? Math.max(...run.longTasks.map((t) => t.duration))
+      : 0,
+    loafWorst: run.loafs.length
+      ? Math.max(...run.loafs.map((t) => t.blocking))
+      : 0,
+  };
+};
 const settle = async (p) => {
   let calm = 0;
   for (let k = 0; k < 600 && calm < 15; k++) {
@@ -725,18 +767,7 @@ if (MODES.has("scroll")) {
         await page.waitForTimeout(1500);
         const yRest = await page.evaluate(() => window.scrollY);
         doing = "reading the page's frames";
-        const run = await page.evaluate(async () => {
-          const rec = window.__frames;
-          rec.stop();
-          for (let i = 0; i < 60 && rec.pending.length; i++)
-            await new Promise((r) => requestAnimationFrame(r));
-          const within = (e) => e.start >= rec.t0 && e.start <= rec.t1;
-          return {
-            frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu]),
-            longTasks: rec.longTasks.filter(within),
-            loafs: rec.loafs.filter(within),
-          };
-        });
+        const run = await page.evaluate(stopFrames);
         doing = "reading the ships' record";
         const ships = await page.evaluate(() => window.__pass.record(false));
         const sp = await page.evaluate(() => ({
@@ -749,9 +780,6 @@ if (MODES.has("scroll")) {
           ...(window.__pass.sprites ?? {}),
         }));
         doing = "reckoning the pass";
-        const dt = run.frames.map((f) => f[0]).filter(Number.isFinite);
-        const cpu = run.frames.map((f) => f[1]).filter(Number.isFinite);
-        const g = run.frames.map((f) => f[2]).filter(Number.isFinite);
         const a2 = analyse(ships, dpr);
         const row = {
           speed,
@@ -766,24 +794,7 @@ if (MODES.has("scroll")) {
           scrolledAtEnd: Math.abs(yEnd - a),
           scrolledAtRest: Math.abs(yRest - a),
           gpuTimer: gpu,
-          frames: run.frames.length,
-          intervalMedian: quantile(dt, 0.5),
-          intervalP95: quantile(dt, 0.95),
-          intervalMax: Math.max(...dt),
-          late: dt.filter((v) => v > LATE_MS).length,
-          mainMedian: quantile(cpu, 0.5),
-          mainP95: quantile(cpu, 0.95),
-          mainMax: Math.max(...cpu),
-          gpuMedian: quantile(g, 0.5),
-          gpuP95: quantile(g, 0.95),
-          gpuMax: g.length ? Math.max(...g) : Number.NaN,
-          longTasks: run.longTasks.length,
-          longest: run.longTasks.length
-            ? Math.max(...run.longTasks.map((t) => t.duration))
-            : 0,
-          loafWorst: run.loafs.length
-            ? Math.max(...run.loafs.map((t) => t.blocking))
-            : 0,
+          ...frameStats(run),
           ships: a2,
           sprites: sp,
         };
@@ -919,35 +930,62 @@ if (MODES.has("fly")) {
     process.env.FLIES ??
     "0.38:victory,0.41:victory,0.72:santisima-trinidad,0.62:formidable,0.88:principe-de-asturias"
   ).split(",");
-  console.log("\nfly: the glide to her and back (about a second each)");
+  // Each flight three ways: "ready", the point's own drawings on the GPU
+  // (her large one never asked for); "cold", every drawing forgotten first;
+  // "again", straight after the last, which is warm only if her large
+  // drawing was still on the GPU (the flight back asks for others of its
+  // size, and they are few): the line says which. The page's frames are
+  // recorded from before the glide to her until after the glide back, the
+  // half second between them too (review 2.4).
+  console.log(
+    "\nfly: the glide to her, half a second by her, and the glide back, by frames\n  ship, p, case | glide, back ms | her large drawing: on the GPU at the start, on the GPU at, shown at ms, shown at the end, her truck CSS px | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst",
+  );
   for (const spec of FLIES) {
     const [ps, id] = spec.split(":");
-    for (const cold of [false, true]) {
-      await step(
-        `fly ${id} p ${ps} ${cold ? "cold" : "warm"}`,
-        POINT_LIMIT,
-        async () => {
+    for (const kind of ["ready", "cold", "again"]) {
+      await step(`fly ${id} p ${ps} ${kind}`, POINT_LIMIT, async () => {
+        if (kind === "again") await page.waitForTimeout(300);
+        else {
           doing = "moving to the point and waiting for its drawings";
           await page.evaluate((q) => window.__pass.jump(q), Number(ps));
           await page.waitForTimeout(800);
           await settle(page);
-          if (cold) await page.evaluate(() => window.__pass.clear());
-          doing = "flying to her";
-          const r = await page.evaluate((s) => window.__pass.flyTo(s), id);
-          await page.waitForTimeout(500);
-          const view = await page.evaluate((s) => window.__pass.view(s), id);
-          doing = "flying back";
-          const back = await page.evaluate(() => window.__pass.flyBack());
-          result.fly.push({ p: Number(ps), id, cold, ...r, view, back });
-          doing = "counting the drawings";
-          await tally(page, `fly ${id} p ${ps} ${cold ? "cold" : "warm"}`);
-          console.log(
-            `  ${id.padEnd(22)} p ${ps} ${cold ? "cold" : "warm"}: glide ${r.ms.toFixed(0)} ms, her large drawing ready at ${r.readyMs.toFixed(0)} ms, ready at the end: ${r.readyAtEnd}, her truck ${(r.truckPx / S).toFixed(0)} CSS px; back ${back.ms.toFixed(0)} ms`,
-          );
-        },
-      );
+          if (kind === "cold") await page.evaluate(() => window.__pass.clear());
+        }
+        doing = "starting the frames' record";
+        const gpu = await page.evaluate(() => window.__frames.start());
+        doing = "flying to her";
+        const r = await page.evaluate((s) => window.__pass.flyTo(s), id);
+        await page.waitForTimeout(500);
+        const view = await page.evaluate((s) => window.__pass.view(s), id);
+        doing = "flying back";
+        const back = await page.evaluate(() => window.__pass.flyBack());
+        await page.waitForTimeout(300);
+        doing = "reading the page's frames";
+        const f = frameStats(await page.evaluate(stopFrames));
+        result.fly.push({
+          p: Number(ps),
+          id,
+          kind,
+          ...r,
+          view,
+          back,
+          gpuTimer: gpu,
+          ...f,
+        });
+        doing = "counting the drawings";
+        await tally(page, `fly ${id} p ${ps} ${kind}`);
+        console.log(
+          `  ${id.padEnd(22)} ${ps} ${kind.padEnd(5)} | ${r.ms.toFixed(0)} ${back.ms.toFixed(0)} | ${r.readyAtStart ? "yes" : "no"}, ${r.readyMs.toFixed(0)}, ${r.shownMs.toFixed(0)}, ${r.readyAtEnd}, ${(r.truckPx / S).toFixed(0)} | ${String(f.frames).padStart(4)} | ${f2(f.intervalMedian)} ${f2(f.intervalP95)} ${f2(f.intervalMax)} ${String(f.late).padStart(3)} | ${f2(f.mainMedian)} ${f2(f.mainP95)} ${f2(f.mainMax)} | ${f2(f.gpuMedian)} ${f2(f.gpuP95)} ${f2(f.gpuMax)} | ${f.longTasks} ${f2(f.longest)} | ${f2(f.loafWorst)}`,
+        );
+      });
     }
   }
+  const all = result.fly;
+  const most = (key) => Math.max(...all.map((x) => x[key]));
+  console.log(
+    `  all ${all.length} flights: ${all.reduce((n, x) => n + x.frames, 0)} frames, ${all.reduce((n, x) => n + x.late, 0)} late (over ${LATE_MS} ms), the longest interval ${f2(most("intervalMax"))} ms; ${all.reduce((n, x) => n + x.longTasks, 0)} long tasks; main thread p95 at most ${f2(most("mainP95"))} ms, max ${f2(most("mainMax"))}; the chart's GPU p95 at most ${f2(most("gpuP95"))} ms, max ${f2(most("gpuMax"))}; her large drawing shown at the glide's end in ${all.filter((x) => x.readyAtEnd).length} of ${all.length}, on the GPU at the start (warm) in ${all.filter((x) => x.readyAtStart).length}`,
+  );
 }
 
 function gpuProcessMemory() {

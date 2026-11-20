@@ -1007,7 +1007,19 @@ export class ShipSprites implements ChartLayer {
         const p = v.applyMatrix4(frame.camera.projectionMatrix);
         out.sx = ((p.x + 1) / 2) * frame.width;
         out.sy = ((1 - p.y) / 2) * frame.height;
-        const m = 0.5 * frame.height;
+        // Out of sight beyond half a screen from the frame's edges, or
+        // beyond her own length (as her truck's height and more), were she
+        // larger (session 60): close by, a large ship's anchor left the
+        // margin while her bow still filled the frame's edge, and she was
+        // dropped to nothing for a frame and came back as her glyph (the
+        // San Francisco de Asís, 382 px, as the eye rounds the Santísima
+        // Trinidad's bow going back: drawn down from 900 px to her glyph's
+        // size and up again).
+        const m = Math.max(
+          0.5 * frame.height,
+          (1.5 * this.truckM[i] * pxPerRadian) /
+            (Math.max(depth, 1e-6) * this.mPerKm),
+        );
         if (
           out.sx < -m ||
           out.sx > frame.width + m ||
@@ -1851,7 +1863,13 @@ export class ShipSprites implements ChartLayer {
       this.lastOwn[i] = own;
       if (rest) this.ownRate[i] = 0;
       const growing = Math.max(0, this.ownRate[i]);
-      const g = this.grow[i];
+      // (A ship not yet seen takes the growth she comes in at in this very
+      // frame, as the spring below sets it for the next (session 60): a
+      // drawing that comes in fast showed its first frame at the growth she
+      // had while unseen, the San Francisco de Asís at her glyph's 29 px
+      // where her own was 360, and her own the frame after.)
+      const g =
+        this.drawAlpha[i] <= UNSEEN ? smooth(hB, 2 * hB, own) : this.grow[i];
       const ratio = this.gRatio[i] + (1 - this.gRatio[i]) * g;
       const sDisp = v.s * ratio;
       const ax = v.sx + this.gOffX[i] * (1 - g);

@@ -295,7 +295,7 @@ if (mode === "shots") {
     const file = path.join(outDir, `fleets-${p.toFixed(3)}.png`);
     await page.screenshot({ path: file });
     console.log(
-      `p ${p.toFixed(3)} (${(p * 17).toFixed(2)} screens, ${hh}.${String(mm).padStart(2, "0")}): the eye ${c.stats.altitude} km up; ${c.inFrame} ships in the frame, ${c.drawn} as drawings, ${c.over40} of 40 CSS px or more (the largest ${c.largest.toFixed(0)}); ${c.sprites ? `cells ${c.sprites.cells.join("/")}` : "no drawings' layer"} -> ${file}`,
+      `p ${p.toFixed(3)} (${(p * 18).toFixed(2)} screens, ${hh}.${String(mm).padStart(2, "0")}): the eye ${c.stats.altitude} km up; ${c.inFrame} ships in the frame, ${c.drawn} as drawings, ${c.over40} of 40 CSS px or more (the largest ${c.largest.toFixed(0)}); ${c.sprites ? `cells ${c.sprites.cells.join("/")}` : "no drawings' layer"} -> ${file}`,
     );
   }
 }

@@ -590,7 +590,19 @@ export class FleetsDirector implements FleetsTakeover {
         this.aheadState[i] =
           STATES.indexOf(morningState(clock, this.spread[i])) + stage;
       }
-      const fov = this.viewAt(s, this.aheadEye, this.aheadTarget);
+      // A point within a close-up's glide is asked for as the glide's end
+      // in the way the reader is going (the closest frame going in, the
+      // rest going out): through the glide every ship in the view changes
+      // her size sevenfold, and a drawing asked for at each size on the way
+      // (2,001 in the review's pass at 300 px a second, the workers behind
+      // through most of it) is wanted for a few frames only.
+      let at = s;
+      for (let c = 0; c < this.closes.length; c++) {
+        const [in0, in1, out0, out1] = this.closes[c].spec.span;
+        if (s > in0 && s < in1) at = this.dir > 0 ? in1 : in0;
+        else if (s > out0 && s < out1) at = this.dir > 0 ? out1 : out0;
+      }
+      const fov = this.viewAt(at, this.aheadEye, this.aheadTarget);
       sprites.prefetchAt(
         this.aheadEye,
         this.aheadTarget,

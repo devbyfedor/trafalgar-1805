@@ -60,16 +60,16 @@ import {
 const base = process.env.BASE ?? "http://127.0.0.1:3000";
 // SCENE=fleets: scene 3's text (its chapter marker, date line and captions)
 // and the fleets' labels over scene 3's views. The points are screens of
-// scene 3's scroll, 0 to 17: numbers, or from..to:step (0.1..17:0.25 with
+// scene 3's scroll, 0 to 18: numbers, or from..to:step (0.1..18:0.25 with
 // no arguments); each is jumped to by the scene's own hook
 // (`__fleets.jump`), the drawings' queue waited for, and measured the same
 // way.
 const fleets = process.env.SCENE === "fleets";
 const ROOT = fleets ? "#fleets" : "#road";
-const FLEETS_LENGTH = 17;
+const FLEETS_LENGTH = 18;
 function fleetsPoints(args) {
   const out = [];
-  for (const arg of args.length ? args : ["0.1..17:0.25"]) {
+  for (const arg of args.length ? args : ["0.1..18:0.25"]) {
     const m = arg.match(/^([\d.]+)\.\.([\d.]+):([\d.]+)$/);
     if (!m) {
       out.push({ s: Number(arg) });

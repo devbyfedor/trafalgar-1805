@@ -50,7 +50,10 @@ if (fleets) {
     timeout: 240_000,
   });
   // In the scene, so its layers are made and its frames are its own.
-  await page.evaluate((s) => window.__fleets.jump(s / 17), from);
+  await page.evaluate(
+    (s) => window.__fleets.jump(s / window.__fleets.pin.length),
+    from,
+  );
   await page.waitForFunction(() => window.__fleets.state().made, null, {
     timeout: 60_000,
   });

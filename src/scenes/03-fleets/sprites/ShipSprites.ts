@@ -1358,12 +1358,27 @@ export class ShipSprites implements ChartLayer {
   private landLarge(key: number, reply: PaintReply): void {
     const L = this.large;
     const [whole, part] = L.levels;
-    if (whole.job !== key && part.job !== key) return;
+    const st = this.stats;
+    // (Counted with the atlas's drawings, so the count of what the workers
+    // drew still closes, `pass-measure.mjs`: one taken is an upload; one
+    // that lands after it was let go was drawn and thrown away.)
+    if ((whole.job !== key && part.job !== key) || !reply.ok) {
+      if (reply.ok) this.pool.stats.discarded++;
+      else st.painterErrors++;
+      if (whole.job === key) whole.refused = !reply.ok;
+      if (part.job === key) part.refused = !reply.ok;
+      if (whole.job === key) whole.asked = false;
+      if (part.job === key) part.asked = false;
+      return;
+    }
     const n = whole.job === key ? 0 : 1;
     const level = n === 0 ? whole : part;
-    if (!level.asked) return;
+    if (!level.asked) {
+      this.pool.stats.discarded++;
+      return;
+    }
     level.asked = false;
-    const st = this.stats;
+    st.uploads++;
     if (
       !reply.ok ||
       !reply.pixels ||

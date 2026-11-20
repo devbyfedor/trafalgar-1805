@@ -86,7 +86,10 @@ const KINDS = [
 let failed = false;
 for (const [k, [ship, up, down]] of spans.entries()) {
   const mid = (up + down) / 2 + 0.045;
-  await page.evaluate((q) => window.__fleets.jump(q), mid / 17);
+  await page.evaluate(
+    (s) => window.__fleets.jump(s / window.__fleets.pin.length),
+    mid,
+  );
   await settle();
   const r = await page.evaluate((id) => {
     const f = window.__fleets;
@@ -108,7 +111,7 @@ for (const [k, [ship, up, down]] of spans.entries()) {
   await page.screenshot({ path: file });
   const shown = r.flags.filter((row) => row[4] > 0.5);
   console.log(
-    `${ship}: up from screen ${up.toFixed(2)} to ${down.toFixed(2)} (${hhmm(await page.evaluate((q) => window.__fleets.clockAt(q), up / 17))} to ${hhmm(await page.evaluate((q) => window.__fleets.clockAt(q), down / 17))}); at ${mid.toFixed(2)} (${hhmm(r.clock)}, the eye ${r.altitude} km up) she is ${r.drawing > 0.5 ? `a drawing ${(r.truck / S).toFixed(0)} CSS px tall` : "a glyph or out of sight"}: ${r.flags.length ? `${shown.length} of ${r.flags.length} flags over half shown: ${r.flags.map((row) => `${KINDS[row[6]]} ${(row[2] - row[0]).toFixed(1)}x${(row[3] - row[1]).toFixed(1)} px a${row[4].toFixed(2)}`).join(", ")}` : "no flag drawn"} -> ${file}`,
+    `${ship}: up from screen ${up.toFixed(2)} to ${down.toFixed(2)} (${hhmm(await page.evaluate((s) => window.__fleets.clockAt(s / window.__fleets.pin.length), up))} to ${hhmm(await page.evaluate((s) => window.__fleets.clockAt(s / window.__fleets.pin.length), down))}); at ${mid.toFixed(2)} (${hhmm(r.clock)}, the eye ${r.altitude} km up) she is ${r.drawing > 0.5 ? `a drawing ${(r.truck / S).toFixed(0)} CSS px tall` : "a glyph or out of sight"}: ${r.flags.length ? `${shown.length} of ${r.flags.length} flags over half shown: ${r.flags.map((row) => `${KINDS[row[6]]} ${(row[2] - row[0]).toFixed(1)}x${(row[3] - row[1]).toFixed(1)} px a${row[4].toFixed(2)}`).join(", ")}` : "no flag drawn"} -> ${file}`,
   );
   if ((ship === "victory" || ship === "bucentaure") && shown.length === 0)
     failed = true;

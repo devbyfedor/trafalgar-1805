@@ -1,8 +1,15 @@
 import { aim, type Lla } from "@/components/chart/camera/aim";
 import type { CameraKey } from "@/components/chart/camera/rig";
+import {
+  latOfWorldY,
+  lonOfWorldX,
+  worldX,
+  worldY,
+} from "@/components/chart/geo/mercator";
 import { ROAD_FLIGHT } from "../02-road/camera";
 import { FLEETS_LENGTH } from "../handoff";
 import { FLEETS_BEATS, fleetsClock, REVIEW } from "./beats";
+import { CLOSE_UPS, type CloseUp } from "./closeups";
 import type { Movements } from "./movements";
 
 /**
@@ -28,10 +35,12 @@ import type { Movements } from "./movements";
  *   the clock stands.
  * - The review: down to the lee column's tail, low along its southern,
  *   sunlit side, round ahead of the Royal Sovereign to the Victory's
- *   starboard bow, where the weather column is seen from ahead, bows on (the
- *   place kept for her close-up: the camera drifts round her bow); across
- *   to the combined fleet's rear, north along its windward side to the
- *   centre, off the Santísima Trinidad (the place kept for hers).
+ *   starboard bow, where the weather column is seen from ahead, bows on
+ *   (her close-up: the flight rests there and `closeups.ts` lays the glide
+ *   in to her head over it); across to the combined fleet's rear, north
+ *   along its windward side to the centre, over the line ahead of the
+ *   Santísima Trinidad to her starboard bow, her lit side (her close-up),
+ *   and back over it.
  * - The approach: back and up between the two British leaders as they come
  *   on, to end astern of them, looking east at the line they are to break.
  *
@@ -55,10 +64,30 @@ interface Shot {
   pitch: number;
   /** How far along its sight the target stands, km (the rig eases eye and target apart). */
   reach?: number;
+  /**
+   * A close-up's rest (`closeups.ts`): `from` is the eye's bearing from her
+   * head, not from north; the eye stands `pitch` degrees above her
+   * waterline as seen from her (so `up` is not read); and it looks at her
+   * anchor, her waterline amidships.
+   */
+  bow?: boolean;
 }
 
 const HEADS = ["victory", "royal-sovereign"] as const;
-const { dawn, columns, wear, plan, review, approach } = FLEETS_BEATS;
+const { dawn, columns, wear, plan, approach } = FLEETS_BEATS;
+
+/** The flight's two keys of rest about a close-up: one pose, held. */
+const restFor = (c: CloseUp): Shot[] =>
+  c.rest.map((s) => ({
+    s,
+    by: [c.ship],
+    from: c.bearing,
+    dist: c.far,
+    up: 0,
+    look: 0,
+    pitch: c.depression,
+    bow: true,
+  }));
 
 const SHOTS: readonly Shot[] = [
   // Dawn: down toward the Victory from scene 2's last frame.
@@ -211,29 +240,13 @@ const SHOTS: readonly Shot[] = [
     look: 316,
     pitch: -4,
   },
-  // The place kept for the Victory's close-up: off her starboard bow, the
-  // weather column astern of her.
-  {
-    s: REVIEW.victory[0],
-    by: ["victory"],
-    from: 122,
-    dist: 0.5,
-    up: 0.075,
-    look: 286,
-    pitch: -3.6,
-  },
-  {
-    s: REVIEW.victory[1],
-    by: ["victory"],
-    from: 96,
-    dist: 0.46,
-    up: 0.07,
-    look: 270,
-    pitch: -3.6,
-  },
+  // The Victory's close-up (`closeups.ts`): the flight rests off her
+  // starboard bow, her lit side, the weather column astern of her; the
+  // glide in to her head is laid over this rest by the scroll.
+  ...restFor(CLOSE_UPS[0]),
   // Across to the combined fleet's rear.
   {
-    s: 13.25,
+    s: 13.7,
     by: ["victory", "principe-de-asturias"],
     from: 250,
     dist: 0.5,
@@ -242,7 +255,7 @@ const SHOTS: readonly Shot[] = [
     pitch: -6,
   },
   {
-    s: 13.6,
+    s: 14.0,
     by: ["principe-de-asturias"],
     from: 250,
     dist: 0.8,
@@ -252,7 +265,7 @@ const SHOTS: readonly Shot[] = [
   },
   // North along its windward side.
   {
-    s: 13.9,
+    s: 14.25,
     by: ["san-juan-nepomuceno"],
     from: 270,
     dist: 0.62,
@@ -261,7 +274,7 @@ const SHOTS: readonly Shot[] = [
     pitch: -4,
   },
   {
-    s: 14.2,
+    s: 14.5,
     by: ["santa-ana"],
     from: 265,
     dist: 0.72,
@@ -269,28 +282,55 @@ const SHOTS: readonly Shot[] = [
     look: 62,
     pitch: -4,
   },
-  // The place kept for the Santísima Trinidad's close-up: off the centre.
+  // The Santísima Trinidad's close-up. At 11.00 the sun is all but astern
+  // of her and her lit side is her starboard, the lee one, away from the
+  // British: the flight comes up her windward side, low as along the rest
+  // of the line, passes ahead of her through the open water between her
+  // jib-boom and the Rayo, the next ahead to windward (a hundred metres
+  // and more from each: tests/unit/fleets-camera.test.ts), and comes to
+  // rest off her starboard bow; then back the same way, and to the British.
   {
-    s: REVIEW.trinidad[0],
+    s: 14.75,
     by: ["santisima-trinidad"],
-    from: 245,
-    dist: 0.95,
-    up: 0.08,
-    look: 56,
-    pitch: -3.6,
+    from: 269.6,
+    dist: 0.424,
+    up: 0.085,
+    look: 78,
+    pitch: -5,
   },
   {
-    s: review[1],
+    s: 14.98,
     by: ["santisima-trinidad"],
-    from: 275,
-    dist: 0.9,
-    up: 0.08,
-    look: 86,
-    pitch: -3.6,
+    from: 318.6,
+    dist: 0.193,
+    up: 0.07,
+    look: 140,
+    pitch: -9,
+    reach: 0.4,
+  },
+  ...restFor(CLOSE_UPS[1]),
+  {
+    s: 16.47,
+    by: ["santisima-trinidad"],
+    from: 318.6,
+    dist: 0.193,
+    up: 0.07,
+    look: 150,
+    pitch: -9,
+    reach: 0.4,
+  },
+  {
+    s: 16.7,
+    by: ["santisima-trinidad"],
+    from: 262,
+    dist: 0.5,
+    up: 0.12,
+    look: 252,
+    pitch: -5,
   },
   // The approach: back between the two leaders as they come on.
   {
-    s: 16.2,
+    s: 17.2,
     by: HEADS,
     from: 72,
     dist: 1.2,
@@ -327,11 +367,27 @@ export function fleetsFlight(moves: Movements): CameraKey[] {
     moves.at(fleetsClock(shot.s), places);
     let lon = 0;
     let lat = 0;
+    let heading = 0;
     for (const id of shot.by) {
       const i = index.get(id);
       if (i === undefined) throw new Error(`scene 3's camera: no ship ${id}`);
       lon += places.lon[i] / shot.by.length;
       lat += places.lat[i] / shot.by.length;
+      heading = places.heading[i];
+    }
+    if (shot.bow) {
+      // By the chart's own measure (world km: the drawings' layer reckons
+      // her bearing and the eye's depression in it), so the eye stands on
+      // the very bearing and depression her drawings are made for.
+      const a = ((heading + shot.from) * Math.PI) / 180;
+      const d = shot.dist / Math.cos((lat * Math.PI) / 180);
+      const eye: Lla = [
+        lonOfWorldX(worldX(lon) + Math.sin(a) * d),
+        latOfWorldY(worldY(lat) + Math.cos(a) * d),
+        d * Math.tan((shot.pitch * Math.PI) / 180),
+      ];
+      keys.push({ p: shot.s / FLEETS_LENGTH, eye, target: [lon, lat, 0] });
+      continue;
     }
     const a = (shot.from * Math.PI) / 180;
     const eye: Lla = [

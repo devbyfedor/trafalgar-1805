@@ -8,6 +8,7 @@ import type { RoadStage } from "../02-road/stage";
 import { FLEETS_LENGTH, type FleetsTakeover } from "../handoff";
 import { COLOUR, FLEETS_BEATS, fleetsClock } from "./beats";
 import { fleetsFlight } from "./camera";
+import { CLOSE_UPS, type CloseUp, closeShare, closeView } from "./closeups";
 import { FarLine } from "./far/FarLine";
 import { morningLight } from "./light";
 import { shipLook } from "./look/catalog";
@@ -117,6 +118,20 @@ const LABELS_OUT: readonly [number, number] = [9.3, 9.6];
  * 082° to 086° (no labels: `backlog.md`).
  */
 const LABELS_LOOK: readonly [number, number] = [56, 70];
+/** Real metres a world km at the fleets' latitude. */
+const M_PER_KM = 1000 * Math.cos((LATITUDE * Math.PI) / 180);
+/**
+ * The close-ups' large drawing (`sprites/large.ts`) is asked for this many
+ * screens before the glide in begins, from either side (two seconds and a
+ * quarter of a reader's 800 px a second at 1280x720; the painter takes
+ * about a second for it and the upload some frames), and let go beyond.
+ * Between the two close-ups, which lie nearer each other than twice this,
+ * it is the one the reader is going toward. And the close-up's ship keeps
+ * her own-bearing drawing (`ShipSprites.focus`) from this many screens
+ * before the glide to as many after it.
+ */
+const LARGE_LEAD = 2.5;
+const FOCUS_LEAD = 0.5;
 const NO_HANDOVER = (): number => 0;
 const NO_TRAIL = new Float64Array(0);
 
@@ -223,6 +238,24 @@ export class FleetsDirector implements FleetsTakeover {
   private lastScreens = 0;
   private dir = 1;
   private frameNo = 0;
+  /**
+   * The close-ups (`closeups.ts`): each ship's index, her anchor and head
+   * while the clock stands at 11.00 (world km, degrees), the hour's and the
+   * colour's code she shows then, and the closest frame's eye, target and
+   * lens, for which her large drawing is made.
+   */
+  readonly closes: {
+    spec: CloseUp;
+    index: number;
+    x: number;
+    y: number;
+    heading: number;
+    state: number;
+    eye: Vector3;
+    target: Vector3;
+    fov: number;
+  }[] = [];
+  private focused = -1;
 
   constructor(
     private readonly stage: RoadStage,
@@ -268,6 +301,98 @@ export class FleetsDirector implements FleetsTakeover {
         scale: id === "themis" ? 0.9 : 1,
       });
     });
+    for (const spec of CLOSE_UPS) {
+      const index = moves.ids.indexOf(spec.ship);
+      if (index < 0) throw new Error(`scene 3: no ship ${spec.ship}`);
+      const middle = (spec.span[1] + spec.span[2]) / 2;
+      const clock = fleetsClock(middle);
+      moves.at(clock, this.aheadPlaces);
+      const close = {
+        spec,
+        index,
+        x: worldX(this.aheadPlaces.lon[index]),
+        y: worldY(this.aheadPlaces.lat[index]),
+        heading: this.aheadPlaces.heading[index],
+        state:
+          STATES.indexOf(morningState(clock, this.spread[index])) +
+          4 * STAGE.full,
+        eye: new Vector3(),
+        target: new Vector3(),
+        fov: 40,
+      };
+      this.closes.push(close);
+      close.fov = this.viewAt(middle, close.eye, close.target);
+    }
+  }
+
+  /**
+   * The camera at a screen of the scroll: the flight's, and through a
+   * close-up the glide in to her head laid over it (`closeups.ts`). Writes
+   * the eye and the target, world km; returns the lens, degrees.
+   */
+  viewAt(screens: number, eye: Vector3, target: Vector3): number {
+    let fov = this.rig.evaluate(screens / FLEETS_LENGTH, eye, target);
+    for (let k = 0; k < this.closes.length; k++) {
+      const c = this.closes[k];
+      const e = closeShare(c.spec, screens);
+      if (e > 0)
+        fov = closeView(
+          c.spec,
+          e,
+          c.x,
+          c.y,
+          c.heading,
+          M_PER_KM,
+          fov,
+          eye,
+          target,
+        );
+    }
+    return fov;
+  }
+
+  /**
+   * The close-ups' large drawing and their ships' own-bearing drawings, by
+   * the scroll: the large drawing of the close-up the reader is in or going
+   * toward is asked for LARGE_LEAD screens ahead, kept while he is within
+   * that of it, and let go beyond (the drawings' layer lets go of one that
+   * has not been wanted for a second and a half).
+   */
+  private closeUps(sprites: ShipSprites): void {
+    const s = this.screens;
+    let pick = -1;
+    let focus = -1;
+    for (let k = 0; k < this.closes.length; k++) {
+      const [from, , , to] = this.closes[k].spec.span;
+      if (s >= from - FOCUS_LEAD && s <= to + FOCUS_LEAD) focus = k;
+      if (s < from - LARGE_LEAD || s > to + LARGE_LEAD) continue;
+      if (s >= from && s <= to) {
+        pick = k;
+        break;
+      }
+      // Ahead of the reader rather than behind him; else the nearer.
+      const ahead = this.dir > 0 ? from > s : to < s;
+      if (pick < 0 || ahead) pick = k;
+    }
+    if (pick >= 0) {
+      const c = this.closes[pick];
+      sprites.wantLarge(
+        c.index,
+        c.eye,
+        c.target,
+        c.fov,
+        c.x,
+        c.y,
+        c.heading,
+        c.state,
+      );
+    }
+    const ship = focus >= 0 ? this.closes[focus].index : -1;
+    if (ship !== this.focused) {
+      if (ship >= 0) sprites.focus(ship);
+      else sprites.unfocus();
+      this.focused = ship;
+    }
   }
 
   /** Scene 2 draws its own frame at p: scene 3's layers stand by, and are made as the reader nears. */
@@ -292,12 +417,9 @@ export class FleetsDirector implements FleetsTakeover {
       this.dir = screens > this.lastScreens ? 1 : -1;
     this.lastScreens = screens;
     if (own) {
-      this.view.fov = this.rig.evaluate(
-        screens / FLEETS_LENGTH,
-        this.view.eye,
-        this.view.target,
-      );
+      this.view.fov = this.viewAt(screens, this.view.eye, this.view.target);
       if (!this.options.noPlan && this.frameNo % 3 === 0) this.plan();
+      if (this.sprites && this.made === "made") this.closeUps(this.sprites);
     }
     this.stage.draw(
       1,
@@ -448,11 +570,7 @@ export class FleetsDirector implements FleetsTakeover {
         this.aheadState[i] =
           STATES.indexOf(morningState(clock, this.spread[i])) + stage;
       }
-      const fov = this.rig.evaluate(
-        s / FLEETS_LENGTH,
-        this.aheadEye,
-        this.aheadTarget,
-      );
+      const fov = this.viewAt(s, this.aheadEye, this.aheadTarget);
       sprites.prefetchAt(
         this.aheadEye,
         this.aheadTarget,
@@ -570,6 +688,8 @@ export class FleetsDirector implements FleetsTakeover {
     const spritesGate = new Gated(sprites);
     chart.addAfter(layout, spritesGate, sprites.mesh);
     chart.addGpuBytes(sprites.atlas.bytes);
+    // (The close-ups' large drawing comes and goes: the chart's count with it.)
+    sprites.onLargeBytes = (bytes) => chart.addGpuBytes(bytes);
     // The far line, after the drawings' layer (it takes the veil that layer
     // has just written) and before the glyphs'.
     const reg = lookRegistry();
@@ -713,7 +833,7 @@ export class FleetsDirector implements FleetsTakeover {
 
   /** The camera at a screen of the scroll (checks): eye and target in world km. */
   cameraAt(screens: number, eye: Vector3, target: Vector3): number {
-    return this.rig.evaluate(screens / FLEETS_LENGTH, eye, target);
+    return this.viewAt(screens, eye, target);
   }
 
   /**

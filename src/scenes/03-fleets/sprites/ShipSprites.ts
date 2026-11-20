@@ -172,6 +172,53 @@ const LARGE_FROM: readonly [number, number] = [1.0, 1.3];
 const LARGE_MARGIN = 0.12;
 const LARGE_KEEP = 90;
 const LARGE_RATE = 4;
+/**
+ * And its two drawings: the whole of her at this many times the atlas's
+ * largest size (so that on the glide in, where the closest frame's part is
+ * still only a part of what the screen shows of her, the rest of her is at
+ * most as much softer as the frame's size is over this one, and not seven
+ * times); "the whole of her", canvas px either way of her anchor (the
+ * painter cuts it to her own box); and the two bands of the part's soft
+ * edge, each this share of the margin: in the outer one the part comes in
+ * over the whole, in the inner one the whole goes out under it.
+ */
+const LARGE_WIDE = 2.5;
+const LARGE_WHOLE = 1e5;
+const LARGE_FEATHER = 0.4;
+
+/** One of the large drawing's two (`ShipSprites.large`). */
+interface LargeLevel {
+  tex: LargeTexture;
+  /** Wanted for the view asked for (the part is not, where the whole is as large as the closest frame shows her). */
+  want: boolean;
+  /** The size it is drawn at: her main truck, canvas px. */
+  truckPx: number;
+  /** Its part of her, canvas px about her anchor. */
+  cx: number;
+  cy: number;
+  cw: number;
+  ch: number;
+  /** Its job among the painters' while it is asked for. */
+  job: number;
+  asked: boolean;
+  refused: boolean;
+  /** How far it shows, 0 to 1: to a half it comes in, from a half what lies under it goes out. */
+  shown: number;
+}
+
+const newLevel = (renderer: WebGLRenderer): LargeLevel => ({
+  tex: new LargeTexture(renderer),
+  want: false,
+  truckPx: 0,
+  cx: 0,
+  cy: 0,
+  cw: 0,
+  ch: 0,
+  job: -1,
+  asked: false,
+  refused: false,
+  shown: 0,
+});
 const SIZE_PX = CELLS.map((c) => c.px);
 const DEG = Math.PI / 180;
 /**
@@ -253,13 +300,15 @@ flat in vec4 vW;
 flat in vec4 vR0; flat in vec4 vR1; flat in vec4 vR2; flat in vec4 vR3;
 flat in vec4 vB0; flat in vec4 vB1; flat in vec4 vB2; flat in vec4 vB3;
 flat in float vAlpha;
-// The large drawing (large.ts): 0 a quad as ever; over 0, a quad of the
-// ship that has it, which gives way to it by that share within its part;
-// under 0, the large drawing's own quad, shown by that share within its part.
+// The large drawing (large.ts): 0 a quad of the atlas, as ever; under 0,
+// the closest frame's part of her; 2 and over, the whole of her, which
+// gives way to that part within it by what is over 2.
 flat in float vMode;
 uniform sampler2D uLarge;
 uniform vec2 uLargeSize;
-// Its part of her on screen, px about her anchor, and its soft edge, px.
+uniform sampler2D uWide;
+uniform vec2 uWideSize;
+// The part's place on screen, px about her anchor, and each band of its soft edge, px.
 uniform vec4 uHole;
 uniform float uFeather;
 out vec4 outColor;
@@ -267,24 +316,32 @@ vec4 pick(vec4 r, vec4 b) {
   vec2 t = clamp(r.xy + vOff * r.z, b.xy + 0.5, b.zw - 0.5);
   return texture(uAtlas, vec3(t / uAtlasSize, r.w));
 }
-float inPart() {
-  vec2 a = smoothstep(uHole.xy, uHole.xy + uFeather, vOff);
-  vec2 b = 1.0 - smoothstep(uHole.zw - uFeather, uHole.zw, vOff);
+// Within the part, its edge soft over one band, set in by "inset".
+float inPart(float inset) {
+  vec2 a = smoothstep(uHole.xy + inset, uHole.xy + inset + uFeather, vOff);
+  vec2 b = 1.0 - smoothstep(uHole.zw - inset - uFeather, uHole.zw - inset, vOff);
   return a.x * a.y * b.x * b.y;
+}
+// (A large drawing's texels a screen px are its quad's own: no derivative is asked for in a branch.)
+vec4 large(sampler2D map, vec2 size) {
+  vec2 t = clamp(vR0.xy + vOff * vR0.z, vec2(0.5), size - 0.5);
+  vec2 g = vec2(vR0.z) / size;
+  return textureGrad(map, t / size, vec2(g.x, 0.0), vec2(0.0, g.y));
 }
 void main() {
   vec4 c = vec4(0.0);
   if (vMode < 0.0) {
-    vec2 t = clamp(vR0.xy + vOff * vR0.z, vec2(0.5), uLargeSize - 0.5);
-    // (Its texels a screen px are the quad's own: no derivative is asked for in a branch.)
-    vec2 g = vec2(vR0.z) / uLargeSize;
-    c = textureGrad(uLarge, t / uLargeSize, vec2(g.x, 0.0), vec2(0.0, g.y)) * (-vMode * inPart());
+    // The part comes in over the whole in the outer band of its edge.
+    c = large(uLarge, uLargeSize) * inPart(0.0);
+  } else if (vMode >= 2.0) {
+    // The whole goes out under the part in the inner band.
+    c = large(uWide, uWideSize);
+    if (vMode > 2.0) c *= 1.0 - (vMode - 2.0) * inPart(uFeather);
   } else {
     if (vW.x > 0.0) c += vW.x * pick(vR0, vB0);
     if (vW.y > 0.0) c += vW.y * pick(vR1, vB1);
     if (vW.z > 0.0) c += vW.z * pick(vR2, vB2);
     if (vW.w > 0.0) c += vW.w * pick(vR3, vB3);
-    if (vMode > 0.0) c *= 1.0 - vMode * inPart();
   }
   c *= vAlpha;
   if (c.a < 0.002) discard;
@@ -361,11 +418,17 @@ export interface SpriteStats {
   largeMaxMB: number;
   largeW: number;
   largeH: number;
+  /** The size of its drawing of the whole of her, texels (`largeW`, `largeH`: the closest frame's part). */
+  wideW: number;
+  wideH: number;
   largeReady: number;
   largeShown: number;
   largePaintMs: number;
   largeUploadMs: number;
   largeUploadMaxMs: number;
+  /** Of the upload's calls: the longest asking for storage and the longest making of mip levels, ms. */
+  largeStorageMs: number;
+  largeMipMs: number;
   largeMadeMs: number;
   largeTexels: number;
   largeMade: number;
@@ -521,21 +584,15 @@ export class ShipSprites implements ChartLayer {
    * for; the frame it was last wanted in; how far it shows.
    */
   private readonly large: {
-    tex: LargeTexture;
     ship: number;
     key: number;
-    truckPx: number;
-    cx: number;
-    cy: number;
-    cw: number;
-    ch: number;
     feather: number;
-    job: number;
-    asked: boolean;
-    refused: boolean;
     askedAt: number;
     used: number;
-    shown: number;
+    /** Both ready, and counted in the stats. */
+    counted: boolean;
+    /** The whole of her, and the closest frame's part. */
+    levels: [LargeLevel, LargeLevel];
   };
   private largeSerial = 0;
   /** Told of the large drawing's video memory as it comes and goes, bytes (the chart's count). */
@@ -649,32 +706,28 @@ export class ShipSprites implements ChartLayer {
       largeMaxMB: 0,
       largeW: 0,
       largeH: 0,
+      wideW: 0,
+      wideH: 0,
       largeReady: 0,
       largeShown: 0,
       largePaintMs: 0,
       largeUploadMs: 0,
       largeUploadMaxMs: 0,
+      largeStorageMs: 0,
+      largeMipMs: 0,
       largeMadeMs: 0,
       largeTexels: 0,
       largeMade: 0,
       largeReleased: 0,
     };
     this.large = {
-      tex: new LargeTexture(renderer),
       ship: -1,
       key: -1,
-      truckPx: 0,
-      cx: 0,
-      cy: 0,
-      cw: 0,
-      ch: 0,
       feather: 0,
-      job: -1,
-      asked: false,
-      refused: false,
       askedAt: 0,
       used: 0,
-      shown: 0,
+      counted: false,
+      levels: [newLevel(renderer), newLevel(renderer)],
     };
 
     const g = new InstancedBufferGeometry();
@@ -713,8 +766,10 @@ export class ShipSprites implements ChartLayer {
         uAtlas: { value: this.atlas.texture },
         uAtlasSize: { value: 2048 },
         uViewport: { value: [1, 1] },
-        uLarge: { value: this.large.tex.texture },
+        uLarge: { value: this.large.levels[1].tex.texture },
         uLargeSize: { value: [1, 1] },
+        uWide: { value: this.large.levels[0].tex.texture },
+        uWideSize: { value: [1, 1] },
         uHole: { value: [0, 0, 0, 0] },
         uFeather: { value: 1 },
       },
@@ -744,8 +799,10 @@ export class ShipSprites implements ChartLayer {
    */
   restore(): void {
     // (The large drawing's storage went with the context: nothing to delete.)
-    if (this.large.tex.held) this.onLargeBytes?.(-this.large.tex.bytes);
-    this.large.tex.forget();
+    for (const level of this.large.levels) {
+      if (level.tex.held) this.onLargeBytes?.(-level.tex.bytes);
+      level.tex.forget();
+    }
     this.clear();
     this.atlas.restore();
   }
@@ -1064,13 +1121,21 @@ export class ShipSprites implements ChartLayer {
    * The large drawing (`large.ts`): wanted for ship i as the closest frame
    * of a close view will show her, an eye at `eye` looking at `target`
    * (world km) through `fov`. Called every frame while the close view is
-   * near, before the camera comes: the drawing is asked of the painters
-   * first of all, at the size that frame shows her (a texel a device
-   * pixel), cut to that frame and a margin; it is let go when this has not
-   * been called for LARGE_KEEP frames, or is called for another ship, view
-   * or screen size. One at a time. Nothing is asked where the atlas's own
-   * largest drawing already has a texel a device pixel (a fly-to on a
-   * screen of 1920 × 1080 device px or less). True once it is ready.
+   * near, before the camera comes. Two drawings are asked of the painters,
+   * first of all: the whole of her at LARGE_WIDE times the atlas's largest
+   * size (or at that frame's own, if that is less), and, where that frame
+   * shows her larger still, the part of her it shows, with a margin, at
+   * that frame's own size, a texel a device pixel. They are let go when
+   * this has not been called for LARGE_KEEP frames, or is called for
+   * another ship, view or screen size. One ship at a time. Nothing is asked
+   * where the atlas's own largest drawing already has a texel a device
+   * pixel (a fly-to on a screen of 1920 × 1080 device px or less). True
+   * once what was asked is ready.
+   *
+   * With `x`, `y`, `heading` and `state`, she is reckoned where and as that
+   * frame will have her (world km, degrees, the hour's and the colour's
+   * code: `setShipState`), put there for the reckoning and back, as
+   * `prefetchAt` does.
    */
   wantLarge(
     i: number,
@@ -1088,10 +1153,7 @@ export class ShipSprites implements ChartLayer {
     const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
     // The frame's own scale and her anchor's place in it: by her depth
     // along the view's axis, as the frame reckons them (`viewOf` with a
-    // frame); the camera has no roll. With `x`, `y`, `heading` and `state`,
-    // she is reckoned where and as that frame will have her (world km,
-    // degrees, the hour's and the colour's code: `setShipState`), put there
-    // for the reckoning and back, as `prefetchAt` does.
+    // frame); the camera has no roll.
     const sh = this.ships[i];
     const x0 = sh.x;
     const y0 = sh.y;
@@ -1129,106 +1191,169 @@ export class ShipSprites implements ChartLayer {
     const ax = this.width / 2 + (pxPerRadian * across) / depth;
     const ay = this.height / 2 - (pxPerRadian * up) / depth;
     const margin = Math.round(LARGE_MARGIN * this.height);
-    const most = L.tex.maxSize;
+    const [whole, part] = L.levels;
+    const most = part.tex.maxSize;
     const cw = Math.min(most, this.width + 2 * margin);
     const ch = Math.min(most, this.height + 2 * margin);
     const cx = Math.floor(-ax - margin);
     const cy = Math.floor(-ay - margin);
+    // The whole of her, and the frame's part where the frame shows her
+    // larger than that.
+    const wide = Math.min(truck, SIZE_PX[3] * LARGE_WIDE);
+    const close = truck > wide * LARGE_OVER;
     L.used = this.frameNo;
     const same =
       L.ship === i &&
       L.key === key &&
-      L.cw === cw &&
-      L.ch === ch &&
-      Math.abs(L.truckPx - truck) <= 0.005 * truck &&
-      Math.abs(L.cx - cx) <= 2 &&
-      Math.abs(L.cy - cy) <= 2;
+      Math.abs(whole.truckPx - wide) <= 0.005 * wide &&
+      part.want === close &&
+      (!close ||
+        (part.cw === cw &&
+          part.ch === ch &&
+          Math.abs(part.truckPx - truck) <= 0.005 * truck &&
+          Math.abs(part.cx - cx) <= 2 &&
+          Math.abs(part.cy - cy) <= 2));
     if (!same) {
       this.releaseLarge();
       L.ship = i;
       L.key = key;
-      L.truckPx = truck;
-      L.cx = cx;
-      L.cy = cy;
-      L.cw = cw;
-      L.ch = ch;
-      L.feather = margin * 0.8;
-      L.job = LARGE_KEY + ++this.largeSerial;
-      L.asked = true;
-      L.refused = false;
+      L.feather = margin * LARGE_FEATHER;
       L.askedAt = performance.now();
       L.used = this.frameNo;
+      L.counted = false;
+      // (The whole of her: the painter cuts the part asked to her own box.)
+      this.askLevel(
+        whole,
+        true,
+        wide,
+        -LARGE_WHOLE,
+        -LARGE_WHOLE,
+        2 * LARGE_WHOLE,
+        2 * LARGE_WHOLE,
+      );
+      this.askLevel(part, close, truck, cx, cy, cw, ch);
     }
-    if (
-      L.asked &&
-      !this.pool.touch(L.job, LARGE_PRIORITY, this.frameNo) &&
-      this.pool.available
-    ) {
+    let ready = true;
+    for (let n = 0; n < 2; n++) {
+      const level = L.levels[n];
+      if (!level.want) continue;
+      if (!level.tex.ready) ready = false;
+      if (
+        !level.asked ||
+        this.pool.touch(level.job, LARGE_PRIORITY + n, this.frameNo) ||
+        !this.pool.available
+      )
+        continue;
       const p = unpackKey(key, this.parts);
       const look = lookRegistry().looks[p.look];
       if (look)
         this.pool.ask(
-          L.job,
+          level.job,
           {
             ...this.askOf(look.ship, p),
-            truckPx: truck,
-            crop: { x: cx, y: cy, w: cw, h: ch },
+            truckPx: level.truckPx,
+            crop: { x: level.cx, y: level.cy, w: level.cw, h: level.ch },
           },
-          LARGE_PRIORITY,
+          LARGE_PRIORITY + n,
           this.frameNo,
         );
     }
-    return L.tex.ready;
+    return ready;
+  }
+
+  /** Sets one of the large drawing's two as wanted (or not), to be asked of the painters. */
+  private askLevel(
+    level: LargeLevel,
+    want: boolean,
+    truckPx: number,
+    cx: number,
+    cy: number,
+    cw: number,
+    ch: number,
+  ): void {
+    level.want = want;
+    level.truckPx = truckPx;
+    level.cx = cx;
+    level.cy = cy;
+    level.cw = cw;
+    level.ch = ch;
+    level.job = want ? LARGE_KEY + ++this.largeSerial : -1;
+    level.asked = want;
+    level.refused = false;
+    level.shown = 0;
   }
 
   /** Lets the large drawing go: its storage deleted, its asking forgotten. */
   releaseLarge(): void {
     const L = this.large;
-    if (L.tex.held) {
-      this.onLargeBytes?.(-L.tex.bytes);
-      L.tex.release();
-      this.stats.largeReleased++;
+    let held = false;
+    for (const level of L.levels) {
+      if (level.tex.held) {
+        this.onLargeBytes?.(-level.tex.bytes);
+        level.tex.release();
+        held = true;
+      }
+      level.want = false;
+      level.job = -1;
+      level.asked = false;
+      level.refused = false;
+      level.shown = 0;
+      level.truckPx = 0;
     }
+    if (held) this.stats.largeReleased++;
     L.ship = -1;
     L.key = -1;
-    L.job = -1;
-    L.asked = false;
-    L.refused = false;
-    L.shown = 0;
     this.stats.largeMB = 0;
     this.stats.largeReady = 0;
     this.stats.largeShown = 0;
     this.stats.largeTexels = 0;
   }
 
-  /** The painter's answer for a large drawing: taken if it is the one still wanted. */
+  /** The painter's answer for a large drawing: taken if it is one still wanted. */
   private landLarge(key: number, reply: PaintReply): void {
     const L = this.large;
-    if (key !== L.job || !L.asked) return;
-    L.asked = false;
+    const [whole, part] = L.levels;
+    if (whole.job !== key && part.job !== key) return;
+    const n = whole.job === key ? 0 : 1;
+    const level = n === 0 ? whole : part;
+    if (!level.asked) return;
+    level.asked = false;
     const st = this.stats;
     if (
       !reply.ok ||
       !reply.pixels ||
-      !L.tex.begin(reply.pixels, reply.w, reply.h, reply.ox, reply.oy, reply.k)
+      !level.tex.begin(
+        reply.pixels,
+        reply.w,
+        reply.h,
+        reply.ox,
+        reply.oy,
+        reply.k,
+      )
     ) {
       // Not asked for again while the same one is wanted: she keeps her atlas drawing.
-      L.refused = true;
+      level.refused = true;
       st.painterErrors++;
       return;
     }
-    this.onLargeBytes?.(L.tex.bytes);
-    st.largePaintMs = reply.ms;
-    st.largeW = reply.w;
-    st.largeH = reply.h;
-    st.largeMB = L.tex.bytes / 1048576;
+    this.onLargeBytes?.(level.tex.bytes);
+    st.largePaintMs = n === 0 ? reply.ms : st.largePaintMs + reply.ms;
+    if (n === 0) {
+      st.wideW = reply.w;
+      st.wideH = reply.h;
+    } else {
+      st.largeW = reply.w;
+      st.largeH = reply.h;
+    }
+    st.largeMB = (L.levels[0].tex.bytes + L.levels[1].tex.bytes) / 1048576;
     st.largeMaxMB = Math.max(st.largeMaxMB, st.largeMB);
-    const size = this.material.uniforms.uLargeSize.value as number[];
+    const size = this.material.uniforms[n === 0 ? "uWideSize" : "uLargeSize"]
+      .value as number[];
     size[0] = reply.w;
     size[1] = reply.h;
   }
 
-  /** The large drawing this frame, for checks: the ship's index, its twin's key, and whether it is asked for, refused or ready. */
+  /** The large drawing this frame, for checks: the ship's index, its twin's key, the size of the closest frame's drawing, and whether it is asked for, refused, ready and shown. */
   largeInfo(): {
     ship: number;
     key: number;
@@ -1239,14 +1364,15 @@ export class ShipSprites implements ChartLayer {
     shown: number;
   } {
     const L = this.large;
+    const [whole, part] = L.levels;
     return {
       ship: L.ship,
       key: L.key,
-      truckPx: L.truckPx,
-      asked: L.asked,
-      refused: L.refused,
-      ready: L.tex.ready,
-      shown: L.shown,
+      truckPx: part.want ? part.truckPx : whole.truckPx,
+      asked: whole.asked || part.asked,
+      refused: whole.refused || part.refused,
+      ready: L.ship >= 0 && whole.tex.ready && (!part.want || part.tex.ready),
+      shown: part.want ? Math.min(whole.shown, part.shown) : whole.shown,
     };
   }
 
@@ -1707,23 +1833,39 @@ export class ShipSprites implements ChartLayer {
         this.curRefs[i * 4 + k] = refs[k];
         this.curW[i * 4 + k] = w[k];
       }
-      // The large drawing comes in over her atlas drawing, within its part
-      // of her, once it is ready and she shows its twin (the same drawing
-      // at the atlas's size) larger than the atlas drew it; her atlas
-      // drawing gives way there by the same share, so the two are a
-      // cross-dissolve in place and in strength, and nothing shows twice.
+      // The large drawing (`large.ts`), once it is ready and she shows its
+      // twin (the same drawing at the atlas's size) larger than the atlas
+      // drew it: the whole of her comes in over her atlas drawing, which
+      // then goes out under it; and where she is drawn larger than that
+      // one, the closest frame's part comes in over it, within its part of
+      // her, and the whole gives way there under it. Each as her drawing
+      // and her glyph change hands: the new one over the old, then the old
+      // out under the new, so the sea never shows through her and nothing
+      // of her shows twice. By her size on screen, and never faster than
+      // LARGE_RATE a second.
       const large = this.large;
-      this.mode = 0;
-      if (i === large.ship && large.tex.held) {
-        const to =
-          large.tex.ready && id === large.key && this.fade[i] >= 2
+      let wideShown = 0;
+      let partShown = 0;
+      if (i === large.ship) {
+        const [whole, part] = large.levels;
+        const twin = id === large.key && this.fade[i] >= 2;
+        const step = dt * LARGE_RATE;
+        const toWide =
+          twin && whole.tex.ready
             ? smooth(LARGE_FROM[0], LARGE_FROM[1], v.truckPx / SIZE_PX[3])
             : 0;
-        const step = dt * LARGE_RATE;
-        large.shown = rest
-          ? to
-          : large.shown + Math.max(-step, Math.min(step, to - large.shown));
-        this.mode = large.shown;
+        whole.shown = rest
+          ? toWide
+          : whole.shown + Math.max(-step, Math.min(step, toWide - whole.shown));
+        const toPart =
+          twin && part.want && part.tex.ready && whole.shown >= 0.999
+            ? smooth(LARGE_FROM[0], LARGE_FROM[1], v.truckPx / whole.truckPx)
+            : 0;
+        part.shown = rest
+          ? toPart
+          : part.shown + Math.max(-step, Math.min(step, toPart - part.shown));
+        wideShown = whole.shown;
+        partShown = part.shown;
       }
       // The haze over the sea, as on the glyphs (the 3D distance, world km).
       const hz = v.depth / frame.hazeVisibility;
@@ -1734,7 +1876,14 @@ export class ShipSprites implements ChartLayer {
       // much smaller, as her own truck's height on screen already is
       // (review 1.14: she was drawn the type's size, 11 % too large).
       const sQuad = sDisp * this.scaleOf[i];
-      if (this.fade[i] < 2) {
+      // Her atlas drawing goes out under the large one of the whole of her
+      // once that is wholly in (and is not drawn at all then: a quad
+      // larger than the screen, for nothing).
+      const below = alpha * (1 - Math.max(0, 2 * wideShown - 1));
+      if (below <= 0.002) {
+        if (this.fade[i] < 2) this.fade[i] = Math.min(2, this.fade[i] + dt * 6);
+        this.drawnAlpha[i] = this.drawAlpha[i];
+      } else if (this.fade[i] < 2) {
         this.fade[i] = Math.min(2, this.fade[i] + dt * 6);
         const f = this.fade[i];
         // What is left uncovered by the old drawings and by the new.
@@ -1748,30 +1897,51 @@ export class ShipSprites implements ChartLayer {
             sQuad,
             this.oldW,
             this.oldRefs,
-            alpha * share,
+            below * share,
             i * 4,
           );
           bare *= 1 - share * this.quadW;
         }
         const share = smooth(0, 1, Math.min(1, f));
-        quads = this.writeQuad(quads, ax, ay, sQuad, w, refs, alpha * share, 0);
+        quads = this.writeQuad(quads, ax, ay, sQuad, w, refs, below * share, 0);
         bare *= 1 - share * this.quadW;
         this.drawnAlpha[i] = this.drawAlpha[i] * (1 - bare);
       } else {
-        quads = this.writeQuad(quads, ax, ay, sQuad, w, refs, alpha, 0);
+        quads = this.writeQuad(quads, ax, ay, sQuad, w, refs, below, 0);
         this.drawnAlpha[i] = this.drawAlpha[i] * this.quadW;
       }
-      if (this.mode > 0.002)
-        quads = this.writeLarge(quads, ax, ay, sQuad, alpha);
-      this.mode = 0;
+      if (wideShown > 0.002)
+        quads = this.writeLarge(
+          quads,
+          ax,
+          ay,
+          sQuad,
+          alpha * Math.min(1, 2 * wideShown),
+          0,
+          Math.max(0, 2 * partShown - 1),
+        );
+      if (partShown > 0.002)
+        quads = this.writeLarge(
+          quads,
+          ax,
+          ay,
+          sQuad,
+          alpha * Math.min(1, 2 * partShown),
+          1,
+          0,
+        );
     }
     // The large drawing is let go once nobody has wanted it for a while.
     if (this.large.ship >= 0) {
       if (this.frameNo - this.large.used > LARGE_KEEP) this.releaseLarge();
       else {
-        st.largeReady = this.large.tex.ready ? 1 : 0;
-        st.largeShown = this.large.shown;
-        if (this.large.shown <= 0.002) st.largeTexels = 0;
+        const [whole, part] = this.large.levels;
+        st.largeReady =
+          whole.tex.ready && (!part.want || part.tex.ready) ? 1 : 0;
+        st.largeShown = part.want
+          ? Math.min(whole.shown, part.shown)
+          : whole.shown;
+        if (whole.shown <= 0.002) st.largeTexels = 0;
       }
     }
     // Scene 2's glyphs go out under the drawings through the glyph layer's
@@ -2060,9 +2230,11 @@ export class ShipSprites implements ChartLayer {
   }
 
   /**
-   * The large drawing's quad, over her atlas drawing's: its part of her at
-   * her place and scale this frame (`s` screen px a metre), shown by the
-   * share `mode`; and that part, for both quads (the shader's `uHole`).
+   * A quad of the large drawing, over her atlas drawing's: the whole of
+   * her (`n` 0) or the closest frame's part (1), at her place and scale
+   * this frame (`s` screen px a metre). The whole gives way to the part
+   * within it by the share `hole`; the part's own place goes to the shader
+   * for both (`uHole`).
    */
   private writeLarge(
     q: number,
@@ -2070,24 +2242,29 @@ export class ShipSprites implements ChartLayer {
     sy: number,
     s: number,
     alpha: number,
+    n: number,
+    hole: number,
   ): number {
     if (q >= MAX_QUADS) return q;
-    const tex = this.large.tex;
+    const tex = this.large.levels[n].tex;
     // Its texels a screen px.
     const tpp = tex.k / s;
     const left = -tex.ox / tpp;
     const top = -tex.oy / tpp;
     const right = (tex.w - tex.ox) / tpp;
     const bottom = (tex.h - tex.oy) / tpp;
-    const hole = this.material.uniforms.uHole.value as number[];
-    hole[0] = left;
-    hole[1] = top;
-    hole[2] = right;
-    hole[3] = bottom;
-    this.material.uniforms.uFeather.value = Math.max(
-      2,
-      this.large.feather / tpp,
-    );
+    if (n === 1) {
+      const part = this.material.uniforms.uHole.value as number[];
+      part[0] = left;
+      part[1] = top;
+      part[2] = right;
+      part[3] = bottom;
+      this.material.uniforms.uFeather.value = Math.max(
+        1,
+        this.large.feather / tpp,
+      );
+    }
+    // (The finest of the two shown is written last.)
     this.stats.largeTexels = tpp;
     this.aRect[q * 4] = sx + left;
     this.aRect[q * 4 + 1] = sy + top;
@@ -2105,7 +2282,9 @@ export class ShipSprites implements ChartLayer {
     this.aR[0][q * 4 + 3] = 0;
     for (let r = 1; r < 4; r++) this.aR[r][q * 4 + 2] = 0;
     this.aAlpha[q] = alpha;
-    this.aMode[q] = -this.mode;
+    // The shader's modes: under 0 the part; 2 and over the whole, giving
+    // way to the part by what is over 2.
+    this.aMode[q] = n === 1 ? -1 : 2 + Math.min(1, hole);
     return q + 1;
   }
 
@@ -2136,15 +2315,30 @@ export class ShipSprites implements ChartLayer {
       done.length -= n;
     }
     // The large drawing's strips, in what is left of the slice (one strip
-    // a frame at the least), and its mip levels in a frame of their own.
+    // a frame at the least), one of its two at a time, and each one's mip
+    // levels in a frame of their own.
     const large = this.large;
-    if (large.tex.held && !large.tex.ready) {
-      const left = this.options.uploadMs - (performance.now() - t0);
-      if (large.tex.step(Math.max(0.2, left)))
+    if (large.ship >= 0 && !large.counted) {
+      const [whole, part] = large.levels;
+      const next =
+        whole.tex.held && !whole.tex.ready
+          ? whole
+          : part.tex.held && !part.tex.ready
+            ? part
+            : null;
+      if (next) {
+        const left = this.options.uploadMs - (performance.now() - t0);
+        next.tex.step(Math.max(0.2, left));
+        st.largeUploadMs = whole.tex.uploadMs + part.tex.uploadMs;
+        st.largeUploadMaxMs = Math.max(whole.tex.maxMs, part.tex.maxMs);
+        st.largeStorageMs = Math.max(whole.tex.storageMs, part.tex.storageMs);
+        st.largeMipMs = Math.max(whole.tex.mipMs, part.tex.mipMs);
+      }
+      if (whole.tex.ready && (!part.want || part.tex.ready)) {
+        large.counted = true;
         st.largeMadeMs = performance.now() - large.askedAt;
-      st.largeUploadMs = large.tex.uploadMs;
-      st.largeUploadMaxMs = large.tex.maxMs;
-      if (large.tex.ready) st.largeMade++;
+        st.largeMade++;
+      }
     }
     st.frameUploadMs = performance.now() - t0;
   }
@@ -2291,7 +2485,7 @@ export class ShipSprites implements ChartLayer {
     if (this.link) this.link.glyphs.veil = null;
     this.pool.dispose();
     this.releaseLarge();
-    this.large.tex.dispose();
+    for (const level of this.large.levels) level.tex.dispose();
     this.atlas.dispose();
     this.geometry.dispose();
     this.material.dispose();

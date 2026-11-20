@@ -24,8 +24,17 @@ interface Bundle {
   join: number;
   ids: string[];
   clock: (screens: number) => number;
-  /** The eye and the target at a screen: world km. */
+  /** The eye and the target at a screen, world km, and the lens, degrees: the flight with the close-ups laid over it. */
   camera: (screens: number) => number[];
+  closeUps: {
+    id: string;
+    ship: string;
+    span: number[];
+    bearing: number;
+    depression: number;
+  }[];
+  /** How far a close-up is in at a screen, 0 to 1. */
+  share: (screens: number) => number;
   /** Every ship at an hour: world km and degrees. */
   ships: (clock: number) => { x: number[]; y: number[]; heading: number[] };
   last: number[];
@@ -42,6 +51,7 @@ async function load(): Promise<Bundle> {
     import { FLEETS_JOIN, FLEETS_LENGTH } from "@/scenes/handoff";
     import { fleetsClock } from "@/scenes/03-fleets/beats";
     import { fleetsFlight } from "@/scenes/03-fleets/camera";
+    import { CLOSE_UPS, closeShare, closeView } from "@/scenes/03-fleets/closeups";
     import { Movements } from "@/scenes/03-fleets/movements";
     const moves = new Movements();
     const rig = new CameraRig(fleetsFlight(moves));
@@ -49,6 +59,7 @@ async function load(): Promise<Bundle> {
     const eye = new Vector3();
     const target = new Vector3();
     const places = moves.places();
+    const metres = 1000 * Math.cos((36.15 * Math.PI) / 180);
     road.evaluate(1, eye, target);
     export const bundle = {
       length: FLEETS_LENGTH,
@@ -56,10 +67,21 @@ async function load(): Promise<Bundle> {
       ids: [...moves.ids],
       clock: fleetsClock,
       last: [eye.x, eye.y, eye.z, target.x, target.y, target.z],
-      metres: 1000 * Math.cos((36.15 * Math.PI) / 180),
+      metres,
+      closeUps: CLOSE_UPS,
+      share: (screens) => Math.max(...CLOSE_UPS.map((c) => closeShare(c, screens))),
+      // The flight with the close-ups laid over it, as the scene's director
+      // has it (director.ts, viewAt); the lens last.
       camera: (screens) => {
-        rig.evaluate(screens / FLEETS_LENGTH, eye, target);
-        return [eye.x, eye.y, eye.z, target.x, target.y, target.z];
+        let fov = rig.evaluate(screens / FLEETS_LENGTH, eye, target);
+        for (const c of CLOSE_UPS) {
+          const e = closeShare(c, screens);
+          if (e <= 0) continue;
+          const i = moves.ids.indexOf(c.ship);
+          moves.at(fleetsClock(screens), places);
+          fov = closeView(c, e, worldX(places.lon[i]), worldY(places.lat[i]), places.heading[i], metres, fov, eye, target);
+        }
+        return [eye.x, eye.y, eye.z, target.x, target.y, target.z, fov];
       },
       ships: (clock) => {
         moves.at(clock, places);
@@ -90,6 +112,8 @@ const HALF_BREADTH = 22;
 const HEIGHT = 68;
 /** The least the eye keeps from any ship's box, m. */
 const CLEAR = 100;
+/** And within a close-up's glide (`closeups.ts`), off her bow. */
+const CLEAR_CLOSE = 45;
 
 describe("scene 3's camera and clock", async () => {
   const b = await load();
@@ -117,16 +141,23 @@ describe("scene 3's camera and clock", async () => {
     }
     // The plan, and the review's passes with the two close-ups' places.
     assert.equal(b.clock(8.2), b.clock(9.2));
-    assert.equal(b.clock(10.4), b.clock(15.3));
+    assert.equal(b.clock(10.4), b.clock(16.3));
   });
 
   test("the eye never passes through a ship, her sails or her rigging", () => {
     let least = Number.POSITIVE_INFINITY;
     let where = "";
     let low = Number.POSITIVE_INFINITY;
+    let close = Number.POSITIVE_INFINITY;
+    let closeWhere = "";
+    let closeLow = Number.POSITIVE_INFINITY;
     for (let s = b.join; s <= b.length + 1e-9; s += 1 / 200) {
       const c = b.camera(s);
-      low = Math.min(low, c[2] * b.metres);
+      // Within a close-up's glide the eye is in open water off her bow,
+      // nearer than the flight ever comes: its own least distance.
+      const inClose = b.share(s) > 0;
+      if (inClose) closeLow = Math.min(closeLow, c[2] * b.metres);
+      else low = Math.min(low, c[2] * b.metres);
       const ships = b.ships(b.clock(s));
       for (let i = 0; i < b.ids.length; i++) {
         const h = (ships.heading[i] * Math.PI) / 180;
@@ -140,19 +171,81 @@ describe("scene 3's camera and clock", async () => {
           Math.max(0, Math.abs(across) - HALF_BREADTH),
           Math.max(0, c[2] * b.metres - HEIGHT),
         );
-        if (d < least) {
+        if (inClose) {
+          if (d < close) {
+            close = d;
+            closeWhere = `${b.ids[i]} at ${s.toFixed(3)} screens`;
+          }
+        } else if (d < least) {
           least = d;
           where = `${b.ids[i]} at ${s.toFixed(3)} screens`;
         }
       }
     }
     console.log(
-      `the eye's least distance from a ship's box: ${least.toFixed(0)} m (${where}); its least height ${low.toFixed(0)} m`,
+      `the eye's least distance from a ship's box: ${least.toFixed(0)} m (${where}); its least height ${low.toFixed(0)} m; in the close-ups ${close.toFixed(0)} m (${closeWhere}), its least height there ${closeLow.toFixed(1)} m`,
     );
     assert.ok(
       least >= CLEAR,
       `the eye comes within ${least.toFixed(0)} m of ${where}`,
     );
     assert.ok(low >= 40, `the eye comes down to ${low.toFixed(0)} m`);
+    assert.ok(
+      close >= CLEAR_CLOSE,
+      `in a close-up the eye comes within ${close.toFixed(0)} m of ${closeWhere}`,
+    );
+    assert.ok(
+      closeLow >= 8,
+      `in a close-up the eye comes down to ${closeLow.toFixed(1)} m`,
+    );
+  });
+
+  test("a close-up keeps the eye on one bearing and depression from her, and its glide is eased", () => {
+    for (const c of b.closeUps) {
+      const i = b.ids.indexOf(c.ship);
+      let last = Number.NaN;
+      let lastStep = Number.NaN;
+      let jerk = 0;
+      for (let s = c.span[0]; s <= c.span[3] + 1e-9; s += 1 / 400) {
+        const v = b.camera(s);
+        const ships = b.ships(b.clock(s));
+        const dx = v[0] - ships.x[i];
+        const dy = v[1] - ships.y[i];
+        const bearing =
+          ((((Math.atan2(dx, dy) * 180) / Math.PI - ships.heading[i]) % 360) +
+            360) %
+          360;
+        const depression =
+          (Math.atan2(v[2], Math.hypot(dx, dy)) * 180) / Math.PI;
+        // (The glide begins a little before the flight has come to its
+        // rest and ends a little after it has left: by a tenth of the way
+        // in, where she is not yet larger than the atlas draws her, the
+        // eye is on its line.)
+        if (b.share(s) >= 0.1) {
+          assert.ok(
+            Math.abs(bearing - c.bearing) < 0.05,
+            `${c.id} at ${s.toFixed(3)}: the eye's bearing from her head is ${bearing.toFixed(3)}`,
+          );
+          assert.ok(
+            Math.abs(depression - c.depression) < 0.05,
+            `${c.id} at ${s.toFixed(3)}: the eye's depression is ${depression.toFixed(3)}`,
+          );
+        }
+        // Her size on screen, by its logarithm: its step never changes by
+        // more than a little from one four-hundredth of a screen to the next.
+        const size = -Math.log(
+          Math.hypot(dx, dy, v[2]) * Math.tan((v[6] * Math.PI) / 360),
+        );
+        const step = size - last;
+        if (!Number.isNaN(lastStep))
+          jerk = Math.max(jerk, Math.abs(step - lastStep));
+        if (!Number.isNaN(last)) lastStep = step;
+        last = size;
+      }
+      console.log(
+        `${c.id}: the largest change of her size's step in 1/400 of a screen ${jerk.toFixed(5)} (of its logarithm)`,
+      );
+      assert.ok(jerk < 0.004, `${c.id}: the glide's speed steps by ${jerk}`);
+    }
   });
 });

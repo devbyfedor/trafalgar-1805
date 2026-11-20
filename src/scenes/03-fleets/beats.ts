@@ -21,9 +21,8 @@ import { MORNING } from "./movements";
  * - plan: the clock stands at 10.30, the view from above, both columns
  *   lines by now and the crescent whole (the ink of the plan is stage B's).
  * - review (to 11.00, then the clock stands): low along the British
- *   columns, then along the allied line; two places are kept for the
- *   close-ups of the Victory and the Santísima Trinidad (A4 part 2), which
- *   the camera for now only passes, slowly.
+ *   columns, then along the allied line, with the close-ups of the Victory
+ *   and the Santísima Trinidad (A4 part 3; `closeups.ts`).
  * - approach (11.00 to 11.40): the columns close the allied line; the
  *   scene ends before "England expects".
  */
@@ -33,24 +32,26 @@ export const FLEETS_BEATS = {
   columns: [3.2, 5.4],
   wear: [5.4, 8],
   plan: [8, 9.4],
-  review: [9.4, 15.4],
-  approach: [15.4, FLEETS_LENGTH],
+  review: [9.4, 16.4],
+  approach: [16.4, FLEETS_LENGTH],
 } as const;
 
 export type FleetsBeat = keyof typeof FLEETS_BEATS;
 
 /**
  * Within the review: the camera's way down to the British rear (the clock
- * runs on to 11.00), the pass along the British columns, the place kept for
- * the Victory's close-up, the way across and along the allied line, and the
- * place kept for the Santísima Trinidad's.
+ * runs on to 11.00), the pass along the British columns, the Victory's
+ * close-up, the way across and along the allied line, and the Santísima
+ * Trinidad's close-up, with the way round her bow to her lit side and back
+ * (`closeups.ts` has the close-ups' own stretches; A4 part 3 gave them a
+ * screen more, so the scene is 18 screens: the sub-brief's "about 14 to 18").
  */
 export const REVIEW = {
   down: [9.4, 10.3],
   british: [10.3, 11.9],
-  victory: [11.9, 12.9],
-  allied: [12.9, 14.5],
-  trinidad: [14.5, 15.4],
+  victory: [11.9, 13.4],
+  allied: [13.4, 15.0],
+  trinidad: [15.0, 16.4],
 } as const;
 
 /**
@@ -80,9 +81,10 @@ export const COLOUR = {
  * first two, whole between the inner two, going out between the last two
  * (as scene 2's, `02-road/beats.ts`, CAPTIONS: in once the beat's camera
  * is on its way to rest, out before the next beat). The review has two,
- * one for each fleet's pass; through the two places kept for the close-ups
- * (REVIEW.victory, REVIEW.trinidad) the card is empty, for their own
- * captions (A4 part 3). The last stays to the scene's end.
+ * one for each fleet's pass, and one for each close-up, which comes in as
+ * the camera settles on her head and goes out as it leaves (the sub-brief's
+ * `<concept>`; `closeups.ts` has the camera's stretches). The last stays to
+ * the scene's end.
  */
 export const FLEETS_CAPTIONS = {
   dawn: [1.0, 1.3, 2.95, 3.2],
@@ -91,8 +93,10 @@ export const FLEETS_CAPTIONS = {
   plan: [8.1, 8.35, 9.2, 9.45],
   // ("Eleven o'clock": whole as the clock comes to 11.00, at REVIEW.down's end.)
   british: [10.05, 10.3, 11.55, 11.85],
-  allied: [13.0, 13.3, 14.2, 14.5],
-  approach: [15.6, 15.9, FLEETS_LENGTH, FLEETS_LENGTH],
+  victory: [12.2, 12.4, 12.95, 13.15],
+  allied: [13.5, 13.8, 14.5, 14.8],
+  trinidad: [15.35, 15.55, 16.0, 16.2],
+  approach: [16.6, 16.9, FLEETS_LENGTH, FLEETS_LENGTH],
 } as const;
 
 /** The screen at which the clock reads 8.00, the allied signal to wear. */

@@ -30,7 +30,7 @@ export const HANDOFF_LENGTH = 2.5;
  */
 
 /** Scene 3's scroll, viewport heights (scenes/03-fleets/beats.ts has its beats). */
-export const FLEETS_LENGTH = 17;
+export const FLEETS_LENGTH = 18;
 
 /**
  * The join: scene 3's first screens, through which the frame is scene 2's

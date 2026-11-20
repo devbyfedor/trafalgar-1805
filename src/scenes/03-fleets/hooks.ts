@@ -6,6 +6,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import type { RoadStage } from "../02-road/stage";
 import { FLEETS_JOIN, FLEETS_LENGTH, roadHandoff } from "../handoff";
 import { FLEETS_BEATS, fleetsClock, REVIEW } from "./beats";
+import { closeShare } from "./closeups";
 import { APPROACH_P, type FleetsDirector } from "./director";
 import { shipLook } from "./look/catalog";
 import { MORNING } from "./movements";
@@ -84,6 +85,33 @@ export interface FleetsHooks {
     nearest: { id: string; km: number };
   };
   jump: (p: number) => void;
+  /**
+   * The close-ups (`closeups.ts`): each one's id, ship and stretch of the
+   * scroll (screens), how far it is in this frame, and her drawing this
+   * frame: her main truck's height on screen and her anchor (device px),
+   * and whether she shows her own-bearing drawing. With them the large
+   * drawing's state (`ShipSprites.largeInfo`).
+   */
+  closeUps: () => {
+    list: {
+      id: string;
+      ship: string;
+      span: readonly number[];
+      share: number;
+      truck: number;
+      x: number;
+      y: number;
+      drawAlpha: number;
+    }[];
+    large: {
+      ship: string;
+      truckPx: number;
+      asked: boolean;
+      refused: boolean;
+      ready: boolean;
+      shown: number;
+    } | null;
+  };
   bench: (
     frames: number,
     p?: number,
@@ -283,6 +311,32 @@ export function fleetsHooks(
       };
     },
     jump,
+    closeUps: () => {
+      const sprites = director.sprites;
+      const info = sprites?.largeInfo() ?? null;
+      return {
+        list: director.closes.map((c) => ({
+          id: c.spec.id,
+          ship: c.spec.ship,
+          span: c.spec.span,
+          share: closeShare(c.spec, director.screens),
+          truck: sprites?.dispTruck[c.index] ?? 0,
+          x: sprites?.dispX[c.index] ?? 0,
+          y: sprites?.dispY[c.index] ?? 0,
+          drawAlpha: sprites?.drawAlpha[c.index] ?? 0,
+        })),
+        large: info
+          ? {
+              ship: info.ship >= 0 ? ids[info.ship] : "",
+              truckPx: info.truckPx,
+              asked: info.asked,
+              refused: info.refused,
+              ready: info.ready,
+              shown: info.shown,
+            }
+          : null,
+      };
+    },
     bench: async (frames, p, alternate, cold) => {
       if (p !== undefined) jump(p);
       const sprites = director.sprites;

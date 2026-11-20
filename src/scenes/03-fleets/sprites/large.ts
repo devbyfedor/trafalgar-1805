@@ -35,9 +35,11 @@ export class LargeTexture {
   k = 0;
   /** Written whole, its mip levels made: it may be shown. */
   ready = false;
-  /** The main thread's time in its making so far, ms, and the longest call's. */
+  /** The main thread's time in its making so far, ms, and the longest call's; of them, the asking for the storage and the making of the mip levels. */
   uploadMs = 0;
   maxMs = 0;
+  storageMs = 0;
+  mipMs = 0;
 
   /** The most a side may be, texels. */
   readonly maxSize: number;
@@ -77,15 +79,13 @@ export class LargeTexture {
     const t0 = performance.now();
     const tex = gl.createTexture();
     if (!tex) return false;
-    let left = 8;
-    while (left-- > 0 && gl.getError() !== gl.NO_ERROR);
     this.renderer.state.bindTexture(gl.TEXTURE_2D, tex);
     const levels = Math.floor(Math.log2(Math.max(w, h))) + 1;
+    // (The GL is not asked whether it gave the storage, as the atlas asks
+    // at its making: `getError` waits for the GPU's side to catch up, 2 to
+    // 12 ms of the main thread in a reader's frame here. This storage is a
+    // sixth of the atlas's, asked for after the atlas was had.)
     gl.texStorage2D(gl.TEXTURE_2D, levels, gl.RGBA8, w, h);
-    if (gl.getError() !== gl.NO_ERROR) {
-      gl.deleteTexture(tex);
-      return false;
-    }
     gl.texParameteri(
       gl.TEXTURE_2D,
       gl.TEXTURE_MIN_FILTER,
@@ -106,14 +106,16 @@ export class LargeTexture {
     this.ready = false;
     this.uploadMs = 0;
     this.maxMs = 0;
-    this.spent(t0);
+    this.mipMs = 0;
+    this.storageMs = this.spent(t0);
     return true;
   }
 
-  private spent(t0: number): void {
+  private spent(t0: number): number {
     const ms = performance.now() - t0;
     this.uploadMs += ms;
     this.maxMs = Math.max(this.maxMs, ms);
+    return ms;
   }
 
   /**
@@ -130,7 +132,7 @@ export class LargeTexture {
       gl.generateMipmap(gl.TEXTURE_2D);
       this.pixels = null;
       this.ready = true;
-      this.spent(t0);
+      this.mipMs = this.spent(t0);
       return true;
     }
     // As the atlas reads its pixels (`atlas.ts`, `unpack`): through three's

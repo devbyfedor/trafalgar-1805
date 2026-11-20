@@ -705,6 +705,17 @@ export class FleetsDirector implements FleetsTakeover {
           window.requestIdleCallback(() => resolve(), { timeout: 400 });
         else requestAnimationFrame(() => resolve());
       });
+    // An idle slice just after a frame's drawing, so that what is sent to
+    // the GPU's side there has the whole of the frame's interval before
+    // the next frame's drawing comes.
+    const afterFrame = () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => {
+          if (idle && "requestIdleCallback" in window)
+            window.requestIdleCallback(() => resolve(), { timeout: 100 });
+          else resolve();
+        }),
+      );
     const { chart } = this.stage;
     const { fleets, layout } = this.stage.handoff;
     await pause();
@@ -841,11 +852,18 @@ export class FleetsDirector implements FleetsTakeover {
     // hidden, as the chart's own were while it was hidden: drawn before
     // its program was ready, the sea's was made in one task of 1.15 s in a
     // frame of scene 2's.
-    await chart.warmObjects(
-      sea
-        ? [sprites.mesh, far.mesh, signals.mesh, sea.surface, sea.hulls]
-        : [sprites.mesh, far.mesh, signals.mesh],
-    );
+    // Each object's program asked for just after a frame's drawing: the
+    // GPU's side reads a shader in its own main thread, and one asked for
+    // wherever the last one's wait happened to end held a frame of scene
+    // 2's up once (31 ms, in the second program's asking; session 59).
+    const fresh = sea
+      ? [sprites.mesh, far.mesh, signals.mesh, sea.surface, sea.hulls]
+      : [sprites.mesh, far.mesh, signals.mesh];
+    for (let k = 0; k < fresh.length; k++) {
+      if (k > 0) await afterFrame();
+      if (this.disposed) return;
+      await chart.warmObjects([fresh[k]]);
+    }
     step("the programs, waited for");
     if (this.disposed) return;
     await pause();
@@ -870,14 +888,6 @@ export class FleetsDirector implements FleetsTakeover {
       // quarter of a second), the uploads held up scene 2's frames on the
       // GPU's side: 14 frames late by 33 to 150 ms, with no long task.
       const t0 = performance.now();
-      const frame = () =>
-        new Promise<void>((resolve) =>
-          requestAnimationFrame(() => {
-            if ("requestIdleCallback" in window)
-              window.requestIdleCallback(() => resolve(), { timeout: 100 });
-            else resolve();
-          }),
-        );
       // (A budget under a strip's own time: one strip a call. The first
       // strip's and the longest later one's main thread's ms are kept for
       // the checks.)
@@ -896,7 +906,7 @@ export class FleetsDirector implements FleetsTakeover {
         }
         strips++;
         if (done) break;
-        await frame();
+        await afterFrame();
         if (this.disposed) return;
         // The reader has come into scene 3: the layer goes on in its frames.
         if (this.active) break;

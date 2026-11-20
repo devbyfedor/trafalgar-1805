@@ -9,9 +9,20 @@ import type { SpriteState } from "./protocol";
  * wind come from), the eye's bearing from her head (in quarter degrees: the
  * plan's 32 bins of 11.25°, or a finer bearing for a large ship seen
  * steadily), how far down the eye looks (a few steps), the size, and the
- * colour (the finished print or the engraving alone). Ships that share a
- * look and see the eye from the same bearing share one image.
+ * colour (the finished print, the engraving alone, or the print before its
+ * flags are coloured: `protocol.ts`). Ships that share a look and see the
+ * eye from the same bearing share one image.
  */
+
+/**
+ * How far a ship's colour has come in, as the scene asks for it (scene 3's
+ * way down from the chart: the brief's "first the sea's wash, then the
+ * hulls' paint, then the flags"): the finished print; the print with its
+ * flags still the paper's; the engraving alone. And the painter's colour
+ * (`PaintRequest.colour`) of each.
+ */
+export const STAGE = { full: 0, noFlags: 1, ink: 2 } as const;
+export const STAGE_COLOUR: readonly number[] = [1, 2, 0];
 
 export const STATES: readonly SpriteState[] = ["dawn", "forenoon", "approach"];
 export const HEADING_STEP = 15;
@@ -97,8 +108,8 @@ export function packKey(
   return (
     ((((look * 4 + state) * 32 + heading) * BEARING_UNITS + bearing) * 8 +
       depression) *
-      8 +
-    size * 2 +
+      16 +
+    size * 4 +
     colour
   );
 }
@@ -115,8 +126,8 @@ export interface KeyParts {
 
 export function unpackKey(key: number, out: KeyParts): KeyParts {
   let k = key;
-  out.colour = k % 2;
-  k = Math.floor(k / 2);
+  out.colour = k % 4;
+  k = Math.floor(k / 4);
   out.size = k % 4;
   k = Math.floor(k / 4);
   out.depression = k % 8;

@@ -141,6 +141,8 @@ uniform vec3 uDark;
 uniform vec3 uPale;
 uniform vec3 uGlint;
 uniform vec3 uWash;
+// How far the sea's wash has come in under the strokes (1 the finished print).
+uniform float uColour;
 
 // The swell's length, crest to crest, and its groups', km.
 const float LAMBDA = 0.19;
@@ -293,9 +295,9 @@ void main() {
   vec4 acc = vec4(0.0);
   // The wash: a little body in the middle distance, then the swell's shade
   // and light.
-  over(acc, uWash, 0.16 * smoothstep(0.0, 0.05, below) * (1.0 - smoothstep(0.12, 0.45, below)));
-  over(acc, uDark, 0.14 * max(-tone, 0.0));
-  over(acc, uPale, 0.06 * max(tone, 0.0));
+  over(acc, uWash, uColour * 0.16 * smoothstep(0.0, 0.05, below) * (1.0 - smoothstep(0.12, 0.45, below)));
+  over(acc, uDark, uColour * 0.14 * max(-tone, 0.0));
+  over(acc, uPale, uColour * 0.06 * max(tone, 0.0));
   over(acc, uDark, min(aD, 1.0) * 0.55 * mix(0.55, 1.0, near));
   over(acc, uPale, min(aC, 1.0) * 0.3);
   over(acc, uPale, min(aP, 1.0) * 0.42);

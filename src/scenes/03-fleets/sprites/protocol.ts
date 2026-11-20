@@ -23,7 +23,7 @@ export interface PaintRequest {
   depression: number;
   /** The main truck's height above the waterline, canvas px. */
   truckPx: number;
-  /** 1 the finished print, 0 the engraving alone. */
+  /** 1 the finished print, 0 the engraving alone, 2 the hulls and sails painted and the flags still the paper's. */
   colour: number;
 }
 

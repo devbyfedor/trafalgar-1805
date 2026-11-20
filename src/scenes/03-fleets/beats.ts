@@ -53,6 +53,28 @@ export const REVIEW = {
   trinidad: [14.5, 15.4],
 } as const;
 
+/**
+ * The colour's coming in on the way down from the chart, by the scroll's
+ * screen (the brief's "Colour": as in a print coloured by hand, in groups,
+ * the ink on top throughout; docs/decisions.md, "Scene 3, A4 part 2"):
+ *
+ * - `sea`: the sea's wash comes in under the engraved strokes between these
+ *   two screens (the strokes themselves come with the eye's height:
+ *   sea/EngravedSea.ts, BAND);
+ * - `hulls`: from this screen the ships' drawings take their paint (hulls
+ *   and sails); before it they are the engraving alone, on the paper;
+ * - `flags`: from this screen their flags take their colours.
+ *
+ * A ship's drawing shows from about screen 2.75 (her truck 24 CSS px), so
+ * the two steps fall where the nearest ships are already drawings, and are
+ * done as the camera settles on the Victory's quarter (the dawn beat's end).
+ */
+export const COLOUR = {
+  sea: [1.8, 2.6],
+  hulls: 2.9,
+  flags: 3.08,
+} as const;
+
 /** The story's clock (fleet time, hours) by the scroll's screen: (screen, hour) keys, eased between. */
 const CLOCK_KEYS: readonly (readonly [number, number])[] = [
   [FLEETS_BEATS.join[0], MORNING.from],

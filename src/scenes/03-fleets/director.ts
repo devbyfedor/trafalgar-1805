@@ -6,7 +6,7 @@ import type { InterludeView } from "../02-road/director";
 import { BRITISH, COMBINED } from "../02-road/fleets";
 import type { RoadStage } from "../02-road/stage";
 import { FLEETS_LENGTH, type FleetsTakeover } from "../handoff";
-import { FLEETS_BEATS, fleetsClock } from "./beats";
+import { COLOUR, FLEETS_BEATS, fleetsClock } from "./beats";
 import { fleetsFlight } from "./camera";
 import { shipLook } from "./look/catalog";
 import {
@@ -16,7 +16,7 @@ import {
   morningState,
 } from "./movements";
 import { EngravedSea } from "./sea/EngravedSea";
-import { STATES } from "./sprites/keys";
+import { STAGE, STATES } from "./sprites/keys";
 import { ShipSprites, type SpriteShip } from "./sprites/ShipSprites";
 
 /**
@@ -84,6 +84,14 @@ const smooth = (a: number, b: number, x: number): number => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
+
+/** How far the ships' colour has come in at a screen of the scroll (`beats.ts`, COLOUR). */
+const colourStage = (screens: number): number =>
+  screens < COLOUR.hulls
+    ? STAGE.ink
+    : screens < COLOUR.flags
+      ? STAGE.noFlags
+      : STAGE.full;
 
 /** A layer of scene 3's in scene 2's chart: updated only while scene 3 draws. */
 class Gated implements ChartLayer {
@@ -160,6 +168,7 @@ export class FleetsDirector implements FleetsTakeover {
   private readonly aheadEye = new Vector3();
   private readonly aheadTarget = new Vector3();
   private placedClock = Number.NaN;
+  private placedStage = -1;
   /** Scene 3's own is set on scene 2's layers (the gates, the lanterns, the labels). */
   private labelsOut = false;
   private lastScreens = 0;
@@ -262,8 +271,13 @@ export class FleetsDirector implements FleetsTakeover {
     if (release >= 1) layout.setProgress(Number.NaN);
     const clock = this.clock;
     const places = this.places;
-    if (clock !== this.placedClock) {
+    // The colour by groups on the way down: the sea's wash by the scroll,
+    // the ships' paint and then their flags each from its screen, crossed
+    // by the drawings' layer as a change of the hour is.
+    const stage = colourStage(s);
+    if (clock !== this.placedClock || stage !== this.placedStage) {
       this.placedClock = clock;
+      this.placedStage = stage;
       this.moves.at(clock, places);
       const sprites = this.sprites;
       const sea = this.sea;
@@ -274,7 +288,7 @@ export class FleetsDirector implements FleetsTakeover {
         sh.heading = places.heading[i];
         if (sprites) {
           sprites.place(i, sh.x, sh.y, sh.heading);
-          sprites.setShipState(i, morningState(clock, this.spread[i]));
+          sprites.setShipState(i, morningState(clock, this.spread[i]), stage);
         }
         sea?.place(i, sh.x, sh.y, sh.heading);
       }
@@ -295,7 +309,10 @@ export class FleetsDirector implements FleetsTakeover {
     if (k > 0)
       this.stage.chart.setLight("dawn", "forenoon", k * k * (3 - 2 * k));
     // The swell's phase is the scroll, in screens.
-    if (this.sea) this.sea.phase = s;
+    if (this.sea) {
+      this.sea.phase = s;
+      this.sea.colour = smooth(COLOUR.sea[0], COLOUR.sea[1], s);
+    }
   };
 
   /**
@@ -315,12 +332,13 @@ export class FleetsDirector implements FleetsTakeover {
       const clock = fleetsClock(s);
       const places = this.aheadPlaces;
       this.moves.at(clock, places);
+      // (The hour and the colour's stage there, one code: `setShipState`.)
+      const stage = 4 * colourStage(s);
       for (let i = 0; i < this.ships.length; i++) {
         this.aheadX[i] = worldX(places.lon[i]);
         this.aheadY[i] = worldY(places.lat[i]);
-        this.aheadState[i] = STATES.indexOf(
-          morningState(clock, this.spread[i]),
-        );
+        this.aheadState[i] =
+          STATES.indexOf(morningState(clock, this.spread[i])) + stage;
       }
       const fov = this.rig.evaluate(
         s / FLEETS_LENGTH,
@@ -358,6 +376,7 @@ export class FleetsDirector implements FleetsTakeover {
         this.sea.hulls.visible = false;
       }
       this.placedClock = Number.NaN;
+      this.placedStage = -1;
     }
   }
 

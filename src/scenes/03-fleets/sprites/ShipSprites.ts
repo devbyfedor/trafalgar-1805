@@ -24,6 +24,7 @@ import {
   type KeyParts,
   lookRegistry,
   packKey,
+  STAGE_COLOUR,
   STATES,
   unpackKey,
 } from "./keys";
@@ -654,9 +655,15 @@ export class ShipSprites implements ChartLayer {
     this.stateWant.fill(this.stateIndex);
   }
 
-  /** The hour ship i is to show (a fleet's ships do not change their sails in one moment). */
-  setShipState(i: number, state: SpriteState): void {
-    this.stateWant[i] = STATES.indexOf(state);
+  /**
+   * The hour ship i is to show (a fleet's ships do not change their sails in
+   * one moment), and how far her colour has come in (`keys.ts`, STAGE: the
+   * finished print unless the scene says otherwise). The two are one code,
+   * the hour's index and four times the stage, so a change of either
+   * crosses as a change of the hour does, the new drawings over the old.
+   */
+  setShipState(i: number, state: SpriteState, stage = 0): void {
+    this.stateWant[i] = STATES.indexOf(state) + 4 * stage;
   }
 
   /** Moves ship i (world km, heading degrees). */
@@ -731,14 +738,16 @@ export class ShipSprites implements ChartLayer {
     size: number,
   ): number {
     const shown = this.stateShown[i];
+    // The hour and the colour's stage, one code (`setShipState`).
+    const code = this.planning || shown < 0 ? this.stateWant[i] : shown;
     return packKey(
       this.lookOf[i],
-      this.planning || shown < 0 ? this.stateWant[i] : shown,
+      code & 3,
       hdg,
       bearing,
       dep,
       size,
-      this.options.colour >= 0.5 ? 1 : 0,
+      this.options.colour >= 0.5 ? STAGE_COLOUR[code >> 2] : 0,
     );
   }
 

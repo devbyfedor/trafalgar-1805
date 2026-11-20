@@ -57,10 +57,13 @@ export function paintSprite(r: Omit<PaintRequest, "job">): Painting {
   // Drawn on the CPU, as it is read back.
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("no 2d context");
+  // The colour by groups (`protocol.ts`): 1 the finished print, as ever; 2
+  // the print before its flags are coloured; 0 the engraving alone.
+  const painted = r.colour === 0 ? 0 : 1;
   drawShip(ctx as unknown as CanvasRenderingContext2D, sv, [f.ox, f.oy], k, {
-    hull: r.colour,
-    sails: r.colour,
-    flags: r.colour,
+    hull: painted,
+    sails: painted,
+    flags: r.colour === 1 ? 1 : 0,
   });
   const data = ctx.getImageData(f.x, f.y, f.cw, f.ch).data;
   // Premultiplied here, so the page uploads the bytes as they are.

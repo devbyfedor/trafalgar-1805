@@ -111,6 +111,13 @@ export class EngravedSea implements ChartLayer {
   readonly hulls: Mesh<InstancedBufferGeometry, ShaderMaterial>;
   /** The scroll, in screens: the swell's phase. Set by the host each frame. */
   phase = 0;
+  /**
+   * How far the sea's wash has come in under the strokes, 0 to 1 (1 the
+   * finished print): the wash's body and the swell's shade and light; the
+   * strokes are the ink's, and stay. Set by the host (scene 3's way down
+   * from the chart).
+   */
+  colour = 1;
   /** Each frame by its view alone (no smear by the eye's motion): for frames and checks. */
   resting = false;
   /** Measurement only: false leaves the whole layer undrawn (its cost A/B, a frame with and without). */
@@ -179,6 +186,7 @@ export class EngravedSea implements ChartLayer {
           uPale: { value: this.pale },
           uGlint: { value: this.glint },
           uWash: { value: this.wash },
+          uColour: { value: 1 },
         },
       }),
     );
@@ -314,6 +322,7 @@ export class EngravedSea implements ChartLayer {
     u.uDpr.value = frame.dpr;
     u.uHazeVisibility.value = frame.hazeVisibility;
     u.uStrength.value = strength;
+    u.uColour.value = this.colour;
     u.uDrift.value = this.phase * DRIFT_KM;
     (u.uSunDir.value as Vector3).copy(sun);
     u.uSunPath.value = 1 - light.night;

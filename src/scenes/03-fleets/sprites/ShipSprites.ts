@@ -820,6 +820,57 @@ export class ShipSprites implements ChartLayer {
     this.planning = false;
   }
 
+  /**
+   * `prefetch` for a moment still to come on a scene's clock: the ships
+   * where they will be then (`x`, `y` world km, `heading` degrees, in the
+   * ships' order) and, with `states`, in the hour each will show (an index
+   * of STATES). Nothing of the layer's own state changes: each ship is put
+   * there for the reckoning and back.
+   */
+  prefetchAt(
+    eye: Vector3,
+    target: Vector3,
+    fov: number,
+    rank: number,
+    x: ArrayLike<number>,
+    y: ArrayLike<number>,
+    heading: ArrayLike<number>,
+    states?: ArrayLike<number>,
+  ): void {
+    const v = this.scratch;
+    const d = this.dir.subVectors(target, eye).normalize();
+    const aspect = this.width / Math.max(1, this.height);
+    const half = Math.atan(Math.tan((fov * DEG) / 2) * Math.hypot(1, aspect));
+    const cosMax = Math.cos(Math.min(Math.PI / 2, half + 10 * DEG));
+    const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
+    this.planning = true;
+    for (let i = 0; i < this.ships.length; i++) {
+      if (this.lookOf[i] < 0) continue;
+      const tx = x[i] - eye.x;
+      const ty = y[i] - eye.y;
+      const tz = -eye.z;
+      const len = Math.hypot(tx, ty, tz);
+      if ((tx * d.x + ty * d.y + tz * d.z) / len < cosMax) continue;
+      const sh = this.ships[i];
+      const x0 = sh.x;
+      const y0 = sh.y;
+      const h0 = sh.heading;
+      const s0 = this.stateWant[i];
+      sh.x = x[i];
+      sh.y = y[i];
+      sh.heading = heading[i];
+      if (states) this.stateWant[i] = states[i];
+      this.viewOf(i, eye, pxPerRadian, null, v);
+      if (v.truckPx >= this.options.handover[0] * 0.8)
+        this.wantView(i, v, v.dep, 1000 * rank - v.truckPx);
+      sh.x = x0;
+      sh.y = y0;
+      sh.heading = h0;
+      this.stateWant[i] = s0;
+    }
+    this.planning = false;
+  }
+
   /** Asks first of all for ship i's drawings as an eye at `eye` (world km, `fov`) will see her. */
   prefetchShip(i: number, eye: Vector3, fov: number): void {
     const v = this.scratch;

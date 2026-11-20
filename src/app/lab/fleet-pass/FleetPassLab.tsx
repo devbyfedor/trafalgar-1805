@@ -313,7 +313,9 @@ export function FleetPassLab() {
             fleet.sprites[i].y = y;
             fleet.sprites[i].heading = heading;
           }
-          glyphs.place(i, x, y, heading);
+          // (The glyphs' headings are in radians: session 56 found the lab
+          // had given them degrees, so a far ship's glyph faced by chance.)
+          glyphs.place(i, x, y, (heading * Math.PI) / 180);
           sea?.place(i, x, y, heading);
         };
         // The plan marks: each ship a wedge at her own place on screen

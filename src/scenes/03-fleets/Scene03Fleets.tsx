@@ -1,0 +1,248 @@
+"use client";
+
+import { useRef } from "react";
+import { reportProgress } from "@/lib/debug";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
+import { type Falls, softPatch } from "../02-road/ink";
+import type { RoadStage } from "../02-road/stage";
+import { FLEETS_LENGTH, ROAD_HANDOFF, roadHandoff } from "../handoff";
+import { FLEETS_BEATS } from "./beats";
+import { fleetsContent } from "./content";
+import type { FleetsDirector } from "./director";
+import type { FleetsHooks } from "./hooks";
+
+/**
+ * Scene 3, "The fleets and the plan" (docs/scene-03-brief.md; docs/
+ * decisions.md, "Scene 3, A4 part 1"): the morning of 21 October from
+ * scene 2's last frame to the minutes before the first gun.
+ *
+ * It has no canvas and no pin of its own. Scene 2's pin runs on through
+ * this scene's scroll with its chart held in place (scenes/handoff.ts), and
+ * this scene's stage, an empty box with the scene's own text, sticks over
+ * it for as long: its wrapper is pulled up over the tail of scene 2's pin,
+ * as scene 2's is over scene 1's. The chart is drawn on from scene 2's last
+ * frame by this scene's director (`director.ts`), which scene 2's frame
+ * loop calls once the scroll is past scene 2's own story. The director and
+ * all it needs load as a chunk of their own once scene 2's chart runs, and
+ * the drawings' atlas is made only as the reader nears scene 2's end.
+ *
+ * With reduced motion, on the fallback screen and where the chart can't
+ * run there is nothing of the scene yet: its stills and its list of ships
+ * are stage B's.
+ */
+
+/** The chapter marker's scrim, as scene 2's hugs its marker (layers/RoadText.tsx). */
+const CHAPTER_PEAK = 0.65;
+const CHAPTER_PAD_X = 0.4;
+const CHAPTER_PAD_Y = 0.25;
+const CHAPTER_FALLS: Falls = [
+  `min(3em, 4.6vh - ${CHAPTER_PAD_Y}em)`,
+  "11em",
+  "6em",
+  `min(5em, 4.6vw - ${CHAPTER_PAD_X}em)`,
+];
+const CHAPTER_INSET = CHAPTER_FALLS.map(
+  (fall, i) => `calc(-${i % 2 ? CHAPTER_PAD_X : CHAPTER_PAD_Y}em - ${fall})`,
+).join(" ");
+/** Its strength under this scene's marker: scene 2's in its last frame, which this one takes up (not yet measured over this scene's views: stage B's contrast). */
+const CHAPTER_SCRIM = 0.68;
+
+/** Waits for the browser to be idle, or `timeout` ms at most. */
+function idle(timeout: number): Promise<void> {
+  return new Promise((resolve) => {
+    if ("requestIdleCallback" in window)
+      window.requestIdleCallback(() => resolve(), { timeout });
+    else setTimeout(resolve, Math.min(timeout, 300));
+  });
+}
+
+export function Scene03Fleets() {
+  const wrapper = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const el = root.current;
+      const outer = wrapper.current;
+      if (!el || !outer) return;
+      const mm = gsap.matchMedia();
+      mm.add(
+        { desktop: DESKTOP_QUERY, reduceMotion: REDUCED_MOTION_QUERY },
+        (context) => {
+          const { desktop, reduceMotion } = context.conditions ?? {};
+          if (!desktop || reduceMotion) return;
+
+          // Over the tail of scene 2's pin: this scene's screens and the
+          // stage's own height.
+          outer.style.marginTop = `${-(FLEETS_LENGTH + 1) * 100}vh`;
+          outer.style.height = `${(FLEETS_LENGTH + 1) * 100}vh`;
+
+          // The scene's text by its scroll: a timeline whose time is the
+          // scroll's screen, set each frame from scene 2's scrubbed scroll.
+          const own = el.querySelector<HTMLElement>("[data-el=chapter-box]");
+          const theirs =
+            document
+              .querySelector<HTMLElement>(ROAD_HANDOFF.section)
+              ?.querySelector<HTMLElement>(ROAD_HANDOFF.chapter)
+              ?.parentElement ?? null;
+          const tl = gsap.timeline({
+            paused: true,
+            defaults: { ease: "none" },
+          });
+          // The chapter marker changes while scene 2's last frame is held:
+          // scene 2's out, then this scene's in, in its place.
+          const [, joinEnd] = FLEETS_BEATS.join;
+          if (theirs)
+            tl.fromTo(
+              theirs,
+              { opacity: 1 },
+              { opacity: 0, ease: "sine.in", duration: joinEnd * 0.4 },
+              joinEnd * 0.12,
+            );
+          if (own)
+            tl.fromTo(
+              own,
+              { opacity: 0 },
+              { opacity: 1, ease: "sine.out", duration: joinEnd * 0.4 },
+              joinEnd * 0.5,
+            );
+          // Its scrim: under the low views' sky as in scene 2's last frame;
+          // none over the sea of the views from above.
+          const scrim = el.querySelector<HTMLElement>(
+            "[data-el=scrim-chapter]",
+          );
+          if (scrim) {
+            const [wearFrom] = FLEETS_BEATS.wear;
+            const [reviewFrom] = FLEETS_BEATS.review;
+            tl.fromTo(
+              scrim,
+              { opacity: CHAPTER_SCRIM },
+              { opacity: 0, ease: "sine.inOut", duration: 0.9 },
+              wearFrom,
+            );
+            tl.to(
+              scrim,
+              { opacity: CHAPTER_SCRIM, ease: "sine.inOut", duration: 0.9 },
+              reviewFrom,
+            );
+          }
+          tl.set({}, {}, FLEETS_LENGTH);
+          const tick = () => {
+            const screens = roadHandoff.screens;
+            tl.time(screens);
+            reportProgress("fleets", screens / FLEETS_LENGTH);
+          };
+          gsap.ticker.add(tick);
+
+          const query = new URLSearchParams(window.location.search);
+          const number = (name: string): number | undefined => {
+            const raw = query.get(name);
+            if (raw === null || raw === "") return undefined;
+            const value = Number(raw);
+            return Number.isFinite(value) ? value : undefined;
+          };
+          let cancelled = false;
+          let director: FleetsDirector | null = null;
+          const release = (alive: boolean) => {
+            if (roadHandoff.takeover === director) roadHandoff.takeover = null;
+            director?.dispose(alive);
+            director = null;
+            window.__fleets = undefined;
+            (window as { __pass?: unknown }).__pass = undefined;
+          };
+          const attach = async (stage: RoadStage | null) => {
+            release(false);
+            if (!stage) return;
+            // Scene 2's chart runs: this scene's chunk in idle time, its
+            // evaluation and the director's making in tasks of their own.
+            await idle(2500);
+            if (cancelled || roadHandoff.stage !== stage) return;
+            const [{ FleetsDirector }, { fleetsHooks }] = await Promise.all([
+              import("./director"),
+              import("./hooks"),
+            ]);
+            await idle(600);
+            if (cancelled || roadHandoff.stage !== stage) return;
+            director = new FleetsDirector(stage, {
+              workers: number("workers"),
+              layers: number("layers"),
+              uploadMs: number("upload"),
+              noSea: query.has("nosea"),
+              noPlan: query.has("noplan"),
+              skip: number("skip"),
+            });
+            roadHandoff.takeover = director;
+            const hooks = fleetsHooks(director, stage);
+            window.__fleets = hooks;
+            // The pass script's name for them (the fleet pass lab's).
+            (window as { __pass?: unknown }).__pass = hooks;
+          };
+          roadHandoff.onStage = (stage) => void attach(stage);
+          if (roadHandoff.stage) void attach(roadHandoff.stage);
+
+          return () => {
+            cancelled = true;
+            gsap.ticker.remove(tick);
+            roadHandoff.onStage = null;
+            release(roadHandoff.stage !== null);
+            tl.kill();
+            if (theirs) theirs.style.opacity = "";
+            outer.style.marginTop = "";
+            outer.style.height = "";
+          };
+        },
+      );
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
+  return (
+    <div
+      ref={wrapper}
+      data-scene-wrapper="fleets"
+      className="pointer-events-none relative z-1 motion-reduce:hidden fallback:hidden"
+    >
+      <section
+        ref={root}
+        id="fleets"
+        data-scene="fleets"
+        aria-labelledby="fleets-title"
+        className="sticky top-0 h-screen w-full overflow-hidden"
+      >
+        <div data-layer="text" className="pointer-events-none absolute inset-0">
+          <div
+            data-el="chapter-box"
+            className="absolute top-[4.6vh] left-[4.6vw] text-[clamp(14px,2vh,21px)] leading-none opacity-0"
+          >
+            <div
+              data-el="scrim-chapter"
+              aria-hidden="true"
+              className="absolute"
+              style={{
+                inset: CHAPTER_INSET,
+                opacity: CHAPTER_SCRIM,
+                ...softPatch(CHAPTER_PEAK, CHAPTER_FALLS),
+              }}
+            />
+            <h2
+              id="fleets-title"
+              data-el="chapter"
+              className="relative font-normal text-ink"
+            >
+              {fleetsContent.chapter}
+            </h2>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+declare global {
+  interface Window {
+    /** Scene 3's hooks for the measurement scripts (hooks.ts); also as `__pass` on the site. */
+    __fleets?: FleetsHooks;
+  }
+}

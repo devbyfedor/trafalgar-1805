@@ -101,6 +101,20 @@ export interface RoadStage {
   chart: Chart;
   director: RoadDirector;
   /**
+   * What scene 3 takes up from scene 2's last frame (scenes/handoff.ts,
+   * scenes/03-fleets/director.ts): both fleets' glyphs (their marks
+   * `[...BRITISH, ...COMBINED]`), the layout that lays them, the night's
+   * lanterns, and the flight (its detail tile at p 1 is scene 3's too).
+   */
+  handoff: {
+    fleets: Glyphs;
+    layout: GlyphLayout;
+    lanterns: NightLanterns;
+    /** The fleets' labels (given way to the ships in the last frame). */
+    heads: HeadLabels;
+    rig: CameraRig;
+  };
+  /**
    * Sets the chart's state for progress p as a frame of `draw` does (the
    * director's state and the caption's card), without drawing: for the
    * warm-up (Chart.warm draws one frame of it; the lanterns, which give
@@ -118,9 +132,16 @@ export interface RoadStage {
   /**
    * Sets the chart for progress p and draws a frame (gsap.ticker time).
    * With `view`, an interlude's dive or rise: the story at p, the camera
-   * and the marks as the view has them (RoadDirector.applyState).
+   * and the marks as the view has them (RoadDirector.applyState). `before`
+   * runs once the scene's state is set and before the frame is drawn:
+   * scene 3 moves the fleets on from scene 2's last frame there.
    */
-  draw(p: number, time: number, view?: InterludeView): void;
+  draw(
+    p: number,
+    time: number,
+    view?: InterludeView,
+    before?: () => void,
+  ): void;
   /**
    * An interlude's camera at a point of it (interludeCamera.ts): the
    * chart's view, its rig's u and how much of the chart's marks shows,
@@ -683,6 +704,7 @@ export async function createRoadStage(
     const stage: RoadStage = {
       chart,
       director,
+      handoff: { fleets, layout, lanterns, heads, rig },
       sample(p, mode = 0) {
         probes ??= [new GlyphProbe(fleets), new GlyphProbe(squadrons)];
         // Another mode at the same p reads the frame already drawn.
@@ -700,7 +722,7 @@ export async function createRoadStage(
         director.apply(p);
         keepCard(p);
       },
-      draw(p, time, view) {
+      draw(p, time, view, before) {
         sampled = Number.NaN;
         director.apply(p, view);
         const marks = view ? view.marks : 1;
@@ -709,6 +731,7 @@ export async function createRoadStage(
           soundingMarks = marks;
         }
         keepCard(p);
+        before?.();
         chart.frame(time);
       },
       interlude(phase, t, pose) {

@@ -287,6 +287,30 @@ export class Chart {
     if (objects.length) this.scene.add(...objects);
   }
 
+  /**
+   * Adds a layer to be updated right after another already added (and its
+   * objects): a later scene's layer that reads what `after` laid out this
+   * frame and is read by the layers that follow it (scene 3's drawings,
+   * between scene 2's glyph layout and its glyphs).
+   */
+  addAfter(
+    after: ChartLayer,
+    layer: ChartLayer,
+    ...objects: Parameters<Scene["add"]>
+  ): void {
+    const i = this.layers.indexOf(after);
+    if (i < 0) this.layers.push(layer);
+    else this.layers.splice(i + 1, 0, layer);
+    if (objects.length) this.scene.add(...objects);
+  }
+
+  /** Takes a layer and its objects out again (it is not disposed here). */
+  remove(layer: ChartLayer, ...objects: Parameters<Scene["remove"]>): void {
+    const i = this.layers.indexOf(layer);
+    if (i >= 0) this.layers.splice(i, 1);
+    if (objects.length) this.scene.remove(...objects);
+  }
+
   /** GPU memory a layer holds outside three's own accounting, bytes. */
   addGpuBytes(bytes: number): void {
     this.extraGpuBytes += bytes;

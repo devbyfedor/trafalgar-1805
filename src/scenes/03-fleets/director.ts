@@ -1,0 +1,501 @@
+import { Vector3 } from "three";
+import type { ChartLayer, FrameInfo } from "@/components/chart";
+import { CameraRig } from "@/components/chart/camera/rig";
+import { worldX, worldY } from "@/components/chart/geo/mercator";
+import type { InterludeView } from "../02-road/director";
+import { BRITISH, COMBINED } from "../02-road/fleets";
+import type { RoadStage } from "../02-road/stage";
+import { FLEETS_LENGTH, type FleetsTakeover } from "../handoff";
+import { FLEETS_BEATS, fleetsClock } from "./beats";
+import { fleetsFlight } from "./camera";
+import { shipLook } from "./look/catalog";
+import {
+  type FleetPlaces,
+  MORNING,
+  Movements,
+  morningState,
+} from "./movements";
+import { EngravedSea } from "./sea/EngravedSea";
+import { STATES } from "./sprites/keys";
+import { ShipSprites, type SpriteShip } from "./sprites/ShipSprites";
+
+/**
+ * Scene 3's director (docs/scene-03-brief.md; docs/decisions.md, "Scene 3,
+ * A4 part 1"). It has no chart of its own: it draws on scene 2's, through
+ * scene 2's stage, from scene 2's last frame (scenes/handoff.ts). A frame
+ * of scene 3 is scene 2's state at its end (p 1), drawn by scene 2's own
+ * director, with this scene's on top of it:
+ *
+ * - the camera, off scene 2's flight along this scene's (`camera.ts`), as
+ *   an interlude's camera leaves a held point of the flight;
+ * - the fleets on their paths by the story's clock (`movements.ts`,
+ *   `beats.ts`): scene 2's own glyphs moved, the drawings and the water at
+ *   the hulls with them;
+ * - the ships' drawings and the engraved sea, two layers put into the
+ *   chart between scene 2's glyph layout and its glyphs;
+ * - every fleet's gate held open, so the fleets are ships all the way, and
+ *   the combined fleet's last lanterns put out as the day comes.
+ *
+ * Through the join (the scroll's first screens, `FLEETS_BEATS.join`) none
+ * of this is on: the frame is scene 2's last, made by the very call scene
+ * 2 makes for it.
+ *
+ * The atlas of the drawings (96 MB of video memory) is asked for only as
+ * the reader nears scene 2's end (`near`), each step of the making in an
+ * idle slice of its own and the atlas's storage written in idle slices of
+ * at most 4 ms, so scene 2's last frames are left alone; a reader who
+ * lands in scene 3 gets it made in the scene's own frames.
+ *
+ * The drawings are asked for ahead by the scroll (`plan`): every few
+ * frames, for points of the scroll up to PLAN_AHEAD screens on in the way
+ * the reader is going, with the ships where the clock will have them there
+ * and in the sails of that hour.
+ */
+
+const LATITUDE = 36.15;
+/** A point among the fleets (the sea's strokes are reckoned from it): 6°21′ W, 36°08′ N. */
+const SEA_ORIGIN: readonly [number, number] = [-6.35, 36.13];
+/** Scene 2's p from which scene 3 makes ready: its last two screens and a half. */
+export const APPROACH_P = 0.915;
+/** The plan ahead: points of the scroll asked for, their spacing and how far they reach, screens. */
+const PLAN_POINTS = 12;
+const PLAN_STEP = 0.16;
+/** The stretch of scroll after the join over which the gates open, screens. */
+const GATES_OPEN = 0.5;
+
+const smooth = (a: number, b: number, x: number): number => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** A layer of scene 3's in scene 2's chart: updated only while scene 3 draws. */
+class Gated implements ChartLayer {
+  on = false;
+  constructor(private readonly inner: ChartLayer) {}
+  update(frame: FrameInfo): void {
+    if (this.on) this.inner.update(frame);
+  }
+  dispose(): void {
+    this.inner.dispose();
+  }
+}
+
+export interface FleetsOptions {
+  /** The painters (2). */
+  workers?: number;
+  /** The atlas's layers (6). */
+  layers?: number;
+  /** The uploads' slice of a frame, ms (3). */
+  uploadMs?: number;
+  /** Without the engraved sea (a measurement). */
+  noSea?: boolean;
+  /** Without the plan ahead (a measurement: what it is worth). */
+  noPlan?: boolean;
+  /** A check: parts of scene 3's own left out, by bits (1 the ships' places, 2 the layers, 4 the labels' hiding, 8 the camera). */
+  skip?: number;
+}
+
+/** How far the making of the layers has come. */
+type Made = "none" | "making" | "made";
+
+export class FleetsDirector implements FleetsTakeover {
+  readonly moves = new Movements();
+  readonly rig: CameraRig;
+  /** The drawings' layer and the sea, once made. */
+  sprites: ShipSprites | null = null;
+  sea: EngravedSea | null = null;
+  /** The ships in the drawings' order (scene 2's dawn order). */
+  readonly ships: SpriteShip[] = [];
+  /** Each ship's mark among scene 2's fleet glyphs. */
+  readonly marks: Int32Array;
+  /** This frame: the scroll's screen, the clock, whether scene 3's own is on (past the join). */
+  screens = 0;
+  clock: number = MORNING.from;
+  active = false;
+  /** How long the atlas's writing took in idle slices, ms (0 if the layer wrote it in its frames). */
+  primeMs = 0;
+  /** After each frame drawn (the checks' recorder). */
+  onFrame: (() => void) | null = null;
+
+  private made: Made = "none";
+  private primed = false;
+  private disposed = false;
+  private spritesGate: Gated | null = null;
+  private seaGate: Gated | null = null;
+  private veil: Float32Array | null = null;
+  private readonly places: FleetPlaces;
+  private readonly aheadPlaces: FleetPlaces;
+  private readonly aheadX: Float64Array;
+  private readonly aheadY: Float64Array;
+  private readonly aheadState: Int32Array;
+  /** Each ship's own minute for a change of sails, 0 to 1 (the same every load). */
+  private readonly spread: number[];
+  private readonly view: InterludeView = {
+    eye: new Vector3(),
+    target: new Vector3(),
+    fov: 40,
+    marks: 1,
+  };
+  private readonly aheadEye = new Vector3();
+  private readonly aheadTarget = new Vector3();
+  private placedClock = Number.NaN;
+  /** Scene 3's own is set on scene 2's layers (the gates, the lanterns, the labels). */
+  private labelsOut = false;
+  private lastScreens = 0;
+  private dir = 1;
+  private frameNo = 0;
+
+  constructor(
+    private readonly stage: RoadStage,
+    private readonly options: FleetsOptions = {},
+  ) {
+    const moves = this.moves;
+    this.rig = new CameraRig(fleetsFlight(moves));
+    const n = moves.ids.length;
+    this.places = moves.places();
+    this.aheadPlaces = moves.places();
+    this.aheadX = new Float64Array(n);
+    this.aheadY = new Float64Array(n);
+    this.aheadState = new Int32Array(n);
+    const order = [...BRITISH, ...COMBINED];
+    this.marks = Int32Array.from(moves.ships, (ship) => order.indexOf(ship));
+    this.spread = moves.ids.map((_, i) => {
+      const x = Math.sin((i + 1) * 12.9898) * 43758.5453;
+      return x - Math.floor(x);
+    });
+    moves.at(MORNING.from, this.places);
+    moves.ids.forEach((id, i) => {
+      this.ships.push({
+        id,
+        x: worldX(this.places.lon[i]),
+        y: worldY(this.places.lat[i]),
+        heading: this.places.heading[i],
+        // The Thémis, a 12-pounder frigate 0.9 of the French type's length.
+        scale: id === "themis" ? 0.9 : 1,
+      });
+    });
+  }
+
+  /** Scene 2 draws its own frame at p: scene 3's layers stand by, and are made as the reader nears. */
+  near(p: number): void {
+    if (this.active) this.setActive(false);
+    if (this.labelsOut) this.handBack();
+    if (p >= APPROACH_P && this.made === "none") void this.make(true);
+  }
+
+  /** Scene 3's frame at a screen of its scroll. */
+  draw(screens: number, time: number): void {
+    if (this.disposed) return;
+    this.frameNo++;
+    this.screens = screens;
+    this.clock = fleetsClock(screens);
+    // A reader who landed here: the layers made in these frames.
+    if (this.made === "none") void this.make(false);
+    const own = screens > FLEETS_BEATS.join[1];
+    const skip = this.options.skip ?? 0;
+    this.setActive(own && this.made === "made" && !(skip & 2));
+    if (Math.abs(screens - this.lastScreens) > 1e-6)
+      this.dir = screens > this.lastScreens ? 1 : -1;
+    this.lastScreens = screens;
+    if (own) {
+      this.view.fov = this.rig.evaluate(
+        screens / FLEETS_LENGTH,
+        this.view.eye,
+        this.view.target,
+      );
+      if (!this.options.noPlan && this.frameNo % 3 === 0) this.plan();
+    }
+    this.stage.draw(
+      1,
+      time,
+      own && !(skip & 8) ? this.view : undefined,
+      this.before,
+    );
+    this.onFrame?.();
+  }
+
+  /** Scene 3's own, set over scene 2's state at its end, before the frame is drawn. */
+  private readonly before = (): void => {
+    const s = this.screens;
+    const join = FLEETS_BEATS.join[1];
+    const { fleets, layout, lanterns, heads } = this.stage.handoff;
+    const own = s > join;
+    // Through the join the frame is scene 2's own, by its own tables.
+    layout.gateFloor = own ? smooth(join, join + GATES_OPEN, s) : 0;
+    lanterns.dim = own ? 1 - smooth(join, FLEETS_BEATS.dawn[1] - 0.6, s) : 1;
+    // The fleets' labels have given way to the ships in scene 2's last
+    // frame; they stand where scene 2 left the fleets, so they stay out
+    // while the fleets sail on (the labels of the far views are A4 part 2's).
+    if (own !== this.labelsOut && !((this.options.skip ?? 0) & 4)) {
+      this.labelsOut = own;
+      heads.setHidden(own);
+    }
+    if (!own) return;
+    // Scene 3's views are not in scene 2's baked tables: each frame is laid
+    // out from itself, the tables of scene 2's last frame given up evenly
+    // over the join's first stretch (in one frame, every ship's size
+    // stepped).
+    const release = smooth(join, join + GATES_OPEN, s);
+    layout.release = release;
+    if (release >= 1) layout.setProgress(Number.NaN);
+    const clock = this.clock;
+    const places = this.places;
+    if (clock !== this.placedClock) {
+      this.placedClock = clock;
+      this.moves.at(clock, places);
+      const sprites = this.sprites;
+      const sea = this.sea;
+      for (let i = 0; i < this.ships.length; i++) {
+        const sh = this.ships[i];
+        sh.x = worldX(places.lon[i]);
+        sh.y = worldY(places.lat[i]);
+        sh.heading = places.heading[i];
+        if (sprites) {
+          sprites.place(i, sh.x, sh.y, sh.heading);
+          sprites.setShipState(i, morningState(clock, this.spread[i]));
+        }
+        sea?.place(i, sh.x, sh.y, sh.heading);
+      }
+    }
+    // Scene 2's director has just set every ship at her dawn place: on to
+    // where the clock has her (at 6.00 the same place, to the bit).
+    if (clock > MORNING.from && !((this.options.skip ?? 0) & 1))
+      for (let i = 0; i < this.ships.length; i++) {
+        const sh = this.ships[i];
+        // (The glyphs' headings are in radians.)
+        if (this.marks[i] >= 0)
+          fleets.place(this.marks[i], sh.x, sh.y, (sh.heading * Math.PI) / 180);
+      }
+    // The light: dawn's, held to about 6.50 as the join has the sun, then
+    // toward the forenoon's by 8.30: the fleet pass lab's test value,
+    // unchanged (the light of the whole morning is A4 part 2's).
+    const k = Math.min(1, Math.max(0, (clock - 6.85) / 1.65));
+    if (k > 0)
+      this.stage.chart.setLight("dawn", "forenoon", k * k * (3 - 2 * k));
+    // The swell's phase is the scroll, in screens.
+    if (this.sea) this.sea.phase = s;
+  };
+
+  /**
+   * The plan of the drawings: what the scroll's next stretch will show,
+   * asked for now, nearest first, in the way the reader is going, and one
+   * point behind.
+   */
+  private plan(): void {
+    const sprites = this.sprites;
+    if (!sprites || this.made !== "made") return;
+    for (let k = 1; k <= PLAN_POINTS + 1; k++) {
+      const back = k > PLAN_POINTS;
+      const s = this.screens + (back ? -this.dir : this.dir * k) * PLAN_STEP;
+      if (s <= FLEETS_BEATS.join[1] || s > FLEETS_LENGTH) continue;
+      const clock = fleetsClock(s);
+      const places = this.aheadPlaces;
+      this.moves.at(clock, places);
+      for (let i = 0; i < this.ships.length; i++) {
+        this.aheadX[i] = worldX(places.lon[i]);
+        this.aheadY[i] = worldY(places.lat[i]);
+        this.aheadState[i] = STATES.indexOf(
+          morningState(clock, this.spread[i]),
+        );
+      }
+      const fov = this.rig.evaluate(
+        s / FLEETS_LENGTH,
+        this.aheadEye,
+        this.aheadTarget,
+      );
+      sprites.prefetchAt(
+        this.aheadEye,
+        this.aheadTarget,
+        fov,
+        k,
+        this.aheadX,
+        this.aheadY,
+        places.heading,
+        this.aheadState,
+      );
+    }
+  }
+
+  /** Scene 3's layers on (its own frames) or standing by (scene 2's frames, and the join). */
+  private setActive(on: boolean): void {
+    if (on === this.active) return;
+    this.active = on;
+    const { fleets } = this.stage.handoff;
+    if (this.spritesGate) this.spritesGate.on = on;
+    if (this.seaGate) this.seaGate.on = on;
+    if (this.sprites) {
+      this.sprites.mesh.visible = on;
+      fleets.veil = on ? this.veil : null;
+    }
+    if (!on) {
+      if (this.sea) {
+        this.sea.surface.visible = false;
+        this.sea.hulls.visible = false;
+      }
+      this.placedClock = Number.NaN;
+    }
+  }
+
+  /** Scene 2's own again: what scene 3 set on its layers is taken back. */
+  private handBack(): void {
+    const { layout, lanterns, heads } = this.stage.handoff;
+    layout.gateFloor = 0;
+    layout.release = 0;
+    lanterns.dim = 1;
+    heads.setHidden(false);
+    this.labelsOut = false;
+  }
+
+  /**
+   * Makes the drawings' layer and the sea and puts them into scene 2's
+   * chart. `idle`: each step in an idle slice of its own, and the atlas
+   * written in idle slices (the reader is still in scene 2); otherwise a
+   * step a frame, and the layer writes the atlas in its own frames.
+   */
+  private async make(idle: boolean): Promise<void> {
+    if (this.made !== "none") return;
+    this.made = "making";
+    const pause = () =>
+      new Promise<void>((resolve) => {
+        if (idle && "requestIdleCallback" in window)
+          window.requestIdleCallback(() => resolve(), { timeout: 400 });
+        else requestAnimationFrame(() => resolve());
+      });
+    const { chart } = this.stage;
+    const { fleets, layout } = this.stage.handoff;
+    await pause();
+    if (this.disposed) return;
+    const sprites = new ShipSprites(chart.renderer, {
+      state: "dawn",
+      latitude: LATITUDE,
+      workers: this.options.workers ?? 2,
+      layers: this.options.layers ?? 6,
+      uploadMs: this.options.uploadMs ?? 3,
+    });
+    await pause();
+    if (this.disposed) {
+      sprites.dispose();
+      return;
+    }
+    sprites.setShips(this.ships);
+    sprites.linkGlyphs(
+      fleets,
+      this.marks,
+      this.moves.ships.map((ship) => ship.rig.sail),
+    );
+    // The veil is the drawings' layer's while scene 3 draws; scene 2's
+    // frames have none, as before.
+    this.veil = fleets.veil;
+    fleets.veil = null;
+    sprites.mesh.visible = false;
+    const spritesGate = new Gated(sprites);
+    chart.addAfter(layout, spritesGate, sprites.mesh);
+    chart.addGpuBytes(sprites.atlas.bytes);
+    await pause();
+    if (this.disposed) return;
+    let sea: EngravedSea | null = null;
+    let seaGate: Gated | null = null;
+    if (!this.options.noSea) {
+      sea = new EngravedSea(chart.field, {
+        origin: [worldX(SEA_ORIGIN[0]), worldY(SEA_ORIGIN[1])],
+        latitude: LATITUDE,
+      });
+      sea.setShips(
+        this.ships.map((sh, i) => {
+          const look = shipLook(sh.id);
+          return {
+            x: sh.x,
+            y: sh.y,
+            heading: sh.heading,
+            length: (look?.type.spec.hull.waterlineLength ?? 52) * sh.scale,
+            beam: (look?.type.form.beam ?? 14) * sh.scale,
+            // The British made two and a half to three knots all morning;
+            // the allied line lay almost still (history notes, "Speeds
+            // through the morning").
+            way: this.moves.ships[i].side === "british" ? 1 : 0,
+          };
+        }),
+        sprites,
+      );
+      seaGate = new Gated(sea);
+      // After the drawings' layer: the water at a hull shows as far as her
+      // drawing does this frame.
+      chart.addAfter(spritesGate, seaGate, sea.surface, sea.hulls);
+    }
+    await pause();
+    if (this.disposed) return;
+    // The new layers' programs made now, off the frame (three compiles what
+    // is visible).
+    const meshes = sea
+      ? [sprites.mesh, sea.surface, sea.hulls]
+      : [sprites.mesh];
+    for (const m of meshes) m.visible = true;
+    try {
+      await chart.renderer.compileAsync(sprites.mesh, chart.camera);
+      if (sea) {
+        await chart.renderer.compileAsync(sea.surface, chart.camera);
+        await chart.renderer.compileAsync(sea.hulls, chart.camera);
+      }
+    } catch {
+      // Compiled at their first frame instead.
+    }
+    for (const m of meshes) m.visible = false;
+    if (this.disposed) return;
+    this.sprites = sprites;
+    this.sea = sea;
+    this.spritesGate = spritesGate;
+    this.seaGate = seaGate;
+    this.placedClock = Number.NaN;
+    this.made = "made";
+    if (idle) {
+      // The atlas's storage written once, in idle slices of at most 4 ms.
+      const t0 = performance.now();
+      while (!sprites.atlas.prime(4)) {
+        await pause();
+        if (this.disposed) return;
+        // The reader has come into scene 3: the layer goes on in its frames.
+        if (this.active) break;
+      }
+      this.primeMs = performance.now() - t0;
+    }
+    this.primed = true;
+  }
+
+  /** Are the layers made (and, made ahead, the atlas written)? */
+  get ready(): boolean {
+    return this.made === "made" && this.primed;
+  }
+
+  /** Makes the layers now if they are not (the checks' jump into the scene). */
+  ensure(): void {
+    if (this.made === "none") void this.make(false);
+  }
+
+  /** The camera at a screen of the scroll (checks): eye and target in world km. */
+  cameraAt(screens: number, eye: Vector3, target: Vector3): number {
+    return this.rig.evaluate(screens / FLEETS_LENGTH, eye, target);
+  }
+
+  /**
+   * Lets go of scene 2's stage. `alive`: the stage lives on (scene 3 alone
+   * went), so its layers are taken out of the chart and disposed here;
+   * otherwise the chart disposes them with its own.
+   */
+  dispose(alive: boolean): void {
+    if (this.disposed) return;
+    this.setActive(false);
+    if (alive) this.handBack();
+    this.disposed = true;
+    if (!alive) return;
+    const { chart } = this.stage;
+    if (this.seaGate && this.sea) {
+      chart.remove(this.seaGate, this.sea.surface, this.sea.hulls);
+      this.sea.dispose();
+    }
+    if (this.spritesGate && this.sprites) {
+      chart.remove(this.spritesGate, this.sprites.mesh);
+      chart.addGpuBytes(-this.sprites.atlas.bytes);
+      this.sprites.dispose();
+    }
+  }
+}

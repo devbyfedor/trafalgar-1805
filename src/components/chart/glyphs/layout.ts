@@ -562,7 +562,32 @@ export class GlyphLayout implements ChartLayer {
         Math.min(1, Math.max(0, r)),
       );
     }
+    // A scene that shows the fleets ship by ship whatever the view (scene
+    // 3) holds every gate at least this far open.
+    const floor = this.gateFloor;
+    if (floor > 0)
+      for (let k = 0; k < this.gateValue.length; k++)
+        if (this.gateValue[k] < floor) this.gateValue[k] = floor;
   }
+
+  /**
+   * The least every gate is open, 0..1 (0: the gates decide alone, as in
+   * scene 2). Scene 3 raises it to 1 as its camera leaves scene 2's last
+   * frame: there the fleets are ships all the way, never a label standing
+   * for them, and the labels give way as the ships come in (gateShown).
+   */
+  gateFloor = 0;
+
+  /**
+   * How far the baked tables give way to each frame's own layout for the
+   * fleets' ships, 0..1 (0: the tables alone, as in scene 2): their common
+   * scale, each ship's size limit and how much of her shows, each eased
+   * from the table's value at the scene's progress to this frame's own.
+   * Scene 3 leaves scene 2's last frame through it: its camera goes where
+   * no table was baked, and a change from the tables to the frame's own
+   * layout in one frame stepped every ship's size.
+   */
+  release = 0;
 
   /** How steeply the view meets a group this frame, at its lead, as far as its gate holds (GATE_TILT). */
   private downOn(g: FreeGroup): number {
@@ -1149,7 +1174,8 @@ export class GlyphLayout implements ChartLayer {
   private bakedRatio(layer: Glyphs, index: number): number {
     const b = this.ratios;
     if (!b) return 1;
-    return b.ratioAt(this.layerIndex.get(layer) ?? 0, index, this.p);
+    const r = b.ratioAt(this.layerIndex.get(layer) ?? 0, index, this.p);
+    return this.release > 0 ? r + (1 - r) * this.release : r;
   }
 
   /** Writes a glyph's drawing for the frame: its foot (screen px), height and opacity. */
@@ -1246,10 +1272,13 @@ export class GlyphLayout implements ChartLayer {
     const b = this.ratios;
     if (!b) return this.shows(h);
     const li = this.layerIndex.get(layer) ?? 0;
-    return Math.min(
+    const baked = Math.min(
       b.visAt(li, index, this.p),
       smoothstep(SPECK_PX * this.dpr, READABLE_PX * this.dpr, h),
     );
+    return this.release > 0
+      ? baked + (this.shows(h) - baked) * this.release
+      : baked;
   }
 
   // ---- Ships at their true places -----------------------------------------
@@ -1333,7 +1362,12 @@ export class GlyphLayout implements ChartLayer {
     if (total <= 0) return;
     // Every ship counts toward the common scale, on screen or not, so her
     // companions' sizes never depend on where the frame cuts the group.
-    const common = baked ?? this.commonOf(g, total);
+    const common =
+      baked === null
+        ? this.commonOf(g, total)
+        : this.release > 0
+          ? baked + (this.commonOf(g, total) - baked) * this.release
+          : baked;
     const shown = shownOf(g);
     // In priority order: each ship as large as the common scale (her
     // group's lead as large as she can be), her own water and the glyphs

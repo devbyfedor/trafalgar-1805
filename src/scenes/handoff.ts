@@ -1,5 +1,8 @@
 /**
- * The handoff from scene 1 to scene 2 (docs/decisions.md, "Scene 2, Stage
+ * The handoffs between scenes: from scene 1 to scene 2, and (below) from
+ * scene 2 to scene 3.
+ *
+ * From scene 1 to scene 2 (docs/decisions.md, "Scene 2, Stage
  * B", "The transition from scene 1"). Scene 1's pin runs on for
  * HANDOFF_LENGTH viewport heights after its own choreography ends, and
  * scene 2's pin starts where scene 1's does, so both stages are pinned
@@ -9,8 +12,69 @@
  * listed here, so each has one owner.
  */
 
+import type { RoadStage } from "./02-road/stage";
+
 /** Viewport heights both pins share. */
 export const HANDOFF_LENGTH = 2.5;
+
+/**
+ * The handoff from scene 2 to scene 3 (docs/decisions.md, "Scene 3, A4 part
+ * 1", "The join"). Scene 2's pin runs on for FLEETS_LENGTH viewport heights
+ * after its own story ends, its last frame's chart and text held in place;
+ * scene 3's stage sticks over it through that stretch, and scene 3's
+ * director draws the same chart on from scene 2's last frame through scene
+ * 2's own stage. One scrubbed scroll serves both: scene 2's pin turns it
+ * into its p up to the story's end and into scene 3's screens after it
+ * (`roadHandoff.screens`), so the two never run at once and the frame at
+ * the join is the same from either side.
+ */
+
+/** Scene 3's scroll, viewport heights (scenes/03-fleets/beats.ts has its beats). */
+export const FLEETS_LENGTH = 17;
+
+/**
+ * The join: scene 3's first screens, through which the frame is scene 2's
+ * last, drawn (and left standing) by scene 2's own loop exactly as it
+ * draws and leaves it at its end; scene 3's director draws only past them.
+ */
+export const FLEETS_JOIN = 0.6;
+
+/** Scene 2's elements that scene 3 takes over during the handoff. */
+export const ROAD_HANDOFF = {
+  section: "[data-scene=road]",
+  /** Its chapter marker; scene 3 fades the box it stands in, which scene 2's timeline never touches. */
+  chapter: "[data-el=chapter]",
+} as const;
+
+/** What scene 3 gives scene 2's frame loop to call. */
+export interface FleetsTakeover {
+  /** Draws scene 3's frame at `screens` of its scroll (past the join, FLEETS_JOIN), at gsap.ticker's time. */
+  draw(screens: number, time: number): void;
+  /** Called each frame scene 2 draws of its own, with its p: scene 3 makes ready as the reader nears its end. */
+  near(p: number): void;
+}
+
+/** The live handoff: written by scene 2's pin and loop, read by scene 3. */
+export const roadHandoff: {
+  /** Screens of scroll past scene 2's story, as scrubbed (0 within it). */
+  screens: number;
+  /** Scene 2's p as it draws it (1 past its story). */
+  p: number;
+  /** Scene 2's stage once it runs (null before, and where the chart can't run). */
+  stage: RoadStage | null;
+  /** Called when the stage comes or goes. */
+  onStage: ((stage: RoadStage | null) => void) | null;
+  takeover: FleetsTakeover | null;
+  /** True while a check of scene 3's draws its own frames: scene 2's loop stands by. */
+  held: boolean;
+} = {
+  screens: 0,
+  p: 0,
+  stage: null,
+  onStage: null,
+  takeover: null,
+  held: false,
+};
 
 /** Scene 1's elements that scene 2 takes over during the handoff. */
 export const DAWN_HANDOFF = {

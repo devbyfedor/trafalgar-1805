@@ -1,0 +1,88 @@
+import { monotoneCurve } from "@/lib/curve";
+import { FLEETS_JOIN, FLEETS_LENGTH } from "../handoff";
+import { MORNING } from "./movements";
+
+/**
+ * Scene 3's beats, in screens of its scroll, and the story's clock at each
+ * screen (docs/decisions.md, "Scene 3, A4 part 1", "The beats and their
+ * lengths"). The scene's scroll is the tail of scene 2's pin
+ * (scenes/handoff.ts): `screens` runs from 0, scene 2's last frame, to
+ * FLEETS_LENGTH.
+ *
+ * - join: scene 2's last frame, held by scene 2's own loop (handoff.ts,
+ *   FLEETS_JOIN); the chapter marker changes.
+ * - dawn (6.00 to 6.40): down from the chart to the low view.
+ * - columns (6.40 to about 7.45): the hero view from astern of the British,
+ *   who draw out into two bodies and bear up (they read as lines only from
+ *   about 9.00 to 9.30: the research, kept by the owner's answer of 20
+ *   November 2026; the beat's caption will say the fleet begins to form).
+ * - wear (about 7.45 to 10.30): the camera rises; the allied fleet wears
+ *   together (8.15 to 8.45) and closes up into its crescent.
+ * - plan: the clock stands at 10.30, the view from above, both columns
+ *   lines by now and the crescent whole (the ink of the plan is stage B's).
+ * - review (to 11.00, then the clock stands): low along the British
+ *   columns, then along the allied line; two places are kept for the
+ *   close-ups of the Victory and the Santísima Trinidad (A4 part 2), which
+ *   the camera for now only passes, slowly.
+ * - approach (11.00 to 11.40): the columns close the allied line; the
+ *   scene ends before "England expects".
+ */
+export const FLEETS_BEATS = {
+  join: [0, FLEETS_JOIN],
+  dawn: [FLEETS_JOIN, 3.2],
+  columns: [3.2, 5.4],
+  wear: [5.4, 8],
+  plan: [8, 9.4],
+  review: [9.4, 15.4],
+  approach: [15.4, FLEETS_LENGTH],
+} as const;
+
+export type FleetsBeat = keyof typeof FLEETS_BEATS;
+
+/**
+ * Within the review: the camera's way down to the British rear (the clock
+ * runs on to 11.00), the pass along the British columns, the place kept for
+ * the Victory's close-up, the way across and along the allied line, and the
+ * place kept for the Santísima Trinidad's.
+ */
+export const REVIEW = {
+  down: [9.4, 10.3],
+  british: [10.3, 11.9],
+  victory: [11.9, 12.9],
+  allied: [12.9, 14.5],
+  trinidad: [14.5, 15.4],
+} as const;
+
+/** The story's clock (fleet time, hours) by the scroll's screen: (screen, hour) keys, eased between. */
+const CLOCK_KEYS: readonly (readonly [number, number])[] = [
+  [FLEETS_BEATS.join[0], MORNING.from],
+  [FLEETS_BEATS.join[1], MORNING.from],
+  [FLEETS_BEATS.dawn[1], 6 + 40 / 60],
+  [FLEETS_BEATS.columns[1], 7.75],
+  [FLEETS_BEATS.wear[1], 10.5],
+  [FLEETS_BEATS.plan[1], 10.5],
+  [REVIEW.down[1], 11],
+  [FLEETS_BEATS.review[1], 11],
+  [FLEETS_BEATS.approach[1], MORNING.to],
+];
+
+const clock = monotoneCurve(CLOCK_KEYS, ["rest", "secant"]);
+
+/**
+ * The clock at a screen of the scene's scroll: a monotone curve through the
+ * keys, at rest through each hold (the join, the plan, the review's
+ * passes), so no ship's speed steps where a beat begins.
+ */
+export function fleetsClock(screens: number): number {
+  return clock(Math.min(FLEETS_LENGTH, Math.max(0, screens)));
+}
+
+/** The beat at a screen of the scroll. */
+export function fleetsBeatAt(screens: number): FleetsBeat {
+  for (const [id, [, to]] of Object.entries(FLEETS_BEATS) as [
+    FleetsBeat,
+    readonly [number, number],
+  ][])
+    if (screens < to) return id;
+  return "approach";
+}

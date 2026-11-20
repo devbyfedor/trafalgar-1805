@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, test } from "node:test";
 import {
   buildShips,
+  cardFields,
   type Facts,
   type Research,
 } from "../../scripts/data/lib/ships.ts";
@@ -398,6 +399,16 @@ describe("the module and the research", () => {
     const built = buildShips(research, facts, SHIP_NOTES);
     assert.deepEqual(SHIPS, built.ships);
     assert.deepEqual(SOURCES, built.sources);
+  });
+
+  test("a fact about the guns is left off the card only for a date in its gloss (review 3.2)", () => {
+    // The guns carried at another time: not the card's.
+    assert.deepEqual(cardFields("guns (February 1806)"), []);
+    assert.deepEqual(cardFields("guns (1803)"), []);
+    // Any other gloss is still about the card's guns.
+    assert.deepEqual(cardFields("guns (by rate)"), ["guns"]);
+    assert.deepEqual(cardFields("guns"), ["guns"]);
+    assert.deepEqual(cardFields("guns.rated (James)"), ["guns"]);
   });
 
   test("the cards' lines read as card lines", () => {

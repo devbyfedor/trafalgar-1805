@@ -198,11 +198,14 @@ const STORM_RESULTS: readonly StormResult[] = [
  * ("battle.summary (prizes)"). Fields that are not on the card (launched,
  * the guns carried, the name's origin) give none; nor does a bare "guns"
  * with a date in its gloss ("guns (February 1806)"), a count of the guns
- * carried months from the battle. A field this does not know throws.
+ * carried months from the battle: a year in the gloss, and only that (any
+ * other gloss, "guns (by rate)", is the card's guns: review 3.2). A field
+ * this does not know throws.
  */
 export function cardFields(factField: string): Field[] {
   const bare = factField.replace(/\s*\(.*$/, "").trim();
-  if (bare === "guns" && bare !== factField.trim()) return [];
+  const gloss = factField.trim().slice(bare.length);
+  if (bare === "guns" && /\b1[78]\d\d\b/.test(gloss)) return [];
   const out: Field[] = [];
   for (const part of bare.split(/\s*[/,]\s*|\s+and\s+/)) {
     const field = cardField(part.trim());

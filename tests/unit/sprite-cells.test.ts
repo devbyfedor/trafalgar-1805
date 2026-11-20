@@ -54,7 +54,7 @@ import { shipLook } from "./src/scenes/03-fleets/look/catalog";
 import { frameOf, reachOf } from "./src/scenes/03-fleets/look/draw";
 import { CELLS } from "./src/scenes/03-fleets/sprites/cells";
 import { BEARINGS, DEPRESSIONS, HEADING_STEP, lookRegistry, STATES } from "./src/scenes/03-fleets/sprites/keys";
-import { viewFor } from "./src/scenes/03-fleets/sprites/paint";
+import { momentOf, viewFor } from "./src/scenes/03-fleets/sprites/paint";
 export { BEARINGS, CELLS, DEPRESSIONS, HEADING_STEP, STATES };
 export const looks = lookRegistry().looks.map((l) => ({ ship: l.ship, key: l.key, truck: l.truck }));
 // Each look's ships, each with what she is painted as: her type's id and her paint.
@@ -66,7 +66,7 @@ export const painted = lookRegistry().looks.map((l) =>
 );
 export function reach(ship, state, heading) {
   const look = shipLook(ship);
-  return reachOf(look.type, look.moments[state], heading);
+  return reachOf(look.type, look.moments[momentOf(state)], heading);
 }
 export function frame(ship, state, heading, bearing, depression, truckPx, reach) {
   const { sv, k } = viewFor({ ship, state, heading, bearing, depression, truckPx, colour: 1 });

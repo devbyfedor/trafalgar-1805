@@ -3,7 +3,7 @@ import { drawShip, frameOf, type ShipView } from "../look/draw";
 import { LIGHTS } from "../look/light";
 import { lookFor } from "../look/math";
 import { CELLS, cellOf } from "./cells";
-import type { PaintRequest } from "./protocol";
+import type { PaintRequest, SpriteState } from "./protocol";
 
 /**
  * One drawing for the atlas, as the painters' workers make it
@@ -27,6 +27,16 @@ export interface Painting {
 /** A drawing whose box is larger than its size's cell: never drawn. */
 export class OverCell extends Error {}
 
+/**
+ * A drawing's state as the painter's moment (her sails and flags) and light:
+ * "morning" is the forenoon's sails in the dawn's light, until the camera
+ * has risen over the wear (`movements.ts`, `morningState`).
+ */
+export const momentOf = (s: SpriteState): "dawn" | "forenoon" | "approach" =>
+  s === "morning" ? "forenoon" : s;
+export const lightOf = (s: SpriteState): "dawn" | "forenoon" =>
+  s === "dawn" || s === "morning" ? "dawn" : "forenoon";
+
 export function viewFor(r: Omit<PaintRequest, "job">): {
   sv: ShipView;
   k: number;
@@ -35,11 +45,8 @@ export function viewFor(r: Omit<PaintRequest, "job">): {
   if (!look) throw new Error(`no look for ${r.ship}`);
   const sv: ShipView = {
     type: look.type,
-    // ("morning": the forenoon's sails in the dawn's light, until the camera
-    // has risen over the wear: `movements.ts`, `morningState`.)
-    moment: look.moments[r.state === "morning" ? "forenoon" : r.state],
-    light:
-      LIGHTS[r.state === "dawn" || r.state === "morning" ? "dawn" : "forenoon"],
+    moment: look.moments[momentOf(r.state)],
+    light: LIGHTS[lightOf(r.state)],
     heading: r.heading,
     look: lookFor(r.heading, r.bearing),
     depression: r.depression,

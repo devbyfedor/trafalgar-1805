@@ -346,6 +346,20 @@ export class ShipSprites implements ChartLayer {
   private readonly turnRate: Float32Array;
   /** A ship whose own-bearing drawing is wanted whatever her motion (the fly-to's). */
   private focusShip = -1;
+  /**
+   * At rest, for frames and checks (review 1.6): every frame is what the
+   * view alone gives, with no memory of the way there. The depression's
+   * step is the eye's own (no hysteresis); a ship's bearing counts as still
+   * (her own-bearing drawing wherever she is large enough); and whatever
+   * the live scene eases is at its end at once: a drawing coming in or
+   * going out, her growth from her glyph's scale, the glyph's scale and
+   * place she takes (her own where the layout lays her glyph out of
+   * sight), a crossing from one drawing to the next. With the eye still
+   * and the workers done, two frames of one place are the same however the
+   * eye came there. Never for the reader: the live scene keeps its easing
+   * and its hysteresis.
+   */
+  resting = false;
   private readonly fineRefs: (Sprite | null)[] = [null, null, null, null];
   private readonly fineW = new Float32Array([1, 0, 0, 0]);
   /** How far her handover from the glyph's scale to her own has gone, 0 to 1. */
@@ -783,9 +797,19 @@ export class ShipSprites implements ChartLayer {
   }
 
   /** The eye's depression step and bearing for ship i this frame (for tests). */
-  viewInfo(i: number): { dep: number; bearing: number; truckPx: number } {
+  viewInfo(i: number): {
+    dep: number;
+    depression: number;
+    bearing: number;
+    truckPx: number;
+  } {
     const v = this.views[i];
-    return { dep: this.depShown[i], bearing: v.bearing, truckPx: v.truckPx };
+    return {
+      dep: this.depShown[i],
+      depression: v.depression,
+      bearing: v.bearing,
+      truckPx: v.truckPx,
+    };
   }
 
   /**
@@ -860,6 +884,7 @@ export class ShipSprites implements ChartLayer {
     // Far to near, so nearer drawings lie over farther ones.
     order.sort(this.byDepth);
     const link = this.link;
+    const rest = this.resting;
     // Without the atlas's storage no drawing can be shown: glyphs alone.
     const usable = this.atlas.ok;
 
@@ -902,12 +927,14 @@ export class ShipSprites implements ChartLayer {
           this.gRatioT[i] = (this.topOf[i] * h) / this.truckM[i] / v.s;
           this.gOffXT[i] = gx - v.sx;
           this.gOffYT[i] = gy - v.sy;
-        } else if (fresh) {
+        } else if (fresh || rest) {
+          // (At rest a glyph laid out of sight leaves her at her own scale
+          // and place, not where the glyph was last seen on the way here.)
           this.gRatioT[i] = 1;
           this.gOffXT[i] = 0;
           this.gOffYT[i] = 0;
         }
-        if (fresh || (unseen && laid)) {
+        if (fresh || rest || (unseen && laid)) {
           this.gRatio[i] = this.gRatioT[i];
           this.gOffX[i] = this.gOffXT[i];
           this.gOffY[i] = this.gOffYT[i];
@@ -945,11 +972,15 @@ export class ShipSprites implements ChartLayer {
         this.gOffX[i] = 0;
         this.gOffY[i] = 0;
       }
-      // The depression step: kept until the eye is well into the next one.
+      // The depression step: kept until the eye is well into the next one
+      // (a deliberate departure from "one scroll position, one frame":
+      // without it a ship near a step's edge would cross from one drawing
+      // to the other and back as the reader's hand wavers; at rest, for
+      // frames and checks, the eye's own step: review 1.6).
       const shown = this.depShown[i];
       // The fly-to's ship takes the eye's own step: she must show the
       // drawing made for the glide's end at its end.
-      if (shown < 0 || i === this.focusShip) this.depShown[i] = v.dep;
+      if (shown < 0 || i === this.focusShip || rest) this.depShown[i] = v.dep;
       else if (v.dep !== shown && this.fade[i] >= 1) {
         const mid = (DEPRESSIONS[shown] + DEPRESSIONS[v.dep]) / 2;
         if (Math.abs(v.depression - mid) > 0.6) this.depShown[i] = v.dep;
@@ -963,6 +994,7 @@ export class ShipSprites implements ChartLayer {
         this.turnRate[i] += (d / dt - this.turnRate[i]) * Math.min(1, dt * 8);
       }
       this.lastBearing[i] = v.bearing;
+      if (rest) this.turnRate[i] = 0;
       // The handover: shown at her glyph's scale and place when she comes
       // in, then grown to her own as the eye comes nearer.
       const own = v.truckPx;
@@ -1031,7 +1063,8 @@ export class ShipSprites implements ChartLayer {
       }
       const want = ready && own >= from ? 1 : 0;
       const da = this.drawAlpha[i];
-      if (want > da) this.drawAlpha[i] = Math.min(1, da + dt * 4);
+      if (rest) this.drawAlpha[i] = want;
+      else if (want > da) this.drawAlpha[i] = Math.min(1, da + dt * 4);
       else if (want < da) {
         // Her glyph back first (it shows from the next frame), then she goes.
         if (this.glyphShown[i] >= 0.999)
@@ -1072,8 +1105,8 @@ export class ShipSprites implements ChartLayer {
         dt,
       );
       gv = gn <= 0 || gn >= 1 ? 0 : this.springV;
-      this.grow[i] = Math.min(1, Math.max(0, gn));
-      this.growV[i] = gv;
+      this.grow[i] = rest ? gt : Math.min(1, Math.max(0, gn));
+      this.growV[i] = rest ? 0 : gv;
       // The glyph goes out under her once she is wholly in and growing; it
       // comes back at once whenever she is not.
       this.glyphAlpha[i] =
@@ -1120,6 +1153,8 @@ export class ShipSprites implements ChartLayer {
         }
         this.shownId[i] = id;
       }
+      // (At rest the new choice shows at once, no crossing.)
+      if (rest) this.fade[i] = 2;
       for (let k = 0; k < 4; k++) {
         this.curRefs[i * 4 + k] = refs[k];
         this.curW[i * 4 + k] = w[k];

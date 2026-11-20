@@ -31,7 +31,9 @@ import {
  * site scrolls (Lenis on the shared ticker, a pinned and scrubbed
  * timeline). `?quality=` pins a level (0 the top), `?p=` jumps, `?debug`
  * shows the readouts, `?workers=` (2), `?layers=` (the atlas's layers, 6),
- * `?upload=` (ms a frame, 3), `?nosprites` leaves the drawings out.
+ * `?upload=` (ms a frame, 3), `?nosprites` leaves the drawings out, `?rest`
+ * shows the drawings at rest (each frame by its view alone, for frames and
+ * checks).
  * `window.__pass` gives the measurement scripts their hooks.
  */
 
@@ -170,6 +172,8 @@ export function FleetPassLab() {
             layers: numberParam(query, "layers") ?? 6,
             uploadMs: numberParam(query, "upload") ?? 3,
           });
+          // `?rest`: every frame by its view alone (`ShipSprites.resting`).
+          sprites.resting = query.has("rest");
           sprites.setShips(fleet.sprites);
           sprites.linkGlyphs(
             glyphs,
@@ -552,6 +556,9 @@ export function FleetPassLab() {
               };
             }),
           clear: () => sprites?.clear(),
+          rest: (on: boolean) => {
+            if (sprites) sprites.resting = on;
+          },
           pixels: (blind = false) => {
             if (!sprites) return [];
             const gl = chart.renderer.getContext() as WebGL2RenderingContext;
@@ -744,6 +751,12 @@ declare global {
       flyBack: () => Promise<FlyResult>;
       clear: () => void;
       /**
+       * The drawings at rest or live (`ShipSprites.resting`; review 1.6):
+       * at rest a frame is its view's alone, whatever the way there, for
+       * frames and checks. Also `?rest`.
+       */
+      rest: (on: boolean) => void;
+      /**
        * The frame drawn with the drawings' layer and without, and for each
        * ship in the frame the pixels of her box the layer changed (review
        * 2.1: what is on screen, not what the layer means). `blind` hides
@@ -752,6 +765,7 @@ declare global {
       pixels: (blind?: boolean) => PixelRow[];
       view: (id: string) => {
         dep: number;
+        depression: number;
         bearing: number;
         truckPx: number;
         drawAlpha: number;

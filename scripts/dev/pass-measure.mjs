@@ -1173,6 +1173,123 @@ if (MODES.has("lost")) {
   });
 }
 
+if (MODES.has("rest")) {
+  // One place, one frame (review 1.6). Live, a ship near the edge between
+  // two steps of the eye's depression keeps the step she came with (the
+  // hysteresis: a deliberate departure, decisions.md), so a frame of one
+  // place differs with the way there; at rest (`__pass.rest(true)`, the
+  // mode for frames and checks) it must not. Looks along the flight for
+  // ships at such an edge, comes to each place from just below and from
+  // just above, live and at rest, and compares the two frames each time:
+  // what every ship shows (her step, her drawing's key, her drawn size) and
+  // the pixels. Fails if two frames at rest differ, or if no place showed
+  // the live difference (the case was not exercised).
+  console.log(
+    "\nrest: one place, one frame: each place come to from below and from above, live and at rest",
+  );
+  const { default: sharp } = await import("sharp");
+  if (!page.isClosed()) await page.close();
+  const rp = await open();
+  const MIDS = [4.5, 8, 12.5, 18, 24.5];
+  const places = await step(
+    "rest, looking for ships at a step's edge",
+    240,
+    async () => {
+      const out = [];
+      for (let p = 0.1; p <= 0.95 && out.length < 4; p += 0.004) {
+        if (out.length && p - out.at(-1).p < 0.05) continue;
+        doing = `looking at p ${p.toFixed(3)}`;
+        const rows = await rp.evaluate(async (q) => {
+          window.__pass.jump(q);
+          await new Promise((r) =>
+            requestAnimationFrame(() => requestAnimationFrame(r)),
+          );
+          return window.__pass.ids.map((id) => ({
+            id,
+            ...window.__pass.view(id),
+          }));
+        }, p);
+        for (const r of rows) {
+          const mid = MIDS.find((m) => Math.abs(r.depression - m) < 0.2);
+          if (mid === undefined || r.truckPx < 45) continue;
+          out.push({ p, id: r.id, depression: r.depression, mid });
+          break;
+        }
+      }
+      return out;
+    },
+  );
+  result.rest = [];
+  const DELTA = 0.003;
+  const look = async (p, side, rest) => {
+    await rp.evaluate((on) => window.__pass.rest(on), rest);
+    await rp.evaluate((q) => window.__pass.jump(q), p + side * DELTA);
+    await settle(rp);
+    await rp.waitForTimeout(600);
+    await rp.evaluate((q) => window.__pass.jump(q), p);
+    await settle(rp);
+    await rp.waitForTimeout(1500);
+    const ships = await rp.evaluate(() =>
+      window.__pass.ids.map((id) => {
+        const v = window.__pass.view(id);
+        return `${id}:${v.dep}:${v.shownKey}:${v.dispTruck.toFixed(2)}:${v.drawAlpha.toFixed(3)}`;
+      }),
+    );
+    const png = await rp.screenshot();
+    const { data } = await sharp(png)
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    return { ships, data };
+  };
+  const differ = (a, b) => {
+    let px = 0;
+    for (let i = 0; i < a.data.length; i += 4)
+      if (
+        a.data[i] !== b.data[i] ||
+        a.data[i + 1] !== b.data[i + 1] ||
+        a.data[i + 2] !== b.data[i + 2]
+      )
+        px++;
+    return {
+      px,
+      ships: a.ships
+        .filter((s, i) => s !== b.ships[i])
+        .map((s) => s.split(":")[0]),
+    };
+  };
+  let liveDiffers = 0;
+  let restDiffers = 0;
+  for (const place of places) {
+    await step(`rest p ${place.p.toFixed(3)}`, 2 * POINT_LIMIT, async () => {
+      doing = "coming to the place live, from below and from above";
+      const live = differ(
+        await look(place.p, -1, false),
+        await look(place.p, 1, false),
+      );
+      doing = "coming to the place at rest, from below and from above";
+      const rest = differ(
+        await look(place.p, -1, true),
+        await look(place.p, 1, true),
+      );
+      result.rest.push({ ...place, live, rest });
+      if (live.px > 0 || live.ships.length) liveDiffers++;
+      if (rest.px > 0 || rest.ships.length) restDiffers++;
+      console.log(
+        `${place.p.toFixed(3).padStart(6)} (${place.id}, the eye ${place.depression.toFixed(2)} deg down, the steps' edge at ${place.mid}): live, the two frames differ in ${live.px} px and in what ${live.ships.length} ships show${live.ships.length ? ` (${live.ships.join(", ")})` : ""}; at rest, in ${rest.px} px and ${rest.ships.length} ships`,
+      );
+    });
+  }
+  await rp.evaluate(() => window.__pass.rest(false));
+  await step("rest, counting the drawings", 30, () => tally(rp, "rest"));
+  if (!places.length || liveDiffers === 0 || restDiffers > 0) {
+    console.log(
+      `\nFAILED at rest: ${restDiffers > 0 ? `${restDiffers} places gave two different frames at rest` : "no place gave two different frames live, so the mode at rest was not exercised"}`,
+    );
+    await finish(1);
+  }
+  await rp.close();
+}
+
 if (MODES.has("land")) {
   console.log(
     "\nland: straight into the flight's middle, the atlas not written ahead",

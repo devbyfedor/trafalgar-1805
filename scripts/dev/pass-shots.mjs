@@ -5,7 +5,10 @@
 // Development only; not `npm run screenshots`.
 //   node scripts/dev/pass-shots.mjs <out-dir> [p ...]
 // BASE (http://127.0.0.1:3000), W, H, S, QUALITY (0), FLY (a ship's id: a
-// frame at the fly-to's end), JSON (a file for the numbers).
+// frame at the fly-to's end), JSON (a file for the numbers). The drawings
+// are shown at rest (`__pass.rest`: each frame by its view alone, whatever
+// the way there; review 1.6); REST=0 for the live scene's frames, which
+// keep the depression's step they came with.
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
@@ -47,6 +50,9 @@ const gpu = await page.evaluate(() => {
   return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "?";
 });
 console.log(`renderer: ${gpu}`);
+const atRest = process.env.REST !== "0";
+await page.evaluate((on) => window.__pass.rest?.(on), atRest);
+console.log(atRest ? "the drawings at rest" : "the drawings live (REST=0)");
 const rows = [];
 const settle = async () => {
   let calm = 0;

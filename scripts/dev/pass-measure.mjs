@@ -74,6 +74,16 @@ const POINTS = (
   .map(Number);
 const SPEEDS = (process.env.SPEEDS ?? "300,800").split(",").map(Number);
 const LATE_MS = 25;
+// A drawing's jerk: the second difference, from one frame to the next, of
+// her place against her own (in her drawn heights) and of her drawn size
+// against her own (the logarithm of the ratio: 0.05 is a twentieth of her
+// height). One threshold each, here and in every report (decisions.md,
+// "the fixes after the code review", finding 2.3): for the size, 0.05 is 2
+// to 6 device px on the drawings where the size changes at all (36 to 120
+// device px tall, the handover from the glyph), the same few pixels scene
+// 2's rule of 0.15 allows its glyphs, which are a third as tall.
+const JERK_PLACE = 0.1;
+const JERK_SIZE = 0.05;
 const SKIP = 6;
 
 const quantile = (v, q) => {
@@ -374,6 +384,7 @@ function analyse(rec, dpr) {
   let sizeJerks = 0;
   let maxMove = 0;
   let maxSize = 0;
+  const sizeSteps = [];
   const examples = [];
   for (let i = 0; i < n; i++) {
     for (let k = 1; k < frames; k++) {
@@ -413,8 +424,27 @@ function analyse(rec, dpr) {
         const size = Math.abs(r(k + 1) - 2 * r(k) + r(k - 1));
         maxMove = Math.max(maxMove, move);
         maxSize = Math.max(maxSize, size);
-        if (move > 0.1) jerks++;
-        if (size > 0.05) sizeJerks++;
+        if (move > JERK_PLACE) jerks++;
+        if (size > JERK_SIZE) sizeJerks++;
+        // The size's jerks themselves, for mending them: her drawn truck
+        // and her own (device px), the step in px, the ratio's logarithm
+        // over the three frames, her glyph's opacity shown and laid out.
+        if (size > JERK_SIZE)
+          sizeSteps.push({
+            frame: k,
+            ship: i,
+            size: Number(size.toFixed(3)),
+            truck: Math.round(h),
+            own: Math.round(at(k, i, 7)),
+            px: Number((size * h).toFixed(1)),
+            r: [r(k - 1), r(k), r(k + 1)].map((v) => Number(v.toFixed(3))),
+            glyph: [at(k - 1, i, 0), at(k, i, 0), at(k + 1, i, 0)].map((v) =>
+              Number(v.toFixed(2)),
+            ),
+            lay: [at(k - 1, i, 9), at(k, i, 9), at(k + 1, i, 9)].map((v) =>
+              Number(v.toFixed(2)),
+            ),
+          });
       }
     }
   }
@@ -429,6 +459,8 @@ function analyse(rec, dpr) {
     sizeJerks,
     maxMove,
     maxSize,
+    maxSizePx: sizeSteps.reduce((m, s) => Math.max(m, s.px), 0),
+    sizeSteps: sizeSteps.sort((a, b) => b.size - a.size).slice(0, 12),
     examples,
   };
 }
@@ -445,7 +477,7 @@ if (MODES.has("scroll")) {
     `\nscroll: the wheel through Lenis from p ${from} to ${to} (${((y1 - y0) / vh).toFixed(2)} screens) and back`,
   );
   console.log(
-    "  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished, yields, handovers in/out, jerks place/size (max)",
+    `  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished, yields, handovers in/out, jerks of place (over ${JERK_PLACE} of her height) / of size (over ${JERK_SIZE}) (the largest of each; the largest size jerk in device px)`,
   );
   for (const speed of SPEEDS) {
     for (const [dir, a, b] of [
@@ -536,7 +568,7 @@ if (MODES.has("scroll")) {
       };
       result.scroll.push(row);
       console.log(
-        `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}); ${secs.toFixed(1)} s at ${row.pxPerSecond.toFixed(0)} px/s; drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
+        `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px); ${secs.toFixed(1)} s at ${row.pxPerSecond.toFixed(0)} px/s; drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
       );
       if (a2.examples.length)
         console.log(

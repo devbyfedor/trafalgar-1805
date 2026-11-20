@@ -11,6 +11,8 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { isDebug } from "@/lib/media";
 import { GLYPH_TYPES } from "@/scenes/02-road/fleets";
 import { GAZETTEER } from "@/scenes/02-road/gazetteer";
+import { shipLook } from "@/scenes/03-fleets/look/catalog";
+import type { EngravedSea } from "@/scenes/03-fleets/sea/EngravedSea";
 import type {
   ShipSprites,
   SpriteStats,
@@ -32,12 +34,15 @@ import {
  * timeline). `?quality=` pins a level (0 the top), `?p=` jumps, `?debug`
  * shows the readouts, `?workers=` (2), `?layers=` (the atlas's layers, 6),
  * `?upload=` (ms a frame, 3), `?nosprites` leaves the drawings out, `?rest`
- * shows the drawings at rest (each frame by its view alone, for frames and
- * checks).
+ * shows the drawings and the sea at rest (each frame by its view alone,
+ * for frames and checks), `?nosea` leaves the engraved sea out, `?state=
+ * forenoon` shows the ships and the chart in the light of about 11.00.
  * `window.__pass` gives the measurement scripts their hooks.
  */
 
 const LATITUDE = 36.15;
+/** A point among the fleets (world km are reckoned from it by the sea's strokes): 6°21′ W, 36°08′ N. */
+const SEA_ORIGIN: readonly [number, number] = [-6.35, 36.13];
 
 function numberParam(query: URLSearchParams, name: string): number | null {
   const raw = query.get(name);
@@ -77,6 +82,8 @@ export function FleetPassLab() {
       const jumpTo = numberParam(query, "p");
       const quality = numberParam(query, "quality") ?? undefined;
       const withSprites = !query.has("nosprites");
+      const withSea = !query.has("nosea");
+      const hour = query.get("state") === "forenoon" ? "forenoon" : "dawn";
 
       const state = { p: 0 };
       const tl = gsap.timeline({
@@ -122,6 +129,12 @@ export function FleetPassLab() {
         const { ShipSprites } = await import(
           "@/scenes/03-fleets/sprites/ShipSprites"
         );
+        const { EngravedSea } = await import(
+          "@/scenes/03-fleets/sea/EngravedSea"
+        );
+        const { worldX, worldY } = await import(
+          "@/components/chart/geo/mercator"
+        );
         if (cancelled) return;
         const chart = await engine.Chart.create({
           canvas,
@@ -139,6 +152,7 @@ export function FleetPassLab() {
         let unregister = () => {};
         let disposeAtlas = () => {};
         let sprites: ShipSprites | null = null;
+        let sea: EngravedSea | null = null;
         const onVisibility = () => chart.pause();
         dispose = () => {
           if (render) gsap.ticker.remove(render);
@@ -166,7 +180,7 @@ export function FleetPassLab() {
         // reads where each glyph is laid and fades it under her drawing.
         if (withSprites) {
           sprites = new ShipSprites(chart.renderer, {
-            state: "dawn",
+            state: hour,
             latitude: LATITUDE,
             workers: numberParam(query, "workers") ?? 2,
             layers: numberParam(query, "layers") ?? 6,
@@ -182,6 +196,33 @@ export function FleetPassLab() {
           );
           chart.add(sprites, sprites.mesh);
           chart.addGpuBytes(sprites.atlas.bytes);
+        }
+        // The engraved sea after the drawings' layer: the water at a hull
+        // shows as far as her drawing does this frame.
+        if (withSea) {
+          sea = new EngravedSea(chart.field, {
+            origin: [worldX(SEA_ORIGIN[0]), worldY(SEA_ORIGIN[1])],
+            latitude: LATITUDE,
+          });
+          sea.resting = query.has("rest");
+          sea.setShips(
+            fleet.sprites.map((sh, i) => {
+              const look = shipLook(sh.id);
+              return {
+                x: sh.x,
+                y: sh.y,
+                heading: sh.heading,
+                length: (look?.type.spec.hull.waterlineLength ?? 52) * sh.scale,
+                beam: (look?.type.form.beam ?? 14) * sh.scale,
+                // The British made two and a half to three knots all
+                // morning; the allied line lay almost still (history
+                // notes, "Speeds through the morning").
+                way: fleet.ships[i].side === "british" ? 1 : 0,
+              };
+            }),
+            sprites,
+          );
+          chart.add(sea, sea.surface, sea.hulls);
         }
         chart.add(glyphs, glyphs.wakes, glyphs.ships);
         chart.addGpuBytes(atlas.gpuBytes);
@@ -212,6 +253,8 @@ export function FleetPassLab() {
         };
         const eye = new Vector3();
         const target = new Vector3();
+        // A view of the lab's own (`__pass.lookAt`), until the next jump.
+        const free = { on: false, eye: new Vector3(), target: new Vector3() };
         const aheadEye = new Vector3();
         const aheadTarget = new Vector3();
         let lastP = 0;
@@ -279,14 +322,17 @@ export function FleetPassLab() {
               if (fly.readyAt < 0 && sprites.isReady(fly.key))
                 fly.readyAt = performance.now();
             }
-          } else chart.fly(rig, p);
-          chart.setLight("dawn", "dawn", 0);
+          } else if (free.on) chart.setView(free.eye, free.target, 40);
+          else chart.fly(rig, p);
+          chart.setLight(hour, hour, 0);
+          // The swell's phase is the scroll, in screens.
+          if (sea) sea.phase = p * PASS_LENGTH;
           if (sprites) {
             // The plan: what the next stretch of scroll will need, asked
             // ahead in the way the reader is going, every few frames.
             if (Math.abs(p - lastP) > 1e-5) dir = p > lastP ? 1 : -1;
             lastP = p;
-            if (!fly.active && frameNo % 3 === 0) {
+            if (!fly.active && !free.on && frameNo % 3 === 0) {
               for (let k = 1; k <= 10; k++) {
                 const q = p + dir * k * 0.01;
                 if (q < 0 || q > 1) break;
@@ -379,6 +425,7 @@ export function FleetPassLab() {
         }
 
         const jump = (p: number) => {
+          free.on = false;
           const st = tl.scrollTrigger;
           if (!st) return;
           const y =
@@ -528,7 +575,7 @@ export function FleetPassLab() {
                 fleet.ships[i].side === "british" ? "british" : "allied";
               fly.fromEye.copy(chart.eye);
               fly.fromTarget.copy(chart.target);
-              flyView(ship, side, LATITUDE, 40, fly.toEye, fly.toTarget);
+              flyView(ship, side, LATITUDE, 40, fly.toEye, fly.toTarget, hour);
               sprites.prefetchShip(i, fly.toEye, 40);
               fly.key = sprites.fineKeyAt(i, fly.toEye, 40);
               // Warm only if the glide's end is still on the GPU (a second
@@ -559,6 +606,23 @@ export function FleetPassLab() {
           clear: () => sprites?.clear(),
           rest: (on: boolean) => {
             if (sprites) sprites.resting = on;
+            if (sea) sea.resting = on;
+          },
+          sea: () =>
+            sea ? { strength: sea.strength, hulls: sea.hullCount } : null,
+          lookAt: (id, bearing, distKm, heightKm, aimKm = 0.02) => {
+            const i = fleet.ids.indexOf(id);
+            if (i < 0) return false;
+            const sh = fleet.sprites[i];
+            const a = (bearing * Math.PI) / 180;
+            free.eye.set(
+              sh.x + Math.sin(a) * distKm,
+              sh.y + Math.cos(a) * distKm,
+              heightKm,
+            );
+            free.target.set(sh.x, sh.y, aimKm);
+            free.on = true;
+            return true;
           },
           pixels: (blind = false) => {
             if (!sprites) return [];
@@ -758,6 +822,20 @@ declare global {
        * frames and checks. Also `?rest`.
        */
       rest: (on: boolean) => void;
+      /** The engraved sea this frame: how far it shows (0 above its band) and the hulls with their water drawn; null without it. */
+      sea: () => { strength: number; hulls: number } | null;
+      /**
+       * A view of the lab's own until the next `jump`: the eye `distKm`
+       * from a ship on a bearing from her (degrees from north), `heightKm`
+       * up, aimed `aimKm` above her waterline. False for an unknown ship.
+       */
+      lookAt: (
+        id: string,
+        bearing: number,
+        distKm: number,
+        heightKm: number,
+        aimKm?: number,
+      ) => boolean;
       /**
        * The frame drawn with the drawings' layer and without, and for each
        * ship in the frame the pixels of her box the layer changed (review

@@ -148,6 +148,7 @@ export function flyView(
   fov: number,
   eye: { x: number; y: number; z: number },
   target: { x: number; y: number; z: number },
+  hour: "dawn" | "forenoon" = "dawn",
 ): void {
   const info = lookRegistry().byShip.get(ship.id);
   const truck = (info?.truck ?? 55) * ship.scale;
@@ -156,7 +157,7 @@ export function flyView(
   const depression = 7;
   // Her truck `share` of the frame's height: distance by the lens.
   const dist = truck / (2 * share * Math.tan((fov * Math.PI) / 360)) / mPerKm;
-  const az = ((ship.heading + LIT_SIDE[side].dawn) * Math.PI) / 180;
+  const az = ((ship.heading + LIT_SIDE[side][hour]) * Math.PI) / 180;
   const d = dist * Math.cos((depression * Math.PI) / 180);
   eye.x = ship.x + Math.sin(az) * d;
   eye.y = ship.y + Math.cos(az) * d;

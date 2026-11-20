@@ -14,11 +14,18 @@ import { Vector3 } from "three";
  *   relief never reads inverted.
  * - night: moonless (the moon was a 2 % crescent that rose at 05:19 on
  *   21 October), no sun, the chart in pale ink on dark paper.
+ * - forenoon: scene 3's review, about 11.00 on 21 October: the sun 41.1° up
+ *   at 160.3° (history notes, the morning's sun table), broken cloud and a
+ *   hazy horizon, so a pale sky with no disc in the low views and only a
+ *   little warmth on the horizon under the sun; the campaign's paper and
+ *   inks, on which the ships' forenoon drawings are printed
+ *   (scenes/03-fleets/look/light.ts). Scenes 1 and 2 never name it. It has
+ *   no horizon map, so it casts no shadows on the relief.
  *
  * Colours are sRGB hex values, as in scene 1's CSS.
  */
 
-export type LightId = "dawn" | "campaign" | "night";
+export type LightId = "dawn" | "campaign" | "night" | "forenoon";
 
 export interface LightState {
   id: LightId;
@@ -113,6 +120,32 @@ export const LIGHT_STATES: Record<LightId, LightState> = {
     ink: { coast: "#121416", pale: "#8f97a0", contour: "#2b2e31" },
     light: { sun: "#ffffff", shade: "#ffffff", reliefGain: 0, shadow: 0 },
   },
+  forenoon: {
+    id: "forenoon",
+    sun: { azimuth: 160.3, elevation: 41.1 },
+    sky: [
+      "#dcd5c3",
+      "#d6d1c3",
+      "#c9cbc4",
+      "#b4bfc3",
+      "#9aaebb",
+      "#829bae",
+      "#6d89a1",
+      "#5e7b96",
+      "#4e6c89",
+    ],
+    sunDisc: 0,
+    glowColor: "#f4ead0",
+    glow: 0.3,
+    haze: "#b3b6b0",
+    // Not thinner than the campaign's: the detail layer's rule counts what
+    // is out of sight by the thinnest haze of any state (engine/Chart.ts).
+    hazeDensity: 0.95,
+    sea: { deep: "#2c4853", shallow: "#44666f", reflect: 0.85 },
+    paper: { low: "#e6dbc3", high: "#cdb185" },
+    ink: { coast: "#2a221c", pale: "#ddd4c0", contour: "#5b4a38" },
+    light: { sun: "#fff6ea", shade: "#9aa1ab", reliefGain: 0.5, shadow: 0 },
+  },
 };
 
 type Rgb = readonly [number, number, number];
@@ -182,6 +215,7 @@ export class LightBlend {
     dawn: 0,
     campaign: 1,
     night: -1,
+    forenoon: -1,
   };
 
   /** Azimuths baked into the horizon maps, radians (R: dawn, G: campaign). */

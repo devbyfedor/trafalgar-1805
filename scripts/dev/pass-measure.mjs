@@ -6,7 +6,7 @@
 // machine, no helper running. Development only.
 //   node scripts/dev/pass-measure.mjs <out.json>
 // BASE (http://127.0.0.1:4180), MODE (a comma list of bench, prep, scroll,
-// fly, vram; all by default; and refuse, only when named), W, H, S (1280,
+// fly, vram; all by default; and refuse and land, only when named), W, H, S (1280,
 // 720, 1.5), QUALITY (0), POINTS (the bench's p list), SPEEDS ("300,800"
 // CSS px a second).
 //
@@ -22,6 +22,9 @@
 // refuse: the same count on a page with an atlas of one layer (&layers=1),
 //   where all sizes but one can have no cell: the refusals must be counted
 //   as such, and the refused drawings not drawn again while the eye rests.
+// land: a reader landing in the flight's middle before the atlas is written
+//   (&noprime&p=...): the layer writes it in its own frames, the drawings
+//   wait for it (counted) and then all go up; none is lost or wiped.
 //
 // bench: at each point the chart's own frames (benchFrames: GPU p95, CPU
 //   p95), warm (every drawing the view wants ready) and cold (the drawings
@@ -194,6 +197,7 @@ const errors = [];
 async function open(extra = "") {
   const page = await context.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
+  page.on("crash", () => errors.push("the page crashed"));
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
@@ -597,7 +601,7 @@ if (MODES.has("vram")) {
     gpuMB: window.__pass.stats.gpuMB,
     primeMs: window.__pass.primeMs?.() ?? 0,
   }));
-  await page.close();
+  if (!page.isClosed()) await page.close();
   const bare = await open("&nosprites");
   await bare.evaluate((q) => window.__pass.jump(q), p);
   await bare.waitForTimeout(2500);
@@ -651,6 +655,51 @@ if (MODES.has("refuse")) {
     await finish(1);
   }
   await small.close();
+}
+
+if (MODES.has("land")) {
+  console.log(
+    "\nland: straight into the flight's middle, the atlas not written ahead",
+  );
+  result.land = [];
+  for (const p of (process.env.LAND_POINTS ?? "0.41,0.72")
+    .split(",")
+    .map(Number)) {
+    // One page with an atlas at a time: two hold twice the video memory.
+    if (!page.isClosed()) await page.close();
+    // A thin slice for the uploads (and half of it for the atlas), so the
+    // atlas is still being written when the first drawings land.
+    const landed = await open(`&noprime&upload=0.5&p=${p}`);
+    await settle(landed);
+    await landed.waitForTimeout(1000);
+    const t = await tally(landed, `land p ${p}`);
+    const s = await landed.evaluate(() => ({ ...window.__pass.sprites }));
+    // What the page shows: the ships meant to show a drawing, and whether
+    // any of them is still an empty quad (a drawing wiped after it went up
+    // would be: ready, its glyph out, nothing in its cell).
+    const shot = await landed.screenshot();
+    result.land.push({
+      p,
+      tally: t,
+      primeWaits: s.primeWaits,
+      shown: s.shown,
+      waiting: s.waiting,
+      ready: s.ready,
+      png: shot.length,
+    });
+    console.log(
+      `${p.toFixed(2).padStart(5)}: drawn ${t.drawn}, uploads ${t.uploads}, frames a drawing waited for the atlas ${s.primeWaits}; ships showing a drawing ${s.shown}, still waiting ${s.waiting}; ready ${s.ready}`,
+    );
+    if (process.env.LAND_SHOTS)
+      await writeFile(`${process.env.LAND_SHOTS}/land-${p}.png`, shot);
+    if (s.primeWaits === 0 || s.uploads === 0 || s.waiting > 0) {
+      console.log(
+        `\nFAILED at land p ${p}: ${s.primeWaits === 0 ? "no drawing waited for the atlas (the case was not exercised)" : s.uploads === 0 ? "no drawing went up" : `${s.waiting} ships still wait for their drawing`}`,
+      );
+      await finish(1);
+    }
+    await landed.close();
+  }
 }
 
 console.log(

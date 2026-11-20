@@ -11,7 +11,7 @@ import {
   type WebGLRenderer,
 } from "three";
 import type { ChartLayer, FrameInfo, Glyphs } from "@/components/chart";
-import { CELLS, type Cell, SpriteAtlas } from "./atlas";
+import { CELLS, type Cell, SpriteAtlas, WAIT } from "./atlas";
 import {
   BEARING_STEP,
   BEARING_UNIT,
@@ -28,7 +28,7 @@ import {
   unpackKey,
 } from "./keys";
 import { PainterPool } from "./pool";
-import type { SpriteState } from "./protocol";
+import type { PaintReply, SpriteState } from "./protocol";
 
 /**
  * Scene 3's ships as engravings on the chart (A3 part 1; the way chosen in
@@ -250,6 +250,8 @@ export interface SpriteStats {
   stale: number;
   /** Drawn and waiting for their upload. */
   pending: number;
+  /** Frames in which a drawing waited for the atlas's priming to pass its cell. */
+  primeWaits: number;
   evicted: number;
   workMs: number;
   maxWorkMs: number;
@@ -427,6 +429,7 @@ export class ShipSprites implements ChartLayer {
       discarded: 0,
       stale: 0,
       pending: 0,
+      primeWaits: 0,
       evicted: 0,
       workMs: 0,
       maxWorkMs: 0,
@@ -1222,50 +1225,65 @@ export class ShipSprites implements ChartLayer {
     const done = this.pool.done;
     const st = this.stats;
     const t0 = performance.now();
+    // The atlas written with nothing first, if the page has not done it
+    // ahead: half the slice a frame, and the drawings wait their turn.
+    if (!this.atlas.primedAll) this.atlas.prime(this.options.uploadMs / 2);
     let n = 0;
     while (n < done.length && performance.now() - t0 < this.options.uploadMs) {
-      const { key, reply } = done[n++];
-      this.pool.landed.delete(key);
+      const { key, reply } = done[n];
       const sp = this.sprites.get(key);
       if (!sp || sp.ready) {
         if (reply.ok) st.stale++;
-        continue;
-      }
-      if (!reply.ok || !reply.pixels) {
+      } else if (!reply.ok || !reply.pixels)
         this.refuse(key, reply.over ? "over" : "painter");
-        continue;
-      }
-      const size = unpackKey(key, this.parts).size;
-      const c = CELLS[size];
-      if (reply.w > c.w || reply.h > c.h) {
-        this.refuse(key, "over");
-        continue;
-      }
-      const cell = this.atlas.take(size) ?? this.evict(size);
-      if (!cell) {
-        this.refuse(key, "cell");
-        continue;
-      }
-      const ms = this.atlas.upload(cell, reply.pixels, reply.w, reply.h);
-      if (ms < 0) {
-        this.atlas.give(cell);
-        this.refuse(key, "over");
-        continue;
-      }
-      sp.cell = cell;
-      sp.ready = true;
-      sp.w = reply.w;
-      sp.h = reply.h;
-      sp.ox = reply.ox;
-      sp.oy = reply.oy;
-      sp.k = reply.k;
-      this.readyCount++;
-      st.uploads++;
-      st.uploadMs += ms;
-      st.maxUploadMs = Math.max(st.maxUploadMs, ms);
+      else if (!this.put(sp, reply)) break;
+      n++;
+      this.pool.landed.delete(key);
     }
     if (n > 0) done.splice(0, n);
     st.frameUploadMs = performance.now() - t0;
+  }
+
+  /**
+   * Puts one drawing in the atlas, or refuses its key with the cause;
+   * false only if it must wait (its cell not yet written by the atlas's
+   * priming): it stays where it is and goes up in a later frame.
+   */
+  private put(sp: Sprite, reply: PaintReply): boolean {
+    const st = this.stats;
+    const size = unpackKey(sp.key, this.parts).size;
+    const c = CELLS[size];
+    if (!reply.pixels || reply.w > c.w || reply.h > c.h) {
+      this.refuse(sp.key, "over");
+      return true;
+    }
+    const cell = this.atlas.take(size) ?? this.evict(size);
+    if (!cell) {
+      this.refuse(sp.key, "cell");
+      return true;
+    }
+    const ms = this.atlas.upload(cell, reply.pixels, reply.w, reply.h);
+    if (ms < 0) {
+      this.atlas.give(cell);
+      if (ms === WAIT) {
+        st.primeWaits++;
+        return false;
+      }
+      this.refuse(sp.key, "over");
+      return true;
+    }
+    sp.cell = cell;
+    sp.ready = true;
+    sp.w = reply.w;
+    sp.h = reply.h;
+    sp.ox = reply.ox;
+    sp.oy = reply.oy;
+    sp.k = reply.k;
+    this.readyCount++;
+    st.uploads++;
+    st.uploadMs += ms;
+    st.maxUploadMs = Math.max(st.maxUploadMs, ms);
+    return true;
   }
 
   /**

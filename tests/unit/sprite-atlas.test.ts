@@ -1,0 +1,200 @@
+import assert from "node:assert/strict";
+import path from "node:path";
+import { describe, test } from "node:test";
+import { build } from "esbuild";
+
+/**
+ * Scene 3's atlas of ships' drawings (`src/scenes/03-fleets/sprites/atlas.ts`)
+ * on a recording stand-in for WebGL: its priming (the storage written once
+ * with nothing, strip by strip) and its uploads never cross (review of 20
+ * November 2026, finding 1.13): an upload into a cell the priming has not
+ * yet passed is refused and writes nothing, and once a drawing is up no
+ * later write of nothing covers it. `npm run test:unit`.
+ */
+
+const ROOT = path.resolve(import.meta.dirname, "..", "..");
+
+interface Cell {
+  id: number;
+  size: number;
+  layer: number;
+  x: number;
+  y: number;
+}
+interface Atlas {
+  prime(budgetMs: number): boolean;
+  readonly primedAll: boolean;
+  written(cell: Cell): boolean;
+  take(size: number): Cell | null;
+  give(cell: Cell): void;
+  upload(cell: Cell, pixels: ArrayBuffer, w: number, h: number): number;
+}
+interface Bundle {
+  ATLAS: number;
+  CELLS: readonly { px: number; w: number; h: number }[];
+  OVER: number;
+  WAIT: number;
+  SpriteAtlas: new (renderer: unknown, layers: number) => Atlas;
+}
+
+const bundled = await build({
+  stdin: {
+    contents: `export { ATLAS, CELLS, OVER, WAIT, SpriteAtlas } from "./src/scenes/03-fleets/sprites/atlas";`,
+    resolveDir: ROOT,
+    loader: "ts",
+  },
+  bundle: true,
+  write: false,
+  format: "esm",
+  platform: "node",
+  target: "es2022",
+  alias: { "@": path.join(ROOT, "src") },
+  logLevel: "error",
+});
+const S = (await import(
+  `data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString("base64")}`
+)) as Bundle;
+
+interface Write {
+  x: number;
+  y: number;
+  layer: number;
+  w: number;
+  h: number;
+  nothing: boolean;
+}
+
+/** A renderer whose context records every write into the array texture. */
+function stand(): { renderer: unknown; writes: Write[] } {
+  const writes: Write[] = [];
+  const gl = {
+    createTexture: () => ({}),
+    deleteTexture: () => {},
+    texStorage3D: () => {},
+    texParameteri: () => {},
+    pixelStorei: () => {},
+    texSubImage3D: (
+      _target: number,
+      _level: number,
+      x: number,
+      y: number,
+      layer: number,
+      w: number,
+      h: number,
+      _depth: number,
+      _format: number,
+      _type: number,
+      data: Uint8Array,
+    ) => {
+      writes.push({ x, y, layer, w, h, nothing: data.every((v) => v === 0) });
+    },
+  };
+  const renderer = {
+    getContext: () => gl,
+    state: { bindTexture: () => {} },
+  };
+  return { renderer, writes };
+}
+
+const ink = (w: number, h: number): ArrayBuffer =>
+  new Uint8Array(w * h * 4).fill(200).buffer;
+
+const covers = (a: Write, b: Write): boolean =>
+  a.layer === b.layer &&
+  a.x < b.x + b.w &&
+  b.x < a.x + a.w &&
+  a.y < b.y + b.h &&
+  b.y < a.y + a.h;
+
+describe("scene 3: the atlas's priming and its uploads never cross", () => {
+  test("an upload into a cell not yet primed is refused and writes nothing", () => {
+    const { renderer, writes } = stand();
+    const atlas = new S.SpriteAtlas(renderer, 2);
+    const cell = atlas.take(3);
+    assert.ok(cell);
+    assert.equal(atlas.written(cell), false);
+    assert.equal(atlas.upload(cell, ink(100, 80), 100, 80), S.WAIT);
+    assert.equal(writes.length, 0);
+    // A drawing over its cell is refused as such, primed or not.
+    const c = S.CELLS[3];
+    assert.equal(atlas.upload(cell, ink(c.w + 1, 8), c.w + 1, 8), S.OVER);
+  });
+
+  test("primed in pieces, with uploads between: no drawing is ever wiped", () => {
+    const { renderer, writes } = stand();
+    const layers = 3;
+    const atlas = new S.SpriteAtlas(renderer, layers);
+    // A cell of each of three sizes (one layer each), the largest first.
+    const cells = [3, 1, 0].map((size) => {
+      const cell = atlas.take(size);
+      assert.ok(cell);
+      return cell;
+    });
+    const up = new Set<number>();
+    let waits = 0;
+    let rounds = 0;
+    // One strip a round: the clock here steps a millisecond a reading, so
+    // a budget of a millisecond and a half is one strip. Then every
+    // drawing tries to go up.
+    const clock = performance.now;
+    let tick = 0;
+    performance.now = () => tick++;
+    try {
+      while (!atlas.primedAll || up.size < cells.length) {
+        assert.ok(rounds++ < 500, "the priming does not end");
+        const before = writes.length;
+        const all = atlas.primedAll;
+        atlas.prime(1.5);
+        assert.equal(writes.length - before, all ? 0 : 1);
+        for (const cell of cells) {
+          if (up.has(cell.id)) continue;
+          const c = S.CELLS[cell.size];
+          const at = writes.length;
+          const ms = atlas.upload(cell, ink(c.w, c.h), c.w, c.h);
+          if (ms === S.WAIT) {
+            waits++;
+            assert.equal(atlas.written(cell), false);
+            assert.equal(writes.length, at, "a refused upload wrote");
+          } else {
+            assert.ok(ms >= 0);
+            assert.equal(atlas.written(cell), true);
+            up.add(cell.id);
+          }
+        }
+      }
+    } finally {
+      performance.now = clock;
+    }
+    assert.ok(waits > 0, "no upload ever had to wait");
+    const strips = writes.filter((w) => w.nothing);
+    const drawings = writes.filter((w) => !w.nothing);
+    assert.equal(drawings.length, cells.length);
+    // Every strip once, the whole storage.
+    assert.equal(strips.length, (S.ATLAS / 128) * layers);
+    assert.equal(
+      new Set(strips.map((w) => `${w.layer}:${w.y}`)).size,
+      strips.length,
+    );
+    // After a drawing's write, no write of nothing covers it.
+    for (const d of drawings) {
+      const at = writes.indexOf(d);
+      const wiped = writes
+        .slice(at + 1)
+        .filter((w) => w.nothing && covers(w, d));
+      assert.equal(wiped.length, 0, "a drawing was wiped by the priming");
+      // And before it, every row of it had been written with nothing.
+      const under = writes
+        .slice(0, at)
+        .filter((w) => w.nothing && covers(w, d));
+      const rows = new Set<number>();
+      for (const w of under)
+        for (
+          let y = Math.max(w.y, d.y);
+          y < Math.min(w.y + w.h, d.y + d.h);
+          y++
+        )
+          rows.add(y);
+      assert.equal(rows.size, d.h, "a drawing went up over unprimed rows");
+    }
+  });
+});

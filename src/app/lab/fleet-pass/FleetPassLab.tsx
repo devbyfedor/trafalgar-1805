@@ -336,7 +336,10 @@ export function FleetPassLab() {
         if (cancelled) return;
         // The drawings' atlas written once in idle slices of at most 4 ms
         // before the reader comes (in the scene: while scene 2 is read).
-        if (sprites) {
+        // `?noprime` leaves it to the layer, as for a reader who lands in
+        // the scene's middle: it writes the atlas in its own frames and the
+        // drawings wait their turn.
+        if (sprites && !query.has("noprime")) {
           const t0 = performance.now();
           while (!sprites.atlas.prime(4)) {
             await new Promise<void>((r) =>

@@ -21,6 +21,12 @@ import { ATLAS, CELLS } from "./cells";
 
 export { ATLAS, CELLS, type CellSize } from "./cells";
 
+/** The rows `prime` writes at a time. */
+const PRIME_ROWS = 128;
+/** `upload`'s answers when nothing was written: the drawing is over its cell; the cell is not yet primed. */
+export const OVER = -1;
+export const WAIT = -2;
+
 export interface Cell {
   id: number;
   size: number;
@@ -62,6 +68,7 @@ export class SpriteAtlas {
     this.used = CELLS.map(() => 0);
   }
 
+  /** Strips written by `prime`, in order: layer by layer, top down. */
   private primed = 0;
   private zeros: Uint8Array | null = null;
 
@@ -72,10 +79,17 @@ export class SpriteAtlas {
    * flight, the chart's GPU p95 rose from 5 to 11 ms). Not by clearing it
    * as a framebuffer, which made the GPU process keep a second copy (about
    * 96 MB more). Returns true once every layer is written.
+   *
+   * It and `upload` never cross: a strip is written with nothing only
+   * here and only once, in order, and `upload` refuses (WAIT) a cell this
+   * has not yet passed, so a drawing is never wiped after it went up
+   * (review 1.13). The layer calls this itself each frame until it is done
+   * (`ShipSprites`), so a page that did not write the atlas ahead (a
+   * reader landing in the scene's middle) only waits for it.
    */
   prime(budgetMs: number): boolean {
     const gl = this.gl;
-    const rows = 128;
+    const rows = PRIME_ROWS;
     const total = (ATLAS / rows) * this.layers;
     if (this.primed >= total) return true;
     if (!this.zeros) this.zeros = new Uint8Array(ATLAS * rows * 4);
@@ -104,6 +118,18 @@ export class SpriteAtlas {
     }
     if (this.primed >= total) this.zeros = null;
     return this.primed >= total;
+  }
+
+  /** Has `prime` written every strip? */
+  get primedAll(): boolean {
+    return this.primed >= (ATLAS / PRIME_ROWS) * this.layers;
+  }
+
+  /** Has `prime` passed every row of this cell? */
+  written(cell: Cell): boolean {
+    const perLayer = ATLAS / PRIME_ROWS;
+    const last = Math.floor((cell.y + CELLS[cell.size].h - 1) / PRIME_ROWS);
+    return this.primed > cell.layer * perLayer + last;
   }
 
   /** The video memory of the texture's storage, bytes. */
@@ -155,12 +181,18 @@ export class SpriteAtlas {
     this.used[cell.size]--;
   }
 
-  /** Puts a drawing (premultiplied RGBA, w × h) into its cell; returns the main thread's time, ms. */
+  /**
+   * Puts a drawing (premultiplied RGBA, w × h) into its cell; returns the
+   * main thread's time, ms; or OVER (-1) if it does not fit the cell, or
+   * WAIT (-2) while `prime` has not yet passed the cell (nothing is
+   * written: the caller keeps the drawing and tries again).
+   */
   upload(cell: Cell, pixels: ArrayBuffer, w: number, h: number): number {
     const t0 = performance.now();
     const gl = this.gl;
     const c = CELLS[cell.size];
-    if (w > c.w || h > c.h || pixels.byteLength < w * h * 4) return -1;
+    if (w > c.w || h > c.h || pixels.byteLength < w * h * 4) return OVER;
+    if (!this.written(cell)) return WAIT;
     this.renderer.state.bindTexture(gl.TEXTURE_2D_ARRAY, this.glTex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);

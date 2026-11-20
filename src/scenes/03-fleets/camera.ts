@@ -22,8 +22,10 @@ import type { Movements } from "./movements";
  * - The wear: up and across, to look down at a slant on the allied fleet
  *   from the west, so the line's bend into a crescent reads; from there the
  *   ships are the chart's glyphs.
- * - The plan: higher and back, both British columns and the crescent in the
- *   frame; a slow push while the clock stands.
+ * - The plan: higher and round to the south-west, so neither the British
+ *   columns nor the crescent is seen along itself (the chart's glyphs, of
+ *   which the smaller yields, thin a line seen end on); a slow push while
+ *   the clock stands.
  * - The review: down to the lee column's tail, low along its southern,
  *   sunlit side, round ahead of the Royal Sovereign to the Victory's
  *   starboard bow, where the weather column is seen from ahead, bows on (the
@@ -73,29 +75,29 @@ const SHOTS: readonly Shot[] = [
   {
     s: 2.2,
     by: ["victory"],
-    from: 259,
+    from: 252,
     dist: 4.4,
     up: 1.25,
-    look: 77,
+    look: 74,
     pitch: -13,
     reach: 8,
   },
   {
     s: 2.75,
     by: ["victory"],
-    from: 257,
-    dist: 2,
-    up: 0.36,
-    look: 76,
-    pitch: -7,
+    from: 249,
+    dist: 1.9,
+    up: 0.4,
+    look: 72,
+    pitch: -8,
     reach: 5,
   },
   // Low on her quarter, as scene 1 stands by her.
   {
     s: dawn[1],
     by: ["victory"],
-    from: 255,
-    dist: 0.95,
+    from: 251,
+    dist: 0.45,
     up: 0.075,
     look: 76,
     pitch: -3.6,
@@ -105,19 +107,19 @@ const SHOTS: readonly Shot[] = [
     s: 4,
     by: ["victory"],
     from: 250,
-    dist: 1.25,
-    up: 0.12,
-    look: 82,
-    pitch: -4,
+    dist: 0.55,
+    up: 0.14,
+    look: 80,
+    pitch: -5,
   },
   {
     s: 4.8,
     by: ["victory"],
-    from: 243,
-    dist: 1.7,
-    up: 0.2,
-    look: 86,
-    pitch: -4.5,
+    from: 232,
+    dist: 1.15,
+    up: 0.22,
+    look: 78,
+    pitch: -5,
   },
   // Up, toward the combined fleet as it wears.
   {
@@ -154,20 +156,20 @@ const SHOTS: readonly Shot[] = [
   {
     s: wear[1],
     by: ["victory", "royal-sovereign", "bucentaure", "santa-ana"],
-    from: 250,
+    from: 228,
     dist: 10,
     up: 5.2,
-    look: 70,
+    look: 48,
     pitch: -26,
     reach: 12,
   },
   {
     s: plan[1],
     by: ["victory", "royal-sovereign", "bucentaure", "santa-ana"],
-    from: 250,
+    from: 228,
     dist: 9.4,
     up: 4.8,
-    look: 70,
+    look: 48,
     pitch: -25.5,
     reach: 11,
   },
@@ -178,7 +180,7 @@ const SHOTS: readonly Shot[] = [
     from: 195,
     dist: 0.62,
     up: 0.085,
-    look: 50,
+    look: 33,
     pitch: -4,
   },
   {
@@ -187,7 +189,7 @@ const SHOTS: readonly Shot[] = [
     from: 175,
     dist: 0.62,
     up: 0.08,
-    look: 46,
+    look: 17,
     pitch: -4,
   },
   {
@@ -196,7 +198,7 @@ const SHOTS: readonly Shot[] = [
     from: 170,
     dist: 0.56,
     up: 0.08,
-    look: 36,
+    look: 10,
     pitch: -4,
   },
   // Round ahead of the Royal Sovereign, toward the Victory.
@@ -206,7 +208,7 @@ const SHOTS: readonly Shot[] = [
     from: 108,
     dist: 0.62,
     up: 0.09,
-    look: 338,
+    look: 316,
     pitch: -4,
   },
   // The place kept for the Victory's close-up: off her starboard bow, the
@@ -245,7 +247,7 @@ const SHOTS: readonly Shot[] = [
     from: 250,
     dist: 0.8,
     up: 0.09,
-    look: 36,
+    look: 52,
     pitch: -4,
   },
   // North along its windward side.
@@ -255,7 +257,7 @@ const SHOTS: readonly Shot[] = [
     from: 270,
     dist: 0.62,
     up: 0.08,
-    look: 40,
+    look: 68,
     pitch: -4,
   },
   {
@@ -264,7 +266,7 @@ const SHOTS: readonly Shot[] = [
     from: 265,
     dist: 0.72,
     up: 0.08,
-    look: 32,
+    look: 62,
     pitch: -4,
   },
   // The place kept for the Santísima Trinidad's close-up: off the centre.
@@ -290,19 +292,19 @@ const SHOTS: readonly Shot[] = [
   {
     s: 16.2,
     by: HEADS,
-    from: 80,
+    from: 72,
     dist: 1.2,
     up: 0.2,
-    look: 84,
+    look: 72,
     pitch: -4.5,
   },
   {
     s: approach[1],
     by: HEADS,
-    from: 262,
+    from: 248,
     dist: 2.4,
     up: 0.45,
-    look: 80,
+    look: 68,
     pitch: -7,
     reach: 5,
   },

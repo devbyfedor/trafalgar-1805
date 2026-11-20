@@ -47,6 +47,7 @@ const CHAPTER_INSET = CHAPTER_FALLS.map(
 ).join(" ");
 /** Its strength under this scene's marker: scene 2's in its last frame, which this one takes up (not yet measured over this scene's views: stage B's contrast). */
 const CHAPTER_SCRIM = 0.68;
+const CHAPTER_SCRIM_LAND = 0.88;
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */
 function idle(timeout: number): Promise<void> {
@@ -108,7 +109,8 @@ export function Scene03Fleets() {
               joinEnd * 0.5,
             );
           // Its scrim: under the low views' sky as in scene 2's last frame;
-          // none over the sea of the views from above.
+          // stronger over the views from above, where the pale land of Cape
+          // Trafalgar lies under the marker (scene 2's strength over land).
           const scrim = el.querySelector<HTMLElement>(
             "[data-el=scrim-chapter]",
           );
@@ -118,7 +120,11 @@ export function Scene03Fleets() {
             tl.fromTo(
               scrim,
               { opacity: CHAPTER_SCRIM },
-              { opacity: 0, ease: "sine.inOut", duration: 0.9 },
+              {
+                opacity: CHAPTER_SCRIM_LAND,
+                ease: "sine.inOut",
+                duration: 0.9,
+              },
               wearFrom,
             );
             tl.to(

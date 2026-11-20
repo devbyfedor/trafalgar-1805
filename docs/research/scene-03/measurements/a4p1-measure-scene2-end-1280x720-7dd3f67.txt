@@ -1,0 +1,19 @@
+
+--- 300 px/s, scene 2's stretch warmed, then with scene 3's layers made in it
+build 7fWq0H_Cz4SynylF472kn at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 300 px/s from -0.24 to 0.034 of scene 3's scroll (4.7 screens); the layers made before the pass: false
+765 frames, 1 over 25 ms, 0 long tasks
+  33.3 ms at scene 2's p 0.8946; layers made false, on false, drawings waiting 0
+the layers' making, the main thread's ms a step: the drawings' layer, its atlas and painters 9; the ships and their looks 1; the sea 1; the programs, waited for 537; the atlas written in idle slices over 1846 ms
+--- 300 px/s, scene 2's stretch warmed, without the making: scene 2's own frames
+build 7fWq0H_Cz4SynylF472kn at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 300 px/s from -0.24 to 0.034 of scene 3's scroll (4.7 screens); the layers made before the pass: false
+764 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step: ; the atlas written in idle slices over 0 ms
+--- 800 px/s, scene 2's stretch warmed, then with scene 3's layers made in it
+build 7fWq0H_Cz4SynylF472kn at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 800 px/s from -0.24 to 0.034 of scene 3's scroll (4.7 screens); the layers made before the pass: false
+343 frames, 1 over 25 ms, 0 long tasks
+  33.5 ms at scene 2's p 0.9091; layers made false, on false, drawings waiting 0
+the layers' making, the main thread's ms a step: the drawings' layer, its atlas and painters 14; the ships and their looks 1; the sea 1; the programs, waited for 508; the atlas written in idle slices over 1696 ms
+--- 800 px/s, scene 2's stretch warmed, without the making: scene 2's own frames
+build 7fWq0H_Cz4SynylF472kn at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 800 px/s from -0.24 to 0.034 of scene 3's scroll (4.7 screens); the layers made before the pass: false
+344 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step: ; the atlas written in idle slices over 0 ms

@@ -1,4 +1,4 @@
-﻿build SNlEE1Md6bSHgGZRxI58Z at http://127.0.0.1:4180; 1280x720 at 1.5
+build SNlEE1Md6bSHgGZRxI58Z at http://127.0.0.1:4180; 1280x720 at 1.5
 the join at scroll 27648.0 px (scene 2's story ends there; 38.40 screens down the page)
 scene 2's last frame at rest (the same to the pixel in two shots 0.4 s apart, after 1 tries)
 scene 2's last frame: scroll 27648.0, scene 3's screens 0 (0: scene 2 draws); back at it from scene 3: 0 pixels differ

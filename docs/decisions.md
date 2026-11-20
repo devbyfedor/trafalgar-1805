@@ -2057,3 +2057,66 @@ Seventeen screens in all (the sub-brief's 14 to 18), in `src/scenes/03-fleets/be
 - **Scene 2's own loop stops drawing once its scrub has settled, at least through its last stretch**: its `near` flag is false there (a frame drawn only "while near" was not drawn at all in the pin's tail), so the loop draws only while p changes, and whatever eases by the clock (the lanterns' places and their giving way) stands where the scrub left it. Seen as: scene 2's last frame at rest differs in about 1,700 pixels (lanterns a pixel apart, steps up to 168 of 255) from the same frame drawn on for a second, and from itself come to another way. This is the path-dependence of scene 2's last frames that session 54 recorded for A5. **Not touched** (scene 2 is not this session's); the join is made on the frame as scene 2 leaves it.
 - **Scene 2's last frame drawn twice at one time of the clock differs from itself in 0 or 1 pixel**; the cause not looked for.
 - **The fleet pass lab gave scene 2's glyphs their headings in degrees; they are in radians** (`Glyphs.place`), so in the lab's morning a far ship's glyph faced by chance. Mended in the lab; the scene gives radians. The frames of session 55 (`docs/screenshots/scene-03/stage-a/movements/`) have the far glyphs as the lab drew them then.
+
+### The plan of the drawings ahead (item 4)
+
+- **By the camera's way and the clock** (`director.ts`, `plan`): every third frame, for eight points of the scroll up to 1.4 screens on in the way the reader goes (and one behind), the ships where the clock will have them at that point and in the sails of that hour (`ShipSprites.prefetchAt`), nearest point first. The fleet pass lab asked by the ships' places of the frame itself; in the scene they sail on between the frame and the point.
+- **Lean past the first two points**: there each ship's one main drawing (the nearer bearing, the size under her own); the first two points whole. Twelve points whole, the first cut, asked for more than the atlas holds at a size (96 and 48 cells), and the drawings pushed each other out before they were shown. With over 90 drawings waiting only the whole points are asked for.
+- **Not asked for in the views from above** (the wear, the plan): the ships are under the handover's size there and stay the chart's glyphs, as the owner's answer 3 has it.
+- **The criterion (a large ship as a glyph in at most 5 % of the frames and for at most 0.3 s, at 300 and 800 px/s): met at 300 px/s, at 800 px/s met for the time and not for the share** (the measurement below: 6.4 % forward, 14.5 % back; the longest 0.10 and 0.22 s). Four painters change nothing on a quiet machine (6.3 and 13.8 %): the painters are not what is short (86 to 94 drawings a second either way, 10 to 12 ms each). What is left is the time between a ship's coming into the plan and her first frame: going back the camera meets a ship large at once, at the frame's side. **Not mended** after two rounds (the lean plan; the painters' number): for part 3, with the workers' number and the dense places' budget (`backlog.md`).
+
+### The atlas only as scene 3 nears (item 5)
+
+- **Made from scene 2's p 0.885**, its last three and a half screens (`APPROACH_P`; `near` and `make`): the drawings' layer (the atlas's storage, 96 MB of video memory, and the two painters), the ships and their looks, the engraved sea, each in an idle slice of its own; then the new layers' programs, waited for without blocking and with the layers hidden (`Chart.warmObjects`); then the atlas's storage written a strip (a megabyte) a frame in the frame's idle time, about 1.8 s. A reader who lands in scene 3 gets the layers made in the scene's own frames (and the layer writes the atlas in them: its first second carries that).
+- **Until scene 3 draws, nothing of them touches a frame of scene 2**: the layers are not updated or shown, the glyphs have no veil (`Gated`, `setActive`).
+- **Two faults found by `scripts/dev/fleets-late.mjs` and mended** (`7dd3f67`): the sea, shown to three while its program was made, was drawn in a frame of scene 2's before the program was ready and had it made there in one task of 0.96 to 1.15 s; the atlas written as many strips as fit 4 ms of an idle slice (the whole in a quarter of a second) held scene 2's frames up on the GPU's side (fourteen frames late by 33 to 150 ms, no long task).
+- **The criterion (no late frame and no long task in scene 2's last stretch): no long task; one frame late by 33 ms at each speed**, where the atlas's storage is asked for (the measurement below). **Not mended** (found in the measurement, after the stop): the storage's answer is waited for in the same task as its asking (`SpriteAtlas.make`, 9 to 14 ms of the main thread); for part 3 (`backlog.md`).
+
+### The "To be continued" card (item 6)
+
+After scene 3 (it follows the registry's last scene), its words unchanged, by the owner's order; they are to be adapted with him before scenes 3 and 4 go out (the scene brief's `<integration>`).
+
+### The checks and the measurement (items 7 and 9)
+
+**The checks** (item 7; the machine not quiet): `progress.md`, session 56, and `docs/research/scene-03/measurements/a4p1-check-*-2bb2f57.txt`. The join by frames on the production build of `2bb2f57`: **0 pixels of the page differ** between scene 2's last frame and scene 3's 1, 3 and 40 px on (`docs/screenshots/scene-03/stage-a/join/`, three frames the same to the byte).
+
+**The measurement** (item 9; the owner's "да" at 16:34; a quiet machine, the serve process alone; the production build of `7dd3f67`, `7fWq0H_Cz4SynylF472kn`, `served.mjs` OK before and after, the folder at `799e971` with the same source; 1280×720 at 1.5; headless Chromium on the Intel Arc; **no run repeated**; records `docs/research/scene-03/measurements/a4p1-measure-*-7dd3f67.txt`):
+
+- **The frame budget** (the chart's own frames, GPU p95 and CPU p95, ms; the limits 11 and 5), the drawings ready:
+
+  | the place | screens | GPU p95 | CPU p95 |
+  | --- | --- | --- | --- |
+  | the way down from the chart | 1.8 | 7.15 | 3.10 |
+  | the hero view | 4.0 | 4.41 | 2.40 |
+  | the rise over the wear | 6.3 | 5.95 | 3.10 |
+  | the plan | 8.5 | 4.66 | 3.40 |
+  | the review, the lee column's pass | 10.9 | 3.75 | 2.50 |
+  | the review, the Victory's place | 12.2 | 3.83 | 2.40 |
+  | the review, the allied line's pass | 14.1 | 4.74 | 2.20 |
+  | the approach | 16.2 | 3.89 | 1.80 |
+
+  (The first four of these as a reader has them, the layers made at scene 2's end: `fleets-bench.mjs`; the plan and the last three from the pass script's bench, whose page lands in the scene.) While the drawings are prepared (cold): GPU p95 at most 7.24, CPU p95 at most 3.30. **On a page that lands in the scene, the first point timed (the way down) had CPU p95 15.8 ms** (max 20.4) and GPU p95 8.92: the layer writing its atlas in its first frames; the same point as a reader comes to it is the table's. The drawings' layer's own cost A/B: within the frames' noise (3.5 to 7.1 ms with it, 3.5 to 7.0 without).
+- **A reader's scroll through the whole scene** (the pass script, from half a screen before scene 2's end to 0.99 of scene 3, 17.3 screens, the wheel at 300 and 800 px/s asked, 299 and 790 measured, forward and back; two painters): **0 late frames in all four passes** (the longest interval 17.8 ms), **0 long tasks**, the main thread p95 3.6 to 3.7 ms (max 7.0), 0 ships vanished by what is drawn, 0 drawn under what the layer meant, 0 jerks of a drawing's place, the drawings counted even at all 5 steps, the pixels' check 110 ships at least 53 % of a box. **Jerks of a drawing's size by 0.05: 6 at 300 px/s forward** (the largest 0.071, 1.6 device px: two ships of the combined fleet's line, whose glyphs the layout laid out of sight behind a neighbour's and then again) **and 1 at 800 px/s back** (0.056); none in the other two passes. The paths' own bend by these frames: at most 5.9 m a frame at 300 px/s (0.10 of a hull's length) and 36 m at 800 (0.6: the wear, where the clock runs through two hours and three quarters in 2.6 screens and the ships are glyphs seen from above).
+- **Item 4's share** (her own truck 40 device px or more, shown as her glyph alone):
+
+  | the pass | of the large ships' frames | the longest |
+  | --- | --- | --- |
+  | 300 px/s forward | 0.6 % (45 of 7,122) | 0.08 s |
+  | 300 px/s back | 2.4 % (165 of 6,784) | 0.10 s |
+  | 800 px/s forward | 6.4 % (184 of 2,893) | 0.10 s |
+  | 800 px/s back | 14.5 % (374 of 2,585) | 0.22 s |
+
+  With four painters (`&workers=4`): 0.6, 2.4, 6.3 and 13.8 %, the longest 0.08 to 0.25 s; 1 jerk of size at 300 forward and 1 at 800 back. A drawing takes 10 to 12 ms of a painter; 52 to 94 are drawn a second.
+- **The chart's GPU time on the scroll** (ms, median and p95): 7.0 and 12.0 at 300 px/s forward, **16.0 and 17.1 at 300 px/s back**, 6.5 and 9.5 at 800 forward, 6.6 and 10.1 at 800 back. Back at 300 px/s it reads at the frame's own period with no frame late; without the engraved sea 10.4 and 16.5 there (6.0 and 9.6 forward), with four painters 14.0 and 16.9: not the sea's, not the painters' number. The same reading was in the check's run. **Not explained** (a guess, not looked into: going back the camera meets the ships large at once, and their large drawings go up in the same frames): for part 3's budget in the dense places; on the owner's laptop `?debug` shows it.
+- **Scene 2's last stretch while the layers are made** (`fleets-late.mjs`: a fresh page, scene 2's last 4.1 screens and the join's hold scrolled once with the making held back and come back to, so scene 2's own first-pass costs are out of the way, then scrolled again with the making let go, and for comparison with it still held):
+
+  | the pass | frames | late | long tasks | the making |
+  | --- | --- | --- | --- | --- |
+  | 300 px/s, with the making | 765 | **1** (33.3 ms, at p 0.895) | 0 | the layer 9 ms; the programs waited for 0.54 s; the atlas written over 1.85 s |
+  | 300 px/s, without | 764 | 0 | 0 | |
+  | 800 px/s, with the making | 343 | **1** (33.5 ms, at p 0.909) | 0 | the layer 14 ms; the programs 0.51 s; the atlas 1.70 s |
+  | 800 px/s, without | 344 | 0 | 0 | |
+
+  The one late frame of each pass stands where the making begins: the atlas's storage asked for. On a fresh page that has not been through the stretch before, scene 2's own frames there are late 27 times with no making at all (the check, `progress.md`): scene 2's own first pass after a jump, not this session's.
+
+**What the criteria come to.** Met: the join (0 pixels); the camera clear of every ship; the frame budget at every place measured; no late frame and no long task on a reader's scroll through scene 3 at both speeds both ways; no ship vanished; item 4 at 300 px/s. **Not met:** item 4's share at 800 px/s (6.4 and 14.5 % for 5); one frame late by 33 ms in scene 2's last stretch at each speed (for none); the pass script's own "no jerk of size by 0.05" (6 and 1). Each is in `backlog.md` for parts 2 and 3.

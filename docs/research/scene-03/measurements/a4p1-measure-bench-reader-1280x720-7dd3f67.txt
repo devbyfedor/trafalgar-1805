@@ -1,0 +1,6 @@
+build 7fWq0H_Cz4SynylF472kn at http://127.0.0.1:4180; 1280x720 at 1.5; the layers made at scene 2's end before the timing (the atlas written in idle time over 1832 ms)
+    p  warm: GPU med  p95  max | CPU med  p95  max
+ 0.106    5.42  7.15  7.71 |  2.20  3.10  3.30
+ 0.235    3.91  4.41  4.45 |  1.50  2.40  2.80
+ 0.370    4.91  5.95  6.22 |  2.30  3.10  3.60
+ 0.640    3.37  3.75  4.09 |  1.80  2.50  2.90

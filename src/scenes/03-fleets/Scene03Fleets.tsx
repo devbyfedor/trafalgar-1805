@@ -173,10 +173,13 @@ export function Scene03Fleets() {
               },
               wearFrom - 0.7,
             );
+            // (Held over the review's way down, from the plan's view from
+            // the south-south-west: the coast lay under the marker at screen
+            // 9.7, 4.46:1, while the scrim came back from reviewFrom.)
             tl.to(
               scrim,
-              { opacity: CHAPTER_SCRIM, ease: "sine.inOut", duration: 0.9 },
-              reviewFrom,
+              { opacity: CHAPTER_SCRIM, ease: "sine.inOut", duration: 0.6 },
+              reviewFrom + 0.5,
             );
             // Through the two close-ups, and the way from the Santísima
             // Trinidad's bow into the approach: pale sails and the forenoon's

@@ -103,6 +103,13 @@ export interface FleetsHooks {
   clear: () => void;
   rest: (on: boolean) => void;
   sea: () => { strength: number; hulls: number } | null;
+  /** The morning's signals: each hoist's stretch of the scroll ([ship, up, down], screens) and this frame's flags (x0, y0, x1, y1 in CSS px, opacity, ship, kind). */
+  signals: () => {
+    spans: [string, number, number][];
+    flags: number[][];
+  } | null;
+  /** The far line this frame: how many silhouettes, and the ships shown. */
+  farLine: () => { count: number; shown: string[] } | null;
   seaOn: (on: boolean) => void;
   keep: (slot: 0 | 1) => void;
   differ: () => number;
@@ -339,6 +346,21 @@ export function fleetsHooks(
     sea: () =>
       director.sea
         ? { strength: director.sea.strength, hulls: director.sea.hullCount }
+        : null,
+    signals: () => {
+      const g = director.signals;
+      if (!g) return null;
+      const flags: number[][] = [];
+      for (let k = 0; k < g.count; k++)
+        flags.push(Array.from(g.rows.subarray(k * 7, k * 7 + 7)));
+      return { spans: g.spans(), flags };
+    },
+    farLine: () =>
+      director.far
+        ? {
+            count: director.far.count,
+            shown: ids.filter((_, i) => (director.far?.shown[i] ?? 0) > 0.05),
+          }
         : null,
     seaOn: (on) => {
       if (director.sea) director.sea.enabled = on;

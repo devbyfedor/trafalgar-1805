@@ -75,12 +75,20 @@ export const COLOUR = {
   flags: 3.08,
 } as const;
 
+/** The screen at which the clock reads 8.00, the allied signal to wear. */
+const WEAR_SIGNAL_AT = 6;
+
 /** The story's clock (fleet time, hours) by the scroll's screen: (screen, hour) keys, eased between. */
 const CLOCK_KEYS: readonly (readonly [number, number])[] = [
   [FLEETS_BEATS.join[0], MORNING.from],
   [FLEETS_BEATS.join[1], MORNING.from],
   [FLEETS_BEATS.dawn[1], 6 + 40 / 60],
   [FLEETS_BEATS.columns[1], 7.75],
+  // The allied signal to wear (8.00) as the camera comes over the combined
+  // fleet (its key at screen 6.3, `camera.ts`), so the hoist on the
+  // Bucentaure is seen and the fleet wears (8.15 to 8.45) under a camera
+  // that has settled, not on its way up (A4 part 2, the signals).
+  [WEAR_SIGNAL_AT, 8],
   [FLEETS_BEATS.wear[1], 10.5],
   [FLEETS_BEATS.plan[1], 10.5],
   [REVIEW.down[1], 11],

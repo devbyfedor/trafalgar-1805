@@ -37,7 +37,14 @@ import { ShipSprites, type SpriteShip } from "./sprites/ShipSprites";
  * - the ships' drawings and the engraved sea, two layers put into the
  *   chart between scene 2's glyph layout and its glyphs;
  * - every fleet's gate held open, so the fleets are ships all the way, and
- *   the combined fleet's last lanterns put out as the day comes.
+ *   the combined fleet's last lanterns put out as the day comes;
+ * - (A4 part 2; docs/decisions.md, "Scene 3, A4 part 2") the colour coming
+ *   in by groups on the way down (`beats.ts`, COLOUR); the light of the
+ *   morning by the clock (`light.ts`); the combined fleet's far ships as
+ *   dark silhouettes against the dawn (`far/FarLine.ts`); the morning's
+ *   signals at the flagships' trucks (`signals/MorningSignals.ts`); and
+ *   scene 2's own labels of the fleets, set by this scene in the plan's
+ *   view.
  *
  * Through the join (the scroll's first screens, `FLEETS_BEATS.join`) none
  * of this is on: the frame is scene 2's last, made by the very call scene

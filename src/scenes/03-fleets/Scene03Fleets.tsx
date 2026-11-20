@@ -19,7 +19,9 @@ import type { FleetsHooks } from "./hooks";
  *
  * It has no canvas and no pin of its own. Scene 2's pin runs on through
  * this scene's scroll with its chart held in place (scenes/handoff.ts), and
- * this scene's stage, an empty box with the scene's own text, sticks over
+ * this scene's stage, an empty box with the scene's own text (its chapter
+ * marker, and its card: the date line with the hour and the captions,
+ * which takes the place of scene 2's early in the join), sticks over
  * it for as long: its wrapper is pulled up over the tail of scene 2's pin,
  * as scene 2's is over scene 1's. The chart is drawn on from scene 2's last
  * frame by this scene's director (`director.ts`), which scene 2's frame

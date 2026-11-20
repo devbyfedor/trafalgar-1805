@@ -367,7 +367,8 @@ export class MorningSignals implements ChartLayer {
     const fly =
       (lee < 0 ? -1 : 1) * Math.max(FLY_LEAST, Math.min(1, Math.abs(lee)));
     let k = 0;
-    for (const hst of this.hoists) {
+    for (let n = 0; n < this.hoists.length; n++) {
+      const hst = this.hoists[n];
       const up =
         smooth(hst.up, hst.up + RUN_SCREENS, s) *
         (1 - smooth(hst.down, hst.down + RUN_SCREENS, s)) *

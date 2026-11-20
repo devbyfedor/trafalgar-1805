@@ -1,0 +1,61 @@
+dawn-from-the-sun-2.png: 17 of 2073600 px differ (by up to 1 levels)
+dawn-from-the-sun.png: 45 of 2073600 px differ (by up to 1 levels)
+dawn-pass-0.000-handoff.png: 0 of 2073600 px differ
+dawn-pass-0.030.png: 0 of 2073600 px differ
+dawn-pass-0.380.png: 45 of 2073600 px differ (by up to 1 levels)
+dawn-pass-0.480.png: 0 of 2073600 px differ
+dawn-pass-0.530.png: 0 of 2073600 px differ
+dawn-pass-0.620.png: 10 of 2073600 px differ (by up to 1 levels)
+dawn-toward-the-sun-2.png: 0 of 2073600 px differ
+dawn-toward-the-sun.png: 17 of 2073600 px differ (by up to 1 levels)
+forenoon-across-the-sun.png: 0 of 2073600 px differ
+forenoon-pass-0.380.png: 2 of 2073600 px differ (by up to 1 levels)
+forenoon-pass-0.620.png: 0 of 2073600 px differ
+forenoon-toward-the-sun.png: 0 of 2073600 px differ
+hull-near-crop.png: 180 of 648000 px differ (by up to 2 levels)
+hull-santa-ana-fly-crop.png: 60 of 540000 px differ (by up to 1 levels)
+hull-victory-fly-crop.png: 114 of 540000 px differ (by up to 1 levels)
+hull-victory-fly.png: 282 of 2073600 px differ (by up to 1 levels)
+hull-victory-forenoon-fly-crop.png: 37 of 540000 px differ (by up to 1 levels)
+19 frames compared, 809 px differ in all
+dawn-from-the-sun-2.png: 0 of 2073600 px differ
+dawn-from-the-sun.png: 0 of 2073600 px differ
+dawn-pass-0.000-handoff.png: 0 of 2073600 px differ
+dawn-pass-0.030.png: 0 of 2073600 px differ
+dawn-pass-0.380.png: 0 of 2073600 px differ
+dawn-pass-0.480.png: 0 of 2073600 px differ
+dawn-pass-0.530.png: 0 of 2073600 px differ
+dawn-pass-0.620.png: 0 of 2073600 px differ
+dawn-toward-the-sun-2.png: 0 of 2073600 px differ
+dawn-toward-the-sun.png: 17 of 2073600 px differ (by up to 1 levels)
+forenoon-across-the-sun.png: 0 of 2073600 px differ
+forenoon-pass-0.380.png: 0 of 2073600 px differ
+forenoon-pass-0.620.png: 0 of 2073600 px differ
+forenoon-toward-the-sun.png: 0 of 2073600 px differ
+hull-near-crop.png: 180 of 648000 px differ (by up to 2 levels)
+hull-santa-ana-fly-crop.png: 165 of 540000 px differ (by up to 1 levels)
+hull-victory-fly-crop.png: 270 of 540000 px differ (by up to 1 levels)
+hull-victory-fly.png: 282 of 2073600 px differ (by up to 1 levels)
+hull-victory-forenoon-fly-crop.png: 37 of 540000 px differ (by up to 1 levels)
+19 frames compared, 951 px differ in all
+--- run 1 against run 2:
+dawn-from-the-sun-2.png: 17 of 2073600 px differ (by up to 1 levels)
+dawn-from-the-sun.png: 45 of 2073600 px differ (by up to 1 levels)
+dawn-pass-0.000-handoff.png: 0 of 2073600 px differ
+dawn-pass-0.030.png: 0 of 2073600 px differ
+dawn-pass-0.380.png: 45 of 2073600 px differ (by up to 1 levels)
+dawn-pass-0.480.png: 0 of 2073600 px differ
+dawn-pass-0.530.png: 0 of 2073600 px differ
+dawn-pass-0.620.png: 10 of 2073600 px differ (by up to 1 levels)
+dawn-toward-the-sun-2.png: 0 of 2073600 px differ
+dawn-toward-the-sun.png: 0 of 2073600 px differ
+forenoon-across-the-sun.png: 0 of 2073600 px differ
+forenoon-pass-0.380.png: 2 of 2073600 px differ (by up to 1 levels)
+forenoon-pass-0.620.png: 0 of 2073600 px differ
+forenoon-toward-the-sun.png: 0 of 2073600 px differ
+hull-near-crop.png: 0 of 648000 px differ
+hull-santa-ana-fly-crop.png: 213 of 540000 px differ (by up to 1 levels)
+hull-victory-fly-crop.png: 228 of 540000 px differ (by up to 1 levels)
+hull-victory-fly.png: 0 of 2073600 px differ
+hull-victory-forenoon-fly-crop.png: 0 of 540000 px differ
+19 frames compared, 560 px differ in all

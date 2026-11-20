@@ -8,7 +8,9 @@
 // frame at the fly-to's end), JSON (a file for the numbers). The drawings
 // are shown at rest (`__pass.rest`: each frame by its view alone, whatever
 // the way there; review 1.6); REST=0 for the live scene's frames, which
-// keep the depression's step they came with.
+// keep the depression's step they came with. QUERY: more of the page's
+// query ("&nosea": the frames without the engraved sea, to hold the ships'
+// drawings against a build from before it).
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
@@ -40,7 +42,9 @@ page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
-await page.goto(`${base}/lab/fleet-pass/?quality=${process.env.QUALITY ?? 0}`);
+await page.goto(
+  `${base}/lab/fleet-pass/?quality=${process.env.QUALITY ?? 0}${process.env.QUERY ?? ""}`,
+);
 await page.waitForFunction(() => window.__pass?.ready === true, null, {
   timeout: 180_000,
 });

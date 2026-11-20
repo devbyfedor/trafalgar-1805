@@ -204,8 +204,9 @@ if (mode === "shots") {
       let sent = 0;
       while (sent < total) {
         const due = Math.min(total, ((Date.now() - t0) / 1000) * speed);
-        if (due - sent >= step * 0.5) {
-          await page.mouse.wheel(0, dir * (due - sent));
+        if (due - sent >= step * 0.5 || due >= total) {
+          // (The wheel's turn is in device px: pass-measure.mjs.)
+          await page.mouse.wheel(0, dir * (due - sent) * S);
           sent = due;
         } else await page.waitForTimeout(4);
       }
@@ -219,6 +220,7 @@ if (mode === "shots") {
       const col = (k) => 2 + k * 3;
       let late = 0;
       let worst = 0;
+      const lateAt = [];
       const median = (() => {
         const d = [];
         for (let i = 1; i < rows.length; i++)
@@ -233,9 +235,12 @@ if (mode === "shots") {
         if (Math.abs(rows[i][1] - rows[i - 1][1]) <= 1e-5) continue;
         const d = rows[i][0] - rows[i - 1][0];
         worst = Math.max(worst, d);
-        if (d > median * 1.5 + 1) late++;
+        if (d > median * 1.5 + 1) {
+          late++;
+          lateAt.push(`${rows[i][1].toFixed(2)} (${d.toFixed(0)} ms)`);
+        }
       }
-      const head = `${speed} px/s ${dir > 0 ? "forward" : "back"} (screens ${from.toFixed(1)} to ${to.toFixed(1)}, ${moving.length} frames in motion, the frame ${median.toFixed(1)} ms, the longest ${worst.toFixed(1)} ms, ${late} late)`;
+      const head = `${speed} px/s ${dir > 0 ? "forward" : "back"} (screens ${from.toFixed(1)} to ${to.toFixed(1)}, ${moving.length} frames in motion, the frame ${median.toFixed(1)} ms, the longest ${worst.toFixed(1)} ms, ${late} late${lateAt.length ? `: at screens ${lateAt.slice(0, 12).join(", ")}` : ""})`;
       console.log(head);
       lines.push(head);
       closeUps.forEach((c, k) => {
@@ -254,8 +259,18 @@ if (mode === "shots") {
         const notReady = needs.filter(
           (r) => !(r[2 + n * 3] === 1 && r[4 + n * 3] === c.ship),
         );
-        const notShown = needs.filter((r) => r[3 + n * 3] < 0.999);
-        const gone = mine.filter((r) => r[col(k) + 2] < 0.999).length;
+        // The closest frame (the close-up wholly in): the large drawing whole in it?
+        const hold = mine.filter((r) => r[col(k)] >= 0.999);
+        const notShown = hold.filter((r) => r[3 + n * 3] < 0.999);
+        const least = mine.reduce(
+          (m, r) => (r[col(k) + 1] > 432 ? Math.min(m, r[col(k) + 2]) : m),
+          1,
+        );
+        // (Large on screen and her drawing not whole: gone, or going. A ship
+        // that only comes into the frame as the glide begins is not that.)
+        const gone = mine.filter(
+          (r) => r[col(k) + 1] > 432 && r[col(k) + 2] < 0.999,
+        ).length;
         const readyAt = rows.findIndex(
           (r) => r[2 + n * 3] === 1 && r[4 + n * 3] === c.ship,
         );
@@ -263,20 +278,32 @@ if (mode === "shots") {
         // Jerks: her drawn size's logarithm, its step's change from frame to frame.
         let jerk = 0;
         for (let i = 2; i < mine.length; i++) {
+          // (Only while her drawing is whole: coming in, it takes its size unseen.)
+          if (
+            mine[i][col(k) + 2] < 0.999 ||
+            mine[i - 1][col(k) + 2] < 0.999 ||
+            mine[i - 2][col(k) + 2] < 0.999
+          )
+            continue;
           const a = Math.log(mine[i][col(k) + 1] / mine[i - 1][col(k) + 1]);
           const b = Math.log(mine[i - 1][col(k) + 1] / mine[i - 2][col(k) + 1]);
           if (Number.isFinite(a) && Number.isFinite(b))
             jerk = Math.max(jerk, Math.abs(a - b));
         }
         const lost = rows[rows.length - 1][5 + n * 3] - rows[0][5 + n * 3];
-        const ok = notReady.length === 0 && gone === 0 && lost === 0;
+        const ok =
+          notReady.length === 0 &&
+          gone === 0 &&
+          lost === 0 &&
+          hold.length > 0 &&
+          notShown.length <= hold.length / 2;
         const line = `  ${c.id}: ${mine.length} frames in the close-up, ${needs.length} with her over 1.3 of the atlas's largest; the large drawing ${
           readyAt >= 0 && readyAt <= firstIn
             ? `ready ${((mine[0][0] - rows[readyAt][0]) / 1000).toFixed(2)} s before the glide began`
             : readyAt >= 0
               ? `ready ${((rows[readyAt][0] - mine[0][0]) / 1000).toFixed(2)} s AFTER the glide began`
               : "never ready"
-        }; frames needing it without it ${notReady.length}, with it not yet whole ${notShown.length}; frames without her drawing ${gone}; drawings lost ${lost}; her size's largest change of step ${jerk.toFixed(4)}${ok ? "" : "  FAILED"}`;
+        }; frames needing it without it ${notReady.length}; ${hold.length} frames of the closest view, ${notShown.length} of them before the large drawing was whole; frames with her large on screen and her drawing not whole ${gone} (its least ${least.toFixed(2)}); drawings lost ${lost}; her size's largest change of step ${jerk.toFixed(4)}${ok ? "" : "  FAILED"}`;
         console.log(line);
         lines.push(line);
         if (!ok) failed = true;

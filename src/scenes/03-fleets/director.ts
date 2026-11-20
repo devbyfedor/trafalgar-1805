@@ -254,6 +254,8 @@ export class FleetsDirector implements FleetsTakeover {
     eye: Vector3;
     target: Vector3;
     fov: number;
+    /** The eye where the flight rests about the close-up. */
+    restEye: Vector3;
   }[] = [];
   private focused = -1;
 
@@ -319,9 +321,16 @@ export class FleetsDirector implements FleetsTakeover {
         eye: new Vector3(),
         target: new Vector3(),
         fov: 40,
+        restEye: new Vector3(),
       };
       this.closes.push(close);
       close.fov = this.viewAt(middle, close.eye, close.target);
+      // (The flight's own pose there, without the glide in.)
+      this.rig.evaluate(
+        middle / FLEETS_LENGTH,
+        close.restEye,
+        this.aheadTarget,
+      );
     }
   }
 
@@ -376,6 +385,17 @@ export class FleetsDirector implements FleetsTakeover {
     }
     if (pick >= 0) {
       const c = this.closes[pick];
+      // Her atlas drawings at the pose the flight rests in, too: she has
+      // her drawing whenever the camera comes there.
+      sprites.prefetchShipAt(
+        c.index,
+        c.restEye,
+        40,
+        c.x,
+        c.y,
+        c.heading,
+        c.state,
+      );
       sprites.wantLarge(
         c.index,
         c.eye,
@@ -781,6 +801,11 @@ export class FleetsDirector implements FleetsTakeover {
     );
     step("the programs, waited for");
     if (this.disposed) return;
+    await pause();
+    if (this.disposed) return;
+    t0 = performance.now();
+    sprites.warmLarge();
+    step("the large drawing's first write");
     this.sprites = sprites;
     this.sea = sea;
     this.far = far;

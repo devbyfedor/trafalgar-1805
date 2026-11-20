@@ -162,6 +162,27 @@ export class LargeTexture {
     return false;
   }
 
+  /**
+   * The first write of this kind in a page costs the main thread some 13 ms
+   * once (seen on the production build: the first large drawing's first
+   * strip; none after it under 1.1 ms): made here instead, on a storage of
+   * one strip written with nothing and let go, while the layers are made
+   * and the reader is still in scene 2. Returns the main thread's ms.
+   */
+  warm(): number {
+    const t0 = performance.now();
+    const w = 2048;
+    if (
+      this.held ||
+      !this.begin(new ArrayBuffer(w * STRIP_ROWS * 4), w, STRIP_ROWS, 0, 0, 1)
+    )
+      return 0;
+    this.step(0);
+    this.step(0);
+    this.release();
+    return performance.now() - t0;
+  }
+
   /** Lets the drawing go: its storage deleted. */
   release(): void {
     if (this.glTex) this.gl.deleteTexture(this.glTex);

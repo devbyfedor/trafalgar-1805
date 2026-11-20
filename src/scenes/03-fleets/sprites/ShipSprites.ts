@@ -171,7 +171,7 @@ const LARGE_OVER = 1.02;
 const LARGE_FROM: readonly [number, number] = [1.0, 1.3];
 const LARGE_MARGIN = 0.12;
 const LARGE_KEEP = 90;
-const LARGE_RATE = 4;
+const LARGE_RATE = 8;
 /**
  * And its two drawings: the whole of her at this many times the atlas's
  * largest size (so that on the glide in, where the closest frame's part is
@@ -1095,6 +1095,46 @@ export class ShipSprites implements ChartLayer {
     this.planning = false;
   }
 
+  /**
+   * Asks ahead, first of all, for ship i's atlas drawings as an eye at
+   * `eye` (world km, `fov`) will see her where and as a moment to come will
+   * have her (world km, degrees, the hour's and the colour's code), and
+   * keeps them from being given up while it is called: a close-up's ship
+   * at the pose the flight rests in, so that she has her drawing whenever
+   * the camera comes there, however fast. No hold on her as `prefetchShip`
+   * takes (`focus`).
+   */
+  prefetchShipAt(
+    i: number,
+    eye: Vector3,
+    fov: number,
+    x: number,
+    y: number,
+    heading: number,
+    state: number,
+  ): void {
+    const sh = this.ships[i];
+    const x0 = sh.x;
+    const y0 = sh.y;
+    const h0 = sh.heading;
+    const s0 = this.stateWant[i];
+    sh.x = x;
+    sh.y = y;
+    sh.heading = heading;
+    this.stateWant[i] = state;
+    const v = this.scratch;
+    const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
+    this.viewOf(i, eye, pxPerRadian, null, v);
+    this.planning = true;
+    this.wantView(i, v, v.dep, -1e6);
+    this.want(this.fineKey(i, v, v.dep), -2e6);
+    this.planning = false;
+    sh.x = x0;
+    sh.y = y0;
+    sh.heading = h0;
+    this.stateWant[i] = s0;
+  }
+
   /** Asks first of all for ship i's drawings as an eye at `eye` (world km, `fov`) will see her. */
   prefetchShip(i: number, eye: Vector3, fov: number): void {
     const v = this.scratch;
@@ -1281,6 +1321,11 @@ export class ShipSprites implements ChartLayer {
     level.asked = want;
     level.refused = false;
     level.shown = 0;
+  }
+
+  /** The large drawing's first write, made ahead (`LargeTexture.warm`); the main thread's ms. */
+  warmLarge(): number {
+    return this.large.levels[0].tex.warm();
   }
 
   /** Lets the large drawing go: its storage deleted, its asking forgotten. */
@@ -1857,8 +1902,11 @@ export class ShipSprites implements ChartLayer {
         whole.shown = rest
           ? toWide
           : whole.shown + Math.max(-step, Math.min(step, toWide - whole.shown));
+        // (The part does not wait for the whole to be in: it lies over
+        // both, and at 800 px a second the glide is over in a third of a
+        // second.)
         const toPart =
-          twin && part.want && part.tex.ready && whole.shown >= 0.999
+          twin && part.want && part.tex.ready && whole.tex.ready
             ? smooth(LARGE_FROM[0], LARGE_FROM[1], v.truckPx / whole.truckPx)
             : 0;
         part.shown = rest
@@ -2071,7 +2119,11 @@ export class ShipSprites implements ChartLayer {
       if (d > 180) d = 360 - d;
       near = Math.min(near, d);
     }
-    return any && near <= 3 * BEARING_STEP;
+    // (A close-up's ship keeps what she showed however far the eye has
+    // gone round her: at 800 px a second the eye rounds the Santísima
+    // Trinidad's bow in a fifth of a second, faster than her drawings come,
+    // and she went back to her glyph at four hundred metres.)
+    return any && (near <= 3 * BEARING_STEP || i === this.focusShip);
   }
 
   /** The key of ship i's own-bearing drawing as an eye at `eye` (world km, `fov`) will see her. */

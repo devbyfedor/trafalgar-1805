@@ -36,7 +36,13 @@ export interface CloseUp {
   span: readonly [number, number, number, number];
   /** The flight's rest about it, screens: the same pose at both. */
   rest: readonly [number, number];
-  /** The eye's bearing from her head, degrees (starboard positive): a multiple of half a degree, the step of her own-bearing drawings at this size. */
+  /**
+   * The eye's bearing from her head, degrees (starboard positive): a
+   * multiple of three degrees, so that every step of her own-bearing
+   * drawings on the way in (a degree, three quarters, a half, as she grows:
+   * `ShipSprites.fineKey`) lands on it, and she does not cross to a
+   * neighbouring bearing and back while the large drawing waits.
+   */
   bearing: number;
   /** How far down the eye looks at her, degrees: one of the drawings' steps (`sprites/keys.ts`, DEPRESSIONS). */
   depression: number;
@@ -56,7 +62,7 @@ export const CLOSE_UPS: readonly CloseUp[] = [
     ship: "victory",
     span: [11.95, 12.4, 12.95, 13.35],
     rest: [12.05, 13.25],
-    bearing: 38,
+    bearing: 39,
     depression: 6,
     far: 0.42,
     near: 105,
@@ -68,7 +74,7 @@ export const CLOSE_UPS: readonly CloseUp[] = [
     ship: "santisima-trinidad",
     span: [15.15, 15.55, 16.0, 16.35],
     rest: [15.2, 16.27],
-    bearing: 38,
+    bearing: 39,
     depression: 6,
     far: 0.42,
     near: 110,

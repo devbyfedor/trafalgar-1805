@@ -144,6 +144,24 @@ const FOCUS_LEAD = 0.5;
 const CLOSE_LEAD = 1.4;
 /** Their place among the painters' work, as a point of the plan (1000 a point, the frame's own at 0 and below). */
 const CLOSE_RANK = -50;
+/**
+ * And the flight's own views on its way to a close-up's rest and from it,
+ * at these screens before the glide begins and after it ends (the way the
+ * reader is coming from, then the way he will leave by): one drawing of
+ * every ship each shows, with the closest frame's (session 60). Round the
+ * Santísima Trinidad's bow the eye's bearing from each ship about her turns
+ * a quarter in a fifth of a second at 800 px a second, and her neighbours
+ * (the Héros, the San Agustín, the San Leandro, the San Francisco de Asís)
+ * stood as their glyphs for up to 0.37 s, waiting for drawings nobody had
+ * asked for before they were in the frame.
+ */
+const WAY_STEPS: readonly number[] = [0.05, 0.12, 0.19, 0.26, 0.33, 0.4, 0.47];
+
+interface WayView {
+  eye: Vector3;
+  target: Vector3;
+  fov: number;
+}
 /** The plan runs every frame within this many screens of a close-up's glide (its reach ahead is twice that for the points asked whole). */
 const GLIDE_NEAR = 0.4;
 const NO_HANDOVER = (): number => 0;
@@ -275,6 +293,9 @@ export class FleetsDirector implements FleetsTakeover {
     ys: Float64Array;
     headings: Float64Array;
     states: Int32Array;
+    /** The flight's views on its way to her rest and from it (WAY_STEPS). */
+    before: WayView[];
+    after: WayView[];
   }[] = [];
   private focused = -1;
 
@@ -349,9 +370,24 @@ export class FleetsDirector implements FleetsTakeover {
           (share) =>
             STATES.indexOf(morningState(clock, share)) + 4 * STAGE.full,
         ),
+        before: [] as WayView[],
+        after: [] as WayView[],
       };
       this.closes.push(close);
       close.fov = this.viewAt(middle, close.eye, close.target);
+      for (const off of WAY_STEPS)
+        for (const [list, at] of [
+          [close.before, spec.span[0] - off],
+          [close.after, spec.span[3] + off],
+        ] as const) {
+          const way: WayView = {
+            eye: new Vector3(),
+            target: new Vector3(),
+            fov: 40,
+          };
+          way.fov = this.viewAt(at, way.eye, way.target);
+          list.push(way);
+        }
       // (The flight's own pose there, without the glide in.)
       this.rig.evaluate(
         middle / FLEETS_LENGTH,
@@ -442,7 +478,7 @@ export class FleetsDirector implements FleetsTakeover {
       // (`ShipSprites.nearOf`). Every frame: a drawing asked for less often
       // is given up between the askings.
       const [from, , , to] = c.spec.span;
-      if (s >= from - CLOSE_LEAD && s <= to + CLOSE_LEAD)
+      if (s >= from - CLOSE_LEAD && s <= to + CLOSE_LEAD) {
         sprites.prefetchAt(
           c.eye,
           c.target,
@@ -458,6 +494,32 @@ export class FleetsDirector implements FleetsTakeover {
           true,
           2,
         );
+        // And the flight's way to her rest, or from it, as the reader goes
+        // (every other frame: a drawing the plan asked for is kept four).
+        const way =
+          (this.frameNo & 1) === 1
+            ? []
+            : this.dir > 0
+              ? s < from
+                ? c.before
+                : c.after
+              : s > to
+                ? c.after
+                : c.before;
+        for (let k = 0; k < way.length; k++)
+          sprites.prefetchAt(
+            way[k].eye,
+            way[k].target,
+            way[k].fov,
+            CLOSE_RANK,
+            c.xs,
+            c.ys,
+            c.headings,
+            c.states,
+            true,
+            2,
+          );
+      }
     }
     const ship = focus >= 0 ? this.closes[focus].index : -1;
     if (ship !== this.focused) {

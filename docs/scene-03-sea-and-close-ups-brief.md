@@ -1,0 +1,134 @@
+# Scene 3: the sea and the two close-ups — sub-brief
+
+File: `docs/scene-03-sea-and-close-ups-brief.md`. Written on 19 November 2026 from the owner's review of the fleet-pass lab (`/lab/fleet-pass/`) on the production build.
+
+This sub-brief adds two pieces to scene 3: the sea in the low views, and two close-ups in the review. For these two pieces it wins over `scene-03-brief.md`. For everything else the scene brief holds, and through it the rules of scene 2 on the chart engine and the lettering.
+
+## Status
+
+Keep this section current. Change only the status lines and append to the log. Never rewrite past log entries.
+
+Sea: **not started**
+Close-ups: **not started**
+Caption words: **not drafted**
+
+Allowed values for the sea and the close-ups, in order:
+- not started
+- in progress
+- complete, awaiting owner review
+- approved by owner *(only after the owner says so in a message)*
+
+Allowed values for the caption words, in order:
+- not drafted
+- drafted, awaiting owner's approval
+- approved by owner *(only after the owner says so in a message)*
+
+Never mark anything as approved on your own judgement. "Complete" means every done criterion below is met and proven by real tool output, not assumed.
+
+Log:
+- 2026-11-19 — sub-brief written from the owner's review of the fleet-pass lab; nothing started.
+
+## <context>
+
+- **What the owner saw (19 November).** He scrolled the fleet pass on the production build with `?debug`: a steady 60 fps, and he likes the ships' detail. He made three notes:
+  1. In the British pass he wants a moment where the camera comes close to one of the finest ships and shows her in detail — above all her bow, with the carved figures — while a caption in the corner says what she is (for example, that she is Nelson's flagship).
+  2. The same in the allied line.
+  3. At the low views the sea is too flat and pale. There are no waves; it does not read as the sea, and the ships seem to float in a void. He asks for a little more detail in the water.
+- **The owner's decisions (19 November):**
+  - The close-ups are the Victory in the British pass and the Santísima Trinidad in the allied pass.
+  - The waves move, gently, with the scroll.
+  - The chart's rule "the smaller yields" for far ships stays in scene 3 (decided the same day; see `decisions.md`).
+- **Where these pieces go in the plan:** the sea first, in A3 part 2, together with the water at the waterline, measured on a quiet machine. The fleets' paths follow in A3 part 3. The close-ups come in A4, with the camera and the beats; the timing of the dense moments (the wear, the review at 11.00, the approach) is done there too. The caption words are drafted in A4 and approved by the owner.
+- The bar, the owner's machine, the budgets and the standing rules are those of the scene brief.
+
+## <goal>
+
+At the low views the viewer should feel the open Atlantic under the ships: a long swell from the west, the light on the water, the water at each hull. And in the review the camera should stop twice to show the two most famous ships of the battle up close — their bows and their carving — with a few words on who they are. Both pieces serve the scene's purpose: the ships are no longer marks on a chart but ships.
+
+## <must_and_optional>
+
+**Must:**
+1. The engraved sea in scene 3's low and middle views, moving gently with the scroll, with the water at each hull.
+2. The Victory close-up in the British pass and the Santísima Trinidad close-up in the allied pass, each with its caption.
+3. Scene 1 and scene 2 unchanged frame for frame, the handoff frame included.
+
+**Optional, not without the owner's word:** more close-ups (the Royal Sovereign, the Bucentaure); spray at the bows; any change to the sea of scene 2.
+
+## <history>
+
+Nothing new to research beyond checking what these pieces show against `history-notes.md` (the A1 section and the A2 notes on the ships' looks). Record any liberty in `decisions.md`.
+
+- **The sea:** the light westerly wind, the great swell from the west, the haze; the sun's bearing and height as computed for the scene (held at 4.1° up at 102.5° until 6.50, then by the computation).
+- **The two ships at the hour of their close-ups:** heading, sails and flags as the research gives them. The Victory carries Nelson's flag at the fore and no ensign before 11.30; the allies show no colours before noon.
+- **The heads:** the figureheads as researched and drawn in A2. The close-up adds size, not new history.
+- **The captions:** only facts already in `history-notes.md` or `docs/research/`, each with its source. Guns by rate, as for every ship.
+
+## <concept>
+
+**The sea.** The chart's sea was drawn to be seen from above; seen low, it turns into a smooth gradient. In scene 3's low and middle views it becomes engraved water, in the chart's ink and wash, as in a hand-coloured print of a sea fight:
+- The long westerly swell: long, gently curved strokes across its direction, their spacing closing up towards the horizon and their weight thinning into the haze.
+- Light wind, so little chop: short broken strokes only here and there between the swells.
+- The sun's path on the water, as broken light strokes on the swell, where the view looks towards the sun.
+- At each hull: a few ripple strokes along the waterline and a faint reflection or shadow beneath her in the wash, stronger the nearer she is. A small bow wave only where the research's speed allows it.
+- Decide by eye the band of camera heights where the chart's sea reads as a flat gradient; the engraved water lives there. Record the band in `decisions.md`.
+- The waves move gently with the scroll. Their phase is a function of the scroll position, so one scroll position always gives one frame; they keep moving slowly through the holds.
+- As the camera rises towards the chart view, the engraved water fades into the chart's sea. At the handoff frame it is not there at all.
+
+**The close-ups.** They are part of the review's scroll, not a click.
+- In the British pass the camera slows and glides in to a three-quarter view from ahead, on the Victory's lit side. Her forepart fills the frame: bowsprit, head, figurehead, catheads, the bow's gunports, the foot of the foremast. The figurehead reads as carving — light and shade, the hatching of the engraving — and stands at least 60 CSS px tall at 1280×720. The story's clock stands. About one screen of scroll later the camera eases out and the pass goes on.
+- In the allied pass, the same with the Santísima Trinidad and the figure group on her bow.
+- The caption fades in, in the corner, in the scene's caption card, as the camera settles: two or three short lines in English — her name; her guns; whose flagship she is and her captain; one striking fact. The words are drafted from the research and approved by the owner. The caption fades out as the camera leaves.
+- The glide belongs to the same family as the fly-to: eased in and out, never through a ship, her sails or her rigging.
+- The ship's drawing holds up at that size: no blur, at least one texel per device pixel in the closest frame. A separate, larger drawing of the forepart, prepared just before the shot and released after it, is allowed; record the memory it takes.
+- The two close-ups make the scene about two to three screens of scroll longer: the scene brief's 12 to 15 screens become about 14 to 18.
+- During a close-up, the ship's own name and the fleets' labels give way to the caption: no word twice on the screen.
+
+**Forbidden here**, on top of the scene brief's list:
+- photo-real water, glossy reflections, normal-mapped or modern 3D water, foam or spray particles, screen-space reflections, bloom on the sun's path;
+- oil-paint water: that belongs to scenes 4 and 5;
+- in the close-ups: camera shake, a zoom punch, a dolly zoom, a spin around the ship, letterbox bars, text that slides up;
+- strokes that shimmer or form moiré while scrolling.
+
+## <technology>
+
+- The sea in the chart engine, as a layer of scene 3; no new packages. Scene 2's sea and frames are not touched.
+- The close-ups on the scene's camera, reusing the fly-to's glide where it fits; the drawings through the worker pipeline built in A3 part 1.
+- One clock (`gsap.ticker`); preparation in idle slices of at most 4 ms; no allocation per frame.
+
+## <performance>
+
+As in the scene brief: GPU p95 at most 11 ms, CPU p95 at most 5 ms, the main thread p95 at most 8 ms at the holds; no late frame and no long task over 50 ms on a reader's scroll. The sea's own cost is measured A/B. The close-ups are measured going in, holding and coming out, both ways. Timing only on a quiet machine, with the served build confirmed by `scripts/dev/served.mjs` and no helper running.
+
+## <fallbacks_and_accessibility>
+
+- Reduced motion and no WebGL: the review's still may show a close-up; the sea in the stills stands still.
+- The captions: contrast at least 4.5:1, measured with `contrast.mjs`; read by screen readers like the scene's other captions.
+- Phones and tablets get nothing of this: they have the fallback list.
+
+## <done>
+
+**The sea** (A3 part 2) is done when:
+- the low views read as the open sea with a long swell, by screenshots at 1280×720 checked by eye: in the dawn light looking towards the sun and away from it, and in the light of 11.00 (the paths come later, so the ships stand at their dawn places);
+- there is no shimmer or moiré on a reader's scroll at 300 and 800 px/s, both ways;
+- one scroll position gives one frame;
+- scene 2 and the handoff frame are unchanged frame for frame (`look-diff.mjs`);
+- the frame budget holds, and the sea's own cost is recorded.
+
+Then set the status "Sea — complete, awaiting owner review" and stop, with the screenshots and the commands to see it.
+
+**The close-ups** (A4) are done when:
+- each figurehead is at least 60 CSS px tall at 1280×720 and reads as carving, without blur;
+- the glides in and out are eased, without a jerk, never through a ship or her rigging, on a reader's scroll at 300 and 800 px/s, both ways;
+- the large drawing is ready before the camera arrives, every time;
+- the captions are at least 4.5:1 and cover neither the bow nor the figurehead;
+- the frame budget holds through each close-up.
+
+Then set the status "Close-ups — complete, awaiting owner review" and "Caption words — drafted, awaiting owner's approval", put the caption drafts in the report, and stop.
+
+## <process_and_boundaries>
+
+The scene brief's process and boundaries hold: sessions of one to two hours; commit after every step; decisions and liberties in `decisions.md`; polish that does not fit one session goes to `backlog.md`; if something does not come after a few tries, commit, describe what is in the way, and stop. No push, no deploy, never `npm run screenshots`, scenes 1 and 2 unchanged. Reports to the owner in Russian, in plain short sentences, without tables, with at most three questions.
+
+## Owner review
+
+The owner's notes are appended here, with dates.

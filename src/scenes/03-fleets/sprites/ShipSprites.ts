@@ -1747,6 +1747,22 @@ export class ShipSprites implements ChartLayer {
         id = HELD;
         ready = true;
       }
+      // A close-up's ship with nothing of this view ready and nothing shown
+      // to keep (the eye came to her faster than her drawings: 800 px a
+      // second, back from the approach): the nearest drawing of hers that
+      // is on the GPU, which the close-up keeps there (`prefetchShipAt`),
+      // rather than her glyph at four hundred metres; her own crosses over
+      // it when it comes.
+      if (!ready && big && focus) {
+        const near = this.nearestOf(i, v);
+        if (near) {
+          this.fineRefs[0] = near;
+          refs = this.fineRefs;
+          w = this.fineW;
+          id = near.key;
+          ready = true;
+        }
+      }
       // One crossing at a time (review 1.15): a new choice waits until the
       // crossing under way is done, she keeping what she shows meanwhile (a
       // third of a second at most). Cut short, a crossing let go in one
@@ -2088,6 +2104,41 @@ export class ShipSprites implements ChartLayer {
     }
     this.springV = s;
     return p;
+  }
+
+  /**
+   * The drawing of ship i on the GPU nearest to her view (her hour, her
+   * heading's step, 192 device px or more; by the bearing, then the
+   * depression), or null. Walks every drawing: only for a close-up's ship
+   * that has nothing else to show.
+   */
+  private nearestOf(i: number, v: View): Sprite | null {
+    const code =
+      this.stateShown[i] < 0 ? this.stateWant[i] : this.stateShown[i];
+    const state = code & 3;
+    const colour = this.options.colour >= 0.5 ? STAGE_COLOUR[code >> 2] : 0;
+    let best: Sprite | null = null;
+    let least = Number.POSITIVE_INFINITY;
+    for (const sp of this.sprites.values()) {
+      if (!sp.ready || !sp.cell) continue;
+      const p = unpackKey(sp.key, this.parts);
+      if (
+        p.look !== this.lookOf[i] ||
+        p.state !== state ||
+        p.colour !== colour ||
+        p.heading !== v.hdg ||
+        p.size < 2
+      )
+        continue;
+      let d = Math.abs(p.bearing * BEARING_UNIT - v.bearing);
+      if (d > 180) d = 360 - d;
+      d += Math.abs(DEPRESSIONS[p.depression] - v.depression);
+      if (d < least) {
+        least = d;
+        best = sp;
+      }
+    }
+    return best;
   }
 
   /** Is every drawing she showed last frame still on the GPU? */

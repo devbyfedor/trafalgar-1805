@@ -294,8 +294,19 @@ export class ShipSprites implements ChartLayer {
   readonly options: SpriteOptions;
   /** Per ship: how far scene 2's glyph shows (0 to 1), for the glyph layer. */
   readonly glyphAlpha: Float32Array;
-  /** Per ship: how far her drawing shows. */
+  /** Per ship: how far her drawing is meant to show. */
   readonly drawAlpha: Float32Array;
+  /**
+   * Per ship: how far her drawing really shows this frame: `drawAlpha`
+   * times what her quads carry, which is the weights of the drawings that
+   * still have their cells (the old and the new through a crossing), and
+   * nothing if her quad could not be written. The haze apart. What a
+   * measurement must read for "is she on screen" (review 2.1): `drawAlpha`
+   * is the layer's meaning, this is what it gave the GPU.
+   */
+  readonly drawnAlpha: Float32Array;
+  /** Per ship: what the haze over the sea leaves of her drawing this frame (1 near, 0 lost in it). */
+  readonly hazeAlpha: Float32Array;
   /** Per ship: her main truck's own height on screen this frame, device px. */
   readonly truckPx: Float32Array;
   /** Per ship, this frame: where her drawing stands (its anchor, device px from the top left) and how tall its main truck is drawn (device px); her own place on screen; 1 if her foot is in the frame. */
@@ -359,6 +370,8 @@ export class ShipSprites implements ChartLayer {
   private readonly gOffYT: Float32Array;
   /** The speed `spring` left its value with. */
   private springV = 0;
+  /** The weights the last `writeQuad` gave the GPU, summed (0 if it wrote none). */
+  private quadW = 0;
   /** Her glyph's ink top over its waterline, in cell heights (its type's, at its size). */
   private readonly topOf: Float32Array;
   private link: { glyphs: Glyphs; marks: Int32Array } | null = null;
@@ -415,6 +428,8 @@ export class ShipSprites implements ChartLayer {
     this.pool = new PainterPool(this.options.workers);
     this.glyphAlpha = new Float32Array(MAX_SHIPS).fill(1);
     this.drawAlpha = new Float32Array(MAX_SHIPS);
+    this.drawnAlpha = new Float32Array(MAX_SHIPS);
+    this.hazeAlpha = new Float32Array(MAX_SHIPS).fill(1);
     this.truckPx = new Float32Array(MAX_SHIPS);
     this.dispX = new Float32Array(MAX_SHIPS);
     this.dispY = new Float32Array(MAX_SHIPS);
@@ -788,6 +803,7 @@ export class ShipSprites implements ChartLayer {
     this.stats.refused = 0;
     this.pool.cancel();
     this.drawAlpha.fill(0);
+    this.drawnAlpha.fill(0);
     this.grow.fill(0);
     this.growV.fill(0);
     this.glyphAlpha.fill(1);
@@ -838,6 +854,7 @@ export class ShipSprites implements ChartLayer {
           ? 1
           : 0;
       this.complete[i] = 0;
+      this.drawnAlpha[i] = 0;
       order.push(i);
     }
     // Far to near, so nearer drawings lie over farther ones.
@@ -1109,11 +1126,15 @@ export class ShipSprites implements ChartLayer {
       }
       // The haze over the sea, as on the glyphs (the 3D distance, world km).
       const hz = v.depth / frame.hazeVisibility;
-      const alpha = this.drawAlpha[i] * Math.exp(-hz * hz);
+      this.hazeAlpha[i] = Math.exp(-hz * hz);
+      const alpha = this.drawAlpha[i] * this.hazeAlpha[i];
       if (this.fade[i] < 2) {
         this.fade[i] = Math.min(2, this.fade[i] + dt * 6);
         const f = this.fade[i];
-        if (f < 2)
+        // What is left uncovered by the old drawings and by the new.
+        let bare = 1;
+        if (f < 2) {
+          const share = Math.min(1, 2 - f);
           quads = this.writeQuad(
             quads,
             ax,
@@ -1121,20 +1142,19 @@ export class ShipSprites implements ChartLayer {
             sDisp,
             this.oldW,
             this.oldRefs,
-            alpha * Math.min(1, 2 - f),
+            alpha * share,
             i * 4,
           );
-        quads = this.writeQuad(
-          quads,
-          ax,
-          ay,
-          sDisp,
-          w,
-          refs,
-          alpha * smooth(0, 1, Math.min(1, f)),
-          0,
-        );
-      } else quads = this.writeQuad(quads, ax, ay, sDisp, w, refs, alpha, 0);
+          bare *= 1 - share * this.quadW;
+        }
+        const share = smooth(0, 1, Math.min(1, f));
+        quads = this.writeQuad(quads, ax, ay, sDisp, w, refs, alpha * share, 0);
+        bare *= 1 - share * this.quadW;
+        this.drawnAlpha[i] = this.drawAlpha[i] * (1 - bare);
+      } else {
+        quads = this.writeQuad(quads, ax, ay, sDisp, w, refs, alpha, 0);
+        this.drawnAlpha[i] = this.drawAlpha[i] * this.quadW;
+      }
     }
     this.geometry.instanceCount = quads;
     for (const at of this.attrs) {
@@ -1337,6 +1357,7 @@ export class ShipSprites implements ChartLayer {
     alpha: number,
     base: number,
   ): number {
+    this.quadW = 0;
     if (q >= MAX_QUADS) return q;
     // The quad covers every drawing it mixes, device px about the anchor.
     let left = 0;
@@ -1373,8 +1394,13 @@ export class ShipSprites implements ChartLayer {
       bottom = Math.max(bottom, (sp.h - sp.oy) / tpp);
     }
     const W = this.aW;
-    for (let r = 0; r < 4; r++)
-      W[q * 4 + r] = refs[base + r]?.cell ? w[base + r] : 0;
+    let carried = 0;
+    for (let r = 0; r < 4; r++) {
+      const share = refs[base + r]?.cell ? w[base + r] : 0;
+      W[q * 4 + r] = share;
+      carried += share;
+    }
+    this.quadW = Math.min(1, carried);
     this.aRect[q * 4] = sx + left;
     this.aRect[q * 4 + 1] = sy + top;
     this.aRect[q * 4 + 2] = sx + right;

@@ -6,9 +6,9 @@
 // machine, no helper running. Development only.
 //   node scripts/dev/pass-measure.mjs <out.json>
 // BASE (http://127.0.0.1:4180), MODE (a comma list of bench, prep, scroll,
-// fly, vram; all by default; and refuse, land and lost, only when named), W, H, S (1280,
-// 720, 1.5), QUALITY (0), POINTS (the bench's p list), SPEEDS ("300,800"
-// CSS px a second).
+// pixels, fly, vram; all by default; and refuse, land and lost, only when
+// named), W, H, S (1280, 720, 1.5), QUALITY (0), POINTS (the bench's p
+// list), SPEEDS ("300,800" CSS px a second).
 //
 // Every step has a time limit (`step`: a bench point, a pass of the wheel,
 // a fly-to, the opening of a page): a step that does not end in its time
@@ -50,9 +50,14 @@
 // scroll: a reader's wheel through Lenis at each speed, forward over the
 //   flight and back: the page's frames (interval, main thread, the chart's
 //   GPU, long tasks) and every ship each frame (`__pass.record`): a ship
-//   vanished (in the frame, meant to show, neither glyph nor drawing at
-//   half), a drawing's jerk (her place or size against her own, second
+//   vanished (in the frame, her glyph laid out to show, and neither her
+//   glyph nor her drawing at half, the drawing counted by what its quads
+//   really carried to the GPU, not by what the layer meant: review 2.1), a
+//   drawing's jerk (her place or size against her own, second
 //   differences), the drawings' handovers.
+// pixels: the same question asked of the screen: on frames of a pass, each
+//   ship the record calls drawn must have changed the pixels of her box
+//   (the frame read back with the drawings' layer and without).
 // fly: the fly-to to a ship and back, warm and cold: the glide's length,
 //   when her large drawing was ready.
 // vram: the atlas's storage and its cells in use; the GPU process's memory
@@ -72,7 +77,7 @@ const H = Number(process.env.H ?? 720);
 const S = Number(process.env.S ?? 1.5);
 const QUALITY = process.env.QUALITY ?? "0";
 const MODES = new Set(
-  (process.env.MODE ?? "bench,prep,scroll,fly,vram").split(","),
+  (process.env.MODE ?? "bench,prep,scroll,pixels,fly,vram").split(","),
 );
 // With the flight's high points (0.05, 0.48 to 0.53), where the eye looks
 // down steeply at the ships below it.
@@ -516,6 +521,10 @@ if (MODES.has("prep")) {
 
 function analyse(rec, dpr) {
   const { frames, stride, head, ship, data } = rec;
+  if (ship < 11)
+    throw new Error(
+      "the lab's record has no column for what is really drawn (an older build?)",
+    );
   const n = (stride - head) / ship;
   const at = (k, i, f) => data[k * stride + head + i * ship + f];
   let vanished = 0;
@@ -533,26 +542,35 @@ function analyse(rec, dpr) {
   let nearUnder = 0;
   let nearFrames = 0;
   const sizeSteps = [];
+  const sizeTop = [];
   const examples = [];
+  // The ship-frames where her drawing was drawn less than the layer meant
+  // (a quad without its drawings: a cell given up, a quad not written).
+  let underDrawn = 0;
   for (let i = 0; i < n; i++) {
     for (let k = 1; k < frames; k++) {
       const inF = at(k, i, 8);
       const g = at(k, i, 0);
       const d = at(k, i, 1);
       const lay = at(k, i, 9);
-      const pres = 1 - (1 - g) * (1 - d);
+      // What is on screen is what her quads really carried (review 2.1:
+      // `d` is only what the layer meant to show).
+      const dn = at(k, i, 10);
+      const pres = 1 - (1 - g) * (1 - dn);
       const gp = at(k - 1, i, 0);
       const dp = at(k - 1, i, 1);
-      const presPrev = 1 - (1 - gp) * (1 - dp);
+      const presPrev = 1 - (1 - gp) * (1 - at(k - 1, i, 10));
       if (dp < 0.5 && d >= 0.5) handIn++;
       if (dp >= 0.5 && d < 0.5) handOut++;
+      if (d - dn > 0.01) underDrawn++;
       // Vanished: in the frame, her glyph laid out to show, and neither it
-      // nor her drawing at half. A fade the layout began (her glyph laid
-      // out of sight: scene 2's rule for a crowd) is counted apart.
+      // nor her drawing, as drawn, at half. A fade the layout began (her
+      // glyph laid out of sight: scene 2's rule for a crowd) is counted
+      // apart.
       if (inF && lay >= 0.5 && pres < 0.5) {
         vanished++;
         if (examples.length < 12)
-          examples.push({ frame: k, ship: i, g, d, lay, presPrev });
+          examples.push({ frame: k, ship: i, g, d, drawn: dn, lay, presPrev });
       } else if (inF && lay < 0.5 && pres < 0.5 && presPrev >= 0.5) yields++;
       if (inF && d >= 0.999 && at(k, i, 7) >= NEAR_PX) {
         const share = at(k, i, 4) / at(k, i, 7);
@@ -580,11 +598,13 @@ function analyse(rec, dpr) {
         maxSize = Math.max(maxSize, size);
         if (move > JERK_PLACE) jerks++;
         if (size > JERK_SIZE) sizeJerks++;
-        // The size's jerks themselves, for mending them: her drawn truck
-        // and her own (device px), the step in px, the ratio's logarithm
-        // over the three frames, her glyph's opacity shown and laid out.
-        if (size > JERK_SIZE)
-          sizeSteps.push({
+        // The size's jerks themselves, for mending them, and the three
+        // largest steps whether jerks or not: her drawn truck and her own
+        // (device px), the step in px, the ratio's logarithm over the three
+        // frames, her glyph's opacity shown and laid out.
+        const over = size > JERK_SIZE;
+        if (over || sizeTop.length < 3 || size > sizeTop[2].size) {
+          const step = {
             frame: k,
             ship: i,
             size: Number(size.toFixed(3)),
@@ -608,7 +628,12 @@ function analyse(rec, dpr) {
                 Number(at(j, i, 1).toFixed(2)),
                 Number(at(j, i, 0).toFixed(2)),
               ]),
-          });
+          };
+          if (over) sizeSteps.push(step);
+          sizeTop.push(step);
+          sizeTop.sort((a, b) => b.size - a.size);
+          if (sizeTop.length > 3) sizeTop.length = 3;
+        }
       }
     }
   }
@@ -616,6 +641,7 @@ function analyse(rec, dpr) {
   return {
     frames,
     vanished,
+    underDrawn,
     yields,
     handIn,
     handOut,
@@ -628,6 +654,7 @@ function analyse(rec, dpr) {
     nearFrames,
     maxSizePx: sizeSteps.reduce((m, s) => Math.max(m, s.px), 0),
     sizeSteps: sizeSteps.sort((a, b) => b.size - a.size).slice(0, 12),
+    sizeTop,
     examples,
   };
 }
@@ -654,7 +681,7 @@ if (MODES.has("scroll")) {
     `\nscroll: the wheel through Lenis from p ${from} to ${to} (${((y1 - y0) / vh).toFixed(2)} screens) and back`,
   );
   console.log(
-    `  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished, yields, handovers in/out, jerks of place (over ${JERK_PLACE} of her height) / of size (over ${JERK_SIZE}) (the largest of each; the largest size jerk in device px)`,
+    `  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished by what is drawn (ship-frames drawn under what the layer meant), yields, handovers in/out, jerks of place (over ${JERK_PLACE} of her height) / of size (over ${JERK_SIZE}) (the largest of each; the largest size jerk in device px)`,
   );
   for (const speed of SPEEDS) {
     for (const [dir, a, b] of [
@@ -762,7 +789,7 @@ if (MODES.has("scroll")) {
         };
         result.scroll.push(row);
         console.log(
-          `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px), over ${NEAR_PX} px drawn at least ${a2.nearLeast.toFixed(2)} of her own (${a2.nearUnder} of ${a2.nearFrames} ship-frames under 0.9); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
+          `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished} (${a2.underDrawn}), ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px), over ${NEAR_PX} px drawn at least ${a2.nearLeast.toFixed(2)} of her own (${a2.nearUnder} of ${a2.nearFrames} ship-frames under 0.9); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
         );
         if (a2.examples.length)
           console.log(
@@ -779,6 +806,111 @@ if (MODES.has("scroll")) {
       });
     }
   }
+}
+
+if (MODES.has("pixels")) {
+  // The record of a pass says what the layer gave the GPU; this says what
+  // came out of it. On frames of a reader's pass (the wheel at PIXELS_SPEED,
+  // a frame every PIXELS_EVERY ms) the page draws the frame with the
+  // drawings' layer and without and counts, in the box about each drawn
+  // ship's middle, the pixels the layer changed: a ship the record calls
+  // drawn (her quads carrying at least half, the haze leaving at least a
+  // quarter of it, her truck PIXELS_PX device px or more, her box in the
+  // frame) must have changed at least PIXELS_MIN of her box. Not timed.
+  // PIXELS_BLIND=1 hides the layer behind the record's back, to see it fail.
+  const speed = Number(process.env.PIXELS_SPEED ?? 800);
+  const every = Number(process.env.PIXELS_EVERY ?? 350);
+  const least = Number(process.env.PIXELS_MIN ?? 0.05);
+  const minPx = Number(process.env.PIXELS_PX ?? 24);
+  const blind = process.env.PIXELS_BLIND === "1";
+  const ends = await step("pixels, the flight's ends", 30, async () => ({
+    dpr: await page.evaluate(() => window.devicePixelRatio),
+    y0: await page.evaluate(
+      (q) => window.__pass.scrollFor(q),
+      Number(process.env.FROM ?? 0.04),
+    ),
+    y1: await page.evaluate(
+      (q) => window.__pass.scrollFor(q),
+      Number(process.env.TO ?? 0.98),
+    ),
+  }));
+  const total = Math.abs(ends.y1 - ends.y0);
+  const rows = [];
+  let shots = 0;
+  await step(`pixels ${speed} fwd`, total / speed + 240, async () => {
+    doing = "moving the page to the pass's start";
+    await page.evaluate((y) => {
+      if (window.__lenis)
+        window.__lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    }, ends.y0);
+    await page.waitForTimeout(2500);
+    await settle(page);
+    await page.mouse.move(W / 2, H / 2);
+    let sent = 0;
+    let last = 0;
+    // The wheel by its own clock, which stands while a frame is read back.
+    let clock = 0;
+    let t = Date.now();
+    while (sent < total - 0.5) {
+      doing = `turning the wheel (${sent.toFixed(0)} of ${total.toFixed(0)} px sent, ${shots} frames read)`;
+      await page.waitForTimeout(16);
+      clock += Date.now() - t;
+      t = Date.now();
+      const due = Math.min(total, (speed * clock) / 1000);
+      const d = due - sent;
+      if (d >= 1) {
+        await page.mouse.wheel(0, d * ends.dpr);
+        sent += d;
+      }
+      if (clock - last >= every) {
+        last = clock;
+        const frame = await page.evaluate(
+          (b) => window.__pass.pixels(b),
+          blind,
+        );
+        for (const r of frame) rows.push({ shot: shots, ...r });
+        shots++;
+        t = Date.now();
+      }
+    }
+    await page.waitForTimeout(1500);
+  });
+  const judged = rows.filter(
+    (r) =>
+      r.inside &&
+      r.truck >= minPx &&
+      r.drawn >= 0.5 &&
+      r.drawn * r.haze >= 0.25,
+  );
+  const share = (r) => r.changed / Math.max(1, r.area);
+  const empty = judged.filter((r) => share(r) < least);
+  const shares = judged.map(share);
+  result.pixels = {
+    speed,
+    every,
+    least,
+    minPx,
+    blind,
+    frames: shots,
+    shipsSeen: rows.length,
+    judged: judged.length,
+    leastShare: shares.length ? Math.min(...shares) : null,
+    medianShare: quantile(shares, 0.5),
+    empty: empty.slice(0, 20),
+  };
+  console.log(
+    `\npixels: ${shots} frames of a pass at ${speed} px/s read back with the drawings' layer and without${blind ? " (the layer hidden behind the record's back)" : ""}: ${judged.length} drawn ships judged (of ${rows.length} in the frames; her truck ${minPx} device px or more, her box in the frame), the layer changed at least ${shares.length ? (100 * Math.min(...shares)).toFixed(0) : "-"} % of a ship's box (median ${(100 * quantile(shares, 0.5)).toFixed(0)} %; the least allowed ${100 * least} %); ships the record calls drawn with nothing on screen: ${empty.length}`,
+  );
+  if (!judged.length || empty.length) {
+    console.log(
+      `\nFAILED at pixels: ${judged.length ? `${empty.length} times the record says a ship is drawn and the pixels of her box say she is not: ${JSON.stringify(empty.slice(0, 4))}` : "no drawn ship was judged (the check was not exercised)"}`,
+    );
+    await finish(1);
+  }
+  await step("pixels, counting the drawings", 30, () =>
+    tally(page, `pixels ${speed} fwd`),
+  );
 }
 
 if (MODES.has("fly")) {

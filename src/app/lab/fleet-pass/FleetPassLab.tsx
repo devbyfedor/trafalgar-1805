@@ -49,8 +49,16 @@ const ease = (t: number): number =>
   t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 
 /** Per ship and frame in a recording: see `record`. */
-const REC_SHIP = 10;
+const REC_SHIP = 11;
 const REC_HEAD = 4;
+/**
+ * The check by pixels (`__pass.pixels`): a ship's box about her drawing's
+ * middle, in her drawn truck's heights (0.36 wide, from 0.05 to 0.85 above
+ * her waterline: her hull, masts and sails, whatever her bearing), and the
+ * least difference of a colour's channel that counts as a pixel changed.
+ */
+const PIXEL_BOX = { half: 0.18, foot: 0.05, top: 0.85 };
+const PIXEL_STEP = 3;
 
 export function FleetPassLab() {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -193,6 +201,8 @@ export function FleetPassLab() {
           toEye: new Vector3(),
           toTarget: new Vector3(),
           readyAt: -1,
+          shownAt: -1,
+          readyAtStart: false,
           key: -1,
           done: null as null | ((r: FlyResult) => void),
         };
@@ -287,6 +297,14 @@ export function FleetPassLab() {
             }
           }
           chart.frame(time);
+          if (
+            fly.active &&
+            !fly.back &&
+            sprites &&
+            fly.shownAt < 0 &&
+            sprites.shownKey(fly.i) === fly.key
+          )
+            fly.shownAt = performance.now();
           if (rec && sprites && recFrames < recMax) {
             const o = recFrames * recStride;
             rec[o] = performance.now();
@@ -305,6 +323,7 @@ export function FleetPassLab() {
               rec[r + 7] = sprites.truckPx[i];
               rec[r + 8] = sprites.inFrame[i];
               rec[r + 9] = sprites.layoutAlpha[i];
+              rec[r + 10] = sprites.drawnAlpha[i];
             }
             recFrames++;
           }
@@ -314,6 +333,8 @@ export function FleetPassLab() {
               const r: FlyResult = {
                 ms: (performance.now() / 1000 - fly.t0) * 1000,
                 readyMs: fly.readyAt < 0 ? -1 : fly.readyAt - fly.t0 * 1000,
+                shownMs: fly.shownAt < 0 ? -1 : fly.shownAt - fly.t0 * 1000,
+                readyAtStart: fly.readyAtStart,
                 readyAtEnd: sprites
                   ? sprites.isReady(fly.key) &&
                     sprites.shownKey(fly.i) === fly.key
@@ -490,6 +511,8 @@ export function FleetPassLab() {
                 return resolve({
                   ms: 0,
                   readyMs: -1,
+                  shownMs: -1,
+                  readyAtStart: false,
                   readyAtEnd: false,
                   truckPx: 0,
                   drawAlpha: 0,
@@ -503,10 +526,14 @@ export function FleetPassLab() {
               flyView(ship, side, LATITUDE, 40, fly.toEye, fly.toTarget);
               sprites.prefetchShip(i, fly.toEye, 40);
               fly.key = sprites.fineKeyAt(i, fly.toEye, 40);
+              // Warm only if the glide's end is still on the GPU (a second
+              // flight to her before her large drawing was given up).
+              fly.readyAtStart = sprites.isReady(fly.key);
               window.__lenis?.stop();
               fly.i = i;
               fly.back = false;
               fly.readyAt = -1;
+              fly.shownAt = -1;
               fly.t0 = performance.now() / 1000;
               fly.active = true;
               fly.done = resolve;
@@ -525,6 +552,71 @@ export function FleetPassLab() {
               };
             }),
           clear: () => sprites?.clear(),
+          pixels: (blind = false) => {
+            if (!sprites) return [];
+            const gl = chart.renderer.getContext() as WebGL2RenderingContext;
+            const w = gl.drawingBufferWidth;
+            const h = gl.drawingBufferHeight;
+            const withLayer = new Uint8Array(w * h * 4);
+            const without = new Uint8Array(w * h * 4);
+            const was = held;
+            held = true;
+            // The frame the reader last saw, drawn twice more at its own
+            // time (so nothing moves): with the drawings' layer, then
+            // without it.
+            const time = gsap.ticker.time;
+            try {
+              if (blind) chart.showNamed("ship-sprites", false);
+              draw(time);
+              gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, withLayer);
+              chart.showNamed("ship-sprites", false);
+              draw(time);
+              gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, without);
+            } finally {
+              chart.showNamed("ship-sprites", true);
+              held = was;
+            }
+            const out: PixelRow[] = [];
+            for (let i = 0; i < n; i++) {
+              const truck = sprites.dispTruck[i];
+              if (!sprites.inFrame[i] || truck <= 0) continue;
+              const x0 = Math.round(sprites.dispX[i] - PIXEL_BOX.half * truck);
+              const x1 = Math.round(sprites.dispX[i] + PIXEL_BOX.half * truck);
+              const y0 = Math.round(sprites.dispY[i] - PIXEL_BOX.top * truck);
+              const y1 = Math.round(sprites.dispY[i] - PIXEL_BOX.foot * truck);
+              const inside = x0 >= 0 && y0 >= 0 && x1 < w && y1 < h;
+              let changed = 0;
+              let area = 0;
+              if (inside)
+                for (let y = y0; y <= y1; y++) {
+                  // The read-back's rows run from the bottom.
+                  const row = (h - 1 - y) * w;
+                  for (let x = x0; x <= x1; x++) {
+                    const o = (row + x) * 4;
+                    area++;
+                    if (
+                      Math.abs(withLayer[o] - without[o]) >= PIXEL_STEP ||
+                      Math.abs(withLayer[o + 1] - without[o + 1]) >=
+                        PIXEL_STEP ||
+                      Math.abs(withLayer[o + 2] - without[o + 2]) >= PIXEL_STEP
+                    )
+                      changed++;
+                  }
+                }
+              out.push({
+                id: fleet.ids[i],
+                p: state.p,
+                drawAlpha: sprites.drawAlpha[i],
+                drawn: sprites.drawnAlpha[i],
+                haze: sprites.hazeAlpha[i],
+                truck,
+                inside,
+                area,
+                changed,
+              });
+            }
+            return out;
+          },
           view: (id: string) => {
             if (!sprites) return null;
             const i = sprites.indexOf(id);
@@ -579,11 +671,34 @@ export function FleetPassLab() {
   );
 }
 
+/** One ship in `__pass.pixels`: what the layer says of her and what the pixels show. */
+interface PixelRow {
+  id: string;
+  p: number;
+  /** How far the layer means her drawing to show, and how far its quads really carry it. */
+  drawAlpha: number;
+  drawn: number;
+  /** What the haze leaves of it (1 near, 0 lost in it). */
+  haze: number;
+  /** Her drawn truck, device px. */
+  truck: number;
+  /** Is her box wholly in the frame? (If not, it was not counted.) */
+  inside: boolean;
+  /** Her box's pixels, and those the drawings' layer changed. */
+  area: number;
+  changed: number;
+}
+
 interface FlyResult {
   /** The glide's length, ms. */
   ms: number;
-  /** When her large drawing was ready and shown, ms from the glide's start; -1 if not by its end. */
+  /** When her large drawing (the glide's end's) was on the GPU, ms from the glide's start; -1 if not by its end. */
   readyMs: number;
+  /** When she first showed that drawing, ms from the glide's start; -1 if not by its end. */
+  shownMs: number;
+  /** Was it on the GPU already when the glide began (a warm flight)? */
+  readyAtStart: boolean;
+  /** At the glide's end: on the GPU, and the one she shows. */
   readyAtEnd: boolean;
   truckPx: number;
   drawAlpha: number;
@@ -628,6 +743,13 @@ declare global {
       flyTo: (id: string) => Promise<FlyResult>;
       flyBack: () => Promise<FlyResult>;
       clear: () => void;
+      /**
+       * The frame drawn with the drawings' layer and without, and for each
+       * ship in the frame the pixels of her box the layer changed (review
+       * 2.1: what is on screen, not what the layer means). `blind` hides
+       * the layer in both, to see the check fail.
+       */
+      pixels: (blind?: boolean) => PixelRow[];
       view: (id: string) => {
         dep: number;
         bearing: number;

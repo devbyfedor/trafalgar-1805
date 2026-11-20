@@ -308,6 +308,8 @@ const PLAN_HOLD = 4;
  * grows faster: IN_GROW times the rate of her size's logarithm (from the
  * handover's 36 px to 40 px is 0.105 of it: half in by then at 4.75 times),
  * at most IN_MOST a second. The large drawing's two the same by LARGE_GROW.
+ * A ship well past the handover (from its end to twice it) comes in up to
+ * IN_MOST a second whatever her growth (session 60).
  */
 const IN_GROW = 6;
 const IN_MOST = 24;
@@ -2032,12 +2034,28 @@ export class ShipSprites implements ChartLayer {
       // in, on every fast pass and in every close-up's glide (some six
       // frames a ship: most of the share of large ships seen as glyphs at
       // 800 px a second before the close-ups were made).
+      // And a ship well past the handover as fast as at the fastest growth
+      // (session 60): she is not small for a glyph, and coming into the
+      // frame already large (by its near edge on a pass back, or out of a
+      // close-up's glide entered from its far side) with her drawing
+      // ready, she stood as her glyph for seven or eight frames while it
+      // came in at four a second: most of the share of large ships seen as
+      // glyphs on the passes back, with two painters or four alike.
       else if (want > da)
         this.drawAlpha[i] = Math.min(
           1,
           da +
             dt *
-              (focus ? 10 : Math.min(IN_MOST, Math.max(4, IN_GROW * growing))),
+              (focus
+                ? 10
+                : Math.min(
+                    IN_MOST,
+                    Math.max(
+                      4,
+                      IN_GROW * growing,
+                      IN_MOST * smooth(hB, 2 * hB, own),
+                    ),
+                  )),
         );
       else if (want < da) {
         // Her glyph back first (it shows from the next frame), then she goes.

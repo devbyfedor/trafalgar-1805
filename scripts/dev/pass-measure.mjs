@@ -68,6 +68,12 @@
 import { execFileSync } from "node:child_process";
 import { writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
+import {
+  MOVES,
+  MOVES_FROM,
+  MOVES_STEP,
+  MOVES_TO,
+} from "../../src/scenes/03-fleets/movements.data.ts";
 
 const base = process.env.BASE ?? "http://127.0.0.1:4180";
 const [out] = process.argv.slice(2);
@@ -584,6 +590,89 @@ if (MODES.has("prep")) {
   }
 }
 
+// The ships' paths by the frames of a pass (the lab's morning, where the
+// scroll is the story's clock: EXTRA="&morning=low" or "top"): each ship's
+// place and heading at each frame's clock, from the paths' own knots eased
+// as the site eases them, and their second differences from frame to
+// frame: by how much a ship's step over the sea changes in a frame (m, and
+// in hull lengths of 60 m), and her turn (degrees). A path with a jerk in
+// it would show a frame far over the others'; a smooth one gives the
+// scroll's own changes of speed.
+const MORNING = (process.env.EXTRA ?? "").includes("morning=");
+const RUNS = Object.entries(MOVES).map(([id, run]) => ({
+  id,
+  x: run[0].split(" ").map(Number),
+  y: run[1].split(" ").map(Number),
+  h: run[2].split(" ").map(Number),
+}));
+function eased(a, u) {
+  const n = a.length;
+  const i = Math.min(n - 2, Math.max(0, Math.floor(u)));
+  const f = u - i;
+  const p1 = a[i];
+  const p2 = a[i + 1];
+  const p0 = i > 0 ? a[i - 1] : 2 * p1 - p2;
+  const p3 = i + 2 < n ? a[i + 2] : 2 * p2 - p1;
+  return (
+    0.5 *
+    (2 * p1 +
+      (-p0 + p2) * f +
+      (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f +
+      (-p0 + 3 * p1 - 3 * p2 + p3) * f * f * f)
+  );
+}
+function pathJerks(rec) {
+  const { frames, stride, data } = rec;
+  const us = Float64Array.from({ length: frames }, (_, k) => {
+    const p = Math.min(1, Math.max(0, data[k * stride + 1]));
+    return (p * (MOVES_TO - MOVES_FROM) * 60) / MOVES_STEP;
+  });
+  // Ten-thousandths of a nautical mile to metres.
+  const M = 0.1852;
+  const worst = {
+    move: 0,
+    moveShip: "",
+    step: 0,
+    turn: 0,
+    turnShip: "",
+    spin: 0,
+  };
+  for (const r of RUNS) {
+    let x0 = eased(r.x, us[0]);
+    let y0 = eased(r.y, us[0]);
+    let h0 = eased(r.h, us[0]);
+    let x1 = eased(r.x, us[Math.min(1, frames - 1)]);
+    let y1 = eased(r.y, us[Math.min(1, frames - 1)]);
+    let h1 = eased(r.h, us[Math.min(1, frames - 1)]);
+    for (let k = 2; k < frames; k++) {
+      const x2 = eased(r.x, us[k]);
+      const y2 = eased(r.y, us[k]);
+      const h2 = eased(r.h, us[k]);
+      const move = Math.hypot(x2 - 2 * x1 + x0, y2 - 2 * y1 + y0) * M;
+      const step = Math.hypot(x2 - x1, y2 - y1) * M;
+      const turn = Math.abs(h2 - 2 * h1 + h0) / 10;
+      const spin = Math.abs(h2 - h1) / 10;
+      if (move > worst.move) {
+        worst.move = move;
+        worst.moveShip = r.id;
+      }
+      if (turn > worst.turn) {
+        worst.turn = turn;
+        worst.turnShip = r.id;
+      }
+      worst.step = Math.max(worst.step, step);
+      worst.spin = Math.max(worst.spin, spin);
+      x0 = x1;
+      y0 = y1;
+      h0 = h1;
+      x1 = x2;
+      y1 = y2;
+      h1 = h2;
+    }
+  }
+  return worst;
+}
+
 function analyse(rec, dpr) {
   const { frames, stride, head, ship, data } = rec;
   if (ship < 11)
@@ -809,6 +898,7 @@ if (MODES.has("scroll")) {
         }));
         doing = "reckoning the pass";
         const a2 = analyse(ships, dpr);
+        const paths = MORNING ? pathJerks(ships) : null;
         const gained = (key) => (sp[key] ?? 0) - (sp0[key] ?? 0);
         const pass = {
           drawn: gained("drawn"),
@@ -833,6 +923,7 @@ if (MODES.has("scroll")) {
           gpuTimer: gpu,
           ...frameStats(run),
           ships: a2,
+          paths,
           // In this pass, and since the page loaded.
           pass,
           sprites: sp,
@@ -841,6 +932,10 @@ if (MODES.has("scroll")) {
         console.log(
           `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished} (${a2.underDrawn}), ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px), over ${NEAR_PX} px drawn at least ${a2.nearLeast.toFixed(2)} of her own (${a2.nearUnder} of ${a2.nearFrames} ship-frames under 0.9); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); in this pass: drawn ${pass.drawn} (worker mean ${(pass.workMs / Math.max(1, pass.drawn)).toFixed(1)} ms), uploads ${pass.uploads} (mean ${(pass.uploadMs / Math.max(1, pass.uploads)).toFixed(2)} ms; the longest since the page loaded ${sp.maxUploadMs.toFixed(2)} ms), evicted ${pass.evicted}, refused for want of a cell ${pass.noCell}`,
         );
+        if (paths)
+          console.log(
+            `     the paths by these frames: a ship's step over the sea changes by at most ${paths.move.toFixed(2)} m in a frame (${(paths.move / 60).toFixed(3)} of a hull's length; ${paths.moveShip}), the longest step ${paths.step.toFixed(1)} m; her turn by at most ${paths.turn.toFixed(2)} deg in a frame (${paths.turnShip}), the quickest turn ${paths.spin.toFixed(1)} deg a frame`,
+          );
         if (a2.examples.length)
           console.log(
             `     vanish examples: ${JSON.stringify(a2.examples.slice(0, 4))}`,

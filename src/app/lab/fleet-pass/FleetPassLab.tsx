@@ -17,6 +17,7 @@ import type {
   ShipSprites,
   SpriteStats,
 } from "@/scenes/03-fleets/sprites/ShipSprites";
+import { type MorningView, morningClock, morningFlight } from "./morning";
 import {
   flyView,
   PASS_FLIGHT,
@@ -37,6 +38,9 @@ import {
  * shows the drawings and the sea at rest (each frame by its view alone,
  * for frames and checks), `?nosea` leaves the engraved sea out, `?state=
  * forenoon` shows the ships and the chart in the light of about 11.00.
+ * `?morning=top` and `?morning=low` (A3 part 3): the scroll is the story's
+ * clock from 6.00 to 11.40, the ships on their paths, a test camera from
+ * above or low and at a slant (`morning.ts`).
  * `window.__pass` gives the measurement scripts their hooks.
  */
 
@@ -84,6 +88,9 @@ export function FleetPassLab() {
       const withSprites = !query.has("nosprites");
       const withSea = !query.has("nosea");
       const hour = query.get("state") === "forenoon" ? "forenoon" : "dawn";
+      const morningParam = query.get("morning");
+      const morning: MorningView | null =
+        morningParam === "top" || morningParam === "low" ? morningParam : null;
 
       const state = { p: 0 };
       const tl = gsap.timeline({
@@ -134,6 +141,9 @@ export function FleetPassLab() {
         );
         const { worldX, worldY } = await import(
           "@/components/chart/geo/mercator"
+        );
+        const { Movements, morningState } = await import(
+          "@/scenes/03-fleets/movements"
         );
         if (cancelled) return;
         const chart = await engine.Chart.create({
@@ -230,7 +240,18 @@ export function FleetPassLab() {
         chart.add(lettering, lettering.batch, lettering.marks.mesh);
         await lettering.ready;
         if (cancelled) return;
-        const rig = new engine.CameraRig(PASS_FLIGHT);
+        // The morning's paths, and the test camera that follows them.
+        const moves = morning ? new Movements() : null;
+        const places = moves?.places() ?? null;
+        // Each ship's own minute for a change of sails (0 to 1, the same every load).
+        const spread = fleet.ids.map((_, i) => {
+          const x = Math.sin((i + 1) * 12.9898) * 43758.5453;
+          return x - Math.floor(x);
+        });
+        let clockShown = Number.NaN;
+        const rig = new engine.CameraRig(
+          morning && moves ? morningFlight(morning, moves) : PASS_FLIGHT,
+        );
         await chart.planDetail(rig, controller.signal);
         if (cancelled) return;
 
@@ -286,6 +307,22 @@ export function FleetPassLab() {
         const draw = (time: number) => {
           frameNo++;
           const p = forcedP ?? state.p;
+          // The morning: the scroll is the clock, and every ship is where
+          // her path has her at that hour, in the sails of that hour.
+          const clock = morning ? morningClock(p) : Number.NaN;
+          if (moves && places && clock !== clockShown) {
+            clockShown = clock;
+            moves.at(clock, places);
+            for (let i = 0; i < n; i++) {
+              moveShip(
+                i,
+                worldX(places.lon[i]),
+                worldY(places.lat[i]),
+                places.heading[i],
+              );
+              sprites?.setShipState(i, morningState(clock, spread[i]));
+            }
+          }
           if (fly.active) {
             const t = Math.min(
               1,
@@ -339,7 +376,13 @@ export function FleetPassLab() {
             }
           } else if (free.on) chart.setView(free.eye, free.target, 40);
           else chart.fly(rig, p);
-          chart.setLight(hour, hour, 0);
+          // (The morning's light is a test value: dawn's, held to about
+          // 6.50 as the join has the sun, then toward the forenoon's by
+          // 8.30. A4 sets the light of the whole morning.)
+          if (morning) {
+            const k = Math.min(1, Math.max(0, (clock - 6.85) / 1.65));
+            chart.setLight("dawn", "forenoon", k * k * (3 - 2 * k));
+          } else chart.setLight(hour, hour, 0);
           // The swell's phase is the scroll, in screens.
           if (sea) sea.phase = p * PASS_LENGTH;
           if (sprites) {
@@ -478,6 +521,26 @@ export function FleetPassLab() {
               ? st.start + Math.min(1, Math.max(0, p)) * (st.end - st.start)
               : 0,
           progress: () => state.p,
+          clock: () => (morning ? morningClock(state.p) : null),
+          fleet: () =>
+            fleet.ids.map((id, i) => {
+              const sh = fleet.sprites[i];
+              const look = shipLook(id);
+              return {
+                id,
+                side: fleet.ships[i].side,
+                x: sh.x,
+                y: sh.y,
+                heading: sh.heading,
+                // Real metres a world km here, for the hulls' sizes.
+                length: (look?.type.spec.hull.waterlineLength ?? 52) * sh.scale,
+                beam: (look?.type.form.beam ?? 14) * sh.scale,
+                // The coast's distance at her place, km (positive at sea).
+                sea: coast.distance(sh.x, sh.y),
+                glyph: glyphs.drawn.alpha[i],
+                glyphHeight: glyphs.drawn.height[i],
+              };
+            }),
           jump,
           bench: async (frames, p, alternate, cold) => {
             if (p !== undefined) jump(p);
@@ -1043,6 +1106,21 @@ declare global {
       pin: { base: number; length: number; interludes: never[] };
       scrollFor: (p: number) => number;
       progress: () => number;
+      /** The story's clock at the scroll's place (the morning's modes), hours; null in the flight. */
+      clock: () => number | null;
+      /** Every ship this frame: her place (world km) and heading, her hull's length and beam (m), the coast's distance at her place (km, positive at sea), her glyph as the layout laid it. */
+      fleet: () => {
+        id: string;
+        side: string;
+        x: number;
+        y: number;
+        heading: number;
+        length: number;
+        beam: number;
+        sea: number;
+        glyph: number;
+        glyphHeight: number;
+      }[];
       jump: (p: number) => void;
       bench: (
         frames: number,

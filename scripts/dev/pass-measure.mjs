@@ -82,6 +82,11 @@ const LATE_MS = 25;
 // to 6 device px on the drawings where the size changes at all (36 to 120
 // device px tall, the handover from the glyph), the same few pixels scene
 // 2's rule of 0.15 allows its glyphs, which are a third as tall.
+// A pass counts only if the wheel carried the speed asked: the share of
+// the way the page must have scrolled when the last turn was sent (the
+// rest is Lenis's smoothing behind the wheel: 98.4 to 99.5 % in session
+// 51's runs; its first script fell to 60 % unseen). MIN_SCROLLED to try it.
+const MIN_SCROLLED = Number(process.env.MIN_SCROLLED ?? 0.97);
 const JERK_PLACE = 0.1;
 const JERK_SIZE = 0.05;
 const SKIP = 6;
@@ -512,6 +517,7 @@ if (MODES.has("scroll")) {
       const secs = (Date.now() - t0) / 1000;
       const yEnd = await page.evaluate(() => window.scrollY);
       await page.waitForTimeout(1500);
+      const yRest = await page.evaluate(() => window.scrollY);
       const run = await page.evaluate(async () => {
         const rec = window.__frames;
         rec.stop();
@@ -542,8 +548,14 @@ if (MODES.has("scroll")) {
         speed,
         dir,
         seconds: secs,
-        pxPerSecond: total / secs,
+        // Asked, and measured: what the page had scrolled when the last
+        // turn of the wheel was sent (Lenis's smoothing still behind it),
+        // over the time the wheel turned; and where it came to rest.
+        pxPerSecondAsked: speed,
+        asked: total,
+        pxPerSecond: Math.abs(yEnd - a) / secs,
         scrolledAtEnd: Math.abs(yEnd - a),
+        scrolledAtRest: Math.abs(yRest - a),
         gpuTimer: gpu,
         frames: run.frames.length,
         intervalMedian: quantile(dt, 0.5),
@@ -568,12 +580,18 @@ if (MODES.has("scroll")) {
       };
       result.scroll.push(row);
       console.log(
-        `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px); ${secs.toFixed(1)} s at ${row.pxPerSecond.toFixed(0)} px/s; drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
+        `  ${String(speed).padStart(5)} ${dir.padEnd(4)}| ${String(row.frames).padStart(6)} | ${f2(row.intervalMedian)} ${f2(row.intervalP95)} ${f2(row.intervalMax)} ${String(row.late).padStart(3)} | ${f2(row.mainMedian)} ${f2(row.mainP95)} ${f2(row.mainMax)} | ${f2(row.gpuMedian)} ${f2(row.gpuP95)} ${f2(row.gpuMax)} | ${row.longTasks} ${f2(row.longest)} | ${f2(row.loafWorst)} || ${a2.vanished}, ${a2.yields}, ${a2.handIn}/${a2.handOut}, ${a2.jerks}/${a2.sizeJerks} (${a2.maxMove.toFixed(3)}, ${a2.maxSize.toFixed(3)}; ${a2.maxSizePx.toFixed(1)} px); ${secs.toFixed(1)} s, asked ${speed} px/s, measured ${row.pxPerSecond.toFixed(0)} px/s (${((100 * row.scrolledAtEnd) / total).toFixed(1)} % of ${total.toFixed(0)} px when the last turn was sent, ${((100 * row.scrolledAtRest) / total).toFixed(1)} % at rest); drawn ${sp.drawn} (worker mean ${(sp.workMs / Math.max(1, sp.drawn)).toFixed(1)} ms), uploads ${sp.uploads} (mean ${(sp.uploadMs / Math.max(1, sp.uploads)).toFixed(2)} ms, max ${sp.maxUploadMs.toFixed(2)} ms), evicted ${sp.evicted}`,
       );
       if (a2.examples.length)
         console.log(
           `     vanish examples: ${JSON.stringify(a2.examples.slice(0, 4))}`,
         );
+      if (row.scrolledAtEnd < MIN_SCROLLED * total) {
+        console.log(
+          `\nFAILED at scroll ${speed} ${dir}: the page had scrolled ${row.scrolledAtEnd.toFixed(0)} of ${total.toFixed(0)} px (${((100 * row.scrolledAtEnd) / total).toFixed(1)} %) when the last turn of the wheel was sent, under ${100 * MIN_SCROLLED} %: the wheel did not carry the speed asked (${speed} px/s asked, ${row.pxPerSecond.toFixed(0)} measured), so this pass measures another speed`,
+        );
+        await finish(1);
+      }
       await tally(page, `scroll ${speed} ${dir}`);
     }
   }

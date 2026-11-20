@@ -8,6 +8,8 @@ import type { RoadStage } from "../02-road/stage";
 import { FLEETS_LENGTH, type FleetsTakeover } from "../handoff";
 import { COLOUR, FLEETS_BEATS, fleetsClock } from "./beats";
 import { fleetsFlight } from "./camera";
+import { FarLine } from "./far/FarLine";
+import { morningLight } from "./light";
 import { shipLook } from "./look/catalog";
 import {
   type FleetPlaces,
@@ -16,7 +18,7 @@ import {
   morningState,
 } from "./movements";
 import { EngravedSea } from "./sea/EngravedSea";
-import { STAGE, STATES } from "./sprites/keys";
+import { lookRegistry, STAGE, STATES } from "./sprites/keys";
 import { ShipSprites, type SpriteShip } from "./sprites/ShipSprites";
 
 /**
@@ -79,6 +81,13 @@ const PLAN_STEP = 0.175;
 const PLAN_BUSY = 90;
 /** The stretch of scroll after the join over which the gates open, screens. */
 const GATES_OPEN = 0.5;
+/**
+ * The hours between which the far line's silhouettes go out (`far/
+ * FarLine.ts`): the combined fleet wears from 8.15, and from then its sails
+ * are lit from the British side; by then the camera is up over it, and its
+ * ships are the chart's glyphs.
+ */
+const FAR_UNTIL: readonly [number, number] = [7.9, 8.4];
 
 const smooth = (a: number, b: number, x: number): number => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -131,6 +140,8 @@ export class FleetsDirector implements FleetsTakeover {
   /** The drawings' layer and the sea, once made. */
   sprites: ShipSprites | null = null;
   sea: EngravedSea | null = null;
+  /** The enemy on the horizon against the light, once made. */
+  far: FarLine | null = null;
   /** The ships in the drawings' order (scene 2's dawn order). */
   readonly ships: SpriteShip[] = [];
   /** Each ship's mark among scene 2's fleet glyphs. */
@@ -151,6 +162,7 @@ export class FleetsDirector implements FleetsTakeover {
   private disposed = false;
   private spritesGate: Gated | null = null;
   private seaGate: Gated | null = null;
+  private farGate: Gated | null = null;
   private veil: Float32Array | null = null;
   private readonly places: FleetPlaces;
   private readonly aheadPlaces: FleetPlaces;
@@ -302,12 +314,13 @@ export class FleetsDirector implements FleetsTakeover {
         if (this.marks[i] >= 0)
           fleets.place(this.marks[i], sh.x, sh.y, (sh.heading * Math.PI) / 180);
       }
-    // The light: dawn's, held to about 6.50 as the join has the sun, then
-    // toward the forenoon's by 8.30: the fleet pass lab's test value,
-    // unchanged (the light of the whole morning is A4 part 2's).
-    const k = Math.min(1, Math.max(0, (clock - 6.85) / 1.65));
-    if (k > 0)
-      this.stage.chart.setLight("dawn", "forenoon", k * k * (3 - 2 * k));
+    // The light of the morning by the clock: the dawn's held to 6.50 as the
+    // join has the sun, then the computed sun, the sky and the sea through
+    // the morning's to the forenoon's (`light.ts`).
+    morningLight(this.stage.chart, clock);
+    // The enemy on the horizon against the light, until the fleet wears.
+    if (this.far)
+      this.far.strength = 1 - smooth(FAR_UNTIL[0], FAR_UNTIL[1], clock);
     // The swell's phase is the scroll, in screens.
     if (this.sea) {
       this.sea.phase = s;
@@ -366,6 +379,8 @@ export class FleetsDirector implements FleetsTakeover {
     const { fleets } = this.stage.handoff;
     if (this.spritesGate) this.spritesGate.on = on;
     if (this.seaGate) this.seaGate.on = on;
+    if (this.farGate) this.farGate.on = on;
+    if (!on && this.far) this.far.mesh.visible = false;
     if (this.sprites) {
       this.sprites.mesh.visible = on;
       fleets.veil = on ? this.veil : null;
@@ -443,6 +458,24 @@ export class FleetsDirector implements FleetsTakeover {
     const spritesGate = new Gated(sprites);
     chart.addAfter(layout, spritesGate, sprites.mesh);
     chart.addGpuBytes(sprites.atlas.bytes);
+    // The far line, after the drawings' layer (it takes the veil that layer
+    // has just written) and before the glyphs'.
+    const reg = lookRegistry();
+    const far = new FarLine(
+      this.ships,
+      Uint8Array.from(this.moves.ships, (ship) =>
+        ship.side === "british" ? 0 : 1,
+      ),
+      this.marks,
+      Float32Array.from(
+        this.ships,
+        (sh) => (reg.byShip.get(sh.id)?.truck ?? 50) * sh.scale,
+      ),
+      fleets,
+      1000 * Math.cos((LATITUDE * Math.PI) / 180),
+    );
+    const farGate = new Gated(far);
+    chart.addAfter(spritesGate, farGate, far.mesh);
     step("the ships and their looks");
     await pause();
     if (this.disposed) return;
@@ -485,14 +518,18 @@ export class FleetsDirector implements FleetsTakeover {
     // its program was ready, the sea's was made in one task of 1.15 s in a
     // frame of scene 2's.
     await chart.warmObjects(
-      sea ? [sprites.mesh, sea.surface, sea.hulls] : [sprites.mesh],
+      sea
+        ? [sprites.mesh, far.mesh, sea.surface, sea.hulls]
+        : [sprites.mesh, far.mesh],
     );
     step("the programs, waited for");
     if (this.disposed) return;
     this.sprites = sprites;
     this.sea = sea;
+    this.far = far;
     this.spritesGate = spritesGate;
     this.seaGate = seaGate;
+    this.farGate = farGate;
     this.placedClock = Number.NaN;
     this.made = "made";
     if (idle) {
@@ -555,6 +592,10 @@ export class FleetsDirector implements FleetsTakeover {
     if (this.seaGate && this.sea) {
       chart.remove(this.seaGate, this.sea.surface, this.sea.hulls);
       this.sea.dispose();
+    }
+    if (this.farGate && this.far) {
+      chart.remove(this.farGate, this.far.mesh);
+      this.far.dispose();
     }
     if (this.spritesGate && this.sprites) {
       chart.remove(this.spritesGate, this.sprites.mesh);

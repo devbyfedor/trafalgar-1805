@@ -127,12 +127,16 @@ export class Movements {
  * about 7.00 (the British made more sail after bearing up, from about 6.50
  * to 7.30; the sun is held until about 6.50), the forenoon's from then, the
  * approach's from about 11.30 (the British colours; A2's three moments of a
- * ship). Each ship changes at her own minute within a quarter of an hour
- * (`spread`, 0 to 1, hers), as a fleet's ships do. A test value for A3: A4
- * sets the hours with the light of the whole morning.
+ * ship). Each ship changes at her own minute (`spread`, 0 to 1, hers), as a
+ * fleet's ships do: to the forenoon's sails within the half hour from 6.55
+ * to 7.25 (the research's "from about 6.50 to 7.30", after the sun's hold
+ * ends at 6.50), to the approach's colours within twelve minutes. Set in
+ * A4 part 2 with the light of the whole morning (`light.ts`): the drawings
+ * have dawn's light and the forenoon's, so each ship takes the forenoon's
+ * with her new sails, while the chart's own light moves by the clock.
  */
 export function morningState(clock: number, spread: number): MorningState {
-  if (clock < 6.9 + 0.25 * spread) return "dawn";
+  if (clock < 6.92 + 0.5 * spread) return "dawn";
   if (clock < 11.45 + 0.2 * spread) return "forenoon";
   return "approach";
 }

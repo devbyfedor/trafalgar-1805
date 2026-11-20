@@ -363,6 +363,23 @@ export class Chart {
   }
 
   /**
+   * As `setLight`, with the blend adjusted by the caller before it is
+   * applied: scene 3 sets the sun's own place by its clock there, between
+   * two states' (scenes/03-fleets/light.ts).
+   */
+  setLightWith(
+    a: LightId,
+    b: LightId,
+    t: number,
+    adjust: (light: LightBlend) => void,
+  ): void {
+    this.light.set(a, b, t);
+    adjust(this.light);
+    this.terrain.applyLight(this.light);
+    this.sky.applyLight(this.light);
+  }
+
+  /**
    * Points the camera (world km); `fov` is vertical, degrees. The field's
    * detail layer then follows the view frame by frame (TerrainField.focus).
    */

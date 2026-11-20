@@ -35,8 +35,11 @@ export function viewFor(r: Omit<PaintRequest, "job">): {
   if (!look) throw new Error(`no look for ${r.ship}`);
   const sv: ShipView = {
     type: look.type,
-    moment: look.moments[r.state],
-    light: LIGHTS[r.state === "dawn" ? "dawn" : "forenoon"],
+    // ("morning": the forenoon's sails in the dawn's light, until the camera
+    // has risen over the wear: `movements.ts`, `morningState`.)
+    moment: look.moments[r.state === "morning" ? "forenoon" : r.state],
+    light:
+      LIGHTS[r.state === "dawn" || r.state === "morning" ? "dawn" : "forenoon"],
     heading: r.heading,
     look: lookFor(r.heading, r.bearing),
     depression: r.depression,

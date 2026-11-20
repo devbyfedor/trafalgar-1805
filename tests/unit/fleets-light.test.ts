@@ -19,12 +19,23 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 interface Bundle {
   held: number;
   sun: (clock: number) => [number, number];
+  lightAt: number;
+  clockAt: (screens: number) => number;
+  state: (clock: number, spread: number) => string;
 }
 
 async function load(): Promise<Bundle> {
   const entry = `
     import { SUN_HELD_TO, sunAt } from "@/scenes/03-fleets/light";
-    export const bundle = { held: SUN_HELD_TO, sun: sunAt };
+    import { fleetsClock } from "@/scenes/03-fleets/beats";
+    import { FORENOON_LIGHT_AT, morningState } from "@/scenes/03-fleets/movements";
+    export const bundle = {
+      held: SUN_HELD_TO,
+      sun: sunAt,
+      lightAt: FORENOON_LIGHT_AT,
+      clockAt: fleetsClock,
+      state: morningState,
+    };
   `;
   const out = await build({
     stdin: { contents: entry, resolveDir: ROOT, loader: "ts" },
@@ -89,5 +100,39 @@ describe("scene 3's sun by the clock", async () => {
     }
     assert.ok(worstAz <= 0.7, `azimuth ${worstAz.toFixed(3)}° in a minute`);
     assert.ok(worstAlt <= 0.25, `altitude ${worstAlt.toFixed(3)}° in a minute`);
+  });
+});
+
+/**
+ * The drawings' light (A4 part 4, second half, item 3; the owner's decision
+ * of session 58): the dawn's kept until the camera has risen over the wear,
+ * and the change to the forenoon's made at once for every ship while all
+ * are glyphs: at the screens where no ship shows a drawing at 1280×720 (from
+ * 5.8) and at 2560×1440 (5.75 to 5.95), by .claude/s60/glyph-rise.mjs on the
+ * production build of 884089a.
+ */
+describe("scene 3's drawings' light by the clock", async () => {
+  const b = await load();
+
+  test("the change to the forenoon's light falls where every ship is her glyph (screens 5.8 to 5.95)", () => {
+    assert.ok(
+      b.clockAt(5.8) < b.lightAt,
+      `the clock at 5.8: ${b.clockAt(5.8)}`,
+    );
+    assert.ok(
+      b.clockAt(5.95) > b.lightAt,
+      `the clock at 5.95: ${b.clockAt(5.95)}`,
+    );
+  });
+
+  test("the forenoon's sails in the dawn's light from the sails' change to it, every ship", () => {
+    for (const spread of [0, 0.5, 1]) {
+      assert.equal(b.state(6.9, spread), "dawn");
+      assert.equal(b.state(7.45, spread), "morning");
+      assert.equal(b.state(b.lightAt - 1e-6, spread), "morning");
+      assert.equal(b.state(b.lightAt, spread), "forenoon");
+      assert.equal(b.state(11, spread), "forenoon");
+      assert.equal(b.state(11.7, spread), "approach");
+    }
   });
 });

@@ -24,7 +24,13 @@ import type { SpriteState } from "./protocol";
 export const STAGE = { full: 0, noFlags: 1, ink: 2 } as const;
 export const STAGE_COLOUR: readonly number[] = [1, 2, 0];
 
-export const STATES: readonly SpriteState[] = ["dawn", "forenoon", "approach"];
+/** (Four at the most: a key keeps the state in two bits, `unpackKey`.) */
+export const STATES: readonly SpriteState[] = [
+  "dawn",
+  "forenoon",
+  "approach",
+  "morning",
+];
 export const HEADING_STEP = 15;
 export const BEARINGS = 32;
 export const BEARING_STEP = 360 / BEARINGS;

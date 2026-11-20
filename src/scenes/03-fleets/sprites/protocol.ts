@@ -8,7 +8,8 @@
  * on the owner's laptop's class, a typed array a fraction of a millisecond).
  */
 
-export type SpriteState = "dawn" | "forenoon" | "approach";
+/** A ship's moment of the morning: her sails and flags, and the light (`paint.ts`); "morning" is the forenoon's sails in the dawn's light. */
+export type SpriteState = "dawn" | "forenoon" | "approach" | "morning";
 
 export interface PaintRequest {
   job: number;

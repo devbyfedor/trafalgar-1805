@@ -1051,13 +1051,16 @@ export class ShipSprites implements ChartLayer {
 
   /**
    * Asks for a drawing unless it is ready. The frame's own asking (and a
-   * hold's, at a priority under 0) keeps it from eviction this frame and
-   * the next; the plan's ordinary asking ahead marks it the plan's, with
-   * how far ahead (`evict`).
+   * hold's on a ship, at -1e6 and below) keeps it from eviction this frame
+   * and the next; the plan's asking ahead marks it the plan's, with how
+   * far ahead (its priority: `evict`).
    */
   private want(key: number, priority: number): void {
     if (!this.atlas.ok) return;
-    const ahead = this.planning && priority >= 0;
+    // (A hold on a ship asks at -1e6 and below: `prefetchShip`,
+    // `prefetchShipAt`; the plan's own, its first drawings among them,
+    // above.)
+    const ahead = this.planning && priority > -1e6;
     if (this.refused.size > 0) {
       const why = this.refused.get(key);
       if (why !== undefined) {
@@ -1171,6 +1174,7 @@ export class ShipSprites implements ChartLayer {
     lean = false,
     most = 3,
     first = false,
+    firstAt = NEXT_PRIORITY,
   ): void {
     const v = this.scratch;
     const d = this.dir.subVectors(target, eye).normalize();
@@ -1209,7 +1213,7 @@ export class ShipSprites implements ChartLayer {
               v.dep,
               Math.min(v.c0, most),
             ),
-            first ? NEXT_PRIORITY - v.truckPx : 1000 * rank - v.truckPx,
+            first ? firstAt - v.truckPx : 1000 * rank - v.truckPx,
           );
         else this.wantView(i, v, v.dep, 1000 * rank - v.truckPx);
       }
@@ -2827,7 +2831,7 @@ export class ShipSprites implements ChartLayer {
     const ahead = sp.used < this.frameNo - 1;
     const cell =
       this.atlas.take(size) ??
-      this.evict(size, ahead ? sp.far : Number.POSITIVE_INFINITY);
+      this.evict(size, ahead ? sp.far : Number.NEGATIVE_INFINITY);
     if (!cell) {
       this.refuse(sp.key, ahead ? "room" : "cell");
       return true;

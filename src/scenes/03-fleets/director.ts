@@ -89,6 +89,13 @@ const PLAN_POINTS = 8;
 const PLAN_FULL = 2;
 const PLAN_STEP = 0.175;
 const PLAN_BUSY = 90;
+/**
+ * The priority of the nearest points' one main drawing a ship (less is
+ * sooner): after a ship's first drawing that shows nothing (-1e5) and a
+ * close-up's glide's (-5e4), before the frame's own second and third
+ * (minus her size, some -40 to -600; `ShipSprites`).
+ */
+const PLAN_FIRST = -3e4;
 /** The stretch of scroll after the join over which the gates open, screens. */
 const GATES_OPEN = 0.5;
 /**
@@ -685,6 +692,28 @@ export class FleetsDirector implements FleetsTakeover {
         this.aheadState,
         k > PLAN_FULL,
       );
+      // And the nearest points' one main drawing of each ship, before the
+      // frame's own second and third (session 60): at 800 px a second the
+      // eye rounds the Santísima Trinidad's bow in a fifth of a second and
+      // a ship comes into the frame by its near edge already large on the
+      // way back, so only a drawing asked for before she is in the frame
+      // shows in time, and the frame's own asking of four drawings a ship
+      // kept the plan's behind it.
+      if (k <= PLAN_FULL)
+        sprites.prefetchAt(
+          this.aheadEye,
+          this.aheadTarget,
+          fov,
+          k,
+          this.aheadX,
+          this.aheadY,
+          places.heading,
+          this.aheadState,
+          true,
+          3,
+          true,
+          PLAN_FIRST + 1000 * k,
+        );
       // And, for a point within a glide, one drawing of every ship the
       // scroll's own view there shows (of the third size at the largest),
       // before the frame's own second and third of each ship: the glide's

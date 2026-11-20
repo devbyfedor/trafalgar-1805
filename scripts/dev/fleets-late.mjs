@@ -93,6 +93,10 @@ await page.evaluate((late) => {
       const f = window.__fleets;
       const st = f.state();
       rec.late.push({
+        // The page's clock at the late frame and at the one before it: a
+        // step of the making whose own time lies between them is its cause.
+        t,
+        from: rec.last,
         ms: t - rec.last,
         screens: st.screens,
         roadP: st.roadP,
@@ -122,14 +126,24 @@ console.log(
 );
 for (const l of rec.late)
   console.log(
-    `  ${l.ms.toFixed(1)} ms at ${l.screens > 0 ? `${l.screens.toFixed(2)} screens of scene 3 (${l.clock.toFixed(2)} h)` : `scene 2's p ${l.roadP.toFixed(4)}`}; layers made ${l.made}, on ${l.active}, drawings waiting ${l.queued}`,
+    `  ${l.ms.toFixed(1)} ms at ${l.screens > 0 ? `${l.screens.toFixed(2)} screens of scene 3 (${l.clock.toFixed(2)} h)` : `scene 2's p ${l.roadP.toFixed(4)}`} (the page's clock ${l.from.toFixed(0)} to ${l.t.toFixed(0)} ms); layers made ${l.made}, on ${l.active}, drawings waiting ${l.queued}`,
   );
 const made = await page.evaluate(() => ({
   steps: window.__fleets.madeMs?.() ?? [],
   primeMs: window.__fleets.primeMs(),
 }));
+// Each step's main thread's ms, and (builds from session 59 on) the page's
+// clock at its end, with a mark where a late frame's interval holds it.
 console.log(
-  `the layers' making, the main thread's ms a step: ${made.steps.map(([n, ms]) => `${n} ${ms.toFixed(0)}`).join("; ")}; the atlas written in idle slices over ${made.primeMs.toFixed(0)} ms`,
+  `the layers' making, the main thread's ms a step${made.steps.some((s) => s.length > 2) ? " (ended at, by the page's clock; * within a late frame's interval)" : ""}: ${made.steps
+    .map(([n, ms, at]) =>
+      at === undefined
+        ? `${n} ${ms.toFixed(0)}`
+        : `${n} ${ms.toFixed(1)} (${at.toFixed(0)}${rec.late.some((l) => at - ms < l.t && at > l.from - 17) ? " *" : ""})`,
+    )
+    .join(
+      "; ",
+    )}; the atlas written in idle slices over ${made.primeMs.toFixed(0)} ms`,
 );
 if (process.argv[2])
   await writeFile(process.argv[2], JSON.stringify({ buildId, rec }, null, 1));

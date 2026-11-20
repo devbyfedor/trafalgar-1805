@@ -271,7 +271,7 @@ export function fleetsHooks(
     setApproach: (p) => {
       director.approach = p ?? APPROACH_P;
     },
-    madeMs: () => director.makeSteps.map(([name, ms]) => [name, ms]),
+    madeMs: () => director.makeSteps.map(([name, ms, at]) => [name, ms, at]),
     pin: { base: 0, length: FLEETS_LENGTH, interludes: [] },
     beats: FLEETS_BEATS,
     review: REVIEW,

@@ -200,8 +200,8 @@ export class FleetsDirector implements FleetsTakeover {
   active = false;
   /** How long the atlas's writing took in idle slices, ms (0 if the layer wrote it in its frames). */
   primeMs = 0;
-  /** The making's steps as they went, each the main thread's ms in its own task (checks). */
-  readonly makeSteps: [string, number][] = [];
+  /** The making's steps as they went, each the main thread's ms in its own task and the page's clock at its end (checks). */
+  readonly makeSteps: [string, number, number][] = [];
   /** After each frame drawn (the checks' recorder). */
   onFrame: (() => void) | null = null;
 
@@ -689,7 +689,7 @@ export class FleetsDirector implements FleetsTakeover {
     let t0 = performance.now();
     const step = (name: string) => {
       const now = performance.now();
-      this.makeSteps.push([name, now - t0]);
+      this.makeSteps.push([name, now - t0, now]);
       t0 = now;
     };
     const sprites = new ShipSprites(chart.renderer, {
@@ -843,13 +843,34 @@ export class FleetsDirector implements FleetsTakeover {
             else resolve();
           }),
         );
-      // (A budget under a strip's own time: one strip a call.)
-      while (!sprites.atlas.prime(0.02)) {
+      // (A budget under a strip's own time: one strip a call. The first
+      // strip's and the longest later one's main thread's ms are kept for
+      // the checks.)
+      let strips = 0;
+      let longest = 0;
+      let longestAt = 0;
+      for (;;) {
+        const s0 = performance.now();
+        const done = sprites.atlas.prime(0.02);
+        const s1 = performance.now();
+        if (strips === 0)
+          this.makeSteps.push(["the atlas's first strip", s1 - s0, s1]);
+        else if (s1 - s0 > longest) {
+          longest = s1 - s0;
+          longestAt = s1;
+        }
+        strips++;
+        if (done) break;
         await frame();
         if (this.disposed) return;
         // The reader has come into scene 3: the layer goes on in its frames.
         if (this.active) break;
       }
+      this.makeSteps.push([
+        "the atlas's longest strip after it",
+        longest,
+        longestAt,
+      ]);
       this.primeMs = performance.now() - t0;
     }
     this.primed = true;

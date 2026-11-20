@@ -66,7 +66,7 @@ export interface SpriteOptions {
   colour: number;
   /** Latitude of the ships, degrees: real metres per world km. */
   latitude: number;
-  /** Atlas layers (16 MB each). */
+  /** Atlas layers (16 MB each), each a size's own (`atlas.ts`, `layerPlan`). */
   layers: number;
   workers: number;
   /** The main thread's slice for uploads, ms a frame. */

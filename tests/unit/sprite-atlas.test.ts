@@ -31,6 +31,8 @@ interface Atlas {
   restore(): void;
   readonly ok: boolean;
   readonly used: number[];
+  capacity(size: number): number;
+  room(size: number): boolean;
   readonly texture: { sourceTexture: unknown };
 }
 interface Bundle {
@@ -39,11 +41,12 @@ interface Bundle {
   OVER: number;
   WAIT: number;
   SpriteAtlas: new (renderer: unknown, layers: number) => Atlas;
+  layerPlan(layers: number): number[];
 }
 
 const bundled = await build({
   stdin: {
-    contents: `export { ATLAS, CELLS, OVER, WAIT, SpriteAtlas } from "./src/scenes/03-fleets/sprites/atlas";`,
+    contents: `export { ATLAS, CELLS, OVER, WAIT, SpriteAtlas, layerPlan } from "./src/scenes/03-fleets/sprites/atlas";`,
     resolveDir: ROOT,
     loader: "ts",
   },
@@ -133,7 +136,7 @@ const covers = (a: Write, b: Write): boolean =>
 describe("scene 3: the atlas's priming and its uploads never cross", () => {
   test("an upload into a cell not yet primed is refused and writes nothing", () => {
     const { renderer, writes } = stand();
-    const atlas = new S.SpriteAtlas(renderer, 2);
+    const atlas = new S.SpriteAtlas(renderer, 6);
     const cell = atlas.take(3);
     assert.ok(cell);
     assert.equal(atlas.written(cell), false);
@@ -146,9 +149,9 @@ describe("scene 3: the atlas's priming and its uploads never cross", () => {
 
   test("primed in pieces, with uploads between: no drawing is ever wiped", () => {
     const { renderer, writes } = stand();
-    const layers = 3;
+    const layers = 6;
     const atlas = new S.SpriteAtlas(renderer, layers);
-    // A cell of each of three sizes (one layer each), the largest first.
+    // A cell of each of three sizes (each in its size's own layers), the largest first.
     const cells = [3, 1, 0].map((size) => {
       const cell = atlas.take(size);
       assert.ok(cell);
@@ -238,7 +241,7 @@ describe("scene 3: the atlas's priming and its uploads never cross", () => {
 
   test("a lost context restored: a new texture, every cell free, primed anew (review 1.1)", () => {
     const { renderer, writes, made } = stand();
-    const atlas = new S.SpriteAtlas(renderer, 2);
+    const atlas = new S.SpriteAtlas(renderer, 4);
     assert.equal(atlas.ok, true);
     assert.equal(atlas.texture.sourceTexture, made[0]);
     while (!atlas.prime(1000));
@@ -262,7 +265,60 @@ describe("scene 3: the atlas's priming and its uploads never cross", () => {
     assert.equal(atlas.upload(c, ink(50, 40), 50, 40), S.WAIT);
     assert.equal(writes.length, before);
     while (!atlas.prime(1000));
-    assert.equal(writes.length - before, (S.ATLAS / 128) * 2);
+    assert.equal(writes.length - before, (S.ATLAS / 128) * 4);
     assert.ok(atlas.upload(c, ink(50, 40), 50, 40) >= 0);
+  });
+});
+
+describe("scene 3: the atlas's layers belong to their sizes (review 1.2)", () => {
+  test("the plan: one layer a size, the rest to the largest two in turn", () => {
+    assert.deepEqual(S.layerPlan(6), [0, 1, 2, 2, 3, 3]);
+    assert.deepEqual(S.layerPlan(4), [0, 1, 2, 3]);
+    assert.deepEqual(S.layerPlan(5), [0, 1, 2, 3, 3]);
+    assert.deepEqual(S.layerPlan(8), [0, 1, 2, 2, 2, 3, 3, 3]);
+    // Fewer layers than sizes: the smallest sizes first.
+    assert.deepEqual(S.layerPlan(1), [0]);
+  });
+
+  test("six layers hold 408, 96, 48 and 12 drawings, whatever was taken first", () => {
+    const sizes = [0, 1, 2, 3];
+    const a = new S.SpriteAtlas(stand().renderer, 6);
+    assert.deepEqual(
+      sizes.map((s) => a.capacity(s)),
+      [408, 96, 48, 12],
+    );
+    // The smallest size takes all it has; no other size loses a cell by it.
+    const small: Cell[] = [];
+    for (let c = a.take(0); c; c = a.take(0)) small.push(c);
+    assert.equal(small.length, 408);
+    assert.equal(a.room(0), false);
+    assert.deepEqual(
+      sizes.map((s) => a.capacity(s)),
+      [408, 96, 48, 12],
+    );
+    const large: Cell[] = [];
+    for (let c = a.take(3); c; c = a.take(3)) large.push(c);
+    assert.equal(large.length, 12);
+    // The same cells in the same order when the sizes come the other way round.
+    const b = new S.SpriteAtlas(stand().renderer, 6);
+    const largeB: Cell[] = [];
+    for (let c = b.take(3); c; c = b.take(3)) largeB.push(c);
+    const smallB: Cell[] = [];
+    for (let c = b.take(0); c; c = b.take(0)) smallB.push(c);
+    const at = (c: Cell) => [c.size, c.layer, c.x, c.y];
+    assert.deepEqual(largeB.map(at), large.map(at));
+    assert.deepEqual(smallB.map(at), small.map(at));
+    // A size's cells: its first layer's top left first, no two alike, none over the edge.
+    assert.deepEqual(at(large[0]), [3, 4, 0, 0]);
+    assert.deepEqual(at(large[6]), [3, 5, 0, 0]);
+    const all = [...small, ...large];
+    assert.equal(new Set(all.map((c) => at(c).join())).size, all.length);
+    for (const c of all) {
+      assert.ok(c.x + S.CELLS[c.size].w <= S.ATLAS);
+      assert.ok(c.y + S.CELLS[c.size].h <= S.ATLAS);
+    }
+    // A cell given back is the next one taken.
+    a.give(large[5]);
+    assert.deepEqual(at(a.take(3) as Cell), at(large[5]));
   });
 });

@@ -9,10 +9,13 @@ import { ATLAS, CELLS } from "./cells";
  * (`look/draw.ts`, `frameOf`), which at every look, state, heading,
  * depression and bearing takes at most 0.78 of the cell's width and 0.88
  * of its height (tests/unit/sprite-cells.test.ts), so a drawing always
- * fits and a cell is freed and reused whole. A layer is given to a
- * size when that size first needs room, so only the layers in use cost
- * memory... once allocated: the texture's storage is fixed at its making
- * (`texStorage3D`), and that is the video memory reported (`bytes`).
+ * fits and a cell is freed and reused whole. Each layer belongs to one
+ * size from the start (`layerPlan`: of six, one for 48 px, one for 96,
+ * two for 192 and two for 432), so the atlas's layout is the same
+ * whatever the reader did before, and a size that fills up gives up its
+ * own oldest drawing, never another size's room (review 1.2). The
+ * texture's storage is fixed at its making (`texStorage3D`), and that is
+ * the video memory reported (`bytes`).
  *
  * Drawings arrive as premultiplied RGBA bytes from the painters' workers
  * and go up with `texSubImage3D` as they are, never flipped; the page calls
@@ -26,6 +29,24 @@ const PRIME_ROWS = 128;
 /** `upload`'s answers when nothing was written: the drawing is over its cell; the cell is not yet primed. */
 export const OVER = -1;
 export const WAIT = -2;
+
+/**
+ * The size each layer holds: the first layers one to a size, smallest
+ * first (with fewer layers than sizes, the largest sizes have none); the
+ * layers beyond go to the largest size and the one below it in turn, for
+ * their cells are the fewest (6 and 24 a layer, against 96 and 408). Six
+ * layers: 48, 96, 192, 192, 432, 432 px, which holds 408, 96, 48 and 12
+ * drawings: the layout session 51's passes ended in and were measured on.
+ */
+export function layerPlan(layers: number): number[] {
+  const last = CELLS.length - 1;
+  const plan: number[] = [];
+  for (let i = 0; i < layers; i++)
+    plan.push(
+      i < CELLS.length ? i : (i - CELLS.length) % 2 === 0 ? last : last - 1,
+    );
+  return plan.sort((a, b) => a - b);
+}
 
 export interface Cell {
   id: number;
@@ -60,10 +81,35 @@ export class SpriteAtlas {
     const gl = renderer.getContext() as WebGL2RenderingContext;
     this.gl = gl;
     this.texture = new ExternalTexture(null);
-    this.layerSize = new Array(layers).fill(-1);
+    this.layerSize = layerPlan(layers);
     this.free = CELLS.map(() => []);
     this.used = CELLS.map(() => 0);
+    // Every cell of every layer, once: a size's cells in its layers' order.
+    for (let layer = 0; layer < layers; layer++) {
+      const size = this.layerSize[layer];
+      const c = CELLS[size];
+      const cols = Math.floor(ATLAS / c.w);
+      const rows = Math.floor(ATLAS / c.h);
+      for (let r = 0; r < rows; r++)
+        for (let q = 0; q < cols; q++)
+          this.cells.push({
+            id: this.cells.length,
+            size,
+            layer,
+            x: q * c.w,
+            y: r * c.h,
+          });
+    }
+    this.freeAll();
     this.make();
+  }
+
+  /** Every cell free: taken from a size's first layer first, from its top left. */
+  private freeAll(): void {
+    for (const list of this.free) list.length = 0;
+    for (let i = this.cells.length - 1; i >= 0; i--)
+      this.free[this.cells[i].size].push(this.cells[i]);
+    this.used.fill(0);
   }
 
   /**
@@ -111,10 +157,7 @@ export class SpriteAtlas {
     this.make();
     this.primed = 0;
     this.zeros = null;
-    this.layerSize.fill(-1);
-    for (const list of this.free) list.length = 0;
-    this.used.fill(0);
-    this.cells.length = 0;
+    this.freeAll();
   }
 
   /** Strips written by `prime`, in order: layer by layer, top down. */
@@ -186,43 +229,21 @@ export class SpriteAtlas {
     return ATLAS * ATLAS * 4 * this.layers;
   }
 
-  get layersInUse(): number {
-    return this.layerSize.filter((s) => s >= 0).length;
+  /** The cells a size has in all (free or not). */
+  capacity(size: number): number {
+    return this.free[size].length + this.used[size];
   }
 
-  /** A free cell for a drawing of this size, or null if the atlas is full for it. */
+  /** A free cell for a drawing of this size, or null if its layers are full. */
   take(size: number): Cell | null {
-    let list = this.free[size];
-    if (!list.length) {
-      const layer = this.layerSize.indexOf(-1);
-      if (layer < 0) return null;
-      this.layerSize[layer] = size;
-      const c = CELLS[size];
-      const cols = Math.floor(ATLAS / c.w);
-      const rows = Math.floor(ATLAS / c.h);
-      // Pushed in reverse, so cells are taken from the layer's top left.
-      for (let r = rows - 1; r >= 0; r--)
-        for (let q = cols - 1; q >= 0; q--) {
-          const cell: Cell = {
-            id: this.cells.length,
-            size,
-            layer,
-            x: q * c.w,
-            y: r * c.h,
-          };
-          this.cells.push(cell);
-          list.push(cell);
-        }
-      list = this.free[size];
-    }
-    const cell = list.pop() ?? null;
+    const cell = this.free[size].pop() ?? null;
     if (cell) this.used[size]++;
     return cell;
   }
 
-  /** Is a cell of this size to be had without giving one up: a free one, or a layer not yet given to a size? */
+  /** Is a cell of this size to be had without giving one up? */
   room(size: number): boolean {
-    return this.free[size].length > 0 || this.layerSize.includes(-1);
+    return this.free[size].length > 0;
   }
 
   give(cell: Cell): void {

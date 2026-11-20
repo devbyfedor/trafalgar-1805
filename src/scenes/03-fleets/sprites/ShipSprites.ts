@@ -47,7 +47,10 @@ import type { PaintReply, SpriteState } from "./protocol";
  * large enough: the drawing comes in over the glyph, then the glyph goes
  * out under it (`glyphAlpha`), so at no frame is neither there. A change of
  * the eye's depression step crosses the same way, the new over the old,
- * then the old out under the new.
+ * then the old out under the new; and so does a change of her heading's
+ * step (15°: the side the sun and the wind come from) and of her hour (the
+ * sails, the flags and the light of dawn, of the forenoon, of the approach:
+ * `setState`, `setShipState`), each ship in her own time (review 1.15).
  */
 
 export interface SpriteShip {
@@ -175,7 +178,13 @@ const GROW_JERK = 0.03 * 3600;
 const GROW_FAST = 1.5;
 const FINE_RATE = 20;
 /** The id of a ship's held choice (`update`): never a key, never a step's. */
-const HELD = -1000;
+const HELD = -100000;
+/**
+ * How far past the edge between two steps of her heading (7.5° from a
+ * step's own heading) she must be before she takes the next step's
+ * drawings: a heading that wavers at an edge does not cross to and fro.
+ */
+const HEADING_HOLD = 1.5;
 /** Scene 2's glyph cell (glyphs/atlas.ts, FOOT): its waterline over the cell's foot, in cell heights. */
 const GLYPH_FOOT = 1 / 12;
 
@@ -334,6 +343,18 @@ export class ShipSprites implements ChartLayer {
   /** The depression step each ship's drawing shows, the one it leaves, and the crossing (0 to 2). */
   private readonly depShown: Int32Array;
   /**
+   * The step of her heading and the hour her drawings show (-1: none yet),
+   * and the hour she is to show: each change waits for the crossing before
+   * it and then crosses itself, the new over the old (review 1.15: before,
+   * the drawings of a new heading's step replaced the old in one frame, and
+   * the hour was the layer's, set once).
+   */
+  private readonly hdgShown: Int32Array;
+  private readonly stateShown: Int32Array;
+  private readonly stateWant: Int32Array;
+  /** While a plan ahead is asked for (`prefetch`): keys take the hour each ship is to show, not the one she shows. */
+  private planning = false;
+  /**
    * What each ship shows: the coarse mix at her depression step (its id the
    * step's, negative) or one drawing at her own bearing (its key); the
    * last frame's drawings and weights, and the ones fading out under a new
@@ -431,7 +452,7 @@ export class ShipSprites implements ChartLayer {
   private wasComplete = false;
   private readonly v3 = new Vector3();
   private readonly dir = new Vector3();
-  private readonly stateIndex: number;
+  private stateIndex: number;
   private readonly mPerKm: number;
   private frameNo = 0;
   private lastTime = -1;
@@ -463,6 +484,9 @@ export class ShipSprites implements ChartLayer {
     this.truckM = new Float32Array(MAX_SHIPS);
     this.scaleOf = new Float32Array(MAX_SHIPS).fill(1);
     this.depShown = new Int32Array(MAX_SHIPS).fill(-1);
+    this.hdgShown = new Int32Array(MAX_SHIPS).fill(-1);
+    this.stateShown = new Int32Array(MAX_SHIPS).fill(-1);
+    this.stateWant = new Int32Array(MAX_SHIPS).fill(this.stateIndex);
     this.shownId = new Float64Array(MAX_SHIPS).fill(Number.NaN);
     this.curRefs = new Array(MAX_SHIPS * 4).fill(null);
     this.curW = new Float32Array(MAX_SHIPS * 4);
@@ -618,6 +642,21 @@ export class ShipSprites implements ChartLayer {
       this.topOf[i] = glyphs.atlas.extents.get(types[i])?.top ?? 0.8;
   }
 
+  /**
+   * The hour every ship is to show (her sails, flags and light): each
+   * crosses to it in her own time, the new drawings over the old, once they
+   * are ready; until then she keeps what she shows.
+   */
+  setState(state: SpriteState): void {
+    this.stateIndex = STATES.indexOf(state);
+    this.stateWant.fill(this.stateIndex);
+  }
+
+  /** The hour ship i is to show (a fleet's ships do not change their sails in one moment). */
+  setShipState(i: number, state: SpriteState): void {
+    this.stateWant[i] = STATES.indexOf(state);
+  }
+
   /** Moves ship i (world km, heading degrees). */
   place(i: number, x: number, y: number, heading: number): void {
     const s = this.ships[i];
@@ -689,9 +728,10 @@ export class ShipSprites implements ChartLayer {
     dep: number,
     size: number,
   ): number {
+    const shown = this.stateShown[i];
     return packKey(
       this.lookOf[i],
-      this.stateIndex,
+      this.planning || shown < 0 ? this.stateWant[i] : shown,
       hdg,
       bearing,
       dep,
@@ -762,6 +802,7 @@ export class ShipSprites implements ChartLayer {
     const half = Math.atan(Math.tan((fov * DEG) / 2) * Math.hypot(1, aspect));
     const cosMax = Math.cos(Math.min(Math.PI / 2, half + 10 * DEG));
     const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
+    this.planning = true;
     for (let i = 0; i < this.ships.length; i++) {
       if (this.lookOf[i] < 0) continue;
       const sh = this.ships[i];
@@ -774,6 +815,7 @@ export class ShipSprites implements ChartLayer {
       if (v.truckPx < this.options.handover[0] * 0.8) continue;
       this.wantView(i, v, v.dep, 1000 * rank - v.truckPx);
     }
+    this.planning = false;
   }
 
   /** Asks first of all for ship i's drawings as an eye at `eye` (world km, `fov`) will see her. */
@@ -781,8 +823,10 @@ export class ShipSprites implements ChartLayer {
     const v = this.scratch;
     const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
     this.viewOf(i, eye, pxPerRadian, null, v);
+    this.planning = true;
     this.wantView(i, v, v.dep, -1e6);
     this.want(this.fineKey(i, v, v.dep), -2e6);
+    this.planning = false;
     this.focusShip = i;
   }
 
@@ -848,6 +892,8 @@ export class ShipSprites implements ChartLayer {
     this.glyphAlpha.fill(1);
     this.glyphShown.fill(1);
     this.depShown.fill(-1);
+    this.hdgShown.fill(-1);
+    this.stateShown.fill(-1);
     this.shownId.fill(Number.NaN);
     this.curRefs.fill(null);
     this.oldRefs.fill(null);
@@ -916,6 +962,8 @@ export class ShipSprites implements ChartLayer {
         this.gRatio[i] = Number.NaN;
         this.shownId[i] = Number.NaN;
         this.fade[i] = 2;
+        this.hdgShown[i] = -1;
+        this.stateShown[i] = -1;
         continue;
       }
       // Her glyph this frame, as her drawing takes its scale and place:
@@ -1001,6 +1049,33 @@ export class ShipSprites implements ChartLayer {
         if (Math.abs(v.depression - mid) > 0.6) this.depShown[i] = v.dep;
       }
       const dep = this.depShown[i];
+      // Her heading's step and her hour (review 1.15): what she shows is
+      // kept until the crossing before it is done and, for the
+      // heading, until she is well into the next step; then her view takes
+      // the new one, whose drawings cross over the old once they are ready
+      // (the choice's id below holds both). At rest, and while she shows
+      // nothing, the view's own at once.
+      const hdgOwn = v.hdg;
+      const fresh = this.drawAlpha[i] <= 0.001;
+      const hs = this.hdgShown[i];
+      if (hs < 0 || rest || fresh || i === this.focusShip)
+        this.hdgShown[i] = hdgOwn;
+      else if (hdgOwn !== hs && this.fade[i] >= 2) {
+        const off = Math.abs(
+          ((((this.ships[i].heading - hs * HEADING_STEP) % 360) + 540) % 360) -
+            180,
+        );
+        if (off > HEADING_STEP / 2 + HEADING_HOLD) this.hdgShown[i] = hdgOwn;
+      }
+      v.hdg = this.hdgShown[i];
+      const ss = this.stateShown[i];
+      if (
+        ss < 0 ||
+        rest ||
+        fresh ||
+        (ss !== this.stateWant[i] && this.fade[i] >= 2)
+      )
+        this.stateShown[i] = this.stateWant[i];
       // How fast her bearing turns (the eye passing her), degrees a second.
       const lb = this.lastBearing[i];
       if (dt > 0 && !Number.isNaN(lb)) {
@@ -1028,13 +1103,22 @@ export class ShipSprites implements ChartLayer {
           : false;
       const from = yielded ? hA * 0.55 : hA;
       const big = own >= from * 0.8;
-      if (big) this.wantView(i, v, dep, -own);
+      if (big) {
+        this.wantView(i, v, dep, -own);
+        // The step her heading is coming to, asked for behind this one's.
+        if (hdgOwn !== v.hdg) {
+          v.hdg = hdgOwn;
+          this.wantView(i, v, dep, 40 - own);
+          v.hdg = this.hdgShown[i];
+        }
+      }
       // What she can show: one drawing at her own bearing when she is large
       // and seen steadily (or flown to); else the coarse mix; else, while
       // her new bearing is drawn, what she showed last frame.
       let refs = this.refs;
       let w = this.w4;
-      let id = -1 - dep;
+      // The coarse mix's id: its depression step, her heading's step and her hour.
+      let id = -1 - (dep + 8 * (v.hdg + 32 * this.stateShown[i]));
       let ready = false;
       const focus = i === this.focusShip;
       if (
@@ -1075,6 +1159,30 @@ export class ShipSprites implements ChartLayer {
         w = this.w4;
         id = HELD;
         ready = true;
+      }
+      // One crossing at a time (review 1.15): a new choice waits until the
+      // crossing under way is done, she keeping what she shows meanwhile (a
+      // third of a second at most). Cut short, a crossing let go in one
+      // frame of what it was crossing from, and of half of what was coming
+      // in: a ship that turns, or an eye that goes round her, brings a new
+      // choice every few frames. Not the fly-to's ship: she shows the
+      // glide's end's drawing the frame it is ready.
+      if (
+        ready &&
+        !rest &&
+        !focus &&
+        this.fade[i] < 2 &&
+        id !== this.shownId[i] &&
+        !Number.isNaN(this.shownId[i]) &&
+        this.kept(i)
+      ) {
+        for (let k = 0; k < 4; k++) {
+          this.refs[k] = this.curRefs[i * 4 + k];
+          this.w4[k] = this.curW[i * 4 + k];
+        }
+        refs = this.refs;
+        w = this.w4;
+        id = this.shownId[i];
       }
       const want = ready && own >= from ? 1 : 0;
       const da = this.drawAlpha[i];
@@ -1306,6 +1414,18 @@ export class ShipSprites implements ChartLayer {
     return p;
   }
 
+  /** Is every drawing she showed last frame still on the GPU? */
+  private kept(i: number): boolean {
+    let any = false;
+    for (let k = 0; k < 4; k++) {
+      const sp = this.curRefs[i * 4 + k];
+      if (!sp || this.curW[i * 4 + k] <= 0) continue;
+      if (!sp.cell || !sp.ready) return false;
+      any = true;
+    }
+    return any;
+  }
+
   /**
    * Can she keep what she showed last frame: every drawing of it still on
    * the GPU, and the nearest of them within three coarse bins of her bearing?
@@ -1331,7 +1451,10 @@ export class ShipSprites implements ChartLayer {
     const v = this.scratch;
     const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
     this.viewOf(i, eye, pxPerRadian, null, v);
-    return this.fineKey(i, v, v.dep);
+    this.planning = true;
+    const key = this.fineKey(i, v, v.dep);
+    this.planning = false;
+    return key;
   }
 
   /** Is this drawing on the GPU? */

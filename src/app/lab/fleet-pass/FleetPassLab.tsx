@@ -268,6 +268,17 @@ export function FleetPassLab() {
         const n = fleet.ids.length;
         const recStride = REC_HEAD + n * REC_SHIP;
 
+        // A ship moved: her drawing, her glyph and her water together.
+        const moveShip = (i: number, x: number, y: number, heading: number) => {
+          sprites?.place(i, x, y, heading);
+          if (!sprites) {
+            fleet.sprites[i].x = x;
+            fleet.sprites[i].y = y;
+            fleet.sprites[i].heading = heading;
+          }
+          glyphs.place(i, x, y, heading);
+          sea?.place(i, x, y, heading);
+        };
         // A place on the flight given by a measurement (`shimmer`), not the scroll.
         let forcedP: number | null = null;
         // Frames kept by `keep` for `differ`.
@@ -750,6 +761,123 @@ export function FleetPassLab() {
             free.on = true;
             return true;
           },
+          turn: (id, heading) => {
+            const i = fleet.ids.indexOf(id);
+            if (i < 0) return false;
+            moveShip(i, fleet.sprites[i].x, fleet.sprites[i].y, heading);
+            return true;
+          },
+          setState: (to, id) => {
+            if (!sprites) return;
+            if (id === undefined) sprites.setState(to);
+            else sprites.setShipState(sprites.indexOf(id), to);
+          },
+          crossing: async (id, change, frames = 150) => {
+            if (!sprites) return null;
+            const i = sprites.indexOf(id);
+            if (i < 0) return null;
+            const gl = chart.renderer.getContext() as WebGL2RenderingContext;
+            const h = gl.drawingBufferHeight;
+            const w = gl.drawingBufferWidth;
+            const sh = fleet.sprites[i];
+            const was = held;
+            held = true;
+            let time = gsap.ticker.time;
+            const steps: number[] = [];
+            const glyph: number[] = [];
+            const shown: number[] = [];
+            let box: [number, number, number, number] | null = null;
+            let first: Uint8Array | null = null;
+            let prev: Uint8Array | null = null;
+            const differ = (a: Uint8Array, b: Uint8Array) => {
+              let sum = 0;
+              for (let o = 0; o < a.length; o += 4)
+                sum +=
+                  Math.abs(a[o] - b[o]) +
+                  Math.abs(a[o + 1] - b[o + 1]) +
+                  Math.abs(a[o + 2] - b[o + 2]);
+              return sum / ((a.length / 4) * 3);
+            };
+            try {
+              if (change.turn) moveShip(i, sh.x, sh.y, change.turn[0]);
+              // Settled first: everything her view wants on the GPU and shown.
+              for (let k = 0; k < 900; k++) {
+                time += 1 / 60;
+                draw(time);
+                await nextFrame();
+                const s = sprites.stats;
+                if (
+                  k > 30 &&
+                  s.queued === 0 &&
+                  s.inFlight === 0 &&
+                  sprites.pool.done.length === 0 &&
+                  sprites.drawAlpha[i] >= 0.999
+                )
+                  break;
+              }
+              for (let k = 0; k < frames; k++) {
+                if (k === 10 && change.state)
+                  sprites.setShipState(i, change.state);
+                if (k === 10 && change.clear) sprites.clear();
+                if (change.turn) {
+                  const u = Math.min(1, Math.max(0, (k - 10) / change.turn[2]));
+                  moveShip(
+                    i,
+                    sh.x,
+                    sh.y,
+                    change.turn[0] + (change.turn[1] - change.turn[0]) * u,
+                  );
+                }
+                time += 1 / 60;
+                draw(time);
+                if (!box) {
+                  const truck = Math.max(8, sprites.dispTruck[i]);
+                  const x0 = Math.max(
+                    0,
+                    Math.round(sprites.dispX[i] - 0.6 * truck),
+                  );
+                  const x1 = Math.min(
+                    w - 1,
+                    Math.round(sprites.dispX[i] + 0.6 * truck),
+                  );
+                  const y0 = Math.max(
+                    0,
+                    Math.round(sprites.dispY[i] - 1.05 * truck),
+                  );
+                  const y1 = Math.min(
+                    h - 1,
+                    Math.round(sprites.dispY[i] + 0.1 * truck),
+                  );
+                  box = [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
+                }
+                const cur = new Uint8Array(box[2] * box[3] * 4);
+                gl.readPixels(
+                  box[0],
+                  h - box[1] - box[3],
+                  box[2],
+                  box[3],
+                  gl.RGBA,
+                  gl.UNSIGNED_BYTE,
+                  cur,
+                );
+                if (prev) steps.push(differ(prev, cur));
+                glyph.push(glyphs.drawn.alpha[i] * sprites.glyphAlpha[i]);
+                shown.push(sprites.drawnAlpha[i]);
+                first ??= cur;
+                prev = cur;
+                await nextFrame();
+              }
+            } finally {
+              held = was;
+            }
+            return {
+              steps,
+              glyph,
+              shown,
+              total: first && prev ? differ(first, prev) : 0,
+              box: box ?? [0, 0, 0, 0],
+            };
+          },
           pixels: (blind = false) => {
             if (!sprites) return [];
             const gl = chart.renderer.getContext() as WebGL2RenderingContext;
@@ -998,6 +1126,38 @@ declare global {
        * the layer in both, to see the check fail.
        */
       pixels: (blind?: boolean) => PixelRow[];
+      /** A ship's heading set (her drawing, her glyph and her water). False for an unknown ship. */
+      turn: (id: string, heading: number) => boolean;
+      /** The hour every ship is to show, or one ship (`ShipSprites.setState`, `setShipState`). */
+      setState: (to: "dawn" | "forenoon" | "approach", id?: string) => void;
+      /**
+       * A change made to one ship with the eye still (review 1.15, and the
+       * late drawing's glyph), frame by frame: the frames are drawn a
+       * sixtieth of a second apart, the change begins at the tenth (her
+       * hour set; her heading turned evenly from `turn[0]` to `turn[1]`
+       * over `turn[2]` frames; every drawing forgotten, so hers comes
+       * late), and her box is read back each frame. `steps`: the mean
+       * difference of a colour's channel from the frame before, levels of
+       * 255; `total`: the same between the first frame and the last;
+       * `glyph`: her glyph's opacity as it shows; `shown`: how far her
+       * drawing shows. A change without a step has no frame that carries
+       * most of `total`.
+       */
+      crossing: (
+        id: string,
+        change: {
+          state?: "dawn" | "forenoon" | "approach";
+          turn?: [number, number, number];
+          clear?: boolean;
+        },
+        frames?: number,
+      ) => Promise<null | {
+        steps: number[];
+        glyph: number[];
+        shown: number[];
+        total: number;
+        box: [number, number, number, number];
+      }>;
       view: (id: string) => {
         dep: number;
         depression: number;

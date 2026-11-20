@@ -248,6 +248,15 @@ export class EngravedSea implements ChartLayer {
     this.sprites = sprites;
   }
 
+  /** Moves ship i (world km, heading degrees), as the drawings' layer's `place`. */
+  place(i: number, x: number, y: number, heading: number): void {
+    const s = this.ships[i];
+    if (!s) return;
+    s.x = x;
+    s.y = y;
+    s.heading = heading;
+  }
+
   update(frame: FrameInfo): void {
     const z = frame.eye.z;
     const strength = 1 - smooth(BAND[0], BAND[1], z);

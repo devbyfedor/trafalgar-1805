@@ -471,7 +471,8 @@ async function stopFrames() {
     await new Promise((r) => requestAnimationFrame(r));
   const within = (e) => e.start >= rec.t0 && e.start <= rec.t1;
   return {
-    frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu]),
+    // (With each frame's time and the page's scroll then: `screenAtOf`.)
+    frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu, f.start, f.y]),
     longTasks: rec.longTasks.filter(within),
     loafs: rec.loafs.filter(within),
   };
@@ -698,8 +699,35 @@ function pathJerks(rec) {
   return worst;
 }
 
-function analyse(rec, dpr) {
+/**
+ * The scene's screen at a time of the page's clock, by the page's own
+ * frames and their scroll (`stopFrames`): for saying where in the scroll a
+ * frame of the ships' record was drawn (`y00`: the scroll of screen 0).
+ */
+const screenAtOf = (run, y00, vh) => {
+  const fs = run.frames;
+  return (t) => {
+    if (!fs.length) return Number.NaN;
+    let lo = 0;
+    let hi = fs.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (fs[mid][3] < t) lo = mid + 1;
+      else hi = mid;
+    }
+    return (fs[lo][4] - y00) / vh;
+  };
+};
+
+/**
+ * `at`: the ships' ids and the screen of a frame's time (`screenAtOf`), so
+ * the large ships shown as their glyphs and the jerks of size are named by
+ * ship and by screen (session 58 had their counts and not where).
+ */
+function analyse(rec, dpr, at0 = null) {
   const { frames, stride, head, ship, data } = rec;
+  const screenOf = (k) => (at0 ? at0.screenAt(data[k * stride]) : Number.NaN);
+  const idOf = (i) => at0?.ids[i] ?? String(i);
   if (ship < 11)
     throw new Error(
       "the lab's record has no column for what is really drawn (an older build?)",
@@ -746,21 +774,54 @@ function analyse(rec, dpr) {
     }
   }
   const asGlyph = { shipFrames: 0, longest: 0, large: 0 };
+  // The same by ship (her frames as a glyph, her longest run, the screens
+  // between which, her truck then) and by half a screen of the scroll.
+  const glyphShips = [];
+  const glyphScreens = new Map();
   for (let i = 0; i < n; i++) {
     let run = 0;
+    const own = {
+      ship: idOf(i),
+      frames: 0,
+      large: 0,
+      longest: 0,
+      from: Number.POSITIVE_INFINITY,
+      to: Number.NEGATIVE_INFINITY,
+      truckLeast: Number.POSITIVE_INFINITY,
+      truckMost: 0,
+    };
     for (let k = 0; k < frames; k++) {
       if (!at(k, i, 8) || at(k, i, 7) < 40) {
         run = 0;
         continue;
       }
       asGlyph.large++;
+      own.large++;
+      const screen = screenOf(k);
+      const bin = Math.floor(screen * 2) / 2;
+      const b = glyphScreens.get(bin) ?? [0, 0];
+      glyphScreens.set(bin, b);
+      b[0]++;
       if (at(k, i, 10) < 0.5) {
         asGlyph.shipFrames++;
         run++;
         asGlyph.longest = Math.max(asGlyph.longest, run);
+        b[1]++;
+        own.frames++;
+        own.longest = Math.max(own.longest, run);
+        own.from = Math.min(own.from, screen);
+        own.to = Math.max(own.to, screen);
+        own.truckLeast = Math.min(own.truckLeast, at(k, i, 7));
+        own.truckMost = Math.max(own.truckMost, at(k, i, 7));
       } else run = 0;
     }
+    if (own.frames) glyphShips.push(own);
   }
+  glyphShips.sort((a, b) => b.frames - a.frames);
+  asGlyph.ships = glyphShips;
+  asGlyph.screens = [...glyphScreens.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([screen, [large, glyph]]) => ({ screen, large, glyph }));
   for (let i = 0; i < n; i++) {
     for (let k = 1; k < frames; k++) {
       const inF = at(k, i, 8);
@@ -821,6 +882,8 @@ function analyse(rec, dpr) {
           const step = {
             frame: k,
             ship: i,
+            id: idOf(i),
+            screen: Number(screenOf(k).toFixed(3)),
             size: Number(size.toFixed(3)),
             truck: Math.round(h),
             own: Math.round(at(k, i, 7)),
@@ -893,6 +956,10 @@ if (MODES.has("scroll")) {
       };
     },
   );
+  // For naming ships and screens in the pass's findings (the site's hooks
+  // have the ids; the lab's record is named by index).
+  const shipIds = await page.evaluate(() => window.__pass.ids ?? []);
+  const y00 = await page.evaluate(() => window.__pass.scrollFor(0));
   console.log(
     `\nscroll: the wheel through Lenis from p ${from} to ${to} (${((y1 - y0) / vh).toFixed(2)} screens) and back`,
   );
@@ -974,7 +1041,10 @@ if (MODES.has("scroll")) {
           ...(window.__pass.sprites ?? {}),
         }));
         doing = "reckoning the pass";
-        const a2 = analyse(ships, dpr);
+        const a2 = analyse(ships, dpr, {
+          ids: shipIds,
+          screenAt: screenAtOf(run, y00, vh),
+        });
         const paths = MORNING ? pathJerks(ships) : null;
         const gained = (key) => (sp[key] ?? 0) - (sp0[key] ?? 0);
         const pass = {
@@ -1016,6 +1086,44 @@ if (MODES.has("scroll")) {
         if (MORNING && a2.queue.known)
           console.log(
             `     the workers: ${pass.drawn} drawings asked for and drawn in the pass (${(pass.drawn / secs).toFixed(0)} a second; a drawing ${(pass.workMs / Math.max(1, pass.drawn)).toFixed(1)} ms of a worker); at most ${a2.queue.most} waiting or being drawn at once; some waiting in ${a2.queue.frames} of ${a2.frames} frames, the longest run ${a2.queue.longest} frames (${((a2.queue.longest * 1000) / 60).toFixed(0)} ms); ships large enough for a drawing (40 device px) shown as their glyph alone: ${a2.asGlyph.shipFrames} of ${a2.asGlyph.large} ship-frames, the longest ${a2.asGlyph.longest} frames (${((a2.asGlyph.longest * 1000) / 60).toFixed(0)} ms)`,
+          );
+        // The atlas's cells by the drawings' size (builds from session 59
+        // on): given up and refused in this pass, and the most in use at
+        // once since the page loaded.
+        if (Array.isArray(sp.cellsMost)) {
+          const of = (key) =>
+            DRAWN_PX.map((_, k) => (sp[key]?.[k] ?? 0) - (sp0[key]?.[k] ?? 0));
+          row.cells = {
+            most: sp.cellsMost,
+            evicted: of("evictedOf"),
+            noCell: of("noCellOf"),
+          };
+          console.log(
+            `     the atlas's cells by size (${DRAWN_PX.join("/")} px): the most in use since the page loaded ${sp.cellsMost.join("/")}; given up in this pass ${row.cells.evicted.join("/")}; refused for want of a cell ${row.cells.noCell.join("/")}`,
+          );
+        }
+        if (MORNING && a2.asGlyph.shipFrames) {
+          console.log(
+            `     as glyphs, by ship (frames of her large ones, her longest run, between screens, her truck device px): ${a2.asGlyph.ships
+              .slice(0, 14)
+              .map(
+                (g) =>
+                  `${g.ship} ${g.frames}/${g.large} (${g.longest}; ${g.from.toFixed(2)}-${g.to.toFixed(2)}; ${g.truckLeast.toFixed(0)}-${g.truckMost.toFixed(0)})`,
+              )
+              .join(
+                ", ",
+              )}${a2.asGlyph.ships.length > 14 ? `, and ${a2.asGlyph.ships.length - 14} more` : ""}`,
+          );
+          console.log(
+            `     as glyphs, by half a screen (glyph/large ship-frames): ${a2.asGlyph.screens
+              .filter((b) => b.glyph > 0)
+              .map((b) => `${b.screen.toFixed(1)}: ${b.glyph}/${b.large}`)
+              .join(", ")}`,
+          );
+        }
+        if (a2.sizeSteps.length)
+          console.log(
+            `     jerks of size, by ship and screen (the step, her own truck px): ${a2.sizeSteps.map((s) => `${s.id} at ${s.screen.toFixed(2)} ${s.size} (${s.own})`).join(", ")}`,
           );
         if (a2.examples.length)
           console.log(

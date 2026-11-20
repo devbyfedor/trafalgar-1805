@@ -410,6 +410,10 @@ export interface SpriteStats {
   frameUploadMs: number;
   atlasMB: number;
   cellsUsed: number[];
+  /** By the drawings' size (`cells.ts`, CELLS), since the page loaded: the most cells in use at once; the drawings given up for another's cell; those refused for want of one. */
+  cellsMost: number[];
+  evictedOf: number[];
+  noCellOf: number[];
   /** Ships shown whose view has every drawing it wants ready. */
   complete: number;
   /**
@@ -712,6 +716,9 @@ export class ShipSprites implements ChartLayer {
       frameUploadMs: 0,
       atlasMB: this.atlas.bytes / 1048576,
       cellsUsed: this.atlas.used,
+      cellsMost: CELLS.map(() => 0),
+      evictedOf: CELLS.map(() => 0),
+      noCellOf: CELLS.map(() => 0),
       complete: 0,
       largeMB: 0,
       largeMaxMB: 0,
@@ -2551,6 +2558,7 @@ export class ShipSprites implements ChartLayer {
       return true;
     }
     sp.cell = cell;
+    st.cellsMost[size] = Math.max(st.cellsMost[size], this.atlas.used[size]);
     sp.ready = true;
     sp.w = reply.w;
     sp.h = reply.h;
@@ -2577,6 +2585,7 @@ export class ShipSprites implements ChartLayer {
     else if (why === "over") st.overCell++;
     else {
       st.noCell++;
+      st.noCellOf[unpackKey(key, this.parts).size]++;
       this.noCellKeys++;
     }
     st.refused = this.refused.size;
@@ -2646,6 +2655,7 @@ export class ShipSprites implements ChartLayer {
     this.sprites.delete(oldest.key);
     this.readyCount--;
     this.stats.evicted++;
+    this.stats.evictedOf[size]++;
     return cell;
   }
 

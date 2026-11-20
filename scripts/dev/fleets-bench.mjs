@@ -61,8 +61,24 @@ for (const p of points) {
   const g = r.gpu.slice(SKIP);
   const c = r.cpu.slice(SKIP);
   const f = (v) => v.toFixed(2).padStart(5);
+  // AB=<mesh name>[,...]: each named layer's own cost at the point, shown on
+  // even frames and hidden on odd ones of one run (the chart's `showNamed`),
+  // so both are timed at the same clock: GPU and CPU p95 with and without.
+  const ab = [];
+  for (const name of (process.env.AB ?? "").split(",").filter(Boolean)) {
+    const t = await page.evaluate(
+      ([q, k, layer]) => window.__fleets.bench(k, q, layer, false),
+      [p, 120 + SKIP, name],
+    );
+    const of = (values, frames, parity) =>
+      values.filter((_, i) => frames[i] >= SKIP && frames[i] % 2 === parity);
+    const all = t.cpu.map((_, i) => i);
+    ab.push(
+      `${name}: GPU p95 ${f(quantile(of(t.gpu, t.gpuFrame, 0), 0.95))} with, ${f(quantile(of(t.gpu, t.gpuFrame, 1), 0.95))} without; CPU p95 ${f(quantile(of(t.cpu, all, 0), 0.95))} / ${f(quantile(of(t.cpu, all, 1), 0.95))}`,
+    );
+  }
   console.log(
-    ` ${p.toFixed(3)}   ${f(quantile(g, 0.5))} ${f(quantile(g, 0.95))} ${f(Math.max(...g))} | ${f(quantile(c, 0.5))} ${f(quantile(c, 0.95))} ${f(Math.max(...c))}`,
+    ` ${p.toFixed(3)}   ${f(quantile(g, 0.5))} ${f(quantile(g, 0.95))} ${f(Math.max(...g))} | ${f(quantile(c, 0.5))} ${f(quantile(c, 0.95))} ${f(Math.max(...c))}${ab.length ? ` || ${ab.join("; ")}` : ""}`,
   );
 }
 await browser.close();

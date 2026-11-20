@@ -6,8 +6,22 @@
 // machine, no helper running. Development only.
 //   node scripts/dev/pass-measure.mjs <out.json>
 // BASE (http://127.0.0.1:4180), MODE (a comma list of bench, prep, scroll,
-// fly, vram; all by default), W, H, S (1280, 720, 1.5), QUALITY (0),
-// POINTS (the bench's p list), SPEEDS ("300,800" CSS px a second).
+// fly, vram; all by default; and refuse, only when named), W, H, S (1280,
+// 720, 1.5), QUALITY (0), POINTS (the bench's p list), SPEEDS ("300,800"
+// CSS px a second).
+//
+// After every step the drawings are counted (`tally`): every drawing the
+// workers drew must be on the GPU, waiting for its upload, or thrown away
+// by the measurement's own clear; and none refused (the painter's error, a
+// drawing over its cell, no cell to be had), none landed unwanted. If not,
+// the script says where, writes what it has and exits with an error: a
+// drawing drawn and dropped is asked for again, and went round without end
+// at p 0.41 unseen for three runs (the review of 20 November 2026, 1.3 and
+// 2.2).
+//
+// refuse: the same count on a page with an atlas of one layer (&layers=1),
+//   where all sizes but one can have no cell: the refusals must be counted
+//   as such, and the refused drawings not drawn again while the eye rests.
 //
 // bench: at each point the chart's own frames (benchFrames: GPU p95, CPU
 //   p95), warm (every drawing the view wants ready) and cold (the drawings
@@ -42,8 +56,11 @@ const QUALITY = process.env.QUALITY ?? "0";
 const MODES = new Set(
   (process.env.MODE ?? "bench,prep,scroll,fly,vram").split(","),
 );
+// With the flight's high points (0.05, 0.48 to 0.53), where the eye looks
+// down steeply at the ships below it.
 const POINTS = (
-  process.env.POINTS ?? "0.12,0.2,0.27,0.35,0.41,0.6,0.66,0.72,0.8,0.88,0.95"
+  process.env.POINTS ??
+  "0.05,0.12,0.2,0.27,0.35,0.41,0.48,0.5,0.53,0.6,0.66,0.72,0.8,0.88,0.95"
 )
   .split(",")
   .map(Number);
@@ -199,6 +216,54 @@ const renderer = await page.evaluate(() => {
 });
 console.log(`renderer: ${renderer}; ${W}x${H} at ${S}, quality ${QUALITY}`);
 const result = { renderer, base, W, H, S, quality: QUALITY };
+/**
+ * The drawings counted on a page: drawn = on the GPU + waiting for upload +
+ * thrown away by a clear (+ refused or unwanted, which `strict` forbids).
+ */
+const tallies = [];
+const finish = async (code) => {
+  result.tallies = tallies;
+  await writeFile(out, JSON.stringify(result, null, 1));
+  if (errors.length)
+    console.log(
+      `page errors:\n  ${[...new Set(errors)].slice(0, 10).join("\n  ")}`,
+    );
+  await browser.close();
+  process.exit(code);
+};
+const tally = async (p, where, strict = true) => {
+  const s = await p.evaluate(() =>
+    window.__pass.sprites ? { ...window.__pass.sprites } : null,
+  );
+  if (!s) return null;
+  const kept = s.uploads + s.pending + s.discarded;
+  const dropped = s.overCell + s.noCell + s.stale;
+  const t = {
+    where,
+    drawn: s.drawn,
+    uploads: s.uploads,
+    pending: s.pending,
+    discarded: s.discarded,
+    painterErrors: s.painterErrors,
+    overCell: s.overCell,
+    noCell: s.noCell,
+    stale: s.stale,
+    failed: s.failed,
+    refused: s.refused,
+    unaccounted: s.drawn - kept - dropped,
+  };
+  tallies.push(t);
+  const bad =
+    t.unaccounted !== 0 ||
+    (strict && (s.drawn !== kept || s.painterErrors > 0 || s.failed > 0));
+  if (bad) {
+    console.log(
+      `\nFAILED at ${where}: drawn ${s.drawn} is not uploads ${s.uploads} + waiting ${s.pending} + cleared ${s.discarded} = ${kept}; the painter's errors ${s.painterErrors} (workers' failures ${s.failed}), over their cell ${s.overCell}, no cell ${s.noCell}, landed unwanted ${s.stale}, unaccounted ${t.unaccounted}; keys refused now ${s.refused}`,
+    );
+    await finish(1);
+  }
+  return t;
+};
 const settle = async (p) => {
   let calm = 0;
   for (let k = 0; k < 600 && calm < 15; k++) {
@@ -228,6 +293,7 @@ if (MODES.has("bench")) {
       p,
     );
     const s1 = await page.evaluate(() => ({ ...window.__pass.sprites }));
+    await tally(page, `bench p ${p}`);
     const g = warm.gpu.slice(SKIP);
     const c = warm.cpu.slice(SKIP);
     const abWith = ab.gpu.slice(SKIP).filter((_, i) => (i + SKIP) % 2 === 0);
@@ -276,6 +342,7 @@ if (MODES.has("prep")) {
     console.log(
       `${p.toFixed(2).padStart(5)}: ${r.ms.toFixed(0)} ms, ${r.frames} frames (worst ${r.worstFrameMs.toFixed(1)} ms), ${r.drawn} drawings; cells ${r.cells.join("/")}`,
     );
+    await tally(page, `prep p ${p}`);
   }
 }
 
@@ -459,6 +526,7 @@ if (MODES.has("scroll")) {
         console.log(
           `     vanish examples: ${JSON.stringify(a2.examples.slice(0, 4))}`,
         );
+      await tally(page, `scroll ${speed} ${dir}`);
     }
   }
 }
@@ -482,6 +550,7 @@ if (MODES.has("fly")) {
       const view = await page.evaluate((s) => window.__pass.view(s), id);
       const back = await page.evaluate(() => window.__pass.flyBack());
       result.fly.push({ p: Number(ps), id, cold, ...r, view, back });
+      await tally(page, `fly ${id} p ${ps} ${cold ? "cold" : "warm"}`);
       console.log(
         `  ${id.padEnd(22)} p ${ps} ${cold ? "cold" : "warm"}: glide ${r.ms.toFixed(0)} ms, her large drawing ready at ${r.readyMs.toFixed(0)} ms, ready at the end: ${r.readyAtEnd}, her truck ${(r.truckPx / S).toFixed(0)} CSS px; back ${back.ms.toFixed(0)} ms`,
       );
@@ -547,9 +616,44 @@ if (MODES.has("vram")) {
   );
 }
 
-await writeFile(out, JSON.stringify(result, null, 1));
-if (errors.length)
+if (MODES.has("refuse")) {
   console.log(
-    `page errors:\n  ${[...new Set(errors)].slice(0, 10).join("\n  ")}`,
+    "\nrefuse: an atlas of one layer, so most sizes can have no cell; the refusals counted, and nothing drawn again while the eye rests",
   );
-await browser.close();
+  result.refuse = [];
+  const small = await open("&layers=1");
+  for (const p of (process.env.REFUSE_POINTS ?? "0.41,0.72")
+    .split(",")
+    .map(Number)) {
+    await small.evaluate((q) => window.__pass.jump(q), p);
+    await small.waitForTimeout(800);
+    await settle(small);
+    const a = await tally(small, `refuse p ${p}`, false);
+    await small.waitForTimeout(3000);
+    const b = await tally(small, `refuse p ${p}, 3 s on`, false);
+    const s = await small.evaluate(() => ({ ...window.__pass.sprites }));
+    result.refuse.push({ p, a, b, cellsUsed: s.cellsUsed });
+    console.log(
+      `${p.toFixed(2).padStart(5)}: drawn ${a.drawn}, uploads ${a.uploads}, no cell ${a.noCell}, over their cell ${a.overCell}, the painter's errors ${a.painterErrors}, keys refused ${a.refused}; 3 s on: drawn ${b.drawn}, no cell ${b.noCell}; cells ${s.cellsUsed.join("/")}`,
+    );
+    if (b.drawn !== a.drawn || s.queued !== 0 || s.inFlight !== 0) {
+      console.log(
+        `\nFAILED at refuse p ${p}: the eye at rest, and ${b.drawn - a.drawn} more drawings drawn in 3 s (queued ${s.queued}, with the workers ${s.inFlight}): a refused drawing is asked for again`,
+      );
+      await finish(1);
+    }
+  }
+  const last = result.refuse.at(-1);
+  if (!last || last.b.noCell === 0) {
+    console.log(
+      "\nFAILED at refuse: no drawing was refused for want of a cell, so the refusals were not exercised",
+    );
+    await finish(1);
+  }
+  await small.close();
+}
+
+console.log(
+  `\ndrawings counted at ${tallies.length} steps: every one drawn is on the GPU, waiting for its upload or cleared by the measurement${MODES.has("refuse") ? " (or refused and counted, on the page of one layer)" : ""}`,
+);
+await finish(0);

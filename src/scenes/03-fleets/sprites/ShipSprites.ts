@@ -1790,7 +1790,10 @@ export class ShipSprites implements ChartLayer {
       const want = ready && own >= from ? 1 : 0;
       const da = this.drawAlpha[i];
       if (rest) this.drawAlpha[i] = want;
-      else if (want > da) this.drawAlpha[i] = Math.min(1, da + dt * 4);
+      // (A close-up's ship comes in faster: the eye turns to her and
+      // glides in at once, a quarter of a second at 800 px a second.)
+      else if (want > da)
+        this.drawAlpha[i] = Math.min(1, da + dt * (focus ? 10 : 4));
       else if (want < da) {
         // Her glyph back first (it shows from the next frame), then she goes.
         if (this.glyphShown[i] >= 0.999)
@@ -2430,8 +2433,11 @@ export class ShipSprites implements ChartLayer {
             ? part
             : null;
       if (next) {
-        const left = this.options.uploadMs - (performance.now() - t0);
-        next.tex.step(Math.max(0.2, left));
+        // One strip (a megabyte) a frame, as the atlas is written ahead
+        // (`director.ts`): several a frame held the frames up on the GPU's
+        // side (frames of 30 to 90 ms at the first making in a page, with
+        // 3 ms of the main thread).
+        next.tex.step(0);
         st.largeUploadMs = whole.tex.uploadMs + part.tex.uploadMs;
         st.largeUploadMaxMs = Math.max(whole.tex.maxMs, part.tex.maxMs);
         st.largeStorageMs = Math.max(whole.tex.storageMs, part.tex.storageMs);

@@ -23,10 +23,11 @@
  * one thing of her the close-up shows; the sources are named in
  * docs/decisions.md, "Scene 3, A4 part 3", "The close-ups' captions". The
  * Santísima Trinidad's is approved by the owner (session 59). The Victory's
- * is his edit of the draft (session 59; docs/decisions.md, "A4 part 4,
- * second half"): her paint by its period name, "a la Nelson", a fashion the
- * captains followed by his liking, without an order (docs/history-notes.md,
- * "A fashion, not an order", "The name"); not the modern "Nelson chequer".
+ * is the owner's own wording, word for word (session 61, 21 November 2026;
+ * docs/decisions.md, "The day session after the owner's look"): her paint
+ * by its period name, "a la Nelson", a fashion most of his captains
+ * followed without any order (docs/history-notes.md, "A fashion, not an
+ * order", "The name"); not the modern "Nelson chequer".
  * The approach's says "the centre of the line" (his edit of session 59).
  */
 export const fleetsContent = {
@@ -42,7 +43,7 @@ export const fleetsContent = {
     british:
       "Eleven o'clock. The British come down at two or three knots, under every sail they can set. Collingwood in the Royal Sovereign leads the lee column, fifteen ships; Nelson in the Victory leads the weather column, twelve.",
     victory:
-      "The Victory, 100 guns: Vice-Admiral Lord Nelson's flagship, Thomas Masterman Hardy her captain. Black, with ochre bands and black port lids: “a la Nelson”. Most of his captains painted their ships so by his liking, without an order.",
+      "The Victory, 100 guns: Vice-Admiral Lord Nelson's flagship, Thomas Masterman Hardy her captain. Black, with ochre bands and black port lids: painted “a la Nelson”, as most of his captains painted theirs, without any order.",
     trinidad:
       "The Santísima Trinidad, 136 guns: Rear-Admiral Cisneros's flagship, Brigadier Uriarte her captain. A three-decker given a fourth tier of guns in 1795; at her head, a white carving of the Holy Trinity.",
     allied:

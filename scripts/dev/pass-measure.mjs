@@ -475,9 +475,15 @@ const tally = async (p, at, strict = true) => {
     unaccounted: s.drawn - kept - dropped,
   };
   tallies.push(t);
+  // (Strict: everything drawn is on the GPU, waiting or cleared, but what
+  // the plan alone wanted and dropped for want of room, accounted above:
+  // session 60's run at 2560x1440 stopped on one such drawing.)
   const bad =
     t.unaccounted !== 0 ||
-    (strict && (s.drawn !== kept || s.painterErrors > 0 || s.failed > 0));
+    (strict &&
+      (s.drawn !== kept + (s.planDropped ?? 0) ||
+        s.painterErrors > 0 ||
+        s.failed > 0));
   if (s.noLook > 0) {
     console.log(
       `\nFAILED at ${at}: ${s.noLook} of the ${s.ships} ships have no look in the roster (their ids do not name one): they would stay glyphs for ever`,

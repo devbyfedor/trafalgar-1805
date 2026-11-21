@@ -89,7 +89,10 @@ export const COLOUR = {
 export const FLEETS_CAPTIONS = {
   dawn: [1.0, 1.3, 2.95, 3.2],
   columns: [3.35, 3.65, 5.1, 5.4],
-  wear: [5.75, 6.05, 7.65, 7.95],
+  // (Out a third of a screen sooner since the plan's view comes from the
+  // south-south-west, session 60: turning to it, the British rear passes
+  // through the card's corner about screen 7.6.)
+  wear: [5.75, 6.05, 7.35, 7.65],
   plan: [8.1, 8.35, 9.2, 9.45],
   // ("Eleven o'clock": whole as the clock comes to 11.00, at REVIEW.down's end.)
   british: [10.05, 10.3, 11.55, 11.85],

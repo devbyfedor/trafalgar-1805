@@ -159,6 +159,9 @@ export interface FleetsHooks {
     own: number;
     joinAt: string;
     ownAt: string;
+    /** Where they differ, every pixel (the first 64), "x,y" from the buffer's bottom left. */
+    joinAll: string[];
+    ownAll: string[];
   };
   pixels: (blind?: boolean) => PixelRow[];
   view: (id: string) => Record<string, number> | null;
@@ -243,6 +246,18 @@ export function fleetsHooks(
         return `${p % w},${Math.floor(p / w)} (${a[o]} ${a[o + 1]} ${a[o + 2]} / ${b[o]} ${b[o + 1]} ${b[o + 2]})`;
       }
     return "";
+  };
+  /** Every pixel in which two read-backs differ, as "x,y" from the drawing buffer's bottom left (the first 64): where the read's own noise falls (stage A's review, 1.1). */
+  const wheres = (a: Uint8Array, b: Uint8Array) => {
+    const out: string[] = [];
+    if (a.length !== b.length) return out;
+    const w = gl().drawingBufferWidth;
+    for (let o = 0; o < a.length && out.length < 64; o += 4)
+      if (a[o] !== b[o] || a[o + 1] !== b[o + 1] || a[o + 2] !== b[o + 2]) {
+        const p = o / 4;
+        out.push(`${p % w},${Math.floor(p / w)}`);
+      }
+    return out;
   };
 
   director.onFrame = () => {
@@ -495,6 +510,8 @@ export function fleetsHooks(
           own: count(first, a),
           joinAt: where(a, b),
           ownAt: where(first, a),
+          joinAll: wheres(a, b),
+          ownAll: wheres(first, a),
         };
       } finally {
         roadHandoff.held = was;

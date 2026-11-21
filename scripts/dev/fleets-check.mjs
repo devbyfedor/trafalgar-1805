@@ -3,10 +3,13 @@
 //   node scripts/dev/fleets-check.mjs join <out-dir>
 //     The join, proven by frames: the page shot a little before scene 2's
 //     end (scene 2's own frame) and a little after it (scene 3's first
-//     frames), the two compared pixel by pixel; and the chart's own pixels
-//     read back in the page, scene 2's last frame against scene 3's at
-//     points of its join (`__fleets.joinDiffer`), at one time of the clock.
-//     Exit 1 if any pixel differs.
+//     frames), the two compared pixel by pixel; and, as a reference, the
+//     chart's own pixels read back in the page, scene 2's last frame
+//     against scene 3's at points of its join (`__fleets.joinDiffer`), at
+//     one time of the clock, beside the read's own noise (JOIN_READS pairs
+//     of scene 2's last frame against itself, 100). Exit 1 if any pixel of
+//     the page's frames differs, or a reading of the join differs outside
+//     the read's own noise (stage A's review, 1.1).
 //   node scripts/dev/fleets-check.mjs shots <out-dir> [p ...]
 //     Frames at points of the scene's scroll (0 the join, 1 the end), each
 //     once its drawings have settled, with the ships in the frame.
@@ -178,27 +181,36 @@ if (mode === "join") {
     `scene 2's last frame: scroll ${before.y.toFixed(1)}, scene 3's screens ${before.screens} (0: scene 2 draws); back at it from scene 3: ${back.n} pixels differ`,
   );
   if (back.n !== 0) failed = true;
-  // The chart's own pixels, at one time: scene 2's last frame against scene
-  // 3's through its join.
-  const chart = [];
-  let ownNoise = 0;
-  // (Where a reading's pixel is, on builds from session 60 on: the join's
-  // wandering pixel, scene 2's own or the join's.)
-  const places = [];
-  // JOIN_WAIT (ms): a wait before the readings, for what may still be
-  // arriving (session 60's question: the wandering pixel's cause).
+  // The chart's own pixels read back in the page (`joinDiffer`), at one
+  // time of the clock: scene 2's last frame against scene 3's through its
+  // join. A reference beside the page's frames, which judge the join (stage
+  // A's review, 1.1, and the owner's answer): a read-back of the chart
+  // differs from itself now and then in one pixel, at a stroke's edge on
+  // the far coast (on Intel Arc; never in software, never in the page's
+  // own frames, and as often without scene 3's layers). So its noise is
+  // measured here, JOIN_READS pairs of scene 2's last frame against itself
+  // drawn again the same way, and a reading of the join may differ only
+  // where that noise did, and in no more pixels.
+  const READS = Number(process.env.JOIN_READS ?? 100);
+  const points = [0, 0.001, 0.2, 0.4, 0.6, 0, 0.3, 0.6];
+  // JOIN_WAIT (ms): a wait before the readings (session 60's question).
   await page.waitForTimeout(Number(process.env.JOIN_WAIT ?? 0));
-  for (const s of [0, 0.001, 0.2, 0.4, 0.6, 0, 0.3, 0.6]) {
+  const noise = new Map();
+  let noiseMost = 0;
+  let noisy = 0;
+  const joins = [];
+  for (let k = 0; k < READS; k++) {
+    const s = points[k % points.length];
     const d = await page.evaluate((q) => window.__fleets.joinDiffer(q), s);
-    chart.push([s, d.join]);
-    ownNoise = Math.max(ownNoise, d.own);
-    if (d.joinAt) places.push(`the join at ${s}: ${d.joinAt}`);
-    if (d.ownAt) places.push(`scene 2 against itself at ${s}: ${d.ownAt}`);
+    if (d.own > 0) noisy++;
+    noiseMost = Math.max(noiseMost, d.own);
+    for (const p of d.ownAll) noise.set(p, (noise.get(p) ?? 0) + 1);
+    joins.push({ s, n: d.join, at: d.joinAll, colours: d.joinAt });
   }
-  if (places.length)
-    console.log(
-      `the pixels that differ (x,y from the bottom left; the two colours): ${places.join("; ")}`,
-    );
+  const differing = joins.filter((j) => j.n > 0);
+  const outside = joins.filter(
+    (j) => j.n > noiseMost || j.at.some((p) => !noise.has(p)),
+  );
   // For scale: scene 2's own frame 3 px before its end against its last.
   await scrollTo(join - 3);
   await settle();
@@ -215,14 +227,20 @@ if (mode === "join") {
       `scene 3 at +${r.px} px (its scroll at ${r.screens.toFixed(5)} screens): ${r.n} pixels of the page differ from scene 2's last frame (the largest step ${r.worst} of 255)`,
     );
   console.log(
-    `the chart's own pixels, scene 2's last frame against scene 3's at a screen of its join, one clock: ${chart.map(([s, d]) => `${s}: ${d}`).join(", ")}; scene 2's last frame against itself drawn again, the same way: at most ${ownNoise}`,
+    `the chart's own pixels read back (a reference: the page's frames above judge the join): scene 2's last frame against itself drawn again the same way, ${READS} pairs: ${noisy} differ, in at most ${noiseMost} px${noise.size ? ` (x,y from the bottom left, times: ${[...noise].map(([p, t]) => `${p} ${t}x`).join(", ")})` : ""}; scene 2's last frame against scene 3's within its join, ${READS} readings: ${differing.length} differ${differing.length ? ` (at ${[...new Set(differing.flatMap((j) => j.at))].join(", ")}; the first's colours ${differing[0].colours})` : ""}; outside the read's own noise: ${outside.length}`,
   );
-  // The page's first frames of scene 3 and the chart's own within the
-  // join must be scene 2's to the pixel.
-  // (The chart read back twice the same way differs from itself in a pixel
-  // now and then, scene 2's own: the join may differ by no more.)
-  if (rows.some((r) => r.n !== 0) || chart.some(([, d]) => d > ownNoise))
+  // The page's first frames of scene 3 must be scene 2's last to the
+  // pixel; the chart's own read back may differ only by the read's noise.
+  if (rows.some((r) => r.n !== 0)) failed = true;
+  if (outside.length) {
+    console.log(
+      `FAILED: a reading of the join differs outside the read's own noise: ${outside
+        .slice(0, 5)
+        .map((j) => `at ${j.s}, ${j.n} px (${j.at.slice(0, 4).join(" ")})`)
+        .join("; ")}`,
+    );
     failed = true;
+  }
   // Past the join's hold: how the frame moves on from it (not a failure:
   // the camera has left).
   const after = await page.evaluate(() =>

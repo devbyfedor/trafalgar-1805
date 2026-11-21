@@ -1,0 +1,33 @@
+Session 61 (21 November 2026, day), item 4: the fleets' labels in the plan's view from the south-south-west.
+Production build t_AZV1Rbx6DK16rp6bVpK of a54cf29, served on 127.0.0.1:4180:
+OK: http://127.0.0.1:4180 serves build t_AZV1Rbx6DK16rp6bVpK, made from a54cf29 (source bcf35ac444db, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; the folder has moved on to ac3f3f6 since, with the same source; pid 11028: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+BASE=http://127.0.0.1:4180 SCENE=fleets QUIET=1 node scripts/dev/label-flicker.mjs <from> <to> <speed>, screens 7.2 to 10.2 (the wear's end, the plan, the way to the review), both ways:
+
+== SCENE=fleets label-flicker 7.2 10.2 300
+fleet-british: 2 moves; 0 flagged
+  read:  27 sail 3.53 s 1060 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 3.53 s 1060 px
+433 frames (7.2 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets label-flicker 10.2 7.2 300
+fleet-british: 2 moves; 0 flagged
+  read:  27 sail 3.53 s 1060 px
+fleet-combined: 2 moves; 0 flagged
+  read:  33 sail 3.32 s 995 px
+433 frames (7.2 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets label-flicker 7.2 10.2 800
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.03 s 827 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 1.03 s 827 px
+163 frames (2.7 s at 800 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets label-flicker 10.2 7.2 800
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.05 s 840 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 0.95 s 760 px
+163 frames (2.7 s at 800 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0

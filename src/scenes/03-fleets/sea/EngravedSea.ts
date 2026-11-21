@@ -17,6 +17,7 @@ import {
 } from "three";
 import type { ChartLayer, FrameInfo } from "@/components/chart";
 import type { TerrainField } from "@/components/chart/terrain/field";
+import { keptRanges, sendRange } from "../ranges";
 import type { ShipSprites } from "../sprites/ShipSprites";
 import {
   HULL_FRAGMENT,
@@ -149,6 +150,7 @@ export class EngravedSea implements ChartLayer {
   private readonly aDims: Float32Array;
   private readonly aLook: Float32Array;
   private readonly attrs: InstancedBufferAttribute[];
+  private readonly ranges = keptRanges(3);
 
   constructor(field: TerrainField, options: SeaOptions) {
     this.origin = new Vector2(options.origin[0], options.origin[1]);
@@ -391,11 +393,8 @@ export class EngravedSea implements ChartLayer {
     this.hulls.geometry.instanceCount = count;
     this.hulls.visible = count > 0;
     if (count > 0) {
-      for (const a of this.attrs) {
-        a.clearUpdateRanges();
-        a.addUpdateRange(0, count * 4);
-        a.needsUpdate = true;
-      }
+      for (let j = 0; j < this.attrs.length; j++)
+        sendRange(this.attrs[j], this.ranges[j], count * 4);
       const u = this.hulls.material.uniforms;
       u.uDpr.value = frame.dpr;
       u.uHazeVisibility.value = frame.hazeVisibility;

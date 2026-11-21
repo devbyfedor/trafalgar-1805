@@ -278,7 +278,7 @@ export function Scene03Fleets() {
             if (theirs) theirs.style.opacity = "";
             if (theirCard) theirCard.style.opacity = "";
           };
-          let shownHour = "";
+          let shownHour = Number.NaN;
           // The scene's progress for the debug overlay once the reader has
           // come into it, and its 0 once on the way back, as scene 2 reports
           // from its pin: its line does not show before (stage A's review,
@@ -288,11 +288,14 @@ export function Scene03Fleets() {
             if (!shown) return;
             const screens = roadHandoff.screens;
             tl.time(screens);
-            // The date line's hour runs with the story's clock.
-            const text = hourText(fleetsClock(screens));
-            if (hour && text !== shownHour) {
-              hour.textContent = text;
-              shownHour = text;
+            // The date line's hour runs with the story's clock, by five
+            // minutes (as `hourText` rounds it); its text made only when that
+            // changes (no string a frame: stage A's review, 4.1).
+            const clock = fleetsClock(screens);
+            const step = Math.round((clock * 60) / 5);
+            if (hour && step !== shownHour) {
+              hour.textContent = hourText(clock);
+              shownHour = step;
             }
             if (screens > 0 || reported > 0) {
               reportProgress("fleets", screens / FLEETS_LENGTH);

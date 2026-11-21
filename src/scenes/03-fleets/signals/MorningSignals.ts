@@ -14,6 +14,7 @@ import {
 import type { ChartLayer, FrameInfo, Glyphs } from "@/components/chart";
 import { FLEETS_LENGTH } from "../../handoff";
 import { fleetsClock } from "../beats";
+import { keptRanges, sendRange } from "../ranges";
 import type { ShipSprites } from "../sprites/ShipSprites";
 
 /**
@@ -264,6 +265,7 @@ export class MorningSignals implements ChartLayer {
   private readonly aAt: Float32Array;
   private readonly aFlag: Float32Array;
   private readonly attrs: InstancedBufferAttribute[];
+  private readonly ranges = keptRanges(2);
   private readonly tints = TINTS.map(() => new Vector3());
   private readonly ink = new Vector3();
   private readonly v = new Vector3();
@@ -475,12 +477,8 @@ export class MorningSignals implements ChartLayer {
       );
     }
     this.ink.copy(frame.light.ink);
-    this.attrs[0].clearUpdateRanges();
-    this.attrs[0].addUpdateRange(0, k * 4);
-    this.attrs[0].needsUpdate = true;
-    this.attrs[1].clearUpdateRanges();
-    this.attrs[1].addUpdateRange(0, k * 2);
-    this.attrs[1].needsUpdate = true;
+    sendRange(this.attrs[0], this.ranges[0], k * 4);
+    sendRange(this.attrs[1], this.ranges[1], k * 2);
   }
 
   dispose(): void {

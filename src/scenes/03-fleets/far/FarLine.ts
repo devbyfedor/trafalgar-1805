@@ -12,6 +12,7 @@ import {
   Vector3,
 } from "three";
 import type { ChartLayer, FrameInfo, Glyphs } from "@/components/chart";
+import { keptRanges, sendRange } from "../ranges";
 
 /**
  * The enemy on the horizon, against the light (docs/decisions.md, "Scene 3,
@@ -144,6 +145,7 @@ export class FarLine implements ChartLayer {
   private readonly aAt: Float32Array;
   private readonly aLook: Float32Array;
   private readonly attrs: InstancedBufferAttribute[];
+  private readonly ranges = keptRanges(2);
   private readonly v = new Vector3();
 
   /**
@@ -276,12 +278,8 @@ export class FarLine implements ChartLayer {
         frame.width,
         frame.height,
       );
-      this.attrs[0].clearUpdateRanges();
-      this.attrs[0].addUpdateRange(0, k * 4);
-      this.attrs[0].needsUpdate = true;
-      this.attrs[1].clearUpdateRanges();
-      this.attrs[1].addUpdateRange(0, k * 2);
-      this.attrs[1].needsUpdate = true;
+      sendRange(this.attrs[0], this.ranges[0], k * 4);
+      sendRange(this.attrs[1], this.ranges[1], k * 2);
     }
   }
 

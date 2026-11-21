@@ -20,7 +20,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [x] **6. 1.1** by answer 2: the join's check judged by the page's frames, the buffer's read a reference with its noise measured (100 pairs; exit 0 on `d836616`); once on `main`'s build, 120 readings: the pixel there too (22 of 120, always 1376,800), so the read's noise, not scene 3's (`backlog.md`).
 - [x] **7. 5.1, 5.2, 5.3:** the scripts cannot pass "clean" having checked nothing (`lost` on the site: 10 ships drawn before and after, 5 painting the screen; `fleets-late` 97.8 % scrolled, exit 1 when forced; the GPU timer 1008 of 1008). Found on the way: size jerks at 800 forward with and without 4.2 alike (A/B, `decisions.md`): for A5's quiet machine.
 - [x] **8. 2.3:** look-diff for A5: the card and scene 3's stage hidden, every point judged against a reference taken twice (`REF2`; tried on the branch against itself at p 0.98 and 1: 0 outside the noise).
-- [ ] **9. If time allows, in order:** 3.4, 3.6, 1.2, 1.3, 3.3, 4.1; the rest to `backlog.md`. 2.4 and 3.2 straight to `backlog.md`.
+- [x] **9. If time allows, in order:** 3.4 (`79ff018`: the address's settings held, `?layers=60` 128 MB not 960), 3.6 (`374c8a0`: the large drawing let go on leaving, 17.1 MB to 0), 1.2 (`4a43be2`), 1.3 (`b45c5cb`), 3.3 (`9305cdb`: painters by cores), 4.1 (`88d3936`: no allocation a frame); all done. 2.4 and 3.2 straight to `backlog.md` (`12be70f`).
 - [ ] **10. The checks** on the production build, `served.mjs` OK: type check, lint, unit tests; the end-to-end projects the fixes touch (no-webgl, road, laptop among them); the join's check.
 - [ ] **11.** Commit, this file, the report, stop.
 

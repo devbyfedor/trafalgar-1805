@@ -12,6 +12,8 @@
 // a fresh page (27 frames late in its last stretch here) are out of the
 // way; then the making is let go (ARM=1, the scene's own p) or still held
 // (ARM=0: scene 2's frames alone, for comparison), and the pass recorded.
+// It prints how far the page scrolled, and exits 1 if under MIN_SCROLLED
+// (0.97) of the way when the last turn was sent, or on any page error.
 import { writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
@@ -47,9 +49,11 @@ const [y0, y1] = await page.evaluate(
   ([a, b]) => [window.__fleets.scrollFor(a), window.__fleets.scrollFor(b)],
   [FROM, TO],
 );
+/** The wheel from `from` to `to`; what the page had scrolled when its last turn was sent, and at rest after, px. */
 const wheel = async (from, to) => {
   const total = Math.abs(to - from);
   const sign = Math.sign(to - from);
+  const y0 = await page.evaluate(() => window.scrollY);
   let sent = 0;
   const t0 = Date.now();
   while (sent < total - 0.5) {
@@ -60,8 +64,15 @@ const wheel = async (from, to) => {
     await page.mouse.wheel(0, sign * d * S);
     sent += d;
   }
+  const atEnd = Math.abs((await page.evaluate(() => window.scrollY)) - y0);
   await page.waitForTimeout(1500);
+  const atRest = Math.abs((await page.evaluate(() => window.scrollY)) - y0);
+  return { atEnd, atRest, seconds: (Date.now() - t0) / 1000 - 1.5 };
 };
+// A pass counts only if the wheel carried the page the way asked (as
+// pass-measure.mjs's MIN_SCROLLED): a page that stood still has only even
+// frames (stage A's review, 5.2).
+const MIN_SCROLLED = Number(process.env.MIN_SCROLLED ?? 0.97);
 const toStart = async () => {
   await page.evaluate((y) => {
     window.__lenis.scrollTo(y, { immediate: true, force: true });
@@ -113,7 +124,7 @@ await page.evaluate((late) => {
   requestAnimationFrame(tick);
 }, LATE);
 const total = Math.abs(y1 - y0);
-await wheel(y0, y1);
+const moved = await wheel(y0, y1);
 const rec = await page.evaluate(() => {
   window.__late.on = false;
   return window.__late;
@@ -121,6 +132,16 @@ const rec = await page.evaluate(() => {
 console.log(
   `build ${buildId} at ${base}; ${W}x${H} at ${S}; a fresh page, the wheel at ${SPEED} px/s from ${FROM} to ${TO} of scene 3's scroll (${(total / H).toFixed(1)} screens); the layers made before the pass: ${made0}`,
 );
+console.log(
+  `the page scrolled ${moved.atEnd.toFixed(0)} of ${total.toFixed(0)} px (${((100 * moved.atEnd) / total).toFixed(1)} %) when the last turn was sent, ${((100 * moved.atRest) / total).toFixed(1)} % at rest; ${(moved.atEnd / moved.seconds).toFixed(0)} px/s measured for ${SPEED} asked`,
+);
+let failed = false;
+if (moved.atEnd < MIN_SCROLLED * total) {
+  console.log(
+    `FAILED: the page scrolled under ${100 * MIN_SCROLLED} % of the way when the last turn was sent: the wheel did not carry the pass, and its frames are not a reader's`,
+  );
+  failed = true;
+}
 console.log(
   `${rec.frames} frames, ${rec.late.length} over ${LATE} ms, ${rec.tasks.length} long tasks${rec.tasks.length ? ` (the longest ${Math.max(...rec.tasks.map((t) => t[1])).toFixed(0)} ms)` : ""}`,
 );
@@ -146,6 +167,15 @@ console.log(
     )}; the atlas written in idle slices over ${made.primeMs.toFixed(0)} ms`,
 );
 if (process.argv[2])
-  await writeFile(process.argv[2], JSON.stringify({ buildId, rec }, null, 1));
-if (errors.length) console.log(`page errors:\n  ${errors.join("\n  ")}`);
+  await writeFile(
+    process.argv[2],
+    JSON.stringify({ buildId, moved, total, rec }, null, 1),
+  );
+if (errors.length) {
+  console.log(`FAILED: page errors:\n  ${errors.join("\n  ")}`);
+  failed = true;
+}
 await browser.close();
+// Exit 1 on a pass the wheel did not carry or a page error (it ended 0
+// whatever happened: stage A's review, 5.2).
+process.exit(failed ? 1 : 0);

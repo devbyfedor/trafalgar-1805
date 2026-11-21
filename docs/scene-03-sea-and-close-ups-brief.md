@@ -138,3 +138,5 @@ The scene brief's process and boundaries hold: sessions of one to two hours; com
 ## Owner review
 
 The owner's notes are appended here, with dates.
+
+- **21 November 2026.** The owner looked at the whole scene on the production build of `3b45f13`: no notes; on his laptop the scroll is smooth. His decisions, each to stay as it is: the chapter's name "III. The fleets and the plan"; the hero view at 7.00, the enemy as dots in the haze; the colour's coming in on the way down; the close-ups' narrowing lens and the way round the Santísima Trinidad's bow; a drawing in place of a glyph in motion. The Victory's caption in his own words: "The Victory, 100 guns: Vice-Admiral Lord Nelson's flagship, Thomas Masterman Hardy her captain. Black, with ochre bands and black port lids: painted “a la Nelson”, as most of his captains painted theirs, without any order." Her figurehead to be drawn again by the research (the crowned royal arms held by two cupids); he will look at it by its screenshot. 2560×1440 is not a condition of the merge (`decisions.md`, "the day session after the owner's look").

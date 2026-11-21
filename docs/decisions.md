@@ -2518,3 +2518,20 @@ The sub-brief's `<done>`, against this night's proof (1280×720 at 1.5, the owne
 - the frame budget through each close-up: met at 1280×720 (at rest going in, at rest and coming out GPU p95 at most 4.66 ms, CPU 2.90; on the scroll the frame's own drawing p95 6.6 to 7.9 ms with no late frame); at 2560×1440 at rest met (7.71 ms) and on the scroll not (above).
 
 **Not every criterion is met: the status stays "Close-ups — in progress"** (the owner's rule: "complete" only when every criterion is met and proven); "Caption words — drafted, awaiting owner's approval" stays too.
+
+## Scene 3, stage A: the day session after the owner's look (session 61, 21 November 2026)
+
+**The owner's order** (complete; it ends "Конец сообщения"). A day session of two and a half hours from 17:52:57 (`Get-Date`): no new step after 130 minutes (20:03), by 150 (20:23) all committed, `progress.md` current, the report written. Its work: the Victory's new figurehead and its caption, and small remaining items; stage A's review, the join's wandering pixel and the measurements are not this session's. **Not allowed:** any other ship's drawing or the sea (approved; only the Victory's own figurehead changes); scenes 1 and 2, scene 1's Victory among them; lowering a check's threshold; subagents (none run, nor a workflow, though the session's ultracode setting asks for them: the owner's order wins); push; `npm run screenshots`; merging into `main`. The machine is not quiet: what is run is a check, not a measurement.
+
+### The owner's review of the whole scene (21 November 2026)
+
+He looked at the whole scene on the production build of `3b45f13`: **no notes; on his laptop the scroll is smooth.** His decisions, each to stay as it is:
+- the chapter's name "III. The fleets and the plan";
+- the hero view at 7.00, the enemy as dots in the haze;
+- the colour's coming in on the way down, as it is;
+- the close-ups' narrowing lens and the way round the Santísima Trinidad's bow;
+- a drawing in place of a glyph in motion (a ship that has no drawing of her present view shows another drawing of hers: session 59, "What the reader can see changed", item 1).
+
+His answers to session 60's questions: (1) the plan's view from the south-south-west stays; (2) the smoothness target is his laptop, as in the brief; 2560×1440 is not a condition of the merge: in A5 one pass at that size with the quality ladder on, numbers only.
+
+The scene brief's status is not changed (A5 sets it, after the merge).

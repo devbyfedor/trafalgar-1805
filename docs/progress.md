@@ -17,7 +17,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [x] **3. 4.3:** at the page's end scene 3 does not draw; proven: 0 frames in 2 s, twice (by the pin's own end, not scene 2's `near`, which is laid out wrong since before scene 3: `backlog.md`).
 - [x] **4. 2.5 and 2.2:** both failing end-to-end tests pass (`scene.spec.ts`'s debug overlay in `laptop`; `road.spec.ts`'s "holds its pin" in `road`).
 - [x] **5. 4.2** by answer 1: at the review's seven places, coming from both sides, in the page's normal mode, the frames the same and the same as at rest (six of seven to the pixel, with 10.6 after 8 s; 15.775 from after 377 to 408 px by one level on a neighbour's edges, the atlas's history, `backlog.md`); by the wheel to 17.3 no ship far from her size (five before); the approach's frames before and after in `docs/screenshots/scene-03/stage-a/review-fixes/`.
-- [ ] **6. 1.1** by answer 2: the join's check judged by the page's frames, the buffer's read a reference with its noise measured; once on `main`'s build, 100+ readings.
+- [x] **6. 1.1** by answer 2: the join's check judged by the page's frames, the buffer's read a reference with its noise measured (100 pairs; exit 0 on `d836616`); once on `main`'s build, 120 readings: the pixel there too (22 of 120, always 1376,800), so the read's noise, not scene 3's (`backlog.md`).
 - [ ] **7. 5.1, 5.2, 5.3:** the scripts cannot pass "clean" having checked nothing.
 - [ ] **8. 2.3:** look-diff for A5: the card hidden, p = 1 judged against a reference taken twice.
 - [ ] **9. If time allows, in order:** 3.4, 3.6, 1.2, 1.3, 3.3, 4.1; the rest to `backlog.md`. 2.4 and 3.2 straight to `backlog.md`.

@@ -205,11 +205,14 @@ test.describe("scene 2", () => {
     expect((await road.boundingBox())?.y).toBeCloseTo(0, 0);
     await expect(next).not.toBeInViewport();
 
-    // A viewport height and a bit past the pin's end (p 1, where the
-    // page's own map puts it, its interludes counted): scene 2 scrolls
-    // away and the closing card comes up.
+    // A viewport height and a bit past the pin's end: past scene 2's p 1
+    // (where the page's own map puts it, its interludes counted) and the
+    // pin's tail, where it holds scene 2's stage for scene 3 (handoff.ts;
+    // stage A's review, 2.2): scene 2 scrolls away and the closing card
+    // comes up.
     const vh = page.viewportSize()?.height ?? 720;
-    await scrollToY(page, (await roadScrollFor(page, 1)) + 1.2 * vh);
+    const { tail } = await roadPin(page);
+    await scrollToY(page, (await roadScrollFor(page, 1)) + (tail + 1.2) * vh);
     await settleFrames(page, 4);
     expect((await road.boundingBox())?.y ?? 0).toBeLessThan(-10);
     await expect(next).toBeInViewport();

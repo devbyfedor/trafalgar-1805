@@ -15,7 +15,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [x] **1. 2.1, critical:** without WebGL, and if scene 3's code does not load, the "To be continued" card straight after scene 2; proven in `no-webgl.spec.ts` (and `road.spec.ts` for the chunk).
 - [x] **2. 3.1:** the context's restore reaches the drawings' layer; proven by the review's experiment (4 of 4 large ships drawn again after the restore; it was 0 of 4).
 - [x] **3. 4.3:** at the page's end scene 3 does not draw; proven: 0 frames in 2 s, twice (by the pin's own end, not scene 2's `near`, which is laid out wrong since before scene 3: `backlog.md`).
-- [ ] **4. 2.5 and 2.2:** both failing end-to-end tests pass.
+- [x] **4. 2.5 and 2.2:** both failing end-to-end tests pass (`scene.spec.ts`'s debug overlay in `laptop`; `road.spec.ts`'s "holds its pin" in `road`).
 - [ ] **5. 4.2** by answer 1: at the review's seven places, coming from both sides, in the page's normal mode, the frames the same and the same as at rest; the approach's frames before and after in `docs/screenshots/scene-03/stage-a/review-fixes/`.
 - [ ] **6. 1.1** by answer 2: the join's check judged by the page's frames, the buffer's read a reference with its noise measured; once on `main`'s build, 100+ readings.
 - [ ] **7. 5.1, 5.2, 5.3:** the scripts cannot pass "clean" having checked nothing.

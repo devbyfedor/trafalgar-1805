@@ -279,6 +279,11 @@ export function Scene03Fleets() {
             if (theirCard) theirCard.style.opacity = "";
           };
           let shownHour = "";
+          // The scene's progress for the debug overlay once the reader has
+          // come into it, and its 0 once on the way back, as scene 2 reports
+          // from its pin: its line does not show before (stage A's review,
+          // 2.5: "fleets p 0.000" stood in scene 1's overlay).
+          let reported = 0;
           const tick = () => {
             if (!shown) return;
             const screens = roadHandoff.screens;
@@ -289,7 +294,10 @@ export function Scene03Fleets() {
               hour.textContent = text;
               shownHour = text;
             }
-            reportProgress("fleets", screens / FLEETS_LENGTH);
+            if (screens > 0 || reported > 0) {
+              reportProgress("fleets", screens / FLEETS_LENGTH);
+              reported = screens;
+            }
           };
           gsap.ticker.add(tick);
 

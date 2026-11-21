@@ -1747,9 +1747,13 @@ export class ShipSprites implements ChartLayer {
       // which starts from rest: a first-order ease starts at full speed,
       // and stepped her size by up to a tenth of her height in the frame
       // the layout laid her glyph out again (review 2.3, its first cause).
-      // While the layout lays her glyph out of sight the spring's aim
-      // stays where the glyph was last seen; while she does not show she
-      // takes her glyph's at once.
+      // While the layout lays her glyph out of sight the spring's aim is
+      // her own scale and place: the frame at a scroll position is then
+      // the same however the reader came to it, her true size in the
+      // view (stage A's review, 4.2, the owner's answer: the aim stayed
+      // where the glyph was last seen, and a ship stood drawn at 0.24, 4.9
+      // or 25.4 px at one place by the way the reader came). While she
+      // does not show she takes her aim at once.
       const unseen = this.drawAlpha[i] <= 0.001;
       if (link) {
         const m = link.marks[i];
@@ -1768,14 +1772,12 @@ export class ShipSprites implements ChartLayer {
             (this.topOf[i] * h * this.ref) / this.truckM[i] / v.s;
           this.gOffXT[i] = gx - v.sx;
           this.gOffYT[i] = gy - v.sy;
-        } else if (fresh || rest) {
-          // (At rest a glyph laid out of sight leaves her at her own scale
-          // and place, not where the glyph was last seen on the way here.)
+        } else {
           this.gRatioT[i] = 1;
           this.gOffXT[i] = 0;
           this.gOffYT[i] = 0;
         }
-        if (fresh || rest || (unseen && laid)) {
+        if (fresh || rest || unseen) {
           this.gRatio[i] = this.gRatioT[i];
           this.gOffX[i] = this.gOffXT[i];
           this.gOffY[i] = this.gOffYT[i];

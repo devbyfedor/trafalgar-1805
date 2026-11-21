@@ -1,0 +1,46 @@
+Session 60, item 8: the labs build 2knh-K8PEDyJh6IDbqWGb of 6ff3e36 (the same source with the lab pages).
+OK: http://127.0.0.1:4180 serves build 2knh-K8PEDyJh6IDbqWGb, made from 6ff3e36 (source e3d792537d66, with the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 472: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+fly exit 0 01:30:56
+OK: http://127.0.0.1:4180 serves build 2knh-K8PEDyJh6IDbqWGb, made from 6ff3e36 (source e3d792537d66, with the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 472: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+vram exit 0 01:31:19
+OK: http://127.0.0.1:4180 serves build 2knh-K8PEDyJh6IDbqWGb, made from 6ff3e36 (source e3d792537d66, with the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 472: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+done
+
+===== the fly-to at 2560x1440 at 1 (MODE=fly)
+build 2knh-K8PEDyJh6IDbqWGb at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 2560x1440 at 1, quality 0; headless Chromium: a late frame is a tick over 25 ms after the last by the page's own clock, not by a screen's refresh
+
+fly: the glide to her, half a second by her, and the glide back, by frames
+  ship, p, case | glide, back ms | her large drawing: on the GPU at the start, on the GPU at, shown at ms, shown at the end, her truck CSS px | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst
+  victory                0.38 ready | 1004 1011 | no, 53, 937, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  172 | 16.70 16.80 17.00   0 | 1.20 1.70 2.40 | 6.39 8.56 12.84 | 0 0.00 | 0.00
+  victory                0.38 cold  | 1010 1013 | no, 59, 60, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  172 | 16.70 16.90 17.10   0 | 1.10 1.90 5.30 | 6.31 8.37 9.43 | 0 0.00 | 0.00
+  victory                0.38 again | 1013 1012 | no, 62, 929, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  170 | 16.70 16.80 17.00   0 | 1.20 1.70 2.60 | 6.19 7.69 8.76 | 0 0.00 | 0.00
+  victory                0.41 ready | 1005 1008 | no, 54, 954, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  171 | 16.70 16.80 17.00   0 | 1.20 1.90 2.50 | 6.10 7.63 8.42 | 0 0.00 | 0.00
+  victory                0.41 cold  | 1003 1016 | no, 53, 953, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  171 | 16.70 16.90 17.00   0 | 1.20 1.90 2.30 | 6.22 7.88 9.19 | 0 0.00 | 0.00
+  victory                0.41 again | 1014 1012 | yes, 14, 948, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  171 | 16.70 16.80 17.00   0 | 1.20 1.70 2.50 | 5.97 7.61 8.95 | 0 0.00 | 0.00
+  santisima-trinidad     0.72 ready | 1011 1013 | no, 60, 979, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  172 | 16.70 16.80 17.20   0 | 1.20 2.20 2.40 | 6.70 8.92 9.76 | 0 0.00 | 0.00
+  santisima-trinidad     0.72 cold  | 1003 1012 | no, 52, 986, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  172 | 16.70 16.80 17.00   0 | 1.10 1.90 2.30 | 6.48 8.36 9.91 | 0 0.00 | 0.00
+  santisima-trinidad     0.72 again | 1013 1012 | no, 62, 980, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  170 | 16.70 16.80 17.20   0 | 1.30 2.10 2.30 | 6.20 8.42 9.40 | 0 0.00 | 0.00
+  formidable             0.62 ready | 1013 1012 | no, 63, 980, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  171 | 16.70 16.80 17.20   0 | 1.20 1.90 2.30 | 6.17 8.00 8.77 | 0 0.00 | 0.00
+  formidable             0.62 cold  | 1010 1016 | no, 59, 976, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  172 | 16.70 16.80 17.40   0 | 1.20 1.80 2.20 | 6.33 8.28 9.87 | 0 0.00 | 0.00
+  formidable             0.62 again | 1015 1004 | no, 65, 981, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  171 | 16.70 16.90 17.00   0 | 1.20 1.80 2.50 | 6.07 8.37 9.80 | 0 0.00 | 0.00
+  principe-de-asturias   0.88 ready | 1006 1009 | no, 56, 973, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  171 | 16.70 16.80 17.10   0 | 1.10 1.90 2.60 | 6.22 8.26 9.48 | 0 0.00 | 0.00
+  principe-de-asturias   0.88 cold  | 1010 1014 | no, 60, 977, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  170 | 16.70 16.80 17.20   0 | 1.00 1.50 1.90 | 6.31 7.67 9.35 | 0 0.00 | 0.00
+  principe-de-asturias   0.88 again | 1014 1011 | no, 64, 980, true, 580 (580 device px from the 192 px drawing: 3.02 of its size) |  172 | 16.70 16.80 17.10   0 | 1.20 1.80 2.50 | 6.09 7.26 9.64 | 0 0.00 | 0.00
+  all 15 flights: 2568 frames, 0 late (over 25 ms), the longest interval 17.40 ms; 0 long tasks; main thread p95 at most 2.20 ms, max 5.30; the chart's GPU p95 at most 8.92 ms, max 12.84; her large drawing shown at the glide's end in 15 of 15, on the GPU at the start (warm) in 1
+
+drawings counted at 15 steps: every one drawn is on the GPU, waiting for its upload or cleared by the measurement
+
+===== the GPU process's memory, the lab's six layers (96 MB)
+build 2knh-K8PEDyJh6IDbqWGb at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0; headless Chromium: a late frame is a tick over 25 ms after the last by the page's own clock, not by a screen's refresh
+
+vram at p 0.72: the atlas 96 MB allocated (written once in 84 ms of idle slices at load), cells in use 44/17/8/0 (48/96/192/432); the chart's estimate 165.8 MB (without the drawings 65.1 MB); the GPU process (Windows counters): with {"pid":14256,"dedicatedMB":0,"sharedMB":406.7578125}, without {"pid":14256,"dedicatedMB":0,"sharedMB":245.703125}
+
+drawings counted at 0 steps: every one drawn is on the GPU, waiting for its upload or cleared by the measurement
+
+===== the GPU process's memory, the site's seven layers (EXTRA=&layers=7, 112 MB)
+OK: http://127.0.0.1:4180 serves build 2knh-K8PEDyJh6IDbqWGb, made from 6ff3e36 (source e3d792537d66, with the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 18556: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+build 2knh-K8PEDyJh6IDbqWGb at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0; headless Chromium: a late frame is a tick over 25 ms after the last by the page's own clock, not by a screen's refresh
+
+vram at p 0.72: the atlas 112 MB allocated (written once in 87 ms of idle slices at load), cells in use 44/17/8/0 (48/96/192/432); the chart's estimate 182.6 MB (without the drawings 65.1 MB); the GPU process (Windows counters): with {"pid":12444,"dedicatedMB":0,"sharedMB":409.63671875}, without {"pid":12444,"dedicatedMB":0,"sharedMB":253.89453125}
+
+drawings counted at 0 steps: every one drawn is on the GPU, waiting for its upload or cleared by the measurement

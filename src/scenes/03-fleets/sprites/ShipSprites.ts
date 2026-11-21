@@ -2063,9 +2063,22 @@ export class ShipSprites implements ChartLayer {
       }
       const want = ready && own >= from ? 1 : 0;
       const da = this.drawAlpha[i];
-      if (rest) this.drawAlpha[i] = want;
+      // A ship well past the handover that shows nothing, neither her
+      // drawing nor a glyph laid out for her, shows her drawing at once,
+      // as at rest (session 61): there is nothing on screen for it to cross
+      // over. So a ship coming in over the frame's edge as the eye turns to
+      // her, already large: the close-up's own ship as a pass back enters
+      // her glide from its far side (the Victory at 174 px at screen 13.34,
+      // the Santísima Trinidad at 500 px at 16.4) came in from nothing at
+      // ten a second, crossed the edge under half in, and her glyph, laid
+      // out for her the frame she was in, stood for a frame or two.
+      const unshown =
+        da <= UNSEEN && !(this.layoutAlpha[i] > 0.01) && !Number.isNaN(own);
+      if (rest || (want > 0 && own >= 2 * hB && unshown))
+        this.drawAlpha[i] = want;
       // (A close-up's ship comes in faster: the eye turns to her and
-      // glides in at once, a quarter of a second at 800 px a second.)
+      // glides in at once, a quarter of a second at 800 px a second; and
+      // as fast as any ship of her size, if that is faster.)
       // And any ship as fast as she grows: her drawing begins to come in
       // at the handover's size, and at a quarter of a second for it she was
       // past the size at which a glyph is small for her before it was half
@@ -2080,24 +2093,21 @@ export class ShipSprites implements ChartLayer {
       // ready, she stood as her glyph for seven or eight frames while it
       // came in at four a second: most of the share of large ships seen as
       // glyphs on the passes back, with two painters or four alike.
-      else if (want > da)
+      else if (want > da) {
+        const bySize = Math.min(
+          IN_MOST,
+          Math.max(
+            IN_GROW * growing,
+            4 +
+              (IN_MOST - 4) *
+                Math.min(1, Math.max(0, (own - hA) / (2 * hB - hA))),
+          ),
+        );
         this.drawAlpha[i] = Math.min(
           1,
-          da +
-            dt *
-              (focus
-                ? 10
-                : Math.min(
-                    IN_MOST,
-                    Math.max(
-                      IN_GROW * growing,
-                      4 +
-                        (IN_MOST - 4) *
-                          Math.min(1, Math.max(0, (own - hA) / (2 * hB - hA))),
-                    ),
-                  )),
+          da + dt * (focus ? Math.max(10, bySize) : bySize),
         );
-      else if (want < da) {
+      } else if (want < da) {
         // Her glyph back first (it shows from the next frame), then she goes.
         if (this.glyphShown[i] >= 0.999)
           this.drawAlpha[i] = Math.max(0, da - dt * 6);

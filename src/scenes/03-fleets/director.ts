@@ -182,12 +182,21 @@ const colourStage = (screens: number): number =>
       ? STAGE.noFlags
       : STAGE.full;
 
-/** A layer of scene 3's in scene 2's chart: updated only while scene 3 draws. */
+/**
+ * A layer of scene 3's in scene 2's chart: updated only while scene 3
+ * draws. A lost context's return reaches the layer whether or not scene 3
+ * draws (the chart calls it on the layers it holds, these gates; stage A's
+ * review, 3.1: without it the drawings' layer went on reading its atlas
+ * from the dead context and the large ships vanished until a reload).
+ */
 class Gated implements ChartLayer {
   on = false;
   constructor(private readonly inner: ChartLayer) {}
   update(frame: FrameInfo): void {
     if (this.on) this.inner.update(frame);
+  }
+  restore(): void {
+    this.inner.restore?.();
   }
   dispose(): void {
     this.inner.dispose();

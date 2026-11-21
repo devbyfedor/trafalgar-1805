@@ -341,6 +341,9 @@ export function Scene02Road() {
           let render: ((time: number) => void) | null = null;
           let unregister = () => {};
           let drawn = -1;
+          // Scene 3's screens last drawn through this stage (NaN: none since
+          // this scene's own frame).
+          let fleetsDrawn = Number.NaN;
           // A new viewport bakes the glyph layout's tables anew, once it
           // has settled (the observer's first call, on the same size, does
           // not).
@@ -436,14 +439,28 @@ export function Scene02Road() {
               const fleets = roadHandoff.takeover;
               if (fleets && roadHandoff.screens > FLEETS_JOIN) {
                 stepText(null);
-                // (The pin holds the stage on screen all through it.)
-                drawing = !document.hidden;
+                // While the stage is on screen (the pin holds it through
+                // scene 3's scroll; past the pin's end it goes up under the
+                // closing card, gone a screen after it), and off screen only
+                // while the scrub is still settling: at the page's end
+                // nothing is drawn (stage A's review, 4.3: 60 frames a
+                // second there before). By the pin's own end: `near` is
+                // laid out before the pin's spacing and is off past the
+                // pin's first screen (`backlog.md`, session 63).
+                const pin = driver.scrollTrigger;
+                const onScreen =
+                  !pin || pin.scroll() < pin.end + window.innerHeight;
+                drawing =
+                  (onScreen || roadHandoff.screens !== fleetsDrawn) &&
+                  !document.hidden;
                 if (!drawing) return;
                 fleets.draw(roadHandoff.screens, time);
+                fleetsDrawn = roadHandoff.screens;
                 // Back in this scene, its own frame is drawn again.
                 drawn = -1;
                 return;
               }
+              fleetsDrawn = Number.NaN;
               fleets?.near(state.p);
               // Inside an interlude, its camera for the chart and the
               // painting alike (at its very first screen, the chart's own

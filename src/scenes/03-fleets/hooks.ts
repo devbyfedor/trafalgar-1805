@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { type Object3D, Vector3 } from "three";
 import type { ChartStats } from "@/components/chart";
 import { type BenchResult, benchFrames } from "@/components/chart/engine/bench";
 import { worldX, worldY } from "@/components/chart/geo/mercator";
@@ -26,6 +26,13 @@ const REC_HEAD = 8;
 /** The check by pixels: a ship's box about her drawing's middle, in her drawn truck's heights. */
 const PIXEL_BOX = { half: 0.18, foot: 0.05, top: 0.85 };
 const PIXEL_STEP = 3;
+/** Scene 3's layers' objects in scene 2's chart, by their names (`shownNames`). */
+const LAYER_NAMES = [
+  "ship-sprites",
+  "far-line",
+  "morning-signals",
+  "engraved-sea",
+];
 
 interface PixelRow {
   id: string;
@@ -164,6 +171,8 @@ export interface FleetsHooks {
     ownAll: string[];
   };
   pixels: (blind?: boolean) => PixelRow[];
+  /** Checks: whether scene 3's layers' objects are shown, by name (`LAYER_NAMES`). */
+  shownNames: () => Record<string, boolean[]>;
   view: (id: string) => Record<string, number> | null;
   /**
    * The join, by the ships: where scene 2's director has each at its end
@@ -246,6 +255,21 @@ export function fleetsHooks(
         return `${p % w},${Math.floor(p / w)} (${a[o]} ${a[o + 1]} ${a[o + 2]} / ${b[o]} ${b[o + 1]} ${b[o + 2]})`;
       }
     return "";
+  };
+  /**
+   * The chart's objects of a name as they are shown now, and a call that
+   * gives that back: a check that hides or shows them leaves them as it
+   * found them, not shown (stage A's review, 1.3: after `pixels()` at the
+   * join the drawings' layer stood in scene 2's frames).
+   */
+  const keepShown = (name: string) => {
+    const kept: [Object3D, boolean][] = [];
+    chart.scene.traverse((o) => {
+      if (o.name === name) kept.push([o, o.visible]);
+    });
+    return () => {
+      for (const [o, shown] of kept) o.visible = shown;
+    };
   };
   /** Every pixel in which two read-backs differ, as "x,y" from the drawing buffer's bottom left (the first 64): where the read's own noise falls (stage A's review, 1.1). */
   const wheres = (a: Uint8Array, b: Uint8Array) => {
@@ -387,6 +411,11 @@ export function fleetsHooks(
       if (p !== undefined) jump(p);
       const sprites = director.sprites;
       roadHandoff.held = true;
+      const giveBack =
+        alternate && alternate !== "engraved-sea"
+          ? keepShown(alternate)
+          : () => {};
+      const seaWas = director.sea?.enabled;
       try {
         if (cold) sprites?.clear();
         else {
@@ -420,9 +449,19 @@ export function fleetsHooks(
         );
       } finally {
         roadHandoff.held = false;
-        if (alternate) chart.showNamed(alternate, true);
-        if (director.sea) director.sea.enabled = true;
+        giveBack();
+        if (director.sea && seaWas !== undefined) director.sea.enabled = seaWas;
       }
+    },
+    shownNames: () => {
+      const out: Record<string, boolean[]> = {};
+      chart.scene.traverse((o) => {
+        if (!LAYER_NAMES.includes(o.name)) return;
+        const shown = out[o.name] ?? [];
+        shown.push(o.visible);
+        out[o.name] = shown;
+      });
+      return out;
     },
     record: (on, frames = 7200) => {
       if (on) {
@@ -533,6 +572,7 @@ export function fleetsHooks(
       let withLayer: Uint8Array;
       let without: Uint8Array;
       const time = gsap.ticker.time;
+      const giveBack = keepShown("ship-sprites");
       try {
         if (blind) chart.showNamed("ship-sprites", false);
         draw(time);
@@ -541,7 +581,7 @@ export function fleetsHooks(
         draw(time);
         without = read();
       } finally {
-        chart.showNamed("ship-sprites", true);
+        giveBack();
         roadHandoff.held = was;
       }
       const out: PixelRow[] = [];

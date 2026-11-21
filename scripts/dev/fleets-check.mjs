@@ -185,6 +185,9 @@ if (mode === "join") {
   // (Where a reading's pixel is, on builds from session 60 on: the join's
   // wandering pixel, scene 2's own or the join's.)
   const places = [];
+  // JOIN_WAIT (ms): a wait before the readings, for what may still be
+  // arriving (session 60's question: the wandering pixel's cause).
+  await page.waitForTimeout(Number(process.env.JOIN_WAIT ?? 0));
   for (const s of [0, 0.001, 0.2, 0.4, 0.6, 0, 0.3, 0.6]) {
     const d = await page.evaluate((q) => window.__fleets.joinDiffer(q), s);
     chart.push([s, d.join]);

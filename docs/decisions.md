@@ -2535,3 +2535,7 @@ He looked at the whole scene on the production build of `3b45f13`: **no notes; o
 His answers to session 60's questions: (1) the plan's view from the south-south-west stays; (2) the smoothness target is his laptop, as in the brief; 2560×1440 is not a condition of the merge: in A5 one pass at that size with the quality ladder on, numbers only.
 
 The scene brief's status is not changed (A5 sets it, after the merge).
+
+### Item 1, the Victory's caption (`734fdad`)
+
+The owner's words, word for word, in `content.ts`: "The Victory, 100 guns: Vice-Admiral Lord Nelson's flagship, Thomas Masterman Hardy her captain. Black, with ochre bands and black port lids: painted “a la Nelson”, as most of his captains painted theirs, without any order." Checked on the production build of `734fdad` (`served.mjs` OK): four lines in the card on the water, clear of the bow and the figurehead, by the frame at 12.675; the contrast (`contrast.mjs`, `SCENE=fleets`, 12.2 to 13.15 by a twentieth) 5.62:1 at the least, coming in; 0 of 58 rows under 4.5:1 (`s61-check-caption-734fdad.txt`). The sub-brief's "Caption words — approved by owner", by his message.

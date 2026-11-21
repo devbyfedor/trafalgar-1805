@@ -503,7 +503,12 @@ export function fleetsHooks(
         const a = read();
         director.draw(screens, time);
         const b = read();
-        // Scene 2's own again, for the frame after.
+        // Scene 2's own again, for the frame after: what scene 3 set on
+        // scene 2's layers past the join (the gates, the tables let go, the
+        // lanterns, the labels' rule) handed back first, as scene 2's own
+        // loop does (stage A's review, 1.2: that frame was drawn with scene
+        // 3's settings and its layers on).
+        director.near(1);
         stage.draw(1, time);
         return {
           join: count(a, b),

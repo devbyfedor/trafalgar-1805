@@ -1,0 +1,20 @@
+Session 60, item 6: scripts/dev/quality-step.mjs after the change (the build of aa602df)
+OK: http://127.0.0.1:4180 serves build sa6-2mvxK1CuqXNBep6UB, made from aa602df (source e3d792537d66, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 16240: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+build sa6-2mvxK1CuqXNBep6UB at http://127.0.0.1:4180; 1280x720 at 1.5; the step to rung 1 and back
+screen 10.600: 10 ships drawn; the chart's pixel ratio 1.5 -> 1.25 -> 1.5
+  step down: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 2; the large drawing made 0 times (victory: ready true -> true); frames in the 1.5 s after it 75, late 7 (50.0, 50.0, 33.3, 33.4, 83.3, 50.0, 33.4 ms)
+  step up: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 0; the large drawing made 0 times (victory: ready true -> true); frames in the 1.5 s after it 89, late 1 (33.4 ms)
+screen 12.675: 3 ships drawn; the chart's pixel ratio 1.5 -> 1.25 -> 1.5
+  step down: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 0; the large drawing made 0 times (victory: ready true -> true); frames in the 1.5 s after it 90, late 0
+  step up: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 0; the large drawing made 0 times (victory: ready true -> true); frames in the 1.5 s after it 90, late 0
+screen 14.100: 17 ships drawn; the chart's pixel ratio 1.5 -> 1.25 -> 1.5
+  step down: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 1; the large drawing made 0 times (santisima-trinidad: ready true -> true); frames in the 1.5 s after it 90, late 0
+  step up: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 0; the large drawing made 0 times (santisima-trinidad: ready true -> true); frames in the 1.5 s after it 90, late 0
+screen 15.775: 3 ships drawn; the chart's pixel ratio 1.5 -> 1.25 -> 1.5
+  step down: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 0; the large drawing made 0 times (santisima-trinidad: ready true -> true); frames in the 1.5 s after it 90, late 0
+  step up: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 0; the large drawing made 0 times (santisima-trinidad: ready true -> true); frames in the 1.5 s after it 90, late 0
+
+the layer showed the same at every step
+exit 0
+
+The top rung's frames against before (fleets-closeups.mjs shots, .claude/s60/pxdiff.mjs): the Victory's closest frame against c171c48's 9 of 2073600 pixels differ, the largest step 1; the Santisima Trinidad's 639, the largest step 2; screen 10.6 differs from c01e53f's wholly (the camera there moved with item 4's plan keys, the rig's neighbours).

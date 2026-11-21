@@ -37,9 +37,14 @@
 //   wait for it (counted) and then all go up; none is lost or wiped.
 // lost: the WebGL context lost and restored under the page (the
 //   WEBGL_lose_context extension): the same ships must show their drawings
-//   again, drawn anew; and a page whose atlas cannot have its storage
-//   (&layers=4000, more than a texture may have): every ship stays her glyph.
-//   LOST_SHOTS: a folder for the frames before, after and without storage.
+//   again, drawn anew, and paint the screen's pixels again; and a page whose
+//   atlas cannot have its storage (&layers=4000, more than a texture may
+//   have): every ship stays her glyph. On the site (PAGE=/) scene 3 is
+//   jumped into (LOST_P, its screens over 18: 10.6 / 18 by default) and its
+//   layers waited for. Any count missing fails. LOST_SHOTS: a folder for the
+//   frames before, after and without storage.
+//
+// Every tally fails on a page without the drawings' layer.
 //
 // bench: at each point the chart's own frames (benchFrames: GPU p95, CPU
 //   p95), warm (every drawing the view wants ready) and cold (the drawings
@@ -91,6 +96,8 @@ const QUALITY = process.env.QUALITY ?? "0";
 // scene 2) and its record carries the clock's share of the morning, so
 // EXTRA="&morning=scene" reckons the paths' own bend there too.
 const PAGE = process.env.PAGE ?? "/lab/fleet-pass/";
+/** The site itself, not a lab page: its scene 3 is jumped into and its layers waited for (`into`). */
+const SITE = !PAGE.startsWith("/lab/");
 const MODES = new Set(
   (process.env.MODE ?? "bench,prep,scroll,pixels,fly,vram").split(","),
 );
@@ -446,7 +453,15 @@ const tally = async (p, at, strict = true) => {
   const s = await p.evaluate(() =>
     window.__pass.sprites ? { ...window.__pass.sprites } : null,
   );
-  if (!s) return null;
+  // Every step measures scene 3's drawings: a page without their layer (on
+  // the site, scene 3's layers not made) has measured none (stage A's
+  // review, 5.1: such a step went on and "passed").
+  if (!s) {
+    console.log(
+      `\nFAILED at ${at}: the page has no drawings' layer (window.__pass.sprites is null): the step measured scene 3 without its drawings`,
+    );
+    await finish(1);
+  }
   // With ALLOW_NO_CELL a drawing refused for want of a cell (the atlas full
   // for its size: a screen larger than it was sized for) is counted and
   // recorded, not a failure.
@@ -568,6 +583,19 @@ const settle = async (p) => {
     const s = await p.evaluate(() => window.__pass.sprites);
     calm = s && s.queued === 0 && s.inFlight === 0 ? calm + 1 : 0;
   }
+};
+/** On the site: into scene 3 at p (its screens over 18), its layers made and drawing (an error, which stops the step, if not in 60 s). */
+const into = async (pg, p) => {
+  doing = `jumping into scene 3 at p ${p.toFixed(3)} and waiting for its layers`;
+  await pg.evaluate((q) => window.__pass.jump(q), p);
+  await pg.waitForFunction(
+    () => {
+      const st = window.__fleets?.state();
+      return Boolean(st?.made && st.active);
+    },
+    null,
+    { timeout: 60_000 },
+  );
 };
 
 if (MODES.has("bench")) {
@@ -1046,13 +1074,24 @@ if (MODES.has("scroll")) {
         // is done, as a reader's does who came through scene 2 (a page that
         // lands in the scene writes the atlas in its first frames instead).
         doing = "waiting for scene 3's layers to be made";
-        await page
+        // (Not past silently: a pass without the layers measures scene 3
+        // without its drawings; stage A's review, 5.1.)
+        const made = await page
           .waitForFunction(
             () => !window.__fleets || window.__fleets.state().made,
             null,
             { timeout: 60_000 },
           )
-          .catch(() => {});
+          .then(
+            () => true,
+            () => false,
+          );
+        if (!made) {
+          console.log(
+            `\nFAILED at scroll ${speed} ${dir}: scene 3's layers were not made in 60 s: the pass would measure the scene without its drawings`,
+          );
+          await finish(1);
+        }
         doing = "waiting for the drawings to settle at the pass's start";
         await settle(page);
         await page.mouse.move(W / 2, H / 2);
@@ -1583,15 +1622,37 @@ if (MODES.has("lost")) {
   console.log(
     "\nlost: the WebGL context lost and restored; and an atlas without its storage",
   );
-  const p = Number(process.env.LOST_P ?? 0.41);
+  // The lab's flight at 0.41; on the site (PAGE=/) scene 3 at the lee
+  // column's view, screen 10.6, where four large ships are drawings. The
+  // site reads no &p: the page is jumped there and its layers waited for
+  // (stage A's review, 5.1: on the site the mode stayed at the page's top,
+  // with no layer, and "passed" on undefined counts).
+  const p = Number(process.env.LOST_P ?? (SITE ? 10.6 / 18 : 0.41));
   if (!page.isClosed()) await page.close();
   const shots = process.env.LOST_SHOTS;
-  const lostPage = await open(`&p=${p}`);
+  // The ships drawn by the layer, by the screen's own pixels: in the frame,
+  // their drawing shown, and a tenth of their box changed by the layer.
+  const painted = (pg) =>
+    pg.evaluate(
+      () =>
+        window.__pass
+          .pixels()
+          .filter(
+            (x) =>
+              x.inside &&
+              x.drawAlpha > 0.5 &&
+              x.area > 0 &&
+              x.changed / x.area > 0.1,
+          ).length,
+    );
+  const lostPage = await open(SITE ? "" : `&p=${p}`);
   await step(`lost p ${p}`, POINT_LIMIT, async () => {
+    if (SITE) await into(lostPage, p);
     doing = "waiting for the drawings to settle";
     await settle(lostPage);
     await lostPage.waitForTimeout(1000);
     const s0 = await lostPage.evaluate(() => ({ ...window.__pass.sprites }));
+    const px0 = await painted(lostPage);
     if (shots) await lostPage.screenshot({ path: `${shots}/lost-before.png` });
     doing = "losing and restoring the context";
     const had = await lostPage.evaluate(async () => {
@@ -1611,20 +1672,32 @@ if (MODES.has("lost")) {
     await settle(lostPage);
     await lostPage.waitForTimeout(1000);
     const s1 = await lostPage.evaluate(() => ({ ...window.__pass.sprites }));
+    const px1 = await painted(lostPage);
     if (shots) await lostPage.screenshot({ path: `${shots}/lost-after.png` });
-    result.lost = { p, contextWasLost: had, before: s0, after: s1 };
+    result.lost = {
+      p,
+      contextWasLost: had,
+      before: s0,
+      after: s1,
+      paintedBefore: px0,
+      paintedAfter: px1,
+    };
     console.log(
-      `${p.toFixed(2).padStart(5)}: the context lost: ${had}; before: ${s0.shown} ships show a drawing, ${s0.ready} drawings on the GPU, uploads ${s0.uploads}; after its return: ${s1.shown} ships show a drawing, ${s1.ready} on the GPU, uploads ${s1.uploads}, still waiting ${s1.waiting}`,
+      `${p.toFixed(2).padStart(5)}: the context lost: ${had}; before: ${s0.shown} ships show a drawing (${px0} of them painted on the screen by the layer), ${s0.ready} drawings on the GPU, uploads ${s0.uploads}; after its return: ${s1.shown} ships show a drawing (${px1} painted on the screen), ${s1.ready} on the GPU, uploads ${s1.uploads}, still waiting ${s1.waiting}`,
     );
     await tally(lostPage, `lost p ${p}`);
-    if (
-      !had ||
-      s0.shown === 0 ||
-      s1.shown !== s0.shown ||
-      s1.uploads - s0.uploads < s1.ready ||
-      s1.ready === 0 ||
-      s1.waiting > 0
-    ) {
+    // (Each condition true only on numbers that say so: a count missing,
+    // undefined or NaN, fails; stage A's review, 5.1.)
+    const back =
+      had === true &&
+      s0.shown > 0 &&
+      s1.shown === s0.shown &&
+      s1.ready > 0 &&
+      s1.uploads - s0.uploads >= s1.ready &&
+      s1.waiting === 0 &&
+      px0 > 0 &&
+      px1 >= px0;
+    if (!back) {
       console.log(
         `\nFAILED at lost p ${p}: ${!had ? "the context was not lost (the case was not exercised)" : "the drawings did not come back as they were after the context's return"}`,
       );
@@ -1632,8 +1705,9 @@ if (MODES.has("lost")) {
     }
     await lostPage.close();
   });
-  const bare = await open(`&layers=4000&p=${p}`);
+  const bare = await open(`&layers=4000${SITE ? "" : `&p=${p}`}`);
   await step("lost, no storage for the atlas", POINT_LIMIT, async () => {
+    if (SITE) await into(bare, p);
     await bare.waitForTimeout(2500);
     const sb = await bare.evaluate(() => ({ ...window.__pass.sprites }));
     if (shots) await bare.screenshot({ path: `${shots}/lost-no-storage.png` });

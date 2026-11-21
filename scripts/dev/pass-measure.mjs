@@ -44,7 +44,9 @@
 //   layers waited for. Any count missing fails. LOST_SHOTS: a folder for the
 //   frames before, after and without storage.
 //
-// Every tally fails on a page without the drawings' layer.
+// Every pass prints how many of its frames the GPU timer answered for, and
+// fails under 90 % (a disjoint flag throws an answer away). Every tally
+// fails on a page without the drawings' layer.
 //
 // bench: at each point the chart's own frames (benchFrames: GPU p95, CPU
 //   p95), warm (every drawing the view wants ready) and cold (the drawings
@@ -546,8 +548,13 @@ const frameStats = (run) => {
   // frames are reported apart (`gpuDraw`).
   const g = of(MAIN_WINDOW);
   const gd = GPU_WINDOW === "both" ? of(1) : [];
+  // How many of the main window's frames the GPU timer answered for: a
+  // disjoint flag throws a frame's answer away (stage A's review, 5.3).
+  const gpuOf = run.frames.filter((f) => (f[5] ?? 0) === MAIN_WINDOW).length;
   return {
     gpuWindow: GPU_WINDOW,
+    gpuTimed: g.length,
+    gpuOf,
     gpuDraw: gd.length
       ? {
           frames: gd.length,
@@ -597,6 +604,10 @@ const into = async (pg, p) => {
     { timeout: 60_000 },
   );
 };
+/** The GPU timer's answers (5.3): under this share of a pass's frames timed, its GPU numbers stand on a part of it chosen by the timer, not the pass. */
+const GPU_TIMED_LEAST = 0.9;
+const gpuShort = (stats, timer) =>
+  timer && stats.gpuOf > 0 && stats.gpuTimed < GPU_TIMED_LEAST * stats.gpuOf;
 
 if (MODES.has("bench")) {
   console.log(
@@ -1246,6 +1257,9 @@ if (MODES.has("scroll")) {
             `     the atlas's cells by size (${DRAWN_PX.join("/")} px): the most in use since the page loaded ${sp.cellsMost.join("/")}; given up in this pass ${row.cells.evicted.join("/")}; refused for want of a cell ${row.cells.noCell.join("/")}`,
           );
         }
+        console.log(
+          `     the GPU timer answered for ${row.gpuTimed} of ${row.gpuOf} frames${gpu ? "" : " (no timer on this GPU)"}`,
+        );
         if (row.gpuDraw)
           console.log(
             `     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median ${f2(row.gpuMedian)}, p95 ${f2(row.gpuP95)}, most ${f2(row.gpuMax)} ms; the frame's own drawing alone median ${f2(row.gpuDraw.median)}, p95 ${f2(row.gpuDraw.p95)}, most ${f2(row.gpuDraw.max)} ms (${row.gpuDraw.frames} frames)`,
@@ -1307,6 +1321,12 @@ if (MODES.has("scroll")) {
         if (row.scrolledAtEnd < MIN_SCROLLED * total) {
           console.log(
             `\nFAILED at scroll ${speed} ${dir}: the page had scrolled ${row.scrolledAtEnd.toFixed(0)} of ${total.toFixed(0)} px (${((100 * row.scrolledAtEnd) / total).toFixed(1)} %) when the last turn of the wheel was sent, under ${100 * MIN_SCROLLED} %: the wheel did not carry the speed asked (${speed} px/s asked, ${row.pxPerSecond.toFixed(0)} measured), so this pass measures another speed`,
+          );
+          await finish(1);
+        }
+        if (gpuShort(row, gpu)) {
+          console.log(
+            `\nFAILED at scroll ${speed} ${dir}: the GPU timer answered for ${row.gpuTimed} of ${row.gpuOf} frames, under ${100 * GPU_TIMED_LEAST} %: the pass's GPU numbers stand on a part of it the timer chose`,
           );
           await finish(1);
         }
@@ -1490,6 +1510,12 @@ if (MODES.has("fly")) {
           gpuTimer: gpu,
           ...f,
         });
+        if (gpuShort(f, gpu)) {
+          console.log(
+            `\nFAILED at fly ${id} p ${ps} ${kind}: the GPU timer answered for ${f.gpuTimed} of ${f.gpuOf} frames, under ${100 * GPU_TIMED_LEAST} %`,
+          );
+          await finish(1);
+        }
         doing = "counting the drawings";
         await tally(page, `fly ${id} p ${ps} ${kind}`);
         console.log(

@@ -313,7 +313,8 @@ export function shipLook(
   if (!entry) return null;
   const base = r.nation ? BASE[r.nation] : entry.type.paint;
   const painted = r.paint ? inPaint(entry.type, r.paint, base) : entry.type;
-  const type = r.redLids ? withRedLids(painted, r.redLids) : painted;
+  const lidded = r.redLids ? withRedLids(painted, r.redLids) : painted;
+  const type = r.figure ? { ...lidded, figure: r.figure } : lidded;
   // A British three-decker flies her own flag officer's flag, if any.
   if (entry.id === "british-three-decker") {
     const f =

@@ -1,0 +1,47 @@
+Session 61 (21 November 2026, day), item 2: the Victory's figurehead (the crowned royal arms held by two cupids).
+The painter against the base (b6897b1, a worktree outside the repository), every look and state, 7920 drawings:
+FIGURE_SHIP=victory node scripts/dev/sprite-crop-check.mjs ../trafalgar-1805-s61-base all   (exit 0)
+
+{
+  "mode": "all",
+  "jobs": 7920,
+  "looks": 32,
+  "seconds": 168.253,
+  "refused": 0,
+  "differingPixels": 0,
+  "differingDrawings": 0,
+  "inkLostPixels": 0,
+  "inkLostDrawings": 0,
+  "inkPixelsCompared": 76852363,
+  "clearMarginPx": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "overTheirCellBefore": 2126,
+  "overTheirCellNow": 0,
+  "fullestOfCell": [
+    0.742,
+    0.879
+  ],
+  "megabytesBefore": 1425.9,
+  "megabytesNow": 741.1,
+  "paintMsBefore": 29.36,
+  "paintMsNow": 29.23,
+  "figureShip": {
+    "ship": "victory",
+    "drawings": 360,
+    "differingWithoutFigure": 0,
+    "drawingsChanged": 345,
+    "pixelsChanged": 12093,
+    "pixelsInFigurePlaces": 12174,
+    "changedOutsideFigure": 0,
+    "drawingsWithAFault": 0
+  }
+}
+nearest the left: {"r":{"ship":"victory","state":"dawn","heading":225,"bearing":232.5,"depression":6,"truckPx":48,"colour":1},"slack":[2,3,7,4],"box":[70,59]}
+nearest the top: {"r":{"ship":"victory","state":"dawn","heading":240,"bearing":157.5,"depression":28,"truckPx":96,"colour":1},"slack":[5,3,4,11],"box":[86,130]}
+nearest the right: {"r":{"ship":"victory","state":"dawn","heading":240,"bearing":112.5,"depression":15,"truckPx":96,"colour":1},"slack":[5,4,3,9],"box":[158,113]}
+nearest the bottom: {"r":{"ship":"victory","state":"dawn","heading":225,"bearing":7.5,"depression":6,"truckPx":48,"colour":1},"slack":[4,3,3,4],"box":[43,59]}
+OK: every drawing but victory's the same as the base's inside its box, no ink cut; victory's the same without her figure and changed only in a figure's place

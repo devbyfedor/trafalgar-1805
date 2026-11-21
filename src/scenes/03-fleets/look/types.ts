@@ -149,12 +149,13 @@ export interface LookType {
   paint: LookPaint;
   /**
    * The figurehead: one carved figure (the default), a group of figures
-   * (the Trinidad's Holy Trinity) or a lion (the Spanish ships' crowned
-   * lion); `scale` its height against the head's (1 by default).
+   * (the Trinidad's Holy Trinity), a lion (the Spanish ships' crowned
+   * lion) or the crowned royal arms held by two cupids (the Victory's own);
+   * `scale` its height against the head's (1 by default).
    */
   figure?: {
     group?: boolean;
-    kind?: "figure" | "group" | "lion" | "billet" | "none";
+    kind?: "figure" | "group" | "lion" | "arms" | "billet" | "none";
     scale?: number;
   };
   /**

@@ -1,4 +1,5 @@
 import type { PaintKind, RedLids } from "./paints";
+import type { LookType } from "./types";
 
 /**
  * Which drawing and which paint each ship of the line wears (A2 part 2),
@@ -39,6 +40,12 @@ export interface ShipLook {
    * Spanish ships looked", "Port lids").
    */
   redLids?: RedLids;
+  /**
+   * Her own figurehead, if not her drawing's (the Victory's crowned royal
+   * arms held by two cupids: docs/research/victory-hull.md, the figurehead
+   * of 1801–03; the other British three-deckers keep the type's figure).
+   */
+  figure?: LookType["figure"];
   why: string;
 }
 
@@ -52,7 +59,8 @@ export const ROSTER: Record<string, ShipLook> = {
   victory: {
     drawing: "british-three-decker",
     flag: "nelson",
-    why: "her own survey (scene 1)",
+    figure: { kind: "arms" },
+    why: "her own survey (scene 1); her figurehead by her research",
   },
   temeraire: { drawing: "british-three-decker", why: CHEQUER },
   "neptune-gb": {

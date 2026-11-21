@@ -36,6 +36,7 @@ import {
   PAINT_LABEL,
   type PaintKind,
 } from "@/scenes/03-fleets/look/paints";
+import { ROSTER } from "@/scenes/03-fleets/look/roster";
 import type { LookType, Moment } from "@/scenes/03-fleets/look/types";
 import { SHIPS } from "@/scenes/03-fleets/ships.data";
 
@@ -633,16 +634,31 @@ function placements(
     // Each type's head close (`?pxm=`, canvas px a metre; 30 by default),
     // the figurehead on the cell's middle, on her lit side.
     const ids = (q.get("types") ?? "").split(",").filter(Boolean);
-    const list = ids.length
+    const entries = ids.length
       ? CATALOG.filter((e) => ids.includes(e.id))
       : CATALOG.filter((e) => e.type.figure?.kind !== "none");
+    // The British three-decker twice: the Victory with her own figurehead
+    // (the roster's), and the type's figure that her six sisters keep.
+    const victoryFigure = ROSTER.victory?.figure;
+    const list = entries.flatMap((e) => {
+      const t = sheetType(e);
+      if (e.id !== "british-three-decker" || !victoryFigure)
+        return [{ e, t, label: e.type.label.split(",")[0] }];
+      return [
+        {
+          e,
+          t: { ...t, figure: victoryFigure },
+          label: "The Victory (her arms and cupids)",
+        },
+        { e, t, label: "British three-decker (the other six)" },
+      ];
+    });
     const cols = Math.min(4, list.length);
     const rows = Math.ceil(list.length / cols);
     const cw = w / cols;
     const ch = (h - 40) / rows;
     const k = param(q, "pxm") ?? 30;
-    list.forEach((e, i) => {
-      const t = sheetType(e);
+    list.forEach(({ e, t, label }, i) => {
       const hd = headingOf(e, light);
       const view: ShipView = {
         type: t,
@@ -674,7 +690,7 @@ function placements(
         x: cx - hx / dpr,
         y: cy - hy / dpr,
         pxPerM: k,
-        label: e.type.label.split(",")[0],
+        label,
         cell: [cw * col + 2, 40 + ch * row + 2, cw - 4, ch - 4],
       });
     });

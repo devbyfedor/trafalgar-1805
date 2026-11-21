@@ -2584,3 +2584,12 @@ The machine was not quiet (the owner's words: checks, not a measurement); `serve
 ### Item 7, the close-ups' status
 
 Every criterion of the sub-brief's `<done>` for the close-ups is met at 1280×720 and proven (item 5): the figures' sizes, sharpness and carving, the glides, the large drawing's readiness and the captions by today's checks on the production build of `a54cf29`; the frame budget by session 60's measurement on the quiet machine, on code that differs since only by the Victory's figure painted into the same large drawing and by a choice of alpha, and today's checks without a late frame. **The sub-brief's status set to "Close-ups — complete, awaiting owner review"**; the owner looks at the new figure by its screenshots. The scene brief's status unchanged (A5 sets it).
+
+## Scene 3, stage A: the owner approves the close-ups (session 62, 21 November 2026)
+
+The owner's message of 21 November 2026, at the start of the session that reviews stage A before A5 (a review only: no code is changed in it).
+
+- **The Victory's new figurehead: approved.** He looked at it by its screenshots (`docs/screenshots/scene-03/stage-a/close-ups/close-up-victory-12.68-*`, `docs/screenshots/scene-03/ships/heads-dawn.png`, `victory-figure-small-sizes.png`). The crowned royal arms held by two cupids stay as drawn in session 61 (`2893bd5`).
+- **The close-ups: approved by the owner.** The sub-brief's status is now "Close-ups — approved by owner" (it was "complete, awaiting owner review"). With "Sea — approved by owner" and "Caption words — approved by owner", every piece of the sub-brief is approved. What is approved keeps its direction: refine, do not redo.
+- **The one-frame glyphs at 300 px/s forward: acceptable.** His answer to session 61's question: the extra one-frame handovers (17 ship-frames for session 60's 11) are fractions of a per cent, the criterion is met, and the item stays in `backlog.md` as it is. No work on it before the merge.
+- **The session itself:** an independent review of stage A's code (`git diff main...scene3-stage-a`), findings only, written to `docs/owner-feedback/fable-review-2026-11-21.md` (outside git, like the review of 20 November). The fixes are a session of their own. These two edits (the status and this entry) are the only changes to the repository in the session.

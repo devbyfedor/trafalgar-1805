@@ -851,6 +851,12 @@ export class FleetsDirector implements FleetsTakeover {
       }
       this.placedClock = Number.NaN;
       this.placedStage = -1;
+      // The close-ups' large drawing let go with the scene: the layer lets
+      // it go only in its own frames, which stop here, and a reader who left
+      // by a jump from near a close-up kept its tens of megabytes on the
+      // GPU until he came back (stage A's review, 3.6). It is asked for
+      // again within LARGE_LEAD of a close-up.
+      this.sprites?.releaseLarge();
     }
   }
 

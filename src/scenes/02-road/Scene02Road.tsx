@@ -48,10 +48,13 @@ const SCROLL = new InterludeScroll(PIN_LENGTH, ROAD_INTERLUDES);
 const COVERED = coveredSpan(BOULOGNE);
 /**
  * The pin's whole length, screens: the scene's own scroll and, after it,
- * scene 3's, through which the pin holds this scene's last frame in place
- * for scene 3 to draw on from (scenes/handoff.ts).
+ * scene 3's (its tail), through which the pin holds this scene's last frame
+ * in place for scene 3 to draw on from (scenes/handoff.ts). Where scene 3
+ * can't run (this scene in its stills, or scene 3 failed to start) the tail
+ * is dropped and the pin ends with the scene's own story, as it did before
+ * scene 3 (`roadHandoff.tail`).
  */
-const PINNED = SCROLL.length + FLEETS_LENGTH;
+const pinLength = (tail: number) => SCROLL.length + tail;
 
 /**
  * Scene 2, "The road to Trafalgar": the sea chart, pinned and scrubbed by
@@ -156,6 +159,9 @@ export function Scene02Road() {
           };
           let inLude: InterludeState | null = null;
           const drive = { q: 0 };
+          // The pin's tail for scene 3, until it is dropped (endTail).
+          let tail = FLEETS_LENGTH;
+          roadHandoff.tail = tail;
           // The share of the pin: the scrub's, and once the scrub has
           // settled, the scroll's own exact share. The scrub's tween carries
           // its value rounded to six decimals (gsap-core, _renderPlain), and
@@ -169,7 +175,7 @@ export function Scene02Road() {
             let q = driver.progress();
             if (st && Math.abs(q - st.progress) < 2e-6) q = st.progress;
             // The scene's own screens, and past its end scene 3's.
-            const pinned = q * PINNED;
+            const pinned = q * pinLength(tail);
             const screens = Math.min(pinned, SCROLL.length);
             roadHandoff.screens = Math.max(0, pinned - SCROLL.length);
             inLude = SCROLL.interludeAt(screens, lude);
@@ -186,7 +192,7 @@ export function Scene02Road() {
               id: "road",
               trigger: el,
               start: "top top",
-              end: () => `+=${window.innerHeight * PINNED}`,
+              end: () => `+=${window.innerHeight * pinLength(tail)}`,
               pin: true,
               pinSpacing: true,
               anticipatePin: 1,
@@ -197,7 +203,10 @@ export function Scene02Road() {
               onUpdate: (self) =>
                 reportProgress(
                   "road",
-                  Math.min(1, (self.progress * PINNED) / SCROLL.length),
+                  Math.min(
+                    1,
+                    (self.progress * pinLength(tail)) / SCROLL.length,
+                  ),
                 ),
               // A refresh renders the driver at its end and back with its
               // callbacks muted, so the story's timeline, which follows the
@@ -228,6 +237,24 @@ export function Scene02Road() {
               t: number,
             ) => scrollAt(SCROLL.screensForInterlude(id, phase, t)),
           };
+          // Where scene 3 can't run, the pin ends with this scene's story
+          // and the closing card follows its last frame, as before scene 3
+          // (stage A's review, 2.1): no screens of this scene's last frame
+          // standing under scene 3's captions with nothing of scene 3 drawn.
+          // A reader already past the scene's end is put back at it.
+          const endTail = () => {
+            if (tail === 0) return;
+            const past = roadHandoff.screens > 0;
+            tail = 0;
+            roadHandoff.tail = 0;
+            ScrollTrigger.refresh();
+            if (!past) return;
+            const y = scrollAt(SCROLL.length);
+            if (window.__lenis)
+              window.__lenis.scrollTo(y, { immediate: true, force: true });
+            else window.scrollTo(0, y);
+          };
+          roadHandoff.endTail = endTail;
 
           // The date line's text runs with the story.
           const dateline = els.one("[data-el=dateline]");
@@ -301,6 +328,14 @@ export function Scene02Road() {
             stills = true;
             gsap.ticker.add(stillsTick);
             setMode("stills");
+            // Scene 3 can't draw on the chart: it lets go of the stage (the
+            // chart's context is gone, so it touches nothing of it), and the
+            // pin ends with this scene's story.
+            if (roadHandoff.stage) {
+              roadHandoff.stage = null;
+              roadHandoff.onStage?.(null);
+            }
+            endTail();
           };
           let stage: RoadStage | null = null;
           let render: ((time: number) => void) | null = null;
@@ -471,7 +506,9 @@ export function Scene02Road() {
               pin: {
                 base: PIN_LENGTH,
                 length: SCROLL.length,
-                tail: FLEETS_LENGTH,
+                get tail() {
+                  return tail;
+                },
                 interludes: SCROLL.spans.map((span) => ({
                   id: span.spec.id,
                   at: span.spec.at,
@@ -630,6 +667,8 @@ export function Scene02Road() {
               roadHandoff.onStage?.(null);
             }
             roadHandoff.screens = 0;
+            roadHandoff.endTail = null;
+            roadHandoff.tail = FLEETS_LENGTH;
             stage?.dispose();
             stage = null;
             canvas.remove();

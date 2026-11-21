@@ -69,6 +69,16 @@ export const roadHandoff: {
   takeover: FleetsTakeover | null;
   /** True while a check of scene 3's draws its own frames: scene 2's loop stands by. */
   held: boolean;
+  /**
+   * Screens scene 2's pin runs on past its own story for scene 3:
+   * FLEETS_LENGTH while scene 3 can run, 0 once it can't (scene 2 in its
+   * stills, where WebGL fails or its context is lost for good, or scene 3
+   * failed to start). Then the closing card follows scene 2's last frame
+   * as it did before scene 3 (stage A's review, 2.1). Written by scene 2.
+   */
+  tail: number;
+  /** Set by scene 2 while its pin runs: ends the pin with scene 2's own story (`tail` 0), for scene 3 to call when it can't start. */
+  endTail: (() => void) | null;
 } = {
   screens: 0,
   p: 0,
@@ -76,6 +86,8 @@ export const roadHandoff: {
   onStage: null,
   takeover: null,
   held: false,
+  tail: FLEETS_LENGTH,
+  endTail: null,
 };
 
 /** Scene 1's elements that scene 2 takes over during the handoff. */

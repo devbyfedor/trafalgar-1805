@@ -12,7 +12,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 
 **Plan and state** (the branch `scene3-stage-a` at `7153b56` at the start, clean; each finding its own commit, its number in the message):
 - [x] **The answers and this plan** into `decisions.md` and here.
-- [ ] **1. 2.1, critical:** without WebGL, and if scene 3's code does not load, the "To be continued" card straight after scene 2; proven in `no-webgl.spec.ts`.
+- [x] **1. 2.1, critical:** without WebGL, and if scene 3's code does not load, the "To be continued" card straight after scene 2; proven in `no-webgl.spec.ts` (and `road.spec.ts` for the chunk).
 - [ ] **2. 3.1:** the context's restore reaches the drawings' layer; proven by the review's experiment (the ships drawn again after the restore).
 - [ ] **3. 4.3:** at the page's end scene 3 does not draw; proven: 0 frames in 2 s.
 - [ ] **4. 2.5 and 2.2:** both failing end-to-end tests pass.

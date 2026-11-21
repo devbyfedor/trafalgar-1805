@@ -236,6 +236,46 @@ test.describe("scene 2", () => {
     expect(errors).toEqual([]);
   });
 
+  test("where scene 3's code fails to load, its pin ends with its story and releases into the closing card", async ({
+    page,
+  }) => {
+    // Stage A's review, 2.1: with scene 3's chunk lost (a network's
+    // failure) scene 2's pin ran on for scene 3's 18 screens over its own
+    // last frame under scene 3's captions. Now the pin ends with scene 2's
+    // story, as before scene 3, and scene 3 is not on the page.
+    test.setTimeout(180_000);
+    let failed = 0;
+    await page.route(/\/_next\/static\/.+\.js(\?.*)?$/, async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      // (A string of scene 3's director's own: its chunk, or any with it.)
+      if (body.includes("the ships and their looks")) {
+        failed++;
+        return route.abort("failed");
+      }
+      return route.fulfill({ response, body });
+    });
+    await openRoad(page);
+    await page.waitForFunction(() => window.__road?.pin.tail === 0, null, {
+      timeout: 60_000,
+    });
+    expect(failed).toBeGreaterThan(0);
+    const road = page.locator("#road");
+    const fleets = page.locator("#fleets");
+    const next = page.getByRole("heading", { name: "To be continued" });
+    await scrollToRoad(page, 1);
+    await settleFrames(page, 4);
+    expect((await road.boundingBox())?.y).toBeCloseTo(0, 0);
+    await expect(fleets).toBeHidden();
+    const vh = page.viewportSize()?.height ?? 720;
+    await scrollToY(page, (await roadScrollFor(page, 1)) + 1.2 * vh);
+    await settleFrames(page, 4);
+    expect((await road.boundingBox())?.y ?? 0).toBeLessThan(-10);
+    await expect(next).toBeInViewport();
+    await expect(fleets).toBeHidden();
+    expect(await page.evaluate(() => window.__fleets === undefined)).toBe(true);
+  });
+
   test("stops the story for Boulogne's interlude and takes it up again", async ({
     page,
   }) => {

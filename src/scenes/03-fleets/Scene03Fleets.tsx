@@ -31,7 +31,11 @@ import type { FleetsHooks } from "./hooks";
  *
  * With reduced motion, on the fallback screen and where the chart can't
  * run there is nothing of the scene yet: its stills and its list of ships
- * are stage B's.
+ * are stage B's. Its wrapper is hidden until its director draws on scene
+ * 2's chart; where the chart can't run (no WebGL, its context lost for
+ * good) or this scene's code fails to load, it stays hidden and scene 2's
+ * pin ends with its own story, so the closing card follows scene 2's last
+ * frame as before (stage A's review, 2.1; handoff.ts, `tail`).
  */
 
 /** The chapter marker's scrim, as scene 2's hugs its marker (layers/RoadText.tsx). */
@@ -262,8 +266,21 @@ export function Scene03Fleets() {
               );
           }
           tl.set({}, {}, FLEETS_LENGTH);
+          // The scene on the page only while its director draws: hidden, it
+          // leaves scene 2's own text as scene 2 has it.
+          let shown = false;
+          const show = (on: boolean) => {
+            if (on === shown) return;
+            shown = on;
+            outer.style.display = on ? "block" : "";
+            if (on) return;
+            tl.time(0);
+            if (theirs) theirs.style.opacity = "";
+            if (theirCard) theirCard.style.opacity = "";
+          };
           let shownHour = "";
           const tick = () => {
+            if (!shown) return;
             const screens = roadHandoff.screens;
             tl.time(screens);
             // The date line's hour runs with the story's clock.
@@ -286,6 +303,7 @@ export function Scene03Fleets() {
           let cancelled = false;
           let director: FleetsDirector | null = null;
           const release = (alive: boolean) => {
+            show(false);
             if (roadHandoff.takeover === director) roadHandoff.takeover = null;
             director?.dispose(alive);
             director = null;
@@ -319,9 +337,19 @@ export function Scene03Fleets() {
             window.__fleets = hooks;
             // The pass script's name for them (the fleet pass lab's).
             (window as { __pass?: unknown }).__pass = hooks;
+            show(true);
           };
-          roadHandoff.onStage = (stage) => void attach(stage);
-          if (roadHandoff.stage) void attach(roadHandoff.stage);
+          // This scene's chunk failed to load (or its director to start):
+          // nothing of it, and scene 2's pin ends with its own story.
+          const start = (stage: RoadStage | null) =>
+            attach(stage).catch((error: unknown) => {
+              if (cancelled) return;
+              console.error("scene 3:", error);
+              release(stage !== null && roadHandoff.stage === stage);
+              roadHandoff.endTail?.();
+            });
+          roadHandoff.onStage = (stage) => void start(stage);
+          if (roadHandoff.stage) void start(roadHandoff.stage);
 
           return () => {
             cancelled = true;
@@ -333,6 +361,7 @@ export function Scene03Fleets() {
             if (theirCard) theirCard.style.opacity = "";
             outer.style.marginTop = "";
             outer.style.height = "";
+            outer.style.display = "";
           };
         },
       );
@@ -345,7 +374,9 @@ export function Scene03Fleets() {
     <div
       ref={wrapper}
       data-scene-wrapper="fleets"
-      className="pointer-events-none relative z-1 motion-reduce:hidden fallback:hidden"
+      // Hidden until its director draws (above); with reduced motion and on
+      // the fallback it never shows.
+      className="pointer-events-none relative z-1 hidden"
     >
       <section
         ref={root}

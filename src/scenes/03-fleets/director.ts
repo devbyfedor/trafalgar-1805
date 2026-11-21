@@ -921,10 +921,15 @@ export class FleetsDirector implements FleetsTakeover {
       this.makeSteps.push([name, now - t0, now]);
       t0 = now;
     };
+    // Two painters, fewer where the machine has few cores: they share
+    // them with the page's main thread and the GPU's own (stage A's
+    // review, 3.3; four and three raised the chart's GPU time on the
+    // owner's laptop, session 60).
+    const cores = navigator.hardwareConcurrency || 4;
     const sprites = new ShipSprites(chart.renderer, {
       state: "dawn",
       latitude: LATITUDE,
-      workers: this.options.workers ?? 2,
+      workers: this.options.workers ?? Math.min(2, Math.max(1, cores - 2)),
       layers: this.options.layers ?? 7,
       uploadMs: this.options.uploadMs ?? 3,
       deferStorage: idle,

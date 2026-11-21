@@ -1731,24 +1731,31 @@ if (MODES.has("lost")) {
     }
     await lostPage.close();
   });
-  const bare = await open(`&layers=4000${SITE ? "" : `&p=${p}`}`);
-  await step("lost, no storage for the atlas", POINT_LIMIT, async () => {
-    if (SITE) await into(bare, p);
-    await bare.waitForTimeout(2500);
-    const sb = await bare.evaluate(() => ({ ...window.__pass.sprites }));
-    if (shots) await bare.screenshot({ path: `${shots}/lost-no-storage.png` });
-    result.lost.noStorage = sb;
+  // (The site holds &layers to 8, stage A's review 3.4: an atlas without
+  // its storage is the lab's case, the same layer.)
+  if (SITE)
     console.log(
-      `${p.toFixed(2).padStart(5)}, no storage for the atlas: ${sb.shown} ships show a drawing, ${sb.drawn} drawn, ${sb.queued} asked for (the ships as their glyphs)`,
+      `${p.toFixed(2).padStart(5)}, no storage for the atlas: not on the site (it holds &layers to 1..8): run it on the lab`,
     );
-    if (sb.shown !== 0 || sb.drawn !== 0 || sb.queued !== 0) {
+  const bare = SITE ? null : await open(`&layers=4000&p=${p}`);
+  if (bare)
+    await step("lost, no storage for the atlas", POINT_LIMIT, async () => {
+      await bare.waitForTimeout(2500);
+      const sb = await bare.evaluate(() => ({ ...window.__pass.sprites }));
+      if (shots)
+        await bare.screenshot({ path: `${shots}/lost-no-storage.png` });
+      result.lost.noStorage = sb;
       console.log(
-        "\nFAILED at lost, no storage: drawings asked for or shown with no atlas to hold them",
+        `${p.toFixed(2).padStart(5)}, no storage for the atlas: ${sb.shown} ships show a drawing, ${sb.drawn} drawn, ${sb.queued} asked for (the ships as their glyphs)`,
       );
-      await finish(1);
-    }
-    await bare.close();
-  });
+      if (sb.shown !== 0 || sb.drawn !== 0 || sb.queued !== 0) {
+        console.log(
+          "\nFAILED at lost, no storage: drawings asked for or shown with no atlas to hold them",
+        );
+        await finish(1);
+      }
+      await bare.close();
+    });
 }
 
 if (MODES.has("rest")) {

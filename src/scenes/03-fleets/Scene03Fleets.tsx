@@ -301,12 +301,24 @@ export function Scene03Fleets() {
           };
           gsap.ticker.add(tick);
 
+          // The measurements' own settings in the page's address, held to what
+          // a page can bear: a link from anyone reaches every reader, and
+          // `?layers=60` asked the GPU for 960 MB, `?layers=10000000` hung
+          // the tab making cells (stage A's review, 3.4). Integers where they
+          // count things.
           const query = new URLSearchParams(window.location.search);
-          const number = (name: string): number | undefined => {
+          const number = (
+            name: string,
+            least: number,
+            most: number,
+            whole = false,
+          ): number | undefined => {
             const raw = query.get(name);
             if (raw === null || raw === "") return undefined;
             const value = Number(raw);
-            return Number.isFinite(value) ? value : undefined;
+            if (!Number.isFinite(value)) return undefined;
+            const held = Math.min(most, Math.max(least, value));
+            return whole ? Math.round(held) : held;
           };
           let cancelled = false;
           let director: FleetsDirector | null = null;
@@ -332,13 +344,13 @@ export function Scene03Fleets() {
             await idle(600);
             if (cancelled || roadHandoff.stage !== stage) return;
             director = new FleetsDirector(stage, {
-              workers: number("workers"),
-              layers: number("layers"),
-              uploadMs: number("upload"),
+              workers: number("workers", 1, 4, true),
+              layers: number("layers", 1, 8, true),
+              uploadMs: number("upload", 0.5, 8),
               noSea: query.has("nosea"),
               noPlan: query.has("noplan"),
-              skip: number("skip"),
-              approach: number("approach"),
+              skip: number("skip", 0, 15, true),
+              approach: number("approach", 0, 2),
             });
             roadHandoff.takeover = director;
             const hooks = fleetsHooks(director, stage);

@@ -203,12 +203,13 @@ class Gated implements ChartLayer {
   }
 }
 
+/** Set from the page's address by measurements, held there to what a page can bear (Scene03Fleets.tsx; stage A's review, 3.4). */
 export interface FleetsOptions {
-  /** The painters (2). */
+  /** The painters (2; 1 to 4 from the address). */
   workers?: number;
-  /** The atlas's layers (6). */
+  /** The atlas's layers (7; 1 to 8 from the address). */
   layers?: number;
-  /** The uploads' slice of a frame, ms (3). */
+  /** The uploads' slice of a frame, ms (3; 0.5 to 8 from the address). */
   uploadMs?: number;
   /** Without the engraved sea (a measurement). */
   noSea?: boolean;

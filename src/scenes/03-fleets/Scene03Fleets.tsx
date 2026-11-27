@@ -7,7 +7,12 @@ import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
 import { type Falls, softPatch } from "../02-road/ink";
 import type { RoadStage } from "../02-road/stage";
 import { FLEETS_LENGTH, ROAD_HANDOFF, roadHandoff } from "../handoff";
-import { FLEETS_BEATS, FLEETS_CAPTIONS, fleetsClock } from "./beats";
+import {
+  FLEETS_BEATS,
+  FLEETS_CAPTIONS,
+  FLEETS_CARD_OUT,
+  fleetsClock,
+} from "./beats";
 import { type FleetsCaption, fleetsContent, hourText } from "./content";
 import type { FleetsDirector } from "./director";
 import type { FleetsHooks } from "./hooks";
@@ -233,6 +238,21 @@ export function Scene03Fleets() {
               { opacity: 0 },
               { opacity: 1, duration: 1e-4, immediateRender: false },
               swap,
+            );
+            // Out, the date line with the approach's caption, before the
+            // camera's last turn brings a British ship under it on a wide
+            // screen (beats.ts, FLEETS_CARD_OUT).
+            const [outFrom, outTo] = FLEETS_CARD_OUT;
+            tl.fromTo(
+              card,
+              { opacity: 1 },
+              {
+                opacity: 0,
+                ease: "sine.in",
+                duration: outTo - outFrom,
+                immediateRender: false,
+              },
+              outFrom,
             );
           }
           if (hour)

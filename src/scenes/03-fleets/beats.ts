@@ -83,8 +83,9 @@ export const COLOUR = {
  * is on its way to rest, out before the next beat). The review has two,
  * one for each fleet's pass, and one for each close-up, which comes in as
  * the camera settles on her head and goes out as it leaves (the sub-brief's
- * `<concept>`; `closeups.ts` has the camera's stretches). The last stays to
- * the scene's end.
+ * `<concept>`; `closeups.ts` has the camera's stretches). The last stays
+ * while the card does, and the card goes out before the scene's end
+ * (FLEETS_CARD_OUT).
  */
 export const FLEETS_CAPTIONS = {
   dawn: [1.0, 1.3, 2.95, 3.2],
@@ -101,6 +102,18 @@ export const FLEETS_CAPTIONS = {
   trinidad: [15.35, 15.55, 16.0, 16.2],
   approach: [16.6, 16.9, FLEETS_LENGTH, FLEETS_LENGTH],
 } as const;
+
+/**
+ * The card, the date line with the approach's caption, goes out between
+ * these two screens, on every screen size alike (stage A, A6: the owner's
+ * answer of 27 November 2026, as the wear's caption since session 60). The
+ * camera's last turn brings the nearest ship of a British column into the
+ * frame's lower left on a screen wider than 16:9 (at 3440×1440 in from the
+ * frame's left edge about screen 17.94, under the date line from 17.98); the
+ * card is gone some 0.2 screen before. On 16:9 screens the turn brings the
+ * columns into the frame's left from about 17.65, above the card, as it goes.
+ */
+export const FLEETS_CARD_OUT = [17.45, 17.75] as const;
 
 /** The screen at which the clock reads 8.00, the allied signal to wear. */
 const WEAR_SIGNAL_AT = 6;

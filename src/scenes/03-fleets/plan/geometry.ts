@@ -56,9 +56,9 @@ const STATIONS: readonly Station[] = [
   // crescent's belly, through the open water between Gravina's head and
   // the Monarca), then out to its van.
   ["santa-ana", -0.6, 0],
-  ["san-francisco-de-asis", -0.42, 0],
-  ["neptuno", -0.42, 0],
-  ["scipion", -0.42, 0],
+  ["san-francisco-de-asis", -0.46, 0],
+  ["neptuno", -0.5, 0],
+  ["scipion", -0.46, 0],
   // And a little beyond the van.
   ["formidable", -0.42, 0.45],
 ];

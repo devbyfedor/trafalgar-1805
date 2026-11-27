@@ -1,0 +1,213 @@
+Session 67 (B1 part 2): scene 3's contrast over the plan's beat with the admirals' names (SCENE=fleets scripts/dev/contrast.mjs 7.7..9.7:0.05; the names are the rows route:plan-collingwood and route:plan-nelson; its threshold 4.5:1 unchanged); on the production build eXWAivuDMw9oV4qIBJ0Gr of c89583b (source 29c16d2a094a; the later commits are frames and docs, the same source), served on 4180 by the main tree's serve; served.mjs OK before each step (the chain's log first); 27 November 2026, the machine quiet (Chrome and the preview closed, nobody at the laptop; nothing else run during the chains).
+
+--- 1280x720 at 1.5
+      7.70  chapter 9.14  dateline 6.87
+      7.75  chapter 9.14  dateline 6.88
+      7.80  route:fleet-british 5.18@0.07  route:fleet-combined 5.26@0.07  chapter 9.00  dateline 6.88
+      7.85  route:fleet-british 5.17@0.25  route:fleet-combined 5.26@0.26  chapter 8.87  dateline 6.78
+      7.90  route:fleet-british 5.11@0.49  route:fleet-combined 5.26@0.49  chapter 8.87  dateline 6.77
+      7.95  route:fleet-british 5.26@0.72  route:fleet-combined 5.26@0.73  chapter 8.87  dateline 6.77
+      8.00  route:fleet-british 5.26@0.90  route:fleet-combined 5.26@0.91  chapter 8.87  dateline 6.70
+      8.05  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.70
+      8.10  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.70
+      8.15  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.70  plan 6.09@0.31
+      8.20  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.70  plan 6.09@0.59
+      8.25  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.74  plan 6.09@0.81
+      8.30  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.75  plan 6.09@0.95
+      8.35  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.75  plan 6.09
+      8.40  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.09
+      8.45  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.50  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.55  route:fleet-british 5.26@0.75  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.60  route:fleet-british 5.26@0.31  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.65  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.70  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.75  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.80  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.85  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.28  chapter 8.87  dateline 6.77  plan 6.11
+      8.90  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.78  chapter 8.87  dateline 6.77  plan 6.11
+      8.95  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.97  chapter 8.87  dateline 6.77  plan 6.11
+      9.00  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.38  chapter 8.87  dateline 6.77  plan 6.11
+      9.05  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.85  chapter 8.87  dateline 6.77  plan 6.11
+      9.10  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.96  chapter 8.87  dateline 6.77  plan 6.11
+      9.15  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.96  chapter 8.86  dateline 6.77  plan 6.11
+      9.20  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.96  chapter 8.86  dateline 6.77  plan 6.11
+      9.25  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.96  chapter 8.84  dateline 6.77  plan 6.11@0.95
+      9.30  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.96  chapter 8.74  dateline 6.78  plan 6.11@0.81
+      9.35  route:fleet-combined 5.26@0.91  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.96  chapter 8.74  dateline 6.77  plan 6.11@0.59
+      9.40  route:fleet-combined 5.26@0.73  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.88@0.96  chapter 8.74  dateline 6.78  plan 6.11@0.31
+      9.45  route:fleet-combined 5.26@0.49  route:plan-collingwood 5.03@0.82  route:plan-nelson 4.88@0.81  chapter 8.70  dateline 6.78
+      9.50  route:fleet-combined 5.26@0.26  route:plan-collingwood 5.02@0.48  route:plan-nelson 4.81@0.48  chapter 8.30  dateline 6.78
+      9.55  route:fleet-combined 5.18@0.07  route:plan-collingwood 5.09@0.15  route:plan-nelson 5.09@0.15  chapter 7.55  dateline 6.77
+      9.60  chapter 6.48  dateline 6.77
+      9.65  chapter 5.06  dateline 6.68
+      9.70  chapter 4.89  dateline 6.65
+worst per element:
+  route:plan-nelson            4.81 at 9.50 (opacity 0.48) "Nelson"
+  chapter                      4.89 at 9.70
+  route:plan-collingwood       5.02 at 9.50 (opacity 0.48) "Collingwood"
+  route:fleet-british          5.11 at 7.90 (opacity 0.49) "Nelson, 27 sail"
+  route:fleet-combined         5.18 at 9.55 (opacity 0.07) "Villeneuve, 33 sail"
+  plan                         6.09 at 8.15 (opacity 0.31)
+  dateline                     6.65 at 9.70
+route labels below 4.5:1: 0 of 80; across a coast: 0
+below 4.5:1: 0 of 188
+
+--- 1920x1080 at 1
+      7.70  chapter 9.14  dateline 6.89
+      7.75  chapter 9.14  dateline 6.90
+      7.80  route:fleet-british 5.24@0.07  route:fleet-combined 5.26@0.07  chapter 9.00  dateline 6.90
+      7.85  route:fleet-british 5.18@0.25  route:fleet-combined 5.26@0.26  chapter 8.87  dateline 6.87
+      7.90  route:fleet-british 5.17@0.49  route:fleet-combined 5.26@0.49  chapter 8.87  dateline 6.78
+      7.95  route:fleet-british 5.24@0.72  route:fleet-combined 5.26@0.73  chapter 8.87  dateline 6.77
+      8.00  route:fleet-british 5.24@0.90  route:fleet-combined 5.26@0.91  chapter 8.87  dateline 6.77
+      8.05  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77
+      8.10  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77
+      8.15  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.09@0.31
+      8.20  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.09@0.59
+      8.25  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.09@0.81
+      8.30  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.09@0.95
+      8.35  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.09
+      8.40  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.09
+      8.45  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.09
+      8.50  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.55  route:fleet-british 5.24@0.75  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.60  route:fleet-british 5.24@0.31  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.65  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.70  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.75  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.80  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.78  plan 6.10
+      8.85  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.28  chapter 8.87  dateline 6.78  plan 6.10
+      8.90  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.78  chapter 8.87  dateline 6.78  plan 6.11
+      8.95  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  chapter 8.87  dateline 6.78  plan 6.11
+      9.00  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.38  chapter 8.87  dateline 6.78  plan 6.11
+      9.05  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.85  chapter 8.87  dateline 6.78  plan 6.11
+      9.10  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.87  dateline 6.78  plan 6.11
+      9.15  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.86  dateline 6.78  plan 6.11
+      9.20  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.86  dateline 6.78  plan 6.11
+      9.25  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.84  dateline 6.78  plan 6.11@0.95
+      9.30  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.74  dateline 6.79  plan 6.11@0.81
+      9.35  route:fleet-combined 5.26@0.91  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.74  dateline 6.79  plan 6.11@0.59
+      9.40  route:fleet-combined 5.26@0.73  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.74  dateline 6.79  plan 6.11@0.31
+      9.45  route:fleet-combined 5.26@0.49  route:plan-collingwood 5.02@0.82  route:plan-nelson 4.87@0.81  chapter 8.70  dateline 6.86
+      9.50  route:fleet-combined 5.26@0.26  route:plan-collingwood 5.17@0.48  route:plan-nelson 4.88@0.48  chapter 8.30  dateline 6.85
+      9.55  route:fleet-combined 5.18@0.07  route:plan-collingwood 5.09@0.15  route:plan-nelson 4.96@0.15  chapter 7.55  dateline 6.78
+      9.60  chapter 6.48  dateline 6.78
+      9.65  chapter 5.06  dateline 6.76
+      9.70  chapter 4.89  dateline 6.66
+worst per element:
+  route:plan-nelson            4.87 at 9.45 (opacity 0.81) "Nelson"
+  chapter                      4.89 at 9.70
+  route:plan-collingwood       5.02 at 9.45 (opacity 0.82) "Collingwood"
+  route:fleet-british          5.17 at 7.90 (opacity 0.49) "Nelson, 27 sail"
+  route:fleet-combined         5.18 at 9.55 (opacity 0.07) "Villeneuve, 33 sail"
+  plan                         6.09 at 8.15 (opacity 0.31)
+  dateline                     6.66 at 9.70
+route labels below 4.5:1: 0 of 80; across a coast: 0
+below 4.5:1: 0 of 188
+
+--- 2560x1440 at 1
+      7.70  chapter 9.14  dateline 7.63
+      7.75  chapter 9.14  dateline 7.63
+      7.80  route:fleet-british 5.24@0.07  route:fleet-combined 5.26@0.07  chapter 9.00  dateline 7.63
+      7.85  route:fleet-british 5.18@0.25  route:fleet-combined 5.26@0.26  chapter 8.87  dateline 7.61
+      7.90  route:fleet-british 5.18@0.49  route:fleet-combined 5.26@0.49  chapter 8.87  dateline 7.52
+      7.95  route:fleet-british 5.24@0.72  route:fleet-combined 5.26@0.73  chapter 8.86  dateline 7.50
+      8.00  route:fleet-british 5.24@0.90  route:fleet-combined 5.26@0.91  chapter 8.86  dateline 7.50
+      8.05  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50
+      8.10  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50
+      8.15  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10@0.31
+      8.20  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10@0.59
+      8.25  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10@0.81
+      8.30  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10@0.95
+      8.35  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10
+      8.40  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10
+      8.45  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10
+      8.50  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10
+      8.55  route:fleet-british 5.24@0.75  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10
+      8.60  route:fleet-british 5.24@0.31  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.51  plan 6.10
+      8.65  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.51  plan 6.10
+      8.70  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.51  plan 6.11
+      8.75  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.51  plan 6.11
+      8.80  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.51  plan 6.11
+      8.85  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.28  chapter 8.87  dateline 7.51  plan 6.11
+      8.90  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.78  chapter 8.87  dateline 7.51  plan 6.11
+      8.95  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  chapter 8.87  dateline 7.51  plan 6.11
+      9.00  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.38  chapter 8.87  dateline 7.51  plan 6.11
+      9.05  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.85  chapter 8.87  dateline 7.51  plan 6.11
+      9.10  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.87  dateline 7.51  plan 6.11
+      9.15  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.86  dateline 7.52  plan 6.11
+      9.20  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.86  dateline 7.52  plan 6.11
+      9.25  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.74  dateline 7.52  plan 6.11@0.95
+      9.30  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.74  dateline 7.52  plan 6.11@0.81
+      9.35  route:fleet-combined 5.26@0.91  route:plan-collingwood 5.02@0.97  route:plan-nelson 4.87@0.96  chapter 8.74  dateline 7.52  plan 6.11@0.59
+      9.40  route:fleet-combined 5.26@0.73  route:plan-collingwood 5.02@0.97  route:plan-nelson 4.87@0.96  chapter 8.71  dateline 7.52  plan 6.11@0.31
+      9.45  route:fleet-combined 5.26@0.49  route:plan-collingwood 5.01@0.82  route:plan-nelson 4.87@0.81  chapter 8.68  dateline 7.52
+      9.50  route:fleet-combined 5.26@0.26  route:plan-collingwood 5.11@0.48  route:plan-nelson 4.88@0.48  chapter 8.30  dateline 7.52
+      9.55  route:fleet-combined 5.18@0.07  route:plan-collingwood 5.03@0.15  route:plan-nelson 4.80@0.15  chapter 7.55  dateline 7.52
+      9.60  chapter 6.48  dateline 7.51
+      9.65  chapter 5.08  dateline 7.50
+      9.70  chapter 4.89  dateline 7.38
+worst per element:
+  route:plan-nelson            4.80 at 9.55 (opacity 0.15) "Nelson"
+  chapter                      4.89 at 9.70
+  route:plan-collingwood       5.01 at 9.45 (opacity 0.82) "Collingwood"
+  route:fleet-british          5.18 at 7.90 (opacity 0.49) "Nelson, 27 sail"
+  route:fleet-combined         5.18 at 9.55 (opacity 0.07) "Villeneuve, 33 sail"
+  plan                         6.10 at 8.15 (opacity 0.31)
+  dateline                     7.38 at 9.70
+route labels below 4.5:1: 0 of 80; across a coast: 0
+below 4.5:1: 0 of 188
+
+--- 3440x1440 at 1
+      7.70  chapter 8.87  dateline 7.64
+      7.75  chapter 8.84  dateline 7.64
+      7.80  route:fleet-british 5.24@0.07  route:fleet-combined 5.26@0.07  chapter 8.74  dateline 7.64
+      7.85  route:fleet-british 5.18@0.25  route:fleet-combined 5.26@0.26  chapter 8.71  dateline 7.63
+      7.90  route:fleet-british 5.18@0.49  route:fleet-combined 5.26@0.49  chapter 8.70  dateline 7.61
+      7.95  route:fleet-british 5.24@0.72  route:fleet-combined 5.26@0.73  chapter 8.68  dateline 7.52
+      8.00  route:fleet-british 5.24@0.90  route:fleet-combined 5.26@0.91  chapter 8.68  dateline 7.52
+      8.05  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52
+      8.10  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52
+      8.15  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52  plan 6.03@0.31
+      8.20  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52  plan 6.09@0.59
+      8.25  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52  plan 6.09@0.81
+      8.30  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52  plan 6.09@0.95
+      8.35  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52  plan 6.09
+      8.40  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52  plan 6.09
+      8.45  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52  plan 6.09
+      8.50  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.69  dateline 7.52  plan 6.09
+      8.55  route:fleet-british 5.24@0.75  route:fleet-combined 5.26@0.98  chapter 8.71  dateline 7.52  plan 6.09
+      8.60  route:fleet-british 5.24@0.31  route:fleet-combined 5.26@0.98  chapter 8.71  dateline 7.52  plan 6.09
+      8.65  route:fleet-combined 5.26@0.98  chapter 8.71  dateline 7.52  plan 6.09
+      8.70  route:fleet-combined 5.26@0.98  chapter 8.71  dateline 7.52  plan 6.09
+      8.75  route:fleet-combined 5.26@0.98  chapter 8.71  dateline 7.52  plan 6.09
+      8.80  route:fleet-combined 5.26@0.98  chapter 8.70  dateline 7.52  plan 6.09
+      8.85  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.28  chapter 8.68  dateline 7.52  plan 6.09
+      8.90  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.78  chapter 8.68  dateline 7.53  plan 6.09
+      8.95  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  chapter 8.68  dateline 7.54  plan 6.09
+      9.00  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.38  chapter 8.68  dateline 7.54  plan 6.09
+      9.05  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.85  chapter 8.68  dateline 7.54  plan 6.09
+      9.10  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.68  dateline 7.54  plan 6.09
+      9.15  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.68  dateline 7.60  plan 6.09
+      9.20  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.58  dateline 7.60  plan 6.09
+      9.25  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.58  dateline 7.60  plan 6.10@0.95
+      9.30  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.58  dateline 7.60  plan 6.10@0.81
+      9.35  route:fleet-combined 5.26@0.91  route:plan-collingwood 5.02@0.97  route:plan-nelson 4.87@0.96  chapter 8.58  dateline 7.60  plan 6.10@0.59
+      9.40  route:fleet-combined 5.26@0.73  route:plan-collingwood 5.02@0.97  route:plan-nelson 4.87@0.96  chapter 8.56  dateline 7.60  plan 6.10@0.31
+      9.45  route:fleet-combined 5.26@0.49  route:plan-collingwood 5.01@0.82  route:plan-nelson 4.87@0.81  chapter 8.43  dateline 7.61
+      9.50  route:fleet-combined 5.26@0.26  route:plan-collingwood 5.11@0.48  route:plan-nelson 4.88@0.48  chapter 8.03  dateline 7.60
+      9.55  route:fleet-combined 5.18@0.07  route:plan-collingwood 5.03@0.15  route:plan-nelson 4.80@0.15  chapter 7.39  dateline 7.60
+      9.60  chapter 6.20  dateline 7.52
+      9.65  chapter 4.99  dateline 7.51
+      9.70  chapter 4.89  dateline 7.40
+worst per element:
+  route:plan-nelson            4.80 at 9.55 (opacity 0.15) "Nelson"
+  chapter                      4.89 at 9.70
+  route:plan-collingwood       5.01 at 9.45 (opacity 0.82) "Collingwood"
+  route:fleet-british          5.18 at 7.90 (opacity 0.49) "Nelson, 27 sail"
+  route:fleet-combined         5.18 at 9.55 (opacity 0.07) "Villeneuve, 33 sail"
+  plan                         6.03 at 8.15 (opacity 0.31)
+  dateline                     7.40 at 9.70
+route labels below 4.5:1: 0 of 80; across a coast: 0
+below 4.5:1: 0 of 188

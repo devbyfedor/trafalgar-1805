@@ -1,0 +1,190 @@
+Session 67 (B1 part 2): the plan in ink on a reader's wheel (a local aid, .claude/b1p2/plan-fade.mjs, as A6's card-fade.mjs: the wheel through Lenis by the clock from screen 7.9 to 9.8 and back, 300 and 800 px/s; every frame the scene's screen, each stroke's share drawn, the length drawn on screen, the ink's opacity and the names' opacity, from the plan's own report; exit 1 on a stroke or the opacity not monotone, off its meant curve by 0.02 or more, a blink of the ink, a name's jump of more than 0.25 in a frame); on the production build eXWAivuDMw9oV4qIBJ0Gr of c89583b (source 29c16d2a094a; the later commits are frames and docs, the same source), served on 4180 by the main tree's serve; served.mjs OK before each step (the chain's log first); 27 November 2026, the machine quiet (Chrome and the preview closed, nobody at the laptop; nothing else run during the chains).
+
+The second run (fade2), whose output is below, is the one that counts. The aid's first run read only the first of a name's drawings, so a name crossfading between two places read as a jump of up to 0.96; the strokes and the opacity were the same in both runs. Fixed to sum a name's drawings as label-flicker.mjs does, and run again on the same build.
+
+--- 1280x720 at 1.5
+build eXWAivuDMw9oV4qIBJ0Gr at http://127.0.0.1:4180; 1280x720 at 1.5; screens 7.9 to 9.8 and back on the wheel
+300 px/s fwd: 353 frames, screens 7.900 to 9.800; the scroll's step in a frame median 0.007, largest 0.037 (at 8.015); at rest: the line 1.000 drawn, the ink at 0.000
+  line               drawn from 8.126, whole at 8.497; only grows; the largest change in a frame 0.042 (at 8.288); off the meant curve 0.000 (at 0.000); the pen's most in a frame 16.0 CSS px (at 8.288)
+  collingwood        drawn from 8.503, whole at 8.795; only grows; the largest change in a frame 0.052 (at 8.666); off the meant curve 0.000 (at 0.000); the pen's most in a frame 21.7 CSS px (at 8.666)
+  collingwood-head 1 drawn from 8.801, whole at 8.829; only grows; the largest change in a frame 0.282 (at 8.822); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.4 CSS px (at 8.822)
+  collingwood-head 2 drawn from 8.829, whole at 8.857; only grows; the largest change in a frame 0.290 (at 8.850); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.1 CSS px (at 8.850)
+  nelson             drawn from 8.641, whole at 8.940; only grows; the largest change in a frame 0.052 (at 8.769); off the meant curve 0.000 (at 0.000); the pen's most in a frame 19.3 CSS px (at 8.769)
+  nelson-head 1      drawn from 8.940, whole at 8.971; only grows; the largest change in a frame 0.414 (at 8.965); off the meant curve 0.000 (at 0.000); the pen's most in a frame 8.0 CSS px (at 8.965)
+  nelson-head 2      drawn from 8.971, whole at 8.991; only grows; the largest change in a frame 0.267 (at 8.978); off the meant curve 0.000 (at 0.000); the pen's most in a frame 4.8 CSS px (at 8.978)
+  the ink's opacity  begins to go at 9.407, gone at 9.600; only falls; the largest change in a frame 0.070 (at 9.471); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.092 (at 8.893), jumps 0, frames crossfading between two places 6; Nelson up to 0.962, the largest change in a frame 0.109 (at 9.063), jumps 0, frames crossfading between two places 6
+300 px/s back: 371 frames, screens 9.800 to 7.900; the scroll's step in a frame median 0.006, largest 0.011 (at 8.512); at rest: the line 0.000 drawn, the ink at 0.000
+  line               whole to 8.491, gone at 8.117; only shrinks; the largest change in a frame 0.042 (at 8.317); off the meant curve 0.000 (at 0.000); the pen's most in a frame 20.0 CSS px (at 8.317)
+  collingwood        whole to 8.790, gone at 8.498; only shrinks; the largest change in a frame 0.049 (at 8.612); off the meant curve 0.000 (at 0.000); the pen's most in a frame 20.2 CSS px (at 8.612)
+  collingwood-head 1 whole to 8.821, gone at 8.797; only shrinks; the largest change in a frame 0.412 (at 8.803); off the meant curve 0.000 (at 0.000); the pen's most in a frame 9.3 CSS px (at 8.803)
+  collingwood-head 2 whole to 8.849, gone at 8.821; only shrinks; the largest change in a frame 0.288 (at 8.828); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.2 CSS px (at 8.828)
+  nelson             whole to 8.934, gone at 8.635; only shrinks; the largest change in a frame 0.051 (at 8.803); off the meant curve 0.000 (at 0.000); the pen's most in a frame 18.7 CSS px (at 8.803)
+  nelson-head 1      whole to 8.961, gone at 8.934; only shrinks; the largest change in a frame 0.295 (at 8.941); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.5 CSS px (at 8.941)
+  nelson-head 2      whole to 8.987, gone at 8.961; only shrinks; the largest change in a frame 0.254 (at 8.974); off the meant curve 0.000 (at 0.000); the pen's most in a frame 4.5 CSS px (at 8.974)
+  the ink's opacity  shows again from 9.596, whole at 9.397; only rises; the largest change in a frame 0.077 (at 9.483); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.971, the largest change in a frame 0.107 (at 9.483), jumps 0, frames crossfading between two places 19; Nelson up to 0.962, the largest change in a frame 0.095 (at 9.380), jumps 0, frames crossfading between two places 12
+800 px/s fwd: 201 frames, screens 7.900 to 9.800; the scroll's step in a frame median 0.014, largest 0.030 (at 9.402); at rest: the line 1.000 drawn, the ink at 0.000
+  line               drawn from 8.132, whole at 8.509; only grows; the largest change in a frame 0.111 (at 8.322); off the meant curve 0.000 (at 0.000); the pen's most in a frame 53.8 CSS px (at 8.322)
+  collingwood        drawn from 8.509, whole at 8.798; only grows; the largest change in a frame 0.101 (at 8.589); off the meant curve 0.000 (at 0.000); the pen's most in a frame 41.5 CSS px (at 8.589)
+  collingwood-head 1 drawn from 8.816, whole at 8.835; only grows; the largest change in a frame 0.638 (at 8.816); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.3 CSS px (at 8.816)
+  collingwood-head 2 drawn from 8.835, whole at 8.853; only grows; the largest change in a frame 0.606 (at 8.853); off the meant curve 0.000 (at 0.000); the pen's most in a frame 12.8 CSS px (at 8.853)
+  nelson             drawn from 8.641, whole at 8.949; only grows; the largest change in a frame 0.104 (at 8.882); off the meant curve 0.000 (at 0.000); the pen's most in a frame 37.8 CSS px (at 8.882)
+  nelson-head 1      drawn from 8.949, whole at 8.968; only grows; the largest change in a frame 0.626 (at 8.968); off the meant curve 0.000 (at 0.000); the pen's most in a frame 12.0 CSS px (at 8.968)
+  nelson-head 2      drawn from 8.968, whole at 9.003; only grows; the largest change in a frame 0.677 (at 8.985); off the meant curve 0.000 (at 0.000); the pen's most in a frame 12.1 CSS px (at 8.985)
+  the ink's opacity  begins to go at 9.421, gone at 9.609; only falls; the largest change in a frame 0.130 (at 9.523); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.129 (at 9.523), jumps 0, frames crossfading between two places 0; Nelson up to 0.961, the largest change in a frame 0.127 (at 9.523), jumps 0, frames crossfading between two places 0
+800 px/s back: 197 frames, screens 9.800 to 7.900; the scroll's step in a frame median 0.015, largest 0.030 (at 9.266); at rest: the line 0.000 drawn, the ink at 0.000
+  line               whole to 8.487, gone at 8.114; only shrinks; the largest change in a frame 0.085 (at 8.198); off the meant curve 0.000 (at 0.000); the pen's most in a frame 36.4 CSS px (at 8.198)
+  collingwood        whole to 8.782, gone at 8.487; only shrinks; the largest change in a frame 0.133 (at 8.680); off the meant curve 0.000 (at 0.000); the pen's most in a frame 56.0 CSS px (at 8.680)
+  collingwood-head 1 whole to 8.817, gone at 8.800; only shrinks; the largest change in a frame 0.693 (at 8.800); off the meant curve 0.000 (at 0.000); the pen's most in a frame 15.6 CSS px (at 8.800)
+  collingwood-head 2 whole to 8.836, gone at 8.817; only shrinks; the largest change in a frame 0.557 (at 8.836); off the meant curve 0.000 (at 0.000); the pen's most in a frame 11.7 CSS px (at 8.836)
+  nelson             whole to 8.921, gone at 8.629; only shrinks; the largest change in a frame 0.091 (at 8.764); off the meant curve 0.000 (at 0.000); the pen's most in a frame 34.1 CSS px (at 8.764)
+  nelson-head 1      whole to 8.957, gone at 8.939; only shrinks; the largest change in a frame 0.698 (at 8.939); off the meant curve 0.000 (at 0.000); the pen's most in a frame 13.2 CSS px (at 8.939)
+  nelson-head 2      whole to 8.975, gone at 8.957; only shrinks; the largest change in a frame 0.601 (at 8.975); off the meant curve 0.000 (at 0.000); the pen's most in a frame 10.7 CSS px (at 8.975)
+  the ink's opacity  shows again from 9.581, whole at 9.398; only rises; the largest change in a frame 0.168 (at 9.523); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.184 (at 8.870), jumps 0, frames crossfading between two places 0; Nelson up to 0.611, the largest change in a frame 0.214 (at 8.975), jumps 0, frames crossfading between two places 0
+
+--- 1920x1080 at 1
+build eXWAivuDMw9oV4qIBJ0Gr at http://127.0.0.1:4180; 1920x1080 at 1; screens 7.9 to 9.8 and back on the wheel
+300 px/s fwd: 490 frames, screens 7.900 to 9.800; the scroll's step in a frame median 0.004, largest 0.033 (at 8.018); at rest: the line 1.000 drawn, the ink at 0.000
+  line               drawn from 8.126, whole at 8.495; only grows; the largest change in a frame 0.029 (at 8.321); off the meant curve 0.000 (at 0.000); the pen's most in a frame 20.6 CSS px (at 8.321)
+  collingwood        drawn from 8.504, whole at 8.797; only grows; the largest change in a frame 0.040 (at 8.657); off the meant curve 0.000 (at 0.000); the pen's most in a frame 24.9 CSS px (at 8.657)
+  collingwood-head 1 drawn from 8.801, whole at 8.828; only grows; the largest change in a frame 0.179 (at 8.823); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.2 CSS px (at 8.823)
+  collingwood-head 2 drawn from 8.828, whole at 8.854; only grows; the largest change in a frame 0.312 (at 8.845); off the meant curve 0.000 (at 0.000); the pen's most in a frame 9.9 CSS px (at 8.845)
+  nelson             drawn from 8.644, whole at 8.935; only grows; the largest change in a frame 0.038 (at 8.780); off the meant curve 0.000 (at 0.000); the pen's most in a frame 21.0 CSS px (at 8.780)
+  nelson-head 1      drawn from 8.944, whole at 8.970; only grows; the largest change in a frame 0.188 (at 8.953); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.4 CSS px (at 8.953)
+  nelson-head 2      drawn from 8.970, whole at 8.992; only grows; the largest change in a frame 0.205 (at 8.970); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.5 CSS px (at 8.970)
+  the ink's opacity  begins to go at 9.407, gone at 9.601; only falls; the largest change in a frame 0.050 (at 9.488); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.090 (at 9.518), jumps 0, frames crossfading between two places 10; Nelson up to 0.962, the largest change in a frame 0.101 (at 9.543), jumps 0, frames crossfading between two places 14
+300 px/s back: 504 frames, screens 9.800 to 7.900; the scroll's step in a frame median 0.005, largest 0.007 (at 9.725); at rest: the line 0.000 drawn, the ink at 0.000
+  line               whole to 8.492, gone at 8.119; only shrinks; the largest change in a frame 0.019 (at 8.304); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.5 CSS px (at 8.304)
+  collingwood        whole to 8.793, gone at 8.497; only shrinks; the largest change in a frame 0.025 (at 8.647); off the meant curve 0.000 (at 0.000); the pen's most in a frame 15.3 CSS px (at 8.647)
+  collingwood-head 1 whole to 8.821, gone at 8.798; only shrinks; the largest change in a frame 0.192 (at 8.812); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.5 CSS px (at 8.812)
+  collingwood-head 2 whole to 8.849, gone at 8.821; only shrinks; the largest change in a frame 0.192 (at 8.831); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.2 CSS px (at 8.831)
+  nelson             whole to 8.932, gone at 8.637; only shrinks; the largest change in a frame 0.024 (at 8.784); off the meant curve 0.000 (at 0.000); the pen's most in a frame 13.4 CSS px (at 8.784)
+  nelson-head 1      whole to 8.965, gone at 8.937; only shrinks; the largest change in a frame 0.190 (at 8.960); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.5 CSS px (at 8.960)
+  nelson-head 2      whole to 8.988, gone at 8.965; only shrinks; the largest change in a frame 0.192 (at 8.979); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.2 CSS px (at 8.969)
+  the ink's opacity  shows again from 9.594, whole at 9.400; only rises; the largest change in a frame 0.038 (at 9.501); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.971, the largest change in a frame 0.050 (at 8.867), jumps 0, frames crossfading between two places 18; Nelson up to 0.962, the largest change in a frame 0.073 (at 9.460), jumps 0, frames crossfading between two places 21
+800 px/s fwd: 248 frames, screens 7.900 to 9.800; the scroll's step in a frame median 0.011, largest 0.014 (at 8.656); at rest: the line 1.000 drawn, the ink at 0.000
+  line               drawn from 8.130, whole at 8.495; only grows; the largest change in a frame 0.052 (at 8.301); off the meant curve 0.000 (at 0.000); the pen's most in a frame 35.3 CSS px (at 8.326)
+  collingwood        drawn from 8.507, whole at 8.795; only grows; the largest change in a frame 0.071 (at 8.656); off the meant curve 0.000 (at 0.000); the pen's most in a frame 43.9 CSS px (at 8.656)
+  collingwood-head 1 drawn from 8.807, whole at 8.833; only grows; the largest change in a frame 0.519 (at 8.820); off the meant curve 0.000 (at 0.000); the pen's most in a frame 17.6 CSS px (at 8.820)
+  collingwood-head 2 drawn from 8.833, whole at 8.857; only grows; the largest change in a frame 0.468 (at 8.844); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.9 CSS px (at 8.844)
+  nelson             drawn from 8.642, whole at 8.942; only grows; the largest change in a frame 0.063 (at 8.820); off the meant curve 0.000 (at 0.000); the pen's most in a frame 35.2 CSS px (at 8.770)
+  nelson-head 1      drawn from 8.942, whole at 8.967; only grows; the largest change in a frame 0.500 (at 8.954); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.2 CSS px (at 8.954)
+  nelson-head 2      drawn from 8.967, whole at 8.991; only grows; the largest change in a frame 0.472 (at 8.979); off the meant curve 0.000 (at 0.000); the pen's most in a frame 12.7 CSS px (at 8.979)
+  the ink's opacity  begins to go at 9.408, gone at 9.606; only falls; the largest change in a frame 0.092 (at 9.493); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.120 (at 9.530), jumps 0, frames crossfading between two places 2; Nelson up to 0.961, the largest change in a frame 0.108 (at 9.542), jumps 0, frames crossfading between two places 3
+800 px/s back: 248 frames, screens 9.800 to 7.900; the scroll's step in a frame median 0.011, largest 0.015 (at 8.998); at rest: the line 0.000 drawn, the ink at 0.000
+  line               whole to 8.483, gone at 8.115; only shrinks; the largest change in a frame 0.050 (at 8.318); off the meant curve 0.000 (at 0.000); the pen's most in a frame 35.9 CSS px (at 8.318)
+  collingwood        whole to 8.794, gone at 8.495; only shrinks; the largest change in a frame 0.065 (at 8.634); off the meant curve 0.000 (at 0.000); the pen's most in a frame 40.1 CSS px (at 8.634)
+  collingwood-head 1 whole to 8.818, gone at 8.794; only shrinks; the largest change in a frame 0.496 (at 8.805); off the meant curve 0.000 (at 0.000); the pen's most in a frame 16.8 CSS px (at 8.805)
+  collingwood-head 2 whole to 8.840, gone at 8.818; only shrinks; the largest change in a frame 0.384 (at 8.831); off the meant curve 0.000 (at 0.000); the pen's most in a frame 12.3 CSS px (at 8.831)
+  nelson             whole to 8.927, gone at 8.634; only shrinks; the largest change in a frame 0.062 (at 8.818); off the meant curve 0.000 (at 0.000); the pen's most in a frame 34.5 CSS px (at 8.758)
+  nelson-head 1      whole to 8.964, gone at 8.940; only shrinks; the largest change in a frame 0.496 (at 8.952); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.3 CSS px (at 8.952)
+  nelson-head 2      whole to 8.987, gone at 8.964; only shrinks; the largest change in a frame 0.472 (at 8.975); off the meant curve 0.000 (at 0.000); the pen's most in a frame 12.6 CSS px (at 8.975)
+  the ink's opacity  shows again from 9.596, whole at 9.396; only rises; the largest change in a frame 0.098 (at 9.480); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.133 (at 8.878), jumps 0, frames crossfading between two places 2; Nelson up to 0.962, the largest change in a frame 0.148 (at 8.998), jumps 0, frames crossfading between two places 0
+
+--- 2560x1440 at 1
+build eXWAivuDMw9oV4qIBJ0Gr at http://127.0.0.1:4180; 2560x1440 at 1; screens 7.9 to 9.8 and back on the wheel
+300 px/s fwd: 601 frames, screens 7.900 to 9.800; the scroll's step in a frame median 0.003, largest 0.020 (at 8.633); at rest: the line 1.000 drawn, the ink at 0.000
+  line               drawn from 8.123, whole at 8.496; only grows; the largest change in a frame 0.048 (at 8.228); off the meant curve 0.000 (at 0.000); the pen's most in a frame 40.0 CSS px (at 8.228)
+  collingwood        drawn from 8.503, whole at 8.796; only grows; the largest change in a frame 0.095 (at 8.633); off the meant curve 0.000 (at 0.000); the pen's most in a frame 78.6 CSS px (at 8.633)
+  collingwood-head 1 drawn from 8.803, whole at 8.827; only grows; the largest change in a frame 0.265 (at 8.824); off the meant curve 0.000 (at 0.000); the pen's most in a frame 12.1 CSS px (at 8.824)
+  collingwood-head 2 drawn from 8.827, whole at 8.851; only grows; the largest change in a frame 0.143 (at 8.834); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.1 CSS px (at 8.834)
+  nelson             drawn from 8.648, whole at 8.937; only grows; the largest change in a frame 0.057 (at 8.714); off the meant curve 0.000 (at 0.000); the pen's most in a frame 43.9 CSS px (at 8.714)
+  nelson-head 1      drawn from 8.943, whole at 8.965; only grows; the largest change in a frame 0.135 (at 8.947); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.1 CSS px (at 8.962)
+  nelson-head 2      drawn from 8.965, whole at 8.991; only grows; the largest change in a frame 0.244 (at 8.978); off the meant curve 0.000 (at 0.000); the pen's most in a frame 8.7 CSS px (at 8.978)
+  the ink's opacity  begins to go at 9.404, gone at 9.598; only falls; the largest change in a frame 0.039 (at 9.536); off the meant curve 0.000 (at 9.598); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.061 (at 8.884), jumps 0, frames crossfading between two places 17; Nelson up to 0.962, the largest change in a frame 0.058 (at 9.026), jumps 0, frames crossfading between two places 17
+300 px/s back: 644 frames, screens 9.800 to 7.900; the scroll's step in a frame median 0.003, largest 0.005 (at 9.307); at rest: the line 0.000 drawn, the ink at 0.000
+  line               whole to 8.493, gone at 8.118; only shrinks; the largest change in a frame 0.015 (at 8.291); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.0 CSS px (at 8.305)
+  collingwood        whole to 8.792, gone at 8.499; only shrinks; the largest change in a frame 0.019 (at 8.642); off the meant curve 0.000 (at 0.000); the pen's most in a frame 15.7 CSS px (at 8.642)
+  collingwood-head 1 whole to 8.823, gone at 8.799; only shrinks; the largest change in a frame 0.143 (at 8.816); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.5 CSS px (at 8.816)
+  collingwood-head 2 whole to 8.847, gone at 8.823; only shrinks; the largest change in a frame 0.143 (at 8.837); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.2 CSS px (at 8.826)
+  nelson             whole to 8.934, gone at 8.639; only shrinks; the largest change in a frame 0.018 (at 8.771); off the meant curve 0.000 (at 0.000); the pen's most in a frame 13.6 CSS px (at 8.771)
+  nelson-head 1      whole to 8.962, gone at 8.937; only shrinks; the largest change in a frame 0.145 (at 8.955); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.6 CSS px (at 8.955)
+  nelson-head 2      whole to 8.990, gone at 8.962; only shrinks; the largest change in a frame 0.145 (at 8.969); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.2 CSS px (at 8.969)
+  the ink's opacity  shows again from 9.594, whole at 9.403; only rises; the largest change in a frame 0.027 (at 9.523); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.971, the largest change in a frame 0.038 (at 8.868), jumps 0, frames crossfading between two places 36; Nelson up to 0.962, the largest change in a frame 0.057 (at 9.483), jumps 0, frames crossfading between two places 20
+800 px/s fwd: 302 frames, screens 7.900 to 9.800; the scroll's step in a frame median 0.009, largest 0.010 (at 8.581); at rest: the line 1.000 drawn, the ink at 0.000
+  line               drawn from 8.121, whole at 8.497; only grows; the largest change in a frame 0.037 (at 8.321); off the meant curve 0.000 (at 0.000); the pen's most in a frame 35.7 CSS px (at 8.311)
+  collingwood        drawn from 8.506, whole at 8.802; only grows; the largest change in a frame 0.048 (at 8.655); off the meant curve 0.000 (at 0.000); the pen's most in a frame 39.4 CSS px (at 8.655)
+  collingwood-head 1 drawn from 8.802, whole at 8.829; only grows; the largest change in a frame 0.378 (at 8.811); off the meant curve 0.000 (at 0.000); the pen's most in a frame 16.9 CSS px (at 8.811)
+  collingwood-head 2 drawn from 8.829, whole at 8.857; only grows; the largest change in a frame 0.376 (at 8.838); off the meant curve 0.000 (at 0.000); the pen's most in a frame 16.0 CSS px (at 8.838)
+  nelson             drawn from 8.645, whole at 8.940; only grows; the largest change in a frame 0.047 (at 8.802); off the meant curve 0.000 (at 0.000); the pen's most in a frame 34.7 CSS px (at 8.802)
+  nelson-head 1      drawn from 8.940, whole at 8.969; only grows; the largest change in a frame 0.384 (at 8.960); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.7 CSS px (at 8.960)
+  nelson-head 2      drawn from 8.969, whole at 8.997; only grows; the largest change in a frame 0.376 (at 8.978); off the meant curve 0.000 (at 0.000); the pen's most in a frame 13.5 CSS px (at 8.978)
+  the ink's opacity  begins to go at 9.404, gone at 9.598; only falls; the largest change in a frame 0.071 (at 9.506); off the meant curve 0.000 (at 9.598); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.101 (at 8.913), jumps 0, frames crossfading between two places 11; Nelson up to 0.962, the largest change in a frame 0.098 (at 9.052), jumps 0, frames crossfading between two places 10
+800 px/s back: 301 frames, screens 9.800 to 7.900; the scroll's step in a frame median 0.009, largest 0.010 (at 8.574); at rest: the line 0.000 drawn, the ink at 0.000
+  line               whole to 8.490, gone at 8.112; only shrinks; the largest change in a frame 0.038 (at 8.286); off the meant curve 0.000 (at 0.000); the pen's most in a frame 35.9 CSS px (at 8.324)
+  collingwood        whole to 8.788, gone at 8.500; only shrinks; the largest change in a frame 0.048 (at 8.647); off the meant curve 0.000 (at 0.000); the pen's most in a frame 39.8 CSS px (at 8.647)
+  collingwood-head 1 whole to 8.818, gone at 8.798; only shrinks; the largest change in a frame 0.387 (at 8.808); off the meant curve 0.000 (at 0.000); the pen's most in a frame 17.5 CSS px (at 8.808)
+  collingwood-head 2 whole to 8.845, gone at 8.818; only shrinks; the largest change in a frame 0.384 (at 8.826); off the meant curve 0.000 (at 0.000); the pen's most in a frame 16.5 CSS px (at 8.826)
+  nelson             whole to 8.927, gone at 8.638; only shrinks; the largest change in a frame 0.049 (at 8.798); off the meant curve 0.000 (at 0.000); the pen's most in a frame 36.0 CSS px (at 8.798)
+  nelson-head 1      whole to 8.964, gone at 8.936; only shrinks; the largest change in a frame 0.376 (at 8.946); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.3 CSS px (at 8.946)
+  nelson-head 2      whole to 8.982, gone at 8.964; only shrinks; the largest change in a frame 0.357 (at 8.973); off the meant curve 0.000 (at 0.000); the pen's most in a frame 12.7 CSS px (at 8.973)
+  the ink's opacity  shows again from 9.596, whole at 9.397; only rises; the largest change in a frame 0.071 (at 9.488); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.971, the largest change in a frame 0.097 (at 8.881), jumps 0, frames crossfading between two places 18; Nelson up to 0.962, the largest change in a frame 0.092 (at 9.017), jumps 0, frames crossfading between two places 0
+
+--- 3440x1440 at 1
+build eXWAivuDMw9oV4qIBJ0Gr at http://127.0.0.1:4180; 3440x1440 at 1; screens 7.9 to 9.8 and back on the wheel
+300 px/s fwd: 591 frames, screens 7.900 to 9.800; the scroll's step in a frame median 0.003, largest 0.032 (at 8.921); at rest: the line 1.000 drawn, the ink at 0.000
+  line               drawn from 8.122, whole at 8.496; only grows; the largest change in a frame 0.024 (at 8.357); off the meant curve 0.000 (at 0.000); the pen's most in a frame 20.2 CSS px (at 8.307)
+  collingwood        drawn from 8.503, whole at 8.796; only grows; the largest change in a frame 0.033 (at 8.658); off the meant curve 0.000 (at 0.000); the pen's most in a frame 27.0 CSS px (at 8.658)
+  collingwood-head 1 drawn from 8.803, whole at 8.825; only grows; the largest change in a frame 0.207 (at 8.816); off the meant curve 0.000 (at 0.000); the pen's most in a frame 9.4 CSS px (at 8.816)
+  collingwood-head 2 drawn from 8.825, whole at 8.853; only grows; the largest change in a frame 0.158 (at 8.832); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.8 CSS px (at 8.832)
+  nelson             drawn from 8.641, whole at 8.940; only grows; the largest change in a frame 0.067 (at 8.921); off the meant curve 0.000 (at 0.000); the pen's most in a frame 48.9 CSS px (at 8.921)
+  nelson-head 1      drawn from 8.944, whole at 8.968; only grows; the largest change in a frame 0.301 (at 8.951); off the meant curve 0.000 (at 0.000); the pen's most in a frame 11.4 CSS px (at 8.951)
+  nelson-head 2      drawn from 8.968, whole at 8.991; only grows; the largest change in a frame 0.185 (at 8.991); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.5 CSS px (at 8.991)
+  the ink's opacity  begins to go at 9.407, gone at 9.597; only falls; the largest change in a frame 0.027 (at 9.510); off the meant curve 0.001 (at 9.597); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.247 (at 8.921), jumps 0, frames crossfading between two places 17; Nelson up to 0.962, the largest change in a frame 0.122 (at 9.008), jumps 0, frames crossfading between two places 17
+300 px/s back: 640 frames, screens 9.800 to 7.900; the scroll's step in a frame median 0.003, largest 0.004 (at 8.022); at rest: the line 0.000 drawn, the ink at 0.000
+  line               whole to 8.492, gone at 8.117; only shrinks; the largest change in a frame 0.015 (at 8.324); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.9 CSS px (at 8.324)
+  collingwood        whole to 8.793, gone at 8.499; only shrinks; the largest change in a frame 0.019 (at 8.665); off the meant curve 0.000 (at 0.000); the pen's most in a frame 15.8 CSS px (at 8.665)
+  collingwood-head 1 whole to 8.824, gone at 8.797; only shrinks; the largest change in a frame 0.150 (at 8.820); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.9 CSS px (at 8.820)
+  collingwood-head 2 whole to 8.849, gone at 8.824; only shrinks; the largest change in a frame 0.145 (at 8.842); off the meant curve 0.000 (at 0.000); the pen's most in a frame 6.1 CSS px (at 8.828)
+  nelson             whole to 8.932, gone at 8.638; only shrinks; the largest change in a frame 0.018 (at 8.783); off the meant curve 0.000 (at 0.000); the pen's most in a frame 13.5 CSS px (at 8.783)
+  nelson-head 1      whole to 8.964, gone at 8.939; only shrinks; the largest change in a frame 0.156 (at 8.946); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.9 CSS px (at 8.946)
+  nelson-head 2      whole to 8.988, gone at 8.964; only shrinks; the largest change in a frame 0.152 (at 8.971); off the meant curve 0.000 (at 0.000); the pen's most in a frame 5.4 CSS px (at 8.971)
+  the ink's opacity  shows again from 9.596, whole at 9.401; only rises; the largest change in a frame 0.028 (at 9.478); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.971, the largest change in a frame 0.037 (at 8.873), jumps 0, frames crossfading between two places 36; Nelson up to 0.962, the largest change in a frame 0.063 (at 9.478), jumps 0, frames crossfading between two places 19
+800 px/s fwd: 300 frames, screens 7.900 to 9.800; the scroll's step in a frame median 0.009, largest 0.010 (at 9.327); at rest: the line 1.000 drawn, the ink at 0.000
+  line               drawn from 8.128, whole at 8.495; only grows; the largest change in a frame 0.037 (at 8.301); off the meant curve 0.000 (at 0.000); the pen's most in a frame 36.6 CSS px (at 8.310)
+  collingwood        drawn from 8.504, whole at 8.801; only grows; the largest change in a frame 0.047 (at 8.652); off the meant curve 0.000 (at 0.000); the pen's most in a frame 38.9 CSS px (at 8.652)
+  collingwood-head 1 drawn from 8.801, whole at 8.827; only grows; the largest change in a frame 0.372 (at 8.819); off the meant curve 0.000 (at 0.000); the pen's most in a frame 16.8 CSS px (at 8.819)
+  collingwood-head 2 drawn from 8.827, whole at 8.855; only grows; the largest change in a frame 0.384 (at 8.846); off the meant curve 0.000 (at 0.000); the pen's most in a frame 16.2 CSS px (at 8.846)
+  nelson             drawn from 8.643, whole at 8.939; only grows; the largest change in a frame 0.047 (at 8.801); off the meant curve 0.000 (at 0.000); the pen's most in a frame 35.1 CSS px (at 8.801)
+  nelson-head 1      drawn from 8.948, whole at 8.966; only grows; the largest change in a frame 0.378 (at 8.958); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.4 CSS px (at 8.958)
+  nelson-head 2      drawn from 8.966, whole at 8.994; only grows; the largest change in a frame 0.378 (at 8.985); off the meant curve 0.000 (at 0.000); the pen's most in a frame 13.4 CSS px (at 8.985)
+  the ink's opacity  begins to go at 9.411, gone at 9.597; only falls; the largest change in a frame 0.071 (at 9.513); off the meant curve 0.001 (at 9.597); blinks 0
+  the names: Collingwood up to 0.970, the largest change in a frame 0.099 (at 8.921), jumps 0, frames crossfading between two places 12; Nelson up to 0.962, the largest change in a frame 0.099 (at 9.059), jumps 0, frames crossfading between two places 10
+800 px/s back: 302 frames, screens 9.800 to 7.900; the scroll's step in a frame median 0.009, largest 0.010 (at 9.325); at rest: the line 0.000 drawn, the ink at 0.000
+  line               whole to 8.490, gone at 8.119; only shrinks; the largest change in a frame 0.038 (at 8.304); off the meant curve 0.000 (at 0.000); the pen's most in a frame 37.7 CSS px (at 8.304)
+  collingwood        whole to 8.787, gone at 8.500; only shrinks; the largest change in a frame 0.048 (at 8.640); off the meant curve 0.000 (at 0.000); the pen's most in a frame 39.7 CSS px (at 8.640)
+  collingwood-head 1 whole to 8.823, gone at 8.796; only shrinks; the largest change in a frame 0.380 (at 8.813); off the meant curve 0.000 (at 0.000); the pen's most in a frame 17.3 CSS px (at 8.813)
+  collingwood-head 2 whole to 8.842, gone at 8.823; only shrinks; the largest change in a frame 0.384 (at 8.832); off the meant curve 0.000 (at 0.000); the pen's most in a frame 16.3 CSS px (at 8.832)
+  nelson             whole to 8.925, gone at 8.640; only shrinks; the largest change in a frame 0.046 (at 8.787); off the meant curve 0.000 (at 0.000); the pen's most in a frame 34.0 CSS px (at 8.787)
+  nelson-head 1      whole to 8.962, gone at 8.935; only shrinks; the largest change in a frame 0.380 (at 8.943); off the meant curve 0.000 (at 0.000); the pen's most in a frame 14.4 CSS px (at 8.943)
+  nelson-head 2      whole to 8.981, gone at 8.962; only shrinks; the largest change in a frame 0.379 (at 8.981); off the meant curve 0.000 (at 0.000); the pen's most in a frame 13.4 CSS px (at 8.981)
+  the ink's opacity  shows again from 9.588, whole at 9.397; only rises; the largest change in a frame 0.070 (at 9.481); off the meant curve 0.000 (at 0.000); blinks 0
+  the names: Collingwood up to 0.971, the largest change in a frame 0.102 (at 8.860), jumps 0, frames crossfading between two places 18; Nelson up to 0.962, the largest change in a frame 0.101 (at 9.009), jumps 0, frames crossfading between two places 0
+
+--- its log
+=== 22:39:29 the ink on the wheel (plan-fade 7.9..9.8 and back, 300 and 800), 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:40:12
+=== 22:40:12 the ink on the wheel (plan-fade 7.9..9.8 and back, 300 and 800), 1920x1080@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:41:01
+=== 22:41:01 the ink on the wheel (plan-fade 7.9..9.8 and back, 300 and 800), 2560x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:41:58
+=== 22:41:59 the ink on the wheel (plan-fade 7.9..9.8 and back, 300 and 800), 3440x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:42:56
+done 22:42:56

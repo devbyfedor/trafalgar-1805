@@ -1,0 +1,104 @@
+Session 67 (B1 part 2): the plan in ink lies on no ship and on no text (scripts/dev/plan-clear.mjs, screens 8 to 9.65 every 0.05, at rest; a gap of 0 px or less from the pen's edge is one thing lying on another; exit 1 then); on the production build eXWAivuDMw9oV4qIBJ0Gr of c89583b (source 29c16d2a094a; the later commits are frames and docs, the same source), served on 4180 by the main tree's serve; served.mjs OK before each step (the chain's log first); 27 November 2026, the machine quiet (Chrome and the preview closed, nobody at the laptop; nothing else run during the chains).
+
+--- 1280x720 at 1.5
+1280x720 at 1.5: 34 frames (screens 8 to 9.65), the ink in 29, a name in 15
+  a stroke and a ship            least gap 9.0 px at 8.35 (line / san-francisco-de-asis)
+  a name and a stroke            least gap 16.7 px at 9.5 (Nelson / nelson)
+  a name and a name              least gap 19.7 px at 9.55 (Collingwood / Nelson)
+  a stroke and a fleet's label   least gap 30.8 px at 8.15 (line / Villeneuve, 33 sail)
+  a name and a ship              least gap 109.0 px at 8.85 (Collingwood / argonauta)
+  a name and a fleet's label     least gap 265.0 px at 8.85 (Collingwood / Villeneuve, 33 sail)
+  a stroke and the scene's text  least gap 291.2 px at 9.4 (collingwood / plan)
+  a name and the scene's text    least gap 303.3 px at 9.4 (Collingwood / plan)
+things lying on one another: 0
+
+--- 1920x1080 at 1
+1920x1080 at 1: 34 frames (screens 8 to 9.65), the ink in 29, a name in 15
+  a name and a stroke            least gap 12.3 px at 9.55 (Nelson / collingwood)
+  a stroke and a ship            least gap 13.8 px at 8.35 (line / san-francisco-de-asis)
+  a stroke and a fleet's label   least gap 47.0 px at 8.15 (line / Villeneuve, 33 sail)
+  a name and a name              least gap 59.0 px at 9.55 (Collingwood / Nelson)
+  a name and a ship              least gap 160.0 px at 9.5 (Nelson / belleisle)
+  a name and a fleet's label     least gap 417.6 px at 8.85 (Collingwood / Villeneuve, 33 sail)
+  a stroke and the scene's text  least gap 437.7 px at 9.4 (collingwood / plan)
+  a name and the scene's text    least gap 465.4 px at 9.4 (Collingwood / plan)
+things lying on one another: 0
+
+--- 2560x1440 at 1
+2560x1440 at 1: 34 frames (screens 8 to 9.65), the ink in 29, a name in 15
+  a name and a stroke            least gap 14.3 px at 9.45 (Collingwood / collingwood)
+  a stroke and a ship            least gap 18.7 px at 8.35 (line / san-francisco-de-asis)
+  a stroke and a fleet's label   least gap 70.0 px at 8.15 (line / Villeneuve, 33 sail)
+  a name and a name              least gap 127.6 px at 9 (Collingwood / Nelson)
+  a name and a ship              least gap 271.8 px at 8.85 (Collingwood / argonauta)
+  a name and a fleet's label     least gap 602.3 px at 8.85 (Collingwood / Villeneuve, 33 sail)
+  a stroke and the scene's text  least gap 622.8 px at 9.4 (collingwood / plan)
+  a name and the scene's text    least gap 671.5 px at 9.4 (Collingwood / plan)
+things lying on one another: 0
+
+--- 3440x1440 at 1
+3440x1440 at 1: 34 frames (screens 8 to 9.65), the ink in 29, a name in 15
+  a name and a stroke            least gap 14.3 px at 9.45 (Collingwood / collingwood)
+  a stroke and a ship            least gap 18.7 px at 8.35 (line / san-francisco-de-asis)
+  a stroke and a fleet's label   least gap 70.0 px at 8.15 (line / Villeneuve, 33 sail)
+  a name and a name              least gap 127.6 px at 9 (Collingwood / Nelson)
+  a name and a ship              least gap 271.8 px at 8.85 (Collingwood / argonauta)
+  a name and a fleet's label     least gap 602.3 px at 8.85 (Collingwood / Villeneuve, 33 sail)
+  a stroke and the scene's text  least gap 689.9 px at 9.4 (collingwood / plan)
+  a name and the scene's text    least gap 886.4 px at 9.35 (Collingwood / plan)
+things lying on one another: 0
+
+--- the chain's log (.claude/b1p2/out/checks/log.txt)
+=== 22:14:36 the frames (plan-shots 8.3 8.72 9.15 9.5, the four sizes, HALF=1)
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:15:55
+=== 22:15:55 plan-clear, 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:17:54
+=== 22:17:54 plan-clear, 1920x1080@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:19:52
+=== 22:19:52 plan-clear, 2560x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:21:50
+=== 22:21:50 plan-clear, 3440x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:23:48
+=== 22:23:48 contrast, scene 3, 7.7..9.7:0.05, 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:25:35
+=== 22:25:35 contrast, scene 3, 7.7..9.7:0.05, 1920x1080@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:27:22
+=== 22:27:22 contrast, scene 3, 7.7..9.7:0.05, 2560x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:29:15
+=== 22:29:15 contrast, scene 3, 7.7..9.7:0.05, 3440x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:31:23
+=== 22:31:23 the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+labels 1280 done 22:32:23
+=== 22:32:23 the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 1920x1080@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+labels 1920 done 22:33:24
+=== 22:33:24 the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 2560x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+labels 2560 done 22:34:32
+=== 22:34:32 the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 3440x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+labels 3440 done 22:35:17
+=== 22:35:17 the ink on the wheel (plan-fade 7.9..9.8 and back, 300 and 800), 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:36:00
+=== 22:36:00 the ink on the wheel (plan-fade 7.9..9.8 and back, 300 and 800), 1920x1080@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:36:50
+=== 22:36:50 the ink on the wheel (plan-fade 7.9..9.8 and back, 300 and 800), 2560x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:37:45
+=== 22:37:45 the ink on the wheel (plan-fade 7.9..9.8 and back, 300 and 800), 3440x1440@1
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 22:38:41
+OK: http://127.0.0.1:4180 serves build eXWAivuDMw9oV4qIBJ0Gr, made from c89583b (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to cc306e6 since, with the same source; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+done 22:38:43

@@ -14,7 +14,8 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [x] **3. The end's frames at the four sizes** (`17e5f3f`; `docs/screenshots/scene-03/stage-a/a6/`): 17.40 to 18.00 every 0.05 at rest, looked at: the card whole at 17.45, at half its strength at 17.65, faint at 17.70, gone at 17.75; the columns come in from the left above it; no ship under its text at any size; at 3440×1440 the nearest ship first shows at 17.95, on an empty corner. On the wheel at 1280×720 at 1.5 and at 3440×1440 (a local aid, `.claude/a6/card-fade.mjs`), 300 and 800 px/s both ways: its opacity only falls (or rises), on the meant curve to 0.000, the largest change in a frame 0.093.
 - [x] **4. Scene 3's contrast: met** (`a6-contrast.txt`): 3440×1440 over 16.4 to 17.35 every 0.05 and 17.4 to 18 every 0.01, 0 of 186 rows under 4.5:1; 2560×1440, 1920×1080, 1280×720 at 1.5 over 16.4 to 18 every 0.05, 0 of 82 each. The least the chapter marker, 4.51 at 3440 (as in A5), 4.58 elsewhere.
 - [x] **5. A reader's pass through scene 3 whole at 1280×720 at 1.5: met** (`a6-pass-1280.txt`, exit 0): 300 and 800 px/s both ways, 0 late frames, 0 long tasks, 0 ships vanished, 0 jerks of place or size in all four; the glyphs 0.17, 0.20, 1.86 and 1.42 %, the longest 4 frames (0.07 s). No repeat, no exception used.
-- [ ] **6. `npm run check` whole.**
+- [x] **6. `npm run check` whole: met** (17:12:10 to 17:23:51 on `af12eb3`, exit 0; `a6-check-af12eb3.txt`): lint 447 files (the 2 old infos), the type check, 52 of 52 unit tests, the lettering, the notices; end-to-end 39 of 39 (labs 6, labs-frames 2, site 29 with scene 1's regression, site-frames 2).
+- **The merge condition: met** (items 3 to 6 here, the rest from A5, which the mending does not touch).
 - [ ] **7. The merge** by the condition, the type check and the public build on `main`, the statuses.
 - [ ] **8.** This file, `decisions.md`, the brief's log, the report.
 

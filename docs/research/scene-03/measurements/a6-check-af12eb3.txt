@@ -1,0 +1,384 @@
+Session 65 (A6), item 6: npm run check whole on af12eb3 (the source 399679f4ffe7, the same as e157972's, the mending's), 17:12:10 to 17:23:51, exit 0: lint, the type check, the unit tests, the lettering, the notices, and test-e2e.mjs's six steps (a labs build, labs, labs-frames, the production build, site with scene 1's regression, site-frames). The output whole.
+
+start 17:12:10 at af12eb3
+
+> trafalgar-1805@0.1.0 check
+> npm run lint && npm run typecheck && npm run test:unit && npm run check:lettering && npm run check:notices && npm run test:e2e
+
+
+> trafalgar-1805@0.1.0 lint
+> biome check
+
+scripts\dev\hscroll.mjs:24:16 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    22 │   document.documentElement.appendChild(s);
+    23 │ });
+  > 24 │ await tab.goto(base + "/");
+       │                ^^^^^^^^^^
+    25 │ await tab.waitForFunction(() => window.__road?.ready === true, null, {
+    26 │   timeout: 60000,
+  
+  i Unsafe fix: Use a template literal.
+  
+    22 22 │     document.documentElement.appendChild(s);
+    23 23 │   });
+    24    │ - await·tab.goto(base·+·"/");
+       24 │ + await·tab.goto(`${base}/`);
+    25 25 │   await tab.waitForFunction(() => window.__road?.ready === true, null, {
+    26 26 │     timeout: 60000,
+  
+
+scripts\dev\hscroll.mjs:52:51 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    50 │         if (!clipped)
+    51 │           wide.push(
+  > 52 │             `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}.${(el.className?.baseVal ?? el.className ?? "").toString().slice(0, 70)} [${b.left.toFixed(1)},${b.right.toFixed(1)}] pos=${getComputedStyle(el).position} w=${getComputedStyle(el).width}`,
+       │                                                   ^^^^^^^^^^^
+    53 │           );
+    54 │       }
+  
+  i Unsafe fix: Use a template literal.
+  
+    50 50 │           if (!clipped)
+    51 51 │             wide.push(
+    52    │ - ············`${el.tagName.toLowerCase()}${el.id·?·"#"·+·el.id·:·""}.${(el.className?.baseVal·??·el.className·??·"").toString().slice(0,·70)}·[${b.left.toFixed(1)},${b.right.toFixed(1)}]·pos=${getComputedStyle(el).position}·w=${getComputedStyle(el).width}`,
+       52 │ + ············`${el.tagName.toLowerCase()}${el.id·?·`#${el.id}`·:·""}.${(el.className?.baseVal·??·el.className·??·"").toString().slice(0,·70)}·[${b.left.toFixed(1)},${b.right.toFixed(1)}]·pos=${getComputedStyle(el).position}·w=${getComputedStyle(el).width}`,
+    53 53 │             );
+    54 54 │         }
+  
+
+Checked 447 files in 513ms. No fixes applied.
+Found 2 infos.
+
+> trafalgar-1805@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> trafalgar-1805@0.1.0 test:unit
+> node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/unit/*.test.ts
+
+the eye's least distance from a ship's box: 122 m (rayo at 14.930 screens); its least height 45 m; in the close-ups 51 m (victory at 12.500 screens), its least height there 11.0 m
+victory: the largest change of her size's step in 1/400 of a screen 0.00059 (of its logarithm)
+trinidad: the largest change of her size's step in 1/400 of a screen 0.00106 (of its logarithm)
+▶ scene 3's camera and clock
+  ✔ the flight begins on scene 2's last frame and holds it through the join (0.7704ms)
+  ✔ the clock runs from 6.00 to 11.40, never back, and stands through its holds (0.9007ms)
+  ✔ the eye never passes through a ship, her sails or her rigging (59.9374ms)
+  ✔ a close-up keeps the eye on one bearing and depression from her, and its glide is eased (16.2304ms)
+✔ scene 3's camera and clock (78.6989ms)
+▶ scene 3's sun by the clock
+  ✔ held at scene 2's last frame's, 4.1° up at 102.5°, until 6.50 (1.0778ms)
+  ✔ the computed table's at each of its hours from 7.00 (0.3555ms)
+  ✔ never back and without a step: at most 0.7° of azimuth and 0.25° of altitude a minute (the hand-over takes up 4.9° over the ten minutes to 7.00) (0.5572ms)
+✔ scene 3's sun by the clock (3.2116ms)
+▶ scene 3's drawings' light by the clock
+  ✔ the change to the forenoon's light falls where every ship is her glyph (screens 5.8 to 5.95) (0.2628ms)
+  ✔ the forenoon's sails in the dawn's light from the sails' change to it, every ship (0.2026ms)
+✔ scene 3's drawings' light by the clock (0.6789ms)
+▶ scene 3: the fleets' paths from dawn to 11.40
+  ✔ 73 ships, each with a path, from 6.00 to 11.40 (0.9667ms)
+  ✔ at 6.00 every ship stands where scene 2's last frame has her, to the bit (0.548ms)
+  ✔ no two ships within 130 m of each other at any quarter of a minute (88.7459ms)
+  ✔ no ship's place, speed or heading jumps (every tenth of a minute) (48.9197ms)
+  ✔ the columns end on their two ships: the Victory on the Bucentaure, the Royal Sovereign on the Santa Ana (0.3023ms)
+  ✔ the allied fleet has worn by 9.00: every ship of the line heads north (0.2081ms)
+✔ scene 3: the fleets' paths from dawn to 11.40 (140.8548ms)
+▶ scene 3: one list of the 73 vessels (review 3.1)
+  ✔ scene 2's ships at dawn have 73 ids, no two alike (0.9198ms)
+  ✔ each is in the ships' data, in the roster, and has a look; and none is left over (0.2946ms)
+  ✔ the namesakes are told apart by their side (0.744ms)
+✔ scene 3: one list of the 73 vessels (review 3.1) (2.862ms)
+▶ the fleets
+  ✔ 60 ships of the line: 27 British and 33 allied (1.4142ms)
+  ✔ 13 frigates and small craft, with their fleets and in no line (0.3248ms)
+  ✔ ids unique and in kebab-case; names unique within a fleet (1.375ms)
+  ✔ each column and the line in full: every place once (0.5087ms)
+  ✔ the flagships and the one four-decker (0.4579ms)
+✔ the fleets (5.4721ms)
+▶ every field present or explicitly unknown
+  ✔ no field missing, empty, or null where the type does not allow it (4.4085ms)
+  ✔ null means none, by its rule; an unknown says why (0.6797ms)
+✔ every field present or explicitly unknown (5.3158ms)
+▶ every source named
+  ✔ every field that holds something has its sources (1.0184ms)
+  ✔ every reference names a work with its citation and link (49.8132ms)
+✔ every source named (51.0831ms)
+▶ the owner's answers
+  ✔ guns by rate for every ship, the Victory 100 (0.5047ms)
+  ✔ a note on the guns only where the sources disagree (0.7994ms)
+  ✔ the columns in full, a line of doubt on their tails (0.6248ms)
+✔ the owner's answers (2.1215ms)
+▶ the module and the research
+  ✔ it is current: built again from the research and the notes, the same (80.1591ms)
+  ✔ a fact about the guns is left off the card only for a date in its gloss (review 3.2) (0.1376ms)
+  ✔ the cards' lines read as card lines (2.8796ms)
+  ✔ every character is one the cards' faces have (1.5245ms)
+✔ the module and the research (84.8844ms)
+▶ scene 3: the atlas sets how pixels are read through three's state (review 1.4)
+  ✔ priming and an upload: never behind three's back, and the three values each time (90.8318ms)
+✔ scene 3: the atlas sets how pixels are read through three's state (review 1.4) (91.7455ms)
+▶ scene 3: the atlas's priming and its uploads never cross
+  ✔ an upload into a cell not yet primed is refused and writes nothing (0.4589ms)
+  ✔ primed in pieces, with uploads between: no drawing is ever wiped (613.9661ms)
+  ✔ the storage refused: nothing written, nothing to wait for (review 1.1) (0.294ms)
+  ✔ a lost context restored: a new texture, every cell free, primed anew (review 1.1) (738.454ms)
+✔ scene 3: the atlas's priming and its uploads never cross (1353.6976ms)
+▶ scene 3: the atlas's layers belong to their sizes (review 1.2)
+  ✔ the plan: one layer a size, the rest to the largest two in turn (0.5228ms)
+  ✔ six layers hold 408, 96, 48 and 12 drawings, whatever was taken first (1.466ms)
+✔ scene 3: the atlas's layers belong to their sizes (review 1.2) (2.391ms)
+4718592 drawings' boxes; the fullest, as shares of the cell (width, height): 48 px 0.775, 0.869; 96 px 0.772, 0.869; 192 px 0.770, 0.865; 432 px 0.765, 0.879
+▶ scene 3: a ship's drawing fits its cell of the atlas
+  ✔ the roster has its looks, and the cells their sizes (0.5915ms)
+  ✔ ships share a drawing only if they are painted alike (review 4.1) (0.2107ms)
+  ✔ every look, state, heading, depression, bearing and size (10254.7907ms)
+✔ scene 3: a ship's drawing fits its cell of the atlas (10256.3737ms)
+▶ scene 3: a painter that fails is made again (review 1.8)
+  ✔ a drawing is given, answered and waits for the page (3.3945ms)
+  ✔ a painter's error: it is stopped and made again, its drawing drawn after all (0.7251ms)
+  ✔ a painter that does not answer runs out of time; another draws its key meanwhile (0.8748ms)
+  ✔ a drawing that fails twice is answered as failed, and not asked of a painter again (0.5659ms)
+  ✔ a painter is made again only so many times; with none left the pool is not available (0.3453ms)
+  ✔ a worker that cannot be made leaves the others to draw (0.3871ms)
+  ✔ what the plan stops asking for is dropped from the queue, and the page told (review 1.7) (0.4618ms)
+  ✔ cancel forgets what is in flight: its answer is dropped, and a failure does not ask again (0.3319ms)
+✔ scene 3: a painter that fails is made again (review 1.8) (10.2103ms)
+ℹ tests 52
+ℹ suites 15
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10561.7231
+
+> trafalgar-1805@0.1.0 check:lettering
+> node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-lettering.ts
+
+unsupported GSUB table LookupType 6 format 1
+unsupported GPOS table LookupType 5 format 1
+unsupported GPOS table LookupType 5 format 1
+unsupported GSUB table LookupType 6 format 1
+unsupported GPOS table LookupType 5 format 1
+unsupported GSUB table LookupType 6 format 1
+lettering: 82 names and the soundings' 11 figures, every character in its font
+
+> trafalgar-1805@0.1.0 check:notices
+> node scripts/notices.mjs --check
+
+third-party notices: up to date
+
+> trafalgar-1805@0.1.0 test:e2e
+> node scripts/dev/test-e2e.mjs
+
+
+== npm run build:labs
+
+> trafalgar-1805@0.1.0 build:labs
+> node scripts/dev/build-labs.mjs
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.production.local
+✓ Running next.config.ts took 38ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.6s
+  Running TypeScript ...
+  Finished TypeScript in 455ms ...
+  Collecting page data using 12 workers ...
+  Generating static pages using 12 workers (0/11) ...
+  Generating static pages using 12 workers (2/11) 
+  Generating static pages using 12 workers (5/11) 
+  Generating static pages using 12 workers (8/11) 
+✓ Generating static pages using 12 workers (11/11) in 1364ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /apple-icon.png
+├ ○ /lab/chart
+├ ○ /lab/craft
+├ ○ /lab/fleet
+├ ○ /lab/fleet-pass
+├ ○ /lab/sea
+└ ○ /lab/ship
+
+
+○  (Static)  prerendered as static content
+
+build stamp: lDD5Z5ow-ZdWAb1cODv7k from af12eb3, source 399679f4ffe7, with the lab pages, in d:\dev\trafalgar-1805
+
+== labs: playwright test --project=chart --project=chart-gpu
+
+Running 6 tests using 2 workers
+
+  ok 2 [chart-gpu] › tests\e2e\chart.spec.ts:105:7 › the chart lab › flies the whole flight and back with no errors, same-origin only (6.1s)
+  ok 3 [chart-gpu] › tests\e2e\chart.spec.ts:136:7 › the chart lab › renders the chart: sea, land, sky and lettering, not a blank canvas (21.3s)
+chart context restore {"moved":0,"blockMedian":0,"blockP99":0}
+  ok 4 [chart-gpu] › tests\e2e\chart.spec.ts:172:7 › the chart lab › comes back as it was after the browser takes its WebGL context away (8.5s)
+  ok 1 [chart] › tests\e2e\chart.spec.ts:105:7 › the chart lab › flies the whole flight and back with no errors, same-origin only (2.7m)
+  ok 5 [chart] › tests\e2e\chart.spec.ts:136:7 › the chart lab › renders the chart: sea, land, sky and lettering, not a blank canvas (1.7m)
+chart context restore {"moved":0,"blockMedian":0,"blockP99":0}
+  ok 6 [chart] › tests\e2e\chart.spec.ts:172:7 › the chart lab › comes back as it was after the browser takes its WebGL context away (55.2s)
+
+  Slow test file: [chart] › tests\e2e\chart.spec.ts (5.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  6 passed (5.4m)
+
+== labs-frames: playwright test --project=chart-frames --no-deps
+
+Running 2 tests using 1 worker
+
+chart frames {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","worstGpuP95":8.148333,"worstCpuP95":3.099999999627471}
+  p 0.00: GPU 1.75 ms median, 2.09 p95; CPU 1.50 p95
+  p 0.04: GPU 2.80 ms median, 3.05 p95; CPU 1.90 p95
+  p 0.08: GPU 5.41 ms median, 5.82 p95; CPU 2.40 p95
+  p 0.12: GPU 7.22 ms median, 7.53 p95; CPU 2.90 p95
+  p 0.16: GPU 7.68 ms median, 8.15 p95; CPU 2.70 p95
+  p 0.20: GPU 7.48 ms median, 7.93 p95; CPU 3.00 p95
+  p 0.24: GPU 6.52 ms median, 6.84 p95; CPU 3.10 p95
+  p 0.28: GPU 6.60 ms median, 6.87 p95; CPU 0.90 p95
+  p 0.32: GPU 6.29 ms median, 6.56 p95; CPU 1.30 p95
+  p 0.36: GPU 5.52 ms median, 5.86 p95; CPU 1.30 p95
+  p 0.40: GPU 5.30 ms median, 5.50 p95; CPU 1.20 p95
+  p 0.44: GPU 5.19 ms median, 5.42 p95; CPU 1.20 p95
+  p 0.48: GPU 5.37 ms median, 5.68 p95; CPU 1.00 p95
+  p 0.52: GPU 5.42 ms median, 5.92 p95; CPU 0.90 p95
+  p 0.56: GPU 5.56 ms median, 6.02 p95; CPU 1.20 p95
+  p 0.60: GPU 5.50 ms median, 5.76 p95; CPU 1.20 p95
+  p 0.64: GPU 5.51 ms median, 5.87 p95; CPU 0.80 p95
+  p 0.68: GPU 5.63 ms median, 5.93 p95; CPU 1.00 p95
+  p 0.72: GPU 5.60 ms median, 5.92 p95; CPU 1.20 p95
+  p 0.76: GPU 5.64 ms median, 5.85 p95; CPU 1.20 p95
+  p 0.80: GPU 5.62 ms median, 5.79 p95; CPU 1.10 p95
+  p 0.84: GPU 5.72 ms median, 5.97 p95; CPU 1.50 p95
+  p 0.88: GPU 6.02 ms median, 6.40 p95; CPU 0.90 p95
+  p 0.92: GPU 6.75 ms median, 7.09 p95; CPU 1.00 p95
+  p 0.96: GPU 7.33 ms median, 7.59 p95; CPU 1.30 p95
+  p 1.00: GPU 7.68 ms median, 8.02 p95; CPU 1.10 p95
+  ok 1 [chart-frames] › tests\e2e\chart-frames.spec.ts:73:7 › the chart's frame budget › draws every point of the flight well inside a 60 fps frame (58.0s)
+chart scroll [{"longTasks":[],"longestTask":0,"longAnimationFrames":0,"worstFrameBlocking":0}]
+  ok 2 [chart-frames] › tests\e2e\chart-frames.spec.ts:147:7 › the chart's frame budget › scrolls the whole flight and back with the wheel, no long tasks (15.6s)
+
+  2 passed (1.3m)
+
+== npm run build
+
+> trafalgar-1805@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.production.local
+✓ Running next.config.ts took 40ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.1s
+  Running TypeScript ...
+  Finished TypeScript in 513ms ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/5) ...
+  Generating static pages using 6 workers (1/5) 
+  Generating static pages using 6 workers (2/5) 
+  Generating static pages using 6 workers (3/5) 
+✓ Generating static pages using 6 workers (5/5) in 1003ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ○ /apple-icon.png
+
+
+○  (Static)  prerendered as static content
+
+
+> trafalgar-1805@0.1.0 postbuild
+> node scripts/dev/build-stamp.mjs
+
+build stamp: 4eRzQxjft2W8IJamMnXNZ from af12eb3, source 399679f4ffe7, without the lab pages, in d:\dev\trafalgar-1805
+
+== site: playwright test --project=laptop --project=desktop-1080 --project=phone --project=perf --project=road --project=regression
+
+Running 29 tests using 2 workers
+
+  ok  1 [laptop] › tests\e2e\reduced-motion.spec.ts:6:5 › reduced motion shows the static hero frame without a pin (1.6s)
+  ok  2 [laptop] › tests\e2e\fonts.spec.ts:95:7 › fonts › sets the title in the display face, kerned, on one line (2.8s)
+  ok  3 [laptop] › tests\e2e\scene.spec.ts:13:7 › scene 1 on desktop › loads with one h1, same-origin requests and no errors (1.5s)
+  ok  5 [laptop] › tests\e2e\scene.spec.ts:35:7 › scene 1 on desktop › keeps the SVG element count under budget (1.3s)
+  ok  6 [laptop] › tests\e2e\scene.spec.ts:54:7 › scene 1 on desktop › the ?debug overlay shows fps and the scene's progress, and no chart readouts (3.7s)
+  ok  7 [laptop] › tests\e2e\scene.spec.ts:81:7 › scene 1 on desktop › pins for the scene, holds through the handoff and releases under scene 2 (1.6s)
+  ok  8 [desktop-1080] › tests\e2e\fonts.spec.ts:95:7 › fonts › sets the title in the display face, kerned, on one line (3.4s)
+  ok  4 [laptop] › tests\e2e\fonts.spec.ts:107:7 › fonts › re-splits the title when a face finishes loading later (14.2s)
+  ok  9 [desktop-1080] › tests\e2e\fonts.spec.ts:107:7 › fonts › re-splits the title when a face finishes loading later (14.9s)
+  ok 10 [laptop] › tests\e2e\fonts.spec.ts:136:7 › fonts › splits with the loaded face when the fonts arrive late (12.0s)
+  ok 12 [desktop-1080] › tests\e2e\reduced-motion.spec.ts:6:5 › reduced motion shows the static hero frame without a pin (1.7s)
+  ok 13 [desktop-1080] › tests\e2e\scene.spec.ts:13:7 › scene 1 on desktop › loads with one h1, same-origin requests and no errors (1.6s)
+  ok 11 [desktop-1080] › tests\e2e\fonts.spec.ts:136:7 › fonts › splits with the loaded face when the fonts arrive late (4.5s)
+  ok 14 [desktop-1080] › tests\e2e\scene.spec.ts:35:7 › scene 1 on desktop › keeps the SVG element count under budget (1.0s)
+  ok 15 [phone] › tests\e2e\fallback.spec.ts:4:5 › a phone gets the fallback screen and no scroll machinery (1.1s)
+  ok 16 [desktop-1080] › tests\e2e\scene.spec.ts:54:7 › scene 1 on desktop › the ?debug overlay shows fps and the scene's progress, and no chart readouts (2.9s)
+  ok 18 [desktop-1080] › tests\e2e\scene.spec.ts:81:7 › scene 1 on desktop › pins for the scene, holds through the handoff and releases under scene 2 (2.3s)
+  ok 19 [road] › tests\e2e\no-webgl.spec.ts:58:5 › without WebGL the scene is its stills, with Boulogne's view from the sea through the interlude (8.9s)
+  ok 20 [road] › tests\e2e\no-webgl.spec.ts:120:5 › without WebGL the closing card follows scene 2's end, with nothing of scene 3 (4.1s)
+  ok 21 [road] › tests\e2e\no-webgl.spec.ts:165:7 › on a wide screen › the view from the sea is the wide still (2.8s)
+perf {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","interlude":"boulogne","loadLongTasks":[242,56],"scrollLongTasks":[67,82],"scrollLongTasksOver50ms":2,"longestScrollTask":82,"intoRoadLongTasks":[67,82],"interludeLongTasks":[],"longestInterludeTask":0,"longAnimationFrames":52,"interludeLongAnimationFrames":14,"worstFrameBlocking":41}
+  ok 17 [perf] › tests\e2e\perf.spec.ts:30:5 › scripted scroll-through (45.9s)
+  ok 22 [road] › tests\e2e\overflow.spec.ts:130:7 › the page's width with classic scroll bars › never scrolls sideways through Boulogne's interlude (35.5s)
+  ok 23 [road] › tests\e2e\road.spec.ts:105:7 › scene 2 › scrolls the whole scene and back with no errors, same-origin only (16.8s)
+  ok 24 [road] › tests\e2e\overflow.spec.ts:164:7 › the page's width with classic scroll bars › catches an element as wide as the window with its scroll bar (11.6s)
+regression laptop-p000 {"moved":0.00019290123456790125,"blockMedian":0.0275,"blockP99":0.4475}
+regression laptop-p050 {"moved":0.47164351851851855,"blockMedian":1.015,"blockP99":22.44}
+regression laptop-p075 {"moved":0.06712962962962962,"blockMedian":0.1375,"blockP99":10}
+  ok 26 [regression] › tests\e2e\regression.spec.ts:22:5 › scene 1 matches its approved frames at p = 0, 0.5 and 0.75 (7.8s)
+  ok 25 [road] › tests\e2e\road.spec.ts:160:7 › scene 2 › renders the chart at its beats, not a blank canvas (14.1s)
+  ok 27 [road] › tests\e2e\road.spec.ts:191:7 › scene 2 › holds its pin to the end and releases into the closing card (5.5s)
+  ok 28 [road] › tests\e2e\road.spec.ts:242:7 › scene 2 › where scene 3's code fails to load, its pin ends with its story and releases into the closing card (5.3s)
+  ok 29 [road] › tests\e2e\road.spec.ts:282:7 › scene 2 › stops the story for Boulogne's interlude and takes it up again (40.1s)
+
+  29 passed (2.8m)
+
+== site-frames: playwright test --project=road-frames --no-deps
+
+Running 2 tests using 1 worker
+
+road interlude frames {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","worstGpuP95":8.551718,"worstCpuP95":2.5,"holdMainP95":4.900000000372529,"holdChartGpuP95":0.404479}
+  dive:0.00: GPU 7.96 ms median, 8.44 p95; CPU 1.90 p95
+  dive:0.10: GPU 7.91 ms median, 8.55 p95; CPU 1.80 p95
+  dive:0.20: GPU 6.92 ms median, 7.62 p95; CPU 1.80 p95
+  dive:0.30: GPU 4.84 ms median, 5.13 p95; CPU 1.80 p95
+  dive:0.40: GPU 2.35 ms median, 2.57 p95; CPU 1.70 p95
+  dive:0.50: GPU 2.03 ms median, 2.29 p95; CPU 2.50 p95
+  dive:0.60: GPU 2.09 ms median, 2.24 p95; CPU 1.60 p95
+  rise:0.40: GPU 1.92 ms median, 2.38 p95; CPU 1.80 p95
+  rise:0.50: GPU 1.95 ms median, 2.26 p95; CPU 1.80 p95
+  rise:0.60: GPU 2.36 ms median, 2.69 p95; CPU 1.80 p95
+  rise:0.70: GPU 4.91 ms median, 5.40 p95; CPU 1.60 p95
+  rise:0.80: GPU 6.90 ms median, 7.26 p95; CPU 1.70 p95
+  rise:0.90: GPU 7.88 ms median, 8.33 p95; CPU 2.00 p95
+  rise:1.00: GPU 8.03 ms median, 8.33 p95; CPU 1.60 p95
+  hold:0.25 at rest: main thread 3.60 ms median, 4.90 p95; chart GPU 0.39 p95; intervals 16.8 p95, 0 late of 93
+  hold:0.50 at rest: main thread 3.50 ms median, 4.80 p95; chart GPU 0.40 p95; intervals 16.8 p95, 0 late of 95
+  hold:0.75 at rest: main thread 3.80 ms median, 4.80 p95; chart GPU 0.40 p95; intervals 16.8 p95, 0 late of 93
+  hold:1.00 at rest: main thread 3.70 ms median, 4.90 p95; chart GPU 0.38 p95; intervals 16.8 p95, 0 late of 93
+  ok 1 [road-frames] › tests\e2e\chart-frames.spec.ts:251:7 › scene 2's frame budget through Boulogne's interlude › draws the dive, the hold and the rise well inside a 60 fps frame (1.3m)
+road interlude scroll [{"longTasks":[],"longestTask":0,"longAnimationFrames":0,"worstFrameBlocking":0}]
+  ok 2 [road-frames] › tests\e2e\chart-frames.spec.ts:378:7 › scene 2's frame budget through Boulogne's interlude › scrolls through the interlude and back with the wheel, no long tasks (18.6s)
+
+  2 passed (1.7m)
+
+== test:e2e
+  npm run build:labs: ok
+  labs: passed
+  labs-frames: passed
+  npm run build: ok
+  site: passed
+  site-frames: passed
+check exit 0
+end 17:23:51

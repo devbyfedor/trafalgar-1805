@@ -129,6 +129,8 @@ const LABELS_OUT: readonly [number, number] = [9.3, 9.6];
  * 082° to 086° (no labels: `backlog.md`).
  */
 const LABELS_LOOK: readonly [number, number] = [56, 70];
+/** The combined fleet's label stands by a point this far south of its rearmost ship of the line, world km (`before`: the plan in ink). */
+const REAR_LABEL_KM = 1.25;
 /** Real metres a world km at the fleets' latitude. */
 const M_PER_KM = 1000 * Math.cos((LATITUDE * Math.PI) / 180);
 /**
@@ -715,6 +717,7 @@ export class FleetsDirector implements FleetsTakeover {
           heads.setKeepClear([
             this.stage.handoff.names,
             ink.screen,
+            ink.field,
             ink.names.screen,
           ]);
         }
@@ -730,10 +733,32 @@ export class FleetsDirector implements FleetsTakeover {
           x += this.ships[line[k]].x;
           y += this.ships[line[k]].y;
         }
+        x /= line.length;
+        y /= line.length;
+        // The combined fleet's label by its rear, the ship of its line
+        // nearest the eye in the plan's view (the southernmost), not by its
+        // middle (stage B, B1): about its middle every place near enough
+        // now lies on the plan's ink, in its field or on a ship, and at
+        // 2560×1440 and 3440×1440 the label had no place at all; under the
+        // rear lies open sea, as under the British fleet, whose label
+        // stands so. A little astern of her, past her wake (some 0.7 km
+        // long as the plan's view draws it), which a label by her foot lay
+        // across.
+        if (f === 1) {
+          y = Number.POSITIVE_INFINITY;
+          for (let k = 0; k < line.length; k++) {
+            const sh = this.ships[line[k]];
+            if (sh.y < y) {
+              x = sh.x;
+              y = sh.y;
+            }
+          }
+          y -= REAR_LABEL_KM;
+        }
         heads.set(
           HEAD_IDS[f],
-          x / line.length,
-          y / line.length,
+          x,
+          y,
           NO_TRAIL,
           0,
           f === 0 ? far * (1 - given) : far,

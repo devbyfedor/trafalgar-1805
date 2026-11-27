@@ -174,6 +174,20 @@ export interface FleetsHooks {
     ships: { id: string; alpha: number; box: number[] }[];
     text: number[][];
   } | null;
+  /** Development: each name's places tried in the last frame, their room and what made it (`HeadLabels.explain`). */
+  planWhy: () => {
+    id: string;
+    index: number;
+    side: string;
+    reach: number;
+    gap: number;
+    onScreen: boolean;
+    weight: number;
+    why: number[];
+    tall: number;
+    clear: number;
+    seaL: number;
+  }[];
   /** The contrast check: the plan's names leave the frame (true) or come back; and the ink. */
   hidePlanNames: (hidden: boolean) => void;
   hidePlanInk: (hidden: boolean) => void;
@@ -572,6 +586,7 @@ export function fleetsHooks(
         text: director.text.quads.map((q) => Array.from(q)),
       };
     },
+    planWhy: () => director.ink?.names.explain() ?? [],
     hidePlanNames: (hidden) => {
       director.ink?.names.setHidden(hidden);
     },

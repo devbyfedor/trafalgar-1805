@@ -86,23 +86,39 @@ const NAMES: Record<PlanAdmiral, string> = {
   collingwood: "Collingwood",
   nelson: "Nelson",
 };
-/** Each name's sides about its arrow, in order: outside the pair of arrows first. */
-const NAME_SLOTS = {
-  collingwood: ["below", "above"],
-  nelson: ["above", "below"],
-} as const;
+/**
+ * Each name stands under its own arrow (south of it on the chart, toward
+ * the eye): there the chart shows taller and the sea darker than over the
+ * arrow, where at 1280×720 Nelson's name had too little of either (its ink
+ * read at the edge of the labels' rule, 0.63 of its room) and stood under
+ * his arrow while at 3440×1440 it stood over it. One side for both, so the
+ * plan is lettered alike at every size.
+ */
+const NAME_SLOTS = ["below"] as const;
 
 /**
- * The names' height on the chart, of their own (`HeadSpec.rise`). The plan
- * is seen at a slant of some twenty degrees at Nelson's arrow: lettering
- * lying there shows 0.37 of its height, under the 0.4 to 0.5 at which a
- * judged label has a place, and the labels' rule sent both names to the
- * nearest sea that shows taller, under Collingwood's arrow, Nelson's name
- * with them. Lettered taller on the chart by this much, each name shows by
- * its own arrow about as tall as the fleets' labels do nearer the eye
- * (0.50 of its height at Nelson's arrow, 0.54 at Collingwood's).
+ * Each name's height on the chart, of its own (`HeadSpec.rise`). The plan is
+ * seen at a slant of some twenty degrees at Nelson's arrow: lettering lying
+ * under it shows 0.42 of its height (0.37 over it), inside the band of 0.4
+ * to 0.5 across which a judged label's place comes in, and the labels' rule
+ * sent Nelson's name to the nearest sea that shows taller: under
+ * Collingwood's arrow, beside Collingwood's name. Lettered taller on the
+ * chart by a fifth, it shows by its own arrow as tall as Collingwood's does
+ * by his (0.49 of its height, lettered as it is) and as the fleets' labels
+ * do: about half.
  */
-const NAME_RISE = 1.35;
+const NAME_RISE: Record<PlanAdmiral, number> = {
+  collingwood: 1,
+  nelson: 1.2,
+};
+/**
+ * The plan's field on the chart reaches this far north of Nelson's arrow and
+ * south of Collingwood's, km. (No farther: seen at the plan's slant, a
+ * field reaching a mile south of Collingwood's arrow's head spread over the
+ * sea to leeward of the line as well, and the combined fleet's label had no
+ * place left at all.)
+ */
+const FIELD_KM = 0.6;
 
 const NO_COUNTS = new Float64Array(0);
 const NO_TRAIL = new Float64Array(0);
@@ -142,6 +158,14 @@ export class PlanInk implements ChartLayer {
   readonly names: HeadLabels;
   /** The strokes on screen this frame, a quad a piece, and how firmly each holds: what the fleets' labels keep clear of. */
   readonly screen: ScreenText;
+  /**
+   * The plan's field on screen this frame, one quad: the sea between the two
+   * arrows and a little beyond each, where the admirals' names stand. The
+   * fleets' labels keep out of it (at 3440×1440 the combined fleet's stood
+   * between the arrows, by Collingwood's arrow's head, as if it were his);
+   * the names do not.
+   */
+  readonly field: ScreenText;
   readonly variant: InkVariant;
   /** The scroll's screen (set each frame before the chart draws). */
   screens = 0;
@@ -156,6 +180,9 @@ export class PlanInk implements ChartLayer {
   private readonly v = new Vector3();
   private readonly a = new Float64Array(2);
   private readonly b = new Float64Array(2);
+  /** The field's corners on the chart, world km (x and y pairs, in order). */
+  private readonly fieldAt = new Float64Array(8);
+  private readonly fieldQuad = new Float64Array(8).fill(Number.NaN);
 
   constructor(
     field: TerrainField,
@@ -197,6 +224,22 @@ export class PlanInk implements ChartLayer {
     }
     this.weights = new Float64Array(this.quads.length);
     this.screen = { quads: this.quads, weights: this.weights, count: 0 };
+    this.field = {
+      quads: [this.fieldQuad],
+      weights: new Float64Array(1),
+      count: 1,
+    };
+    // The field: from each arrow's foot to its point, Nelson's side pushed
+    // north and Collingwood's south.
+    const side = (id: PlanAdmiral, push: number, at: number, flip: boolean) => {
+      const p = plan.arrows.find((arrow) => arrow.id === id)?.shaft.points;
+      if (!p) throw new Error(`the plan in ink: no arrow of ${id}'s`);
+      const n = p.length;
+      const ends = [p[0], p[1] + push, p[n - 2], p[n - 1] + push];
+      this.fieldAt.set(flip ? [ends[2], ends[3], ends[0], ends[1]] : ends, at);
+    };
+    side("nelson", FIELD_KM, 0, false);
+    side("collingwood", -FIELD_KM, 4, true);
 
     const material = new PatternMaterial(field, this.drawn.length, 0, {
       lift: false,
@@ -238,9 +281,9 @@ export class PlanInk implements ChartLayer {
         id: arrow.id,
         name: NAMES[arrow.id],
         counts: [],
-        slots: NAME_SLOTS[arrow.id],
+        slots: NAME_SLOTS,
         judged: true,
-        rise: NAME_RISE,
+        rise: NAME_RISE[arrow.id],
       })),
     );
     this.names.batch.name = "plan-names";
@@ -316,6 +359,25 @@ export class PlanInk implements ChartLayer {
     }
     this.weights.fill(hold > 0.001 ? hold : 0);
     this.screen.count = n;
+    // The plan's field, for the fleets' labels.
+    const f = this.fieldQuad;
+    let field = hold > 0.001;
+    for (let i = 0; field && i < 4; i++) {
+      const w = frame.width / frame.dpr;
+      const h = frame.height / frame.dpr;
+      field = this.see(
+        frame.camera,
+        this.fieldAt[i * 2],
+        this.fieldAt[i * 2 + 1],
+        w,
+        h,
+        this.a,
+      );
+      f[i * 2] = this.a[0];
+      f[i * 2 + 1] = this.a[1];
+    }
+    if (!field) f[0] = Number.NaN;
+    this.field.weights[0] = field ? hold : 0;
     // The names, each after its arrow, out with the ink.
     for (const arrow of this.arrows) {
       const [from, to] = PLAN_INK.names[arrow.id];
@@ -338,6 +400,7 @@ export class PlanInk implements ChartLayer {
     this.names.batch.visible = false;
     this.weights.fill(0);
     this.screen.count = 0;
+    this.field.weights[0] = 0;
   }
 
   /**

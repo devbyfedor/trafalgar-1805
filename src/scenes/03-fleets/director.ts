@@ -706,7 +706,7 @@ export class FleetsDirector implements FleetsTakeover {
       // label stands off the ink from before the pen starts; and the
       // British fleet's label ("Nelson, 27 sail") gives way before Nelson's
       // name comes in at his arrow (no name twice in a frame: the owner's
-      // rule of 27 November 2026), while the ink shows.
+      // rule of 27 November 2026).
       const ink = this.ink;
       if (ink) {
         ink.hold = far;
@@ -719,9 +719,9 @@ export class FleetsDirector implements FleetsTakeover {
           ]);
         }
       }
-      const given = ink
-        ? smooth(PLAN_INK.fleet[0], PLAN_INK.fleet[1], s) * PlanInk.shown(s)
-        : 0;
+      // (It does not come back as the ink goes out: the labels themselves
+      // go out with the plan's view, LABELS_OUT.)
+      const given = ink ? smooth(PLAN_INK.fleet[0], PLAN_INK.fleet[1], s) : 0;
       for (let f = 0; f < 2; f++) {
         const line = this.lineShips[f];
         let x = 0;

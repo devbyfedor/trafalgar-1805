@@ -63,7 +63,10 @@ const base = process.env.BASE ?? "http://127.0.0.1:3000";
 // scene 3's scroll, 0 to 18: numbers, or from..to:step (0.1..18:0.25 with
 // no arguments); each is jumped to by the scene's own hook
 // (`__fleets.jump`), the drawings' queue waited for, and measured the same
-// way.
+// way. The plan in ink's lettering, the admirals' names by their arrows
+// (stage B; `__fleets.plan().names`), is measured with the fleets' labels
+// and as they are, its rows named route:plan-<admiral>. QUERY=<a=b&c=d> adds
+// to the page's address (ink=dashed).
 const fleets = process.env.SCENE === "fleets";
 const ROOT = fleets ? "#fleets" : "#road";
 const FLEETS_LENGTH = 18;
@@ -117,7 +120,9 @@ const context = await browser.newContext({
   deviceScaleFactor: scale,
 });
 const page = await context.newPage();
-await page.goto(`${base}/?quality=0`);
+await page.goto(
+  `${base}/?quality=0${process.env.QUERY ? `&${process.env.QUERY}` : ""}`,
+);
 let pin;
 if (fleets) {
   await page.waitForFunction(
@@ -251,11 +256,21 @@ for (const point of points) {
     .toBuffer({ resolveWithObject: true });
   // The fleets' labels in the frame shot, and the frame again without them.
   const heads = (
-    await page.evaluate(() => window.__road?.routeLabels?.() ?? [])
+    await page.evaluate(() => [
+      ...(window.__road?.routeLabels?.() ?? []),
+      // Scene 3's plan in ink: the admirals' names.
+      ...(window.__fleets?.plan?.()?.names ?? []).map((n) => ({
+        ...n,
+        id: `plan-${n.id}`,
+      })),
+    ])
   ).filter((h) => h.opacity >= HIDDEN);
   let under = null;
   if (heads.length) {
-    await page.evaluate(() => window.__road.hideRouteLabels(true));
+    await page.evaluate(() => {
+      window.__road.hideRouteLabels(true);
+      window.__fleets?.hidePlanNames?.(true);
+    });
     await page.waitForTimeout(150);
     await hideText(true);
     under = await sharp(await page.screenshot())
@@ -263,7 +278,10 @@ for (const point of points) {
       .raw()
       .toBuffer({ resolveWithObject: true });
     await hideText(false);
-    await page.evaluate(() => window.__road.hideRouteLabels(false));
+    await page.evaluate(() => {
+      window.__road.hideRouteLabels(false);
+      window.__fleets?.hidePlanNames?.(false);
+    });
   }
   let unseen = 0;
   for (const h of heads) {

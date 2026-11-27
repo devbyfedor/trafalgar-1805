@@ -13,6 +13,7 @@ A desktop-first, scroll-driven interactive story about the Battle of Trafalgar (
 ## Working rules
 
 - Start every session by reading `docs/progress.md` and the active brief, then reconcile them with git: status, recent log, any uncommitted diff. Where they disagree, trust the repository and correct progress.md.
+- Time every session: at its start, read the start time with `Get-Date`; at its end, read the end time with `Get-Date`. Record both, and how long the session took in all, in `docs/progress.md`.
 - Keep `docs/progress.md` current as you work. It records where you are; what's done, half-done and not started; what wasn't verified; and the next steps in order. A fresh session must be able to continue without guessing.
 - Commit after every finished step, with clear messages. Never leave valuable work only in temp folders or in your context.
 - Subagents and research workflows are welcome wherever they improve the result.
@@ -54,7 +55,7 @@ A desktop-first, scroll-driven interactive story about the Battle of Trafalgar (
 
 ## Reports to the owner
 
-Write reports in Russian. He listens to them via text-to-speech, so use plain short sentences and no tables. Cover:
+Write reports in Russian. He listens to them via text-to-speech, so use plain short sentences and no tables. Begin every report with the session's start time and end time by `Get-Date` and how long it took in all. Then cover:
 - what was done;
 - the last commit;
 - what comes next;

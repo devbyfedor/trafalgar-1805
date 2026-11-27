@@ -1,0 +1,153 @@
+Session 64 (A5), item 5: at the four sizes, scene 2's glyphs (glyph-clash, glyph-motion; the branch's build KVP_V757AJz1F8Zf8gOXB of 7dfce78) and scene 3's paths (pass-morning-check.mjs on the labs build aB2De1AIAVKnR_hDIBLmG of caf7cc0, the same source 9369323e780d). main's glyph-motion at the four sizes is in a5-lookdiff-main-7dfce78.txt.
+
+===== glyph-clash (clash-s2-whole)
+
+road 1280x720@1.5: 101 frames (p 0 to 1, step 0.01) in 4 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 1920x1080@1: 101 frames (p 0 to 1, step 0.01) in 4 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 2560x1440@1: 101 frames (p 0 to 1, step 0.01) in 6 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 3440x1440@1: 101 frames (p 0 to 1, step 0.01) in 8 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+===== glyph-clash (clash-s2-end)
+
+road 1280x720@1.5: 201 frames (p 0.9 to 1, step 0.0005) in 8 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 1920x1080@1: 201 frames (p 0.9 to 1, step 0.0005) in 8 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 2560x1440@1: 201 frames (p 0.9 to 1, step 0.0005) in 12 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 3440x1440@1: 201 frames (p 0.9 to 1, step 0.0005) in 17 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+===== glyph-motion 0..1 at 1280
+motion 1280x720@1.5: 2001 frames (p 0 to 1, step 0.0005)
+  worst second differences: place 0.281 of a glyph's height, height 3.4 %, opacity 0.075
+  flags: 0 (fade 0, grow 0, move 0, not a number 0)
+  turns of the paths themselves (not flags): 71, worst 1.401 of a glyph's height
+    path Sirius: 5 steps, worst 1.401 at p 0.771
+    path Hermione: 1 steps, worst 1.352 at p 0.05
+    path Pickle: 3 steps, worst 1.248 at p 0.771
+    path Naiad: 6 steps, worst 1.219 at p 0.711
+    path Britannia: 3 steps, worst 1.189 at p 0.035
+    path Phoebe: 6 steps, worst 1.055 at p 0.771
+    path Euryalus: 5 steps, worst 1.022 at p 0.771
+    path Weazle: 2 steps, worst 0.875 at p 0.771
+    path Agamemnon: 3 steps, worst 0.868 at p 0.7925
+    path Conqueror: 1 steps, worst 0.753 at p 0.0315
+    path villeneuve:18: 2 steps, worst 0.749 at p 0.555
+    path Defence: 2 steps, worst 0.711 at p 0.792
+
+===== glyph-motion 0..1 at 1920
+motion 1920x1080@1: 2001 frames (p 0 to 1, step 0.0005)
+  worst second differences: place 0.259 of a glyph's height, height 2.6 %, opacity 0.088
+  flags: 0 (fade 0, grow 0, move 0, not a number 0)
+  turns of the paths themselves (not flags): 131, worst 2.446 of a glyph's height
+    path Minotaur: 1 steps, worst 2.446 at p 0.05
+    path Neptune: 2 steps, worst 1.928 at p 0.05
+    path Britannia: 5 steps, worst 1.784 at p 0.035
+    path Monarca: 1 steps, worst 1.766 at p 0.05
+    path Rayo: 1 steps, worst 1.672 at p 0.05
+    path Naiad: 8 steps, worst 1.656 at p 0.711
+    path Neptuno: 1 steps, worst 1.610 at p 0.05
+    path Santa Ana: 1 steps, worst 1.541 at p 0.05
+    path Téméraire: 1 steps, worst 1.519 at p 0.05
+    path Héros: 1 steps, worst 1.485 at p 0.05
+    path Sirius: 6 steps, worst 1.450 at p 0.771
+    path Santísima Trinidad: 1 steps, worst 1.412 at p 0.05
+
+===== glyph-motion 0..1 at 2560
+motion 2560x1440@1: 2001 frames (p 0 to 1, step 0.0005)
+  worst second differences: place 0.173 of a glyph's height, height 1.6 %, opacity 0.139
+  flags: 0 (fade 0, grow 0, move 0, not a number 0)
+  turns of the paths themselves (not flags): 137, worst 3.204 of a glyph's height
+    path Minotaur: 1 steps, worst 3.204 at p 0.05
+    path Neptune: 2 steps, worst 2.525 at p 0.05
+    path Britannia: 6 steps, worst 2.378 at p 0.035
+    path Naiad: 9 steps, worst 2.189 at p 0.711
+    path Téméraire: 1 steps, worst 1.989 at p 0.05
+    path Entreprenante: 1 steps, worst 1.857 at p 0.05
+    path Conqueror: 4 steps, worst 1.759 at p 0.05
+    path Weazle: 3 steps, worst 1.750 at p 0.771
+    path Agamemnon: 8 steps, worst 1.735 at p 0.7925
+    path Rayo: 1 steps, worst 1.734 at p 0.05
+    path Neptuno: 1 steps, worst 1.670 at p 0.05
+    path Phoebe: 3 steps, worst 1.658 at p 0.05
+
+===== glyph-motion 0..1 at 3440
+motion 3440x1440@1: 2001 frames (p 0 to 1, step 0.0005)
+  worst second differences: place 0.173 of a glyph's height, height 4.3 %, opacity 0.139
+  flags: 0 (fade 0, grow 0, move 0, not a number 0)
+  turns of the paths themselves (not flags): 180, worst 4.753 of a glyph's height
+    path Conqueror: 6 steps, worst 4.753 at p 0.0305
+    path Britannia: 7 steps, worst 3.894 at p 0.0345
+    path Minotaur: 1 steps, worst 3.204 at p 0.05
+    path Neptune: 2 steps, worst 2.525 at p 0.05
+    path San Leandro: 1 steps, worst 2.359 at p 0.05
+    path Mars: 13 steps, worst 2.196 at p 0.7975
+    path Naiad: 11 steps, worst 2.189 at p 0.711
+    path Agamemnon: 13 steps, worst 2.186 at p 0.793
+    path Defence: 13 steps, worst 2.167 at p 0.793
+    path San Justo: 1 steps, worst 2.083 at p 0.05
+    path San Francisco de Asís: 1 steps, worst 2.013 at p 0.05
+    path Téméraire: 1 steps, worst 1.989 at p 0.05
+
+===== pass-morning-check at 1280
+the paths' checks on http://127.0.0.1:4180 (build aB2De1AIAVKnR_hDIBLmG), 1280x720 at 1.5
+73 ships at 341 minutes of the clock, 6.00 to 11.40:
+- on the land: 0 (the nearest any ship comes to it: 12.8 km of sea, formidable at 6.00)
+- the nearest two ships, centre to centre: 139 m (pluton and santisima-trinidad at 8.20)
+- the least room between two hulls however they lie (the centres' distance less half of each length): 82 m (pluton and santisima-trinidad at 8.20)
+- the least gap between two hulls as they lie (boxes of their length and beam on their headings): 82 m (bucentaure and santisima-trinidad at 9.07)
+all passed
+
+===== pass-morning-check at 1920
+the paths' checks on http://127.0.0.1:4180 (build aB2De1AIAVKnR_hDIBLmG), 1920x1080 at 1
+73 ships at 341 minutes of the clock, 6.00 to 11.40:
+- on the land: 0 (the nearest any ship comes to it: 12.8 km of sea, formidable at 6.00)
+- the nearest two ships, centre to centre: 139 m (pluton and santisima-trinidad at 8.20)
+- the least room between two hulls however they lie (the centres' distance less half of each length): 82 m (pluton and santisima-trinidad at 8.20)
+- the least gap between two hulls as they lie (boxes of their length and beam on their headings): 82 m (bucentaure and santisima-trinidad at 9.07)
+all passed
+
+===== pass-morning-check at 2560
+the paths' checks on http://127.0.0.1:4180 (build aB2De1AIAVKnR_hDIBLmG), 2560x1440 at 1
+73 ships at 341 minutes of the clock, 6.00 to 11.40:
+- on the land: 0 (the nearest any ship comes to it: 12.8 km of sea, formidable at 6.00)
+- the nearest two ships, centre to centre: 139 m (pluton and santisima-trinidad at 8.20)
+- the least room between two hulls however they lie (the centres' distance less half of each length): 82 m (pluton and santisima-trinidad at 8.20)
+- the least gap between two hulls as they lie (boxes of their length and beam on their headings): 82 m (bucentaure and santisima-trinidad at 9.07)
+all passed
+
+===== pass-morning-check at 3440
+the paths' checks on http://127.0.0.1:4180 (build aB2De1AIAVKnR_hDIBLmG), 3440x1440 at 1
+73 ships at 341 minutes of the clock, 6.00 to 11.40:
+- on the land: 0 (the nearest any ship comes to it: 12.8 km of sea, formidable at 6.00)
+- the nearest two ships, centre to centre: 139 m (pluton and santisima-trinidad at 8.20)
+- the least room between two hulls however they lie (the centres' distance less half of each length): 82 m (pluton and santisima-trinidad at 8.20)
+- the least gap between two hulls as they lie (boxes of their length and beam on their headings): 82 m (bucentaure and santisima-trinidad at 9.07)
+all passed

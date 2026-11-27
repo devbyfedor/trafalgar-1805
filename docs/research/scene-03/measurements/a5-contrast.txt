@@ -1,0 +1,249 @@
+Session 64 (A5), item 5: contrast at the four sizes, scenes 2 and 3 (contrast.mjs; the branch's production build KVP_V757AJz1F8Zf8gOXB of 7dfce78, source 9369323e780d; served.mjs OK before each, the chain's log first). Each run's per-element worst and its count; then the probes of scene 3's end at 3440x1440 (the build 0wcI1Jnhp8-8lqMoYNf3R of caf7cc0, the same source): 17.5 to 18 every 0.05 and 17.95 to 18 every 0.01, and fleets-check.mjs shots at 17.95, 17.98 and 18.00.
+=== 02:31:21 the join
+exit 0 02:32:00
+=== 02:32:00 contrast, scene 2, 1280x720@1.5
+exit 1 02:32:18
+=== 02:32:18 contrast, scene 3, 1280x720@1.5
+exit 0 02:36:35
+=== 02:36:35 contrast, scene 2, 1920x1080@1
+exit 0 02:42:08
+=== 02:42:08 contrast, scene 3, 1920x1080@1
+exit 0 02:46:25
+=== 02:46:25 contrast, scene 2, 2560x1440@1
+exit 0 02:52:21
+=== 02:52:21 contrast, scene 3, 2560x1440@1
+exit 0 02:56:52
+=== 02:56:52 contrast, scene 2, 3440x1440@1
+exit 0 03:03:06
+=== 03:03:06 contrast, scene 3, 3440x1440@1
+exit 0 03:07:51
+=== 03:07:51 scene 3's labels (label-flicker 0.6..18, 300 and 800, both ways), every flag listed
+=== 03:08:37 scene 2's labels on the branch, every flag listed (label-flicker 0..1, 300 and 800, both ways)
+=== 03:09:30 glyph-clash, scene 2, 0..1 every 0.01 and 0.9..1 every 0.0005, the four sizes
+exit 0 03:10:22
+exit 0 03:11:36
+=== 03:11:36 glyph-motion, scene 2, 0..1 every 0.0005, 1280x720@1.5
+exit 0 03:11:56
+=== 03:11:56 glyph-motion, scene 2, 0..1 every 0.0005, 1920x1080@1
+exit 0 03:12:16
+=== 03:12:16 glyph-motion, scene 2, 0..1 every 0.0005, 2560x1440@1
+exit 0 03:12:42
+=== 03:12:42 glyph-motion, scene 2, 0..1 every 0.0005, 3440x1440@1
+exit 0 03:13:11
+=== 03:13:11 the labs build
+build labs exit 0 03:13:21
+
+build stamp: aB2De1AIAVKnR_hDIBLmG from caf7cc0, source 9369323e780d, with the lab pages, in D:\dev\trafalgar-1805
+=== 03:13:22 the paths' check (pass-morning-check), 1280x720@1.5
+exit 0 03:13:40
+=== 03:13:40 the paths' check (pass-morning-check), 1920x1080@1
+exit 0 03:13:57
+=== 03:13:57 the paths' check (pass-morning-check), 2560x1440@1
+exit 0 03:14:14
+=== 03:14:14 the paths' check (pass-morning-check), 3440x1440@1
+exit 0 03:14:32
+=== 03:14:33 the production build again
+build exit 0 03:14:40
+
+build stamp: 0wcI1Jnhp8-8lqMoYNf3R from caf7cc0, source 9369323e780d, without the lab pages, in D:\dev\trafalgar-1805
+done 03:14:42
+
+===== scene 2 at 1280, the first run (stopped on the tool)
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+
+Node.js v24.15.0
+===== scene 2 at 1280, run again (once)
+worst per element:
+  finisterre                   4.88 at 0.6450 (opacity 0.46)
+  chapter                      4.93 at 0.2250
+  route:fleet-combined         4.94 at 0.6850 (opacity 0.29) "Villeneuve, 33 sail"
+  route:villeneuve             5.10 at 0.4350 (opacity 0.16) "Villeneuve, 20 sail"
+  route:nelson                 5.31 at 0.5850 (opacity 0.09) "Nelson, 11 sail"
+  chase                        5.61 at 0.2650
+  dateline                     5.66 at 0.5150
+  route:fleet-british          5.69 at 0.6950 (opacity 0.41) "Nelson, 27 sail"
+  boulogne                     6.23 at 0.2050
+  route:calder                 6.57 at 0.5350 (opacity 0.85) "Calder, 15 sail"
+  cadiz                        7.73 at 0.7350
+  night                        9.04 at 0.8850
+  route:orde                   10.34 at 0.2950 (opacity 0.93) "Orde, 6 sail"
+route labels below 4.5:1: 0 of 91; across a coast: 0
+in the interlude, below 4.5:1: 0 of 81
+below 4.5:1: 0 of 427
+
+===== scene 3 at 1280
+worst per element:
+  chapter                      4.58 at 18.00
+  route:fleet-combined         4.81 at 9.50 (opacity 0.25) "Villeneuve, 33 sail"
+  dateline                     4.92 at 12.95
+  route:fleet-british          5.18 at 9.50 (opacity 0.25) "Nelson, 27 sail"
+  trinidad                     5.36 at 15.40 (opacity 0.38)
+  victory                      5.62 at 12.25 (opacity 0.38)
+  allied                       5.82 at 14.25
+  british                      5.98 at 11.75 (opacity 0.50)
+  approach                     6.00 at 17.25
+  plan                         6.09 at 8.25 (opacity 0.81)
+  wear                         6.58 at 7.25
+  columns                      8.14 at 5.25 (opacity 0.71)
+  dawn                         8.43 at 2.75
+route labels below 4.5:1: 0 of 14; across a coast: 0
+below 4.5:1: 0 of 320
+
+===== scene 2 at 1920
+worst per element:
+  route:nelson                 4.83 at 0.5850 (opacity 0.44) "Nelson, 11 sail"
+  route:fleet-combined         4.84 at 0.6850 (opacity 0.73) "Villeneuve, 33 sail"
+  finisterre                   4.84 at 0.6450 (opacity 0.46)
+  chapter                      4.93 at 0.2250
+  route:villeneuve             5.25 at 0.4450 (opacity 0.21) "Villeneuve, 20 sail"
+  route:fleet-british          5.57 at 0.9250 (opacity 0.41) "Nelson, 27 sail"
+  chase                        5.61 at 0.2650
+  dateline                     5.82 at dive:0.400
+  boulogne                     6.23 at 0.2050
+  route:calder                 6.47 at 0.5350 (opacity 0.85) "Calder, 15 sail"
+  cadiz                        7.73 at 0.7350
+  night                        9.04 at 0.8750
+  route:orde                   10.15 at 0.2950 (opacity 0.93) "Orde, 6 sail"
+route labels below 4.5:1: 0 of 96; across a coast: 0
+in the interlude, below 4.5:1: 0 of 81
+below 4.5:1: 0 of 432
+
+===== scene 3 at 1920
+worst per element:
+  chapter                      4.58 at 18.00
+  route:fleet-combined         4.81 at 9.50 (opacity 0.25) "Villeneuve, 33 sail"
+  route:fleet-british          5.18 at 9.50 (opacity 0.25) "Nelson, 27 sail"
+  trinidad                     5.36 at 15.40 (opacity 0.38)
+  dateline                     5.48 at 16.10
+  victory                      5.61 at 12.25 (opacity 0.38)
+  allied                       5.82 at 14.25
+  british                      5.91 at 11.75 (opacity 0.50)
+  approach                     6.00 at 17.25
+  plan                         6.09 at 8.25 (opacity 0.81)
+  wear                         6.58 at 7.25
+  columns                      8.07 at 5.25 (opacity 0.71)
+  dawn                         8.46 at 2.75
+route labels below 4.5:1: 0 of 14; across a coast: 0
+below 4.5:1: 0 of 320
+
+===== scene 2 at 2560
+worst per element:
+  route:fleet-combined         4.47 at 0.9750 (opacity 0.29) "Villeneuve, 33 sail"
+  route:nelson                 4.68 at 0.5950 (opacity 0.09) "Nelson, 11 sail"
+  chapter                      4.93 at 0.0850
+  route:villeneuve             5.26 at 0.4450 (opacity 0.21) "Villeneuve, 20 sail"
+  route:fleet-british          5.69 at 0.6950 (opacity 0.78) "Nelson, 27 sail"
+  route:calder                 6.47 at 0.5350 (opacity 0.85) "Calder, 15 sail"
+  dateline                     6.76 at 0.3850
+  boulogne                     7.35 at 0.2050
+  chase                        7.37 at 0.3950
+  cadiz                        8.84 at 0.7350
+  finisterre                   9.05 at 0.5250 (opacity 0.99)
+  route:orde                   9.33 at 0.3050 (opacity 0.55) "Orde, 6 sail"
+  night                        9.91 at 0.8650 (opacity 0.53)
+route labels below 4.5:1: 1 of 88; across a coast: 1
+in the interlude, below 4.5:1: 0 of 81
+below 4.5:1: 1 of 424
+
+===== scene 3 at 2560
+worst per element:
+  chapter                      4.58 at 18.00
+  route:fleet-combined         4.87 at 8.00 (opacity 0.89) "Villeneuve, 33 sail"
+  route:fleet-british          5.18 at 9.50 (opacity 0.25) "Nelson, 27 sail"
+  plan                         6.10 at 8.25 (opacity 0.81)
+  dateline                     6.14 at 16.10
+  trinidad                     6.42 at 16.10 (opacity 0.71)
+  victory                      6.72 at 12.25 (opacity 0.38)
+  british                      6.92 at 11.75 (opacity 0.50)
+  allied                       7.03 at 14.25
+  approach                     7.15 at 17.25
+  wear                         7.73 at 7.25
+  columns                      9.34 at 3.50 (opacity 0.71)
+  dawn                         9.62 at 2.75
+route labels below 4.5:1: 0 of 14; across a coast: 0
+below 4.5:1: 0 of 320
+
+===== scene 2 at 3440
+worst per element:
+  route:fleet-combined         4.47 at 0.9750 (opacity 0.29) "Villeneuve, 33 sail"
+  route:nelson                 4.68 at 0.5950 (opacity 0.09) "Nelson, 11 sail"
+  chapter                      4.87 at 0.9950
+  dateline                     5.10 at 0.3250
+  route:villeneuve             5.17 at 0.4350 (opacity 0.16) "Villeneuve, 20 sail"
+  route:fleet-british          5.69 at 0.6950 (opacity 0.78) "Nelson, 27 sail"
+  route:calder                 6.47 at 0.5350 (opacity 0.85) "Calder, 15 sail"
+  chase                        6.49 at 0.3250
+  boulogne                     7.30 at 0.2050
+  cadiz                        8.71 at 0.7350
+  finisterre                   8.79 at 0.5250 (opacity 0.99)
+  route:orde                   9.33 at 0.3050 (opacity 0.55) "Orde, 6 sail"
+  night                        9.76 at 0.8950
+route labels below 4.5:1: 1 of 90; across a coast: 1
+in the interlude, below 4.5:1: 0 of 81
+below 4.5:1: 1 of 426
+
+===== scene 3 at 3440
+worst per element:
+  dateline                     3.26 at 18.00
+  chapter                      4.51 at 18.00
+  route:fleet-combined         4.87 at 8.00 (opacity 0.89) "Villeneuve, 33 sail"
+  route:fleet-british          5.18 at 9.50 (opacity 0.25) "Nelson, 27 sail"
+  plan                         6.09 at 8.25 (opacity 0.81)
+  trinidad                     6.22 at 16.10 (opacity 0.71)
+  victory                      6.60 at 13.05 (opacity 0.71)
+  british                      6.74 at 11.75 (opacity 0.50)
+  allied                       6.94 at 14.25
+  approach                     7.07 at 16.75 (opacity 0.71)
+  wear                         7.63 at 7.25
+  columns                      9.09 at 5.25 (opacity 0.71)
+  dawn                         9.28 at 3.00 (opacity 0.95)
+route labels below 4.5:1: 0 of 14; across a coast: 0
+below 4.5:1: 1 of 320
+
+===== scene 3 at 3440, its end every 0.05 (kept frames)
+     17.50  chapter 4.74  dateline 7.04  approach 7.49
+     17.55  chapter 4.73  dateline 6.62  approach 6.84
+     17.60  chapter 4.68  dateline 6.62  approach 7.16
+     17.65  chapter 4.66  dateline 7.05  approach 7.27
+     17.70  chapter 4.64  dateline 6.97  approach 7.18
+     17.75  chapter 4.58  dateline 7.03  approach 7.72
+     17.80  chapter 4.58  dateline 7.14  approach 7.27
+     17.85  chapter 4.57  dateline 6.83  approach 7.40
+     17.90  chapter 4.52  dateline 6.95  approach 7.28
+     17.95  chapter 4.51  dateline 6.72  approach 6.95
+     18.00  chapter 4.51  dateline 3.26  approach 7.26
+worst per element:
+  dateline                     3.26 at 18.00
+  chapter                      4.51 at 17.95
+  approach                     6.84 at 17.55
+below 4.5:1: 1 of 33
+
+===== scene 3 at 3440, its end every 0.01
+     17.95  chapter 4.51  dateline 6.72  approach 6.95
+     17.96  chapter 4.51  dateline 6.93  approach 6.83
+     17.97  chapter 4.51  dateline 7.03  approach 6.84
+     17.98  chapter 4.51  dateline 3.59  approach 6.94
+     17.99  chapter 4.51  dateline 3.52  approach 7.18
+     18.00  chapter 4.51  dateline 3.26  approach 7.26
+worst per element:
+  dateline                     3.26 at 18.00
+  chapter                      4.51 at 17.95
+  approach                     6.83 at 17.96
+below 4.5:1: 3 of 18
+
+===== the frames at 3440, 2560 and 1280 (fleets-check.mjs shots)
+build 0wcI1Jnhp8-8lqMoYNf3R at http://127.0.0.1:4180; 3440x1440 at 1
+p 0.997 (17.95 screens, 11.39): the eye 0.4 km up; 36 ships in the frame, 10 as drawings, 9 of 40 CSS px or more (the largest 80); cells 74/37/4/1 -> .claude\a5\out\probe-shots\3440\fleets-0.997.png
+p 0.999 (17.98 screens, 11.39): the eye 0.4 km up; 39 ships in the frame, 12 as drawings, 10 of 40 CSS px or more (the largest 126); cells 82/46/8/1 -> .claude\a5\out\probe-shots\3440\fleets-0.999.png
+p 1.000 (18.00 screens, 11.40): the eye 0.5 km up; 39 ships in the frame, 12 as drawings, 10 of 40 CSS px or more (the largest 116); cells 93/53/13/1 -> .claude\a5\out\probe-shots\3440\fleets-1.000.png

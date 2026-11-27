@@ -1,0 +1,95 @@
+Session 65 (A6), item 3: scene 3's end after the mending (the card out at screens 17.45 to 17.75), on the production build -MlEhMeXgr_DAOVNsIAm9 of e157972 (source 399679f4ffe7), served on 4180 by the main tree's serve; served.mjs OK before each step (the chains' logs first). The frames at the four sizes (fleets-check.mjs shots, screens 17.40 to 18.00 every 0.05, at rest; kept in docs/screenshots/scene-03/stage-a/a6/), then the card's opacity every frame on a reader's scroll (a local aid, .claude/a6/card-fade.mjs: the wheel through Lenis from screen 17.2 to 18 and back, 300 and 800 px/s, at 1280x720 at 1.5 and 3440x1440).
+
+--- the frames' chain (frames/log.txt)
+=== 16:55:13 frames at 3440x1440@1: 0.96667 0.96944 0.97222 0.97500 0.97778 0.98056 0.98333 0.98611 0.98889 0.99167 0.99444 0.99722 1.00000
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 16:56:17
+=== 16:56:17 frames at 2560x1440@1: 0.96667 0.96944 0.97222 0.97500 0.97778 0.98056 0.98333 0.98611 0.98889 0.99167 0.99444 0.99722 1.00000
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 16:57:19
+=== 16:57:19 frames at 1920x1080@1: 0.96667 0.96944 0.97222 0.97500 0.97778 0.98056 0.98333 0.98611 0.98889 0.99167 0.99444 0.99722 1.00000
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 16:58:19
+=== 16:58:19 frames at 1280x720@1.5: 0.96667 0.96944 0.97222 0.97500 0.97778 0.98056 0.98333 0.98611 0.98889 0.99167 0.99444 0.99722 1.00000
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 16:59:19
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+done 16:59:20
+
+--- 3440x1440 at 1 (frames/shots-3440.txt)
+build -MlEhMeXgr_DAOVNsIAm9 at http://127.0.0.1:4180; 3440x1440 at 1
+p 0.967 (17.40 screens, 11.21): the eye 0.2 km up; 23 ships in the frame, 4 as drawings, 1 of 40 CSS px or more (the largest 48); cells 97/28/13/1 -> .claude\a6\out\frames\3440\fleets-0.967.png
+p 0.969 (17.45 screens, 11.23): the eye 0.3 km up; 23 ships in the frame, 5 as drawings, 1 of 40 CSS px or more (the largest 45); cells 114/36/17/1 -> .claude\a6\out\frames\3440\fleets-0.969.png
+p 0.972 (17.50 screens, 11.25): the eye 0.3 km up; 23 ships in the frame, 5 as drawings, 1 of 40 CSS px or more (the largest 43); cells 121/45/20/1 -> .claude\a6\out\frames\3440\fleets-0.972.png
+p 0.975 (17.55 screens, 11.26): the eye 0.3 km up; 23 ships in the frame, 4 as drawings, 1 of 40 CSS px or more (the largest 41); cells 123/54/26/1 -> .claude\a6\out\frames\3440\fleets-0.975.png
+p 0.978 (17.60 screens, 11.28): the eye 0.3 km up; 26 ships in the frame, 7 as drawings, 1 of 40 CSS px or more (the largest 117); cells 137/66/34/1 -> .claude\a6\out\frames\3440\fleets-0.978.png
+p 0.981 (17.65 screens, 11.30): the eye 0.3 km up; 27 ships in the frame, 6 as drawings, 2 of 40 CSS px or more (the largest 114); cells 150/73/42/1 -> .claude\a6\out\frames\3440\fleets-0.981.png
+p 0.983 (17.70 screens, 11.31): the eye 0.3 km up; 29 ships in the frame, 7 as drawings, 4 of 40 CSS px or more (the largest 119); cells 163/76/48/1 -> .claude\a6\out\frames\3440\fleets-0.983.png
+p 0.986 (17.75 screens, 11.33): the eye 0.4 km up; 32 ships in the frame, 8 as drawings, 6 of 40 CSS px or more (the largest 116); cells 169/80/48/1 -> .claude\a6\out\frames\3440\fleets-0.986.png
+p 0.989 (17.80 screens, 11.34): the eye 0.4 km up; 34 ships in the frame, 11 as drawings, 8 of 40 CSS px or more (the largest 120); cells 180/86/48/1 -> .claude\a6\out\frames\3440\fleets-0.989.png
+p 0.992 (17.85 screens, 11.36): the eye 0.4 km up; 34 ships in the frame, 12 as drawings, 8 of 40 CSS px or more (the largest 99); cells 193/92/48/1 -> .claude\a6\out\frames\3440\fleets-0.992.png
+p 0.994 (17.90 screens, 11.37): the eye 0.4 km up; 35 ships in the frame, 10 as drawings, 8 of 40 CSS px or more (the largest 84); cells 202/96/48/1 -> .claude\a6\out\frames\3440\fleets-0.994.png
+p 0.997 (17.95 screens, 11.39): the eye 0.4 km up; 36 ships in the frame, 10 as drawings, 9 of 40 CSS px or more (the largest 80); cells 210/96/48/1 -> .claude\a6\out\frames\3440\fleets-0.997.png
+p 1.000 (18.00 screens, 11.40): the eye 0.5 km up; 39 ships in the frame, 12 as drawings, 10 of 40 CSS px or more (the largest 116); cells 225/96/48/1 -> .claude\a6\out\frames\3440\fleets-1.000.png
+
+--- 2560x1440 at 1 (frames/shots-2560.txt)
+build -MlEhMeXgr_DAOVNsIAm9 at http://127.0.0.1:4180; 2560x1440 at 1
+p 0.967 (17.40 screens, 11.21): the eye 0.2 km up; 21 ships in the frame, 2 as drawings, 0 of 40 CSS px or more (the largest 34); cells 89/24/11/1 -> .claude\a6\out\frames\2560\fleets-0.967.png
+p 0.969 (17.45 screens, 11.23): the eye 0.3 km up; 21 ships in the frame, 3 as drawings, 0 of 40 CSS px or more (the largest 32); cells 101/32/15/1 -> .claude\a6\out\frames\2560\fleets-0.969.png
+p 0.972 (17.50 screens, 11.25): the eye 0.3 km up; 21 ships in the frame, 4 as drawings, 0 of 40 CSS px or more (the largest 31); cells 110/38/17/1 -> .claude\a6\out\frames\2560\fleets-0.972.png
+p 0.975 (17.55 screens, 11.26): the eye 0.3 km up; 21 ships in the frame, 3 as drawings, 0 of 40 CSS px or more (the largest 30); cells 113/45/17/1 -> .claude\a6\out\frames\2560\fleets-0.975.png
+p 0.978 (17.60 screens, 11.28): the eye 0.3 km up; 21 ships in the frame, 4 as drawings, 0 of 40 CSS px or more (the largest 29); cells 122/54/25/1 -> .claude\a6\out\frames\2560\fleets-0.978.png
+p 0.981 (17.65 screens, 11.30): the eye 0.3 km up; 22 ships in the frame, 4 as drawings, 0 of 40 CSS px or more (the largest 37); cells 130/60/34/1 -> .claude\a6\out\frames\2560\fleets-0.981.png
+p 0.983 (17.70 screens, 11.31): the eye 0.3 km up; 25 ships in the frame, 5 as drawings, 2 of 40 CSS px or more (the largest 95); cells 137/64/39/1 -> .claude\a6\out\frames\2560\fleets-0.983.png
+p 0.986 (17.75 screens, 11.33): the eye 0.4 km up; 27 ships in the frame, 6 as drawings, 4 of 40 CSS px or more (the largest 99); cells 145/69/47/1 -> .claude\a6\out\frames\2560\fleets-0.986.png
+p 0.989 (17.80 screens, 11.34): the eye 0.4 km up; 27 ships in the frame, 7 as drawings, 4 of 40 CSS px or more (the largest 85); cells 149/75/48/1 -> .claude\a6\out\frames\2560\fleets-0.989.png
+p 0.992 (17.85 screens, 11.36): the eye 0.4 km up; 30 ships in the frame, 11 as drawings, 7 of 40 CSS px or more (the largest 99); cells 157/81/48/1 -> .claude\a6\out\frames\2560\fleets-0.992.png
+p 0.994 (17.90 screens, 11.37): the eye 0.4 km up; 32 ships in the frame, 10 as drawings, 8 of 40 CSS px or more (the largest 84); cells 163/88/48/1 -> .claude\a6\out\frames\2560\fleets-0.994.png
+p 0.997 (17.95 screens, 11.39): the eye 0.4 km up; 32 ships in the frame, 9 as drawings, 8 of 40 CSS px or more (the largest 73); cells 167/95/48/1 -> .claude\a6\out\frames\2560\fleets-0.997.png
+p 1.000 (18.00 screens, 11.40): the eye 0.5 km up; 32 ships in the frame, 9 as drawings, 7 of 40 CSS px or more (the largest 65); cells 172/96/48/1 -> .claude\a6\out\frames\2560\fleets-1.000.png
+
+--- 1920x1080 at 1 (frames/shots-1920.txt)
+build -MlEhMeXgr_DAOVNsIAm9 at http://127.0.0.1:4180; 1920x1080 at 1
+p 0.967 (17.40 screens, 11.21): the eye 0.2 km up; 21 ships in the frame, 3 as drawings, 0 of 40 CSS px or more (the largest 25); cells 56/19/9/1 -> .claude\a6\out\frames\1920\fleets-0.967.png
+p 0.969 (17.45 screens, 11.23): the eye 0.3 km up; 21 ships in the frame, 3 as drawings, 0 of 40 CSS px or more (the largest 24); cells 71/26/9/1 -> .claude\a6\out\frames\1920\fleets-0.969.png
+p 0.972 (17.50 screens, 11.25): the eye 0.3 km up; 21 ships in the frame, 2 as drawings, 0 of 40 CSS px or more (the largest 23); cells 82/32/9/1 -> .claude\a6\out\frames\1920\fleets-0.972.png
+p 0.975 (17.55 screens, 11.26): the eye 0.3 km up; 21 ships in the frame, 1 as drawings, 0 of 40 CSS px or more (the largest 23); cells 84/35/9/1 -> .claude\a6\out\frames\1920\fleets-0.975.png
+p 0.978 (17.60 screens, 11.28): the eye 0.3 km up; 21 ships in the frame, 1 as drawings, 0 of 40 CSS px or more (the largest 22); cells 93/44/12/1 -> .claude\a6\out\frames\1920\fleets-0.978.png
+p 0.981 (17.65 screens, 11.30): the eye 0.3 km up; 22 ships in the frame, 1 as drawings, 0 of 40 CSS px or more (the largest 28); cells 96/50/18/1 -> .claude\a6\out\frames\1920\fleets-0.981.png
+p 0.983 (17.70 screens, 11.31): the eye 0.3 km up; 25 ships in the frame, 2 as drawings, 2 of 40 CSS px or more (the largest 71); cells 97/58/18/1 -> .claude\a6\out\frames\1920\fleets-0.983.png
+p 0.986 (17.75 screens, 11.33): the eye 0.4 km up; 27 ships in the frame, 4 as drawings, 4 of 40 CSS px or more (the largest 74); cells 101/66/21/1 -> .claude\a6\out\frames\1920\fleets-0.986.png
+p 0.989 (17.80 screens, 11.34): the eye 0.4 km up; 27 ships in the frame, 4 as drawings, 4 of 40 CSS px or more (the largest 64); cells 107/72/21/1 -> .claude\a6\out\frames\1920\fleets-0.989.png
+p 0.992 (17.85 screens, 11.36): the eye 0.4 km up; 30 ships in the frame, 7 as drawings, 6 of 40 CSS px or more (the largest 74); cells 111/77/21/1 -> .claude\a6\out\frames\1920\fleets-0.992.png
+p 0.994 (17.90 screens, 11.37): the eye 0.4 km up; 32 ships in the frame, 7 as drawings, 6 of 40 CSS px or more (the largest 63); cells 117/80/21/1 -> .claude\a6\out\frames\1920\fleets-0.994.png
+p 0.997 (17.95 screens, 11.39): the eye 0.4 km up; 32 ships in the frame, 7 as drawings, 5 of 40 CSS px or more (the largest 55); cells 119/82/24/1 -> .claude\a6\out\frames\1920\fleets-0.997.png
+p 1.000 (18.00 screens, 11.40): the eye 0.5 km up; 32 ships in the frame, 6 as drawings, 3 of 40 CSS px or more (the largest 49); cells 123/83/27/1 -> .claude\a6\out\frames\1920\fleets-1.000.png
+
+--- 1280x720 at 1.5 (frames/shots-1280.txt)
+build -MlEhMeXgr_DAOVNsIAm9 at http://127.0.0.1:4180; 1280x720 at 1.5
+p 0.967 (17.40 screens, 11.21): the eye 0.2 km up; 21 ships in the frame, 3 as drawings, 0 of 40 CSS px or more (the largest 17); cells 56/19/9/1 -> .claude\a6\out\frames\1280\fleets-0.967.png
+p 0.969 (17.45 screens, 11.23): the eye 0.3 km up; 21 ships in the frame, 4 as drawings, 0 of 40 CSS px or more (the largest 16); cells 75/26/9/1 -> .claude\a6\out\frames\1280\fleets-0.969.png
+p 0.972 (17.50 screens, 11.25): the eye 0.3 km up; 21 ships in the frame, 2 as drawings, 0 of 40 CSS px or more (the largest 16); cells 84/32/9/1 -> .claude\a6\out\frames\1280\fleets-0.972.png
+p 0.975 (17.55 screens, 11.26): the eye 0.3 km up; 21 ships in the frame, 1 as drawings, 0 of 40 CSS px or more (the largest 15); cells 86/35/9/1 -> .claude\a6\out\frames\1280\fleets-0.975.png
+p 0.978 (17.60 screens, 11.28): the eye 0.3 km up; 21 ships in the frame, 1 as drawings, 0 of 40 CSS px or more (the largest 15); cells 93/44/12/1 -> .claude\a6\out\frames\1280\fleets-0.978.png
+p 0.981 (17.65 screens, 11.30): the eye 0.3 km up; 22 ships in the frame, 1 as drawings, 0 of 40 CSS px or more (the largest 19); cells 96/50/18/1 -> .claude\a6\out\frames\1280\fleets-0.981.png
+p 0.983 (17.70 screens, 11.31): the eye 0.3 km up; 25 ships in the frame, 2 as drawings, 2 of 40 CSS px or more (the largest 48); cells 97/58/18/1 -> .claude\a6\out\frames\1280\fleets-0.983.png
+p 0.986 (17.75 screens, 11.33): the eye 0.4 km up; 27 ships in the frame, 4 as drawings, 3 of 40 CSS px or more (the largest 50); cells 102/65/21/1 -> .claude\a6\out\frames\1280\fleets-0.986.png
+p 0.989 (17.80 screens, 11.34): the eye 0.4 km up; 27 ships in the frame, 4 as drawings, 1 of 40 CSS px or more (the largest 43); cells 105/71/21/1 -> .claude\a6\out\frames\1280\fleets-0.989.png
+p 0.992 (17.85 screens, 11.36): the eye 0.4 km up; 30 ships in the frame, 7 as drawings, 2 of 40 CSS px or more (the largest 49); cells 111/75/21/1 -> .claude\a6\out\frames\1280\fleets-0.992.png
+p 0.994 (17.90 screens, 11.37): the eye 0.4 km up; 32 ships in the frame, 7 as drawings, 1 of 40 CSS px or more (the largest 42); cells 114/78/21/1 -> .claude\a6\out\frames\1280\fleets-0.994.png
+p 0.997 (17.95 screens, 11.39): the eye 0.4 km up; 32 ships in the frame, 7 as drawings, 0 of 40 CSS px or more (the largest 37); cells 119/80/24/1 -> .claude\a6\out\frames\1280\fleets-0.997.png
+p 1.000 (18.00 screens, 11.40): the eye 0.5 km up; 32 ships in the frame, 6 as drawings, 0 of 40 CSS px or more (the largest 32); cells 122/82/27/1 -> .claude\a6\out\frames\1280\fleets-1.000.png
+
+--- the card on the wheel, 1280x720 at 1.5 (checks/fade-1280.txt)
+build -MlEhMeXgr_DAOVNsIAm9 at http://127.0.0.1:4180; 1280x720 at 1.5; screens 17.2 to 18 and back; the card meant to go out over 17.45 to 17.75, sine.in
+300 px/s fwd: 212 frames; the card begins to go at 17.461, gone at 17.753; its opacity only falls; the largest change in a frame 0.053 (at 17.654); the largest step off the meant curve 0.000 (at 17.489); at rest at 18.000 opacity 0.000
+300 px/s back: 212 frames; the card shows again from 17.746, whole at 17.454; its opacity only rises; the largest change in a frame 0.039 (at 17.704); the largest step off the meant curve 0.000 (at 17.649); at rest at 17.200 opacity 1.000
+800 px/s fwd: 138 frames; the card begins to go at 17.464, gone at 17.758; its opacity only falls; the largest change in a frame 0.093 (at 17.742); the largest step off the meant curve 0.000 (at 17.653); at rest at 18.000 opacity 0.000
+800 px/s back: 138 frames; the card shows again from 17.748, whole at 17.454; its opacity only rises; the largest change in a frame 0.086 (at 17.716); the largest step off the meant curve 0.000 (at 17.525); at rest at 17.200 opacity 1.000
+
+--- the card on the wheel, 3440x1440 at 1 (checks/fade-3440.txt)
+build -MlEhMeXgr_DAOVNsIAm9 at http://127.0.0.1:4180; 3440x1440 at 1; screens 17.2 to 18 and back; the card meant to go out over 17.45 to 17.75, sine.in
+300 px/s fwd: 309 frames; the card begins to go at 17.461, gone at 17.750; its opacity only falls; the largest change in a frame 0.024 (at 17.613); the largest step off the meant curve 0.000 (at 17.677); at rest at 18.000 opacity 0.000
+300 px/s back: 324 frames; the card shows again from 17.748, whole at 17.458; its opacity only rises; the largest change in a frame 0.024 (at 17.606); the largest step off the meant curve 0.000 (at 17.482); at rest at 17.200 opacity 1.000
+800 px/s fwd: 180 frames; the card begins to go at 17.459, gone at 17.753; its opacity only falls; the largest change in a frame 0.051 (at 17.744); the largest step off the meant curve 0.000 (at 17.669); at rest at 18.000 opacity 0.000
+800 px/s back: 182 frames; the card shows again from 17.748, whole at 17.457; its opacity only rises; the largest change in a frame 0.048 (at 17.730); the largest step off the meant curve 0.000 (at 17.639); at rest at 17.200 opacity 1.000

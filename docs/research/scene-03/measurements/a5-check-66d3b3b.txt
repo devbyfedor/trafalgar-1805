@@ -1,0 +1,83 @@
+Session 64 (A5, 27 November 2026, night), item 2: npm run check whole on 66d3b3b, the machine quiet, nothing else running (01:56:59 to 02:08:50). The production build owJ-OilxuPPvOo7m26PKo of 66d3b3b served on 4180 beforehand (served.mjs OK); the check makes its own builds (labs qG1dT2jydeXI1ItVEaxQu, then site C6OpCIRpEVBrNV-COjpgq, both of 66d3b3b, source 9369323e780d) and serves them on 4174 itself.
+
+1:start 01:56:59
+52:Checked 447 files in 490ms. No fixes applied.
+53:Found 2 infos.
+59:✓ Types generated successfully
+150:ℹ tests 52
+152:ℹ pass 52
+153:ℹ fail 0
+168:lettering: 82 names and the soundings' 11 figures, every character in its font
+173:third-party notices: up to date
+179:== npm run build:labs
+214:build stamp: qG1dT2jydeXI1ItVEaxQu from 66d3b3b, source 9369323e780d, with the lab pages, in d:\dev\trafalgar-1805
+216:== labs: playwright test --project=chart --project=chart-gpu
+220:  ok 1 [chart-gpu] › tests\e2e\chart.spec.ts:105:7 › the chart lab › flies the whole flight and back with no errors, same-origin only (8.9s)
+221:  ok 3 [chart-gpu] › tests\e2e\chart.spec.ts:136:7 › the chart lab › renders the chart: sea, land, sky and lettering, not a blank canvas (20.6s)
+223:  ok 4 [chart-gpu] › tests\e2e\chart.spec.ts:172:7 › the chart lab › comes back as it was after the browser takes its WebGL context away (10.4s)
+224:  ok 2 [chart] › tests\e2e\chart.spec.ts:105:7 › the chart lab › flies the whole flight and back with no errors, same-origin only (2.8m)
+225:  ok 5 [chart] › tests\e2e\chart.spec.ts:136:7 › the chart lab › renders the chart: sea, land, sky and lettering, not a blank canvas (1.6m)
+227:  ok 6 [chart] › tests\e2e\chart.spec.ts:172:7 › the chart lab › comes back as it was after the browser takes its WebGL context away (57.4s)
+231:  6 passed (5.5m)
+233:== labs-frames: playwright test --project=chart-frames --no-deps
+237:chart frames {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","worstGpuP95":8.249739,"worstCpuP95":3.100000001490116}
+264:  ok 1 [chart-frames] › tests\e2e\chart-frames.spec.ts:73:7 › the chart's frame budget › draws every point of the flight well inside a 60 fps frame (58.0s)
+266:  ok 2 [chart-frames] › tests\e2e\chart-frames.spec.ts:147:7 › the chart's frame budget › scrolls the whole flight and back with the wheel, no long tasks (15.8s)
+268:  2 passed (1.3m)
+270:== npm run build
+303:build stamp: C6OpCIRpEVBrNV-COjpgq from 66d3b3b, source 9369323e780d, without the lab pages, in d:\dev\trafalgar-1805
+305:== site: playwright test --project=laptop --project=desktop-1080 --project=phone --project=perf --project=road --project=regression
+318:  ok 11 [desktop-1080] › tests\e2e\reduced-motion.spec.ts:6:5 › reduced motion shows the static hero frame without a pin (3.5s)
+319:  ok 10 [desktop-1080] › tests\e2e\fonts.spec.ts:107:7 › fonts › re-splits the title when a face finishes loading later (13.2s)
+320:  ok 12 [desktop-1080] › tests\e2e\scene.spec.ts:13:7 › scene 1 on desktop › loads with one h1, same-origin requests and no errors (1.2s)
+321:  ok 14 [desktop-1080] › tests\e2e\scene.spec.ts:35:7 › scene 1 on desktop › keeps the SVG element count under budget (999ms)
+322:  ok 15 [desktop-1080] › tests\e2e\scene.spec.ts:54:7 › scene 1 on desktop › the ?debug overlay shows fps and the scene's progress, and no chart readouts (2.4s)
+323:  ok 13 [desktop-1080] › tests\e2e\fonts.spec.ts:136:7 › fonts › splits with the loaded face when the fonts arrive late (4.6s)
+324:  ok 16 [desktop-1080] › tests\e2e\scene.spec.ts:81:7 › scene 1 on desktop › pins for the scene, holds through the handoff and releases under scene 2 (1.8s)
+325:  ok 17 [phone] › tests\e2e\fallback.spec.ts:4:5 › a phone gets the fallback screen and no scroll machinery (1.1s)
+326:  ok 19 [road] › tests\e2e\no-webgl.spec.ts:58:5 › without WebGL the scene is its stills, with Boulogne's view from the sea through the interlude (9.1s)
+327:  ok 20 [road] › tests\e2e\no-webgl.spec.ts:120:5 › without WebGL the closing card follows scene 2's end, with nothing of scene 3 (4.2s)
+328:  ok 21 [road] › tests\e2e\no-webgl.spec.ts:165:7 › on a wide screen › the view from the sea is the wide still (2.8s)
+329:perf {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","interlude":"boulogne","loadLongTasks":[55,281],"scrollLongTasks":[57],"scrollLongTasksOver50ms":1,"longestScrollTask":57,"intoRoadLongTasks":[57],"interludeLongTasks":[],"longestInterludeTask":0,"longAnimationFrames":30,"interludeLongAnimationFrames":4,"worstFrameBlocking":9}
+330:  ok 18 [perf] › tests\e2e\perf.spec.ts:30:5 › scripted scroll-through (43.4s)
+331:  ok 22 [road] › tests\e2e\overflow.spec.ts:130:7 › the page's width with classic scroll bars › never scrolls sideways through Boulogne's interlude (34.9s)
+332:  ok 23 [road] › tests\e2e\road.spec.ts:105:7 › scene 2 › scrolls the whole scene and back with no errors, same-origin only (16.6s)
+333:  ok 24 [road] › tests\e2e\overflow.spec.ts:164:7 › the page's width with classic scroll bars › catches an element as wide as the window with its scroll bar (11.6s)
+337:  ok 26 [regression] › tests\e2e\regression.spec.ts:22:5 › scene 1 matches its approved frames at p = 0, 0.5 and 0.75 (8.5s)
+338:  ok 25 [road] › tests\e2e\road.spec.ts:160:7 › scene 2 › renders the chart at its beats, not a blank canvas (14.1s)
+339:  ok 27 [road] › tests\e2e\road.spec.ts:191:7 › scene 2 › holds its pin to the end and releases into the closing card (5.4s)
+340:  ok 28 [road] › tests\e2e\road.spec.ts:242:7 › scene 2 › where scene 3's code fails to load, its pin ends with its story and releases into the closing card (5.4s)
+341:  ok 29 [road] › tests\e2e\road.spec.ts:282:7 › scene 2 › stops the story for Boulogne's interlude and takes it up again (39.7s)
+343:  29 passed (2.8m)
+345:== site-frames: playwright test --project=road-frames --no-deps
+349:road interlude frames {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","worstGpuP95":8.576562,"worstCpuP95":2.5,"holdMainP95":4.5,"holdChartGpuP95":0.762812}
+350:  dive:0.00: GPU 8.06 ms median, 8.58 p95; CPU 1.80 p95
+351:  dive:0.10: GPU 7.80 ms median, 8.29 p95; CPU 1.70 p95
+352:  dive:0.20: GPU 6.90 ms median, 7.20 p95; CPU 2.50 p95
+353:  dive:0.30: GPU 4.96 ms median, 5.29 p95; CPU 2.00 p95
+354:  dive:0.40: GPU 2.38 ms median, 2.70 p95; CPU 2.10 p95
+355:  dive:0.50: GPU 1.88 ms median, 2.22 p95; CPU 1.50 p95
+356:  dive:0.60: GPU 1.88 ms median, 2.23 p95; CPU 2.00 p95
+357:  rise:0.40: GPU 1.89 ms median, 2.41 p95; CPU 2.00 p95
+358:  rise:0.50: GPU 2.00 ms median, 2.50 p95; CPU 2.10 p95
+359:  rise:0.60: GPU 2.30 ms median, 2.63 p95; CPU 1.80 p95
+360:  rise:0.70: GPU 4.96 ms median, 5.39 p95; CPU 1.80 p95
+361:  rise:0.80: GPU 6.95 ms median, 7.26 p95; CPU 1.80 p95
+362:  rise:0.90: GPU 7.81 ms median, 8.25 p95; CPU 1.90 p95
+363:  rise:1.00: GPU 8.03 ms median, 8.32 p95; CPU 1.60 p95
+364:  hold:0.25 at rest: main thread 3.50 ms median, 4.50 p95; chart GPU 0.76 p95; intervals 16.8 p95, 0 late of 93
+365:  hold:0.50 at rest: main thread 3.60 ms median, 4.50 p95; chart GPU 0.54 p95; intervals 16.8 p95, 0 late of 93
+366:  hold:0.75 at rest: main thread 3.30 ms median, 4.30 p95; chart GPU 0.52 p95; intervals 16.8 p95, 0 late of 94
+367:  hold:1.00 at rest: main thread 3.40 ms median, 4.50 p95; chart GPU 0.44 p95; intervals 16.8 p95, 0 late of 93
+368:  ok 1 [road-frames] › tests\e2e\chart-frames.spec.ts:251:7 › scene 2's frame budget through Boulogne's interlude › draws the dive, the hold and the rise well inside a 60 fps frame (1.3m)
+369:road interlude scroll [{"longTasks":[],"longestTask":0,"longAnimationFrames":0,"worstFrameBlocking":0}]
+370:  ok 2 [road-frames] › tests\e2e\chart-frames.spec.ts:378:7 › scene 2's frame budget through Boulogne's interlude › scrolls through the interlude and back with the wheel, no long tasks (17.6s)
+372:  2 passed (1.6m)
+374:== test:e2e
+375:  npm run build:labs: ok
+376:  labs: passed
+377:  labs-frames: passed
+378:  npm run build: ok
+379:  site: passed
+380:  site-frames: passed
+381:exit 0 02:08:50

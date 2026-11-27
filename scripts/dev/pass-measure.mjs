@@ -92,6 +92,11 @@ const W = Number(process.env.W ?? 1280);
 const H = Number(process.env.H ?? 720);
 const S = Number(process.env.S ?? 1.5);
 const QUALITY = process.env.QUALITY ?? "0";
+// QUALITY=auto: no level pinned (no `quality` in the address), so the
+// chart's own quality ladder runs as it does for a reader (A5: one pass at
+// 2560x1440 with the ladder on, numbers only); each scroll pass then says
+// at what pixel ratio the chart drew at its end.
+const LADDER = QUALITY === "auto";
 // The page measured: the fleet pass lab, or with PAGE=/ the site itself,
 // where scene 3 gives the same hooks (src/scenes/03-fleets/hooks.ts: p 0 is
 // scene 2's last frame, 1 the scene's end, under 0 that far back into
@@ -419,7 +424,7 @@ async function open(extra = "") {
       });
       doing = "loading the page";
       await page.goto(
-        `${base}${PAGE}?quality=${QUALITY}${process.env.EXTRA ?? ""}${extra}`,
+        `${base}${PAGE}?${LADDER ? "" : `quality=${QUALITY}`}${process.env.EXTRA ?? ""}${extra}`,
       );
       doing = "waiting for the lab to be ready (window.__pass.ready)";
       await page.waitForFunction(() => window.__pass?.ready === true, null, {
@@ -1260,6 +1265,17 @@ if (MODES.has("scroll")) {
         console.log(
           `     the GPU timer answered for ${row.gpuTimed} of ${row.gpuOf} frames${gpu ? "" : " (no timer on this GPU)"}`,
         );
+        if (LADDER) {
+          // (The drawing buffer's width alone: the chart's context untouched.)
+          row.ladderRatio = await page.evaluate(
+            () =>
+              (document.querySelector("[data-layer=chart] canvas")?.width ??
+                Number.NaN) / window.innerWidth,
+          );
+          console.log(
+            `     the quality ladder on: the chart drew at ${row.ladderRatio.toFixed(3)} device px a CSS px at the pass's end (the top rung ${Math.min(S, 1.5)})`,
+          );
+        }
         if (row.gpuDraw)
           console.log(
             `     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median ${f2(row.gpuMedian)}, p95 ${f2(row.gpuP95)}, most ${f2(row.gpuMax)} ms; the frame's own drawing alone median ${f2(row.gpuDraw.median)}, p95 ${f2(row.gpuDraw.p95)}, most ${f2(row.gpuDraw.max)} ms (${row.gpuDraw.frames} frames)`,

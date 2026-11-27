@@ -374,9 +374,6 @@ export function Scene03Fleets() {
               noPlan: query.has("noplan"),
               skip: number("skip", 0, 15, true),
               approach: number("approach", 0, 2),
-              // The plan in ink's arrows, two samples for the owner's eye
-              // (stage B, B1): `?ink=dashed`; solid without it.
-              ink: query.get("ink") === "dashed" ? "dashed" : "solid",
             });
             roadHandoff.takeover = director;
             const hooks = fleetsHooks(director, stage);

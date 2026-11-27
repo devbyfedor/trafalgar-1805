@@ -20,8 +20,7 @@
 // A gap of 0 or less is one thing lying on another: each is listed, and the
 // run exits 1. The least gap of each kind is printed for every size.
 // Needs a server with the production build: BASE (http://127.0.0.1:4180), W,
-// H, S (1280, 720, 1.5), INK (solid; the strokes lie alike in both); JSON=
-// <file> writes every row.
+// H, S (1280, 720, 1.5); JSON=<file> writes every row.
 import { writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
@@ -29,7 +28,6 @@ const base = process.env.BASE ?? "http://127.0.0.1:4180";
 const width = Number(process.env.W ?? 1280);
 const height = Number(process.env.H ?? 720);
 const scale = Number(process.env.S ?? 1.5);
-const variant = process.env.INK ?? "solid";
 const FLEETS_LENGTH = 18;
 const STROKE_SHOWN = 0.02;
 const TEXT_SHOWN = 0.05;
@@ -129,7 +127,7 @@ const context = await browser.newContext({
   deviceScaleFactor: scale,
 });
 const page = await context.newPage();
-await page.goto(`${base}/?quality=0&ink=${variant}`);
+await page.goto(`${base}/?quality=0`);
 await page.waitForFunction(
   () => window.__road?.ready === true && window.__fleets?.ready === true,
   null,
@@ -281,7 +279,7 @@ for (const s of points) {
 await browser.close();
 
 console.log(
-  `${width}x${height} at ${scale}, ${variant}: ${frames} frames (screens ${points[0]} to ${points.at(-1)}), the ink in ${inked}, a name in ${named}`,
+  `${width}x${height} at ${scale}: ${frames} frames (screens ${points[0]} to ${points.at(-1)}), the ink in ${inked}, a name in ${named}`,
 );
 for (const [kind, { gap, s, what }] of [...least].sort(
   (a, b) => a[1].gap - b[1].gap,

@@ -159,7 +159,6 @@ export interface FleetsHooks {
    * much she shows), and the scene's own text boxes.
    */
   plan: () => {
-    variant: string;
     penPx: number;
     strokes: { id: string; shown: number; drawn: number; px: number[] }[];
     names: {

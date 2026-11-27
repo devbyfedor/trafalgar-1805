@@ -66,7 +66,7 @@ const base = process.env.BASE ?? "http://127.0.0.1:3000";
 // way. The plan in ink's lettering, the admirals' names by their arrows
 // (stage B; `__fleets.plan().names`), is measured with the fleets' labels
 // and as they are, its rows named route:plan-<admiral>. QUERY=<a=b&c=d> adds
-// to the page's address (ink=dashed).
+// to the page's address.
 const fleets = process.env.SCENE === "fleets";
 const ROOT = fleets ? "#fleets" : "#road";
 const FLEETS_LENGTH = 18;

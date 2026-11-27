@@ -36,8 +36,9 @@ import type { PlanAdmiral, PlanGeometry, PlanStroke } from "./geometry";
  *   wash, no shadow, no glow, and no colour of a side. Each stroke has its
  *   own head, so each is drawn in its turn; an arrow's head is two short
  *   strokes drawn after its shaft, never a filled shape. The arrows' shafts
- *   are drawn solid or dashed (`variant`: the owner chooses by eye; the
- *   crescent's line and the arrows' heads are solid in both).
+ *   are dashed, a course to be sailed (the owner's choice of 27 November
+ *   2026 between two samples, solid and dashed); the crescent's line and
+ *   the arrows' heads are solid.
  * - **The lettering** is the admirals' names alone, each by its arrow, in
  *   the chart's lettering under the rules of scene 2's fleet labels
  *   (`lettering/HeadLabels.ts`, an instance of its own, each label judged):
@@ -50,12 +51,12 @@ import type { PlanAdmiral, PlanGeometry, PlanStroke } from "./geometry";
  *   marker and of the ink itself. The fleets' own labels (scene 2's) are
  *   given the ink's strokes and the names to keep clear of (`screen`,
  *   `names.screen`) from before the pen starts, so a label takes a place off
- *   the ink once and does not move as the ink is drawn.
+ *   the ink once and does not move as the ink is drawn; and they keep out of
+ *   the plan's field (`field`), the sea between the arrows, where the names
+ *   stand.
  *
  * Nothing is allocated in a frame.
  */
-
-export type InkVariant = "solid" | "dashed";
 
 /** The pen, CSS px: scene 2's tracks' (`lines/Track.ts`, the line being sailed). */
 const PEN_PX = 1.5;
@@ -144,7 +145,6 @@ interface Drawn {
 }
 
 export interface PlanInkOptions {
-  variant: InkVariant;
   /** The chart's coast on the CPU and the ships drawn (scene 2's own, for the names' places). */
   coast: CoastField;
   glyphs: readonly GlyphDrawn[];
@@ -166,7 +166,6 @@ export class PlanInk implements ChartLayer {
    * the names do not.
    */
   readonly field: ScreenText;
-  readonly variant: InkVariant;
   /** The scroll's screen (set each frame before the chart draws). */
   screens = 0;
   /** How firmly the strokes hold their places against the fleets' labels, drawn or not yet (0..1): the stretch the labels show in. */
@@ -189,7 +188,6 @@ export class PlanInk implements ChartLayer {
     plan: PlanGeometry,
     options: PlanInkOptions,
   ) {
-    this.variant = options.variant;
     this.arrows = plan.arrows;
     const add = (
       stroke: PlanStroke,
@@ -262,10 +260,7 @@ export class PlanInk implements ChartLayer {
     });
     const shafts = new Set(plan.arrows.map((arrow) => arrow.shaft));
     for (const d of this.drawn) {
-      material.setStyle(
-        d.line,
-        options.variant === "dashed" && shafts.has(d.stroke) ? DASHED : SOLID,
-      );
+      material.setStyle(d.line, shafts.has(d.stroke) ? DASHED : SOLID);
       material.setState(d.line, -1, 0);
     }
     this.mesh = new Mesh(ribbonGeometry(lines), material);
@@ -409,7 +404,6 @@ export class PlanInk implements ChartLayer {
    * it shows; and the names' states.
    */
   snapshot(frame: FrameInfo): {
-    variant: InkVariant;
     penPx: number;
     strokes: { id: string; shown: number; drawn: number; px: number[] }[];
     names: HeadLabelState[];
@@ -422,7 +416,6 @@ export class PlanInk implements ChartLayer {
     for (const arrow of this.arrows)
       ids.push(arrow.id, `${arrow.id}-head`, `${arrow.id}-head`);
     return {
-      variant: this.variant,
       penPx: PEN_PX,
       strokes: this.drawn.map((d, k) => {
         const t = d.eased

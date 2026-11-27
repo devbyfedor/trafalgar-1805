@@ -20,7 +20,7 @@ import {
   morningState,
 } from "./movements";
 import { planGeometry } from "./plan/geometry";
-import { type InkVariant, PlanInk } from "./plan/PlanInk";
+import { PlanInk } from "./plan/PlanInk";
 import { EngravedSea } from "./sea/EngravedSea";
 import { MorningSignals } from "./signals/MorningSignals";
 import { lookRegistry, STAGE, STATES } from "./sprites/keys";
@@ -222,8 +222,6 @@ export interface FleetsOptions {
   noPlan?: boolean;
   /** A measurement: scene 2's p from which the layers are made (over 1: never before the join, so scene 2's frames are its own alone). */
   approach?: number;
-  /** The plan in ink's arrows, solid or dashed (stage B, B1: two samples for the owner's eye; solid without it). */
-  ink?: InkVariant;
   /** A check: parts of scene 3's own left out, by bits (1 the ships' places, 2 the layers, 4 the labels' hiding, 8 the camera). */
   skip?: number;
 }
@@ -1115,7 +1113,6 @@ export class FleetsDirector implements FleetsTakeover {
     this.viewAt((planFrom + planTo) / 2, this.aheadEye, this.aheadTarget);
     const planEye = this.aheadEye.toArray();
     const ink = new PlanInk(chart.field, planGeometry(this.moves, planEye), {
-      variant: this.options.ink ?? "solid",
       coast: this.stage.handoff.coast,
       glyphs: [fleets.drawn],
       keepClear: [this.stage.handoff.names, this.text],

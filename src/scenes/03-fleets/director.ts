@@ -1085,7 +1085,11 @@ export class FleetsDirector implements FleetsTakeover {
     // The plan in ink, after them and before scene 2's labels of the
     // fleets, which keep clear of its strokes and its names as this frame
     // has them (stage B, B1).
-    const ink = new PlanInk(chart.field, planGeometry(this.moves), {
+    // (Its arrows' heads laid out for the eye in the middle of the plan's beat.)
+    const [planFrom, planTo] = FLEETS_BEATS.plan;
+    this.viewAt((planFrom + planTo) / 2, this.aheadEye, this.aheadTarget);
+    const planEye = this.aheadEye.toArray();
+    const ink = new PlanInk(chart.field, planGeometry(this.moves, planEye), {
       variant: this.options.ink ?? "solid",
       coast: this.stage.handoff.coast,
       glyphs: [fleets.drawn],

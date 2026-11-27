@@ -68,6 +68,18 @@ export interface HeadSpec {
    * ground judged face on, and gone at HAZE_CLEAR of the haze.
    */
   judged?: boolean;
+  /**
+   * Its letters' height on the chart, as a multiple of their own (1 without
+   * it: every label of scene 2). Lettering that lies on the chart is
+   * squeezed on screen by the view's slant, and a judged label has no place
+   * where it shows less than READ_TALL of its height; a label that must
+   * stand at a given place in a view of a known slant (scene 3's plan in
+   * ink: an admiral's name by his arrow) is lettered taller on the chart by
+   * this much, as lettering painted on a road is, so that it shows at its
+   * height there. Its room, its outline and its ground are those of the
+   * taller lettering; how tall it shows is measured against its own height.
+   */
+  rise?: number;
 }
 
 /** A label's state in the last frame, for development and the contrast check. */
@@ -945,8 +957,10 @@ export class HeadLabels implements ChartLayer {
         top = Math.max(top, b[3]);
         bottom = Math.min(bottom, b[1]);
       });
-      h.top = top;
-      h.bottom = bottom;
+      // (Taller on the chart by its spec's rise; 1, and so unchanged, without it.)
+      const rise = h.spec.rise ?? 1;
+      h.top = top * rise;
+      h.bottom = bottom * rise;
     }
     this.sized = true;
   }
@@ -1144,10 +1158,10 @@ export class HeadLabels implements ChartLayer {
       const mx = 0.5 * (q[6] - q[0] + q[4] - q[2]);
       const my = 0.5 * (q[7] - q[1] + q[5] - q[3]);
       const base = Math.sqrt(bx * bx + by * by);
-      const tall =
-        base > 1e-6
-          ? Math.abs(bx * my - by * mx) / base / ((h.top - h.bottom) * h.emPx)
-          : 0;
+      // (Against its letters' own height: a label lettered taller on the
+      // chart, HeadSpec.rise, shows taller by that much.)
+      const face = ((h.top - h.bottom) * h.emPx) / (h.spec.rise ?? 1);
+      const tall = base > 1e-6 ? Math.abs(bx * my - by * mx) / base / face : 0;
       s.tall = tall;
       why[8] = smooth(READ_TALL[0], READ_TALL[1], tall);
     }
@@ -1680,8 +1694,10 @@ export class HeadLabels implements ChartLayer {
     }
     const ox = c.ox;
     const oy = c.oy;
+    // (Its height on the chart by its spec's rise: em itself without it.)
+    const tall = em * (h.spec.rise ?? 1);
     c.name.position.set(ox, oy, 0);
-    c.name.scale.setScalar(em);
+    c.name.scale.set(em, tall, em);
     c.name.fillOpacity = c.opacity;
     const cx = ox + (h.nameRight + SPACE_EM) * em;
     c.count = 0;
@@ -1696,7 +1712,7 @@ export class HeadLabels implements ChartLayer {
         continue;
       }
       t.position.set(cx, oy, 0);
-      t.scale.setScalar(em);
+      t.scale.set(em, tall, em);
       t.fillOpacity = a;
     }
   }

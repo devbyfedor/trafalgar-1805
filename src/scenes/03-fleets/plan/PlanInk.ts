@@ -92,6 +92,18 @@ const NAME_SLOTS = {
   nelson: ["above", "below"],
 } as const;
 
+/**
+ * The names' height on the chart, of their own (`HeadSpec.rise`). The plan
+ * is seen at a slant of some twenty degrees at Nelson's arrow: lettering
+ * lying there shows 0.37 of its height, under the 0.4 to 0.5 at which a
+ * judged label has a place, and the labels' rule sent both names to the
+ * nearest sea that shows taller, under Collingwood's arrow, Nelson's name
+ * with them. Lettered taller on the chart by this much, each name shows by
+ * its own arrow about as tall as the fleets' labels do nearer the eye
+ * (0.50 of its height at Nelson's arrow, 0.54 at Collingwood's).
+ */
+const NAME_RISE = 1.35;
+
 const NO_COUNTS = new Float64Array(0);
 const NO_TRAIL = new Float64Array(0);
 
@@ -189,13 +201,22 @@ export class PlanInk implements ChartLayer {
     const material = new PatternMaterial(field, this.drawn.length, 0, {
       lift: false,
     });
-    const lines: Polyline[] = this.drawn.map((d) => ({
-      points: d.stroke.points,
-      // (Room for the pen and its soft edge.)
-      width: PEN_PX + 0.6,
-      tag: d.line,
-      piece: [-1e9, 1e9, -1, -1],
-    }));
+    const lines: Polyline[] = this.drawn.map((d) => {
+      const p = d.stroke.points;
+      const n = p.length;
+      return {
+        points: p,
+        // (Room for the pen and its soft edge.)
+        width: PEN_PX + 0.6,
+        tag: d.line,
+        piece: [-1e9, 1e9, -1, -1],
+        // Each end squared to its own stroke, as if the stroke ran on: with
+        // no point beyond an end the ribbon takes the end's direction from
+        // the end itself, and a stroke's first piece lay askew of it.
+        before: [2 * p[0] - p[2], 2 * p[1] - p[3]],
+        after: [2 * p[n - 2] - p[n - 4], 2 * p[n - 1] - p[n - 3]],
+      };
+    });
     const shafts = new Set(plan.arrows.map((arrow) => arrow.shaft));
     for (const d of this.drawn) {
       material.setStyle(
@@ -219,6 +240,7 @@ export class PlanInk implements ChartLayer {
         counts: [],
         slots: NAME_SLOTS[arrow.id],
         judged: true,
+        rise: NAME_RISE,
       })),
     );
     this.names.batch.name = "plan-names";

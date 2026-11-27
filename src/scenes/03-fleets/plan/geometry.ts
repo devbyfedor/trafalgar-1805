@@ -52,10 +52,10 @@ const STATIONS: readonly Station[] = [
   ["principe-de-asturias", 0.55, -0.35],
   // Past his squadron's leeward ship, who stands on toward the line as the ink goes out.
   ["aigle", 0.55, 0],
-  // Through the open water between his squadron's head and the main body's rear.
-  [["san-ildefonso", "monarca"], 0, 0],
-  // To windward of the main body, by its windward ships.
-  ["santa-ana", -0.45, 0],
+  // To windward of the main body, by its windward ships: its rear (the
+  // crescent's belly, through the open water between Gravina's head and
+  // the Monarca), then out to its van.
+  ["santa-ana", -0.6, 0],
   ["san-francisco-de-asis", -0.42, 0],
   ["neptuno", -0.42, 0],
   ["scipion", -0.42, 0],
@@ -85,9 +85,17 @@ const ARROWS: readonly ArrowSpec[] = [
 /** How far along its chord an arrow keeps its column's course before it bends, a share. */
 const ARROW_LEAD = 0.35;
 const ARROW_POINTS = 49;
-/** An arrow's head: each stroke's length (km) and its angle from the shaft on the chart, degrees (seen at the plan's slant it shows about half that). */
+/**
+ * An arrow's head: each stroke's length and its angle from the shaft as the
+ * plan's view shows them (km across the view at the arrow's point, degrees
+ * on screen). The strokes lie on the chart, which the view meets at a
+ * slant: laid out at an even angle on the chart, the one toward the eye
+ * showed long and the other short and flat; so they are laid out for the
+ * eye the plan is seen from (`planGeometry`'s `eye`), as the lettering's
+ * height is (`PlanInk.ts`).
+ */
 const BARB_KM = 0.3;
-const BARB_DEG = 36;
+const BARB_DEG = 25;
 
 export interface PlanStroke {
   /** Interleaved world x, y, km. */
@@ -156,8 +164,15 @@ function through(pts: readonly (readonly [number, number])[]): number[] {
   return out;
 }
 
-/** The plan's strokes for the ships' places at the plan's hour. */
-export function planGeometry(moves: Movements): PlanGeometry {
+/**
+ * The plan's strokes for the ships' places at the plan's hour; `eye` is
+ * where the plan's view looks from (world km: the camera in the middle of
+ * the plan's beat), for the arrows' heads.
+ */
+export function planGeometry(
+  moves: Movements,
+  eye: readonly [number, number, number],
+): PlanGeometry {
   const clock = fleetsClock(FLEETS_BEATS.plan[0]);
   const places = moves.places();
   const index = new Map(moves.ids.map((id, i) => [id, i]));
@@ -231,11 +246,24 @@ export function planGeometry(moves: Movements): PlanGeometry {
     const d = Math.hypot(dx, dy) || 1;
     dx /= d;
     dy /= d;
+    // (As the eye sees them: across its sight and along it, the chart
+    // squeezed along it by the sight's slant.)
+    let fx = x2 - eye[0];
+    let fy = y2 - eye[1];
+    const flat = Math.hypot(fx, fy) || 1;
+    fx /= flat;
+    fy /= flat;
+    const squeeze = eye[2] / Math.hypot(flat, eye[2]);
+    let sx = dx * fy - dy * fx;
+    let sy = (dx * fx + dy * fy) * squeeze;
+    const seen = Math.hypot(sx, sy) || 1;
+    sx /= seen;
+    sy /= seen;
     const barb = (side: number): PlanStroke => {
       const a = (side * BARB_DEG * Math.PI) / 180;
-      const bx = -(dx * Math.cos(a) - dy * Math.sin(a));
-      const by = -(dx * Math.sin(a) + dy * Math.cos(a));
-      return stroke([x2, y2, x2 + BARB_KM * bx, y2 + BARB_KM * by]);
+      const bx = -(sx * Math.cos(a) - sy * Math.sin(a)) * BARB_KM;
+      const by = (-(sx * Math.sin(a) + sy * Math.cos(a)) * BARB_KM) / squeeze;
+      return stroke([x2, y2, x2 + bx * fy + by * fx, y2 - bx * fx + by * fy]);
     };
     const mid = ARROW_POINTS - 1;
     return {

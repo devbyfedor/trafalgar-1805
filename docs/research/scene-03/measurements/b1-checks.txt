@@ -1,0 +1,43 @@
+Session 66 (B1 part 1): the lint, the unit tests, the type check and the public build on a927187 (the code of 80349cd, source 09d0a7076b11; the commits between are the frames and decisions.md); 27 November 2026.
+
+--- npm run lint (exit 0)
+
+Checked 452 files in 532ms. No fixes applied.
+Found 2 infos.
+
+--- npm run test:unit (exit 0)
+▶ scene 3's plan in ink
+  ✔ it is drawn while the clock stands, inside the plan's beat, and goes out as the review begins (1.5093ms)
+  ✔ no stroke lies on a ship, while the plan stands and while it goes out (94.5892ms)
+  ✔ each arrow begins ahead of its column's head, on her course, and ends on the line abreast of the ship she steers for (1.858ms)
+  ✔ the line runs from the rear to the van, and bellies to leeward between its horns (0.444ms)
+✔ scene 3's plan in ink (100.0881ms)
+...
+ℹ tests 56
+ℹ suites 16
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20397.5329
+
+--- npm run typecheck (exit 0)
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+--- npm run build (exit 0)
+┌ ○ /
+├ ○ /_not-found
+└ ○ /apple-icon.png
+
+
+○  (Static)  prerendered as static content
+
+
+> trafalgar-1805@0.1.0 postbuild
+> node scripts/dev/build-stamp.mjs
+
+build stamp: JpD1WTKk0xor2zfq8Do3f from a927187, source 09d0a7076b11, without the lab pages, in D:\dev\trafalgar-1805

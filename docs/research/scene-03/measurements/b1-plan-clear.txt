@@ -1,0 +1,71 @@
+Session 66 (B1 part 1): the plan in ink lies on no ship and on no text (scripts/dev/plan-clear.mjs, screens 8 to 9.65 every 0.05, at rest; a gap of 0 px or less from the pen's edge is one thing lying on another; 1280x720 at 1.5, the other sizes at 1; the solid variant at the four sizes, the dashed once), on the production build u3Bgop0vQEf7G0KoYHXQd of 80349cd (source 09d0a7076b11), served on 4180; 27 November 2026. A check, not a timing (the machine was not kept quiet).
+
+--- the served build before the runs
+OK: http://127.0.0.1:4180 serves build u3Bgop0vQEf7G0KoYHXQd, made from 80349cd (source 09d0a7076b11, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 19744: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+--- and after them
+OK: http://127.0.0.1:4180 serves build u3Bgop0vQEf7G0KoYHXQd, made from 80349cd (source 09d0a7076b11, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to a927187 since, with the same source; pid 19744: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+
+--- 1280x720, solid
+1280x720 at 1.5, solid: 34 frames (screens 8 to 9.65), the ink in 29, a name in 15
+  a stroke and a ship            least gap 9.0 px at 8.35 (line / san-francisco-de-asis)
+  a name and a stroke            least gap 16.7 px at 9.5 (Nelson / nelson)
+  a name and a name              least gap 19.7 px at 9.55 (Collingwood / Nelson)
+  a stroke and a fleet's label   least gap 30.8 px at 8.15 (line / Villeneuve, 33 sail)
+  a name and a ship              least gap 109.0 px at 8.85 (Collingwood / argonauta)
+  a name and a fleet's label     least gap 265.0 px at 8.85 (Collingwood / Villeneuve, 33 sail)
+  a stroke and the scene's text  least gap 291.2 px at 9.4 (collingwood / plan)
+  a name and the scene's text    least gap 303.3 px at 9.4 (Collingwood / plan)
+things lying on one another: 0
+exit 0
+
+--- 1920x1080, solid
+1920x1080 at 1, solid: 34 frames (screens 8 to 9.65), the ink in 29, a name in 15
+  a name and a stroke            least gap 12.3 px at 9.55 (Nelson / collingwood)
+  a stroke and a ship            least gap 13.8 px at 8.35 (line / san-francisco-de-asis)
+  a stroke and a fleet's label   least gap 47.0 px at 8.15 (line / Villeneuve, 33 sail)
+  a name and a name              least gap 59.0 px at 9.55 (Collingwood / Nelson)
+  a name and a ship              least gap 160.0 px at 9.5 (Nelson / belleisle)
+  a name and a fleet's label     least gap 417.6 px at 8.85 (Collingwood / Villeneuve, 33 sail)
+  a stroke and the scene's text  least gap 437.7 px at 9.4 (collingwood / plan)
+  a name and the scene's text    least gap 465.4 px at 9.4 (Collingwood / plan)
+things lying on one another: 0
+exit 0
+
+--- 2560x1440, solid
+2560x1440 at 1, solid: 34 frames (screens 8 to 9.65), the ink in 29, a name in 15
+  a name and a stroke            least gap 14.3 px at 9.45 (Collingwood / collingwood)
+  a stroke and a ship            least gap 18.7 px at 8.35 (line / san-francisco-de-asis)
+  a stroke and a fleet's label   least gap 70.0 px at 8.15 (line / Villeneuve, 33 sail)
+  a name and a name              least gap 127.6 px at 9 (Collingwood / Nelson)
+  a name and a ship              least gap 271.8 px at 8.85 (Collingwood / argonauta)
+  a name and a fleet's label     least gap 602.3 px at 8.85 (Collingwood / Villeneuve, 33 sail)
+  a stroke and the scene's text  least gap 622.8 px at 9.4 (collingwood / plan)
+  a name and the scene's text    least gap 671.5 px at 9.4 (Collingwood / plan)
+things lying on one another: 0
+exit 0
+
+--- 3440x1440, solid
+3440x1440 at 1, solid: 34 frames (screens 8 to 9.65), the ink in 29, a name in 15
+  a name and a stroke            least gap 14.3 px at 9.45 (Collingwood / collingwood)
+  a stroke and a ship            least gap 18.7 px at 8.35 (line / san-francisco-de-asis)
+  a stroke and a fleet's label   least gap 70.0 px at 8.15 (line / Villeneuve, 33 sail)
+  a name and a name              least gap 127.6 px at 9 (Collingwood / Nelson)
+  a name and a ship              least gap 271.8 px at 8.85 (Collingwood / argonauta)
+  a name and a fleet's label     least gap 602.3 px at 8.85 (Collingwood / Villeneuve, 33 sail)
+  a stroke and the scene's text  least gap 689.9 px at 9.4 (collingwood / plan)
+  a name and the scene's text    least gap 886.4 px at 9.35 (Collingwood / plan)
+things lying on one another: 0
+exit 0
+
+--- 1280x720, dashed
+1280x720 at 1.5, dashed: 34 frames (screens 8 to 9.65), the ink in 29, a name in 15
+  a stroke and a ship            least gap 9.0 px at 8.35 (line / san-francisco-de-asis)
+  a name and a stroke            least gap 16.7 px at 9.5 (Nelson / nelson)
+  a name and a name              least gap 19.7 px at 9.55 (Collingwood / Nelson)
+  a stroke and a fleet's label   least gap 30.8 px at 8.15 (line / Villeneuve, 33 sail)
+  a name and a ship              least gap 109.0 px at 8.85 (Collingwood / argonauta)
+  a name and a fleet's label     least gap 265.0 px at 8.85 (Collingwood / Villeneuve, 33 sail)
+  a stroke and the scene's text  least gap 291.2 px at 9.4 (collingwood / plan)
+  a name and the scene's text    least gap 303.3 px at 9.4 (Collingwood / plan)
+things lying on one another: 0
+exit 0

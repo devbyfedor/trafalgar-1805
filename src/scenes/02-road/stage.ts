@@ -32,8 +32,12 @@ import {
   type HeadLabelState,
   HeadLabels,
 } from "@/components/chart/lettering/HeadLabels";
-import type { LabelState } from "@/components/chart/lettering/Lettering";
+import type {
+  LabelState,
+  ScreenText,
+} from "@/components/chart/lettering/Lettering";
 import type { TrackLabelState } from "@/components/chart/lettering/TrackLabels";
+import type { CoastField } from "@/components/chart/terrain/coast";
 import type { WaterLift } from "@/components/chart/terrain/liftProbe";
 import type { InterludePhase } from "../alive/interlude";
 import { CAPTIONS } from "./beats";
@@ -113,6 +117,13 @@ export interface RoadStage {
     /** The fleets' labels (given way to the ships in the last frame). */
     heads: HeadLabels;
     rig: CameraRig;
+    /**
+     * For scene 3's own lettering on the chart (the plan in ink, stage B):
+     * the chart's coast on the CPU, and the chart's names on screen, which
+     * the fleets' labels keep clear of (`heads.setKeepClear`).
+     */
+    coast: CoastField;
+    names: ScreenText;
   };
   /**
    * Sets the chart's state for progress p as a frame of `draw` does (the
@@ -704,7 +715,15 @@ export async function createRoadStage(
     const stage: RoadStage = {
       chart,
       director,
-      handoff: { fleets, layout, lanterns, heads, rig },
+      handoff: {
+        fleets,
+        layout,
+        lanterns,
+        heads,
+        rig,
+        coast,
+        names: lettering.screen,
+      },
       sample(p, mode = 0) {
         probes ??= [new GlyphProbe(fleets), new GlyphProbe(squadrons)];
         // Another mode at the same p reads the frame already drawn.

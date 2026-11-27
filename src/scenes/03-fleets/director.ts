@@ -2,11 +2,12 @@ import { Vector3 } from "three";
 import type { ChartLayer, FrameInfo } from "@/components/chart";
 import { CameraRig } from "@/components/chart/camera/rig";
 import { worldX, worldY } from "@/components/chart/geo/mercator";
+import type { ScreenText } from "@/components/chart/lettering/Lettering";
 import { type InterludeView, roadHeads } from "../02-road/director";
 import { BRITISH, COMBINED } from "../02-road/fleets";
 import type { RoadStage } from "../02-road/stage";
 import { FLEETS_LENGTH, type FleetsTakeover } from "../handoff";
-import { COLOUR, FLEETS_BEATS, fleetsClock } from "./beats";
+import { COLOUR, FLEETS_BEATS, fleetsClock, PLAN_INK } from "./beats";
 import { fleetsFlight } from "./camera";
 import { CLOSE_UPS, type CloseUp, closeShare, closeView } from "./closeups";
 import { FarLine } from "./far/FarLine";
@@ -18,6 +19,8 @@ import {
   Movements,
   morningState,
 } from "./movements";
+import { planGeometry } from "./plan/geometry";
+import { type InkVariant, PlanInk } from "./plan/PlanInk";
 import { EngravedSea } from "./sea/EngravedSea";
 import { MorningSignals } from "./signals/MorningSignals";
 import { lookRegistry, STAGE, STATES } from "./sprites/keys";
@@ -217,6 +220,8 @@ export interface FleetsOptions {
   noPlan?: boolean;
   /** A measurement: scene 2's p from which the layers are made (over 1: never before the join, so scene 2's frames are its own alone). */
   approach?: number;
+  /** The plan in ink's arrows, solid or dashed (stage B, B1: two samples for the owner's eye; solid without it). */
+  ink?: InkVariant;
   /** A check: parts of scene 3's own left out, by bits (1 the ships' places, 2 the layers, 4 the labels' hiding, 8 the camera). */
   skip?: number;
 }
@@ -234,6 +239,21 @@ export class FleetsDirector implements FleetsTakeover {
   far: FarLine | null = null;
   /** The morning's signals at the flagships' trucks, once made. */
   signals: MorningSignals | null = null;
+  /** The plan in ink (stage B, B1; `plan/PlanInk.ts`), once made. */
+  ink: PlanInk | null = null;
+  /**
+   * The scene's own text on screen (its card, its chapter marker: CSS px,
+   * set by the scene as it is laid out, `setText`), which the plan's
+   * lettering keeps clear of.
+   */
+  readonly text: ScreenText = {
+    quads: [
+      new Float64Array(8).fill(Number.NaN),
+      new Float64Array(8).fill(Number.NaN),
+    ],
+    weights: new Float64Array(2),
+    count: 2,
+  };
   /** The ships in the drawings' order (scene 2's dawn order). */
   readonly ships: SpriteShip[] = [];
   /** Each ship's mark among scene 2's fleet glyphs. */
@@ -256,6 +276,9 @@ export class FleetsDirector implements FleetsTakeover {
   private seaGate: Gated | null = null;
   private farGate: Gated | null = null;
   private signalsGate: Gated | null = null;
+  private inkGate: Gated | null = null;
+  /** The fleets' labels have been given the plan's ink and names to keep clear of. */
+  private inkClear = false;
   private veil: Float32Array | null = null;
   private readonly places: FleetPlaces;
   private readonly aheadPlaces: FleetPlaces;
@@ -678,6 +701,27 @@ export class FleetsDirector implements FleetsTakeover {
         (1 - smooth(LABELS_OUT[0], LABELS_OUT[1], s)) *
         smooth(LABELS_KM[0], LABELS_KM[1], eye.z) *
         (1 - smooth(LABELS_LOOK[0], LABELS_LOOK[1], looks));
+      // The plan in ink: its strokes and its names hold their places
+      // against the fleets' labels for as long as the labels show, so a
+      // label stands off the ink from before the pen starts; and the
+      // British fleet's label ("Nelson, 27 sail") gives way before Nelson's
+      // name comes in at his arrow (no name twice in a frame: the owner's
+      // rule of 27 November 2026), while the ink shows.
+      const ink = this.ink;
+      if (ink) {
+        ink.hold = far;
+        if (!this.inkClear) {
+          this.inkClear = true;
+          heads.setKeepClear([
+            this.stage.handoff.names,
+            ink.screen,
+            ink.names.screen,
+          ]);
+        }
+      }
+      const given = ink
+        ? smooth(PLAN_INK.fleet[0], PLAN_INK.fleet[1], s) * PlanInk.shown(s)
+        : 0;
       for (let f = 0; f < 2; f++) {
         const line = this.lineShips[f];
         let x = 0;
@@ -692,11 +736,12 @@ export class FleetsDirector implements FleetsTakeover {
           y / line.length,
           NO_TRAIL,
           0,
-          far,
+          f === 0 ? far * (1 - given) : far,
           this.headCounts[f],
         );
       }
     }
+    if (this.ink) this.ink.screens = s;
     // The light of the morning by the clock: the dawn's held to 6.50 as the
     // join has the sun, then the computed sun, the sky and the sea through
     // the morning's to the forenoon's (`light.ts`).
@@ -840,6 +885,8 @@ export class FleetsDirector implements FleetsTakeover {
     if (!on && this.far) this.far.mesh.visible = false;
     if (this.signalsGate) this.signalsGate.on = on;
     if (!on && this.signals) this.signals.mesh.visible = false;
+    if (this.inkGate) this.inkGate.on = on;
+    if (!on) this.ink?.hide();
     if (this.sprites) {
       this.sprites.mesh.visible = on;
       fleets.veil = on ? this.veil : null;
@@ -868,6 +915,29 @@ export class FleetsDirector implements FleetsTakeover {
     lanterns.dim = 1;
     heads.setHandover(this.roadHandover);
     this.labelsOut = false;
+    if (this.inkClear) {
+      // (As scene 2's stage sets it: the chart's names alone.)
+      heads.setKeepClear([this.stage.handoff.names]);
+      this.inkClear = false;
+    }
+  }
+
+  /**
+   * The scene's own text on screen, as the scene lays it out: its card (0)
+   * and its chapter marker (1), each box in CSS px from the canvas's top
+   * left. The plan's lettering keeps clear of both.
+   */
+  setText(which: 0 | 1, x0: number, y0: number, x1: number, y1: number): void {
+    const q = this.text.quads[which];
+    q[0] = x0;
+    q[1] = y0;
+    q[2] = x1;
+    q[3] = y0;
+    q[4] = x1;
+    q[5] = y1;
+    q[6] = x0;
+    q[7] = y1;
+    this.text.weights[which] = x1 > x0 && y1 > y0 ? 1 : 0;
   }
 
   /**
@@ -1012,6 +1082,18 @@ export class FleetsDirector implements FleetsTakeover {
     const signalsGate = new Gated(signals);
     chart.addAfter(farGate, signalsGate, signals.mesh);
     step("the ships and their looks");
+    // The plan in ink, after them and before scene 2's labels of the
+    // fleets, which keep clear of its strokes and its names as this frame
+    // has them (stage B, B1).
+    const ink = new PlanInk(chart.field, planGeometry(this.moves), {
+      variant: this.options.ink ?? "solid",
+      coast: this.stage.handoff.coast,
+      glyphs: [fleets.drawn],
+      keepClear: [this.stage.handoff.names, this.text],
+    });
+    const inkGate = new Gated(ink);
+    chart.addAfter(signalsGate, inkGate, ...ink.objects);
+    step("the plan in ink");
     await pause();
     if (this.disposed) return;
     t0 = performance.now();
@@ -1057,8 +1139,8 @@ export class FleetsDirector implements FleetsTakeover {
     // wherever the last one's wait happened to end held a frame of scene
     // 2's up once (31 ms, in the second program's asking; session 59).
     const fresh = sea
-      ? [sprites.mesh, far.mesh, signals.mesh, sea.surface, sea.hulls]
-      : [sprites.mesh, far.mesh, signals.mesh];
+      ? [sprites.mesh, far.mesh, signals.mesh, ink.mesh, sea.surface, sea.hulls]
+      : [sprites.mesh, far.mesh, signals.mesh, ink.mesh];
     for (let k = 0; k < fresh.length; k++) {
       if (k > 0) await afterFrame();
       if (this.disposed) return;
@@ -1075,6 +1157,8 @@ export class FleetsDirector implements FleetsTakeover {
     this.sea = sea;
     this.far = far;
     this.signals = signals;
+    this.ink = ink;
+    this.inkGate = inkGate;
     this.spritesGate = spritesGate;
     this.seaGate = seaGate;
     this.farGate = farGate;
@@ -1161,6 +1245,10 @@ export class FleetsDirector implements FleetsTakeover {
     if (this.signalsGate && this.signals) {
       chart.remove(this.signalsGate, this.signals.mesh);
       this.signals.dispose();
+    }
+    if (this.inkGate && this.ink) {
+      chart.remove(this.inkGate, ...this.ink.objects);
+      this.ink.dispose();
     }
     if (this.farGate && this.far) {
       chart.remove(this.farGate, this.far.mesh);

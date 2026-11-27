@@ -151,6 +151,32 @@ export interface FleetsHooks {
   frameAt: (screens: number) => void;
   /** The far line this frame: how many silhouettes, and the ships shown. */
   farLine: () => { count: number; shown: string[] } | null;
+  /**
+   * The plan in ink in the last frame (`plan/PlanInk.ts`, `snapshot`): each
+   * stroke's points on screen up to the pen (CSS px) and how much shows, the
+   * admirals' names as lettered, and what they are to keep clear of: every
+   * ship drawn (her glyph's box by the labels' own rule: CSS px, and how
+   * much she shows), and the scene's own text boxes.
+   */
+  plan: () => {
+    variant: string;
+    penPx: number;
+    strokes: { id: string; shown: number; drawn: number; px: number[] }[];
+    names: {
+      id: string;
+      text: string;
+      opacity: number;
+      emPx: number;
+      quad: number[];
+      inkPale: [number, number, number];
+      inkDark: [number, number, number];
+    }[];
+    ships: { id: string; alpha: number; box: number[] }[];
+    text: number[][];
+  } | null;
+  /** The contrast check: the plan's names leave the frame (true) or come back; and the ink. */
+  hidePlanNames: (hidden: boolean) => void;
+  hidePlanInk: (hidden: boolean) => void;
   seaOn: (on: boolean) => void;
   keep: (slot: 0 | 1) => void;
   differ: () => number;
@@ -511,6 +537,47 @@ export function fleetsHooks(
             shown: ids.filter((_, i) => (director.far?.shown[i] ?? 0) > 0.05),
           }
         : null,
+    plan: () => {
+      const ink = director.ink;
+      if (!ink) return null;
+      const frame = chart.peekFrame();
+      const camera = frame.camera;
+      const w = frame.width / frame.dpr;
+      const h = frame.height / frame.dpr;
+      const v = new Vector3();
+      const ships: { id: string; alpha: number; box: number[] }[] = [];
+      for (let i = 0; i < n; i++) {
+        const m = director.marks[i];
+        if (m < 0) continue;
+        const alpha = fleets.drawn.alpha[m];
+        const tall = fleets.drawn.height[m] / frame.dpr;
+        if (!(alpha >= 0.05) || !(tall > 0)) continue;
+        v.set(fleets.drawn.x[m], fleets.drawn.y[m], 0).applyMatrix4(
+          camera.matrixWorldInverse,
+        );
+        if (v.z > -camera.near) continue;
+        v.applyMatrix4(camera.projectionMatrix);
+        const x = (v.x * 0.5 + 0.5) * w;
+        const y = (0.5 - v.y * 0.5) * h;
+        // (The labels' own box of a ship: lettering/HeadLabels.ts, SHIP_HALF_WIDTH and SHIP_BELOW.)
+        ships.push({
+          id: ids[i],
+          alpha,
+          box: [x - 0.6 * tall, y - tall, x + 0.6 * tall, y + 0.15 * tall],
+        });
+      }
+      return {
+        ...ink.snapshot(frame),
+        ships,
+        text: director.text.quads.map((q) => Array.from(q)),
+      };
+    },
+    hidePlanNames: (hidden) => {
+      director.ink?.names.setHidden(hidden);
+    },
+    hidePlanInk: (hidden) => {
+      if (director.ink) director.ink.hidden = hidden;
+    },
     seaOn: (on) => {
       if (director.sea) director.sea.enabled = on;
     },

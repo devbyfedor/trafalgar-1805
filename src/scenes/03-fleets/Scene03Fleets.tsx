@@ -374,6 +374,9 @@ export function Scene03Fleets() {
               noPlan: query.has("noplan"),
               skip: number("skip", 0, 15, true),
               approach: number("approach", 0, 2),
+              // The plan in ink's arrows, two samples for the owner's eye
+              // (stage B, B1): `?ink=dashed`; solid without it.
+              ink: query.get("ink") === "dashed" ? "dashed" : "solid",
             });
             roadHandoff.takeover = director;
             const hooks = fleetsHooks(director, stage);
@@ -381,7 +384,29 @@ export function Scene03Fleets() {
             // The pass script's name for them (the fleet pass lab's).
             (window as { __pass?: unknown }).__pass = hooks;
             show(true);
+            measureText();
           };
+          // The scene's own text on the canvas (its card, its chapter
+          // marker), which the plan's lettering keeps clear of: measured
+          // once the scene shows and at each resize.
+          const measureText = () => {
+            if (!director || !shown) return;
+            const host = el.getBoundingClientRect();
+            ["[data-el=card]", "[data-el=chapter]"].forEach((selector, i) => {
+              const box = el
+                .querySelector<HTMLElement>(selector)
+                ?.getBoundingClientRect();
+              if (box)
+                director?.setText(
+                  i === 0 ? 0 : 1,
+                  box.left - host.left,
+                  box.top - host.top,
+                  box.right - host.left,
+                  box.bottom - host.top,
+                );
+            });
+          };
+          window.addEventListener("resize", measureText);
           // This scene's chunk failed to load (or its director to start):
           // nothing of it, and scene 2's pin ends with its own story.
           const start = (stage: RoadStage | null) =>
@@ -396,6 +421,7 @@ export function Scene03Fleets() {
 
           return () => {
             cancelled = true;
+            window.removeEventListener("resize", measureText);
             gsap.ticker.remove(tick);
             roadHandoff.onStage = null;
             release(roadHandoff.stage !== null);

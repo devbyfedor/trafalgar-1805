@@ -64,6 +64,9 @@ for (const p of points) {
   // AB=<mesh name>[,...]: each named layer's own cost at the point, shown on
   // even frames and hidden on odd ones of one run (the chart's `showNamed`),
   // so both are timed at the same clock: GPU and CPU p95 with and without.
+  // Two names are switched by their layers' own flags, as they show and
+  // hide themselves each frame: engraved-sea, and plan (the plan in ink and
+  // its names, their work skipped as well as their drawing).
   const ab = [];
   for (const name of (process.env.AB ?? "").split(",").filter(Boolean)) {
     const t = await page.evaluate(

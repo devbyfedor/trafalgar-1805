@@ -2,6 +2,7 @@ import { type Object3D, Vector3 } from "three";
 import type { ChartStats } from "@/components/chart";
 import { type BenchResult, benchFrames } from "@/components/chart/engine/bench";
 import { worldX, worldY } from "@/components/chart/geo/mercator";
+import type { HeadLabelState } from "@/components/chart/lettering/HeadLabels";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import type { RoadStage } from "../02-road/stage";
 import { FLEETS_JOIN, FLEETS_LENGTH, roadHandoff } from "../handoff";
@@ -187,6 +188,9 @@ export interface FleetsHooks {
     clear: number;
     seaL: number;
   }[];
+  /** The labels' check: the plan's names as lettered in the last frame (`HeadLabels.snapshot`), and their clock held to a step a frame (`HeadLabels.setClock`; null the frame's own time), as `__road.labelClock` holds the fleets' labels'. */
+  planNames: () => HeadLabelState[];
+  planClock: (step: number | null) => void;
   /** The contrast check: the plan's names leave the frame (true) or come back; and the ink. */
   hidePlanNames: (hidden: boolean) => void;
   hidePlanInk: (hidden: boolean) => void;
@@ -450,10 +454,11 @@ export function fleetsHooks(
       if (p !== undefined) jump(p);
       const sprites = director.sprites;
       roadHandoff.held = true;
-      const giveBack =
-        alternate && alternate !== "engraved-sea"
-          ? keepShown(alternate)
-          : () => {};
+      // The engraved sea and the plan in ink show and hide themselves each
+      // frame, so each is switched by its own flag ("plan": the ink and its
+      // names, their work as well as their drawing).
+      const own = alternate === "engraved-sea" || alternate === "plan";
+      const giveBack = alternate && !own ? keepShown(alternate) : () => {};
       const seaWas = director.sea?.enabled;
       try {
         if (cold) sprites?.clear();
@@ -482,6 +487,8 @@ export function fleetsHooks(
             ? (i) => {
                 if (alternate === "engraved-sea") {
                   if (director.sea) director.sea.enabled = i % 2 === 0;
+                } else if (alternate === "plan") {
+                  if (director.ink) director.ink.off = i % 2 !== 0;
                 } else chart.showNamed(alternate, i % 2 === 0);
               }
             : undefined,
@@ -490,6 +497,7 @@ export function fleetsHooks(
         roadHandoff.held = false;
         giveBack();
         if (director.sea && seaWas !== undefined) director.sea.enabled = seaWas;
+        if (director.ink) director.ink.off = false;
       }
     },
     shownNames: () => {
@@ -586,6 +594,10 @@ export function fleetsHooks(
       };
     },
     planWhy: () => director.ink?.names.explain() ?? [],
+    planNames: () => director.ink?.names.snapshot() ?? [],
+    planClock: (step) => {
+      director.ink?.names.setClock(step);
+    },
     hidePlanNames: (hidden) => {
       director.ink?.names.setHidden(hidden);
     },

@@ -172,6 +172,8 @@ export class PlanInk implements ChartLayer {
   hold = 0;
   /** Development and the checks: without the ink (the names stay). */
   hidden = false;
+  /** Measurement only: the layer leaves the frame and does no work, its update skipped (the layer's own cost on alternate frames: `__fleets.bench`, `fleets-bench.mjs AB=plan`). */
+  off = false;
   private readonly drawn: Drawn[] = [];
   private readonly arrows: PlanGeometry["arrows"];
   private readonly quads: Float64Array[] = [];
@@ -298,6 +300,10 @@ export class PlanInk implements ChartLayer {
   }
 
   update(frame: FrameInfo): void {
+    if (this.off) {
+      this.hide();
+      return;
+    }
     const s = this.screens;
     const material = this.mesh.material;
     const shown = PlanInk.shown(s);

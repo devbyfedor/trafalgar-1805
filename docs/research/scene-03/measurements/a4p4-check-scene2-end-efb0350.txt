@@ -1,0 +1,37 @@
+The same on the build of efb0350 (the review's changes, the atlas of seven layers), nothing else running. Session 59, 20 November 2026, the owner's laptop, headless Chromium, 1280x720 at 1.5, the production build served on 127.0.0.1:4180. A diagnosis on a machine with this session at work on it, not the closing measurement.
+
+OK: http://127.0.0.1:4180 serves build XbR6EcoGBoA5BTf9V4Wub, made from efb0350 (source 936852ab1cc2, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 1736: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+--- 300 px/s, run 1, scene 2's stretch warmed, then with scene 3's layers made in it
+build XbR6EcoGBoA5BTf9V4Wub at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 300 px/s from -0.24 to 0.034 of scene 3's scroll (4.9 screens); the layers made before the pass: false
+806 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step (ended at, by the page's clock; * within a late frame's interval): the drawings' layer and its painters 1.8 (26866); the atlas's storage asked for, at a frame's head 0.6 (26880); the ships and their looks 2.3 (26884); the sea 1.1 (26900); the programs, waited for 703.6 (27619); the large drawing's first write 1.1 (27633); the atlas's first strip 0.2 (27633); the atlas's longest strip after it 0.7 (28500); the atlas written in idle slices over 2299 ms
+--- 300 px/s, run 2, scene 2's stretch warmed, then with scene 3's layers made in it
+build XbR6EcoGBoA5BTf9V4Wub at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 300 px/s from -0.24 to 0.034 of scene 3's scroll (4.9 screens); the layers made before the pass: false
+803 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step (ended at, by the page's clock; * within a late frame's interval): the drawings' layer and its painters 3.1 (27144); the atlas's storage asked for, at a frame's head 0.3 (27155); the ships and their looks 3.7 (27160); the sea 0.6 (27174); the programs, waited for 689.3 (27879); the large drawing's first write 0.7 (27890); the atlas's first strip 0.1 (27890); the atlas's longest strip after it 0.8 (28474); the atlas written in idle slices over 1918 ms
+--- 300 px/s, run 3, scene 2's stretch warmed, then with scene 3's layers made in it
+build XbR6EcoGBoA5BTf9V4Wub at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 300 px/s from -0.24 to 0.034 of scene 3's scroll (4.9 screens); the layers made before the pass: false
+804 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step (ended at, by the page's clock; * within a late frame's interval): the drawings' layer and its painters 2.4 (27084); the atlas's storage asked for, at a frame's head 0.8 (27097); the ships and their looks 2.4 (27101); the sea 0.7 (27133); the programs, waited for 659.9 (27807); the large drawing's first write 0.7 (27815); the atlas's first strip 0.5 (27816); the atlas's longest strip after it 0.8 (28632); the atlas written in idle slices over 2166 ms
+--- 300 px/s, control 1, scene 2's stretch warmed, the making held: scene 2's own frames
+build XbR6EcoGBoA5BTf9V4Wub at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 300 px/s from -0.24 to 0.034 of scene 3's scroll (4.9 screens); the layers made before the pass: false
+803 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step (ended at, by the page's clock; * within a late frame's interval): the drawings' layer and its painters 3.6 (36727); the ships and their looks 2.3 (36741); the sea 0.6 (36757); the programs, waited for 616.9 (37389); the large drawing's first write 0.6 (37406); the atlas written in idle slices over 0 ms
+--- 800 px/s, run 1, scene 2's stretch warmed, then with scene 3's layers made in it
+build XbR6EcoGBoA5BTf9V4Wub at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 800 px/s from -0.24 to 0.034 of scene 3's scroll (4.9 screens); the layers made before the pass: false
+359 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step (ended at, by the page's clock; * within a late frame's interval): the drawings' layer and its painters 2.1 (18158); the atlas's storage asked for, at a frame's head 1.8 (18172); the ships and their looks 2.6 (18177); the sea 1.1 (18191); the programs, waited for 684.6 (18890); the large drawing's first write 0.5 (18906); the atlas's first strip 0.3 (18906); the atlas's longest strip after it 0.7 (18990); the atlas written in idle slices over 2049 ms
+--- 800 px/s, run 2, scene 2's stretch warmed, then with scene 3's layers made in it
+build XbR6EcoGBoA5BTf9V4Wub at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 800 px/s from -0.24 to 0.034 of scene 3's scroll (4.9 screens); the layers made before the pass: false
+358 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step (ended at, by the page's clock; * within a late frame's interval): the drawings' layer and its painters 2.5 (18112); the atlas's storage asked for, at a frame's head 0.4 (18124); the ships and their looks 2.5 (18128); the sea 1.0 (18144); the programs, waited for 660.7 (18820); the large drawing's first write 0.7 (18827); the atlas's first strip 0.4 (18827); the atlas's longest strip after it 0.9 (19327); the atlas written in idle slices over 2050 ms
+--- 800 px/s, run 3, scene 2's stretch warmed, then with scene 3's layers made in it
+build XbR6EcoGBoA5BTf9V4Wub at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 800 px/s from -0.24 to 0.034 of scene 3's scroll (4.9 screens); the layers made before the pass: false
+361 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step (ended at, by the page's clock; * within a late frame's interval): the drawings' layer and its painters 3.8 (17922); the atlas's storage asked for, at a frame's head 0.4 (17933); the ships and their looks 3.0 (17938); the sea 0.7 (17952); the programs, waited for 612.6 (18580); the large drawing's first write 0.6 (18586); the atlas's first strip 0.1 (18586); the atlas's longest strip after it 0.6 (19270); the atlas written in idle slices over 1966 ms
+--- 800 px/s, control 1, scene 2's stretch warmed, the making held: scene 2's own frames
+build XbR6EcoGBoA5BTf9V4Wub at http://127.0.0.1:4180; 1280x720 at 1.5; a fresh page, the wheel at 800 px/s from -0.24 to 0.034 of scene 3's scroll (4.9 screens); the layers made before the pass: false
+359 frames, 0 over 25 ms, 0 long tasks
+the layers' making, the main thread's ms a step (ended at, by the page's clock; * within a late frame's interval): the drawings' layer and its painters 2.5 (21978); the ships and their looks 1.6 (21993); the sea 0.5 (22009); the programs, waited for 633.0 (22657); the large drawing's first write 0.7 (22674); the atlas written in idle slices over 0 ms
+OK: http://127.0.0.1:4180 serves build XbR6EcoGBoA5BTf9V4Wub, made from efb0350 (source 936852ab1cc2, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 1736: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+2026-11-20 23:33:40

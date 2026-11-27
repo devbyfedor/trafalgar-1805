@@ -1,0 +1,30 @@
+build _33jyrrjlY9C6YKUiX1Ae; 1280x720 at 1.5; dawn; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+handoff: the frame with the engraved sea and with it off
+  p 0: the sea's strength 0.000, 0 px differ
+  p 0.38: the sea's strength 1.000, 1080238 px differ
+rest: each place come to from below and from above, at rest
+  p 0.1: 0 px differ (the sea 1.00, 2 hulls)
+  p 0.2: 0 px differ (the sea 1.00, 4 hulls)
+  p 0.3: 0 px differ (the sea 1.00, 2 hulls)
+  p 0.38: 0 px differ (the sea 1.00, 3 hulls)
+  p 0.45: 0 px differ (the sea 1.00, 0 hulls)
+  p 0.5: 0 px differ (the sea 1.00, 0 hulls)
+  p 0.62: 0 px differ (the sea 1.00, 1 hulls)
+  p 0.75: 0 px differ (the sea 1.00, 1 hulls)
+  p 0.86: 0 px differ (the sea 1.00, 2 hulls)
+  p 0.95: 0 px differ (the sea 1.00, 1 hulls)
+shimmer: 48 frames of a scroll from each place; the sea's own light, what of it changes from frame to frame and back, levels of 255 (mean; share of its pixels over 5 levels; worst)
+  from p 0.13: at 60 px/s 0.856; 0.01 %; 6.4 | 0.882; 0.01 %; 5.4; at 300 0.643; 0.01 %; 7.7 | 0.686; 0.19 %; 14.9; at 800 0.724; 0.36 %; 12.1 | 0.578; 0.09 %; 11.5; at 800 without the smear 1.725; 0.41 %; 12.2
+  from p 0.25: at 60 px/s 0.648; 0.01 %; 10.1 | 0.694; 0.00 %; 7.5; at 300 0.619; 0.00 %; 5.1 | 0.782; 0.19 %; 12.6; at 800 0.684; 0.32 %; 13.6 | 0.685; 0.28 %; 13.1; at 800 without the smear 1.793; 0.48 %; 13.6
+  from p 0.4: at 60 px/s 0.600; 0.00 %; 6.4 | 0.578; 0.00 %; 7.4; at 300 0.631; 0.01 %; 7.8 | 0.587; 0.12 %; 12.8; at 800 0.718; 0.27 %; 13.2 | 0.625; 0.36 %; 14.7; at 800 without the smear 2.144; 1.04 %; 16.3
+  from p 0.5: at 60 px/s 0.965; 0.07 %; 6.3 | 0.967; 0.05 %; 6.0; at 300 0.876; 0.00 %; 4.8 | 0.889; 0.00 %; 5.7; at 800 0.903; 0.00 %; 3.5 | 0.698; 0.00 %; 3.9; at 800 without the smear 2.804; 5.94 %; 10.1
+  from p 0.6: at 60 px/s 0.698; 0.03 %; 9.0 | 0.718; 0.03 %; 7.5; at 300 0.703; 0.09 %; 11.2 | 0.636; 0.11 %; 13.1; at 800 0.902; 1.09 %; 12.8 | 0.759; 0.08 %; 17.2; at 800 without the smear 1.948; 1.33 %; 12.9
+  from p 0.7: at 60 px/s 0.580; 0.00 %; 5.5 | 0.539; 0.00 %; 7.1; at 300 0.674; 0.09 %; 13.3 | 0.616; 0.07 %; 12.4; at 800 0.771; 0.61 %; 11.1 | 0.665; 0.19 %; 10.7; at 800 without the smear 1.896; 0.73 %; 11.6
+  from p 0.85: at 60 px/s 0.834; 0.00 %; 6.3 | 0.768; 0.00 %; 7.2; at 300 0.693; 0.10 %; 8.2 | 0.618; 0.03 %; 10.3; at 800 0.729; 0.43 %; 10.8 | 0.594; 0.01 %; 7.1; at 800 without the smear 1.780; 0.34 %; 10.1
+cost: the chart's frames with the engraved sea (even) and without (odd), ms
+  p 0.2: GPU with 2.39 (p95 2.92), without 1.75 (p95 2.26): the sea 0.64; CPU with 0.80 (p95 1.10), without 0.80 (p95 1.30): the sea 0.00
+  p 0.38: GPU with 2.42 (p95 3.00), without 1.79 (p95 2.27): the sea 0.64; CPU with 0.80 (p95 1.30), without 0.70 (p95 1.10): the sea 0.10
+  p 0.5: GPU with 3.21 (p95 3.65), without 2.61 (p95 3.01): the sea 0.60; CPU with 0.90 (p95 1.40), without 0.90 (p95 1.30): the sea 0.00
+  p 0.62: GPU with 2.49 (p95 3.06), without 1.76 (p95 2.15): the sea 0.73; CPU with 1.00 (p95 1.40), without 0.90 (p95 1.40): the sea 0.10
+  p 0.86: GPU with 2.44 (p95 2.93), without 1.75 (p95 2.32): the sea 0.69; CPU with 0.80 (p95 1.20), without 0.80 (p95 1.20): the sea 0.00
+all the sea's checks passed

@@ -1,0 +1,11 @@
+pass-0.000.png: 0 of 2073600 px differ
+pass-0.100.png: 0 of 2073600 px differ
+pass-0.200.png: 0 of 2073600 px differ
+pass-0.300.png: 0 of 2073600 px differ
+pass-0.400.png: 0 of 2073600 px differ
+pass-0.500.png: 0 of 2073600 px differ
+pass-0.650.png: 0 of 2073600 px differ
+pass-0.750.png: 0 of 2073600 px differ
+pass-0.850.png: 0 of 2073600 px differ
+pass-0.950.png: 0 of 2073600 px differ
+10 frames compared, 0 px differ in all

@@ -1,0 +1,1 @@
+OK: http://127.0.0.1:4180 serves build SNlEE1Md6bSHgGZRxI58Z, made from 2bb2f57 (source e53b2c9514b4, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 24588: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching

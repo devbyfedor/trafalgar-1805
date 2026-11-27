@@ -9,42 +9,62 @@
 //
 // node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/research/lib/site-imports.mjs scripts/research/scene3-join.ts
 import {
-  type Berth,
   BRITISH,
   COMBINED,
   DAWN,
   type Ship,
-  VICTORY_AT_DAWN,
 } from "../../src/scenes/02-road/fleets.ts";
+import {
+  ALLIED_END,
+  ALLIED_HOURS,
+  ALLIED_WAYS,
+  add,
+  allied,
+  alliedPlan,
+  alliedShare,
+  along,
+  BRITISH_END,
+  BRITISH_WAYS,
+  baseAt,
+  baseEnd,
+  berths,
+  bf,
+  brg,
+  buc,
+  buc0,
+  bucAt,
+  DRIFT,
+  endOf,
+  find,
+  fromAF,
+  has,
+  isVan,
+  len,
+  lineA,
+  lineB,
+  ll,
+  O,
+  type P,
+  P0,
+  PICKLE_LIES_TO,
+  placed,
+  R,
+  RE,
+  rot,
+  rsov,
+  rsovAt,
+  SA_SHIFT,
+  sub,
+  T0,
+  TE,
+  TIZARD_BUC,
+  TS,
+  tied,
+  toAF,
+  vic,
+  vicAt,
+} from "./lib/scene3-join-data.ts";
 
-type P = readonly [number, number];
-const DEG = Math.PI / 180;
-
-/** The frame of positions-british.md: nm east and north of the Victory's place in scene 2's last frame. */
-const LON0 = VICTORY_AT_DAWN.lon;
-const LAT0 = VICTORY_AT_DAWN.lat;
-/** Nm per degree of longitude here (1′ = 0.807 nm, as both notes). */
-const K = 60 * Math.cos(36.14 * DEG);
-const bf = (b: { lon: number; lat: number }): P => [
-  (b.lon - LON0) * K,
-  (b.lat - LAT0) * 60,
-];
-const ll = ([x, y]: P): P => [LON0 + x / K, LAT0 + y / 60];
-/** The frame of positions-allied.md: O = 36°09.0′ N 6°14.0′ W. */
-const O: P = bf({ lon: -(6 + 14 / 60), lat: 36 + 9 / 60 });
-const toAF = ([x, y]: P): P => [x - O[0], y - O[1]];
-const fromAF = ([x, y]: P): P => [x + O[0], y + O[1]];
-const add = (a: P, b: P): P => [a[0] + b[0], a[1] + b[1]];
-const sub = (a: P, b: P): P => [a[0] - b[0], a[1] - b[1]];
-const len = (a: P) => Math.hypot(a[0], a[1]);
-const brg = (a: P) => (Math.atan2(a[0], a[1]) / DEG + 360) % 360;
-const along = (a: P, deg: number) =>
-  a[0] * Math.sin(deg * DEG) + a[1] * Math.cos(deg * DEG);
-const rot = ([x, y]: P, deg: number, s: number): P => {
-  const c = Math.cos(deg * DEG);
-  const n = Math.sin(deg * DEG);
-  return [s * (x * c + y * n), s * (-x * n + y * c)];
-};
 const f2 = (v: number) => v.toFixed(2);
 const pt = (a: P) => `(${f2(a[0])}, ${f2(a[1])})`;
 const dm = (v: number) => {
@@ -58,166 +78,7 @@ const pos = (a: P) => {
 const hm = (h: number) =>
   `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
 
-/**
- * The story's clock: fleet time, the middle of the British logs (signals.md
- * C1; the allied journals within about 10 minutes of it). Scene 3's first
- * frame is scene 2's last, at 6.00 (the owner's answer of 18 November 2026 to
- * continuity.check.md F1: its ships stand at their first-light places, and
- * its sun, drawn about 4° up, is held until the computed sun reaches it at
- * about 6.50; continuity.md C1a), the scene's end just before "England
- * expects", and Tizard's frame at the first allied gun.
- */
-const T0 = 6;
-const TS = 11 + 40 / 60;
-const TE = 12;
-
-// --- Scene 2's last frame ---------------------------------------------------
-const placed = (s: Ship): Berth => {
-  const b = DAWN.get(s);
-  if (!b) throw new Error(`no dawn berth for ${s.name}`);
-  return b;
-};
-const at = new Map<Ship, P>();
-for (const s of [...BRITISH, ...COMBINED])
-  if (DAWN.has(s)) at.set(s, bf(placed(s)));
-const P0 = (s: Ship): P => at.get(s) ?? [Number.NaN, Number.NaN];
-const find = (side: Ship["side"], name: string): Ship => {
-  const s = [...BRITISH, ...COMBINED].find(
-    (x) => x.side === side && x.name === name && DAWN.has(x),
-  );
-  if (!s) throw new Error(`no ship ${side}:${name}`);
-  return s;
-};
-const isLine = (s: Ship) => s.group !== "frigates";
-const lineB = BRITISH.filter((s) => DAWN.has(s) && isLine(s));
-const lineA = COMBINED.filter((s) => DAWN.has(s) && isLine(s));
-
-// --- The research's end frame ------------------------------------------------
-/** positions-allied.md C19: offsets from the Bucentaure at 11.40 allied (about 11.00 V), nm. */
-const ALLIED_END: Record<string, P> = {
-  Neptuno: [-0.28, 0.86],
-  Scipion: [-0.25, 0.78],
-  Intrépide: [-0.22, 0.7],
-  Formidable: [-0.19, 0.62],
-  Rayo: [-0.08, 0.57],
-  "Duguay-Trouin": [-0.06, 0.48],
-  "Mont-Blanc": [-0.15, 0.42],
-  "San Francisco de Asís": [-0.04, 0.33],
-  "San Agustín": [0.02, 0.24],
-  Héros: [-0.07, 0.14],
-  "Santísima Trinidad": [-0.02, 0.08],
-  Bucentaure: [0, 0],
-  Redoutable: [0, -0.06],
-  Neptune: [0.16, -0.06],
-  "San Leandro": [0.19, -0.13],
-  "San Justo": [0.22, -0.02],
-  Indomptable: [0.24, -0.3],
-  "Santa Ana": [0.2, -0.5],
-  Fougueux: [0.16, -0.66],
-  Monarca: [0.13, -0.76],
-  Pluton: [0.09, -0.86],
-  Algésiras: [0, -1.05],
-  Bahama: [0.12, -1.22],
-  Aigle: [-0.08, -1.25],
-  Swiftsure: [-0.12, -1.34],
-  Montañés: [0.12, -1.32],
-  Argonaute: [-0.17, -1.42],
-  Argonauta: [0.06, -1.48],
-  "San Ildefonso": [-0.22, -1.48],
-  Achille: [-0.27, -1.55],
-  "Príncipe de Asturias": [-0.33, -1.62],
-  Berwick: [-0.4, -1.68],
-  "San Juan Nepomuceno": [-0.48, -1.74],
-  Cornélie: [0.3, 0.62],
-  Furet: [0.38, 0.1],
-  Hortense: [0.42, 0],
-  Rhin: [0.55, -0.4],
-  Hermione: [0.4, -1.05],
-  Argus: [0.15, -1.5],
-  Thémis: [0.15, -1.65],
-};
-/** positions-british.md C20 and C32: offsets from the Victory at the end frame, nm. */
-const BRITISH_END: Record<string, P> = {
-  Victory: [0, 0],
-  Téméraire: [-0.09, -0.08],
-  Neptune: [-0.2, -0.11],
-  Conqueror: [-0.33, -0.15],
-  Leviathan: [-0.45, -0.22],
-  Britannia: [-0.82, -0.35],
-  Ajax: [-1.22, -0.51],
-  Orion: [-1.39, -0.6],
-  Agamemnon: [-2.22, -0.92],
-  Minotaur: [-2.85, -1.21],
-  Spartiate: [-3.31, -1.41],
-  "Royal Sovereign": [0.1, -0.8],
-  Belleisle: [0.04, -0.99],
-  Mars: [-0.09, -1.07],
-  Tonnant: [-0.2, -1.16],
-  Bellerophon: [-0.36, -1.23],
-  Colossus: [-0.56, -1.29],
-  Achille: [-0.74, -1.29],
-  Revenge: [-0.92, -1.38],
-  Prince: [-1.54, -0.97],
-  Polyphemus: [-2.15, -1.62],
-  Swiftsure: [-2.24, -1.55],
-  Dreadnought: [-2.17, -1.68],
-  Thunderer: [-2.0, -1.72],
-  Defiance: [-2.6, -1.85],
-  Defence: [-3.3, -0.9],
-  Africa: [0, 1.6],
-  Euryalus: [-0.2, 0.11],
-  Sirius: [-1.9, 1.2],
-  Naiad: [-4.85, 0.4],
-  Phoebe: [-1.8, 0.5],
-};
-/** Tizard's plan (C20): the Bucentaure from the Victory at the end frame. */
-const TIZARD_BUC: P = [1.15, 0.24];
-/** Tizard's plan (C20, as the check measured it): the Santa Ana from the Victory. */
-const TIZARD_SA: P = [0.97, -0.96];
-/**
- * The second tie (the owner's answer to continuity.check.md F2: Nelson's
- * column onto the Bucentaure, Collingwood's onto the Santa Ana). Tizard's
- * three relations are kept (the Victory to the Bucentaure, the Royal
- * Sovereign to the Santa Ana, the leaders to each other), so the Santa Ana
- * lies where Tizard has her from the Bucentaure. The allied note's shape is
- * kept north of the Bucentaure; between her and the Santa Ana it is
- * stretched in proportion to each ship's distance south (the five ships out
- * of station to leeward there, positions-allied.md C14); from the Santa Ana
- * south it is moved whole.
- */
-const SA_SHIFT: P = sub(sub(TIZARD_SA, TIZARD_BUC), ALLIED_END["Santa Ana"]);
-const tied = (o: P): P => {
-  const ySA = ALLIED_END["Santa Ana"][1];
-  const k = o[1] >= 0 ? 0 : Math.min(1, o[1] / ySA);
-  return add(o, [SA_SHIFT[0] * k, SA_SHIFT[1] * k]);
-};
-
 // --- Where the Bucentaure ends: the three readings ---------------------------
-const buc = find("combined", "Bucentaure");
-const vic = find("british", "Victory");
-const rsov = find("british", "Royal Sovereign");
-const buc0 = P0(buc);
-/** The chosen drift: south before the wear, east in it, north after it. */
-const DRIFT = {
-  southKn: 0.26, // positions-allied.md C19: 0.58 nm in 2.25 h before the wear
-  wearAt: 8.25, // 8.15 by the allied clocks, which run on fleet time (C5)
-  wearEnd: 8.75, // 8.45
-  wearEast: 0.15, // C10: a short run east before the wind
-  northKn: 0.5, // rusi1913 p. 1508: north at half a knot or a little more
-  setKn: 0.1, // C10: a leeward set to the east "throughout", from 6.00
-};
-function bucAt(t: number): P {
-  const d = DRIFT;
-  const pre = Math.min(t, d.wearAt) - T0;
-  const inWear = Math.max(0, Math.min(t, d.wearEnd) - d.wearAt);
-  const post = Math.max(0, t - d.wearEnd);
-  return [
-    buc0[0] +
-      (d.wearEast * inWear) / (d.wearEnd - d.wearAt) +
-      d.setKn * (t - T0),
-    buc0[1] - d.southKn * pre + d.northKn * post,
-  ];
-}
 const READINGS: { key: string; what: string; end: P }[] = [
   {
     key: "A",
@@ -246,10 +107,10 @@ console.log(
   "## 1. Scene 2's last frame (DAWN; 06:36 in its code, no hour shown)\n",
 );
 console.log(
-  `Berths: ${at.size} (British ${BRITISH.filter((s) => at.has(s)).length}, combined ${COMBINED.filter((s) => at.has(s)).length}); ships of the line ${lineB.length} + ${lineA.length}.`,
+  `Berths: ${berths} (British ${BRITISH.filter((s) => has(s)).length}, combined ${COMBINED.filter((s) => has(s)).length}); ships of the line ${lineB.length} + ${lineA.length}.`,
 );
 const groups = new Map<string, Ship[]>();
-for (const s of at.keys()) {
+for (const s of DAWN.keys()) {
   const g = `${s.side}:${s.group}`;
   groups.set(g, [...(groups.get(g) ?? []), s]);
 }
@@ -314,38 +175,6 @@ console.log(
 );
 const cape: P = bf({ lon: -(6 + 2.1 / 60), lat: 36 + 10.9 / 60 });
 const cadiz: P = bf({ lon: -(6 + 19 / 60), lat: 36 + 31.7 / 60 });
-/** The Victory's logged hull headings (C1; on fleet time, signals.md C4, C6), true, and the base run at the logged speeds (to the hour ending 11 V, about 11.30 fleet). */
-const LEGS: { from: number; to: number; deg: number; kn: number }[] = [
-  { from: T0, to: 6 + 50 / 60, deg: 46.5, kn: 3 },
-  { from: 6 + 50 / 60, to: 11.5, deg: 57.75, kn: 3 },
-  { from: 11.5, to: TE, deg: 57.75, kn: 2.5 },
-];
-function baseAt(t: number): P {
-  let p: P = [0, 0];
-  for (const l of LEGS) {
-    const dt = Math.max(0, Math.min(t, l.to) - l.from);
-    p = add(p, [
-      Math.sin(l.deg * DEG) * l.kn * dt,
-      Math.cos(l.deg * DEG) * l.kn * dt,
-    ]);
-  }
-  return p;
-}
-const baseEnd = baseAt(TE);
-/** The Royal Sovereign's offset from the Victory: scene 2's, then 1.2 nm south at 10.00 (positions-british.md C8; her morning hours on fleet time, continuity.md C2), then Tizard's. */
-const R0 = sub(P0(rsov), P0(vic));
-const R10: P = [0, -1.2];
-const T10 = 10;
-const RE: P = BRITISH_END["Royal Sovereign"];
-const R = (t: number): P => {
-  if (t <= T10) {
-    const k = (t - T0) / (T10 - T0);
-    return add(R0, [(R10[0] - R0[0]) * k, (R10[1] - R0[1]) * k]);
-  }
-  const k = (t - T10) / (TE - T10);
-  return add(R10, [(RE[0] - R10[0]) * k, (RE[1] - R10[1]) * k]);
-};
-const allied = (name: string) => tied(ALLIED_END[name]);
 for (const r of READINGS) {
   const E = sub(r.end, TIZARD_BUC);
   const theta = brg(E) - brg(baseEnd);
@@ -429,10 +258,6 @@ for (const r of READINGS) {
 // 3. The ships' moves from scene 2's last frame to the end frame.
 const C = READINGS[2];
 const vicEnd = sub(C.end, TIZARD_BUC);
-const endOf = (s: Ship): P =>
-  s.side === "combined"
-    ? add(C.end, allied(s.name))
-    : add(vicEnd, BRITISH_END[s.name]);
 function report(label: string, ss: Ship[], hours: number[]) {
   const d = ss.map((s) => len(sub(endOf(s), P0(s))));
   const inv = inversions(
@@ -462,40 +287,57 @@ for (const s of byY(lineA, (x) => endOf(x)[1]))
     `  - ${s.name}${s.group === "gravina" ? " (Gravina's)" : ""}: ${pt(P0(s))} → ${pt(endOf(s))}, ${f2(len(sub(endOf(s), P0(s))))} nm`,
   );
 
-// The closing-up against the allied note's speeds (C10), relative to the Bucentaure.
+// The closing-up against the allied note's speeds (C10), relative to the
+// Bucentaure, each ship's allowance from her own end group (the final check's
+// G3), and her schedule by the rule (G4).
 {
-  const pre = DRIFT.wearAt - T0;
-  const post = TS - DRIFT.wearEnd;
-  // Before the wear: heads about 180°, 0 (hove-to) to 0.5 kn; the Bucentaure 0.26 south.
-  // After it: heads about 350°, 0 to 0.3 kn (centre and rear) or up to 0.8 (van); the Bucentaure 0.5 north.
-  const nPre = DRIFT.southKn * pre;
-  const nPost = Math.max(0, 0.8 - DRIFT.northKn) * post;
-  const sPre = (0.5 - DRIFT.southKn) * pre;
-  const sPost = DRIFT.northKn * post;
-  const northMax = nPre + nPost;
-  const southMax = sPre + sPost;
-  console.log(
-    `\n  The closing-up relative to the Bucentaure, 6.00 to 11.40 (the allied note's upper speeds, C10): at most ${f2(northMax)} nm north (${f2(nPre)} before the wear, ${f2(nPost)} after it, the van only) and ${f2(southMax)} nm south (${f2(sPre)} before, ${f2(sPost)} after, hove-to).\n`,
-  );
-  const need = lineA
+  const plans = lineA
     .filter((s) => s !== buc)
-    .map((s) => {
-      const rel0 = sub(P0(s), buc0);
-      const rel1 = allied(s.name);
-      const dy = rel1[1] - rel0[1];
-      const cap = dy < 0 ? southMax : northMax;
-      return { s, dy, ratio: Math.abs(dy) / cap };
-    });
-  const over = need
-    .filter((x) => x.ratio > 1)
-    .sort((a, b) => b.ratio - a.ratio);
+    .map((s) => ({ s, p: alliedPlan(s) }));
+  const south = plans.find((x) => x.p.dy < 0)?.p;
+  const northVan = plans.find((x) => x.p.dy > 0 && isVan(x.s.name))?.p;
+  const northRest = plans.find((x) => x.p.dy > 0 && !isVan(x.s.name))?.p;
   console.log(
-    `  - ${over.length} of 32 need more than that: ${over.map((x) => `${x.s.name} ${f2(x.dy)} nm (${x.ratio.toFixed(1)}×)`).join(", ")}.`,
+    `
+  The closing-up relative to the Bucentaure, 6.00 to 11.40 (the allied note's upper speeds, C10; each ship's allowance from her own end group): a ship that must come south at most ${f2((south?.capPre ?? 0) + (south?.capPost ?? 0))} nm (${f2(south?.capPre ?? 0)} before the wear, ${f2(south?.capPost ?? 0)} after it, lying to); one that must come north ${f2((northVan?.capPre ?? 0) + (northVan?.capPost ?? 0))} nm if she ends in the van (${f2(northVan?.capPre ?? 0)} before the wear lying to, ${f2(northVan?.capPost ?? 0)} after it) and ${f2((northRest?.capPre ?? 0) + (northRest?.capPost ?? 0))} nm if in the centre or rear (the note gives them 0 to 0.3 kn north, under the Bucentaure's half knot).
+`,
   );
-  const south = over.filter((x) => x.dy < 0).length;
+  const over = plans
+    .filter((x) => x.p.ratio > 1)
+    .sort((a, b) => b.p.ratio - a.p.ratio);
   console.log(
-    `  - Of these, ${south} must come south relative to the Bucentaure (the north end of scene 2's line) and ${over.length - south} north (the south end).`,
+    `  - ${over.length} of 32 need more than that: ${over.map((x) => `${x.s.name} ${f2(x.p.dy)} nm (${x.p.ratio.toFixed(1)}×)`).join(", ")}.`,
   );
+  const nSouth = over.filter((x) => x.p.dy < 0).length;
+  console.log(
+    `  - Of these, ${nSouth} must come south relative to the Bucentaure (the north end of scene 2's line) and ${over.length - nSouth} north (the south end).`,
+  );
+  const kn = (v: number) =>
+    `${Math.abs(v).toFixed(2)} kn ${v >= 0 ? "north" : "south"}`;
+  const fast = plans
+    .filter((x) => Math.abs(x.p.knPre) > 0.8 || Math.abs(x.p.knPost) > 0.8)
+    .sort(
+      (a, b) =>
+        Math.max(Math.abs(b.p.knPre), Math.abs(b.p.knPost)) -
+        Math.max(Math.abs(a.p.knPre), Math.abs(a.p.knPost)),
+    );
+  console.log(
+    `  - Over the ground, north–south (what the screen shows), the ships over 0.8 kn: ${fast.map((x) => `${x.s.name} ${kn(x.p.dy < 0 ? x.p.knPre : x.p.knPost)} ${x.p.dy < 0 ? "to 8.15" : "from 8.45"}`).join(", ")}.`,
+  );
+  console.log(
+    "\n  Each allied ship's schedule (the share of her north–south move on the Bucentaure done by 8.15, 8.45, 10.00 and 11.40; her speed over the ground north (+) or south (−) before the wear and after it; the side she passes other ships on):\n",
+  );
+  for (const { s, p } of plans.sort((a, b) => b.p.to[1] - a.p.to[1])) {
+    const lane =
+      s.group === "gravina"
+        ? "from the west into the wake"
+        : p.dy < 0
+          ? "to leeward (east)"
+          : "to windward (west)";
+    console.log(
+      `  - ${s.name}${s.group === "gravina" ? " (Gravina's)" : ""}: ${pt(p.from)} → ${pt(p.to)} from the Bucentaure, ${f2(p.dy)} nm; ${ALLIED_HOURS.map((h) => `${Math.round(alliedShare(p, h) * 100)} %`).join(", ")}; ${p.knPre.toFixed(2)} kn, then ${p.knPost.toFixed(2)} kn; ${lane}`,
+    );
+  }
 }
 
 console.log("");
@@ -547,8 +389,56 @@ for (const n of ["Euryalus", "Sirius", "Phoebe", "Naiad", "Africa"]) {
 }
 for (const n of ["Pickle", "Entreprenante"]) {
   const s = find("british", n);
+  const v = sub(endOf(s), P0(s));
   console.log(
-    `- ${n}: in scene 2 ${pt(sub(P0(s), P0(vic)))} from the Victory, hull ${placed(s).heading.toFixed(0)}°; no end place in the research (C32: with the fleet).`,
+    `- ${n}: in scene 2 ${pt(sub(P0(s), P0(vic)))} from the Victory, hull ${placed(s).heading.toFixed(0)}°; her end place a licence (the final check's G1), ${pt(BRITISH_END[n])} from the Victory: ${pt(P0(s))} → ${pt(endOf(s))}, ${f2(len(v))} nm on ${brg(v).toFixed(0)}°.`,
+  );
+}
+{
+  // The ways of the frigates and small craft that have one (G1, G5, G6): legs over the ground.
+  const legs = (
+    name: string,
+    way: [number, P | null][],
+    from: (t: number) => P,
+  ) => {
+    const s = find(
+      name === "Hermione" || name === "Thémis" ? "combined" : "british",
+      name,
+    );
+    const at = (i: number): P =>
+      way[i][1] === null ? P0(s) : add(from(way[i][0]), way[i][1] as P);
+    const out: string[] = [];
+    for (let i = 1; i < way.length; i++) {
+      if (way[i][0] > TS && way[i - 1][0] >= TS) continue;
+      const d = sub(at(i), at(i - 1));
+      const h = way[i][0] - way[i - 1][0];
+      out.push(
+        `to ${hm(way[i][0])} ${f2(len(d))} nm on ${brg(d).toFixed(0)}° (${f2(len(d) / h)} kn)`,
+      );
+    }
+    console.log(`- ${name}, over the ground: ${out.join("; ")}.`);
+  };
+  for (const [n, w] of Object.entries(BRITISH_WAYS)) legs(n, w, vicAt);
+  for (const [n, w] of Object.entries(ALLIED_WAYS)) legs(n, w, bucAt);
+  const pk = find("british", "Pickle");
+  const lie: P = add(P0(pk), [DRIFT.setKn * (PICKLE_LIES_TO - T0), 0]);
+  const run = sub(endOf(pk), lie);
+  const v8 = sub(vicAt(8), add(P0(pk), [DRIFT.setKn * 2, 0]));
+  console.log(
+    `- Pickle, over the ground: lying to until ${hm(PICKLE_LIES_TO)} (the set, ${f2(len(sub(lie, P0(pk))))} nm east); at 8.00 the Victory bears ${brg(v8).toFixed(0)}° true (${((brg(v8) + 21) % 360).toFixed(0)}° by compass; WSW is 247.5°), ${f2(len(v8))} nm; then to ${hm(TE)} ${f2(len(run))} nm on ${brg(run).toFixed(0)}° (${f2(len(run) / (TE - PICKLE_LIES_TO))} kn).`,
+  );
+  const df = find("british", "Defence");
+  const o0 = sub(P0(df), P0(rsov));
+  const o1 = sub(BRITISH_END.Defence, BRITISH_END["Royal Sovereign"]);
+  const dfc = sub(BRITISH_END.Defence, BRITISH_END.Defiance);
+  const run2 = sub(endOf(df), P0(df));
+  console.log(
+    `- Defence (G2): from the Royal Sovereign ${pt(o0)} → ${pt(o1)}; her end ${f2(len(dfc))} nm on ${brg(dfc).toFixed(0)}° from the Defiance; over the ground ${f2(len(run2))} nm on ${brg(run2).toFixed(0)}°, ${f2(len(run2) / (TE - T0))} kn.`,
+  );
+  const rs1140 = rsovAt(TS);
+  const sa1140 = add(bucAt(TS), allied("Santa Ana"));
+  console.log(
+    `- The gap astern of the Redoutable at the end (the licences' check, OB6): the Redoutable ${pt(allied("Redoutable"))} and the Santa Ana ${pt(allied("Santa Ana"))} from the Bucentaure, ${f2(len(sub(allied("Santa Ana"), allied("Redoutable"))))} nm apart; at 11.40 the Santa Ana from the Royal Sovereign ${brg(sub(sa1140, rs1140)).toFixed(0)}° ${f2(len(sub(sa1140, rs1140)))} nm.`,
   );
 }
 for (const s of COMBINED.filter((x) => x.group === "frigates" && DAWN.has(x)))

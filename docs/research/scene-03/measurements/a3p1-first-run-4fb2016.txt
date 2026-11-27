@@ -1,0 +1,49 @@
+renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0
+
+bench: the chart's own frames (benchFrames), ms
+    p  warm: GPU med  p95  max | CPU med  p95  max || cold: GPU p95  max | CPU p95  max | drawn uploads || A/B sprites: GPU p95 with/without
+ 0.12    1.79  2.29  2.33 |  1.00  1.60  2.00 ||  2.27  2.40 |  1.40  1.90 |   59   59 || 2.54 / 2.58
+ 0.20    1.90  2.44  2.57 |  0.90  1.40  1.50 ||  2.32  2.77 |  1.10  1.50 |   62   62 || 2.53 / 2.21
+ 0.27    1.83  2.32  2.49 |  0.80  1.10  1.20 ||  2.45  2.73 |  1.20  1.50 |   49   49 || 2.30 / 2.46
+ 0.35    1.73  2.44  2.50 |  0.70  1.00  1.40 ||  2.11  2.47 |  1.10  1.30 |   59   59 || 2.48 / 2.36
+ 0.41    1.73  2.10  2.27 |  0.70  1.00  1.10 ||  2.20  2.28 |  1.00  1.40 |   55   25 || 2.05 / 2.13
+ 0.60    1.75  2.07  2.29 |  1.00  1.40  1.50 ||  2.32  2.65 |  1.40  1.70 |   83   83 || 2.43 / 2.32
+ 0.66    1.91  2.58  2.73 |  0.90  1.40  1.50 ||  2.29  2.46 |  1.20  1.60 |   67   67 || 2.13 / 2.47
+ 0.72    1.74  2.55  2.62 |  0.90  1.30  1.70 ||  2.13  2.64 |  1.20  1.60 |   50   50 || 2.41 / 2.17
+ 0.80    1.80  2.60  2.67 |  0.90  1.30  1.50 ||  2.25  2.60 |  1.30  2.00 |   75   75 || 2.35 / 2.37
+ 0.88    1.87  2.45 960767.92 |  0.80  1.30  1.50 ||  2.14  2.34 |  1.10  1.40 |   58   58 || 2.37 / 2.11
+ 0.95    1.80  2.20  2.47 |  0.80  1.40  1.70 ||  2.53  2.59 |  1.30  1.50 |   26   26 || 2.55 / 2.47
+
+prep: from nothing, until the frame's drawings are all ready and shown
+ 0.12: 294 ms, 17 frames (worst 16.8 ms), 33 drawings; cells 21/10/2/0
+ 0.20: 332 ms, 19 frames (worst 16.8 ms), 40 drawings; cells 17/12/9/2
+ 0.27: 248 ms, 14 frames (worst 16.8 ms), 49 drawings; cells 26/17/6/0
+ 0.35: 348 ms, 20 frames (worst 16.8 ms), 48 drawings; cells 24/18/6/0
+ 0.41: 298 ms, 17 frames (worst 16.9 ms), 22 drawings; cells 9/6/2/0
+ 0.60: 364 ms, 21 frames (worst 17.0 ms), 75 drawings; cells 28/34/13/0
+ 0.66: 298 ms, 17 frames (worst 16.8 ms), 62 drawings; cells 30/23/9/0
+ 0.72: 282 ms, 16 frames (worst 17.1 ms), 44 drawings; cells 26/13/5/0
+ 0.80: 314 ms, 18 frames (worst 17.0 ms), 67 drawings; cells 34/25/6/2
+ 0.88: 299 ms, 17 frames (worst 16.8 ms), 43 drawings; cells 18/15/8/2
+ 0.95: 282 ms, 16 frames (worst 16.9 ms), 24 drawings; cells 9/11/4/0
+
+scroll: the wheel through Lenis from p 0.04 to 0.98 (11.28 screens) and back
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished, yields, handovers in/out, jerks place/size (max)
+    300 fwd |   2825 | 16.70 16.80 17.00   0 | 1.20 1.80 6.30 | 3.63 5.08 9.30 | 0 0.00 | 0.00 || 0, 113, 70/69, 0/4 (0.006, 0.101); 45.6 s; drawn 2712 (worker mean 9.6 ms), uploads 2583 (mean 0.03 ms, max 0.40 ms), evicted 580
+    300 back|   2827 | 16.70 16.80 17.10   0 | 1.30 2.00 5.70 | 3.37 4.99 8.15 | 0 0.00 | 0.00 || 0, 135, 69/70, 0/8 (0.008, 0.093); 45.6 s; drawn 3385 (worker mean 10.0 ms), uploads 3224 (mean 0.03 ms, max 0.40 ms), evicted 1213
+    800 fwd |   1124 | 16.70 16.80 17.00   0 | 1.30 2.00 5.40 | 3.76 5.32 8.31 | 0 0.00 | 0.00 || 0, 102, 58/57, 0/7 (0.006, 0.101); 17.2 s; drawn 3751 (worker mean 10.2 ms), uploads 3578 (mean 0.03 ms, max 0.40 ms), evicted 1567
+    800 back|   1116 | 16.70 16.80 17.00   0 | 1.30 2.10 5.80 | 3.58 5.94 8.38 | 0 0.00 | 0.00 || 0, 140, 58/59, 0/14 (0.006, 0.062); 17.1 s; drawn 4019 (worker mean 10.4 ms), uploads 3832 (mean 0.04 ms, max 0.40 ms), evicted 1821
+
+fly: the glide to her and back (about a second each)
+  victory                p 0.38 warm: glide 1013 ms, her large drawing ready at 62 ms, ready at the end: true, her truck 290 CSS px; back 1002 ms
+  victory                p 0.38 cold: glide 1010 ms, her large drawing ready at 76 ms, ready at the end: true, her truck 290 CSS px; back 1014 ms
+  victory                p 0.41 warm: glide 1011 ms, her large drawing ready at 61 ms, ready at the end: true, her truck 290 CSS px; back 1014 ms
+  victory                p 0.41 cold: glide 1004 ms, her large drawing ready at 54 ms, ready at the end: true, her truck 290 CSS px; back 1010 ms
+  santisima-trinidad     p 0.72 warm: glide 1015 ms, her large drawing ready at 65 ms, ready at the end: true, her truck 290 CSS px; back 1003 ms
+  santisima-trinidad     p 0.72 cold: glide 1011 ms, her large drawing ready at 60 ms, ready at the end: true, her truck 290 CSS px; back 1013 ms
+  formidable             p 0.62 warm: glide 1006 ms, her large drawing ready at 56 ms, ready at the end: true, her truck 290 CSS px; back 1009 ms
+  formidable             p 0.62 cold: glide 1010 ms, her large drawing ready at 59 ms, ready at the end: true, her truck 290 CSS px; back 1014 ms
+  principe-de-asturias   p 0.88 warm: glide 1003 ms, her large drawing ready at 53 ms, ready at the end: true, her truck 290 CSS px; back 1002 ms
+  principe-de-asturias   p 0.88 cold: glide 1011 ms, her large drawing ready at 60 ms, ready at the end: true, her truck 290 CSS px; back 1004 ms
+
+vram at p 0.72: the atlas 96 MB allocated, cells in use 136/50/35/12 (48/96/192/432); the chart's estimate 165.8 MB (without the drawings 65.1 MB); the GPU process (Windows counters): with {"pid":7712,"dedicatedMB":0,"sharedMB":328.46875}, without {"pid":7712,"dedicatedMB":0,"sharedMB":245.40234375}

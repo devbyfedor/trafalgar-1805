@@ -1,0 +1,682 @@
+import { type Object3D, Vector3 } from "three";
+import type { ChartStats } from "@/components/chart";
+import { type BenchResult, benchFrames } from "@/components/chart/engine/bench";
+import { worldX, worldY } from "@/components/chart/geo/mercator";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import type { RoadStage } from "../02-road/stage";
+import { FLEETS_JOIN, FLEETS_LENGTH, roadHandoff } from "../handoff";
+import { FLEETS_BEATS, fleetsClock, REVIEW } from "./beats";
+import { closeShare } from "./closeups";
+import { APPROACH_P, type FleetsDirector } from "./director";
+import { shipLook } from "./look/catalog";
+import { MORNING } from "./movements";
+import type { SpriteStats } from "./sprites/ShipSprites";
+
+/**
+ * Scene 3's hooks for the measurement scripts (scripts/dev/pass-*.mjs,
+ * fleets-*.mjs): the fleet pass lab's `window.__pass`, as far as the scene
+ * has the same things, so the pass script measures the scene itself; `p`
+ * here is the scene's own scroll, 0 at scene 2's last frame and 1 at the
+ * scene's end (a p under 0 is that far back into scene 2).
+ */
+
+/** Per ship and frame in a recording, and a frame's own numbers (as the lab's). */
+const REC_SHIP = 11;
+const REC_HEAD = 8;
+/** The check by pixels: a ship's box about her drawing's middle, in her drawn truck's heights. */
+const PIXEL_BOX = { half: 0.18, foot: 0.05, top: 0.85 };
+const PIXEL_STEP = 3;
+/** Scene 3's layers' objects in scene 2's chart, by their names (`shownNames`). */
+const LAYER_NAMES = [
+  "ship-sprites",
+  "far-line",
+  "morning-signals",
+  "engraved-sea",
+];
+
+interface PixelRow {
+  id: string;
+  p: number;
+  drawAlpha: number;
+  drawn: number;
+  haze: number;
+  truck: number;
+  inside: boolean;
+  area: number;
+  changed: number;
+}
+
+export interface FleetsHooks {
+  ready: boolean;
+  stats: ChartStats;
+  readonly sprites: SpriteStats | null;
+  ids: string[];
+  primeMs: () => number;
+  /** A measurement: scene 2's p from which the layers are made (none: the scene's own; over 1: held back). */
+  setApproach: (p?: number) => void;
+  /** A measurement: the chart's quality rung forced (its ladder's own step, scripts/dev/quality-step.mjs); the pixel ratio it draws at then. */
+  quality: (level: number) => number;
+  /** The steps of the layers' making, each the main thread's ms in its own task. */
+  madeMs: () => (string | number)[][];
+  pin: { base: number; length: number; interludes: never[] };
+  beats: typeof FLEETS_BEATS;
+  review: typeof REVIEW;
+  scrollFor: (p: number) => number;
+  /** The scene's scroll as drawn, 0 to 1. */
+  progress: () => number;
+  /** The story's clock as drawn, hours. */
+  clock: () => number;
+  /** The clock at a point of the scroll. */
+  clockAt: (p: number) => number;
+  /** Are the layers made, and the drawings' layer on? */
+  state: () => {
+    made: boolean;
+    active: boolean;
+    screens: number;
+    /** Scene 2's p as it draws it. */
+    roadP: number;
+  };
+  fleet: () => {
+    id: string;
+    side: string;
+    x: number;
+    y: number;
+    heading: number;
+    length: number;
+    beam: number;
+    glyph: number;
+    glyphHeight: number;
+  }[];
+  /** The camera at a point of the scroll: the eye (world km) and each ship's distance from it then, km: [id, flat, eye's height]. */
+  cameraAt: (p: number) => {
+    eye: [number, number, number];
+    target: [number, number, number];
+    nearest: { id: string; km: number };
+  };
+  jump: (p: number) => void;
+  /**
+   * The close-ups (`closeups.ts`): each one's id, ship and stretch of the
+   * scroll (screens), how far it is in this frame, and her drawing this
+   * frame: her main truck's height on screen and her anchor (device px),
+   * and whether she shows her own-bearing drawing. With them the large
+   * drawing's state (`ShipSprites.largeInfo`).
+   */
+  closeUps: () => {
+    list: {
+      id: string;
+      ship: string;
+      span: readonly number[];
+      share: number;
+      truck: number;
+      x: number;
+      y: number;
+      drawAlpha: number;
+    }[];
+    large: {
+      ship: string;
+      truckPx: number;
+      asked: boolean;
+      refused: boolean;
+      ready: boolean;
+      shown: number;
+    } | null;
+  };
+  bench: (
+    frames: number,
+    p?: number,
+    alternate?: string,
+    cold?: boolean,
+  ) => Promise<BenchResult>;
+  record: (
+    on: boolean,
+    frames?: number,
+  ) => null | {
+    frames: number;
+    stride: number;
+    head: number;
+    ship: number;
+    data: number[];
+  };
+  clear: () => void;
+  rest: (on: boolean) => void;
+  sea: () => { strength: number; hulls: number } | null;
+  /** The morning's signals: each hoist's stretch of the scroll ([ship, up, down], screens) and this frame's flags (x0, y0, x1, y1 in CSS px, opacity, ship, kind). */
+  signals: () => {
+    spans: [string, number, number][];
+    flags: number[][];
+  } | null;
+  /** A check's own frames: scene 2's loop stands by (true) or draws again. */
+  hold: (on: boolean) => void;
+  /** Draws scene 3's frame at a screen of its scroll (past the join), whatever the page's scroll (with `hold`). */
+  frameAt: (screens: number) => void;
+  /** The far line this frame: how many silhouettes, and the ships shown. */
+  farLine: () => { count: number; shown: string[] } | null;
+  seaOn: (on: boolean) => void;
+  keep: (slot: 0 | 1) => void;
+  differ: () => number;
+  /**
+   * The join, by the chart's own pixels: scene 2's last frame drawn as
+   * scene 2 draws it, and scene 3's frame at `screens` of its scroll, both
+   * at one time of the clock, read back; the pixels in which they differ
+   * (`join`), and for scale those in which scene 2's last frame differs from
+   * itself drawn twice the same way (`own`).
+   */
+  joinDiffer: (screens: number) => {
+    join: number;
+    own: number;
+    joinAt: string;
+    ownAt: string;
+    /** Where they differ, every pixel (the first 64), "x,y" from the buffer's bottom left. */
+    joinAll: string[];
+    ownAll: string[];
+  };
+  pixels: (blind?: boolean) => PixelRow[];
+  /** Checks: whether scene 3's layers' objects are shown, by name (`LAYER_NAMES`). */
+  shownNames: () => Record<string, boolean[]>;
+  view: (id: string) => Record<string, number> | null;
+  /**
+   * The join, by the ships: where scene 2's director has each at its end
+   * against where the paths have her at 6.00: the largest differences of
+   * place (m) and heading (degrees), and the ships they are.
+   */
+  joinPlaces: () => {
+    place: number;
+    placeShip: string;
+    heading: number;
+    headingShip: string;
+    rows: [string, number, number][];
+  };
+}
+
+export function fleetsHooks(
+  director: FleetsDirector,
+  stage: RoadStage,
+): FleetsHooks {
+  const chart = stage.chart;
+  const { fleets } = stage.handoff;
+  const ids = [...director.moves.ids];
+  const n = ids.length;
+  const recStride = REC_HEAD + n * REC_SHIP;
+  let rec: Float32Array | null = null;
+  let recFrames = 0;
+  let recMax = 0;
+  const kept: (Uint8Array | null)[] = [null, null];
+  const eye = new Vector3();
+  const target = new Vector3();
+
+  const base = () => window.__road?.scrollFor(1) ?? 0;
+  const scrollFor = (p: number) =>
+    base() + Math.min(1, p) * FLEETS_LENGTH * window.innerHeight;
+  const jump = (p: number) => {
+    const y = scrollFor(p);
+    if (window.__lenis)
+      window.__lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
+    ScrollTrigger.update();
+    ScrollTrigger.getById("road")?.getTween()?.progress(1);
+    if (p > 0) director.ensure();
+  };
+  const draw = (time: number) => {
+    if (roadHandoff.screens > FLEETS_JOIN)
+      director.draw(roadHandoff.screens, time);
+    else stage.draw(1, time);
+  };
+  const nextFrame = () =>
+    new Promise<void>((r) => requestAnimationFrame(() => r()));
+  const gl = () => chart.renderer.getContext() as WebGL2RenderingContext;
+  const read = () => {
+    const g = gl();
+    const px = new Uint8Array(g.drawingBufferWidth * g.drawingBufferHeight * 4);
+    g.readPixels(
+      0,
+      0,
+      g.drawingBufferWidth,
+      g.drawingBufferHeight,
+      g.RGBA,
+      g.UNSIGNED_BYTE,
+      px,
+    );
+    return px;
+  };
+  const count = (a: Uint8Array, b: Uint8Array) => {
+    if (a.length !== b.length) return -1;
+    let d = 0;
+    for (let o = 0; o < a.length; o += 4)
+      if (a[o] !== b[o] || a[o + 1] !== b[o + 1] || a[o + 2] !== b[o + 2]) d++;
+    return d;
+  };
+  /** The first pixel in which two read-backs differ, as "x,y" from the drawing buffer's bottom left, with its two colours; "" if none (the join's wandering pixel, session 60). */
+  const where = (a: Uint8Array, b: Uint8Array) => {
+    if (a.length !== b.length) return "";
+    const w = gl().drawingBufferWidth;
+    for (let o = 0; o < a.length; o += 4)
+      if (a[o] !== b[o] || a[o + 1] !== b[o + 1] || a[o + 2] !== b[o + 2]) {
+        const p = o / 4;
+        return `${p % w},${Math.floor(p / w)} (${a[o]} ${a[o + 1]} ${a[o + 2]} / ${b[o]} ${b[o + 1]} ${b[o + 2]})`;
+      }
+    return "";
+  };
+  /**
+   * The chart's objects of a name as they are shown now, and a call that
+   * gives that back: a check that hides or shows them leaves them as it
+   * found them, not shown (stage A's review, 1.3: after `pixels()` at the
+   * join the drawings' layer stood in scene 2's frames).
+   */
+  const keepShown = (name: string) => {
+    const kept: [Object3D, boolean][] = [];
+    chart.scene.traverse((o) => {
+      if (o.name === name) kept.push([o, o.visible]);
+    });
+    return () => {
+      for (const [o, shown] of kept) o.visible = shown;
+    };
+  };
+  /** Every pixel in which two read-backs differ, as "x,y" from the drawing buffer's bottom left (the first 64): where the read's own noise falls (stage A's review, 1.1). */
+  const wheres = (a: Uint8Array, b: Uint8Array) => {
+    const out: string[] = [];
+    if (a.length !== b.length) return out;
+    const w = gl().drawingBufferWidth;
+    for (let o = 0; o < a.length && out.length < 64; o += 4)
+      if (a[o] !== b[o] || a[o + 1] !== b[o + 1] || a[o + 2] !== b[o + 2]) {
+        const p = o / 4;
+        out.push(`${p % w},${Math.floor(p / w)}`);
+      }
+    return out;
+  };
+
+  director.onFrame = () => {
+    const sprites = director.sprites;
+    if (!rec || recFrames >= recMax) return;
+    const o = recFrames * recStride;
+    rec[o] = performance.now();
+    // The clock's share of the morning: the pass script reckons the
+    // paths' own bend from it.
+    rec[o + 1] = (director.clock - MORNING.from) / (MORNING.to - MORNING.from);
+    if (sprites && director.active) {
+      rec[o + 2] = sprites.stats.frameMs;
+      rec[o + 3] = sprites.stats.frameUploadMs;
+      rec[o + 4] = sprites.stats.queued;
+      rec[o + 5] = sprites.stats.inFlight;
+      // What the frame wrote (the atlas's bytes; the large drawing's strip,
+      // mip levels or storage, the atlas's priming): for a late frame's
+      // cause.
+      rec[o + 6] = sprites.stats.frameUploadBytes;
+      rec[o + 7] = sprites.stats.frameWrites;
+      for (let i = 0; i < n; i++) {
+        const r = o + REC_HEAD + i * REC_SHIP;
+        const m = director.marks[i];
+        const laid = m >= 0 ? fleets.drawn.alpha[m] : 0;
+        rec[r] = laid * sprites.glyphAlpha[i];
+        rec[r + 1] = sprites.drawAlpha[i];
+        rec[r + 2] = sprites.dispX[i];
+        rec[r + 3] = sprites.dispY[i];
+        rec[r + 4] = sprites.dispTruck[i];
+        rec[r + 5] = sprites.ownX[i];
+        rec[r + 6] = sprites.ownY[i];
+        rec[r + 7] = sprites.truckPx[i];
+        rec[r + 8] = sprites.inFrame[i];
+        rec[r + 9] = sprites.layoutAlpha[i];
+        rec[r + 10] = sprites.drawnAlpha[i];
+      }
+    } else rec.fill(0, o + 2, o + recStride);
+    recFrames++;
+  };
+
+  return {
+    ready: true,
+    stats: chart.stats,
+    get sprites() {
+      return director.sprites?.stats ?? null;
+    },
+    ids,
+    primeMs: () => director.primeMs,
+    setApproach: (p) => {
+      director.approach = p ?? APPROACH_P;
+    },
+    quality: (level) => {
+      // (The ladder is the chart's own and private to it: reached here, for
+      // the measurement alone, as the chart's `quality` option forces it.)
+      (
+        chart as unknown as { quality: { force: (l: number) => void } }
+      ).quality.force(level);
+      return chart.renderer.getPixelRatio();
+    },
+    madeMs: () => director.makeSteps.map(([name, ms, at]) => [name, ms, at]),
+    pin: { base: 0, length: FLEETS_LENGTH, interludes: [] },
+    beats: FLEETS_BEATS,
+    review: REVIEW,
+    scrollFor,
+    progress: () => director.screens / FLEETS_LENGTH,
+    clock: () => director.clock,
+    clockAt: (p) => fleetsClock(p * FLEETS_LENGTH),
+    state: () => ({
+      made: director.ready,
+      active: director.active,
+      screens: roadHandoff.screens,
+      roadP: roadHandoff.p,
+    }),
+    fleet: () =>
+      ids.map((id, i) => {
+        const sh = director.ships[i];
+        const look = shipLook(id);
+        const m = director.marks[i];
+        return {
+          id,
+          side: director.moves.ships[i].side,
+          x: sh.x,
+          y: sh.y,
+          heading: sh.heading,
+          length: (look?.type.spec.hull.waterlineLength ?? 52) * sh.scale,
+          beam: (look?.type.form.beam ?? 14) * sh.scale,
+          glyph: m >= 0 ? fleets.drawn.alpha[m] : 0,
+          glyphHeight: m >= 0 ? fleets.drawn.height[m] : 0,
+        };
+      }),
+    cameraAt: (p) => {
+      director.cameraAt(p * FLEETS_LENGTH, eye, target);
+      return {
+        eye: [eye.x, eye.y, eye.z],
+        target: [target.x, target.y, target.z],
+        nearest: { id: "", km: 0 },
+      };
+    },
+    jump,
+    closeUps: () => {
+      const sprites = director.sprites;
+      const info = sprites?.largeInfo() ?? null;
+      return {
+        list: director.closes.map((c) => ({
+          id: c.spec.id,
+          ship: c.spec.ship,
+          span: c.spec.span,
+          share: closeShare(c.spec, director.screens),
+          truck: sprites?.dispTruck[c.index] ?? 0,
+          x: sprites?.dispX[c.index] ?? 0,
+          y: sprites?.dispY[c.index] ?? 0,
+          drawAlpha: sprites?.drawAlpha[c.index] ?? 0,
+        })),
+        large: info
+          ? {
+              ship: info.ship >= 0 ? ids[info.ship] : "",
+              truckPx: info.truckPx,
+              asked: info.asked,
+              refused: info.refused,
+              ready: info.ready,
+              shown: info.shown,
+            }
+          : null,
+      };
+    },
+    bench: async (frames, p, alternate, cold) => {
+      if (p !== undefined) jump(p);
+      const sprites = director.sprites;
+      roadHandoff.held = true;
+      const giveBack =
+        alternate && alternate !== "engraved-sea"
+          ? keepShown(alternate)
+          : () => {};
+      const seaWas = director.sea?.enabled;
+      try {
+        if (cold) sprites?.clear();
+        else {
+          // Warm: everything this view wants drawn and on the GPU first.
+          for (let k = 0; k < 900; k++) {
+            draw(performance.now() / 1000);
+            await nextFrame();
+            const s = director.sprites;
+            if (
+              k > 20 &&
+              director.ready &&
+              (!s ||
+                (s.stats.queued === 0 &&
+                  s.stats.inFlight === 0 &&
+                  s.pool.done.length === 0))
+            )
+              break;
+          }
+        }
+        return await benchFrames(
+          gl(),
+          draw,
+          frames,
+          alternate
+            ? (i) => {
+                if (alternate === "engraved-sea") {
+                  if (director.sea) director.sea.enabled = i % 2 === 0;
+                } else chart.showNamed(alternate, i % 2 === 0);
+              }
+            : undefined,
+        );
+      } finally {
+        roadHandoff.held = false;
+        giveBack();
+        if (director.sea && seaWas !== undefined) director.sea.enabled = seaWas;
+      }
+    },
+    shownNames: () => {
+      const out: Record<string, boolean[]> = {};
+      chart.scene.traverse((o) => {
+        if (!LAYER_NAMES.includes(o.name)) return;
+        const shown = out[o.name] ?? [];
+        shown.push(o.visible);
+        out[o.name] = shown;
+      });
+      return out;
+    },
+    record: (on, frames = 7200) => {
+      if (on) {
+        recMax = frames;
+        rec = new Float32Array(frames * recStride);
+        recFrames = 0;
+        return null;
+      }
+      const out = rec ? Array.from(rec.subarray(0, recFrames * recStride)) : [];
+      const r = {
+        frames: recFrames,
+        stride: recStride,
+        head: REC_HEAD,
+        ship: REC_SHIP,
+        data: out,
+      };
+      rec = null;
+      return r;
+    },
+    clear: () => director.sprites?.clear(),
+    rest: (on) => {
+      if (director.sprites) director.sprites.resting = on;
+      if (director.sea) director.sea.resting = on;
+    },
+    sea: () =>
+      director.sea
+        ? { strength: director.sea.strength, hulls: director.sea.hullCount }
+        : null,
+    signals: () => {
+      const g = director.signals;
+      if (!g) return null;
+      const flags: number[][] = [];
+      for (let k = 0; k < g.count; k++)
+        flags.push(Array.from(g.rows.subarray(k * 7, k * 7 + 7)));
+      return { spans: g.spans(), flags };
+    },
+    hold: (on) => {
+      roadHandoff.held = on;
+    },
+    frameAt: (screens) => {
+      director.draw(screens, gsap.ticker.time);
+    },
+    farLine: () =>
+      director.far
+        ? {
+            count: director.far.count,
+            shown: ids.filter((_, i) => (director.far?.shown[i] ?? 0) > 0.05),
+          }
+        : null,
+    seaOn: (on) => {
+      if (director.sea) director.sea.enabled = on;
+    },
+    keep: (slot) => {
+      const was = roadHandoff.held;
+      roadHandoff.held = true;
+      try {
+        draw(gsap.ticker.time);
+        kept[slot] = read();
+      } finally {
+        roadHandoff.held = was;
+      }
+    },
+    differ: () => {
+      const [a, b] = kept;
+      return a && b ? count(a, b) : -1;
+    },
+    joinDiffer: (screens) => {
+      const was = roadHandoff.held;
+      roadHandoff.held = true;
+      try {
+        // One time for both, a little after the last frame's, so whatever
+        // runs by the clock (the lanterns' flicker, a label's fade) has the
+        // same step in each.
+        const time = gsap.ticker.time;
+        stage.draw(1, time);
+        const first = read();
+        stage.draw(1, time);
+        const a = read();
+        director.draw(screens, time);
+        const b = read();
+        // Scene 2's own again, for the frame after: what scene 3 set on
+        // scene 2's layers past the join (the gates, the tables let go, the
+        // lanterns, the labels' rule) handed back first, as scene 2's own
+        // loop does (stage A's review, 1.2: that frame was drawn with scene
+        // 3's settings and its layers on).
+        director.near(1);
+        stage.draw(1, time);
+        return {
+          join: count(a, b),
+          own: count(first, a),
+          joinAt: where(a, b),
+          ownAt: where(first, a),
+          joinAll: wheres(a, b),
+          ownAll: wheres(first, a),
+        };
+      } finally {
+        roadHandoff.held = was;
+      }
+    },
+    pixels: (blind = false) => {
+      const sprites = director.sprites;
+      if (!sprites) return [];
+      const g = gl();
+      const w = g.drawingBufferWidth;
+      const h = g.drawingBufferHeight;
+      const was = roadHandoff.held;
+      roadHandoff.held = true;
+      let withLayer: Uint8Array;
+      let without: Uint8Array;
+      const time = gsap.ticker.time;
+      const giveBack = keepShown("ship-sprites");
+      try {
+        if (blind) chart.showNamed("ship-sprites", false);
+        draw(time);
+        withLayer = read();
+        chart.showNamed("ship-sprites", false);
+        draw(time);
+        without = read();
+      } finally {
+        giveBack();
+        roadHandoff.held = was;
+      }
+      const out: PixelRow[] = [];
+      for (let i = 0; i < n; i++) {
+        const truck = sprites.dispTruck[i];
+        if (!sprites.inFrame[i] || truck <= 0) continue;
+        const x0 = Math.round(sprites.dispX[i] - PIXEL_BOX.half * truck);
+        const x1 = Math.round(sprites.dispX[i] + PIXEL_BOX.half * truck);
+        const y0 = Math.round(sprites.dispY[i] - PIXEL_BOX.top * truck);
+        const y1 = Math.round(sprites.dispY[i] - PIXEL_BOX.foot * truck);
+        const inside = x0 >= 0 && y0 >= 0 && x1 < w && y1 < h;
+        let changed = 0;
+        let area = 0;
+        if (inside)
+          for (let y = y0; y <= y1; y++) {
+            // The read-back's rows run from the bottom.
+            const row = (h - 1 - y) * w;
+            for (let x = x0; x <= x1; x++) {
+              const o = (row + x) * 4;
+              area++;
+              if (
+                Math.abs(withLayer[o] - without[o]) >= PIXEL_STEP ||
+                Math.abs(withLayer[o + 1] - without[o + 1]) >= PIXEL_STEP ||
+                Math.abs(withLayer[o + 2] - without[o + 2]) >= PIXEL_STEP
+              )
+                changed++;
+            }
+          }
+        out.push({
+          id: ids[i],
+          p: director.screens / FLEETS_LENGTH,
+          drawAlpha: sprites.drawAlpha[i],
+          drawn: sprites.drawnAlpha[i],
+          haze: sprites.hazeAlpha[i],
+          truck,
+          inside,
+          area,
+          changed,
+        });
+      }
+      return out;
+    },
+    joinPlaces: () => {
+      stage.director.applyState(1);
+      const places = director.moves.places();
+      director.moves.at(MORNING.from, places);
+      const it = fleets.intent;
+      const out = {
+        place: 0,
+        placeShip: "",
+        heading: 0,
+        headingShip: "",
+        rows: [] as [string, number, number][],
+      };
+      // Real metres a world km at the fleets' latitude.
+      const m = 1000 * Math.cos((36.15 * Math.PI) / 180);
+      for (let i = 0; i < n; i++) {
+        const k = director.marks[i];
+        if (k < 0) continue;
+        const d =
+          Math.hypot(
+            worldX(places.lon[i]) - it.x[k],
+            worldY(places.lat[i]) - it.y[k],
+          ) * m;
+        // (The glyphs' headings are in radians.)
+        let h =
+          Math.abs(places.heading[i] - (it.heading[k] * 180) / Math.PI) % 360;
+        if (h > 180) h = 360 - h;
+        if (d > out.place) {
+          out.place = d;
+          out.placeShip = ids[i];
+        }
+        if (h > out.heading) {
+          out.heading = h;
+          out.headingShip = ids[i];
+        }
+        if (d > 0.01 || h > 0.001) out.rows.push([ids[i], d, h]);
+      }
+      return out;
+    },
+    view: (id) => {
+      const sprites = director.sprites;
+      if (!sprites) return null;
+      const i = sprites.indexOf(id);
+      if (i < 0) return null;
+      const m = director.marks[i];
+      const laid = m >= 0 ? fleets.drawn.alpha[m] : 0;
+      return {
+        ...sprites.viewInfo(i),
+        drawAlpha: sprites.drawAlpha[i],
+        glyphAlpha: laid * sprites.glyphAlpha[i],
+        layoutAlpha: laid,
+        dispTruck: sprites.dispTruck[i],
+        shownKey: sprites.shownKey(i),
+      };
+    },
+  };
+}

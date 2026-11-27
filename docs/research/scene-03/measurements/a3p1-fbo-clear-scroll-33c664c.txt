@@ -1,0 +1,8 @@
+renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0
+
+scroll: the wheel through Lenis from p 0.04 to 0.98 (11.28 screens) and back
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished, yields, handovers in/out, jerks place/size (max)
+    300 fwd |   1719 | 16.70 16.80 17.10   0 | 1.20 1.90 3.80 | 3.73 5.16 9.82 | 0 0.00 | 0.00 || 0, 111, 63/62, 0/7 (0.007, 0.107); 27.1 s at 299 px/s; drawn 871 (worker mean 10.6 ms), uploads 854 (mean 0.03 ms, max 0.40 ms), evicted 360
+    300 back|   1716 | 16.70 16.80 17.30   0 | 1.40 2.10 4.70 | 3.90 6.25 8.72 | 0 0.00 | 0.00 || 0, 138, 62/63, 0/5 (0.009, 0.080); 27.1 s at 300 px/s; drawn 1323 (worker mean 11.0 ms), uploads 1287 (mean 0.04 ms, max 0.40 ms), evicted 723
+    800 fwd |    702 | 16.70 16.80 17.10   0 | 1.30 2.10 3.00 | 3.58 5.04 7.06 | 0 0.00 | 0.00 || 0, 97, 49/48, 0/21 (0.007, 0.107); 10.2 s at 797 px/s; drawn 1594 (worker mean 11.2 ms), uploads 1553 (mean 0.04 ms, max 0.40 ms), evicted 989
+    800 back|    702 | 16.70 16.80 17.00   0 | 1.30 2.00 5.00 | 3.47 6.07 9.31 | 0 0.00 | 0.00 || 0, 134, 46/47, 0/11 (0.006, 0.059); 10.2 s at 797 px/s; drawn 1805 (worker mean 11.5 ms), uploads 1756 (mean 0.04 ms, max 0.40 ms), evicted 1192

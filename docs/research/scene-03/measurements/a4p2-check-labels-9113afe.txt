@@ -1,0 +1,25 @@
+﻿OK: http://127.0.0.1:4180 serves build I8SUWZua4QW4fmoF4SedU, made from 9113afe (source e7d431a80510, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 21008: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+--- label-flicker.mjs, SCENE=fleets: screens 7.2 to 10.2 at 300 px/s
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 3.70 s 1110 px
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 3.70 s 1110 px
+433 frames (7.2 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+--- label-flicker.mjs, SCENE=fleets: screens 10.2 to 7.2 at 300 px/s
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 3.70 s 1110 px
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 3.70 s 1110 px
+433 frames (7.2 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+--- label-flicker.mjs, SCENE=fleets: screens 7.2 to 10.2 at 800 px/s
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.33 s 1067 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 1.32 s 1053 px
+163 frames (2.7 s at 800 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+--- label-flicker.mjs, SCENE=fleets: screens 10.2 to 7.2 at 800 px/s
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.33 s 1067 px
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 1.32 s 1053 px
+163 frames (2.7 s at 800 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks

@@ -1,0 +1,7 @@
+the paths' checks on http://127.0.0.1:4180 (build CpggxkLWRuuducv28M6uy), 1280x720 at 1.5
+73 ships at 341 minutes of the clock, 6.00 to 11.40:
+- on the land: 0 (the nearest any ship comes to it: 12.8 km of sea, formidable at 6.00)
+- the nearest two ships, centre to centre: 139 m (pluton and santisima-trinidad at 8.20)
+- the least room between two hulls however they lie (the centres' distance less half of each length): 82 m (pluton and santisima-trinidad at 8.20)
+- the least gap between two hulls as they lie (boxes of their length and beam on their headings): 82 m (bucentaure and santisima-trinidad at 9.07)
+all passed

@@ -1,0 +1,15 @@
+Session 60 (21 November 2026, night), item 1: the captions' two edits.
+Production build U-p-yw2wWsoyeYeQ1_AaW of c171c48, served on 127.0.0.1:4180, served.mjs OK; 1280x720 at 1.5.
+
+The frames (fleets-closeups.mjs shots, screens 12.675, 15.775, 17.3), looked at:
+- 12.68: the Victory's closest frame; her caption four lines in the card on the water, clear of her bow and figurehead.
+  "The Victory, 100 guns: Vice-Admiral Lord Nelson's flagship, Thomas Masterman Hardy her captain. Black, with ochre bands and black port lids: "a la Nelson". Most of his captains painted their ships so by his liking, without an order."
+- 17.30: the approach's caption, four lines: "... the Royal Sovereign coming down on the Santa Ana, the Victory on the centre of the line. Within half an hour the first gun will fire."
+
+The contrast (SCENE=fleets node scripts/dev/contrast.mjs 12.2..13.15:0.05 16.6..17.9:0.1), its summary:
+worst per element:
+  chapter                      4.66 at 17.90
+  dateline                     4.92 at 12.95
+  victory                      5.62 at 12.25 (opacity 0.38)
+  approach                     5.89 at 17.30
+below 4.5:1: 0 of 99

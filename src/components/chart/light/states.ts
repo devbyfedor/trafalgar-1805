@@ -14,11 +14,25 @@ import { Vector3 } from "three";
  *   relief never reads inverted.
  * - night: moonless (the moon was a 2 % crescent that rose at 05:19 on
  *   21 October), no sun, the chart in pale ink on dark paper.
+ * - forenoon: scene 3's review, about 11.00 on 21 October: the sun 41.1° up
+ *   at 160.3° (history notes, the morning's sun table), broken cloud and a
+ *   hazy horizon, so a pale sky with no disc in the low views and only a
+ *   little warmth on the horizon under the sun; the campaign's paper and
+ *   inks, on which the ships' forenoon drawings are printed
+ *   (scenes/03-fleets/look/light.ts). Scenes 1 and 2 never name it. It has
+ *   no horizon map, so it casts no shadows on the relief.
+ * - morning: scene 3's morning between the two, about 8.00: the sun 16.8° up
+ *   at 117.2°, the dawn's orange gone out of the sky into a warm cream low
+ *   down and a clearing slate blue above, the sea lifting from the dawn's
+ *   dark toward the forenoon's. Scene 3 blends dawn into it and it into the
+ *   forenoon by the story's clock (scenes/03-fleets/light.ts), and sets the
+ *   sun's own place from the computed table; scenes 1 and 2 never name it.
+ *   No horizon map.
  *
  * Colours are sRGB hex values, as in scene 1's CSS.
  */
 
-export type LightId = "dawn" | "campaign" | "night";
+export type LightId = "dawn" | "campaign" | "night" | "forenoon" | "morning";
 
 export interface LightState {
   id: LightId;
@@ -113,6 +127,57 @@ export const LIGHT_STATES: Record<LightId, LightState> = {
     ink: { coast: "#121416", pale: "#8f97a0", contour: "#2b2e31" },
     light: { sun: "#ffffff", shade: "#ffffff", reliefGain: 0, shadow: 0 },
   },
+  forenoon: {
+    id: "forenoon",
+    sun: { azimuth: 160.3, elevation: 41.1 },
+    sky: [
+      "#e0d6bf",
+      "#d9d2c0",
+      "#cbccc4",
+      "#b1bec5",
+      "#93acbd",
+      "#7997b0",
+      "#6385a2",
+      "#547796",
+      "#446888",
+    ],
+    sunDisc: 0,
+    glowColor: "#f6ecd2",
+    glow: 0.3,
+    haze: "#b4b7b1",
+    // Not thinner than the campaign's: the detail layer's rule counts what
+    // is out of sight by the thinnest haze of any state (engine/Chart.ts).
+    hazeDensity: 0.95,
+    sea: { deep: "#2d4b56", shallow: "#4a6d75", reflect: 0.85 },
+    paper: { low: "#e6dbc3", high: "#cdb185" },
+    ink: { coast: "#2a221c", pale: "#ddd4c0", contour: "#5b4a38" },
+    light: { sun: "#fff6ea", shade: "#9aa1ab", reliefGain: 0.5, shadow: 0 },
+  },
+  morning: {
+    id: "morning",
+    sun: { azimuth: 117.2, elevation: 16.8 },
+    sky: [
+      "#ead2a8",
+      "#e3c9a4",
+      "#d6c1a8",
+      "#bdb4ab",
+      "#9aa3ad",
+      "#7d91a4",
+      "#667e97",
+      "#566f8a",
+      "#445f7c",
+    ],
+    sunDisc: 0.7,
+    glowColor: "#fde2b0",
+    glow: 0.7,
+    haze: "#a9a79f",
+    // (Not thinner than the campaign's: see the forenoon's.)
+    hazeDensity: 0.95,
+    sea: { deep: "#2b434d", shallow: "#405f68", reflect: 0.95 },
+    paper: { low: "#e5d9c0", high: "#ccb083" },
+    ink: { coast: "#2a221c", pale: "#dbd2be", contour: "#5b4a38" },
+    light: { sun: "#fff0d8", shade: "#949ba8", reliefGain: 0.52, shadow: 0 },
+  },
 };
 
 type Rgb = readonly [number, number, number];
@@ -182,6 +247,8 @@ export class LightBlend {
     dawn: 0,
     campaign: 1,
     night: -1,
+    forenoon: -1,
+    morning: -1,
   };
 
   /** Azimuths baked into the horizon maps, radians (R: dawn, G: campaign). */

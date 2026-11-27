@@ -1,0 +1,16 @@
+Session 61 (21 November 2026, day), item 2: the Victory's new figurehead on the close-up.
+Production build XkMEOitwtgsSe_nNI6bSS of 2893bd5, served on 127.0.0.1:4180, served.mjs OK. The machine not quiet: checks.
+
+1. The closest frame (fleets-closeups.mjs shots, screen 12.675), both sizes:
+  1280x720 at 1.5: her main truck 3014 device px; the large drawing's part 1849 x 1009, 1.000 texels a device px, ready 566 ms after its asking.
+  2560x1440 at 1: her main truck 4018 device px; the part 2464 x 1344, 1.000 texels a device px, ready 552 ms after its asking.
+
+2. The figure alone (scripts: a local aid, not committed: catches the page's request for the large drawing's part at 12.675 and paints that part with this tree's painter with and without her figurehead; the box of the pixels that differ):
+2 requests for the Victory's large drawing caught; the last: {"ship":"victory","state":"forenoon","heading":60,"bearing":39,"depression":6,"truckPx":3013.7492485008947,"colour":1,"crop":{"x":16,"y":-769,"w":2180,"h":1340},"job":4}
+the part 1849 x 1009 texels at 50.06 a metre; the figure alone (pixels that differ with and without it: 6622): rows 464 to 580, 117 texels tall, 101 wide = 78.0 x 67.3 CSS px at 1280x720 at 1.5 (1 texel a device px)
+  and at 2560x1440 at 1:
+  the part 2464 x 1344 texels at 66.75 a metre; the figure alone (pixels that differ with and without it: 11524): rows 618 to 773, 156 texels tall, 134 wide = 156.0 x 134.0 CSS px
+
+3. Against the base frame (734fdad's, the old figure), the rows and columns that differ at 1280x720 (both figures' places together): rows 332 to 453 (122 px), columns 958 to 1059 (102 px), 7146 pixels.
+
+4. Looked at, both frames and a crop of each three times enlarged: the crown with its orb and cross over the blue Garter with its gilt letters; the shield quarterly, England's lions in the first and fourth, Scotland's lion on gold in the second, Ireland's harp on blue in the third, Hanover's little shield over all; the two cupids, the starboard one's blue sash and the larboard one's red, each with an arm raised to the Garter; the motto's blue scroll under them; lit on the sun's side and cut with the graver in shade.

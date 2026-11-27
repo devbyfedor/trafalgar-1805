@@ -1,0 +1,4 @@
+before the measurements:
+OK: http://127.0.0.1:4180 serves build _33jyrrjlY9C6YKUiX1Ae, made from 0f7e57d (source 56f661466ae7, with the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 18048: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+after:
+OK: http://127.0.0.1:4180 serves build _33jyrrjlY9C6YKUiX1Ae, made from 0f7e57d (source 56f661466ae7, with the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 18048: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching

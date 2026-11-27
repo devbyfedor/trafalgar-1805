@@ -1,0 +1,28 @@
+Session 60, item 9: fleets-closeups.mjs shots of every beat, the production build AR1eBh7of9G418VUHy0vX of 19f4a32 (the source of aa602df), served.mjs OK before each step, the quiet machine.
+OK: http://127.0.0.1:4180 serves build AR1eBh7of9G418VUHy0vX, made from 19f4a32 (source e3d792537d66, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 6ff3e36 since, with the same source; pid 18588: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+build AR1eBh7of9G418VUHy0vX at http://127.0.0.1:4180; 1280x720 at 1.5
+screen 1.20 (the clock 6.05): no close-up; the large drawing none; the atlas 112 MB; -> b-1.20-1280x720.png
+screen 2.95 (the clock 6.57): no close-up; the large drawing none; the atlas 112 MB; -> b-2.95-1280x720.png
+screen 4.40 (the clock 7.24): no close-up; the large drawing none; the atlas 112 MB; -> b-4.40-1280x720.png
+screen 6.30 (the clock 8.33): no close-up; the large drawing none; the atlas 112 MB; -> b-6.30-1280x720.png
+screen 7.60 (the clock 10.29): no close-up; the large drawing none; the atlas 112 MB; -> b-7.60-1280x720.png
+screen 8.60 (the clock 10.50): no close-up; the large drawing none; the atlas 112 MB; -> b-8.60-1280x720.png
+screen 10.60 (the clock 11.00): no close-up; the large drawing of victory: the whole of her 1265 x 1189 texels and the frame's part 1849 x 1009, 17.1 MB together with their mip levels (the most since the page loaded 17.1), ready, shown 0.00, not on screen; painted in 54 ms (the two), uploaded in 2.1 ms of the main thread (the longest call 0.20: the storage 0.00, the mip levels 0.10), ready 367 ms after its asking; made 1, let go 0; the atlas 112 MB; -> b-10.60-1280x720.png
+screen 12.68 (the clock 11.00): victory in by 1.000, her main truck 3014 device px (2009 CSS), her drawing 1.00; the large drawing of victory: the whole of her 1265 x 1189 texels and the frame's part 1849 x 1009, 17.1 MB together with their mip levels (the most since the page loaded 17.1), ready, shown 1.00, 1.000 texels a device px; painted in 54 ms (the two), uploaded in 2.1 ms of the main thread (the longest call 0.20: the storage 0.00, the mip levels 0.10), ready 367 ms after its asking; made 1, let go 0; the atlas 112 MB; -> b-victory-12.68-1280x720.png
+screen 14.10 (the clock 11.00): no close-up; the large drawing of santisima-trinidad: the whole of her 1200 x 1184 texels and the frame's part 1843 x 1023, 16.8 MB together with their mip levels (the most since the page loaded 17.1), ready, shown 0.00, not on screen; painted in 58 ms (the two), uploaded in 1.7 ms of the main thread (the longest call 0.20: the storage 0.10, the mip levels 0.00), ready 367 ms after its asking; made 2, let go 1; the atlas 112 MB; -> b-14.10-1280x720.png
+screen 15.78 (the clock 11.00): trinidad in by 1.000, her main truck 3094 device px (2063 CSS), her drawing 1.00; the large drawing of santisima-trinidad: the whole of her 1200 x 1184 texels and the frame's part 1843 x 1023, 16.8 MB together with their mip levels (the most since the page loaded 17.1), ready, shown 1.00, 1.000 texels a device px; painted in 58 ms (the two), uploaded in 1.7 ms of the main thread (the longest call 0.20: the storage 0.10, the mip levels 0.00), ready 367 ms after its asking; made 2, let go 1; the atlas 112 MB; -> b-trinidad-15.78-1280x720.png
+screen 17.30 (the clock 11.30): no close-up; the large drawing of santisima-trinidad: the whole of her 1200 x 1184 texels and the frame's part 1843 x 1023, 16.8 MB together with their mip levels (the most since the page loaded 17.1), ready, shown 0.00, not on screen; painted in 58 ms (the two), uploaded in 1.7 ms of the main thread (the longest call 0.20: the storage 0.10, the mip levels 0.00), ready 367 ms after its asking; made 2, let go 1; the atlas 112 MB; -> b-17.30-1280x720.png
+screen 17.95 (the clock 11.65): no close-up; the large drawing of santisima-trinidad: the whole of her 1200 x 1184 texels and the frame's part 1843 x 1023, 16.8 MB together with their mip levels (the most since the page loaded 17.1), ready, shown 0.00, not on screen; painted in 58 ms (the two), uploaded in 1.7 ms of the main thread (the longest call 0.20: the storage 0.10, the mip levels 0.00), ready 367 ms after its asking; made 2, let go 1; the atlas 112 MB; -> b-17.95-1280x720.png
+01-dawn-from-above.png
+02-dawn-on-the-victorys-quarter.png
+03-columns-the-hero-view.png
+04-wear-the-signal.png
+05-wear-the-crescent.png
+06-plan.png
+07-review-the-lee-column.png
+08-close-up-the-victory.png
+09-review-the-allied-line.png
+10-close-up-the-santisima-trinidad.png
+11-approach.png
+12-approach-the-end.png
+done

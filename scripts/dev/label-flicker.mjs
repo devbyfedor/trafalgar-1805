@@ -40,9 +40,55 @@ const page = await browser.newPage({
 });
 await page.goto(`${base}/?quality=0`);
 await waitForRoad(page, { timeout: 180_000 });
+// SCENE=fleets: the same labels over scene 3's views, by the same rules.
+// `from` and `to` are screens of scene 3's scroll (past its join, 0.6);
+// each frame is scene 3's own at that screen (`__fleets.frameAt`), scene
+// 2's loop standing by.
+const fleets = process.env.SCENE === "fleets";
+if (fleets) {
+  await page.waitForFunction(() => window.__fleets?.ready === true, null, {
+    timeout: 240_000,
+  });
+  // In the scene, so its layers are made and its frames are its own.
+  await page.evaluate(
+    (s) => window.__fleets.jump(s / window.__fleets.pin.length),
+    from,
+  );
+  await page.waitForFunction(() => window.__fleets.state().made, null, {
+    timeout: 60_000,
+  });
+  await page.waitForTimeout(1500);
+}
 const series = await page.evaluate(
-  ({ from, to, speed, FPS }) => {
+  ({ from, to, speed, FPS, fleets }) => {
     const road = window.__road;
+    if (fleets) {
+      const f = window.__fleets;
+      const ds = (Math.sign(to - from) * speed) / FPS / window.innerHeight;
+      road.labelClock?.(1 / FPS);
+      f.hold(true);
+      const frames = [];
+      try {
+        for (let k = 0; k < FPS; k++) f.frameAt(from);
+        for (let s = from; (to - s) * Math.sign(to - from) > -1e-9; s += ds) {
+          f.frameAt(s);
+          frames.push({
+            p: s,
+            labels: road.routeLabels(false).map((l) => ({
+              id: l.id,
+              text: l.text,
+              opacity: l.opacity,
+              slot: l.slot ?? -1,
+              share: l.share ?? 1,
+            })),
+          });
+        }
+      } finally {
+        f.hold(false);
+        road.labelClock?.(null);
+      }
+      return { pxPerP: window.innerHeight, frames };
+    }
     // Scroll per unit of p over the stretch (no interlude inside these).
     const pxPerP = road.scrollFor
       ? Math.abs(road.scrollFor(to) - road.scrollFor(from)) /
@@ -69,7 +115,7 @@ const series = await page.evaluate(
     road.labelClock?.(null);
     return { pxPerP, frames };
   },
-  { from, to, speed, FPS },
+  { from, to, speed, FPS, fleets },
 );
 await browser.close();
 

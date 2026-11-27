@@ -1,0 +1,138 @@
+The atlas's storage: what the GPU's side pays for it and for its first writes, by the way it is asked for.
+Session 59, 20 November 2026, the owner's laptop (the renderer below), headless Chromium, a WebGL2 context of its own on a page of the site (the production build served on 127.0.0.1:4180; the page's own chart is not touched). A diagnosis, not a measurement.
+Each operation is followed by gl.getError(), which waits until the GPU process has done everything sent before it: "the GPU's side" is that wait. The rests between operations are 250 to 300 ms.
+A: texStorage3D 2048x2048x6, as the atlas asked until bb36db1. D: texImage3D with no pixels, as it asks from bb36db1. B: six textures of one layer. C: each layer cleared as a framebuffer's attachment. E: fewer layers.
+Some operations read 8 to 16 ms in both ways at random places (a strip into a later layer, a draw, a delete): the 96 MB of the texture before being let go; the first strip after texStorage3D is 34 to 55 ms in all five runs.
+(In the second script the lines "what it samples" read rows of the canvas that are not the first strip's: they say nothing; the atlas's own picture is checked on the site's frames.)
+
+=== node scripts/dev/atlas-storage-ways.mjs
+ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+A0 texStorage3D 2048x2048x6: call 0.10 ms, then the GPU's side 0.10 ms
+A0 the first strip (layer 0): call 0.90 ms, then the GPU's side 34.40 ms
+A0 the second strip (layer 0): call 0.40 ms, then the GPU's side 4.70 ms
+A0 the first strip of layer 1: call 0.20 ms, then the GPU's side 0.40 ms
+A0 the first strip of layer 5: call 0.20 ms, then the GPU's side 0.50 ms
+A0 deleteTexture: call 0.20 ms, then the GPU's side 8.20 ms
+A1 texStorage3D 2048x2048x6: call 0.00 ms, then the GPU's side 10.80 ms
+A1 the first strip (layer 0): call 0.50 ms, then the GPU's side 40.10 ms
+A1 the second strip (layer 0): call 0.20 ms, then the GPU's side 9.00 ms
+A1 the first strip of layer 1: call 0.50 ms, then the GPU's side 0.60 ms
+A1 the first strip of layer 5: call 0.20 ms, then the GPU's side 0.90 ms
+A1 deleteTexture: call 0.30 ms, then the GPU's side 1.00 ms
+B texStorage2D 2048x2048 (#0): call 0.00 ms, then the GPU's side 0.80 ms
+B its first strip (#0): call 0.20 ms, then the GPU's side 7.80 ms
+B its second strip (#0): call 0.30 ms, then the GPU's side 1.80 ms
+B texStorage2D 2048x2048 (#1): call 0.00 ms, then the GPU's side 0.20 ms
+B its first strip (#1): call 0.10 ms, then the GPU's side 20.20 ms
+B its second strip (#1): call 0.20 ms, then the GPU's side 1.10 ms
+B texStorage2D 2048x2048 (#2): call 0.00 ms, then the GPU's side 3.60 ms
+B its first strip (#2): call 0.10 ms, then the GPU's side 8.90 ms
+B its second strip (#2): call 0.10 ms, then the GPU's side 5.80 ms
+B texStorage2D 2048x2048 (#3): call 0.00 ms, then the GPU's side 0.30 ms
+B its first strip (#3): call 0.20 ms, then the GPU's side 11.40 ms
+B its second strip (#3): call 0.10 ms, then the GPU's side 0.70 ms
+B texStorage2D 2048x2048 (#4): call 0.00 ms, then the GPU's side 15.00 ms
+B its first strip (#4): call 0.10 ms, then the GPU's side 10.90 ms
+B its second strip (#4): call 0.10 ms, then the GPU's side 1.80 ms
+B texStorage2D 2048x2048 (#5): call 0.00 ms, then the GPU's side 1.50 ms
+B its first strip (#5): call 1.00 ms, then the GPU's side 7.40 ms
+B its second strip (#5): call 0.30 ms, then the GPU's side 2.60 ms
+C texStorage3D: call 0.10 ms, then the GPU's side 5.40 ms
+C layer 0 attached and cleared: call 0.10 ms, then the GPU's side 47.20 ms
+C layer 1 attached and cleared: call 0.10 ms, then the GPU's side 0.40 ms
+C layer 2 attached and cleared: call 0.10 ms, then the GPU's side 0.10 ms
+C layer 3 attached and cleared: call 0.00 ms, then the GPU's side 0.20 ms
+C layer 4 attached and cleared: call 0.00 ms, then the GPU's side 0.30 ms
+C layer 5 attached and cleared: call 0.00 ms, then the GPU's side 0.40 ms
+C the first strip (layer 0): call 0.40 ms, then the GPU's side 1.30 ms
+C the first strip of layer 3: call 0.20 ms, then the GPU's side 0.60 ms
+D texImage3D, no pixels: call 0.10 ms, then the GPU's side 7.10 ms
+D the first strip (layer 0): call 0.50 ms, then the GPU's side 2.90 ms
+D the first strip of layer 1: call 0.30 ms, then the GPU's side 0.60 ms
+E texStorage3D 2048x2048x1: call 0.10 ms, then the GPU's side 0.20 ms
+E its first strip (1 layers): call 0.60 ms, then the GPU's side 10.40 ms
+E texStorage3D 2048x2048x2: call 0.00 ms, then the GPU's side 0.30 ms
+E its first strip (2 layers): call 0.60 ms, then the GPU's side 18.90 ms
+E texStorage3D 2048x2048x3: call 0.00 ms, then the GPU's side 0.20 ms
+E its first strip (3 layers): call 0.20 ms, then the GPU's side 23.70 ms
+
+=== node scripts/dev/atlas-storage.mjs
+
+A0 A texStorage3D: call 0.10 ms, then the GPU's side 0.20 ms
+A0 the first strip (layer 0): call 1.00 ms, then the GPU's side 35.90 ms
+A0 the second strip (layer 0): call 0.70 ms, then the GPU's side 0.50 ms
+A0 the first strip of layer 1: call 0.20 ms, then the GPU's side 11.50 ms
+A0 the first strip of layer 2: call 0.20 ms, then the GPU's side 0.40 ms
+A0 the first strip of layer 3: call 0.10 ms, then the GPU's side 0.30 ms
+A0 the first strip of layer 4: call 0.30 ms, then the GPU's side 0.50 ms
+A0 the first strip of layer 5: call 0.10 ms, then the GPU's side 0.40 ms
+A0 the first draw that samples it: call 0.20 ms, then the GPU's side 0.50 ms
+A0 the second draw: call 0.20 ms, then the GPU's side 14.20 ms
+A0 what it samples: in the first strip's rows 0,0,0,0 (200/6 = 33 a channel is right), below them 0,0,0,0 (0 is right)
+A0 deleteTexture: call 0.10 ms, then the GPU's side 23.50 ms
+A0 IN ALL, without the delete: 64.4 ms
+D0 D texImage3D, no pixels: call 0.00 ms, then the GPU's side 1.10 ms
+D0 the first strip (layer 0): call 0.20 ms, then the GPU's side 1.70 ms
+D0 the second strip (layer 0): call 0.30 ms, then the GPU's side 6.70 ms
+D0 the first strip of layer 1: call 0.30 ms, then the GPU's side 1.20 ms
+D0 the first strip of layer 2: call 0.00 ms, then the GPU's side 2.40 ms
+D0 the first strip of layer 3: call 0.20 ms, then the GPU's side 0.30 ms
+D0 the first strip of layer 4: call 0.10 ms, then the GPU's side 0.90 ms
+D0 the first strip of layer 5: call 0.20 ms, then the GPU's side 0.30 ms
+D0 the first draw that samples it: call 0.00 ms, then the GPU's side 0.30 ms
+D0 the second draw: call 0.00 ms, then the GPU's side 0.90 ms
+D0 what it samples: in the first strip's rows 0,0,0,0 (200/6 = 33 a channel is right), below them 0,0,0,0 (0 is right)
+D0 deleteTexture: call 0.10 ms, then the GPU's side 13.30 ms
+D0 IN ALL, without the delete: 15.8 ms
+A1 A texStorage3D: call 0.10 ms, then the GPU's side 13.60 ms
+A1 the first strip (layer 0): call 0.30 ms, then the GPU's side 55.00 ms
+A1 the second strip (layer 0): call 0.20 ms, then the GPU's side 1.40 ms
+A1 the first strip of layer 1: call 0.20 ms, then the GPU's side 0.60 ms
+A1 the first strip of layer 2: call 0.30 ms, then the GPU's side 15.70 ms
+A1 the first strip of layer 3: call 0.20 ms, then the GPU's side 16.30 ms
+A1 the first strip of layer 4: call 0.30 ms, then the GPU's side 12.50 ms
+A1 the first strip of layer 5: call 0.30 ms, then the GPU's side 0.60 ms
+A1 the first draw that samples it: call 0.10 ms, then the GPU's side 0.30 ms
+A1 the second draw: call 0.00 ms, then the GPU's side 0.40 ms
+A1 what it samples: in the first strip's rows 0,0,0,0 (200/6 = 33 a channel is right), below them 0,0,0,0 (0 is right)
+A1 deleteTexture: call 0.00 ms, then the GPU's side 0.20 ms
+A1 IN ALL, without the delete: 116.4 ms
+D1 D texImage3D, no pixels: call 0.00 ms, then the GPU's side 13.60 ms
+D1 the first strip (layer 0): call 0.30 ms, then the GPU's side 16.30 ms
+D1 the second strip (layer 0): call 0.60 ms, then the GPU's side 10.70 ms
+D1 the first strip of layer 1: call 0.20 ms, then the GPU's side 0.30 ms
+D1 the first strip of layer 2: call 0.20 ms, then the GPU's side 0.50 ms
+D1 the first strip of layer 3: call 0.10 ms, then the GPU's side 0.60 ms
+D1 the first strip of layer 4: call 0.20 ms, then the GPU's side 0.50 ms
+D1 the first strip of layer 5: call 0.30 ms, then the GPU's side 0.40 ms
+D1 the first draw that samples it: call 0.00 ms, then the GPU's side 0.50 ms
+D1 the second draw: call 0.10 ms, then the GPU's side 0.30 ms
+D1 what it samples: in the first strip's rows 0,0,0,0 (200/6 = 33 a channel is right), below them 0,0,0,0 (0 is right)
+D1 deleteTexture: call 0.00 ms, then the GPU's side 0.80 ms
+D1 IN ALL, without the delete: 43.7 ms
+A2 A texStorage3D: call 0.00 ms, then the GPU's side 0.30 ms
+A2 the first strip (layer 0): call 0.20 ms, then the GPU's side 45.00 ms
+A2 the second strip (layer 0): call 0.20 ms, then the GPU's side 0.50 ms
+A2 the first strip of layer 1: call 0.20 ms, then the GPU's side 0.70 ms
+A2 the first strip of layer 2: call 0.20 ms, then the GPU's side 8.80 ms
+A2 the first strip of layer 3: call 0.30 ms, then the GPU's side 0.70 ms
+A2 the first strip of layer 4: call 0.10 ms, then the GPU's side 10.20 ms
+A2 the first strip of layer 5: call 1.00 ms, then the GPU's side 11.30 ms
+A2 the first draw that samples it: call 0.10 ms, then the GPU's side 0.30 ms
+A2 the second draw: call 0.10 ms, then the GPU's side 0.20 ms
+A2 what it samples: in the first strip's rows 0,0,0,0 (200/6 = 33 a channel is right), below them 0,0,0,0 (0 is right)
+A2 deleteTexture: call 0.10 ms, then the GPU's side 11.40 ms
+A2 IN ALL, without the delete: 78.0 ms
+D2 D texImage3D, no pixels: call 0.00 ms, then the GPU's side 0.20 ms
+D2 the first strip (layer 0): call 0.10 ms, then the GPU's side 1.10 ms
+D2 the second strip (layer 0): call 0.30 ms, then the GPU's side 0.40 ms
+D2 the first strip of layer 1: call 0.40 ms, then the GPU's side 11.30 ms
+D2 the first strip of layer 2: call 0.40 ms, then the GPU's side 4.30 ms
+D2 the first strip of layer 3: call 0.10 ms, then the GPU's side 9.50 ms
+D2 the first strip of layer 4: call 0.20 ms, then the GPU's side 1.20 ms
+D2 the first strip of layer 5: call 0.20 ms, then the GPU's side 0.40 ms
+D2 the first draw that samples it: call 0.10 ms, then the GPU's side 0.90 ms
+D2 the second draw: call 0.10 ms, then the GPU's side 12.20 ms
+D2 what it samples: in the first strip's rows 0,0,0,0 (200/6 = 33 a channel is right), below them 0,0,0,0 (0 is right)
+D2 deleteTexture: call 0.00 ms, then the GPU's side 3.70 ms
+D2 IN ALL, without the delete: 41.5 ms

@@ -127,6 +127,12 @@ interface LanternSpec {
 
 export class NightLanterns implements ChartLayer {
   private p = 0;
+  /**
+   * How much of the lanterns' light is left, 0..1 (1 in scene 2, always):
+   * scene 3 puts the combined fleet's last lanterns out as its morning
+   * comes on, from scene 2's last frame, where they still burn faintly.
+   */
+  dim = 1;
   private readonly specs: LanternSpec[];
   /**
    * `lights` draws; `fleets` is both fleets' glyph layer, its marks
@@ -152,8 +158,9 @@ export class NightLanterns implements ChartLayer {
     if (this.p < BEATS.night[0]) return;
     const d = dayAt(this.p);
     const night = frame.light.night;
-    const british = lanternsLit("british", d, night);
-    const combined = lanternsLit("combined", d, night);
+    // (Times 1 in scene 2: the same value to the bit.)
+    const british = lanternsLit("british", d, night) * this.dim;
+    const combined = lanternsLit("combined", d, night) * this.dim;
     if (!(british > 0) && !(combined > 0)) return;
     // Every lantern set while any is lit, the British at none once theirs
     // are out (their order is the spacing's: Lights.lantern).

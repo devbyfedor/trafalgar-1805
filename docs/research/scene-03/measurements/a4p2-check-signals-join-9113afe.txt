@@ -1,0 +1,27 @@
+﻿OK: http://127.0.0.1:4180 serves build I8SUWZua4QW4fmoF4SedU, made from 9113afe (source e7d431a80510, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 21008: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+build I8SUWZua4QW4fmoF4SedU at http://127.0.0.1:4180; 1280x720 at 1.5
+victory: up from screen 1.08 to 1.67 (6.02 to 6.09); at 1.42 (6.06, the eye 3.4 km up) she is a glyph or out of sight: 2 of 2 flags over half shown: 7 2.6x2.2 px a0.94, 2 2.6x2.2 px a0.94 -> .claude\s57\sig-prod\signal-00-victory.png
+victory: up from screen 1.80 to 2.24 (6.11 to 6.19); at 2.06 (6.16, the eye 1.6 km up) she is a glyph or out of sight: 4 of 4 flags over half shown: 7 2.6x2.2 px a0.95, 6 2.6x2.2 px a0.95, NE 2.6x2.2 px a0.95, white pendant 4.0x1.1 px a0.95 -> .claude\s57\sig-prod\signal-01-victory.png
+victory: up from screen 2.38 to 3.16 (6.22 to 6.39); at 2.81 (6.31, the eye 0.3 km up) she is a drawing 33 CSS px tall: 2 of 2 flags over half shown: 1 2.8x2.3 px a0.99, 3 2.8x2.3 px a0.99 -> .claude\s57\sig-prod\signal-02-victory.png
+victory: up from screen 3.29 to 3.94 (6.42 to 7.00); at 3.66 (6.52, the eye 0.1 km up) she is a drawing 154 CSS px tall: 4 of 4 flags over half shown: 7 13.0x10.8 px a1.00, 6 13.0x10.8 px a1.00, red pendant 19.4x5.4 px a1.00, SE 13.0x10.8 px a1.00 -> .claude\s57\sig-prod\signal-03-victory.png
+euryalus: up from screen 1.25 to 1.72 (6.04 to 6.10); at 1.53 (6.07, the eye 3 km up) she is a glyph or out of sight: 0 of 2 flags over half shown: 7 2.6x2.2 px a0.11, 2 2.6x2.2 px a0.11 -> .claude\s57\sig-prod\signal-04-euryalus.png
+euryalus: up from screen 1.89 to 2.27 (6.13 to 6.20); at 2.13 (6.17, the eye 1.4 km up) she is a glyph or out of sight: no flag drawn -> .claude\s57\sig-prod\signal-05-euryalus.png
+euryalus: up from screen 2.45 to 3.19 (6.24 to 6.40); at 2.87 (6.33, the eye 0.2 km up) she is a glyph or out of sight: no flag drawn -> .claude\s57\sig-prod\signal-06-euryalus.png
+euryalus: up from screen 3.35 to 3.97 (6.44 to 7.01); at 3.70 (6.53, the eye 0.1 km up) she is a glyph or out of sight: no flag drawn -> .claude\s57\sig-prod\signal-07-euryalus.png
+naiad: up from screen 1.25 to 1.72 (6.04 to 6.10); at 1.53 (6.07, the eye 3 km up) she is a glyph or out of sight: 2 of 2 flags over half shown: 7 2.6x2.2 px a0.59, 2 2.6x2.2 px a0.59 -> .claude\s57\sig-prod\signal-08-naiad.png
+naiad: up from screen 1.89 to 2.27 (6.13 to 6.20); at 2.13 (6.17, the eye 1.4 km up) she is a glyph or out of sight: 0 of 4 flags over half shown: 7 2.6x2.2 px a0.06, 6 2.6x2.2 px a0.06, NE 2.6x2.2 px a0.06, white pendant 4.0x1.1 px a0.06 -> .claude\s57\sig-prod\signal-09-naiad.png
+naiad: up from screen 2.45 to 3.19 (6.24 to 6.40); at 2.87 (6.33, the eye 0.2 km up) she is a glyph or out of sight: no flag drawn -> .claude\s57\sig-prod\signal-10-naiad.png
+naiad: up from screen 3.35 to 3.97 (6.44 to 7.01); at 3.70 (6.53, the eye 0.1 km up) she is a glyph or out of sight: no flag drawn -> .claude\s57\sig-prod\signal-11-naiad.png
+bucentaure: up from screen 6.00 to 6.24 (8.00 to 8.15); at 6.16 (8.10, the eye 2.6 km up) she is a glyph or out of sight: 3 of 3 flags over half shown: white 2.6x2.2 px a0.95, blue 2.6x2.2 px a0.95, red 2.6x2.2 px a0.95 -> .claude\s57\sig-prod\signal-12-bucentaure.png
+the far line in the hero view (p 0.24): 39 silhouettes; 39 over 0.05 shown
+build I8SUWZua4QW4fmoF4SedU at http://127.0.0.1:4180; 1280x720 at 1.5
+the join at scroll 27648.0 px (scene 2's story ends there; 38.40 screens down the page)
+scene 2's last frame at rest (the same to the pixel in two shots 0.4 s apart, after 1 tries)
+scene 2's last frame: scroll 27648.0, scene 3's screens 0 (0: scene 2 draws); back at it from scene 3: 0 pixels differ
+for scale, scene 2's own frame 3 px before its end against its last: 1619 pixels differ (the largest step 165): scene 2's own
+scene 3 at +1 px (its scroll at 0.00139 screens): 0 pixels of the page differ from scene 2's last frame (the largest step 0 of 255)
+scene 3 at +3 px (its scroll at 0.00417 screens): 0 pixels of the page differ from scene 2's last frame (the largest step 0 of 255)
+scene 3 at +40 px (its scroll at 0.05556 screens): 0 pixels of the page differ from scene 2's last frame (the largest step 0 of 255)
+the chart's own pixels, scene 2's last frame against scene 3's at a screen of its join, one clock: 0: 0, 0.001: 0, 0.2: 1, 0.4: 0, 0.6: 0, 0: 1, 0.3: 0, 0.6: 0; scene 2's last frame against itself drawn again, the same way: at most 1
+past the join, where scene 3's director takes the frame up (its first frame, then the camera leaving), the chart's pixels against scene 2's last frame at one clock: 0.6000001: 2, 0.6001: 390, 0.601: 15566, 0.62: 297420, 0.7: 1495387, 1: 2072319
+join exit 0

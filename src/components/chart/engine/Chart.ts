@@ -3,6 +3,7 @@ import {
   LinearSRGBColorSpace,
   type Material,
   Matrix4,
+  type Object3D,
   PerspectiveCamera,
   Scene,
   Texture,
@@ -287,6 +288,30 @@ export class Chart {
     if (objects.length) this.scene.add(...objects);
   }
 
+  /**
+   * Adds a layer to be updated right after another already added (and its
+   * objects): a later scene's layer that reads what `after` laid out this
+   * frame and is read by the layers that follow it (scene 3's drawings,
+   * between scene 2's glyph layout and its glyphs).
+   */
+  addAfter(
+    after: ChartLayer,
+    layer: ChartLayer,
+    ...objects: Parameters<Scene["add"]>
+  ): void {
+    const i = this.layers.indexOf(after);
+    if (i < 0) this.layers.push(layer);
+    else this.layers.splice(i + 1, 0, layer);
+    if (objects.length) this.scene.add(...objects);
+  }
+
+  /** Takes a layer and its objects out again (it is not disposed here). */
+  remove(layer: ChartLayer, ...objects: Parameters<Scene["remove"]>): void {
+    const i = this.layers.indexOf(layer);
+    if (i >= 0) this.layers.splice(i, 1);
+    if (objects.length) this.scene.remove(...objects);
+  }
+
   /** GPU memory a layer holds outside three's own accounting, bytes. */
   addGpuBytes(bytes: number): void {
     this.extraGpuBytes += bytes;
@@ -333,6 +358,23 @@ export class Chart {
 
   setLight(a: LightId, b: LightId, t: number): void {
     this.light.set(a, b, t);
+    this.terrain.applyLight(this.light);
+    this.sky.applyLight(this.light);
+  }
+
+  /**
+   * As `setLight`, with the blend adjusted by the caller before it is
+   * applied: scene 3 sets the sun's own place by its clock there, between
+   * two states' (scenes/03-fleets/light.ts).
+   */
+  setLightWith(
+    a: LightId,
+    b: LightId,
+    t: number,
+    adjust: (light: LightBlend) => void,
+  ): void {
+    this.light.set(a, b, t);
+    adjust(this.light);
     this.terrain.applyLight(this.light);
     this.sky.applyLight(this.light);
   }
@@ -613,6 +655,26 @@ export class Chart {
     this.quality.reset();
   }
 
+  /**
+   * `warm` for objects added to the scene after it (a later scene's
+   * layers, made while this one is on screen): their programs made off the
+   * frame, for this scene as the frames will draw them (three's
+   * `compileAsync` of the object alone against this scene), waited for
+   * without blocking. The objects may stay hidden meanwhile, and must: an
+   * object first drawn before its program is ready makes it there and
+   * then, in one task (the engraved sea's took 1.15 s of a frame of scene
+   * 2's so).
+   */
+  async warmObjects(objects: readonly Object3D[]): Promise<void> {
+    for (const object of objects) {
+      if (this.disposed || this.lost) return;
+      try {
+        await this.renderer.compileAsync(object, this.camera, this.scene);
+      } catch {
+        return;
+      }
+    }
+  }
   /** Forget frame timing after a pause (scroll out of view, hidden tab). */
   pause(): void {
     this.quality.reset();

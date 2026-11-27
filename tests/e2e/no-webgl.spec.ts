@@ -117,6 +117,48 @@ test("without WebGL the scene is its stills, with Boulogne's view from the sea t
   expect(errors).toEqual([]);
 });
 
+test("without WebGL the closing card follows scene 2's end, with nothing of scene 3", async ({
+  page,
+}) => {
+  // Stage A's review, 2.1: scene 2's pin ran on for scene 3's 18 screens,
+  // its night still standing under scene 3's captions with nothing of
+  // scene 3 drawn. Where the chart can't run the pin ends with the scene's
+  // own story, as before scene 3, and scene 3 is not on the page.
+  test.setTimeout(120_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await open(page, "/");
+  await expect(page.locator("#road [data-still=boulogne]")).toBeAttached({
+    timeout: 30_000,
+  });
+  const vh = page.viewportSize()?.height ?? 720;
+  const road = page.locator("#road");
+  const fleets = page.locator("#fleets");
+  const card = page.getByRole("heading", { name: "To be continued" });
+  // The page ends a screen after scene 2's (the card and the credits), not
+  // twenty.
+  const { end, max } = await page.evaluate(() => ({
+    end: window.__roadScroll?.scrollFor(1) ?? Number.NaN,
+    max: document.documentElement.scrollHeight - window.innerHeight,
+  }));
+  expect(Number.isFinite(end)).toBe(true);
+  expect((max - end) / vh).toBeLessThan(1.5);
+
+  // The scene's end: its last still, pinned, the card not up yet.
+  await scrollTo(page, { p: 1 });
+  expect((await road.boundingBox())?.y).toBeCloseTo(0, 0);
+  await expect(card).not.toBeInViewport();
+  await expect(fleets).toBeHidden();
+
+  // A screen and a bit past it: scene 2 scrolls away into the card.
+  await scrollToY(page, end + 1.2 * vh);
+  await page.waitForTimeout(1400);
+  expect((await road.boundingBox())?.y ?? 0).toBeLessThan(-10);
+  await expect(card).toBeInViewport();
+  await expect(fleets).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
 test.describe("on a wide screen", () => {
   test.use({ viewport: { width: 1720, height: 720 }, deviceScaleFactor: 2 });
 

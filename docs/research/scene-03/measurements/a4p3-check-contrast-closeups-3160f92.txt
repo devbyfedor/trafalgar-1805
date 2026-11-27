@@ -1,0 +1,51 @@
+     14.40  chapter 5.03  dateline 5.59  allied 5.55
+     14.45  chapter 5.03  dateline 6.16  allied 6.43
+     14.50  chapter 5.03  dateline 6.07  allied 6.64
+     14.55  chapter 5.03  dateline 6.25  allied 6.28@0.97
+     14.60  chapter 4.97  dateline 6.06  allied 6.00@0.87
+     14.65  chapter 4.96  dateline 6.08  allied 6.27@0.71
+     14.70  chapter 4.96  dateline 6.05  allied 6.00@0.50
+     14.75  chapter 5.10  dateline 6.25  allied 6.28@0.26
+     14.80  chapter 5.69  dateline 5.81
+     14.85  chapter 6.63  dateline 5.98
+     14.90  chapter 7.37  dateline 6.35
+     14.95  chapter 7.49  dateline 6.18
+     15.00  chapter 7.33  dateline 6.46
+     15.05  chapter 7.33  dateline 6.47
+     15.10  chapter 7.60  dateline 5.84
+     15.15  chapter 7.73  dateline 6.25
+     15.20  chapter 7.73  dateline 6.18
+     15.25  chapter 7.48  dateline 6.08
+     15.30  chapter 7.09  dateline 6.08
+     15.35  chapter 6.64  dateline 5.86
+     15.40  chapter 8.33  dateline 5.45  trinidad 5.36@0.38
+     11.80  chapter 4.96  dateline 6.25  british 6.66@0.26
+     12.00  chapter 6.52  dateline 5.82
+     12.20  chapter 5.96  dateline 5.54
+     12.40  chapter 7.95  dateline 5.02  victory 7.50
+     12.60  chapter 7.95  dateline 4.98  victory 7.44
+     12.80  chapter 7.95  dateline 4.98  victory 7.42
+     13.00  chapter 7.71  dateline 7.20  victory 6.99@0.92
+     13.20  chapter 7.09  dateline 5.61
+     13.40  chapter 11.87  dateline 6.89
+     13.60  chapter 6.02  dateline 5.89  allied 6.47@0.50
+     13.80  chapter 4.80  dateline 6.25  allied 6.09
+     15.50  chapter 6.28  dateline 8.34  trinidad 7.60@0.92
+     15.70  chapter 6.28  dateline 8.98  trinidad 7.82
+     15.90  chapter 6.28  dateline 8.98  trinidad 7.84
+     16.10  chapter 6.30  dateline 5.24  trinidad 5.58@0.71
+     16.30  chapter 7.73  dateline 6.16
+     16.50  chapter 7.19  dateline 5.41
+     16.70  chapter 7.97  dateline 5.97  approach 5.95@0.50
+     16.90  chapter 11.73  dateline 6.53  approach 6.57
+     17.10  chapter 6.11  dateline 5.85  approach 6.08
+     17.30  chapter 4.96  dateline 5.96  approach 5.89
+worst per element:
+  chapter                      4.80 at 13.80
+  dateline                     4.98 at 12.60
+  trinidad                     5.36 at 15.40 (opacity 0.38)
+  allied                       5.55 at 14.40
+  approach                     5.89 at 17.30
+  british                      6.66 at 11.80 (opacity 0.26)
+  victory                      6.99 at 13.00 (opacity 0.92)
+below 4.5:1: 0 of 108

@@ -1,0 +1,234 @@
+Session 65 (A6), item 4: scene 3's contrast over the approach at the four sizes (SCENE=fleets contrast.mjs; at 3440x1440 16.4 to 17.35 every 0.05 and the end 17.4 to 18 every 0.01; at the other three 16.4 to 18 every 0.05), on the production build -MlEhMeXgr_DAOVNsIAm9 of e157972 (source 399679f4ffe7), served on 4180 by the main tree's serve; served.mjs OK before each step (the chains' logs first). Each run's rows (the worst of each element at each point; @ its opacity under 1), its worst per element and its count under 4.5:1.
+
+--- the checks' chain (checks/log.txt)
+=== 16:59:26 the card's going on the wheel, 17.2..18 and back, 300 and 800, 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 17:00:01
+=== 17:00:01 the card's going on the wheel, 17.2..18 and back, 300 and 800, 3440x1440@1
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 17:00:41
+=== 17:00:41 contrast, scene 3, 3440x1440@1: the approach 16.4..17.35 every 0.05, the end 17.4..18 every 0.01
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 17e5f3f since, with the same source; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 17:04:09
+=== 17:04:09 contrast, scene 3, 2560x1440@1: the approach 16.4..18 every 0.05
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 17e5f3f since, with the same source; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 17:05:37
+=== 17:05:37 contrast, scene 3, 1920x1080@1: the approach 16.4..18 every 0.05
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 17e5f3f since, with the same source; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 17:07:00
+=== 17:07:00 contrast, scene 3, 1280x720@1.5: the approach 16.4..18 every 0.05
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 17e5f3f since, with the same source; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 17:08:22
+=== 17:08:22 scene 3 whole at 1280x720@1.5 (MODE=scroll FROM=-0.03 TO=0.99 GPU_WINDOW=both), 300 and 800 both ways
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 17e5f3f since, with the same source; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 17:11:10
+OK: http://127.0.0.1:4180 serves build -MlEhMeXgr_DAOVNsIAm9, made from e157972 (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 17e5f3f since, with the same source; pid 4968: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+done 17:11:12
+
+--- 3440x1440 at 1 (checks/contrast-3440.txt)
+     16.40  chapter 7.35  dateline 7.27
+     16.45  chapter 7.22  dateline 7.06
+     16.50  chapter 7.11  dateline 7.28
+     16.55  chapter 7.58  dateline 6.96
+     16.60  chapter 7.82  dateline 6.94
+     16.65  chapter 7.85  dateline 7.05  approach 7.03@0.26
+     16.70  chapter 7.84  dateline 6.64  approach 7.18@0.50
+     16.75  chapter 7.71  dateline 6.92  approach 7.07@0.71
+     16.80  chapter 7.33  dateline 7.37  approach 7.57@0.87
+     16.85  chapter 6.48  dateline 7.17  approach 7.30@0.97
+     16.90  chapter 11.73  dateline 7.13  approach 7.40
+     16.95  chapter 8.62  dateline 7.64  approach 7.75
+     17.00  chapter 6.77  dateline 7.27  approach 7.31
+     17.05  chapter 6.59  dateline 6.94  approach 6.92
+     17.10  chapter 5.93  dateline 7.04  approach 7.15
+     17.15  chapter 5.36  dateline 7.26  approach 7.40
+     17.20  chapter 4.95  dateline 7.07  approach 7.51
+     17.25  chapter 4.80  dateline 6.74  approach 7.28
+     17.30  chapter 4.80  dateline 6.54  approach 7.14
+     17.35  chapter 4.80  dateline 6.83  approach 7.27
+     17.40  chapter 4.79  dateline 6.81  approach 7.06
+     17.41  chapter 4.79  dateline 6.73  approach 7.17
+     17.42  chapter 4.79  dateline 6.94  approach 7.59
+     17.43  chapter 4.79  dateline 7.17  approach 7.71
+     17.44  chapter 4.79  dateline 7.26  approach 7.61
+     17.45  chapter 4.79  dateline 7.05  approach 7.50
+     17.46  chapter 4.79  dateline 6.87  approach 7.29
+     17.47  chapter 4.79  dateline 6.74@0.99  approach 7.26@0.99
+     17.48  chapter 4.74  dateline 6.75@0.99  approach 7.26@0.99
+     17.49  chapter 4.74  dateline 6.94@0.98  approach 7.29@0.98
+     17.50  chapter 4.74  dateline 7.04@0.97  approach 7.49@0.97
+     17.51  chapter 4.73  dateline 6.95@0.95  approach 7.46@0.95
+     17.52  chapter 4.73  dateline 6.74@0.93  approach 7.29@0.93
+     17.53  chapter 4.73  dateline 6.62@0.91  approach 7.07@0.91
+     17.54  chapter 4.73  dateline 6.58@0.89  approach 6.92@0.89
+     17.55  chapter 4.73  dateline 6.62@0.87  approach 6.84@0.87
+     17.56  chapter 4.68  dateline 6.79@0.84  approach 6.96@0.84
+     17.57  chapter 4.68  dateline 6.96@0.81  approach 7.17@0.81
+     17.58  chapter 4.68  dateline 6.96@0.78  approach 7.28@0.78
+     17.59  chapter 4.68  dateline 6.81@0.74  approach 7.27@0.74
+     17.60  chapter 4.68  dateline 6.62@0.71  approach 7.16@0.71
+     17.61  chapter 4.66  dateline 6.61@0.67  approach 7.03@0.67
+     17.62  chapter 4.66  dateline 6.64@0.63  approach 6.93@0.63
+     17.63  chapter 4.66  dateline 6.81@0.59  approach 6.93@0.59
+     17.64  chapter 4.66  dateline 6.94@0.54  approach 7.07@0.54
+     17.65  chapter 4.66  dateline 7.05@0.50  approach 7.27@0.50
+     17.66  chapter 4.66  dateline 7.06@0.46  approach 7.39@0.46
+     17.67  chapter 4.66  dateline 7.04@0.41  approach 7.41@0.41
+     17.68  chapter 4.66  dateline 7.01@0.36  approach 7.39@0.36
+     17.69  chapter 4.66  dateline 6.95@0.31  approach 7.27@0.31
+     17.70  chapter 4.64  dateline 6.97@0.26  approach 7.18@0.26
+     17.71  chapter 4.64  dateline 7.07@0.21  approach 7.26@0.21
+     17.72  chapter 4.59  dateline 7.27@0.16  approach 7.38@0.16
+     17.73  chapter 4.59  dateline 7.49@0.11  approach 7.59@0.11
+     17.74  chapter 4.59  dateline 7.27@0.05  approach 7.72@0.05
+     17.75  chapter 4.58
+     17.76  chapter 4.58
+     17.77  chapter 4.58
+     17.78  chapter 4.58
+     17.79  chapter 4.58
+     17.80  chapter 4.58
+     17.81  chapter 4.58
+     17.82  chapter 4.58
+     17.83  chapter 4.58
+     17.84  chapter 4.57
+     17.85  chapter 4.57
+     17.86  chapter 4.57
+     17.87  chapter 4.52
+     17.88  chapter 4.52
+     17.89  chapter 4.52
+     17.90  chapter 4.52
+     17.91  chapter 4.52
+     17.92  chapter 4.52
+     17.93  chapter 4.52
+     17.94  chapter 4.51
+     17.95  chapter 4.51
+     17.96  chapter 4.51
+     17.97  chapter 4.51
+     17.98  chapter 4.51
+     17.99  chapter 4.51
+     18.00  chapter 4.51
+worst per element:
+  chapter                      4.51 at 17.94
+  dateline                     6.54 at 17.30
+  approach                     6.84 at 17.55 (opacity 0.87)
+below 4.5:1: 0 of 186
+
+--- 2560x1440 at 1 (checks/contrast-2560.txt)
+     16.40  chapter 7.46  dateline 6.29
+     16.45  chapter 7.35  dateline 6.97
+     16.50  chapter 7.22  dateline 6.51
+     16.55  chapter 7.71  dateline 7.27
+     16.60  chapter 7.97  dateline 7.16
+     16.65  chapter 7.99  dateline 6.61  approach 6.93@0.26
+     16.70  chapter 7.99  dateline 6.91  approach 7.27@0.50
+     16.75  chapter 7.84  dateline 6.91  approach 7.36@0.71
+     16.80  chapter 7.46  dateline 7.28  approach 7.50@0.87
+     16.85  chapter 6.50  dateline 7.29  approach 7.64@0.97
+     16.90  chapter 11.73  dateline 7.26  approach 7.61
+     16.95  chapter 7.58  dateline 7.54  approach 7.87
+     17.00  chapter 6.89  dateline 7.14  approach 7.83
+     17.05  chapter 6.71  dateline 6.71  approach 7.14
+     17.10  chapter 6.13  dateline 6.83  approach 7.16
+     17.15  chapter 5.52  dateline 6.83  approach 7.15
+     17.20  chapter 5.12  dateline 6.94  approach 7.50
+     17.25  chapter 4.96  dateline 6.66  approach 7.15
+     17.30  chapter 4.96  dateline 6.29  approach 6.89
+     17.35  chapter 4.96  dateline 6.84  approach 7.20
+     17.40  chapter 4.96  dateline 7.17  approach 7.70
+     17.45  chapter 4.96  dateline 7.38  approach 7.81
+     17.50  chapter 4.89  dateline 6.95@0.97  approach 7.41@0.97
+     17.55  chapter 4.89  dateline 6.70@0.87  approach 7.39@0.87
+     17.60  chapter 4.87  dateline 7.06@0.71  approach 7.28@0.71
+     17.65  chapter 4.80  dateline 6.73@0.50  approach 7.04@0.50
+     17.70  chapter 4.79  dateline 7.07@0.26  approach 7.60@0.26
+     17.75  chapter 4.74
+     17.80  chapter 4.73
+     17.85  chapter 4.68
+     17.90  chapter 4.66
+     17.95  chapter 4.64
+     18.00  chapter 4.58
+worst per element:
+  chapter                      4.58 at 18.00
+  dateline                     6.29 at 17.30
+  approach                     6.89 at 17.30
+below 4.5:1: 0 of 82
+
+--- 1920x1080 at 1 (checks/contrast-1920.txt)
+     16.40  chapter 7.46  dateline 6.36
+     16.45  chapter 7.35  dateline 6.18
+     16.50  chapter 7.19  dateline 5.94
+     16.55  chapter 7.71  dateline 6.54
+     16.60  chapter 7.97  dateline 6.43
+     16.65  chapter 7.99  dateline 5.78  approach 6.06@0.26
+     16.70  chapter 7.97  dateline 6.04  approach 5.97@0.50
+     16.75  chapter 7.82  dateline 6.18  approach 6.75@0.71
+     16.80  chapter 7.44  dateline 6.37  approach 6.27@0.87
+     16.85  chapter 6.50  dateline 6.77  approach 6.79@0.97
+     16.90  chapter 11.73  dateline 6.65  approach 6.57
+     16.95  chapter 7.20  dateline 6.81  approach 6.89
+     17.00  chapter 6.87  dateline 6.40  approach 7.10
+     17.05  chapter 6.71  dateline 5.96  approach 6.46
+     17.10  chapter 6.11  dateline 5.98  approach 6.10
+     17.15  chapter 5.52  dateline 5.93  approach 6.25
+     17.20  chapter 5.05  dateline 6.17  approach 6.37
+     17.25  chapter 4.96  dateline 6.05  approach 6.00
+     17.30  chapter 4.96  dateline 5.96  approach 5.89
+     17.35  chapter 4.96  dateline 6.14  approach 6.19
+     17.40  chapter 4.96  dateline 6.34  approach 6.75
+     17.45  chapter 4.89  dateline 6.06  approach 6.08
+     17.50  chapter 4.89  dateline 6.16@0.97  approach 6.56@0.97
+     17.55  chapter 4.87  dateline 6.34@0.87  approach 6.55@0.87
+     17.60  chapter 4.80  dateline 5.89@0.71  approach 5.91@0.71
+     17.65  chapter 4.80  dateline 5.97@0.50  approach 6.26@0.50
+     17.70  chapter 4.79  dateline 6.06@0.26  approach 5.99@0.26
+     17.75  chapter 4.73
+     17.80  chapter 4.68
+     17.85  chapter 4.66
+     17.90  chapter 4.66
+     17.95  chapter 4.59
+     18.00  chapter 4.58
+worst per element:
+  chapter                      4.58 at 18.00
+  dateline                     5.78 at 16.65
+  approach                     5.89 at 17.30
+below 4.5:1: 0 of 82
+
+--- 1280x720 at 1.5 (checks/contrast-1280.txt)
+     16.40  chapter 7.46  dateline 6.05
+     16.45  chapter 7.35  dateline 5.92
+     16.50  chapter 7.19  dateline 5.41
+     16.55  chapter 7.71  dateline 6.54
+     16.60  chapter 7.97  dateline 6.36
+     16.65  chapter 7.99  dateline 5.77  approach 6.00@0.26
+     16.70  chapter 7.97  dateline 5.97  approach 5.97@0.50
+     16.75  chapter 7.82  dateline 6.18  approach 6.75@0.71
+     16.80  chapter 7.44  dateline 6.35  approach 6.27@0.87
+     16.85  chapter 6.50  dateline 6.69  approach 6.80@0.97
+     16.90  chapter 11.73  dateline 6.53  approach 6.57
+     16.95  chapter 7.23  dateline 6.78  approach 6.89
+     17.00  chapter 6.87  dateline 6.39  approach 7.10
+     17.05  chapter 6.71  dateline 5.95  approach 6.47
+     17.10  chapter 6.11  dateline 5.85  approach 6.09
+     17.15  chapter 5.52  dateline 5.89  approach 6.25
+     17.20  chapter 5.05  dateline 6.16  approach 6.37
+     17.25  chapter 4.96  dateline 6.05  approach 6.00
+     17.30  chapter 4.96  dateline 5.96  approach 5.89
+     17.35  chapter 4.96  dateline 6.07  approach 6.18
+     17.40  chapter 4.96  dateline 6.26  approach 6.75
+     17.45  chapter 4.89  dateline 6.05  approach 6.08
+     17.50  chapter 4.89  dateline 6.15@0.97  approach 6.56@0.97
+     17.55  chapter 4.87  dateline 6.26@0.87  approach 6.55@0.87
+     17.60  chapter 4.80  dateline 5.87@0.71  approach 5.91@0.71
+     17.65  chapter 4.80  dateline 5.96@0.50  approach 6.26@0.50
+     17.70  chapter 4.79  dateline 5.96@0.26  approach 5.99@0.26
+     17.75  chapter 4.73
+     17.80  chapter 4.68
+     17.85  chapter 4.66
+     17.90  chapter 4.66
+     17.95  chapter 4.59
+     18.00  chapter 4.58
+worst per element:
+  chapter                      4.58 at 18.00
+  dateline                     5.41 at 16.50
+  approach                     5.89 at 17.30
+below 4.5:1: 0 of 82

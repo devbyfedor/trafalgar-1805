@@ -1,0 +1,18 @@
+Session 60, item 6: scripts/dev/quality-step.mjs before the change (the build of 409ffdf)
+OK: http://127.0.0.1:4180 serves build EC_H2Ihyt6BKxaUbLB27q, made from 409ffdf (source 5dc72c9ad605, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 3036: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+build EC_H2Ihyt6BKxaUbLB27q at http://127.0.0.1:4180; 1280x720 at 1.5; the step to rung 1 and back
+screen 10.600: 10 ships drawn; the chart's pixel ratio 1.5 -> 1.25 -> 1.5
+  step down: 5 ships showed another drawing, 3 went between drawing and glyph; drawings drawn 9; the large drawing made 1 times (victory: ready true -> true); frames in the 1.5 s after it 79, late 5 (33.3, 50.1, 66.7, 99.8, 33.3 ms); minotaur another drawing, colossus drawing to glyph, dreadnought another drawing, polyphemus another drawing, revenge drawing to glyph, swiftsure-gb another drawing, thunderer another drawing, prince drawing to glyph
+  step up: 5 ships showed another drawing, 3 went between drawing and glyph; drawings drawn 2; the large drawing made 1 times (victory: ready true -> true); frames in the 1.5 s after it 90, late 0; minotaur another drawing, colossus glyph to drawing, dreadnought another drawing, polyphemus another drawing, revenge glyph to drawing, swiftsure-gb another drawing, thunderer another drawing, prince glyph to drawing
+screen 12.675: 3 ships drawn; the chart's pixel ratio 1.5 -> 1.25 -> 1.5
+  step down: 1 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 4; the large drawing made 1 times (victory: ready true -> true); frames in the 1.5 s after it 90, late 0; phoebe another drawing
+  step up: 1 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 2; the large drawing made 1 times (victory: ready true -> true); frames in the 1.5 s after it 90, late 0; phoebe another drawing
+screen 14.100: 17 ships drawn; the chart's pixel ratio 1.5 -> 1.25 -> 1.5
+  step down: 9 ships showed another drawing, 5 went between drawing and glyph; drawings drawn 12; the large drawing made 1 times (santisima-trinidad: ready true -> true); frames in the 1.5 s after it 90, late 0; san-agustin drawing to glyph, san-francisco-de-asis drawing to glyph, principe-de-asturias another drawing, algesiras another drawing, achille-fr another drawing, argonaute another drawing, berwick another drawing, aigle another drawing
+  step up: 9 ships showed another drawing, 5 went between drawing and glyph; drawings drawn 2; the large drawing made 1 times (santisima-trinidad: ready true -> true); frames in the 1.5 s after it 90, late 0; san-agustin glyph to drawing, san-francisco-de-asis glyph to drawing, principe-de-asturias another drawing, algesiras another drawing, achille-fr another drawing, argonaute another drawing, berwick another drawing, aigle another drawing
+screen 15.775: 3 ships drawn; the chart's pixel ratio 1.5 -> 1.25 -> 1.5
+  step down: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 4; the large drawing made 1 times (santisima-trinidad: ready true -> true); frames in the 1.5 s after it 90, late 0
+  step up: 0 ships showed another drawing, 0 went between drawing and glyph; drawings drawn 2; the large drawing made 1 times (santisima-trinidad: ready true -> true); frames in the 1.5 s after it 90, late 0
+
+the layer changed what it shows at a step
+exit 1

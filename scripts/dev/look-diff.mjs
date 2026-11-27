@@ -38,8 +38,17 @@
 // (road-scroll.mjs: Boulogne's interlude lengthened the pin), else by the
 // old linear pin, so a build from before the interlude is its reference.
 // Boulogne's painting is always hidden: near its p it is drawn faintly
-// ahead of the dive (1/255), which is no part of the chart's look.
-import { mkdir, writeFile } from "node:fs/promises";
+// ahead of the dive (1/255), which is no part of the chart's look. So are
+// the closing card (on `main` its top lies over scene 2's last 10vh at p 1;
+// since scene 3 it follows scene 3) and scene 3's stage (its text over
+// scene 2's last frame, unseen at p 1): stage A's review, 2.3.
+// REF2=<dir>: a second take of the reference (REF=1 into another folder),
+// for points whose frame differs from itself shot to shot (scene 2's last,
+// p 1: its lanterns settle a pixel apart, hundreds of pixels in the band of
+// the ships, decisions.md): each point is also held against that noise,
+// the two takes' differing pixels' box (NOISE_MARGIN device px around it,
+// 8), and a point holds if no pixel differs outside it.
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
@@ -61,6 +70,8 @@ const amp = Number(process.env.AMP ?? 8);
 const pages = (process.env.PAGES ?? "road,lab").split(",");
 const only = process.env.P ? process.env.P.split(",").map(Number) : null;
 const withText = process.env.TEXT === "1";
+const ref2Dir = process.env.REF2 ?? null;
+const margin = Number(process.env.NOISE_MARGIN ?? 8);
 
 const OWNER = "1280x720@1.5";
 const sizes = (
@@ -104,12 +115,16 @@ const HIDE = withText
   ? `
 [data-scene-wrapper=dawn] { visibility: hidden !important; }
 [data-scene=road] [data-layer=sea] { visibility: hidden !important; }
+[data-scene=continued] { visibility: hidden !important; }
+[data-scene-wrapper=fleets] { visibility: hidden !important; }
 `
   : `
 [data-scene-wrapper=dawn] { visibility: hidden !important; }
 [data-scene=road] [data-layer=text] { visibility: hidden !important; }
 [data-scene=road] [data-layer=chart] > :not(canvas) { visibility: hidden !important; }
 [data-scene=road] [data-layer=sea] { visibility: hidden !important; }
+[data-scene=continued] { visibility: hidden !important; }
+[data-scene-wrapper=fleets] { visibility: hidden !important; }
 `;
 
 const nameOf = (page, size, p) =>
@@ -123,8 +138,13 @@ async function raw(input) {
   return { data, width: info.width, height: info.height };
 }
 
-/** One frame against its reference; `image` is the amplified difference. */
-async function compare(shot, refFile) {
+/**
+ * One frame against its reference; `image` is the amplified difference,
+ * `differ` the pixels that differ at all and `box` their bounds; with a
+ * noise `box` given, `outside` the differing pixels outside it (`margin`
+ * around it).
+ */
+async function compare(shot, refFile, noise = null) {
   const a = await raw(shot);
   const b = await raw(refFile);
   if (a.width !== b.width || a.height !== b.height)
@@ -137,6 +157,9 @@ async function compare(shot, refFile) {
   let over8 = 0;
   let over24 = 0;
   let max = 0;
+  let differ = 0;
+  let outside = 0;
+  const box = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY, -1, -1];
   for (let i = 0; i < n; i++) {
     const o = i * 3;
     const d = Math.max(
@@ -148,6 +171,24 @@ async function compare(shot, refFile) {
     if (d > 8) over8++;
     if (d > 24) over24++;
     if (d > max) max = d;
+    if (d > 0) {
+      differ++;
+      const x = i % a.width;
+      const y = Math.floor(i / a.width);
+      if (x < box[0]) box[0] = x;
+      if (y < box[1]) box[1] = y;
+      if (x > box[2]) box[2] = x;
+      if (y > box[3]) box[3] = y;
+      if (
+        !noise ||
+        noise[2] < 0 ||
+        x < noise[0] - margin ||
+        y < noise[1] - margin ||
+        x > noise[2] + margin ||
+        y > noise[3] + margin
+      )
+        outside++;
+    }
     const v = Math.min(255, d * amp);
     image[o] = v;
     image[o + 1] = v;
@@ -158,6 +199,9 @@ async function compare(shot, refFile) {
     over8: (over8 / n) * 100,
     over24: (over24 / n) * 100,
     max,
+    differ,
+    box,
+    outside,
     image,
     width: a.width,
     height: a.height,
@@ -181,7 +225,12 @@ async function take(tab, pageName, size, p) {
     console.log(`${name}`);
     return;
   }
-  const r = await compare(shot, refFile);
+  // The reference's own noise at this point: its two takes against each
+  // other (REF2).
+  const noise = ref2Dir
+    ? await compare(await readFile(path.join(ref2Dir, name)), refFile)
+    : null;
+  const r = await compare(shot, refFile, noise ? noise.box : null);
   const row = {
     page: pageName,
     size: size.key,
@@ -190,10 +239,21 @@ async function take(tab, pageName, size, p) {
     over8: r.over8,
     over24: r.over24,
     max: r.max,
+    differ: r.differ,
+    ...(noise
+      ? {
+          noise: {
+            differ: noise.differ,
+            max: noise.max,
+            box: noise.differ ? noise.box : null,
+          },
+          outside: r.outside,
+        }
+      : {}),
   };
   rows.push(row);
   console.log(
-    `${pageName.padEnd(4)} ${size.key.padEnd(12)} p ${p.toFixed(3)} | mean ${r.mean.toFixed(4).padStart(8)} | >8: ${r.over8.toFixed(4).padStart(8)} % | >24: ${r.over24.toFixed(4).padStart(8)} % | max ${String(r.max).padStart(3)}`,
+    `${pageName.padEnd(4)} ${size.key.padEnd(12)} p ${p.toFixed(3)} | mean ${r.mean.toFixed(4).padStart(8)} | >8: ${r.over8.toFixed(4).padStart(8)} % | >24: ${r.over24.toFixed(4).padStart(8)} % | max ${String(r.max).padStart(3)}${noise ? ` | ${r.differ} px differ; the reference's own noise ${noise.differ} px${noise.differ ? ` in x ${noise.box[0]}..${noise.box[2]}, y ${noise.box[1]}..${noise.box[3]}` : ""}; outside it ${r.outside}` : ""}`,
   );
   // The worst few kept in memory for their images.
   kept.push({
@@ -283,5 +343,11 @@ if (!onlyRef) {
   console.log(
     `${rows.length} points, ${differing} differ at all, ${rows.filter((r) => r.over8 > 0).length} by more than 8 levels somewhere; images of the worst ${Math.min(top, differing)} in ${outDir}`,
   );
+  if (ref2Dir) {
+    const out = rows.filter((r) => r.outside > 0);
+    console.log(
+      `held against the reference's own noise (its second take, ${ref2Dir}): ${out.length} of ${rows.length} points differ outside it${out.length ? `: ${out.map((r) => `${r.page} ${r.size} p ${r.p} (${r.outside} px)`).join(", ")}` : ""}`,
+    );
+  }
 }
 if (errors.length) console.log([...new Set(errors)].join("\n"));

@@ -1,0 +1,6 @@
+before the run at 1280x720:
+OK: http://127.0.0.1:4180 serves build Qc4xF7-d8uaxkvJkkl61G, made from cdd9711 (source 2d17602b781b, with the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 14276: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+after the run at 1280x720, before the run at 2560x1440:
+OK: http://127.0.0.1:4180 serves build Qc4xF7-d8uaxkvJkkl61G, made from cdd9711 (source 2d17602b781b, with the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 14276: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+after the run at 2560x1440:
+OK: http://127.0.0.1:4180 serves build Qc4xF7-d8uaxkvJkkl61G, made from cdd9711 (source 2d17602b781b, with the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 14276: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching

@@ -11,7 +11,12 @@ import {
   InterludeScroll,
   type InterludeState,
 } from "../alive/interlude";
-import { HANDOFF_LENGTH } from "../handoff";
+import {
+  FLEETS_JOIN,
+  FLEETS_LENGTH,
+  HANDOFF_LENGTH,
+  roadHandoff,
+} from "../handoff";
 import { dateLineAt, PIN_LENGTH } from "./beats";
 import type { SeaViewHandle, SeaViewProps } from "./boulogne-sea/handle";
 import { buildRoadChoreography, collect, dawnElements } from "./choreography";
@@ -41,6 +46,15 @@ import type { RoadStage } from "./stage";
 const SCROLL = new InterludeScroll(PIN_LENGTH, ROAD_INTERLUDES);
 /** Where Boulogne's painting covers the chart, screens from the interlude's start. */
 const COVERED = coveredSpan(BOULOGNE);
+/**
+ * The pin's whole length, screens: the scene's own scroll and, after it,
+ * scene 3's (its tail), through which the pin holds this scene's last frame
+ * in place for scene 3 to draw on from (scenes/handoff.ts). Where scene 3
+ * can't run (this scene in its stills, or scene 3 failed to start) the tail
+ * is dropped and the pin ends with the scene's own story, as it did before
+ * scene 3 (`roadHandoff.tail`).
+ */
+const pinLength = (tail: number) => SCROLL.length + tail;
 
 /**
  * Scene 2, "The road to Trafalgar": the sea chart, pinned and scrubbed by
@@ -145,6 +159,9 @@ export function Scene02Road() {
           };
           let inLude: InterludeState | null = null;
           const drive = { q: 0 };
+          // The pin's tail for scene 3, until it is dropped (endTail).
+          let tail = FLEETS_LENGTH;
+          roadHandoff.tail = tail;
           // The share of the pin: the scrub's, and once the scrub has
           // settled, the scroll's own exact share. The scrub's tween carries
           // its value rounded to six decimals (gsap-core, _renderPlain), and
@@ -157,13 +174,17 @@ export function Scene02Road() {
             const st = driver.scrollTrigger;
             let q = driver.progress();
             if (st && Math.abs(q - st.progress) < 2e-6) q = st.progress;
-            const screens = q * SCROLL.length;
+            // The scene's own screens, and past its end scene 3's.
+            const pinned = q * pinLength(tail);
+            const screens = Math.min(pinned, SCROLL.length);
+            roadHandoff.screens = Math.max(0, pinned - SCROLL.length);
             inLude = SCROLL.interludeAt(screens, lude);
             seaShare.current =
               inLude && inLude.screens > 0
                 ? seaStillAt(inLude.phase, inLude.t)
                 : 0;
             tl.time(SCROLL.pAt(screens));
+            roadHandoff.p = state.p;
           };
           const driver = gsap.timeline({
             defaults: { ease: "none" },
@@ -171,7 +192,7 @@ export function Scene02Road() {
               id: "road",
               trigger: el,
               start: "top top",
-              end: () => `+=${window.innerHeight * SCROLL.length}`,
+              end: () => `+=${window.innerHeight * pinLength(tail)}`,
               pin: true,
               pinSpacing: true,
               anticipatePin: 1,
@@ -179,7 +200,14 @@ export function Scene02Road() {
               invalidateOnRefresh: true,
               refreshPriority: -1,
               markers: isDebug(),
-              onUpdate: (self) => reportProgress("road", self.progress),
+              onUpdate: (self) =>
+                reportProgress(
+                  "road",
+                  Math.min(
+                    1,
+                    (self.progress * pinLength(tail)) / SCROLL.length,
+                  ),
+                ),
               // A refresh renders the driver at its end and back with its
               // callbacks muted, so the story's timeline, which follows the
               // driver's onUpdate, would stay at its end: scene 1's layers,
@@ -209,6 +237,24 @@ export function Scene02Road() {
               t: number,
             ) => scrollAt(SCROLL.screensForInterlude(id, phase, t)),
           };
+          // Where scene 3 can't run, the pin ends with this scene's story
+          // and the closing card follows its last frame, as before scene 3
+          // (stage A's review, 2.1): no screens of this scene's last frame
+          // standing under scene 3's captions with nothing of scene 3 drawn.
+          // A reader already past the scene's end is put back at it.
+          const endTail = () => {
+            if (tail === 0) return;
+            const past = roadHandoff.screens > 0;
+            tail = 0;
+            roadHandoff.tail = 0;
+            ScrollTrigger.refresh();
+            if (!past) return;
+            const y = scrollAt(SCROLL.length);
+            if (window.__lenis)
+              window.__lenis.scrollTo(y, { immediate: true, force: true });
+            else window.scrollTo(0, y);
+          };
+          roadHandoff.endTail = endTail;
 
           // The date line's text runs with the story.
           const dateline = els.one("[data-el=dateline]");
@@ -282,11 +328,22 @@ export function Scene02Road() {
             stills = true;
             gsap.ticker.add(stillsTick);
             setMode("stills");
+            // Scene 3 can't draw on the chart: it lets go of the stage (the
+            // chart's context is gone, so it touches nothing of it), and the
+            // pin ends with this scene's story.
+            if (roadHandoff.stage) {
+              roadHandoff.stage = null;
+              roadHandoff.onStage?.(null);
+            }
+            endTail();
           };
           let stage: RoadStage | null = null;
           let render: ((time: number) => void) | null = null;
           let unregister = () => {};
           let drawn = -1;
+          // Scene 3's screens last drawn through this stage (NaN: none since
+          // this scene's own frame).
+          let fleetsDrawn = Number.NaN;
           // A new viewport bakes the glyph layout's tables anew, once it
           // has settled (the observer's first call, on the same size, does
           // not).
@@ -373,8 +430,38 @@ export function Scene02Road() {
             // Whether the painting covers the chart, so it isn't drawn.
             let covered = false;
             render = (time: number) => {
-              if (held || stills) return;
+              if (held || stills || roadHandoff.held) return;
               writeDate();
+              // Past the scene's end and the join's first screens (where
+              // this scene's last frame stands, drawn and left as below)
+              // the frame is scene 3's, drawn through this stage from this
+              // scene's last frame on (handoff.ts).
+              const fleets = roadHandoff.takeover;
+              if (fleets && roadHandoff.screens > FLEETS_JOIN) {
+                stepText(null);
+                // While the stage is on screen (the pin holds it through
+                // scene 3's scroll; past the pin's end it goes up under the
+                // closing card, gone a screen after it), and off screen only
+                // while the scrub is still settling: at the page's end
+                // nothing is drawn (stage A's review, 4.3: 60 frames a
+                // second there before). By the pin's own end: `near` is
+                // laid out before the pin's spacing and is off past the
+                // pin's first screen (`backlog.md`, session 63).
+                const pin = driver.scrollTrigger;
+                const onScreen =
+                  !pin || pin.scroll() < pin.end + window.innerHeight;
+                drawing =
+                  (onScreen || roadHandoff.screens !== fleetsDrawn) &&
+                  !document.hidden;
+                if (!drawing) return;
+                fleets.draw(roadHandoff.screens, time);
+                fleetsDrawn = roadHandoff.screens;
+                // Back in this scene, its own frame is drawn again.
+                drawn = -1;
+                return;
+              }
+              fleetsDrawn = Number.NaN;
+              fleets?.near(state.p);
               // Inside an interlude, its camera for the chart and the
               // painting alike (at its very first screen, the chart's own
               // frame at p).
@@ -412,6 +499,9 @@ export function Scene02Road() {
               drawn = state.p;
             };
             gsap.ticker.add(render);
+            // Scene 3 takes the stage up from here (handoff.ts).
+            roadHandoff.stage = s;
+            roadHandoff.onStage?.(s);
             // Boulogne's painting, once the chart is ready and the page idle:
             // its chunk, then its layers in idle slices of their own, well
             // before the reader comes down to Boulogne.
@@ -433,6 +523,9 @@ export function Scene02Road() {
               pin: {
                 base: PIN_LENGTH,
                 length: SCROLL.length,
+                get tail() {
+                  return tail;
+                },
                 interludes: SCROLL.spans.map((span) => ({
                   id: span.spec.id,
                   at: span.spec.at,
@@ -585,6 +678,14 @@ export function Scene02Road() {
             document.removeEventListener("visibilitychange", onVisibility);
             observer.disconnect();
             unregister();
+            // Scene 3 lets go of the stage before it is disposed.
+            if (roadHandoff.stage) {
+              roadHandoff.stage = null;
+              roadHandoff.onStage?.(null);
+            }
+            roadHandoff.screens = 0;
+            roadHandoff.endTail = null;
+            roadHandoff.tail = FLEETS_LENGTH;
             stage?.dispose();
             stage = null;
             canvas.remove();
@@ -657,6 +758,8 @@ declare global {
       pin: {
         base: number;
         length: number;
+        /** Screens the pin runs on after the scene's own, for scene 3 (handoff.ts). */
+        tail: number;
         interludes: {
           id: string;
           at: number;

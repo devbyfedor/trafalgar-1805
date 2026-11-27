@@ -1,0 +1,1175 @@
+import { Vector3 } from "three";
+import type { ChartLayer, FrameInfo } from "@/components/chart";
+import { CameraRig } from "@/components/chart/camera/rig";
+import { worldX, worldY } from "@/components/chart/geo/mercator";
+import { type InterludeView, roadHeads } from "../02-road/director";
+import { BRITISH, COMBINED } from "../02-road/fleets";
+import type { RoadStage } from "../02-road/stage";
+import { FLEETS_LENGTH, type FleetsTakeover } from "../handoff";
+import { COLOUR, FLEETS_BEATS, fleetsClock } from "./beats";
+import { fleetsFlight } from "./camera";
+import { CLOSE_UPS, type CloseUp, closeShare, closeView } from "./closeups";
+import { FarLine } from "./far/FarLine";
+import { morningLight } from "./light";
+import { shipLook } from "./look/catalog";
+import {
+  type FleetPlaces,
+  MORNING,
+  Movements,
+  morningState,
+} from "./movements";
+import { EngravedSea } from "./sea/EngravedSea";
+import { MorningSignals } from "./signals/MorningSignals";
+import { lookRegistry, STAGE, STATES } from "./sprites/keys";
+import { ShipSprites, type SpriteShip } from "./sprites/ShipSprites";
+
+/**
+ * Scene 3's director (docs/scene-03-brief.md; docs/decisions.md, "Scene 3,
+ * A4 part 1"). It has no chart of its own: it draws on scene 2's, through
+ * scene 2's stage, from scene 2's last frame (scenes/handoff.ts). A frame
+ * of scene 3 is scene 2's state at its end (p 1), drawn by scene 2's own
+ * director, with this scene's on top of it:
+ *
+ * - the camera, off scene 2's flight along this scene's (`camera.ts`), as
+ *   an interlude's camera leaves a held point of the flight;
+ * - the fleets on their paths by the story's clock (`movements.ts`,
+ *   `beats.ts`): scene 2's own glyphs moved, the drawings and the water at
+ *   the hulls with them;
+ * - the ships' drawings and the engraved sea, two layers put into the
+ *   chart between scene 2's glyph layout and its glyphs;
+ * - every fleet's gate held open, so the fleets are ships all the way, and
+ *   the combined fleet's last lanterns put out as the day comes;
+ * - (A4 part 2; docs/decisions.md, "Scene 3, A4 part 2") the colour coming
+ *   in by groups on the way down (`beats.ts`, COLOUR); the light of the
+ *   morning by the clock (`light.ts`); the combined fleet's far ships as
+ *   dark silhouettes against the dawn (`far/FarLine.ts`); the morning's
+ *   signals at the flagships' trucks (`signals/MorningSignals.ts`); and
+ *   scene 2's own labels of the fleets, set by this scene in the plan's
+ *   view.
+ *
+ * Through the join (the scroll's first screens, `FLEETS_BEATS.join`) none
+ * of this is on: the frame is scene 2's last, made by the very call scene
+ * 2 makes for it.
+ *
+ * The atlas of the drawings (96 MB of video memory) is asked for only as
+ * the reader nears scene 2's end (`near`), each step of the making in an
+ * idle slice of its own, the storage itself asked for at the head of a
+ * frame (`atHead`) and written a strip a frame in the frame's idle time,
+ * so scene 2's last frames are left alone; a reader who lands in scene 3
+ * gets it made in the scene's own frames.
+ *
+ * The drawings are asked for ahead by the scroll (`plan`): every few
+ * frames, for points of the scroll up to PLAN_AHEAD screens on in the way
+ * the reader is going, with the ships where the clock will have them there
+ * and in the sails of that hour.
+ */
+
+const LATITUDE = 36.15;
+/** A point among the fleets (the sea's strokes are reckoned from it): 6°21′ W, 36°08′ N. */
+const SEA_ORIGIN: readonly [number, number] = [-6.35, 36.13];
+/**
+ * Scene 2's p from which scene 3 makes ready: its last three screens and
+ * a half (the making takes about two seconds and a half, most of it the
+ * atlas's writing: a reader at 800 px a second is three seconds off).
+ */
+export const APPROACH_P = 0.885;
+/**
+ * The plan ahead: the points of the scroll asked for and their spacing,
+ * screens (1.4 screens in all: about a second and a quarter of a reader's
+ * 800 px a second at 1280x720). The first PLAN_FULL points are asked for
+ * whole (both bearings about each ship's, both sizes about hers); the rest
+ * lean, one drawing a ship (`ShipSprites.prefetchAt`): twelve points whole
+ * asked for more than the atlas holds at a size (96 and 48 cells), and the
+ * drawings pushed each other out before they were shown (in a pass at 800
+ * px a second all 873 drawn were given up again, and 31 % of the large
+ * ships' frames showed glyphs). With over PLAN_BUSY drawings waiting only
+ * the whole points are asked for.
+ */
+const PLAN_POINTS = 8;
+const PLAN_FULL = 2;
+const PLAN_STEP = 0.175;
+const PLAN_BUSY = 90;
+/**
+ * The priority of the nearest points' one main drawing a ship (less is
+ * sooner): after a ship's first drawing that shows nothing (-1e5) and a
+ * close-up's glide's (-5e4), before the frame's own second and third
+ * (minus her size, some -40 to -600; `ShipSprites`).
+ */
+const PLAN_FIRST = -3e4;
+/** The stretch of scroll after the join over which the gates open, screens. */
+const GATES_OPEN = 0.5;
+/**
+ * The hours between which the far line's silhouettes go out (`far/
+ * FarLine.ts`): the combined fleet wears from 8.15, and from then its sails
+ * are lit from the British side; by then the camera is up over it, and its
+ * ships are the chart's glyphs.
+ */
+const FAR_UNTIL: readonly [number, number] = [7.9, 8.4];
+/**
+ * The fleets' labels (scene 2's own: "Nelson, 27 sail", "Villeneuve, 33
+ * sail") in scene 3's far views: the heads' ids and the strengths lettered;
+ * the eye's heights between which they come in, world km (the wear is seen
+ * from 2.8 to 3.2 km, the plan from about 5; the low views have none); and
+ * the screens between which they come in and go out, the plan's own (the
+ * camera all but at rest there and the clock standing, so a label keeps its
+ */
+const HEAD_IDS = ["fleet-british", "fleet-combined"] as const;
+const HEAD_COUNTS = ["27 sail", "33 sail"] as const;
+const LABELS_KM: readonly [number, number] = [1.7, 2.5];
+const LABELS_IN: readonly [number, number] = [7.75, 8.05];
+const LABELS_OUT: readonly [number, number] = [9.3, 9.6];
+/**
+ * The bearings the eye looks along (degrees from north, either way)
+ * between which the labels go out: the chart's lettering runs east, so an
+ * eye looking east sees it run up the screen. The plan is seen along 048°
+ * (the labels lie along the British columns' course there); the wear along
+ * 082° to 086° (no labels: `backlog.md`).
+ */
+const LABELS_LOOK: readonly [number, number] = [56, 70];
+/** Real metres a world km at the fleets' latitude. */
+const M_PER_KM = 1000 * Math.cos((LATITUDE * Math.PI) / 180);
+/**
+ * The close-ups' large drawing (`sprites/large.ts`) is asked for this many
+ * screens before the glide in begins, from either side (two seconds and a
+ * quarter of a reader's 800 px a second at 1280x720; the painter takes
+ * about a second for it and the upload some frames), and let go beyond.
+ * Between the two close-ups, which lie nearer each other than twice this,
+ * it is the one the reader is going toward. And the close-up's ship keeps
+ * her own-bearing drawing (`ShipSprites.focus`) from this many screens
+ * before the glide to as many after it.
+ */
+const LARGE_LEAD = 2.5;
+const FOCUS_LEAD = 0.5;
+/** And one drawing of every ship its closest frame shows is asked for from this many screens before the glide (a second and a quarter of a reader's 800 px a second). */
+const CLOSE_LEAD = 1.4;
+/** Their place among the painters' work, as a point of the plan (1000 a point, the frame's own at 0 and below). */
+const CLOSE_RANK = -50;
+/**
+ * And the flight's own views on its way to a close-up's rest and from it,
+ * at these screens before the glide begins and after it ends (the way the
+ * reader is coming from, then the way he will leave by): one drawing of
+ * every ship each shows, with the closest frame's (session 60). Round the
+ * Santísima Trinidad's bow the eye's bearing from each ship about her turns
+ * a quarter in a fifth of a second at 800 px a second, and her neighbours
+ * (the Héros, the San Agustín, the San Leandro, the San Francisco de Asís)
+ * stood as their glyphs for up to 0.37 s, waiting for drawings nobody had
+ * asked for before they were in the frame.
+ */
+const WAY_STEPS: readonly number[] = [0.05, 0.12, 0.19, 0.26, 0.33, 0.4, 0.47];
+
+interface WayView {
+  eye: Vector3;
+  target: Vector3;
+  fov: number;
+}
+/** (No allocation a frame.) */
+const NO_WAY: readonly WayView[] = [];
+/** The plan runs every frame within this many screens of a close-up's glide (its reach ahead is twice that for the points asked whole). */
+const GLIDE_NEAR = 0.4;
+const NO_HANDOVER = (): number => 0;
+const NO_TRAIL = new Float64Array(0);
+
+const smooth = (a: number, b: number, x: number): number => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** How far the ships' colour has come in at a screen of the scroll (`beats.ts`, COLOUR). */
+const colourStage = (screens: number): number =>
+  screens < COLOUR.hulls
+    ? STAGE.ink
+    : screens < COLOUR.flags
+      ? STAGE.noFlags
+      : STAGE.full;
+
+/**
+ * A layer of scene 3's in scene 2's chart: updated only while scene 3
+ * draws. A lost context's return reaches the layer whether or not scene 3
+ * draws (the chart calls it on the layers it holds, these gates; stage A's
+ * review, 3.1: without it the drawings' layer went on reading its atlas
+ * from the dead context and the large ships vanished until a reload).
+ */
+class Gated implements ChartLayer {
+  on = false;
+  constructor(private readonly inner: ChartLayer) {}
+  update(frame: FrameInfo): void {
+    if (this.on) this.inner.update(frame);
+  }
+  restore(): void {
+    this.inner.restore?.();
+  }
+  dispose(): void {
+    this.inner.dispose();
+  }
+}
+
+/** Set from the page's address by measurements, held there to what a page can bear (Scene03Fleets.tsx; stage A's review, 3.4). */
+export interface FleetsOptions {
+  /** The painters (2; 1 to 4 from the address). */
+  workers?: number;
+  /** The atlas's layers (7; 1 to 8 from the address). */
+  layers?: number;
+  /** The uploads' slice of a frame, ms (3; 0.5 to 8 from the address). */
+  uploadMs?: number;
+  /** Without the engraved sea (a measurement). */
+  noSea?: boolean;
+  /** Without the plan ahead (a measurement: what it is worth). */
+  noPlan?: boolean;
+  /** A measurement: scene 2's p from which the layers are made (over 1: never before the join, so scene 2's frames are its own alone). */
+  approach?: number;
+  /** A check: parts of scene 3's own left out, by bits (1 the ships' places, 2 the layers, 4 the labels' hiding, 8 the camera). */
+  skip?: number;
+}
+
+/** How far the making of the layers has come. */
+type Made = "none" | "making" | "made";
+
+export class FleetsDirector implements FleetsTakeover {
+  readonly moves = new Movements();
+  readonly rig: CameraRig;
+  /** The drawings' layer and the sea, once made. */
+  sprites: ShipSprites | null = null;
+  sea: EngravedSea | null = null;
+  /** The enemy on the horizon against the light, once made. */
+  far: FarLine | null = null;
+  /** The morning's signals at the flagships' trucks, once made. */
+  signals: MorningSignals | null = null;
+  /** The ships in the drawings' order (scene 2's dawn order). */
+  readonly ships: SpriteShip[] = [];
+  /** Each ship's mark among scene 2's fleet glyphs. */
+  readonly marks: Int32Array;
+  /** This frame: the scroll's screen, the clock, whether scene 3's own is on (past the join). */
+  screens = 0;
+  clock: number = MORNING.from;
+  active = false;
+  /** How long the atlas's writing took in idle slices, ms (0 if the layer wrote it in its frames). */
+  primeMs = 0;
+  /** The making's steps as they went, each the main thread's ms in its own task and the page's clock at its end (checks). */
+  readonly makeSteps: [string, number, number][] = [];
+  /** After each frame drawn (the checks' recorder). */
+  onFrame: (() => void) | null = null;
+
+  private made: Made = "none";
+  private primed = false;
+  private disposed = false;
+  private spritesGate: Gated | null = null;
+  private seaGate: Gated | null = null;
+  private farGate: Gated | null = null;
+  private signalsGate: Gated | null = null;
+  private veil: Float32Array | null = null;
+  private readonly places: FleetPlaces;
+  private readonly aheadPlaces: FleetPlaces;
+  private readonly aheadX: Float64Array;
+  private readonly aheadY: Float64Array;
+  private readonly aheadState: Int32Array;
+  /** Each ship's own minute for a change of sails, 0 to 1 (the same every load). */
+  private readonly spread: number[];
+  private readonly view: InterludeView = {
+    eye: new Vector3(),
+    target: new Vector3(),
+    fov: 40,
+    marks: 1,
+  };
+  private readonly aheadEye = new Vector3();
+  private readonly aheadTarget = new Vector3();
+  private placedClock = Number.NaN;
+  private placedStage = -1;
+  /** Each fleet's ships of the line (the ships' indices), and its label's strengths' shares (the one lettered). */
+  private readonly lineShips: [number[], number[]] = [[], []];
+  private readonly headCounts: Float64Array[] = [];
+  /** Scene 3's own is set on scene 2's layers (the gates, the lanterns, the labels). */
+  private labelsOut = false;
+  private lastScreens = 0;
+  private dir = 1;
+  private frameNo = 0;
+  /**
+   * The close-ups (`closeups.ts`): each ship's index, her anchor and head
+   * while the clock stands at 11.00 (world km, degrees), the hour's and the
+   * colour's code she shows then, and the closest frame's eye, target and
+   * lens, for which her large drawing is made.
+   */
+  readonly closes: {
+    spec: CloseUp;
+    index: number;
+    x: number;
+    y: number;
+    heading: number;
+    state: number;
+    eye: Vector3;
+    target: Vector3;
+    fov: number;
+    /** The eye where the flight rests about the close-up. */
+    restEye: Vector3;
+    /** Every ship while the clock stands there (world km, degrees) and the code she shows. */
+    xs: Float64Array;
+    ys: Float64Array;
+    headings: Float64Array;
+    states: Int32Array;
+    /** The flight's views on its way to her rest and from it (WAY_STEPS). */
+    before: WayView[];
+    after: WayView[];
+  }[] = [];
+  private focused = -1;
+
+  constructor(
+    private readonly stage: RoadStage,
+    private readonly options: FleetsOptions = {},
+  ) {
+    const moves = this.moves;
+    this.approach = options.approach ?? APPROACH_P;
+    this.rig = new CameraRig(fleetsFlight(moves));
+    const n = moves.ids.length;
+    this.places = moves.places();
+    this.aheadPlaces = moves.places();
+    this.aheadX = new Float64Array(n);
+    this.aheadY = new Float64Array(n);
+    this.aheadState = new Int32Array(n);
+    const order = [...BRITISH, ...COMBINED];
+    this.marks = Int32Array.from(moves.ships, (ship) => order.indexOf(ship));
+    this.spread = moves.ids.map((_, i) => {
+      const x = Math.sin((i + 1) * 12.9898) * 43758.5453;
+      return x - Math.floor(x);
+    });
+    moves.ships.forEach((ship, i) => {
+      if (ship.group !== "frigates")
+        this.lineShips[ship.side === "british" ? 0 : 1].push(i);
+    });
+    const heads = roadHeads();
+    HEAD_IDS.forEach((id, f) => {
+      const counts = heads.find((spec) => spec.id === id)?.counts ?? [];
+      const at = counts.indexOf(HEAD_COUNTS[f]);
+      if (at < 0)
+        throw new Error(`scene 3: the label ${id} has no "${HEAD_COUNTS[f]}"`);
+      const shares = new Float64Array(counts.length);
+      shares[at] = 1;
+      this.headCounts.push(shares);
+    });
+    moves.at(MORNING.from, this.places);
+    moves.ids.forEach((id, i) => {
+      this.ships.push({
+        id,
+        x: worldX(this.places.lon[i]),
+        y: worldY(this.places.lat[i]),
+        heading: this.places.heading[i],
+        // The Thémis, a 12-pounder frigate 0.9 of the French type's length.
+        scale: id === "themis" ? 0.9 : 1,
+      });
+    });
+    for (const spec of CLOSE_UPS) {
+      const index = moves.ids.indexOf(spec.ship);
+      if (index < 0) throw new Error(`scene 3: no ship ${spec.ship}`);
+      const middle = (spec.span[1] + spec.span[2]) / 2;
+      const clock = fleetsClock(middle);
+      moves.at(clock, this.aheadPlaces);
+      const close = {
+        spec,
+        index,
+        x: worldX(this.aheadPlaces.lon[index]),
+        y: worldY(this.aheadPlaces.lat[index]),
+        heading: this.aheadPlaces.heading[index],
+        state:
+          STATES.indexOf(morningState(clock, this.spread[index])) +
+          4 * STAGE.full,
+        eye: new Vector3(),
+        target: new Vector3(),
+        fov: 40,
+        restEye: new Vector3(),
+        xs: Float64Array.from(this.aheadPlaces.lon, worldX),
+        ys: Float64Array.from(this.aheadPlaces.lat, worldY),
+        headings: Float64Array.from(this.aheadPlaces.heading),
+        states: Int32Array.from(
+          this.spread,
+          (share) =>
+            STATES.indexOf(morningState(clock, share)) + 4 * STAGE.full,
+        ),
+        before: [] as WayView[],
+        after: [] as WayView[],
+      };
+      this.closes.push(close);
+      close.fov = this.viewAt(middle, close.eye, close.target);
+      for (const off of WAY_STEPS)
+        for (const [list, at] of [
+          [close.before, spec.span[0] - off],
+          [close.after, spec.span[3] + off],
+        ] as const) {
+          const way: WayView = {
+            eye: new Vector3(),
+            target: new Vector3(),
+            fov: 40,
+          };
+          way.fov = this.viewAt(at, way.eye, way.target);
+          list.push(way);
+        }
+      // (The flight's own pose there, without the glide in.)
+      this.rig.evaluate(
+        middle / FLEETS_LENGTH,
+        close.restEye,
+        this.aheadTarget,
+      );
+    }
+  }
+
+  /**
+   * The camera at a screen of the scroll: the flight's, and through a
+   * close-up the glide in to her head laid over it (`closeups.ts`). Writes
+   * the eye and the target, world km; returns the lens, degrees.
+   */
+  viewAt(screens: number, eye: Vector3, target: Vector3): number {
+    let fov = this.rig.evaluate(screens / FLEETS_LENGTH, eye, target);
+    for (let k = 0; k < this.closes.length; k++) {
+      const c = this.closes[k];
+      const e = closeShare(c.spec, screens);
+      if (e > 0)
+        fov = closeView(
+          c.spec,
+          e,
+          c.x,
+          c.y,
+          c.heading,
+          M_PER_KM,
+          fov,
+          eye,
+          target,
+        );
+    }
+    return fov;
+  }
+
+  /**
+   * The close-ups' large drawing and their ships' own-bearing drawings, by
+   * the scroll: the large drawing of the close-up the reader is in or going
+   * toward is asked for LARGE_LEAD screens ahead, kept while he is within
+   * that of it, and let go beyond (the drawings' layer lets go of one that
+   * has not been wanted for a second and a half).
+   */
+  private closeUps(sprites: ShipSprites): void {
+    const s = this.screens;
+    let pick = -1;
+    let focus = -1;
+    for (let k = 0; k < this.closes.length; k++) {
+      const [from, , , to] = this.closes[k].spec.span;
+      if (s >= from - FOCUS_LEAD && s <= to + FOCUS_LEAD) focus = k;
+      if (s < from - LARGE_LEAD || s > to + LARGE_LEAD) continue;
+      if (s >= from && s <= to) {
+        pick = k;
+        break;
+      }
+      // Ahead of the reader rather than behind him; else the nearer.
+      const ahead = this.dir > 0 ? from > s : to < s;
+      if (pick < 0 || ahead) pick = k;
+    }
+    if (pick >= 0) {
+      const c = this.closes[pick];
+      // Her atlas drawings at the pose the flight rests in, too: she has
+      // her drawing whenever the camera comes there.
+      sprites.prefetchShipAt(
+        c.index,
+        c.restEye,
+        40,
+        c.x,
+        c.y,
+        c.heading,
+        c.state,
+      );
+      sprites.wantLarge(
+        c.index,
+        c.eye,
+        c.target,
+        c.fov,
+        c.x,
+        c.y,
+        c.heading,
+        c.state,
+      );
+      // And, nearer the glide, one drawing of every ship the closest frame
+      // shows, as it shows her (of the third size at the largest): its
+      // long lens draws ships two and three kilometres off large enough
+      // for a drawing within a second, faster than the painters can follow
+      // every size on the way, and the drawings' layer shows a ship with
+      // nothing of her view ready the nearest drawing of hers it has
+      // (`ShipSprites.nearOf`). Every frame: a drawing asked for less often
+      // is given up between the askings.
+      const [from, , , to] = c.spec.span;
+      if (s >= from - CLOSE_LEAD && s <= to + CLOSE_LEAD) {
+        sprites.prefetchAt(
+          c.eye,
+          c.target,
+          c.fov,
+          // (Before the frame's own drawings, not after them as the plan's
+          // are: asked for as the plan's they waited behind every frame's
+          // for the whole of the allied line's pass and were not drawn.)
+          CLOSE_RANK,
+          c.xs,
+          c.ys,
+          c.headings,
+          c.states,
+          true,
+          2,
+        );
+        // And the flight's way to her rest, or from it, as the reader goes
+        // (every other frame: a drawing the plan asked for is kept four).
+        const way =
+          (this.frameNo & 1) === 1
+            ? NO_WAY
+            : this.dir > 0
+              ? s < from
+                ? c.before
+                : c.after
+              : s > to
+                ? c.after
+                : c.before;
+        for (let k = 0; k < way.length; k++)
+          sprites.prefetchAt(
+            way[k].eye,
+            way[k].target,
+            way[k].fov,
+            CLOSE_RANK,
+            c.xs,
+            c.ys,
+            c.headings,
+            c.states,
+            true,
+            2,
+          );
+      }
+    }
+    const ship = focus >= 0 ? this.closes[focus].index : -1;
+    if (ship !== this.focused) {
+      if (ship >= 0) sprites.focus(ship);
+      else sprites.unfocus();
+      this.focused = ship;
+    }
+  }
+
+  /**
+   * What the making has for the head of a frame, before the frame's
+   * drawing, one a frame: there the GPU's side has done the last frame and
+   * has nothing waiting, so a call that waits for it (`SpriteAtlas.ask`,
+   * the GL's answer) does not wait long. Both frame loops run it (`near`,
+   * `draw`).
+   */
+  private readonly heads: { work: () => void; done: () => void }[] = [];
+  private head(): void {
+    const next = this.heads.shift();
+    if (!next) return;
+    next.work();
+    next.done();
+  }
+  private atHead(work: () => void): Promise<void> {
+    return new Promise((done) => {
+      this.heads.push({ work, done });
+    });
+  }
+
+  /** Scene 2 draws its own frame at p: scene 3's layers stand by, and are made as the reader nears. */
+  near(p: number): void {
+    this.head();
+    if (this.active) this.setActive(false);
+    if (this.labelsOut) this.handBack();
+    if (p >= this.approach && this.made === "none") void this.make(true);
+  }
+
+  /** Scene 3's frame at a screen of its scroll. */
+  draw(screens: number, time: number): void {
+    if (this.disposed) return;
+    this.head();
+    this.frameNo++;
+    this.screens = screens;
+    this.clock = fleetsClock(screens);
+    // A reader who landed here: the layers made in these frames.
+    if (this.made === "none") void this.make(false);
+    const own = screens > FLEETS_BEATS.join[1];
+    const skip = this.options.skip ?? 0;
+    this.setActive(own && this.made === "made" && !(skip & 2));
+    if (Math.abs(screens - this.lastScreens) > 1e-6)
+      this.dir = screens > this.lastScreens ? 1 : -1;
+    this.lastScreens = screens;
+    if (own) {
+      this.view.fov = this.viewAt(screens, this.view.eye, this.view.target);
+      // (Every frame about a close-up's glide: there the plan asks, beside
+      // the glide's end, for what the scroll's own next points show, and a
+      // drawing asked for every third frame is given up between askings.)
+      if (!this.options.noPlan && (this.frameNo % 3 === 0 || this.byGlide()))
+        this.plan();
+      if (this.sprites && this.made === "made") this.closeUps(this.sprites);
+    }
+    this.stage.draw(
+      1,
+      time,
+      own && !(skip & 8) ? this.view : undefined,
+      this.before,
+    );
+    this.onFrame?.();
+  }
+
+  /** Scene 3's own, set over scene 2's state at its end, before the frame is drawn. */
+  private readonly before = (): void => {
+    const s = this.screens;
+    const join = FLEETS_BEATS.join[1];
+    const { fleets, layout, lanterns, heads } = this.stage.handoff;
+    const own = s > join;
+    // Through the join the frame is scene 2's own, by its own tables.
+    layout.gateFloor = own ? smooth(join, join + GATES_OPEN, s) : 0;
+    lanterns.dim = own ? 1 - smooth(join, FLEETS_BEATS.dawn[1] - 0.6, s) : 1;
+    // The fleets' labels have given way to the ships in scene 2's last
+    // frame, by the layout's gates. While scene 3 draws they are its own:
+    // they go with the fleets and show by the view alone (below), never by
+    // the gates, which scene 3 holds open.
+    if (own !== this.labelsOut && !((this.options.skip ?? 0) & 4)) {
+      this.labelsOut = own;
+      heads.setHandover(own ? NO_HANDOVER : this.roadHandover);
+    }
+    if (!own) return;
+    // Scene 3's views are not in scene 2's baked tables: each frame is laid
+    // out from itself, the tables of scene 2's last frame given up evenly
+    // over the join's first stretch (in one frame, every ship's size
+    // stepped).
+    const release = smooth(join, join + GATES_OPEN, s);
+    layout.release = release;
+    if (release >= 1) layout.setProgress(Number.NaN);
+    const clock = this.clock;
+    const places = this.places;
+    // The colour by groups on the way down: the sea's wash by the scroll,
+    // the ships' paint and then their flags each from its screen, crossed
+    // by the drawings' layer as a change of the hour is.
+    const stage = colourStage(s);
+    if (clock !== this.placedClock || stage !== this.placedStage) {
+      this.placedClock = clock;
+      this.placedStage = stage;
+      this.moves.at(clock, places);
+      const sprites = this.sprites;
+      const sea = this.sea;
+      for (let i = 0; i < this.ships.length; i++) {
+        const sh = this.ships[i];
+        sh.x = worldX(places.lon[i]);
+        sh.y = worldY(places.lat[i]);
+        sh.heading = places.heading[i];
+        if (sprites) {
+          sprites.place(i, sh.x, sh.y, sh.heading);
+          sprites.setShipState(i, morningState(clock, this.spread[i]), stage);
+        }
+        sea?.place(i, sh.x, sh.y, sh.heading);
+      }
+    }
+    // Scene 2's director has just set every ship at her dawn place: on to
+    // where the clock has her (at 6.00 the same place, to the bit).
+    if (clock > MORNING.from && !((this.options.skip ?? 0) & 1))
+      for (let i = 0; i < this.ships.length; i++) {
+        const sh = this.ships[i];
+        // (The glyphs' headings are in radians.)
+        if (this.marks[i] >= 0)
+          fleets.place(this.marks[i], sh.x, sh.y, (sh.heading * Math.PI) / 180);
+      }
+    // The fleets' labels in the far views (the rise over the wear, the
+    // plan): each by the middle of its ships of the line where the clock
+    // has them, as far as the eye is high over them; placed, kept clear of
+    // the ships and judged by the chart under them by scene 2's own rules
+    // (lettering/HeadLabels.ts).
+    if (!((this.options.skip ?? 0) & 4)) {
+      // (The chart's lettering runs east: seen by an eye that looks east
+      // it would run up the screen, so it shows only as far as the eye
+      // looks north of that.)
+      const { eye, target } = this.view;
+      const looks = Math.abs(
+        (Math.atan2(target.x - eye.x, target.y - eye.y) * 180) / Math.PI,
+      );
+      const far =
+        smooth(LABELS_IN[0], LABELS_IN[1], s) *
+        (1 - smooth(LABELS_OUT[0], LABELS_OUT[1], s)) *
+        smooth(LABELS_KM[0], LABELS_KM[1], eye.z) *
+        (1 - smooth(LABELS_LOOK[0], LABELS_LOOK[1], looks));
+      for (let f = 0; f < 2; f++) {
+        const line = this.lineShips[f];
+        let x = 0;
+        let y = 0;
+        for (let k = 0; k < line.length; k++) {
+          x += this.ships[line[k]].x;
+          y += this.ships[line[k]].y;
+        }
+        heads.set(
+          HEAD_IDS[f],
+          x / line.length,
+          y / line.length,
+          NO_TRAIL,
+          0,
+          far,
+          this.headCounts[f],
+        );
+      }
+    }
+    // The light of the morning by the clock: the dawn's held to 6.50 as the
+    // join has the sun, then the computed sun, the sky and the sea through
+    // the morning's to the forenoon's (`light.ts`).
+    morningLight(this.stage.chart, clock);
+    // The enemy on the horizon against the light, until the fleet wears.
+    if (this.far)
+      this.far.strength = 1 - smooth(FAR_UNTIL[0], FAR_UNTIL[1], clock);
+    // The signals by the scroll; their flags stream as the drawings' do
+    // (the wind to 100° at dawn, to 70° with the forenoon's sails).
+    if (this.signals) {
+      this.signals.screens = s;
+      this.signals.windTo = 100 - 30 * smooth(6.92, 7.42, clock);
+    }
+    // The swell's phase is the scroll, in screens.
+    if (this.sea) {
+      this.sea.phase = s;
+      this.sea.colour = smooth(COLOUR.sea[0], COLOUR.sea[1], s);
+    }
+  };
+
+  /**
+   * The plan of the drawings: what the scroll's next stretch will show,
+   * asked for now, nearest first, in the way the reader is going, and one
+   * point behind.
+   */
+  private plan(): void {
+    const sprites = this.sprites;
+    if (!sprites || this.made !== "made") return;
+    const busy = sprites.stats.queued > PLAN_BUSY;
+    for (let k = 1; k <= PLAN_POINTS + 1; k++) {
+      const back = k > PLAN_POINTS;
+      if (busy && k > PLAN_FULL) break;
+      const s = this.screens + (back ? -this.dir : this.dir * k) * PLAN_STEP;
+      if (s <= FLEETS_BEATS.join[1] || s > FLEETS_LENGTH) continue;
+      const clock = fleetsClock(s);
+      const places = this.aheadPlaces;
+      this.moves.at(clock, places);
+      // (The hour and the colour's stage there, one code: `setShipState`.)
+      const stage = 4 * colourStage(s);
+      for (let i = 0; i < this.ships.length; i++) {
+        this.aheadX[i] = worldX(places.lon[i]);
+        this.aheadY[i] = worldY(places.lat[i]);
+        this.aheadState[i] =
+          STATES.indexOf(morningState(clock, this.spread[i])) + stage;
+      }
+      // A point within a close-up's glide is asked for as the glide's end
+      // in the way the reader is going (the closest frame going in, the
+      // rest going out): through the glide every ship in the view changes
+      // her size sevenfold, and a drawing asked for at each size on the way
+      // (2,001 in the review's pass at 300 px a second, the workers behind
+      // through most of it) is wanted for a few frames only.
+      let at = s;
+      for (let c = 0; c < this.closes.length; c++) {
+        const [in0, in1, out0, out1] = this.closes[c].spec.span;
+        if (s > in0 && s < in1) at = this.dir > 0 ? in1 : in0;
+        else if (s > out0 && s < out1) at = this.dir > 0 ? out1 : out0;
+      }
+      const fov = this.viewAt(at, this.aheadEye, this.aheadTarget);
+      sprites.prefetchAt(
+        this.aheadEye,
+        this.aheadTarget,
+        fov,
+        k,
+        this.aheadX,
+        this.aheadY,
+        places.heading,
+        this.aheadState,
+        k > PLAN_FULL,
+      );
+      // And the nearest points' one main drawing of each ship, before the
+      // frame's own second and third (session 60): at 800 px a second the
+      // eye rounds the Santísima Trinidad's bow in a fifth of a second and
+      // a ship comes into the frame by its near edge already large on the
+      // way back, so only a drawing asked for before she is in the frame
+      // shows in time, and the frame's own asking of four drawings a ship
+      // kept the plan's behind it.
+      if (k <= PLAN_FULL)
+        sprites.prefetchAt(
+          this.aheadEye,
+          this.aheadTarget,
+          fov,
+          k,
+          this.aheadX,
+          this.aheadY,
+          places.heading,
+          this.aheadState,
+          true,
+          3,
+          true,
+          PLAN_FIRST + 1000 * k,
+        );
+      // And, for a point within a glide, one drawing of every ship the
+      // scroll's own view there shows (of the third size at the largest),
+      // before the frame's own second and third of each ship: the glide's
+      // end has a narrow lens, and the ships seen only while the lens is
+      // still wide (the Santísima Trinidad's neighbours as the eye comes
+      // round her bow into the glide) were asked for by nobody until they
+      // were on screen; with the drawings' layer's nearest drawing
+      // (`ShipSprites.nearOf`) one of theirs is enough to show.
+      if (at !== s && k <= PLAN_FULL + 1) {
+        const own = this.viewAt(s, this.aheadEye, this.aheadTarget);
+        sprites.prefetchAt(
+          this.aheadEye,
+          this.aheadTarget,
+          own,
+          k,
+          this.aheadX,
+          this.aheadY,
+          places.heading,
+          this.aheadState,
+          true,
+          2,
+          true,
+        );
+      }
+    }
+  }
+
+  /** Is the scroll within a close-up's glide, or within GLIDE_NEAR screens of one? */
+  private byGlide(): boolean {
+    const s = this.screens;
+    for (let c = 0; c < this.closes.length; c++) {
+      const [in0, in1, out0, out1] = this.closes[c].spec.span;
+      if (
+        (s > in0 - GLIDE_NEAR && s < in1 + GLIDE_NEAR) ||
+        (s > out0 - GLIDE_NEAR && s < out1 + GLIDE_NEAR)
+      )
+        return true;
+    }
+    return false;
+  }
+
+  /** Scene 3's layers on (its own frames) or standing by (scene 2's frames, and the join). */
+  private setActive(on: boolean): void {
+    if (on === this.active) return;
+    this.active = on;
+    const { fleets } = this.stage.handoff;
+    if (this.spritesGate) this.spritesGate.on = on;
+    if (this.seaGate) this.seaGate.on = on;
+    if (this.farGate) this.farGate.on = on;
+    if (!on && this.far) this.far.mesh.visible = false;
+    if (this.signalsGate) this.signalsGate.on = on;
+    if (!on && this.signals) this.signals.mesh.visible = false;
+    if (this.sprites) {
+      this.sprites.mesh.visible = on;
+      fleets.veil = on ? this.veil : null;
+    }
+    if (!on) {
+      if (this.sea) {
+        this.sea.surface.visible = false;
+        this.sea.hulls.visible = false;
+      }
+      this.placedClock = Number.NaN;
+      this.placedStage = -1;
+      // The close-ups' large drawing let go with the scene: the layer lets
+      // it go only in its own frames, which stop here, and a reader who left
+      // by a jump from near a close-up kept its tens of megabytes on the
+      // GPU until he came back (stage A's review, 3.6). It is asked for
+      // again within LARGE_LEAD of a close-up.
+      this.sprites?.releaseLarge();
+    }
+  }
+
+  /** Scene 2's own again: what scene 3 set on its layers is taken back. */
+  private handBack(): void {
+    const { layout, lanterns, heads } = this.stage.handoff;
+    layout.gateFloor = 0;
+    layout.release = 0;
+    lanterns.dim = 1;
+    heads.setHandover(this.roadHandover);
+    this.labelsOut = false;
+  }
+
+  /**
+   * Scene 2's own rule for the fleets' labels, as its stage sets it
+   * (02-road/stage.ts, `heads.setHandover`): each gives way to its ships of
+   * the line as the layout's gate lets them in. Given back to the labels
+   * whenever scene 2 draws.
+   */
+  private readonly roadHandover = (id: string): number => {
+    const { layout } = this.stage.handoff;
+    return id === HEAD_IDS[0]
+      ? layout.gateShown(0)
+      : id === HEAD_IDS[1]
+        ? layout.gateShown(1)
+        : 0;
+  };
+
+  /**
+   * Makes the drawings' layer and the sea and puts them into scene 2's
+   * chart. `idle`: each step in an idle slice of its own, and the atlas
+   * written in idle slices (the reader is still in scene 2); otherwise a
+   * step a frame, and the layer writes the atlas in its own frames.
+   */
+  private async make(idle: boolean): Promise<void> {
+    if (this.made !== "none") return;
+    this.made = "making";
+    const pause = () =>
+      new Promise<void>((resolve) => {
+        if (idle && "requestIdleCallback" in window)
+          window.requestIdleCallback(() => resolve(), { timeout: 400 });
+        else requestAnimationFrame(() => resolve());
+      });
+    // An idle slice just after a frame's drawing, so that what is sent to
+    // the GPU's side there has the whole of the frame's interval before
+    // the next frame's drawing comes.
+    const afterFrame = () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => {
+          if (idle && "requestIdleCallback" in window)
+            window.requestIdleCallback(() => resolve(), { timeout: 100 });
+          else resolve();
+        }),
+      );
+    const { chart } = this.stage;
+    const { fleets, layout } = this.stage.handoff;
+    await pause();
+    if (this.disposed) return;
+    let t0 = performance.now();
+    const step = (name: string) => {
+      const now = performance.now();
+      this.makeSteps.push([name, now - t0, now]);
+      t0 = now;
+    };
+    // Two painters, fewer where the machine has few cores: they share
+    // them with the page's main thread and the GPU's own (stage A's
+    // review, 3.3; four and three raised the chart's GPU time on the
+    // owner's laptop, session 60).
+    const cores = navigator.hardwareConcurrency || 4;
+    const sprites = new ShipSprites(chart.renderer, {
+      state: "dawn",
+      latitude: LATITUDE,
+      workers: this.options.workers ?? Math.min(2, Math.max(1, cores - 2)),
+      layers: this.options.layers ?? 7,
+      uploadMs: this.options.uploadMs ?? 3,
+      deferStorage: idle,
+    });
+    step("the drawings' layer and its painters");
+    if (idle) {
+      // The atlas's storage asked for at the head of a frame of scene 2's,
+      // not here: the GL's answer waits for the GPU's side, which in an
+      // idle slice is still busy with the frame just drawn (5 to 21 ms of
+      // the main thread, in scene 2's last stretch).
+      await this.atHead(() => {
+        t0 = performance.now();
+        sprites.atlas.ask();
+        step("the atlas's storage asked for, at a frame's head");
+      });
+    }
+    await pause();
+    t0 = performance.now();
+    if (this.disposed) {
+      sprites.dispose();
+      return;
+    }
+    sprites.setShips(this.ships);
+    sprites.linkGlyphs(
+      fleets,
+      this.marks,
+      this.moves.ships.map((ship) => ship.rig.sail),
+    );
+    // The veil is the drawings' layer's while scene 3 draws; scene 2's
+    // frames have none, as before.
+    this.veil = fleets.veil;
+    fleets.veil = null;
+    sprites.mesh.visible = false;
+    const spritesGate = new Gated(sprites);
+    chart.addAfter(layout, spritesGate, sprites.mesh);
+    chart.addGpuBytes(sprites.atlas.bytes);
+    // (The close-ups' large drawing comes and goes: the chart's count with it.)
+    sprites.onLargeBytes = (bytes) => chart.addGpuBytes(bytes);
+    // The far line, after the drawings' layer (it takes the veil that layer
+    // has just written) and before the glyphs'.
+    const reg = lookRegistry();
+    const mPerKm = 1000 * Math.cos((LATITUDE * Math.PI) / 180);
+    const trucks = Float32Array.from(
+      this.ships,
+      (sh) => (reg.byShip.get(sh.id)?.truck ?? 50) * sh.scale,
+    );
+    const far = new FarLine(
+      this.ships,
+      Uint8Array.from(this.moves.ships, (ship) =>
+        ship.side === "british" ? 0 : 1,
+      ),
+      this.marks,
+      trucks,
+      fleets,
+      mPerKm,
+    );
+    const farGate = new Gated(far);
+    chart.addAfter(spritesGate, farGate, far.mesh);
+    // The morning's signals at the flagships' trucks, after both (they read
+    // this frame's drawings and the veil).
+    const signals = new MorningSignals(
+      this.ships,
+      this.marks,
+      trucks,
+      Float32Array.from(this.ships, (sh) => {
+        const spec = shipLook(sh.id)?.type.spec;
+        const main = spec?.rig.masts.find((m) => m.id === "main");
+        return spec && main
+          ? (main.x - spec.hull.waterlineLength / 2) * sh.scale
+          : 0;
+      }),
+      Float32Array.from(
+        this.moves.ships,
+        (ship) => fleets.atlas.extents.get(ship.rig.sail)?.top ?? 0.8,
+      ),
+      sprites,
+      fleets,
+      mPerKm,
+    );
+    const signalsGate = new Gated(signals);
+    chart.addAfter(farGate, signalsGate, signals.mesh);
+    step("the ships and their looks");
+    await pause();
+    if (this.disposed) return;
+    t0 = performance.now();
+    let sea: EngravedSea | null = null;
+    let seaGate: Gated | null = null;
+    if (!this.options.noSea) {
+      sea = new EngravedSea(chart.field, {
+        origin: [worldX(SEA_ORIGIN[0]), worldY(SEA_ORIGIN[1])],
+        latitude: LATITUDE,
+      });
+      sea.setShips(
+        this.ships.map((sh, i) => {
+          const look = shipLook(sh.id);
+          return {
+            x: sh.x,
+            y: sh.y,
+            heading: sh.heading,
+            length: (look?.type.spec.hull.waterlineLength ?? 52) * sh.scale,
+            beam: (look?.type.form.beam ?? 14) * sh.scale,
+            // The British made two and a half to three knots all morning;
+            // the allied line lay almost still (history notes, "Speeds
+            // through the morning").
+            way: this.moves.ships[i].side === "british" ? 1 : 0,
+          };
+        }),
+        sprites,
+      );
+      seaGate = new Gated(sea);
+      // After the drawings' layer: the water at a hull shows as far as her
+      // drawing does this frame.
+      chart.addAfter(spritesGate, seaGate, sea.surface, sea.hulls);
+    }
+    step("the sea");
+    await pause();
+    if (this.disposed) return;
+    t0 = performance.now();
+    // The new layers' programs made now, off the frame and with the layers
+    // hidden, as the chart's own were while it was hidden: drawn before
+    // its program was ready, the sea's was made in one task of 1.15 s in a
+    // frame of scene 2's.
+    // Each object's program asked for just after a frame's drawing: the
+    // GPU's side reads a shader in its own main thread, and one asked for
+    // wherever the last one's wait happened to end held a frame of scene
+    // 2's up once (31 ms, in the second program's asking; session 59).
+    const fresh = sea
+      ? [sprites.mesh, far.mesh, signals.mesh, sea.surface, sea.hulls]
+      : [sprites.mesh, far.mesh, signals.mesh];
+    for (let k = 0; k < fresh.length; k++) {
+      if (k > 0) await afterFrame();
+      if (this.disposed) return;
+      await chart.warmObjects([fresh[k]]);
+    }
+    step("the programs, waited for");
+    if (this.disposed) return;
+    await pause();
+    if (this.disposed) return;
+    t0 = performance.now();
+    sprites.warmLarge();
+    step("the large drawing's first write");
+    this.sprites = sprites;
+    this.sea = sea;
+    this.far = far;
+    this.signals = signals;
+    this.spritesGate = spritesGate;
+    this.seaGate = seaGate;
+    this.farGate = farGate;
+    this.signalsGate = signalsGate;
+    this.placedClock = Number.NaN;
+    this.made = "made";
+    if (idle) {
+      // The atlas's storage written once, a strip (a megabyte) a frame, in
+      // the frame's idle time: 96 strips, a second and a half. Written
+      // faster (as many strips as fit 4 ms of an idle slice, the whole in a
+      // quarter of a second), the uploads held up scene 2's frames on the
+      // GPU's side: 14 frames late by 33 to 150 ms, with no long task.
+      const t0 = performance.now();
+      // (A budget under a strip's own time: one strip a call. The first
+      // strip's and the longest later one's main thread's ms are kept for
+      // the checks.)
+      let strips = 0;
+      let longest = 0;
+      let longestAt = 0;
+      for (;;) {
+        const s0 = performance.now();
+        const done = sprites.atlas.prime(0.02);
+        const s1 = performance.now();
+        if (strips === 0)
+          this.makeSteps.push(["the atlas's first strip", s1 - s0, s1]);
+        else if (s1 - s0 > longest) {
+          longest = s1 - s0;
+          longestAt = s1;
+        }
+        strips++;
+        if (done) break;
+        await afterFrame();
+        if (this.disposed) return;
+        // The reader has come into scene 3: the layer goes on in its frames.
+        if (this.active) break;
+      }
+      this.makeSteps.push([
+        "the atlas's longest strip after it",
+        longest,
+        longestAt,
+      ]);
+      this.primeMs = performance.now() - t0;
+    }
+    this.primed = true;
+  }
+
+  /** Scene 2's p from which the layers are made (a measurement may hold the making back and let it go: `FleetsOptions.approach`). */
+  approach: number;
+
+  /** Are the layers made (and, made ahead, the atlas written)? */
+  get ready(): boolean {
+    return this.made === "made" && this.primed;
+  }
+
+  /** Makes the layers now if they are not (the checks' jump into the scene). */
+  ensure(): void {
+    if (this.made === "none") void this.make(false);
+  }
+
+  /** The camera at a screen of the scroll (checks): eye and target in world km. */
+  cameraAt(screens: number, eye: Vector3, target: Vector3): number {
+    return this.viewAt(screens, eye, target);
+  }
+
+  /**
+   * Lets go of scene 2's stage. `alive`: the stage lives on (scene 3 alone
+   * went), so its layers are taken out of the chart and disposed here;
+   * otherwise the chart disposes them with its own.
+   */
+  dispose(alive: boolean): void {
+    if (this.disposed) return;
+    this.setActive(false);
+    if (alive) this.handBack();
+    this.disposed = true;
+    // (A making that waits for a frame's head goes on, to find the scene
+    // gone and let go of what it made; its work there is not done.)
+    for (const waiting of this.heads.splice(0)) waiting.done();
+    if (!alive) return;
+    const { chart } = this.stage;
+    if (this.seaGate && this.sea) {
+      chart.remove(this.seaGate, this.sea.surface, this.sea.hulls);
+      this.sea.dispose();
+    }
+    if (this.signalsGate && this.signals) {
+      chart.remove(this.signalsGate, this.signals.mesh);
+      this.signals.dispose();
+    }
+    if (this.farGate && this.far) {
+      chart.remove(this.farGate, this.far.mesh);
+      this.far.dispose();
+    }
+    if (this.spritesGate && this.sprites) {
+      chart.remove(this.spritesGate, this.sprites.mesh);
+      chart.addGpuBytes(-this.sprites.atlas.bytes);
+      this.sprites.dispose();
+    }
+  }
+}

@@ -39,7 +39,7 @@ export function Experience() {
           {scenes.map(({ id, Component }) => (
             <Component key={id} />
           ))}
-          {/* Over scene 2's last 10vh with motion: its frame's edge melts into the sea (ToBeContinued). */}
+          {/* Over the last scene's last 10vh with motion: its frame's edge melts into the sea (ToBeContinued). */}
           <div className="relative z-2 -mt-[10vh] flex min-h-[110svh] flex-col motion-reduce:mt-0 motion-reduce:min-h-svh">
             <ToBeContinued />
             <Credits />
@@ -47,7 +47,7 @@ export function Experience() {
         </div>
         <Fallback />
       </main>
-      <DebugOverlay progress={["dawn", "road"]} />
+      <DebugOverlay progress={["dawn", "road", "fleets"]} />
     </SmoothScroll>
   );
 }

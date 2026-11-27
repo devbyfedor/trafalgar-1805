@@ -623,6 +623,7 @@ export function Scene02Road() {
                 drawn = -1;
                 s.labelClock(step);
               },
+              clearance: (on: boolean) => s.clearance(on),
               trackLabels: (explain?: boolean) => s.trackLabels(explain),
               hideRouteLabels: (hidden: boolean) => {
                 s.hideRouteLabels(hidden);
@@ -869,6 +870,8 @@ declare global {
       hideRouteLabels: (hidden: boolean) => void;
       /** Development and the checks: the fleets' labels' clock (RoadStage.labelClock). */
       labelClock: (step: number | null) => void;
+      /** The checks: the labels' clearances recorded (RoadStage.clearance). */
+      clearance: (on: boolean) => string | null;
       /** Development: the tracks' dates and legends last drawn (RoadStage.trackLabels). */
       trackLabels: (
         explain?: boolean,

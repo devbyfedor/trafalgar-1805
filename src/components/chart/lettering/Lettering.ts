@@ -3,6 +3,7 @@ import type { BatchedText, Text } from "troika-three-text";
 import type { ChartLayer, FrameInfo } from "../engine/Chart";
 import { worldX, worldY } from "../geo/mercator";
 import type { TerrainField } from "../terrain/field";
+import { quadsApart } from "./clearance";
 import { FONT_FILES, fontUrl, type LabelRole } from "./fonts";
 import { MARK_HALF_EM, MARK_RING_EM, type MarkKind, Marks } from "./marks";
 import {
@@ -46,6 +47,8 @@ import {
  */
 
 export type { LabelRole, MarkKind };
+/** How far apart two quads on screen are (clearance.ts, where it lives with the labels' cheaper test). */
+export { quadsApart };
 
 export interface Label {
   text: string;
@@ -495,42 +498,6 @@ export class Lettering implements ChartLayer {
     this.batch.dispose();
     this.marks.dispose();
   }
-}
-
-/**
- * How far apart two convex quadrilaterals are (corners x, y in order), by
- * the separating axes of their edges: the widest gap between their
- * shadows on any edge's normal, negative where they overlap (then the
- * least overlap). No allocation.
- */
-export function quadsApart(a: Float64Array, b: Float64Array): number {
-  let best = Number.NEGATIVE_INFINITY;
-  for (let side = 0; side < 2; side++) {
-    const q = side === 0 ? a : b;
-    for (let e = 0; e < 4; e++) {
-      const ex = q[((e + 1) % 4) * 2] - q[e * 2];
-      const ey = q[((e + 1) % 4) * 2 + 1] - q[e * 2 + 1];
-      const len = Math.sqrt(ex * ex + ey * ey);
-      if (len < 1e-9) continue;
-      const nx = -ey / len;
-      const ny = ex / len;
-      let amin = Number.POSITIVE_INFINITY;
-      let amax = Number.NEGATIVE_INFINITY;
-      let bmin = Number.POSITIVE_INFINITY;
-      let bmax = Number.NEGATIVE_INFINITY;
-      for (let i = 0; i < 4; i++) {
-        const pa = a[i * 2] * nx + a[i * 2 + 1] * ny;
-        const pb = b[i * 2] * nx + b[i * 2 + 1] * ny;
-        if (pa < amin) amin = pa;
-        if (pa > amax) amax = pa;
-        if (pb < bmin) bmin = pb;
-        if (pb > bmax) bmax = pb;
-      }
-      const gap = Math.max(bmin - amax, amin - bmax);
-      if (gap > best) best = gap;
-    }
-  }
-  return best;
 }
 
 function smooth(e0: number, e1: number, x: number): number {

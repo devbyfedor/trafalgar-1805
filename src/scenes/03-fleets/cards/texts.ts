@@ -514,4 +514,115 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     doubt:
       "Her captain and the flagship's put her close under the Bucentaure's stern; James and Troude make her fifteenth, behind the San Leandro.",
   },
+  "san-leandro": {
+    captain: "Captain José de Quevedo",
+    flag: null,
+    battle:
+      "From her place to leeward she fired on the Royal Sovereign and the Victory, then, badly cut up, bore away to join Gravina. She had 8 killed and 22 wounded.",
+    storm:
+      "Lying at anchor off Cádiz on 22 October, she lost her main and mizzen masts in a squall.",
+    after:
+      "She was present at the taking of Rosily's French squadron in June 1808; accounts of her end differ.",
+    doubt:
+      "She lay to leeward near the French Neptune; James and Troude make her fourteenth, ahead of the Redoutable.",
+  },
+  "san-justo": {
+    captain: "Captain Miguel Gastón",
+    flag: null,
+    battle:
+      "Left to leeward by the confused wear, she fired only at intervals, on the Royal Sovereign, the Téméraire and the Belleisle, then went to help Gravina's flagship. She had none killed and 7 wounded.",
+    storm:
+      "Spanish accounts have her in the sortie of 23 October; she ended in Cádiz dismasted.",
+    after:
+      "She helped take Rosily's French squadron in June 1808 and was broken up at Cartagena in 1828.",
+    doubt:
+      "Sixteenth in the lists; her own report puts her next to the Santa Ana, others abreast the Bucentaure.",
+  },
+  indomptable: {
+    captain: "Captain Jean-Joseph Hubert",
+    flag: null,
+    battle:
+      "Well placed to rake the Royal Sovereign, she fired slowly, by Magendie's account, then exchanged broadsides with the Belleisle and made for Cádiz almost undamaged. Her losses are not known; her papers were lost in the wreck.",
+    storm:
+      "With perhaps 1,100 people aboard, many from the Bucentaure, she was driven ashore near Rota on the night of 25 October and broke up; about 150 to 180 were saved.",
+    after: null,
+    doubt:
+      "Rated an 80 by the French, James and Ferrer; Collingwood's list calls her an 84, Troude 94.",
+  },
+  "santa-ana": {
+    captain: "Captain José Gardoqui",
+    flag: "Flagship of Vice-Admiral Álava, Spanish second in command",
+    battle:
+      "The Royal Sovereign raked her and lay alongside, yards almost touching, and the two flagships fought nearly alone until, all her masts gone, she struck. She had 104 killed and 137 wounded.",
+    storm:
+      "Cast loose by the Thunderer on 23 October, she was retaken and towed into Cádiz.",
+    after:
+      "Repaired at La Carraca, she sank at her moorings at Havana in 1816.",
+    doubt:
+      "Rated a 112 by the British and French; other counts run from 110 to 120 guns.",
+  },
+  fougueux: {
+    captain: "Captain Louis-Alexis Baudoin, mortally wounded in the battle",
+    flag: null,
+    battle:
+      "She opened the battle with a broadside at the Royal Sovereign, fought the Belleisle and the Mars, and drifted against the Téméraire, whose men carried her by boarding. Her losses are not known; her second captain reckoned three quarters of her men at their stations killed or wounded.",
+    storm:
+      "Adrift on 22 October, she drove onto the rocks south of Cádiz and broke up; most aboard died, about 30 of the Téméraire's prize crew among them.",
+    after: null,
+    doubt: null,
+  },
+  monarca: {
+    captain: "Captain Teodoro de Argumosa",
+    flag: null,
+    battle:
+      "She opened fire on the Royal Sovereign, hauled down her colours to the Tonnant but hoisted them again, and struck for good to the Bellerophon. She had 101 killed and 154 wounded.",
+    storm:
+      "On 24 October the Leviathan took off most of her people, and that night she drove ashore north-west of Sanlúcar and went to pieces.",
+    after: null,
+    doubt:
+      "Rated a 74 in every list; modern counts with obusiers give 80 or 86 pieces.",
+  },
+  pluton: {
+    captain: "Captain Julien-Marie Cosmao-Kerjulien",
+    flag: null,
+    battle:
+      "Pressing into the gap astern of the Fougueux, she fought the Mars at close range, by James's account killing her captain, and later joined Gravina's rally, making water fast. She had 60 killed and 132 wounded.",
+    storm:
+      "On 23 October, still leaking badly, she led the sortie from Cádiz that won back the Santa Ana and the Neptuno.",
+    after:
+      "She was seized by the Spaniards at Cádiz with Rosily's squadron on 14 June 1808.",
+    doubt: null,
+  },
+  algesiras: {
+    captain: "Commander Laurent Le Tourneur",
+    flag: "Flagship of Rear-Admiral Magon",
+    battle:
+      "She fell foul of the Tonnant and fought locked to her; her boarders were shot down, Magon was killed, all her masts went, and the Tonnant's men took possession. She had 77 killed and 142 wounded.",
+    storm:
+      "Her officers took her back from the prize crew without bloodshed on 22 October, and she reached Cádiz road on the 24th.",
+    after:
+      "With Rosily's squadron she was seized by the Spaniards at Cádiz on 14 June 1808.",
+    doubt: null,
+  },
+  bahama: {
+    captain: "Brigadier Dionisio Alcalá Galiano, killed in the battle",
+    flag: null,
+    battle:
+      "Raked by the Bellerophon and fought by the Colossus, she lost her main and mizzen masts, and her officers in council struck her colours. She had 75 killed and 66 wounded.",
+    storm:
+      "Cast off by the Orion, she was saved from the shore by her own crew, and later brought into Gibraltar.",
+    after: "She became a prison hulk in the Medway and was broken up in 1816.",
+    doubt:
+      "Next astern of the Algésiras by her own report; Ferrer puts her ahead, repeating an older order.",
+  },
+  aigle: {
+    captain: "Captain Pierre-Paul Gourrège, mortally wounded in the battle",
+    flag: null,
+    battle:
+      "The Bellerophon fell aboard her and they fought yard-arm to yard-arm for an hour; later the Defiance's boarders hauled down her colours but were driven back, and the Defiance pounded her until she asked for quarter. Her losses are not known; James puts them at about 270 killed and wounded.",
+    storm:
+      "Left to the French on 22 October, she rode out the gale at anchor, then hit a shoal on the way into Cádiz and was run aground.",
+    after: null,
+    doubt: null,
+  },
 };

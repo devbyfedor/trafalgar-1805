@@ -39,7 +39,7 @@ const RULE = "#3d3127";
 /** The leaf's width, in its own ems (`leafEm`), and its type's size by the frame's height, CSS px. */
 export const LEAF_WIDTH_EM = 26;
 export const leafEm = (frameHeight: number): number =>
-  Math.min(21, Math.max(14, 0.02 * frameHeight));
+  Math.min(23, Math.max(14, 0.02 * frameHeight));
 
 interface Dress {
   /** The corners' scoop, ems (0: square). */
@@ -178,7 +178,7 @@ export function ShipCardLeaf({
       className={`${textItalicFace.variable} pointer-events-auto absolute top-0 left-0 opacity-0`}
       style={{
         width: `${LEAF_WIDTH_EM}em`,
-        fontSize: "clamp(14px, 2vh, 21px)",
+        fontSize: "clamp(14px, 2vh, 23px)",
         color: INK,
       }}
     >

@@ -75,11 +75,14 @@ export interface NamedShip {
 
 /**
  * A ship is named while her main truck stands this many ems tall on
- * screen or more, coming in across the band (an em is 13 CSS px at
- * 1280×720: about 17 to 23 px): a name over a ship smaller than its own
- * letters names nothing.
+ * screen or more (an em is 13 CSS px at 1280×720: about 20 px): a name over
+ * a ship smaller than its own letters names nothing. Decisively, across a
+ * narrow band (part 1's ran from 1.3 to 1.8 ems): in a frame at rest a
+ * ship of the far column stood between, and her name with her, a faint
+ * ghost of itself by its neighbour's (session 70's frames). In motion it
+ * comes in and goes by the names' own clock all the same.
  */
-const NAMED_FROM_EM: readonly [number, number] = [1.3, 1.8];
+const NAMED_FROM_EM: readonly [number, number] = [1.5, 1.6];
 /** A ship's foot this far outside the frame, CSS px, and her name is gone (in from the frame's edge). */
 const OUT_PX = 40;
 /**
@@ -254,6 +257,8 @@ export class ShipNames implements ChartLayer {
   private lastScreens = Number.NaN;
   /** Per named ship: her main truck's height on screen in the last frame, CSS px (NaN: none). */
   private readonly truckWas: Float64Array;
+  /** Per named ship, the checks' reasons: what she was asked for, by its parts (the beat and the close-ups' glides, her size, her caption, her foot in the frame, the haze), and her truck's height in ems. */
+  private readonly parts: Float32Array;
   /** Per named ship: why her name has less than it was asked for (an index into WHY), and the vessel or the name that takes its room (-1 none). */
   private readonly why: Int8Array;
   private readonly whyOf: Int16Array;
@@ -298,6 +303,7 @@ export class ShipNames implements ChartLayer {
     this.clear = new Float64Array(n);
     this.soon = new Float32Array(n);
     this.truckWas = new Float64Array(n).fill(Number.NaN);
+    this.parts = new Float32Array(6 * n);
     this.why = new Int8Array(n);
     this.whyOf = new Int16Array(n).fill(-1);
     this.ownClose = Int32Array.from(line, (ship) =>
@@ -483,6 +489,12 @@ export class ShipNames implements ChartLayer {
       const truckPx = (this.trucks[ship.index] * cssPerRadian) / dist;
       const sized = smooth(NAMED_FROM_EM[0], NAMED_FROM_EM[1], truckPx / emPx);
       let presence = window * sized;
+      const parts = this.parts;
+      parts[6 * k] = window;
+      parts[6 * k + 1] = sized;
+      parts[6 * k + 2] = 1;
+      parts[6 * k + 3] = 0;
+      parts[6 * k + 5] = truckPx / emPx;
       // (And as she will be ENTER_S ahead, growing or shrinking as she does.)
       const grows = truckPx - this.truckWas[k];
       this.truckWas[k] = truckPx;
@@ -494,7 +506,8 @@ export class ShipNames implements ChartLayer {
       // A close-up's own ship: no name while her caption names her.
       const own = this.ownClose[k];
       if (own >= 0) {
-        presence *= 1 - this.captioned(own, s);
+        parts[6 * k + 2] = 1 - this.captioned(own, s);
+        presence *= parts[6 * k + 2];
         soon *= 1 - this.captioned(own, sSoon);
       }
       // Her foot in the frame (a ship not seen is not named).
@@ -505,10 +518,12 @@ export class ShipNames implements ChartLayer {
         const fy = hulls[4 * ship.index + 3];
         const out = Math.max(-fx, fx - W, -fy, fy - H);
         seen = 1 - smooth(0, OUT_PX, out);
+        parts[6 * k + 3] = seen;
       }
       // The haze, as it takes the chart's lettering.
       const hz = dist / frame.hazeVisibility;
-      seen *= Math.exp(-hz * hz);
+      parts[6 * k + 4] = Math.exp(-hz * hz);
+      seen *= parts[6 * k + 4];
       presence *= seen;
       this.asked[k] = presence;
       this.soon[k] = soon * seen;
@@ -961,7 +976,13 @@ export class ShipNames implements ChartLayer {
   snapshot(): {
     names: HeadLabelState[];
     /** Per named ship: how much the layer asked for (her ship in the frame and large enough to be named), and why her name shows less (empty: it does not). */
-    asked: { id: string; asked: number; why: string }[];
+    asked: {
+      id: string;
+      asked: number;
+      why: string;
+      /** What she was asked for, by its parts: the beat, her size, her caption, her foot in the frame, the haze; and her truck in ems. */
+      parts: number[];
+    }[];
     hulls: number[][];
   } {
     const names: HeadLabelState[] = [];
@@ -1014,6 +1035,10 @@ export class ShipNames implements ChartLayer {
         return {
           id: ship.id,
           asked: this.asked[k],
+          parts: Array.from(
+            this.parts.subarray(6 * k, 6 * k + 6),
+            (v) => Math.round(v * 1000) / 1000,
+          ),
           why: `${WHY[this.why[k]]}${whose}`,
         };
       }),

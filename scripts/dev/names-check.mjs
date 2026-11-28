@@ -114,6 +114,7 @@ const got = await page.evaluate(
         // shows less.)
         asked: n.asked.map((a) => a.asked),
         why: n.asked.map((a) => a.why ?? ""),
+        parts: n.asked.map((a) => a.parts ?? null),
       });
     };
     f.hold(true);
@@ -273,6 +274,8 @@ let most = { n: 0, s: 0 };
 const everRead = new Map();
 /** Per ship: the most she was asked for, and her name's reasons in the frames she was asked for at READABLE or more and not named readably. */
 const askedMost = new Map(ids.map((id) => [id, 0]));
+/** Per ship: what she was asked for by its parts in the frame she was asked for most. */
+const partsMost = new Map();
 const reasons = new Map(ids.map((id) => [id, new Map()]));
 const run = new Map(ids.map((id) => [id, { now: 0, best: 0, at: 0 }]));
 const series = new Map(ids.map((id) => [id, []]));
@@ -343,7 +346,10 @@ for (const fr of frames) {
   for (const id of ids) {
     const k = index.get(id);
     const asked = fr.asked[k];
-    if (asked > askedMost.get(id)) askedMost.set(id, asked);
+    if (asked > askedMost.get(id)) {
+      askedMost.set(id, asked);
+      partsMost.set(id, fr.parts?.[k] ?? null);
+    }
     if (asked >= READABLE && !readable.has(id)) {
       const why = fr.why[k] || "shown under 0.5 or partly out of the frame";
       const m = reasons.get(id);
@@ -469,9 +475,29 @@ if (mode === "pass") {
     const most = askedMost.get(id);
     let why;
     if (most <= 0.001) why = "never in the frame at a size to be named";
-    else if (most < READABLE)
-      why = `asked for at most ${most.toFixed(2)} (small, far in the haze, at the frame's edge or by a close-up's caption)`;
-    else
+    else if (most < READABLE) {
+      // (Which part held her back where she was asked for most: the beat or
+      // a close-up's glide, her size, her caption, her foot in the frame, the
+      // haze.)
+      const parts = partsMost.get(id);
+      const names = [
+        "the names' time in the beat (a close-up's glide)",
+        "her ship too small on screen",
+        "her own close-up's caption",
+        "her ship at the frame's edge",
+        "the haze",
+      ];
+      let held = "";
+      if (parts) {
+        let low = 2;
+        for (let i = 0; i < 5; i++)
+          if (parts[i] < low) {
+            low = parts[i];
+            held = names[i];
+          }
+      }
+      why = `asked for at most ${most.toFixed(2)}${held ? `, held back by ${held}` : ""}${parts ? ` (there her truck ${parts[5].toFixed(2)} ems tall, her foot ${parts[3].toFixed(2)} in the frame; named from 1.5 ems)` : ""}`;
+    } else
       why = [...reasons.get(id)]
         .sort((a, b) => b[1] - a[1])
         .map(([w, c]) => `${w}: ${c} frames`)

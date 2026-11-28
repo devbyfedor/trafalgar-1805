@@ -203,7 +203,7 @@ export interface FleetsHooks {
    */
   shipNames: () => {
     names: HeadLabelState[];
-    asked: { id: string; asked: number; why: string }[];
+    asked: { id: string; asked: number; why: string; parts: number[] }[];
     hulls: { id: string; box: number[] }[];
     text: number[][];
   } | null;

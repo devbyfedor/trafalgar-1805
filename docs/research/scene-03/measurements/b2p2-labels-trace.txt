@@ -1,0 +1,12 @@
+Session 71 (B2 part 2, the remaining checks): the label engine's decisions over the whole of scene 2, frame for frame on a held clock (B1 part 3's aid labels-trace.mjs, a copy in .claude/b2p2: scene 2's whole scroll at 300 px/s, the labels' clock a sixtieth of a second a frame; every place read, its room and every factor of it, every drawing as drawn), main's build against the branch's; 28 November 2026, the machine quiet (on the charger, only VS Code open, Chrome and the preview closed, nobody at the laptop); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- the comparison (ONLY=road: scene 2's frames)
+a: {"build":"oU4GzJT2Rc7Ze-fXnGwiV","viewport":"1280x720@1.5"}
+b: {"build":"5Kh1Nf_qzkevBVUhfNcfe","viewport":"1280x720@1.5"}
+5098 frames (scene 2 5098): 0 differ
+
+--- the trace on main's build
+oU4GzJT2Rc7Ze-fXnGwiV: 5098 frames into .claude/b2p2/out/c/trace-main.ndjson.gz
+
+--- the trace on the branch's build (scene 2 and the plan)
+5Kh1Nf_qzkevBVUhfNcfe: 5534 frames into .claude/b2p2/out/c/trace-branch.ndjson.gz

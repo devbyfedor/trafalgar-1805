@@ -9,9 +9,9 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 **Started 14:40:29** (`Get-Date`). **The owner's order** (complete; it ends "Конец сообщения"; `decisions.md`, "Scene 3, stage B: B2 part 2, the remaining checks", has it and his two answers). The steps left of session 70 after his stop at 13:50, by his rules: the contrast on the last build, the label engine over scene 2 against `main`, chain C's measurements, `npm run check`. The names not to change any more; the card, the click and the fly-to not now; no merge into `main`. The machine quiet; no stop before measurements; no answers. **Three hours:** no new step after 150 minutes (17:10:29); by 180 (17:40:29) all committed, this file current, the report written. **Not allowed:** any change in scene 3 and the look of scenes 1 and 2; lowering a threshold (A5's one exception for size jerks at 800 px/s in the pass); subagents; push, deploy, `npm run screenshots`.
 
 **His order of work and its state** (the branch `scene3-stage-b` at `f07a909` at the start, clean but for the untracked `desktop.ini`; local aids and every run's output in `.claude/b2p2/`, git-ignored; the records in `docs/research/scene-03/measurements/b2p2-*.txt`):
-- [x] **0. The order and his two answers recorded** (this commit).
-- [ ] **1. Built after the last commit**, `served.mjs` OK before every check.
-- [ ] **2. The contrast in the review at the four sizes on the last build** (0 rows under 4.5:1).
+- [x] **0. The order and his two answers recorded** (`761b15f`).
+- [x] **1. Built after the last commit** (`1z2Htv1C97Atvg64uZb90` of `761b15f`, source `e4a9e7d028dd`: the source of `82e9894`, the last code commit; nothing under `src`, `public` or the configs changed since), served on 4180 by the main tree's `serve`, `served.mjs` OK before every check.
+- [x] **2. The contrast on the last build: met** (`b2p2-names-contrast.txt`, 14:43 to 14:56): 0 rows under 4.5:1 at each of the four sizes (0 of 351, 377, 435, 479; the ships' names 0 of 155, 181, 239, 283, the least 6.24, 6.09, 5.14, 4.98), every row as session 70's first run on `c8796fe`.
 - [ ] **3. The label engine over scene 2 against `main`, held clock** (0 differences; chain C).
 - [ ] **4. Chain C's measurements** (the control pass on `main` and its gate; the frame budget A/B at 1280×720 at 1.5; the main thread at rest; the pass through scene 3).
 - [ ] **5. `npm run check` whole.**

@@ -1,4 +1,21 @@
-Session 70 (B2 part 2): the contrast in the review's beat, chain B's first run, on the build 5FcKD3xRI2qAQfcljODmi of c8796fe (source 81b133be9021), the code before 82e9894 (that change sweeps and waits only in motion, nothing at rest, where the contrast is read; the second run's contrast was stopped by the owner's stop) (SCENE=fleets scripts/dev/contrast.mjs 9.4..16.4:0.1: 71 points a size, every row of the scene's text read against the frame's own pixels; the ships' names as route:name-<ship>), the four sizes; on the build OieXeyv37XmeJPATgHdAz of 82e9894 (source e4a9e7d028dd), chain B's second run (its contrast step stopped by the owner's stop at 13:50); 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+Session 71 (B2 part 2, the remaining checks): the contrast in the review's beat (SCENE=fleets scripts/dev/contrast.mjs 9.4..16.4:0.1: 71 points a size, every row of the scene's text read against the frame's own pixels; the ships' names as route:name-<ship>), the four sizes; on the build 1z2Htv1C97Atvg64uZb90 of 761b15f (source e4a9e7d028dd, the source of 82e9894, the last code commit), the last build (session 70's first run, on c8796fe, is this file at 59c6250); 28 November 2026, the machine quiet (on the charger, only VS Code open, Chrome and the preview closed, nobody at the laptop); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- the chain's log (.claude/b2p2/out/s71/contrast-log.txt)
+761b15f Session 71 (B2 part 2, the remaining checks): the owner's order and his two answers in decisions.md (two ships one behind the other stay unnamed until they part; the names are first for the reader who has stopped); progress: the session's entry, started 14:40:29
+=== 14:43:31 contrast 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build 1z2Htv1C97Atvg64uZb90, made from 761b15f (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 8316: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+contrast 1280 exit 0 14:46:34
+=== 14:46:34 contrast 1920x1080@1
+OK: http://127.0.0.1:4180 serves build 1z2Htv1C97Atvg64uZb90, made from 761b15f (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 8316: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+contrast 1920 exit 0 14:49:39
+=== 14:49:39 contrast 2560x1440@1
+OK: http://127.0.0.1:4180 serves build 1z2Htv1C97Atvg64uZb90, made from 761b15f (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 8316: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+contrast 2560 exit 0 14:52:59
+=== 14:52:59 contrast 3440x1440@1
+OK: http://127.0.0.1:4180 serves build 1z2Htv1C97Atvg64uZb90, made from 761b15f (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 8316: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+contrast 3440 exit 0 14:56:28
+OK: http://127.0.0.1:4180 serves build 1z2Htv1C97Atvg64uZb90, made from 761b15f (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 8316: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+contrast chain finished 14:56:29
 
 --- 1280x720 at 1.5
      10.10  route:name-defiance 10.59@0.97  chapter 6.22  dateline 6.18  british 6.35@0.31

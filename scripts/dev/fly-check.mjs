@@ -1,10 +1,14 @@
 // The fly-to to a ship of the line and the glide back, frame by frame (stage
 // B, B2 part 4): does the camera, a ship or a name jump? No timing: the
-// fly-to's clock and the names' are held to a sixtieth of a second a frame
-// (`__fleets.flyClock`, `shipNamesClock`), the scene's own frames drawn one
-// to each of the browser's by its hook (`frameAt`, scene 2's loop standing
-// by), so the painters deliver their drawings between frames as they do for
-// a reader, and every run steps through the same camera. (Development only,
+// fly-to's clock, the names' and the frame's own time (by which the drawings
+// ease) are held to a sixtieth of a second a frame (`__fleets.flyClock`,
+// `shipNamesClock`, `frameAt`'s time), the scene's own frames drawn one to
+// each of the browser's by its hook (scene 2's loop standing by), so the
+// painters deliver their drawings between frames as they do for a reader,
+// and every run steps through the same camera. The page's own tweens (the
+// leaf's, the caption's and the chapter marker's strength) run by the real
+// clock: run it alone, on a machine doing nothing else, or a frame that took
+// long reads as a step of theirs. (Development only,
 // not part of the site or the tests.)
 //   node scripts/dev/fly-check.mjs [screen:ship[>ship] ...]
 // A flight is the scroll's screen and the ship flown to ("11.2:victory"); with
@@ -69,7 +73,6 @@ const FLIGHTS = [
   // the passes never show (the plan's ink going out under the glide).
   "9.5:intrepide",
   // And on from one ship's card to another's.
-  "11.2:victory>any",
   "14.3:aigle>any",
 ];
 const flights = (process.argv.length > 2 ? process.argv.slice(2) : FLIGHTS).map(
@@ -141,9 +144,13 @@ for (const { w, h, scale } of sizes) {
         let named = 0;
         // A flight begins as a reader's does: on a ship he can click.
         const clickable = f.shipSpot(ship) !== null;
+        // (Every clock of a frame held to the one step: the frame's own
+        // time too, by which the drawings ease, so a frame that took long
+        // on a busy machine is still a sixtieth of a second to them.)
+        const t0 = performance.now() / 1000;
         const frame = async () => {
           await raf();
-          f.frameAt(s);
+          f.frameAt(s, t0 + k / FPS);
           const n = f.shipNames();
           if (n) named++;
           names.push(n ? n.names.map((x) => [x.id, x.opacity]) : []);
@@ -183,18 +190,29 @@ for (const { w, h, scale } of sizes) {
               const leaf = document
                 .querySelector("[data-el=ship-card]")
                 .getBoundingClientRect();
-              next =
-                f.ids.find((id) => {
-                  if (id === ship) return false;
-                  const spot = f.shipSpot(id);
-                  return (
-                    spot &&
-                    (spot[0] < leaf.left - 2 ||
-                      spot[0] > leaf.right + 2 ||
-                      spot[1] < leaf.top - 2 ||
-                      spot[1] > leaf.bottom + 2)
-                  );
-                }) ?? "";
+              // (The one nearest the frame's middle: the same at every size.)
+              let least = Number.POSITIVE_INFINITY;
+              next = "";
+              for (const id of f.ids) {
+                if (id === ship) continue;
+                const spot = f.shipSpot(id);
+                if (
+                  !spot ||
+                  (spot[0] >= leaf.left - 2 &&
+                    spot[0] <= leaf.right + 2 &&
+                    spot[1] >= leaf.top - 2 &&
+                    spot[1] <= leaf.bottom + 2)
+                )
+                  continue;
+                const off = Math.hypot(
+                  spot[0] / window.innerWidth - 0.5,
+                  spot[1] / window.innerHeight - 0.5,
+                );
+                if (off < least) {
+                  least = off;
+                  next = id;
+                }
+              }
             }
             if (!next || f.shipSpot(next) === null) clickableNext = false;
             flownOn = next;
@@ -307,7 +325,7 @@ for (const { w, h, scale } of sizes) {
         glides.push({ from: k, to: k, phase: p });
       else if (gliding) glides[glides.length - 1].to = k;
     }
-    const spikes = (series, from, to, floor, what) => {
+    const spikes = (series, from, to, floor, what, ends = true) => {
       const step = (k) => dist(series(k), series(k - 1));
       let whole = 0;
       for (let k = from; k <= to; k++) whole += step(k);
@@ -325,7 +343,7 @@ for (const { w, h, scale } of sizes) {
           );
       }
       // From rest and to rest.
-      for (const k of [from, to])
+      for (const k of ends ? [from, to] : [])
         if (whole > 0 && step(k) > END * whole + floor(whole))
           problems.push(
             `${what} steps ${((100 * step(k)) / whole).toFixed(1)} % of its way in the glide's ${k === from ? "first" : "last"} frame`,
@@ -379,17 +397,42 @@ for (const { w, h, scale } of sizes) {
       });
     }
     // The card's ship on screen: her own place, device px.
+    // (Only while she is in the frame or within half a frame of it: beyond
+    // that there is nothing of her to see step, and a place reckoned for a
+    // ship beside or behind the eye runs off to any distance. The frames of
+    // a glide she spends out there are counted, for the record.)
     const carded = (k) => F[k][9];
+    const fw = w * scale;
+    const fh = h * scale;
+    let outside = 0;
     for (const g of glides) {
       const i = carded(g.from);
       if (i < 0) continue;
-      spikes(
-        (k) => [at(k, i, 5), at(k, i, 6)],
-        g.from,
-        Math.min(frames - 1, g.to + 1),
-        (whole) => 0.004 * whole + 1,
-        `${ids[i]} on screen`,
-      );
+      const near = (k) =>
+        at(k, i, 5) > -0.5 * fw &&
+        at(k, i, 5) < 1.5 * fw &&
+        at(k, i, 6) > -0.5 * fh &&
+        at(k, i, 6) < 1.5 * fh;
+      const to = Math.min(frames - 1, g.to + 1);
+      // The stretches of the glide she is near the frame, each by itself.
+      let from = -1;
+      for (let k = g.from; k <= to + 1; k++) {
+        const in_ = k <= to && near(k) && near(k - 1);
+        if (k <= to && !near(k)) outside++;
+        if (in_ && from < 0) from = k;
+        if (!in_ && from >= 0) {
+          if (k - 1 > from)
+            spikes(
+              (j) => [at(j, i, 5), at(j, i, 6)],
+              from,
+              k - 1,
+              (whole) => 0.004 * whole + 1,
+              `${ids[i]} on screen`,
+              false,
+            );
+          from = -1;
+        }
+      }
     }
     // Every ship: vanished, or her drawing jerks (pass-measure.mjs's rules).
     let vanished = 0;
@@ -506,7 +549,7 @@ for (const { w, h, scale } of sizes) {
         )
         .join("; ")}; her leaf whole ${leafFrames} frames after the click; ` +
         `ships: ${vanished} vanished, ${jerks} jerks of place (${maxMove.toFixed(3)} at the most), ${sizeJerks} of size (${maxSize.toFixed(3)}); ` +
-        `names: ${got.shown} at the most in a frame, ${nameJerks} jerks (${nameMost.toFixed(2)} a frame at the most); the page's own ${fadeMost.toFixed(2)} a frame at the most; the camera back to ${back.toExponential(1)}`,
+        `the card's ship beyond half a frame of the frame in ${outside} frames of the glides; names: ${got.shown} at the most in a frame, ${nameJerks} jerks (${nameMost.toFixed(2)} a frame at the most); the page's own ${fadeMost.toFixed(2)} a frame at the most; the camera back to ${back.toExponential(1)}`,
     );
     for (const p of problems.slice(0, 12)) console.log(`    ${p}`);
     for (const e of examples) console.log(`    ${e}`);

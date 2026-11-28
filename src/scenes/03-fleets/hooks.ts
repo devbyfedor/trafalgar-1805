@@ -150,7 +150,8 @@ export interface FleetsHooks {
   /** A check's own frames: scene 2's loop stands by (true) or draws again. */
   hold: (on: boolean) => void;
   /** Draws scene 3's frame at a screen of its scroll (past the join), whatever the page's scroll (with `hold`). */
-  frameAt: (screens: number) => void;
+  /** (`time`: the frame's time, seconds, for a check that holds every clock of the frame to its own step: the drawings' easing and the lights with the rest; none: the page's own.) */
+  frameAt: (screens: number, time?: number) => void;
   /** The far line this frame: how many silhouettes, and the ships shown. */
   farLine: () => { count: number; shown: string[] } | null;
   /**
@@ -642,8 +643,8 @@ export function fleetsHooks(
     hold: (on) => {
       roadHandoff.held = on;
     },
-    frameAt: (screens) => {
-      director.draw(screens, gsap.ticker.time);
+    frameAt: (screens, time) => {
+      director.draw(screens, time ?? gsap.ticker.time);
     },
     farLine: () =>
       director.far

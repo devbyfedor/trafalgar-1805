@@ -81,6 +81,32 @@ export interface HeadSpec {
    * taller lettering; how tall it shows is measured against its own height.
    */
   rise?: number;
+  /**
+   * A label for a low view (scene 3's review: a ship's name by her, seen
+   * from a ship's height). Every other label fades as the chart does toward
+   * the horizon, gone where the view meets the chart at under a tenth; this
+   * one does not: it is held instead to showing tall enough at its place
+   * (READ_TALL), drawn out by the view's slant (setLie). And it has only
+   * the places by the chart's own gaps, hard by its head: the places
+   * measured on screen stand ems away down the screen, which in a low view
+   * is far nearer the eye, where lettering of the head's size on the chart
+   * shows several times larger and belongs to no ship.
+   */
+  low?: boolean;
+}
+
+/** What a batch of labels may be told beside its heads. */
+export interface HeadOptions {
+  /**
+   * The ink on the sea: the chart's pale ink (without it: every label of
+   * scene 2 and the plan), or its dark ink, the land's. In scene 3's review
+   * the sea is seen low under a forenoon's haze and is a middle tone or
+   * lighter by the ships (a luminance of 0.22 to 0.45 against 0.05 to 0.15
+   * in the views from above), where the pale ink reads at 2:1 to 3:1 and
+   * the dark at 4:1 to 6:1: a ship's name is lettered in the dark ink, and
+   * its ground judged by the darkest of the sea under it.
+   */
+  seaInk?: "pale" | "dark";
 }
 
 /** A label's state in the last frame, for development and the contrast check. */
@@ -404,6 +430,19 @@ interface Head {
   /** The label's ink above and below its middle line, ems. */
   top: number;
   bottom: number;
+  /** The typeset ink above and below the middle line, ems, before its rise. */
+  top0: number;
+  bottom0: number;
+  /**
+   * How it lies on the chart (setLie): its letters' height on the chart, of
+   * their own (its spec's rise without a call), and its line's turn about
+   * its head, radians counter-clockwise from east, with the turn's cosine
+   * and sine (0, 1 and 0 without a call: every label of scene 2 runs east).
+   */
+  rise: number;
+  turn: number;
+  cos: number;
+  sin: number;
   emPx: number;
 }
 
@@ -445,8 +484,13 @@ export class HeadLabels implements ChartLayer {
   private readonly anchor = new Float64Array(8);
   /** A place's origin (origin), reused. */
   private readonly at = new Float64Array(2);
+  /** A point of a label's own frame as a point of the chart (onChart), world km. */
+  private mapX = 0;
+  private mapY = 0;
   private hidden = false;
   private sized = false;
+  /** The dark ink on the sea too (HeadOptions.seaInk). */
+  private readonly darkSea: boolean;
   private readonly trailPx = new Float64Array(2 * TRAIL_POINTS);
   private readonly block = new Float64Array(8);
   /** Three points on screen (foreshortening), reused. */
@@ -467,7 +511,12 @@ export class HeadLabels implements ChartLayer {
    */
   private readonly chosen = new Int32Array(4);
 
-  constructor(field: TerrainField, specs: readonly HeadSpec[]) {
+  constructor(
+    field: TerrainField,
+    specs: readonly HeadSpec[],
+    options: HeadOptions = {},
+  ) {
+    this.darkSea = options.seaInk === "dark";
     configureFonts();
     this.batch = chartTextBatch(
       "route-heads",
@@ -545,12 +594,12 @@ export class HeadLabels implements ChartLayer {
         for (const gap of GAPS_EM) add(true, side, gap);
       for (const gap of GAPS_EM)
         for (const side of spec.slots) add(false, side, gap);
-      if (spec.judged)
+      if (spec.judged && !spec.low)
         for (const gap of SCREEN_GAPS_EM) {
           add(false, "toward", gap, true);
           for (const side of spec.slots) add(false, side, gap, true);
         }
-      if (spec.judged)
+      if (spec.judged && !spec.low)
         for (const gap of TOWARD_FAR_EM) add(false, "toward", gap, true);
       const head: Head = {
         spec,
@@ -579,6 +628,12 @@ export class HeadLabels implements ChartLayer {
         countRight: new Float64Array(spec.counts.length),
         top: 0.5,
         bottom: -0.5,
+        top0: 0.5,
+        bottom0: -0.5,
+        rise: spec.rise ?? 1,
+        turn: 0,
+        cos: 1,
+        sin: 0,
         emPx: 0,
       };
       this.byId.set(spec.id, head);
@@ -690,6 +745,30 @@ export class HeadLabels implements ChartLayer {
   }
 
   /**
+   * How a head's label lies on the chart from this frame on: its line
+   * turned `turn` radians counter-clockwise from east about the head (0:
+   * as every label of scene 2 runs), and its letters `rise` times their own
+   * height on the chart (HeadSpec.rise, set by the frame). For lettering
+   * seen low and from any side (scene 3's review: a ship's name): lying on
+   * the sea it reads only with its line square to the eye's bearing, and
+   * shows tall enough only drawn out by the view's slant, which changes as
+   * the eye passes. Its places, its room, its ground and its outline are
+   * those of the label as it lies; "above" is the side its letters' heads
+   * point to, "right" the way its line runs. A label never given a lie
+   * keeps every number it had (the turn's own arithmetic is not entered).
+   */
+  setLie(id: string, turn: number, rise: number): void {
+    const h = this.byId.get(id);
+    if (!h) return;
+    h.turn = turn;
+    h.cos = Math.cos(turn);
+    h.sin = Math.sin(turn);
+    h.rise = rise;
+    h.top = h.top0 * rise;
+    h.bottom = h.bottom0 * rise;
+  }
+
+  /**
    * Development and the checks: the labels' clock steps `step` seconds a
    * frame, whatever the frame's time (a reader's frames at 60 a second,
    * 1/60), or makes every change at once (Infinity: each frame shows where
@@ -718,6 +797,7 @@ export class HeadLabels implements ChartLayer {
       .multiplyScalar(LIFT_PALE)
       .min(this.one);
     this.inkDark.copy(frame.light.ink);
+    if (this.darkSea) this.inkPale.copy(this.inkDark);
     // The inks' luminance, through the scratch colour (no allocation a frame).
     const ink = this.rgb;
     this.inkPale.toArray(ink);
@@ -758,7 +838,7 @@ export class HeadLabels implements ChartLayer {
       // tilt, whichever is the less, not by both at once: where the view
       // rises off the ships or comes down to them, the label and the ships
       // together never dip to half.
-      const tilt = smooth(0.1, 0.25, eye.z / dist);
+      const tilt = h.spec.low ? 1 : smooth(0.1, 0.25, eye.z / dist);
       const hx = dist / frame.hazeVisibility;
       const handover = this.handover ? 1 - this.handover(h.spec.id) : 1;
       const seen = h.spec.judged
@@ -960,10 +1040,11 @@ export class HeadLabels implements ChartLayer {
         top = Math.max(top, b[3]);
         bottom = Math.min(bottom, b[1]);
       });
-      // (Taller on the chart by its spec's rise; 1, and so unchanged, without it.)
-      const rise = h.spec.rise ?? 1;
-      h.top = top * rise;
-      h.bottom = bottom * rise;
+      // (Taller on the chart by its rise; 1, and so unchanged, without one.)
+      h.top0 = top;
+      h.bottom0 = bottom;
+      h.top = top * h.rise;
+      h.bottom = bottom * h.rise;
     }
     this.sized = true;
   }
@@ -986,8 +1067,8 @@ export class HeadLabels implements ChartLayer {
     h.toward.fill(Number.NaN);
     if (
       !this.corner(q, 0, frame, h.x, h.y) ||
-      !this.corner(q, 1, frame, h.x + em, h.y) ||
-      !this.corner(q, 2, frame, h.x, h.y + em)
+      !this.spot(q, 1, frame, h, h.x + em, h.y) ||
+      !this.spot(q, 2, frame, h, h.x, h.y + em)
     )
       return;
     const ax = q[2] - q[0];
@@ -1000,6 +1081,8 @@ export class HeadLabels implements ChartLayer {
     const H = frame.height / frame.dpr;
     const out = Math.max(-q[0], q[0] - W, -q[1], q[1] - H);
     h.inFrame = 1 - smooth(0, SCREEN_GAPS_OUT_PX, out);
+    // (A label for a low view has no place measured on screen.)
+    if (h.spec.low) return;
     // The places toward the eye: down the screen from the head by each
     // gap and half the label's height, centred under it or reaching right
     // or left of it as above and below do, back onto the sea's plane.
@@ -1014,6 +1097,54 @@ export class HeadLabels implements ChartLayer {
           h.toward,
           3 * i + r,
         );
+    // A turned label's places are reckoned in its own frame (origin): the
+    // points found on the chart are turned back into it about the head.
+    if (h.turn !== 0)
+      for (let i = 0; i < 3 * TOWARD_GAPS_EM.length; i++) {
+        const dx = h.toward[2 * i] - h.x;
+        const dy = h.toward[2 * i + 1] - h.y;
+        h.toward[2 * i] = h.x + dx * h.cos + dy * h.sin;
+        h.toward[2 * i + 1] = h.y - dx * h.sin + dy * h.cos;
+      }
+  }
+
+  /**
+   * A point given in a head's label's own frame (the chart's east and
+   * north turned about the head by its turn: setLie) as a point of the
+   * chart, into mapX and mapY. The point itself where the label is not
+   * turned, untouched by any arithmetic.
+   */
+  private onChart(h: Head, x: number, y: number): void {
+    if (h.turn === 0) {
+      this.mapX = x;
+      this.mapY = y;
+      return;
+    }
+    const dx = x - h.x;
+    const dy = y - h.y;
+    this.mapX = h.x + dx * h.cos - dy * h.sin;
+    this.mapY = h.y + dx * h.sin + dy * h.cos;
+  }
+
+  /** Projects a point of a head's label's own frame (onChart) to CSS px into quad corner i; false behind the eye. */
+  private spot(
+    quad: Float64Array,
+    i: number,
+    frame: FrameInfo,
+    h: Head,
+    x: number,
+    y: number,
+  ): boolean {
+    if (h.turn === 0) return this.corner(quad, i, frame, x, y);
+    this.onChart(h, x, y);
+    return this.corner(quad, i, frame, this.mapX, this.mapY);
+  }
+
+  /** The coast's distance (world km) at a point of a head's label's own frame (onChart). */
+  private coastAt(coast: CoastField, h: Head, x: number, y: number): number {
+    if (h.turn === 0) return coast.distance(x, y);
+    this.onChart(h, x, y);
+    return coast.distance(this.mapX, this.mapY);
   }
 
   /** The point on the sea's plane under a point on screen (CSS px), into out[2i..]: NaN where the view finds none. */
@@ -1129,10 +1260,10 @@ export class HeadLabels implements ChartLayer {
     const why = s.why;
     why.fill(0);
     if (
-      !this.corner(q, 0, frame, ox, y0) ||
-      !this.corner(q, 1, frame, ox + w, y0) ||
-      !this.corner(q, 2, frame, ox + w, y1) ||
-      !this.corner(q, 3, frame, ox, y1)
+      !this.spot(q, 0, frame, h, ox, y0) ||
+      !this.spot(q, 1, frame, h, ox + w, y0) ||
+      !this.spot(q, 2, frame, h, ox + w, y1) ||
+      !this.spot(q, 3, frame, h, ox, y1)
     ) {
       q[0] = Number.NaN;
       return 0;
@@ -1163,7 +1294,7 @@ export class HeadLabels implements ChartLayer {
       const base = Math.sqrt(bx * bx + by * by);
       // (Against its letters' own height: a label lettered taller on the
       // chart, HeadSpec.rise, shows taller by that much.)
-      const face = ((h.top - h.bottom) * h.emPx) / (h.spec.rise ?? 1);
+      const face = ((h.top - h.bottom) * h.emPx) / h.rise;
       const tall = base > 1e-6 ? Math.abs(bx * my - by * mx) / base / face : 0;
       s.tall = tall;
       why[8] = smooth(READ_TALL[0], READ_TALL[1], tall);
@@ -1237,8 +1368,8 @@ export class HeadLabels implements ChartLayer {
     for (let i = 1; i < 7; i++) if (i !== 2) room *= why[i];
     if (room <= ROOM_FROM) return this.unread(s, false);
     why[2] = h.spec.judged
-      ? this.ground(s, ox, w, y0, y1, frame)
-      : this.groundFaceOn(s, ox, w, y0, y1, h.kmPx);
+      ? this.ground(h, s, ox, w, y0, y1, frame)
+      : this.groundFaceOn(h, s, ox, w, y0, y1, h.kmPx);
     room *= why[2];
     why[0] = room;
     // Decisively: a place has room or hasn't, but for a narrow band where it
@@ -1287,6 +1418,7 @@ export class HeadLabels implements ChartLayer {
    * chart's scale face on.
    */
   private groundFaceOn(
+    head: Head,
     s: Slot,
     x0: number,
     w: number,
@@ -1304,7 +1436,7 @@ export class HeadLabels implements ChartLayer {
     let near = Number.POSITIVE_INFINITY;
     let inland = Number.POSITIVE_INFINITY;
     for (let i = 0; i < GROUND_SAMPLES; i++) {
-      const d = coast.distance(x0 + (i + 0.5) * step, y);
+      const d = this.coastAt(coast, head, x0 + (i + 0.5) * step, y);
       near = Math.min(near, (d - reach) / kmPx);
       inland = Math.min(inland, (-d - reach) / kmPx);
     }
@@ -1320,6 +1452,7 @@ export class HeadLabels implements ChartLayer {
   }
 
   private ground(
+    head: Head,
     s: Slot,
     x0: number,
     w: number,
@@ -1343,11 +1476,12 @@ export class HeadLabels implements ChartLayer {
     for (let i = 0; i < GROUND_SAMPLES; i++) {
       const x = x0 + (i + 0.5) * step;
       // The chart's map to the screen here: CSS px per km east (a) and
-      // north (b).
+      // north (b); along and across a turned label's own line, which are
+      // square to each other as east and north are, so what follows holds.
       if (
-        !this.corner(q, 0, frame, x, y) ||
-        !this.corner(q, 1, frame, x + e, y) ||
-        !this.corner(q, 2, frame, x, y + e)
+        !this.spot(q, 0, frame, head, x, y) ||
+        !this.spot(q, 1, frame, head, x + e, y) ||
+        !this.spot(q, 2, frame, head, x, y + e)
       )
         return 0;
       const ax = (q[2] - q[0]) / e;
@@ -1356,9 +1490,11 @@ export class HeadLabels implements ChartLayer {
       const by = (q[5] - q[1]) / e;
       const det = ax * by - ay * bx;
       if (!(Math.abs(det) > 1e-12)) return 0;
-      const d = coast.distance(x, y);
-      const gx = (coast.distance(x + GRADIENT_KM, y) - d) / GRADIENT_KM;
-      const gy = (coast.distance(x, y + GRADIENT_KM) - d) / GRADIENT_KM;
+      const d = this.coastAt(coast, head, x, y);
+      const gx =
+        (this.coastAt(coast, head, x + GRADIENT_KM, y) - d) / GRADIENT_KM;
+      const gy =
+        (this.coastAt(coast, head, x, y + GRADIENT_KM) - d) / GRADIENT_KM;
       // The distance's change per CSS px on screen, as the shader's pxKm
       // (the inverse transpose of the outline's map applied to its gradient
       // on the chart, as it is: where a tile's distance is capped the field
@@ -1406,27 +1542,35 @@ export class HeadLabels implements ChartLayer {
     let seaRead = 0;
     if (seaClean > 0.001) {
       let bright = 0;
+      let dim = 1;
       const water = waterlineInk(
         near / WATERLINE_REACH_PX,
         nearPerPx,
         frame.dpr,
       );
       for (let i = 0; i < READ_POINTS; i++) {
-        model.sea(at[2 * i], at[2 * i + 1], frame, water, c);
-        bright = Math.max(bright, luminance(c));
+        this.onChart(head, at[2 * i], at[2 * i + 1]);
+        model.sea(this.mapX, this.mapY, frame, water, c);
+        const l = luminance(c);
+        bright = Math.max(bright, l);
+        dim = Math.min(dim, l);
       }
-      s.seaL = bright;
+      // (The pale ink against the brightest of the sea; the dark ink, where
+      // a batch is lettered in it on the sea, against the darkest.)
+      const worst = this.darkSea ? dim : bright;
+      s.seaL = worst;
       seaRead = smooth(
         READ_CONTRAST[0],
         READ_CONTRAST[1],
-        contrast(this.inkPaleL, bright),
+        contrast(this.inkPaleL, worst),
       );
     }
     let landRead = 0;
     if (landClean > 0.001) {
       let dark = 1;
       for (let i = 0; i < READ_POINTS; i++) {
-        model.land(at[2 * i], at[2 * i + 1], frame, c);
+        this.onChart(head, at[2 * i], at[2 * i + 1]);
+        model.land(this.mapX, this.mapY, frame, c);
         dark = Math.min(dark, luminance(c));
       }
       s.landL = dark;
@@ -1706,18 +1850,23 @@ export class HeadLabels implements ChartLayer {
       const y0 = c.oy + h.bottom * em;
       const y1 = c.oy + h.top * em;
       if (
-        !this.corner(c.quad, 0, frame, c.ox, y0) ||
-        !this.corner(c.quad, 1, frame, c.ox + w, y0) ||
-        !this.corner(c.quad, 2, frame, c.ox + w, y1) ||
-        !this.corner(c.quad, 3, frame, c.ox, y1)
+        !this.spot(c.quad, 0, frame, h, c.ox, y0) ||
+        !this.spot(c.quad, 1, frame, h, c.ox + w, y0) ||
+        !this.spot(c.quad, 2, frame, h, c.ox + w, y1) ||
+        !this.spot(c.quad, 3, frame, h, c.ox, y1)
       )
         c.quad[0] = Number.NaN;
     }
     const ox = c.ox;
     const oy = c.oy;
-    // (Its height on the chart by its spec's rise: em itself without it.)
-    const tall = em * (h.spec.rise ?? 1);
-    c.name.position.set(ox, oy, 0);
+    // (Its height on the chart by its rise: em itself without one. Its
+    // place in its own frame, and its line's turn: the chart's east and no
+    // turn for a label never given a lie.)
+    const tall = em * h.rise;
+    const turned = h.turn !== 0;
+    this.onChart(h, ox, oy);
+    c.name.position.set(this.mapX, this.mapY, 0);
+    if (turned || c.name.rotation.z !== 0) c.name.rotation.z = h.turn;
     c.name.scale.set(em, tall, em);
     c.name.fillOpacity = c.opacity;
     const cx = ox + (h.nameRight + SPACE_EM) * em;
@@ -1732,7 +1881,9 @@ export class HeadLabels implements ChartLayer {
         t.fillOpacity = 0;
         continue;
       }
-      t.position.set(cx, oy, 0);
+      this.onChart(h, cx, oy);
+      t.position.set(this.mapX, this.mapY, 0);
+      if (turned || t.rotation.z !== 0) t.rotation.z = h.turn;
       t.scale.set(em, tall, em);
       t.fillOpacity = a;
     }

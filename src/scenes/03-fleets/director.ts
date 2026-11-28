@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { type Object3D, Vector3 } from "three";
 import type { ChartLayer, FrameInfo } from "@/components/chart";
 import { CameraRig } from "@/components/chart/camera/rig";
 import { worldX, worldY } from "@/components/chart/geo/mercator";
@@ -19,6 +19,9 @@ import {
   Movements,
   morningState,
 } from "./movements";
+import { namedShips } from "./names/roll";
+import { type NamesLayer, type NamesLie, ShipNames } from "./names/ShipNames";
+import { StandingNames } from "./names/StandingNames";
 import { planGeometry } from "./plan/geometry";
 import { PlanInk } from "./plan/PlanInk";
 import { EngravedSea } from "./sea/EngravedSea";
@@ -224,6 +227,16 @@ export interface FleetsOptions {
   approach?: number;
   /** A check: parts of scene 3's own left out, by bits (1 the ships' places, 2 the layers, 4 the labels' hiding, 8 the camera). */
   skip?: number;
+  /**
+   * The ships' names in the review (stage B, B2; `names/ShipNames.ts`): how
+   * a name's line runs on the chart. "chart" (the scene's own, the owner's
+   * decision 2 of 28 November 2026): east, as all the chart's lettering.
+   * "square": square to the eye's bearing, a variant for his eye. "upright":
+   * a sample of what is proposed, the names standing over the mastheads
+   * (`names/StandingNames.ts`). "off": no names (a measurement, and the
+   * frames of the scene without them).
+   */
+  names?: NamesLie | "upright" | "off";
 }
 
 /** How far the making of the layers has come. */
@@ -241,6 +254,8 @@ export class FleetsDirector implements FleetsTakeover {
   signals: MorningSignals | null = null;
   /** The plan in ink (stage B, B1; `plan/PlanInk.ts`), once made. */
   ink: PlanInk | null = null;
+  /** The ships' names in the review (stage B, B2; `names/ShipNames.ts`), once made. */
+  names: NamesLayer | null = null;
   /**
    * The scene's own text on screen (its card, its chapter marker: CSS px,
    * set by the scene as it is laid out, `setText`), which the plan's
@@ -277,6 +292,7 @@ export class FleetsDirector implements FleetsTakeover {
   private farGate: Gated | null = null;
   private signalsGate: Gated | null = null;
   private inkGate: Gated | null = null;
+  private namesGate: Gated | null = null;
   /** The fleets' labels have been given the plan's ink and names to keep clear of. */
   private inkClear = false;
   private veil: Float32Array | null = null;
@@ -765,6 +781,7 @@ export class FleetsDirector implements FleetsTakeover {
       }
     }
     if (this.ink) this.ink.screens = s;
+    if (this.names) this.names.screens = s;
     // The light of the morning by the clock: the dawn's held to 6.50 as the
     // join has the sun, then the computed sun, the sky and the sea through
     // the morning's to the forenoon's (`light.ts`).
@@ -910,6 +927,8 @@ export class FleetsDirector implements FleetsTakeover {
     if (!on && this.signals) this.signals.mesh.visible = false;
     if (this.inkGate) this.inkGate.on = on;
     if (!on) this.ink?.hide();
+    if (this.namesGate) this.namesGate.on = on;
+    if (!on) this.names?.hide();
     if (this.sprites) {
       this.sprites.mesh.visible = on;
       fleets.veil = on ? this.veil : null;
@@ -1120,6 +1139,32 @@ export class FleetsDirector implements FleetsTakeover {
     const inkGate = new Gated(ink);
     chart.addAfter(signalsGate, inkGate, ...ink.objects);
     step("the plan in ink");
+    // The ships' names, after the drawings' layer and the plan's ink (they
+    // read where the clock has the ships, and the glyphs as laid).
+    let names: NamesLayer | null = null;
+    let namesGate: Gated | null = null;
+    const lie = this.options.names ?? "chart";
+    if (lie !== "off") {
+      await pause();
+      if (this.disposed) return;
+      t0 = performance.now();
+      const given = {
+        coast: this.stage.handoff.coast,
+        keepClear: [this.stage.handoff.names, this.text],
+        ships: this.ships,
+        trucks: Float32Array.from(trucks, (m) => m / mPerKm),
+        glyphs: fleets.drawn,
+        marks: this.marks,
+      };
+      const line = namedShips(this.moves.ids);
+      names =
+        lie === "upright"
+          ? new StandingNames(line, given)
+          : new ShipNames(chart.field, line, { ...given, lie });
+      namesGate = new Gated(names);
+      chart.addAfter(inkGate, namesGate, ...names.objects);
+      step("the ships' names");
+    }
     await pause();
     if (this.disposed) return;
     t0 = performance.now();
@@ -1164,9 +1209,12 @@ export class FleetsDirector implements FleetsTakeover {
     // GPU's side reads a shader in its own main thread, and one asked for
     // wherever the last one's wait happened to end held a frame of scene
     // 2's up once (31 ms, in the second program's asking; session 59).
-    const fresh = sea
+    const fresh: Object3D[] = sea
       ? [sprites.mesh, far.mesh, signals.mesh, ink.mesh, sea.surface, sea.hulls]
       : [sprites.mesh, far.mesh, signals.mesh, ink.mesh];
+    // (The standing names' plain text program is the one new program of the
+    // names; the lying names' is the plan's names' own.)
+    if (names && lie === "upright") fresh.push(...names.objects);
     for (let k = 0; k < fresh.length; k++) {
       if (k > 0) await afterFrame();
       if (this.disposed) return;
@@ -1185,6 +1233,8 @@ export class FleetsDirector implements FleetsTakeover {
     this.signals = signals;
     this.ink = ink;
     this.inkGate = inkGate;
+    this.names = names;
+    this.namesGate = namesGate;
     this.spritesGate = spritesGate;
     this.seaGate = seaGate;
     this.farGate = farGate;
@@ -1271,6 +1321,10 @@ export class FleetsDirector implements FleetsTakeover {
     if (this.signalsGate && this.signals) {
       chart.remove(this.signalsGate, this.signals.mesh);
       this.signals.dispose();
+    }
+    if (this.namesGate && this.names) {
+      chart.remove(this.namesGate, ...this.names.objects);
+      this.names.dispose();
     }
     if (this.inkGate && this.ink) {
       chart.remove(this.inkGate, ...this.ink.objects);

@@ -144,6 +144,21 @@ export const PLAN_INK = {
   fleet: [8.5, 8.66],
 } as const;
 
+/**
+ * The ships' names on the chart (stage B, B2; `names/ShipNames.ts`), by the
+ * scroll's screen: in the review's beat alone (the owner's decision 1 of 28
+ * November 2026). They come in on the camera's way down to the lee
+ * column's tail, once the plan's ink and names and the fleets' labels have
+ * gone (PLAN_INK.out ends at 9.6: no lettering of the plan's view stands
+ * with a ship's name), each as her ship grows large enough to be named;
+ * and they go out before the approach begins. Through a close-up's glide
+ * they give way of themselves (`ShipNames.shown`).
+ */
+export const SHIP_NAMES = {
+  in: [9.65, 9.9],
+  out: [FLEETS_BEATS.review[1] - 0.15, FLEETS_BEATS.review[1]],
+} as const;
+
 /** The screen at which the clock reads 8.00, the allied signal to wear. */
 const WEAR_SIGNAL_AT = 6;
 

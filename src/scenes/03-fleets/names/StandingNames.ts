@@ -128,6 +128,7 @@ export class StandingNames implements NamesLayer {
   private sized = false;
   /** Per named ship: how much the layer asked for, what it is to show, and what it shows (by the names' clock). */
   readonly asked: Float32Array;
+  private readonly claim: Float32Array;
   private readonly want: Float32Array;
   private readonly shown: Float32Array;
   /** Per named ship: her name's box on screen this frame, CSS px (x0, y0, x1, y1), and her distance. */
@@ -159,6 +160,7 @@ export class StandingNames implements NamesLayer {
     const n = line.length;
     this.ink = new Float32Array(4 * n);
     this.asked = new Float32Array(n);
+    this.claim = new Float32Array(n);
     this.want = new Float32Array(n);
     this.shown = new Float32Array(n);
     this.box = new Float64Array(4 * n).fill(Number.NaN);
@@ -394,19 +396,27 @@ export class StandingNames implements NamesLayer {
             if (Number.isNaN(q[0])) continue;
             room *= this.yieldsQuad(x0, y0, x1, y1, q, weight);
           }
-        // A nearer ship's name wholly, once it is to show at all; a farther
-        // one's as far as it still shows (so a name comes in as the other
-        // goes, and two never stand over each other by halves).
-        for (let o = 0; room > ROOM_FROM && o < n; o++) {
+        // A nearer ship's name, wholly, wherever it claims its place (the
+        // nearest ship is named first).
+        for (let o = 0; room > ROOM_FROM && o < at; o++) {
           const j = order[o];
-          if (j === k || Number.isNaN(this.box[4 * j])) continue;
-          const weight =
-            o < at ? smooth(0.02, 0.25, this.want[j]) : this.shown[j];
-          if (weight <= 0.001) continue;
-          room *= this.yields(x0, y0, x1, y1, this.box, 4 * j, weight);
+          if (Number.isNaN(this.box[4 * j]) || this.claim[j] <= 0.001) continue;
+          room *= this.yields(x0, y0, x1, y1, this.box, 4 * j, 1);
         }
+        // Its claim: what it is to show once nothing of a farther ship's
+        // name stands in its place any more.
         want *= smooth(ROOM_FROM, ROOM_TO, room);
-      }
+        this.claim[k] = want;
+        // A farther ship's name, wholly, while any of it still shows: that
+        // one goes out (it gives way to this one's claim), and this one
+        // comes in only once it has gone, so no two names ever stand over
+        // each other, by halves or faintly.
+        for (let o = at + 1; want > 0.001 && o < n; o++) {
+          const j = order[o];
+          if (Number.isNaN(this.box[4 * j]) || this.shown[j] <= 0.001) continue;
+          want *= this.yields(x0, y0, x1, y1, this.box, 4 * j, 1);
+        }
+      } else this.claim[k] = 0;
       this.want[k] = want;
       const was = this.shown[k];
       const now =

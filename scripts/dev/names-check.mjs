@@ -15,7 +15,9 @@
 // rule boxes her (`ShipNames`, HULL_*), against every other name, and
 // against the scene's text boxes (its card, which holds the date line and
 // every caption, and its chapter marker): a gap of 0 or less is one thing
-// lying on another; each is listed and the run exits 1. And no name twice:
+// lying on another; each is listed and the run exits 1. It prints as well
+// how many of the 60 ships are named readably (as `pass` reads it) in one
+// settled frame at least: what a reader who stops finds. And no name twice:
 // a close-up's own ship named on the chart (0.5 or more) while her caption
 // shows (0.05 or more).
 //
@@ -111,9 +113,10 @@ const got = await page.evaluate(
         f.shipNamesClock(Number.POSITIVE_INFINITY);
         for (let s = from; s <= to + 1e-9; s += step) {
           const at = Math.round(s * 1e4) / 1e4;
-          // (Twice: the names keep clear of the glyphs as the frame before laid them.)
-          f.frameAt(at);
-          f.frameAt(at);
+          // (Four frames: the names keep clear of the glyphs as the frame
+          // before laid them, and a name comes in only once the name it
+          // waited for has gone.)
+          for (let k = 0; k < 4; k++) f.frameAt(at);
           take(at);
         }
       } else {
@@ -269,13 +272,19 @@ const { frames, ids } = got;
 const [vw, vh] = got.view;
 const rows = [];
 const least = new Map();
-const note = (kind, gap, s, what) => {
+const note = (kind, gap, s, what, both = true) => {
   const was = least.get(kind);
   if (!was || gap < was.gap) least.set(kind, { gap, s, what });
-  if (gap <= 0) rows.push({ s, kind, gap, what });
+  if (gap <= 0) rows.push({ s, kind, gap, what, both });
 };
 let named = 0;
 let most = { n: 0, s: 0 };
+/** The ships named readably in one frame at least. */
+const everRead = new Set();
+/** Of every name lettered at 0.5 or more, frame by frame: its letters' lean, its line's slope, and its height across its line as a share of its letters' own. */
+const leans = [];
+const levels = [];
+const talls = [];
 const run = new Map(
   ids.map((id) => [id, { now: 0, best: 0, at: 0, seen: 0, asked: 0 }]),
 );
@@ -308,7 +317,8 @@ for (const fr of frames) {
           "a name and a name",
           apart(n.quad, other.quad),
           fr.s,
-          `${n.text} / ${other.text}`,
+          `${n.text} ${n.opacity.toFixed(2)} / ${other.text} ${other.opacity.toFixed(2)}`,
+          n.opacity >= READABLE && other.opacity >= READABLE,
         );
   }
   // No name twice: a close-up's own ship named on the chart while her caption shows.
@@ -322,11 +332,14 @@ for (const fr of frames) {
         what: `${n.text} ${n.opacity.toFixed(2)} / the caption "${cap}" ${captionShows(cap, fr.s).toFixed(2)}`,
       });
   }
-  if (mode === "pass") {
+  {
     const readable = new Set();
     for (const n of fr.names) {
       if (n.opacity < READABLE) continue;
       const st = standing(n);
+      leans.push(st.lean);
+      levels.push(st.reversed ? 180 - st.level : st.level);
+      talls.push(st.across / (INK_EM * n.emPx));
       const xs = n.quad.filter((_, i) => i % 2 === 0);
       const ys = n.quad.filter((_, i) => i % 2 === 1);
       const inFrame =
@@ -343,6 +356,7 @@ for (const fr of frames) {
       )
         readable.add(n.id);
     }
+    for (const id of readable) everRead.add(id);
     let k = 0;
     for (const [id, r] of run) {
       if (fr.asked[k++] >= READABLE) r.asked++;
@@ -374,7 +388,20 @@ for (const r of shownRows)
   );
 if (rows.length > shownRows.length)
   console.log(`  ... and ${rows.length - shownRows.length} more`);
-console.log(`things lying on one another: ${rows.length}`);
+console.log(
+  `things lying on one another: ${rows.length} (a name on a name with both at ${READABLE} or more: ${rows.filter((r) => r.kind === "a name and a name" && r.both).length})`,
+);
+if (leans.length) {
+  const q = (v, p) =>
+    [...v].sort((a, b) => a - b)[
+      Math.min(v.length - 1, Math.floor(p * v.length))
+    ];
+  const three = (v, d) =>
+    `${q(v, 0.05).toFixed(d)} / ${q(v, 0.5).toFixed(d)} / ${q(v, 0.95).toFixed(d)}`;
+  console.log(
+    `names lettered at ${READABLE} or more, ${leans.length} name-frames (the 5th centile / the median / the 95th): the letters' lean ${three(leans, 0)} degrees (readable to ${LEAN}), the line's slope ${three(levels, 0)} degrees (to ${LEVEL}), the height shown ${three(talls, 2)} of the letters' own (from ${TALL})`,
+  );
+}
 let fail = false;
 if (mode === "pass") {
   const need = Math.round(NEED * FPS);
@@ -407,7 +434,14 @@ if (mode === "pass") {
     `  in the frame at such a size for under ${NEED} s: ${brief.length} (${brief.join(", ")})`,
   );
   fail = short.length > 0;
-} else fail = rows.length > 0;
+} else {
+  // At rest: the ships a reader who stops anywhere in the review finds named
+  // readably in one settled frame at least (the same reading as the pass's).
+  console.log(
+    `at rest: ${everRead.size} of ${ids.length} ships named readably in a settled frame at least; never: ${ids.filter((id) => !everRead.has(id)).join(", ") || "none"}`,
+  );
+  fail = rows.length > 0;
+}
 if (named === 0) {
   console.log("no frame had a name: nothing was checked");
   fail = true;

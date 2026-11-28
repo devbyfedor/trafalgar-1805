@@ -107,6 +107,15 @@ export interface HeadOptions {
    * its ground judged by the darkest of the sea under it.
    */
   seaInk?: "pale" | "dark";
+  /**
+   * A label holds its place against the labels after it wholly while any of
+   * it shows, not by how much of it shows (as scene 2's do, where a label
+   * coming in at a tenth leaves its place open to the next). Scene 3's
+   * ships' names come in by their ships' size, many at once and side by
+   * side: a name at a tenth left its place to its neighbour's, and the two
+   * stood over each other in a frame at rest.
+   */
+  firm?: boolean;
 }
 
 /** A label's state in the last frame, for development and the contrast check. */
@@ -491,6 +500,8 @@ export class HeadLabels implements ChartLayer {
   private sized = false;
   /** The dark ink on the sea too (HeadOptions.seaInk). */
   private readonly darkSea: boolean;
+  /** A label's place held wholly while any of it shows (HeadOptions.firm). */
+  private readonly firm: boolean;
   private readonly trailPx = new Float64Array(2 * TRAIL_POINTS);
   private readonly block = new Float64Array(8);
   /** Three points on screen (foreshortening), reused. */
@@ -517,6 +528,7 @@ export class HeadLabels implements ChartLayer {
     options: HeadOptions = {},
   ) {
     this.darkSea = options.seaInk === "dark";
+    this.firm = options.firm === true;
     configureFonts();
     this.batch = chartTextBatch(
       "route-heads",
@@ -1318,7 +1330,13 @@ export class HeadLabels implements ChartLayer {
       if (other === h) break;
       for (const c of other.copies)
         if (c.opacity > 0.001)
-          why[4] *= clearOf(q, sides, c.quad, c.opacity, YIELD_PX);
+          why[4] *= clearOf(
+            q,
+            sides,
+            c.quad,
+            this.firm ? 1 : c.opacity,
+            YIELD_PX,
+          );
     }
     for (const other of this.heads)
       for (let i = 0; i < other.lineCount; i++)

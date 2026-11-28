@@ -213,7 +213,7 @@ export class ShipNames implements NamesLayer {
         low: true,
       })),
       // (The sea of the review's low views is too light for the pale ink.)
-      { seaInk: "dark" },
+      { seaInk: "dark", firm: true },
     );
     this.names.batch.name = "ship-names";
     this.names.setCoast(options.coast);

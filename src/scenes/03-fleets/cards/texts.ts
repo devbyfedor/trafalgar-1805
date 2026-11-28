@@ -470,7 +470,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
   },
   "santisima-trinidad": {
     captain: "Brigadier Francisco Javier de Uriarte",
-    flag: "Flagship of Rear-Admiral Baltasar Hidalgo de Cisneros",
+    flag: "Flagship of Rear-Admiral Cisneros",
     battle:
       "She closed up on the Bucentaure and forced the Victory to pass astern of the French flagship; raked from both quarters and dismasted, she struck about four o'clock. She had 206 killed and 116 wounded.",
     storm:

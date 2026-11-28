@@ -590,7 +590,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 - Spanish four-decker, 136 guns
 - Brigadier Francisco Javier de Uriarte
-- Flagship of Rear-Admiral Baltasar Hidalgo de Cisneros
+- Flagship of Rear-Admiral Cisneros
 - Eleventh of thirty-three in the allied line, from the van
 
 **The battle.** She closed up on the Bucentaure and forced the Victory to pass astern of the French flagship; raked from both quarters and dismasted, she struck about four o'clock. She had 206 killed and 116 wounded.
@@ -599,7 +599,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **In doubt.** The Spanish rated her at 136 guns; Collingwood counts 140, James and the French a round 130.
 
-(108 words; `santisima-trinidad`)
+(105 words; `santisima-trinidad`)
 
 #### Bucentaure
 

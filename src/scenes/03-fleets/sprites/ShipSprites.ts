@@ -2591,11 +2591,15 @@ export class ShipSprites implements ChartLayer {
    * what the drawings she showed cover about her anchor, each its own box
    * (`look/draw.ts`, `frameOf`: her hull, her spars and sails as set, her
    * flags as they stream, with a clear margin). For what is laid out beside
-   * her (her card). False where she showed no drawing.
+   * her (her card). False where she showed no drawing, and while she is
+   * still coming from her glyph's scale and place to her own.
    */
   boxOf(i: number, out: Float32Array | number[]): boolean {
     const s = this.dispScale[i];
     if (!(this.dispTruck[i] > 0) || !(s > 0)) return false;
+    // (Not while she is still growing from her glyph's scale and place to
+    // her own, the handover: her box is not yet where it will stand.)
+    if (this.grow[i] < 0.999) return false;
     let left = 0;
     let top = 0;
     let right = 0;

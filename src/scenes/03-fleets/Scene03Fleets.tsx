@@ -84,6 +84,9 @@ const LEAF_GAP_EM = 1.7;
 const LEAF_MIDDLE = 0.5;
 const LEAF_WAIT = 180;
 const LEAF_TURNS = 6;
+/** Her drawing's box is at rest once it has stood within LEAF_STILL_PX (CSS px, each side) for this many frames. */
+const LEAF_STEADY = 6;
+const LEAF_STILL_PX = 0.25;
 /**
  * The samples (B2 part 3 only; they go in part 4, with the click and the
  * fly-to): `?card=<a ship of the line's id>` in the page's address opens
@@ -364,8 +367,9 @@ export function Scene03Fleets() {
             placed: boolean;
             waited: number;
             turns: number;
-            /** Frames to let pass before her box is read again (after the camera's turn). */
-            settle: number;
+            /** Her drawing's box as last read, and for how many frames it has stood so. */
+            box: number[];
+            steady: number;
           } | null = null;
           const shipBox = [0, 0, 0, 0];
           // (Declared below: the scene's own text measured for the plan's lettering.)
@@ -396,7 +400,8 @@ export function Scene03Fleets() {
               placed: false,
               waited: 0,
               turns: 0,
-              settle: 0,
+              box: [Number.NaN, Number.NaN, Number.NaN, Number.NaN],
+              steady: 0,
             };
             setCarded({ card: which, dress });
             gsap.to(ground, {
@@ -440,12 +445,6 @@ export function Scene03Fleets() {
             if (!o || o.placed || !leafEl || !director) return;
             // (Her own leaf, not the last ship's still on the page.)
             if (leafEl.getAttribute("data-ship") !== o.id) return;
-            // (The frame drawn after the camera's last turn, whichever of
-            // the chart's loop and this one the clock calls first.)
-            if (o.settle > 0) {
-              o.settle--;
-              return;
-            }
             const W = el.clientWidth;
             const H = el.clientHeight;
             const cw = leafEl.offsetWidth;
@@ -454,6 +453,25 @@ export function Scene03Fleets() {
             const em =
               Number.parseFloat(getComputedStyle(leafEl).fontSize) || leafEm(H);
             const known = director.cardBox(shipBox);
+            if (known && o.waited < LEAF_WAIT) {
+              // Her box at rest: where it has stood for LEAF_STEADY frames.
+              // A drawing eases from her glyph's size and place to her own,
+              // and from one view to the next; and the frame just read may
+              // be the one drawn before the camera's last turn. (Read too
+              // soon, a card opened a second time lay half its gap from her:
+              // the Victory's at 2560×1440, session 72's check of all 60.)
+              let moved = false;
+              for (let k = 0; k < 4; k++) {
+                if (!(Math.abs(shipBox[k] - o.box[k]) <= LEAF_STILL_PX))
+                  moved = true;
+                o.box[k] = shipBox[k];
+              }
+              o.steady = moved ? 0 : o.steady + 1;
+              if (o.steady < LEAF_STEADY) {
+                o.waited++;
+                return;
+              }
+            }
             if (!known) {
               if (++o.waited < LEAF_WAIT) return;
               // Her drawing has not come (no painter, no cell for it): by
@@ -472,7 +490,7 @@ export function Scene03Fleets() {
             if (known && Math.abs(off) > 0.75 && o.turns < LEAF_TURNS) {
               o.panPx += off;
               o.turns++;
-              o.settle = 2;
+              o.steady = 0;
               director.openCard(o.index, o.panPx);
               return;
             }
@@ -667,7 +685,7 @@ export function Scene03Fleets() {
             o.placed = false;
             o.waited = 0;
             o.turns = 0;
-            o.settle = 2;
+            o.steady = 0;
             director.openCard(o.index, o.panPx);
           };
           window.addEventListener("resize", onResize);

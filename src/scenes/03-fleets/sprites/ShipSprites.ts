@@ -610,6 +610,20 @@ export class ShipSprites implements ChartLayer {
    * and its hysteresis.
    */
   resting = false;
+  /**
+   * A fly-to's glide (stage B, B2 part 4; set by the scene's director for
+   * its frames): every drawing is to stand at her own size and place, not
+   * to grow to them from her glyph's. In a glide a ship far off grows on
+   * screen by a fifth a frame; her glyph, laid out by scene 2's own eased
+   * layout, is then well behind her true size, and a drawing that came in
+   * at the glyph's scale and grew from it caught up in a surge (at 3440 ×
+   * 1440 the Victory's drawing 45, 63, 77, 105 px in four frames where her
+   * own size was 87 to 120: a jerk of 0.18 by the pass's rule, 0.05
+   * allowed). The growth's spring still runs, its aim her own size: a
+   * drawing that stood part way at the glide's start goes there from rest,
+   * and comes back by the spring after it.
+   */
+  gliding = false;
   private readonly fineRefs: (Sprite | null)[] = [null, null, null, null];
   private readonly fineW = new Float32Array([1, 0, 0, 0]);
   /** How far her handover from the glyph's scale to her own has gone, 0 to 1. */
@@ -1893,7 +1907,11 @@ export class ShipSprites implements ChartLayer {
       // had while unseen, the San Francisco de Asís at her glyph's 29 px
       // where her own was 360, and her own the frame after.)
       const g =
-        this.drawAlpha[i] <= UNSEEN ? smooth(hB, 2 * hB, own) : this.grow[i];
+        this.drawAlpha[i] <= UNSEEN
+          ? this.gliding
+            ? 1
+            : smooth(hB, 2 * hB, own)
+          : this.grow[i];
       const ratio = this.gRatio[i] + (1 - this.gRatio[i]) * g;
       const sDisp = v.s * ratio;
       const ax = v.sx + this.gOffX[i] * (1 - g);
@@ -2128,7 +2146,8 @@ export class ShipSprites implements ChartLayer {
       // 800 px/s it carried her size up in six frames and let it go at
       // once (5 to 9 device px in a frame: review 2.3, its second cause).
       const full = want > 0 && this.drawAlpha[i] >= 0.999;
-      const least = want > 0 ? smooth(hB, 2 * hB, own) : 0;
+      // (In a fly-to's glide her own size from the first: `gliding`.)
+      const least = want > 0 ? (this.gliding ? 1 : smooth(hB, 2 * hB, own)) : 0;
       let g0 = g;
       let gv = this.growV[i];
       // (Set, not only raised: a ship whose drawing had gone out and came
@@ -2140,7 +2159,7 @@ export class ShipSprites implements ChartLayer {
         g0 = least;
         gv = 0;
       }
-      const gt = full ? smooth(hA, hB, own) : least;
+      const gt = full && !this.gliding ? smooth(hA, hB, own) : least;
       // The spring is stiffer the further she is past the handover (a fast
       // eye must not leave her small as she passes), and its pull is held
       // to what her drawn size's logarithm may change its speed by.

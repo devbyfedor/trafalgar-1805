@@ -797,6 +797,7 @@ export class FleetsDirector implements FleetsTakeover {
     if (this.names) this.names.carded = -1;
     // (The close-ups' hold on a ship is set again by the scroll: `closeUps`.)
     this.sprites?.unfocus();
+    if (this.sprites) this.sprites.gliding = false;
     this.focused = -1;
     if (had) this.onCardGone?.();
   }
@@ -1195,6 +1196,8 @@ export class FleetsDirector implements FleetsTakeover {
     }
     if (!sprites) return;
     const back = f.phase === FLY_BACK;
+    // In a glide every drawing stands at her own size (`ShipSprites.gliding`).
+    sprites.gliding = f.phase === FLY_IN || back;
     // The large drawing (`sprites/large.ts`) is one ship's at a time. Where
     // the card's view shows her larger than the atlas draws her (a screen
     // over 1920 × 1080 device px) it is hers while her card is open, and a

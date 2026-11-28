@@ -9,7 +9,11 @@
 //   node scripts/dev/fly-check.mjs [screen:ship[>ship] ...]
 // A flight is the scroll's screen and the ship flown to ("11.2:victory"); with
 // ">ship" the card of a second ship is opened from the first's, the camera
-// flying on ("14.3:santa-ana>bucentaure"). Without arguments: FLIGHTS below.
+// flying on ("14.3:aigle>san-ildefonso"; ">any": the first other ship of the
+// line that can be clicked in the first's card's view, off the leaf). A
+// flight begins as a reader's does, on a ship that can be clicked from there
+// (`__fleets.shipSpot`): one that cannot fails. Without arguments: FLIGHTS
+// below.
 // Needs a server with the production build: BASE (http://127.0.0.1:4180);
 // confirm it with served.mjs first. SIZES the sizes as WxH@scale, comma
 // separated (1280x720@1.5); JSON=<file> writes every flight's numbers;
@@ -49,15 +53,15 @@ const sizes = (process.env.SIZES ?? "1280x720@1.5").split(",").map((s) => {
 });
 const FLIGHTS = [
   // The British pass: a near ship, a far one, the other column's.
-  "10.8:thunderer",
+  "10.8:prince",
   "11.2:victory",
   "11.2:royal-sovereign",
-  // Within the Victory's close-up, to her and to her next astern.
+  // Within the Victory's close-up, to her (no other ship can be clicked there).
   "12.6:victory",
-  "12.6:temeraire",
-  // The allied pass: the eye crosses the line to her lit side.
+  // The allied pass: the eye crosses the line to her lit side; a ship of
+  // the doubled rear, seen from her shaded side.
   "14.3:santa-ana",
-  "14.3:principe-de-asturias",
+  "14.3:algesiras",
   "14.6:bucentaure",
   // Within the Santísima Trinidad's close-up.
   "15.7:santisima-trinidad",
@@ -65,12 +69,13 @@ const FLIGHTS = [
   // the passes never show (the plan's ink going out under the glide).
   "9.5:intrepide",
   // And on from one ship's card to another's.
-  "11.2:victory>temeraire",
-  "14.3:santa-ana>redoutable",
+  "11.2:victory>any",
+  "14.3:aigle>any",
 ];
 const flights = (process.argv.length > 2 ? process.argv.slice(2) : FLIGHTS).map(
   (f) => {
     const m = f.match(/^([\d.]+):([a-z-]+)(?:>([a-z-]+))?$/);
+    // (">any" is found on the page, in the first ship's card's view.)
     if (!m) throw new Error(`a flight is screen:ship[>ship], not "${f}"`);
     return { screen: Number(m[1]), ship: m[2], next: m[3] ?? null, name: f };
   },
@@ -131,10 +136,16 @@ for (const { w, h, scale } of sizes) {
         const doms = [];
         const marks = {};
         let k = 0;
+        // (The frames in which the names' layer answered at all: in a
+        // close-up and on the review's first screens it letters none.)
+        let named = 0;
+        // A flight begins as a reader's does: on a ship he can click.
+        const clickable = f.shipSpot(ship) !== null;
         const frame = async () => {
           await raf();
           f.frameAt(s);
           const n = f.shipNames();
+          if (n) named++;
           names.push(n ? n.names.map((x) => [x.id, x.opacity]) : []);
           doms.push([
             strength("[data-el=ship-card]"),
@@ -157,6 +168,8 @@ for (const { w, h, scale } of sizes) {
         f.record(true, 3000);
         f.flight(true);
         let opened = true;
+        let clickableNext = true;
+        let flownOn = "";
         try {
           for (let i = 0; i < 12; i++) await frame();
           marks.open = k;
@@ -166,8 +179,27 @@ for (const { w, h, scale } of sizes) {
           for (let i = 0; i < 12; i++) await frame();
           if (next) {
             marks.on = k;
-            opened = (await f.openCard(next)) && opened;
-            for (let i = 0; i < 900 && !laid(next); i++) await frame();
+            if (next === "any") {
+              const leaf = document
+                .querySelector("[data-el=ship-card]")
+                .getBoundingClientRect();
+              next =
+                f.ids.find((id) => {
+                  if (id === ship) return false;
+                  const spot = f.shipSpot(id);
+                  return (
+                    spot &&
+                    (spot[0] < leaf.left - 2 ||
+                      spot[0] > leaf.right + 2 ||
+                      spot[1] < leaf.top - 2 ||
+                      spot[1] > leaf.bottom + 2)
+                  );
+                }) ?? "";
+            }
+            if (!next || f.shipSpot(next) === null) clickableNext = false;
+            flownOn = next;
+            opened = next ? (await f.openCard(next)) && opened : false;
+            for (let i = 0; i < 900 && next && !laid(next); i++) await frame();
             marks.placedNext = k;
             for (let i = 0; i < 12; i++) await frame();
           }
@@ -183,6 +215,11 @@ for (const { w, h, scale } of sizes) {
         }
         return {
           opened,
+          clickable,
+          clickableNext,
+          flownOn,
+          named: named > 0,
+          shown: names.reduce((n, row) => Math.max(n, row.length), 0),
           rec: f.record(false),
           flight: f.flight(false),
           names,
@@ -215,6 +252,14 @@ for (const { w, h, scale } of sizes) {
     const at = (k, i, j) =>
       rec.data[k * rec.stride + rec.head + i * rec.ship + j];
     if (!got.opened) problems.push("her card did not open");
+    if (!got.clickable)
+      problems.push(
+        "she cannot be clicked from that screen (a flight is to begin as a reader's does: choose another)",
+      );
+    if (!got.clickableNext)
+      problems.push(
+        "the second ship cannot be clicked from the first's card (choose another)",
+      );
     if (F.length !== rec.frames)
       problems.push(`${F.length} camera frames for ${rec.frames} of ships`);
     const frames = Math.min(F.length, rec.frames);
@@ -301,8 +346,8 @@ for (const { w, h, scale } of sizes) {
       );
     if (got.names.length !== frames || got.doms.length !== frames)
       problems.push("the names' or the page's frames are not the camera's");
-    if (!got.names.some((row) => row.length > 0))
-      problems.push("no ship's name in any frame");
+    if (!got.named)
+      problems.push("the names' layer gave no frame (no names were read)");
     const ways = [];
     for (const g of glides) {
       // (The frame after the glide's last is the view it came to.)
@@ -454,14 +499,14 @@ for (const { w, h, scale } of sizes) {
       problems.push(`the scroll moved from ${got.y[0]} to ${got.y[1]}`);
     const leafFrames = marks.placed - marks.open;
     console.log(
-      `  ${flight.name}: ${problems.length ? "FAILED" : "met"}; ${ways
+      `  ${flight.name}${got.flownOn && flight.next === "any" ? ` (on to ${got.flownOn})` : ""}: ${problems.length ? "FAILED" : "met"}; ${ways
         .map(
           (g) =>
             `${g.phase === 1 ? "to her" : "back"} ${g.frames} frames, the eye's way ${g.metres.toFixed(0)} m (${g.most.toFixed(1)} m a frame at the most, ${g.high.toFixed(0)} m up at the highest)`,
         )
         .join("; ")}; her leaf whole ${leafFrames} frames after the click; ` +
         `ships: ${vanished} vanished, ${jerks} jerks of place (${maxMove.toFixed(3)} at the most), ${sizeJerks} of size (${maxSize.toFixed(3)}); ` +
-        `names: ${nameJerks} jerks (${nameMost.toFixed(2)} a frame at the most); the page's own ${fadeMost.toFixed(2)} a frame at the most; the camera back to ${back.toExponential(1)}`,
+        `names: ${got.shown} at the most in a frame, ${nameJerks} jerks (${nameMost.toFixed(2)} a frame at the most); the page's own ${fadeMost.toFixed(2)} a frame at the most; the camera back to ${back.toExponential(1)}`,
     );
     for (const p of problems.slice(0, 12)) console.log(`    ${p}`);
     for (const e of examples) console.log(`    ${e}`);

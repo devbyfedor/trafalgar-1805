@@ -347,16 +347,128 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     captain: "Captain Richard Grindall",
     flag: null,
     battle:
-      "She fired on the French Achille as fire broke out in her top, then held her fire and sent her boats for survivors. She alone of the British ships of the line had no man killed or wounded.",
+      "She fired on the French Achille as fire broke out in her top, then held her fire and sent her boats for survivors. She alone of the British line had no man killed or wounded.",
     storm:
       "She towed the Santísima Trinidad through the gales, and on 24 October took off the prisoners and scuttled her.",
     after:
       "A receiving hulk at Portsmouth after the war, she was broken up in 1837.",
     doubt:
-      "Last into action by her log and most accounts; Nelson's order of sailing had her leading the column.",
+      "Last into action by most accounts, though Nelson's order of sailing had her leading the column.",
   },
 
   // The allied line, from the van.
+  neptuno: {
+    captain: "Brigadier Cayetano Valdés",
+    flag: null,
+    battle:
+      "Leading the idle van, she was cut off by the Minotaur and the Spartiate as the van came round; with Valdés below wounded she struck, the last Spanish ship to surrender. She had 42 killed and 47 wounded.",
+    storm:
+      "Retaken on 23 October, she went ashore that night near the castle of Santa Catalina and broke up, with about twenty drowned.",
+    after: null,
+    doubt:
+      "Rated an 80; her captors and the French line of battle counted 84 guns, and Desbrière 86.",
+  },
+  scipion: {
+    captain: "Captain Charles Berrenger",
+    flag: null,
+    battle:
+      "She fired at long range on the three-deckers leading Nelson's column, came round with a boat towing ahead, and got away to the south with Dumanoir. She had 17 killed and 22 wounded.",
+    storm:
+      "With Dumanoir she rode out the gale at sea, far from Cádiz, and rounded Cape St Vincent on 29 October.",
+    after:
+      "Taken off Cape Ortegal on 4 November, she stayed on the British Navy list until 1819.",
+    doubt:
+      "Rated a 74, though James says many French 74s of the combined fleet mounted 82 or 84.",
+  },
+  intrepide: {
+    captain: "Captain Louis-Antoine-Cyprien Infernet",
+    flag: null,
+    battle:
+      "She came south from the van, fought the Africa and the Orion at close range, and struck, dismasted and surrounded, the last French ship to surrender. Her losses are not known; Infernet reported about half his crew killed or wounded.",
+    storm:
+      "Towed by the Ajax, she was emptied of prisoners on 24 October, set on fire by men from the Britannia, and blew up that evening.",
+    after: null,
+    doubt: null,
+  },
+  formidable: {
+    captain: "Captain Jean-Marie Letellier",
+    flag: "Flagship of Rear-Admiral Dumanoir, commanding the van",
+    battle:
+      "She led Dumanoir's four ships south to windward of the battle, exchanging fire with the British, until he judged the centre lost and drew off. She had 22 killed and 45 wounded.",
+    storm:
+      "Leaking from shot below the waterline, she weathered the gale at sea.",
+    after:
+      "Taken off Cape Ortegal on 4 November, she never sailed again and was broken up in 1816.",
+    doubt:
+      "Fourth by Infernet and the Scipion's journal; James and Troude put her fifth, behind the Rayo.",
+  },
+  rayo: {
+    captain: "Brigadier Enrique MacDonell",
+    flag: null,
+    battle:
+      "A poor sailer with few trained men, she lay idle in the van through most of the action, and ended the day with Gravina's ships off Cádiz. She had 4 killed and 14 wounded.",
+    storm:
+      "Dismasted in the sortie of 23 October, she struck to the Donegal next day and drove ashore near Sanlúcar, where the wreck was burnt.",
+    after: null,
+    doubt:
+      "Counted fifth because she lay out of the line beside the Formidable; James and Troude make her fourth.",
+  },
+  "duguay-trouin": {
+    captain: "Captain Claude Touffet",
+    flag: null,
+    battle:
+      "One of only four ships that came round with Dumanoir, she fired on scattered British ships in passing and drew off with him. She had 12 killed and 24 wounded.",
+    storm:
+      "She rode out the gale at sea with Dumanoir, by one account the least damaged of his four ships.",
+    after:
+      "Taken off Cape Ortegal on 4 November, she went to sea again as the British Implacable, and was scuttled in 1949.",
+    doubt:
+      "Sixth with the Rayo counted, fifth in Desbrière's text, which leaves the Rayo out.",
+  },
+  "mont-blanc": {
+    captain: "Captain Guillaume-Jean-Noël Lavillesgris",
+    flag: null,
+    battle:
+      "Running foul of the Intrépide as the van came round, she broke her jib-boom, then followed Dumanoir past the centre, exchanging fire, and drew off with him. She had 20 killed and 20 wounded.",
+    storm: "She rode out the gale at sea with Dumanoir.",
+    after:
+      "Taken off Cape Ortegal on 4 November, she became a powder hulk in 1811 and was sold in 1819.",
+    doubt:
+      "Seventh with the Rayo counted, sixth without; a sketch from the flagship puts her ahead of the Duguay-Trouin.",
+  },
+  "san-francisco-de-asis": {
+    captain: "Captain Luis de Flores",
+    flag: null,
+    battle:
+      "Far up in the van, she was not attacked; when the van turned back she exchanged fire briefly with the Britannia, then bore away to join Gravina. She had 5 killed and 12 wounded.",
+    storm:
+      "Sailing with the sortie on 23 October, she was driven ashore that night near the castle of Santa Catalina and broke up.",
+    after: null,
+    doubt:
+      "Eighth in the lists; Desbrière reads her own report as putting the Rayo astern of her, which would make her seventh.",
+  },
+  "san-agustin": {
+    captain: "Brigadier Felipe Jado Cajigal",
+    flag: null,
+    battle:
+      "She bore away to support the Santísima Trinidad; then the Leviathan raked her, ran aboard her and carried her by boarding, at the third attempt by her captain's report. She had 184 killed and 201 wounded.",
+    storm:
+      "Dismasted and leaking, she was emptied of her people, then burnt by the Leviathan on 29 October and blew up.",
+    after: null,
+    doubt:
+      "Rated a 74 in most lists and an 80 in a Spanish account of 1851; modern counts give 84 to 86.",
+  },
+  heros: {
+    captain: "Captain Jean-Baptiste-Joseph-Rémi Poulain, killed in the battle",
+    flag: null,
+    battle:
+      "Raked when a British three-decker cut the line close astern of her, she lost her captain; she came round late, fought several British ships at range, then followed Gravina towards Cádiz. She had 12 killed and 24 wounded.",
+    storm:
+      "Her cables parted in the gale, but she clawed off the Rota shore and came into Cádiz on 23 October.",
+    after:
+      "Vice-Admiral Rosily's flagship at Cádiz, she struck to the Spanish with his squadron in June 1808 and served Spain as the Héroe.",
+    doubt: null,
+  },
   "santisima-trinidad": {
     captain: "Brigadier Francisco Javier de Uriarte",
     flag: "Flagship of Rear-Admiral Baltasar Hidalgo de Cisneros",
@@ -367,6 +479,29 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     after: null,
     doubt:
       "The Spanish rated her at 136 guns; Collingwood counts 140, James and the French a round 130.",
+  },
+  bucentaure: {
+    captain: "Captain Jean-Jacques Magendie",
+    flag: "Flagship of Vice-Admiral Villeneuve, commander-in-chief of the combined fleet",
+    battle:
+      "Raked by the Victory and then by the British Neptune, the Leviathan and the Conqueror, she was dismasted and struck, and Villeneuve was taken to the Mars. Her losses are not known; her captain reported nearly 450 killed and wounded.",
+    storm:
+      "Retaken by her own people on 22 October, she ran for Cádiz, went on the rocks at the entrance and sank next day.",
+    after: null,
+    doubt:
+      "Rated an 80; Troude gives 94, James 86 with six carronades on the poop.",
+  },
+  "neptune-fr": {
+    captain: "Captain Esprit-Tranquille Maistral",
+    flag: null,
+    battle:
+      "She fired on the Royal Sovereign, the Victory and the Téméraire, then bore away to help Gravina's flagship, and rallied on him, little damaged. She had 15 killed and 39 wounded.",
+    storm:
+      "On 23 October her boats rescued men from the wrecked Bucentaure, and that evening she anchored in Cádiz roads.",
+    after:
+      "She stayed at Cádiz, surrendered to the Spanish with Rosily's squadron in June 1808, and served Spain as the Neptuno.",
+    doubt:
+      "A regular French 80; Collingwood's list calls her an 84 and Troude gives 94.",
   },
   redoutable: {
     captain: "Captain Jean-Jacques-Étienne Lucas",

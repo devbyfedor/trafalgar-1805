@@ -364,6 +364,8 @@ export function Scene03Fleets() {
             placed: boolean;
             waited: number;
             turns: number;
+            /** Frames to let pass before her box is read again (after the camera's turn). */
+            settle: number;
           } | null = null;
           const shipBox = [0, 0, 0, 0];
           // (Declared below: the scene's own text measured for the plan's lettering.)
@@ -394,6 +396,7 @@ export function Scene03Fleets() {
               placed: false,
               waited: 0,
               turns: 0,
+              settle: 0,
             };
             setCarded({ card: which, dress });
             gsap.to(ground, {
@@ -437,6 +440,12 @@ export function Scene03Fleets() {
             if (!o || o.placed || !leafEl || !director) return;
             // (Her own leaf, not the last ship's still on the page.)
             if (leafEl.getAttribute("data-ship") !== o.id) return;
+            // (The frame drawn after the camera's last turn, whichever of
+            // the chart's loop and this one the clock calls first.)
+            if (o.settle > 0) {
+              o.settle--;
+              return;
+            }
             const W = el.clientWidth;
             const H = el.clientHeight;
             const cw = leafEl.offsetWidth;
@@ -463,6 +472,7 @@ export function Scene03Fleets() {
             if (known && Math.abs(off) > 0.75 && o.turns < LEAF_TURNS) {
               o.panPx += off;
               o.turns++;
+              o.settle = 2;
               director.openCard(o.index, o.panPx);
               return;
             }
@@ -516,6 +526,10 @@ export function Scene03Fleets() {
               reportProgress("fleets", screens / FLEETS_LENGTH);
               reported = screens;
             }
+            // A card stands only over the scene's own frames: a reader who
+            // has scrolled back into scene 2 with one open (the samples; from
+            // part 4 the scroll is held) finds it closed.
+            if (opened && director && !director.active) closeLeaf();
             if (opened && !opened.placed) placeLeaf();
           };
           gsap.ticker.add(tick);
@@ -653,6 +667,7 @@ export function Scene03Fleets() {
             o.placed = false;
             o.waited = 0;
             o.turns = 0;
+            o.settle = 2;
             director.openCard(o.index, o.panPx);
           };
           window.addEventListener("resize", onResize);

@@ -14,7 +14,8 @@
 //   leaf's box holds all it prints);
 // - the leaf off its own ship: her drawing's box known (her drawing for the
 //   card's view shown), none of her pixels under the leaf
-//   (`__fleets.cardCheck`), and the leaf's box clear of hers;
+//   (`__fleets.cardCheck`), the leaf's box clear of hers, and beside her:
+//   1.5 to 1.9 of the leaf's ems from her drawing's box (1.7 is asked);
 // - the caption and the date line out.
 // And it prints, a size and a dress: the tallest leaf and its share of the
 // frame's height, the least and the most clear water between a ship and her
@@ -130,6 +131,12 @@ for (const { w, h, scale } of sizes) {
           problems.push(`${c.under} of her ${c.ship} px under the leaf`);
         if (!(c.ship > 500)) problems.push(`only ${c.ship} px of her found`);
         if (l < c.box[2]) problems.push("the leaf's box on her drawing's box");
+        // Beside her: the gap asked (1.7 of the leaf's ems), not nearer
+        // and not farther (a leaf laid before her drawing had come to rest
+        // stood 0.7 em from her: session 72).
+        const clear = (l - c.box[2]) / got.em;
+        if (!(clear >= 1.5 && clear <= 1.9))
+          problems.push(`${clear.toFixed(2)} em from her, not 1.7`);
       }
       if (got.ground > 0.001) problems.push(`the caption at ${got.ground}`);
       const row = {

@@ -61,6 +61,9 @@ const FLIGHTS = [
   "14.6:bucentaure",
   // Within the Santísima Trinidad's close-up.
   "15.7:santisima-trinidad",
+  // From the review's first screens, still high over both fleets, to a ship
+  // the passes never show (the plan's ink going out under the glide).
+  "9.5:intrepide",
   // And on from one ship's card to another's.
   "11.2:victory>temeraire",
   "14.3:santa-ana>redoutable",

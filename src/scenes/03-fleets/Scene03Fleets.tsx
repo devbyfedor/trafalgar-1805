@@ -681,8 +681,8 @@ export function Scene03Fleets() {
               // The focus stays in the dialog while it is open: on its one
               // control. (Let out, the browser would scroll the page to
               // whatever took it.)
-              if (!opened) return;
               event.preventDefault();
+              if (!opened) return;
               leafEl
                 ?.querySelector<HTMLElement>("[data-el=ship-card-close]")
                 ?.focus({ preventScroll: true });

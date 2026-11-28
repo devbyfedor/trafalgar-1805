@@ -4,7 +4,7 @@ The cards of the 60 ships of the line in scene 3, as the site prints them, for r
 
 Each card: her name; her nation, rate and guns; her commander; whose flagship she is, if she is one; her place; then the battle with her killed and wounded, the storm, what became of her, and a line where the sources doubt. A ship lost in the battle or the storm has no “Afterwards”. Under each card, its count of words (every word the card prints, with its name, its heads and the word “Close”; the limit is 120) and her id in the data module.
 
-3 cards. The longest: Victory (`victory`), 110 words of the 120 allowed.
+14 cards. The longest: Africa (`africa`), 112 words of the 120 allowed.
 
 ## The British fleet
 
@@ -26,6 +26,179 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 **In doubt.** Rated at 100 guns; James counts 102 mounted, and the popular 104 is a later count.
 
 (110 words; `victory`)
+
+#### Téméraire
+
+- British second rate, 98 guns
+- Captain Eliab Harvey
+- Second of twelve in Nelson's weather column
+
+**The battle.** Close astern of the Victory, she was heavily raked; then the Redoutable fell aboard her on one side and the Fougueux on the other, and her men took both. She had 47 killed and 76 wounded.
+
+**The storm.** Her rudder head shot away, she rode out the gale and was towed into Gibraltar Bay by the Defiance on 2 November.
+
+**Afterwards.** She saw no other fleet action; a prison hulk from 1813, she was sold for breaking up in 1838.
+
+(99 words; `temeraire`)
+
+#### Neptune
+
+- British second rate, 98 guns
+- Captain Thomas Francis Fremantle
+- Third of twelve in Nelson's weather column
+
+**The battle.** Third through the allied line, she raked the Bucentaure's stern, bringing down her main and mizzen masts, then fought the Santísima Trinidad until the four-decker was totally dismasted. She had 10 killed and 34 wounded.
+
+**The storm.** She towed the Royal Sovereign until 23 October, when Villeneuve and his staff came on board, and later the Victory.
+
+**Afterwards.** She was at the capture of Martinique in 1809 and was broken up at Plymouth in 1818.
+
+(95 words; `neptune-gb`)
+
+#### Conqueror
+
+- British third rate, 74 guns
+- Captain Israel Pellew
+- Fourth of twelve in Nelson's weather column
+
+**The battle.** She raked the Bucentaure and shot away her foremast, and the French flagship struck to her; she then fired on the Santísima Trinidad. She had 3 killed and 9 wounded.
+
+**The storm.** She towed the Bucentaure until the prize was given up, then the Africa, and came to in Gibraltar Bay on 3 November.
+
+**Afterwards.** She was guardship at St Helena during Napoleon's captivity and broken up at Chatham in 1821-22.
+
+**In doubt.** Fourth in Collingwood's list; the Leviathan went into action ahead of her, and James puts her sixth.
+
+(109 words; `conqueror`)
+
+#### Leviathan
+
+- British third rate, 74 guns
+- Captain Henry William Bayntun
+- Fifth of twelve in Nelson's weather column
+
+**The battle.** Just astern of the British Neptune, she raked the Bucentaure and the Santísima Trinidad; later she ran aboard the San Agustín and carried her by boarding. She had 4 killed and 22 wounded.
+
+**The storm.** She took nearly all the people off the sinking Monarca, and burnt the San Agustín on 29 October.
+
+**Afterwards.** A convict ship at Portsmouth from 1816, she was sold and broken up in 1848.
+
+**In doubt.** Fifth in Collingwood's list; she crowded sail, passed the Conqueror and went into action fourth.
+
+(106 words; `leviathan`)
+
+#### Britannia
+
+- British first rate, 100 guns
+- Captain Charles Bullen
+- Flagship of Rear-Admiral the Earl of Northesk, third in command
+- Sixth of twelve in Nelson's weather column
+
+**The battle.** She edged slowly through the allied line, fighting on both sides at fairly long range; Corbett calls her part obscure. She had 10 killed and 42 wounded.
+
+**The storm.** She towed the prize Berwick for two days and on 24 October set the Intrépide on fire.
+
+**Afterwards.** Laid up from 1806 and three times renamed, she was broken up in 1825.
+
+**In doubt.** Sixth by her own officer's table, which Corbett accepts; others put her fourth, fifth or eleventh.
+
+(108 words; `britannia`)
+
+#### Ajax
+
+- British third rate, 74 guns
+- Lieutenant John Pilfold, acting captain
+- Seventh of twelve in Nelson's weather column
+
+**The battle.** She broke through the allied line firing from both sides, and her approach helped to persuade the Intrépide to strike; that evening she took her in tow. She had 2 killed and 9 wounded.
+
+**The storm.** She took 209 prisoners off the Santísima Trinidad on 24 October and scuttled the Argonauta on the 29th.
+
+**Afterwards.** She was burnt by accident off Tenedos in February 1807, with great loss of life.
+
+**In doubt.** Seventh in the Britannia's list and sixth in Collingwood's; James puts her ninth.
+
+(106 words; `ajax`)
+
+#### Orion
+
+- British third rate, 74 guns
+- Captain Edward Codrington
+- Eighth of twelve in Nelson's weather column
+
+**The battle.** Her broadside into the French Swiftsure's stern brought down that ship's mainmast; later the Intrépide, dismasted under her guns, struck to her. She had 1 killed and 23 wounded.
+
+**The storm.** She towed the prize Bahama, then cut her adrift, and took off prisoners until she had some 450 aboard.
+
+**Afterwards.** She served at Copenhagen in 1807 and was broken up at Plymouth in 1814.
+
+**In doubt.** Eighth in the Britannia's list and seventh in Collingwood's; James puts her tenth.
+
+(99 words; `orion`)
+
+#### Agamemnon
+
+- British third rate, 64 guns
+- Captain Sir Edward Berry
+- Ninth of twelve in Nelson's weather column
+
+**The battle.** She fought the Santísima Trinidad beside the British Neptune and the Conqueror, then ships of the allied van; a shot below her quarter left her leaking. She had 2 killed and 8 wounded.
+
+**The storm.** Pumping out her leak, she towed the dismasted Colossus through the gale; the Colossus anchored at Gibraltar on 28 October.
+
+**Afterwards.** She was wrecked in Maldonado Bay, at the mouth of the River Plate, in June 1809.
+
+**In doubt.** Ninth in the Britannia's list and eighth in Collingwood's; others put her seventh or tenth.
+
+(109 words; `agamemnon`)
+
+#### Minotaur
+
+- British third rate, 74 guns
+- Captain Charles John Moore Mansfield
+- Tenth of twelve in Nelson's weather column
+
+**The battle.** With the Spartiate she hauled up across the path of Dumanoir's ships, exchanging broadsides as they passed, and took the last, the Spanish Neptuno. She had 3 killed and 22 wounded.
+
+**The storm.** On 23 October a French frigate retook her prize, the Neptuno, with the 75 men she had put aboard.
+
+**Afterwards.** She was wrecked off the Texel in December 1810, and most of her crew were lost.
+
+**In doubt.** Tenth in the Britannia's list and ninth in Collingwood's; both put her just ahead of the Spartiate.
+
+(109 words; `minotaur`)
+
+#### Spartiate
+
+- British third rate, 74 guns
+- Captain Sir Francis Laforey
+- Eleventh of twelve in Nelson's weather column
+
+**The battle.** With the Minotaur she held her wind across the track of Dumanoir's squadron, then fought the sternmost ship, the Spanish Neptuno, until she struck to them. She had 3 killed and 20 wounded.
+
+**The storm.** She towed the dismasted Tonnant until the cable broke in the gale on the night of 23 October.
+
+**Afterwards.** A sheer hulk at Plymouth from 1842, she was broken up in 1857.
+
+**In doubt.** Last in the wake by the Britannia's list and by James, though Collingwood's list puts the Britannia after her.
+
+(108 words; `spartiate`)
+
+#### Africa
+
+- British third rate, 64 guns
+- Captain Henry Digby
+- Twelfth of twelve in Nelson's weather column
+
+**The battle.** Running south along the allied van, she exchanged broadsides with ship after ship, then fought the Intrépide alone for some forty minutes until the Orion came up. She had 18 killed and 44 wounded.
+
+**The storm.** Dismasted in the gale, she was towed by the Conqueror and came to in Gibraltar Bay on 3 November.
+
+**Afterwards.** She served in the Baltic and at Halifax, and was broken up at Portsmouth in 1814.
+
+**In doubt.** Twelfth is a count, not a station: she never sailed in the column's wake, and James puts her seventh.
+
+(112 words; `africa`)
 
 ### Collingwood's lee column
 

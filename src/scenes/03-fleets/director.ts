@@ -20,8 +20,7 @@ import {
   morningState,
 } from "./movements";
 import { namedShips } from "./names/roll";
-import { type NamesLayer, type NamesLie, ShipNames } from "./names/ShipNames";
-import { StandingNames } from "./names/StandingNames";
+import { ShipNames } from "./names/ShipNames";
 import { planGeometry } from "./plan/geometry";
 import { PlanInk } from "./plan/PlanInk";
 import { EngravedSea } from "./sea/EngravedSea";
@@ -227,16 +226,6 @@ export interface FleetsOptions {
   approach?: number;
   /** A check: parts of scene 3's own left out, by bits (1 the ships' places, 2 the layers, 4 the labels' hiding, 8 the camera). */
   skip?: number;
-  /**
-   * The ships' names in the review (stage B, B2; `names/ShipNames.ts`): how
-   * a name's line runs on the chart. "chart" (the scene's own, the owner's
-   * decision 2 of 28 November 2026): east, as all the chart's lettering.
-   * "square": square to the eye's bearing, a variant for his eye. "upright":
-   * a sample of what is proposed, the names standing over the mastheads
-   * (`names/StandingNames.ts`). "off": no names (a measurement, and the
-   * frames of the scene without them).
-   */
-  names?: NamesLie | "upright" | "off";
 }
 
 /** How far the making of the layers has come. */
@@ -255,7 +244,7 @@ export class FleetsDirector implements FleetsTakeover {
   /** The plan in ink (stage B, B1; `plan/PlanInk.ts`), once made. */
   ink: PlanInk | null = null;
   /** The ships' names in the review (stage B, B2; `names/ShipNames.ts`), once made. */
-  names: NamesLayer | null = null;
+  names: ShipNames | null = null;
   /**
    * The scene's own text on screen (its card, its chapter marker: CSS px,
    * set by the scene as it is laid out, `setText`), which the plan's
@@ -1141,30 +1130,20 @@ export class FleetsDirector implements FleetsTakeover {
     step("the plan in ink");
     // The ships' names, after the drawings' layer and the plan's ink (they
     // read where the clock has the ships, and the glyphs as laid).
-    let names: NamesLayer | null = null;
-    let namesGate: Gated | null = null;
-    const lie = this.options.names ?? "chart";
-    if (lie !== "off") {
-      await pause();
-      if (this.disposed) return;
-      t0 = performance.now();
-      const given = {
-        coast: this.stage.handoff.coast,
-        keepClear: [this.stage.handoff.names, this.text],
-        ships: this.ships,
-        trucks: Float32Array.from(trucks, (m) => m / mPerKm),
-        glyphs: fleets.drawn,
-        marks: this.marks,
-      };
-      const line = namedShips(this.moves.ids);
-      names =
-        lie === "upright"
-          ? new StandingNames(line, given)
-          : new ShipNames(chart.field, line, { ...given, lie });
-      namesGate = new Gated(names);
-      chart.addAfter(inkGate, namesGate, ...names.objects);
-      step("the ships' names");
-    }
+    await pause();
+    if (this.disposed) return;
+    t0 = performance.now();
+    const names = new ShipNames(namedShips(this.moves.ids), {
+      coast: this.stage.handoff.coast,
+      keepClear: [this.stage.handoff.names, this.text],
+      ships: this.ships,
+      trucks: Float32Array.from(trucks, (m) => m / mPerKm),
+      glyphs: fleets.drawn,
+      marks: this.marks,
+    });
+    const namesGate = new Gated(names);
+    chart.addAfter(inkGate, namesGate, ...names.objects);
+    step("the ships' names");
     await pause();
     if (this.disposed) return;
     t0 = performance.now();
@@ -1212,9 +1191,8 @@ export class FleetsDirector implements FleetsTakeover {
     const fresh: Object3D[] = sea
       ? [sprites.mesh, far.mesh, signals.mesh, ink.mesh, sea.surface, sea.hulls]
       : [sprites.mesh, far.mesh, signals.mesh, ink.mesh];
-    // (The standing names' plain text program is the one new program of the
-    // names; the lying names' is the plan's names' own.)
-    if (names && lie === "upright") fresh.push(...names.objects);
+    // (The names' plain text program is a new one too.)
+    fresh.push(...names.objects);
     for (let k = 0; k < fresh.length; k++) {
       if (k > 0) await afterFrame();
       if (this.disposed) return;

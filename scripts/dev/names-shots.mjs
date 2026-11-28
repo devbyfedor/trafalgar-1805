@@ -10,9 +10,8 @@
 // confirm it with served.mjs first. OUT is the folder for the frames
 // (.claude/b2p1/shots); SIZES the sizes as WxH@scale, comma separated (the
 // four sizes); HALF=1 saves the frames of 2560 px and wider at half their
-// size as well as whole (HALF=only: only halved). NAMES is the page's
-// `?names=` (none: the scene's own, "chart"; "square"; "off"). Each frame is
-// named names-<lie>-<W>x<H>-<screen>.png. Prints the names lettered in each
+// size as well as whole (HALF=only: only halved).
+// Each frame is named names-<W>x<H>-<screen>.png. Prints the names lettered in each
 // frame (each with how much of it shows).
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
@@ -20,7 +19,6 @@ import sharp from "sharp";
 
 const base = process.env.BASE ?? "http://127.0.0.1:4180";
 const out = process.env.OUT ?? ".claude/b2p1/shots";
-const lie = process.env.NAMES ?? "";
 const sizes = (
   process.env.SIZES ?? "1280x720@1.5,1920x1080@1,2560x1440@1,3440x1440@1"
 )
@@ -57,7 +55,7 @@ for (const { w, h, scale } of sizes) {
     deviceScaleFactor: scale,
   });
   const page = await context.newPage();
-  await page.goto(`${base}/?quality=0${lie ? `&names=${lie}` : ""}`);
+  await page.goto(`${base}/?quality=0`);
   await page.waitForFunction(
     () => window.__road?.ready === true && window.__fleets?.ready === true,
     null,
@@ -87,7 +85,6 @@ for (const { w, h, scale } of sizes) {
       const n = window.__fleets.shipNames?.();
       return n
         ? {
-            lie: n.lie,
             asked: n.asked.filter((a) => a.asked > 0.01).length,
             names: n.names
               .filter((x) => x.opacity > 0.01)
@@ -96,7 +93,7 @@ for (const { w, h, scale } of sizes) {
         : null;
     });
     const shot = await page.screenshot();
-    const name = `names-${got?.lie ?? "off"}-${w}x${h}-${s.toFixed(2)}`;
+    const name = `names-${w}x${h}-${s.toFixed(2)}`;
     const wide = w * scale >= 2560;
     if (!(wide && half === "only")) await writeFile(`${out}/${name}.png`, shot);
     if (wide && half)

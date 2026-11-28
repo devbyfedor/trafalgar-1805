@@ -374,16 +374,6 @@ export function Scene03Fleets() {
               noPlan: query.has("noplan"),
               skip: number("skip", 0, 15, true),
               approach: number("approach", 0, 2),
-              // The ships' names (stage B, B2): the scene's own, a variant
-              // for the owner's eye, or none (a measurement).
-              names:
-                query.get("names") === "square"
-                  ? "square"
-                  : query.get("names") === "upright"
-                    ? "upright"
-                    : query.get("names") === "off"
-                      ? "off"
-                      : undefined,
             });
             roadHandoff.takeover = director;
             const hooks = fleetsHooks(director, stage);

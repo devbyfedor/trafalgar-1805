@@ -34,8 +34,7 @@
 // counted on the way (a move's crossfade is in these frames), for the
 // record: they do not fail the pass.
 // Needs a server with the production build: BASE (http://127.0.0.1:4180), W,
-// H, S (1280, 720, 1.5); NAMES is the page's `?names=` (none: the scene's
-// own, "chart"; "square"); JSON=<file> writes every row.
+// H, S (1280, 720, 1.5); JSON=<file> writes every row.
 import { writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
@@ -46,7 +45,6 @@ const base = process.env.BASE ?? "http://127.0.0.1:4180";
 const width = Number(process.env.W ?? 1280);
 const height = Number(process.env.H ?? 720);
 const scale = Number(process.env.S ?? 1.5);
-const lie = process.env.NAMES ?? "";
 const SPEED = Number(process.env.SPEED ?? 300);
 const NEED = 0.5;
 const SHOWN = 0.05;
@@ -70,7 +68,7 @@ const context = await browser.newContext({
   deviceScaleFactor: scale,
 });
 const page = await context.newPage();
-await page.goto(`${base}/?quality=0${lie ? `&names=${lie}` : ""}`);
+await page.goto(`${base}/?quality=0`);
 await page.waitForFunction(
   () => window.__road?.ready === true && window.__fleets?.ready === true,
   null,
@@ -133,7 +131,6 @@ const got = await page.evaluate(
       f.shipNamesClock(null);
     }
     return {
-      lie: f.shipNames().lie,
       ids: f.shipNames().asked.map((a) => a.id),
       frames,
       view: [window.innerWidth, window.innerHeight],
@@ -296,7 +293,7 @@ for (const fr of frames) {
     // (A standing name is over her own mastheads, within her own box as
     // the names' rule draws it, a quarter over her truck.)
     for (const hull of fr.hulls)
-      if (hull.box.length && !(got.lie === "upright" && hull.id === n.id))
+      if (hull.box.length && hull.id !== n.id)
         note(
           "a name and a ship",
           apart(n.quad, rect(hull.box)),
@@ -373,7 +370,7 @@ for (const fr of frames) {
 }
 
 console.log(
-  `${build} ${got.lie} ${width}x${height} at ${scale}, ${mode}: ${frames.length} frames (screens ${from} to ${to}), a name in ${named}, the most at once ${most.n} (at ${most.s.toFixed(2)})`,
+  `${build} ${width}x${height} at ${scale}, ${mode}: ${frames.length} frames (screens ${from} to ${to}), a name in ${named}, the most at once ${most.n} (at ${most.s.toFixed(2)})`,
 );
 for (const [kind, { gap, s, what }] of [...least].sort(
   (a, b) => a[1].gap - b[1].gap,

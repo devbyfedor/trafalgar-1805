@@ -196,20 +196,17 @@ export interface FleetsHooks {
   hidePlanInk: (hidden: boolean) => void;
   /**
    * The ships' names in the last frame (`names/ShipNames.ts`, `snapshot`):
-   * how their lines run ("chart" or "square"), every name as lettered, how
-   * much of each the layer asked for, and what they are to keep clear of:
-   * every vessel's box as the names' own rule has it (CSS px: x0, y0, x1,
-   * y1; empty behind the eye) and the scene's own text boxes.
+   * every name as lettered, how much of each the layer asked for, and what
+   * they are to keep clear of: every vessel's box as the names' own rule
+   * has it (CSS px: x0, y0, x1, y1; empty behind the eye) and the scene's
+   * own text boxes.
    */
   shipNames: () => {
-    lie: string;
     names: HeadLabelState[];
     asked: { id: string; asked: number }[];
     hulls: { id: string; box: number[] }[];
     text: number[][];
   } | null;
-  /** Development: each name's places tried in the last frame (`HeadLabels.explain`). */
-  shipNamesWhy: () => ReturnType<FleetsHooks["planWhy"]>;
   /** The checks: the names' clock held to a step a frame (null: the frame's own time); the names out of the frame (true) or back. */
   shipNamesClock: (step: number | null) => void;
   hideShipNames: (hidden: boolean) => void;
@@ -632,16 +629,14 @@ export function fleetsHooks(
     shipNames: () => {
       const names = director.names;
       if (!names) return null;
-      const shot = names.snapshot(chart.peekFrame());
+      const shot = names.snapshot();
       return {
-        lie: names.lie,
         names: shot.names,
         asked: shot.asked,
         hulls: shot.hulls.map((box, i) => ({ id: ids[i], box })),
         text: director.text.quads.map((q) => Array.from(q)),
       };
     },
-    shipNamesWhy: () => director.names?.explain() ?? [],
     shipNamesClock: (step) => {
       director.names?.setClock(step);
     },

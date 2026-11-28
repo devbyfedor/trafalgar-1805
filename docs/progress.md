@@ -4,6 +4,22 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 
 **Commit hashes before 18 November 2026 belong to the old history.** In session 44 the author's and committer's e-mail was rewritten in all of `main`'s history (`decisions.md`, "Publication, part two (b)"), and every commit's hash changed. Every hash in these documents written before that day (sessions 1 to 44, up to the merge `a2c1ccf`, now `5220630`) names a commit of the old history. To find the new one: the map of all 564 old hashes of `main` to the new ones, `D:/dev/trafalgar-1805-backups/trafalgar-1805-2026-11-18-hash-map.txt` (outside the repository; a copy in `.claude/s44/hash-map.txt`), or the commit's subject with `git log --oneline --grep`. The old history itself is in the bundle beside it, and the eight `archive/*` tags and the branch `s42-publish-prep` still point into it.
 
+## Session 73 (28 November 2026, night): scene 3, stage B, B2 part 4: the owner's edits of the leaf and the texts; the click, the fly-to, Escape and the return
+
+**Started 21:47:44** (`Get-Date`). **The owner's order** (complete; it ends "Конец сообщения"; `decisions.md`, "Scene 3, stage B: B2 part 4", has it, his three answers, his edits and his two decisions on the click). He looked at part 3's frames and read all 60 texts; its decisions are accepted. This is B2 part 4: his edits of the leaf and the texts, then the click, the fly-to, Escape and the return. **Not now:** the measurements (part 5). No merge into `main`. **Four and a half hours:** no new step after 240 minutes (01:47:44); by 270 (02:17:44) all committed, this file current, the report written. No stop in the middle, no answers. **Not allowed:** changing the ships' names, the rest of scene 3's look, the look of scenes 1 and 2; code shared with scene 2 (or: prove scene 2 unchanged by the label engine's decisions over scene 2 against `main` on a held clock, 0 differences, and record why); lowering a threshold; helpers; push, deploy, `npm run screenshots`.
+
+**His order of work and its state** (the branch `scene3-stage-b` at `4c0f5ab` at the start, clean but for the untracked `desktop.ini`; local aids and every run's output in `.claude/b2p4/`, git-ignored):
+- [x] **1. His answers and his edits of the leaf and the texts** (`39988f9` the texts, `9f81ec7` the leaf): the nine edits of `cards/texts.ts`, each held to the module's entry, the list for reading rebuilt, the cards' test 14 of 14; the leaf plain alone (the cartouche and `?leaf=` out of the code), its text set to the left; the chapter marker with its scrim out with the caption while a card is open.
+- [x] **2. The click and the fly-to** (`9f81ec7`): `FleetsDirector.openCard`, `closeCard`, `shipAt`, `cardFrame`; `Scene03Fleets.tsx` (the click, the scroll held, the keys, the focus).
+- [x] **3. The hint in the review's two captions** (`9f81ec7`, `content.ts`).
+- [ ] **4. The views of the ten ships** (half an hour at the most).
+- [x] **5. `?card=` out of the address; the checks' hooks** (`9f81ec7`: `__fleets.openCard`, `closeCard`, `card`, `shipAt`, `shipSpot`, `flyClock`, `flight`).
+- [ ] **6. The end-to-end tests.**
+- [ ] **7. The checks on the production build** (`scripts/dev/fly-check.mjs` written and run on two flights; the rest to do).
+- [ ] **8.** Committed, this file, `decisions.md`, the report; stopped.
+
+**If the session is cut off here:** the work is committed up to the line above; the server on 4180 may still run (stop it by the port's pid); `decisions.md` has no entry for this session yet (to write from this list and the commits' messages).
+
 ## Session 72 (28 November 2026, evening): scene 3, stage B, B2 part 3: the ship's card, its look on samples and the 60 texts
 
 **Started 17:19:46** (`Get-Date`). **The owner's order** (complete; it ends "Конец сообщения"; `decisions.md`, "Scene 3, stage B: B2 part 3, the card", has it and his three decisions). The card's look on samples and the texts of all 60 cards. Not now: the click, the fly-to, Escape and the return (part 4), the measurements (part 5). No merge into `main`. **Four and a half hours:** no new step after 240 minutes (21:19:46); by 270 (21:49:46) all committed, this file current, the report written. No stop in the middle, no answers. **Not allowed:** changing the ships' names, the rest of scene 3's look, the look of scenes 1 and 2; code shared with scene 2 (or: prove scene 2 unchanged, record why); lowering a threshold; push, deploy, `npm run screenshots`. One helper allowed, for the texts, in a working copy made by hand.

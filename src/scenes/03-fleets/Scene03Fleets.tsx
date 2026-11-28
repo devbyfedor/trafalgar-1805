@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { textItalicFace } from "@/fonts";
 import { reportProgress } from "@/lib/debug";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
@@ -13,6 +14,9 @@ import {
   FLEETS_CARD_OUT,
   fleetsClock,
 } from "./beats";
+import type { LeafDress, ShipCard } from "./cards/model";
+import { LEAF_WIDTH_EM, leafEm, ShipCardLeaf } from "./cards/ShipCardLeaf";
+import { CARD_SHARE } from "./cards/view";
 import { type FleetsCaption, fleetsContent, hourText } from "./content";
 import type { FleetsDirector } from "./director";
 import type { FleetsHooks } from "./hooks";
@@ -68,6 +72,28 @@ const CHAPTER_CLOSE: readonly (readonly [number, number])[] = [
   [14.7, 16.95],
 ];
 
+/**
+ * A ship's card beside her (stage B, B2 part 3; docs/decisions.md, "Scene
+ * 3, stage B: B2 part 3, the card"): the clear water between her drawing's
+ * box and her leaf, in the leaf's ems; where the leaf's middle stands in the
+ * frame's height; how long her drawing is waited for before the leaf is laid
+ * by her place and size alone, frames; and the most turns the camera makes
+ * to bring her and her leaf into the frame's middle.
+ */
+const LEAF_GAP_EM = 1.7;
+const LEAF_MIDDLE = 0.5;
+const LEAF_WAIT = 180;
+const LEAF_TURNS = 6;
+/**
+ * The samples (B2 part 3 only; they go in part 4, with the click and the
+ * fly-to): `?card=<a ship of the line's id>` in the page's address opens
+ * that ship's card at once, the scroll set at this screen of the review
+ * (the clock at 11.00) and the camera in the fly-to's last view of her;
+ * `&leaf=cartouche` dresses the leaf as a cartouche (`cards/model.ts`,
+ * `LeafDress`).
+ */
+const SAMPLE_SCREEN = 11;
+
 /** Waits for the browser to be idle, or `timeout` ms at most. */
 function idle(timeout: number): Promise<void> {
   return new Promise((resolve) => {
@@ -80,6 +106,14 @@ function idle(timeout: number): Promise<void> {
 export function Scene03Fleets() {
   const wrapper = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
+  // A ship's card: the one shown and its dress, its leaf's element, and the
+  // scene's own way of closing it (set by the effect below).
+  const [carded, setCarded] = useState<{
+    card: ShipCard;
+    dress: LeafDress;
+  } | null>(null);
+  const leaf = useRef<HTMLDivElement>(null);
+  const closer = useRef<() => void>(() => {});
 
   useGSAP(
     () => {
@@ -298,6 +332,147 @@ export function Scene03Fleets() {
             if (theirs) theirs.style.opacity = "";
             if (theirCard) theirCard.style.opacity = "";
           };
+          // A ship's card (stage B, B2 part 3; `cards/ShipCardLeaf.tsx`).
+          // While one is open the camera stands in the card's view of her
+          // (`director.openCard`), and the beat's caption and the date line
+          // go out, with scene 2's scrims under them, to come back as it
+          // closes (the owner's decision 2 of 28 November 2026): by a share
+          // of their own, over the timeline's, which is not touched. The
+          // leaf is laid once her drawing made for that view shows: beside
+          // her to the right, clear of her drawing's box by LEAF_GAP_EM, the
+          // two together in the frame's middle (the camera turned by what is
+          // wanting), never beyond the frame; then it comes in.
+          const inner = el.querySelector<HTMLElement>("[data-el=card-inner]");
+          const theirScrims = Array.from(
+            document
+              .querySelector<HTMLElement>(ROAD_HANDOFF.section)
+              ?.querySelectorAll<HTMLElement>(
+                "[data-el=scrim], [data-el=scrim-deep]",
+              ) ?? [],
+          );
+          const ground = { shown: 1 };
+          const setGround = () => {
+            const whole = ground.shown >= 0.999;
+            if (inner) inner.style.opacity = whole ? "" : `${ground.shown}`;
+            for (const scrim of theirScrims)
+              scrim.style.filter = whole ? "" : `opacity(${ground.shown})`;
+          };
+          let opened: {
+            index: number;
+            panPx: number;
+            placed: boolean;
+            waited: number;
+            turns: number;
+          } | null = null;
+          const shipBox = [0, 0, 0, 0];
+          // (Declared below: the scene's own text measured for the plan's lettering.)
+          let remeasure = () => {};
+          const firstPan = () => {
+            const em = leafEm(window.innerHeight);
+            return ((LEAF_GAP_EM + LEAF_WIDTH_EM) * em) / 2;
+          };
+          const openLeaf = (
+            which: ShipCard,
+            index: number,
+            dress: LeafDress,
+          ) => {
+            if (!director) return;
+            const panPx = firstPan();
+            if (!director.openCard(index, panPx)) return;
+            opened = { index, panPx, placed: false, waited: 0, turns: 0 };
+            setCarded({ card: which, dress });
+            gsap.to(ground, {
+              shown: 0,
+              duration: 0.3,
+              ease: "sine.inOut",
+              overwrite: true,
+              onUpdate: setGround,
+            });
+          };
+          const closeLeaf = () => {
+            if (!opened) return;
+            opened = null;
+            director?.closeCard();
+            const leafEl = leaf.current;
+            if (leafEl)
+              gsap.to(leafEl, {
+                opacity: 0,
+                duration: 0.2,
+                ease: "sine.in",
+                overwrite: true,
+                onComplete: () => setCarded(null),
+              });
+            else setCarded(null);
+            gsap.to(ground, {
+              shown: 1,
+              duration: 0.35,
+              ease: "sine.inOut",
+              overwrite: true,
+              onUpdate: setGround,
+            });
+            remeasure();
+          };
+          closer.current = closeLeaf;
+          const placeLeaf = () => {
+            const o = opened;
+            const leafEl = leaf.current;
+            if (!o || o.placed || !leafEl || !director) return;
+            const W = el.clientWidth;
+            const H = el.clientHeight;
+            const cw = leafEl.offsetWidth;
+            const ch = leafEl.offsetHeight;
+            if (!(cw > 0 && ch > 0)) return;
+            const em =
+              Number.parseFloat(getComputedStyle(leafEl).fontSize) || leafEm(H);
+            const known = director.cardBox(shipBox);
+            if (!known) {
+              if (++o.waited < LEAF_WAIT) return;
+              // Her drawing has not come (no painter, no cell for it): by
+              // her place and her size as the card's view sets them.
+              const ax = W / 2 - o.panPx;
+              const truck = CARD_SHARE * H;
+              shipBox[0] = ax - 0.8 * truck;
+              shipBox[1] = 0.27 * H;
+              shipBox[2] = ax + 0.8 * truck;
+              shipBox[3] = 0.7 * H;
+            }
+            const gap = LEAF_GAP_EM * em;
+            // She and her leaf together in the frame's middle: the camera
+            // turns by what is wanting, and the next frame is read again.
+            const off = (shipBox[0] + shipBox[2] + gap + cw) / 2 - W / 2;
+            if (known && Math.abs(off) > 0.75 && o.turns < LEAF_TURNS) {
+              o.panPx += off;
+              o.turns++;
+              director.openCard(o.index, o.panPx);
+              return;
+            }
+            const margin = Math.max(16, 0.046 * H);
+            const dpr = window.devicePixelRatio || 1;
+            const snap = (v: number) => Math.round(v * dpr) / dpr;
+            const left = snap(Math.min(W - margin - cw, shipBox[2] + gap));
+            const top = snap(
+              Math.min(
+                H - margin - ch,
+                Math.max(margin, LEAF_MIDDLE * H - ch / 2),
+              ),
+            );
+            leafEl.style.left = `${left}px`;
+            leafEl.style.top = `${top}px`;
+            // The ships' names keep clear of the leaf, as of the scene's card.
+            director.setText(0, left, top, left + cw, top + ch);
+            o.placed = true;
+            gsap.to(leafEl, {
+              opacity: 1,
+              duration: 0.35,
+              ease: "sine.out",
+              overwrite: true,
+            });
+          };
+          // (Until part 4's Escape, with the glide back: the card closes.)
+          const onKey = (event: KeyboardEvent) => {
+            if (event.key === "Escape" && opened) closeLeaf();
+          };
+          window.addEventListener("keydown", onKey);
           let shownHour = Number.NaN;
           // The scene's progress for the debug overlay once the reader has
           // come into it, and its 0 once on the way back, as scene 2 reports
@@ -321,6 +496,7 @@ export function Scene03Fleets() {
               reportProgress("fleets", screens / FLEETS_LENGTH);
               reported = screens;
             }
+            if (opened && !opened.placed) placeLeaf();
           };
           gsap.ticker.add(tick);
 
@@ -346,6 +522,7 @@ export function Scene03Fleets() {
           let cancelled = false;
           let director: FleetsDirector | null = null;
           const release = (alive: boolean) => {
+            closeLeaf();
             show(false);
             if (roadHandoff.takeover === director) roadHandoff.takeover = null;
             director?.dispose(alive);
@@ -382,6 +559,41 @@ export function Scene03Fleets() {
             (window as { __pass?: unknown }).__pass = hooks;
             show(true);
             measureText();
+            // The cards' italic, asked for now: a leaf's first opening does
+            // not show its heads in another face first.
+            void document.fonts
+              .load(`italic 16px ${textItalicFace.style.fontFamily}`)
+              .catch(() => {});
+            // A sample's card from the page's address (B2 part 3 only).
+            const sample = query.get("card");
+            if (sample)
+              void openSample(
+                sample,
+                query.get("leaf") === "cartouche" ? "cartouche" : "plate",
+                hooks,
+              );
+          };
+          const openSample = async (
+            id: string,
+            dress: LeafDress,
+            hooks: FleetsHooks,
+          ) => {
+            const { shipCards } = await import("./cards/card");
+            const which = shipCards().find((c) => c.id === id);
+            const index = director?.moves.ids.indexOf(id) ?? -1;
+            if (!which || index < 0 || cancelled) return;
+            hooks.jump(SAMPLE_SCREEN / FLEETS_LENGTH);
+            // Once the scene draws its own frames there, its layers made.
+            await new Promise<void>((resolve) => {
+              const wait = () => {
+                if (cancelled || (director?.active && director.ready))
+                  resolve();
+                else requestAnimationFrame(wait);
+              };
+              wait();
+            });
+            if (cancelled || !director) return;
+            openLeaf(which, index, dress);
           };
           // The scene's own text on the canvas (its card, its chapter
           // marker), which the plan's lettering keeps clear of: measured
@@ -403,7 +615,19 @@ export function Scene03Fleets() {
                 );
             });
           };
-          window.addEventListener("resize", measureText);
+          remeasure = measureText;
+          // (A resize lays an open leaf again, by the new frame.)
+          const onResize = () => {
+            measureText();
+            const o = opened;
+            if (!o || !director) return;
+            o.panPx = firstPan();
+            o.placed = false;
+            o.waited = 0;
+            o.turns = 0;
+            director.openCard(o.index, o.panPx);
+          };
+          window.addEventListener("resize", onResize);
           // This scene's chunk failed to load (or its director to start):
           // nothing of it, and scene 2's pin ends with its own story.
           const start = (stage: RoadStage | null) =>
@@ -418,7 +642,11 @@ export function Scene03Fleets() {
 
           return () => {
             cancelled = true;
-            window.removeEventListener("resize", measureText);
+            window.removeEventListener("resize", onResize);
+            window.removeEventListener("keydown", onKey);
+            gsap.killTweensOf(ground);
+            ground.shown = 1;
+            setGround();
             gsap.ticker.remove(tick);
             roadHandoff.onStage = null;
             release(roadHandoff.stage !== null);
@@ -482,33 +710,45 @@ export function Scene03Fleets() {
             data-el="card"
             className="absolute bottom-[6.2vh] left-[4.6vw] w-[min(80vh,58vw)] opacity-0"
           >
-            <p
-              data-el="dateline"
-              aria-hidden="true"
-              className="mb-[1vh] text-[clamp(14px,2vh,21px)] leading-snug text-ink [font-variant-numeric:lining-nums_tabular-nums]"
-            >
-              {fleetsContent.date}
-              <span data-el="hour" className="opacity-0" />
-            </p>
-            <div className="relative h-[5.8em] text-[clamp(16px,2.35vh,27px)] leading-[1.45]">
-              {(
-                Object.entries(fleetsContent.captions) as [
-                  FleetsCaption,
-                  string,
-                ][]
-              ).map(([id, text]) => (
-                <p
-                  key={id}
-                  data-caption={id}
-                  // (The plan's, with the memorandum's line, runs the card's
-                  // whole width, so it is five lines and not six.)
-                  className={`absolute top-0 left-0 text-ink opacity-0 ${id === "plan" ? "w-full" : "max-w-[30em]"}`}
-                >
-                  {text}
-                </p>
-              ))}
+            {/* (A box of its own for the date line and the captions: they
+                go out together while a ship's card is open, by a share over
+                the timeline's.) */}
+            <div data-el="card-inner">
+              <p
+                data-el="dateline"
+                aria-hidden="true"
+                className="mb-[1vh] text-[clamp(14px,2vh,21px)] leading-snug text-ink [font-variant-numeric:lining-nums_tabular-nums]"
+              >
+                {fleetsContent.date}
+                <span data-el="hour" className="opacity-0" />
+              </p>
+              <div className="relative h-[5.8em] text-[clamp(16px,2.35vh,27px)] leading-[1.45]">
+                {(
+                  Object.entries(fleetsContent.captions) as [
+                    FleetsCaption,
+                    string,
+                  ][]
+                ).map(([id, text]) => (
+                  <p
+                    key={id}
+                    data-caption={id}
+                    // (The plan's, with the memorandum's line, runs the card's
+                    // whole width, so it is five lines and not six.)
+                    className={`absolute top-0 left-0 text-ink opacity-0 ${id === "plan" ? "w-full" : "max-w-[30em]"}`}
+                  >
+                    {text}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
+          {/* A ship's card, beside her (laid and shown by the effect above). */}
+          <ShipCardLeaf
+            ref={leaf}
+            card={carded?.card ?? null}
+            dress={carded?.dress ?? "plate"}
+            onClose={() => closer.current()}
+          />
         </div>
       </section>
     </div>

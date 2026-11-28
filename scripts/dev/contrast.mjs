@@ -68,7 +68,14 @@ const base = process.env.BASE ?? "http://127.0.0.1:3000";
 // and as they are, its rows named route:plan-<admiral>; and the ships' names
 // in the review (`__fleets.shipNames().names`), route:name-<ship>, counted
 // apart as well ("ships' names below 4.5:1"). QUERY=<a=b&c=d> adds
-// to the page's address.
+// to the page's address. With `card=<a ship's id>` in QUERY (stage B, B2
+// part 3: the samples' cards) the card the page opens is waited for, and
+// its rows are measured with the rest, named card:<row> (her name, her
+// rate, her lines, each paragraph, "Close"), in the card's view of her at
+// whatever screen is asked (the caption and the date line are out then,
+// and are skipped as hidden). The card's ink is dark on its paper: a row
+// of dark text is held against the darkest of its ground (the 5th
+// percentile), as a row of pale text is against the brightest.
 const fleets = process.env.SCENE === "fleets";
 const ROOT = fleets ? "#fleets" : "#road";
 const FLEETS_LENGTH = 18;
@@ -133,6 +140,16 @@ if (fleets) {
     { timeout: 240_000 },
   );
   pin = { base: 0, interludes: [] };
+  // A sample's card from the address: laid and whole before any point.
+  if (/(^|&)card=/.test(process.env.QUERY ?? ""))
+    await page.waitForFunction(
+      () => {
+        const leaf = document.querySelector("[data-el=ship-card]");
+        return leaf && Number(getComputedStyle(leaf).opacity) > 0.999;
+      },
+      null,
+      { timeout: 120_000 },
+    );
 } else if (noWebGL) {
   // The chart fails and the stills take its place; every still loaded.
   await page.waitForSelector("#road [data-still=boulogne]", {
@@ -165,7 +182,7 @@ const hideText = (on) =>
       style = document.createElement("style");
       style.id = "contrast-hide";
       style.textContent =
-        "#road [data-layer=text] h2, #road [data-layer=text] p, #fleets [data-layer=text] h2, #fleets [data-layer=text] p { color: transparent !important; }";
+        "#road [data-layer=text] h2, #road [data-layer=text] p, #fleets [data-layer=text] h2, #fleets [data-layer=text] p, #fleets [data-el=ship-card], #fleets [data-el=ship-card] * { color: transparent !important; }";
       document.head.append(style);
     }
     style.disabled = !on;
@@ -213,7 +230,7 @@ for (const point of points) {
       const root = document.querySelector(`${rootSelector} [data-layer=text]`);
       if (!root) return out;
       for (const el of root.querySelectorAll(
-        "[data-el=chapter], [data-el=dateline], [data-caption]",
+        "[data-el=chapter], [data-el=dateline], [data-caption], [data-el=ship-card] [data-card-row]",
       )) {
         const style = getComputedStyle(el);
         let opacity = Number(style.opacity);
@@ -231,8 +248,11 @@ for (const point of points) {
           .filter((r) => r.width > 2 && r.height > 2)
           .map((r) => [r.left, r.top, r.width, r.height]);
         const [r, g, b] = style.color.match(/[\d.]+/g).map(Number);
+        const row = el.getAttribute("data-card-row");
         out.push({
-          id: el.getAttribute("data-caption") ?? el.getAttribute("data-el"),
+          id: row
+            ? `card:${row}`
+            : (el.getAttribute("data-caption") ?? el.getAttribute("data-el")),
           size: Number.parseFloat(style.fontSize),
           color: [r, g, b],
           opacity,
@@ -367,12 +387,18 @@ for (const point of points) {
     lums.sort((a, b) => a - b);
     const bright = lums[Math.floor(0.95 * (lums.length - 1))];
     const ink = luminance(...t.color);
+    // (Dark ink on a paler ground, a ship's card: the dark end of its
+    // ground is the one it reads worst on.)
+    const darkInk = ink < lums[Math.floor(0.5 * (lums.length - 1))];
+    const ground = darkInk
+      ? lums[Math.floor(0.05 * (lums.length - 1))]
+      : bright;
     rows.push({
       ...at,
       id: t.id,
       size: t.size,
       opacity: t.opacity,
-      ratio: contrast(ink, bright),
+      ratio: contrast(ink, ground),
     });
   }
   const line = rows

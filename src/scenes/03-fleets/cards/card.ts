@@ -1,6 +1,14 @@
 import type { Ship } from "../ships";
 import { SHIPS } from "../ships.data";
+import type { ShipCard } from "./model";
 import { CARD_PROSE } from "./texts";
+
+export {
+  CARD_HEADS,
+  CARD_WORDS,
+  cardWords,
+  type ShipCard,
+} from "./model";
 
 /**
  * A ship's card (docs/scene-03-brief.md, `<concept>`, "The card"; the
@@ -10,7 +18,7 @@ import { CARD_PROSE } from "./texts";
  * nation, her rate and her guns; her commander, and her admiral if she is a
  * flagship; her place in her column or in the line; the battle, with her
  * killed and wounded; the storm; what became of her; a line where the
- * sources doubt.
+ * sources doubt (`model.ts` has the card as it is printed).
  *
  * What can be said by rule is made here from the ships' data module
  * (`ships.data.ts`): her name, the very string; the line of her nation,
@@ -19,39 +27,6 @@ import { CARD_PROSE } from "./texts";
  * (tests/unit/ship-cards.test.ts). The module's full summaries do not go on
  * the card; they stay in the module.
  */
-
-/** The most words a card may have in all, its name, heads and "Close" counted (the owner's decision 1). */
-export const CARD_WORDS = 120;
-
-/** The card's own words: the heads its paragraphs run in from, and the word that closes it. */
-export const CARD_HEADS = {
-  battle: "The battle.",
-  storm: "The storm.",
-  after: "Afterwards.",
-  doubt: "In doubt.",
-  close: "Close",
-} as const;
-
-export interface ShipCard {
-  id: string;
-  /** As the data module spells her, letter for letter. */
-  name: string;
-  /** Her nation, her rate and her guns: "British first rate, 100 guns". */
-  rate: string;
-  /** Her commander. */
-  captain: string;
-  /** Whose flagship she is; null: no flag officer aboard. */
-  flag: string | null;
-  /** Her place in her column or in the line. */
-  place: string;
-  battle: string;
-  /** Null only for the ship that did not live to the storm. */
-  storm: string | null;
-  /** Null where she had no later career: lost in the battle or the storm. */
-  after: string | null;
-  /** Null where the sources do not doubt. */
-  doubt: string | null;
-}
 
 const ORDINALS = [
   "First",
@@ -191,24 +166,4 @@ export function shipCards(): ShipCard[] {
       )
         out.push(shipCard(ship));
   return out;
-}
-
-const count = (text: string | null): number =>
-  text ? text.trim().split(/\s+/).length : 0;
-
-/** Every word the card prints: her name, her lines, the heads of the paragraphs it has, and "Close". */
-export function cardWords(card: ShipCard): number {
-  return (
-    count(card.name) +
-    count(card.rate) +
-    count(card.captain) +
-    count(card.flag) +
-    count(card.place) +
-    count(CARD_HEADS.battle) +
-    count(card.battle) +
-    (card.storm ? count(CARD_HEADS.storm) + count(card.storm) : 0) +
-    (card.after ? count(CARD_HEADS.after) + count(card.after) : 0) +
-    (card.doubt ? count(CARD_HEADS.doubt) + count(card.doubt) : 0) +
-    count(CARD_HEADS.close)
-  );
 }

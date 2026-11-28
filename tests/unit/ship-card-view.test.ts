@@ -1,0 +1,153 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import {
+  CARD_DEPRESSION,
+  CARD_FOV,
+  CARD_SHARE,
+  CLEAR,
+  cardScale,
+  cardView,
+  EYE_CLEAR_M,
+  quartersBySun,
+  viewClearance,
+} from "../../src/scenes/03-fleets/cards/view.ts";
+
+/**
+ * The view in which a ship's card opens (stage B, B2 part 3;
+ * `src/scenes/03-fleets/cards/view.ts`): the fly-to's last frame of the
+ * brief, three-quarter, on her lit side, her main truck about 40 % of the
+ * frame's height. `npm run test:unit`.
+ */
+
+const RAD = Math.PI / 180;
+const M_PER_KM = 1000 * Math.cos(36.15 * RAD);
+
+/** A ship at the chart's origin's side, her truck 62 m, and the card's view of her. */
+function view(heading: number, quarter: number, pan = 0) {
+  const eye = { x: 0, y: 0, z: 0 };
+  const target = { x: 0, y: 0, z: 0 };
+  cardView(10, 20, heading, 62, M_PER_KM, quarter, pan, eye, target);
+  return { eye, target };
+}
+
+/** A point of the world on a frame `h` px tall through the card's lens: its px right of the middle and below it. */
+function project(
+  eye: { x: number; y: number; z: number },
+  target: { x: number; y: number; z: number },
+  p: [number, number, number],
+  h: number,
+): [number, number] {
+  const f = [target.x - eye.x, target.y - eye.y, target.z - eye.z];
+  const fl = Math.hypot(...f);
+  const fn = f.map((v) => v / fl);
+  const flat = Math.hypot(fn[0], fn[1]);
+  const r = [fn[1] / flat, -fn[0] / flat, 0];
+  const u = [
+    r[1] * fn[2] - r[2] * fn[1],
+    r[2] * fn[0] - r[0] * fn[2],
+    r[0] * fn[1] - r[1] * fn[0],
+  ];
+  const d = [p[0] - eye.x, p[1] - eye.y, p[2] - eye.z];
+  const dot = (a: number[], b: number[]) =>
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const k = h / (2 * Math.tan((CARD_FOV * RAD) / 2)) / dot(d, fn);
+  return [dot(d, r) * k, -dot(d, u) * k];
+}
+
+describe("the card's view of a ship", () => {
+  test("on her lit side, the quarter nearer the sun first", () => {
+    // The combined fleet at 11.00: heading north, the sun at 160°, on her
+    // starboard quarter.
+    assert.deepEqual(quartersBySun(0, 160), [135, 45, 225, 315]);
+    // The British at 11.00: heading about east, the sun on her starboard bow.
+    assert.deepEqual(quartersBySun(80, 160), [45, 135, 315, 225]);
+    // The sun to port.
+    assert.deepEqual(quartersBySun(200, 160), [315, 225, 45, 135]);
+    // Abeam: off her bow rather than off her stern.
+    assert.equal(quartersBySun(70, 160)[0], 45);
+    for (const heading of [0, 33, 90, 181, 270, 359])
+      for (const sun of [100, 160, 173]) {
+        const q = quartersBySun(heading, sun);
+        assert.deepEqual(
+          [...q].sort((a, b) => a - b),
+          [45, 135, 225, 315],
+        );
+        // The first two on the sun's side of her.
+        const rel = (((sun - heading) % 360) + 360) % 360;
+        assert.equal(q[0] < 180, rel < 180);
+        assert.equal(q[1] < 180, rel < 180);
+      }
+  });
+
+  test("the eye off her quarter, six degrees up, as far as sets her truck at 40 % of the frame", () => {
+    for (const heading of [0, 58, 200])
+      for (const quarter of [45, 135, 225, 315]) {
+        const { eye, target } = view(heading, quarter);
+        const dx = (eye.x - 10) * M_PER_KM;
+        const dy = (eye.y - 20) * M_PER_KM;
+        const dz = eye.z * M_PER_KM;
+        const bearing =
+          (((Math.atan2(dx, dy) / RAD - heading) % 360) + 360) % 360;
+        assert.ok(Math.abs(bearing - quarter) < 1e-6, `bearing ${bearing}`);
+        const depression = Math.atan2(dz, Math.hypot(dx, dy)) / RAD;
+        assert.ok(Math.abs(depression - CARD_DEPRESSION) < 1e-6);
+        // Over the flight's hundred metres from any hull.
+        assert.ok(Math.hypot(dx, dy, dz) > 200);
+        // Her waterline amidships and her main truck on a frame 720 px tall.
+        const foot = project(eye, target, [10, 20, 0], 720);
+        const truck = project(eye, target, [10, 20, 62 / M_PER_KM], 720);
+        const share = (foot[1] - truck[1]) / 720;
+        assert.ok(Math.abs(share - CARD_SHARE) < 0.01, `share ${share}`);
+        // In the frame's middle across, and within it up and down.
+        assert.ok(Math.abs(foot[0]) < 1e-6);
+        assert.ok(truck[1] > -360 && foot[1] < 360);
+      }
+  });
+
+  test("the camera's turn sets her to the side by the px asked, her size all but the same", () => {
+    const h = 720;
+    for (const px of [-260, 190, 300]) {
+      const pan = px / cardScale(62, h);
+      const { eye, target } = view(58, 45, pan);
+      // The eye has not moved: her bearing and the depression are her drawing's.
+      const still = view(58, 45, 0);
+      assert.deepEqual(eye, still.eye);
+      const foot = project(eye, target, [10, 20, 0], h);
+      const truck = project(eye, target, [10, 20, 62 / M_PER_KM], h);
+      // The frame's middle that far to her right: she stands that far left.
+      assert.ok(Math.abs(foot[0] + px) < 0.03 * Math.abs(px), `${foot[0]}`);
+      const share = (foot[1] - truck[1]) / h;
+      assert.ok(share > CARD_SHARE - 0.01 && share < CARD_SHARE + 0.03);
+    }
+  });
+
+  test("a view is clear only where no neighbour stands large in the frame or by the eye", () => {
+    const { eye, target } = view(0, 135);
+    const at = (east: number, north: number): [number, number] => [
+      10 + east / M_PER_KM,
+      20 + north / M_PER_KM,
+    ];
+    const clear = (others: [number, number][]) => {
+      const xs = [10, ...others.map((o) => o[0])];
+      const ys = [20, ...others.map((o) => o[1])];
+      return viewClearance(eye, target, 16 / 9, M_PER_KM, 0, xs, ys);
+    };
+    // Alone.
+    assert.equal(clear([]), Number.POSITIVE_INFINITY);
+    // A ship far beyond her, in the frame: clear.
+    assert.ok(clear([at(-900, 900)]) >= CLEAR);
+    // A ship between the eye and her: not clear.
+    assert.ok(clear([at(70, -70)]) < 1);
+    // A ship beside her at her own distance from the eye, in the frame: not clear.
+    assert.ok(clear([at(120, 120)]) < CLEAR);
+    // A ship by the eye, though behind it: not clear at all.
+    const ex = (eye.x - 10) * M_PER_KM;
+    const ey = (eye.y - 20) * M_PER_KM;
+    assert.equal(
+      clear([at(ex + 0.6 * EYE_CLEAR_M, ey - 0.6 * EYE_CLEAR_M)]),
+      0,
+    );
+    // A ship well out of the frame to the side: clear.
+    assert.equal(clear([at(-900, -900)]), Number.POSITIVE_INFINITY);
+  });
+});

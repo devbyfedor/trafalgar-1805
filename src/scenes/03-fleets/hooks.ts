@@ -230,6 +230,26 @@ export interface FleetsHooks {
     ownAll: string[];
   };
   pixels: (blind?: boolean) => PixelRow[];
+  /**
+   * The open card's check (stage B, B2 part 3; scripts/dev/cards-shots.mjs):
+   * its ship, the quarter of hers the eye stands off, her drawing's box as
+   * the leaf is laid by it (CSS px; null until her drawing for the view
+   * shows) and her main truck's height on screen (CSS px); and, by the
+   * chart's own pixels drawn with and without the drawings' layer: how many
+   * within her box are hers (`ship`), how many of those lie under the leaf's
+   * box (`under`: none may), and how many pixels of any ship's drawing lie
+   * under the leaf (`others`: her neighbours, which the leaf may cover).
+   * Null where no card is open.
+   */
+  cardCheck: () => {
+    id: string;
+    quarter: number;
+    box: number[] | null;
+    truck: number;
+    ship: number;
+    under: number;
+    others: number;
+  } | null;
   /** Checks: whether scene 3's layers' objects are shown, by name (`LAYER_NAMES`). */
   shownNames: () => Record<string, boolean[]>;
   view: (id: string) => Record<string, number> | null;
@@ -755,6 +775,79 @@ export function fleetsHooks(
         });
       }
       return out;
+    },
+    cardCheck: () => {
+      const sprites = director.sprites;
+      const i = director.cardShip;
+      if (!sprites || i < 0) return null;
+      const box = [0, 0, 0, 0];
+      const known = director.cardBox(box);
+      const g = gl();
+      const w = g.drawingBufferWidth;
+      const h = g.drawingBufferHeight;
+      const dpr = chart.peekFrame().dpr;
+      const canvas = chart.renderer.domElement.getBoundingClientRect();
+      const leaf = document
+        .querySelector("[data-el=ship-card]")
+        ?.getBoundingClientRect();
+      // The leaf's box in the drawing buffer's px (none: nowhere).
+      const lx0 = leaf ? (leaf.left - canvas.left) * dpr : 0;
+      const ly0 = leaf ? (leaf.top - canvas.top) * dpr : 0;
+      const lx1 = leaf ? (leaf.right - canvas.left) * dpr : -1;
+      const ly1 = leaf ? (leaf.bottom - canvas.top) * dpr : -1;
+      const was = roadHandoff.held;
+      roadHandoff.held = true;
+      let withLayer: Uint8Array;
+      let without: Uint8Array;
+      const time = gsap.ticker.time;
+      const giveBack = keepShown("ship-sprites");
+      try {
+        draw(time);
+        withLayer = read();
+        chart.showNamed("ship-sprites", false);
+        draw(time);
+        without = read();
+      } finally {
+        giveBack();
+        roadHandoff.held = was;
+      }
+      const changed = (x: number, y: number) => {
+        // The read-back's rows run from the bottom.
+        const o = ((h - 1 - y) * w + x) * 4;
+        return (
+          Math.abs(withLayer[o] - without[o]) >= PIXEL_STEP ||
+          Math.abs(withLayer[o + 1] - without[o + 1]) >= PIXEL_STEP ||
+          Math.abs(withLayer[o + 2] - without[o + 2]) >= PIXEL_STEP
+        );
+      };
+      const span = (a: number, b: number, most: number) =>
+        [Math.max(0, Math.ceil(a)), Math.min(most - 1, Math.floor(b))] as const;
+      let ship = 0;
+      let under = 0;
+      if (known) {
+        const [x0, x1] = span(box[0] * dpr, box[2] * dpr, w);
+        const [y0, y1] = span(box[1] * dpr, box[3] * dpr, h);
+        for (let y = y0; y <= y1; y++)
+          for (let x = x0; x <= x1; x++) {
+            if (!changed(x, y)) continue;
+            ship++;
+            if (x >= lx0 && x <= lx1 && y >= ly0 && y <= ly1) under++;
+          }
+      }
+      let others = 0;
+      const [x0, x1] = span(lx0, lx1, w);
+      const [y0, y1] = span(ly0, ly1, h);
+      for (let y = y0; y <= y1; y++)
+        for (let x = x0; x <= x1; x++) if (changed(x, y)) others++;
+      return {
+        id: ids[i],
+        quarter: director.cardQuarter,
+        box: known ? box : null,
+        truck: sprites.dispTruck[i] / dpr,
+        ship,
+        under,
+        others,
+      };
     },
     joinPlaces: () => {
       stage.director.applyState(1);

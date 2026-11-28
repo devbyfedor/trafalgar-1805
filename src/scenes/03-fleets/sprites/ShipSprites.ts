@@ -547,6 +547,8 @@ export class ShipSprites implements ChartLayer {
   readonly dispX: Float32Array;
   readonly dispY: Float32Array;
   readonly dispTruck: Float32Array;
+  /** Per ship: her quad's scale in the last frame she was drawn, the frame's px a metre of her drawing (`boxOf`). */
+  private readonly dispScale: Float32Array;
   readonly ownX: Float32Array;
   readonly ownY: Float32Array;
   readonly inFrame: Uint8Array;
@@ -742,6 +744,7 @@ export class ShipSprites implements ChartLayer {
     this.dispX = new Float32Array(MAX_SHIPS);
     this.dispY = new Float32Array(MAX_SHIPS);
     this.dispTruck = new Float32Array(MAX_SHIPS);
+    this.dispScale = new Float32Array(MAX_SHIPS);
     this.ownX = new Float32Array(MAX_SHIPS);
     this.ownY = new Float32Array(MAX_SHIPS);
     this.inFrame = new Uint8Array(MAX_SHIPS);
@@ -2270,6 +2273,7 @@ export class ShipSprites implements ChartLayer {
       // (review 1.14: she was drawn the type's size, 11 % too large).
       // (In the frame's own px: her sizes are the top rung's, `ref`.)
       const sQuad = (sDisp * this.scaleOf[i]) / this.ref;
+      this.dispScale[i] = sQuad;
       // Her atlas drawing goes out under the large one of the whole of her
       // once that is wholly in (and is not drawn at all then: a quad
       // larger than the screen, for nothing).
@@ -2579,6 +2583,41 @@ export class ShipSprites implements ChartLayer {
   shownKey(i: number): number {
     const id = this.shownId[i];
     return id >= 0 ? id : -1;
+  }
+
+  /**
+   * The box of ship i's drawing on screen in the last frame, in the frame's
+   * own px from its top left (left, top, right, bottom, written to `out`):
+   * what the drawings she showed cover about her anchor, each its own box
+   * (`look/draw.ts`, `frameOf`: her hull, her spars and sails as set, her
+   * flags as they stream, with a clear margin). For what is laid out beside
+   * her (her card). False where she showed no drawing.
+   */
+  boxOf(i: number, out: Float32Array | number[]): boolean {
+    const s = this.dispScale[i];
+    if (!(this.dispTruck[i] > 0) || !(s > 0)) return false;
+    let left = 0;
+    let top = 0;
+    let right = 0;
+    let bottom = 0;
+    let any = false;
+    for (let k = 0; k < 4; k++) {
+      const sp = this.curRefs[i * 4 + k];
+      if (!sp || this.curW[i * 4 + k] <= 0) continue;
+      // Her drawing's px a px of the screen.
+      const tpp = sp.k / s;
+      left = Math.min(left, -sp.ox / tpp);
+      top = Math.min(top, -sp.oy / tpp);
+      right = Math.max(right, (sp.w - sp.ox) / tpp);
+      bottom = Math.max(bottom, (sp.h - sp.oy) / tpp);
+      any = true;
+    }
+    if (!any) return false;
+    out[0] = this.dispX[i] + left;
+    out[1] = this.dispY[i] + top;
+    out[2] = this.dispX[i] + right;
+    out[3] = this.dispY[i] + bottom;
+    return true;
   }
 
   /** Is a drawing's key at her depression step and within three of her fine steps of her bearing? */

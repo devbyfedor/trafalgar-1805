@@ -9,9 +9,17 @@ import type { RoadStage } from "../02-road/stage";
 import { FLEETS_LENGTH, type FleetsTakeover } from "../handoff";
 import { COLOUR, FLEETS_BEATS, fleetsClock, PLAN_INK } from "./beats";
 import { fleetsFlight } from "./camera";
+import {
+  CARD_FOV,
+  CLEAR,
+  cardScale,
+  cardView,
+  quartersBySun,
+  viewClearance,
+} from "./cards/view";
 import { CLOSE_UPS, type CloseUp, closeShare, closeView } from "./closeups";
 import { FarLine } from "./far/FarLine";
-import { morningLight } from "./light";
+import { morningLight, sunAt } from "./light";
 import { shipLook } from "./look/catalog";
 import {
   type FleetPlaces,
@@ -338,6 +346,14 @@ export class FleetsDirector implements FleetsTakeover {
     after: WayView[];
   }[] = [];
   private focused = -1;
+  /**
+   * A ship's card (stage B, B2 part 3; `cards/view.ts`): the ship whose card
+   * is open (her index; -1: none), the quarter of hers the eye stands off
+   * (her lit one at the hour the card opened) and how far the frame's middle
+   * stands to the right of her, CSS px (her card's room). While one is open
+   * the camera stands in the card's view of her, wherever the scroll is.
+   */
+  private readonly carded = { index: -1, quarter: 45, panPx: 0 };
 
   constructor(
     private readonly stage: RoadStage,
@@ -570,6 +586,143 @@ export class FleetsDirector implements FleetsTakeover {
   }
 
   /**
+   * Opens a ship's card's view (stage B, B2 part 3): from the next frame the
+   * camera stands in the fly-to's last view of her (`cards/view.ts`), off
+   * her lit quarter by the sun of this hour, the frame's middle `panPx` CSS
+   * px to the right of her (negative: to the left), where her card is to
+   * stand; her name over her mastheads gives way (her card names her). At
+   * once, without a glide: the glide is part 4's. False for no ship of the
+   * scene's.
+   */
+  openCard(index: number, panPx: number): boolean {
+    if (index < 0 || index >= this.ships.length) return false;
+    const c = this.carded;
+    if (c.index !== index) c.quarter = this.clearQuarter(index, panPx);
+    c.index = index;
+    c.panPx = panPx;
+    if (this.names) this.names.carded = index;
+    return true;
+  }
+
+  /**
+   * The quarter of a ship the card's eye stands off: of her lit side, by
+   * the sun of this hour, the one nearer the sun whose view is clear of her
+   * neighbours as the clock has them (`cards/view.ts`, CLEAR); where none
+   * is clear, the clearest.
+   */
+  private clearQuarter(index: number, panPx: number): number {
+    const sh = this.ships[index];
+    const truck = (lookRegistry().byShip.get(sh.id)?.truck ?? 55) * sh.scale;
+    const frame = this.stage.chart.peekFrame();
+    const pan = panPx / cardScale(truck, frame.height / frame.dpr);
+    const n = this.ships.length;
+    for (let i = 0; i < n; i++) {
+      this.aheadX[i] = this.ships[i].x;
+      this.aheadY[i] = this.ships[i].y;
+    }
+    let best = 45;
+    let most = -1;
+    for (const quarter of quartersBySun(sh.heading, sunAt(this.clock)[1])) {
+      cardView(
+        sh.x,
+        sh.y,
+        sh.heading,
+        truck,
+        M_PER_KM,
+        quarter,
+        pan,
+        this.aheadEye,
+        this.aheadTarget,
+      );
+      // (Within a frame of 16:9 at the widest, about her and her card: a
+      // wider screen sees the same side of her, with more of the fleets to
+      // either hand.)
+      const clear = viewClearance(
+        this.aheadEye,
+        this.aheadTarget,
+        Math.min(16 / 9, frame.width / frame.height),
+        M_PER_KM,
+        index,
+        this.aheadX,
+        this.aheadY,
+      );
+      if (clear >= CLEAR) return quarter;
+      if (clear > most) {
+        most = clear;
+        best = quarter;
+      }
+    }
+    return best;
+  }
+
+  /** Closes the card's view: the camera is the scroll's again, and the drawings' asking by the scroll. */
+  closeCard(): void {
+    if (this.carded.index < 0) return;
+    this.carded.index = -1;
+    if (this.names) this.names.carded = -1;
+    // (The close-ups' hold on a ship is set again by the scroll: `closeUps`.)
+    this.sprites?.unfocus();
+    this.focused = -1;
+  }
+
+  /** The ship whose card is open (her index), or -1. */
+  get cardShip(): number {
+    return this.carded.index;
+  }
+
+  /** The quarter of hers the eye stands off in the card's view, degrees from her head (checks). */
+  get cardQuarter(): number {
+    return this.carded.quarter;
+  }
+
+  /**
+   * The card's ship as the last frame drew her, CSS px from the canvas's
+   * top left: her drawing's box (left, top, right, bottom, into `out`), once
+   * she shows the one drawing made for the card's view (not her glyph, nor a
+   * drawing of another bearing shown while that one is made). False until
+   * then, and where no card is open.
+   */
+  cardBox(out: number[]): boolean {
+    const i = this.carded.index;
+    const sprites = this.sprites;
+    if (i < 0 || !sprites || !this.active) return false;
+    const key = sprites.fineKeyAt(i, this.view.eye, CARD_FOV);
+    if (sprites.shownKey(i) !== key || !sprites.isReady(key)) return false;
+    if (!sprites.boxOf(i, out)) return false;
+    const dpr = this.stage.chart.peekFrame().dpr;
+    for (let k = 0; k < 4; k++) out[k] /= dpr;
+    return true;
+  }
+
+  /** The camera in the card's view of its ship, and her drawings for it asked first of all (a frame with a card open). */
+  private cardFrame(): void {
+    const c = this.carded;
+    const sh = this.ships[c.index];
+    const truck = (lookRegistry().byShip.get(sh.id)?.truck ?? 55) * sh.scale;
+    const frame = this.stage.chart.peekFrame();
+    const pan = c.panPx / cardScale(truck, frame.height / frame.dpr);
+    cardView(
+      sh.x,
+      sh.y,
+      sh.heading,
+      truck,
+      M_PER_KM,
+      c.quarter,
+      pan,
+      this.view.eye,
+      this.view.target,
+    );
+    this.view.fov = CARD_FOV;
+    const sprites = this.sprites;
+    if (!sprites || this.made !== "made") return;
+    // Her own drawing at this view before every other, and held whatever
+    // else is asked; the large one where the screen shows her larger than
+    // the atlas draws her.
+    sprites.prefetchShip(c.index, this.view.eye, CARD_FOV);
+    sprites.wantLarge(c.index, this.view.eye, this.view.target, CARD_FOV);
+  }
+
+  /**
    * What the making has for the head of a frame, before the frame's
    * drawing, one a frame: there the GPU's side has done the last frame and
    * has nothing waiting, so a call that waits for it (`SpriteAtlas.ask`,
@@ -614,12 +767,15 @@ export class FleetsDirector implements FleetsTakeover {
     this.lastScreens = screens;
     if (own) {
       this.view.fov = this.viewAt(screens, this.view.eye, this.view.target);
-      // (Every frame about a close-up's glide: there the plan asks, beside
-      // the glide's end, for what the scroll's own next points show, and a
-      // drawing asked for every third frame is given up between askings.)
-      if (!this.options.noPlan && (this.frameNo % 3 === 0 || this.byGlide()))
-        this.plan();
-      if (this.sprites && this.made === "made") this.closeUps(this.sprites);
+      if (this.carded.index >= 0) this.cardFrame();
+      else {
+        // (Every frame about a close-up's glide: there the plan asks, beside
+        // the glide's end, for what the scroll's own next points show, and a
+        // drawing asked for every third frame is given up between askings.)
+        if (!this.options.noPlan && (this.frameNo % 3 === 0 || this.byGlide()))
+          this.plan();
+        if (this.sprites && this.made === "made") this.closeUps(this.sprites);
+      }
     }
     this.stage.draw(
       1,
@@ -1141,6 +1297,7 @@ export class FleetsDirector implements FleetsTakeover {
       glyphs: fleets.drawn,
       marks: this.marks,
     });
+    names.carded = this.carded.index;
     const namesGate = new Gated(names);
     chart.addAfter(inkGate, namesGate, ...names.objects);
     step("the ships' names");

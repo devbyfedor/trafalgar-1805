@@ -236,6 +236,13 @@ export class ShipNames implements ChartLayer {
   screens = 0;
   /** Measurement only: the layer leaves the frame and does no work (its own cost on alternate frames: `__fleets.bench`, `fleets-bench.mjs AB=names`). */
   off = false;
+  /**
+   * The ship whose card is open (her index among the scene's ships; -1:
+   * none): she has no name over her while her card names her, as a
+   * close-up's own ship has none while her caption does (no name twice in a
+   * frame). It goes and comes back by the names' own clock.
+   */
+  carded = -1;
   private readonly line: readonly NamedShip[];
   private readonly ships: readonly Placed[];
   private readonly trucks: Float32Array;
@@ -539,6 +546,12 @@ export class ShipNames implements ChartLayer {
         parts[6 * k + 2] = 1 - this.captioned(own, s);
         presence *= parts[6 * k + 2];
         soon *= 1 - this.captioned(own, sSoon);
+      }
+      // The ship whose card is open: her card names her.
+      if (ship.index === this.carded) {
+        parts[6 * k + 2] = 0;
+        presence = 0;
+        soon = 0;
       }
       // Her foot in the frame (a ship not seen is not named).
       const hx = hulls[4 * ship.index];

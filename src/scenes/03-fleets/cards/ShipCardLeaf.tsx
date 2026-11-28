@@ -9,26 +9,27 @@ import {
   useState,
 } from "react";
 import { textItalicFace } from "@/fonts";
-import { CARD_HEADS, type LeafDress, type ShipCard } from "./model";
+import { CARD_HEADS, type ShipCard } from "./model";
 
 /**
  * A ship's card as a printed leaf of 1805 (docs/scene-03-brief.md, "The
- * card"; docs/decisions.md, "Scene 3, stage B: B2 part 3, the card"): ink
- * on the chart's paper, her name in Bodoni Moda, the lines in Baskervville,
- * the heads the paragraphs run in from in its italic, and the word "Close".
- * Not an app's panel: no shadow, no rounded box, no icon; its rules are
- * drawn lines, its ground the flat paper of the chart.
+ * card"; docs/decisions.md, "Scene 3, stage B: B2 part 3, the card" and "B2
+ * part 4"): ink on the chart's paper, her name in Bodoni Moda, the lines in
+ * Baskervville, the heads the paragraphs run in from in its italic, and the
+ * word "Close". Not an app's panel: no shadow, no rounded box, no icon; its
+ * rules are drawn lines, its ground the flat paper of the chart.
  *
- * Two dresses for the owner's choice (`LeafDress`; the other goes):
- * - **plate:** a plain leaf in a double rule, a thick line and a thin one
- *   within it, as a plate tipped into a book; her name set to the left over
- *   a thin rule.
- * - **cartouche:** as the titles of the sea charts of the time: the tablet's
- *   corners scooped, three rules following them (thin, thick, thin); her
- *   name centred over a swelled rule.
+ * A plain leaf in a double rule, a thick line and a thin one within it, as
+ * a plate tipped into a book; her name set to the left over a thin rule (the
+ * owner's choice of 28 November 2026: the cartouche of part 3 is gone). Its
+ * text is set to the left, ragged at the right: justified in so narrow a
+ * measure it opened holes between the words (his edit of the same day).
  *
  * The scene lays it beside its ship (`Scene03Fleets.tsx`): its place and its
- * strength are set there, on the element this gives back by `ref`.
+ * strength are set there, on the element this gives back by `ref`, and the
+ * keyboard's focus is given to it there as it opens (it is a labelled
+ * dialog; `tabIndex` -1, so a script can focus it and Tab goes on to
+ * "Close").
  */
 
 /** The leaf's paper and its inks: the forenoon chart's (components/chart/light/states.ts), the paper a shade lighter, as a leaf laid on it. */
@@ -41,47 +42,15 @@ export const LEAF_WIDTH_EM = 26;
 export const leafEm = (frameHeight: number): number =>
   Math.min(23, Math.max(14, 0.02 * frameHeight));
 
-interface Dress {
-  /** The corners' scoop, ems (0: square). */
-  scoop: number;
-  /** The rules: how far within the leaf's edge, ems and px (at a 14.4 px em), and how thick, px. */
-  rules: readonly (readonly [number, number, number])[];
-  /** Her name and the lines under it centred. */
-  centred: boolean;
-}
+/** The leaf's two rules: how far within its edge, ems and px (at a 14.4 px em), and how thick, px. */
+const RULES: readonly (readonly [number, number, number])[] = [
+  [0.5, 0, 1.7],
+  [0.5, 3.6, 0.7],
+];
 
-const DRESS: Record<LeafDress, Dress> = {
-  plate: {
-    scoop: 0,
-    rules: [
-      [0.5, 0, 1.7],
-      [0.5, 3.6, 0.7],
-    ],
-    centred: false,
-  },
-  cartouche: {
-    scoop: 1.15,
-    rules: [
-      [0.4, 0, 0.7],
-      [0.4, 3, 1.7],
-      [0.4, 6, 0.7],
-    ],
-    centred: true,
-  },
-};
-
-/**
- * The outline of a leaf w by h, `t` px within its edge, its corners scooped
- * by a quarter circle of `r` px about each corner of the leaf (so every
- * rule follows the scoop at its own distance); square for r = 0.
- */
-function outline(w: number, h: number, t: number, r: number): string {
-  if (r <= 0) return `M${t} ${t}H${w - t}V${h - t}H${t}Z`;
-  const R = r + t;
-  const d = Math.sqrt(R * R - t * t);
-  const arc = `A${R} ${R} 0 0 0`;
-  return `M${d} ${t}H${w - d}${arc} ${w - t} ${d}V${h - d}${arc} ${w - d} ${h - t}H${d}${arc} ${t} ${h - d}V${d}${arc} ${d} ${t}Z`;
-}
+/** The outline of a leaf w by h, `t` px within its edge. */
+const outline = (w: number, h: number, t: number): string =>
+  `M${t} ${t}H${w - t}V${h - t}H${t}Z`;
 
 function Head({ children }: { children: ReactNode }) {
   return (
@@ -118,13 +87,11 @@ function Line({ text }: { text: string }) {
 
 export function ShipCardLeaf({
   card,
-  dress,
   onClose,
   ref,
 }: {
   /** The card shown; null: none (nothing is rendered). */
   card: ShipCard | null;
-  dress: LeafDress;
   onClose: () => void;
   ref: Ref<HTMLDivElement>;
 }) {
@@ -152,13 +119,11 @@ export function ShipCardLeaf({
     const watch = new ResizeObserver(measure);
     watch.observe(el);
     return () => watch.disconnect();
-  }, [card?.id, dress]);
+  }, [card?.id]);
 
   if (!card) return null;
-  const d = DRESS[dress];
   const { w, h, em } = size;
   const k = em / 14.4;
-  const scoop = d.scoop * em;
   const italic: CSSProperties = {
     fontFamily: "var(--font-text-italic-face), var(--font-text)",
   };
@@ -170,12 +135,12 @@ export function ShipCardLeaf({
         else if (ref) ref.current = el;
       }}
       data-el="ship-card"
-      data-leaf={dress}
       data-ship={card.id}
       role="dialog"
       aria-labelledby="ship-card-name"
+      tabIndex={-1}
       lang="en"
-      className={`${textItalicFace.variable} pointer-events-auto absolute top-0 left-0 opacity-0`}
+      className={`${textItalicFace.variable} pointer-events-auto absolute top-0 left-0 opacity-0 outline-none`}
       style={{
         width: `${LEAF_WIDTH_EM}em`,
         fontSize: "clamp(14px, 2vh, 23px)",
@@ -192,18 +157,18 @@ export function ShipCardLeaf({
           height={h}
           viewBox={`0 0 ${w} ${h}`}
         >
-          <path d={outline(w, h, 0, scoop)} fill={PAPER} />
+          <path d={outline(w, h, 0)} fill={PAPER} />
           <path
-            d={outline(w, h, 0.5, scoop)}
+            d={outline(w, h, 0.5)}
             fill="none"
             stroke={RULE}
             strokeOpacity={0.45}
             strokeWidth={Math.max(1, 0.7 * k)}
           />
-          {d.rules.map(([ems, px, thick]) => (
+          {RULES.map(([ems, px, thick]) => (
             <path
               key={`${ems}-${px}`}
-              d={outline(w, h, ems * em + px * k, scoop)}
+              d={outline(w, h, ems * em + px * k)}
               fill="none"
               stroke={RULE}
               strokeWidth={thick * k}
@@ -211,13 +176,8 @@ export function ShipCardLeaf({
           ))}
         </svg>
       ) : null}
-      <div
-        className="relative"
-        style={{
-          padding: d.centred ? "2.05em 2.2em 1.5em" : "1.9em 2.1em 1.45em",
-        }}
-      >
-        <header className={d.centred ? "text-center" : ""}>
+      <div className="relative" style={{ padding: "1.9em 2.1em 1.45em" }}>
+        <header>
           <h3
             id="ship-card-name"
             data-el="ship-card-name"
@@ -234,27 +194,11 @@ export function ShipCardLeaf({
           >
             {card.rate}
           </p>
-          {d.centred ? (
-            // A swelled rule, with a lozenge at its middle.
-            <svg
-              aria-hidden="true"
-              className="mx-auto mt-[0.75em] mb-[0.7em] block"
-              width={`${7.2 * em}`}
-              height={`${0.5 * em}`}
-              viewBox="0 0 144 10"
-            >
-              <path
-                d="M0 5Q34 3.5 62 5Q34 6.5 0 5ZM144 5Q110 3.5 82 5Q110 6.5 144 5ZM72 1.4L77.5 5L72 8.6L66.5 5Z"
-                fill={RULE}
-              />
-            </svg>
-          ) : (
-            <div
-              aria-hidden="true"
-              className="mt-[0.7em] mb-[0.65em]"
-              style={{ borderTop: `${Math.max(1, 0.8 * k)}px solid ${RULE}` }}
-            />
-          )}
+          <div
+            aria-hidden="true"
+            className="mt-[0.7em] mb-[0.65em]"
+            style={{ borderTop: `${Math.max(1, 0.8 * k)}px solid ${RULE}` }}
+          />
           <p
             data-el="ship-card-lines"
             data-card-row="lines"
@@ -265,9 +209,12 @@ export function ShipCardLeaf({
             <Line text={card.place} />
           </p>
         </header>
+        {/* Set to the left, ragged at the right; no hyphenation of the
+            browser's own (its dictionary is not on every machine, and the
+            leaf's lines, so its height, must be the same everywhere). */}
         <div
           data-el="ship-card-text"
-          className="mt-[0.7em] space-y-[0.42em] text-justify leading-[1.4] [hyphens:manual] [text-wrap:pretty]"
+          className="mt-[0.7em] space-y-[0.42em] text-left leading-[1.4] [hyphens:manual] [text-wrap:pretty]"
         >
           <p data-card-row="battle">
             <Head>{CARD_HEADS.battle}</Head> {card.battle}
@@ -288,9 +235,7 @@ export function ShipCardLeaf({
             </p>
           ) : null}
         </div>
-        <p
-          className={`mt-[0.75em] leading-none ${d.centred ? "text-center" : "text-right"}`}
-        >
+        <p className="mt-[0.75em] text-right leading-none">
           <button
             type="button"
             data-el="ship-card-close"

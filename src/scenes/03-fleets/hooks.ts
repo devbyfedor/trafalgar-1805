@@ -1,6 +1,7 @@
 import { type Object3D, Vector3 } from "three";
 import type { ChartStats } from "@/components/chart";
 import { type BenchResult, benchFrames } from "@/components/chart/engine/bench";
+import { chartPixelRatio } from "@/components/chart/engine/quality";
 import { worldX, worldY } from "@/components/chart/geo/mercator";
 import type { HeadLabelState } from "@/components/chart/lettering/HeadLabels";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -251,13 +252,36 @@ export interface FleetsHooks {
     others: number;
   } | null;
   /**
-   * A ship of the line's card opened by her id, in a dress, as the page
-   * opens it, and closed (set by the scene, `Scene03Fleets.tsx`: the leaf is
-   * the page's). True once the card's view is set; the leaf comes in when it
-   * is laid.
+   * A ship of the line's card opened by her id as a click on her opens it
+   * (the camera flies to her), and closed as its word "Close" closes it (set
+   * by the scene, `Scene03Fleets.tsx`: the leaf is the page's). True once the
+   * glide to her has begun; the leaf comes in when it is laid. `card`: the
+   * open card's ship, whether her leaf is laid, whether the scroll is held,
+   * the fly-to's phase (0 none, 1 the glide in, 2 at her card's view, 3 the
+   * glide back) and how far a glide has come, 0 to 1.
    */
-  openCard?: (id: string, dress?: "plate" | "cartouche") => Promise<boolean>;
+  openCard?: (id: string) => Promise<boolean>;
   closeCard?: () => void;
+  card?: () => {
+    id: string | null;
+    placed: boolean;
+    held: boolean;
+    phase: number;
+    share: number;
+  };
+  /** The ship of the line a click at a point of the frame would open (CSS px from the canvas's top left), her id, or null (`FleetsDirector.shipAt`). */
+  shipAt: (x: number, y: number) => string | null;
+  /** A point of the frame on a ship of the line at which a click opens her card and no other's (CSS px), or null: she is out of the frame, does not show, or lies behind nearer ships. */
+  shipSpot: (id: string) => [number, number] | null;
+  /** A check: the fly-to's clock held to a step a frame, seconds (null: the frame's own time). */
+  flyClock: (step: number | null) => void;
+  /**
+   * A check: the frames of a fly-to as they are drawn (true: from now; false:
+   * what was recorded). A frame: the fly-to's phase and how far its glide has
+   * come, the eye and the aim (world km), the lens (degrees), the card's
+   * ship's index (-1: none), and how many drawings wait for a painter.
+   */
+  flight: (on: boolean) => number[][] | null;
   /** Checks: whether scene 3's layers' objects are shown, by name (`LAYER_NAMES`). */
   shownNames: () => Record<string, boolean[]>;
   view: (id: string) => Record<string, number> | null;
@@ -371,8 +395,25 @@ export function fleetsHooks(
     return out;
   };
 
+  let flight: number[][] | null = null;
   director.onFrame = () => {
     const sprites = director.sprites;
+    if (flight && flight.length < 3600) {
+      const { eye, target, fov } = director.frameView;
+      flight.push([
+        director.cardPhase,
+        director.cardShare,
+        eye.x,
+        eye.y,
+        eye.z,
+        target.x,
+        target.y,
+        target.z,
+        fov,
+        director.cardShip,
+        sprites ? sprites.stats.queued + sprites.stats.inFlight : 0,
+      ]);
+    }
     if (!rec || recFrames >= recMax) return;
     const o = recFrames * recStride;
     rec[o] = performance.now();
@@ -856,6 +897,50 @@ export function fleetsHooks(
         under,
         others,
       };
+    },
+    shipAt: (x, y) => {
+      const i = director.shipAt(x, y);
+      return i >= 0 ? ids[i] : null;
+    },
+    shipSpot: (id) => {
+      const i = ids.indexOf(id);
+      if (i < 0 || !director.active) return null;
+      const frame = chart.peekFrame();
+      const camera = frame.camera;
+      const w = frame.width / frame.dpr;
+      const h = frame.height / frame.dpr;
+      const sh = director.ships[i];
+      const v = new Vector3(sh.x, sh.y, 0).applyMatrix4(
+        camera.matrixWorldInverse,
+      );
+      const depth = -v.z;
+      if (!(depth > 0.001)) return null;
+      v.applyMatrix4(camera.projectionMatrix);
+      const sx = ((v.x + 1) / 2) * w;
+      const sy = ((1 - v.y) / 2) * h;
+      // (Her truck's height in CSS px: the layer reckons it in the top rung's px.)
+      const tall = (director.sprites?.truckPx[i] ?? 0) / chartPixelRatio(0);
+      // Points of her, from her hull up her masts and to either hand.
+      const spots: [number, number][] = [];
+      for (const up of [0.3, 0.12, 0.5, 0.7, 0.9, 0.04])
+        for (const across of [0, -0.15, 0.15, -0.3, 0.3])
+          spots.push([sx + across * tall, sy - Math.max(3, up * tall)]);
+      for (const [x, y] of spots)
+        if (x >= 2 && x <= w - 2 && y >= 2 && y <= h - 2)
+          if (director.shipAt(x, y) === i) return [x, y];
+      return null;
+    },
+    flyClock: (step) => {
+      director.flyStep = step;
+    },
+    flight: (on) => {
+      if (on) {
+        flight = [];
+        return null;
+      }
+      const out = flight;
+      flight = null;
+      return out;
     },
     joinPlaces: () => {
       stage.director.applyState(1);

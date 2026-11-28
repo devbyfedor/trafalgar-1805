@@ -182,6 +182,67 @@ const NO_WAY: readonly WayView[] = [];
 /** The plan runs every frame within this many screens of a close-up's glide (its reach ahead is twice that for the points asked whole). */
 const GLIDE_NEAR = 0.4;
 const NO_HANDOVER = (): number => 0;
+/**
+ * The fly-to (stage B, B2 part 4; docs/scene-03-brief.md, "The fly-to";
+ * docs/decisions.md, "Scene 3, stage B: B2 part 4"): a click on a ship of
+ * the line glides the camera from the scroll's view to her card's view
+ * (`cards/view.ts`) and, as her card closes, back.
+ *
+ * - FLY_S: the glide either way, seconds ("about a second", with the leaf's
+ *   coming in after it), eased at both ends (no speed and no change of speed
+ *   there).
+ * - About her, not through her (the fleet pass lab's fly-to, measured in A3
+ *   part 1): the eye's distance from her over the ground goes by its
+ *   logarithm, its bearing from her the shorter way round, its height by its
+ *   logarithm; the lens by its logarithm; the aim straight between the two
+ *   views, turned to her ahead of the eye (FLY_AIM) so she stays in the
+ *   frame.
+ * - Over a ship in its way, not through her rigging: only where the eye's
+ *   way passes within FLY_NEAR world km of another vessel over the ground
+ *   (some 90 m: the scroll's own flight passes a ship no nearer than a
+ *   hundred), the eye is lifted in one arc, nothing at either end and level
+ *   through the middle (`flyArc`), so that it passes right over her FLY_OVER
+ *   world km up (some 110 m: fifty over her trucks), less the farther off
+ *   she lies, at most FLY_LIFT. Reckoned once as a glide begins, from
+ *   FLY_SAMPLES points of the way between FLY_ENDS of it and the rest (the
+ *   two ends are the scroll's view and the card's, each clear of every hull
+ *   by its own rule). Most glides have none. (The first rule lifted the eye
+ *   over any vessel within 160 m of its way, to 160 m and by a narrow arc:
+ *   a glide from the lee column to the Victory rose 217 m and came down
+ *   again within the second, the ships dots under it.)
+ * - PAN_W: the card's room in the frame (how far the frame's middle stands
+ *   to the right of her) follows what the scene asks as a critically damped
+ *   spring of this rate, a second (it is there within half a second, with
+ *   no speed at either end), so a change of it while she is flown to, once
+ *   her drawing's box is known, is a glide and never a step.
+ */
+const FLY_S = 0.9;
+const FLY_AIM = 1.7;
+const FLY_NEAR = 0.11;
+const FLY_OVER = 0.14;
+const FLY_LIFT = 0.2;
+const FLY_SAMPLES = 64;
+const FLY_ENDS = 0.12;
+const PAN_W = 14;
+/** The scroll's own view is asked of the painters every so many frames while a card is open, so the way back finds its drawings. */
+const STORY_EVERY = 3;
+/** A ship of the line under the pointer (`shipAt`): her box's least half width and height, CSS px; how much of her must show. */
+const HIT_HALF = 9;
+const HIT_TALL = 20;
+const HIT_SHOWN = 0.25;
+/** The fly-to's phases: none (the scroll's view), the glide in, at her card's view, the glide back. */
+const FLY_NONE = 0;
+const FLY_IN = 1;
+const FLY_OPEN = 2;
+const FLY_BACK = 3;
+/** The arc of a glide's lift by how far the glide has come (its eased share): up over the first three tenths, level, down over the last three. */
+const flyArc = (k: number): number =>
+  smooth(0, 0.3, k) * (1 - smooth(0.7, 1, k));
+/** Zero speed and zero change of speed at both ends. */
+const glide = (t: number): number => {
+  const x = Math.min(1, Math.max(0, t));
+  return x * x * x * (x * (x * 6 - 15) + 10);
+};
 const NO_TRAIL = new Float64Array(0);
 
 const smooth = (a: number, b: number, x: number): number => {
@@ -353,7 +414,42 @@ export class FleetsDirector implements FleetsTakeover {
    * stands to the right of her, CSS px (her card's room). While one is open
    * the camera stands in the card's view of her, wherever the scroll is.
    */
-  private readonly carded = { index: -1, quarter: 45, panPx: 0 };
+  private readonly carded = {
+    index: -1,
+    quarter: 45,
+    /** Her card's room as the scene asks it, CSS px, and as this frame has it (it follows by PAN_W), with its speed, px a second. */
+    panPx: 0,
+    pan: 0,
+    panV: 0,
+  };
+  /**
+   * The fly-to (B2 part 4): its phase; the view its glide began in (the
+   * glide in) or leaves (the glide back: the same way, run backward to the
+   * scroll's view as it is that frame); the frame's time it began at (NaN:
+   * the next frame's); its arc's height, world km; how far it has come, 0
+   * to 1; the last frame's time (the pan's own clock).
+   */
+  private readonly fly = {
+    phase: FLY_NONE,
+    eye: new Vector3(),
+    target: new Vector3(),
+    fov: 40,
+    t0: Number.NaN,
+    lift: 0,
+    share: 0,
+    last: Number.NaN,
+  };
+  /** The card's view of its ship and the scroll's own view, this frame (world km; the lens of the scroll's). */
+  private readonly cardEye = new Vector3();
+  private readonly cardTarget = new Vector3();
+  private readonly storyEye = new Vector3();
+  private readonly storyTarget = new Vector3();
+  private storyFov = 40;
+  /** A check's clock for the fly-to: seconds a frame (null: the frame's own time). */
+  flyStep: number | null = null;
+  private flyTime = 0;
+  /** Called as a glide back ends: the camera is the scroll's again (the scene lets the scroll go). */
+  onCardGone: (() => void) | null = null;
 
   constructor(
     private readonly stage: RoadStage,
@@ -486,7 +582,7 @@ export class FleetsDirector implements FleetsTakeover {
    * that of it, and let go beyond (the drawings' layer lets go of one that
    * has not been wanted for a second and a half).
    */
-  private closeUps(sprites: ShipSprites): void {
+  private closeUps(sprites: ShipSprites, carded = false, large = true): void {
     const s = this.screens;
     let pick = -1;
     let focus = -1;
@@ -515,16 +611,20 @@ export class FleetsDirector implements FleetsTakeover {
         c.heading,
         c.state,
       );
-      sprites.wantLarge(
-        c.index,
-        c.eye,
-        c.target,
-        c.fov,
-        c.x,
-        c.y,
-        c.heading,
-        c.state,
-      );
+      // (While a card is open, `carded`: the large drawing only where the
+      // card's own view asks for none, and nothing of what follows: the
+      // scroll stands, and the card's ship holds the layer's one hold.)
+      if (large)
+        sprites.wantLarge(
+          c.index,
+          c.eye,
+          c.target,
+          c.fov,
+          c.x,
+          c.y,
+          c.heading,
+          c.state,
+        );
       // And, nearer the glide, one drawing of every ship the closest frame
       // shows, as it shows her (of the third size at the largest): its
       // long lens draws ships two and three kilometres off large enough
@@ -534,7 +634,7 @@ export class FleetsDirector implements FleetsTakeover {
       // (`ShipSprites.nearOf`). Every frame: a drawing asked for less often
       // is given up between the askings.
       const [from, , , to] = c.spec.span;
-      if (s >= from - CLOSE_LEAD && s <= to + CLOSE_LEAD) {
+      if (!carded && s >= from - CLOSE_LEAD && s <= to + CLOSE_LEAD) {
         sprites.prefetchAt(
           c.eye,
           c.target,
@@ -577,6 +677,7 @@ export class FleetsDirector implements FleetsTakeover {
           );
       }
     }
+    if (carded) return;
     const ship = focus >= 0 ? this.closes[focus].index : -1;
     if (ship !== this.focused) {
       if (ship >= 0) sprites.focus(ship);
@@ -586,20 +687,37 @@ export class FleetsDirector implements FleetsTakeover {
   }
 
   /**
-   * Opens a ship's card's view (stage B, B2 part 3): from the next frame the
-   * camera stands in the fly-to's last view of her (`cards/view.ts`), off
+   * Flies to a ship's card's view (stage B, B2 parts 3 and 4): from the next
+   * frame the camera glides from the view it has (the scroll's, or another
+   * ship's card's) to the fly-to's last view of her (`cards/view.ts`), off
    * her lit quarter by the sun of this hour, the frame's middle `panPx` CSS
    * px to the right of her (negative: to the left), where her card is to
-   * stand; her name over her mastheads gives way (her card names her). At
-   * once, without a glide: the glide is part 4's. False for no ship of the
-   * scene's.
+   * stand; her name over her mastheads gives way (her card names her).
+   * Called again for the ship whose card is open, it sets her card's room
+   * alone, which the camera follows without a step. False for no ship of the
+   * scene's, and while the scene does not draw its own frames.
    */
   openCard(index: number, panPx: number): boolean {
-    if (index < 0 || index >= this.ships.length) return false;
+    if (index < 0 || index >= this.ships.length || !this.active) return false;
     const c = this.carded;
-    if (c.index !== index) c.quarter = this.clearQuarter(index, panPx);
+    const f = this.fly;
+    if (c.index === index && f.phase !== FLY_BACK) {
+      c.panPx = panPx;
+      return true;
+    }
+    // A new glide, from the view as the last frame had it.
+    f.eye.copy(this.view.eye);
+    f.target.copy(this.view.target);
+    f.fov = this.view.fov;
+    f.phase = FLY_IN;
+    f.t0 = Number.NaN;
+    f.share = 0;
+    if (c.index < 0) f.last = Number.NaN;
+    c.quarter = this.clearQuarter(index, panPx);
     c.index = index;
     c.panPx = panPx;
+    c.pan = panPx;
+    c.panV = 0;
     if (this.names) this.names.carded = index;
     return true;
   }
@@ -655,17 +773,49 @@ export class FleetsDirector implements FleetsTakeover {
     return best;
   }
 
-  /** Closes the card's view: the camera is the scroll's again, and the drawings' asking by the scroll. */
-  closeCard(): void {
-    if (this.carded.index < 0) return;
+  /**
+   * Closes the card's view: from the next frame the camera glides back to
+   * the scroll's view, the way it came (`onCardGone` as it gets there); her
+   * name over her mastheads may come back. `atOnce`: without the glide (the
+   * scene no longer draws its own frames, or goes).
+   */
+  closeCard(atOnce = false): void {
+    const c = this.carded;
+    const f = this.fly;
+    if (c.index < 0) return;
+    if (this.names) this.names.carded = -1;
+    if (atOnce || !this.active) {
+      this.endCard();
+      return;
+    }
+    if (f.phase === FLY_BACK) return;
+    f.eye.copy(this.view.eye);
+    f.target.copy(this.view.target);
+    f.fov = this.view.fov;
+    f.phase = FLY_BACK;
+    f.t0 = Number.NaN;
+    f.share = 0;
+  }
+
+  /** The glide back is done (or cut short): the camera is the scroll's again, and the drawings' asking by the scroll. */
+  private endCard(): void {
+    const had = this.carded.index >= 0;
     this.carded.index = -1;
+    this.fly.phase = FLY_NONE;
+    this.fly.share = 0;
     if (this.names) this.names.carded = -1;
     // (The close-ups' hold on a ship is set again by the scroll: `closeUps`.)
     this.sprites?.unfocus();
     this.focused = -1;
+    if (had) this.onCardGone?.();
   }
 
-  /** The ship whose card is open (her index), or -1. */
+  /** The frame's view as last set: the eye and the aim (world km) and the lens (checks). */
+  get frameView(): InterludeView {
+    return this.view;
+  }
+
+  /** The ship whose card is open or being closed (her index), or -1. */
   get cardShip(): number {
     return this.carded.index;
   }
@@ -675,18 +825,31 @@ export class FleetsDirector implements FleetsTakeover {
     return this.carded.quarter;
   }
 
+  /** The fly-to's phase: 0 none, 1 the glide in, 2 at her card's view, 3 the glide back; and how far a glide has come, 0 to 1. */
+  get cardPhase(): number {
+    return this.fly.phase;
+  }
+  get cardShare(): number {
+    return this.fly.share;
+  }
+
+  /** Has the camera come to rest in the card's view, her card's room as asked? */
+  get cardAt(): boolean {
+    return this.fly.phase === FLY_OPEN && this.carded.pan === this.carded.panPx;
+  }
+
   /**
    * The card's ship as the last frame drew her, CSS px from the canvas's
    * top left: her drawing's box (left, top, right, bottom, into `out`), once
-   * she shows the one drawing made for the card's view (not her glyph, nor a
-   * drawing of another bearing shown while that one is made). False until
-   * then, and where no card is open.
+   * the camera rests in the card's view and she shows the one drawing made
+   * for it (not her glyph, nor a drawing of another bearing shown while that
+   * one is made). False until then, and where no card is open.
    */
   cardBox(out: number[]): boolean {
     const i = this.carded.index;
     const sprites = this.sprites;
-    if (i < 0 || !sprites || !this.active) return false;
-    const key = sprites.fineKeyAt(i, this.view.eye, CARD_FOV);
+    if (i < 0 || !sprites || !this.active || !this.cardAt) return false;
+    const key = sprites.fineKeyAt(i, this.cardEye, CARD_FOV);
     if (sprites.shownKey(i) !== key || !sprites.isReady(key)) return false;
     if (!sprites.boxOf(i, out)) return false;
     const dpr = this.stage.chart.peekFrame().dpr;
@@ -694,13 +857,23 @@ export class FleetsDirector implements FleetsTakeover {
     return true;
   }
 
-  /** The camera in the card's view of its ship, and her drawings for it asked first of all (a frame with a card open). */
-  private cardFrame(): void {
+  /**
+   * Where the card's ship's drawing will stand once the camera rests in her
+   * card's view with her card's room `panPx`: its box, CSS px from the
+   * canvas's top left (into `out`), by the drawing made for that view, as
+   * soon as the painters have it (before the camera is there: the scene sets
+   * her card's room by it while she is flown to). False until that drawing
+   * is ready.
+   */
+  cardBoxAhead(panPx: number, out: number[]): boolean {
     const c = this.carded;
+    const sprites = this.sprites;
+    if (c.index < 0 || !sprites || !this.active) return false;
     const sh = this.ships[c.index];
     const truck = (lookRegistry().byShip.get(sh.id)?.truck ?? 55) * sh.scale;
     const frame = this.stage.chart.peekFrame();
-    const pan = c.panPx / cardScale(truck, frame.height / frame.dpr);
+    const w = frame.width / frame.dpr;
+    const h = frame.height / frame.dpr;
     cardView(
       sh.x,
       sh.y,
@@ -708,18 +881,319 @@ export class FleetsDirector implements FleetsTakeover {
       truck,
       M_PER_KM,
       c.quarter,
-      pan,
-      this.view.eye,
-      this.view.target,
+      panPx / cardScale(truck, h),
+      this.aheadEye,
+      this.aheadTarget,
     );
-    this.view.fov = CARD_FOV;
+    const key = sprites.fineKeyAt(c.index, this.aheadEye, CARD_FOV);
+    if (!sprites.isReady(key) || !sprites.extentOf(key, out)) return false;
+    // Her anchor in that frame and the px a metre of her there, as the
+    // drawings' layer reckons them: by her depth along the view's axis (the
+    // camera has no roll).
+    const e = this.aheadEye;
+    const t = this.aheadTarget;
+    let fx = t.x - e.x;
+    let fy = t.y - e.y;
+    let fz = t.z - e.z;
+    const length = Math.hypot(fx, fy, fz);
+    fx /= length;
+    fy /= length;
+    fz /= length;
+    const flat = Math.hypot(fx, fy);
+    const ex = fy / flat;
+    const ey = -fx / flat;
+    const rx = sh.x - e.x;
+    const ry = sh.y - e.y;
+    const rz = -e.z;
+    const depth = rx * fx + ry * fy + rz * fz;
+    if (!(depth > 1e-6)) return false;
+    const pxPerRadian = h / (2 * Math.tan((CARD_FOV * Math.PI) / 360));
+    const across = rx * ex + ry * ey;
+    const up = rx * (ey * fz) + ry * (-ex * fz) + rz * (ex * fy - ey * fx);
+    const ax = w / 2 + (pxPerRadian * across) / depth;
+    const ay = h / 2 - (pxPerRadian * up) / depth;
+    const s = pxPerRadian / (depth * M_PER_KM);
+    out[0] = ax + out[0] * s;
+    out[1] = ay + out[1] * s;
+    out[2] = ax + out[2] * s;
+    out[3] = ay + out[3] * s;
+    return true;
+  }
+
+  /**
+   * The ship of the line under a point of the frame (CSS px from the
+   * canvas's top left), her index, or -1: by her drawing's own box where she
+   * shows it at rest, else by a box about her place by her size and the side
+   * she shows (never smaller than HIT_HALF by HIT_TALL, so a ship far off
+   * can still be clicked); the nearest the eye where several lie under it.
+   * Only a ship that shows (her glyph or her drawing at HIT_SHOWN and more);
+   * never a frigate or a small craft.
+   */
+  shipAt(x: number, y: number): number {
     const sprites = this.sprites;
-    if (!sprites || this.made !== "made") return;
-    // Her own drawing at this view before every other, and held whatever
-    // else is asked; the large one where the screen shows her larger than
-    // the atlas draws her.
-    sprites.prefetchShip(c.index, this.view.eye, CARD_FOV);
-    sprites.wantLarge(c.index, this.view.eye, this.view.target, CARD_FOV);
+    if (!sprites || !this.active) return -1;
+    const frame = this.stage.chart.peekFrame();
+    const camera = frame.camera;
+    const { fleets } = this.stage.handoff;
+    const w = frame.width / frame.dpr;
+    const h = frame.height / frame.dpr;
+    const pxPerRadian = frame.pxPerRadian / frame.dpr;
+    const reg = lookRegistry();
+    const v = this.hitPoint;
+    const box = this.hitBox;
+    let best = -1;
+    let nearest = Number.POSITIVE_INFINITY;
+    for (let f = 0; f < 2; f++) {
+      const line = this.lineShips[f];
+      for (let k = 0; k < line.length; k++) {
+        const i = line[k];
+        const sh = this.ships[i];
+        const m = this.marks[i];
+        const laid = m >= 0 ? fleets.drawn.alpha[m] : 0;
+        const shown = Math.max(
+          laid * sprites.glyphAlpha[i],
+          sprites.drawnAlpha[i] * sprites.hazeAlpha[i],
+        );
+        if (!(shown >= HIT_SHOWN)) continue;
+        v.set(sh.x, sh.y, 0).applyMatrix4(camera.matrixWorldInverse);
+        const depth = -v.z;
+        if (!(depth > 0.001) || depth >= nearest) continue;
+        v.applyMatrix4(camera.projectionMatrix);
+        const sx = ((v.x + 1) / 2) * w;
+        const sy = ((1 - v.y) / 2) * h;
+        if (sprites.boxOf(i, box)) {
+          for (let b = 0; b < 4; b++) box[b] /= frame.dpr;
+        } else {
+          const tall =
+            ((reg.byShip.get(sh.id)?.truck ?? 55) * sh.scale * pxPerRadian) /
+            (depth * M_PER_KM);
+          // Broadside on she is some one and a half of her truck's height
+          // long with her jib-boom and her boom; end on, her yards' width.
+          const bearing =
+            Math.atan2(frame.eye.x - sh.x, frame.eye.y - sh.y) -
+            (sh.heading * Math.PI) / 180;
+          const half = Math.max(
+            HIT_HALF,
+            tall * (0.3 + 0.48 * Math.abs(Math.sin(bearing))),
+          );
+          box[0] = sx - half;
+          box[2] = sx + half;
+          box[1] = sy - Math.max(HIT_TALL - 4, 1.04 * tall);
+          box[3] = sy + Math.max(4, 0.06 * tall);
+        }
+        if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) continue;
+        nearest = depth;
+        best = i;
+      }
+    }
+    return best;
+  }
+  private readonly hitPoint = new Vector3();
+  private readonly hitBox = [0, 0, 0, 0];
+
+  /**
+   * The eye, the aim and the lens `u` of the way (0 to 1) from the view A to
+   * the view B about the ship at (`x`, `y`), into the frame's own view (the
+   * fly-to's way: see FLY_S). `lift`: the arc's height, world km.
+   */
+  private flyView(
+    aEye: Vector3,
+    aTarget: Vector3,
+    aFov: number,
+    bEye: Vector3,
+    bTarget: Vector3,
+    bFov: number,
+    u: number,
+    x: number,
+    y: number,
+    lift: number,
+  ): void {
+    const k = glide(u);
+    const d0 = Math.max(1e-4, Math.hypot(aEye.x - x, aEye.y - y));
+    const d1 = Math.max(1e-4, Math.hypot(bEye.x - x, bEye.y - y));
+    const a0 = Math.atan2(aEye.x - x, aEye.y - y);
+    let da = Math.atan2(bEye.x - x, bEye.y - y) - a0;
+    if (da > Math.PI) da -= 2 * Math.PI;
+    if (da < -Math.PI) da += 2 * Math.PI;
+    const d = d0 * Math.exp(k * Math.log(d1 / d0));
+    const a = a0 + da * k;
+    const z0 = Math.max(1e-4, aEye.z);
+    const z1 = Math.max(1e-4, bEye.z);
+    this.view.eye.set(
+      x + Math.sin(a) * d,
+      y + Math.cos(a) * d,
+      z0 * Math.exp(k * Math.log(z1 / z0)) + lift * flyArc(k),
+    );
+    // The aim turns to her ahead of the eye, so she stays in the frame.
+    this.view.target.lerpVectors(aTarget, bTarget, glide(u * FLY_AIM));
+    this.view.fov = aFov * Math.exp(k * Math.log(bFov / aFov));
+  }
+
+  /**
+   * The arc's height for the way from the view A to the view B about ship
+   * `own` (world km): what lifts the eye over every other vessel its way
+   * passes within FLY_NEAR of over the ground (see FLY_S); 0 for a way that
+   * passes none.
+   */
+  private flyLift(aEye: Vector3, bEye: Vector3, own: number): number {
+    const sh = this.ships[own];
+    const d0 = Math.max(1e-4, Math.hypot(aEye.x - sh.x, aEye.y - sh.y));
+    const d1 = Math.max(1e-4, Math.hypot(bEye.x - sh.x, bEye.y - sh.y));
+    const a0 = Math.atan2(aEye.x - sh.x, aEye.y - sh.y);
+    let da = Math.atan2(bEye.x - sh.x, bEye.y - sh.y) - a0;
+    if (da > Math.PI) da -= 2 * Math.PI;
+    if (da < -Math.PI) da += 2 * Math.PI;
+    const z0 = Math.max(1e-4, aEye.z);
+    const z1 = Math.max(1e-4, bEye.z);
+    let lift = 0;
+    for (let n = 1; n < FLY_SAMPLES; n++) {
+      const k = n / FLY_SAMPLES;
+      if (k < FLY_ENDS || k > 1 - FLY_ENDS) continue;
+      const d = d0 * Math.exp(k * Math.log(d1 / d0));
+      const a = a0 + da * k;
+      const ex = sh.x + Math.sin(a) * d;
+      const ey = sh.y + Math.cos(a) * d;
+      const z = z0 * Math.exp(k * Math.log(z1 / z0));
+      let near = Number.POSITIVE_INFINITY;
+      for (let j = 0; j < this.ships.length; j++) {
+        if (j === own) continue;
+        const other = this.ships[j];
+        near = Math.min(near, Math.hypot(other.x - ex, other.y - ey));
+      }
+      if (near >= FLY_NEAR) continue;
+      const over = FLY_OVER * smooth(0, 0.6, (FLY_NEAR - near) / FLY_NEAR);
+      lift = Math.max(lift, (over - z) / flyArc(k));
+    }
+    return Math.min(FLY_LIFT, Math.max(0, lift));
+  }
+
+  /**
+   * A frame with a card open or closing (B2 part 4): the camera on its glide
+   * to the card's view of its ship, at rest in it, or on its glide back to
+   * the scroll's view (which `draw` has just written into the frame's view);
+   * her drawings for the card's view asked first of all, and the scroll's
+   * own view's kept asked for, so the way back finds them.
+   */
+  private cardFrame(time: number): void {
+    const c = this.carded;
+    const f = this.fly;
+    const sh = this.ships[c.index];
+    const truck = (lookRegistry().byShip.get(sh.id)?.truck ?? 55) * sh.scale;
+    const frame = this.stage.chart.peekFrame();
+    // The scroll's own view, as this frame would have had it.
+    this.storyEye.copy(this.view.eye);
+    this.storyTarget.copy(this.view.target);
+    this.storyFov = this.view.fov;
+    // The fly-to's clock: the frame's, or a check's own step a frame.
+    let now = time;
+    if (this.flyStep !== null) {
+      this.flyTime += this.flyStep;
+      now = this.flyTime;
+    }
+    const dt = Number.isNaN(f.last)
+      ? 0
+      : Math.min(0.1, Math.max(0, now - f.last));
+    f.last = now;
+    // Her card's room follows what the scene asks, without a step.
+    for (let left = dt; left > 1e-6; left -= 1 / 120) {
+      const h = Math.min(left, 1 / 120);
+      c.panV += (PAN_W * PAN_W * (c.panPx - c.pan) - 2 * PAN_W * c.panV) * h;
+      c.pan += c.panV * h;
+    }
+    if (Math.abs(c.panPx - c.pan) < 0.05 && Math.abs(c.panV) < 1) {
+      c.pan = c.panPx;
+      c.panV = 0;
+    }
+    cardView(
+      sh.x,
+      sh.y,
+      sh.heading,
+      truck,
+      M_PER_KM,
+      c.quarter,
+      c.pan / cardScale(truck, frame.height / frame.dpr),
+      this.cardEye,
+      this.cardTarget,
+    );
+    const sprites = this.made === "made" ? this.sprites : null;
+    if (f.phase === FLY_IN || f.phase === FLY_BACK) {
+      const back = f.phase === FLY_BACK;
+      if (Number.isNaN(f.t0)) {
+        f.t0 = now;
+        f.lift = back
+          ? this.flyLift(this.storyEye, f.eye, c.index)
+          : this.flyLift(f.eye, this.cardEye, c.index);
+      }
+      const t = Math.min(1, Math.max(0, (now - f.t0) / FLY_S));
+      f.share = t;
+      if (back) {
+        if (t >= 1) {
+          // The scroll's view again, to the bit, and its own asking.
+          this.view.eye.copy(this.storyEye);
+          this.view.target.copy(this.storyTarget);
+          this.view.fov = this.storyFov;
+          this.endCard();
+          return;
+        }
+        // The way it came, run backward: from the scroll's view as it is
+        // now to the view the glide back began in.
+        this.flyView(
+          this.storyEye,
+          this.storyTarget,
+          this.storyFov,
+          f.eye,
+          f.target,
+          f.fov,
+          1 - t,
+          sh.x,
+          sh.y,
+          f.lift,
+        );
+      } else {
+        this.flyView(
+          f.eye,
+          f.target,
+          f.fov,
+          this.cardEye,
+          this.cardTarget,
+          CARD_FOV,
+          t,
+          sh.x,
+          sh.y,
+          f.lift,
+        );
+        if (t >= 1) f.phase = FLY_OPEN;
+      }
+    }
+    if (f.phase === FLY_OPEN) {
+      this.view.eye.copy(this.cardEye);
+      this.view.target.copy(this.cardTarget);
+      this.view.fov = CARD_FOV;
+      f.share = 1;
+    }
+    if (!sprites) return;
+    const back = f.phase === FLY_BACK;
+    // The large drawing (`sprites/large.ts`) is one ship's at a time. Where
+    // the card's view shows her larger than the atlas draws her (a screen
+    // over 1920 × 1080 device px) it is hers while her card is open, and a
+    // close-up's is made again on the way back; where it does not, a
+    // close-up's is kept through the card (the owner's laptop: a card opened
+    // within a close-up changes nothing of the close-up's own frames).
+    const large =
+      !back &&
+      sprites.largeWanted(c.index, this.cardEye, this.cardTarget, CARD_FOV);
+    if (!back) {
+      // Her own drawing at the card's view before every other, and held
+      // whatever else is asked.
+      sprites.prefetchShip(c.index, this.cardEye, CARD_FOV);
+      if (large)
+        sprites.wantLarge(c.index, this.cardEye, this.cardTarget, CARD_FOV);
+    }
+    this.closeUps(sprites, true, !large);
+    // The scroll's own view, for the way back: what it shows, asked for as
+    // the plan's nearest point is.
+    if (this.frameNo % STORY_EVERY === 0)
+      sprites.prefetch(this.storyEye, this.storyTarget, this.storyFov, 1);
   }
 
   /**
@@ -767,16 +1241,19 @@ export class FleetsDirector implements FleetsTakeover {
     this.lastScreens = screens;
     if (own) {
       this.view.fov = this.viewAt(screens, this.view.eye, this.view.target);
-      if (this.carded.index >= 0) this.cardFrame();
-      else {
+      if (this.carded.index >= 0) this.cardFrame(time);
+      // (On the glide back the scroll's own asking is on again: the scroll
+      // stands, so the plan asks for the points about it.)
+      if (this.carded.index < 0 || this.fly.phase === FLY_BACK) {
         // (Every frame about a close-up's glide: there the plan asks, beside
         // the glide's end, for what the scroll's own next points show, and a
         // drawing asked for every third frame is given up between askings.)
         if (!this.options.noPlan && (this.frameNo % 3 === 0 || this.byGlide()))
           this.plan();
-        if (this.sprites && this.made === "made") this.closeUps(this.sprites);
+        if (this.carded.index < 0 && this.sprites && this.made === "made")
+          this.closeUps(this.sprites);
       }
-    }
+    } else if (this.carded.index >= 0) this.closeCard(true);
     this.stage.draw(
       1,
       time,
@@ -1063,6 +1540,8 @@ export class FleetsDirector implements FleetsTakeover {
   private setActive(on: boolean): void {
     if (on === this.active) return;
     this.active = on;
+    // (A card stands only over the scene's own frames.)
+    if (!on && this.carded.index >= 0) this.endCard();
     const { fleets } = this.stage.handoff;
     if (this.spritesGate) this.spritesGate.on = on;
     if (this.seaGate) this.seaGate.on = on;

@@ -59,10 +59,3 @@ export function cardWords(card: ShipCard): number {
     count(CARD_HEADS.close)
   );
 }
-
-/**
- * The leaf's dress, for the owner's choice (B2 part 3; the one not chosen
- * goes): a plain leaf in a double rule, as a plate tipped into a book; or a
- * cartouche, as on the titles of the sea charts of the time.
- */
-export type LeafDress = "plate" | "cartouche";

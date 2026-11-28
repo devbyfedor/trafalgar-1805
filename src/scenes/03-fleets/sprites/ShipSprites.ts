@@ -2624,6 +2624,41 @@ export class ShipSprites implements ChartLayer {
     return true;
   }
 
+  /**
+   * What a drawing covers about her anchor, in metres of her (left, top,
+   * right, bottom, into `out`; left and top negative), once it is on the GPU:
+   * its own box (`boxOf`), before any frame shows it, for what is laid out
+   * beside her ahead of the camera (the fly-to's card). False until it is
+   * ready.
+   */
+  extentOf(key: number, out: Float32Array | number[]): boolean {
+    const sp = this.sprites.get(key);
+    if (!sp?.ready || !(sp.k > 0)) return false;
+    out[0] = -sp.ox / sp.k;
+    out[1] = -sp.oy / sp.k;
+    out[2] = (sp.w - sp.ox) / sp.k;
+    out[3] = (sp.h - sp.oy) / sp.k;
+    return true;
+  }
+
+  /**
+   * Would the large drawing be asked for ship i as an eye at `eye` looking
+   * at `target` through `fov` sees her (`wantLarge`: only where that frame
+   * shows her larger than the atlas's largest drawing)? Nothing is asked and
+   * nothing let go.
+   */
+  largeWanted(i: number, eye: Vector3, target: Vector3, fov: number): boolean {
+    if (!this.atlas.ok || i < 0 || this.lookOf[i] < 0) return false;
+    const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
+    const f = this.dir.subVectors(target, eye).normalize();
+    if (Math.hypot(f.x, f.y) < 1e-6) return false;
+    const sh = this.ships[i];
+    const depth = (sh.x - eye.x) * f.x + (sh.y - eye.y) * f.y - eye.z * f.z;
+    if (!(depth > 1e-6)) return false;
+    const truck = (this.truckM[i] * pxPerRadian) / (depth * this.mPerKm);
+    return truck > SIZE_PX[3] * LARGE_OVER;
+  }
+
   /** Is a drawing's key at her depression step and within three of her fine steps of her bearing? */
   private nearBearing(key: number, v: View, dep: number): boolean {
     const p = unpackKey(key, this.parts);

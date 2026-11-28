@@ -159,6 +159,18 @@ export const SHIP_NAMES = {
   out: [FLEETS_BEATS.review[1] - 0.15, FLEETS_BEATS.review[1]],
 } as const;
 
+/**
+ * The ships' cards (stage B, B2 part 4): a click on a ship of the line
+ * flies to her and opens her card between these two screens, the whole of
+ * the review once the clock stands at 11.00: both passes and both close-ups
+ * (the owner's decision of 28 November 2026, a departure from the brief,
+ * which had a hold over both fleets for it: the scene has none and stays 18
+ * screens). The cards' views are reckoned by the ships' places at 11.00
+ * (`cards/view.ts`); on the way down to the British rear the clock still
+ * runs, and from the approach on the ships close.
+ */
+export const CARD_CLICKS = [REVIEW.british[0], FLEETS_BEATS.review[1]] as const;
+
 /** The screen at which the clock reads 8.00, the allied signal to wear. */
 const WEAR_SIGNAL_AT = 6;
 

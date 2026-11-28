@@ -94,6 +94,28 @@ function Head({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * One of the leaf's lines under her name (her commander, her admiral, her
+ * place): where it is longer than the leaf's measure it turns at a comma,
+ * not within a clause ("Fourth of thirty-three in the allied line, / from
+ * the van"), each clause kept whole unless it is itself longer than the
+ * measure.
+ */
+function Line({ text }: { text: string }) {
+  const clauses = text.split(/(?<=,) /);
+  return (
+    <span className="block">
+      {clauses.map((clause, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: a line's clauses in their order, never reordered
+        <span key={i}>
+          {i > 0 ? " " : null}
+          <span className="inline-block max-w-full">{clause}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function ShipCardLeaf({
   card,
   dress,
@@ -236,11 +258,11 @@ export function ShipCardLeaf({
           <p
             data-el="ship-card-lines"
             data-card-row="lines"
-            className="leading-[1.36] [text-wrap:balance]"
+            className="leading-[1.36]"
           >
-            <span className="block">{card.captain}</span>
-            {card.flag ? <span className="block">{card.flag}</span> : null}
-            <span className="block">{card.place}</span>
+            <Line text={card.captain} />
+            {card.flag ? <Line text={card.flag} /> : null}
+            <Line text={card.place} />
           </p>
         </header>
         <div

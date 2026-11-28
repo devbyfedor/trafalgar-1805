@@ -4,7 +4,7 @@ The cards of the 60 ships of the line in scene 3, as the site prints them, for r
 
 Each card: her name; her nation, rate and guns; her commander; whose flagship she is, if she is one; her place; then the battle with her killed and wounded, the storm, what became of her, and a line where the sources doubt. A ship lost in the battle or the storm has no “Afterwards”. Under each card, its count of words (every word the card prints, with its name, its heads and the word “Close”; the limit is 120) and her id in the data module.
 
-51 cards. The longest: Bahama (`bahama`), 113 words of the 120 allowed.
+60 cards. The longest: Berwick (`berwick`), 117 words of the 120 allowed.
 
 ## The British fleet
 
@@ -791,3 +791,138 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 **The storm.** Left to the French on 22 October, she rode out the gale at anchor, then hit a shoal on the way into Cádiz and was run aground.
 
 (105 words; `aigle`)
+
+#### Montañés
+
+- Spanish two-decker, 74 guns
+- Captain Francisco Alcedo, killed in the battle
+- Twenty-fifth of thirty-three in the allied line, from the van
+
+**The battle.** Raked at pistol range by a British three-decker and fought by the British Achille, she drew off, and later joined Gravina. She had 20 killed and 29 wounded.
+
+**The storm.** She entered Cádiz Bay on 22 October and, by Spanish accounts, lost her foremast in the sortie next day.
+
+**Afterwards.** Driven ashore on the French-held shore of Cádiz Bay in March 1810, she was burnt by French fire.
+
+**In doubt.** Counted twenty-fifth, abreast the Bahama and the Aigle; the French lists make her twenty-seventh.
+
+(109 words; `montanes`)
+
+#### Swiftsure
+
+- French two-decker, 74 guns
+- Captain Charles-Eusèbe Lhospitalier-Villemadrin
+- Twenty-sixth of thirty-three in the allied line, from the van
+
+**The battle.** Raked by the Colossus, she fought her for an hour and a half until, her masts gone and five feet of water in the hold, she struck. Her losses are not known; her captain put them at 260 to 300.
+
+**The storm.** One of the four prizes the British kept, she was towed to Gibraltar, her pumps never stopping.
+
+**Afterwards.** Renamed Irresistible in the Royal Navy, she served as a prison hulk at Chatham.
+
+**In doubt.** Directly astern of the Aigle by her captain; the lists put her twenty-fifth to twenty-seventh.
+
+(112 words; `swiftsure-fr`)
+
+#### Argonaute
+
+- French two-decker, 74 guns
+- Captain Jacques Épron
+- Twenty-seventh of thirty-three in the allied line, from the van
+
+**The battle.** The Colossus fell aboard her and they fought at the muzzle for half an hour; raked by others, she then fell away and rejoined Gravina. She had 55 killed and 132 wounded.
+
+**The storm.** She nearly drove ashore when her cables parted in the gale, and reached Cádiz road on 30 October.
+
+**Afterwards.** Her fate is not known for certain: exchanged with Spain in 1806, or seized by the Spaniards in 1808.
+
+**In doubt.** Next astern of the French Swiftsure by her officers; the lists put her twenty-sixth to twenty-eighth.
+
+(111 words; `argonaute`)
+
+#### Argonauta
+
+- Spanish two-decker, 80 guns
+- Captain Antonio de Pareja
+- Twenty-eighth of thirty-three in the allied line, from the van
+
+**The battle.** Thought the finest ship in the Spanish fleet, she fought the British Achille for about an hour until, her quarterdeck guns dismounted and her captain wounded, she struck; the Belleisle's boat took possession. She had 100 killed and 203 wounded.
+
+**The storm.** Lost from her tow in the gale and later anchored, she was scuttled there by the Ajax on Collingwood's order.
+
+**In doubt.** The frigate Hermione and Escaño's plan put her well to leeward; Ferrer only repeats an older order.
+
+(103 words; `argonauta`)
+
+#### San Ildefonso
+
+- Spanish two-decker, 74 guns
+- Brigadier José de Vargas y Varáez
+- Twenty-ninth of thirty-three in the allied line, from the van
+
+**The battle.** Fought by two British ships and then two more, she struck to a fifth, the Defence, at half past four, dismasted and leaking beyond her pumps. She had 36 killed and 129 wounded.
+
+**The storm.** She rode out the gale at anchor beside the Defence, which towed her to Gibraltar on 2 November.
+
+**Afterwards.** As the British Ildefonso she was a harbour hulk at Portsmouth until broken up in 1816.
+
+**In doubt.** The Argonaute's and the French Achille's officers put her between them; James and Troude make her thirty-first.
+
+(114 words; `san-ildefonso`)
+
+#### Achille
+
+- French two-decker, 74 guns
+- Captain Louis-Gabriel Deniéport, killed in the battle
+- Thirtieth of thirty-three in the allied line, from the van
+
+**The battle.** She fought ship after ship, among them the Belleisle, the British Achille and the Polyphemus, until a fire in her foretop spread and could not be checked, and she blew up that evening, her colours never struck by her officers' account. Her losses are not known; two of her ensigns reckoned about 480 killed, wounded and drowned.
+
+**In doubt.** A survivor, Quiot, called her fourth from the rear; James and Troude make her thirty-second, Desbrière thirty-first.
+
+(101 words; `achille-fr`)
+
+#### Príncipe de Asturias
+
+- Spanish three-decker, 112 guns
+- Brigadier Rafael de Hore
+- Flagship of Vice-Admiral Gravina, Spanish commander-in-chief
+- Thirty-first of thirty-three in the allied line, from the van
+
+**The battle.** Fought in turn by five British ships, with Gravina wounded, she was relieved by the French Neptune and the San Justo, and rallied the survivors. She had 54 killed and 109 wounded.
+
+**The storm.** At anchor in Cádiz, she lost her main and mizzen masts in the gale on 22 October.
+
+**Afterwards.** Sent to Havana in 1810 to keep her from the French, she sank there in 1814.
+
+**In doubt.** Her staff diary puts two ships astern of her; James and Desbrière make her last.
+
+(115 words; `principe-de-asturias`)
+
+#### Berwick
+
+- French two-decker, 74 guns
+- Captain Jean-Gilles Filhol-Camas, killed in the battle
+- Thirty-second of thirty-three in the allied line, from the van
+
+**The battle.** She ranged up beside the British Achille and the two fought alone for about an hour, until, her captain killed and her masts tottering, she struck. Her losses are not known; the British counted 51 dead on her decks, and her officers spoke of nearly 200 wounded.
+
+**The storm.** On 27 October some of the prisoners cut her cables off Sanlúcar, and she broke in two on the shoals of the Guadalquivir; about 200 died.
+
+**In doubt.** Gravina's staff diary puts her astern of his flagship; James and Troude make her twenty-ninth.
+
+(117 words; `berwick`)
+
+#### San Juan Nepomuceno
+
+- Spanish two-decker, 74 guns
+- Brigadier Cosme Damián de Churruca, mortally wounded in the battle
+- Thirty-third of thirty-three in the allied line, from the van
+
+**The battle.** At the very rear, she was attacked in turn by ships of Collingwood's column until the Dreadnought came alongside; with Churruca dead, her masts falling and half her crew down, she struck. She had 103 killed and 151 wounded.
+
+**The storm.** Less hurt in the hull than most prizes, she was towed through the gale by the Thunderer and reached Gibraltar on 28 October.
+
+**Afterwards.** She served as a receiving hulk at Gibraltar until broken up or sold in 1815 or 1816.
+
+(112 words; `san-juan-nepomuceno`)

@@ -170,6 +170,14 @@ export class PlanInk implements ChartLayer {
   screens = 0;
   /** How firmly the strokes hold their places against the fleets' labels, drawn or not yet (0..1): the stretch the labels show in. */
   hold = 0;
+  /**
+   * A share over the scroll's own (1: none): the ink and its names go out
+   * with it while a ship's card is open, as the scene's caption does (stage
+   * B, B2 part 4: a card opened on the review's first screens, the ink not
+   * yet gone, would have its lines lying among the ships in the card's low
+   * view).
+   */
+  dim = 1;
   /** Development and the checks: without the ink (the names stay). */
   hidden = false;
   /** Measurement only: the layer leaves the frame and does no work, its update skipped (the layer's own cost on alternate frames: `__fleets.bench`, `fleets-bench.mjs AB=plan`). */
@@ -306,7 +314,7 @@ export class PlanInk implements ChartLayer {
     }
     const s = this.screens;
     const material = this.mesh.material;
-    const shown = PlanInk.shown(s);
+    const shown = PlanInk.shown(s) * this.dim;
     const any = !this.hidden && shown > 0.001 && s > PLAN_INK.line[0];
     this.mesh.visible = any;
     if (any) {

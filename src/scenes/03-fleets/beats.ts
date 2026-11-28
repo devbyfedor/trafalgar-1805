@@ -162,14 +162,18 @@ export const SHIP_NAMES = {
 /**
  * The ships' cards (stage B, B2 part 4): a click on a ship of the line
  * flies to her and opens her card between these two screens, the whole of
- * the review once the clock stands at 11.00: both passes and both close-ups
- * (the owner's decision of 28 November 2026, a departure from the brief,
- * which had a hold over both fleets for it: the scene has none and stays 18
- * screens). The cards' views are reckoned by the ships' places at 11.00
- * (`cards/view.ts`); on the way down to the British rear the clock still
- * runs, and from the approach on the ships close.
+ * the review (the owner's decision of 28 November 2026, a departure from
+ * the brief, which had a hold over both fleets for it: the scene has none
+ * and stays 18 screens): the way down from the plan's view, both passes and
+ * both close-ups. The way down is in it because only there is every ship of
+ * the line in the frame: the passes never bring the allied van's six (the
+ * Neptuno, the Scipion, the Intrépide, the Formidable, the Duguay-Trouin,
+ * the Mont-Blanc) nor the weather column's last two (the Spartiate, the
+ * Africa) into it, and from the review's first screens, still high over
+ * both fleets, each of them can be clicked. From the approach on the ships
+ * close and the scene ends.
  */
-export const CARD_CLICKS = [REVIEW.british[0], FLEETS_BEATS.review[1]] as const;
+export const CARD_CLICKS = FLEETS_BEATS.review;
 
 /** The screen at which the clock reads 8.00, the allied signal to wear. */
 const WEAR_SIGNAL_AT = 6;

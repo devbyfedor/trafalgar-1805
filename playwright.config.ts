@@ -22,8 +22,9 @@ import { defineConfig, devices } from "@playwright/test";
  *   at the laptop's 1920×1080 device pixels, so it gets a quarter of them),
  *   and in the new headless mode on the GPU at the owner's viewport
  * - road: scene 2 on the home page (its beats, its pin and Boulogne's
- *   interlude), the page's width with classic scroll bars, and the scene
- *   as its stills where WebGL is unavailable
+ *   interlude), the page's width with classic scroll bars, the scene as its
+ *   stills where WebGL is unavailable, and scene 3's ships' cards (a click
+ *   on each of the 60 ships of the line, the fly-to and the return)
  * - road-frames and chart-frames (tests/e2e/chart-frames.spec.ts, split by
  *   its two describes): scene 2's frames through Boulogne's interlude, and
  *   the chart lab's along its flight, timed on the GPU, with the long tasks
@@ -136,7 +137,7 @@ export default defineConfig({
       // seconds. overflow.spec.ts starts its own browser with classic
       // scroll bars (without --hide-scrollbars).
       name: "road",
-      testMatch: /[\\/](road|overflow|no-webgl)\.spec\.ts$/,
+      testMatch: /[\\/](road|overflow|no-webgl|fleets-cards)\.spec\.ts$/,
       use: {
         ...desktop,
         channel: "chromium",

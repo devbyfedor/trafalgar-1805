@@ -56,6 +56,10 @@ const FLEETS_LENGTH = 18;
 const SCREENS = [
   10.4, 10.8, 11.2, 11.6, 12.6, 13.6, 14.0, 14.3, 14.6, 14.9, 15.7, 16.3, 11.0,
   10.6, 14.15, 14.45, 14.75,
+  // The way down from the plan's view, where the ships the passes never
+  // bring into the frame can be clicked (the allied van, the weather
+  // column's last two).
+  9.5, 9.45, 9.55, 9.6, 9.42, 9.7, 10.0, 10.2,
 ];
 if (shots.size) await mkdir(dir, { recursive: true });
 

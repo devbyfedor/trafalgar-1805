@@ -68,15 +68,18 @@ const base = process.env.BASE ?? "http://127.0.0.1:3000";
 // and as they are, its rows named route:plan-<admiral>; and the ships' names
 // in the review (`__fleets.shipNames().names`), route:name-<ship>, counted
 // apart as well ("ships' names below 4.5:1"). QUERY=<a=b&c=d> adds
-// to the page's address. With `card=<a ship's id>` in QUERY (stage B, B2
-// part 3: the samples' cards) the card the page opens is waited for, and
-// its rows are measured with the rest, named card:<row> (her name, her
-// rate, her lines, each paragraph, "Close"), in the card's view of her at
-// whatever screen is asked (the caption and the date line are out then,
-// and are skipped as hidden). The card's ink is dark on its paper: a row
+// to the page's address. With CARD=<a ship of the line's id> (stage B, B2
+// parts 3 and 4) her card is opened at each point as a click on her opens
+// it (`__fleets.openCard`: the camera flies to her from that point's
+// view), waited for until its leaf is laid and whole, and its rows are
+// measured with the rest, named card:<row> (her name, her rate, her lines,
+// each paragraph, "Close"), in the card's view of her (the caption, the
+// date line and the chapter marker are out then, and are skipped as
+// hidden); then it is closed. The card's ink is dark on its paper: a row
 // of dark text is held against the darkest of its ground (the 5th
 // percentile), as a row of pale text is against the brightest.
 const fleets = process.env.SCENE === "fleets";
+const card = fleets ? (process.env.CARD ?? "") : "";
 const ROOT = fleets ? "#fleets" : "#road";
 const FLEETS_LENGTH = 18;
 function fleetsPoints(args) {
@@ -140,16 +143,6 @@ if (fleets) {
     { timeout: 240_000 },
   );
   pin = { base: 0, interludes: [] };
-  // A sample's card from the address: laid and whole before any point.
-  if (/(^|&)card=/.test(process.env.QUERY ?? ""))
-    await page.waitForFunction(
-      () => {
-        const leaf = document.querySelector("[data-el=ship-card]");
-        return leaf && Number(getComputedStyle(leaf).opacity) > 0.999;
-      },
-      null,
-      { timeout: 120_000 },
-    );
 } else if (noWebGL) {
   // The chart fails and the stills take its place; every still loaded.
   await page.waitForSelector("#road [data-still=boulogne]", {
@@ -211,6 +204,27 @@ for (const point of points) {
     }
     await page.evaluate(() => window.__fleets.rest(true));
     await page.waitForTimeout(600);
+    // A ship's card, opened from this point's view: laid and whole.
+    if (card) {
+      const opened = await page.evaluate(
+        (id) => window.__fleets.openCard(id),
+        card,
+      );
+      if (!opened) throw new Error(`no card of ${card} at screen ${point.s}`);
+      await page.waitForFunction(
+        (id) => {
+          const leaf = document.querySelector("[data-el=ship-card]");
+          return (
+            window.__fleets.card().placed &&
+            leaf?.getAttribute("data-ship") === id &&
+            Number(getComputedStyle(leaf).opacity) > 0.999
+          );
+        },
+        card,
+        { timeout: 120_000 },
+      );
+      await page.waitForTimeout(900);
+    }
   } else {
     await scrollToPoint(page, point);
     await page.waitForTimeout(SETTLE_MS);

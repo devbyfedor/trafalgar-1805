@@ -920,12 +920,21 @@ export class FleetsDirector implements FleetsTakeover {
 
   /**
    * The ship of the line under a point of the frame (CSS px from the
-   * canvas's top left), her index, or -1: by her drawing's own box where she
-   * shows it at rest, else by a box about her place by her size and the side
-   * she shows (never smaller than HIT_HALF by HIT_TALL, so a ship far off
-   * can still be clicked); the nearest the eye where several lie under it.
-   * Only a ship that shows (her glyph or her drawing at HIT_SHOWN and more);
-   * never a frigate or a small craft.
+   * canvas's top left), her index, or -1. Only a ship that shows (her glyph
+   * or her drawing at HIT_SHOWN and more); never a frigate or a small craft.
+   *
+   * - A ship whose own box holds the point: her drawing's box where she
+   *   shows it at rest, else a box about her place by her size and the side
+   *   she shows. Where several do, the nearest the eye: she is drawn over
+   *   the others.
+   * - Else a ship far off, too small to be hit: the point within HIT_HALF
+   *   by HIT_TALL of her (her own box grown to that). Where several are (a
+   *   line seen along itself, its ships a few px apart on the horizon), the
+   *   one whose middle is nearest the point, so each of them can be clicked
+   *   however they crowd. (By the nearest the eye alone, as at first, the
+   *   eight ships the review's camera never comes near could not be clicked
+   *   from anywhere: the allied van's six and the weather column's last two
+   *   always lay within a nearer ship's grown box.)
    */
   shipAt(x: number, y: number): number {
     const sprites = this.sprites;
@@ -941,6 +950,8 @@ export class FleetsDirector implements FleetsTakeover {
     const box = this.hitBox;
     let best = -1;
     let nearest = Number.POSITIVE_INFINITY;
+    let far = -1;
+    let least = Number.POSITIVE_INFINITY;
     for (let f = 0; f < 2; f++) {
       const line = this.lineShips[f];
       for (let k = 0; k < line.length; k++) {
@@ -955,7 +966,7 @@ export class FleetsDirector implements FleetsTakeover {
         if (!(shown >= HIT_SHOWN)) continue;
         v.set(sh.x, sh.y, 0).applyMatrix4(camera.matrixWorldInverse);
         const depth = -v.z;
-        if (!(depth > 0.001) || depth >= nearest) continue;
+        if (!(depth > 0.001)) continue;
         v.applyMatrix4(camera.projectionMatrix);
         const sx = ((v.x + 1) / 2) * w;
         const sy = ((1 - v.y) / 2) * h;
@@ -970,21 +981,33 @@ export class FleetsDirector implements FleetsTakeover {
           const bearing =
             Math.atan2(frame.eye.x - sh.x, frame.eye.y - sh.y) -
             (sh.heading * Math.PI) / 180;
-          const half = Math.max(
-            HIT_HALF,
-            tall * (0.3 + 0.48 * Math.abs(Math.sin(bearing))),
-          );
+          const half = tall * (0.3 + 0.48 * Math.abs(Math.sin(bearing)));
           box[0] = sx - half;
           box[2] = sx + half;
-          box[1] = sy - Math.max(HIT_TALL - 4, 1.04 * tall);
-          box[3] = sy + Math.max(4, 0.06 * tall);
+          box[1] = sy - 1.04 * tall;
+          box[3] = sy + 0.06 * tall;
         }
-        if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) continue;
-        nearest = depth;
-        best = i;
+        if (x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]) {
+          if (depth < nearest) {
+            nearest = depth;
+            best = i;
+          }
+          continue;
+        }
+        // Too small to be hit: her box grown about its middle.
+        const cx = (box[0] + box[2]) / 2;
+        const cy = (box[1] + box[3]) / 2;
+        const halfW = Math.max(HIT_HALF, (box[2] - box[0]) / 2);
+        const halfH = Math.max(HIT_TALL / 2, (box[3] - box[1]) / 2);
+        if (Math.abs(x - cx) > halfW || Math.abs(y - cy) > halfH) continue;
+        const off = Math.hypot(x - cx, y - cy);
+        if (off < least) {
+          least = off;
+          far = i;
+        }
       }
     }
-    return best;
+    return best >= 0 ? best : far;
   }
   private readonly hitPoint = new Vector3();
   private readonly hitBox = [0, 0, 0, 0];
@@ -1401,7 +1424,20 @@ export class FleetsDirector implements FleetsTakeover {
         );
       }
     }
-    if (this.ink) this.ink.screens = s;
+    if (this.ink) {
+      this.ink.screens = s;
+      // Out over the first third of a glide to a card, back over the last
+      // half of the glide back (with no card: its own strength, to the bit).
+      const { phase, share } = this.fly;
+      this.ink.dim =
+        phase === FLY_NONE
+          ? 1
+          : phase === FLY_IN
+            ? 1 - glide(share / 0.35)
+            : phase === FLY_BACK
+              ? glide((share - 0.5) / 0.5)
+              : 0;
+    }
     if (this.names) this.names.screens = s;
     // The light of the morning by the clock: the dawn's held to 6.50 as the
     // join has the sun, then the computed sun, the sky and the sea through

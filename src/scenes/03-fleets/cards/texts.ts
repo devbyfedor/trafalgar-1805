@@ -183,6 +183,179 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
       "Twelfth is a count, not a station: she never sailed in the column's wake, and James puts her seventh.",
   },
 
+  // Collingwood's lee column.
+  "royal-sovereign": {
+    captain: "Captain Edward Rotheram",
+    flag: "Flagship of Vice-Admiral Collingwood, second in command",
+    battle:
+      "First British ship into action, she raked the Santa Ana and fought her alongside, for a time alone, until the Spanish three-decker struck in the early afternoon. She had 47 killed and 94 wounded.",
+    storm:
+      "She lost her foremast in the gale, rode it out at anchor off Chipiona and reached Gibraltar on 2 November.",
+    after:
+      "Renamed Captain in 1825, she was a harbour ship at Plymouth until broken up there in 1841.",
+    doubt: null,
+  },
+  belleisle: {
+    captain: "Captain William Hargood",
+    flag: null,
+    battle:
+      "Fired into by ship after ship, she lost all three masts and her bowsprit but never struck, and a Union jack was held up on a pike. She had 33 killed and 93 wounded.",
+    storm:
+      "Towed by the frigate Naiad, she lost the tow and drifted towards the shore, but anchored off Gibraltar on 24 October.",
+    after:
+      "Jury-rigged, she sailed for England with the Victory in November, and left the Navy in 1814.",
+    doubt:
+      "Rated a 74, she mounted 90 guns by James's count; Corbett's list gives 96.",
+  },
+  mars: {
+    captain: "Captain George Duff, killed in the battle",
+    flag: null,
+    battle:
+      "Headed off from the line by the Pluton, she lay with her stern open to the enemy and her rigging cut; later Villeneuve was brought aboard her from the Bucentaure. She had 29 killed and 69 wounded.",
+    storm:
+      "She towed the Royal Sovereign until the tow parted in the gale, and reached Gibraltar on 2 November.",
+    after: "She was paid off in 1813 and broken up in 1823.",
+    doubt:
+      "Her own log and James put her third; Collingwood's list has her second, the Britannia's fourth.",
+  },
+  tonnant: {
+    captain: "Captain Charles Tyler",
+    flag: null,
+    battle:
+      "She cut through astern of the Monarca, then ran aboard the Algésiras, Rear-Admiral Magon's flagship, beat off the French boarders and took her. She had 26 killed and 50 wounded.",
+    storm:
+      "Her prize, the Algésiras, was taken back by the French crew, and she anchored at Gibraltar on 28 October.",
+    after: "She served on until 1818 and was broken up at Plymouth in 1821.",
+    doubt:
+      "Rated an 80, she mounted 90 guns by James's count, and 84 in other lists.",
+  },
+  bellerophon: {
+    captain: "Captain John Cooke, killed in the battle",
+    flag: null,
+    battle:
+      "She fell aboard the French Aigle, whose musketry and grenades swept her upper decks and killed her captain and master; when the Aigle dropped away, the Monarca struck to her. She had 27 killed and 123 wounded.",
+    storm:
+      "She rode out the gale under her own sail and anchored in Gibraltar Bay on 28 October.",
+    after:
+      "Napoleon surrendered aboard her in July 1815; she ended as the convict hulk Captivity.",
+    doubt: null,
+  },
+  colossus: {
+    captain: "Captain James Nicoll Morris",
+    flag: null,
+    battle:
+      "Blinded by smoke, she ran alongside the French Argonaute and silenced her, then fought the French Swiftsure and the Spanish Bahama together until both struck. She had 40 killed and 160 wounded, the heaviest loss in the British fleet.",
+    storm:
+      "Towed through the gale by the Agamemnon, her people at the pumps, she anchored at Gibraltar on 28 October.",
+    after: "She was broken up in 1826 or 1827.",
+    doubt: null,
+  },
+  "achille-gb": {
+    captain: "Captain Richard King",
+    flag: null,
+    battle:
+      "She fought the Montañés until the Spanish ship sheered off, silenced the Argonauta, and took the French Berwick after more than an hour at close quarters. She had 13 killed and 59 wounded.",
+    storm:
+      "She towed the prize Monarca until the hawser parted, and rode out the gale under sail.",
+    after:
+      "She served until 1865, when she was sold at Sheerness for breaking up.",
+    doubt: null,
+  },
+  dreadnought: {
+    captain: "Captain John Conn",
+    flag: null,
+    battle:
+      "Coming late into action, she ran on board the San Juan Nepomuceno, which struck to her, then exchanged broadsides with Gravina's Príncipe de Asturias, which got away. She had 7 killed and 26 wounded.",
+    storm:
+      "Nearly intact, she stayed with the fleet, and towed the captured French Swiftsure until the hawser parted.",
+    after:
+      "She was a hospital ship at Greenwich from 1831 to 1857, and then broken up.",
+    doubt:
+      "Eighth by James and Corbett, last in Collingwood's list; a slow sailer, she trailed well astern of the British Achille.",
+  },
+  polyphemus: {
+    captain: "Captain Robert Redmill",
+    flag: null,
+    battle:
+      "She put herself between the dismasted Belleisle and the French Neptune, then joined the British Swiftsure against the French Achille, and that evening took the Spanish Argonauta in tow. She had 2 killed and 4 wounded.",
+    storm:
+      "She towed the Victory for a time, and later brought the captured French Swiftsure into Gibraltar on 2 November.",
+    after:
+      "Paid off in 1812, she was a powder hulk at Chatham until broken up.",
+    doubt:
+      "Ninth by James, which fits her own log; Collingwood's list has her eighth, others up to fourteenth.",
+  },
+  revenge: {
+    captain: "Captain Robert Moorsom",
+    flag: null,
+    battle:
+      "Breaking the line near its rear, she was raked by Gravina's Príncipe de Asturias and hemmed in by three two-deckers until the Dreadnought and the Thunderer came up. She had 28 killed and 51 wounded.",
+    storm:
+      "With her lower masts badly hit she stayed with the fleet, and anchored at Gibraltar on 28 October.",
+    after: "She served into the 1840s and was broken up in 1849 or 1851.",
+    doubt:
+      "Tenth by James, yet by her journal she was in action ten minutes after the Royal Sovereign.",
+  },
+  "swiftsure-gb": {
+    captain: "Captain William Gordon Rutherford",
+    flag: null,
+    battle:
+      "Late into the fight, she passed under the Belleisle's stern with the two crews cheering each other, and silenced the French Achille after about forty minutes. She had 9 killed and 8 wounded.",
+    storm:
+      "The Redoutable, in her tow, sank on the night of 22 October, and she saved some 170 men.",
+    after:
+      "She became a receiving hulk at Portsmouth, served as a target, and was disposed of in 1845.",
+    doubt:
+      "Eleventh by James and Newbolt, tenth in Collingwood's list, and left open by Desbrière.",
+  },
+  defiance: {
+    captain: "Captain Philip Charles Durham",
+    flag: null,
+    battle:
+      "She lashed herself to the French Aigle, but musketry drove her boarders back; casting off, she battered the Aigle until the French ship called for quarter. She had 17 killed and 53 wounded.",
+    storm:
+      "She could not tow the Aigle in the gale, and lost the prize to the French; later she towed the Téméraire to Gibraltar.",
+    after:
+      "A prison ship at Chatham from 1813, she was broken up in 1816 or 1817.",
+    doubt:
+      "Twelfth by James, though the Thunderer, placed after her, opened fire first.",
+  },
+  thunderer: {
+    captain: "Lieutenant John Stockham, acting captain",
+    flag: null,
+    battle:
+      "She went to help the hard-pressed Revenge, raked the Príncipe de Asturias and briefly fought the French Neptune until the two bore away; that evening she took charge of the Santa Ana. She had 4 killed and 12 wounded.",
+    storm:
+      "She lost the Santa Ana to the allied sortie, but brought the San Juan Nepomuceno into Gibraltar on 28 October.",
+    after: "She was broken up at Chatham in 1814.",
+    doubt:
+      "Thirteenth by James, yet by the ships' clocks she opened fire before the Polyphemus, the Dreadnought and the Defiance.",
+  },
+  defence: {
+    captain: "Captain George Johnstone Hope",
+    flag: null,
+    battle:
+      "She engaged a French two-decker, then the already battered San Ildefonso, which struck to her after about an hour, dismasted and leaking. She had 7 killed and 29 wounded.",
+    storm:
+      "She brought the San Ildefonso, one of the four Trafalgar prizes that survived, into Gibraltar on 2 November.",
+    after:
+      "She was wrecked on the Jutland coast in December 1811, and almost all her crew were lost.",
+    doubt:
+      "Fourteenth by James, which fits her late, slow approach; Collingwood's list has her eleventh.",
+  },
+  prince: {
+    captain: "Captain Richard Grindall",
+    flag: null,
+    battle:
+      "She fired on the French Achille as fire broke out in her top, then held her fire and sent her boats for survivors. She alone of the British ships of the line had no man killed or wounded.",
+    storm:
+      "She towed the Santísima Trinidad through the gales, and on 24 October took off the prisoners and scuttled her.",
+    after:
+      "A receiving hulk at Portsmouth after the war, she was broken up in 1837.",
+    doubt:
+      "Last into action by her log and most accounts; Nelson's order of sailing had her leading the column.",
+  },
+
   // The allied line, from the van.
   "santisima-trinidad": {
     captain: "Brigadier Francisco Javier de Uriarte",

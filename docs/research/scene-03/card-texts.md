@@ -4,7 +4,7 @@ The cards of the 60 ships of the line in scene 3, as the site prints them, for r
 
 Each card: her name; her nation, rate and guns; her commander; whose flagship she is, if she is one; her place; then the battle with her killed and wounded, the storm, what became of her, and a line where the sources doubt. A ship lost in the battle or the storm has no “Afterwards”. Under each card, its count of words (every word the card prints, with its name, its heads and the word “Close”; the limit is 120) and her id in the data module.
 
-14 cards. The longest: Africa (`africa`), 112 words of the 120 allowed.
+29 cards. The longest: Prince (`prince`), 113 words of the 120 allowed.
 
 ## The British fleet
 
@@ -201,6 +201,239 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 (112 words; `africa`)
 
 ### Collingwood's lee column
+
+#### Royal Sovereign
+
+- British first rate, 100 guns
+- Captain Edward Rotheram
+- Flagship of Vice-Admiral Collingwood, second in command
+- First of fifteen in Collingwood's lee column
+
+**The battle.** First British ship into action, she raked the Santa Ana and fought her alongside, for a time alone, until the Spanish three-decker struck in the early afternoon. She had 47 killed and 94 wounded.
+
+**The storm.** She lost her foremast in the gale, rode it out at anchor off Chipiona and reached Gibraltar on 2 November.
+
+**Afterwards.** Renamed Captain in 1825, she was a harbour ship at Plymouth until broken up there in 1841.
+
+(101 words; `royal-sovereign`)
+
+#### Belleisle
+
+- British third rate, 74 guns
+- Captain William Hargood
+- Second of fifteen in Collingwood's lee column
+
+**The battle.** Fired into by ship after ship, she lost all three masts and her bowsprit but never struck, and a Union jack was held up on a pike. She had 33 killed and 93 wounded.
+
+**The storm.** Towed by the frigate Naiad, she lost the tow and drifted towards the shore, but anchored off Gibraltar on 24 October.
+
+**Afterwards.** Jury-rigged, she sailed for England with the Victory in November, and left the Navy in 1814.
+
+**In doubt.** Rated a 74, she mounted 90 guns by James's count; Corbett's list gives 96.
+
+(109 words; `belleisle`)
+
+#### Mars
+
+- British third rate, 74 guns
+- Captain George Duff, killed in the battle
+- Third of fifteen in Collingwood's lee column
+
+**The battle.** Headed off from the line by the Pluton, she lay with her stern open to the enemy and her rigging cut; later Villeneuve was brought aboard her from the Bucentaure. She had 29 killed and 69 wounded.
+
+**The storm.** She towed the Royal Sovereign until the tow parted in the gale, and reached Gibraltar on 2 November.
+
+**Afterwards.** She was paid off in 1813 and broken up in 1823.
+
+**In doubt.** Her own log and James put her third; Collingwood's list has her second, the Britannia's fourth.
+
+(110 words; `mars`)
+
+#### Tonnant
+
+- British third rate, 80 guns
+- Captain Charles Tyler
+- Fourth of fifteen in Collingwood's lee column
+
+**The battle.** She cut through astern of the Monarca, then ran aboard the Algésiras, Rear-Admiral Magon's flagship, beat off the French boarders and took her. She had 26 killed and 50 wounded.
+
+**The storm.** Her prize, the Algésiras, was taken back by the French crew, and she anchored at Gibraltar on 28 October.
+
+**Afterwards.** She served on until 1818 and was broken up at Plymouth in 1821.
+
+**In doubt.** Rated an 80, she mounted 90 guns by James's count, and 84 in other lists.
+
+(101 words; `tonnant`)
+
+#### Bellerophon
+
+- British third rate, 74 guns
+- Captain John Cooke, killed in the battle
+- Fifth of fifteen in Collingwood's lee column
+
+**The battle.** She fell aboard the French Aigle, whose musketry and grenades swept her upper decks and killed her captain and master; when the Aigle dropped away, the Monarca struck to her. She had 27 killed and 123 wounded.
+
+**The storm.** She rode out the gale under her own sail and anchored in Gibraltar Bay on 28 October.
+
+**Afterwards.** Napoleon surrendered aboard her in July 1815; she ended as the convict hulk Captivity.
+
+(94 words; `bellerophon`)
+
+#### Colossus
+
+- British third rate, 74 guns
+- Captain James Nicoll Morris
+- Sixth of fifteen in Collingwood's lee column
+
+**The battle.** Blinded by smoke, she ran alongside the French Argonaute and silenced her, then fought the French Swiftsure and the Spanish Bahama together until both struck. She had 40 killed and 160 wounded, the heaviest loss in the British fleet.
+
+**The storm.** Towed through the gale by the Agamemnon, her people at the pumps, she anchored at Gibraltar on 28 October.
+
+**Afterwards.** She was broken up in 1826 or 1827.
+
+(89 words; `colossus`)
+
+#### Achille
+
+- British third rate, 74 guns
+- Captain Richard King
+- Seventh of fifteen in Collingwood's lee column
+
+**The battle.** She fought the Montañés until the Spanish ship sheered off, silenced the Argonauta, and took the French Berwick after more than an hour at close quarters. She had 13 killed and 59 wounded.
+
+**The storm.** She towed the prize Monarca until the hawser parted, and rode out the gale under sail.
+
+**Afterwards.** She served until 1865, when she was sold at Sheerness for breaking up.
+
+(84 words; `achille-gb`)
+
+#### Dreadnought
+
+- British second rate, 98 guns
+- Captain John Conn
+- Eighth of fifteen in Collingwood's lee column
+
+**The battle.** Coming late into action, she ran on board the San Juan Nepomuceno, which struck to her, then exchanged broadsides with Gravina's Príncipe de Asturias, which got away. She had 7 killed and 26 wounded.
+
+**The storm.** Nearly intact, she stayed with the fleet, and towed the captured French Swiftsure until the hawser parted.
+
+**Afterwards.** She was a hospital ship at Greenwich from 1831 to 1857, and then broken up.
+
+**In doubt.** Eighth by James and Corbett, last in Collingwood's list; a slow sailer, she trailed well astern of the British Achille.
+
+(110 words; `dreadnought`)
+
+#### Polyphemus
+
+- British third rate, 64 guns
+- Captain Robert Redmill
+- Ninth of fifteen in Collingwood's lee column
+
+**The battle.** She put herself between the dismasted Belleisle and the French Neptune, then joined the British Swiftsure against the French Achille, and that evening took the Spanish Argonauta in tow. She had 2 killed and 4 wounded.
+
+**The storm.** She towed the Victory for a time, and later brought the captured French Swiftsure into Gibraltar on 2 November.
+
+**Afterwards.** Paid off in 1812, she was a powder hulk at Chatham until broken up.
+
+**In doubt.** Ninth by James, which fits her own log; Collingwood's list has her eighth, others up to fourteenth.
+
+(110 words; `polyphemus`)
+
+#### Revenge
+
+- British third rate, 74 guns
+- Captain Robert Moorsom
+- Tenth of fifteen in Collingwood's lee column
+
+**The battle.** Breaking the line near its rear, she was raked by Gravina's Príncipe de Asturias and hemmed in by three two-deckers until the Dreadnought and the Thunderer came up. She had 28 killed and 51 wounded.
+
+**The storm.** With her lower masts badly hit she stayed with the fleet, and anchored at Gibraltar on 28 October.
+
+**Afterwards.** She served into the 1840s and was broken up in 1849 or 1851.
+
+**In doubt.** Tenth by James, yet by her journal she was in action ten minutes after the Royal Sovereign.
+
+(107 words; `revenge`)
+
+#### Swiftsure
+
+- British third rate, 74 guns
+- Captain William Gordon Rutherford
+- Eleventh of fifteen in Collingwood's lee column
+
+**The battle.** Late into the fight, she passed under the Belleisle's stern with the two crews cheering each other, and silenced the French Achille after about forty minutes. She had 9 killed and 8 wounded.
+
+**The storm.** The Redoutable, in her tow, sank on the night of 22 October, and she saved some 170 men.
+
+**Afterwards.** She became a receiving hulk at Portsmouth, served as a target, and was disposed of in 1845.
+
+**In doubt.** Eleventh by James and Newbolt, tenth in Collingwood's list, and left open by Desbrière.
+
+(107 words; `swiftsure-gb`)
+
+#### Defiance
+
+- British third rate, 74 guns
+- Captain Philip Charles Durham
+- Twelfth of fifteen in Collingwood's lee column
+
+**The battle.** She lashed herself to the French Aigle, but musketry drove her boarders back; casting off, she battered the Aigle until the French ship called for quarter. She had 17 killed and 53 wounded.
+
+**The storm.** She could not tow the Aigle in the gale, and lost the prize to the French; later she towed the Téméraire to Gibraltar.
+
+**Afterwards.** A prison ship at Chatham from 1813, she was broken up in 1816 or 1817.
+
+**In doubt.** Twelfth by James, though the Thunderer, placed after her, opened fire first.
+
+(108 words; `defiance`)
+
+#### Thunderer
+
+- British third rate, 74 guns
+- Lieutenant John Stockham, acting captain
+- Thirteenth of fifteen in Collingwood's lee column
+
+**The battle.** She went to help the hard-pressed Revenge, raked the Príncipe de Asturias and briefly fought the French Neptune until the two bore away; that evening she took charge of the Santa Ana. She had 4 killed and 12 wounded.
+
+**The storm.** She lost the Santa Ana to the allied sortie, but brought the San Juan Nepomuceno into Gibraltar on 28 October.
+
+**Afterwards.** She was broken up at Chatham in 1814.
+
+**In doubt.** Thirteenth by James, yet by the ships' clocks she opened fire before the Polyphemus, the Dreadnought and the Defiance.
+
+(112 words; `thunderer`)
+
+#### Defence
+
+- British third rate, 74 guns
+- Captain George Johnstone Hope
+- Fourteenth of fifteen in Collingwood's lee column
+
+**The battle.** She engaged a French two-decker, then the already battered San Ildefonso, which struck to her after about an hour, dismasted and leaking. She had 7 killed and 29 wounded.
+
+**The storm.** She brought the San Ildefonso, one of the four Trafalgar prizes that survived, into Gibraltar on 2 November.
+
+**Afterwards.** She was wrecked on the Jutland coast in December 1811, and almost all her crew were lost.
+
+**In doubt.** Fourteenth by James, which fits her late, slow approach; Collingwood's list has her eleventh.
+
+(103 words; `defence`)
+
+#### Prince
+
+- British second rate, 98 guns
+- Captain Richard Grindall
+- Fifteenth of fifteen in Collingwood's lee column
+
+**The battle.** She fired on the French Achille as fire broke out in her top, then held her fire and sent her boats for survivors. She alone of the British ships of the line had no man killed or wounded.
+
+**The storm.** She towed the Santísima Trinidad through the gales, and on 24 October took off the prisoners and scuttled her.
+
+**Afterwards.** A receiving hulk at Portsmouth after the war, she was broken up in 1837.
+
+**In doubt.** Last into action by her log and most accounts; Nelson's order of sailing had her leading the column.
+
+(113 words; `prince`)
 
 ## The combined fleet
 

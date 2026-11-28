@@ -1,0 +1,245 @@
+Session 68 (B1 part 3): item 6, the fleets' labels and the admirals' names on a reader's scroll through the plan's beat (SCENE=fleets label-flicker.mjs, the branch's, screens 7.6 to 9.8 and back, 300 and 800 px/s, frame by frame at 60 a second with the labels' clocks held to a sixtieth of a second; the names are plan-collingwood and plan-nelson; a jerk is a change of more than 0.25 in a frame; a blink a dip from 0.5 or more to under 0.25 and back within 0.5 s, or a flash, up to 0.5 from under 0.25 and back within it; a flick a move less than 0.5 s after the last); on the build 6VAUtz4h-3NhBhRkm3WVl of 6ed70cf; 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop; nothing else run during the chains); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- 1280x720 at 1.5
+== SCENE=fleets W=1280 H=720 S=1.5 label-flicker 7.6 9.8 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.45 s 435 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 3.72 s 1115 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+317 frames (5.3 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1280 H=720 S=1.5 label-flicker 9.8 7.6 300
+plan-collingwood: 1 moves; 0 flagged
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 3.72 s 1115 px
+plan-nelson: 0 moves; 0 flagged
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.58 s 475 px
+317 frames (5.3 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1280 H=720 S=1.5 label-flicker 7.6 9.8 800
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 1.32 s 1053 px
+fleet-british: 0 moves; 1 flagged
+  flash p 8.2296 (0.57 s): up to 0.97 for 0.35 s
+  read: ?27 sail 0.25 s 200 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 1 flagged
+  flash p 9.0815 (1.33 s): up to 0.96 for 0.42 s
+119 frames (2.0 s at 800 px/s, 720 px per p): 0 jerks, 2 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1280 H=720 S=1.5 label-flicker 9.8 7.6 800
+plan-collingwood: 0 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 1.33 s 1067 px
+plan-nelson: 0 moves; 0 flagged
+fleet-british: 0 moves; 0 flagged
+  read: ?27 sail 0.52 s 413 px
+119 frames (2.0 s at 800 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+
+--- 1920x1080 at 1
+== SCENE=fleets W=1920 H=1080 S=1 label-flicker 7.6 9.8 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 2.43 s 730 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 5.57 s 1670 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+476 frames (7.9 s at 300 px/s, 1080 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1920 H=1080 S=1 label-flicker 9.8 7.6 300
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 5.58 s 1675 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 2.42 s 725 px
+476 frames (7.9 s at 300 px/s, 1080 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1920 H=1080 S=1 label-flicker 7.6 9.8 800
+fleet-british: 1 moves; 0 flagged
+  read: ?27 sail 0.05 s 40 px | ?27 sail 0.63 s 507 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.05 s 1640 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+179 frames (3.0 s at 800 px/s, 1080 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1920 H=1080 S=1 label-flicker 9.8 7.6 800
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 1 flagged
+  flash p 9.2691 (0.72 s): up to 0.96 for 0.38 s
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.05 s 1640 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 0.83 s 667 px
+179 frames (3.0 s at 800 px/s, 1080 px per p): 0 jerks, 1 blinks, 0 flicks
+exit 0
+
+--- 2560x1440 at 1
+== SCENE=fleets W=2560 H=1440 S=1 label-flicker 7.6 9.8 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 3.23 s 970 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.43 s 2230 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+634 frames (10.6 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=2560 H=1440 S=1 label-flicker 9.8 7.6 300
+plan-collingwood: 2 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.42 s 2225 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 3.25 s 975 px
+634 frames (10.6 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=2560 H=1440 S=1 label-flicker 7.6 9.8 800
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.20 s 960 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+238 frames (4.0 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=2560 H=1440 S=1 label-flicker 9.8 7.6 800
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.15 s 920 px
+238 frames (4.0 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+
+--- 3440x1440 at 1
+== SCENE=fleets W=3440 H=1440 S=1 label-flicker 7.6 9.8 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 3.23 s 970 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.43 s 2230 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+634 frames (10.6 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=3440 H=1440 S=1 label-flicker 9.8 7.6 300
+plan-collingwood: 2 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.42 s 2225 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 3.25 s 975 px
+634 frames (10.6 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=3440 H=1440 S=1 label-flicker 7.6 9.8 800
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.20 s 960 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+238 frames (4.0 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=3440 H=1440 S=1 label-flicker 9.8 7.6 800
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.15 s 920 px
+238 frames (4.0 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+
+--- the chain's log (.claude/b1p3/out/c2/log.txt)
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+=== 01:01:58 item 6, the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+labels 1280 finished 01:02:40
+=== 01:02:40 item 6, the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 1920x1080@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+labels 1920 finished 01:03:21
+=== 01:03:21 item 6, the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 2560x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+labels 2560 finished 01:04:04
+=== 01:04:04 item 6, the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 3440x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+labels 3440 finished 01:04:47
+=== 01:04:47 plan-clear, 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:06:45
+=== 01:06:45 plan-clear, 1920x1080@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:08:44
+=== 01:08:44 plan-clear, 2560x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:10:41
+=== 01:10:41 plan-clear, 3440x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:12:39
+=== 01:12:39 contrast, scene 3, 7.7..9.7:0.05, 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:14:26
+=== 01:14:26 contrast, scene 3, 7.7..9.7:0.05, 1920x1080@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:16:12
+=== 01:16:12 contrast, scene 3, 7.7..9.7:0.05, 2560x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:18:04
+=== 01:18:04 contrast, scene 3, 7.7..9.7:0.05, 3440x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:19:58
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:19:59 item 8: checkout main
+4f2763e Session 65 (A6): progress, where we stopped (about 17:30, some 45 of 120 minutes): stage A merged into main (c290294) and approved by owner; how to look at the scene's end on main
+build main exit 0 01:20:07
+build stamp: KFdkhqe8bwogdKBREgzam from 4f2763e, source 399679f4ffe7, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:20:08 main, the chart, take 1
+exit 0 01:22:54
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:22:55 main, with the text, take 1
+exit 0 01:25:45
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:25:46 main, the chart, take 2
+exit 0 01:28:31
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:28:33 main, with the text, take 2
+exit 0 01:31:22
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:31:23 main, the chart, take 3
+exit 0 01:34:08
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:34:09 main, with the text, take 3
+exit 0 01:37:00
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:37:01 main, the chart, take 4
+exit 0 01:39:46
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:39:47 main, with the text, take 4
+exit 0 01:42:38
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:42:40 back to the branch
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+build branch exit 0 01:42:48
+build stamp: W5xXemHzOyfNEcTUSWIke from 82b8483, source 76bc613abf36, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:42:49 the branch, the chart, against main's take 1, take 2 its noise
+exit 0 01:45:46
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:45:48 the branch, with the text, against main's take 1, take 2 its noise
+exit 0 01:48:49
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:48:51 the branch, a take of its own (REF=1), the chart and with the text
+exit 0 01:51:36
+exit 0 01:54:29
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:54:30 the sets: the branch's take against main's four
+sets chart exit 1
+sets text exit 1
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+chain2 finished 01:54:57

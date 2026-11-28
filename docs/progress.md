@@ -15,9 +15,9 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [x] **3. The control pass on `main`: A5's state** (`b1p3-control-main.txt`): 0 late frames in all four passes, a worker's drawing 11.9, 12.5, 11.7, 12.5 ms.
 - [x] **4. The frame budget: met** (`b1p3-measure-1280.txt`): after the mending the CPU p95 4.20, 3.60, 4.50, 4.20, 4.30 ms at 8.30, 8.72, 9.00, 9.15, 9.50 (before, tonight: 5.00, 4.50, 6.60, 6.10, 5.90); the GPU p95 at most 4.43; the layer's own CPU 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest best p95 at most 5.20, worst 5.40 (before 6.80 and 7.10). Way (b) not needed.
 - [x] **5. The pass through scene 3: met**: 0 late frames, 0 long tasks, 0 vanished, 0 jerks in all four; the glyphs 0.26, 0.26, 1.81, 1.31 %, the longest 67 ms.
-- [ ] **6. The labels on a reader's scroll through the plan's beat**, 300 and 800 px/s both ways, the four sizes (0 jerks; blinks only the three accepted, any new one recorded and explained).
-- [ ] **7. The ink on the wheel, `plan-clear.mjs` and the contrast:** only if the ink's code or its pieces are touched.
-- [ ] **8. Scene 2 against `main` frame for frame**, A5's way, a control by several takes of `main`.
+- [x] **6. The labels: met** (`b1p3-labels.txt`): 0 jerks, 0 flicks, only the three accepted flashes; each size's output part 2's line for line.
+- [x] **7. Not required** (the ink's code and pieces untouched), **run anyway for plan-clear and the contrast**: 0 things lying on one another, 0 of 188 rows under 4.5:1 at each size, part 2's output line for line (`b1p3-plan-clear.txt`, `b1p3-plan-contrast.txt`). The wheel not run.
+- [x] **8. Scene 2 against `main`: met** (`b1p3-lookdiff-main.txt`, `b1p3-labels-trace.txt`): A5's way (four takes of `main`, the control at the 13 flagged points: at each at least one of the branch's three takes within `main`'s spread; the two differences that repeated across the branch's two control takes counted by five more fresh takes of each build: all eight of the branch's within `main`'s eleven); and a deterministic trace on a held clock (every place read, its room and factors, every drawing, frame by frame): `main` against the branch over scene 2, 0 of 5,098 frames differ; before the mending against after, scene 2 and the plan, 0 of 5,534.
 - [ ] **9. `npm run check` whole**, scene 1's regression in it.
 - [ ] **10.** Commit, this file, the report, stop; `Get-Date` at the end.
 

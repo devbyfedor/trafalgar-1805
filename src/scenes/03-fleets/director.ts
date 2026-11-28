@@ -11,11 +11,10 @@ import { COLOUR, FLEETS_BEATS, fleetsClock, PLAN_INK } from "./beats";
 import { fleetsFlight } from "./camera";
 import {
   CARD_FOV,
-  CLEAR,
+  type CardStand,
   cardScale,
+  cardStand,
   cardView,
-  quartersBySun,
-  viewClearance,
 } from "./cards/view";
 import { CLOSE_UPS, type CloseUp, closeShare, closeView } from "./closeups";
 import { FarLine } from "./far/FarLine";
@@ -416,7 +415,10 @@ export class FleetsDirector implements FleetsTakeover {
    */
   private readonly carded = {
     index: -1,
+    /** Where the eye stands: its bearing from her head and how far down it looks, degrees, and the rule it was taken by (`cards/view.ts`, `cardStand`). */
     quarter: 45,
+    depression: 6,
+    rule: 0,
     /** Her card's room as the scene asks it, CSS px, and as this frame has it (it follows by PAN_W), with its speed, px a second. */
     panPx: 0,
     pan: 0,
@@ -713,7 +715,10 @@ export class FleetsDirector implements FleetsTakeover {
     f.t0 = Number.NaN;
     f.share = 0;
     if (c.index < 0) f.last = Number.NaN;
-    c.quarter = this.clearQuarter(index, panPx);
+    const stand = this.standFor(index, panPx);
+    c.quarter = stand.bearing;
+    c.depression = stand.depression;
+    c.rule = stand.rule;
     c.index = index;
     c.panPx = panPx;
     c.pan = panPx;
@@ -723,12 +728,13 @@ export class FleetsDirector implements FleetsTakeover {
   }
 
   /**
-   * The quarter of a ship the card's eye stands off: of her lit side, by
-   * the sun of this hour, the one nearer the sun whose view is clear of her
-   * neighbours as the clock has them (`cards/view.ts`, CLEAR); where none
-   * is clear, the clearest.
+   * Where the card's eye stands for a ship (`cards/view.ts`, `cardStand`):
+   * off a quarter of her lit side, by the sun of this hour, where its view
+   * is clear of her neighbours as the clock has them; else from her lit side
+   * nearer her broadside, or higher, where her hull is not covered; else
+   * from her shaded side.
    */
-  private clearQuarter(index: number, panPx: number): number {
+  private standFor(index: number, panPx: number): CardStand {
     const sh = this.ships[index];
     const truck = (lookRegistry().byShip.get(sh.id)?.truck ?? 55) * sh.scale;
     const frame = this.stage.chart.peekFrame();
@@ -737,41 +743,26 @@ export class FleetsDirector implements FleetsTakeover {
     for (let i = 0; i < n; i++) {
       this.aheadX[i] = this.ships[i].x;
       this.aheadY[i] = this.ships[i].y;
+      this.standHeadings[i] = this.ships[i].heading;
     }
-    let best = 45;
-    let most = -1;
-    for (const quarter of quartersBySun(sh.heading, sunAt(this.clock)[1])) {
-      cardView(
-        sh.x,
-        sh.y,
-        sh.heading,
-        truck,
-        M_PER_KM,
-        quarter,
-        pan,
-        this.aheadEye,
-        this.aheadTarget,
-      );
-      // (Within a frame of 16:9 at the widest, about her and her card: a
-      // wider screen sees the same side of her, with more of the fleets to
-      // either hand.)
-      const clear = viewClearance(
-        this.aheadEye,
-        this.aheadTarget,
-        Math.min(16 / 9, frame.width / frame.height),
-        M_PER_KM,
-        index,
-        this.aheadX,
-        this.aheadY,
-      );
-      if (clear >= CLEAR) return quarter;
-      if (clear > most) {
-        most = clear;
-        best = quarter;
-      }
-    }
-    return best;
+    // (Within a frame of 16:9 at the widest, about her and her card: a
+    // wider screen sees the same side of her, with more of the fleets to
+    // either hand.)
+    return cardStand(
+      truck,
+      M_PER_KM,
+      pan,
+      Math.min(16 / 9, frame.width / frame.height),
+      index,
+      this.aheadX,
+      this.aheadY,
+      this.standHeadings,
+      sunAt(this.clock)[1],
+      this.stand,
+    );
   }
+  private readonly stand: CardStand = { bearing: 45, depression: 6, rule: 0 };
+  private readonly standHeadings = new Float64Array(this.moves.ids.length);
 
   /**
    * Closes the card's view: from the next frame the camera glides back to
@@ -820,9 +811,15 @@ export class FleetsDirector implements FleetsTakeover {
     return this.carded.index;
   }
 
-  /** The quarter of hers the eye stands off in the card's view, degrees from her head (checks). */
+  /** The eye's bearing from her head in the card's view, degrees; how far down it looks; and the rule it stands by (checks; `cardStand`). */
   get cardQuarter(): number {
     return this.carded.quarter;
+  }
+  get cardDepression(): number {
+    return this.carded.depression;
+  }
+  get cardRule(): number {
+    return this.carded.rule;
   }
 
   /** The fly-to's phase: 0 none, 1 the glide in, 2 at her card's view, 3 the glide back; and how far a glide has come, 0 to 1. */
@@ -884,6 +881,7 @@ export class FleetsDirector implements FleetsTakeover {
       panPx / cardScale(truck, h),
       this.aheadEye,
       this.aheadTarget,
+      c.depression,
     );
     const key = sprites.fineKeyAt(c.index, this.aheadEye, CARD_FOV);
     if (!sprites.isReady(key) || !sprites.extentOf(key, out)) return false;
@@ -1114,6 +1112,7 @@ export class FleetsDirector implements FleetsTakeover {
       c.pan / cardScale(truck, frame.height / frame.dpr),
       this.cardEye,
       this.cardTarget,
+      c.depression,
     );
     const sprites = this.made === "made" ? this.sprites : null;
     if (f.phase === FLY_IN || f.phase === FLY_BACK) {

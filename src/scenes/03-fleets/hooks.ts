@@ -245,6 +245,9 @@ export interface FleetsHooks {
   cardCheck: () => {
     id: string;
     quarter: number;
+    /** How far down the eye looks, degrees, and the rule its stand was taken by (`cards/view.ts`, `cardStand`). */
+    depression: number;
+    rule: number;
     box: number[] | null;
     truck: number;
     ship: number;
@@ -271,7 +274,7 @@ export interface FleetsHooks {
   };
   /** The ship of the line a click at a point of the frame would open (CSS px from the canvas's top left), her id, or null (`FleetsDirector.shipAt`). */
   shipAt: (x: number, y: number) => string | null;
-  /** A point of the frame on a ship of the line at which a click opens her card and no other's (CSS px), or null: she is out of the frame, does not show, or lies behind nearer ships. */
+  /** A point of the frame on a ship of the line at which a click opens her card and no other's (whole CSS px, hers for two px about it), or null: she is out of the frame, does not show, or lies behind nearer ships. */
   shipSpot: (id: string) => [number, number] | null;
   /** A check: the fly-to's clock held to a step a frame, seconds (null: the frame's own time). */
   flyClock: (step: number | null) => void;
@@ -891,6 +894,8 @@ export function fleetsHooks(
       return {
         id: ids[i],
         quarter: director.cardQuarter,
+        depression: director.cardDepression,
+        rule: director.cardRule,
         box: known ? box : null,
         truck: sprites.dispTruck[i] / dpr,
         ship,
@@ -925,9 +930,27 @@ export function fleetsHooks(
       for (const up of [0.3, 0.12, 0.5, 0.7, 0.9, 0.04])
         for (const across of [0, -0.15, 0.15, -0.3, 0.3])
           spots.push([sx + across * tall, sy - Math.max(3, up * tall)]);
-      for (const [x, y] of spots)
-        if (x >= 2 && x <= w - 2 && y >= 2 && y <= h - 2)
-          if (director.shipAt(x, y) === i) return [x, y];
+      // A whole px (a click's place is one), hers and no other's for two px
+      // about it: where far ships' boxes lie over one another a point at a
+      // box's very edge is another ship's a hair off.
+      const hers = (x: number, y: number) =>
+        x >= 3 &&
+        x <= w - 3 &&
+        y >= 3 &&
+        y <= h - 3 &&
+        director.shipAt(x, y) === i;
+      for (const [fx, fy] of spots) {
+        const x = Math.round(fx);
+        const y = Math.round(fy);
+        if (
+          hers(x, y) &&
+          hers(x - 2, y) &&
+          hers(x + 2, y) &&
+          hers(x, y - 2) &&
+          hers(x, y + 2)
+        )
+          return [x, y];
+      }
       return null;
     },
     flyClock: (step) => {

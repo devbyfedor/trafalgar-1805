@@ -131,8 +131,9 @@ interface Point {
  * `heading`, her main truck `truckM` metres over her waterline, `mPerKm`
  * real metres a world km there; the eye off her `quarter` (`litQuarter`);
  * the frame's middle `pan` metres to the viewer's right of her (negative:
- * to the left). Writes the eye and the target, world km; the lens is
- * CARD_FOV.
+ * to the left); the eye looking `depression` degrees down at her (the
+ * card's six, or ten for a ship whose view wants it: `cardStand`). Writes
+ * the eye and the target, world km; the lens is CARD_FOV.
  */
 export function cardView(
   x: number,
@@ -144,14 +145,15 @@ export function cardView(
   pan: number,
   eye: Point,
   target: Point,
+  depression: number = CARD_DEPRESSION,
 ): void {
   const dist =
     truckM / (2 * CARD_SHARE * Math.tan((CARD_FOV * RAD) / 2)) / mPerKm;
   const az = (heading + quarter) * RAD;
-  const flat = dist * Math.cos(CARD_DEPRESSION * RAD);
+  const flat = dist * Math.cos(depression * RAD);
   eye.x = x + Math.sin(az) * flat;
   eye.y = y + Math.cos(az) * flat;
-  eye.z = dist * Math.sin(CARD_DEPRESSION * RAD);
+  eye.z = dist * Math.sin(depression * RAD);
   // The viewer's right, level: the eye looks back along its bearing from her.
   const rx = -Math.cos(az);
   const ry = Math.sin(az);
@@ -164,4 +166,169 @@ export function cardView(
 /** Screen px a metre of her at the card's view, by the frame's height in px (before the camera's turn, which changes it by a part in fifty). */
 export function cardScale(truckM: number, heightPx: number): number {
   return (CARD_SHARE * heightPx) / truckM;
+}
+
+/**
+ * Where the card's eye stands (B2 part 4; the owner's answer 3 of 28
+ * November 2026): its bearing from her head and how far down it looks, and
+ * by which rule it was taken:
+ *
+ * 0. a quarter of her lit side whose view is clear (CLEAR), the one nearer
+ *    the sun first: the three-quarter view of the brief (50 of the 60 at
+ *    11.00);
+ * 1. else a view from her lit side nearer her broadside (the quarters again,
+ *    then 15°, 30° and 45° nearer it: multiples of three degrees, her
+ *    drawings' own), six degrees up and then ten, in which **her hull is
+ *    not covered** (`hullCovered`), no vessel stands within EYE_CLEAR_M of
+ *    the eye and none in the frame nearer than NEAR of her own distance (a
+ *    neighbour in the frame is as it should be: the fleets sailed together);
+ * 2. else a quarter of her shaded side by the same two rules;
+ * 3. else the clearest quarter there is.
+ */
+export interface CardStand {
+  bearing: number;
+  depression: number;
+  rule: 0 | 1 | 2 | 3;
+}
+
+/** By rule 1 no vessel in the frame stands nearer the eye than this share of her own distance (none drawn over some one and a half of her size). */
+export const NEAR = 0.66;
+/** The eye's depressions tried, degrees: the card's own, then the drawings' next step up. */
+const DEPRESSIONS: readonly number[] = [CARD_DEPRESSION, 10];
+/** Toward her broadside from a quarter, degrees. */
+const TOWARD: readonly number[] = [0, 15, 30, 45];
+/** A vessel's half width as the eye sees her, m: end on (her yards) and what her length adds broadside on; her hull alone likewise. */
+const SPREAD_M: readonly [number, number] = [17, 22];
+const HULL_M: readonly [number, number] = [8, 24];
+
+/**
+ * Is her hull covered in a view (`eye`, `target`, world km)? By another
+ * vessel that stands nearer the eye than she does and, as the eye sees them,
+ * across her hull: their middles nearer each other across the view than her
+ * hull's half width and the other's (hull and sails), each by the side it
+ * shows. `headings`: every vessel's, degrees.
+ */
+export function hullCovered(
+  eye: Point,
+  target: Point,
+  mPerKm: number,
+  own: number,
+  xs: ArrayLike<number>,
+  ys: ArrayLike<number>,
+  headings: ArrayLike<number>,
+): boolean {
+  const fx = target.x - eye.x;
+  const fy = target.y - eye.y;
+  const flat = Math.hypot(fx, fy);
+  if (!(flat > 0)) return true;
+  // Over the ground: the view's axis and the eye's right.
+  const ax = fx / flat;
+  const ay = fy / flat;
+  const rx = ay;
+  const ry = -ax;
+  const half = (j: number, [end, side]: readonly [number, number]) => {
+    // (The side she shows: by the eye's bearing from her head.)
+    const bearing =
+      Math.atan2(eye.x - xs[j], eye.y - ys[j]) - headings[j] * RAD;
+    return (end + side * Math.abs(Math.sin(bearing))) / mPerKm;
+  };
+  const depthOf = (j: number) => (xs[j] - eye.x) * ax + (ys[j] - eye.y) * ay;
+  const acrossOf = (j: number) => (xs[j] - eye.x) * rx + (ys[j] - eye.y) * ry;
+  const her = depthOf(own);
+  if (!(her > 0)) return true;
+  const at = acrossOf(own) / her;
+  const wide = half(own, HULL_M) / her;
+  for (let j = 0; j < xs.length; j++) {
+    if (j === own) continue;
+    const depth = depthOf(j);
+    if (!(depth > 0) || depth >= her) continue;
+    if (Math.abs(acrossOf(j) / depth - at) < wide + half(j, SPREAD_M) / depth)
+      return true;
+  }
+  return false;
+}
+
+/**
+ * Where the card's eye stands for a ship (`own`) among the vessels (`xs`,
+ * `ys` world km, `headings` degrees) under a sun at `sunAzimuth`, her card's
+ * room `pan` metres to the right of her, on a frame `aspect` wide for its
+ * height: see `CardStand`. Written into `out`.
+ */
+export function cardStand(
+  truckM: number,
+  mPerKm: number,
+  pan: number,
+  aspect: number,
+  own: number,
+  xs: ArrayLike<number>,
+  ys: ArrayLike<number>,
+  headings: ArrayLike<number>,
+  sunAzimuth: number,
+  out: CardStand,
+): CardStand {
+  const heading = headings[own];
+  const quarters = quartersBySun(heading, sunAzimuth);
+  const eye = { x: 0, y: 0, z: 0 };
+  const target = { x: 0, y: 0, z: 0 };
+  const clearAt = (bearing: number, depression: number) => {
+    cardView(
+      xs[own],
+      ys[own],
+      heading,
+      truckM,
+      mPerKm,
+      bearing,
+      pan,
+      eye,
+      target,
+      depression,
+    );
+    return viewClearance(eye, target, aspect, mPerKm, own, xs, ys);
+  };
+  const take = (
+    bearing: number,
+    depression: number,
+    rule: CardStand["rule"],
+  ) => {
+    out.bearing = bearing;
+    out.depression = depression;
+    out.rule = rule;
+    return out;
+  };
+  // 0: a lit quarter, clear.
+  for (const quarter of quarters.slice(0, 2))
+    if (clearAt(quarter, CARD_DEPRESSION) >= CLEAR)
+      return take(quarter, CARD_DEPRESSION, 0);
+  // 1: from her lit side nearer her broadside, or higher, her hull not covered.
+  const open = (bearing: number, depression: number) =>
+    clearAt(bearing, depression) >= NEAR &&
+    !hullCovered(eye, target, mPerKm, own, xs, ys, headings);
+  // (Toward her broadside: 90° to starboard, 270° to port.)
+  const toward = (quarter: number, by: number) => {
+    const broadside = quarter < 180 ? 90 : 270;
+    return quarter + Math.sign(broadside - quarter) * by;
+  };
+  for (const depression of DEPRESSIONS)
+    for (const by of TOWARD)
+      for (const quarter of quarters.slice(0, 2))
+        if (open(toward(quarter, by), depression))
+          return take(toward(quarter, by), depression, 1);
+  // 2: a quarter of her shaded side.
+  for (const quarter of quarters.slice(2))
+    if (clearAt(quarter, CARD_DEPRESSION) >= CLEAR)
+      return take(quarter, CARD_DEPRESSION, 2);
+  for (const quarter of quarters.slice(2))
+    if (open(quarter, CARD_DEPRESSION))
+      return take(quarter, CARD_DEPRESSION, 2);
+  // 3: the clearest quarter.
+  let best = quarters[0];
+  let most = -1;
+  for (const quarter of quarters) {
+    const clear = clearAt(quarter, CARD_DEPRESSION);
+    if (clear > most) {
+      most = clear;
+      best = quarter;
+    }
+  }
+  return take(best, CARD_DEPRESSION, 3);
 }

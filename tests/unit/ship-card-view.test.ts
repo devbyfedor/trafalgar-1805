@@ -4,10 +4,13 @@ import {
   CARD_DEPRESSION,
   CARD_FOV,
   CARD_SHARE,
+  type CardStand,
   CLEAR,
   cardScale,
+  cardStand,
   cardView,
   EYE_CLEAR_M,
+  hullCovered,
   quartersBySun,
   viewClearance,
 } from "../../src/scenes/03-fleets/cards/view.ts";
@@ -149,5 +152,94 @@ describe("the card's view of a ship", () => {
     );
     // A ship well out of the frame to the side: clear.
     assert.equal(clear([at(-900, -900)]), Number.POSITIVE_INFINITY);
+  });
+});
+
+describe("where the card's eye stands (the owner's answer 3 of 28 November 2026)", () => {
+  // A ship at the chart's origin's side heading north, the sun at 160°: lit
+  // to starboard, her quarter nearer the sun 135°. Others by metres east and
+  // north of her, each heading north.
+  const at = (east: number, north: number): [number, number] => [
+    10 + east / M_PER_KM,
+    20 + north / M_PER_KM,
+  ];
+  const fleet = (others: [number, number][]) => ({
+    xs: [10, ...others.map((o) => o[0])],
+    ys: [20, ...others.map((o) => o[1])],
+    headings: [0, ...others.map(() => 0)],
+  });
+  const stand = (others: [number, number][]): CardStand => {
+    const { xs, ys, headings } = fleet(others);
+    return cardStand(62, M_PER_KM, 0, 16 / 9, 0, xs, ys, headings, 160, {
+      bearing: 0,
+      depression: 0,
+      rule: 3,
+    });
+  };
+  /** Is her hull covered as the stand's eye sees her among the others? */
+  const covered = (s: CardStand, others: [number, number][]) => {
+    const { xs, ys, headings } = fleet(others);
+    const eye = { x: 0, y: 0, z: 0 };
+    const target = { x: 0, y: 0, z: 0 };
+    cardView(10, 20, 0, 62, M_PER_KM, s.bearing, 0, eye, target, s.depression);
+    return hullCovered(eye, target, M_PER_KM, 0, xs, ys, headings);
+  };
+
+  test("alone, or with a clear lit quarter: the three-quarter view, six degrees up", () => {
+    assert.deepEqual(stand([]), { bearing: 135, depression: 6, rule: 0 });
+    // A ship far beyond her leaves the quarter clear.
+    assert.deepEqual(stand([at(-900, 900)]), {
+      bearing: 135,
+      depression: CARD_DEPRESSION,
+      rule: 0,
+    });
+    // One by the eye off that quarter (and out of the other quarter's
+    // frame): the other lit quarter.
+    assert.deepEqual(stand([at(200, -200)]), {
+      bearing: 45,
+      depression: 6,
+      rule: 0,
+    });
+  });
+
+  test("a neighbour in the frame that does not cover her hull: still from her lit side", () => {
+    // Abreast of her to starboard, some 150 m off, a little ahead and a
+    // little astern: in the frame of either lit quarter and nearer the eye
+    // than CLEAR allows, so no quarter is clear; but to the side of her.
+    const others = [at(150, 130), at(150, -130)];
+    const s = stand(others);
+    assert.equal(s.rule, 1);
+    assert.ok(s.bearing > 0 && s.bearing < 180, `lit side, not ${s.bearing}°`);
+    assert.equal(covered(s, others), false);
+    // A multiple of three degrees: her own-bearing drawings land on it.
+    assert.equal(s.bearing % 3, 0);
+    assert.ok(s.depression === 6 || s.depression === 10);
+  });
+
+  test("her hull is covered by a nearer vessel across it, not by one beyond her or to the side", () => {
+    const eye = { x: 0, y: 0, z: 0 };
+    const target = { x: 0, y: 0, z: 0 };
+    cardView(10, 20, 0, 62, M_PER_KM, 135, 0, eye, target);
+    const is = (others: [number, number][]) => {
+      const { xs, ys, headings } = fleet(others);
+      return hullCovered(eye, target, M_PER_KM, 0, xs, ys, headings);
+    };
+    assert.equal(is([]), false);
+    // Between the eye and her.
+    assert.equal(is([at(70, -70)]), true);
+    // Beyond her, right behind her.
+    assert.equal(is([at(-120, 120)]), false);
+    // Nearer the eye than she is, well to the side.
+    assert.equal(is([at(150, 100)]), false);
+  });
+
+  test("no view from her lit side with her hull uncovered: her shaded side", () => {
+    // A wall of ships close along her starboard side, from ahead to astern.
+    const others: [number, number][] = [];
+    for (let north = -260; north <= 260; north += 65)
+      others.push(at(95, north));
+    const s = stand(others);
+    assert.ok(s.rule >= 2, `rule ${s.rule}`);
+    assert.ok(s.bearing > 180, `her shaded side, not ${s.bearing}°`);
   });
 });

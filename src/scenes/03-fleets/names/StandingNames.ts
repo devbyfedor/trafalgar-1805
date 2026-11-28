@@ -68,13 +68,26 @@ import {
 
 /** A name's foot stands this far over her main truck, ems. */
 const OVER_EM = 0.35;
+/**
+ * And at least this far over the horizon, ems, where that lifts it no more
+ * than LIFT_MOST_EM: from a ship's height the mastheads of every ship stand
+ * at the horizon or just under it, with the far column's ships along it, so
+ * a name set a little over the horizon stands on the clear sky, over its
+ * own ship and on no other. Seen from higher up the horizon is far above
+ * the ships, and a name stays by her mastheads, on the sea.
+ */
+const SKY_EM = 0.45;
+const LIFT_MOST_EM = 2.5;
 /** A change's time, seconds (the label engine's MOVE_S). */
-const MOVE_S = 0.35;
+const MOVE_S = 0.2;
 const STEP_MAX_S = 0.1;
 /** The labels' own reading of an ink on its ground (`HeadLabels.ts`, READ_CONTRAST). */
 const READ_CONTRAST: readonly [number, number] = [4.6, 5.0];
 /** The frame's edge a name keeps clear of, CSS px (`HeadLabels.ts`, EDGE_PX). */
 const EDGE_PX = 10;
+/** A name's room passes from none to whole across this band of the product of its shares (`HeadLabels.ts`, ROOM_FROM and ROOM_TO). */
+const ROOM_FROM = 0.3;
+const ROOM_TO = 0.7;
 
 const smooth = (a: number, b: number, x: number): number => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -305,7 +318,13 @@ export class StandingNames implements NamesLayer {
       // Its foot's middle over her main truck, and its ink's box on screen:
       // facing the eye at her distance, an em shows as the engine's em.
       const emKm = (emPx * dist) / cssPerRadian;
-      const z = this.trucks[ship.index] + OVER_EM * emKm;
+      const base = this.trucks[ship.index] + OVER_EM * emKm;
+      const z =
+        base +
+        Math.min(
+          LIFT_MOST_EM * emKm,
+          Math.max(0, eye.z + SKY_EM * emKm - base),
+        );
       const v = this.v
         .set(sh.x, sh.y, z)
         .applyMatrix4(camera.matrixWorldInverse);
@@ -346,6 +365,9 @@ export class StandingNames implements NamesLayer {
         const y0 = this.box[b + 1];
         const x1 = this.box[b + 2];
         const y1 = this.box[b + 3];
+        // Its room, the product of every share below; decisively (the
+        // labels' own band): a name has its place or hasn't, but for a
+        // narrow band between, so none stands as a faint copy by another.
         // The frame's edge.
         const out = Math.max(
           EDGE_PX - x0,
@@ -353,34 +375,37 @@ export class StandingNames implements NamesLayer {
           EDGE_PX - y0,
           y1 - (H - EDGE_PX),
         );
-        want *= 1 - smooth(0, 6, out);
+        let room = 1 - smooth(0, 6, out);
         // What stands behind it: the sky, or the chart's colour where the
         // eye's sight through its foot (the darker end) meets the sea.
-        if (want > 0.001) want *= this.reads(frame, x0, x1, y1, W, H, inkL);
+        if (room > ROOM_FROM) room *= this.reads(frame, x0, x1, y1, W, H, inkL);
         // Every other vessel.
         const self = this.line[k].index;
-        for (let i = 0; want > 0.001 && i < this.ships.length; i++) {
+        for (let i = 0; room > ROOM_FROM && i < this.ships.length; i++) {
           if (i === self || Number.isNaN(hulls[4 * i])) continue;
-          want *= this.yields(x0, y0, x1, y1, hulls, 4 * i, 1);
+          room *= this.yields(x0, y0, x1, y1, hulls, 4 * i, 1);
         }
         // The chart's names, the scene's card and chapter marker.
         for (const screen of this.keepClear)
-          for (let j = 0; want > 0.001 && j < screen.count; j++) {
+          for (let j = 0; room > ROOM_FROM && j < screen.count; j++) {
             const weight = screen.weights[j];
             if (weight <= 0.001) continue;
             const q = screen.quads[j];
             if (Number.isNaN(q[0])) continue;
-            want *= this.yieldsQuad(x0, y0, x1, y1, q, weight);
+            room *= this.yieldsQuad(x0, y0, x1, y1, q, weight);
           }
-        // A nearer ship's name as far as it is to show; a farther one's as
-        // far as it still shows (so a name comes in as the other goes).
-        for (let o = 0; want > 0.001 && o < n; o++) {
+        // A nearer ship's name wholly, once it is to show at all; a farther
+        // one's as far as it still shows (so a name comes in as the other
+        // goes, and two never stand over each other by halves).
+        for (let o = 0; room > ROOM_FROM && o < n; o++) {
           const j = order[o];
           if (j === k || Number.isNaN(this.box[4 * j])) continue;
-          const weight = o < at ? this.want[j] : this.shown[j];
+          const weight =
+            o < at ? smooth(0.02, 0.25, this.want[j]) : this.shown[j];
           if (weight <= 0.001) continue;
-          want *= this.yields(x0, y0, x1, y1, this.box, 4 * j, weight);
+          room *= this.yields(x0, y0, x1, y1, this.box, 4 * j, weight);
         }
+        want *= smooth(ROOM_FROM, ROOM_TO, room);
       }
       this.want[k] = want;
       const was = this.shown[k];

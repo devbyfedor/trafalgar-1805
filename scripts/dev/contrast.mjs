@@ -65,7 +65,9 @@ const base = process.env.BASE ?? "http://127.0.0.1:3000";
 // (`__fleets.jump`), the drawings' queue waited for, and measured the same
 // way. The plan in ink's lettering, the admirals' names by their arrows
 // (stage B; `__fleets.plan().names`), is measured with the fleets' labels
-// and as they are, its rows named route:plan-<admiral>. QUERY=<a=b&c=d> adds
+// and as they are, its rows named route:plan-<admiral>; and the ships' names
+// in the review (`__fleets.shipNames().names`), route:name-<ship>, counted
+// apart as well ("ships' names below 4.5:1"). QUERY=<a=b&c=d> adds
 // to the page's address.
 const fleets = process.env.SCENE === "fleets";
 const ROOT = fleets ? "#fleets" : "#road";
@@ -263,6 +265,11 @@ for (const point of points) {
         ...n,
         id: `plan-${n.id}`,
       })),
+      // Scene 3's ships' names in the review.
+      ...(window.__fleets?.shipNames?.()?.names ?? []).map((n) => ({
+        ...n,
+        id: `name-${n.id}`,
+      })),
     ])
   ).filter((h) => h.opacity >= HIDDEN);
   let under = null;
@@ -270,6 +277,7 @@ for (const point of points) {
     await page.evaluate(() => {
       window.__road.hideRouteLabels(true);
       window.__fleets?.hidePlanNames?.(true);
+      window.__fleets?.hideShipNames?.(true);
     });
     await page.waitForTimeout(150);
     await hideText(true);
@@ -281,6 +289,7 @@ for (const point of points) {
     await page.evaluate(() => {
       window.__road.hideRouteLabels(false);
       window.__fleets?.hidePlanNames?.(false);
+      window.__fleets?.hideShipNames?.(false);
     });
   }
   let unseen = 0;
@@ -394,6 +403,13 @@ if (routes.length)
   console.log(
     `route labels below 4.5:1: ${routes.filter((r) => r.ratio < 4.5).length} of ${routes.length}; across a coast: ${routes.filter((r) => r.mixed).length}`,
   );
+const shipNames = rows.filter((r) => r.id.startsWith("route:name-"));
+if (shipNames.length) {
+  const sorted = shipNames.map((r) => r.ratio).sort((a, b) => a - b);
+  console.log(
+    `ships' names below 4.5:1: ${shipNames.filter((r) => r.ratio < 4.5).length} of ${shipNames.length} (the least ${sorted[0].toFixed(2)}, the median ${sorted[Math.floor(sorted.length / 2)].toFixed(2)}); readable ones (0.5 or more) below 4.5:1: ${shipNames.filter((r) => r.ratio < 4.5 && r.opacity >= 0.5).length} of ${shipNames.filter((r) => r.opacity >= 0.5).length}`,
+  );
+}
 const painted = rows.filter((r) => r.phase);
 if (painted.length)
   console.log(

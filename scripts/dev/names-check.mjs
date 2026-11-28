@@ -86,13 +86,6 @@ const got = await page.evaluate(
   ({ mode, from, to, step, SPEED, FPS }) => {
     const f = window.__fleets;
     if (!f.shipNames?.()) return null;
-    const caps = {};
-    for (const c of f.closeUps().list) caps[c.ship] = c.id;
-    const captionAt = (id) => {
-      // The caption's own stretch, as the scene's timeline has it (beats.ts).
-      const el = document.querySelector(`#fleets [data-caption=${id}]`);
-      return el ? Number(getComputedStyle(el).opacity) : 0;
-    };
     const frames = [];
     const take = (s) => {
       const n = f.shipNames();
@@ -107,6 +100,9 @@ const got = await page.evaluate(
         })),
         hulls: n.hulls,
         text: n.text,
+        // (How much of each name the layer asked for: her ship in the frame
+        // and large enough to be named, whatever then had room.)
+        asked: n.asked.map((a) => a.asked),
       });
     };
     f.hold(true);
@@ -136,7 +132,6 @@ const got = await page.evaluate(
     return {
       lie: f.shipNames().lie,
       ids: f.shipNames().asked.map((a) => a.id),
-      caps,
       frames,
       view: [window.innerWidth, window.innerHeight],
     };
@@ -281,14 +276,18 @@ const note = (kind, gap, s, what) => {
 };
 let named = 0;
 let most = { n: 0, s: 0 };
-const run = new Map(ids.map((id) => [id, { now: 0, best: 0, at: 0, seen: 0 }]));
+const run = new Map(
+  ids.map((id) => [id, { now: 0, best: 0, at: 0, seen: 0, asked: 0 }]),
+);
 for (const fr of frames) {
   const names = fr.names.filter((n) => n.opacity >= SHOWN);
   if (names.length) named++;
   if (names.length > most.n) most = { n: names.length, s: fr.s };
   for (const n of names) {
+    // (A standing name is over her own mastheads, within her own box as
+    // the names' rule draws it, a quarter over her truck.)
     for (const hull of fr.hulls)
-      if (hull.box.length)
+      if (hull.box.length && !(got.lie === "upright" && hull.id === n.id))
         note(
           "a name and a ship",
           apart(n.quad, rect(hull.box)),
@@ -344,7 +343,9 @@ for (const fr of frames) {
       )
         readable.add(n.id);
     }
+    let k = 0;
     for (const [id, r] of run) {
+      if (fr.asked[k++] >= READABLE) r.asked++;
       if (fr.names.some((n) => n.id === id && n.opacity >= READABLE)) r.seen++;
       if (readable.has(id)) {
         r.now++;
@@ -388,9 +389,22 @@ if (mode === "pass") {
       .join(", ")}`,
   );
   console.log(
-    `  not read (the longest readable run, s; frames lettered at 0.5 or more): ${short
-      .map(([id, r]) => `${id} ${(r.best / FPS).toFixed(2)}/${r.seen}`)
+    `  not read (the longest readable run, s / the time lettered at 0.5 or more, s / the time her ship is in the frame and large enough to be named, s): ${short
+      .map(
+        ([id, r]) =>
+          `${id} ${(r.best / FPS).toFixed(2)}/${(r.seen / FPS).toFixed(2)}/${(r.asked / FPS).toFixed(2)}`,
+      )
       .join(", ")}`,
+  );
+  const never = [...run].filter(([, r]) => r.asked === 0).map(([id]) => id);
+  const brief = [...run]
+    .filter(([, r]) => r.asked > 0 && r.asked < need)
+    .map(([id]) => id);
+  console.log(
+    `  never in the frame at a size to be named: ${never.length} (${never.join(", ")})`,
+  );
+  console.log(
+    `  in the frame at such a size for under ${NEED} s: ${brief.length} (${brief.join(", ")})`,
   );
   fail = short.length > 0;
 } else fail = rows.length > 0;

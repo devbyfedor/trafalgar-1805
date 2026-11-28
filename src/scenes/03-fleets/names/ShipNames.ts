@@ -98,14 +98,14 @@ export interface NamesLayer extends ChartLayer {
 /** How much of its own height a name shows, lying on the sea, where the stretch can give it (the fleets' labels in the plan show about half). */
 const SHOW = 0.75;
 /** The most a name is drawn out on the chart. */
-const RISE_MOST = 16;
+const RISE_MOST = 28;
 /**
  * A ship is named while her main truck stands this many ems tall on
  * screen or more, coming in across the band (an em is 13 CSS px at
  * 1280×720: about 28 to 36 px): a name beside a ship smaller than its own
  * letters names nothing.
  */
-export const NAMED_FROM_EM: readonly [number, number] = [2.2, 2.8];
+export const NAMED_FROM_EM: readonly [number, number] = [1.3, 1.8];
 /** A ship's foot this far outside the frame, CSS px, and her name is gone (in from the frame's edge). */
 export const OUT_PX = 40;
 /**

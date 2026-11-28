@@ -66,7 +66,8 @@ for (const p of points) {
   // so both are timed at the same clock: GPU and CPU p95 with and without.
   // Two names are switched by their layers' own flags, as they show and
   // hide themselves each frame: engraved-sea, and plan (the plan in ink and
-  // its names, their work skipped as well as their drawing).
+  // its names, their work skipped as well as their drawing), and names (the
+  // ships' names in the review, the same way).
   const ab = [];
   for (const name of (process.env.AB ?? "").split(",").filter(Boolean)) {
     const t = await page.evaluate(

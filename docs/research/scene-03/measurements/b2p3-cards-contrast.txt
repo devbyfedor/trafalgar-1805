@@ -1,0 +1,324 @@
+Session 72 (B2 part 3): the contrast with a card open (SCENE=fleets scripts/dev/contrast.mjs 11 with QUERY=card=<id>&leaf=<dress> on the served production build, at the four sizes: the three samples as plates, the Victory and the longest card, the Príncipe de Asturias's, as cartouches). The rows: the card's own (card:name, card:rate, card:lines, each paragraph, card:close: its dark ink against the dark end of the leaf under each line), the chapter marker in the card's view, and the ships' names lettered there (route:name-<ship>); the caption and the date line are out and are not rows.
+
+OK: http://127.0.0.1:4180 serves build GlWHWpDiTDkr-vNN__RXG, made from db736a7 (source ba18d01bcd19, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to b7953e6 since, with the same source; pid 19120: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+== 1280x720@1.5 card=victory&leaf=plate
+     11.00  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+below 4.5:1: 0 of 9
+exit 0
+== 1280x720@1.5 card=santisima-trinidad&leaf=plate
+     11.00  route:name-san-agustin 9.65  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  route:name-san-agustin       9.65 at 11.00 "San Agustín"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.65, the median 9.65); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 9
+exit 0
+== 1280x720@1.5 card=redoutable&leaf=plate
+     11.00  route:name-neptuno 9.87@0.99  route:name-formidable 9.91@0.99  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  route:name-neptuno           9.87 at 11.00 (opacity 0.99) "Neptuno"
+  route:name-formidable        9.91 at 11.00 (opacity 0.99) "Formidable"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 2; across a coast: 0
+ships' names below 4.5:1: 0 of 2 (the least 9.87, the median 9.91); readable ones (0.5 or more) below 4.5:1: 0 of 2
+below 4.5:1: 0 of 10
+exit 0
+== 1280x720@1.5 card=victory&leaf=cartouche
+     11.00  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+below 4.5:1: 0 of 9
+exit 0
+== 1280x720@1.5 card=principe-de-asturias&leaf=cartouche
+     11.00  route:name-argonaute 9.87  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  route:name-argonaute         9.87 at 11.00 "Argonaute"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.87, the median 9.87); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 10
+exit 0
+== 1920x1080@1 card=victory&leaf=plate
+     11.00  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+below 4.5:1: 0 of 9
+exit 0
+== 1920x1080@1 card=santisima-trinidad&leaf=plate
+     11.00  route:name-san-agustin 9.65  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  route:name-san-agustin       9.65 at 11.00 "San Agustín"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.65, the median 9.65); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 9
+exit 0
+== 1920x1080@1 card=redoutable&leaf=plate
+     11.00  route:name-neptuno 9.89@0.99  route:name-formidable 9.91@0.99  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  route:name-neptuno           9.89 at 11.00 (opacity 0.99) "Neptuno"
+  route:name-formidable        9.91 at 11.00 (opacity 0.99) "Formidable"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 2; across a coast: 0
+ships' names below 4.5:1: 0 of 2 (the least 9.89, the median 9.91); readable ones (0.5 or more) below 4.5:1: 0 of 2
+below 4.5:1: 0 of 10
+exit 0
+== 1920x1080@1 card=victory&leaf=cartouche
+     11.00  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+below 4.5:1: 0 of 9
+exit 0
+== 1920x1080@1 card=principe-de-asturias&leaf=cartouche
+     11.00  route:name-argonaute 9.87  chapter 5.77  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.77 at 11.00
+  route:name-argonaute         9.87 at 11.00 "Argonaute"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.87, the median 9.87); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 10
+exit 0
+== 2560x1440@1 card=victory&leaf=plate
+     11.00  chapter 5.79  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.79 at 11.00
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+below 4.5:1: 0 of 9
+exit 0
+== 2560x1440@1 card=santisima-trinidad&leaf=plate
+     11.00  route:name-san-agustin 9.74  chapter 5.79  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.79 at 11.00
+  route:name-san-agustin       9.74 at 11.00 "San Agustín"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.74, the median 9.74); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 9
+exit 0
+== 2560x1440@1 card=redoutable&leaf=plate
+     11.00  route:name-neptuno 9.98@0.99  route:name-formidable 10.00@0.99  chapter 5.79  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.79 at 11.00
+  route:name-neptuno           9.98 at 11.00 (opacity 0.99) "Neptuno"
+  route:name-formidable        10.00 at 11.00 (opacity 0.99) "Formidable"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 2; across a coast: 0
+ships' names below 4.5:1: 0 of 2 (the least 9.98, the median 10.00); readable ones (0.5 or more) below 4.5:1: 0 of 2
+below 4.5:1: 0 of 10
+exit 0
+== 2560x1440@1 card=victory&leaf=cartouche
+     11.00  chapter 5.79  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.79 at 11.00
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+below 4.5:1: 0 of 9
+exit 0
+== 2560x1440@1 card=principe-de-asturias&leaf=cartouche
+     11.00  route:name-argonaute 9.98  chapter 5.79  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.79 at 11.00
+  route:name-argonaute         9.98 at 11.00 "Argonaute"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.98, the median 9.98); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 10
+exit 0
+== 3440x1440@1 card=victory&leaf=plate
+     11.00  route:name-neptune-gb 8.71  chapter 5.53  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.53 at 11.00
+  route:name-neptune-gb        8.71 at 11.00 "Neptune"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 8.71, the median 8.71); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 10
+exit 0
+== 3440x1440@1 card=santisima-trinidad&leaf=plate
+     11.00  route:name-san-agustin 9.74  route:name-san-leandro 10.23@0.98  chapter 5.53  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.53 at 11.00
+  route:name-san-agustin       9.74 at 11.00 "San Agustín"
+  route:name-san-leandro       10.23 at 11.00 (opacity 0.98) "San Leandro"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 2; across a coast: 0
+ships' names below 4.5:1: 0 of 2 (the least 9.74, the median 10.23); readable ones (0.5 or more) below 4.5:1: 0 of 2
+below 4.5:1: 0 of 10
+exit 0
+== 3440x1440@1 card=redoutable&leaf=plate
+     11.00  route:name-neptuno 9.98@0.99  route:name-formidable 10.00@0.99  route:name-rayo 9.54  chapter 5.53  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.53 at 11.00
+  route:name-rayo              9.54 at 11.00 "Rayo"
+  route:name-neptuno           9.98 at 11.00 (opacity 0.99) "Neptuno"
+  route:name-formidable        10.00 at 11.00 (opacity 0.99) "Formidable"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 3; across a coast: 0
+ships' names below 4.5:1: 0 of 3 (the least 9.54, the median 9.98); readable ones (0.5 or more) below 4.5:1: 0 of 3
+below 4.5:1: 0 of 11
+exit 0
+== 3440x1440@1 card=victory&leaf=cartouche
+     11.00  route:name-neptune-gb 8.71  chapter 5.53  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.53 at 11.00
+  route:name-neptune-gb        8.71 at 11.00 "Neptune"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 8.71, the median 8.71); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 10
+exit 0
+== 3440x1440@1 card=principe-de-asturias&leaf=cartouche
+     11.00  route:name-swiftsure-fr 10.10@0.99  route:name-argonaute 9.98  chapter 5.53  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  chapter                      5.53 at 11.00
+  route:name-argonaute         9.98 at 11.00 "Argonaute"
+  route:name-swiftsure-fr      10.10 at 11.00 (opacity 0.99) "Swiftsure"
+  card:name                    11.91 at 11.00
+  card:rate                    11.91 at 11.00
+  card:lines                   11.91 at 11.00
+  card:battle                  11.91 at 11.00
+  card:storm                   11.91 at 11.00
+  card:after                   11.91 at 11.00
+  card:doubt                   11.91 at 11.00
+  card:close                   11.91 at 11.00
+route labels below 4.5:1: 0 of 2; across a coast: 0
+ships' names below 4.5:1: 0 of 2 (the least 9.98, the median 10.10); readable ones (0.5 or more) below 4.5:1: 0 of 2
+below 4.5:1: 0 of 11
+exit 0

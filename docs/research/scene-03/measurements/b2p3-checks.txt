@@ -1,0 +1,23 @@
+Session 72 (B2 part 3): the lint, the type check, every unit test and the public build (npm run lint, npm run typecheck, npm run test:unit on the session's last commit of code and scripts; npm run build's stamp on the last commit of the site's code, the build every check of this part was run on).
+
+﻿commit: b7953e6 cards-all.mjs: a leaf nearer its ship than 1.5 of its ems or f
+the public build (npm run build, on db736a7, the last commit of the site's code): build stamp: GlWHWpDiTDkr-vNN__RXG from db736a7, source ba18d01bcd19, without the lab pages
+=== npm run lint
+
+Checked 470 files in 659ms. No fixes applied.
+Found 2 infos.
+exit 0
+=== npm run typecheck
+
+Generating route types...
+✓ Types generated successfully
+exit 0
+=== npm run test:unit
+ℹ tests 89
+ℹ suites 23
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+exit 0

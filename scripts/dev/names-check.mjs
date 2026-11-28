@@ -1,6 +1,7 @@
 // Scene 3's ships' names in the review (stage B, B2): do they lie on a ship,
-// on each other or on the scene's text, and is each of the 60 ships of the
-// line named readably on a reader's pass? (Development only, not part of the
+// on each other or on the scene's text, at rest and on a reader's scroll; do
+// they jerk or blink on a scroll; and how many of the 60 ships of the line
+// does a reader who stops find named? (Development only, not part of the
 // site or the tests.)
 //   node scripts/dev/names-check.mjs rest [from..to:step]
 //   node scripts/dev/names-check.mjs pass [from..to]
@@ -11,28 +12,35 @@
 //
 // `rest` (screens 9.4 to 16.4 every 0.02 without arguments): each frame as it
 // settles (the names' clock run out: every change made at once). Every name
-// that shows (0.05 or more) against every vessel's box as the names' own
-// rule boxes her (`ShipNames`, HULL_*), against every other name, and
+// that shows (SHOWN, 0.05, or more) against every other vessel's box as the
+// names' own rule boxes her (`ShipNames`, HULL_*; a name stands over her own
+// mastheads, in her own box), against every other name that shows, and
 // against the scene's text boxes (its card, which holds the date line and
 // every caption, and its chapter marker): a gap of 0 or less is one thing
-// lying on another; each is listed and the run exits 1. It prints as well
-// how many of the 60 ships are named readably (as `pass` reads it) in one
-// settled frame at least: what a reader who stops finds. And no name twice:
-// a close-up's own ship named on the chart (0.5 or more) while her caption
-// shows (0.05 or more).
+// lying on another; each is listed and the run exits 1. And no name twice:
+// a close-up's own ship named (READABLE, 0.5, or more) while her caption
+// shows (0.05 or more). It prints how many of the 60 ships are named
+// readably (READABLE or more, the contrast check's "readable", and wholly
+// in the frame) in one settled frame at least: what a reader who stops on
+// the passes finds (the owner's measure of 28 November 2026); and for each
+// ship never so named, why: never asked for (her ship never in the frame at
+// a size to be named), or what took her name's room in the frames she was
+// asked for (the layer's own reason, `__fleets.shipNames().asked[].why`).
 //
-// `pass` (9.4 to 16.4 without arguments): a reader's scroll at SPEED px a
-// second (300), a frame a sixtieth of a second, the names' clock held to
-// that. For each of the 60 ships the longest unbroken time her name is
-// readable: it shows 0.5 or more (the contrast check's "readable"), stands
-// tall enough (TALL: half its letters' own height or more across its line,
-// the label engine's READ_TALL), its line within LEVEL degrees of level and
-// its letters within LEAN degrees of upright on screen (lettering lying on
-// the sea leans as the eye leaves the bearing it was laid for), and it lies
-// within the frame. Lists the ships read for less than NEED seconds (0.5)
-// and exits 1 if there are any. The same things lying on one another are
-// counted on the way (a move's crossfade is in these frames), for the
-// record: they do not fail the pass.
+// `pass` (9.4 to 16.4 without arguments; DIR=back from the range's end to
+// its start): a reader's scroll at SPEED px a second (300), a frame a
+// sixtieth of a second, the names' clock held to that. The same things
+// lying on one another, frame by frame; a name at OVER (0.5) or more lying
+// on a ship, on the scene's text or on another name that shows at all fails
+// the pass (the owner's order: none at 0.5 or more), the rest are counted.
+// And each name's strength frame to frame, as `label-flicker.mjs` reads the
+// fleets' labels: a jerk is a change of more than JUMP (0.25) in a frame
+// (fails the pass); a blink, from 0.5 or more down under DIP (0.25) and back
+// to 0.5 within BLINK seconds (0.5); a flash, up from under DIP to 0.5 or
+// more and back under DIP within that. Each blink and flash is listed with
+// the layer's reason at its turn, to be explained; they do not fail the
+// pass. It prints, for the record, how long each ship is named readably,
+// unbroken.
 // Needs a server with the production build: BASE (http://127.0.0.1:4180), W,
 // H, S (1280, 720, 1.5); JSON=<file> writes every row.
 import { writeFile } from "node:fs/promises";
@@ -46,12 +54,13 @@ const width = Number(process.env.W ?? 1280);
 const height = Number(process.env.H ?? 720);
 const scale = Number(process.env.S ?? 1.5);
 const SPEED = Number(process.env.SPEED ?? 300);
-const NEED = 0.5;
+const back = process.env.DIR === "back";
 const SHOWN = 0.05;
 const READABLE = 0.5;
-const TALL = 0.5;
-const LEVEL = 20;
-const LEAN = 20;
+const OVER = 0.5;
+const JUMP = 0.25;
+const DIP = 0.25;
+const BLINK = 0.5;
 const FPS = 60;
 const range = (process.argv[3] ?? "9.4..16.4:0.02").match(
   /^([\d.]+)\.\.([\d.]+)(?::([\d.]+))?$/,
@@ -76,14 +85,15 @@ await page.waitForFunction(
 );
 const html = await (await fetch(`${base}/`)).text();
 const build = html.match(/\\?"b\\?":\\?"([A-Za-z0-9_-]{6,64})\\?"/)?.[1] ?? "?";
-await page.evaluate((q) => window.__fleets.jump(q), from / 18);
+const start = mode === "pass" && back ? to : from;
+await page.evaluate((q) => window.__fleets.jump(q), start / 18);
 await page.waitForFunction(() => window.__fleets.state().made, null, {
   timeout: 120_000,
 });
 await page.waitForTimeout(1500);
 
 const got = await page.evaluate(
-  ({ mode, from, to, step, SPEED, FPS }) => {
+  ({ mode, from, to, step, SPEED, FPS, back }) => {
     const f = window.__fleets;
     if (!f.shipNames?.()) return null;
     const frames = [];
@@ -95,14 +105,15 @@ const got = await page.evaluate(
           id: x.id,
           text: x.text,
           opacity: x.opacity,
-          emPx: x.emPx,
           quad: x.quad,
         })),
         hulls: n.hulls,
         text: n.text,
         // (How much of each name the layer asked for: her ship in the frame
-        // and large enough to be named, whatever then had room.)
+        // and large enough to be named, whatever then had room; and why it
+        // shows less.)
         asked: n.asked.map((a) => a.asked),
+        why: n.asked.map((a) => a.why ?? ""),
       });
     };
     f.hold(true);
@@ -120,8 +131,11 @@ const got = await page.evaluate(
       } else {
         f.shipNamesClock(1 / FPS);
         const ds = SPEED / FPS / window.innerHeight;
-        for (let k = 0; k < FPS; k++) f.frameAt(from);
-        for (let s = from; s <= to + 1e-9; s += ds) {
+        const a = back ? to : from;
+        const b = back ? from : to;
+        const dir = back ? -1 : 1;
+        for (let k = 0; k < FPS; k++) f.frameAt(a);
+        for (let s = a; (b - s) * dir > -1e-9; s += dir * ds) {
           f.frameAt(s);
           take(s);
         }
@@ -136,7 +150,7 @@ const got = await page.evaluate(
       view: [window.innerWidth, window.innerHeight],
     };
   },
-  { mode, from, to, step, SPEED, FPS },
+  { mode, from, to, step, SPEED, FPS, back },
 );
 // The close-ups' captions' stretches (the page's own): where each shows.
 const captions = await page.evaluate(() => {
@@ -239,66 +253,45 @@ function apart(a, b) {
 }
 const rect = ([x0, y0, x1, y1]) => [x0, y0, x1, y0, x1, y1, x0, y1];
 
-/**
- * How a name's outline stands on screen (its corners in order: its line's
- * left and right ends, then the letters' heads right and left): the height
- * across its line as a share of its letters' own (the engine's READ_TALL;
- * a name's ink is about 1.05 em from its descenders to its ascenders), its
- * line's slope against level and its letters' lean against upright, degrees.
- */
-function standing(n) {
-  const q = n.quad;
-  const bx = q[2] - q[0];
-  const by = q[3] - q[1];
-  const mx = 0.5 * (q[6] - q[0] + q[4] - q[2]);
-  const my = 0.5 * (q[7] - q[1] + q[5] - q[3]);
-  const b = Math.hypot(bx, by);
-  const across = b > 1e-6 ? Math.abs(bx * my - by * mx) / b : 0;
-  // (Level: the line's slope whichever way it runs. Upright: the letters'
-  // heads straight above their feet across the line.)
-  const level = Math.abs(
-    (Math.atan2(by, Math.abs(bx) > 1e-9 ? Math.abs(bx) : 1e-9) * 180) / Math.PI,
-  );
-  const along = b > 1e-6 ? (mx * bx + my * by) / b : 0;
-  const lean = (Math.atan2(Math.abs(along), across || 1e-9) * 180) / Math.PI;
-  return { across, level, lean, reversed: bx < 0 };
-}
-const INK_EM = 1.05;
-
 const { frames, ids } = got;
 const [vw, vh] = got.view;
+const index = new Map(ids.map((id, k) => [id, k]));
+const textOf = new Map();
+for (const fr of frames) for (const n of fr.names) textOf.set(n.id, n.text);
+const nameOf = (id) => textOf.get(id) ?? id;
 const rows = [];
 const least = new Map();
-const note = (kind, gap, s, what, both = true) => {
+/** One thing lying on another: `over` when the name lies on it at OVER or more (a pass's failure). */
+const note = (kind, gap, s, what, over) => {
   const was = least.get(kind);
   if (!was || gap < was.gap) least.set(kind, { gap, s, what });
-  if (gap <= 0) rows.push({ s, kind, gap, what, both });
+  if (gap <= 0) rows.push({ s, kind, gap, what, over });
 };
 let named = 0;
 let most = { n: 0, s: 0 };
-/** The ships named readably in one frame at least. */
-const everRead = new Set();
-/** Of every name lettered at 0.5 or more, frame by frame: its letters' lean, its line's slope, and its height across its line as a share of its letters' own. */
-const leans = [];
-const levels = [];
-const talls = [];
-const run = new Map(
-  ids.map((id) => [id, { now: 0, best: 0, at: 0, seen: 0, asked: 0 }]),
-);
+/** The ships named readably in one frame at least, and the first screen each was. */
+const everRead = new Map();
+/** Per ship: the most she was asked for, and her name's reasons in the frames she was asked for at READABLE or more and not named readably. */
+const askedMost = new Map(ids.map((id) => [id, 0]));
+const reasons = new Map(ids.map((id) => [id, new Map()]));
+const run = new Map(ids.map((id) => [id, { now: 0, best: 0, at: 0 }]));
+const series = new Map(ids.map((id) => [id, []]));
 for (const fr of frames) {
   const names = fr.names.filter((n) => n.opacity >= SHOWN);
   if (names.length) named++;
   if (names.length > most.n) most = { n: names.length, s: fr.s };
   for (const n of names) {
-    // (A standing name is over her own mastheads, within her own box as
-    // the names' rule draws it, a quarter over her truck.)
+    const over = n.opacity >= OVER;
+    // (A name stands over her own mastheads, within her own box as the
+    // names' rule draws it: her own ship is not counted.)
     for (const hull of fr.hulls)
       if (hull.box.length && hull.id !== n.id)
         note(
           "a name and a ship",
           apart(n.quad, rect(hull.box)),
           fr.s,
-          `${n.text} / ${hull.id}`,
+          `${n.text} ${n.opacity.toFixed(2)} / ${hull.id}`,
+          over,
         );
     for (const t of fr.text)
       if (!Number.isNaN(t[0]))
@@ -306,19 +299,20 @@ for (const fr of frames) {
           "a name and the scene's text",
           apart(n.quad, t),
           fr.s,
-          `${n.text} / text`,
+          `${n.text} ${n.opacity.toFixed(2)} / text`,
+          over,
         );
     for (const other of names)
-      if (other !== n && other.id !== n.id)
+      if (other.id > n.id)
         note(
           "a name and a name",
           apart(n.quad, other.quad),
           fr.s,
           `${n.text} ${n.opacity.toFixed(2)} / ${other.text} ${other.opacity.toFixed(2)}`,
-          n.opacity >= READABLE && other.opacity >= READABLE,
+          over || other.opacity >= OVER,
         );
   }
-  // No name twice: a close-up's own ship named on the chart while her caption shows.
+  // No name twice: a close-up's own ship named while her caption shows.
   for (const n of fr.names) {
     const cap = captions[n.id];
     if (cap && n.opacity >= READABLE && captionShows(cap, fr.s) >= SHOWN)
@@ -327,50 +321,52 @@ for (const fr of frames) {
         kind: "a name twice",
         gap: 0,
         what: `${n.text} ${n.opacity.toFixed(2)} / the caption "${cap}" ${captionShows(cap, fr.s).toFixed(2)}`,
+        over: true,
       });
   }
-  {
-    const readable = new Set();
-    for (const n of fr.names) {
-      if (n.opacity < READABLE) continue;
-      const st = standing(n);
-      leans.push(st.lean);
-      levels.push(st.reversed ? 180 - st.level : st.level);
-      talls.push(st.across / (INK_EM * n.emPx));
-      const xs = n.quad.filter((_, i) => i % 2 === 0);
-      const ys = n.quad.filter((_, i) => i % 2 === 1);
-      const inFrame =
-        Math.min(...xs) >= 0 &&
-        Math.max(...xs) <= vw &&
-        Math.min(...ys) >= 0 &&
-        Math.max(...ys) <= vh;
-      if (
-        st.across >= TALL * INK_EM * n.emPx * 0.95 &&
-        st.level <= LEVEL &&
-        st.lean <= LEAN &&
-        !st.reversed &&
-        inFrame
-      )
-        readable.add(n.id);
+  const readable = new Set();
+  const strength = new Map();
+  for (const n of fr.names) {
+    strength.set(n.id, n.opacity);
+    if (n.opacity < READABLE) continue;
+    const xs = n.quad.filter((_, i) => i % 2 === 0);
+    const ys = n.quad.filter((_, i) => i % 2 === 1);
+    if (
+      Math.min(...xs) >= 0 &&
+      Math.max(...xs) <= vw &&
+      Math.min(...ys) >= 0 &&
+      Math.max(...ys) <= vh
+    )
+      readable.add(n.id);
+  }
+  for (const id of readable) if (!everRead.has(id)) everRead.set(id, fr.s);
+  for (const id of ids) {
+    const k = index.get(id);
+    const asked = fr.asked[k];
+    if (asked > askedMost.get(id)) askedMost.set(id, asked);
+    if (asked >= READABLE && !readable.has(id)) {
+      const why = fr.why[k] || "shown under 0.5 or partly out of the frame";
+      const m = reasons.get(id);
+      m.set(why, (m.get(why) ?? 0) + 1);
     }
-    for (const id of readable) everRead.add(id);
-    let k = 0;
-    for (const [id, r] of run) {
-      if (fr.asked[k++] >= READABLE) r.asked++;
-      if (fr.names.some((n) => n.id === id && n.opacity >= READABLE)) r.seen++;
-      if (readable.has(id)) {
-        r.now++;
-        if (r.now > r.best) {
-          r.best = r.now;
-          r.at = fr.s;
-        }
-      } else r.now = 0;
-    }
+    series.get(id).push({ o: strength.get(id) ?? 0, why: fr.why[k], s: fr.s });
+    const r = run.get(id);
+    if (readable.has(id)) {
+      r.now++;
+      if (r.now > r.best) {
+        r.best = r.now;
+        r.at = fr.s;
+      }
+    } else r.now = 0;
   }
 }
 
+const label =
+  mode === "pass"
+    ? `pass at ${SPEED} px/s ${back ? "back" : "forward"}`
+    : "rest";
 console.log(
-  `${build} ${width}x${height} at ${scale}, ${mode}: ${frames.length} frames (screens ${from} to ${to}), a name in ${named}, the most at once ${most.n} (at ${most.s.toFixed(2)})`,
+  `${build} ${width}x${height} at ${scale}, ${label}: ${frames.length} frames (screens ${back && mode === "pass" ? `${to} to ${from}` : `${from} to ${to}`}), a name in ${named}, the most at once ${most.n} (at ${most.s.toFixed(2)})`,
 );
 for (const [kind, { gap, s, what }] of [...least].sort(
   (a, b) => a[1].gap - b[1].gap,
@@ -378,71 +374,121 @@ for (const [kind, { gap, s, what }] of [...least].sort(
   console.log(
     `  ${kind.padEnd(28)} least gap ${gap.toFixed(1)} px at ${s.toFixed(3)} (${what})`,
   );
-const shownRows = rows.slice(0, 40);
+const failing = mode === "rest" ? rows : rows.filter((r) => r.over);
+const shownRows = failing.slice(0, 40);
 for (const r of shownRows)
   console.log(
     `  ON: ${r.kind} at ${r.s.toFixed(3)}: ${r.what} (${r.gap.toFixed(1)} px)`,
   );
-if (rows.length > shownRows.length)
-  console.log(`  ... and ${rows.length - shownRows.length} more`);
+if (failing.length > shownRows.length)
+  console.log(`  ... and ${failing.length - shownRows.length} more`);
 console.log(
-  `things lying on one another: ${rows.length} (a name on a name with both at ${READABLE} or more: ${rows.filter((r) => r.kind === "a name and a name" && r.both).length})`,
+  `things lying on one another: ${rows.length} name-frames (a name at ${SHOWN} or more); with a name at ${OVER} or more: ${rows.filter((r) => r.over).length} (on a ship ${rows.filter((r) => r.over && r.kind === "a name and a ship").length}, on a name ${rows.filter((r) => r.over && r.kind === "a name and a name").length}, on the text ${rows.filter((r) => r.over && r.kind === "a name and the scene's text").length}, a name twice ${rows.filter((r) => r.kind === "a name twice").length})`,
 );
-if (leans.length) {
-  const q = (v, p) =>
-    [...v].sort((a, b) => a - b)[
-      Math.min(v.length - 1, Math.floor(p * v.length))
-    ];
-  const three = (v, d) =>
-    `${q(v, 0.05).toFixed(d)} / ${q(v, 0.5).toFixed(d)} / ${q(v, 0.95).toFixed(d)}`;
-  console.log(
-    `names lettered at ${READABLE} or more, ${leans.length} name-frames (the 5th centile / the median / the 95th): the letters' lean ${three(leans, 0)} degrees (readable to ${LEAN}), the line's slope ${three(levels, 0)} degrees (to ${LEVEL}), the height shown ${three(talls, 2)} of the letters' own (from ${TALL})`,
-  );
-}
-let fail = false;
+let fail = failing.length > 0;
 if (mode === "pass") {
-  const need = Math.round(NEED * FPS);
-  const short = [...run].filter(([, r]) => r.best < need);
+  let jerks = 0;
+  let blinks = 0;
+  let flashes = 0;
+  const span = Math.round(BLINK * FPS);
+  const at = (p) => `${p.s.toFixed(3)}`;
+  const out = [];
+  for (const id of ids) {
+    const sr = series.get(id);
+    const o = sr.map((p) => p.o);
+    for (let k = 1; k < o.length; k++) {
+      if (Math.abs(o[k] - o[k - 1]) > JUMP) {
+        jerks++;
+        out.push(
+          `  jerk: ${nameOf(id)} at ${at(sr[k])}: ${o[k - 1].toFixed(2)} -> ${o[k].toFixed(2)} (${sr[k].why || sr[k - 1].why || "-"})`,
+        );
+      }
+      if (o[k - 1] >= 0.5 && o[k] < 0.5) {
+        let low = o[k];
+        for (let j = k; j < Math.min(o.length, k + span); j++) {
+          low = Math.min(low, o[j]);
+          if (o[j] >= 0.5) {
+            if (low < DIP) {
+              blinks++;
+              // (The reason as it began to go: the frames before it fell under half.)
+              let w = k;
+              while (w > 0 && o[w - 1] > o[w]) w--;
+              out.push(
+                `  blink: ${nameOf(id)} at ${at(sr[k])}: down to ${low.toFixed(2)} for ${((j - k) / FPS).toFixed(2)} s (${sr[w].why || sr[k].why || "asked for less"})`,
+              );
+            }
+            break;
+          }
+        }
+      }
+      if (o[k - 1] < DIP && o[k] >= DIP) {
+        let high = o[k];
+        for (let j = k; j < Math.min(o.length, k + span); j++) {
+          high = Math.max(high, o[j]);
+          if (o[j] < DIP) {
+            if (high >= 0.5) {
+              flashes++;
+              let w = j;
+              while (w > k && o[w - 1] > o[w]) w--;
+              out.push(
+                `  flash: ${nameOf(id)} at ${at(sr[k])}: up to ${high.toFixed(2)} for ${((j - k) / FPS).toFixed(2)} s (${sr[w].why || sr[j].why || "asked for less"})`,
+              );
+            }
+            break;
+          }
+        }
+      }
+    }
+  }
+  for (const line of out) console.log(line);
   console.log(
-    `a reader's pass at ${SPEED} px/s: ${ids.length - short.length} of ${ids.length} ships named readably for ${NEED} s or more`,
+    `the names frame to frame: ${jerks} jerks, ${blinks} blinks, ${flashes} flashes`,
   );
+  fail ||= jerks > 0;
+  const read = [...run].filter(([, r]) => r.best > 0);
   console.log(
-    `  read: ${[...run]
-      .filter(([, r]) => r.best >= need)
-      .map(([id, r]) => `${id} ${(r.best / FPS).toFixed(2)}@${r.at.toFixed(2)}`)
+    `for the record, named readably on this pass: ${read.length} of ${ids.length}; the longest unbroken: ${read
+      .sort((a, b) => b[1].best - a[1].best)
+      .map(([id, r]) => `${nameOf(id)} ${(r.best / FPS).toFixed(2)}`)
       .join(", ")}`,
   );
-  console.log(
-    `  not read (the longest readable run, s / the time lettered at 0.5 or more, s / the time her ship is in the frame and large enough to be named, s): ${short
-      .map(
-        ([id, r]) =>
-          `${id} ${(r.best / FPS).toFixed(2)}/${(r.seen / FPS).toFixed(2)}/${(r.asked / FPS).toFixed(2)}`,
-      )
-      .join(", ")}`,
-  );
-  const never = [...run].filter(([, r]) => r.asked === 0).map(([id]) => id);
-  const brief = [...run]
-    .filter(([, r]) => r.asked > 0 && r.asked < need)
-    .map(([id]) => id);
-  console.log(
-    `  never in the frame at a size to be named: ${never.length} (${never.join(", ")})`,
-  );
-  console.log(
-    `  in the frame at such a size for under ${NEED} s: ${brief.length} (${brief.join(", ")})`,
-  );
-  fail = short.length > 0;
 } else {
   // At rest: the ships a reader who stops anywhere in the review finds named
-  // readably in one settled frame at least (the same reading as the pass's).
+  // readably in one settled frame at least, and why the others are not.
   console.log(
-    `at rest: ${everRead.size} of ${ids.length} ships named readably in a settled frame at least; never: ${ids.filter((id) => !everRead.has(id)).join(", ") || "none"}`,
+    `at rest: ${everRead.size} of ${ids.length} ships named readably in a settled frame at least`,
   );
-  fail = rows.length > 0;
+  console.log(
+    `  named (the first screen): ${[...everRead]
+      .sort((a, b) => a[1] - b[1])
+      .map(([id, s]) => `${nameOf(id)} ${s.toFixed(2)}`)
+      .join(", ")}`,
+  );
+  for (const id of ids) {
+    if (everRead.has(id)) continue;
+    const most = askedMost.get(id);
+    let why;
+    if (most <= 0.001) why = "never in the frame at a size to be named";
+    else if (most < READABLE)
+      why = `asked for at most ${most.toFixed(2)} (small, far in the haze, at the frame's edge or by a close-up's caption)`;
+    else
+      why = [...reasons.get(id)]
+        .sort((a, b) => b[1] - a[1])
+        .map(([w, c]) => `${w}: ${c} frames`)
+        .join("; ");
+    console.log(`  not named: ${id}: ${why}`);
+  }
 }
-if (named === 0) {
+// (At rest a review without a name is a broken page. On a quick pass it can
+// be the names' own rule: none comes in where it would not stay, or streaks
+// across the frame; said, not failed, as nothing lay on anything.)
+if (named === 0 && mode === "rest") {
   console.log("no frame had a name: nothing was checked");
   fail = true;
-}
+} else if (named === 0)
+  console.log(
+    "no name came in on this pass (none at 0.05 or more in any frame)",
+  );
 if (process.env.JSON)
   await writeFile(
     process.env.JSON,

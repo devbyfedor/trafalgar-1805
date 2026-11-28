@@ -1,0 +1,387 @@
+Session 73 (B2 part 4): the contrast with the review's new captions and with a card open (SCENE=fleets scripts/dev/contrast.mjs on the served production build, at the four sizes: first the two passes' captions with the hint, at screens 10.3, 10.6, 10.9, 11.2, 11.5 (the British pass's) and 13.8, 14.15, 14.5 (the allied pass's), with the date line, the chapter marker and the ships' names lettered there; then with a card open, CARD=<id>, opened at its screen as a click opens it: the Victory's from 11.2, the Santísima Trinidad's from 14.6, the Aigle's from 14.3 (a crowded view), the Intrépide's from 9.5 (the review's first screens, the plan's ink going out). The card's rows are card:name, card:rate, card:lines, each paragraph and card:close (its dark ink against the dark end of the leaf under each line); the caption, the date line and the chapter marker are out while a card is open and are not rows; the ships' names lettered in the card's view are route:name-<ship>.
+
+OK: http://127.0.0.1:4180 serves build Oou6Lxm1XdDAmsIXiRrCX, made from 37b97b7 (source d50f753746f2, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 16476: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+== 1280x720@1.5 the review's captions with the hint
+worst per element:
+  chapter                      4.80 at 13.80
+  dateline                     5.98 at 11.50
+  allied                       6.24 at 13.80
+  route:name-san-juan-nepomuceno 6.24 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  british                      6.25 at 11.20
+  route:name-achille-fr        6.73 at 13.80 (opacity 0.98) "Achille"
+  route:name-algesiras         7.77 at 13.80 (opacity 0.98) "Algésiras"
+  route:name-san-ildefonso     8.04 at 13.80 (opacity 0.98) "San Ildefonso"
+  route:name-defiance          10.39 at 10.30 "Defiance"
+  route:name-orion             10.39 at 10.90 (opacity 0.95) "Orion"
+  route:name-conqueror         10.39 at 11.50 (opacity 0.97) "Conqueror"
+  route:name-minotaur          10.46 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-dreadnought       10.46 at 10.30 (opacity 0.98) "Dreadnought"
+  route:name-thunderer         10.46 at 10.30 (opacity 0.98) "Thunderer"
+  route:name-defence           10.46 at 10.30 "Defence"
+  route:name-polyphemus        10.46 at 10.60 "Polyphemus"
+  route:name-britannia         10.46 at 10.90 (opacity 0.06) "Britannia"
+  route:name-achille-gb        10.46 at 10.90 "Achille"
+  route:name-revenge           10.46 at 10.90 (opacity 0.99) "Revenge"
+  route:name-royal-sovereign   10.46 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-belleisle         10.46 at 11.20 (opacity 0.99) "Belleisle"
+  route:name-mars              10.46 at 11.20 "Mars"
+  route:name-tonnant           10.46 at 11.20 "Tonnant"
+  route:name-victory           10.46 at 11.50 (opacity 0.97) "Victory"
+  route:name-temeraire         10.46 at 11.50 (opacity 0.98) "Téméraire"
+  route:name-leviathan         10.46 at 11.50 (opacity 0.97) "Leviathan"
+  route:name-santa-ana         10.46 at 14.15 (opacity 0.96) "Santa Ana"
+  route:name-swiftsure-fr      10.46 at 14.15 (opacity 0.13) "Swiftsure"
+  route:name-argonaute         10.46 at 14.15 (opacity 0.99) "Argonaute"
+  route:name-berwick           10.46 at 14.15 "Berwick"
+  route:name-san-leandro       10.46 at 14.50 "San Leandro"
+  route:name-san-justo         10.46 at 14.50 (opacity 0.99) "San Justo"
+  route:name-fougueux          10.46 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-pluton            10.46 at 14.50 "Pluton"
+route labels below 4.5:1: 0 of 39; across a coast: 0
+ships' names below 4.5:1: 0 of 39 (the least 6.24, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 35
+below 4.5:1: 0 of 63
+exit 0
+== 1280x720@1.5 card=victory from screen 11.2
+worst per element:
+  card:name                    11.91 at 11.20
+  card:rate                    11.91 at 11.20
+  card:lines                   11.91 at 11.20
+  card:battle                  11.91 at 11.20
+  card:storm                   11.91 at 11.20
+  card:after                   11.91 at 11.20
+  card:doubt                   11.91 at 11.20
+  card:close                   11.91 at 11.20
+below 4.5:1: 0 of 8
+exit 0
+== 1280x720@1.5 card=santisima-trinidad from screen 14.6
+worst per element:
+  route:name-san-agustin       9.65 at 14.60 "San Agustín"
+  card:name                    11.91 at 14.60
+  card:rate                    11.91 at 14.60
+  card:lines                   11.91 at 14.60
+  card:battle                  11.91 at 14.60
+  card:storm                   11.91 at 14.60
+  card:doubt                   11.91 at 14.60
+  card:close                   11.91 at 14.60
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.65, the median 9.65); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 8
+exit 0
+== 1280x720@1.5 card=aigle from screen 14.3
+worst per element:
+  route:name-san-ildefonso     8.71 at 14.30 "San Ildefonso"
+  card:name                    11.91 at 14.30
+  card:rate                    11.91 at 14.30
+  card:lines                   11.91 at 14.30
+  card:battle                  11.91 at 14.30
+  card:storm                   11.91 at 14.30
+  card:close                   11.91 at 14.30
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 8.71, the median 8.71); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 7
+exit 0
+== 1280x720@1.5 card=intrepide from screen 9.5
+worst per element:
+  card:name                    11.91 at 9.50
+  card:rate                    11.91 at 9.50
+  card:lines                   11.91 at 9.50
+  card:battle                  11.91 at 9.50
+  card:storm                   11.91 at 9.50
+  card:close                   11.91 at 9.50
+below 4.5:1: 0 of 6
+exit 0
+== 1920x1080@1 the review's captions with the hint
+worst per element:
+  chapter                      4.80 at 13.80
+  dateline                     5.98 at 11.50
+  route:name-san-juan-nepomuceno 6.09 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  british                      6.25 at 11.20
+  allied                       6.26 at 13.80
+  route:name-achille-fr        6.67 at 13.80 (opacity 0.98) "Achille"
+  route:name-san-ildefonso     7.68 at 13.80 (opacity 0.98) "San Ildefonso"
+  route:name-algesiras         7.73 at 13.80 (opacity 0.98) "Algésiras"
+  route:name-minotaur          10.46 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-dreadnought       10.46 at 10.30 (opacity 0.98) "Dreadnought"
+  route:name-polyphemus        10.46 at 10.30 (opacity 0.99) "Polyphemus"
+  route:name-swiftsure-gb      10.46 at 10.30 (opacity 0.98) "Swiftsure"
+  route:name-defiance          10.46 at 10.30 "Defiance"
+  route:name-thunderer         10.46 at 10.30 (opacity 0.98) "Thunderer"
+  route:name-defence           10.46 at 10.30 "Defence"
+  route:name-britannia         10.46 at 10.90 (opacity 0.48) "Britannia"
+  route:name-ajax              10.46 at 10.90 (opacity 0.37) "Ajax"
+  route:name-orion             10.46 at 10.90 (opacity 0.97) "Orion"
+  route:name-achille-gb        10.46 at 10.90 "Achille"
+  route:name-revenge           10.46 at 10.90 (opacity 0.99) "Revenge"
+  route:name-temeraire         10.46 at 11.20 (opacity 0.96) "Téméraire"
+  route:name-royal-sovereign   10.46 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-belleisle         10.46 at 11.20 (opacity 0.99) "Belleisle"
+  route:name-mars              10.46 at 11.20 "Mars"
+  route:name-tonnant           10.46 at 11.20 "Tonnant"
+  route:name-victory           10.46 at 11.50 (opacity 0.97) "Victory"
+  route:name-conqueror         10.46 at 11.50 (opacity 0.97) "Conqueror"
+  route:name-leviathan         10.46 at 11.50 (opacity 0.97) "Leviathan"
+  route:name-santa-ana         10.46 at 14.15 (opacity 0.96) "Santa Ana"
+  route:name-swiftsure-fr      10.46 at 14.15 (opacity 0.99) "Swiftsure"
+  route:name-argonaute         10.46 at 14.15 (opacity 0.99) "Argonaute"
+  route:name-berwick           10.46 at 14.15 "Berwick"
+  route:name-san-leandro       10.46 at 14.50 "San Leandro"
+  route:name-san-justo         10.46 at 14.50 (opacity 0.99) "San Justo"
+  route:name-fougueux          10.46 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-pluton            10.46 at 14.50 "Pluton"
+route labels below 4.5:1: 0 of 44; across a coast: 0
+ships' names below 4.5:1: 0 of 44 (the least 6.09, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 42
+below 4.5:1: 0 of 68
+exit 0
+== 1920x1080@1 card=victory from screen 11.2
+worst per element:
+  card:name                    11.91 at 11.20
+  card:rate                    11.91 at 11.20
+  card:lines                   11.91 at 11.20
+  card:battle                  11.91 at 11.20
+  card:storm                   11.91 at 11.20
+  card:after                   11.91 at 11.20
+  card:doubt                   11.91 at 11.20
+  card:close                   11.91 at 11.20
+below 4.5:1: 0 of 8
+exit 0
+== 1920x1080@1 card=santisima-trinidad from screen 14.6
+worst per element:
+  route:name-san-agustin       9.65 at 14.60 "San Agustín"
+  card:name                    11.91 at 14.60
+  card:rate                    11.91 at 14.60
+  card:lines                   11.91 at 14.60
+  card:battle                  11.91 at 14.60
+  card:storm                   11.91 at 14.60
+  card:doubt                   11.91 at 14.60
+  card:close                   11.91 at 14.60
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.65, the median 9.65); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 8
+exit 0
+== 1920x1080@1 card=aigle from screen 14.3
+worst per element:
+  route:name-san-ildefonso     8.71 at 14.30 "San Ildefonso"
+  card:name                    11.91 at 14.30
+  card:rate                    11.91 at 14.30
+  card:lines                   11.91 at 14.30
+  card:battle                  11.91 at 14.30
+  card:storm                   11.91 at 14.30
+  card:close                   11.91 at 14.30
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 8.71, the median 8.71); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 7
+exit 0
+== 1920x1080@1 card=intrepide from screen 9.5
+worst per element:
+  card:name                    11.91 at 9.50
+  card:rate                    11.91 at 9.50
+  card:lines                   11.91 at 9.50
+  card:battle                  11.91 at 9.50
+  card:storm                   11.91 at 9.50
+  card:close                   11.91 at 9.50
+below 4.5:1: 0 of 6
+exit 0
+== 2560x1440@1 the review's captions with the hint
+worst per element:
+  chapter                      4.80 at 13.80
+  route:name-san-juan-nepomuceno 5.14 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  route:name-achille-fr        5.73 at 13.80 (opacity 0.98) "Achille"
+  route:name-algesiras         6.17 at 13.80 (opacity 0.98) "Algésiras"
+  route:name-san-ildefonso     6.24 at 13.80 (opacity 0.98) "San Ildefonso"
+  dateline                     6.82 at 14.50
+  british                      7.29 at 11.20
+  allied                       7.40 at 14.50
+  route:name-monarca           8.94 at 13.80 (opacity 0.97) "Monarca"
+  route:name-defiance          10.48 at 10.30 "Defiance"
+  route:name-ajax              10.48 at 10.90 (opacity 0.96) "Ajax"
+  route:name-achille-gb        10.48 at 10.90 "Achille"
+  route:name-mars              10.48 at 11.20 "Mars"
+  route:name-conqueror         10.48 at 11.50 (opacity 0.97) "Conqueror"
+  route:name-agamemnon         10.51 at 10.30 (opacity 0.17) "Agamemnon"
+  route:name-minotaur          10.51 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-dreadnought       10.51 at 10.30 (opacity 0.98) "Dreadnought"
+  route:name-polyphemus        10.51 at 10.60 "Polyphemus"
+  route:name-swiftsure-gb      10.51 at 10.30 (opacity 0.98) "Swiftsure"
+  route:name-thunderer         10.51 at 10.30 (opacity 0.98) "Thunderer"
+  route:name-britannia         10.51 at 10.60 (opacity 0.86) "Britannia"
+  route:name-prince            10.51 at 10.60 (opacity 0.98) "Prince"
+  route:name-temeraire         10.51 at 10.90 (opacity 0.89) "Téméraire"
+  route:name-leviathan         10.51 at 10.90 (opacity 0.95) "Leviathan"
+  route:name-orion             10.51 at 10.90 (opacity 0.97) "Orion"
+  route:name-royal-sovereign   10.51 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-belleisle         10.51 at 11.20 (opacity 0.99) "Belleisle"
+  route:name-tonnant           10.51 at 11.20 "Tonnant"
+  route:name-san-leandro       10.51 at 14.15 (opacity 0.95) "San Leandro"
+  route:name-santa-ana         10.51 at 14.15 (opacity 0.96) "Santa Ana"
+  route:name-pluton            10.51 at 14.50 "Pluton"
+  route:name-fougueux          10.51 at 14.15 (opacity 0.95) "Fougueux"
+  route:name-swiftsure-fr      10.51 at 14.15 (opacity 0.99) "Swiftsure"
+  route:name-argonaute         10.51 at 14.15 (opacity 0.99) "Argonaute"
+  route:name-berwick           10.51 at 14.15 "Berwick"
+  route:name-san-justo         10.51 at 14.50 (opacity 0.99) "San Justo"
+  route:name-defence           10.58 at 10.30 "Defence"
+  route:name-neptune-gb        10.58 at 10.90 (opacity 0.88) "Neptune"
+  route:name-revenge           10.58 at 10.90 (opacity 0.99) "Revenge"
+  route:name-victory           10.58 at 11.50 (opacity 0.97) "Victory"
+  route:name-neptune-fr        10.58 at 14.50 (opacity 0.96) "Neptune"
+route labels below 4.5:1: 0 of 57; across a coast: 0
+ships' names below 4.5:1: 0 of 57 (the least 5.14, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 56
+below 4.5:1: 0 of 81
+exit 0
+== 2560x1440@1 card=victory from screen 11.2
+worst per element:
+  card:name                    11.91 at 11.20
+  card:rate                    11.91 at 11.20
+  card:lines                   11.91 at 11.20
+  card:battle                  11.91 at 11.20
+  card:storm                   11.91 at 11.20
+  card:after                   11.91 at 11.20
+  card:doubt                   11.91 at 11.20
+  card:close                   11.91 at 11.20
+below 4.5:1: 0 of 8
+exit 0
+== 2560x1440@1 card=santisima-trinidad from screen 14.6
+worst per element:
+  route:name-san-agustin       9.74 at 14.60 "San Agustín"
+  card:name                    11.91 at 14.60
+  card:rate                    11.91 at 14.60
+  card:lines                   11.91 at 14.60
+  card:battle                  11.91 at 14.60
+  card:storm                   11.91 at 14.60
+  card:doubt                   11.91 at 14.60
+  card:close                   11.91 at 14.60
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.74, the median 9.74); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 8
+exit 0
+== 2560x1440@1 card=aigle from screen 14.3
+worst per element:
+  route:name-argonauta         7.29 at 14.30 "Argonauta"
+  route:name-san-ildefonso     8.81 at 14.30 "San Ildefonso"
+  card:name                    11.91 at 14.30
+  card:rate                    11.91 at 14.30
+  card:lines                   11.91 at 14.30
+  card:battle                  11.91 at 14.30
+  card:storm                   11.91 at 14.30
+  card:close                   11.91 at 14.30
+route labels below 4.5:1: 0 of 2; across a coast: 0
+ships' names below 4.5:1: 0 of 2 (the least 7.29, the median 8.81); readable ones (0.5 or more) below 4.5:1: 0 of 2
+below 4.5:1: 0 of 8
+exit 0
+== 2560x1440@1 card=intrepide from screen 9.5
+worst per element:
+  card:name                    11.91 at 9.50
+  card:rate                    11.91 at 9.50
+  card:lines                   11.91 at 9.50
+  card:battle                  11.91 at 9.50
+  card:storm                   11.91 at 9.50
+  card:close                   11.91 at 9.50
+below 4.5:1: 0 of 6
+exit 0
+== 3440x1440@1 the review's captions with the hint
+worst per element:
+  chapter                      4.66 at 13.80
+  route:name-san-juan-nepomuceno 5.14 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  route:name-achille-fr        5.73 at 13.80 (opacity 0.98) "Achille"
+  route:name-berwick           5.85 at 13.80 (opacity 0.98) "Berwick"
+  route:name-algesiras         6.17 at 13.80 (opacity 0.98) "Algésiras"
+  route:name-san-ildefonso     6.24 at 13.80 (opacity 0.98) "San Ildefonso"
+  dateline                     6.58 at 14.50
+  allied                       7.03 at 14.50
+  british                      7.27 at 10.30
+  route:name-monarca           8.94 at 13.80 (opacity 0.97) "Monarca"
+  route:name-achille-gb        10.48 at 10.90 "Achille"
+  route:name-defiance          10.48 at 10.30 "Defiance"
+  route:name-ajax              10.48 at 10.90 (opacity 0.96) "Ajax"
+  route:name-mars              10.48 at 11.20 "Mars"
+  route:name-conqueror         10.48 at 11.50 (opacity 0.97) "Conqueror"
+  route:name-agamemnon         10.51 at 10.30 (opacity 0.17) "Agamemnon"
+  route:name-minotaur          10.51 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-spartiate         10.51 at 10.30 (opacity 0.98) "Spartiate"
+  route:name-dreadnought       10.51 at 10.30 (opacity 0.98) "Dreadnought"
+  route:name-polyphemus        10.51 at 10.60 "Polyphemus"
+  route:name-swiftsure-gb      10.51 at 10.30 (opacity 0.98) "Swiftsure"
+  route:name-thunderer         10.51 at 10.30 (opacity 0.98) "Thunderer"
+  route:name-britannia         10.51 at 10.60 (opacity 0.86) "Britannia"
+  route:name-prince            10.51 at 10.60 (opacity 0.98) "Prince"
+  route:name-temeraire         10.51 at 10.90 (opacity 0.89) "Téméraire"
+  route:name-leviathan         10.51 at 10.90 (opacity 0.95) "Leviathan"
+  route:name-orion             10.51 at 10.90 (opacity 0.97) "Orion"
+  route:name-bellerophon       10.51 at 10.90 (opacity 0.99) "Bellerophon"
+  route:name-colossus          10.51 at 10.90 (opacity 0.99) "Colossus"
+  route:name-royal-sovereign   10.51 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-belleisle         10.51 at 11.20 (opacity 0.99) "Belleisle"
+  route:name-tonnant           10.51 at 11.20 "Tonnant"
+  route:name-san-leandro       10.51 at 14.15 (opacity 0.95) "San Leandro"
+  route:name-santa-ana         10.51 at 14.15 (opacity 0.96) "Santa Ana"
+  route:name-pluton            10.51 at 14.50 "Pluton"
+  route:name-fougueux          10.51 at 14.15 (opacity 0.95) "Fougueux"
+  route:name-swiftsure-fr      10.51 at 14.15 (opacity 0.99) "Swiftsure"
+  route:name-argonaute         10.51 at 14.15 (opacity 0.99) "Argonaute"
+  route:name-san-agustin       10.51 at 14.50 (opacity 0.98) "San Agustín"
+  route:name-san-justo         10.51 at 14.50 (opacity 0.99) "San Justo"
+  route:name-defence           10.58 at 10.30 "Defence"
+  route:name-neptune-gb        10.58 at 10.90 (opacity 0.88) "Neptune"
+  route:name-revenge           10.58 at 10.90 (opacity 0.99) "Revenge"
+  route:name-victory           10.58 at 11.50 (opacity 0.97) "Victory"
+  route:name-neptune-fr        10.58 at 14.50 (opacity 0.96) "Neptune"
+route labels below 4.5:1: 0 of 65; across a coast: 0
+ships' names below 4.5:1: 0 of 65 (the least 5.14, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 64
+below 4.5:1: 0 of 89
+exit 0
+== 3440x1440@1 card=victory from screen 11.2
+worst per element:
+  route:name-neptune-gb        8.71 at 11.20 "Neptune"
+  card:name                    11.91 at 11.20
+  card:rate                    11.91 at 11.20
+  card:lines                   11.91 at 11.20
+  card:battle                  11.91 at 11.20
+  card:storm                   11.91 at 11.20
+  card:after                   11.91 at 11.20
+  card:doubt                   11.91 at 11.20
+  card:close                   11.91 at 11.20
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 8.71, the median 8.71); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 9
+exit 0
+== 3440x1440@1 card=santisima-trinidad from screen 14.6
+worst per element:
+  route:name-san-agustin       9.74 at 14.60 "San Agustín"
+  route:name-san-leandro       10.23 at 14.60 (opacity 0.98) "San Leandro"
+  card:name                    11.91 at 14.60
+  card:rate                    11.91 at 14.60
+  card:lines                   11.91 at 14.60
+  card:battle                  11.91 at 14.60
+  card:storm                   11.91 at 14.60
+  card:doubt                   11.91 at 14.60
+  card:close                   11.91 at 14.60
+route labels below 4.5:1: 0 of 2; across a coast: 0
+ships' names below 4.5:1: 0 of 2 (the least 9.74, the median 10.23); readable ones (0.5 or more) below 4.5:1: 0 of 2
+below 4.5:1: 0 of 9
+exit 0
+== 3440x1440@1 card=aigle from screen 14.3
+worst per element:
+  route:name-argonauta         7.29 at 14.30 "Argonauta"
+  route:name-san-ildefonso     8.81 at 14.30 "San Ildefonso"
+  route:name-monarca           9.78 at 14.30 "Monarca"
+  card:name                    11.91 at 14.30
+  card:rate                    11.91 at 14.30
+  card:lines                   11.91 at 14.30
+  card:battle                  11.91 at 14.30
+  card:storm                   11.91 at 14.30
+  card:close                   11.91 at 14.30
+route labels below 4.5:1: 0 of 3; across a coast: 0
+ships' names below 4.5:1: 0 of 3 (the least 7.29, the median 8.81); readable ones (0.5 or more) below 4.5:1: 0 of 3
+below 4.5:1: 0 of 9
+exit 0
+== 3440x1440@1 card=intrepide from screen 9.5
+worst per element:
+  card:name                    11.91 at 9.50
+  card:rate                    11.91 at 9.50
+  card:lines                   11.91 at 9.50
+  card:battle                  11.91 at 9.50
+  card:storm                   11.91 at 9.50
+  card:close                   11.91 at 9.50
+below 4.5:1: 0 of 6
+exit 0
+OK: http://127.0.0.1:4180 serves build Oou6Lxm1XdDAmsIXiRrCX, made from 37b97b7 (source d50f753746f2, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 16476: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching

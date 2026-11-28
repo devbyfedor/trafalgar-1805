@@ -1,0 +1,432 @@
+Session 70 (B2 part 2): the contrast in the review's beat, chain B's first run, on the build 5FcKD3xRI2qAQfcljODmi of c8796fe (source 81b133be9021), the code before 82e9894 (that change sweeps and waits only in motion, nothing at rest, where the contrast is read; the second run's contrast was stopped by the owner's stop) (SCENE=fleets scripts/dev/contrast.mjs 9.4..16.4:0.1: 71 points a size, every row of the scene's text read against the frame's own pixels; the ships' names as route:name-<ship>), the four sizes; on the build OieXeyv37XmeJPATgHdAz of 82e9894 (source e4a9e7d028dd), chain B's second run (its contrast step stopped by the owner's stop at 13:50); 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- 1280x720 at 1.5
+     10.10  route:name-defiance 10.59@0.97  chapter 6.22  dateline 6.18  british 6.35@0.31
+     10.20  route:name-dreadnought 10.46@0.97  route:name-polyphemus 10.46@0.98  route:name-defiance 10.46@0.99  route:name-thunderer 10.46@0.97  route:name-defence 10.46@0.99  chapter 5.87  dateline 6.23  british 6.08@0.81
+     10.30  route:name-minotaur 10.46@0.97  route:name-dreadnought 10.46@0.98  route:name-defiance 10.39  route:name-thunderer 10.46@0.98  route:name-defence 10.46  chapter 5.36  dateline 6.06  british 6.64
+     10.40  route:name-minotaur 10.46@0.98  route:name-dreadnought 10.46@0.99  route:name-defiance 10.46  chapter 5.05  dateline 6.42  british 6.39
+     10.60  route:name-polyphemus 10.46  route:name-thunderer 10.46  chapter 4.97  dateline 6.08  british 6.24
+     10.70  route:name-dreadnought 10.46  route:name-thunderer 10.46  chapter 5.03  dateline 6.16  british 6.16
+     10.80  route:name-agamemnon 10.46@0.21  route:name-prince 10.46@0.99  chapter 5.03  dateline 6.04  british 6.64
+     10.90  route:name-britannia 10.46@0.06  route:name-orion 10.39@0.95  route:name-achille-gb 10.46  route:name-revenge 10.46@0.99  chapter 5.03  dateline 6.44  british 6.36
+     11.00  route:name-ajax 10.46@0.79  route:name-orion 10.46@0.97  route:name-bellerophon 10.46@0.99  route:name-colossus 10.46  route:name-achille-gb 10.46  route:name-revenge 10.46@0.16  chapter 5.03  dateline 6.25  british 6.35
+     11.10  route:name-britannia 10.46@0.97  route:name-belleisle 10.46@0.99  route:name-mars 10.46  route:name-tonnant 10.46  route:name-colossus 10.46  chapter 5.03  dateline 6.08  british 6.27
+     11.20  route:name-britannia 10.46@0.97  route:name-royal-sovereign 10.46@0.99  route:name-belleisle 10.46@0.99  route:name-mars 10.46  route:name-tonnant 10.46  chapter 4.97  dateline 6.23  british 6.17
+     11.30  route:name-conqueror 10.46@0.97  route:name-leviathan 10.46@0.97  route:name-britannia 10.46@0.97  route:name-belleisle 10.46  chapter 4.96  dateline 6.44  british 6.05
+     11.40  route:name-victory 10.46@0.97  route:name-temeraire 10.39@0.97  route:name-conqueror 10.46@0.97  route:name-britannia 10.46@0.96  route:name-belleisle 10.46  chapter 4.97  dateline 5.97  british 6.10
+     11.50  route:name-victory 10.46@0.97  route:name-temeraire 10.46@0.98  route:name-conqueror 10.39@0.97  route:name-leviathan 10.46@0.97  route:name-britannia 10.46@0.96  route:name-royal-sovereign 10.46  route:name-belleisle 10.46  chapter 5.03  dateline 5.98  british 6.28
+     11.60  route:name-victory 10.46@0.98  route:name-temeraire 10.46@0.98  route:name-conqueror 10.46@0.98  route:name-leviathan 10.46@0.98  route:name-britannia 10.46@0.97  chapter 5.03  dateline 6.35  british 6.17@0.97
+     11.70  route:name-victory 10.46@0.99  route:name-conqueror 10.39@0.99  route:name-leviathan 10.46@0.99  route:name-britannia 10.46@0.98  route:name-ajax 10.46@0.97  chapter 4.97  dateline 5.46  british 5.98@0.71
+     11.80  route:name-victory 10.25  route:name-conqueror 10.36@0.99  route:name-leviathan 10.36@0.99  route:name-britannia 10.36@0.98  chapter 4.96  dateline 6.25  british 6.66@0.26
+     11.90  route:name-victory 10.00  route:name-temeraire 10.03@0.17  route:name-conqueror 10.25@0.99  route:name-leviathan 10.27@0.99  chapter 5.04  dateline 6.44
+     12.00  route:name-victory 9.67@0.99  route:name-temeraire 9.87@0.99  route:name-neptune-gb 10.00@0.99  route:name-leviathan 10.25@0.98  chapter 6.52  dateline 5.82
+     12.10  route:name-victory 8.60@0.53  route:name-neptune-gb 9.56@0.79  chapter 7.22  dateline 5.84
+     13.20  route:name-victory 8.21@0.10  route:name-neptune-gb 7.99@0.72  chapter 7.09  dateline 5.61
+     13.30  route:name-victory 9.76@0.98  route:name-temeraire 9.89@0.98  route:name-neptune-gb 10.00@0.98  route:name-leviathan 10.25@0.98  chapter 7.60  dateline 6.25
+     13.70  route:name-san-juan-nepomuceno 6.73@0.36  chapter 4.88  dateline 5.96  allied 6.27@0.87
+     13.80  route:name-santa-ana 10.48@0.16  route:name-algesiras 7.77@0.98  route:name-san-ildefonso 8.04@0.98  route:name-achille-fr 6.73@0.98  route:name-san-juan-nepomuceno 6.24@0.99  chapter 4.80  dateline 6.25  allied 6.09
+     13.90  route:name-san-ildefonso 10.46@0.98  route:name-achille-fr 10.58@0.99  route:name-berwick 10.58@0.99  route:name-san-juan-nepomuceno 10.58@0.99  chapter 4.96  dateline 5.81  allied 5.89
+     14.00  route:name-algesiras 10.46@0.98  route:name-achille-fr 10.39@0.99  route:name-principe-de-asturias 10.46  route:name-berwick 10.46  route:name-san-juan-nepomuceno 10.46@0.27  chapter 5.03  dateline 5.93  allied 6.00
+     14.10  route:name-algesiras 10.46@0.99  route:name-achille-fr 10.46  route:name-berwick 10.46  chapter 5.03  dateline 6.28  allied 6.44
+     14.20  route:name-santa-ana 10.46@0.97  route:name-monarca 10.46@0.98  route:name-argonaute 10.46  route:name-san-ildefonso 10.46@0.99  route:name-achille-fr 10.46  chapter 5.03  dateline 5.98  allied 6.07
+     14.30  route:name-san-leandro 10.46@0.91  route:name-santa-ana 10.46@0.98  route:name-monarca 10.46@0.99  route:name-pluton 10.46@0.97  route:name-algesiras 10.46  route:name-aigle 10.46@0.99  route:name-argonauta 10.46@0.99  route:name-san-ildefonso 10.46  chapter 5.03  dateline 5.89  allied 6.27
+     14.40  route:name-san-leandro 10.46@0.98  route:name-san-justo 10.46@0.97  route:name-santa-ana 10.39@0.99  route:name-monarca 10.46  route:name-pluton 10.46@0.99  chapter 5.03  dateline 5.59  allied 5.55
+     14.50  route:name-san-leandro 10.46  route:name-san-justo 10.46@0.99  route:name-santa-ana 10.46  route:name-fougueux 10.46@0.99  route:name-pluton 10.46  chapter 5.03  dateline 6.07  allied 6.64
+     14.60  route:name-san-agustin 10.46  route:name-neptune-fr 10.46@0.98  route:name-san-justo 10.39  route:name-indomptable 10.46@0.99  chapter 4.97  dateline 6.06  allied 6.00@0.87
+     14.70  route:name-heros 10.39  route:name-bucentaure 10.46  chapter 4.96  dateline 6.05  allied 6.00@0.50
+     14.80  route:name-santisima-trinidad 10.46  route:name-bucentaure 10.46  route:name-neptune-fr 10.46@0.99  route:name-redoutable 10.46@0.86  chapter 5.69  dateline 5.81
+     14.90  route:name-santisima-trinidad 10.23  route:name-neptune-fr 10.46  chapter 7.37  dateline 6.35
+     15.00  route:name-santisima-trinidad 9.55  route:name-bucentaure 10.11  route:name-san-justo 10.59@0.99  route:name-pluton 10.48@0.97  chapter 7.33  dateline 6.46
+     15.10  route:name-heros 10.11  route:name-santisima-trinidad 9.34  route:name-bucentaure 9.77  chapter 7.60  dateline 5.84
+     15.20  route:name-san-agustin 10.23@0.98  route:name-santisima-trinidad 9.34@0.98  route:name-bucentaure 9.65@0.98  chapter 7.73  dateline 6.18
+     15.30  route:name-san-agustin 9.98@0.72  route:name-santisima-trinidad 7.93@0.10  chapter 7.09  dateline 6.08
+     16.20  route:name-san-agustin 9.31@0.63  chapter 6.87  dateline 6.03
+     16.30  route:name-san-agustin 10.23@0.72  route:name-santisima-trinidad 9.32@0.48  route:name-bucentaure 9.63@0.72  chapter 7.73  dateline 6.16
+worst per element:
+  chapter                      4.80 at 13.80
+  route:plan-nelson            4.81 at 9.50 (opacity 0.48) "Nelson"
+  dateline                     4.98 at 12.60
+  route:plan-collingwood       5.02 at 9.50 (opacity 0.48) "Collingwood"
+  route:fleet-combined         5.26 at 9.40 (opacity 0.73) "Villeneuve, 33 sail"
+  trinidad                     5.36 at 15.40 (opacity 0.38)
+  allied                       5.55 at 14.40
+  victory                      5.80 at 13.10 (opacity 0.38)
+  british                      5.98 at 11.70 (opacity 0.71)
+  plan                         6.11 at 9.40 (opacity 0.31)
+  route:name-san-juan-nepomuceno 6.24 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  route:name-achille-fr        6.73 at 13.80 (opacity 0.98) "Achille"
+  route:name-algesiras         7.77 at 13.80 (opacity 0.98) "Algésiras"
+  route:name-santisima-trinidad 7.93 at 15.30 (opacity 0.10) "Santísima Trinidad"
+  route:name-neptune-gb        7.99 at 13.20 (opacity 0.72) "Neptune"
+  route:name-san-ildefonso     8.04 at 13.80 (opacity 0.98) "San Ildefonso"
+  route:name-victory           8.21 at 13.20 (opacity 0.10) "Victory"
+  route:name-san-agustin       9.31 at 16.20 (opacity 0.63) "San Agustín"
+  route:name-bucentaure        9.63 at 16.30 (opacity 0.72) "Bucentaure"
+  route:name-temeraire         9.87 at 12.00 (opacity 0.99) "Téméraire"
+  route:name-heros             10.11 at 15.10 "Héros"
+  route:name-conqueror         10.25 at 11.90 (opacity 0.99) "Conqueror"
+  route:name-leviathan         10.25 at 12.00 (opacity 0.98) "Leviathan"
+  route:name-britannia         10.36 at 11.80 (opacity 0.98) "Britannia"
+  route:name-defiance          10.39 at 10.30 "Defiance"
+  route:name-orion             10.39 at 10.90 (opacity 0.95) "Orion"
+  route:name-santa-ana         10.39 at 14.40 (opacity 0.99) "Santa Ana"
+  route:name-san-justo         10.39 at 14.60 "San Justo"
+  route:name-dreadnought       10.46 at 10.20 (opacity 0.97) "Dreadnought"
+  route:name-polyphemus        10.46 at 10.20 (opacity 0.98) "Polyphemus"
+  route:name-thunderer         10.46 at 10.20 (opacity 0.97) "Thunderer"
+  route:name-defence           10.46 at 10.20 (opacity 0.99) "Defence"
+  route:name-minotaur          10.46 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-agamemnon         10.46 at 10.80 (opacity 0.21) "Agamemnon"
+  route:name-prince            10.46 at 10.80 (opacity 0.99) "Prince"
+  route:name-achille-gb        10.46 at 10.90 "Achille"
+  route:name-revenge           10.46 at 10.90 (opacity 0.99) "Revenge"
+  route:name-ajax              10.46 at 11.00 (opacity 0.79) "Ajax"
+  route:name-bellerophon       10.46 at 11.00 (opacity 0.99) "Bellerophon"
+  route:name-colossus          10.46 at 11.00 "Colossus"
+  route:name-belleisle         10.46 at 11.10 (opacity 0.99) "Belleisle"
+  route:name-mars              10.46 at 11.10 "Mars"
+  route:name-tonnant           10.46 at 11.10 "Tonnant"
+  route:name-royal-sovereign   10.46 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-berwick           10.46 at 14.00 "Berwick"
+  route:name-principe-de-asturias 10.46 at 14.00 "Príncipe de Asturias"
+  route:name-monarca           10.46 at 14.20 (opacity 0.98) "Monarca"
+  route:name-argonaute         10.46 at 14.20 "Argonaute"
+  route:name-san-leandro       10.46 at 14.30 (opacity 0.91) "San Leandro"
+  route:name-pluton            10.46 at 14.30 (opacity 0.97) "Pluton"
+  route:name-aigle             10.46 at 14.30 (opacity 0.99) "Aigle"
+  route:name-argonauta         10.46 at 14.30 (opacity 0.99) "Argonauta"
+  route:name-fougueux          10.46 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-neptune-fr        10.46 at 14.60 (opacity 0.98) "Neptune"
+  route:name-indomptable       10.46 at 14.60 (opacity 0.99) "Indomptable"
+  route:name-redoutable        10.46 at 14.80 (opacity 0.86) "Redoutable"
+route labels below 4.5:1: 0 of 161; across a coast: 0
+ships' names below 4.5:1: 0 of 155 (the least 6.24, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 145
+below 4.5:1: 0 of 351
+
+--- 1920x1080 at 1
+     10.10  route:name-defiance 10.39@0.97  chapter 6.22  dateline 6.24  british 6.34@0.31
+     10.20  route:name-dreadnought 10.46@0.97  route:name-polyphemus 10.46@0.98  route:name-defiance 10.46@0.99  route:name-thunderer 10.46@0.97  route:name-defence 10.46@0.99  chapter 5.87  dateline 6.25  british 6.08@0.81
+     10.30  route:name-minotaur 10.46@0.97  route:name-dreadnought 10.46@0.98  route:name-polyphemus 10.46@0.99  route:name-swiftsure-gb 10.46@0.98  route:name-defiance 10.46  route:name-thunderer 10.46@0.98  route:name-defence 10.46  chapter 5.36  dateline 6.07  british 6.63
+     10.40  route:name-minotaur 10.46@0.98  route:name-dreadnought 10.46@0.99  route:name-polyphemus 10.46@0.99  route:name-swiftsure-gb 10.46@0.99  route:name-defiance 10.46  chapter 5.05  dateline 6.45  british 6.37
+     10.50  route:name-dreadnought 10.46@0.99  route:name-polyphemus 10.46  route:name-swiftsure-gb 10.46@0.99  chapter 4.96  dateline 6.24  british 6.49
+     10.60  route:name-dreadnought 10.46  route:name-polyphemus 10.46  route:name-thunderer 10.46  chapter 4.97  dateline 6.16  british 6.25
+     10.70  route:name-agamemnon 10.46@0.24  route:name-dreadnought 10.46  route:name-thunderer 10.46  chapter 5.03  dateline 6.18  british 6.15
+     10.80  route:name-orion 10.46@0.22  route:name-agamemnon 10.46@0.70  route:name-prince 10.46@0.99  chapter 5.03  dateline 6.07  british 6.64
+     10.90  route:name-britannia 10.46@0.48  route:name-ajax 10.46@0.37  route:name-orion 10.46@0.97  route:name-achille-gb 10.46  route:name-revenge 10.46@0.99  chapter 5.03  dateline 6.44  british 6.35
+     11.00  route:name-ajax 10.46@0.97  route:name-orion 10.46@0.97  route:name-bellerophon 10.46@0.99  route:name-colossus 10.46  route:name-achille-gb 10.46  route:name-revenge 10.46  chapter 5.03  dateline 6.26  british 6.29
+     11.10  route:name-leviathan 10.46@0.24  route:name-britannia 10.46@0.97  route:name-belleisle 10.46@0.99  route:name-mars 10.46  route:name-tonnant 10.46  route:name-bellerophon 10.46@0.95  route:name-colossus 10.46  chapter 5.03  dateline 6.16  british 6.26
+     11.20  route:name-temeraire 10.46@0.96  route:name-britannia 10.46@0.97  route:name-royal-sovereign 10.46@0.99  route:name-belleisle 10.46@0.99  route:name-mars 10.46  route:name-tonnant 10.46  chapter 4.97  dateline 6.25  british 6.17
+     11.30  route:name-conqueror 10.46@0.97  route:name-leviathan 10.46@0.97  route:name-britannia 10.46@0.97  route:name-ajax 10.46@0.12  route:name-royal-sovereign 10.46  route:name-belleisle 10.46  chapter 4.96  dateline 6.52  british 6.02
+     11.40  route:name-victory 10.46@0.97  route:name-temeraire 10.46@0.97  route:name-conqueror 10.46@0.97  route:name-britannia 10.46@0.96  route:name-belleisle 10.46  chapter 4.97  dateline 6.03  british 6.08
+     11.50  route:name-victory 10.46@0.97  route:name-temeraire 10.46@0.98  route:name-conqueror 10.46@0.97  route:name-leviathan 10.46@0.97  route:name-britannia 10.46@0.96  route:name-royal-sovereign 10.46  route:name-belleisle 10.46  chapter 5.03  dateline 5.98  british 6.28
+     11.60  route:name-victory 10.46@0.98  route:name-temeraire 10.46@0.98  route:name-conqueror 10.46@0.98  route:name-leviathan 10.46@0.98  route:name-britannia 10.46@0.97  route:name-ajax 10.46@0.09  chapter 5.03  dateline 6.42  british 6.17@0.97
+     11.70  route:name-victory 10.46@0.99  route:name-temeraire 10.46@0.99  route:name-conqueror 10.46@0.99  route:name-leviathan 10.46@0.99  route:name-britannia 10.46@0.98  route:name-ajax 10.46@0.97  route:name-orion 10.46@0.21  chapter 4.97  dateline 5.70  british 5.99@0.71
+     11.80  route:name-victory 10.27  route:name-conqueror 10.36@0.99  route:name-leviathan 10.36@0.99  route:name-britannia 10.36@0.98  chapter 4.96  dateline 6.32  british 6.67@0.26
+     11.90  route:name-victory 10.00  route:name-temeraire 10.03  route:name-conqueror 10.27@0.99  route:name-leviathan 10.34@0.99  chapter 5.04  dateline 6.45
+     12.00  route:name-victory 9.67@0.99  route:name-temeraire 9.87@0.99  route:name-neptune-gb 10.00@0.99  route:name-leviathan 10.25@0.98  chapter 6.52  dateline 5.91
+     12.10  route:name-victory 8.60@0.53  route:name-neptune-gb 9.63@0.79  chapter 7.22  dateline 5.89
+     13.20  route:name-victory 8.21@0.10  route:name-neptune-gb 8.34@0.72  chapter 7.09  dateline 5.70
+     13.30  route:name-victory 9.76@0.98  route:name-temeraire 9.89@0.98  route:name-neptune-gb 10.00@0.98  route:name-leviathan 10.25@0.98  chapter 7.60  dateline 6.28
+     13.70  route:name-san-ildefonso 7.07@0.33  route:name-achille-fr 7.59@0.66  route:name-berwick 7.87@0.59  route:name-san-juan-nepomuceno 6.67@0.97  chapter 4.88  dateline 5.98  allied 6.28@0.87
+     13.80  route:name-santa-ana 10.48@0.64  route:name-algesiras 7.73@0.98  route:name-san-ildefonso 7.68@0.98  route:name-achille-fr 6.67@0.98  route:name-san-juan-nepomuceno 6.09@0.99  chapter 4.80  dateline 6.27  allied 6.16
+     13.90  route:name-argonaute 10.46@0.99  route:name-san-ildefonso 10.46@0.98  route:name-achille-fr 10.60@0.99  route:name-berwick 10.60@0.99  route:name-san-juan-nepomuceno 10.58@0.92  chapter 4.96  dateline 5.89  allied 5.89
+     14.00  route:name-algesiras 10.46@0.98  route:name-achille-fr 10.46@0.99  route:name-principe-de-asturias 10.46  route:name-berwick 10.46  route:name-san-juan-nepomuceno 10.46@0.99  chapter 5.03  dateline 5.97  allied 6.00
+     14.10  route:name-achille-fr 10.46  route:name-berwick 10.46  route:name-san-juan-nepomuceno 10.46  chapter 5.03  dateline 6.34  allied 6.44
+     14.20  route:name-santa-ana 10.46@0.97  route:name-monarca 10.46@0.98  route:name-algesiras 10.46@0.99  route:name-argonaute 10.46  route:name-san-ildefonso 10.46@0.99  route:name-achille-fr 10.46  route:name-san-juan-nepomuceno 10.46  chapter 5.03  dateline 6.05  allied 6.04
+     14.30  route:name-san-leandro 10.46@0.97  route:name-santa-ana 10.46@0.98  route:name-monarca 10.46@0.99  route:name-pluton 10.46@0.97  route:name-algesiras 10.46  route:name-aigle 10.46@0.99  route:name-argonauta 10.46@0.99  route:name-san-ildefonso 10.46  chapter 5.03  dateline 5.97  allied 6.27
+     14.40  route:name-san-leandro 10.46@0.98  route:name-san-justo 10.46@0.97  route:name-santa-ana 10.46@0.99  route:name-monarca 10.46  route:name-pluton 10.46@0.99  chapter 5.03  dateline 5.53  allied 5.54
+     14.50  route:name-san-leandro 10.46  route:name-san-justo 10.46@0.99  route:name-santa-ana 10.46  route:name-fougueux 10.46@0.99  route:name-pluton 10.46  chapter 5.03  dateline 6.13  allied 6.64
+     14.60  route:name-san-agustin 10.46  route:name-neptune-fr 10.46@0.98  route:name-san-justo 10.46  route:name-indomptable 10.46@0.99  chapter 4.97  dateline 6.08  allied 6.00@0.87
+     14.70  route:name-heros 10.46  route:name-bucentaure 10.46  chapter 4.96  dateline 6.06  allied 6.01@0.50
+     14.80  route:name-santisima-trinidad 10.46  route:name-bucentaure 10.46  route:name-neptune-fr 10.46@0.99  route:name-redoutable 10.46  chapter 5.69  dateline 5.87
+     14.90  route:name-santisima-trinidad 10.23  route:name-neptune-fr 10.46  route:name-redoutable 10.46  chapter 7.37  dateline 6.37
+     15.00  route:name-santisima-trinidad 9.55  route:name-bucentaure 10.11  route:name-san-justo 10.59@0.99  route:name-pluton 10.48@0.97  chapter 7.33  dateline 6.48
+     15.10  route:name-heros 10.11  route:name-santisima-trinidad 9.34  route:name-bucentaure 9.79  chapter 7.60  dateline 5.87
+     15.20  route:name-san-agustin 10.23@0.98  route:name-santisima-trinidad 9.34@0.98  route:name-bucentaure 9.65@0.98  chapter 7.73  dateline 6.24
+     15.30  route:name-san-agustin 9.98@0.72  route:name-santisima-trinidad 7.93@0.10  chapter 7.09  dateline 6.16
+     16.20  route:name-san-agustin 9.32@0.63  chapter 6.87  dateline 6.05
+     16.30  route:name-san-agustin 10.23@0.72  route:name-santisima-trinidad 9.32@0.48  route:name-bucentaure 9.63@0.72  chapter 7.73  dateline 6.18
+worst per element:
+  chapter                      4.80 at 13.80
+  route:plan-nelson            4.88 at 9.40 (opacity 0.96) "Nelson"
+  route:plan-collingwood       5.03 at 9.40 (opacity 0.97) "Collingwood"
+  route:fleet-combined         5.26 at 9.40 (opacity 0.73) "Villeneuve, 33 sail"
+  trinidad                     5.36 at 15.40 (opacity 0.38)
+  dateline                     5.48 at 16.10
+  allied                       5.54 at 14.40
+  victory                      5.79 at 13.10 (opacity 0.38)
+  british                      5.99 at 11.70 (opacity 0.71)
+  route:name-san-juan-nepomuceno 6.09 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  plan                         6.11 at 9.40 (opacity 0.31)
+  route:name-achille-fr        6.67 at 13.80 (opacity 0.98) "Achille"
+  route:name-san-ildefonso     7.07 at 13.70 (opacity 0.33) "San Ildefonso"
+  route:name-algesiras         7.73 at 13.80 (opacity 0.98) "Algésiras"
+  route:name-berwick           7.87 at 13.70 (opacity 0.59) "Berwick"
+  route:name-santisima-trinidad 7.93 at 15.30 (opacity 0.10) "Santísima Trinidad"
+  route:name-victory           8.21 at 13.20 (opacity 0.10) "Victory"
+  route:name-neptune-gb        8.34 at 13.20 (opacity 0.72) "Neptune"
+  route:name-san-agustin       9.32 at 16.20 (opacity 0.63) "San Agustín"
+  route:name-bucentaure        9.63 at 16.30 (opacity 0.72) "Bucentaure"
+  route:name-temeraire         9.87 at 12.00 (opacity 0.99) "Téméraire"
+  route:name-heros             10.11 at 15.10 "Héros"
+  route:name-leviathan         10.25 at 12.00 (opacity 0.98) "Leviathan"
+  route:name-conqueror         10.27 at 11.90 (opacity 0.99) "Conqueror"
+  route:name-britannia         10.36 at 11.80 (opacity 0.98) "Britannia"
+  route:name-defiance          10.39 at 10.10 (opacity 0.97) "Defiance"
+  route:name-dreadnought       10.46 at 10.20 (opacity 0.97) "Dreadnought"
+  route:name-polyphemus        10.46 at 10.20 (opacity 0.98) "Polyphemus"
+  route:name-thunderer         10.46 at 10.20 (opacity 0.97) "Thunderer"
+  route:name-defence           10.46 at 10.20 (opacity 0.99) "Defence"
+  route:name-minotaur          10.46 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-swiftsure-gb      10.46 at 10.30 (opacity 0.98) "Swiftsure"
+  route:name-agamemnon         10.46 at 10.70 (opacity 0.24) "Agamemnon"
+  route:name-orion             10.46 at 10.80 (opacity 0.22) "Orion"
+  route:name-prince            10.46 at 10.80 (opacity 0.99) "Prince"
+  route:name-ajax              10.46 at 10.90 (opacity 0.37) "Ajax"
+  route:name-achille-gb        10.46 at 10.90 "Achille"
+  route:name-revenge           10.46 at 10.90 (opacity 0.99) "Revenge"
+  route:name-bellerophon       10.46 at 11.00 (opacity 0.99) "Bellerophon"
+  route:name-colossus          10.46 at 11.00 "Colossus"
+  route:name-belleisle         10.46 at 11.10 (opacity 0.99) "Belleisle"
+  route:name-mars              10.46 at 11.10 "Mars"
+  route:name-tonnant           10.46 at 11.10 "Tonnant"
+  route:name-royal-sovereign   10.46 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-santa-ana         10.46 at 14.20 (opacity 0.97) "Santa Ana"
+  route:name-argonaute         10.46 at 13.90 (opacity 0.99) "Argonaute"
+  route:name-principe-de-asturias 10.46 at 14.00 "Príncipe de Asturias"
+  route:name-monarca           10.46 at 14.20 (opacity 0.98) "Monarca"
+  route:name-san-leandro       10.46 at 14.30 (opacity 0.97) "San Leandro"
+  route:name-pluton            10.46 at 14.30 (opacity 0.97) "Pluton"
+  route:name-aigle             10.46 at 14.30 (opacity 0.99) "Aigle"
+  route:name-argonauta         10.46 at 14.30 (opacity 0.99) "Argonauta"
+  route:name-san-justo         10.46 at 14.40 (opacity 0.97) "San Justo"
+  route:name-fougueux          10.46 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-neptune-fr        10.46 at 14.60 (opacity 0.98) "Neptune"
+  route:name-indomptable       10.46 at 14.60 (opacity 0.99) "Indomptable"
+  route:name-redoutable        10.46 at 14.80 "Redoutable"
+route labels below 4.5:1: 0 of 187; across a coast: 0
+ships' names below 4.5:1: 0 of 181 (the least 6.09, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 169
+below 4.5:1: 0 of 377
+
+--- 2560x1440 at 1
+     10.00  route:name-dreadnought 5.73@0.60  route:name-defiance 5.33@0.95  chapter 6.33  dateline 6.96
+     10.10  route:name-dreadnought 10.49@0.96  route:name-defiance 7.59@0.97  route:name-thunderer 10.79@0.96  chapter 6.24  dateline 7.07  british 7.53@0.31
+     10.20  route:name-dreadnought 10.51@0.97  route:name-polyphemus 10.57@0.98  route:name-defiance 10.51@0.99  route:name-thunderer 10.51@0.97  route:name-defence 10.58@0.99  chapter 5.87  dateline 7.07  british 7.29@0.81
+     10.30  route:name-agamemnon 10.51@0.17  route:name-minotaur 10.51@0.97  route:name-dreadnought 10.51@0.98  route:name-polyphemus 10.58@0.99  route:name-swiftsure-gb 10.51@0.98  route:name-defiance 10.48  route:name-thunderer 10.51@0.98  route:name-defence 10.58  chapter 5.37  dateline 6.83  british 7.65
+     10.40  route:name-agamemnon 10.51@0.96  route:name-minotaur 10.51@0.98  route:name-dreadnought 10.51@0.99  route:name-polyphemus 10.58@0.99  route:name-swiftsure-gb 10.51@0.99  route:name-defiance 10.51  route:name-thunderer 10.51@0.98  chapter 5.05  dateline 7.28  british 7.61
+     10.50  route:name-agamemnon 10.51@0.96  route:name-dreadnought 10.51@0.99  route:name-polyphemus 10.58  route:name-swiftsure-gb 10.51@0.99  chapter 4.97  dateline 7.04  british 7.60
+     10.60  route:name-britannia 10.51@0.86  route:name-dreadnought 10.51  route:name-polyphemus 10.51  route:name-thunderer 10.51  route:name-prince 10.51@0.98  chapter 5.03  dateline 6.94  british 7.40
+     10.70  route:name-britannia 10.58@0.94  route:name-ajax 10.51@0.95  route:name-orion 10.51@0.96  route:name-agamemnon 10.51@0.97  route:name-dreadnought 10.57  route:name-thunderer 10.51  chapter 5.03  dateline 7.07  british 7.26
+     10.80  route:name-leviathan 10.51@0.64  route:name-britannia 10.51@0.95  route:name-ajax 10.51@0.96  route:name-orion 10.51@0.96  route:name-agamemnon 10.58@0.97  route:name-prince 10.51@0.99  chapter 5.03  dateline 6.86  british 7.60
+     10.90  route:name-temeraire 10.51@0.89  route:name-neptune-gb 10.58@0.88  route:name-leviathan 10.51@0.95  route:name-britannia 10.51@0.96  route:name-ajax 10.48@0.96  route:name-orion 10.51@0.97  route:name-achille-gb 10.48  route:name-revenge 10.58@0.99  chapter 5.03  dateline 7.37  british 7.49
+     11.00  route:name-temeraire 10.51@0.95  route:name-neptune-gb 10.51@0.94  route:name-conqueror 10.51@0.95  route:name-ajax 10.51@0.97  route:name-orion 10.51@0.97  route:name-tonnant 10.51@0.99  route:name-bellerophon 10.58@0.99  route:name-colossus 10.51  route:name-achille-gb 10.51  route:name-revenge 10.51@0.96  chapter 5.05  dateline 7.05  british 7.50
+     11.10  route:name-neptune-gb 10.51@0.95  route:name-conqueror 10.51@0.96  route:name-leviathan 10.51@0.96  route:name-britannia 10.51@0.97  route:name-belleisle 10.57@0.99  route:name-mars 10.51  route:name-tonnant 10.51  route:name-bellerophon 10.51@0.78  route:name-colossus 10.48  chapter 5.03  dateline 6.97  british 7.49
+     11.20  route:name-temeraire 10.51@0.96  route:name-britannia 10.57@0.97  route:name-royal-sovereign 10.51@0.99  route:name-belleisle 10.51@0.99  route:name-mars 10.48  route:name-tonnant 10.51  chapter 5.03  dateline 7.07  british 7.26
+     11.30  route:name-neptune-gb 10.58@0.97  route:name-conqueror 10.51@0.97  route:name-leviathan 10.51@0.97  route:name-britannia 10.51@0.97  route:name-ajax 10.58@0.96  route:name-royal-sovereign 10.51  route:name-belleisle 10.51  chapter 4.97  dateline 7.38  british 7.18
+     11.40  route:name-victory 10.51@0.97  route:name-temeraire 10.51@0.97  route:name-neptune-gb 10.51@0.97  route:name-conqueror 10.48@0.97  route:name-britannia 10.51@0.96  route:name-ajax 10.51@0.96  route:name-orion 10.51@0.96  route:name-belleisle 10.58  chapter 5.03  dateline 6.84  british 7.07
+     11.50  route:name-victory 10.58@0.97  route:name-temeraire 10.51@0.98  route:name-conqueror 10.48@0.97  route:name-leviathan 10.51@0.97  route:name-britannia 10.51@0.96  route:name-royal-sovereign 10.57  route:name-belleisle 10.60  chapter 5.03  dateline 7.17  british 7.41
+     11.60  route:name-victory 10.58@0.98  route:name-temeraire 10.51@0.98  route:name-conqueror 10.51@0.98  route:name-leviathan 10.51@0.98  route:name-britannia 10.51@0.97  route:name-ajax 10.57@0.96  route:name-orion 10.51@0.96  chapter 5.03  dateline 7.26  british 7.27@0.97
+     11.70  route:name-victory 10.58@0.99  route:name-temeraire 10.51@0.69  route:name-conqueror 10.51@0.99  route:name-leviathan 10.51@0.99  route:name-britannia 10.51@0.98  route:name-ajax 10.58@0.97  route:name-orion 10.51@0.96  chapter 5.03  dateline 6.54  british 7.06@0.71
+     11.80  route:name-victory 10.36  route:name-conqueror 10.48@0.99  route:name-leviathan 10.48@0.99  route:name-britannia 10.48@0.98  chapter 4.96  dateline 7.35  british 7.73@0.26
+     11.90  route:name-victory 10.11  route:name-temeraire 10.11  route:name-conqueror 10.36@0.99  route:name-leviathan 10.36@0.99  chapter 5.04  dateline 7.50
+     12.00  route:name-victory 9.78@0.99  route:name-temeraire 9.98@0.99  route:name-neptune-gb 10.10@0.99  route:name-leviathan 10.36@0.98  route:name-britannia 10.36@0.97  chapter 6.54  dateline 6.71
+     12.10  route:name-victory 8.71@0.53  route:name-neptune-gb 9.67@0.79  chapter 7.22  dateline 6.83
+     13.20  route:name-victory 8.30@0.10  route:name-neptune-gb 9.54@0.72  chapter 7.09  dateline 6.51
+     13.30  route:name-victory 9.78@0.98  route:name-temeraire 9.98@0.98  route:name-neptune-gb 10.11@0.98  route:name-leviathan 10.36@0.98  route:name-britannia 10.36@0.97  chapter 7.60  dateline 7.03
+     13.50  route:name-rayo 10.58@0.64  route:name-santisima-trinidad 10.51@0.10  route:name-santa-ana 10.51@0.93  chapter 7.35  dateline 7.61
+     13.60  route:name-santa-ana 10.60@0.94  route:name-monarca 10.70@0.63  route:name-algesiras 10.72@0.95  route:name-bahama 10.70@0.13  route:name-san-ildefonso 10.62@0.95  chapter 6.02  dateline 7.35  allied 7.49@0.50
+     13.70  route:name-san-leandro 8.19@0.55  route:name-santa-ana 8.44@0.95  route:name-monarca 7.66@0.96  route:name-algesiras 6.17@0.97  route:name-bahama 7.48@0.96  route:name-san-ildefonso 5.92@0.97  route:name-achille-fr 5.74@0.97  route:name-berwick 6.40@0.97  route:name-san-juan-nepomuceno 5.49@0.97  chapter 4.88  dateline 7.27  allied 7.19@0.87
+     13.80  route:name-san-leandro 10.72@0.79  route:name-santa-ana 10.79@0.96  route:name-monarca 8.94@0.97  route:name-pluton 10.79@0.95  route:name-algesiras 6.17@0.98  route:name-san-ildefonso 6.24@0.98  route:name-achille-fr 5.73@0.98  route:name-san-juan-nepomuceno 5.14@0.99  chapter 4.80  dateline 7.07  allied 7.61
+     13.90  route:name-santa-ana 10.51@0.95  route:name-monarca 10.51@0.97  route:name-argonaute 10.70@0.99  route:name-san-ildefonso 10.58@0.98  route:name-achille-fr 8.88@0.99  route:name-berwick 8.91@0.99  route:name-san-juan-nepomuceno 8.06@0.99  chapter 4.96  dateline 6.95  allied 7.27
+     14.00  route:name-algesiras 10.51@0.98  route:name-achille-fr 10.48@0.99  route:name-principe-de-asturias 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.58@0.99  chapter 5.03  dateline 6.71  allied 7.06
+     14.10  route:name-san-leandro 10.51@0.34  route:name-algesiras 10.51@0.99  route:name-achille-fr 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.51  chapter 5.03  dateline 6.97  allied 7.50
+     14.20  route:name-san-leandro 10.51@0.95  route:name-santa-ana 10.51@0.97  route:name-monarca 10.51@0.98  route:name-algesiras 10.51@0.99  route:name-argonaute 10.48  route:name-san-ildefonso 10.51@0.99  route:name-achille-fr 10.51  route:name-san-juan-nepomuceno 10.51  chapter 5.03  dateline 6.71  allied 7.05
+     14.30  route:name-san-leandro 10.51@0.97  route:name-san-justo 10.51@0.96  route:name-santa-ana 10.51@0.98  route:name-monarca 10.51@0.99  route:name-pluton 10.51@0.97  route:name-algesiras 10.51  route:name-aigle 10.58@0.99  route:name-swiftsure-fr 10.58  route:name-argonauta 10.51@0.99  route:name-san-ildefonso 10.48  chapter 5.03  dateline 6.69  allied 7.06
+     14.40  route:name-neptune-fr 10.51@0.92  route:name-san-leandro 10.51@0.98  route:name-san-justo 10.51@0.97  route:name-santa-ana 10.48@0.99  route:name-monarca 10.51  route:name-pluton 10.51@0.99  chapter 5.03  dateline 6.52  allied 6.60
+     14.50  route:name-neptune-fr 10.58@0.96  route:name-san-leandro 10.51  route:name-san-justo 10.51@0.99  route:name-santa-ana 10.51  route:name-fougueux 10.51@0.99  route:name-pluton 10.51  chapter 5.03  dateline 6.82  allied 7.37
+     14.60  route:name-san-agustin 10.51  route:name-neptune-fr 10.58@0.98  route:name-san-justo 10.51  route:name-indomptable 10.48@0.99  chapter 5.03  dateline 7.17  allied 7.49@0.87
+     14.70  route:name-santisima-trinidad 10.51  route:name-bucentaure 10.51  route:name-neptune-fr 10.58@0.99  chapter 4.96  dateline 6.97  allied 7.26@0.50
+     14.80  route:name-santisima-trinidad 10.51  route:name-bucentaure 10.51  route:name-neptune-fr 10.51@0.99  route:name-redoutable 10.51  chapter 5.69  dateline 6.85
+     14.90  route:name-santisima-trinidad 10.27  route:name-neptune-fr 10.58  chapter 7.37  dateline 7.39
+     15.00  route:name-santisima-trinidad 9.66  route:name-bucentaure 10.23  route:name-san-justo 10.69@0.99  route:name-pluton 10.58@0.97  chapter 7.33  dateline 7.19
+     15.10  route:name-heros 10.23  route:name-santisima-trinidad 9.43  route:name-bucentaure 9.88  chapter 7.71  dateline 6.69
+     15.20  route:name-san-agustin 10.27@0.98  route:name-santisima-trinidad 9.45@0.98  route:name-bucentaure 9.76@0.98  chapter 7.73  dateline 7.05
+     15.30  route:name-san-agustin 10.03@0.72  route:name-santisima-trinidad 8.01@0.10  chapter 7.09  dateline 6.95
+     16.20  route:name-san-agustin 9.91@0.63  route:name-argonauta 10.48@0.59  chapter 6.95  dateline 6.83
+     16.30  route:name-san-agustin 10.27@0.72  route:name-santisima-trinidad 9.43@0.48  route:name-bucentaure 9.67@0.72  chapter 7.73  dateline 6.96
+worst per element:
+  chapter                      4.80 at 13.80
+  route:plan-nelson            4.87 at 9.40 (opacity 0.96) "Nelson"
+  route:plan-collingwood       5.03 at 9.40 (opacity 0.97) "Collingwood"
+  route:name-san-juan-nepomuceno 5.14 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  route:fleet-combined         5.26 at 9.40 (opacity 0.73) "Villeneuve, 33 sail"
+  route:name-defiance          5.33 at 10.00 (opacity 0.95) "Defiance"
+  route:name-achille-fr        5.73 at 13.80 (opacity 0.98) "Achille"
+  route:name-dreadnought       5.73 at 10.00 (opacity 0.60) "Dreadnought"
+  route:name-san-ildefonso     5.92 at 13.70 (opacity 0.97) "San Ildefonso"
+  plan                         6.11 at 9.40 (opacity 0.31)
+  dateline                     6.14 at 16.10
+  route:name-algesiras         6.17 at 13.70 (opacity 0.97) "Algésiras"
+  route:name-berwick           6.40 at 13.70 (opacity 0.97) "Berwick"
+  trinidad                     6.42 at 16.10 (opacity 0.71)
+  allied                       6.60 at 14.40
+  victory                      6.95 at 12.90
+  british                      7.06 at 11.70 (opacity 0.71)
+  route:name-bahama            7.48 at 13.70 (opacity 0.96) "Bahama"
+  route:name-monarca           7.66 at 13.70 (opacity 0.96) "Monarca"
+  route:name-santisima-trinidad 8.01 at 15.30 (opacity 0.10) "Santísima Trinidad"
+  route:name-san-leandro       8.19 at 13.70 (opacity 0.55) "San Leandro"
+  route:name-victory           8.30 at 13.20 (opacity 0.10) "Victory"
+  route:name-santa-ana         8.44 at 13.70 (opacity 0.95) "Santa Ana"
+  route:name-neptune-gb        9.54 at 13.20 (opacity 0.72) "Neptune"
+  route:name-bucentaure        9.67 at 16.30 (opacity 0.72) "Bucentaure"
+  route:name-san-agustin       9.91 at 16.20 (opacity 0.63) "San Agustín"
+  route:name-temeraire         9.98 at 12.00 (opacity 0.99) "Téméraire"
+  route:name-heros             10.23 at 15.10 "Héros"
+  route:name-britannia         10.36 at 12.00 (opacity 0.97) "Britannia"
+  route:name-leviathan         10.36 at 11.90 (opacity 0.99) "Leviathan"
+  route:name-conqueror         10.36 at 11.90 (opacity 0.99) "Conqueror"
+  route:name-ajax              10.48 at 10.90 (opacity 0.96) "Ajax"
+  route:name-achille-gb        10.48 at 10.90 "Achille"
+  route:name-colossus          10.48 at 11.10 "Colossus"
+  route:name-mars              10.48 at 11.20 "Mars"
+  route:name-argonaute         10.48 at 14.20 "Argonaute"
+  route:name-argonauta         10.48 at 16.20 (opacity 0.59) "Argonauta"
+  route:name-indomptable       10.48 at 14.60 (opacity 0.99) "Indomptable"
+  route:name-thunderer         10.51 at 10.20 (opacity 0.97) "Thunderer"
+  route:name-polyphemus        10.51 at 10.60 "Polyphemus"
+  route:name-agamemnon         10.51 at 10.30 (opacity 0.17) "Agamemnon"
+  route:name-minotaur          10.51 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-swiftsure-gb      10.51 at 10.30 (opacity 0.98) "Swiftsure"
+  route:name-prince            10.51 at 10.60 (opacity 0.98) "Prince"
+  route:name-orion             10.51 at 10.70 (opacity 0.96) "Orion"
+  route:name-revenge           10.51 at 11.00 (opacity 0.96) "Revenge"
+  route:name-tonnant           10.51 at 11.00 (opacity 0.99) "Tonnant"
+  route:name-bellerophon       10.51 at 11.10 (opacity 0.78) "Bellerophon"
+  route:name-belleisle         10.51 at 11.20 (opacity 0.99) "Belleisle"
+  route:name-royal-sovereign   10.51 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-pluton            10.51 at 14.30 (opacity 0.97) "Pluton"
+  route:name-principe-de-asturias 10.51 at 14.00 "Príncipe de Asturias"
+  route:name-san-justo         10.51 at 14.30 (opacity 0.96) "San Justo"
+  route:name-neptune-fr        10.51 at 14.40 (opacity 0.92) "Neptune"
+  route:name-fougueux          10.51 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-redoutable        10.51 at 14.80 "Redoutable"
+  route:name-defence           10.58 at 10.20 (opacity 0.99) "Defence"
+  route:name-rayo              10.58 at 13.50 (opacity 0.64) "Rayo"
+  route:name-aigle             10.58 at 14.30 (opacity 0.99) "Aigle"
+  route:name-swiftsure-fr      10.58 at 14.30 "Swiftsure"
+route labels below 4.5:1: 0 of 245; across a coast: 0
+ships' names below 4.5:1: 0 of 239 (the least 5.14, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 232
+below 4.5:1: 0 of 435
+
+--- 3440x1440 at 1
+     10.00  route:name-dreadnought 5.73@0.60  route:name-defiance 5.33@0.95  route:name-defence 4.98@0.96  chapter 6.13  dateline 7.13
+     10.10  route:name-dreadnought 10.49@0.96  route:name-defiance 7.59@0.97  route:name-thunderer 10.79@0.96  route:name-defence 7.19@0.98  chapter 6.04  dateline 6.76  british 7.17@0.31
+     10.20  route:name-spartiate 10.51@0.96  route:name-dreadnought 10.51@0.97  route:name-polyphemus 10.57@0.98  route:name-defiance 10.51@0.99  route:name-thunderer 10.51@0.97  route:name-defence 10.58@0.99  chapter 5.70  dateline 6.92  british 7.38@0.81
+     10.30  route:name-agamemnon 10.51@0.17  route:name-minotaur 10.51@0.97  route:name-spartiate 10.51@0.98  route:name-achille-gb 10.51@0.94  route:name-dreadnought 10.51@0.98  route:name-polyphemus 10.58@0.99  route:name-swiftsure-gb 10.51@0.98  route:name-defiance 10.48  route:name-thunderer 10.51@0.98  route:name-defence 10.58  chapter 5.20  dateline 6.83  british 7.19
+     10.40  route:name-agamemnon 10.51@0.96  route:name-minotaur 10.51@0.98  route:name-spartiate 10.57@0.98  route:name-achille-gb 10.51@0.95  route:name-dreadnought 10.51@0.99  route:name-polyphemus 10.58@0.99  route:name-swiftsure-gb 10.51@0.99  route:name-defiance 10.51  route:name-thunderer 10.51@0.98  chapter 4.90  dateline 7.14  british 7.60
+     10.50  route:name-agamemnon 10.51@0.96  route:name-achille-gb 10.51@0.96  route:name-dreadnought 10.51@0.99  route:name-polyphemus 10.58  route:name-swiftsure-gb 10.51@0.99  route:name-defiance 10.51  route:name-thunderer 10.51@0.99  chapter 4.87  dateline 6.93  british 7.30
+     10.60  route:name-britannia 10.51@0.86  route:name-dreadnought 10.51  route:name-polyphemus 10.51  route:name-thunderer 10.51  route:name-prince 10.51@0.98  chapter 4.88  dateline 6.83  british 7.27
+     10.70  route:name-britannia 10.58@0.94  route:name-ajax 10.51@0.95  route:name-orion 10.51@0.96  route:name-agamemnon 10.51@0.97  route:name-achille-gb 10.51@0.98  route:name-dreadnought 10.57  route:name-swiftsure-gb 10.51  route:name-thunderer 10.51  chapter 4.89  dateline 7.14  british 7.27
+     10.80  route:name-leviathan 10.51@0.64  route:name-britannia 10.51@0.95  route:name-ajax 10.51@0.96  route:name-orion 10.51@0.96  route:name-agamemnon 10.58@0.97  route:name-achille-gb 10.51@0.99  route:name-revenge 10.57@0.99  route:name-prince 10.51@0.99  chapter 4.89  dateline 7.04  british 7.26
+     10.90  route:name-temeraire 10.51@0.89  route:name-neptune-gb 10.58@0.88  route:name-leviathan 10.51@0.95  route:name-britannia 10.51@0.96  route:name-ajax 10.48@0.96  route:name-orion 10.51@0.97  route:name-bellerophon 10.51@0.99  route:name-colossus 10.51@0.99  route:name-achille-gb 10.48  route:name-revenge 10.58@0.99  route:name-prince 10.51@0.99  chapter 4.89  dateline 6.75  british 7.60
+     11.00  route:name-temeraire 10.51@0.95  route:name-neptune-gb 10.51@0.94  route:name-conqueror 10.51@0.95  route:name-ajax 10.51@0.97  route:name-orion 10.51@0.97  route:name-belleisle 10.51@0.98  route:name-tonnant 10.51@0.99  route:name-bellerophon 10.58@0.99  route:name-colossus 10.51  route:name-achille-gb 10.51  route:name-revenge 10.51@0.96  chapter 4.89  dateline 6.82  british 7.39
+     11.10  route:name-neptune-gb 10.51@0.95  route:name-conqueror 10.51@0.96  route:name-leviathan 10.51@0.96  route:name-britannia 10.51@0.97  route:name-ajax 10.57@0.97  route:name-belleisle 10.57@0.99  route:name-mars 10.51  route:name-tonnant 10.51  route:name-bellerophon 10.51@0.78  route:name-colossus 10.48  chapter 4.89  dateline 6.51  british 7.40
+     11.20  route:name-temeraire 10.51@0.96  route:name-britannia 10.57@0.97  route:name-ajax 10.57@0.97  route:name-royal-sovereign 10.51@0.99  route:name-belleisle 10.51@0.99  route:name-mars 10.48  route:name-tonnant 10.51  chapter 4.88  dateline 6.74  british 7.17
+     11.30  route:name-neptune-gb 10.58@0.97  route:name-conqueror 10.51@0.97  route:name-leviathan 10.51@0.97  route:name-britannia 10.51@0.97  route:name-ajax 10.58@0.96  route:name-orion 10.51@0.96  route:name-royal-sovereign 10.51  route:name-belleisle 10.51  route:name-mars 10.51  chapter 4.80  dateline 7.15  british 7.47
+     11.40  route:name-victory 10.51@0.97  route:name-temeraire 10.51@0.97  route:name-neptune-gb 10.51@0.97  route:name-conqueror 10.48@0.97  route:name-britannia 10.51@0.96  route:name-ajax 10.51@0.96  route:name-orion 10.51@0.96  route:name-belleisle 10.58  chapter 4.88  dateline 6.82  british 6.85
+     11.50  route:name-victory 10.58@0.97  route:name-temeraire 10.51@0.98  route:name-conqueror 10.48@0.97  route:name-leviathan 10.51@0.97  route:name-britannia 10.51@0.96  route:name-royal-sovereign 10.57  route:name-belleisle 10.60  chapter 4.89  dateline 6.63  british 7.68
+     11.60  route:name-victory 10.58@0.98  route:name-temeraire 10.51@0.98  route:name-conqueror 10.51@0.98  route:name-leviathan 10.51@0.98  route:name-britannia 10.51@0.97  route:name-ajax 10.57@0.96  route:name-orion 10.51@0.96  chapter 4.89  dateline 7.14  british 7.16@0.97
+     11.70  route:name-victory 10.58@0.99  route:name-temeraire 10.51@0.69  route:name-conqueror 10.51@0.99  route:name-leviathan 10.51@0.99  route:name-britannia 10.51@0.98  route:name-ajax 10.58@0.97  route:name-orion 10.51@0.96  chapter 4.88  dateline 6.41  british 6.83@0.71
+     11.80  route:name-victory 10.36  route:name-conqueror 10.48@0.99  route:name-leviathan 10.48@0.99  route:name-britannia 10.48@0.98  route:name-ajax 10.48@0.97  route:name-orion 10.48@0.97  chapter 4.80  dateline 6.97  british 7.73@0.26
+     11.90  route:name-victory 10.11  route:name-temeraire 10.11  route:name-conqueror 10.36@0.99  route:name-leviathan 10.36@0.99  route:name-britannia 10.39@0.98  route:name-orion 10.48@0.97  chapter 4.88  dateline 7.17
+     12.00  route:name-victory 9.78@0.99  route:name-temeraire 9.98@0.99  route:name-neptune-gb 10.10@0.99  route:name-leviathan 10.36@0.98  route:name-britannia 10.36@0.97  chapter 6.40  dateline 6.62
+     12.10  route:name-victory 8.71@0.53  route:name-temeraire 9.34@0.79  route:name-neptune-gb 9.67@0.79  chapter 7.22  dateline 6.73
+     13.20  route:name-victory 8.30@0.10  route:name-neptune-gb 9.54@0.72  chapter 7.07  dateline 6.41
+     13.30  route:name-victory 9.78@0.98  route:name-temeraire 9.98@0.98  route:name-neptune-gb 10.11@0.98  route:name-leviathan 10.36@0.98  route:name-britannia 10.36@0.97  chapter 7.46  dateline 6.95
+     13.50  route:name-rayo 10.58@0.64  route:name-santisima-trinidad 10.51@0.10  route:name-santa-ana 10.51@0.93  chapter 7.23  dateline 7.40
+     13.60  route:name-rayo 10.58@0.19  route:name-santa-ana 10.60@0.94  route:name-monarca 10.70@0.63  route:name-algesiras 10.72@0.95  route:name-bahama 10.70@0.13  route:name-san-ildefonso 10.62@0.95  route:name-achille-fr 10.72@0.95  route:name-berwick 10.70@0.95  route:name-san-juan-nepomuceno 10.49@0.96  chapter 5.92  dateline 7.24  allied 7.39@0.50
+     13.70  route:name-san-leandro 8.19@0.55  route:name-santa-ana 8.44@0.95  route:name-monarca 7.66@0.96  route:name-algesiras 6.17@0.97  route:name-bahama 7.48@0.96  route:name-san-ildefonso 5.92@0.97  route:name-achille-fr 5.74@0.97  route:name-berwick 6.40@0.97  route:name-san-juan-nepomuceno 5.49@0.97  chapter 4.73  dateline 7.06  allied 7.05@0.87
+     13.80  route:name-san-leandro 10.72@0.79  route:name-santa-ana 10.79@0.96  route:name-monarca 8.94@0.97  route:name-pluton 10.79@0.95  route:name-algesiras 6.17@0.98  route:name-san-ildefonso 6.24@0.98  route:name-achille-fr 5.73@0.98  route:name-berwick 5.85@0.98  route:name-san-juan-nepomuceno 5.14@0.99  chapter 4.66  dateline 6.80  allied 7.19
+     13.90  route:name-santa-ana 10.51@0.95  route:name-monarca 10.51@0.97  route:name-argonaute 10.70@0.99  route:name-san-ildefonso 10.58@0.98  route:name-achille-fr 8.88@0.99  route:name-berwick 8.91@0.99  route:name-san-juan-nepomuceno 8.06@0.99  chapter 4.80  dateline 6.94  allied 7.29
+     14.00  route:name-algesiras 10.51@0.98  route:name-achille-fr 10.48@0.99  route:name-principe-de-asturias 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.58@0.99  chapter 4.89  dateline 7.03  allied 7.05
+     14.10  route:name-san-leandro 10.51@0.34  route:name-algesiras 10.51@0.99  route:name-achille-fr 10.51  route:name-principe-de-asturias 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.51  chapter 4.89  dateline 6.83  allied 7.27
+     14.20  route:name-san-leandro 10.51@0.95  route:name-santa-ana 10.51@0.97  route:name-monarca 10.51@0.98  route:name-algesiras 10.51@0.99  route:name-argonaute 10.48  route:name-san-ildefonso 10.51@0.99  route:name-achille-fr 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.51  chapter 4.89  dateline 6.64  allied 6.94
+     14.30  route:name-san-agustin 10.51@0.91  route:name-san-leandro 10.51@0.97  route:name-san-justo 10.51@0.96  route:name-santa-ana 10.51@0.98  route:name-monarca 10.51@0.99  route:name-pluton 10.51@0.97  route:name-algesiras 10.51  route:name-aigle 10.58@0.99  route:name-swiftsure-fr 10.58  route:name-argonauta 10.51@0.99  route:name-san-ildefonso 10.48  chapter 4.89  dateline 6.58  allied 6.82
+     14.40  route:name-san-agustin 10.51@0.96  route:name-neptune-fr 10.51@0.92  route:name-san-leandro 10.51@0.98  route:name-san-justo 10.51@0.97  route:name-santa-ana 10.48@0.99  route:name-monarca 10.51  route:name-pluton 10.51@0.99  chapter 4.89  dateline 6.63  allied 6.71
+     14.50  route:name-san-agustin 10.51@0.98  route:name-neptune-fr 10.58@0.96  route:name-san-leandro 10.51  route:name-san-justo 10.51@0.99  route:name-santa-ana 10.51  route:name-fougueux 10.51@0.99  route:name-pluton 10.51  chapter 4.89  dateline 6.58  allied 6.94
+     14.60  route:name-san-agustin 10.51  route:name-bucentaure 10.51@0.99  route:name-neptune-fr 10.58@0.98  route:name-san-justo 10.51  route:name-indomptable 10.48@0.99  chapter 4.87  dateline 7.27  allied 7.51@0.87
+     14.70  route:name-santisima-trinidad 10.51  route:name-bucentaure 10.51  route:name-neptune-fr 10.58@0.99  route:name-indomptable 10.57@0.99  chapter 4.80  dateline 7.08  allied 7.28@0.50
+     14.80  route:name-santisima-trinidad 10.51  route:name-bucentaure 10.51  route:name-neptune-fr 10.51@0.99  route:name-redoutable 10.51  chapter 5.51  dateline 6.92
+     14.90  route:name-santisima-trinidad 10.27  route:name-neptune-fr 10.58  chapter 7.24  dateline 7.28
+     15.00  route:name-san-agustin 10.58  route:name-santisima-trinidad 9.66  route:name-bucentaure 10.23  route:name-san-justo 10.69@0.99  route:name-santa-ana 10.48@0.97  route:name-monarca 10.58@0.96  route:name-pluton 10.58@0.97  chapter 7.22  dateline 7.39
+     15.10  route:name-heros 10.23  route:name-santisima-trinidad 9.43  route:name-bucentaure 9.88  chapter 7.46  dateline 6.30
+     15.20  route:name-san-agustin 10.27@0.98  route:name-santisima-trinidad 9.45@0.98  route:name-bucentaure 9.76@0.98  chapter 7.60  dateline 7.02
+     15.30  route:name-san-agustin 10.03@0.72  route:name-santisima-trinidad 8.01@0.10  route:name-san-leandro 10.36@0.71  chapter 7.07  dateline 6.84
+     16.20  route:name-san-agustin 9.91@0.63  route:name-san-leandro 10.36@0.62  route:name-argonauta 10.48@0.59  chapter 6.87  dateline 6.83
+     16.30  route:name-san-agustin 10.27@0.72  route:name-santisima-trinidad 9.43@0.48  route:name-bucentaure 9.67@0.72  chapter 7.60  dateline 6.70
+worst per element:
+  chapter                      4.66 at 13.80
+  route:plan-nelson            4.87 at 9.40 (opacity 0.96) "Nelson"
+  route:name-defence           4.98 at 10.00 (opacity 0.96) "Defence"
+  route:plan-collingwood       5.03 at 9.40 (opacity 0.97) "Collingwood"
+  route:name-san-juan-nepomuceno 5.14 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  route:fleet-combined         5.26 at 9.40 (opacity 0.73) "Villeneuve, 33 sail"
+  route:name-defiance          5.33 at 10.00 (opacity 0.95) "Defiance"
+  route:name-achille-fr        5.73 at 13.80 (opacity 0.98) "Achille"
+  route:name-dreadnought       5.73 at 10.00 (opacity 0.60) "Dreadnought"
+  dateline                     5.77 at 12.30
+  route:name-berwick           5.85 at 13.80 (opacity 0.98) "Berwick"
+  route:name-san-ildefonso     5.92 at 13.70 (opacity 0.97) "San Ildefonso"
+  plan                         6.10 at 9.40 (opacity 0.31)
+  route:name-algesiras         6.17 at 13.70 (opacity 0.97) "Algésiras"
+  trinidad                     6.22 at 16.10 (opacity 0.71)
+  allied                       6.71 at 14.40
+  british                      6.83 at 11.70 (opacity 0.71)
+  victory                      6.88 at 12.30 (opacity 0.71)
+  route:name-bahama            7.48 at 13.70 (opacity 0.96) "Bahama"
+  route:name-monarca           7.66 at 13.70 (opacity 0.96) "Monarca"
+  route:name-santisima-trinidad 8.01 at 15.30 (opacity 0.10) "Santísima Trinidad"
+  route:name-san-leandro       8.19 at 13.70 (opacity 0.55) "San Leandro"
+  route:name-victory           8.30 at 13.20 (opacity 0.10) "Victory"
+  route:name-santa-ana         8.44 at 13.70 (opacity 0.95) "Santa Ana"
+  route:name-temeraire         9.34 at 12.10 (opacity 0.79) "Téméraire"
+  route:name-neptune-gb        9.54 at 13.20 (opacity 0.72) "Neptune"
+  route:name-bucentaure        9.67 at 16.30 (opacity 0.72) "Bucentaure"
+  route:name-san-agustin       9.91 at 16.20 (opacity 0.63) "San Agustín"
+  route:name-heros             10.23 at 15.10 "Héros"
+  route:name-britannia         10.36 at 12.00 (opacity 0.97) "Britannia"
+  route:name-leviathan         10.36 at 11.90 (opacity 0.99) "Leviathan"
+  route:name-conqueror         10.36 at 11.90 (opacity 0.99) "Conqueror"
+  route:name-achille-gb        10.48 at 10.90 "Achille"
+  route:name-ajax              10.48 at 10.90 (opacity 0.96) "Ajax"
+  route:name-orion             10.48 at 11.80 (opacity 0.97) "Orion"
+  route:name-colossus          10.48 at 11.10 "Colossus"
+  route:name-mars              10.48 at 11.20 "Mars"
+  route:name-argonaute         10.48 at 14.20 "Argonaute"
+  route:name-argonauta         10.48 at 16.20 (opacity 0.59) "Argonauta"
+  route:name-indomptable       10.48 at 14.60 (opacity 0.99) "Indomptable"
+  route:name-thunderer         10.51 at 10.20 (opacity 0.97) "Thunderer"
+  route:name-spartiate         10.51 at 10.20 (opacity 0.96) "Spartiate"
+  route:name-polyphemus        10.51 at 10.60 "Polyphemus"
+  route:name-agamemnon         10.51 at 10.30 (opacity 0.17) "Agamemnon"
+  route:name-minotaur          10.51 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-swiftsure-gb      10.51 at 10.30 (opacity 0.98) "Swiftsure"
+  route:name-prince            10.51 at 10.60 (opacity 0.98) "Prince"
+  route:name-revenge           10.51 at 11.00 (opacity 0.96) "Revenge"
+  route:name-bellerophon       10.51 at 10.90 (opacity 0.99) "Bellerophon"
+  route:name-belleisle         10.51 at 11.00 (opacity 0.98) "Belleisle"
+  route:name-tonnant           10.51 at 11.00 (opacity 0.99) "Tonnant"
+  route:name-royal-sovereign   10.51 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-pluton            10.51 at 14.30 (opacity 0.97) "Pluton"
+  route:name-principe-de-asturias 10.51 at 14.00 "Príncipe de Asturias"
+  route:name-san-justo         10.51 at 14.30 (opacity 0.96) "San Justo"
+  route:name-neptune-fr        10.51 at 14.40 (opacity 0.92) "Neptune"
+  route:name-fougueux          10.51 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-redoutable        10.51 at 14.80 "Redoutable"
+  route:name-rayo              10.58 at 13.50 (opacity 0.64) "Rayo"
+  route:name-aigle             10.58 at 14.30 (opacity 0.99) "Aigle"
+  route:name-swiftsure-fr      10.58 at 14.30 "Swiftsure"
+route labels below 4.5:1: 0 of 289; across a coast: 0
+ships' names below 4.5:1: 0 of 283 (the least 4.98, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 275
+below 4.5:1: 0 of 479

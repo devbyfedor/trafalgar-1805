@@ -1,0 +1,85 @@
+Session 70 (B2 part 2): the type check, the lint, the unit tests and the lettering on 82e9894 B2 part 2: a name coming in reckons with the motion as it turns (each thing's move eased over a few frames): its place clear both where the motion as it is and as it turns takes things, its own box against the frame's edge both ways, and slow enough to be read as its speed will be 0.4 s ahead; the layer's header gives the rules in motion (the working tree clean but for desktop.ini); the public build is chain B's and chain C's (their logs); 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- npm run typecheck
+
+> trafalgar-1805@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+exit 0
+
+--- npm run lint
+
+> trafalgar-1805@0.1.0 lint
+> biome check
+
+scripts\dev\hscroll.mjs:24:16 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    22 │   document.documentElement.appendChild(s);
+    23 │ });
+  > 24 │ await tab.goto(base + "/");
+       │                ^^^^^^^^^^
+    25 │ await tab.waitForFunction(() => window.__road?.ready === true, null, {
+    26 │   timeout: 60000,
+  
+  i Unsafe fix: Use a template literal.
+  
+    22 22 │     document.documentElement.appendChild(s);
+    23 23 │   });
+    24    │ - await·tab.goto(base·+·"/");
+       24 │ + await·tab.goto(`${base}/`);
+    25 25 │   await tab.waitForFunction(() => window.__road?.ready === true, null, {
+    26 26 │     timeout: 60000,
+  
+
+scripts\dev\hscroll.mjs:52:51 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    50 │         if (!clipped)
+    51 │           wide.push(
+  > 52 │             `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}.${(el.className?.baseVal ?? el.className ?? "").toString().slice(0, 70)} [${b.left.toFixed(1)},${b.right.toFixed(1)}] pos=${getComputedStyle(el).position} w=${getComputedStyle(el).width}`,
+       │                                                   ^^^^^^^^^^^
+    53 │           );
+    54 │       }
+  
+  i Unsafe fix: Use a template literal.
+  
+    50 50 │           if (!clipped)
+    51 51 │             wide.push(
+    52    │ - ············`${el.tagName.toLowerCase()}${el.id·?·"#"·+·el.id·:·""}.${(el.className?.baseVal·??·el.className·??·"").toString().slice(0,·70)}·[${b.left.toFixed(1)},${b.right.toFixed(1)}]·pos=${getComputedStyle(el).position}·w=${getComputedStyle(el).width}`,
+       52 │ + ············`${el.tagName.toLowerCase()}${el.id·?·`#${el.id}`·:·""}.${(el.className?.baseVal·??·el.className·??·"").toString().slice(0,·70)}·[${b.left.toFixed(1)},${b.right.toFixed(1)}]·pos=${getComputedStyle(el).position}·w=${getComputedStyle(el).width}`,
+    53 53 │             );
+    54 54 │         }
+  
+
+Checked 460 files in 533ms. No fixes applied.
+Found 2 infos.
+exit 0
+
+--- npm run test:unit
+ℹ tests 71
+ℹ suites 18
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11972.5327
+exit 0
+
+--- npm run check:lettering
+
+> trafalgar-1805@0.1.0 check:lettering
+
+unsupported GSUB table LookupType 6 format 1
+unsupported GPOS table LookupType 5 format 1
+unsupported GPOS table LookupType 5 format 1
+unsupported GSUB table LookupType 6 format 1
+unsupported GPOS table LookupType 5 format 1
+unsupported GSUB table LookupType 6 format 1
+lettering: 82 names, 60 ships' names and the soundings' 11 figures, every character in its font
+exit 0

@@ -1,8 +1,21 @@
 # Progress
 
-Live checklist. A later session picks up from here. The briefs are `docs/scene-01-brief.md`, `docs/scene-02-brief.md` and `docs/scene-03-brief.md` (the active one: scene 3, "The fleets and the plan"; its stage A approved by owner and merged into `main` on 27 November 2026; **stage B in progress on the branch `scene3-stage-b`**, **B1 finished** (the owner's word of 28 November 2026; he will look at the plan on his laptop in B4); B2 split into parts by him: **B2 part 1, the ships' names as samples and their cost, in session 69; B2 part 2, the names standing, finished and checked on a scroll, in session 70 (the first entry below)**; with its sub-brief `docs/scene-03-sea-and-close-ups-brief.md` on the sea and the two close-ups; the active session is the first below); decisions and deviations are in `docs/decisions.md`.
+Live checklist. A later session picks up from here. The briefs are `docs/scene-01-brief.md`, `docs/scene-02-brief.md` and `docs/scene-03-brief.md` (the active one: scene 3, "The fleets and the plan"; its stage A approved by owner and merged into `main` on 27 November 2026; **stage B in progress on the branch `scene3-stage-b`**, **B1 finished** (the owner's word of 28 November 2026; he will look at the plan on his laptop in B4); B2 split into parts by him: **B2 part 1, the ships' names as samples and their cost, in session 69; B2 part 2, the names standing, finished and checked on a scroll, in session 70, its remaining checks in session 71 (the first entry below)**; with its sub-brief `docs/scene-03-sea-and-close-ups-brief.md` on the sea and the two close-ups; the active session is the first below); decisions and deviations are in `docs/decisions.md`.
 
 **Commit hashes before 18 November 2026 belong to the old history.** In session 44 the author's and committer's e-mail was rewritten in all of `main`'s history (`decisions.md`, "Publication, part two (b)"), and every commit's hash changed. Every hash in these documents written before that day (sessions 1 to 44, up to the merge `a2c1ccf`, now `5220630`) names a commit of the old history. To find the new one: the map of all 564 old hashes of `main` to the new ones, `D:/dev/trafalgar-1805-backups/trafalgar-1805-2026-11-18-hash-map.txt` (outside the repository; a copy in `.claude/s44/hash-map.txt`), or the commit's subject with `git log --oneline --grep`. The old history itself is in the bundle beside it, and the eight `archive/*` tags and the branch `s42-publish-prep` still point into it.
+
+## Session 71 (28 November 2026, afternoon): scene 3, stage B, B2 part 2 continued: the remaining checks
+
+**Started 14:40:29** (`Get-Date`). **The owner's order** (complete; it ends "Конец сообщения"; `decisions.md`, "Scene 3, stage B: B2 part 2, the remaining checks", has it and his two answers). The steps left of session 70 after his stop at 13:50, by his rules: the contrast on the last build, the label engine over scene 2 against `main`, chain C's measurements, `npm run check`. The names not to change any more; the card, the click and the fly-to not now; no merge into `main`. The machine quiet; no stop before measurements; no answers. **Three hours:** no new step after 150 minutes (17:10:29); by 180 (17:40:29) all committed, this file current, the report written. **Not allowed:** any change in scene 3 and the look of scenes 1 and 2; lowering a threshold (A5's one exception for size jerks at 800 px/s in the pass); subagents; push, deploy, `npm run screenshots`.
+
+**His order of work and its state** (the branch `scene3-stage-b` at `f07a909` at the start, clean but for the untracked `desktop.ini`; local aids and every run's output in `.claude/b2p2/`, git-ignored; the records in `docs/research/scene-03/measurements/b2p2-*.txt`):
+- [x] **0. The order and his two answers recorded** (this commit).
+- [ ] **1. Built after the last commit**, `served.mjs` OK before every check.
+- [ ] **2. The contrast in the review at the four sizes on the last build** (0 rows under 4.5:1).
+- [ ] **3. The label engine over scene 2 against `main`, held clock** (0 differences; chain C).
+- [ ] **4. Chain C's measurements** (the control pass on `main` and its gate; the frame budget A/B at 1280×720 at 1.5; the main thread at rest; the pass through scene 3).
+- [ ] **5. `npm run check` whole.**
+- [ ] **6. Commit, this file, the report; stop.**
 
 ## Session 70 (28 November 2026, day): scene 3, stage B, B2 part 2: the ships' names standing, finished and checked on a scroll
 

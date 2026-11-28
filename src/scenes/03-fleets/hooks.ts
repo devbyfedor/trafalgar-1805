@@ -250,6 +250,14 @@ export interface FleetsHooks {
     under: number;
     others: number;
   } | null;
+  /**
+   * A ship of the line's card opened by her id, in a dress, as the page
+   * opens it, and closed (set by the scene, `Scene03Fleets.tsx`: the leaf is
+   * the page's). True once the card's view is set; the leaf comes in when it
+   * is laid.
+   */
+  openCard?: (id: string, dress?: "plate" | "cartouche") => Promise<boolean>;
+  closeCard?: () => void;
   /** Checks: whether scene 3's layers' objects are shown, by name (`LAYER_NAMES`). */
   shownNames: () => Record<string, boolean[]>;
   view: (id: string) => Record<string, number> | null;

@@ -358,6 +358,7 @@ export function Scene03Fleets() {
               scrim.style.filter = whole ? "" : `opacity(${ground.shown})`;
           };
           let opened: {
+            id: string;
             index: number;
             panPx: number;
             placed: boolean;
@@ -376,10 +377,24 @@ export function Scene03Fleets() {
             index: number,
             dress: LeafDress,
           ) => {
-            if (!director) return;
+            if (!director) return false;
             const panPx = firstPan();
-            if (!director.openCard(index, panPx)) return;
-            opened = { index, panPx, placed: false, waited: 0, turns: 0 };
+            if (!director.openCard(index, panPx)) return false;
+            // (Another ship's leaf, if one is open, goes at once: the new
+            // one comes in once it is laid.)
+            const leafEl = leaf.current;
+            if (leafEl) {
+              gsap.killTweensOf(leafEl);
+              leafEl.style.opacity = "0";
+            }
+            opened = {
+              id: which.id,
+              index,
+              panPx,
+              placed: false,
+              waited: 0,
+              turns: 0,
+            };
             setCarded({ card: which, dress });
             gsap.to(ground, {
               shown: 0,
@@ -388,6 +403,7 @@ export function Scene03Fleets() {
               overwrite: true,
               onUpdate: setGround,
             });
+            return true;
           };
           const closeLeaf = () => {
             if (!opened) return;
@@ -400,7 +416,9 @@ export function Scene03Fleets() {
                 duration: 0.2,
                 ease: "sine.in",
                 overwrite: true,
-                onComplete: () => setCarded(null),
+                onComplete: () => {
+                  if (!opened) setCarded(null);
+                },
               });
             else setCarded(null);
             gsap.to(ground, {
@@ -417,6 +435,8 @@ export function Scene03Fleets() {
             const o = opened;
             const leafEl = leaf.current;
             if (!o || o.placed || !leafEl || !director) return;
+            // (Her own leaf, not the last ship's still on the page.)
+            if (leafEl.getAttribute("data-ship") !== o.id) return;
             const W = el.clientWidth;
             const H = el.clientHeight;
             const cw = leafEl.offsetWidth;
@@ -554,6 +574,9 @@ export function Scene03Fleets() {
             });
             roadHandoff.takeover = director;
             const hooks = fleetsHooks(director, stage);
+            // The checks open and close a ship's card as the page does.
+            hooks.openCard = (id, dress = "plate") => openById(id, dress);
+            hooks.closeCard = closeLeaf;
             window.__fleets = hooks;
             // The pass script's name for them (the fleet pass lab's).
             (window as { __pass?: unknown }).__pass = hooks;
@@ -578,10 +601,6 @@ export function Scene03Fleets() {
             dress: LeafDress,
             hooks: FleetsHooks,
           ) => {
-            const { shipCards } = await import("./cards/card");
-            const which = shipCards().find((c) => c.id === id);
-            const index = director?.moves.ids.indexOf(id) ?? -1;
-            if (!which || index < 0 || cancelled) return;
             hooks.jump(SAMPLE_SCREEN / FLEETS_LENGTH);
             // Once the scene draws its own frames there, its layers made.
             await new Promise<void>((resolve) => {
@@ -592,8 +611,17 @@ export function Scene03Fleets() {
               };
               wait();
             });
-            if (cancelled || !director) return;
-            openLeaf(which, index, dress);
+            if (cancelled) return;
+            await openById(id, dress);
+          };
+          // A ship of the line's card by her id (the samples; the checks'
+          // `__fleets.openCard`; part 4's click and the index will come here).
+          const openById = async (id: string, dress: LeafDress) => {
+            const { shipCards } = await import("./cards/card");
+            const which = shipCards().find((c) => c.id === id);
+            const index = director?.moves.ids.indexOf(id) ?? -1;
+            if (!which || index < 0 || cancelled) return false;
+            return openLeaf(which, index, dress);
           };
           // The scene's own text on the canvas (its card, its chapter
           // marker), which the plan's lettering keeps clear of: measured

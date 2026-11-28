@@ -37,7 +37,7 @@ const INK = "#2a221c";
 const RULE = "#3d3127";
 
 /** The leaf's width, in its own ems (`leafEm`), and its type's size by the frame's height, CSS px. */
-export const LEAF_WIDTH_EM = 24.5;
+export const LEAF_WIDTH_EM = 26;
 export const leafEm = (frameHeight: number): number =>
   Math.min(21, Math.max(14, 0.02 * frameHeight));
 
@@ -236,7 +236,7 @@ export function ShipCardLeaf({
           <p
             data-el="ship-card-lines"
             data-card-row="lines"
-            className="leading-[1.36]"
+            className="leading-[1.36] [text-wrap:balance]"
           >
             <span className="block">{card.captain}</span>
             {card.flag ? <span className="block">{card.flag}</span> : null}
@@ -245,7 +245,7 @@ export function ShipCardLeaf({
         </header>
         <div
           data-el="ship-card-text"
-          className="mt-[0.7em] space-y-[0.42em] text-justify leading-[1.4] [hyphens:auto] [hyphenate-limit-chars:6_3_3] [text-wrap:pretty]"
+          className="mt-[0.7em] space-y-[0.42em] text-justify leading-[1.4] [hyphens:manual] [text-wrap:pretty]"
         >
           <p data-card-row="battle">
             <Head>{CARD_HEADS.battle}</Head> {card.battle}

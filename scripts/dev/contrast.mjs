@@ -387,9 +387,11 @@ for (const point of points) {
     lums.sort((a, b) => a - b);
     const bright = lums[Math.floor(0.95 * (lums.length - 1))];
     const ink = luminance(...t.color);
-    // (Dark ink on a paler ground, a ship's card: the dark end of its
-    // ground is the one it reads worst on.)
-    const darkInk = ink < lums[Math.floor(0.5 * (lums.length - 1))];
+    // (Dark ink on a paler ground, a ship's card and no other row: the dark
+    // end of its ground is the one it reads worst on.)
+    const darkInk =
+      t.id.startsWith("card:") &&
+      ink < lums[Math.floor(0.5 * (lums.length - 1))];
     const ground = darkInk
       ? lums[Math.floor(0.05 * (lums.length - 1))]
       : bright;

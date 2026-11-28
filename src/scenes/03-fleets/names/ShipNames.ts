@@ -52,8 +52,17 @@ import { CLOSE_UPS, closeShare } from "../closeups";
  *   behind the name (the chart's own colour there, `lettering/ground.ts`),
  *   or the sky; it shows only where the dark ink holds the labels' own
  *   reading (4.6 to 5.0:1) against it;
- * - **no flicker:** every change is made over MOVE_S of the names' own
- *   clock, and a name comes in only as the name it gives way to has gone.
+ * - **no flicker:** every change is made over the names' own clock
+ *   (MOVE_S in, MOVE_OUT_S out), a name comes in only as the name it gives
+ *   way to has gone, and comes in again only once its place has had room
+ *   for STEADY_S;
+ * - **in motion** (session 70): a name keeps clear of where things will be
+ *   LEAD_S ahead by their motion against it, so it is under half before
+ *   anything reaches it; it comes in only where its place stays clear
+ *   ENTER_S ahead, by the motion as it is and as it turns; it gives way
+ *   while it streaks across the frame (READ_SPEED); and it goes out where
+ *   it stands, with its ship, never cut off at once. At rest nothing is
+ *   swept or waited for.
  * - **No name twice in a frame.** A close-up's own ship has no name over
  *   her while her caption names her; and through a close-up's glide every
  *   name gives way (the lens is on one ship). A ship named in a pass's
@@ -166,6 +175,17 @@ const ENTER_S = 0.4;
  * px/s, session 70).
  */
 const READ_SPEED: readonly [number, number] = [1.6, 3.2];
+/**
+ * How each thing's motion on screen is turning, eased by this share a frame
+ * (its change read over a few frames, not one frame's jitter). A name that
+ * comes in reckons with it as well: where the camera begins to swing past
+ * the ships, the line reckoning of ENTER_S let names come in at a walk that
+ * went out at a run a fifth of a second later, or under a ship's box that
+ * swung across them (the flashes of the review's passes, session 70). Its
+ * place is then reckoned clear only both where the motion as it is and
+ * where the motion as it turns would take things.
+ */
+const TURN_EASE = 0.3;
 /** No sweep longer than this, CSS px; and a move of more than CUT of the frame's width in one frame is a cut (a jump of the scroll), not a motion. */
 const LEAD_MOST_PX = 200;
 const CUT = 0.25;
@@ -243,12 +263,18 @@ export class ShipNames implements ChartLayer {
   /** Every vessel's foot on screen in the last frame (NaN: none), and its move on screen since the frame before, CSS px (NaN: new to the frame, or a cut). */
   private readonly hullWas: Float64Array;
   private readonly hullMove: Float64Array;
+  /** How each vessel's move is turning, a frame on a frame (eased by TURN_EASE; NaN: not known). */
+  private readonly hullTurn: Float64Array;
   /** The same for each name's anchor. */
   private readonly nameWas: Float64Array;
   private readonly nameMove: Float64Array;
+  private readonly nameTurn: Float64Array;
   /** A sweep's shift, CSS px (`sweep`). */
   private sweepX = 0;
   private sweepY = 0;
+  /** The same as the motion turns (`sweep`). */
+  private sweepX2 = 0;
+  private sweepY2 = 0;
   /** Per named ship: how long her name, gone, has had room to come in, seconds. */
   private readonly clear: Float64Array;
   /** Per named ship: what would be asked for her at the screen the scroll will have reached ENTER_S ahead (the beat's and the close-ups' times). */
@@ -300,6 +326,8 @@ export class ShipNames implements ChartLayer {
     this.hullMove = new Float64Array(2 * options.ships.length).fill(Number.NaN);
     this.nameWas = new Float64Array(2 * n).fill(Number.NaN);
     this.nameMove = new Float64Array(2 * n).fill(Number.NaN);
+    this.nameTurn = new Float64Array(2 * n).fill(Number.NaN);
+    this.hullTurn = new Float64Array(2 * options.ships.length).fill(Number.NaN);
     this.clear = new Float64Array(n);
     this.soon = new Float32Array(n);
     this.truckWas = new Float64Array(n).fill(Number.NaN);
@@ -448,6 +476,7 @@ export class ShipNames implements ChartLayer {
     const hulls = this.hulls;
     const hullWas = this.hullWas;
     const hullMove = this.hullMove;
+    const hullTurn = this.hullTurn;
     for (let i = 0; i < this.ships.length; i++) {
       const sh = this.ships[i];
       const v = this.v
@@ -457,6 +486,7 @@ export class ShipNames implements ChartLayer {
         hulls[4 * i] = Number.NaN;
         hullWas[2 * i] = Number.NaN;
         hullMove[2 * i] = Number.NaN;
+        hullTurn[2 * i] = Number.NaN;
         continue;
       }
       const dist = v.length();
@@ -476,7 +506,7 @@ export class ShipNames implements ChartLayer {
       hulls[4 * i + 1] = py - top;
       hulls[4 * i + 2] = px + 0.6 * tall;
       hulls[4 * i + 3] = py + BOX_BELOW * tall;
-      this.moved(hullWas, hullMove, 2 * i, px, py, cut);
+      this.moved(hullWas, hullMove, hullTurn, 2 * i, px, py, cut);
     }
     // Each name: how much is asked for, and where it stands.
     for (let k = 0; k < n; k++) {
@@ -540,6 +570,7 @@ export class ShipNames implements ChartLayer {
           this.box[b] = Number.NaN;
         this.nameWas[2 * k] = Number.NaN;
         this.nameMove[2 * k] = Number.NaN;
+        this.nameTurn[2 * k] = Number.NaN;
         continue;
       }
       // Its foot's middle over her main truck, and its ink's box on screen:
@@ -565,7 +596,15 @@ export class ShipNames implements ChartLayer {
       this.box[b + 1] = ay - this.ink[b + 3] * e;
       this.box[b + 2] = ax + this.ink[b + 2] * e;
       this.box[b + 3] = ay - this.ink[b + 1] * e;
-      this.moved(this.nameWas, this.nameMove, 2 * k, ax, ay, cut);
+      this.moved(
+        this.nameWas,
+        this.nameMove,
+        this.nameTurn,
+        2 * k,
+        ax,
+        ay,
+        cut,
+      );
       const text = this.texts[k];
       text.position.set(sh.x, sh.y, z);
       text.quaternion.copy(camera.quaternion);
@@ -584,6 +623,7 @@ export class ShipNames implements ChartLayer {
       order[j + 1] = k;
     }
     const nameMove = this.nameMove;
+    const nameTurn = this.nameTurn;
     let any = false;
     for (let at = 0; at < n; at++) {
       const k = order[at];
@@ -601,22 +641,29 @@ export class ShipNames implements ChartLayer {
         // reckons: LEAD_S while it shows, ENTER_S to come in.
         const mx = nameMove[2 * k];
         const my = nameMove[2 * k + 1];
+        const tx = Number.isFinite(nameTurn[2 * k]) ? nameTurn[2 * k] : 0;
+        const ty = Number.isFinite(nameTurn[2 * k + 1])
+          ? nameTurn[2 * k + 1]
+          : 0;
         const entering = this.shown[k] <= 0.001;
         const look = entering ? enter : ahead;
         if (entering && this.soon[k] < want)
           want = this.share(this.soon[k] / want, 8, -1) * want;
-        // (Too swift to be read.)
-        if (step > 0 && !settle && Number.isFinite(mx + my))
+        // (Too swift to be read; coming in, as swift as its motion as it
+        // turns will make it ENTER_S ahead, too.)
+        if (step > 0 && !settle && Number.isFinite(mx + my)) {
+          let swift = Math.sqrt(mx * mx + my * my);
+          if (entering) {
+            const fx = mx + tx * look;
+            const fy = my + ty * look;
+            swift = Math.max(swift, Math.sqrt(fx * fx + fy * fy));
+          }
           want *= this.share(
-            1 -
-              smooth(
-                READ_SPEED[0] * H,
-                READ_SPEED[1] * H,
-                Math.sqrt(mx * mx + my * my) / step,
-              ),
+            1 - smooth(READ_SPEED[0] * H, READ_SPEED[1] * H, swift / step),
             9,
             -1,
           );
+        }
         // Its room, the product of every share below; decisively (the
         // labels' own band): a name has its place or hasn't, but for a
         // narrow band between, so none stands as a faint copy by another.
@@ -628,17 +675,21 @@ export class ShipNames implements ChartLayer {
           y1 - (H - EDGE_PX),
         );
         let room = this.share(1 - smooth(0, 6, out), 1, -1);
-        // (Coming in: where its own motion will have taken it.)
+        // (Coming in: where its own motion will have taken it, as it is
+        // and as it turns.)
         if (entering && look > 0 && Number.isFinite(mx + my)) {
-          const lx = Math.max(-LEAD_MOST_PX, Math.min(LEAD_MOST_PX, mx * look));
-          const ly = Math.max(-LEAD_MOST_PX, Math.min(LEAD_MOST_PX, my * look));
-          const later = Math.max(
-            EDGE_PX - (x0 + lx),
-            x1 + lx - (W - EDGE_PX),
-            EDGE_PX - (y0 + ly),
-            y1 + ly - (H - EDGE_PX),
-          );
-          room *= this.share(1 - smooth(0, 6, later), 1, -1);
+          this.sweep(0, 0, 0, 0, -mx, -my, -tx, -ty, look);
+          for (let w = 0; w < 2; w++) {
+            const lx = w === 0 ? this.sweepX : this.sweepX2;
+            const ly = w === 0 ? this.sweepY : this.sweepY2;
+            const later = Math.max(
+              EDGE_PX - (x0 + lx),
+              x1 + lx - (W - EDGE_PX),
+              EDGE_PX - (y0 + ly),
+              y1 + ly - (H - EDGE_PX),
+            );
+            room *= this.share(1 - smooth(0, 6, later), 1, -1);
+          }
         }
         // What stands behind it: the sky, or the chart's colour where the
         // eye's sight through its foot (the darker end) meets the sea.
@@ -649,7 +700,17 @@ export class ShipNames implements ChartLayer {
         const self = this.line[k].index;
         for (let i = 0; room > ROOM_FROM && i < this.ships.length; i++) {
           if (i === self || Number.isNaN(hulls[4 * i])) continue;
-          this.sweep(hullMove[2 * i], hullMove[2 * i + 1], mx, my, look);
+          this.sweep(
+            hullMove[2 * i],
+            hullMove[2 * i + 1],
+            hullTurn[2 * i],
+            hullTurn[2 * i + 1],
+            mx,
+            my,
+            tx,
+            ty,
+            look,
+          );
           room *= this.share(
             this.yields(
               x0,
@@ -660,6 +721,8 @@ export class ShipNames implements ChartLayer {
               4 * i,
               this.sweepX,
               this.sweepY,
+              this.sweepX2,
+              this.sweepY2,
               1,
             ),
             3,
@@ -673,7 +736,7 @@ export class ShipNames implements ChartLayer {
             if (weight <= 0.001) continue;
             const q = screen.quads[j];
             if (Number.isNaN(q[0])) continue;
-            this.sweep(0, 0, mx, my, look);
+            this.sweep(0, 0, 0, 0, mx, my, tx, ty, look);
             room *= this.share(
               this.yieldsQuad(
                 x0,
@@ -683,6 +746,8 @@ export class ShipNames implements ChartLayer {
                 q,
                 this.sweepX,
                 this.sweepY,
+                this.sweepX2,
+                this.sweepY2,
                 weight,
               ),
               4,
@@ -700,7 +765,17 @@ export class ShipNames implements ChartLayer {
             (this.claim[j] <= 0.001 && !(entering && this.soon[j] > 0.001))
           )
             continue;
-          this.sweep(nameMove[2 * j], nameMove[2 * j + 1], mx, my, look);
+          this.sweep(
+            nameMove[2 * j],
+            nameMove[2 * j + 1],
+            nameTurn[2 * j],
+            nameTurn[2 * j + 1],
+            mx,
+            my,
+            tx,
+            ty,
+            look,
+          );
           room *= this.share(
             this.yields(
               x0,
@@ -711,6 +786,8 @@ export class ShipNames implements ChartLayer {
               4 * j,
               this.sweepX,
               this.sweepY,
+              this.sweepX2,
+              this.sweepY2,
               1,
             ),
             5,
@@ -728,7 +805,17 @@ export class ShipNames implements ChartLayer {
         for (let o = at + 1; want > 0.001 && o < n; o++) {
           const j = order[o];
           if (Number.isNaN(this.box[4 * j]) || this.shown[j] <= 0.001) continue;
-          this.sweep(nameMove[2 * j], nameMove[2 * j + 1], mx, my, look);
+          this.sweep(
+            nameMove[2 * j],
+            nameMove[2 * j + 1],
+            nameTurn[2 * j],
+            nameTurn[2 * j + 1],
+            mx,
+            my,
+            tx,
+            ty,
+            look,
+          );
           want *= this.share(
             this.yields(
               x0,
@@ -739,6 +826,8 @@ export class ShipNames implements ChartLayer {
               4 * j,
               this.sweepX,
               this.sweepY,
+              this.sweepX2,
+              this.sweepY2,
               1,
             ),
             6,
@@ -787,11 +876,13 @@ export class ShipNames implements ChartLayer {
   /**
    * A point's move on screen since the last frame (from `was` at `o`, then
    * set to it), into `move` at `o`: NaN for a point new to the frame, or
-   * after a cut.
+   * after a cut; and how that move is turning, a frame on a frame, eased by
+   * TURN_EASE, into `turn` at `o` (NaN while not known).
    */
   private moved(
     was: Float64Array,
     move: Float64Array,
+    turn: Float64Array,
     o: number,
     x: number,
     y: number,
@@ -802,33 +893,73 @@ export class ShipNames implements ChartLayer {
     was[o] = x;
     was[o + 1] = y;
     const ok = Math.abs(dx) < cut && Math.abs(dy) < cut;
+    const px = move[o];
+    const py = move[o + 1];
     move[o] = ok ? dx : Number.NaN;
     move[o + 1] = ok ? dy : Number.NaN;
+    if (!ok || !Number.isFinite(px + py)) {
+      turn[o] = Number.NaN;
+      turn[o + 1] = Number.NaN;
+      return;
+    }
+    const tx = dx - px;
+    const ty = dy - py;
+    turn[o] = Number.isFinite(turn[o])
+      ? turn[o] + (tx - turn[o]) * TURN_EASE
+      : tx;
+    turn[o + 1] = Number.isFinite(turn[o + 1])
+      ? turn[o + 1] + (ty - turn[o + 1]) * TURN_EASE
+      : ty;
   }
 
   /**
-   * How far a thing that moved (ox, oy) in the last frame will have gone
-   * against a name that moved (mx, my), `ahead` frames on, into sweepX and
-   * sweepY: nothing where either move is unknown, at most LEAD_MOST_PX.
+   * How far a thing that moved (ox, oy) in the last frame, its move turning
+   * by (otx, oty) a frame, will have gone against a name that moved (mx, my)
+   * turning by (mtx, mty), `ahead` frames on: into sweepX and sweepY by the
+   * motion as it is, into sweepX2 and sweepY2 by the motion as it turns.
+   * Nothing where either move is unknown (a turn unknown counts as none);
+   * each at most LEAD_MOST_PX.
    */
   private sweep(
     ox: number,
     oy: number,
+    otx: number,
+    oty: number,
     mx: number,
     my: number,
+    mtx: number,
+    mty: number,
     ahead: number,
   ): void {
-    const lx = (ox - mx) * ahead;
-    const ly = (oy - my) * ahead;
-    const l = Math.sqrt(lx * lx + ly * ly);
-    if (!(l > 1e-9)) {
+    const vx = ox - mx;
+    const vy = oy - my;
+    if (!Number.isFinite(vx + vy) || !(ahead > 0)) {
       this.sweepX = 0;
       this.sweepY = 0;
+      this.sweepX2 = 0;
+      this.sweepY2 = 0;
       return;
     }
+    const tx =
+      (Number.isFinite(otx) ? otx : 0) - (Number.isFinite(mtx) ? mtx : 0);
+    const ty =
+      (Number.isFinite(oty) ? oty : 0) - (Number.isFinite(mty) ? mty : 0);
+    const half = 0.5 * ahead * ahead;
+    this.capped(vx * ahead, vy * ahead, false);
+    this.capped(vx * ahead + tx * half, vy * ahead + ty * half, true);
+  }
+
+  /** A sweep's shift, at most LEAD_MOST_PX long, into sweepX/Y (or sweepX2/Y2). */
+  private capped(lx: number, ly: number, second: boolean): void {
+    const l = Math.sqrt(lx * lx + ly * ly);
     const k = l > LEAD_MOST_PX ? LEAD_MOST_PX / l : 1;
-    this.sweepX = lx * k;
-    this.sweepY = ly * k;
+    if (second) {
+      this.sweepX2 = lx * k;
+      this.sweepY2 = ly * k;
+    } else {
+      this.sweepX = lx * k;
+      this.sweepY = ly * k;
+    }
   }
 
   /** How far a close-up's caption names her own ship at a screen (her name gives way from OWN_LEAD[0] before it to OWN_LEAD[1] after). */
@@ -864,6 +995,8 @@ export class ShipNames implements ChartLayer {
     o: number,
     sx: number,
     sy: number,
+    sx2: number,
+    sy2: number,
     weight: number,
   ): number {
     return this.clearOf(
@@ -871,10 +1004,10 @@ export class ShipNames implements ChartLayer {
       y0,
       x1,
       y1,
-      Math.min(boxes[o], boxes[o] + sx),
-      Math.min(boxes[o + 1], boxes[o + 1] + sy),
-      Math.max(boxes[o + 2], boxes[o + 2] + sx),
-      Math.max(boxes[o + 3], boxes[o + 3] + sy),
+      boxes[o] + Math.min(0, sx, sx2),
+      boxes[o + 1] + Math.min(0, sy, sy2),
+      boxes[o + 2] + Math.max(0, sx, sx2),
+      boxes[o + 3] + Math.max(0, sy, sy2),
       weight,
     );
   }
@@ -888,6 +1021,8 @@ export class ShipNames implements ChartLayer {
     q: Float64Array,
     sx: number,
     sy: number,
+    sx2: number,
+    sy2: number,
     weight: number,
   ): number {
     const qx0 = Math.min(q[0], q[2], q[4], q[6]);
@@ -899,10 +1034,10 @@ export class ShipNames implements ChartLayer {
       y0,
       x1,
       y1,
-      Math.min(qx0, qx0 + sx),
-      Math.min(qy0, qy0 + sy),
-      Math.max(qx1, qx1 + sx),
-      Math.max(qy1, qy1 + sy),
+      qx0 + Math.min(0, sx, sx2),
+      qy0 + Math.min(0, sy, sy2),
+      qx1 + Math.max(0, sx, sx2),
+      qy1 + Math.max(0, sy, sy2),
       weight,
     );
   }

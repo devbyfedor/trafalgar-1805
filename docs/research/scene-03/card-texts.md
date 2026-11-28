@@ -4,7 +4,7 @@ The cards of the 60 ships of the line in scene 3, as the site prints them, for r
 
 Each card: her name; her nation, rate and guns; her commander; whose flagship she is, if she is one; her place; then the battle with her killed and wounded, the storm, what became of her, and a line where the sources doubt. A ship lost in the battle or the storm has no “Afterwards”. Under each card, its count of words (every word the card prints, with its name, its heads and the word “Close”; the limit is 120) and her id in the data module.
 
-60 cards. The longest: Berwick (`berwick`), 117 words of the 120 allowed.
+60 cards. The longest: Príncipe de Asturias (`principe-de-asturias`), 113 words of the 120 allowed.
 
 ## The British fleet
 
@@ -79,7 +79,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** Just astern of the British Neptune, she raked the Bucentaure and the Santísima Trinidad; later she ran aboard the San Agustín and carried her by boarding. She had 4 killed and 22 wounded.
 
-**The storm.** She took nearly all the people off the sinking Monarca, and burnt the San Agustín on 29 October.
+**The storm.** She took nearly all the people off the sinking Monarca and burnt the San Agustín on 29 October.
 
 **Afterwards.** A convict ship at Portsmouth from 1816, she was sold and broken up in 1848.
 
@@ -194,11 +194,11 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The storm.** Dismasted in the gale, she was towed by the Conqueror and came to in Gibraltar Bay on 3 November.
 
-**Afterwards.** She served in the Baltic and at Halifax, and was broken up at Portsmouth in 1814.
+**Afterwards.** She served in the Baltic and at Halifax and was broken up in 1814.
 
 **In doubt.** Twelfth is a count, not a station: she never sailed in the column's wake, and James puts her seventh.
 
-(112 words; `africa`)
+(110 words; `africa`)
 
 ### Collingwood's lee column
 
@@ -261,7 +261,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **Afterwards.** She served on until 1818 and was broken up at Plymouth in 1821.
 
-**In doubt.** Rated an 80, she mounted 90 guns by James's count, and 84 in other lists.
+**In doubt.** Rated an 80, she mounted 90 guns by James's count; two other lists give 84.
 
 (101 words; `tonnant`)
 
@@ -315,7 +315,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** Coming late into action, she ran on board the San Juan Nepomuceno, which struck to her, then exchanged broadsides with Gravina's Príncipe de Asturias, which got away. She had 7 killed and 26 wounded.
 
-**The storm.** Nearly intact, she stayed with the fleet, and towed the captured French Swiftsure until the hawser parted.
+**The storm.** Nearly intact, she stayed with the fleet and towed the captured French Swiftsure until the hawser parted.
 
 **Afterwards.** She was a hospital ship at Greenwich from 1831 to 1857, and then broken up.
 
@@ -331,7 +331,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** She put herself between the dismasted Belleisle and the French Neptune, then joined the British Swiftsure against the French Achille, and that evening took the Spanish Argonauta in tow. She had 2 killed and 4 wounded.
 
-**The storm.** She towed the Victory for a time, and later brought the captured French Swiftsure into Gibraltar on 2 November.
+**The storm.** She towed the Victory for a time and later brought the captured French Swiftsure into Gibraltar on 2 November.
 
 **Afterwards.** Paid off in 1812, she was a powder hulk at Chatham until broken up.
 
@@ -347,7 +347,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** Breaking the line near its rear, she was raked by Gravina's Príncipe de Asturias and hemmed in by three two-deckers until the Dreadnought and the Thunderer came up. She had 28 killed and 51 wounded.
 
-**The storm.** With her lower masts badly hit she stayed with the fleet, and anchored at Gibraltar on 28 October.
+**The storm.** With her lower masts badly hit, she stayed with the fleet, then anchored at Gibraltar on 28 October.
 
 **Afterwards.** She served into the 1840s and was broken up in 1849 or 1851.
 
@@ -363,13 +363,13 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** Late into the fight, she passed under the Belleisle's stern with the two crews cheering each other, and silenced the French Achille after about forty minutes. She had 9 killed and 8 wounded.
 
-**The storm.** The Redoutable, in her tow, sank on the night of 22 October, and she saved some 170 men.
+**The storm.** The Redoutable sank in her tow on the night of 22 October; some 170 of those aboard were saved.
 
 **Afterwards.** She became a receiving hulk at Portsmouth, served as a target, and was disposed of in 1845.
 
 **In doubt.** Eleventh by James and Newbolt, tenth in Collingwood's list, and left open by Desbrière.
 
-(107 words; `swiftsure-gb`)
+(108 words; `swiftsure-gb`)
 
 #### Defiance
 
@@ -393,15 +393,15 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 - Lieutenant John Stockham, acting captain
 - Thirteenth of fifteen in Collingwood's lee column
 
-**The battle.** She went to help the hard-pressed Revenge, raked the Príncipe de Asturias and briefly fought the French Neptune until the two bore away; that evening she took charge of the Santa Ana. She had 4 killed and 12 wounded.
+**The battle.** She went to help the hard-pressed Revenge, raked the Príncipe de Asturias and fought the French Neptune until the two bore away; that evening she took charge of the Santa Ana. She had 4 killed and 12 wounded.
 
 **The storm.** She lost the Santa Ana to the allied sortie, but brought the San Juan Nepomuceno into Gibraltar on 28 October.
 
 **Afterwards.** She was broken up at Chatham in 1814.
 
-**In doubt.** Thirteenth by James, yet by the ships' clocks she opened fire before the Polyphemus, the Dreadnought and the Defiance.
+**In doubt.** Thirteenth by James, yet by the ships' clocks she opened fire before the Polyphemus, Dreadnought and Defiance.
 
-(112 words; `thunderer`)
+(109 words; `thunderer`)
 
 #### Defence
 
@@ -425,7 +425,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 - Captain Richard Grindall
 - Fifteenth of fifteen in Collingwood's lee column
 
-**The battle.** She fired on the French Achille as fire broke out in her top, then held her fire and sent her boats for survivors. She alone of the British line had no man killed or wounded.
+**The battle.** She engaged the French Achille just as flames were seen in that ship's foretop, then held her fire and sent her boats for survivors. She alone of the British line had no man killed or wounded.
 
 **The storm.** She towed the Santísima Trinidad through the gales, and on 24 October took off the prisoners and scuttled her.
 
@@ -433,7 +433,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **In doubt.** Last into action by most accounts, though Nelson's order of sailing had her leading the column.
 
-(108 words; `prince`)
+(109 words; `prince`)
 
 ## The combined fleet
 
@@ -461,13 +461,13 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** She fired at long range on the three-deckers leading Nelson's column, came round with a boat towing ahead, and got away to the south with Dumanoir. She had 17 killed and 22 wounded.
 
-**The storm.** With Dumanoir she rode out the gale at sea, far from Cádiz, and rounded Cape St Vincent on 29 October.
+**The storm.** With Dumanoir she rode out the gale at sea and rounded Cape St Vincent on 29 October.
 
 **Afterwards.** Taken off Cape Ortegal on 4 November, she stayed on the British Navy list until 1819.
 
 **In doubt.** Rated a 74, though James says many French 74s of the combined fleet mounted 82 or 84.
 
-(112 words; `scipion`)
+(109 words; `scipion`)
 
 #### Intrépide
 
@@ -522,7 +522,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The storm.** She rode out the gale at sea with Dumanoir, by one account the least damaged of his four ships.
 
-**Afterwards.** Taken off Cape Ortegal on 4 November, she went to sea again as the British Implacable, and was scuttled in 1949.
+**Afterwards.** Taken off Cape Ortegal on 4 November, she went to sea again as the British Implacable and was scuttled in 1949.
 
 **In doubt.** Sixth with the Rayo counted, fifth in Desbrière's text, which leaves the Rayo out.
 
@@ -654,13 +654,13 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** From her place to leeward she fired on the Royal Sovereign and the Victory, then, badly cut up, bore away to join Gravina. She had 8 killed and 22 wounded.
 
-**The storm.** Lying at anchor off Cádiz on 22 October, she lost her main and mizzen masts in a squall.
+**The storm.** At anchor off Cádiz on 22 October, she lost her main and mizzen masts in a squall.
 
-**Afterwards.** She was present at the taking of Rosily's French squadron in June 1808; accounts of her end differ.
+**Afterwards.** She was at the taking of Rosily's French squadron in June 1808; accounts of her end differ.
 
 **In doubt.** She lay to leeward near the French Neptune; James and Troude make her fourteenth, ahead of the Redoutable.
 
-(112 words; `san-leandro`)
+(110 words; `san-leandro`)
 
 #### San Justo
 
@@ -686,11 +686,11 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** Well placed to rake the Royal Sovereign, she fired slowly, by Magendie's account, then exchanged broadsides with the Belleisle and made for Cádiz almost undamaged. Her losses are not known; her papers were lost in the wreck.
 
-**The storm.** With perhaps 1,100 people aboard, many from the Bucentaure, she was driven ashore near Rota on the night of 25 October and broke up; about 150 to 180 were saved.
+**The storm.** With perhaps 1,100 to 1,200 people aboard, many from the Bucentaure, she was driven ashore near Rota on the night of 25 October and broke up; about 150 to 180 were saved.
 
 **In doubt.** Rated an 80 by the French, James and Ferrer; Collingwood's list calls her an 84, Troude 94.
 
-(109 words; `indomptable`)
+(111 words; `indomptable`)
 
 #### Santa Ana
 
@@ -772,13 +772,13 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** Raked by the Bellerophon and fought by the Colossus, she lost her main and mizzen masts, and her officers in council struck her colours. She had 75 killed and 66 wounded.
 
-**The storm.** Cast off by the Orion, she was saved from the shore by her own crew, and later brought into Gibraltar.
+**The storm.** Cast off by the Orion, she was saved from the shore by her crew and later brought into Gibraltar.
 
-**Afterwards.** She became a prison hulk in the Medway and was broken up in 1816.
+**Afterwards.** A prison hulk in the Medway, she was broken up in 1816.
 
 **In doubt.** Next astern of the Algésiras by her own report; Ferrer puts her ahead, repeating an older order.
 
-(113 words; `bahama`)
+(110 words; `bahama`)
 
 #### Aigle
 
@@ -786,11 +786,11 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 - Captain Pierre-Paul Gourrège, mortally wounded in the battle
 - Twenty-fourth of thirty-three in the allied line, from the van
 
-**The battle.** The Bellerophon fell aboard her and they fought yard-arm to yard-arm for an hour; later the Defiance's boarders hauled down her colours but were driven back, and the Defiance pounded her until she asked for quarter. Her losses are not known; James puts them at about 270 killed and wounded.
+**The battle.** The Bellerophon fell aboard her and they fought yard-arm to yard-arm for about an hour; later the Defiance's boarders hauled down her colours but were driven back, and the Defiance pounded her until she asked for quarter. Her losses are not known; James puts them at about 270 killed and wounded.
 
 **The storm.** Left to the French on 22 October, she rode out the gale at anchor, then hit a shoal on the way into Cádiz and was run aground.
 
-(105 words; `aigle`)
+(106 words; `aigle`)
 
 #### Montañés
 
@@ -802,7 +802,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The storm.** She entered Cádiz Bay on 22 October and, by Spanish accounts, lost her foremast in the sortie next day.
 
-**Afterwards.** Driven ashore on the French-held shore of Cádiz Bay in March 1810, she was burnt by French fire.
+**Afterwards.** Driven on to the French-held shore of Cádiz Bay in March 1810, she was burnt by French fire.
 
 **In doubt.** Counted twenty-fifth, abreast the Bahama and the Aigle; the French lists make her twenty-seventh.
 
@@ -818,11 +818,11 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The storm.** One of the four prizes the British kept, she was towed to Gibraltar, her pumps never stopping.
 
-**Afterwards.** Renamed Irresistible in the Royal Navy, she served as a prison hulk at Chatham.
+**Afterwards.** Renamed Irresistible in the Royal Navy, she was a prison hulk at Chatham.
 
 **In doubt.** Directly astern of the Aigle by her captain; the lists put her twenty-fifth to twenty-seventh.
 
-(112 words; `swiftsure-fr`)
+(111 words; `swiftsure-fr`)
 
 #### Argonaute
 
@@ -860,7 +860,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 - Brigadier José de Vargas y Varáez
 - Twenty-ninth of thirty-three in the allied line, from the van
 
-**The battle.** Fought by two British ships and then two more, she struck to a fifth, the Defence, at half past four, dismasted and leaking beyond her pumps. She had 36 killed and 129 wounded.
+**The battle.** Fought by two British ships and then two more, she struck to a fifth, the Defence, dismasted and leaking beyond her pumps. She had 36 killed and 129 wounded.
 
 **The storm.** She rode out the gale at anchor beside the Defence, which towed her to Gibraltar on 2 November.
 
@@ -868,7 +868,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **In doubt.** The Argonaute's and the French Achille's officers put her between them; James and Troude make her thirty-first.
 
-(114 words; `san-ildefonso`)
+(110 words; `san-ildefonso`)
 
 #### Achille
 
@@ -876,11 +876,11 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 - Captain Louis-Gabriel Deniéport, killed in the battle
 - Thirtieth of thirty-three in the allied line, from the van
 
-**The battle.** She fought ship after ship, among them the Belleisle, the British Achille and the Polyphemus, until a fire in her foretop spread and could not be checked, and she blew up that evening, her colours never struck by her officers' account. Her losses are not known; two of her ensigns reckoned about 480 killed, wounded and drowned.
+**The battle.** She fought ship after ship, among them the Belleisle and the British Achille; a fire broke out in her foretop and could not be checked, and she blew up that evening, her colours never struck, by her officers' account. Her losses are not known; two of her ensigns reckoned about 480 killed, wounded and drowned.
 
 **In doubt.** A survivor, Quiot, called her fourth from the rear; James and Troude make her thirty-second, Desbrière thirty-first.
 
-(101 words; `achille-fr`)
+(99 words; `achille-fr`)
 
 #### Príncipe de Asturias
 
@@ -891,13 +891,13 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** Fought in turn by five British ships, with Gravina wounded, she was relieved by the French Neptune and the San Justo, and rallied the survivors. She had 54 killed and 109 wounded.
 
-**The storm.** At anchor in Cádiz, she lost her main and mizzen masts in the gale on 22 October.
+**The storm.** In Cádiz she lost her main and mizzen masts in the gale of 22 October.
 
 **Afterwards.** Sent to Havana in 1810 to keep her from the French, she sank there in 1814.
 
 **In doubt.** Her staff diary puts two ships astern of her; James and Desbrière make her last.
 
-(115 words; `principe-de-asturias`)
+(113 words; `principe-de-asturias`)
 
 #### Berwick
 
@@ -907,11 +907,11 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** She ranged up beside the British Achille and the two fought alone for about an hour, until, her captain killed and her masts tottering, she struck. Her losses are not known; the British counted 51 dead on her decks, and her officers spoke of nearly 200 wounded.
 
-**The storm.** On 27 October some of the prisoners cut her cables off Sanlúcar, and she broke in two on the shoals of the Guadalquivir; about 200 died.
+**The storm.** On 27 October prisoners cut her cables off Sanlúcar and she broke in two on the shoals; about 200 died.
 
 **In doubt.** Gravina's staff diary puts her astern of his flagship; James and Troude make her twenty-ninth.
 
-(117 words; `berwick`)
+(111 words; `berwick`)
 
 #### San Juan Nepomuceno
 
@@ -921,8 +921,8 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** At the very rear, she was attacked in turn by ships of Collingwood's column until the Dreadnought came alongside; with Churruca dead, her masts falling and half her crew down, she struck. She had 103 killed and 151 wounded.
 
-**The storm.** Less hurt in the hull than most prizes, she was towed through the gale by the Thunderer and reached Gibraltar on 28 October.
+**The storm.** Less hurt in the hull than most prizes, she was towed through the gale to Gibraltar by the Thunderer.
 
 **Afterwards.** She served as a receiving hulk at Gibraltar until broken up or sold in 1815 or 1816.
 
-(112 words; `san-juan-nepomuceno`)
+(108 words; `san-juan-nepomuceno`)

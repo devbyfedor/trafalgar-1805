@@ -93,7 +93,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "Just astern of the British Neptune, she raked the Bucentaure and the Santísima Trinidad; later she ran aboard the San Agustín and carried her by boarding. She had 4 killed and 22 wounded.",
     storm:
-      "She took nearly all the people off the sinking Monarca, and burnt the San Agustín on 29 October.",
+      "She took nearly all the people off the sinking Monarca and burnt the San Agustín on 29 October.",
     after:
       "A convict ship at Portsmouth from 1816, she was sold and broken up in 1848.",
     doubt:
@@ -177,8 +177,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
       "Running south along the allied van, she exchanged broadsides with ship after ship, then fought the Intrépide alone for some forty minutes until the Orion came up. She had 18 killed and 44 wounded.",
     storm:
       "Dismasted in the gale, she was towed by the Conqueror and came to in Gibraltar Bay on 3 November.",
-    after:
-      "She served in the Baltic and at Halifax, and was broken up at Portsmouth in 1814.",
+    after: "She served in the Baltic and at Halifax and was broken up in 1814.",
     doubt:
       "Twelfth is a count, not a station: she never sailed in the column's wake, and James puts her seventh.",
   },
@@ -227,7 +226,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
       "Her prize, the Algésiras, was taken back by the French crew, and she anchored at Gibraltar on 28 October.",
     after: "She served on until 1818 and was broken up at Plymouth in 1821.",
     doubt:
-      "Rated an 80, she mounted 90 guns by James's count, and 84 in other lists.",
+      "Rated an 80, she mounted 90 guns by James's count; two other lists give 84.",
   },
   bellerophon: {
     captain: "Captain John Cooke, killed in the battle",
@@ -267,7 +266,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "Coming late into action, she ran on board the San Juan Nepomuceno, which struck to her, then exchanged broadsides with Gravina's Príncipe de Asturias, which got away. She had 7 killed and 26 wounded.",
     storm:
-      "Nearly intact, she stayed with the fleet, and towed the captured French Swiftsure until the hawser parted.",
+      "Nearly intact, she stayed with the fleet and towed the captured French Swiftsure until the hawser parted.",
     after:
       "She was a hospital ship at Greenwich from 1831 to 1857, and then broken up.",
     doubt:
@@ -279,7 +278,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "She put herself between the dismasted Belleisle and the French Neptune, then joined the British Swiftsure against the French Achille, and that evening took the Spanish Argonauta in tow. She had 2 killed and 4 wounded.",
     storm:
-      "She towed the Victory for a time, and later brought the captured French Swiftsure into Gibraltar on 2 November.",
+      "She towed the Victory for a time and later brought the captured French Swiftsure into Gibraltar on 2 November.",
     after:
       "Paid off in 1812, she was a powder hulk at Chatham until broken up.",
     doubt:
@@ -291,7 +290,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "Breaking the line near its rear, she was raked by Gravina's Príncipe de Asturias and hemmed in by three two-deckers until the Dreadnought and the Thunderer came up. She had 28 killed and 51 wounded.",
     storm:
-      "With her lower masts badly hit she stayed with the fleet, and anchored at Gibraltar on 28 October.",
+      "With her lower masts badly hit, she stayed with the fleet, then anchored at Gibraltar on 28 October.",
     after: "She served into the 1840s and was broken up in 1849 or 1851.",
     doubt:
       "Tenth by James, yet by her journal she was in action ten minutes after the Royal Sovereign.",
@@ -302,7 +301,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "Late into the fight, she passed under the Belleisle's stern with the two crews cheering each other, and silenced the French Achille after about forty minutes. She had 9 killed and 8 wounded.",
     storm:
-      "The Redoutable, in her tow, sank on the night of 22 October, and she saved some 170 men.",
+      "The Redoutable sank in her tow on the night of 22 October; some 170 of those aboard were saved.",
     after:
       "She became a receiving hulk at Portsmouth, served as a target, and was disposed of in 1845.",
     doubt:
@@ -324,12 +323,12 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     captain: "Lieutenant John Stockham, acting captain",
     flag: null,
     battle:
-      "She went to help the hard-pressed Revenge, raked the Príncipe de Asturias and briefly fought the French Neptune until the two bore away; that evening she took charge of the Santa Ana. She had 4 killed and 12 wounded.",
+      "She went to help the hard-pressed Revenge, raked the Príncipe de Asturias and fought the French Neptune until the two bore away; that evening she took charge of the Santa Ana. She had 4 killed and 12 wounded.",
     storm:
       "She lost the Santa Ana to the allied sortie, but brought the San Juan Nepomuceno into Gibraltar on 28 October.",
     after: "She was broken up at Chatham in 1814.",
     doubt:
-      "Thirteenth by James, yet by the ships' clocks she opened fire before the Polyphemus, the Dreadnought and the Defiance.",
+      "Thirteenth by James, yet by the ships' clocks she opened fire before the Polyphemus, Dreadnought and Defiance.",
   },
   defence: {
     captain: "Captain George Johnstone Hope",
@@ -347,7 +346,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     captain: "Captain Richard Grindall",
     flag: null,
     battle:
-      "She fired on the French Achille as fire broke out in her top, then held her fire and sent her boats for survivors. She alone of the British line had no man killed or wounded.",
+      "She engaged the French Achille just as flames were seen in that ship's foretop, then held her fire and sent her boats for survivors. She alone of the British line had no man killed or wounded.",
     storm:
       "She towed the Santísima Trinidad through the gales, and on 24 October took off the prisoners and scuttled her.",
     after:
@@ -374,7 +373,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "She fired at long range on the three-deckers leading Nelson's column, came round with a boat towing ahead, and got away to the south with Dumanoir. She had 17 killed and 22 wounded.",
     storm:
-      "With Dumanoir she rode out the gale at sea, far from Cádiz, and rounded Cape St Vincent on 29 October.",
+      "With Dumanoir she rode out the gale at sea and rounded Cape St Vincent on 29 October.",
     after:
       "Taken off Cape Ortegal on 4 November, she stayed on the British Navy list until 1819.",
     doubt:
@@ -421,7 +420,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     storm:
       "She rode out the gale at sea with Dumanoir, by one account the least damaged of his four ships.",
     after:
-      "Taken off Cape Ortegal on 4 November, she went to sea again as the British Implacable, and was scuttled in 1949.",
+      "Taken off Cape Ortegal on 4 November, she went to sea again as the British Implacable and was scuttled in 1949.",
     doubt:
       "Sixth with the Rayo counted, fifth in Desbrière's text, which leaves the Rayo out.",
   },
@@ -520,9 +519,9 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "From her place to leeward she fired on the Royal Sovereign and the Victory, then, badly cut up, bore away to join Gravina. She had 8 killed and 22 wounded.",
     storm:
-      "Lying at anchor off Cádiz on 22 October, she lost her main and mizzen masts in a squall.",
+      "At anchor off Cádiz on 22 October, she lost her main and mizzen masts in a squall.",
     after:
-      "She was present at the taking of Rosily's French squadron in June 1808; accounts of her end differ.",
+      "She was at the taking of Rosily's French squadron in June 1808; accounts of her end differ.",
     doubt:
       "She lay to leeward near the French Neptune; James and Troude make her fourteenth, ahead of the Redoutable.",
   },
@@ -544,7 +543,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "Well placed to rake the Royal Sovereign, she fired slowly, by Magendie's account, then exchanged broadsides with the Belleisle and made for Cádiz almost undamaged. Her losses are not known; her papers were lost in the wreck.",
     storm:
-      "With perhaps 1,100 people aboard, many from the Bucentaure, she was driven ashore near Rota on the night of 25 October and broke up; about 150 to 180 were saved.",
+      "With perhaps 1,100 to 1,200 people aboard, many from the Bucentaure, she was driven ashore near Rota on the night of 25 October and broke up; about 150 to 180 were saved.",
     after: null,
     doubt:
       "Rated an 80 by the French, James and Ferrer; Collingwood's list calls her an 84, Troude 94.",
@@ -610,8 +609,8 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "Raked by the Bellerophon and fought by the Colossus, she lost her main and mizzen masts, and her officers in council struck her colours. She had 75 killed and 66 wounded.",
     storm:
-      "Cast off by the Orion, she was saved from the shore by her own crew, and later brought into Gibraltar.",
-    after: "She became a prison hulk in the Medway and was broken up in 1816.",
+      "Cast off by the Orion, she was saved from the shore by her crew and later brought into Gibraltar.",
+    after: "A prison hulk in the Medway, she was broken up in 1816.",
     doubt:
       "Next astern of the Algésiras by her own report; Ferrer puts her ahead, repeating an older order.",
   },
@@ -619,7 +618,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     captain: "Captain Pierre-Paul Gourrège, mortally wounded in the battle",
     flag: null,
     battle:
-      "The Bellerophon fell aboard her and they fought yard-arm to yard-arm for an hour; later the Defiance's boarders hauled down her colours but were driven back, and the Defiance pounded her until she asked for quarter. Her losses are not known; James puts them at about 270 killed and wounded.",
+      "The Bellerophon fell aboard her and they fought yard-arm to yard-arm for about an hour; later the Defiance's boarders hauled down her colours but were driven back, and the Defiance pounded her until she asked for quarter. Her losses are not known; James puts them at about 270 killed and wounded.",
     storm:
       "Left to the French on 22 October, she rode out the gale at anchor, then hit a shoal on the way into Cádiz and was run aground.",
     after: null,
@@ -633,7 +632,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     storm:
       "She entered Cádiz Bay on 22 October and, by Spanish accounts, lost her foremast in the sortie next day.",
     after:
-      "Driven ashore on the French-held shore of Cádiz Bay in March 1810, she was burnt by French fire.",
+      "Driven on to the French-held shore of Cádiz Bay in March 1810, she was burnt by French fire.",
     doubt:
       "Counted twenty-fifth, abreast the Bahama and the Aigle; the French lists make her twenty-seventh.",
   },
@@ -645,7 +644,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     storm:
       "One of the four prizes the British kept, she was towed to Gibraltar, her pumps never stopping.",
     after:
-      "Renamed Irresistible in the Royal Navy, she served as a prison hulk at Chatham.",
+      "Renamed Irresistible in the Royal Navy, she was a prison hulk at Chatham.",
     doubt:
       "Directly astern of the Aigle by her captain; the lists put her twenty-fifth to twenty-seventh.",
   },
@@ -676,7 +675,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     captain: "Brigadier José de Vargas y Varáez",
     flag: null,
     battle:
-      "Fought by two British ships and then two more, she struck to a fifth, the Defence, at half past four, dismasted and leaking beyond her pumps. She had 36 killed and 129 wounded.",
+      "Fought by two British ships and then two more, she struck to a fifth, the Defence, dismasted and leaking beyond her pumps. She had 36 killed and 129 wounded.",
     storm:
       "She rode out the gale at anchor beside the Defence, which towed her to Gibraltar on 2 November.",
     after:
@@ -688,7 +687,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     captain: "Captain Louis-Gabriel Deniéport, killed in the battle",
     flag: null,
     battle:
-      "She fought ship after ship, among them the Belleisle, the British Achille and the Polyphemus, until a fire in her foretop spread and could not be checked, and she blew up that evening, her colours never struck by her officers' account. Her losses are not known; two of her ensigns reckoned about 480 killed, wounded and drowned.",
+      "She fought ship after ship, among them the Belleisle and the British Achille; a fire broke out in her foretop and could not be checked, and she blew up that evening, her colours never struck, by her officers' account. Her losses are not known; two of her ensigns reckoned about 480 killed, wounded and drowned.",
     storm: null,
     after: null,
     doubt:
@@ -700,7 +699,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "Fought in turn by five British ships, with Gravina wounded, she was relieved by the French Neptune and the San Justo, and rallied the survivors. She had 54 killed and 109 wounded.",
     storm:
-      "At anchor in Cádiz, she lost her main and mizzen masts in the gale on 22 October.",
+      "In Cádiz she lost her main and mizzen masts in the gale of 22 October.",
     after:
       "Sent to Havana in 1810 to keep her from the French, she sank there in 1814.",
     doubt:
@@ -712,7 +711,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "She ranged up beside the British Achille and the two fought alone for about an hour, until, her captain killed and her masts tottering, she struck. Her losses are not known; the British counted 51 dead on her decks, and her officers spoke of nearly 200 wounded.",
     storm:
-      "On 27 October some of the prisoners cut her cables off Sanlúcar, and she broke in two on the shoals of the Guadalquivir; about 200 died.",
+      "On 27 October prisoners cut her cables off Sanlúcar and she broke in two on the shoals; about 200 died.",
     after: null,
     doubt:
       "Gravina's staff diary puts her astern of his flagship; James and Troude make her twenty-ninth.",
@@ -724,7 +723,7 @@ export const CARD_PROSE: Readonly<Record<string, CardProse>> = {
     battle:
       "At the very rear, she was attacked in turn by ships of Collingwood's column until the Dreadnought came alongside; with Churruca dead, her masts falling and half her crew down, she struck. She had 103 killed and 151 wounded.",
     storm:
-      "Less hurt in the hull than most prizes, she was towed through the gale by the Thunderer and reached Gibraltar on 28 October.",
+      "Less hurt in the hull than most prizes, she was towed through the gale to Gibraltar by the Thunderer.",
     after:
       "She served as a receiving hulk at Gibraltar until broken up or sold in 1815 or 1816.",
     doubt: null,

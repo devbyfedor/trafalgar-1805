@@ -18,8 +18,18 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [x] **6. The labels: met** (`b1p3-labels.txt`): 0 jerks, 0 flicks, only the three accepted flashes; each size's output part 2's line for line.
 - [x] **7. Not required** (the ink's code and pieces untouched), **run anyway for plan-clear and the contrast**: 0 things lying on one another, 0 of 188 rows under 4.5:1 at each size, part 2's output line for line (`b1p3-plan-clear.txt`, `b1p3-plan-contrast.txt`). The wheel not run.
 - [x] **8. Scene 2 against `main`: met** (`b1p3-lookdiff-main.txt`, `b1p3-labels-trace.txt`): A5's way (four takes of `main`, the control at the 13 flagged points: at each at least one of the branch's three takes within `main`'s spread; the two differences that repeated across the branch's two control takes counted by five more fresh takes of each build: all eight of the branch's within `main`'s eleven); and a deterministic trace on a held clock (every place read, its room and factors, every drawing, frame by frame): `main` against the branch over scene 2, 0 of 5,098 frames differ; before the mending against after, scene 2 and the plan, 0 of 5,534.
-- [ ] **9. `npm run check` whole**, scene 1's regression in it.
-- [ ] **10.** Commit, this file, the report, stop; `Get-Date` at the end.
+- [x] **9. `npm run check` whole: met** (02:12:35 to 02:23:56 on `48809c9`, exit 0; `b1p3-check-48809c9.txt`): lint 455 files (the 2 old infos), the type check, 65 of 65 unit tests, the lettering, the notices; end-to-end 39 of 39 (labs 6, labs-frames 2, site 29 with scene 1's regression, site-frames 2).
+- [x] **10.** Committed, this file, `decisions.md`, the brief's log, the report; stopped.
+
+**Session times** (`Get-Date`): **started 00:31:55, ended 02:24:38, 1 hour 52 minutes 43 seconds in all** (of the 270 allowed).
+
+**Where we stopped (the end of session 68, 28 November 2026, 02:24).** On the branch `scene3-stage-b`, all committed (the last commit is the one with this entry), nothing pushed, nothing merged, nothing deployed. No server left running (4180 stopped before `npm run check`); `out/` holds the public build of `48809c9` (`npm run check`'s last stage; the source of `babcce4`, the commits after it docs only). The brief's status "Stage B — in progress". Local aids and every run's output in `.claude/b1p3/` (git-ignored): the chains `chain-1.sh` to `chain-6.sh`, `gate.mjs`, `labels-trace.mjs`, `trace-stats.mjs`, `label-states.mjs`, `records.mjs`.
+- **What the reader of the site can see changed:** nothing. The plan in ink costs the CPU less in its beat (the layer's own 0.1 to 1.0 ms a frame against 1.1 to 3.5); every stroke, place, name and frame is as part 2 left it.
+- **Met, every item:** the budget (CPU p95 at most 4.50 ms in the plan's beat against 5), the pass through scene 3, the labels (only the three accepted flashes), scene 2 against `main`, `npm run check` whole; plan-clear and the contrast as well. No repeat, no exception, no threshold lowered.
+- **Not verified:** the owner's laptop and a screen's real refresh (headless ticks; only he can see his GPU's frames with `?debug`); the ink on the wheel (not required: the ink's code untouched); scene 3's pass at the three larger sizes (not ordered; A5's numbers stand).
+- **Next steps, in order:** (1) the owner reads the report and, if he likes, looks at the plan's beat on his laptop (below); (2) B2 by his order: the ships' names, the cards, the click and the fly-to, Escape and the return.
+
+**To look now:** `git switch scene3-stage-b`, `npm run build`, `npm run preview`, then `http://127.0.0.1:4173/?quality=0&debug` (the debug panel shows the frame rate). Once the page has loaded, in the browser's console `__fleets.jump(8 / 18)` and scroll on slowly through a screen and a half; `__fleets.jump(9.15 / 18)` is the whole plan.
 
 ## Session 67 (27 November 2026, night): scene 3, stage B, B1 part 2: the plan in ink checked and measured
 

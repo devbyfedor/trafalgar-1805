@@ -4,7 +4,7 @@ The cards of the 60 ships of the line in scene 3, as the site prints them, for r
 
 Each card: her name; her nation, rate and guns; her commander; whose flagship she is, if she is one; her place; then the battle with her killed and wounded, the storm, what became of her, and a line where the sources doubt. A ship lost in the battle or the storm has no “Afterwards”. Under each card, its count of words (every word the card prints, with its name, its heads and the word “Close”; the limit is 120) and her id in the data module.
 
-60 cards. The longest: Príncipe de Asturias (`principe-de-asturias`), 113 words of the 120 allowed.
+60 cards. The longest: Aigle (`aigle`), 117 words of the 120 allowed.
 
 ## The British fleet
 
@@ -49,11 +49,11 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** Third through the allied line, she raked the Bucentaure's stern, bringing down her main and mizzen masts, then fought the Santísima Trinidad until the four-decker was totally dismasted. She had 10 killed and 34 wounded.
 
-**The storm.** She towed the Royal Sovereign until 23 October, when Villeneuve and his staff came on board, and later the Victory.
+**The storm.** She towed the Royal Sovereign until 23 October, when Villeneuve and his staff were brought on board her; from 26 October she towed the Victory.
 
 **Afterwards.** She was at the capture of Martinique in 1809 and was broken up at Plymouth in 1818.
 
-(95 words; `neptune-gb`)
+(100 words; `neptune-gb`)
 
 #### Conqueror
 
@@ -65,7 +65,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The storm.** She towed the Bucentaure until the prize was given up, then the Africa, and came to in Gibraltar Bay on 3 November.
 
-**Afterwards.** She was guardship at St Helena during Napoleon's captivity and broken up at Chatham in 1821-22.
+**Afterwards.** She was guardship at St Helena during Napoleon's captivity and broken up at Chatham in 1821–22.
 
 **In doubt.** Fourth in Collingwood's list; the Leviathan went into action ahead of her, and James puts her sixth.
 
@@ -642,9 +642,9 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The storm.** In tow of the British Swiftsure, she sank by the stern on the evening of 22 October with many wounded still aboard.
 
-**In doubt.** Her captain and the flagship's put her close under the Bucentaure's stern; James and Troude make her fifteenth, behind the San Leandro.
+**In doubt.** Her own captain, Lucas, and the captain of the Bucentaure both put her close under the flagship's stern; James and Troude make her fifteenth, behind the San Leandro.
 
-(108 words; `redoutable`)
+(114 words; `redoutable`)
 
 #### San Leandro
 
@@ -668,7 +668,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 - Captain Miguel Gastón
 - Sixteenth of thirty-three in the allied line, from the van
 
-**The battle.** Left to leeward by the confused wear, she fired only at intervals, on the Royal Sovereign, the Téméraire and the Belleisle, then went to help Gravina's flagship. She had none killed and 7 wounded.
+**The battle.** Left to leeward by the confused wear, she fired only at intervals, on the Royal Sovereign, the Téméraire and the Belleisle, then went to help Gravina's flagship. She had no one killed and 7 wounded.
 
 **The storm.** Spanish accounts have her in the sortie of 23 October; she ended in Cádiz dismasted.
 
@@ -676,7 +676,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **In doubt.** Sixteenth in the lists; her own report puts her next to the Santa Ana, others abreast the Bucentaure.
 
-(111 words; `san-justo`)
+(112 words; `san-justo`)
 
 #### Indomptable
 
@@ -758,7 +758,7 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** She fell foul of the Tonnant and fought locked to her; her boarders were shot down, Magon was killed, all her masts went, and the Tonnant's men took possession. She had 77 killed and 142 wounded.
 
-**The storm.** Her officers took her back from the prize crew without bloodshed on 22 October, and she reached Cádiz road on the 24th.
+**The storm.** Her officers took her back from the prize crew without bloodshed on 22 October, and she reached Cádiz roads on the 24th.
 
 **Afterwards.** With Rosily's squadron she was seized by the Spaniards at Cádiz on 14 June 1808.
 
@@ -788,9 +788,9 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 
 **The battle.** The Bellerophon fell aboard her and they fought yard-arm to yard-arm for about an hour; later the Defiance's boarders hauled down her colours but were driven back, and the Defiance pounded her until she asked for quarter. Her losses are not known; James puts them at about 270 killed and wounded.
 
-**The storm.** Left to the French on 22 October, she rode out the gale at anchor, then hit a shoal on the way into Cádiz and was run aground.
+**The storm.** On 22 October the Defiance could not get her in tow and left her to her French crew; she rode out the gale at anchor, then hit a shoal on the way into Cádiz and was run aground.
 
-(106 words; `aigle`)
+(117 words; `aigle`)
 
 #### Montañés
 
@@ -830,9 +830,9 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 - Captain Jacques Épron
 - Twenty-seventh of thirty-three in the allied line, from the van
 
-**The battle.** The Colossus fell aboard her and they fought at the muzzle for half an hour; raked by others, she then fell away and rejoined Gravina. She had 55 killed and 132 wounded.
+**The battle.** The Colossus fell aboard her and they fought muzzle to muzzle for half an hour; raked by others, she then fell away and rejoined Gravina. She had 55 killed and 132 wounded.
 
-**The storm.** She nearly drove ashore when her cables parted in the gale, and reached Cádiz road on 30 October.
+**The storm.** She nearly drove ashore when her cables parted in the gale, and reached Cádiz roads on 30 October.
 
 **Afterwards.** Her fate is not known for certain: exchanged with Spain in 1806, or seized by the Spaniards in 1808.
 
@@ -876,11 +876,11 @@ Each card: her name; her nation, rate and guns; her commander; whose flagship sh
 - Captain Louis-Gabriel Deniéport, killed in the battle
 - Thirtieth of thirty-three in the allied line, from the van
 
-**The battle.** She fought ship after ship, among them the Belleisle and the British Achille; a fire broke out in her foretop and could not be checked, and she blew up that evening, her colours never struck, by her officers' account. Her losses are not known; two of her ensigns reckoned about 480 killed, wounded and drowned.
+**The battle.** She fought ship after ship, among them the Belleisle and the British Achille; a fire broke out in her foretop and could not be checked, and she blew up that evening, her colours never struck, by her officers' account. Her losses are not known; two of her junior officers reckoned about 480 killed, wounded and drowned.
 
 **In doubt.** A survivor, Quiot, called her fourth from the rear; James and Troude make her thirty-second, Desbrière thirty-first.
 
-(99 words; `achille-fr`)
+(100 words; `achille-fr`)
 
 #### Príncipe de Asturias
 

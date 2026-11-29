@@ -10,7 +10,9 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 
 **Before the chain** (20:23 to 20:35): on the branch `scene3-stage-b` at `1bae542`, clean but for the untracked `desktop.ini`; **no leftovers of mine**: no node, headless Chromium, bash or serve process (only the harness's own PowerShell); 4180 free (`served.mjs --free 4180`), nothing listening on 4173, 4174 or 3000; **on the charger** (`Win32_Battery` status 2, AC, 77 %); last boot 15:11:41 (not rebooted, by his word); open windows: VS Code (this session) and the owner's Settings (let be); the processor 1.3 to 2.3 % busy.
 
-**State:** the chain to be started right after this entry's commit (`node scripts/dev/b2p5-night.mjs`, in the background; its log `.claude/night/out/night.log`). If this session is cut off while it runs: let it end (or, if it is gone, look for its processes by command line and stop them by id), read `docs/research/scene-03/measurements/b2p5-night.txt` and the other `b2p5-*.txt`, and go on from the order above.
+**The chain** (`node scripts/dev/b2p5-night.mjs`, 20:24:39 to 21:18:20, **53 min 41 s, exit 0**; its records committed in `1f17be8`, `docs/research/scene-03/measurements/b2p5-*.txt`): **every step met at every size, the control on `main` first** (the machine quiet); `npm run check` whole exit 0. No step done again. No leftover after it (no node, Chromium or bash; 4180 free).
+
+**State:** an extra comparison of the author's, numbers only (not in the order; not a condition): the pass through scene 3 at 2560×1440 and 3440×1440 on `main`'s build, the branch's and `main`'s again (`.claude/night/sizes-ab.mjs`, git-ignored; its output in `.claude/night/ab/`), because tonight's larger sizes showed more late frames and size jerks than A5's (3440: 21 late against 1). If this session is cut off while it runs: let it end, check the tree is back on the branch, and go on: `decisions.md`, the brief's log, this file, the report.
 
 ## Session 74 (29 November 2026, day): scene 3, stage B, B2 part 5, first half: the owner's answers, the glide's time, the night's chain
 

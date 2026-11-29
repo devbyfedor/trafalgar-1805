@@ -13,7 +13,12 @@
 //                                              gate does not stop it
 // --sizes=WxH@S,...  the sizes (the four by default); --no-check: without
 // npm run check; --keep-going: past a gate that says the machine is not
-// quiet (its numbers then do not count).
+// quiet (its numbers then do not count); --only=<steps>: those steps alone
+// (a comma list of fly, card, budget, pass, check: a step done again, once,
+// by the owner's rule), with the control first unless --no-control (the
+// night's own control stands for it: say so in the record); --tag=<word>:
+// the records named b2p5-<step>-<word>.txt and b2p5-night-<word>.txt, so a
+// step done again does not write over the first.
 //
 // In order:
 // 1. The control on main's build: main checked out in this tree, built
@@ -81,7 +86,15 @@ const SIZES = value(
       numbers: Number(m[1]) >= 2560,
     };
   });
-const CHECK = !TRIAL && !flag("no-check");
+const ONLY = value("only", "").split(",").filter(Boolean);
+for (const o of ONLY)
+  if (!["fly", "card", "budget", "pass", "check"].includes(o))
+    throw new Error(`--only takes fly, card, budget, pass, check, not "${o}"`);
+const wanted = (step) => !ONLY.length || ONLY.includes(step);
+const CONTROL = !flag("no-control");
+const TAG = value("tag", "");
+const tagged = (name) => (TAG ? `${name}-${TAG}` : name);
+const CHECK = !TRIAL && !flag("no-check") && wanted("check");
 const KEEP_GOING = TRIAL || flag("keep-going");
 const BRANCH = "scene3-stage-b";
 const MAIN = "main";
@@ -90,7 +103,8 @@ const BASE = `http://127.0.0.1:${PORT}`;
 // The tools, copied first: main checked out has none of this branch's, and
 // pass-measure.mjs reads the movements from ../../src (so two folders deep).
 const TOOLS = join(root, ".claude", "night");
-const OUT = join(TOOLS, TRIAL ? "trial" : "out");
+const RUN = TRIAL ? "trial" : TAG ? `out-${TAG}` : "out";
+const OUT = join(TOOLS, RUN);
 const RECORDS = TRIAL
   ? join(OUT, "records")
   : join(root, "docs", "research", "scene-03", "measurements");
@@ -209,7 +223,7 @@ const verdict = (step, size, code, note = "") => {
   log(`${step} ${size}: ${v}${note ? ` (${note})` : ""}`);
 };
 const record = (step, title, parts) => {
-  const file = join(RECORDS, `b2p5-${step}.txt`);
+  const file = join(RECORDS, `b2p5-${tagged(step)}.txt`);
   writeFileSync(
     file,
     `${title}\n\n${parts.map(([head, body]) => `--- ${head}\n${body.trim()}\n`).join("\n")}`,
@@ -224,8 +238,8 @@ const end = async (code) => {
   );
   const took = minutes(Date.now() - T0);
   writeFileSync(
-    join(RECORDS, "b2p5-night.txt"),
-    `B2 part 5's ${TRIAL ? "trial run (not counted: the machine was busy)" : "night"}: scripts/dev/b2p5-night.mjs ${args.join(" ")}; from ${new Date(T0).toTimeString().slice(0, 8)} to ${stamp()}, ${took}; exit ${code}${code === 3 ? " (the gate: the machine not quiet; nothing measured after it)" : ""}.\nThe branch ${BRANCH} at ${git("rev-parse", "--short", "HEAD")}; the chain's log in .claude/night/${TRIAL ? "trial" : "out"}/night.log.\n\n${lines.join("\n")}\n`,
+    join(RECORDS, `b2p5-${tagged("night")}.txt`),
+    `B2 part 5's ${TRIAL ? "trial run (not counted: the machine was busy)" : "night"}: scripts/dev/b2p5-night.mjs ${args.join(" ")}; from ${new Date(T0).toTimeString().slice(0, 8)} to ${stamp()}, ${took}; exit ${code}${code === 3 ? " (the gate: the machine not quiet; nothing measured after it)" : ""}.\nThe branch ${BRANCH} at ${git("rev-parse", "--short", "HEAD")}; the chain's log in .claude/night/${RUN}/night.log.\n\n${lines.join("\n")}\n`,
   );
   log(`the chain ends: exit ${code}, ${took}`);
   process.exit(code);
@@ -288,7 +302,7 @@ const passEnv = (z) => ({
 });
 
 // --- 1. The control on main's build.
-{
+if (CONTROL) {
   log(`checkout ${MAIN}`);
   const sw = spawnSync("git", ["checkout", "-q", MAIN], {
     cwd: root,
@@ -359,7 +373,7 @@ const builtLine = await served(branchHead);
 if (!builtLine) await end(2);
 const buildId = builtLine.match(/serves build (\S+),/)?.[1] ?? "?";
 const header = (what) =>
-  `B2 part 5's ${TRIAL ? "trial (not counted: the machine was busy)" : "night"}: ${what}; on the production build ${buildId} of ${branchHead} (${builtLine.match(/\(source [^)]+\)/)?.[0] ?? ""}), served on ${PORT} by the main tree's serve, served.mjs OK before every size (the chain's log: .claude/night/${TRIAL ? "trial" : "out"}/night.log); ${new Date().toISOString().slice(0, 10)}.`;
+  `B2 part 5's ${TRIAL ? "trial (not counted: the machine was busy)" : "night"}: ${what}; on the production build ${buildId} of ${branchHead} (${builtLine.match(/\(source [^)]+\)/)?.[0] ?? ""}), served on ${PORT} by the main tree's serve, served.mjs OK before every size (the chain's log: .claude/night/${RUN}/night.log); ${new Date().toISOString().slice(0, 10)}.`;
 
 // --- 3 to 6, each at every size.
 const STEPS = [
@@ -447,7 +461,7 @@ const STEPS = [
     },
   },
 ];
-for (const s of STEPS) {
+for (const s of STEPS.filter((x) => wanted(x.step))) {
   const parts = [];
   for (const z of SIZES) {
     const tag = `${s.step}-${z.w}x${z.h}`;
@@ -502,7 +516,7 @@ if (CHECK) {
     .join("\n");
   record(
     "check",
-    `B2 part 5's night: npm run check whole (the lint, the type check, the unit tests, the lettering, the notices, the end-to-end tests on the labs build and on the production build, scene 1's regression among them), on the branch at ${branchHead}; exit ${code}, ${minutes(Date.now() - t)}. Its full output: .claude/night/out/check.txt.`,
+    `B2 part 5's night: npm run check whole (the lint, the type check, the unit tests, the lettering, the notices, the end-to-end tests on the labs build and on the production build, scene 1's regression among them), on the branch at ${branchHead}; exit ${code}, ${minutes(Date.now() - t)}. Its full output: .claude/night/${RUN}/check.txt.`,
     [["its lines of results", summary || text.slice(-4000)]],
   );
   verdict(

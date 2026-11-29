@@ -1,0 +1,310 @@
+B2 part 5's night (session 75, 29 November 2026), the author's comparison after the chain, numbers only (not in the owner's order; at these sizes nothing is a condition, by his word): a reader's pass through scene 3 whole at 2560x1440 and 3440x1440 at 1, 300 and 800 px/s forward and back (scripts/dev/pass-measure.mjs, the branch's copy, PAGE=/ MODE=scroll FROM=-0.03 TO=0.99 GPU_WINDOW=both; held by scripts/dev/pass-judge.mjs pass with NUMBERS=1) on main's build, the branch's and main's again, in that order, to tell the code's share of the late frames and size jerks of the night's pass at these sizes from the machine's. Each build made in the main tree (npm run build), served on 4180 by the main tree's serve, served.mjs OK of its commit before each size and after; the aid .claude/night/sizes-ab.mjs (git-ignored), its output in .claude/night/ab/. Nothing else ran.
+
+--- its log
+21:21:24 1-main: build exit 0; build stamp: crnmCCudVY9bPJg9LJsqX from 4f2763e, source 399679f4ffe7, without the lab pages, in d:\dev\trafalgar-1805
+21:21:25 1-main 2560x1440: OK: http://127.0.0.1:4180 serves build crnmCCudVY9bPJg9LJsqX, made from 4f2763e (source 399679f4ffe7, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 14136: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+21:26:57 1-main 2560x1440: pass-measure exit 0, judge exit 0, 331 s; pass: 2 not met (numbers only at this size)
+21:26:58 1-main 3440x1440: OK: http://127.0.0.1:4180 serves build crnmCCudVY9bPJg9LJsqX, made from 4f2763e (source 399679f4ffe7, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 14136: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+21:31:59 1-main 3440x1440: pass-measure exit 0, judge exit 0, 301 s; pass: 5 not met (numbers only at this size)
+21:32:00 1-main: served.mjs after: OK: http://127.0.0.1:4180 serves build crnmCCudVY9bPJg9LJsqX, made from 4f2763e (source 399679f4ffe7, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 14136: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+21:32:01 back to scene3-stage-b: done
+21:32:09 2-branch: build exit 0; build stamp: 1-UOXDGmIO9FDVOJBBVMY from ba96437, source d2e8251b092d, without the lab pages, in d:\dev\trafalgar-1805
+21:32:10 2-branch 2560x1440: OK: http://127.0.0.1:4180 serves build 1-UOXDGmIO9FDVOJBBVMY, made from ba96437 (source d2e8251b092d, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 7272: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+21:37:11 2-branch 2560x1440: pass-measure exit 0, judge exit 0, 301 s; pass: 2 not met (numbers only at this size)
+21:37:12 2-branch 3440x1440: OK: http://127.0.0.1:4180 serves build 1-UOXDGmIO9FDVOJBBVMY, made from ba96437 (source d2e8251b092d, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 7272: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+21:42:13 2-branch 3440x1440: pass-measure exit 0, judge exit 0, 301 s; pass: 3 not met (numbers only at this size)
+21:42:15 2-branch: served.mjs after: OK: http://127.0.0.1:4180 serves build 1-UOXDGmIO9FDVOJBBVMY, made from ba96437 (source d2e8251b092d, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 7272: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+21:42:23 3-main: build exit 0; build stamp: AHM5fLrIJptNenzs3GFb9 from 4f2763e, source 399679f4ffe7, without the lab pages, in d:\dev\trafalgar-1805
+21:42:25 3-main 2560x1440: OK: http://127.0.0.1:4180 serves build AHM5fLrIJptNenzs3GFb9, made from 4f2763e (source 399679f4ffe7, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 3964: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+21:47:25 3-main 2560x1440: pass-measure exit 0, judge exit 0, 301 s; pass: 2 not met (numbers only at this size)
+21:47:27 3-main 3440x1440: OK: http://127.0.0.1:4180 serves build AHM5fLrIJptNenzs3GFb9, made from 4f2763e (source 399679f4ffe7, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 3964: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+21:52:27 3-main 3440x1440: pass-measure exit 0, judge exit 0, 301 s; pass: 5 not met (numbers only at this size)
+21:52:29 3-main: served.mjs after: OK: http://127.0.0.1:4180 serves build AHM5fLrIJptNenzs3GFb9, made from 4f2763e (source 399679f4ffe7, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 3964: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+21:52:29 back to scene3-stage-b: done
+21:52:37 the branch built again for out/: exit 0
+21:52:37 sizes-ab ends: exit 0
+
+--- 1-main at 2560x1440
+a reader's pass through scene 3 (d:\dev\trafalgar-1805\.claude\night\ab\pass-1-main-2560x1440.json): build crnmCCudVY9bPJg9LJsqX; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  300 fwd : 5370 frames, 9 late (the longest interval 50.20 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 5.50 ms; the chart's GPU p95 13.22 ms, its own drawing p95 11.48 (the timer answered for 2685 of 2685); ships vanished 0, jerks of place 0 (0.01 at the most), of size 16 (0.128); large ships as their glyph alone 107 of 15748 ship-frames (0.68 %), the longest 17 frames; a worker's drawing 25.8 ms; 299.30 px/s measured
+      a late frame: 34.90 ms at screen 4.95
+      a late frame: 33.30 ms at screen 5.15
+      a late frame: 33.20 ms at screen 5.19
+      a late frame: 50.20 ms at screen 5.36
+      a late frame: 33.20 ms at screen 5.37
+      a late frame: 50.10 ms at screen 5.38
+      a late frame: 33.20 ms at screen 5.39
+      a late frame: 33.20 ms at screen 5.40
+      a late frame: 34.40 ms at screen 12.78
+  300 back: 5382 frames, 0 late (the longest interval 17.60 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 5.20 ms; the chart's GPU p95 13.42 ms, its own drawing p95 11.27 (the timer answered for 2691 of 2691); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.020); large ships as their glyph alone 5 of 15377 ship-frames (0.03 %), the longest 5 frames; a worker's drawing 27.3 ms; 299.30 px/s measured
+  800 fwd : 2076 frames, 0 late (the longest interval 17.40 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 5.10 ms; the chart's GPU p95 14.01 ms, its own drawing p95 11.86 (the timer answered for 1038 of 1038); ships vanished 0, jerks of place 0 (0.01 at the most), of size 0 (0.028); large ships as their glyph alone 101 of 6140 ship-frames (1.64 %), the longest 19 frames; a worker's drawing 26.2 ms; 795.05 px/s measured
+  800 back: 2079 frames, 0 late (the longest interval 17.30 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.70 ms; the chart's GPU p95 23.72 ms, its own drawing p95 10.99 (the timer answered for 1040 of 1040); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.041); large ships as their glyph alone 14 of 5823 ship-frames (0.24 %), the longest 4 frames; a worker's drawing 22.0 ms; 794.36 px/s measured
+  (a number, not a condition at this size) NOT MET: 300 fwd: 9 late frames
+  (a number, not a condition at this size) NOT MET: 300 fwd: 16 jerks of a drawing's size (euryalus at 11.42 0.128, phoebe at 11.78 0.109, entreprenante at 4.95 0.106, euryalus at 11.42 0.098, belleisle at 10.20 0.095, phoebe at 11.78 0.094, entreprenante at 4.95 0.083, bellerophon at 10.07 0.072, euryalus at 11.60 0.064, euryalus at 11.43 0.062, euryalus at 11.41 0.061, temeraire at 10.66 0.059)
+pass: 2 not met (numbers only at this size)
+
+  pass-measure.mjs's rows (speed dir | frames | interval med p95 max late | main med p95 max | GPU, the whole frame's window, med p95 max | long tasks, longest | LoAF worst):
+      300 fwd |   5370 | 16.70 16.80 50.20   9 | 3.70 5.50 44.50 | 8.54 13.22 31.01 | 0 0.00 | 0.00
+      300 back|   5382 | 16.70 16.90 17.60   0 | 3.60 5.20 10.80 | 10.31 13.42 25.12 | 0 0.00 | 0.00
+      800 fwd |   2076 | 16.70 16.90 17.40   0 | 3.70 5.10 8.40 | 10.28 14.01 21.97 | 0 0.00 | 0.00
+      800 back|   2079 | 16.70 16.80 17.30   0 | 3.10 4.70 9.70 | 14.32 23.72 27.93 | 0 0.00 | 0.00
+  the frame's own drawing alone, the four ways in that order: the frame's own drawing alone median 7.85, p95 11.48, most 31.56 ms; the frame's own drawing alone median 8.40, p95 11.27, most 19.54 ms; the frame's own drawing alone median 8.58, p95 11.86, most 20.16 ms; the frame's own drawing alone median 7.76, p95 10.99, most 20.33 ms
+
+--- 1-main at 3440x1440
+a reader's pass through scene 3 (d:\dev\trafalgar-1805\.claude\night\ab\pass-1-main-3440x1440.json): build crnmCCudVY9bPJg9LJsqX; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  300 fwd : 5378 frames, 2 late (the longest interval 33.30 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.20 ms; the chart's GPU p95 15.91 ms, its own drawing p95 14.84 (the timer answered for 2689 of 2689); ships vanished 0, jerks of place 0 (0.00 at the most), of size 2 (0.065); large ships as their glyph alone 75 of 19573 ship-frames (0.38 %), the longest 27 frames; a worker's drawing 15.5 ms; 299.32 px/s measured
+      a late frame: 33.30 ms at screen 11.73
+      a late frame: 33.20 ms at screen 11.95
+  300 back: 5380 frames, 0 late (the longest interval 18.00 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.30 ms; the chart's GPU p95 19.39 ms, its own drawing p95 13.95 (the timer answered for 2690 of 2690); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.037); large ships as their glyph alone 4 of 19073 ship-frames (0.02 %), the longest 2 frames; a worker's drawing 16.6 ms; 299.31 px/s measured
+  800 fwd : 2024 frames, 57 late (the longest interval 33.70 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 3.80 ms; the chart's GPU p95 22.10 ms, its own drawing p95 21.91 (the timer answered for 1012 of 1012); ships vanished 0, jerks of place 0 (0.01 at the most), of size 5 (0.088); large ships as their glyph alone 35 of 7390 ship-frames (0.47 %), the longest 10 frames; a worker's drawing 14.4 ms; 793.86 px/s measured
+      a late frame: 33.20 ms at screen 12.71
+      a late frame: 33.40 ms at screen 12.73
+      a late frame: 33.40 ms at screen 12.77
+      a late frame: 33.40 ms at screen 12.78
+      a late frame: 33.20 ms at screen 12.94
+      a late frame: 33.40 ms at screen 12.99
+      a late frame: 33.40 ms at screen 13.52
+      a late frame: 33.30 ms at screen 13.54
+      a late frame: 33.40 ms at screen 13.57
+      a late frame: 33.50 ms at screen 13.59
+      a late frame: 33.20 ms at screen 13.61
+      a late frame: 33.30 ms at screen 13.64
+      a late frame: 33.30 ms at screen 13.67
+      a late frame: 33.40 ms at screen 13.70
+      a late frame: 33.20 ms at screen 13.71
+      a late frame: 33.40 ms at screen 13.74
+      a late frame: 33.30 ms at screen 13.77
+      a late frame: 33.40 ms at screen 13.80
+      a late frame: 33.40 ms at screen 13.83
+      a late frame: 33.30 ms at screen 13.85
+      a late frame: 33.40 ms at screen 13.88
+      a late frame: 33.40 ms at screen 13.93
+      a late frame: 33.30 ms at screen 14.42
+      a late frame: 33.40 ms at screen 14.45
+      a late frame: 33.50 ms at screen 14.47
+      a late frame: 33.30 ms at screen 14.50
+      a late frame: 33.30 ms at screen 14.60
+      a late frame: 33.50 ms at screen 14.77
+      a late frame: 33.30 ms at screen 14.99
+      a late frame: 33.30 ms at screen 15.00
+      a late frame: 33.30 ms at screen 15.05
+      a late frame: 33.40 ms at screen 15.07
+      a late frame: 33.30 ms at screen 15.08
+      a late frame: 33.40 ms at screen 15.10
+      a late frame: 33.40 ms at screen 15.11
+      a late frame: 33.50 ms at screen 15.15
+      a late frame: 33.40 ms at screen 15.24
+      a late frame: 33.20 ms at screen 15.75
+      a late frame: 33.30 ms at screen 15.77
+      a late frame: 33.20 ms at screen 15.82
+      a late frame: 33.20 ms at screen 15.89
+      a late frame: 33.20 ms at screen 16.53
+      a late frame: 33.20 ms at screen 17.14
+      a late frame: 33.30 ms at screen 17.46
+      a late frame: 33.30 ms at screen 17.47
+      a late frame: 33.30 ms at screen 17.52
+      a late frame: 33.20 ms at screen 17.53
+      a late frame: 33.70 ms at screen 17.56
+      a late frame: 33.20 ms at screen 17.59
+      a late frame: 33.40 ms at screen 17.60
+      a late frame: 33.40 ms at screen 17.63
+      a late frame: 33.60 ms at screen 17.69
+      a late frame: 33.30 ms at screen 17.76
+      a late frame: 33.40 ms at screen 17.81
+      a late frame: 33.30 ms at screen 17.82
+      a late frame: 33.40 ms at screen 17.82
+      a late frame: 33.20 ms at screen 17.82
+  800 back: 2071 frames, 6 late (the longest interval 33.40 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.20 ms; the chart's GPU p95 18.09 ms, its own drawing p95 17.92 (the timer answered for 1036 of 1036); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.049); large ships as their glyph alone 17 of 7078 ship-frames (0.24 %), the longest 2 frames; a worker's drawing 15.7 ms; 795.09 px/s measured
+      a late frame: 33.30 ms at screen 15.61
+      a late frame: 33.30 ms at screen 15.58
+      a late frame: 33.30 ms at screen 14.94
+      a late frame: 33.20 ms at screen 5.22
+      a late frame: 33.40 ms at screen 5.14
+      a late frame: 33.40 ms at screen 2.15
+  (a number, not a condition at this size) NOT MET: 300 fwd: 2 late frames
+  (a number, not a condition at this size) NOT MET: 300 fwd: 2 jerks of a drawing's size (euryalus at 11.40 0.065, euryalus at 11.40 0.053)
+  (a number, not a condition at this size) NOT MET: 800 fwd: 57 late frames
+  (a number, not a condition at this size) NOT MET: 800 fwd: 5 jerks of a drawing's size (furet at 14.78 0.088, furet at 14.79 0.069, monarca at 14.21 0.058, san-agustin at 14.29 0.055, san-agustin at 14.31 0.054)
+  (a number, not a condition at this size) NOT MET: 800 back: 6 late frames
+pass: 5 not met (numbers only at this size)
+
+  pass-measure.mjs's rows (speed dir | frames | interval med p95 max late | main med p95 max | GPU, the whole frame's window, med p95 max | long tasks, longest | LoAF worst):
+      300 fwd |   5378 | 16.70 16.80 33.30   2 | 2.50 4.20 6.50 | 11.26 15.91 23.19 | 0 0.00 | 0.00
+      300 back|   5380 | 16.70 16.80 18.00   0 | 2.80 4.30 6.60 | 11.93 19.39 26.38 | 0 0.00 | 0.00
+      800 fwd |   2024 | 16.70 16.90 33.70  57 | 2.40 3.80 7.80 | 13.30 22.10 28.38 | 0 0.00 | 0.00
+      800 back|   2071 | 16.70 16.90 33.40   6 | 2.60 4.20 5.90 | 12.03 18.09 36.77 | 0 0.00 | 0.00
+  the frame's own drawing alone, the four ways in that order: the frame's own drawing alone median 10.54, p95 14.84, most 21.49 ms; the frame's own drawing alone median 9.62, p95 13.95, most 17.07 ms; the frame's own drawing alone median 12.32, p95 21.91, most 29.73 ms; the frame's own drawing alone median 11.35, p95 17.92, most 34.87 ms
+
+--- 2-branch at 2560x1440
+a reader's pass through scene 3 (d:\dev\trafalgar-1805\.claude\night\ab\pass-2-branch-2560x1440.json): build 1-UOXDGmIO9FDVOJBBVMY; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  300 fwd : 5370 frames, 12 late (the longest interval 49.90 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 3.90 ms; the chart's GPU p95 15.72 ms, its own drawing p95 15.22 (the timer answered for 2685 of 2685); ships vanished 0, jerks of place 0 (0.00 at the most), of size 1 (0.068); large ships as their glyph alone 69 of 15681 ship-frames (0.44 %), the longest 16 frames; a worker's drawing 14.2 ms; 299.29 px/s measured
+      a late frame: 33.40 ms at screen 14.95
+      a late frame: 33.20 ms at screen 14.96
+      a late frame: 33.30 ms at screen 14.99
+      a late frame: 33.30 ms at screen 15.13
+      a late frame: 33.20 ms at screen 15.15
+      a late frame: 33.20 ms at screen 15.17
+      a late frame: 33.30 ms at screen 15.40
+      a late frame: 49.90 ms at screen 15.40
+      a late frame: 33.30 ms at screen 15.60
+      a late frame: 33.20 ms at screen 15.61
+      a late frame: 33.20 ms at screen 15.62
+      a late frame: 33.20 ms at screen 15.63
+  300 back: 5382 frames, 0 late (the longest interval 17.30 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.40 ms; the chart's GPU p95 11.22 ms, its own drawing p95 10.61 (the timer answered for 2691 of 2691); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.046); large ships as their glyph alone 1 of 15377 ship-frames (0.01 %), the longest 1 frames; a worker's drawing 15.9 ms; 299.23 px/s measured
+  800 fwd : 2077 frames, 0 late (the longest interval 17.20 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.20 ms; the chart's GPU p95 13.53 ms, its own drawing p95 11.38 (the timer answered for 1039 of 1039); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.036); large ships as their glyph alone 49 of 6130 ship-frames (0.80 %), the longest 6 frames; a worker's drawing 15.2 ms; 794.98 px/s measured
+  800 back: 2076 frames, 0 late (the longest interval 17.30 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.20 ms; the chart's GPU p95 13.60 ms, its own drawing p95 11.55 (the timer answered for 1038 of 1038); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.033); large ships as their glyph alone 17 of 5814 ship-frames (0.29 %), the longest 3 frames; a worker's drawing 16.1 ms; 795.06 px/s measured
+  (a number, not a condition at this size) NOT MET: 300 fwd: 12 late frames
+  (a number, not a condition at this size) NOT MET: 300 fwd: 1 jerks of a drawing's size (furet at 14.70 0.068)
+pass: 2 not met (numbers only at this size)
+
+  pass-measure.mjs's rows (speed dir | frames | interval med p95 max late | main med p95 max | GPU, the whole frame's window, med p95 max | long tasks, longest | LoAF worst):
+      300 fwd |   5370 | 16.70 16.80 49.90  12 | 2.50 3.90 12.00 | 10.27 15.72 25.13 | 0 0.00 | 0.00
+      300 back|   5382 | 16.70 16.80 17.30   0 | 2.60 4.40 11.30 | 7.89 11.22 22.77 | 0 0.00 | 0.00
+      800 fwd |   2077 | 16.70 16.80 17.20   0 | 2.60 4.20 9.70 | 10.22 13.53 19.33 | 0 0.00 | 0.00
+      800 back|   2076 | 16.70 16.90 17.30   0 | 2.80 4.20 10.90 | 10.45 13.60 19.17 | 0 0.00 | 0.00
+  the frame's own drawing alone, the four ways in that order: the frame's own drawing alone median 9.18, p95 15.22, most 23.46 ms; the frame's own drawing alone median 7.57, p95 10.61, most 15.46 ms; the frame's own drawing alone median 8.62, p95 11.38, most 20.87 ms; the frame's own drawing alone median 8.53, p95 11.55, most 17.33 ms
+
+--- 2-branch at 3440x1440
+a reader's pass through scene 3 (d:\dev\trafalgar-1805\.claude\night\ab\pass-2-branch-3440x1440.json): build 1-UOXDGmIO9FDVOJBBVMY; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  300 fwd : 5329 frames, 52 late (the longest interval 50.00 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.10 ms; the chart's GPU p95 17.97 ms, its own drawing p95 17.79 (the timer answered for 2665 of 2665); ships vanished 0, jerks of place 0 (0.01 at the most), of size 55 (0.100); large ships as their glyph alone 0 of 19171 ship-frames (0.00 %), the longest 0 frames; a worker's drawing 14.8 ms; 299.18 px/s measured
+      a late frame: 33.40 ms at screen 11.46
+      a late frame: 33.30 ms at screen 11.47
+      a late frame: 33.30 ms at screen 11.89
+      a late frame: 33.20 ms at screen 12.09
+      a late frame: 33.30 ms at screen 12.10
+      a late frame: 33.30 ms at screen 12.12
+      a late frame: 33.50 ms at screen 12.13
+      a late frame: 33.30 ms at screen 12.14
+      a late frame: 33.30 ms at screen 12.16
+      a late frame: 33.40 ms at screen 12.18
+      a late frame: 33.20 ms at screen 13.46
+      a late frame: 33.60 ms at screen 13.47
+      a late frame: 33.30 ms at screen 13.82
+      a late frame: 33.30 ms at screen 13.83
+      a late frame: 33.40 ms at screen 14.02
+      a late frame: 33.40 ms at screen 14.19
+      a late frame: 33.30 ms at screen 14.21
+      a late frame: 33.20 ms at screen 14.26
+      a late frame: 33.40 ms at screen 14.41
+      a late frame: 50.00 ms at screen 14.43
+      a late frame: 33.40 ms at screen 14.45
+      a late frame: 33.20 ms at screen 14.62
+      a late frame: 33.20 ms at screen 14.64
+      a late frame: 33.40 ms at screen 14.65
+      a late frame: 33.30 ms at screen 14.66
+      a late frame: 33.50 ms at screen 14.67
+      a late frame: 33.30 ms at screen 14.68
+      a late frame: 33.40 ms at screen 14.71
+      a late frame: 33.40 ms at screen 14.91
+      a late frame: 33.20 ms at screen 14.92
+      a late frame: 33.50 ms at screen 14.92
+      a late frame: 33.30 ms at screen 14.93
+      a late frame: 33.40 ms at screen 14.94
+      a late frame: 33.30 ms at screen 14.95
+      a late frame: 33.40 ms at screen 14.97
+      a late frame: 33.30 ms at screen 14.99
+      a late frame: 33.30 ms at screen 15.00
+      a late frame: 33.20 ms at screen 15.02
+      a late frame: 33.30 ms at screen 15.04
+      a late frame: 33.30 ms at screen 15.21
+      a late frame: 33.20 ms at screen 15.22
+      a late frame: 33.40 ms at screen 15.24
+      a late frame: 33.20 ms at screen 15.25
+      a late frame: 33.30 ms at screen 15.42
+      a late frame: 33.40 ms at screen 15.45
+      a late frame: 33.30 ms at screen 15.46
+      a late frame: 33.40 ms at screen 15.47
+      a late frame: 33.30 ms at screen 15.48
+      a late frame: 33.50 ms at screen 15.49
+      a late frame: 33.80 ms at screen 15.50
+      a late frame: 33.20 ms at screen 15.52
+      a late frame: 33.50 ms at screen 15.54
+  300 back: 5381 frames, 0 late (the longest interval 17.30 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.30 ms; the chart's GPU p95 15.52 ms, its own drawing p95 13.83 (the timer answered for 2691 of 2691); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.023); large ships as their glyph alone 11 of 19074 ship-frames (0.06 %), the longest 8 frames; a worker's drawing 17.1 ms; 299.31 px/s measured
+  800 fwd : 2080 frames, 0 late (the longest interval 17.20 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.50 ms; the chart's GPU p95 16.24 ms, its own drawing p95 14.70 (the timer answered for 1040 of 1040); ships vanished 0, jerks of place 0 (0.01 at the most), of size 4 (0.059); large ships as their glyph alone 41 of 7755 ship-frames (0.53 %), the longest 10 frames; a worker's drawing 15.4 ms; 794.26 px/s measured
+  800 back: 2075 frames, 0 late (the longest interval 17.30 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.90 ms; the chart's GPU p95 15.63 ms, its own drawing p95 13.87 (the timer answered for 1038 of 1038); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.030); large ships as their glyph alone 22 of 7218 ship-frames (0.30 %), the longest 3 frames; a worker's drawing 16.6 ms; 795.11 px/s measured
+  (a number, not a condition at this size) NOT MET: 300 fwd: 52 late frames
+  (a number, not a condition at this size) NOT MET: 300 fwd: 55 jerks of a drawing's size (san-agustin at 14.44 0.1, san-agustin at 14.18 0.078, temeraire at 16.63 0.077, swiftsure-fr at 13.67 0.077, swiftsure-fr at 13.66 0.076, neptune-gb at 16.63 0.075, belleisle at 16.63 0.073, temeraire at 16.63 0.072, royal-sovereign at 16.63 0.072, victory at 16.63 0.071, mars at 16.86 0.07, euryalus at 16.63 0.07)
+  (a number, not a condition at this size) NOT MET: 800 fwd: 4 jerks of a drawing's size (scipion at 17.68 0.059, san-agustin at 17.56 0.052, redoutable at 17.06 0.051, duguay-trouin at 17.06 0.051)
+pass: 3 not met (numbers only at this size)
+
+  pass-measure.mjs's rows (speed dir | frames | interval med p95 max late | main med p95 max | GPU, the whole frame's window, med p95 max | long tasks, longest | LoAF worst):
+      300 fwd |   5329 | 16.70 16.80 50.00  52 | 2.60 4.10 8.50 | 12.26 17.97 26.46 | 0 0.00 | 0.00
+      300 back|   5381 | 16.70 16.80 17.30   0 | 2.80 4.30 10.30 | 12.54 15.52 24.75 | 0 0.00 | 0.00
+      800 fwd |   2080 | 16.70 16.80 17.20   0 | 2.80 4.50 11.20 | 12.61 16.24 27.98 | 0 0.00 | 0.00
+      800 back|   2075 | 16.70 16.80 17.30   0 | 3.10 4.90 12.10 | 11.34 15.63 19.58 | 0 0.00 | 0.00
+  the frame's own drawing alone, the four ways in that order: the frame's own drawing alone median 11.26, p95 17.79, most 25.98 ms; the frame's own drawing alone median 10.42, p95 13.83, most 17.58 ms; the frame's own drawing alone median 10.82, p95 14.70, most 20.36 ms; the frame's own drawing alone median 10.22, p95 13.87, most 18.79 ms
+
+--- 3-main at 2560x1440
+a reader's pass through scene 3 (d:\dev\trafalgar-1805\.claude\night\ab\pass-3-main-2560x1440.json): build AHM5fLrIJptNenzs3GFb9; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  300 fwd : 5377 frames, 4 late (the longest interval 33.40 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 3.70 ms; the chart's GPU p95 15.90 ms, its own drawing p95 15.04 (the timer answered for 2689 of 2689); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.041); large ships as their glyph alone 76 of 15675 ship-frames (0.48 %), the longest 16 frames; a worker's drawing 14.4 ms; 299.31 px/s measured
+      a late frame: 33.40 ms at screen 15.01
+      a late frame: 33.40 ms at screen 15.02
+      a late frame: 33.30 ms at screen 15.04
+      a late frame: 33.30 ms at screen 15.60
+  300 back: 5380 frames, 0 late (the longest interval 17.30 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 3.60 ms; the chart's GPU p95 12.84 ms, its own drawing p95 10.92 (the timer answered for 2690 of 2690); ships vanished 0, jerks of place 0 (0.01 at the most), of size 2 (0.089); large ships as their glyph alone 2 of 15402 ship-frames (0.01 %), the longest 1 frames; a worker's drawing 16.0 ms; 299.31 px/s measured
+  800 fwd : 2078 frames, 0 late (the longest interval 17.20 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 3.80 ms; the chart's GPU p95 14.14 ms, its own drawing p95 12.50 (the timer answered for 1039 of 1039); ships vanished 0, jerks of place 0 (0.01 at the most), of size 0 (0.026); large ships as their glyph alone 50 of 6145 ship-frames (0.81 %), the longest 6 frames; a worker's drawing 15.2 ms; 794.96 px/s measured
+  800 back: 2075 frames, 0 late (the longest interval 17.10 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 3.90 ms; the chart's GPU p95 23.83 ms, its own drawing p95 15.40 (the timer answered for 1038 of 1038); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.031); large ships as their glyph alone 17 of 5810 ship-frames (0.29 %), the longest 3 frames; a worker's drawing 14.8 ms; 795.11 px/s measured
+  (a number, not a condition at this size) NOT MET: 300 fwd: 4 late frames
+  (a number, not a condition at this size) NOT MET: 300 back: 2 jerks of a drawing's size (rayo at 17.60 0.089, rayo at 17.59 0.089)
+pass: 2 not met (numbers only at this size)
+
+  pass-measure.mjs's rows (speed dir | frames | interval med p95 max late | main med p95 max | GPU, the whole frame's window, med p95 max | long tasks, longest | LoAF worst):
+      300 fwd |   5377 | 16.70 16.80 33.40   4 | 2.40 3.70 9.00 | 10.64 15.90 23.69 | 0 0.00 | 0.00
+      300 back|   5380 | 16.70 16.80 17.30   0 | 2.30 3.60 6.50 | 9.42 12.84 23.82 | 0 0.00 | 0.00
+      800 fwd |   2078 | 16.70 16.80 17.20   0 | 2.40 3.80 5.40 | 10.17 14.14 16.84 | 0 0.00 | 0.00
+      800 back|   2075 | 16.70 16.80 17.10   0 | 2.70 3.90 5.20 | 14.63 23.83 31.28 | 0 0.00 | 0.00
+  the frame's own drawing alone, the four ways in that order: the frame's own drawing alone median 9.30, p95 15.04, most 24.99 ms; the frame's own drawing alone median 8.07, p95 10.92, most 13.76 ms; the frame's own drawing alone median 8.81, p95 12.50, most 18.81 ms; the frame's own drawing alone median 8.49, p95 15.40, most 16.66 ms
+
+--- 3-main at 3440x1440
+a reader's pass through scene 3 (d:\dev\trafalgar-1805\.claude\night\ab\pass-3-main-3440x1440.json): build AHM5fLrIJptNenzs3GFb9; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+  300 fwd : 5351 frames, 30 late (the longest interval 50.00 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.10 ms; the chart's GPU p95 17.30 ms, its own drawing p95 16.75 (the timer answered for 2676 of 2676); ships vanished 0, jerks of place 0 (0.01 at the most), of size 29 (0.090); large ships as their glyph alone 49 of 19262 ship-frames (0.25 %), the longest 18 frames; a worker's drawing 15.1 ms; 299.30 px/s measured
+      a late frame: 33.30 ms at screen 11.36
+      a late frame: 33.40 ms at screen 11.43
+      a late frame: 33.20 ms at screen 11.53
+      a late frame: 33.70 ms at screen 11.54
+      a late frame: 33.40 ms at screen 11.78
+      a late frame: 33.30 ms at screen 11.98
+      a late frame: 33.40 ms at screen 12.00
+      a late frame: 33.20 ms at screen 12.08
+      a late frame: 33.40 ms at screen 13.73
+      a late frame: 33.30 ms at screen 14.09
+      a late frame: 33.40 ms at screen 14.47
+      a late frame: 33.30 ms at screen 14.55
+      a late frame: 33.30 ms at screen 14.66
+      a late frame: 33.40 ms at screen 14.68
+      a late frame: 33.30 ms at screen 14.69
+      a late frame: 33.50 ms at screen 14.73
+      a late frame: 33.30 ms at screen 14.88
+      a late frame: 33.40 ms at screen 14.90
+      a late frame: 33.30 ms at screen 14.90
+      a late frame: 33.30 ms at screen 14.99
+      a late frame: 33.40 ms at screen 15.06
+      a late frame: 33.30 ms at screen 15.07
+      a late frame: 33.30 ms at screen 15.09
+      a late frame: 33.40 ms at screen 15.10
+      a late frame: 33.30 ms at screen 15.11
+      a late frame: 33.30 ms at screen 15.12
+      a late frame: 33.30 ms at screen 15.20
+      a late frame: 50.00 ms at screen 15.35
+      a late frame: 33.40 ms at screen 15.35
+      a late frame: 33.20 ms at screen 15.38
+  300 back: 5380 frames, 0 late (the longest interval 17.50 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.20 ms; the chart's GPU p95 16.60 ms, its own drawing p95 14.20 (the timer answered for 2690 of 2690); ships vanished 0, jerks of place 0 (0.01 at the most), of size 24 (0.071); large ships as their glyph alone 8 of 19061 ship-frames (0.04 %), the longest 4 frames; a worker's drawing 16.6 ms; 299.29 px/s measured
+  800 fwd : 2079 frames, 2 late (the longest interval 33.30 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.40 ms; the chart's GPU p95 19.35 ms, its own drawing p95 15.35 (the timer answered for 1040 of 1040); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.048); large ships as their glyph alone 46 of 7773 ship-frames (0.59 %), the longest 10 frames; a worker's drawing 15.5 ms; 794.33 px/s measured
+      a late frame: 33.30 ms at screen 11.06
+      a late frame: 33.30 ms at screen 12.43
+  800 back: 2075 frames, 2 late (the longest interval 33.30 ms), 0 long tasks (the longest 0.00 ms); the main thread p95 4.50 ms; the chart's GPU p95 19.92 ms, its own drawing p95 14.74 (the timer answered for 1038 of 1038); ships vanished 0, jerks of place 0 (0.00 at the most), of size 0 (0.043); large ships as their glyph alone 22 of 7184 ship-frames (0.31 %), the longest 3 frames; a worker's drawing 16.0 ms; 795.07 px/s measured
+      a late frame: 33.20 ms at screen 15.72
+      a late frame: 33.30 ms at screen 14.91
+  (a number, not a condition at this size) NOT MET: 300 fwd: 30 late frames
+  (a number, not a condition at this size) NOT MET: 300 fwd: 29 jerks of a drawing's size (montanes at 13.81 0.09, san-francisco-de-asis at 13.91 0.087, montanes at 13.81 0.082, achille-fr at 13.60 0.065, berwick at 13.60 0.065, san-juan-nepomuceno at 13.60 0.065, san-francisco-de-asis at 13.91 0.064, cornelie at 14.67 0.063, rayo at 14.05 0.06, swiftsure-fr at 13.81 0.06, san-agustin at 13.96 0.059, redoutable at 13.91 0.058)
+  (a number, not a condition at this size) NOT MET: 300 back: 24 jerks of a drawing's size (rayo at 14.05 0.071, agamemnon at 11.68 0.07, san-agustin at 13.48 0.067, bahama at 13.48 0.067, montanes at 13.48 0.067, rayo at 13.48 0.065, heros at 13.48 0.063, santa-ana at 13.56 0.063, monarca at 13.48 0.063, san-francisco-de-asis at 13.48 0.063, argonaute at 13.48 0.063, aigle at 13.48 0.063)
+  (a number, not a condition at this size) NOT MET: 800 fwd: 2 late frames
+  (a number, not a condition at this size) NOT MET: 800 back: 2 late frames
+pass: 5 not met (numbers only at this size)
+
+  pass-measure.mjs's rows (speed dir | frames | interval med p95 max late | main med p95 max | GPU, the whole frame's window, med p95 max | long tasks, longest | LoAF worst):
+      300 fwd |   5351 | 16.70 16.80 50.00  30 | 2.60 4.10 7.80 | 12.42 17.30 24.02 | 0 0.00 | 0.00
+      300 back|   5380 | 16.70 16.80 17.50   0 | 2.80 4.20 6.30 | 11.49 16.60 21.81 | 0 0.00 | 0.00
+      800 fwd |   2079 | 16.70 16.80 33.30   2 | 2.70 4.40 8.40 | 12.93 19.35 27.65 | 0 0.00 | 0.00
+      800 back|   2075 | 16.70 16.80 33.30   2 | 2.90 4.50 6.90 | 12.85 19.92 23.58 | 0 0.00 | 0.00
+  the frame's own drawing alone, the four ways in that order: the frame's own drawing alone median 11.26, p95 16.75, most 25.67 ms; the frame's own drawing alone median 9.98, p95 14.20, most 20.49 ms; the frame's own drawing alone median 10.88, p95 15.35, most 23.84 ms; the frame's own drawing alone median 10.17, p95 14.74, most 22.10 ms

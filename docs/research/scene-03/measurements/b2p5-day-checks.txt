@@ -1,0 +1,49 @@
+Session 74 (B2 part 5, first half, by day; no timing): on the production build s8TN5YhbM1s2EaLBP_KF4 of 7cd7320 (source d2e8251b092d, the last commit of the site's code), served on 4180 by the main tree's serve, served.mjs OK before and after every step; 29 November 2026, the machine NOT quiet (the owner at work on it): nothing here is a timing.
+
+--- npx playwright test --project=road (scene 2's ten and the cards' five, on the tests' own server of out/ on 4174)
+  ok  2 [road] › tests\e2e\road.spec.ts:105:7 › scene 2 › scrolls the whole scene and back with no errors, same-origin only (32.9s)
+  ok  3 [road] › tests\e2e\road.spec.ts:160:7 › scene 2 › renders the chart at its beats, not a blank canvas (19.4s)
+  ok  4 [road] › tests\e2e\road.spec.ts:191:7 › scene 2 › holds its pin to the end and releases into the closing card (11.9s)
+  ok  5 [road] › tests\e2e\road.spec.ts:242:7 › scene 2 › where scene 3's code fails to load, its pin ends with its story and releases into the closing card (15.4s)
+  ok  6 [road] › tests\e2e\road.spec.ts:282:7 › scene 2 › stops the story for Boulogne's interlude and takes it up again (54.5s)
+  ok  7 [road] › tests\e2e\no-webgl.spec.ts:58:5 › without WebGL the scene is its stills, with Boulogne's view from the sea through the interlude (9.0s)
+  ok  8 [road] › tests\e2e\no-webgl.spec.ts:120:5 › without WebGL the closing card follows scene 2's end, with nothing of scene 3 (4.3s)
+  ok  9 [road] › tests\e2e\no-webgl.spec.ts:165:7 › on a wide screen › the view from the sea is the wide still (2.9s)
+  ok 10 [road] › tests\e2e\overflow.spec.ts:130:7 › the page's width with classic scroll bars › never scrolls sideways through Boulogne's interlude (42.2s)
+  ok 11 [road] › tests\e2e\overflow.spec.ts:164:7 › the page's width with classic scroll bars › catches an element as wide as the window with its scroll bar (18.8s)
+  ok  1 [road] › tests\e2e\fleets-cards.spec.ts:210:7 › scene 3's ships' cards › the card of each of the 60 ships of the line opens by a click on her, and says what the module has (8.2m)
+  ok 12 [road] › tests\e2e\fleets-cards.spec.ts:254:7 › scene 3's ships' cards › Escape and Close bring the page back to the same scroll position and the camera to the scroll's view (18.9s)
+  ok 13 [road] › tests\e2e\fleets-cards.spec.ts:298:7 › scene 3's ships' cards › a click on another ship with a card open flies on to her (17.8s)
+  ok 14 [road] › tests\e2e\fleets-cards.spec.ts:346:7 › scene 3's ships' cards › the scroll stands while a card is open, and goes on from where it was (25.9s)
+  ok 15 [road] › tests\e2e\fleets-cards.spec.ts:399:7 › scene 3's ships' cards › the card is a labelled dialog that takes the focus, keeps it and gives it back (21.5s)
+  15 passed (9.8m)
+exit 0
+
+--- npm run typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+--- npm run lint
+
+Checked 476 files in 629ms. No fixes applied.
+Found 2 infos.
+
+--- npm run test:unit
+▶ the fly-to's time (the owner's answer 3 of 29 November 2026)
+  ✔ 0.9 s to a ship near, 1.4 to the farthest, never outside them (0.482ms)
+  ✔ by how many times nearer, either way, and smoothly (3.6153ms)
+ℹ tests 95
+ℹ suites 25
+ℹ pass 95
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19765.1994
+
+--- npm run build (the public build)
+build stamp: s8TN5YhbM1s2EaLBP_KF4 from 7cd7320, source d2e8251b092d, without the lab pages, in d:\dev\trafalgar-1805
+
+--- the exit codes (this session's run): npm run typecheck 0, npm run lint 0, npm run test:unit 0, npm run build 0 (.claude/b2p5/out/build-2.log)

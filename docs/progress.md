@@ -14,7 +14,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [x] **3. Its result read** (every record read line by line): no step done again (none failed); no exit 2 or 3; the pass against B2 part 2's the same in every condition (the main thread p95 0.1 to 0.7 ms more, under 8; `backlog.md`). **The author's comparison, numbers only** (21:21 to 21:52; `f35bfcf`, `b2p5-sizes-ab.txt`; `.claude/night/sizes-ab.mjs`): the pass at 2560×1440 and 3440×1440 on `main`'s build, the branch's and `main`'s again: `main` drops as many frames and jerks as much as the branch or more (at 3440×1440 65 and 34 late frames on `main`, 52 on the branch), so at these sizes it is the GPU at its limit and tonight's machine, not stage B's code.
 - [x] **4.** The records committed; `decisions.md` (`682a97a`); the brief's log and the backlog (`1804508`); this file; the report.
 
-**Session times** (`Get-Date`): **started 20:22:34**; the end below.
+**Session times** (`Get-Date`): **started 20:22:34, ended 21:57:29, 1 h 34 min 55 s in all** (of the 210 allowed).
 
 **Where we stopped (the end of session 75, 29 November 2026).** On the branch `scene3-stage-b`, all committed (the last commit is the one with this entry), nothing pushed, nothing merged, nothing deployed; `main` untouched (checked out and back by the chain and the comparison only, nothing written to it). No server left running (4180 free); no chain, check or headless browser left (checked by process name and command line). `out/` holds the public build `FxGnO000FTuZuefxW_Qzx` of `ba96437` (the site's code as of `7cd7320`, the same source `d2e8251b092d`). No stash, no merge or rebase in progress.
 - **B2 part 5 is done by the owner's order; every part of B2 is done** (its close is his word).

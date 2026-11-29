@@ -170,17 +170,24 @@ export function cardView(
  * times nearer the eye comes to her, or farther, from the distance it leaves
  * (`from`) to the one it comes to (`to`; any one unit). The glide's distance
  * goes by its logarithm, so a way of the same ratio is the same way to the
- * eye: from none, FLY_S; to FLY_FAR times, the lee column's pass to the
- * Victory (3.3 km to her card's 0.2), FLY_S_FAR, and a way longer still (from
- * the review's first screens, high over both fleets) FLY_S_FAR too; between,
- * by the ratio's logarithm with no speed of change at either end.
+ * eye. FLY_S up to FLY_NEAR times: a ship some 600 m off, three times her
+ * card's distance, the nearest a pass lets one click (the Tonnant from the
+ * British pass at screen 11.2), and every way within a close-up; FLY_S_FAR
+ * from FLY_FAR times: the lee column's pass to the Victory (3.1 to 3.8 km to
+ * her card's 0.21), and every way longer still (from the review's first
+ * screens, high over both fleets); between, by the ratio's logarithm, with
+ * no speed of change at either end.
  */
 export const FLY_S = 0.9;
 export const FLY_S_FAR = 1.4;
+export const FLY_NEAR = 3;
 export const FLY_FAR = 16;
 export function flySeconds(from: number, to: number): number {
   const r = Math.abs(Math.log(Math.max(1e-9, from) / Math.max(1e-9, to)));
-  const x = Math.min(1, r / Math.log(FLY_FAR));
+  const x = Math.min(
+    1,
+    Math.max(0, (r - Math.log(FLY_NEAR)) / Math.log(FLY_FAR / FLY_NEAR)),
+  );
   return FLY_S + (FLY_S_FAR - FLY_S) * x * x * (3 - 2 * x);
 }
 

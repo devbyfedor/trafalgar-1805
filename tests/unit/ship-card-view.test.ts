@@ -11,6 +11,7 @@ import {
   cardView,
   EYE_CLEAR_M,
   FLY_FAR,
+  FLY_NEAR,
   FLY_S,
   FLY_S_FAR,
   flySeconds,
@@ -252,8 +253,14 @@ describe("the fly-to's time (the owner's answer 3 of 29 November 2026)", () => {
   test("0.9 s to a ship near, 1.4 to the farthest, never outside them", () => {
     assert.equal(FLY_S, 0.9);
     assert.equal(FLY_S_FAR, 1.4);
-    // As near as her card's own view: no way at all.
+    // As near as her card's own view: no way at all; a ship in a
+    // close-up; the nearest ship a pass lets one click, three times her
+    // card's distance.
     assert.equal(flySeconds(200, 200), 0.9);
+    assert.equal(flySeconds(110, 200), 0.9);
+    assert.equal(FLY_NEAR, 3);
+    assert.equal(flySeconds(600, 200), 0.9);
+    assert.ok(flySeconds(700, 200) > 0.9);
     // The lee column's pass to the Victory, 3.3 km to her card's 0.2.
     assert.ok(Math.abs(flySeconds(3300, 3300 / FLY_FAR) - 1.4) < 1e-12);
     // From high over both fleets: 1.4 too.
@@ -280,6 +287,6 @@ describe("the fly-to's time (the owner's answer 3 of 29 November 2026)", () => {
     assert.ok(most < 1e-3, `a step of ${most} s for a metre`);
     // Between the ends, well within them: a ship 1.6 km off.
     const mid = flySeconds(1600, 200);
-    assert.ok(mid > 1.2 && mid < 1.4, `${mid} s`);
+    assert.ok(mid > 1.1 && mid < 1.3, `${mid} s`);
   });
 });

@@ -233,7 +233,7 @@ export interface FleetsHooks {
   };
   pixels: (blind?: boolean) => PixelRow[];
   /**
-   * The open card's check (stage B, B2 part 3; scripts/dev/cards-shots.mjs):
+   * The open card's check (stage B, B2 parts 3 and 4; scripts/dev/cards-all.mjs):
    * its ship, the quarter of hers the eye stands off, her drawing's box as
    * the leaf is laid by it (CSS px; null until her drawing for the view
    * shows) and her main truck's height on screen (CSS px); and, by the
@@ -262,7 +262,9 @@ export interface FleetsHooks {
    * glide to her has begun; the leaf comes in when it is laid. `card`: the
    * open card's ship, whether her leaf is laid, whether the scroll is held,
    * the fly-to's phase (0 none, 1 the glide in, 2 at her card's view, 3 the
-   * glide back) and how far a glide has come, 0 to 1.
+   * glide back), how far a glide has come, 0 to 1, and the glide's time,
+   * seconds (the one on its way or last flown; by how far she is:
+   * `cards/view.ts`, `flySeconds`).
    */
   openCard?: (id: string) => Promise<boolean>;
   closeCard?: () => void;
@@ -272,6 +274,7 @@ export interface FleetsHooks {
     held: boolean;
     phase: number;
     share: number;
+    seconds: number;
   };
   /** The ship of the line a click at a point of the frame would open (CSS px from the canvas's top left), her id, or null (`FleetsDirector.shipAt`). */
   shipAt: (x: number, y: number) => string | null;

@@ -10,6 +10,10 @@ import {
   cardStand,
   cardView,
   EYE_CLEAR_M,
+  FLY_FAR,
+  FLY_S,
+  FLY_S_FAR,
+  flySeconds,
   hullCovered,
   quartersBySun,
   viewClearance,
@@ -241,5 +245,41 @@ describe("where the card's eye stands (the owner's answer 3 of 28 November 2026)
     const s = stand(others);
     assert.ok(s.rule >= 2, `rule ${s.rule}`);
     assert.ok(s.bearing > 180, `her shaded side, not ${s.bearing}°`);
+  });
+});
+
+describe("the fly-to's time (the owner's answer 3 of 29 November 2026)", () => {
+  test("0.9 s to a ship near, 1.4 to the farthest, never outside them", () => {
+    assert.equal(FLY_S, 0.9);
+    assert.equal(FLY_S_FAR, 1.4);
+    // As near as her card's own view: no way at all.
+    assert.equal(flySeconds(200, 200), 0.9);
+    // The lee column's pass to the Victory, 3.3 km to her card's 0.2.
+    assert.ok(Math.abs(flySeconds(3300, 3300 / FLY_FAR) - 1.4) < 1e-12);
+    // From high over both fleets: 1.4 too.
+    assert.ok(Math.abs(flySeconds(20000, 200) - 1.4) < 1e-12);
+    for (let d = 10; d < 40000; d *= 1.07) {
+      const s = flySeconds(d, 200);
+      assert.ok(s >= 0.9 - 1e-12 && s <= 1.4 + 1e-12, `${s} s for ${d} m`);
+    }
+  });
+
+  test("by how many times nearer, either way, and smoothly", () => {
+    // The same ratio, the same time, whatever the unit and the way.
+    assert.ok(Math.abs(flySeconds(1.6, 0.2) - flySeconds(1600, 200)) < 1e-12);
+    assert.ok(Math.abs(flySeconds(1600, 200) - flySeconds(200, 1600)) < 1e-12);
+    // Longer for a farther ship, by no step.
+    let last = flySeconds(200, 200);
+    let most = 0;
+    for (let d = 201; d <= 4000; d += 1) {
+      const s = flySeconds(d, 200);
+      assert.ok(s >= last, `${s} after ${last} at ${d} m`);
+      most = Math.max(most, s - last);
+      last = s;
+    }
+    assert.ok(most < 1e-3, `a step of ${most} s for a metre`);
+    // Between the ends, well within them: a ship 1.6 km off.
+    const mid = flySeconds(1600, 200);
+    assert.ok(mid > 1.2 && mid < 1.4, `${mid} s`);
   });
 });

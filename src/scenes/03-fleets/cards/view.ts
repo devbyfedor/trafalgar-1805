@@ -163,6 +163,27 @@ export function cardView(
   target.z = (truckM * AIM_UP) / mPerKm;
 }
 
+/**
+ * The fly-to's time, seconds (stage B, B2 part 5; the owner's answer 3 of 29
+ * November 2026: 0.9 s to a ship near, up to 1.4 to the farthest, smoothly
+ * between; at 0.9 s a ship three kilometres off was rushed at): by how many
+ * times nearer the eye comes to her, or farther, from the distance it leaves
+ * (`from`) to the one it comes to (`to`; any one unit). The glide's distance
+ * goes by its logarithm, so a way of the same ratio is the same way to the
+ * eye: from none, FLY_S; to FLY_FAR times, the lee column's pass to the
+ * Victory (3.3 km to her card's 0.2), FLY_S_FAR, and a way longer still (from
+ * the review's first screens, high over both fleets) FLY_S_FAR too; between,
+ * by the ratio's logarithm with no speed of change at either end.
+ */
+export const FLY_S = 0.9;
+export const FLY_S_FAR = 1.4;
+export const FLY_FAR = 16;
+export function flySeconds(from: number, to: number): number {
+  const r = Math.abs(Math.log(Math.max(1e-9, from) / Math.max(1e-9, to)));
+  const x = Math.min(1, r / Math.log(FLY_FAR));
+  return FLY_S + (FLY_S_FAR - FLY_S) * x * x * (3 - 2 * x);
+}
+
 /** Screen px a metre of her at the card's view, by the frame's height in px (before the camera's turn, which changes it by a part in fifty). */
 export function cardScale(truckM: number, heightPx: number): number {
   return (CARD_SHARE * heightPx) / truckM;

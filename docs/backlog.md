@@ -279,3 +279,7 @@ What the two sessions of fixes found and did not take (`decisions.md`, the two s
 - **A click's ship among far ships crowding each other** is the one whose middle is nearest the pointer (`shipAt`): ships a few px apart on the horizon are hard to tell by eye too. The hand shows only that some ship of the line is under the pointer, not which.
 - **The page's scroll bar dragged with a card open** closes the card and moves the page (nothing can hold it); the wheel and the keys are held.
 - **Not checked in another browser:** the wheel taken in the capture phase before Lenis, the focus given without a scroll, `text-wrap: pretty` on the leaf (Chromium alone in the checks; the site's other checks are Chromium's too).
+
+## Scene 3, stage B, B2 part 5: for B3 (the owner's order of 29 November 2026, session 74)
+
+- **The keys that scroll a page close an open card today** (`Scene03Fleets.tsx`, SCROLL_KEYS: the arrows, the space bar, Page Up and Down, Home, End). When B3 makes the keyboard and the check with a screen reader, check that the arrows and the space bar with which an open card is read do not close it (the owner's word: not changed now).

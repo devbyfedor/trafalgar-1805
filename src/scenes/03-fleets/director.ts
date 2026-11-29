@@ -15,6 +15,7 @@ import {
   cardScale,
   cardStand,
   cardView,
+  flySeconds,
 } from "./cards/view";
 import { CLOSE_UPS, type CloseUp, closeShare, closeView } from "./closeups";
 import { FarLine } from "./far/FarLine";
@@ -187,9 +188,13 @@ const NO_HANDOVER = (): number => 0;
  * the line glides the camera from the scroll's view to her card's view
  * (`cards/view.ts`) and, as her card closes, back.
  *
- * - FLY_S: the glide either way, seconds ("about a second", with the leaf's
- *   coming in after it), eased at both ends (no speed and no change of speed
- *   there).
+ * - The glide's time, seconds, by how far she is (`cards/view.ts`,
+ *   `flySeconds`: 0.9 s to a ship near, up to 1.4 to the farthest, by how
+ *   many times nearer the eye comes to her). The way back is the way in run
+ *   backward and lasts as long, to the bit; after a flight on to another
+ *   ship, or a glide cut short, the way back to the scroll's view lasts by
+ *   its own ends (`glideSeconds`). Eased at both ends (no speed and no
+ *   change of speed there).
  * - About her, not through her (the fleet pass lab's fly-to, measured in A3
  *   part 1): the eye's distance from her over the ground goes by its
  *   logarithm, its bearing from her the shorter way round, its height by its
@@ -215,7 +220,6 @@ const NO_HANDOVER = (): number => 0;
  *   no speed at either end), so a change of it while she is flown to, once
  *   her drawing's box is known, is a glide and never a step.
  */
-const FLY_S = 0.9;
 const FLY_AIM = 1.7;
 const FLY_NEAR = 0.11;
 const FLY_OVER = 0.14;
@@ -237,6 +241,15 @@ const FLY_BACK = 3;
 /** The arc of a glide's lift by how far the glide has come (its eased share): up over the first three tenths, level, down over the last three. */
 const flyArc = (k: number): number =>
   smooth(0, 0.3, k) * (1 - smooth(0.7, 1, k));
+/**
+ * A glide's time, seconds, from the eye at A to the eye at B about a ship at
+ * (`x`, `y`) on the sea (world km; `cards/view.ts`, `flySeconds`).
+ */
+const glideSeconds = (a: Vector3, b: Vector3, x: number, y: number): number =>
+  flySeconds(
+    Math.hypot(a.x - x, a.y - y, a.z),
+    Math.hypot(b.x - x, b.y - y, b.z),
+  );
 /** Zero speed and zero change of speed at both ends. */
 const glide = (t: number): number => {
   const x = Math.min(1, Math.max(0, t));
@@ -428,8 +441,10 @@ export class FleetsDirector implements FleetsTakeover {
    * The fly-to (B2 part 4): its phase; the view its glide began in (the
    * glide in) or leaves (the glide back: the same way, run backward to the
    * scroll's view as it is that frame); the frame's time it began at (NaN:
-   * the next frame's); its arc's height, world km; how far it has come, 0
-   * to 1; the last frame's time (the pan's own clock).
+   * the next frame's); its arc's height, world km; its time, seconds
+   * (`glideSeconds`; NaN: reckoned as it begins); whether the glide in began in the
+   * scroll's own view (`home`: then the way back keeps its time); how far it
+   * has come, 0 to 1; the last frame's time (the pan's own clock).
    */
   private readonly fly = {
     phase: FLY_NONE,
@@ -438,6 +453,8 @@ export class FleetsDirector implements FleetsTakeover {
     fov: 40,
     t0: Number.NaN,
     lift: 0,
+    seconds: Number.NaN,
+    home: false,
     share: 0,
     last: Number.NaN,
   };
@@ -707,12 +724,16 @@ export class FleetsDirector implements FleetsTakeover {
       c.panPx = panPx;
       return true;
     }
-    // A new glide, from the view as the last frame had it.
+    // A new glide, from the view as the last frame had it (the scroll's own
+    // where no card was open: then the way back is this way run backward).
     f.eye.copy(this.view.eye);
     f.target.copy(this.view.target);
     f.fov = this.view.fov;
+    f.home = c.index < 0;
+    if (f.home) this.storyEye.copy(this.view.eye);
     f.phase = FLY_IN;
     f.t0 = Number.NaN;
+    f.seconds = Number.NaN;
     f.share = 0;
     if (c.index < 0) f.last = Number.NaN;
     const stand = this.standFor(index, panPx);
@@ -780,6 +801,16 @@ export class FleetsDirector implements FleetsTakeover {
       return;
     }
     if (f.phase === FLY_BACK) return;
+    // The way in run backward keeps its time, from her card's view at rest;
+    // else (a flight on, a glide cut short) the way back's time is by its
+    // own ends: the view it leaves and the scroll's (as the last frame had
+    // it; the scroll stands while a card is open). Known now, so the page's
+    // own come back in step with it (`Scene03Fleets.tsx`, GROUND_BACK).
+    if (f.phase !== FLY_OPEN || Number.isNaN(f.seconds)) f.home = false;
+    if (!f.home) {
+      const sh = this.ships[c.index];
+      f.seconds = glideSeconds(this.storyEye, this.view.eye, sh.x, sh.y);
+    }
     f.eye.copy(this.view.eye);
     f.target.copy(this.view.target);
     f.fov = this.view.fov;
@@ -829,6 +860,11 @@ export class FleetsDirector implements FleetsTakeover {
   }
   get cardShare(): number {
     return this.fly.share;
+  }
+
+  /** The time of the glide on its way or last flown, seconds (`cards/view.ts`, `flySeconds`; NaN while a glide in waits for its first frame; the way back's is known as soon as it is asked for). */
+  get cardSeconds(): number {
+    return this.fly.seconds;
   }
 
   /** Has the camera come to rest in the card's view, her card's room as asked? */
@@ -1016,7 +1052,8 @@ export class FleetsDirector implements FleetsTakeover {
   /**
    * The eye, the aim and the lens `u` of the way (0 to 1) from the view A to
    * the view B about the ship at (`x`, `y`), into the frame's own view (the
-   * fly-to's way: see FLY_S). `lift`: the arc's height, world km.
+   * fly-to's way: see the notes over FLY_AIM). `lift`: the arc's height,
+   * world km.
    */
   private flyView(
     aEye: Vector3,
@@ -1054,8 +1091,8 @@ export class FleetsDirector implements FleetsTakeover {
   /**
    * The arc's height for the way from the view A to the view B about ship
    * `own` (world km): what lifts the eye over every other vessel its way
-   * passes within FLY_NEAR of over the ground (see FLY_S); 0 for a way that
-   * passes none.
+   * passes within FLY_NEAR of over the ground (see the notes over FLY_AIM);
+   * 0 for a way that passes none.
    */
   private flyLift(aEye: Vector3, bEye: Vector3, own: number): number {
     const sh = this.ships[own];
@@ -1146,8 +1183,13 @@ export class FleetsDirector implements FleetsTakeover {
         f.lift = back
           ? this.flyLift(this.storyEye, f.eye, c.index)
           : this.flyLift(f.eye, this.cardEye, c.index);
+        // The way in's time by how far she is (the way back's is set as it
+        // is asked for: `closeCard`).
+        if (!back) f.seconds = glideSeconds(f.eye, this.cardEye, sh.x, sh.y);
+        else if (Number.isNaN(f.seconds))
+          f.seconds = glideSeconds(this.storyEye, f.eye, sh.x, sh.y);
       }
-      const t = Math.min(1, Math.max(0, (now - f.t0) / FLY_S));
+      const t = Math.min(1, Math.max(0, (now - f.t0) / f.seconds));
       f.share = t;
       if (back) {
         if (t >= 1) {

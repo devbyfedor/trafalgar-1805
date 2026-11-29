@@ -45,7 +45,11 @@
 //   names check's rule, scripts/dev/names-check.mjs);
 // - the page's own: the leaf's, the caption's or the chapter marker's
 //   strength steps by more than FADE in a frame; at the end the leaf is not
-//   gone, or the caption or the marker not whole; the scroll has moved.
+//   gone, or the caption or the marker not whole; the scroll has moved;
+// - the glide's time (the owner's answer 3 of 29 November 2026; `cards/view.ts`,
+//   `flySeconds`): a glide's time, as the scene has it, outside 0.9 to 1.4 s,
+//   or its frames not that time's (by more than a frame); in a flight with no
+//   flight on, the way back not as long as the way to her, to the bit.
 import { writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
@@ -137,6 +141,7 @@ for (const { w, h, scale } of sizes) {
         };
         const names = [];
         const doms = [];
+        const secs = [];
         const marks = {};
         let k = 0;
         // (The frames in which the names' layer answered at all: in a
@@ -159,6 +164,7 @@ for (const { w, h, scale } of sizes) {
             strength("#fleets [data-el=card-inner]"),
             strength("#fleets [data-el=chapter-inner]"),
           ]);
+          secs.push(f.card().seconds);
           k++;
         };
         const laid = (id) => {
@@ -242,6 +248,7 @@ for (const { w, h, scale } of sizes) {
           flight: f.flight(false),
           names,
           doms,
+          secs,
           marks,
           ids: f.ids,
           y: [y0, window.scrollY],
@@ -261,6 +268,7 @@ for (const { w, h, scale } of sizes) {
       got.rec.frames -= 4;
       got.names.splice(cut, 4);
       got.doms.splice(cut, 4);
+      got.secs.splice(cut, 4);
       for (const key of Object.keys(got.marks))
         if (got.marks[key] > cut) got.marks[key] -= 4;
     }
@@ -388,14 +396,31 @@ for (const { w, h, scale } of sizes) {
       const high = Math.max(
         ...F.slice(g.from, to + 1).map((r) => r[4] * M_PER_KM),
       );
+      // Its time, and its frames by it.
+      const seconds = got.secs[g.from];
+      const count = g.to - g.from + 1;
+      if (!(seconds >= 0.9 - 1e-9 && seconds <= 1.4 + 1e-9))
+        problems.push(`a glide of ${seconds} s (0.9 to 1.4)`);
+      else if (Math.abs(count - seconds * FPS) > 1)
+        problems.push(`a glide of ${seconds.toFixed(3)} s in ${count} frames`);
       ways.push({
         phase: g.phase,
-        frames: g.to - g.from + 1,
+        seconds,
+        frames: count,
         metres: e.whole,
         most: e.most,
         high,
       });
     }
+    // The way back as long as the way to her (a flight with no flight on).
+    if (
+      !flight.next &&
+      ways.length === 2 &&
+      ways[1].seconds !== ways[0].seconds
+    )
+      problems.push(
+        `the way back takes ${ways[1].seconds} s, the way to her ${ways[0].seconds}`,
+      );
     // The card's ship on screen: her own place, device px.
     // (Only while she is in the frame or within half a frame of it: beyond
     // that there is nothing of her to see step, and a place reckoned for a
@@ -545,7 +570,7 @@ for (const { w, h, scale } of sizes) {
       `  ${flight.name}${got.flownOn && flight.next === "any" ? ` (on to ${got.flownOn})` : ""}: ${problems.length ? "FAILED" : "met"}; ${ways
         .map(
           (g) =>
-            `${g.phase === 1 ? "to her" : "back"} ${g.frames} frames, the eye's way ${g.metres.toFixed(0)} m (${g.most.toFixed(1)} m a frame at the most, ${g.high.toFixed(0)} m up at the highest)`,
+            `${g.phase === 1 ? "to her" : "back"} ${g.seconds.toFixed(3)} s, ${g.frames} frames, the eye's way ${g.metres.toFixed(0)} m (${g.most.toFixed(1)} m a frame at the most, ${g.high.toFixed(0)} m up at the highest)`,
         )
         .join("; ")}; her leaf whole ${leafFrames} frames after the click; ` +
         `ships: ${vanished} vanished, ${jerks} jerks of place (${maxMove.toFixed(3)} at the most), ${sizeJerks} of size (${maxSize.toFixed(3)}); ` +
@@ -584,5 +609,5 @@ if (failed) {
   process.exit(1);
 }
 console.log(
-  `fly-check: ${out.length} flights, none with a jump of the camera, a ship vanished or jerking, or a name or a caption stepping`,
+  `fly-check: ${out.length} flights, none with a jump of the camera, a ship vanished or jerking, or a name or a caption stepping; every glide 0.9 to 1.4 s by its frames, every way back as long as its way in`,
 );

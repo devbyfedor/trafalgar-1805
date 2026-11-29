@@ -126,6 +126,7 @@ for (const { w, h, scale } of sizes) {
     await page.evaluate(() => window.__fleets.flyClock(1 / 60));
     await page.mouse.click(spot[0], spot[1]);
     const midIn = await until(1, 0.5);
+    const secondsIn = await page.evaluate(() => window.__fleets.card().seconds);
     await page.waitForTimeout(120);
     await shot(2, "to-her");
     await page.evaluate(() => window.__fleets.flyClock(1 / 60));
@@ -157,6 +158,9 @@ for (const { w, h, scale } of sizes) {
     });
     await page.keyboard.press("Escape");
     const midBack = await until(3, 0.5);
+    const secondsBack = await page.evaluate(
+      () => window.__fleets.card().seconds,
+    );
     await page.waitForTimeout(120);
     await shot(4, "back");
     await page.evaluate(() => window.__fleets.flyClock(1 / 60));
@@ -205,7 +209,7 @@ for (const { w, h, scale } of sizes) {
       );
     if (problems.length) failed++;
     console.log(
-      `${w}x${h}@${scale} ${ship} from screen ${screen}: ${problems.length ? `FAILED: ${problems.join("; ")}` : "met"}; clicked at ${spot.map((v) => v.toFixed(0)).join(", ")}; the scroll ${y0} before, ${y1} after; the frame after against the frame before: ${differ} px of ${a.width * a.height} differ by more than two levels (${(100 * share).toFixed(4)} %)`,
+      `${w}x${h}@${scale} ${ship} from screen ${screen}: ${problems.length ? `FAILED: ${problems.join("; ")}` : "met"}; clicked at ${spot.map((v) => v.toFixed(0)).join(", ")}; the glide to her ${secondsIn.toFixed(3)} s, back ${secondsBack.toFixed(3)} s; the scroll ${y0} before, ${y1} after; the frame after against the frame before: ${differ} px of ${a.width * a.height} differ by more than two levels (${(100 * share).toFixed(4)} %)`,
     );
   }
   if (errors.length) {

@@ -92,8 +92,14 @@ const LEAF_OFF = 2;
 /** Her drawing's box is at rest once it has stood within LEAF_STILL_PX (CSS px, each side) for this many frames. */
 const LEAF_STEADY = 6;
 const LEAF_STILL_PX = 0.25;
-/** As a card closes the caption, the date line and the chapter marker come back from this long after, seconds: as the camera comes back to them. */
-const GROUND_BACK = 0.4;
+/**
+ * As a card closes the caption, the date line and the chapter marker come
+ * back from this share of the camera's glide back, over this share of it
+ * (0.4 s and 0.35 s of a glide of 0.9 s; the glide's time is by how far the
+ * ship is: `cards/view.ts`, `flySeconds`): as the camera comes back to them.
+ */
+const GROUND_BACK = 0.4 / 0.9;
+const GROUND_IN = 0.35 / 0.9;
 /** The keys that scroll a page: while a card is open each closes it, as a turn of the wheel does, and scrolls nothing. */
 const SCROLL_KEYS = new Set([
   "ArrowUp",
@@ -522,10 +528,13 @@ export function Scene03Fleets() {
                 },
               });
             else setCarded(null);
+            // (The glide back's time, known as it is asked for.)
+            const glideS = director?.cardSeconds ?? Number.NaN;
+            const backS = Number.isFinite(glideS) ? glideS : 0.9;
             gsap.to(ground, {
               shown: 1,
-              duration: 0.35,
-              delay: atOnce ? 0 : GROUND_BACK,
+              duration: atOnce ? 0.35 : GROUND_IN * backS,
+              delay: atOnce ? 0 : GROUND_BACK * backS,
               ease: "sine.inOut",
               overwrite: true,
               onUpdate: setGround,
@@ -823,6 +832,7 @@ export function Scene03Fleets() {
               held: held !== null,
               phase: director?.cardPhase ?? 0,
               share: director?.cardShare ?? 0,
+              seconds: director?.cardSeconds ?? Number.NaN,
             });
             window.__fleets = hooks;
             // The pass script's name for them (the fleet pass lab's).

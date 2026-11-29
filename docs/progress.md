@@ -16,7 +16,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [x] **5. The night's plan** (below).
 - [x] **6.** Committed, this file, `decisions.md`, the brief's log, the backlog; the report; stopped.
 
-**Session times** (`Get-Date`): **started 17:10:33, ended ENDTIME** (of the 210 allowed).
+**Session times** (`Get-Date`): **started 17:10:33, ended 18:03:58, 53 min 25 s in all** (of the 210 allowed).
 
 **Where we stopped (the end of session 74, 29 November 2026).** On the branch `scene3-stage-b`, all committed (the last commit is the one with this entry), nothing pushed, nothing merged, nothing deployed; `main` untouched (checked out and back by the trial only, nothing written to it). No server left running (4180, 4173, 4174 free); no chain, check or headless browser left. `out/` holds the public build `ysqbqXhOYVlQMz-qrgR3D` of `2e3ef10` (the site's code as of `7cd7320`, the same source `d2e8251b092d`). A stray run of this session's first checks went on beside the others for half an hour after its stop and was found and stopped at 18:00 (`decisions.md`, "The checks"); the night's chain now refuses to start beside such a stray. No stash, no merge or rebase in progress. Local aids and every run's output in `.claude/b2p5/` and `.claude/night/` (git-ignored).
 - **B2 part 5's first half is done by the owner's order.**
@@ -29,7 +29,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 
 ### The night's plan (B2 part 5, second half; the owner's order of 29 November 2026, session 74)
 
-**Before it:** the machine quiet: rebooted, on the charger, every other program closed (Chrome, the preview, the owner's own work), nobody at the laptop; the branch `scene3-stage-b` checked out in the main tree with nothing uncommitted (the untracked `desktop.ini` is let be); no server on 4180 (`node scripts/dev/served.mjs --free 4180`), 4173 or 4174. Read `Get-Date` for the session's start.
+**Before it:** the machine quiet: rebooted, on the charger, every other program closed (Chrome, the preview, the owner's own work), nobody at the laptop; the branch `scene3-stage-b` checked out in the main tree with nothing uncommitted (the untracked `desktop.ini` is let be); no server on 4180 (`node scripts/dev/served.mjs --free 4180`), 4173 or 4174; no other run left going (a headless browser of the tests, a pass, a measurement: the chain names them and refuses to start; stop each by its id). Read `Get-Date` for the session's start.
 
 **What to run:** one command, from `D:\dev\trafalgar-1805`, and nothing else while it runs (no Biome, tsc, build, script or git of one's own: a tool call of one's own makes late frames):
 

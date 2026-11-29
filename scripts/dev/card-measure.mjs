@@ -454,7 +454,7 @@ const hold = (what, s) => {
 
 if (MODES.has("fly")) {
   console.log(
-    `\nfly: the click, the glide to her, her leaf, a second open, (the flight on,) Escape, the glide back, the page's own back whole\n  flight: stretch | ${HEAD}`,
+    `\nfly: the click, the glide to her, her leaf, a second open, (the flight on,) Escape, the glide back (the page's own whole within it)\n  flight: stretch | ${HEAD}`,
   );
   for (const fl of flights(FLIES)) {
     await step(`fly ${fl.name}`, 180, async () => {
@@ -512,10 +512,12 @@ if (MODES.has("fly")) {
       m.close = await now();
       await page.keyboard.press("Escape");
       const secondsBack = (await card()).seconds;
+      // (The caption, the date line and the chapter marker come back within
+      // the glide back: watched from the close, beside it.)
+      const groundAt = groundWhole().then(() => now());
       await backHome();
       m.back = await now();
-      await groundWhole();
-      m.ground = await now();
+      m.ground = await groundAt;
       await page.waitForTimeout(300);
       const run = await page.evaluate(() => window.__frames.stop());
       const parts = [
@@ -531,7 +533,9 @@ if (MODES.has("fly")) {
             ]
           : [["open", m.leaf, m.close]]),
         ["the glide back", m.close, m.back],
-        ["the page's own back", m.back, m.ground],
+        ...(m.ground > m.back
+          ? [["the page's own after it", m.back, m.ground]]
+          : []),
       ];
       const got = parts.map(([what, a, b]) => ({
         what,
@@ -548,7 +552,7 @@ if (MODES.has("fly")) {
         parts: got,
       });
       console.log(
-        `  ${fl.name}${onTo && fl.next === "any" ? ` (on to ${onTo})` : ""}: the glide to her ${secondsIn.toFixed(3)} s${fl.next ? `, on ${secondsOn.toFixed(3)} s` : ""}, back ${secondsBack.toFixed(3)} s`,
+        `  ${fl.name}${onTo && fl.next === "any" ? ` (on to ${onTo})` : ""}: the glide to her ${secondsIn.toFixed(3)} s${fl.next ? `, on ${secondsOn.toFixed(3)} s` : ""}, back ${secondsBack.toFixed(3)} s; the caption, the date line and the chapter marker whole ${((m.ground - m.close) / 1000).toFixed(2)} s after the close, the camera back ${((m.back - m.close) / 1000).toFixed(2)} s after it`,
       );
       for (const g of got)
         console.log(
@@ -611,10 +615,12 @@ if (MODES.has("card")) {
           await page.keyboard.press("Escape");
         } else await page.mouse.click(sea[0], sea[1]);
       }
+      // (The caption, the date line and the chapter marker come back within
+      // the glide back: watched from the close, beside it.)
+      const groundAt = groundWhole().then(() => now());
       await backHome();
       m.back = await now();
-      await groundWhole();
-      m.ground = await now();
+      m.ground = await groundAt;
       await page.waitForTimeout(300);
       const run = await page.evaluate(() => window.__frames.stop());
       const parts = [
@@ -623,7 +629,9 @@ if (MODES.has("card")) {
         ["her leaf in", m.atView, m.leaf],
         ["open", m.leaf, m.close],
         ["the leaf out, the glide back", m.close, m.back],
-        ["the caption back", m.back, m.ground],
+        ...(m.ground > m.back
+          ? [["the caption after it", m.back, m.ground]]
+          : []),
       ];
       const got = parts.map(([what, a, b]) => ({
         what,
@@ -637,7 +645,9 @@ if (MODES.has("card")) {
         gpuTimer: gpu,
         parts: got,
       });
-      console.log(`  ${c.name}, closed by ${way}`);
+      console.log(
+        `  ${c.name}, closed by ${way}: the caption, the date line and the chapter marker whole ${((m.ground - m.close) / 1000).toFixed(2)} s after the close, the camera back ${((m.back - m.close) / 1000).toFixed(2)} s after it`,
+      );
       for (const g of got)
         console.log(
           `    ${g.what.padEnd(28)} ${(g.ms / 1000).toFixed(2).padStart(5)} s | ${row(g)}`,

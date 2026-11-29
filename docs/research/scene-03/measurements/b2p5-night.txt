@@ -1,0 +1,21 @@
+B2 part 5's night: scripts/dev/b2p5-night.mjs ; from 20:24:39 to 21:18:20, 53 min 41 s; exit 0.
+The branch scene3-stage-b at 58d296f; the chain's log in .claude/night/out/night.log.
+
+control-main 1280x720@1.5: met (the machine quiet)
+fly 1280x720@1.5: met (1 min 15 s)
+fly 1920x1080@1: met (1 min 15 s)
+fly 2560x1440@1: met (1 min 14 s; numbers: card-measure 2560x1440@1: every condition met)
+fly 3440x1440@1: met (1 min 15 s; numbers: card-measure 3440x1440@1: every condition met)
+card 1280x720@1.5: met (0 min 36 s)
+card 1920x1080@1: met (0 min 36 s)
+card 2560x1440@1: met (0 min 36 s; numbers: card-measure 2560x1440@1: every condition met)
+card 3440x1440@1: met (0 min 37 s; numbers: card-measure 3440x1440@1: every condition met)
+budget 1280x720@1.5: met (1 min 55 s)
+budget 1920x1080@1: met (1 min 56 s)
+budget 2560x1440@1: met (1 min 56 s; numbers: card-measure 2560x1440@1: every condition met)
+budget 3440x1440@1: met (1 min 56 s; numbers: card-measure 3440x1440@1: every condition met)
+pass 1280x720@1.5: met (2 min 45 s)
+pass 1920x1080@1: met (3 min 51 s)
+pass 2560x1440@1: met (5 min 0 s; numbers: pass: 4 not met (numbers only at this size))
+pass 3440x1440@1: met (5 min 0 s; numbers: pass: 5 not met (numbers only at this size))
+check -: met (18 min 24 s)

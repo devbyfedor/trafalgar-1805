@@ -1,0 +1,30 @@
+B2 part 5's night: npm run check whole (the lint, the type check, the unit tests, the lettering, the notices, the end-to-end tests on the labs build and on the production build, scene 1's regression among them), on the branch at 58d296f; exit 0, 18 min 24 s. Its full output: .claude/night/out/check.txt.
+
+--- its lines of results
+Checked 476 files in 591ms. No fixes applied.
+  ✔ a painter's error: it is stopped and made again, its drawing drawn after all (0.4863ms)
+  ✔ a drawing that fails twice is answered as failed, and not asked of a painter again (0.3601ms)
+ℹ tests 95
+ℹ pass 95
+ℹ fail 0
+ℹ skipped 0
+== npm run build:labs
+== labs: playwright test --project=chart --project=chart-gpu
+  ok 1 [chart-gpu] › tests\e2e\chart.spec.ts:105:7 › the chart lab › flies the whole flight and back with no errors, same-origin only (5.7s)
+  ok 2 [chart] › tests\e2e\chart.spec.ts:105:7 › the chart lab › flies the whole flight and back with no errors, same-origin only (2.8m)
+  6 passed (5.5m)
+== labs-frames: playwright test --project=chart-frames --no-deps
+  2 passed (1.3m)
+== npm run build
+== site: playwright test --project=laptop --project=desktop-1080 --project=phone --project=perf --project=road --project=regression
+  ok  3 [laptop] › tests\e2e\scene.spec.ts:13:7 › scene 1 on desktop › loads with one h1, same-origin requests and no errors (1.1s)
+  ok 13 [desktop-1080] › tests\e2e\scene.spec.ts:13:7 › scene 1 on desktop › loads with one h1, same-origin requests and no errors (967ms)
+  ok 20 [road] › tests\e2e\road.spec.ts:105:7 › scene 2 › scrolls the whole scene and back with no errors, same-origin only (17.4s)
+  34 passed (9.4m)
+== site-frames: playwright test --project=road-frames --no-deps
+  2 passed (1.7m)
+== test:e2e
+  labs: passed
+  labs-frames: passed
+  site: passed
+  site-frames: passed

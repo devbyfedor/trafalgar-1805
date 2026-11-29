@@ -263,6 +263,30 @@ if (dirty.length) {
   );
   process.exit(2);
 }
+// Nothing of another run left: a headless browser of an earlier check, or a
+// measurement, would take the machine's time (session 74 found one left
+// running for half an hour by a stopped chain).
+if (process.platform === "win32") {
+  const ps = [
+    "Get-CimInstance Win32_Process | Where-Object {",
+    "($_.Name -eq 'chrome.exe' -and $_.CommandLine -like '*ms-playwright*') -or",
+    "($_.Name -eq 'node.exe' -and ($_.CommandLine -like '*pass-measure*' -or",
+    "$_.CommandLine -like '*card-measure*' -or $_.CommandLine -like '*fly-check*' -or",
+    "$_.CommandLine -like '*playwright*test*')) } | ForEach-Object {",
+    "'pid ' + $_.ProcessId + ': ' + $_.CommandLine.Substring(0, [Math]::Min(100, $_.CommandLine.Length)) }",
+  ].join(" ");
+  const stray = (
+    spawnSync("powershell", ["-NoProfile", "-Command", ps], {
+      encoding: "utf8",
+    }).stdout ?? ""
+  ).trim();
+  if (stray) {
+    log(
+      `another run is still going (stop it first: Stop-Process -Id <pid>): ${stray.split(/\r?\n/).join("; ")}`,
+    );
+    process.exit(2);
+  }
+}
 const branchHead = git("rev-parse", "--short", "HEAD");
 mkdirSync(TOOLS, { recursive: true });
 for (const f of [

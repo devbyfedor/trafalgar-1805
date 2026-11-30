@@ -352,3 +352,11 @@ The review is `docs/reviews/stage-b-review.md` (one reviewer on Fable 5.2; criti
 **For the owner's eye, from his edit:** the keyboard's focus on a card is shown by a third rule within the leaf's two (`cards/ShipCardLeaf.tsx`, `FOCUS_RULE`); and while a leaf is open Tab goes round its own words (the modal dialog's pattern). Both asked in session 78's report.
 
 **Not verified in session 78:** the cost of the late italic's refresh before its fix was not timed (only that it ran: 76 writes to the pins' spacers, the title split again), nor that its going can be felt; a real hand's double click (the probe's second click came 200 ms after the first); the fixes in another browser than Chromium.
+
+## Before publication («До публикации»; the owner's order of 30 November 2026, session 79)
+
+Stage B is to be merged into `main` with these three known debts; each is to be mended before the site is published (`decisions.md`, "Scene 3, stage B: B5 part 2", his answers).
+
+- **The index's rows at least 24 px apart** (now 18.3 px at 1280×720, 27 at 1920×1080; the review's M9, WCAG 2.2's 2.5.8, under "B5 part 1" above). His answer 3: spaced to 24 px before publication, not before the merge. The leaf's four columns must still fit the frame at 1280×720 and stay clear of the caption and the chapter marker (`scripts/dev/index-check.mjs`), and its contrast and the keyboard's marks be checked again.
+- **The review's M5: a chunk that fails to load leaves the index "open" with nothing shown and the scroll held until the next turn of the wheel** (`shiplist/controller.ts`, `openIt` and `pick` without an error path; under "B5 part 1" above).
+- **The review's M6: the first click's card opens wherever the reader has scrolled to while its chunk loads** (a slow line; no bound asked again after the `await`; under "B5 part 1" above).

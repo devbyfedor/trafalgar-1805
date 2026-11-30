@@ -596,7 +596,7 @@ async function stillsAndPhones() {
           "scene",
         ],
         [
-          "[data-fleets-stills=stacked] :is([data-caption], [data-el=index-word])",
+          "[data-fleets-stills=stacked] :is([data-caption], [data-el=index-word], [data-el=stills-index-word])",
           "scene",
         ],
         ["[data-el=ship-card] [data-card-row]", "card"],
@@ -604,7 +604,7 @@ async function stillsAndPhones() {
       ];
   const HIDE = phone
     ? "[data-fallback] p, [data-ship-list], [data-ship-list] * { color: transparent !important; }"
-    : "#fleets [data-layer=text] h2, #fleets [data-layer=text] p, #fleets [data-el=index-word], [data-fleets-stills=stacked] figcaption, [data-fleets-stills=stacked] figcaption *, [data-fleets-stills=stacked] [data-el=index-word], [data-el=ship-card], [data-el=ship-card] *, [data-el=ship-index], [data-el=ship-index] * { color: transparent !important; }";
+    : "#fleets [data-layer=text] h2, #fleets [data-layer=text] p, #fleets [data-el=index-word], [data-fleets-stills=stacked] figcaption, [data-fleets-stills=stacked] figcaption *, [data-fleets-stills=stacked] [data-el=index-word], [data-fleets-stills=stacked] [data-el=stills-index-word], [data-el=ship-card], [data-el=ship-card] *, [data-el=ship-index], [data-el=ship-index] * { color: transparent !important; }";
   const hide = (on) =>
     page.evaluate(
       ([on, css]) => {
@@ -767,7 +767,11 @@ async function stillsAndPhones() {
   /** The index's leaf by its running head within `scope`, and with CARD her card from it; false where the running head does not show. */
   async function openLeaves(scope) {
     if (!indexLeaf && !card) return false;
-    const word = page.locator(`${scope} [data-el=index-word]`).first();
+    const word = page
+      .locator(
+        `${scope} :is([data-el=index-word], [data-el=stills-index-word])`,
+      )
+      .first();
     if (!(await word.count()) || !(await word.isVisible())) return false;
     const shows = await word.evaluate((el) => {
       let o = 1;

@@ -103,8 +103,13 @@ export function FleetsStills({
       data-fleets-stills="stacked"
       className="hidden bg-deep-sea motion-reduce:block"
     >
-      {FLEETS_STILLS.map(({ id, captions }) => (
-        <figure key={id} data-still={id} className="relative m-0">
+      {FLEETS_STILLS.map(({ id, beat, captions }) => (
+        <figure
+          key={id}
+          data-still={id}
+          data-beat={beat}
+          className="relative m-0"
+        >
           {stacked ? (
             // biome-ignore lint/performance/noImgElement: a static export, no image optimiser
             <img

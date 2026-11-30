@@ -241,6 +241,10 @@ function screensFor(still) {
         (await figure.getAttribute("data-still")) === still.id,
         `${at}: data-still ${await figure.getAttribute("data-still")}, not ${still.id}`,
       );
+      check(
+        (await figure.getAttribute("data-beat")) === still.beat,
+        `${at}: data-beat ${await figure.getAttribute("data-beat")}, not ${still.beat}`,
+      );
       await figure.scrollIntoViewIfNeeded();
       const img = figure.locator("img");
       const src = await img.evaluate(

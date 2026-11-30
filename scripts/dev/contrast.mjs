@@ -78,8 +78,16 @@ const base = process.env.BASE ?? "http://127.0.0.1:3000";
 // hidden); then it is closed. The card's ink is dark on its paper: a row
 // of dark text is held against the darkest of its ground (the 5th
 // percentile), as a row of pale text is against the brightest.
+// The index of the ships (stage B, B3 part 1) is measured too: its opening
+// word wherever it shows (index-word: the running head of the margin
+// variant, or the words in the pass captions with QUERY=index=caption), and
+// with INDEX=1 its leaf, opened at each point as a click on its word opens
+// it (`__fleetsIndex.open`), its rows named index:<row> (its title, the
+// fleets' and the columns' heads, each ship's line, "Close"), dark ink on
+// its paper as the card's; then it is closed.
 const fleets = process.env.SCENE === "fleets";
 const card = fleets ? (process.env.CARD ?? "") : "";
+const indexLeaf = fleets && process.env.INDEX === "1";
 const ROOT = fleets ? "#fleets" : "#road";
 const FLEETS_LENGTH = 18;
 function fleetsPoints(args) {
@@ -175,7 +183,7 @@ const hideText = (on) =>
       style = document.createElement("style");
       style.id = "contrast-hide";
       style.textContent =
-        "#road [data-layer=text] h2, #road [data-layer=text] p, #fleets [data-layer=text] h2, #fleets [data-layer=text] p, #fleets [data-el=ship-card], #fleets [data-el=ship-card] * { color: transparent !important; }";
+        "#road [data-layer=text] h2, #road [data-layer=text] p, #fleets [data-layer=text] h2, #fleets [data-layer=text] p, #fleets [data-el=ship-card], #fleets [data-el=ship-card] *, #fleets [data-el=index-word], #fleets [data-el=ship-index], #fleets [data-el=ship-index] * { color: transparent !important; }";
       document.head.append(style);
     }
     style.disabled = !on;
@@ -225,6 +233,20 @@ for (const point of points) {
       );
       await page.waitForTimeout(900);
     }
+    // The index of the ships, opened from this point's view.
+    if (indexLeaf) {
+      const opened = await page.evaluate(() => window.__fleetsIndex?.open());
+      if (!opened) throw new Error(`the index did not open at ${point.s}`);
+      await page.waitForFunction(
+        () => {
+          const leaf = document.querySelector("[data-el=ship-index]");
+          return leaf && Number(getComputedStyle(leaf).opacity) > 0.999;
+        },
+        null,
+        { timeout: 60_000 },
+      );
+      await page.waitForTimeout(500);
+    }
   } else {
     await scrollToPoint(page, point);
     await page.waitForTimeout(SETTLE_MS);
@@ -244,7 +266,7 @@ for (const point of points) {
       const root = document.querySelector(`${rootSelector} [data-layer=text]`);
       if (!root) return out;
       for (const el of root.querySelectorAll(
-        "[data-el=chapter], [data-el=dateline], [data-caption], [data-el=ship-card] [data-card-row]",
+        "[data-el=chapter], [data-el=dateline], [data-caption], [data-el=ship-card] [data-card-row], [data-el=index-word], [data-el=ship-index] [data-index-row]",
       )) {
         const style = getComputedStyle(el);
         let opacity = Number(style.opacity);
@@ -263,10 +285,13 @@ for (const point of points) {
           .map((r) => [r.left, r.top, r.width, r.height]);
         const [r, g, b] = style.color.match(/[\d.]+/g).map(Number);
         const row = el.getAttribute("data-card-row");
+        const indexRow = el.getAttribute("data-index-row");
         out.push({
           id: row
             ? `card:${row}`
-            : (el.getAttribute("data-caption") ?? el.getAttribute("data-el")),
+            : indexRow
+              ? `index:${indexRow}`
+              : (el.getAttribute("data-caption") ?? el.getAttribute("data-el")),
           size: Number.parseFloat(style.fontSize),
           color: [r, g, b],
           opacity,
@@ -404,7 +429,7 @@ for (const point of points) {
     // (Dark ink on a paler ground, a ship's card and no other row: the dark
     // end of its ground is the one it reads worst on.)
     const darkInk =
-      t.id.startsWith("card:") &&
+      (t.id.startsWith("card:") || t.id.startsWith("index:")) &&
       ink < lums[Math.floor(0.5 * (lums.length - 1))];
     const ground = darkInk
       ? lums[Math.floor(0.05 * (lums.length - 1))]
@@ -427,6 +452,16 @@ for (const point of points) {
   console.log(
     `${at.point.padStart(10)}  ${line || "(no text shows)"}${unseen ? `  (${unseen} fleet labels unseen)` : ""}`,
   );
+  if (indexLeaf) {
+    await page.evaluate(() => window.__fleetsIndex?.close());
+    await page.waitForFunction(
+      () =>
+        document.querySelector("[data-el=ship-index]") === null &&
+        !window.__fleets.card().held,
+      null,
+      { timeout: 30_000 },
+    );
+  }
 }
 
 // The worst row of each element, worst first.

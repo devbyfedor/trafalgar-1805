@@ -23,7 +23,13 @@ import { chromium } from "@playwright/test";
 import sharp from "sharp";
 
 const base = process.env.BASE ?? "http://127.0.0.1:4180";
-const HINT = "Click any ship of the line to open her card.";
+// QUERY=<a=b&c=d> adds to the page's address; with index=caption (the index
+// of the ships' caption variant, B3 part 1) the hint is the sample that takes
+// its place there (src/scenes/03-fleets/shiplist/words.ts, HINT_SAMPLE).
+const query = process.env.QUERY ?? "";
+const HINT = /(^|&)index=caption(&|$)/.test(query)
+  ? "Click any ship of the line to open her card, or find her in the index of the ships."
+  : "Click any ship of the line to open her card.";
 const sizes = (
   process.env.SIZES ?? "1280x720@1.5,1920x1080@1,2560x1440@1,3440x1440@1"
 )
@@ -54,7 +60,7 @@ for (const { w, h, scale } of sizes) {
     deviceScaleFactor: scale,
   });
   const page = await context.newPage();
-  await page.goto(`${base}/?quality=0`);
+  await page.goto(`${base}/?quality=0${query ? `&${query}` : ""}`);
   await page.waitForFunction(
     () => window.__road?.ready === true && window.__fleets?.ready === true,
     null,

@@ -1,0 +1,4 @@
+B5's night: scripts/dev/b5-night.mjs ; from 22:10:18 to 22:13:24, 3 min 7 s; exit 3 (the gate: the machine not quiet; nothing measured after it).
+The branch scene3-stage-b at 8e4a318; the chain's log in .claude/night/b5-out/night.log.
+
+control-main 1280x720@1.5: NOT MET (the machine NOT quiet)

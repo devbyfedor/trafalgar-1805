@@ -255,7 +255,7 @@ test("without WebGL scene 3 is its stills under its own text, and the closing ca
     expect(r.date, at).toContain(`, ${hour}`);
     // The index's running head through the review, as with the chart, on
     // its scrim at full strength (B3 part 2); nowhere else.
-    if (beat === "review") {
+    if (["british", "victory", "allied", "trinidad"].includes(beat)) {
       expect(r.head, at).toBeGreaterThan(0.999);
       expect(r.headScrim, at).toBe(1);
     } else expect(r.head, at).toBe(0);
@@ -524,7 +524,7 @@ for (const point of [
       await toFleets(page, 11);
       expect(
         await page
-          .locator("#road [data-fleets-stills=crossfade] [data-still=review]")
+          .locator("#road [data-fleets-stills=crossfade] [data-still=british]")
           .evaluate((el) => Number(getComputedStyle(el).opacity)),
       ).toBe(1);
       await indexAndCard(page, { id: "neptune-fr", name: "Neptune" });

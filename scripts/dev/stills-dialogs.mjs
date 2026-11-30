@@ -370,7 +370,7 @@ async function pinned(size, label) {
     timeout: 60_000,
   });
   await page.waitForSelector(
-    "#road [data-fleets-stills=crossfade] [data-still=review]",
+    "#road [data-fleets-stills=crossfade] [data-still=british]",
     { state: "attached", timeout: 30_000 },
   );
   await page.waitForFunction(
@@ -660,7 +660,8 @@ async function stacked(size, label) {
       const r = word?.getBoundingClientRect();
       return {
         i,
-        beat: f.getAttribute("data-still"),
+        // (Its beat: the review's four stills, one a caption, B3 part 2.)
+        beat: f.getAttribute("data-beat"),
         word: word !== null,
         // Where it stands on the still: its top and right from the still's, by the still's height and width.
         top: r && img ? (r.top - img.top) / img.height : null,
@@ -1015,13 +1016,13 @@ async function lost(size, label) {
     console.log(
       `  after: mode ${s.mode}, scroll moved ${s.y - y0} px, focus on ${s.focus ?? "the page"}, held ${s.held}`,
     );
-    // The stills by the scroll: the review's.
+    // The stills by the scroll: the review's first, the British pass's.
     await toScreens(page, 11);
     const review = await page.evaluate(() =>
       Number(
         getComputedStyle(
           document.querySelector(
-            "#road [data-fleets-stills=crossfade] [data-still=review]",
+            "#road [data-fleets-stills=crossfade] [data-still=british]",
           ),
         ).opacity,
       ),

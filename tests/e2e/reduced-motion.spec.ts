@@ -119,7 +119,8 @@ test("reduced motion shows scene 3's stills with their captions after scene 2's"
   expect(text).toContain("Not one shows her colours yet.");
   expect(text).not.toContain("Click any ship");
 
-  // The index's running head on the review's still alone (B3 part 2).
+  // The index's running head on the review's stills alone, its four (B3
+  // part 2: one still a caption of the review).
   expect(
     await figures.evaluateAll((els) =>
       els
@@ -129,8 +130,8 @@ test("reduced motion shows scene 3's stills with their captions after scene 2's"
   ).toEqual(
     await figures.evaluateAll((els) =>
       els
-        .map((el) => el.getAttribute("data-still"))
-        .filter((beat) => beat === "review"),
+        .filter((el) => el.getAttribute("data-beat") === "review")
+        .map((el) => el.getAttribute("data-still")),
     ),
   );
 
@@ -157,7 +158,7 @@ test("reduced motion: the index of the ships and the ships' cards open from the 
   const errors = collectErrors(page);
   await open(page, "/");
   const figure = page
-    .locator("[data-fleets-stills=stacked] figure[data-still=review]")
+    .locator("[data-fleets-stills=stacked] figure[data-beat=review]")
     .first();
   const word = figure.locator("[data-el=stills-index-word]");
   await expect(word).toHaveCount(1);

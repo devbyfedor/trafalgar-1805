@@ -309,3 +309,26 @@ What the two sessions of fixes found and did not take (`decisions.md`, the two s
 - **The contrast over the stills is not measured** (part 2): the frames were looked at, nothing plainly unreadable; `contrast.mjs` has `NOWEBGL=1` for scene 2 and would want scene 3's screens.
 - **Not looked at:** the pinned stage at 2560×1440 (the frames' script crashed once and hung once with two large sizes in one run; 3440×1440 alone passed); the context lost in the middle of scene 3 (reasoned, not tested); a still's crop on screens far from 16:9 (`object-cover`, as scene 2's).
 - **The date line's hour runs with the scroll over a still** (one still stands for its whole beat, so the hour read over it is not always the still's own), as scene 2's date line does over its stills.
+
+## Scene 3, stage B, B3 part 2: the index finished, the keyboard, the stills' modes (session 77, 30 November 2026; for B4 and after)
+
+**Done of part 1's items** (`decisions.md`, "B3 part 2"): the opening word chosen (the running head; the caption variant and `?index=` gone); the keyboard and the screen reader (the keys that read an open card no longer close it: B2 part 5's item); the index with every card where the scene is its stills (no WebGL, the context lost, reduced motion); a still for each caption of the review; a line on the phones' first screen inviting the reader down; the contrast of the phones' list and of the text over the stills, measured.
+
+**For the owner's word:**
+- **Tab from the running head goes on to the credits at the page's end, and the story jumps there** (the browser's own order: the credits' links are the page's next focusable words; no trap). Outside the review, Tab from nothing does the same, as since scene 1 (the scenes have no focusable word but the running head; inside the review's ends Tab from nothing now does nothing, B3 part 2's review). Whether Tab should stay in the story (say, the credits reached only near the page's end) is his.
+- **The allied still at screen 14.0, not 14.15** (the stills helper's call): at 14.15 the line of six named ships is fuller, but its two takes in one run differed in 4 to 130 pixels in five tries of six, so the owner's command could fail there; at 14.0 none of five did. Both frames: `docs/screenshots/scene-03/stage-b/stills/question-allied-14.00.png`, `-14.15.png`. Why a held frame at 14.15 asks the painters for drawings the page's own frames had not (the engine's state across frames whose clock does not move) is not looked into.
+- **The space bar presses nothing in an open card** (Enter presses "Close"): its focus is on "Close", and the space bar is one of the keys he named for reading a card. In the index it presses a name.
+
+**Left as they are (found in this part):**
+- **The focus during the camera's flight to a card opened by the keyboard** (from Enter on a name to her leaf laid, about a second) is on the page: the index's leaf, where it was, is gone, and the card's is not yet there. Nothing shows it then; Escape in that time gives it back to the running head (mended in the review).
+- **On the reduced-motion page, Tab after a mouse "Close"** goes to the next review figure's running head and the page scrolls to it (that page is a plain document; the browser's order from where the click was).
+- **The running head's word takes the focus only from 0.2 screen within the review's start to 0.22 within its end**; within those ends Tab from nothing does nothing.
+- **Two wordings** stand side by side (part 1's item): the running head "Index of the ships", the leaf's title "The ships of the line".
+- Part 1's still open: the phones' list's chunk and the italic face load at once on every phone; scene 2's `night` still is not steady from run to run (restore it after every run of the owner's stills command).
+
+**Not verified:**
+- **Windows Narrator** (not run: the owner works at this laptop, and Narrator speaks and takes the whole machine's keyboard); the screen reader's view is proven by the browser's accessibility tree alone (Chromium 156). NVDA is not installed.
+- Firefox and Safari (`:focus-visible` heuristics and accessible-name spacing may differ); a real phone and iOS Safari.
+- The chart's context lost while the camera flies to a card or glides back (the five points checked: the plan, the British pass, a card open, the index open, the approach).
+- A card open over the stills while the window is resized (laid again in the frame's middle: written, not checked by a script).
+- Smoothness: nothing was timed (B5: the frame budget with the index; the pass's main thread against B2 part 2's).

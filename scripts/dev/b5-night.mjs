@@ -293,17 +293,42 @@ const verdict = (step, size, code, note = "") => {
   verdicts.push({ step, size, code, v, note });
   log(`${step} ${size}: ${v}${note ? ` (${note})` : ""}`);
 };
+// A record written while main is checked out waits in PENDING and goes into
+// RECORDS once the branch is back: the branch tracks its records, so one left
+// in main's tree blocks the switch back (B5 part 2's first full run, session
+// 80: the control's record stopped the chain at the end of main's part).
+const PENDING = join(OUT, "pending");
+const pending = [];
 const record = (step, title, parts) => {
-  const file = join(RECORDS, `b5-${tagged(step)}.txt`);
+  const name = `b5-${tagged(step)}.txt`;
+  const onBranch = git("branch", "--show-current") === BRANCH;
+  if (!onBranch) {
+    mkdirSync(PENDING, { recursive: true });
+    pending.push(name);
+  }
+  const file = join(onBranch ? RECORDS : PENDING, name);
   writeFileSync(
     file,
     `${title}\n\n${parts.map(([head, body]) => `--- ${head}\n${String(body).trim()}\n`).join("\n")}`,
   );
-  log(`record: ${file}`);
+  log(
+    `record: ${file}${onBranch ? "" : " (main checked out: into the records once the branch is back)"}`,
+  );
+};
+/** The records written while main was checked out, into RECORDS (on the branch only). */
+const flushPending = () => {
+  if (git("branch", "--show-current") !== BRANCH) return;
+  while (pending.length) {
+    const name = pending.shift();
+    copyFileSync(join(PENDING, name), join(RECORDS, name));
+    rmSync(join(PENDING, name));
+    log(`record: ${join(RECORDS, name)}`);
+  }
 };
 const end = async (code) => {
   await unserve();
   if (git("branch", "--show-current") !== BRANCH) git("switch", "-q", BRANCH);
+  flushPending();
   const lines = verdicts.map(
     (v) => `${v.step} ${v.size}: ${v.v}${v.note ? ` (${v.note})` : ""}`,
   );
@@ -535,6 +560,7 @@ const onMain = async (name, jobs) => {
     });
     log(`back to ${BRANCH}: ${back.status === 0 ? "done" : back.stderr}`);
     if (back.status !== 0) process.exit(2);
+    flushPending();
   }
   return stop;
 };

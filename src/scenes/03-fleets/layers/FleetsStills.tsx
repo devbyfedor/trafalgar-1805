@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
 import { roadHandoff } from "../../handoff";
+import { StillsIndex } from "../shiplist/StillsIndex";
 import {
   FLEETS_STILLS,
   fleetsStillUrl,
@@ -113,6 +114,7 @@ export function FleetsStills({
               className="block aspect-video w-full object-cover"
             />
           ) : null}
+          {stacked && beat === "review" ? <StillsIndex /> : null}
           <figcaption className="px-[4.6vw] pt-[3vh] pb-[7vh] text-[clamp(16px,2.35vh,27px)] leading-[1.45] text-ink">
             {captions.map((id, i) => (
               <span

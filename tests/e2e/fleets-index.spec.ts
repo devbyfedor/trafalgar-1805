@@ -230,8 +230,12 @@ test.describe("scene 3's index of the ships", () => {
     expect(names).toHaveLength(60);
     // Tab goes round its words: the next name, back, and back to "Close".
     await page.keyboard.press("Tab");
+    const second = entries()[1];
     await expect(
-      dialog.getByRole("button", { name: "Temeraire, British", exact: true }),
+      dialog.getByRole("button", {
+        name: `${second.name}, ${second.nation}`,
+        exact: true,
+      }),
     ).toBeFocused();
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Shift+Tab");
@@ -446,6 +450,18 @@ test.describe("scene 3's index of the ships", () => {
     await indexGone(page);
     expect((await focused(page)).visible).toBe(false);
     await expect(word).toHaveCSS("text-decoration-style", "solid");
+    // Then the keyboard: Tab shows the focus on the running head (given
+    // back to it unseen), and the page does not move.
+    const y = await page.evaluate(() => window.scrollY);
+    await page.keyboard.press("Tab");
+    expect(await focused(page)).toEqual({
+      el: "index-word",
+      ship: null,
+      visible: true,
+    });
+    await expect(word).toHaveCSS("text-decoration-style", "double");
+    await page.waitForTimeout(600);
+    expect(await page.evaluate(() => window.scrollY)).toBe(y);
     expect(errors).toEqual([]);
   });
 

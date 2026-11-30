@@ -439,7 +439,8 @@ async function axTree(page, pick) {
   const lines = [];
   const text = (v) => (v?.value === undefined ? "" : String(v.value));
   const walk = (n, depth) => {
-    if (!n) return;
+    // (Not the text's own boxes, which repeat its text line by line.)
+    if (!n || text(n.role) === "InlineTextBox") return;
     let d = depth;
     if (!n.ignored) {
       const props = (n.properties ?? [])

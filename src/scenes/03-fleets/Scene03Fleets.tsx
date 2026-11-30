@@ -60,7 +60,10 @@ import { ShipIndexLeaf } from "./shiplist/ShipIndexLeaf";
  *
  * The index of the ships (stage B, B3 part 1; `shiplist/`): a leaf of the 60
  * ships of the line, opened by a word, through the review; a click on a name
- * flies to her and opens her card as a click on her does.
+ * flies to her and opens her card as a click on her does. The keyboard
+ * (B3 part 2; `shiplist/keys.ts`, `onKey` below): Tab from the scene to that
+ * word, the arrows through the names, Enter for her card and the flight,
+ * Escape back, the focus where it was and shown.
  */
 
 /** The chapter marker's scrim, as scene 2's hugs its marker (layers/RoadText.tsx). */
@@ -792,10 +795,11 @@ export function Scene03Fleets() {
           // The keyboard (`shiplist/keys.ts`, its one model; B3 part 2, the
           // owner's point 2), taken before the page's smooth scroll hears of
           // it. With nothing held, in the review: Tab or Shift+Tab where
-          // nothing has the focus (the reader in the scene: after a click on
-          // the chart, a card or the index closed by the mouse) to the
-          // running head, the page unmoved. (Let to the browser, Shift+Tab
-          // went to the page's last link, the credits', and scrolled there.)
+          // no focus shows (the reader in the scene: after a click on the
+          // chart, a card or the index closed by the mouse) to the running
+          // head, its focus shown, the page unmoved. (Let to the browser,
+          // Shift+Tab went to the page's last link, the credits', and
+          // scrolled there.)
           // With a card open or the camera gliding (the scroll held): Escape
           // closes it; Tab goes round its words, and none while it is not
           // laid (the focus stays where it is); the keys that scroll a page
@@ -811,13 +815,22 @@ export function Scene03Fleets() {
               if (event.key !== "Tab" || event.ctrlKey) return;
               const head = index.head();
               const at = document.activeElement;
+              // (Or on the running head itself where its focus does not
+              // show, given back to it after the mouse closed the index or
+              // a card: let to the browser, Tab went on to the credits and
+              // the page to its end. Focused again after a key, it shows.)
+              const hidden = at === head && !head?.matches(":focus-visible");
               if (
                 !head ||
-                (at && at !== document.body && at !== document.documentElement)
+                (!hidden &&
+                  at &&
+                  at !== document.body &&
+                  at !== document.documentElement)
               )
                 return;
               event.preventDefault();
               giveBack = null;
+              if (hidden) head.blur();
               head.focus({ preventScroll: true });
               return;
             }

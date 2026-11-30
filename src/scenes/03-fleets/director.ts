@@ -335,9 +335,10 @@ export class FleetsDirector implements FleetsTakeover {
     quads: [
       new Float64Array(8).fill(Number.NaN),
       new Float64Array(8).fill(Number.NaN),
+      new Float64Array(8).fill(Number.NaN),
     ],
-    weights: new Float64Array(2),
-    count: 2,
+    weights: new Float64Array(3),
+    count: 3,
   };
   /** The ships in the drawings' order (scene 2's dawn order). */
   readonly ships: SpriteShip[] = [];
@@ -1669,11 +1670,19 @@ export class FleetsDirector implements FleetsTakeover {
   }
 
   /**
-   * The scene's own text on screen, as the scene lays it out: its card (0)
-   * and its chapter marker (1), each box in CSS px from the canvas's top
-   * left. The plan's lettering keeps clear of both.
+   * The scene's own text on screen, as the scene lays it out: its card (0),
+   * its chapter marker (1) and the index of the ships' leaf while it is
+   * open (2; B3 part 1), each box in CSS px from the canvas's top left. The
+   * plan's lettering and the ships' names keep clear of them; an empty box
+   * (x1 <= x0) gives a slot no weight.
    */
-  setText(which: 0 | 1, x0: number, y0: number, x1: number, y1: number): void {
+  setText(
+    which: 0 | 1 | 2,
+    x0: number,
+    y0: number,
+    x1: number,
+    y1: number,
+  ): void {
     const q = this.text.quads[which];
     q[0] = x0;
     q[1] = y0;

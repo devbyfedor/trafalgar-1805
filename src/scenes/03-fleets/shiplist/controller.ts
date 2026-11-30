@@ -50,6 +50,8 @@ export interface IndexHost {
   carding: () => boolean;
   /** Her card, as a click on her opens it; false if it could not open. */
   openById: (id: string) => Promise<boolean>;
+  /** The open leaf's box (left, top, right, bottom, CSS px of the frame) for the chart's lettering to keep clear of; null: none. */
+  keepClear: (box: readonly number[] | null) => void;
 }
 
 export function shipIndex(host: IndexHost) {
@@ -74,6 +76,9 @@ export function shipIndex(host: IndexHost) {
     box[1] = r.top;
     box[2] = r.right;
     box[3] = r.bottom;
+    // The ships' names and the plan's lettering keep clear of it (a name
+    // half under its edge read 2.58:1 at 1280×720).
+    host.keepClear(box);
   };
 
   const letGoLater = () => {
@@ -116,6 +121,7 @@ export function shipIndex(host: IndexHost) {
     }
     open = false;
     shown = false;
+    host.keepClear(null);
     const el = host.leaf();
     if (how !== "ship" && el?.contains(document.activeElement)) {
       // (The scroll's hold has kept where the focus was: the opening word.)

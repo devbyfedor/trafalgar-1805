@@ -351,19 +351,37 @@ export function Scene03Fleets() {
               );
           }
           // The index's running head (the `margin` variant): in and out with
-          // the review, where a click on a ship opens her card.
+          // the review, where a click on a ship opens her card. Its scrim
+          // in before its words and out after them, as the chapter
+          // marker's (its words at half strength on half its scrim read
+          // 4.03:1 at 1280×720).
           const indexBox = el.querySelector<HTMLElement>("[data-el=index-box]");
-          if (indexBox) {
+          const indexWord = indexBox?.querySelector<HTMLElement>(
+            "[data-el=index-word]",
+          );
+          if (indexBox && indexWord) {
+            const [from, to] = CARD_CLICKS;
             tl.fromTo(
               indexBox,
               { opacity: 0 },
-              { opacity: 1, ease: "sine.out", duration: 0.25 },
-              CARD_CLICKS[0],
+              { opacity: 1, ease: "sine.in", duration: 0.15 },
+              from,
+            );
+            tl.fromTo(
+              indexWord,
+              { opacity: 0 },
+              { opacity: 1, ease: "sine.out", duration: 0.15 },
+              from + 0.12,
+            );
+            tl.to(
+              indexWord,
+              { opacity: 0, ease: "sine.in", duration: 0.15 },
+              to - 0.3,
             );
             tl.to(
               indexBox,
-              { opacity: 0, ease: "sine.in", duration: 0.25 },
-              CARD_CLICKS[1] - 0.25,
+              { opacity: 0, ease: "sine.out", duration: 0.15 },
+              to - 0.15,
             );
           }
           tl.set({}, {}, FLEETS_LENGTH);
@@ -509,6 +527,10 @@ export function Scene03Fleets() {
             letGo,
             carding: () => opened !== null || (director?.cardPhase ?? 0) !== 0,
             openById: (id) => openById(id),
+            keepClear: (box) =>
+              box
+                ? director?.setText(2, box[0], box[1], box[2], box[3])
+                : director?.setText(2, Number.NaN, 0, Number.NaN, 0),
           });
           indexer.current = index;
           index.refresh();

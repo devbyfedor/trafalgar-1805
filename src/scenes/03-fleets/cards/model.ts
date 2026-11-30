@@ -40,6 +40,15 @@ export interface ShipCard {
   doubt: string | null;
 }
 
+/**
+ * Her nation, the first word of her rate line ("British", "French",
+ * "Spanish"): said after her name to a screen reader, so that two ships of
+ * one name (the Neptune, the Achille, the Swiftsure) are told apart (B3
+ * part 2; the owner's point 3).
+ */
+export const cardNation = (card: Pick<ShipCard, "rate">): string =>
+  card.rate.slice(0, card.rate.indexOf(" "));
+
 const count = (text: string | null): number =>
   text ? text.trim().split(/\s+/).length : 0;
 

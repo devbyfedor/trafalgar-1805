@@ -25,11 +25,18 @@ import { INDEX_WORDS } from "./words";
  * 1280×720 (33 names will not stand in one column there).
  *
  * Each name is a `<button>` that looks like a word, as "Close" on the card
- * (an underline on hover and on focus). The leaf is a labelled dialog,
- * focused as it opens (`tabIndex` -1); its place is set here, by the frame:
- * at the chapter marker's height, at the frame's right as far in as the
- * marker is from its left, over the running head that opens it. Its
- * strength and its focus are set by the scene (`controller.ts`).
+ * (an underline under the hand, and for the keyboard's focus alone,
+ * `:focus-visible`). Its accessible name is her name and her nation,
+ * "Neptune, British" (B3 part 2, the owner's point 3: the Neptune, the
+ * Achille and the Swiftsure each sailed in both fleets), by `aria-label`,
+ * which begins with the name it shows: a visually hidden span after the
+ * name, out of the flow, is a block to the browser's naming, and Chromium
+ * gave "Neptune , British". The leaf is a labelled modal dialog (its
+ * `tabIndex` -1 only for a script's last resort); its place is set here, by
+ * the frame: at the chapter marker's height, at the frame's right as far in
+ * as the marker is from its left, over the running head that opens it. Its
+ * strength and its focus are set by the scene (`controller.ts`; the keys by
+ * `keys.ts`).
  */
 
 /** The width of a British column's list, and of each of the allied line's two, in the leaf's ems. */
@@ -104,6 +111,7 @@ export function ShipIndexLeaf({
       }}
       data-el="ship-index"
       role="dialog"
+      aria-modal="true"
       aria-labelledby="ship-index-title"
       tabIndex={-1}
       lang="en"
@@ -220,6 +228,7 @@ export function ShipIndexLeaf({
                               type="button"
                               data-el="ship-index-name"
                               data-ship={entry.id}
+                              aria-label={`${entry.name}, ${entry.nation}`}
                               onClick={() => onPick(entry.id)}
                               className={WORD}
                               style={{

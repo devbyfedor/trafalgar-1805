@@ -1,4 +1,5 @@
 import { CARD_GROUPS, shipCards } from "../cards/card";
+import { cardNation } from "../cards/model";
 import { SHIPS } from "../ships.data";
 
 /**
@@ -14,6 +15,8 @@ export interface IndexEntry {
   id: string;
   /** As the data module spells her, letter for letter. */
   name: string;
+  /** Her nation, as her card's rate line begins ("British"): said with her name to a screen reader (`ShipIndexLeaf.tsx`). */
+  nation: string;
   guns: number;
 }
 
@@ -42,6 +45,7 @@ export function indexGroups(): IndexGroup[] {
       .map((card) => ({
         id: card.id,
         name: card.name,
+        nation: cardNation(card),
         guns: guns.get(card.id) ?? 0,
       })),
   }));

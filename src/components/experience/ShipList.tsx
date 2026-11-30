@@ -4,7 +4,11 @@ import { useState } from "react";
 import { textItalicFace } from "@/fonts";
 import { DESKTOP_QUERY } from "@/lib/media";
 import { type ListGroup, listGroups } from "@/scenes/03-fleets/cards/list";
-import { CARD_HEADS, type ShipCard } from "@/scenes/03-fleets/cards/model";
+import {
+  CARD_HEADS,
+  cardNation,
+  type ShipCard,
+} from "@/scenes/03-fleets/cards/model";
 
 /**
  * The list of the ships for phones and tablets (docs/scene-03-brief.md,
@@ -27,6 +31,10 @@ import { CARD_HEADS, type ShipCard } from "@/scenes/03-fleets/cards/model";
  * Several cards may stand open at once: opening one closes none, so nothing
  * above the tapped name moves under the finger. Folding a card whose name
  * has scrolled out above the screen brings the name back to its top.
+ *
+ * A name's accessible name is her name and her nation, "Neptune, British"
+ * (`aria-label`, as the desktop index's: B3 part 2, the owner's point 3;
+ * its number is not said), and her unfolded card is labelled by it.
  */
 
 /*
@@ -205,6 +213,7 @@ function Column({
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`ship-list-card-${card.id}`}
+                  aria-label={`${card.name}, ${cardNation(card)}`}
                   onClick={() => toggle(card.id)}
                   className="sl-name"
                 >

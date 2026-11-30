@@ -20,6 +20,7 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 interface Entry {
   id: string;
   name: string;
+  nation: string;
   guns: number;
 }
 interface Group {
@@ -30,10 +31,11 @@ interface Group {
 }
 interface Bundle {
   groups: Group[];
-  cards: { id: string; name: string }[];
+  cards: { id: string; name: string; rate: string }[];
   ships: {
     id: string;
     name: string;
+    nation: string;
     kind: string;
     guns: number;
     station: { formation: string | null };
@@ -126,6 +128,30 @@ describe("the index of the ships", () => {
       b.groups.flatMap((g) => g.entries.map((e) => [e.id, e.name])),
       b.cards.map((c) => [c.id, c.name]),
     );
+  });
+
+  test("each name's nation, for a screen reader, is the module's and her card's; the six of three shared names are told apart", () => {
+    const NATION: Record<string, string> = {
+      GB: "British",
+      FR: "French",
+      ES: "Spanish",
+    };
+    const cards = new Map(b.cards.map((c) => [c.id, c]));
+    const listed = b.groups.flatMap((g) => g.entries);
+    for (const e of listed) {
+      const ship = b.ships.find((s) => s.id === e.id);
+      assert.equal(e.nation, NATION[ship?.nation ?? ""], e.id);
+      assert.ok(cards.get(e.id)?.rate.startsWith(`${e.nation} `), e.id);
+    }
+    // Her name and nation as a screen reader has them: each once.
+    const said = listed.map((e) => `${e.name}, ${e.nation}`);
+    assert.equal(new Set(said).size, 60);
+    for (const name of ["Neptune", "Achille", "Swiftsure"])
+      assert.deepEqual(
+        said.filter((s) => s.startsWith(`${name},`)),
+        [`${name}, British`, `${name}, French`],
+        name,
+      );
   });
 
   test("the eight ships the passes never show are in it", () => {

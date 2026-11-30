@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import { textItalicFace } from "@/fonts";
-import { CARD_HEADS, type ShipCard } from "./model";
+import { CARD_HEADS, cardNation, type ShipCard } from "./model";
 
 /**
  * A ship's card as a printed leaf of 1805 (docs/scene-03-brief.md, "The
@@ -27,9 +27,13 @@ import { CARD_HEADS, type ShipCard } from "./model";
  *
  * The scene lays it beside its ship (`Scene03Fleets.tsx`): its place and its
  * strength are set there, on the element this gives back by `ref`, and the
- * keyboard's focus is given to it there as it opens (it is a labelled
- * dialog; `tabIndex` -1, so a script can focus it and Tab goes on to
- * "Close").
+ * keyboard's focus is given there as it opens to its "Close"
+ * (`shiplist/keys.ts`, `focusCard`). It is a modal dialog labelled by her
+ * name and her nation, "Neptune, British" (B3 part 2, the owner's point 3;
+ * by `aria-label`, as the index's names: `shiplist/ShipIndexLeaf.tsx`), and
+ * described by her rate line, her lines and her paragraphs, so a reader
+ * that enters it on "Close" hears the card (its `tabIndex` -1 only for a
+ * script's last resort).
  */
 
 /** The leaf's paper and its inks: the forenoon chart's (components/chart/light/states.ts), the paper a shade lighter, as a leaf laid on it. */
@@ -137,7 +141,9 @@ export function ShipCardLeaf({
       data-el="ship-card"
       data-ship={card.id}
       role="dialog"
-      aria-labelledby="ship-card-name"
+      aria-modal="true"
+      aria-label={`${card.name}, ${cardNation(card)}`}
+      aria-describedby="ship-card-rate ship-card-lines ship-card-text"
       tabIndex={-1}
       lang="en"
       className={`${textItalicFace.variable} pointer-events-auto absolute top-0 left-0 opacity-0 outline-none`}
@@ -187,6 +193,7 @@ export function ShipCardLeaf({
             {card.name}
           </h3>
           <p
+            id="ship-card-rate"
             data-el="ship-card-rate"
             data-card-row="rate"
             className="mt-[0.3em] text-[1.04em] leading-[1.3] italic"
@@ -200,6 +207,7 @@ export function ShipCardLeaf({
             style={{ borderTop: `${Math.max(1, 0.8 * k)}px solid ${RULE}` }}
           />
           <p
+            id="ship-card-lines"
             data-el="ship-card-lines"
             data-card-row="lines"
             className="leading-[1.36]"
@@ -213,6 +221,7 @@ export function ShipCardLeaf({
             browser's own (its dictionary is not on every machine, and the
             leaf's lines, so its height, must be the same everywhere). */}
         <div
+          id="ship-card-text"
           data-el="ship-card-text"
           className="mt-[0.7em] space-y-[0.42em] text-left leading-[1.4] [hyphens:manual] [text-wrap:pretty]"
         >

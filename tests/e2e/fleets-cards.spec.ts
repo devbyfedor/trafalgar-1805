@@ -4,6 +4,7 @@ import {
   type ShipCard,
   shipCards,
 } from "../../src/scenes/03-fleets/cards/card";
+import { cardNation } from "../../src/scenes/03-fleets/cards/model";
 import { collectErrors, open, settleFrames } from "./helpers";
 
 /**
@@ -16,7 +17,11 @@ import { collectErrors, open, settleFrames } from "./helpers";
  * flies on to her; the scroll stands while a card is open (a turn of the
  * wheel or a key that scrolls closes the card and scrolls nothing) and goes
  * on from where it was; the card is a labelled dialog that takes the focus
- * and gives it back.
+ * and gives it back. B3 part 2 (the owner's points 2 and 3): the keys that
+ * scroll a page leave a card open and scroll nothing; opened by the mouse
+ * its focus is on the dialog itself and nothing shows, Tab takes it to
+ * "Close", underlined; its label is her name and nation ("Royal Sovereign,
+ * British"), her visible name unchanged, her card's text its description.
  *
  * Runs on the machine's GPU (project "road"), on the production build. No
  * timing: how long a glide takes and how smooth it is are
@@ -149,9 +154,7 @@ function printed(page: Page) {
     return {
       ship: leaf?.getAttribute("data-ship") ?? null,
       role: leaf?.getAttribute("role") ?? null,
-      label:
-        document.getElementById(leaf?.getAttribute("aria-labelledby") ?? "")
-          ?.textContent ?? null,
+      label: leaf?.getAttribute("aria-label") ?? null,
       name: text("name"),
       rate: text("rate"),
       lines: [
@@ -174,7 +177,8 @@ function expected(card: ShipCard) {
   return {
     ship: card.id,
     role: "dialog",
-    label: card.name,
+    // (Her name and nation as a screen reader has them; her name as shown.)
+    label: `${card.name}, ${cardNation(card)}`,
     name: card.name,
     rate: card.rate,
     lines: [card.captain, ...(card.flag ? [card.flag] : []), card.place],
@@ -367,12 +371,25 @@ test.describe("scene 3's ships' cards", () => {
     await gone(page);
     await page.waitForTimeout(1200);
     expect((await place(page)).y, "after the wheel").toBe(before.y);
-    // A key that scrolls: the same.
+    // A key that scrolls: the card stays open (a reader reads it with
+    // them: B3 part 2, the owner's point 2) and the page does not scroll;
+    // Escape closes it.
     await open();
-    await page.keyboard.press("PageDown");
+    for (const key of ["PageDown", "ArrowDown", " ", "End"]) {
+      await page.keyboard.press(key);
+      await page.waitForTimeout(400);
+      expect(
+        (await page.evaluate(() => window.__fleets?.card?.()))?.id,
+        `${JSON.stringify(key)} closed the card`,
+      ).toBe("santa-ana");
+      expect((await place(page)).y, `after ${JSON.stringify(key)}`).toBe(
+        before.y,
+      );
+    }
+    await page.keyboard.press("Escape");
     await gone(page);
     await page.waitForTimeout(600);
-    expect((await place(page)).y, "after Page Down").toBe(before.y);
+    expect((await place(page)).y, "after the keys").toBe(before.y);
     // A click elsewhere, on the open sea: the card closes.
     await open();
     const sea = await page.evaluate(() => {
@@ -408,10 +425,29 @@ test.describe("scene 3's ships' cards", () => {
     await page.mouse.down();
     await page.mouse.up();
     await laid(page, "royal-sovereign");
-    const dialog = page.getByRole("dialog", { name: "Royal Sovereign" });
+    const dialog = page.getByRole("dialog", {
+      name: "Royal Sovereign, British",
+      exact: true,
+    });
     await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute("aria-modal", "true");
+    // Opened by the mouse: the focus on the dialog itself, read with its
+    // description, and nothing shows (its "Close" not underlined); Tab goes
+    // to its one control, "Close", and keeps it there.
     await expect(dialog).toBeFocused();
-    // Tab goes to its one control and stays there.
+    await expect(dialog).toHaveAccessibleDescription(
+      /^British first rate, 100 guns /,
+    );
+    await expect(page.getByRole("button", { name: "Close" })).toHaveCSS(
+      "text-decoration-line",
+      "none",
+    );
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Close" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "Close" })).toHaveCSS(
+      "text-decoration-line",
+      "underline",
+    );
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Close" })).toBeFocused();
     await page.keyboard.press("Tab");

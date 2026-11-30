@@ -8,8 +8,8 @@
 // separated (the four sizes); ALL=0 skips the 60 opened one by one at
 // 1280x720; A11Y=0 skips the accessibility trees; FRAMES a folder for the
 // frames of the focus marks at 1280x720 (none without it); OUT the folder
-// for the trees (docs/research/scene-03/measurements). Exit 1 on any
-// failure. No timing.
+// for the trees (docs/research/scene-03/measurements); BUILT the served
+// build's commit, named in the trees. Exit 1 on any failure. No timing.
 //
 // At 1280x720 at 1.5, every one of the 60 by the keyboard alone, from the
 // British pass (screen 10.8), and the eight the passes never show again
@@ -108,6 +108,8 @@ for (const id of [...UNSEEN, ...TWINS])
   if (!entryOf.has(id)) throw new Error(`no ship of the line ${id}`);
 
 const browser = await chromium.launch({ channel: "chromium" });
+/** The trees' source line: the script, the server, the build (BUILT, its commit, as served.mjs confirmed it), the day and the browser. */
+const made = `# scripts/dev/index-keys.mjs on ${base}${process.env.BUILT ? `, the production build of ${process.env.BUILT}` : ""}, ${new Date().toISOString().slice(0, 10)}; headless Chromium ${browser.version()}`;
 let failed = 0;
 const fail = (line) => {
   failed++;
@@ -465,12 +467,7 @@ async function axTree(page, pick) {
 
 async function trees(page) {
   mkdirSync(outDir, { recursive: true });
-  const head = (title) =>
-    [
-      `# ${title}`,
-      `# scripts/dev/index-keys.mjs on ${base}, ${new Date().toISOString().slice(0, 10)}; headless Chromium (${browser.version()})`,
-      "",
-    ].join("\n");
+  const head = (title) => `# ${title}\n${made}\n\n`;
   // The index, opened by the keyboard.
   await toScreen(page, FROM);
   const problem = await tabToHead(page);
@@ -607,7 +604,7 @@ async function phones() {
     fail("trees: the unfolded cards are not labelled by name and nation");
   writeFileSync(
     path.join(outDir, "b3p2-a11y-phones.txt"),
-    `# The list of the ships on a phone (390x844, touch), the Neptune and the Neptune unfolded by a tap\n# scripts/dev/index-keys.mjs on ${base}, ${new Date().toISOString().slice(0, 10)}; headless Chromium (${browser.version()})\n\n## Playwright, locator("[data-ship-list]").ariaSnapshot()\n\n${snap}\n\n## CDP, Accessibility.getFullAXTree: the list's region\n\n${tree.join("\n")}\n`,
+    `# The list of the ships on a phone (390x844, touch), the Neptune and the Neptune unfolded by a tap\n${made}\n\n## Playwright, locator("[data-ship-list]").ariaSnapshot()\n\n${snap}\n\n## CDP, Accessibility.getFullAXTree: the list's region\n\n${tree.join("\n")}\n`,
   );
   await context.close();
 }

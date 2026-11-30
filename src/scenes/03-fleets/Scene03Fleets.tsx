@@ -819,17 +819,20 @@ export function Scene03Fleets() {
           // the other keys that scroll scroll nothing; Enter or the space bar
           // on a name presses it (her card, the camera's flight to her).
           const onKey = (event: KeyboardEvent) => {
+            const wasKeyed = keyed;
             if (!MODIFIER_KEYS.has(event.key)) keyed = true;
             if (event.altKey || event.metaKey) return;
             if (!held) {
               if (event.key !== "Tab" || event.ctrlKey) return;
               const head = index.head();
               const at = document.activeElement;
-              // (Or on the running head itself where its focus does not
-              // show, given back to it after the mouse closed the index or
-              // a card: let to the browser, Tab went on to the credits and
-              // the page to its end. Focused again after a key, it shows.)
-              const hidden = at === head && !head?.matches(":focus-visible");
+              // (Or on the running head itself where its focus did not
+              // show, the last input the pointer's: given back to it after
+              // the mouse closed the index or a card. Let to the browser,
+              // Tab went on to the credits and the page to its end. Focused
+              // again after a key, it shows. Not by `:focus-visible`: the
+              // browser has turned it on for this very key already.)
+              const hidden = at === head && !wasKeyed;
               if (
                 !head ||
                 (!hidden &&

@@ -188,6 +188,13 @@ const wordCentre = (page, selector) =>
     return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
   }, selector);
 
+/** A click with the mouse in the middle of a word. */
+async function clickWord(page, selector) {
+  const c = await wordCentre(page, selector);
+  if (!check(c, `no ${selector} to click`)) return;
+  await page.mouse.click(c.x, c.y);
+}
+
 /** Waits for the scroll to be let go (pinned: nothing held). */
 const waitLetGo = (page) =>
   page.waitForFunction(
@@ -367,7 +374,10 @@ async function pinned(size, label) {
   await openIndexPinned(page, "click", "the names");
   const names = await indexNames(page, "#fleets");
   check(names.length === 60, `the index has ${names.length} names, not 60`);
-  await page.keyboard.press("Escape");
+  // (Closed by its "Close", with the mouse: a reader by the mouse alone,
+  // who sees no focus mark. A mark the keyboard left on a word stays on it
+  // when it is clicked again: Chromium's own way.)
+  await clickWord(page, "#fleets [data-el=ship-index-close]");
   await waitLetGo(page);
   let tallest = 0;
   let worstOff = 0;
@@ -452,14 +462,21 @@ async function pinned(size, label) {
     );
     if (id === "victory" || id === "santisima-trinidad")
       await shot(page, `${label}-card-${id}`);
-    // Closed by Escape (by the wheel and a click elsewhere, below).
-    await page.keyboard.press("Escape");
+    // Closed by its "Close" after a click, by Escape after the keyboard (by
+    // the wheel and a click elsewhere, below).
+    if (how === "click")
+      await clickWord(page, "#fleets [data-el=ship-card-close]");
+    else await page.keyboard.press("Escape");
     await page.waitForFunction(
       () => !document.querySelector("#fleets [data-el=ship-card]"),
       null,
       { timeout: 10_000 },
     );
     const after = await pinnedState(page);
+    check(
+      how !== "click" || !after.focusMark,
+      `${at}: a focus mark on the running head after a click`,
+    );
     check(
       after.focus === "index-word",
       `${at}: the focus back on ${after.focus}, not the running head`,
@@ -675,7 +692,10 @@ async function stacked(size, label) {
     await openIndex("click", "the names");
     const names = await indexNames(page, "[data-el=stills-dialogs]");
     check(names.length === 60, `the index has ${names.length} names, not 60`);
-    await page.keyboard.press("Escape");
+    await clickWord(
+      page,
+      "[data-el=stills-dialogs] [data-el=ship-index-close]",
+    );
     let tallest = 0;
     let worstOff = 0;
     for (const [k, { id, name }] of names.entries()) {
@@ -730,14 +750,27 @@ async function stacked(size, label) {
         m.h <= s.vh * 0.908 ? Math.abs(m.t - m.b) : 0,
       );
       if (id === "victory") await shot(page, `${label}-card-${id}`);
-      await page.keyboard.press("ArrowDown");
-      await page.keyboard.press("Escape");
+      // Closed by its "Close" after a click; after the keyboard, an arrow
+      // (which reads, and closes nothing), then Escape.
+      if (how === "click")
+        await clickWord(
+          page,
+          "[data-el=stills-dialogs] [data-el=ship-card-close]",
+        );
+      else {
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Escape");
+      }
       await page.waitForFunction(
         () => !document.querySelector("[data-el=stills-dialogs]"),
         null,
         { timeout: 10_000 },
       );
       const after = await stackedState(page);
+      check(
+        how !== "click" || !after.focusMark,
+        `${id}: a focus mark on the running head after a click`,
+      );
       check(
         after.focusWord === String(f.i),
         `${id}: the focus back on ${after.focus} ${after.focusWord}, not its word`,

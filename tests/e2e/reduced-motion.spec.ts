@@ -110,6 +110,21 @@ test("reduced motion shows scene 3's stills with their captions after scene 2's"
   expect(text).toContain("Not one shows her colours yet.");
   expect(text).not.toContain("Click any ship");
 
+  // The index's running head on the review's still alone (B3 part 2).
+  expect(
+    await figures.evaluateAll((els) =>
+      els
+        .filter((el) => el.querySelector("[data-el=stills-index-word]"))
+        .map((el) => el.getAttribute("data-still")),
+    ),
+  ).toEqual(
+    await figures.evaluateAll((els) =>
+      els
+        .map((el) => el.getAttribute("data-still"))
+        .filter((beat) => beat === "review"),
+    ),
+  );
+
   // The closing card after the last still.
   const card = page.getByRole("heading", { name: "To be continued" });
   const last = await figures.nth(beats.length - 1).boundingBox();

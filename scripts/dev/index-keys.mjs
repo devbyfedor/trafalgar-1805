@@ -24,7 +24,8 @@
 // At each size: the index opened by the keyboard; the focus mark drawn on
 // the running head, on a name and on a card's "Close" (`:focus-visible`,
 // the rule it draws, and its pixels against the same word unfocused); the
-// index's leaf and the card's whole in the frame.
+// index's leaf and the card's whole in the frame; outside the review (9.0,
+// 16.9) Tab does not reach the running head.
 // The trees (A11Y): the index's dialog with its three lists and 60 names,
 // the six ships of three shared names told apart; the card's dialog of each
 // of the six, her name, nation and description; the phones' list (390x844,
@@ -60,6 +61,8 @@ const FLEETS_LENGTH = 18;
 const FROM = 10.8;
 /** The review's first screens, where the eight the passes never show are in the frame. */
 const EARLY = 9.7;
+/** Outside the review, before and after it (as index-check.mjs). */
+const OUTSIDE = [9.0, 16.9];
 const UNSEEN = [
   "neptuno",
   "scipion",
@@ -703,6 +706,18 @@ for (const { w, h, scale } of sizes) {
   }
   if ((await place(page)).y !== y0) fail(`${w}x${h}: the scroll moved`);
   console.log(`  ${w}x${h}: the marks and the leaves checked`);
+  // Outside the review the running head is hidden and takes no focus.
+  for (const screen of OUTSIDE) {
+    await toScreen(page, screen);
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.keyboard.press("Tab");
+    const f = await focused(page);
+    if (f.el === "index-word")
+      fail(`${w}x${h}: screen ${screen}: Tab focused the running head`);
+  }
+  console.log(
+    `  ${w}x${h}: outside the review (${OUTSIDE.join(", ")}) Tab does not reach the running head`,
+  );
   // Every one of the 60, and the eight again from the review's first screens.
   if (big && all) {
     for (const [screen, ids] of [

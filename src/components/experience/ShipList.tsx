@@ -1,7 +1,8 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useState } from "react";
+import { useState } from "react";
 import { textItalicFace } from "@/fonts";
+import { DESKTOP_QUERY } from "@/lib/media";
 import { type ListGroup, listGroups } from "@/scenes/03-fleets/cards/list";
 import { CARD_HEADS, type ShipCard } from "@/scenes/03-fleets/cards/model";
 
@@ -18,28 +19,88 @@ import { CARD_HEADS, type ShipCard } from "@/scenes/03-fleets/cards/model";
  *
  * Loaded as its own chunk, and only where the fallback shows (`Fallback.tsx`
  * mounts it once the fallback query matches), so desktop pages load nothing
- * of it; its cards come from a small generated module and the cards' prose
- * (`cards/list.ts`), never from the ships' data module or anything of the
- * chart.
+ * of it: not its code, not its cards (a small generated module and the
+ * cards' prose, `cards/list.ts`, never the ships' data module or anything of
+ * the chart), and not its styles, which are its own stylesheet below, in
+ * its chunk, rather than utilities in the site's shared CSS.
  *
  * Several cards may stand open at once: opening one closes none, so nothing
  * above the tapped name moves under the finger. Folding a card whose name
  * has scrolled out above the screen brings the name back to its top.
  */
 
-/** The leaf's paper and its inks: the desktop card's (`ShipCardLeaf.tsx`). */
-const PAPER = "#eae0ca";
-const INK = "#2a221c";
-const RULE = "#3d3127";
+/*
+ * The leaf's paper and its inks are the desktop card's (`ShipCardLeaf.tsx`:
+ * PAPER #eae0ca, INK #2a221c, RULE #3d3127); the ground around it the page's
+ * deep sea (#1b2529), from the colour the screen above ends in (its sea,
+ * #24363d, under its last scrim, deep sea at 0.8: rgb(29, 40, 45)), so there
+ * is no seam. Text at least 16 CSS px; a name's row at least 48 px tall; on
+ * a tablet (640 px and wider) a step larger, in a measure of its own (the
+ * leaf at most 37rem wide). Tailwind's preflight has already zeroed the
+ * margins, the lists' marks and the buttons' boxes.
+ */
+const CSS = `
+[data-ship-list]{display:block;padding:2rem .75rem 3.5rem;color:#2a221c;background:#1b2529 linear-gradient(to bottom,rgb(29,40,45),rgba(27,37,41,0) 12rem)}
+@media ${DESKTOP_QUERY}{[data-ship-list]{display:none}}
+.sl-leaf{max-width:37rem;margin:0 auto;padding:6px;background:#eae0ca;border:1px solid rgba(61,49,39,.45)}
+.sl-rule{padding:2.5px;border:1.7px solid #3d3127}
+.sl-body{padding:1.75rem 18px 1.5rem;border:.75px solid #3d3127;font-size:17px}
+.sl-it{font-family:var(--font-text-italic-face),var(--font-text);font-style:italic}
+.sl-display{font-family:var(--font-display-face),Georgia,serif;font-weight:500;font-optical-sizing:auto}
+.sl-h2{font-size:32px;line-height:1.06;letter-spacing:-.005em}
+.sl-lede{margin-top:.75rem;line-height:1.4}
+.sl-fleet{margin-top:2.5rem}
+.sl-h3{font-size:26px;line-height:1.1}
+.sl-group{margin-top:1.75rem}
+.sl-h4{padding-bottom:.375rem;font-size:19px;line-height:1.3;border-bottom:1.5px solid #3d3127}
+.sl-ship{border-bottom:1px solid rgba(61,49,39,.35)}
+.sl-name{display:flex;width:100%;min-height:48px;align-items:baseline;gap:.75rem;padding:.625rem 0;text-align:left;font-size:19px;line-height:1.25;cursor:pointer;text-decoration-thickness:.06em;text-underline-offset:.22em}
+.sl-name:focus-visible,.sl-close:focus-visible,.sl-close:hover{outline:none;text-decoration-line:underline}
+.sl-num{width:1.4rem;flex-shrink:0;text-align:right;font-size:16px;opacity:.7;font-variant-numeric:oldstyle-nums}
+.sl-card{padding-bottom:1.25rem}
+.sl-rate{font-size:17px;line-height:1.35}
+.sl-cardrule{margin:.625rem 0;border-top:1px solid #3d3127}
+.sl-lines{line-height:1.4}
+.sl-lines>span{display:block;padding-left:1em;text-indent:-1em}
+.sl-clause{display:inline-block;max-width:100%;padding-left:1em;text-indent:-1em}
+.sl-text{margin-top:.75rem;line-height:1.45;hyphens:manual;text-wrap:pretty}
+.sl-text>*+*{margin-top:.5rem}
+.sl-doubt{font-size:16px;line-height:1.42}
+.sl-end{margin-top:.25rem;text-align:right}
+.sl-close{margin-right:-.5rem;min-height:44px;padding:0 .5rem;font-size:17px;cursor:pointer;text-decoration-thickness:.06em;text-underline-offset:.22em}
+@media (min-width:640px){
+[data-ship-list]{padding:3rem 2rem 5rem}
+.sl-leaf{padding:8px}
+.sl-body{padding:2.5rem 2.25rem 2.25rem;font-size:18px}
+.sl-h2{font-size:40px}
+.sl-fleet{margin-top:3rem}
+.sl-h3{font-size:30px}
+.sl-h4,.sl-name{font-size:20px}
+.sl-card{padding-left:2.2rem}
+.sl-rate,.sl-close{font-size:18px}
+.sl-doubt{font-size:17px}
+}
+`;
 
-const italic: CSSProperties = {
-  fontFamily: "var(--font-text-italic-face), var(--font-text)",
-};
-
-function Head({ children }: { children: ReactNode }) {
+/**
+ * One of the card's lines under her name (her commander, her admiral, her
+ * place), as the desktop leaf sets them: where it is longer than the
+ * measure it turns at a comma, not within a clause ("Flagship of
+ * Vice-Admiral Lord Nelson, / commander-in-chief"), each clause kept whole
+ * unless it is itself longer than the measure; a turned line hangs in by
+ * an em, so it reads as the same line.
+ */
+function Line({ text }: { text: string }) {
+  const clauses = text.split(/(?<=,) /);
   return (
-    <span className="italic" style={italic}>
-      {children}
+    <span>
+      {clauses.map((clause, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: a line's clauses in their order, never reordered
+        <span key={i}>
+          {i > 0 ? " " : null}
+          <span className="sl-clause">{clause}</span>
+        </span>
+      ))}
     </span>
   );
 }
@@ -59,55 +120,43 @@ function Card({
       id={`ship-list-card-${card.id}`}
       data-list-card={card.id}
       aria-labelledby={labelledBy}
-      className="pb-5 sm:pl-[2.2rem]"
+      className="sl-card"
     >
-      <p
-        data-card-row="rate"
-        className="text-[17px] leading-[1.35] italic sm:text-[18px]"
-        style={italic}
-      >
+      <p data-card-row="rate" className="sl-rate sl-it">
         {card.rate}
       </p>
-      <div
-        aria-hidden="true"
-        className="mt-2.5 mb-2.5"
-        style={{ borderTop: `1px solid ${RULE}` }}
-      />
-      <p data-card-row="lines" className="leading-[1.4]">
-        <span className="block">{card.captain}</span>
-        {card.flag ? <span className="block">{card.flag}</span> : null}
-        <span className="block">{card.place}</span>
+      <div aria-hidden="true" className="sl-cardrule" />
+      <p data-card-row="lines" className="sl-lines">
+        <Line text={card.captain} />
+        {card.flag ? <Line text={card.flag} /> : null}
+        <Line text={card.place} />
       </p>
-      <div className="mt-3 space-y-2 leading-[1.45] [hyphens:manual] [text-wrap:pretty]">
+      <div className="sl-text">
         <p data-card-row="battle">
-          <Head>{CARD_HEADS.battle}</Head> {card.battle}
+          <span className="sl-it">{CARD_HEADS.battle}</span> {card.battle}
         </p>
         {card.storm ? (
           <p data-card-row="storm">
-            <Head>{CARD_HEADS.storm}</Head> {card.storm}
+            <span className="sl-it">{CARD_HEADS.storm}</span> {card.storm}
           </p>
         ) : null}
         {card.after ? (
           <p data-card-row="after">
-            <Head>{CARD_HEADS.after}</Head> {card.after}
+            <span className="sl-it">{CARD_HEADS.after}</span> {card.after}
           </p>
         ) : null}
         {card.doubt ? (
-          <p
-            data-card-row="doubt"
-            className="text-[16px] leading-[1.42] sm:text-[17px]"
-          >
-            <Head>{CARD_HEADS.doubt}</Head> {card.doubt}
+          <p data-card-row="doubt" className="sl-doubt">
+            <span className="sl-it">{CARD_HEADS.doubt}</span> {card.doubt}
           </p>
         ) : null}
       </div>
-      <p className="mt-1 text-right">
+      <p className="sl-end">
         <button
           type="button"
           data-card-row="close"
           onClick={onClose}
-          className="-mr-2 min-h-[44px] cursor-pointer border-0 bg-transparent px-2 text-[17px] italic underline-offset-[0.22em] hover:underline focus-visible:underline focus-visible:outline-none sm:text-[18px]"
-          style={{ ...italic, color: INK, textDecorationThickness: "0.06em" }}
+          className="sl-close sl-it"
         >
           {CARD_HEADS.close}
         </button>
@@ -131,43 +180,26 @@ function Column({
 }) {
   const head = `ship-list-group-${index}`;
   return (
-    <div data-list-group={index} className="mt-7">
-      <h4
-        id={head}
-        className="pb-1.5 text-[19px] leading-[1.3] italic sm:text-[20px]"
-        style={{ ...italic, borderBottom: `1.5px solid ${RULE}` }}
-      >
+    <div data-list-group={index} className="sl-group">
+      <h4 id={head} className="sl-h4 sl-it">
         {group.title}
       </h4>
-      <ol aria-labelledby={head} className="m-0 list-none p-0">
+      <ol aria-labelledby={head}>
         {group.cards.map((card, i) => {
           const isOpen = open.has(card.id);
           const name = `ship-list-name-${card.id}`;
           return (
-            <li
-              key={card.id}
-              data-list-ship={card.id}
-              style={{ borderBottom: `1px solid rgba(61, 49, 39, 0.35)` }}
-            >
-              <h5 className="m-0 font-normal">
+            <li key={card.id} data-list-ship={card.id} className="sl-ship">
+              <h5>
                 <button
                   id={name}
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`ship-list-card-${card.id}`}
                   onClick={() => toggle(card.id)}
-                  className="flex min-h-[48px] w-full cursor-pointer items-baseline gap-3 border-0 bg-transparent py-2.5 text-left text-[19px] leading-[1.25] focus-visible:underline focus-visible:outline-none sm:text-[20px]"
-                  style={{
-                    color: INK,
-                    textDecorationThickness: "0.06em",
-                    textUnderlineOffset: "0.22em",
-                  }}
+                  className="sl-name"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="w-[1.4rem] shrink-0 text-right text-[16px] italic opacity-70 [font-variant-numeric:oldstyle-nums]"
-                    style={italic}
-                  >
+                  <span aria-hidden="true" className="sl-num sl-it">
                     {i + 1}
                   </span>
                   <span data-list-name>{card.name}</span>
@@ -229,36 +261,18 @@ export default function ShipList() {
       data-ship-list
       aria-labelledby="ship-list-head"
       lang="en"
-      className={`${textItalicFace.variable} hidden bg-deep-sea px-3 pt-8 pb-14 fallback:block sm:px-8 sm:pt-12 sm:pb-20`}
-      style={{
-        // From the colour the screen above ends in (its sea, #24363d, under
-        // its last scrim, deep sea at 0.8) to the page's deep sea: no seam.
-        backgroundImage:
-          "linear-gradient(to bottom, rgb(29, 40, 45), rgba(27, 37, 41, 0) 12rem)",
-      }}
+      className={textItalicFace.variable}
     >
+      <style>{CSS}</style>
       {/* The leaf: its paper, a hairline at its edge, and a double rule
           within, a thick line and a thin one, as the desktop card's. */}
-      <div
-        className="mx-auto max-w-[37rem] p-[6px] sm:p-[8px]"
-        style={{
-          background: PAPER,
-          color: INK,
-          border: "1px solid rgba(61, 49, 39, 0.45)",
-        }}
-      >
-        <div className="p-[2.5px]" style={{ border: `1.7px solid ${RULE}` }}>
-          <div
-            className="px-[18px] pt-7 pb-6 text-[17px] sm:px-9 sm:pt-10 sm:pb-9 sm:text-[18px]"
-            style={{ border: `0.75px solid ${RULE}` }}
-          >
-            <h2
-              id="ship-list-head"
-              className="font-display font-medium text-[32px] leading-[1.06] tracking-[-0.005em] [font-optical-sizing:auto] sm:text-[40px]"
-            >
+      <div className="sl-leaf">
+        <div className="sl-rule">
+          <div className="sl-body">
+            <h2 id="ship-list-head" className="sl-h2 sl-display">
               The ships of the line
             </h2>
-            <p className="mt-3 leading-[1.4] italic" style={italic}>
+            <p className="sl-lede sl-it">
               Sixty ships, by fleet and column: each British column from its
               leader, the allied line from its van. Touch a name to read her
               card.
@@ -267,12 +281,9 @@ export default function ShipList() {
               <section
                 key={fleet}
                 aria-labelledby={`ship-list-fleet-${f}`}
-                className="mt-10 sm:mt-12"
+                className="sl-fleet"
               >
-                <h3
-                  id={`ship-list-fleet-${f}`}
-                  className="font-display font-medium text-[26px] leading-[1.1] [font-optical-sizing:auto] sm:text-[30px]"
-                >
+                <h3 id={`ship-list-fleet-${f}`} className="sl-h3 sl-display">
                   {fleet}
                 </h3>
                 {columns.map(([group, i]) => (

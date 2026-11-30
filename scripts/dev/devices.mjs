@@ -10,7 +10,12 @@
 // `npx playwright install webkit`), else Chromium. Each case prints one
 // line: the mode, the frames' luminance (mean and spread, 0-255: a black
 // screen has both near 0), whether the page reached its end, page errors
-// and foreign requests; screenshots go to out-dir (.claude/devices).
+// and foreign requests; screenshots go to out-dir (.claude/devices). On the
+// fallback the page scrolls through the list of the ships under the screen
+// (B3 part 1) to its end, and the line says how many names it has, whether
+// a tap opens a card that reads, its smallest text and shortest row, any
+// sideways scroll, and whether anything of the chart loaded (by the
+// requests' paths and by marker strings in every script fetched).
 
 import { mkdirSync } from "node:fs";
 import path from "node:path";
@@ -72,6 +77,18 @@ async function frameStats(buffer) {
   return { mean: Math.round(mean), spread: Math.round(spread) };
 }
 
+/**
+ * Strings found only in what a phone must not load: three.js, the chart
+ * engine, scene 3's director, the ships' data module (as
+ * scripts/dev/phones-weight.mjs and tests/e2e/fallback.spec.ts).
+ */
+const CHART_MARKERS = [
+  ["three.js", "isWebGLRenderer"],
+  ["the chart engine", "half-float render targets are not supported"],
+  ["scene 3's director", "scene 3: no ship"],
+  ["the ships' data module", "Dictionnaire des capitaines de vaisseau"],
+];
+
 const origin = new URL(base).origin;
 const rows = [];
 for (const c of CASES) {
@@ -100,6 +117,19 @@ for (const c of CASES) {
     const u = r.url();
     if (!u.startsWith(origin) && !/^(data|blob):/.test(u)) foreign.push(u);
   });
+  const requested = [];
+  const scripts = [];
+  page.on("request", (r) => requested.push(r.url()));
+  page.on("response", (r) => {
+    if (r.request().resourceType() === "script")
+      scripts.push(
+        r
+          .text()
+          .then((body) => ({ url: r.url(), body }))
+          .catch(() => ({ url: r.url(), body: "" })),
+      );
+  });
+  let list = "";
   const shots = [];
   const shoot = async (label) => {
     const buffer = await page.screenshot();
@@ -154,14 +184,79 @@ for (const c of CASES) {
           ) < 4,
       );
     } else {
-      // One screen: it must fit and stay put; a scroll changes nothing
-      // (by script: mobile WebKit takes no wheel).
-      await page.evaluate(() => window.scrollBy(0, 2000));
-      await page.waitForTimeout(800);
-      await shoot("after-scroll");
-      reachedEnd = await page.evaluate(
-        () => document.documentElement.scrollHeight - innerHeight < 4,
+      // The screen, then the list of the ships under it (B3 part 1): down
+      // through the list to its end (by script: mobile WebKit takes no
+      // wheel), a card opened by a tap, and what a phone must not get.
+      await page
+        .locator("[data-ship-list]")
+        .waitFor({ timeout: 60_000 })
+        .catch(() => {});
+      const max = await page.evaluate(
+        () => document.documentElement.scrollHeight - innerHeight,
       );
+      for (const f of [0.25, 0.5, 0.75, 1]) {
+        await page.evaluate((y) => window.scrollTo(0, y), f * max);
+        await page.waitForTimeout(500);
+        await shoot(`list-${Math.round(f * 100)}`);
+      }
+      reachedEnd = await page.evaluate(
+        () =>
+          Math.abs(
+            scrollY - (document.documentElement.scrollHeight - innerHeight),
+          ) < 4,
+      );
+      const names = page.locator("[data-ship-list] button[aria-expanded]");
+      const count = await names.count();
+      let card = "no card";
+      if (count) {
+        const first = names.first();
+        await first.scrollIntoViewIfNeeded();
+        await first.tap();
+        const shown = page.locator("[data-list-card]").first();
+        await shown.waitFor({ timeout: 10_000 }).catch(() => {});
+        const text = (await shown.innerText().catch(() => "")).trim();
+        card =
+          text.includes("The battle.") && text.includes("Close")
+            ? `a tap opens her card (${text.split(/\s+/).length} words)`
+            : "A TAP OPENS NO CARD";
+        await page.waitForTimeout(400);
+        await shoot("card");
+      }
+      const read = await page.evaluate(() => {
+        const root = document.querySelector("[data-ship-list]");
+        let least = Number.POSITIVE_INFINITY;
+        if (root) {
+          const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode())
+            if (n.textContent?.trim() && n.parentElement)
+              least = Math.min(
+                least,
+                Number.parseFloat(getComputedStyle(n.parentElement).fontSize),
+              );
+        }
+        const rows = [
+          ...document.querySelectorAll(
+            "[data-ship-list] button[aria-expanded]",
+          ),
+        ].map((b) => b.getBoundingClientRect().height);
+        return {
+          least,
+          row: rows.length ? Math.min(...rows) : 0,
+          sideways: document.documentElement.scrollWidth - innerWidth,
+        };
+      });
+      const bodies = await Promise.all(scripts);
+      const chart = [
+        ...requested.filter((u) =>
+          ["/chart/", "/stills/", "/fonts/3d/"].some((p) => u.includes(p)),
+        ),
+        ...bodies.flatMap(({ url, body }) =>
+          CHART_MARKERS.filter(([, m]) => body.includes(m)).map(
+            ([what]) => `${what} in ${url}`,
+          ),
+        ),
+      ];
+      list = `; the list: ${count} names, ${card}, smallest text ${read.least} px, shortest row ${read.row.toFixed(1)} px, ${read.sideways > 0 ? `SIDEWAYS SCROLL ${read.sideways} px` : "no sideways scroll"}, ${chart.length ? `CHART LOADED: ${chart.join(" ")}` : `nothing of the chart (${requested.length} requests, ${bodies.length} scripts read)`}`;
     }
   } catch (e) {
     errors.push(`run: ${e.message.split("\n")[0]}`);
@@ -169,7 +264,7 @@ for (const c of CASES) {
   await browser.close();
   const dark = shots.filter((s) => s.mean < 12 && s.spread < 8);
   rows.push(
-    `${c.name}: ${mode}; frames ${shots.map((s) => `${s.label} ${s.mean}/${s.spread}`).join(", ")}; ${dark.length ? `BLACK: ${dark.map((s) => s.label).join(", ")}` : "none black"}; ${reachedEnd ? "reaches its end" : "DOES NOT REACH ITS END"}; ${errors.length ? `ERRORS: ${errors.join(" | ")}` : "no errors"}; ${foreign.length ? `FOREIGN: ${foreign.join(" ")}` : "same origin only"}`,
+    `${c.name}: ${mode}; frames ${shots.map((s) => `${s.label} ${s.mean}/${s.spread}`).join(", ")}; ${dark.length ? `BLACK: ${dark.map((s) => s.label).join(", ")}` : "none black"}; ${reachedEnd ? "reaches its end" : "DOES NOT REACH ITS END"}${list}; ${errors.length ? `ERRORS: ${errors.join(" | ")}` : "no errors"}; ${foreign.length ? `FOREIGN: ${foreign.join(" ")}` : "same origin only"}`,
   );
   console.log(rows.at(-1));
 }

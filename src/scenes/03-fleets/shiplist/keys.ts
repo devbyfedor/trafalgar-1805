@@ -1,0 +1,133 @@
+/**
+ * The keyboard in the index's leaf and in a ship's card (stage B, B3 part 2;
+ * the owner's order of 30 November 2026; docs/decisions.md, "B3 part 2"):
+ * one model wherever they open, over the chart and over the stills (both of
+ * the stills' modes).
+ *
+ * - Tab and Shift+Tab go round the open leaf's own words (its buttons) and
+ *   never out of it while it is open.
+ * - In the index: the up and down arrows go from name to name in the order
+ *   of its lists (a column's last name, then the next column's first); the
+ *   left and right arrows to the name nearest in height in the column beside;
+ *   Home and End to its first name and its last.
+ * - The keys that scroll a page (SCROLL_KEYS) never close a leaf, and while
+ *   one is open they scroll nothing: a reader reads an open card with them
+ *   (B2 part 5's item in docs/backlog.md). Escape closes it; the space bar on
+ *   a word presses it, as on any button.
+ * - The focus as a leaf opens: the index's on the name last picked from it,
+ *   else on its first; a card's on its "Close" (her text is the dialog's
+ *   description, read with it). So the focus is on a word that shows it.
+ *   As a leaf closes, the focus goes back where it was before it opened (for
+ *   a card opened from the index, the word that opened the index).
+ */
+
+/** The keys that scroll a page. */
+export const SCROLL_KEYS: ReadonlySet<string> = new Set([
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+  " ",
+]);
+
+/** The index's names (`ShipIndexLeaf.tsx`). */
+const NAMES = "[data-el=ship-index-name]";
+
+const focus = (el: HTMLElement | null | undefined): boolean => {
+  if (!el) return false;
+  el.focus({ preventScroll: true });
+  return true;
+};
+
+/** Tab (or Shift+Tab, `back`) within an open leaf: round its words. */
+export function leafTab(leaf: HTMLElement, back: boolean): void {
+  const all = Array.from(leaf.querySelectorAll<HTMLElement>("button"));
+  if (!all.length) return;
+  const at = all.indexOf(document.activeElement as HTMLElement);
+  const next =
+    at < 0
+      ? back
+        ? all.length - 1
+        : 0
+      : (at + (back ? all.length - 1 : 1)) % all.length;
+  focus(all[next]);
+}
+
+/**
+ * The name in the column beside the `at`th, to the right or the left: of
+ * the column nearest that way (a column's names share their left edge), the
+ * one nearest in height; `at` itself where there is none.
+ */
+function beside(names: HTMLElement[], at: number, right: boolean): number {
+  const here = names[at]?.getBoundingClientRect();
+  if (!here) return at;
+  const middle = (here.top + here.bottom) / 2;
+  let best = at;
+  let bestX = Number.POSITIVE_INFINITY;
+  let bestY = Number.POSITIVE_INFINITY;
+  for (let i = 0; i < names.length; i++) {
+    const r = names[i]?.getBoundingClientRect();
+    if (!r) continue;
+    const dx = right ? r.left - here.left : here.left - r.left;
+    // (Its own column, or the other way.)
+    if (dx <= here.height / 2) continue;
+    const dy = Math.abs((r.top + r.bottom) / 2 - middle);
+    if (dx < bestX - 1 || (Math.abs(dx - bestX) <= 1 && dy < bestY)) {
+      best = i;
+      bestX = Math.min(bestX, dx);
+      bestY = dy;
+    }
+  }
+  return best;
+}
+
+/**
+ * An arrow, Home or End with the index's leaf open: the focus to the name
+ * it asks for. True when the key is the index's (the caller then prevents
+ * the page's own use of it); false for any other key.
+ */
+export function indexKey(leaf: HTMLElement, key: string): boolean {
+  const names = Array.from(leaf.querySelectorAll<HTMLElement>(NAMES));
+  if (!names.length) return false;
+  const at = names.indexOf(document.activeElement as HTMLElement);
+  const last = names.length - 1;
+  switch (key) {
+    case "ArrowDown":
+      focus(names[at < 0 ? 0 : Math.min(last, at + 1)]);
+      return true;
+    case "ArrowUp":
+      focus(names[at < 0 ? last : Math.max(0, at - 1)]);
+      return true;
+    case "Home":
+      focus(names[0]);
+      return true;
+    case "End":
+      focus(names[last]);
+      return true;
+    case "ArrowLeft":
+    case "ArrowRight":
+      focus(names[at < 0 ? 0 : beside(names, at, key === "ArrowRight")]);
+      return true;
+    default:
+      return false;
+  }
+}
+
+/** As the index opens: the focus on the name last picked from it (her id), else on its first name. */
+export function focusIndex(leaf: HTMLElement, last: string | null): void {
+  const picked = last
+    ? leaf.querySelector<HTMLElement>(`${NAMES}[data-ship="${last}"]`)
+    : null;
+  if (!focus(picked) && !focus(leaf.querySelector<HTMLElement>(NAMES)))
+    focus(leaf);
+}
+
+/** As a ship's card opens: the focus on its "Close". */
+export function focusCard(leaf: HTMLElement): void {
+  if (!focus(leaf.querySelector<HTMLElement>("[data-el=ship-card-close]")))
+    focus(leaf);
+}

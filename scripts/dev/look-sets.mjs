@@ -11,6 +11,15 @@
 // takes are to each other (in pixels, and inside the box of main's own
 // differences, NOISE_MARGIN device px about it). Exit 1 if a point does not;
 // 2 if the takes share no point (nothing compared). Development only.
+// LAST=<p>: the points beyond p are scene 2's last stretch (the night's
+// lanterns settle a pixel apart from take to take on one build, hundreds of
+// pixels in the band of the ships: A5): listed with their numbers, not held
+// (the merge condition's "outside its last stretch").
+// STRAY_PX=<n>: a branch take that differs from its nearest main take in at
+// most n pixels in all holds, and is listed as such: a stray pixel or two of
+// a shot (B5 part 1: one build shot seven times at one point gave five
+// frames the same to the pixel, one with one pixel a level off and one with
+// one pixel of the frame's last column 57 levels off). 0 without it.
 //   node scripts/dev/look-sets.mjs <main-dirs, comma> <branch-dirs, comma>
 import { readdir } from "node:fs/promises";
 import path from "node:path";
@@ -24,6 +33,11 @@ if (!mainArg || !branchArg) {
   process.exit(2);
 }
 const margin = Number(process.env.NOISE_MARGIN ?? 8);
+const last = process.env.LAST
+  ? Number(process.env.LAST)
+  : Number.POSITIVE_INFINITY;
+const stray = Number(process.env.STRAY_PX ?? 0);
+const pOf = (file) => Number(file.match(/-p([\d.]+)\.png$/)?.[1] ?? Number.NaN);
 const mains = mainArg.split(",");
 const branches = branchArg.split(",");
 const names = async (d) =>
@@ -95,6 +109,10 @@ const outside = (a, b, box) => {
 };
 const fmtBox = (b) => (b ? `x ${b[0]}..${b[2]}, y ${b[1]}..${b[3]}` : "-");
 let failed = 0;
+let judged = 0;
+let beyond = 0;
+let beyondOut = 0;
+let strays = 0;
 console.log(
   `main's takes: ${mains.join(", ")}; the branch's: ${branches.join(", ")}; ${shared.length} points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, ${margin} px about it)`,
 );
@@ -129,18 +147,30 @@ for (const f of shared) {
       if (!best || r.n < best.r.n) best = { i, r };
     }
     const out = best.r.n ? outside(b[k], m[best.i], spreadBox) : 0;
-    const holds = best.r.n === 0 || (best.r.n <= spread && out === 0);
+    const within = best.r.n === 0 || (best.r.n <= spread && out === 0);
+    const aStray = !within && best.r.n <= stray;
+    const holds = within || aStray;
+    if (aStray) strays++;
     if (!holds) ok = false;
     verdicts.push(
-      `b${k + 1}: nearest m${best.i + 1}, ${best.r.n} px (${best.r.n8} by more than 8, at most ${best.r.worst} levels; ${fmtBox(best.r.box)}), outside main's own box ${out}${holds ? "" : "  OUTSIDE"}`,
+      `b${k + 1}: nearest m${best.i + 1}, ${best.r.n} px (${best.r.n8} by more than 8, at most ${best.r.worst} levels; ${fmtBox(best.r.box)}), outside main's own box ${out}${holds ? (aStray ? "  (held: stray pixels)" : "") : "  OUTSIDE"}`,
     );
   }
-  if (!ok) failed++;
+  // (The last stretch: its numbers, not held.)
+  const inLast = pOf(f) > last + 1e-9;
+  if (inLast) {
+    beyond++;
+    if (!ok) beyondOut++;
+  } else {
+    judged++;
+    if (!ok) failed++;
+  }
   console.log(
-    `${f.replace(/\.png$/, "")}: main's own ${pairs.join(", ")} (box ${fmtBox(spreadBox)}) | ${verdicts.join(" | ")}${ok ? "" : "  <- does not hold"}`,
+    `${f.replace(/\.png$/, "")}: main's own ${pairs.join(", ")} (box ${fmtBox(spreadBox)}) | ${verdicts.join(" | ")}${ok ? "" : inLast ? "  <- outside (the last stretch: a number)" : "  <- does not hold"}`,
   );
 }
 console.log(
-  `\n${shared.length} points, ${failed} where a branch take is outside main's own spread`,
+  `\n${judged} points held to main's own spread, ${failed} where a branch take is outside it${stray ? `; ${strays} takes held as stray pixels (at most ${stray} px in all)` : ""}${beyond ? `; ${beyond} points of the last stretch (p over ${last}) not held, ${beyondOut} of them outside (numbers)` : ""}`,
 );
-process.exit(failed ? 1 : 0);
+// (Nothing held is not "every point holds".)
+process.exit(failed ? 1 : judged ? 0 : 2);

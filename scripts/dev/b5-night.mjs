@@ -56,7 +56,12 @@
 //     against main's, frame by frame on the held clock, 0 differ; [look]
 //     scene 2's frames, two takes, each a take of main's to the pixel or
 //     within main's own spread (look-sets.mjs), the chart alone and with its
-//     text; [join] the join 0 px (fleets-check.mjs join).
+//     text; the fleets' labels out of these frames (their states hang on the
+//     real clock and scatter between takes of one build: the trace holds
+//     them), a take's few stray pixels listed and let be, and the points of
+//     scene 2's last stretch (p over 0.92, the night's lanterns) numbers, as
+//     the merge condition has it; [join] the join 0 px (fleets-check.mjs
+//     join).
 //  6. [glyphs] scene 2: no ink on land, no glyph on another (glyph-clash.mjs)
 //     and no jerk (glyph-motion.mjs) at the four sizes.
 //  7. [labels] the fleets' labels on a reader's scroll, 300 and 800 px/s both
@@ -402,15 +407,17 @@ if (
   process.exit(2);
 }
 const sizeEnv = (z) => ({ BASE, W: z.w, H: z.h, S: z.s });
-// (The trial's pass: a stretch of the review, so the chain is tried in
-// minutes; its numbers are not counted anyway.)
+// (The trial's pass: half the scene, so the chain is tried in minutes; its
+// numbers are not counted anyway. Not shorter: over a short way the wheel
+// does not carry 800 px/s and pass-measure.mjs refuses the pass, its own
+// rule of 97 % scrolled when the last turn is sent.)
 const passEnv = (z) => ({
   ...sizeEnv(z),
   PAGE: "/",
   EXTRA: "&morning=scene",
   MODE: "scroll",
-  FROM: TRIAL ? "0.55" : "-0.03",
-  TO: TRIAL ? "0.72" : "0.99",
+  FROM: TRIAL ? "0.30" : "-0.03",
+  TO: TRIAL ? "0.80" : "0.99",
   ALLOW_NO_CELL: "1",
   GPU_WINDOW: "both",
 });
@@ -471,6 +478,10 @@ const lookTake = (dir, file) => {
         BASE,
         REF: "1",
         PAGES: "road",
+        // (The fleets' labels out of the frames: fresh takes of one build
+        // scatter over their states, which hang on the real clock; the
+        // trace holds their every decision and drawing on a held clock.)
+        LABELS: "0",
         ...(kind === "text" ? { TEXT: "1" } : {}),
         ...(TRIAL
           ? { SIZES: "1280x720@1.5", P: "0.2,0.56,0.9" }
@@ -488,6 +499,12 @@ const lookTake = (dir, file) => {
 };
 const MAIN_TAKES = TRIAL ? 2 : 4;
 const BRANCH_TAKES = TRIAL ? 1 : 2;
+// Scene 2's last stretch, whose frames are numbers (the night's lanterns
+// settle a pixel apart from take to take on one build: A5; the merge
+// condition's "outside its last stretch"), and the stray pixels of a shot a
+// take may differ by and still hold (look-sets.mjs, STRAY_PX).
+const LOOK_LAST = "0.92";
+const LOOK_STRAY = "4";
 
 /** Main checked out, built, served and confirmed; `jobs` run on its build; then back to the branch, whatever happened. */
 const onMain = async (name, jobs) => {
@@ -953,7 +970,7 @@ if (wanted("look")) {
         join(root, "scripts", "dev", "look-sets.mjs"),
         [mains.join(","), mine.join(",")],
         file,
-        {},
+        { LAST: LOOK_LAST, STRAY_PX: LOOK_STRAY },
         30,
       );
       code = code === 0 ? 0 : code === 1 ? 1 : 2;
@@ -971,7 +988,7 @@ if (wanted("look")) {
   record(
     "look",
     header(
-      `scene 2's frames against main's (scripts/dev/look-diff.mjs REF=1 takes by the branch's tool on both builds, scene 2 at p 0 to 1 ${TRIAL ? "at three points at 1280x720" : "every 0.02 at 1280x720 at 1.5 and every 0.1 at the other three sizes"}; ${MAIN_TAKES} takes of main's build, ${BRANCH_TAKES} of the branch's; scripts/dev/look-sets.mjs: a point holds if each branch take is a take of main's to the pixel, or within main's own spread, in pixels and inside the box of main's own differences). ${mainLine}`,
+      `scene 2's frames against main's (scripts/dev/look-diff.mjs REF=1 takes by the branch's tool on both builds, scene 2 at p 0 to 1 ${TRIAL ? "at three points at 1280x720" : "every 0.02 at 1280x720 at 1.5 and every 0.1 at the other three sizes"}; ${MAIN_TAKES} takes of main's build, ${BRANCH_TAKES} of the branch's; the fleets' labels out of the frames, LABELS=0: their states hang on the real clock and scatter from take to take of one build, and the trace holds their every decision and drawing instead; scripts/dev/look-sets.mjs: a point holds if each branch take is a take of main's to the pixel, or within main's own spread, in pixels and inside the box of main's own differences, or differs from its nearest main take in at most ${LOOK_STRAY} stray pixels in all, listed; the points of scene 2's last stretch, p over ${LOOK_LAST}, are numbers, not held: the merge condition's "outside its last stretch"). ${mainLine}`,
     ),
     parts,
   );
@@ -980,7 +997,7 @@ if (wanted("look")) {
     TRIAL ? LAPTOP.name : "the four sizes",
     worst,
     parts
-      .map(([, body]) => (body.match(/^\d+ points, .*$/m) ?? [""])[0])
+      .map(([, body]) => (body.match(/^\d+ points held .*$/m) ?? [""])[0])
       .filter(Boolean)
       .join("; "),
   );

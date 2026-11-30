@@ -12,7 +12,7 @@
 //   public/stills/scene-03/, contact-sheet.png.
 // Needs a server with the production build (BASE, http://127.0.0.1:4183);
 // confirm it with served.mjs first. SIZES as WxH@scale, comma separated
-// (1280x720@1.5 and 1920x1080@1); the folder by default
+// (by default the owner's 1280x720@1.5 alone); the folder by default
 // docs/screenshots/scene-03/stage-b/stills. Checks as it goes (exit 1):
 // every still loaded, and in the pinned stage the beat's still whole under
 // its caption.
@@ -23,13 +23,11 @@ import sharp from "sharp";
 
 const base = process.env.BASE ?? "http://127.0.0.1:4183";
 const dir = process.argv[2] ?? "docs/screenshots/scene-03/stage-b/stills";
-const sizes = (process.env.SIZES ?? "1280x720@1.5,1920x1080@1")
-  .split(",")
-  .map((s) => {
-    const m = s.match(/^(\d+)x(\d+)(?:@([\d.]+))?$/);
-    if (!m) throw new Error(`a size is WxH@scale, not "${s}"`);
-    return { w: Number(m[1]), h: Number(m[2]), scale: Number(m[3] ?? 1) };
-  });
+const sizes = (process.env.SIZES ?? "1280x720@1.5").split(",").map((s) => {
+  const m = s.match(/^(\d+)x(\d+)(?:@([\d.]+))?$/);
+  if (!m) throw new Error(`a size is WxH@scale, not "${s}"`);
+  return { w: Number(m[1]), h: Number(m[2]), scale: Number(m[3] ?? 1) };
+});
 const BEATS = ["dawn", "columns", "wear", "plan", "review", "approach"];
 /** The pinned stage's frames: the beat, a screen of scene 3's scroll where its caption is whole, the caption. */
 const STAGE = [

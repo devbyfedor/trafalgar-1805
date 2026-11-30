@@ -96,9 +96,16 @@ const FLEETS_FRAMES: readonly [beat: string, screens: number][] = [
   // flags in theirs: the Victory under her hoist, the frigates, the combined
   // fleet's line on the horizon, the sun up.
   ["dawn", 3.15],
-  // From astern of the Victory under Nelson's hoist for the course east
-  // (up from 3.29 to 3.94), about 6.55.
-  ["columns", 3.75],
+  // The weather column drawing out toward the enemy, about 7.25: the
+  // Victory, the Agamemnon, the Téméraire and the Neptune as drawings
+  // spread across the frame under all sail, the combined fleet's whole
+  // line on the horizon, the sun just out of the frame. (At 3.75, under
+  // Nelson's hoist for the course east, the still was all but the dawn's:
+  // the Victory under a hoist against the sunrise; the dawn's caption has
+  // the signals, the columns' the fleet drawing out. The two bodies cannot
+  // be told apart from here at any screen of the beat: the lee column is
+  // a few specks ahead.)
+  ["columns", 4.8],
   // From the height over the combined fleet as it wears (8.15 to 8.45), the
   // signal to wear still up on the Bucentaure (6.00 to 6.24), about 8.20.
   ["wear", 6.2],

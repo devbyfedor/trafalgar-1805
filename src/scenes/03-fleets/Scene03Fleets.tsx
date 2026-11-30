@@ -23,6 +23,7 @@ import type { FleetsDirector } from "./director";
 import type { FleetsHooks } from "./hooks";
 import { type ShipIndex, shipIndex } from "./shiplist/controller";
 import type { IndexGroup } from "./shiplist/entries";
+import { focusCard } from "./shiplist/keys";
 import { CaptionText, IndexMarginWord } from "./shiplist/openers";
 import { ShipIndexLeaf } from "./shiplist/ShipIndexLeaf";
 
@@ -48,10 +49,13 @@ import { ShipIndexLeaf } from "./shiplist/ShipIndexLeaf";
  * its stills and keeps its pin's tail, and this scene's text runs by the
  * scroll as with the chart, over this scene's own stills in scene 2's stage
  * (stage B, B3 part 1; `layers/FleetsStills.tsx`; `toStills` below): its
- * `data-mode` is then "stills", the cards' hint and the index's word are
- * hidden (globals.css) and nothing of the director loads. With reduced
- * motion this effect does nothing: the scene is its stills stacked with
- * their captions (`Scene03.tsx`). On the fallback screen there is nothing of
+ * `data-mode` is then "stills", the cards' hint is hidden (globals.css) and
+ * nothing of the director loads; the index's running head and its leaf
+ * stand there as with the chart, and a name opens her card at once in the
+ * frame's middle, without the camera (B3 part 2). With reduced motion this
+ * effect does nothing: the scene is its stills stacked with their captions
+ * (`Scene03.tsx`), the index and the cards opened from the review's stills
+ * (`shiplist/StillsIndex.tsx`). On the fallback screen there is nothing of
  * the scene; the ships' list stands there (`components/experience/
  * ShipList.tsx`). Only where this scene's own code fails to load does scene
  * 2's pin end with its own story, the closing card following scene 2's last
@@ -114,6 +118,16 @@ const LEAF_STILL_PX = 0.25;
  */
 const GROUND_BACK = 0.4 / 0.9;
 const GROUND_IN = 0.35 / 0.9;
+/**
+ * Over the stills (no WebGL, or the chart's context lost for good; B3 part
+ * 2): a card's leaf in and out, s (as the chart's: `placeLeaf`, `closeLeaf`);
+ * the scene's text back as it goes, s; and how long the wheel must be still
+ * after it has closed before the scroll is let go, s (as the index's).
+ */
+const STILL_LEAF_IN = 0.35;
+const STILL_LEAF_OUT = 0.2;
+const STILL_GROUND_IN = 0.35;
+const STILL_RELEASE_S = 0.4;
 /** The keys that scroll a page: while a card is open each closes it, as a turn of the wheel does, and scrolls nothing. */
 const SCROLL_KEYS = new Set([
   "ArrowUp",
@@ -461,6 +475,11 @@ export function Scene03Fleets() {
           // camera is back in the scroll's view: where the page stood, and
           // where the keyboard's focus was (given back as the card closes).
           let held: { y: number; focus: Element | null } | null = null;
+          // Over the stills (`toStills`): the index and the cards open as
+          // with the chart, without the camera (small functions of their
+          // own below, entered at the top of the chart's).
+          let stills = false;
+          let stillRelease: gsap.core.Tween | null = null;
           const shipBox = [0, 0, 0, 0];
           // (Declared below: the scene's own text measured for the plan's lettering.)
           let remeasure = () => {};
@@ -480,6 +499,7 @@ export function Scene03Fleets() {
             if (event.cancelable) event.preventDefault();
             event.stopPropagation();
             if (opened) closeLeaf();
+            else if (stillRelease) letGoStill();
             else index.wheel();
           };
           // The page moved all the same (its scroll bar dragged): the reader's
@@ -523,6 +543,7 @@ export function Scene03Fleets() {
             leaf: () => indexLeaf.current,
             setListed,
             canOpen: () => {
+              if (stills) return stillsCanOpen();
               if (!director?.active || held || opened) return false;
               const s = roadHandoff.screens;
               return s >= CARD_CLICKS[0] && s <= CARD_CLICKS[1];
@@ -538,7 +559,156 @@ export function Scene03Fleets() {
           });
           indexer.current = index;
           index.refresh();
+          // Over the stills: may the index open (the review's screens,
+          // nothing held), and the scroll let go once the wheel has been
+          // still after a card has closed (as the index's `letGoLater`).
+          const stillsCanOpen = () => {
+            if (held || opened) return false;
+            const s = roadHandoff.screens;
+            return s >= CARD_CLICKS[0] && s <= CARD_CLICKS[1];
+          };
+          const letGoStill = () => {
+            stillRelease?.kill();
+            stillRelease = gsap.delayedCall(STILL_RELEASE_S, () => {
+              stillRelease = null;
+              if (!opened && !index.isOpen()) letGo();
+            });
+          };
+          // Her card over the stills: at once, no camera (there is none); her
+          // leaf laid in the frame's middle (`placeStillLeaf`), the scene's
+          // text out under it by the `ground` share, as with the chart.
+          const openStillLeaf = (which: ShipCard) => {
+            if (opened?.id === which.id) return true;
+            stillRelease?.kill();
+            stillRelease = null;
+            hold();
+            opened = {
+              id: which.id,
+              index: -1,
+              panPx: 0,
+              aimed: true,
+              placed: false,
+              waited: 0,
+              turns: 0,
+              box: [Number.NaN, Number.NaN, Number.NaN, Number.NaN],
+              steady: 0,
+              leaf: [0, 0, 0, 0],
+            };
+            const leafEl = leaf.current;
+            if (leafEl) {
+              gsap.killTweensOf(leafEl);
+              leafEl.style.opacity = "0";
+            }
+            setCarded(which);
+            gsap.to(ground, {
+              shown: 0,
+              duration: 0.3,
+              ease: "sine.inOut",
+              overwrite: true,
+              onUpdate: setGround,
+            });
+            return true;
+          };
+          const closeStillLeaf = (atOnce: boolean) => {
+            if (!opened) return;
+            opened = null;
+            const leafEl = leaf.current;
+            // The keyboard's focus back where it was before the card (for
+            // one opened from the index, the word that opened the index).
+            if (leafEl?.contains(document.activeElement)) {
+              const was = held?.focus;
+              if (
+                was instanceof HTMLElement &&
+                was.isConnected &&
+                was !== document.body
+              )
+                was.focus({ preventScroll: true });
+              else (document.activeElement as HTMLElement | null)?.blur?.();
+            }
+            if (leafEl)
+              gsap.to(leafEl, {
+                opacity: 0,
+                duration: atOnce ? 0 : STILL_LEAF_OUT,
+                ease: "sine.in",
+                overwrite: true,
+                onComplete: () => {
+                  if (!opened) setCarded(null);
+                },
+              });
+            else setCarded(null);
+            gsap.to(ground, {
+              shown: 1,
+              duration: STILL_GROUND_IN,
+              delay: atOnce ? 0 : STILL_LEAF_OUT / 2,
+              ease: "sine.inOut",
+              overwrite: true,
+              onUpdate: setGround,
+            });
+            if (atOnce) {
+              stillRelease?.kill();
+              stillRelease = null;
+            } else letGoStill();
+          };
+          // Her leaf laid once it is rendered: in the frame's middle, centred
+          // both ways within the frame's margins; then in, and the focus.
+          const placeStillLeaf = () => {
+            const o = opened;
+            const leafEl = leaf.current;
+            if (!o || o.placed || !leafEl) return;
+            if (leafEl.getAttribute("data-ship") !== o.id) return;
+            const W = el.clientWidth;
+            const H = el.clientHeight;
+            const cw = leafEl.offsetWidth;
+            const ch = leafEl.offsetHeight;
+            if (!(cw > 0 && ch > 0)) return;
+            const margin = Math.max(16, 0.046 * H);
+            const dpr = window.devicePixelRatio || 1;
+            const snap = (v: number) => Math.round(v * dpr) / dpr;
+            const left = snap(
+              Math.max(margin, Math.min(W - margin - cw, (W - cw) / 2)),
+            );
+            const top = snap(
+              Math.max(margin, Math.min(H - margin - ch, (H - ch) / 2)),
+            );
+            leafEl.style.left = `${left}px`;
+            leafEl.style.top = `${top}px`;
+            o.leaf[0] = left;
+            o.leaf[1] = top;
+            o.leaf[2] = left + cw;
+            o.leaf[3] = top + ch;
+            o.placed = true;
+            gsap.to(leafEl, {
+              opacity: 1,
+              duration: STILL_LEAF_IN,
+              ease: "sine.out",
+              overwrite: true,
+            });
+            focusCard(leafEl);
+          };
+          // Her card by her id over the stills: from the cards' own list.
+          const openStillById = async (id: string) => {
+            if (!cards) {
+              const { shipCards } = await import("./cards/card");
+              cards = new Map(shipCards().map((card) => [card.id, card]));
+            }
+            const which = cards.get(id);
+            if (!which || cancelled || !stills) return false;
+            return openStillLeaf(which);
+          };
+          // A click over the stills: on nothing of the leaves' own, it
+          // closes the one open.
+          const onStillsClick = (event: MouseEvent) => {
+            if (event.button !== 0 || event.defaultPrevented) return;
+            const target =
+              event.target instanceof Element ? event.target : null;
+            if (target && leaf.current?.contains(target)) return;
+            if (target && index.contains(target)) return;
+            if (target?.closest("a, button, input, select, textarea")) return;
+            if (opened) closeLeaf();
+            else if (index.isOpen()) index.close();
+          };
           const openLeaf = (which: ShipCard, index: number) => {
+            if (stills) return openStillLeaf(which);
             if (!director) return false;
             if (opened?.id === which.id) return true;
             const panPx = leafRoom() / 2;
@@ -587,6 +757,7 @@ export function Scene03Fleets() {
           };
           /** `atOnce`: without the camera's glide back (the scene goes, or no longer draws its own frames). */
           const closeLeaf = (atOnce = false) => {
+            if (stills) return closeStillLeaf(atOnce);
             if (!opened) {
               if (atOnce) director?.closeCard(true);
               return;
@@ -631,6 +802,7 @@ export function Scene03Fleets() {
           };
           closer.current = closeLeaf;
           const placeLeaf = () => {
+            if (stills) return placeStillLeaf();
             const o = opened;
             const leafEl = leaf.current;
             if (!o || o.placed || !leafEl || !director) return;
@@ -768,6 +940,7 @@ export function Scene03Fleets() {
             return director.shipAt(clientX, clientY);
           };
           const onClick = (event: MouseEvent) => {
+            if (stills) return onStillsClick(event);
             if (event.button !== 0 || event.defaultPrevented || !director)
               return;
             const target =
@@ -847,6 +1020,13 @@ export function Scene03Fleets() {
           // from its pin: its line does not show before (stage A's review,
           // 2.5: "fleets p 0.000" stood in scene 1's overlay).
           let reported = 0;
+          // Over the stills: a card's leaf laid as it is rendered; the index's
+          // leaf in, and its running head shown through the review, out
+          // while a card is open (the `ground` share), as with the chart.
+          const stillsFrame = (screens: number) => {
+            if (opened && !opened.placed) placeLeaf();
+            index.frame(screens, ground.shown);
+          };
           const tick = () => {
             if (!shown) return;
             const screens = roadHandoff.screens;
@@ -863,6 +1043,10 @@ export function Scene03Fleets() {
             if (screens > 0 || reported > 0) {
               reportProgress("fleets", screens / FLEETS_LENGTH);
               reported = screens;
+            }
+            if (stills) {
+              stillsFrame(screens);
+              return;
             }
             // A card stands only over the scene's own frames: where the page
             // was moved out of them with one open (a check's jump; the scroll
@@ -983,8 +1167,10 @@ export function Scene03Fleets() {
             if (!which || cancelled || !director) return false;
             return openLeaf(which, index);
           };
-          const openById = (id: string) =>
-            openByIndex(director?.moves.ids.indexOf(id) ?? -1);
+          const openById = (id: string) => {
+            if (stills) return openStillById(id);
+            return openByIndex(director?.moves.ids.indexOf(id) ?? -1);
+          };
           // The scene's own text on the canvas (its card, its chapter
           // marker), which the plan's lettering keeps clear of: measured
           // once the scene shows and at each resize.
@@ -1038,10 +1224,30 @@ export function Scene03Fleets() {
           // nothing of the director; its chapter marker's scrim at full
           // strength and the cards' hint hidden there (globals.css). Not
           // where this scene had failed to start (the pin's tail is gone).
+          // The index's running head and its leaf, and the cards, as with
+          // the chart, without the camera (B3 part 2; the stills' branches
+          // above). Where the chart's context is lost for good, scene 2 has
+          // called `release` first (`onStage(null)`): an open card or index
+          // closed at once, the focus given back, the scroll let go.
           const toStills = () => {
             if (roadHandoff.tail === 0) return;
             el.dataset.mode = "stills";
+            stills = true;
             show(true);
+            // For the checks (scripts/dev/stills-dialogs.mjs): as over the
+            // chart, and the card's state.
+            window.__fleetsIndex = {
+              open: () => index.open(),
+              close: () => index.close(),
+              state: index.state,
+            };
+            window.__fleetsStills = {
+              card: () => ({
+                id: opened?.id ?? null,
+                placed: opened?.placed ?? false,
+                held: held !== null,
+              }),
+            };
           };
           roadHandoff.onStills = toStills;
           if (roadHandoff.stills) toStills();
@@ -1064,6 +1270,10 @@ export function Scene03Fleets() {
             roadHandoff.onStills = null;
             delete el.dataset.mode;
             release(roadHandoff.stage !== null);
+            stills = false;
+            stillRelease?.kill();
+            stillRelease = null;
+            window.__fleetsStills = undefined;
             tl.kill();
             if (theirs) theirs.style.opacity = "";
             if (theirCard) theirCard.style.opacity = "";
@@ -1192,6 +1402,10 @@ declare global {
       open: () => Promise<boolean>;
       close: () => void;
       state: ShipIndex["state"];
+    };
+    /** Scene 3 over its stills: a ship's card's state, for its checks (scripts/dev/stills-dialogs.mjs). */
+    __fleetsStills?: {
+      card: () => { id: string | null; placed: boolean; held: boolean };
     };
   }
 }

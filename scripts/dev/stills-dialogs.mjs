@@ -840,14 +840,27 @@ async function lost(size, label) {
       { timeout: 120_000 },
     );
     await toScreens(page, point.screens);
+    // The director drawing the frame.
+    await page.waitForFunction(
+      () => {
+        const st = window.__fleets?.state();
+        return st?.made && st.active;
+      },
+      null,
+      { timeout: 120_000 },
+    );
     await pause(page, 1500);
     if (point.card) {
-      await page.evaluate((id) => window.__fleets?.openCard(id), point.card);
+      const opened = await page.evaluate(
+        (id) => window.__fleets?.openCard(id),
+        point.card,
+      );
+      check(opened === true, `${at}: her card did not open by its hook`);
       try {
         await page.waitForFunction(
           () => window.__fleets?.card().placed === true,
           null,
-          { timeout: 30_000 },
+          { timeout: 120_000 },
         );
       } catch {
         fail(`${at}: her card was not laid after the flight`);

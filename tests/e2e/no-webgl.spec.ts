@@ -451,7 +451,12 @@ for (const point of [
     baseURL,
   }) => {
     test.setTimeout(240_000);
-    const browser = await playwright.chromium.launch({ channel: "chromium" });
+    // (The runner gives its browser type this file's launch options, the 3D
+    // APIs off: `args` of its own, with them on.)
+    const browser = await playwright.chromium.launch({
+      channel: "chromium",
+      args: [],
+    });
     try {
       const context = await browser.newContext({
         baseURL,
@@ -468,15 +473,27 @@ for (const point of [
         { timeout: 120_000 },
       );
       await toFleets(page, point.screens);
+      // The director drawing the review's frame.
+      await page.waitForFunction(
+        () => {
+          const st = window.__fleets?.state();
+          return st?.made && st.active;
+        },
+        null,
+        { timeout: 120_000 },
+      );
       if (point.card) {
-        await page.evaluate(
-          (id) => window.__fleets?.openCard?.(id),
-          point.card,
-        );
+        // Her card after a flight, as a click on her opens it.
+        expect(
+          await page.evaluate(
+            (id) => window.__fleets?.openCard?.(id),
+            point.card,
+          ),
+        ).toBe(true);
         await page.waitForFunction(
           () => window.__fleets?.card?.().placed === true,
           null,
-          { timeout: 60_000 },
+          { timeout: 120_000 },
         );
       }
       const y = await page.evaluate(() => window.scrollY);

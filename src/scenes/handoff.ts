@@ -71,14 +71,23 @@ export const roadHandoff: {
   held: boolean;
   /**
    * Screens scene 2's pin runs on past its own story for scene 3:
-   * FLEETS_LENGTH while scene 3 can run, 0 once it can't (scene 2 in its
-   * stills, where WebGL fails or its context is lost for good, or scene 3
-   * failed to start). Then the closing card follows scene 2's last frame
-   * as it did before scene 3 (stage A's review, 2.1). Written by scene 2.
+   * FLEETS_LENGTH while scene 3 can run (on the chart, or as its stills
+   * where the chart can't: `stills`), 0 once it can't (scene 3 failed to
+   * start). Then the closing card follows scene 2's last frame as it did
+   * before scene 3 (stage A's review, 2.1). Written by scene 2.
    */
   tail: number;
   /** Set by scene 2 while its pin runs: ends the pin with scene 2's own story (`tail` 0), for scene 3 to call when it can't start. */
   endTail: (() => void) | null;
+  /**
+   * Scene 2 has gone to its stills (WebGL unavailable, or its context lost
+   * for good): scene 3 shows as its own stills under its own text through
+   * the pin's tail, which scene 2 keeps for it (03-fleets/layers/
+   * FleetsStills.tsx). Written by scene 2; never set while the chart runs.
+   */
+  stills: boolean;
+  /** Called when scene 2 goes to its stills (set by scene 3, which may not have mounted yet: it reads `stills` too). */
+  onStills: (() => void) | null;
 } = {
   screens: 0,
   p: 0,
@@ -88,6 +97,8 @@ export const roadHandoff: {
   held: false,
   tail: FLEETS_LENGTH,
   endTail: null,
+  stills: false,
+  onStills: null,
 };
 
 /** Scene 1's elements that scene 2 takes over during the handoff. */

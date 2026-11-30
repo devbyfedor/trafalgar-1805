@@ -55,3 +55,70 @@ test("reduced motion shows the static hero frame without a pin", async ({
 
   expect(errors).toEqual([]);
 });
+
+test("reduced motion shows scene 3's stills with their captions after scene 2's", async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await open(page, "/");
+
+  // Scene 3's stills follow scene 2's directly (layers/FleetsStills.tsx):
+  // its stage is not on the page, nor a pin.
+  const road = page.locator("[data-stills=stacked]");
+  const fleets = page.locator("[data-fleets-stills=stacked]");
+  await expect(fleets).toBeVisible();
+  await expect(page.locator("#fleets")).toBeHidden();
+  const roadBox = await road.boundingBox();
+  const fleetsBox = await fleets.boundingBox();
+  expect(fleetsBox?.y).toBeCloseTo(
+    (roadBox?.y ?? 0) + (roadBox?.height ?? 0),
+    0,
+  );
+
+  // One still per beat after the join, each loaded from this site, each
+  // with its beat's captions as real text, the review's four in the
+  // story's order.
+  const beats = ["dawn", "columns", "wear", "plan", "review", "approach"];
+  const figures = fleets.locator("figure");
+  await expect(figures).toHaveCount(beats.length);
+  for (const [i, beat] of beats.entries()) {
+    const img = figures.nth(i).locator("img");
+    await expect(img).toHaveCount(1);
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+    expect(
+      await img.evaluate((el) => (el as HTMLImageElement).currentSrc),
+    ).toContain(`/stills/scene-03/${beat}.webp`);
+  }
+  await expect(fleets.locator("figcaption")).toHaveCount(beats.length);
+  expect(
+    await figures
+      .nth(4)
+      .locator("figcaption [data-caption]")
+      .evaluateAll((els) => els.map((el) => el.getAttribute("data-caption"))),
+  ).toEqual(["british", "victory", "allied", "trinidad"]);
+  await expect(figures.nth(0).locator("figcaption")).toContainText(
+    "First light, 21 October.",
+  );
+  // Nothing can be clicked here: the cards' hint is not shown.
+  const text = await fleets.innerText();
+  expect(text).toContain(
+    "Nelson in the Victory leads the weather column, twelve.",
+  );
+  expect(text).toContain("Not one shows her colours yet.");
+  expect(text).not.toContain("Click any ship");
+
+  // The closing card after the last still.
+  const card = page.getByRole("heading", { name: "To be continued" });
+  const last = await figures.nth(beats.length - 1).boundingBox();
+  const cardBox = await card.boundingBox();
+  expect(cardBox?.y ?? 0).toBeGreaterThan(
+    (last?.y ?? 0) + (last?.height ?? 0) - 1,
+  );
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toBeInViewport();
+
+  expect(errors).toEqual([]);
+});

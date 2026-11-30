@@ -923,6 +923,19 @@ export function Scene03Fleets() {
             });
           roadHandoff.onStage = (stage) => void start(stage);
           if (roadHandoff.stage) void start(roadHandoff.stage);
+          // Scene 2 in its stills (no WebGL, or its context lost for good):
+          // this scene's own text runs by the scroll as with the chart, over
+          // its stills (layers/FleetsStills.tsx, in scene 2's stage), with
+          // nothing of the director; its chapter marker's scrim at full
+          // strength and the cards' hint hidden there (globals.css). Not
+          // where this scene had failed to start (the pin's tail is gone).
+          const toStills = () => {
+            if (roadHandoff.tail === 0) return;
+            el.dataset.mode = "stills";
+            show(true);
+          };
+          roadHandoff.onStills = toStills;
+          if (roadHandoff.stills) toStills();
 
           return () => {
             cancelled = true;
@@ -939,6 +952,8 @@ export function Scene03Fleets() {
             setGround();
             gsap.ticker.remove(tick);
             roadHandoff.onStage = null;
+            roadHandoff.onStills = null;
+            delete el.dataset.mode;
             release(roadHandoff.stage !== null);
             tl.kill();
             if (theirs) theirs.style.opacity = "";

@@ -179,8 +179,9 @@ test("reduced motion: the index of the ships and the ships' cards open from the 
       ship: document.activeElement?.getAttribute("data-ship") ?? null,
     }));
 
-  // By a click: the leaf where the scene lays it, the focus on a name; the
-  // keys that scroll a page scroll nothing; Escape, the focus back.
+  // By a click: the leaf where the scene lays it, the focus on the leaf
+  // itself (opened by the pointer: no mark; B3 part 2's review); the keys
+  // that scroll a page scroll nothing; Escape, the focus back.
   await word.click();
   await expect(leaf).toBeVisible();
   await expect(leaf).toHaveAttribute("role", "dialog");
@@ -190,7 +191,7 @@ test("reduced motion: the index of the ships and the ships' cards open from the 
   // the leaf's right, stops at the scroll bar.)
   const iw = await page.evaluate(() => window.innerWidth);
   expect(vw - (box?.x ?? 0) - (box?.width ?? 0)).toBeCloseTo(0.046 * iw, 0);
-  expect((await focus()).el).toBe("ship-index-name");
+  expect((await focus()).el).toBe("ship-index");
   await page.keyboard.press("PageDown");
   await page.keyboard.press("End");
   await page.keyboard.press("Escape");

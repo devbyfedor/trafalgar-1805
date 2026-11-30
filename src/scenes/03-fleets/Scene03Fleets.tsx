@@ -506,6 +506,9 @@ export function Scene03Fleets() {
             if (!held) return;
             if (event.cancelable) event.preventDefault();
             event.stopPropagation();
+            // (The wheel is the pointer's: a leaf it closes gives the focus
+            // to the page.)
+            keyed = false;
             if (opened) closeLeaf();
             else if (stillRelease) letGoStill();
             else index.wheel();
@@ -552,10 +555,15 @@ export function Scene03Fleets() {
             setListed,
             canOpen: () => {
               if (stills) return stillsCanOpen();
-              if (!director?.active || held || opened) return false;
+              if (!director?.active || opened || director.cardPhase !== 0)
+                return false;
+              // (Held only by the wait for the wheel after the index closed:
+              // Enter on its running head opens it again at once.)
+              if (held && !index.waiting()) return false;
               const s = roadHandoff.screens;
               return s >= CARD_CLICKS[0] && s <= CARD_CLICKS[1];
             },
+            keyed: () => keyed,
             hold,
             letGo,
             carding: () => opened !== null || (director?.cardPhase ?? 0) !== 0,
@@ -571,9 +579,25 @@ export function Scene03Fleets() {
           // nothing held), and the scroll let go once the wheel has been
           // still after a card has closed (as the index's `letGoLater`).
           const stillsCanOpen = () => {
-            if (held || opened) return false;
+            if (opened) return false;
+            // (Held only by the wait for the wheel after a card or the index
+            // closed: Enter on the running head opens it again at once.)
+            if (held && !stillRelease && !index.waiting()) return false;
             const s = roadHandoff.screens;
             return s >= CARD_CLICKS[0] && s <= CARD_CLICKS[1];
+          };
+          // Is the keyboard's focus in a card's leaf as it closes, or on
+          // nothing, or on a name of the index's (gone or going)? Then it's
+          // given back where it was before.
+          const focusLeft = (leafEl: HTMLElement | null) => {
+            const at = document.activeElement;
+            return (
+              !at ||
+              at === document.body ||
+              at === document.documentElement ||
+              (leafEl?.contains(at) ?? false) ||
+              index.contains(at)
+            );
           };
           const letGoStill = () => {
             stillRelease?.kill();
@@ -626,9 +650,12 @@ export function Scene03Fleets() {
             index.frame(roadHandoff.screens, 1);
             // The keyboard's focus back where it was before the card (for
             // one opened from the index, the word that opened the index).
-            if (leafEl?.contains(document.activeElement)) {
+            // (Closed by the pointer, the focus goes to the page, as with the
+            // chart: `closeLeaf`.)
+            if (focusLeft(leafEl)) {
               const was = held?.focus;
               if (
+                keyed &&
                 was instanceof HTMLElement &&
                 was.isConnected &&
                 was !== document.body
@@ -784,9 +811,17 @@ export function Scene03Fleets() {
             // The keyboard's focus back where it was before the card (for a
             // card opened from the index, the running head that opened it,
             // which the hold kept): at once, or as soon as it shows again.
-            if (leafEl?.contains(document.activeElement)) {
+            // Also where it is on nothing, or on the index's name it was
+            // opened from (closed in the camera's flight, before her leaf
+            // took it: the review of B3 part 2).
+            // Closed by the pointer ("Close", a click elsewhere, the wheel),
+            // it goes to the page, as before B3 part 2: given back unseen to
+            // the running head, the space bar that scrolls the story pressed
+            // it and opened the index (the review of B3 part 2).
+            if (focusLeft(leafEl)) {
               const was = held?.focus;
               if (
+                keyed &&
                 was instanceof HTMLElement &&
                 was.isConnected &&
                 was !== document.body
@@ -1104,6 +1139,28 @@ export function Scene03Fleets() {
           const stillsFrame = (screens: number) => {
             if (opened && !opened.placed) placeLeaf();
             index.frame(screens, opened ? ground.shown : 1);
+            // (A card closed by the chart's context lost: its focus to give
+            // back, as with the chart.)
+            giveFocusBack();
+          };
+          // The focus given back to the running head as it shows again
+          // after a card, once the scroll is let go (so Enter on it opens the
+          // index; given while the camera still glided back, an Enter was
+          // lost: the review of B3 part 2); not where the reader has put it
+          // elsewhere.
+          const giveFocusBack = () => {
+            if (!giveBack) return;
+            const at = document.activeElement;
+            if (
+              !giveBack.isConnected ||
+              (at && at !== document.body && !leaf.current?.contains(at)) ||
+              giveBack.getAttribute("data-el") !== "index-word"
+            )
+              giveBack = null;
+            else if (!held && giveBack === index.head()) {
+              giveBack.focus({ preventScroll: true });
+              giveBack = null;
+            }
           };
           const tick = () => {
             if (!shown) return;
@@ -1135,21 +1192,7 @@ export function Scene03Fleets() {
             // opening words shown where they can be.
             if (index.isOpen() && !director?.active) index.close("now");
             index.frame(screens, director?.active ? ground.shown : 0);
-            // The focus given back to the running head as it shows again
-            // after a card (not where the reader has put it elsewhere).
-            if (giveBack) {
-              const at = document.activeElement;
-              if (
-                !giveBack.isConnected ||
-                (at && at !== document.body && !leaf.current?.contains(at)) ||
-                giveBack.getAttribute("data-el") !== "index-word"
-              )
-                giveBack = null;
-              else if (giveBack === index.head()) {
-                giveBack.focus({ preventScroll: true });
-                giveBack = null;
-              }
-            }
+            giveFocusBack();
             // The hand over a ship of the line that can be clicked.
             setHand(pointer.x >= 0 && shipUnder(pointer.x, pointer.y) >= 0);
           };

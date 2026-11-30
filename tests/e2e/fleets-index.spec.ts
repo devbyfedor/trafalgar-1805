@@ -206,10 +206,10 @@ test.describe("scene 3's index of the ships", () => {
     const dialog = page.getByRole("dialog", { name: INDEX_WORDS.title });
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAttribute("aria-modal", "true");
-    // Its focus on its first name; opened by the mouse, no mark shows.
-    await expect(
-      dialog.getByRole("button", { name: "Victory, British", exact: true }),
-    ).toBeFocused();
+    // Opened by the mouse, its focus on the leaf itself, the labelled
+    // dialog, and no mark shows (by the keyboard, on its first name: the
+    // test below; B3 part 2's review).
+    await expect(dialog).toBeFocused();
     expect((await focused(page)).visible, "a focus mark after a click").toBe(
       false,
     );
@@ -228,7 +228,12 @@ test.describe("scene 3's index of the ships", () => {
       entries().map((e) => [e.id, e.name, `${e.name}, ${e.nation}`]),
     );
     expect(names).toHaveLength(60);
-    // Tab goes round its words: the next name, back, and back to "Close".
+    // Tab goes round its words: its first name, the next, back, and back
+    // to "Close".
+    await page.keyboard.press("Tab");
+    await expect(
+      dialog.getByRole("button", { name: "Victory, British", exact: true }),
+    ).toBeFocused();
     await page.keyboard.press("Tab");
     const second = entries()[1];
     await expect(
@@ -463,8 +468,9 @@ test.describe("scene 3's index of the ships", () => {
     await indexGone(page);
     expect((await focused(page)).visible).toBe(false);
     await expect(word).toHaveCSS("text-decoration-style", "solid");
-    // Then the keyboard: Tab shows the focus on the running head (given
-    // back to it unseen), and the page does not move.
+    // Then the keyboard: Tab from the page (a pointer's close gives the
+    // focus to the page, B3 part 2's review) shows it on the running head,
+    // and the page does not move.
     const y = await page.evaluate(() => window.scrollY);
     await page.keyboard.press("Tab");
     expect(await focused(page)).toEqual({

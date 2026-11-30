@@ -12,7 +12,14 @@ import { type Falls, softPatch } from "../../02-road/ink";
 import type { ShipCard } from "../cards/model";
 import { ShipCardLeaf } from "../cards/ShipCardLeaf";
 import type { IndexGroup } from "./entries";
-import { focusCard, focusIndex, indexKey, leafTab, SCROLL_KEYS } from "./keys";
+import {
+  focusCard,
+  focusIndex,
+  indexKey,
+  leafTab,
+  MODIFIER_KEYS,
+  SCROLL_KEYS,
+} from "./keys";
 import { LINK } from "./openers";
 import { ShipIndexLeaf } from "./ShipIndexLeaf";
 import { INDEX_WORDS } from "./words";
@@ -98,6 +105,10 @@ export function StillsIndex() {
   /** The name last picked from the index (its focus as it opens again). */
   const picked = useRef<string | null>(null);
   const quiet = useRef<(() => void) | null>(null);
+  /** Was the last input a key (not the pointer)? A leaf opened by the pointer takes the focus on itself, with no mark, as with the chart (`keys.ts`). */
+  const keyed = useRef(false);
+  /** Each pick and each close a new number: a card whose chunk comes after the reader closed the index is not opened (the review of B3 part 2). */
+  const picking = useRef(0);
   const open = listed !== null || carded !== null;
 
   const openIndex = useCallback(async () => {
@@ -110,35 +121,60 @@ export function StillsIndex() {
 
   const pick = useCallback(async (id: string) => {
     picked.current = id;
+    const n = ++picking.current;
     if (!cardsLoaded) {
       const { shipCards } = await import("../cards/card");
       cardsLoaded = new Map(shipCards().map((card) => [card.id, card]));
     }
     const which = cardsLoaded.get(id);
-    if (!which) return;
+    if (!which || n !== picking.current) return;
     // (The index goes once her card has the focus, below: the focus moved
     // from the name, not from nothing, so no focus mark shows after a
     // click.)
     setCarded(which);
   }, []);
 
-  /** Closes the one open; the focus back to the word it was opened from. */
+  /** Closes the one open; the focus back to the word it was opened from (closed by the pointer, to the page, as with the chart). */
   const close = useCallback(() => {
+    picking.current++;
     setListed(null);
     setCarded(null);
-    word.current?.focus({ preventScroll: true });
+    if (keyed.current) word.current?.focus({ preventScroll: true });
+    else (document.activeElement as HTMLElement | null)?.blur?.();
     quiet.current?.();
     quiet.current = holdWheelTillStill();
   }, []);
 
   useEffect(() => () => quiet.current?.(), []);
 
+  // The last input's kind, kept always (the opening click or key is what
+  // counts), as the scene keeps it.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!MODIFIER_KEYS.has(event.key)) keyed.current = true;
+    };
+    const onPointerDown = () => {
+      keyed.current = false;
+    };
+    window.addEventListener("keydown", onKeyDown, { capture: true });
+    window.addEventListener("pointerdown", onPointerDown, {
+      capture: true,
+      passive: true,
+    });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, { capture: true });
+      window.removeEventListener("pointerdown", onPointerDown, {
+        capture: true,
+      });
+    };
+  }, []);
+
   // The index's leaf in at once, the focus on a name.
   useLayoutEffect(() => {
     const el = indexLeaf.current;
     if (!listed || !el) return;
     el.style.opacity = "1";
-    focusIndex(el, picked.current);
+    focusIndex(el, picked.current, !keyed.current);
   }, [listed]);
 
   // Her card in at once, centred in the viewport within the frame's
@@ -161,7 +197,7 @@ export function StillsIndex() {
     };
     place();
     el.style.opacity = "1";
-    focusCard(el);
+    focusCard(el, !keyed.current);
     setListed(null);
     const watch = new ResizeObserver(place);
     watch.observe(el);
@@ -178,6 +214,8 @@ export function StillsIndex() {
     const onWheel = (event: WheelEvent) => {
       if (event.cancelable) event.preventDefault();
       event.stopPropagation();
+      // (The wheel is the pointer's: the focus to the page.)
+      keyed.current = false;
       close();
     };
     const onScroll = () => {

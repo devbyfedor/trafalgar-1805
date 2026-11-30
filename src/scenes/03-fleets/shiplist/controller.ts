@@ -34,6 +34,16 @@ const FADE_IN = 0.25;
 const FADE_OUT = 0.2;
 /** How long the wheel must be still after the leaf has closed before the scroll is let go, s. */
 const RELEASE_S = 0.4;
+/**
+ * The running head's word takes the pointer and the keyboard's focus only
+ * where it is mostly in, screens within the review's ends (CARD_CLICKS): the
+ * scene's timeline brings it in from 0.12 after the review's start over
+ * 0.15, and out from 0.3 before its end over 0.15; at these two it reads at
+ * about two thirds. (From the review's very ends, a Tab focused a word not
+ * yet drawn: the review of B3 part 2.) Its scrim is the box's, as before.
+ */
+const WORD_IN = 0.2;
+const WORD_OUT = 0.22;
 
 export interface IndexHost {
   root: HTMLElement;
@@ -41,8 +51,10 @@ export interface IndexHost {
   leaf: () => HTMLElement | null;
   /** The leaf's groups to render; null closes it. */
   setListed: (groups: IndexGroup[] | null) => void;
-  /** May it open now: the scene drawing, in the review, nothing held. */
+  /** May it open now: the scene drawing, in the review, nothing held but the wait for the wheel after a close. */
   canOpen: () => boolean;
+  /** Was the last input a key (not the pointer)? Its focus as it opens: on a name for the keyboard, on the leaf itself for the pointer (`keys.ts`, `focusIndex`). */
+  keyed: () => boolean;
   hold: () => void;
   letGo: () => void;
   /** Is a ship's card open or the camera gliding (the scroll held by a card)? */
@@ -61,6 +73,8 @@ export function shipIndex(host: IndexHost) {
   /** The leaf's box as it was laid (left, top, right, bottom, CSS px of the frame). */
   const box = [0, 0, 0, 0];
   let margin: HTMLElement | null = null;
+  /** The running head's word, which takes the focus only where it is mostly in. */
+  let word: HTMLElement | null = null;
   /** The running head's own box, out under the open leaf. */
   let fade: HTMLElement | null = null;
   const on = new Map<HTMLElement, boolean>();
@@ -121,9 +135,13 @@ export function shipIndex(host: IndexHost) {
     host.keepClear(null);
     const el = host.leaf();
     if (how !== "ship" && el?.contains(document.activeElement)) {
-      // (The scroll's hold has kept where the focus was: the opening word.)
+      // (The scroll's hold has kept where the focus was: the opening word.
+      // Closed by the pointer, the focus goes to the page: given back unseen
+      // to the running head, the space bar that scrolls the story pressed
+      // it and opened the index again; the review of B3 part 2.)
       const was = focusWas;
       if (
+        host.keyed() &&
         was instanceof HTMLElement &&
         was.isConnected &&
         was !== document.body
@@ -182,9 +200,10 @@ export function shipIndex(host: IndexHost) {
           ease: "sine.out",
           overwrite: true,
         });
-        // The focus on the name last picked from it, else on its first
+        // The focus on the name last picked from it, else on its first;
+        // opened by the pointer, on the leaf itself, with no mark
         // (`keys.ts`).
-        focusIndex(el, last);
+        focusIndex(el, last, !host.keyed());
         measure();
         // (Its running head, which it covers, out under it: its scrim
         // would stand out round the leaf's corner.)
@@ -202,6 +221,13 @@ export function shipIndex(host: IndexHost) {
       const show =
         clear && screens >= CARD_CLICKS[0] && screens <= CARD_CLICKS[1];
       set(margin, show);
+      if (word)
+        set(
+          word,
+          show &&
+            screens >= CARD_CLICKS[0] + WORD_IN &&
+            screens <= CARD_CLICKS[1] - WORD_OUT,
+        );
     }
   };
 
@@ -218,6 +244,7 @@ export function shipIndex(host: IndexHost) {
   const refresh = () => {
     on.clear();
     margin = host.root.querySelector<HTMLElement>("[data-el=index-inner]");
+    word = margin?.querySelector<HTMLElement>("[data-el=index-word]") ?? null;
     fade = margin?.querySelector<HTMLElement>("[data-el=index-fade]") ?? null;
   };
 
@@ -227,8 +254,8 @@ export function shipIndex(host: IndexHost) {
 
   /** The running head, where it shows and so can take the keyboard's focus; else null. */
   const head = (): HTMLElement | null =>
-    margin && on.get(margin) === true
-      ? margin.querySelector<HTMLElement>("[data-el=index-word]")
+    margin && word && on.get(margin) === true && on.get(word) === true
+      ? word
       : null;
 
   /** A turn of the wheel with the scroll held by the index: closes it; the scroll waits for the wheel to be still. */
@@ -249,6 +276,8 @@ export function shipIndex(host: IndexHost) {
     head,
     wheel,
     isOpen: () => open,
+    /** Is the scroll held only by the wait for the wheel to be still after the leaf closed? (It may open again then.) */
+    waiting: () => release !== null,
     /** Is the open leaf in (rendered, and the focus given to it)? */
     isShown: () => shown,
     state: () => ({ open, shown, box: [...box] }),

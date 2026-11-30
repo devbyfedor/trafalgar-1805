@@ -299,8 +299,8 @@ async function openIndexPinned(page, how, at) {
   return true;
 }
 
-/** The checks of an open index's leaf: in its place, whole, the focus on a name. */
-function checkIndexLeaf(s, at, fixed) {
+/** The checks of an open index's leaf: in its place, whole, the focus on a name (opened by the keyboard) or on the leaf itself (by the pointer: `keys.ts`, `focusIndex`; B3 part 2's review). */
+function checkIndexLeaf(s, at, fixed, byPointer = false) {
   const [l, t, r, b] = s.leafBox ?? [0, 0, 0, 0];
   check(
     Math.abs(t - 0.046 * s.vh) <= 1.5,
@@ -317,8 +317,8 @@ function checkIndexLeaf(s, at, fixed) {
     `${at}: the index's leaf not whole in the frame [${[l, t, r, b].map((v) => v.toFixed(1))}]`,
   );
   check(
-    s.focus === "ship-index-name",
-    `${at}: the focus on ${s.focus}, not a name of the index`,
+    byPointer ? s.focus === "ship-index" : s.focus === "ship-index-name",
+    `${at}: the focus on ${s.focus}, not ${byPointer ? "the leaf itself" : "a name of the index"}`,
   );
 }
 
@@ -425,7 +425,7 @@ async function pinned(size, label) {
   for (const how of ["click", "enter"]) {
     if (!(await openIndexPinned(page, how, `index by ${how}`))) continue;
     const s = await pinnedState(page);
-    checkIndexLeaf(s, `index by ${how}`, false);
+    checkIndexLeaf(s, `index by ${how}`, false, how === "click");
     check(
       how !== "click" || !s.focusMark,
       "index by click: a focus mark after a click",
@@ -557,9 +557,11 @@ async function pinned(size, label) {
       how !== "click" || !after.focusMark,
       `${at}: a focus mark on the running head after a click`,
     );
+    // (Closed by the pointer, the focus goes to the page; by the keyboard,
+    // back to the running head: B3 part 2's review.)
     check(
-      after.focus === "index-word",
-      `${at}: the focus back on ${after.focus}, not the running head`,
+      how === "click" ? after.focus === null : after.focus === "index-word",
+      `${at}: the focus on ${after.focus}, not ${how === "click" ? "the page" : "the running head"}`,
     );
     check(
       Math.abs(after.y - y0) <= 1,
@@ -751,7 +753,7 @@ async function stacked(size, label) {
       const at = `figure ${f.i}, index by ${how}`;
       if (!(await openIndex(how, at))) continue;
       const s = await stackedState(page);
-      checkIndexLeaf(s, at, true);
+      checkIndexLeaf(s, at, true, how === "click");
       check(
         how !== "click" || !s.focusMark,
         `${at}: a focus mark after a click`,
@@ -869,8 +871,10 @@ async function stacked(size, label) {
         `${id}: a focus mark on the running head after a click`,
       );
       check(
-        after.focusWord === String(f.i),
-        `${id}: the focus back on ${after.focus} ${after.focusWord}, not its word`,
+        how === "click"
+          ? after.focus === null
+          : after.focusWord === String(f.i),
+        `${id}: the focus on ${after.focus} ${after.focusWord}, not ${how === "click" ? "the page" : "its word"}`,
       );
       check(
         Math.abs(after.y - y0) <= 1,

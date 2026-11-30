@@ -19,8 +19,10 @@
  *   owner's point 2; B3 part 2, the keys helper).
  * - The focus as a leaf opens: the index's on the name last picked from it,
  *   else on its first; a card's on its "Close" (her text is the dialog's
- *   description, read with it), and on the leaf itself where the pointer
- *   opened it (`focusCard`). So the keyboard's focus is on a word that
+ *   description, read with it); and on the leaf itself, the labelled dialog,
+ *   where the pointer opened it (`focusIndex`, `focusCard`: after a click
+ *   on a word the keyboard had focused, a script's focus on a name showed
+ *   its mark, the review of B3 part 2). So the keyboard's focus is on a word that
  *   shows it, and the mouse's shows nothing new.
  *   As a leaf closes, the focus goes back where it was before it opened (for
  *   a card opened from the index, the word that opened the index).
@@ -122,8 +124,17 @@ export function indexKey(leaf: HTMLElement, key: string): boolean {
   }
 }
 
-/** As the index opens: the focus on the name last picked from it (her id), else on its first name. */
-export function focusIndex(leaf: HTMLElement, last: string | null): void {
+/**
+ * As the index opens: the focus on the name last picked from it (her id),
+ * else on its first name; opened by the pointer (`byPointer`), on the leaf
+ * itself, with no mark (Tab and the arrows then go to its first name).
+ */
+export function focusIndex(
+  leaf: HTMLElement,
+  last: string | null,
+  byPointer = false,
+): void {
+  if (byPointer && focus(leaf)) return;
   const picked = last
     ? leaf.querySelector<HTMLElement>(`${NAMES}[data-ship="${last}"]`)
     : null;

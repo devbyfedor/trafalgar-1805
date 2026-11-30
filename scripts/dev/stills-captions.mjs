@@ -22,22 +22,25 @@
 // http://127.0.0.1:4183); confirm it with served.mjs first. SIZES as
 // WxH@scale, comma separated (by default 1280x720@1.5,2560x1440@1). No
 // timing. Exit 1 on any failure.
+import { execFileSync } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { build } from "esbuild";
 
 const base = process.env.BASE ?? "http://127.0.0.1:4183";
-const dir =
-  process.argv[2] ??
+/** The main tree (from a helper's working copy too): where its .git is. */
+const main = path.dirname(
   path.resolve(
     import.meta.dirname,
-    "..",
-    "..",
-    ".claude",
-    "b3p2",
-    "stills-frames",
-  );
+    execFileSync("git", ["rev-parse", "--git-common-dir"], {
+      cwd: import.meta.dirname,
+      encoding: "utf8",
+    }).trim(),
+  ),
+);
+const dir =
+  process.argv[2] ?? path.join(main, ".claude", "b3p2", "stills-frames");
 const sizes = (process.env.SIZES ?? "1280x720@1.5,2560x1440@1")
   .split(",")
   .map((s) => {

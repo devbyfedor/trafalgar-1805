@@ -117,45 +117,150 @@ test("without WebGL the scene is its stills, with Boulogne's view from the sea t
   expect(errors).toEqual([]);
 });
 
-test("without WebGL the closing card follows scene 2's end, with nothing of scene 3", async ({
+/** Must match FLEETS_LENGTH in src/scenes/handoff.ts. */
+const FLEETS_SCREENS = 18;
+
+/** What scene 3 shows now over its stills: each still's opacity, its text's. */
+function fleetsReadout(page: Page) {
+  return page.evaluate(() => {
+    const op = (el: Element | null) =>
+      el ? Number(getComputedStyle(el).opacity) : Number.NaN;
+    const stills: Record<string, number> = {};
+    for (const img of document.querySelectorAll(
+      "#road [data-fleets-stills=crossfade] [data-still]",
+    ))
+      stills[img.getAttribute("data-still") ?? ""] = op(img);
+    const captions: Record<string, number> = {};
+    for (const p of document.querySelectorAll("#fleets [data-caption]"))
+      captions[p.getAttribute("data-caption") ?? ""] = op(p);
+    return {
+      mode: document.querySelector("#fleets")?.getAttribute("data-mode"),
+      night: op(document.querySelector("#road [data-still=night]")),
+      stills,
+      captions,
+      card: op(document.querySelector("#fleets [data-el=card]")),
+      chapter: op(document.querySelector("#fleets [data-el=chapter-box]")),
+      chapterScrim: op(
+        document.querySelector("#fleets [data-el=scrim-chapter]"),
+      ),
+      roadCard: op(document.querySelector("#road [data-el=card]")),
+      date: document
+        .querySelector("#fleets [data-el=dateline]")
+        ?.textContent?.trim(),
+    };
+  });
+}
+
+test("without WebGL scene 3 is its stills under its own text, and the closing card follows its end", async ({
   page,
 }) => {
-  // Stage A's review, 2.1: scene 2's pin ran on for scene 3's 18 screens,
-  // its night still standing under scene 3's captions with nothing of
-  // scene 3 drawn. Where the chart can't run the pin ends with the scene's
-  // own story, as before scene 3, and scene 3 is not on the page.
-  test.setTimeout(120_000);
+  // Stage A's review, 2.1, had the pin end with scene 2's story where the
+  // chart can't run, for scene 3 had nothing to show there. Now scene 3
+  // shows as its stills (B3 part 1): scene 2's pin keeps its tail, scene
+  // 3's stills crossfade by its scroll in scene 2's stage under scene 3's
+  // chapter marker, date line and captions, and the closing card follows
+  // scene 3's end.
+  test.setTimeout(180_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await open(page, "/");
   await expect(page.locator("#road [data-still=boulogne]")).toBeAttached({
     timeout: 30_000,
   });
+  await expect(
+    page.locator("#road [data-fleets-stills=crossfade] [data-still=dawn]"),
+  ).toBeAttached();
   const vh = page.viewportSize()?.height ?? 720;
   const road = page.locator("#road");
   const fleets = page.locator("#fleets");
   const card = page.getByRole("heading", { name: "To be continued" });
-  // The page ends a screen after scene 2's (the card and the credits), not
-  // twenty.
+  // The page runs on through scene 3's screens after scene 2's story, then
+  // the card and the credits.
   const { end, max } = await page.evaluate(() => ({
     end: window.__roadScroll?.scrollFor(1) ?? Number.NaN,
     max: document.documentElement.scrollHeight - window.innerHeight,
   }));
   expect(Number.isFinite(end)).toBe(true);
-  expect((max - end) / vh).toBeLessThan(1.5);
+  expect((max - end) / vh).toBeGreaterThan(FLEETS_SCREENS);
+  expect((max - end) / vh).toBeLessThan(FLEETS_SCREENS + 1.5);
+  const toScreens = async (screens: number) => {
+    await scrollToY(page, end + screens * vh);
+    // The scrub takes 0.6 s.
+    await page.waitForTimeout(1400);
+  };
 
-  // The scene's end: its last still, pinned, the card not up yet.
+  // Scene 2's end: its last still, its own text, nothing of scene 3's yet.
   await scrollTo(page, { p: 1 });
   expect((await road.boundingBox())?.y).toBeCloseTo(0, 0);
   await expect(card).not.toBeInViewport();
-  await expect(fleets).toBeHidden();
+  let r = await fleetsReadout(page);
+  expect(r.mode).toBe("stills");
+  expect(r.night).toBe(1);
+  expect(Object.values(r.stills).every((v) => v === 0)).toBe(true);
+  expect(r.roadCard).toBe(1);
 
-  // A screen and a bit past it: scene 2 scrolls away into the card.
-  await scrollToY(page, end + 1.2 * vh);
-  await page.waitForTimeout(1400);
+  // Each beat: its still whole, alone of scene 3's, under its caption, the
+  // date line with the hour, the chapter marker on its scrim at full
+  // strength; the stage still pinned.
+  const beats: [
+    beat: string,
+    screens: number,
+    caption: string,
+    hour: string,
+  ][] = [
+    ["dawn", 2, "dawn", "6."],
+    ["columns", 4.3, "columns", "7."],
+    ["wear", 6.9, "wear", "9."],
+    ["plan", 8.7, "plan", "10.30"],
+    ["review", 11, "british", "11.00"],
+    ["review", 12.7, "victory", "11.00"],
+    ["review", 14.2, "allied", "11.00"],
+    ["review", 15.8, "trinidad", "11.00"],
+    ["approach", 17.2, "approach", "11."],
+  ];
+  for (const [beat, screens, caption, hour] of beats) {
+    await toScreens(screens);
+    r = await fleetsReadout(page);
+    const at = `${beat} at screen ${screens}`;
+    expect((await road.boundingBox())?.y, at).toBeCloseTo(0, 0);
+    expect(await fleets.isVisible(), at).toBe(true);
+    expect(r.stills[beat], at).toBe(1);
+    expect(
+      Object.entries(r.stills).filter(([id, v]) => id !== beat && v > 0),
+      at,
+    ).toEqual([]);
+    expect(r.captions[caption], at).toBe(1);
+    expect(
+      Object.entries(r.captions).filter(([id, v]) => id !== caption && v > 0),
+      at,
+    ).toEqual([]);
+    expect(r.card, at).toBe(1);
+    expect(r.roadCard, at).toBe(0);
+    expect(r.chapter, at).toBe(1);
+    expect(r.chapterScrim, at).toBe(1);
+    expect(r.date, at).toMatch(/^21 October 1805, \d{1,2}\.\d\d a\.m\.$/);
+    expect(r.date, at).toContain(`, ${hour}`);
+    const loaded = await page
+      .locator(`#road [data-fleets-stills=crossfade] [data-still=${beat}]`)
+      .evaluate((el) => (el as HTMLImageElement).naturalWidth);
+    expect(loaded, at).toBeGreaterThan(0);
+  }
+  // Nothing can be clicked: the cards' hint at the end of the passes'
+  // captions is hidden (globals.css; its span is the cards' helper's, B3
+  // part 1: checked where it is in the page).
+  await toScreens(11);
+  const hint = page.locator(
+    "#fleets [data-caption=british] [data-el=card-hint]",
+  );
+  if ((await hint.count()) > 0) await expect(hint).toBeHidden();
+
+  // A screen and a bit past scene 3's end: the stage scrolls away into the
+  // card, the approach's still the last seen.
+  await toScreens(FLEETS_SCREENS + 1.2);
   expect((await road.boundingBox())?.y ?? 0).toBeLessThan(-10);
   await expect(card).toBeInViewport();
-  await expect(fleets).toBeHidden();
+  r = await fleetsReadout(page);
+  expect(r.stills.approach).toBe(1);
   expect(errors).toEqual([]);
 });
 

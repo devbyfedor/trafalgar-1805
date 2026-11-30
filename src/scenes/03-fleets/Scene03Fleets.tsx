@@ -806,6 +806,11 @@ export function Scene03Fleets() {
               return;
             }
             opened = null;
+            // (Where the focus was before the card, read before the camera is
+            // told: closed at once, its `onCardGone` lets the scroll go and
+            // the hold forgets it; the chart's context lost, the review of
+            // B3 part 2.)
+            const was = held?.focus;
             director?.closeCard(atOnce);
             const leafEl = leaf.current;
             // The keyboard's focus back where it was before the card (for a
@@ -819,7 +824,6 @@ export function Scene03Fleets() {
             // the running head, the space bar that scrolls the story pressed
             // it and opened the index (the review of B3 part 2).
             if (focusLeft(leafEl)) {
-              const was = held?.focus;
               if (
                 keyed &&
                 was instanceof HTMLElement &&
@@ -1047,14 +1051,23 @@ export function Scene03Fleets() {
               // again after a key, it shows. Not by `:focus-visible`: the
               // browser has turned it on for this very key already.)
               const hidden = at === head && !wasKeyed;
-              if (
-                !head ||
-                (!hidden &&
-                  at &&
-                  at !== document.body &&
-                  at !== document.documentElement)
-              )
+              const nowhere =
+                !at || at === document.body || at === document.documentElement;
+              if (!head) {
+                // (At the review's very ends its word is not yet in and takes
+                // no focus: there Tab from nothing does nothing. Let to the
+                // browser, it went to the credits and the story to its end.)
+                const s = roadHandoff.screens;
+                if (
+                  shown &&
+                  nowhere &&
+                  s >= CARD_CLICKS[0] &&
+                  s <= CARD_CLICKS[1]
+                )
+                  event.preventDefault();
                 return;
+              }
+              if (!hidden && !nowhere) return;
               event.preventDefault();
               giveBack = null;
               if (hidden) head.blur();

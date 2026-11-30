@@ -412,6 +412,23 @@ test.describe("scene 3's index of the ships", () => {
     await indexGone(page);
     expect((await focused(page)).el).toBe("index-word");
     expect(await page.evaluate(() => window.scrollY)).toBe(y);
+    // The space bar on a name presses it as Enter does (on the running
+    // head too); in her card it presses nothing.
+    await page.keyboard.press(" ");
+    await indexIn(page);
+    await page.keyboard.press("ArrowDown");
+    expect((await focused(page)).ship).toBe(list[13].id);
+    await page.keyboard.press(" ");
+    await cardLaid(page, list[13].id);
+    expect((await focused(page)).el).toBe("ship-card-close");
+    await page.keyboard.press(" ");
+    await page.waitForTimeout(400);
+    expect((await page.evaluate(() => window.__fleets?.card?.()))?.id).toBe(
+      list[13].id,
+    );
+    await page.keyboard.press("Escape");
+    await cardGone(page);
+    expect(await page.evaluate(() => window.scrollY)).toBe(y);
     expect(errors).toEqual([]);
   });
 

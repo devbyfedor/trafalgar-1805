@@ -33,9 +33,9 @@ import { CARD_HEADS, type ShipCard } from "./model";
  */
 
 /** The leaf's paper and its inks: the forenoon chart's (components/chart/light/states.ts), the paper a shade lighter, as a leaf laid on it. */
-const PAPER = "#eae0ca";
-const INK = "#2a221c";
-const RULE = "#3d3127";
+export const PAPER = "#eae0ca";
+export const INK = "#2a221c";
+export const RULE = "#3d3127";
 
 /** The leaf's width, in its own ems (`leafEm`), and its type's size by the frame's height, CSS px. */
 export const LEAF_WIDTH_EM = 26;
@@ -43,13 +43,13 @@ export const leafEm = (frameHeight: number): number =>
   Math.min(23, Math.max(14, 0.02 * frameHeight));
 
 /** The leaf's two rules: how far within its edge, ems and px (at a 14.4 px em), and how thick, px. */
-const RULES: readonly (readonly [number, number, number])[] = [
+export const RULES: readonly (readonly [number, number, number])[] = [
   [0.5, 0, 1.7],
   [0.5, 3.6, 0.7],
 ];
 
 /** The outline of a leaf w by h, `t` px within its edge. */
-const outline = (w: number, h: number, t: number): string =>
+export const outline = (w: number, h: number, t: number): string =>
   `M${t} ${t}H${w - t}V${h - t}H${t}Z`;
 
 function Head({ children }: { children: ReactNode }) {

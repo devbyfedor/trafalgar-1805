@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { textItalicFace } from "@/fonts";
 import { reportProgress } from "@/lib/debug";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -21,6 +21,11 @@ import { CARD_SHARE } from "./cards/view";
 import { type FleetsCaption, fleetsContent, hourText } from "./content";
 import type { FleetsDirector } from "./director";
 import type { FleetsHooks } from "./hooks";
+import { type ShipIndex, shipIndex } from "./shiplist/controller";
+import type { IndexGroup } from "./shiplist/entries";
+import { CaptionText, IndexMarginWord } from "./shiplist/openers";
+import { ShipIndexLeaf } from "./shiplist/ShipIndexLeaf";
+import { type IndexVariant, indexVariant } from "./shiplist/words";
 
 /**
  * Scene 3, "The fleets and the plan" (docs/scene-03-brief.md; docs/
@@ -128,6 +133,16 @@ export function Scene03Fleets() {
   const [carded, setCarded] = useState<ShipCard | null>(null);
   const leaf = useRef<HTMLDivElement>(null);
   const closer = useRef<() => void>(() => {});
+  // The index of the ships (stage B, B3 part 1; `shiplist/`): its groups
+  // while it is open, its leaf's element, its opening and closing (made by
+  // the effect below), and the variant of its opening word, by the address.
+  const [listed, setListed] = useState<IndexGroup[] | null>(null);
+  const [variant, setVariant] = useState<IndexVariant>("margin");
+  const indexLeaf = useRef<HTMLDivElement>(null);
+  const indexer = useRef<ShipIndex | null>(null);
+  useEffect(() => setVariant(indexVariant(window.location.search)), []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: its words found again once the variant's are on the page
+  useEffect(() => indexer.current?.refresh(), [variant]);
 
   useGSAP(
     () => {
@@ -193,10 +208,12 @@ export function Scene03Fleets() {
           // Its scrim: under the low views' sky as in scene 2's last frame;
           // stronger over the views from above, where the pale land of Cape
           // Trafalgar lies under the marker (scene 2's strength over land).
-          const scrim = el.querySelector<HTMLElement>(
-            "[data-el=scrim-chapter]",
+          // (The index's running head, opposite, has its scrim by the same
+          // strengths: `shiplist/openers.tsx`.)
+          const scrim = el.querySelectorAll<HTMLElement>(
+            "[data-el=scrim-chapter], [data-el=scrim-index]",
           );
-          if (scrim) {
+          if (scrim.length) {
             const [wearFrom] = FLEETS_BEATS.wear;
             const [reviewFrom] = FLEETS_BEATS.review;
             // On the way down the dawn's bright horizon passes under the
@@ -333,6 +350,22 @@ export function Scene03Fleets() {
                 c,
               );
           }
+          // The index's running head (the `margin` variant): in and out with
+          // the review, where a click on a ship opens her card.
+          const indexBox = el.querySelector<HTMLElement>("[data-el=index-box]");
+          if (indexBox) {
+            tl.fromTo(
+              indexBox,
+              { opacity: 0 },
+              { opacity: 1, ease: "sine.out", duration: 0.25 },
+              CARD_CLICKS[0],
+            );
+            tl.to(
+              indexBox,
+              { opacity: 0, ease: "sine.in", duration: 0.25 },
+              CARD_CLICKS[1] - 0.25,
+            );
+          }
           tl.set({}, {}, FLEETS_LENGTH);
           // The scene on the page only while its director draws: hidden, it
           // leaves scene 2's own text as scene 2 has it.
@@ -373,12 +406,16 @@ export function Scene03Fleets() {
                 "[data-el=scrim], [data-el=scrim-deep]",
               ) ?? [],
           );
+          const indexInner = el.querySelector<HTMLElement>(
+            "[data-el=index-inner]",
+          );
           const ground = { shown: 1 };
           const setGround = () => {
             const whole = ground.shown >= 0.999;
             const share = whole ? "" : `${ground.shown}`;
             if (inner) inner.style.opacity = share;
             if (marker) marker.style.opacity = share;
+            if (indexInner) indexInner.style.opacity = share;
             for (const scrim of theirScrims)
               scrim.style.filter = whole ? "" : `opacity(${ground.shown})`;
           };
@@ -420,6 +457,7 @@ export function Scene03Fleets() {
             if (event.cancelable) event.preventDefault();
             event.stopPropagation();
             if (opened) closeLeaf();
+            else index.wheel();
           };
           // The page moved all the same (its scroll bar dragged): the reader's
           // own scroll, so the card closes and the camera glides back to the
@@ -428,6 +466,7 @@ export function Scene03Fleets() {
             if (!held || Math.abs(window.scrollY - held.y) <= 1) return;
             held.y = window.scrollY;
             if (opened) closeLeaf();
+            else index.wheel();
           };
           const hold = () => {
             if (held) return;
@@ -453,6 +492,26 @@ export function Scene03Fleets() {
             window.removeEventListener("wheel", onWheel, { capture: true });
             window.removeEventListener("scroll", onScroll);
           };
+          // The index of the ships (`shiplist/controller.ts`): the scroll
+          // held as for a card, and a ship's card by the same path as a
+          // click on her.
+          const index = shipIndex({
+            root: el,
+            variant: indexVariant(window.location.search),
+            leaf: () => indexLeaf.current,
+            setListed,
+            canOpen: () => {
+              if (!director?.active || held || opened) return false;
+              const s = roadHandoff.screens;
+              return s >= CARD_CLICKS[0] && s <= CARD_CLICKS[1];
+            },
+            hold,
+            letGo,
+            carding: () => opened !== null || (director?.cardPhase ?? 0) !== 0,
+            openById: (id) => openById(id),
+          });
+          indexer.current = index;
+          index.refresh();
           const openLeaf = (which: ShipCard, index: number) => {
             if (!director) return false;
             if (opened?.id === which.id) return true;
@@ -678,6 +737,8 @@ export function Scene03Fleets() {
               clientY <= o.leaf[3]
             )
               return -1;
+            // (Nor under the index's leaf.)
+            if (index.covers(clientX, clientY)) return -1;
             return director.shipAt(clientX, clientY);
           };
           const onClick = (event: MouseEvent) => {
@@ -687,10 +748,16 @@ export function Scene03Fleets() {
               event.target instanceof Element ? event.target : null;
             // (The leaf's own clicks are its own; so are a link's or a button's.)
             if (target && leaf.current?.contains(target)) return;
+            if (target && index.contains(target)) return;
             if (target?.closest("a, button, input, select, textarea")) return;
-            const index = shipUnder(event.clientX, event.clientY);
-            if (index >= 0) void openByIndex(index);
+            const under = shipUnder(event.clientX, event.clientY);
+            // (With the index open: it goes, and the camera flies to her.)
+            if (under >= 0 && index.isOpen()) {
+              const id = director.moves.ids[under];
+              if (id !== undefined) void index.pick(id);
+            } else if (under >= 0) void openByIndex(under);
             else if (opened) closeLeaf();
+            else if (index.isOpen()) index.close();
           };
           window.addEventListener("click", onClick);
           const onKey = (event: KeyboardEvent) => {
@@ -698,13 +765,15 @@ export function Scene03Fleets() {
             const leafEl = leaf.current;
             if (event.key === "Escape") {
               if (opened) closeLeaf();
+              else if (index.isOpen()) index.close();
               return;
             }
             if (event.key === "Tab") {
               // The focus stays in the dialog while it is open: on its one
               // control. (Let out, the browser would scroll the page to
-              // whatever took it.)
+              // whatever took it.) In the index's, round its names.
               event.preventDefault();
+              if (!opened && index.isOpen()) index.tab(event.shiftKey);
               if (!opened) return;
               leafEl
                 ?.querySelector<HTMLElement>("[data-el=ship-card-close]")
@@ -721,6 +790,7 @@ export function Scene03Fleets() {
               return;
             event.preventDefault();
             if (opened) closeLeaf();
+            else if (index.isOpen()) index.key(event.key);
           };
           window.addEventListener("keydown", onKey, { capture: true });
           // The pointer over a ship of the line that can be clicked: the
@@ -773,6 +843,10 @@ export function Scene03Fleets() {
             // is held from the wheel and the keys) it goes at once.
             if (opened && director && !director.active) closeLeaf(true);
             if (opened && !opened.placed) placeLeaf();
+            // The index: so too; its leaf in as it is rendered, and its
+            // opening words shown where they can be.
+            if (index.isOpen() && !director?.active) index.close("now");
+            index.frame(screens, director?.active ? ground.shown : 0);
             // The hand over a ship of the line that can be clicked.
             setHand(pointer.x >= 0 && shipUnder(pointer.x, pointer.y) >= 0);
           };
@@ -801,6 +875,7 @@ export function Scene03Fleets() {
           let director: FleetsDirector | null = null;
           const release = (alive: boolean) => {
             closeLeaf(true);
+            index.close("now");
             letGo();
             setHand(false);
             show(false);
@@ -808,6 +883,7 @@ export function Scene03Fleets() {
             director?.dispose(alive);
             director = null;
             window.__fleets = undefined;
+            window.__fleetsIndex = undefined;
             (window as { __pass?: unknown }).__pass = undefined;
           };
           const attach = async (stage: RoadStage | null) => {
@@ -849,6 +925,12 @@ export function Scene03Fleets() {
               seconds: director?.cardSeconds ?? Number.NaN,
             });
             window.__fleets = hooks;
+            // The index's, for its checks (scripts/dev/index-check.mjs).
+            window.__fleetsIndex = {
+              open: () => index.open(),
+              close: () => index.close(),
+              state: index.state,
+            };
             // The pass script's name for them (the fleet pass lab's).
             (window as { __pass?: unknown }).__pass = hooks;
             show(true);
@@ -901,6 +983,7 @@ export function Scene03Fleets() {
           // (A resize lays an open leaf again, by the new frame.)
           const onResize = () => {
             measureText();
+            index.measure();
             const o = opened;
             if (!o || !director) return;
             o.panPx = leafRoom() / 2;
@@ -1032,7 +1115,11 @@ export function Scene03Fleets() {
                     // whole width, so it is five lines and not six.)
                     className={`absolute top-0 left-0 text-ink opacity-0 ${id === "plan" ? "w-full" : "max-w-[30em]"}`}
                   >
-                    {text}
+                    <CaptionText
+                      text={text}
+                      variant={variant}
+                      onOpen={() => indexer.current?.toggle()}
+                    />
                   </p>
                 ))}
               </div>
@@ -1044,6 +1131,18 @@ export function Scene03Fleets() {
             card={carded}
             onClose={() => closer.current()}
           />
+          {/* The index of the ships: its running head (the `margin`
+              variant) and its leaf (shown by the effect above). */}
+          <IndexMarginWord
+            shown={variant === "margin"}
+            onOpen={() => indexer.current?.toggle()}
+          />
+          <ShipIndexLeaf
+            ref={indexLeaf}
+            groups={listed}
+            onPick={(id) => void indexer.current?.pick(id)}
+            onClose={() => indexer.current?.close()}
+          />
         </div>
       </section>
     </div>
@@ -1054,5 +1153,11 @@ declare global {
   interface Window {
     /** Scene 3's hooks for the measurement scripts (hooks.ts); also as `__pass` on the site. */
     __fleets?: FleetsHooks;
+    /** The index of the ships' hooks for its checks (`shiplist/controller.ts`). */
+    __fleetsIndex?: {
+      open: () => Promise<boolean>;
+      close: () => void;
+      state: ShipIndex["state"];
+    };
   }
 }

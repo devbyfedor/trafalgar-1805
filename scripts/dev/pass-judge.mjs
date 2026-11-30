@@ -47,6 +47,18 @@ for (const w of ways) {
   const s = x.ships ?? {};
   const worker = x.pass?.drawn ? x.pass.workMs / x.pass.drawn : 0;
   const glyph = s.asGlyph ?? { shipFrames: 0, large: 0, longest: 0 };
+  // A number that is not there is not a condition met, and a way with no
+  // frame held nothing (stage B's review, M7): the pass is then broken, not
+  // passed. For the gate, a pass in which no worker drew tells nothing of
+  // the machine.
+  const held =
+    kind === "gate"
+      ? [x.frames, x.late, x.pass?.drawn, x.pass?.workMs]
+      : [x.frames, x.late, x.longTasks, s.vanished, s.jerks, s.sizeJerks];
+  if (!held.every((v) => Number.isFinite(v)) || !(x.frames > 0))
+    broken ??= `the way ${w}: a number to hold is wanting (${held.join(", ")})`;
+  else if (kind === "gate" && !(x.pass.drawn > 0))
+    broken ??= `the way ${w}: no worker drew, so the gate's time is not known`;
   console.log(
     `  ${w.padEnd(8)}: ${x.frames} frames, ${x.late} late (the longest interval ${f2(x.intervalMax)} ms), ${x.longTasks} long tasks (the longest ${f2(x.longest)} ms); the main thread p95 ${f2(x.mainP95)} ms; the chart's GPU p95 ${f2(x.gpuP95)} ms${x.gpuDraw ? `, its own drawing p95 ${f2(x.gpuDraw.p95)}` : ""} (the timer answered for ${x.gpuTimed} of ${x.gpuOf}); ships vanished ${s.vanished}, jerks of place ${s.jerks} (${f2(s.maxMove)} at the most), of size ${s.sizeJerks} (${(s.maxSize ?? 0).toFixed(3)}); large ships as their glyph alone ${glyph.shipFrames} of ${glyph.large} ship-frames (${glyph.large ? ((100 * glyph.shipFrames) / glyph.large).toFixed(2) : "0.00"} %), the longest ${glyph.longest} frames; a worker's drawing ${worker.toFixed(1)} ms; ${f2(x.pxPerSecond)} px/s measured`,
   );

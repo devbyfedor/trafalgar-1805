@@ -16,7 +16,12 @@ import {
   fleetsClock,
 } from "./beats";
 import type { ShipCard } from "./cards/model";
-import { LEAF_WIDTH_EM, leafEm, ShipCardLeaf } from "./cards/ShipCardLeaf";
+import {
+  LEAF_WIDTH_EM,
+  layLeaf,
+  leafEm,
+  ShipCardLeaf,
+} from "./cards/ShipCardLeaf";
 import { CARD_SHARE } from "./cards/view";
 import { type FleetsCaption, fleetsContent, hourText } from "./content";
 import type { FleetsDirector } from "./director";
@@ -466,6 +471,8 @@ export function Scene03Fleets() {
             /** Her card's room has been set by her drawing's own box, ahead of the camera. */
             aimed: boolean;
             placed: boolean;
+            /** Her leaf has taken the focus: not again where it is laid again after a resize (stage B's review, M4). */
+            focused: boolean;
             waited: number;
             turns: number;
             /** Her drawing's box as last read, and for how many frames it has stood so. */
@@ -622,6 +629,7 @@ export function Scene03Fleets() {
               panPx: 0,
               aimed: true,
               placed: false,
+              focused: false,
               waited: 0,
               turns: 0,
               box: [Number.NaN, Number.NaN, Number.NaN, Number.NaN],
@@ -632,6 +640,7 @@ export function Scene03Fleets() {
             if (leafEl) {
               gsap.killTweensOf(leafEl);
               leafEl.style.opacity = "0";
+              layLeaf(leafEl, false);
             }
             setCarded(which);
             gsap.to(ground, {
@@ -717,6 +726,8 @@ export function Scene03Fleets() {
             o.leaf[2] = left + cw;
             o.leaf[3] = top + ch;
             o.placed = true;
+            // (Laid: seen, and able to take the pointer and the focus.)
+            layLeaf(leafEl, true);
             gsap.to(leafEl, {
               opacity: 1,
               duration: STILL_LEAF_IN,
@@ -765,6 +776,7 @@ export function Scene03Fleets() {
               panPx,
               aimed: false,
               placed: false,
+              focused: false,
               waited: 0,
               turns: 0,
               box: [Number.NaN, Number.NaN, Number.NaN, Number.NaN],
@@ -781,13 +793,18 @@ export function Scene03Fleets() {
                 ease: "sine.in",
                 overwrite: true,
                 onComplete: () => {
-                  if (opened?.id === which.id) setCarded(which);
+                  if (opened?.id !== which.id) return;
+                  // (Her leaf is not laid yet: hidden until it is,
+                  // `layLeaf`; the last ship's has gone out.)
+                  layLeaf(leafEl, false);
+                  setCarded(which);
                 },
               });
             else {
               if (leafEl) {
                 gsap.killTweensOf(leafEl);
                 leafEl.style.opacity = "0";
+                layLeaf(leafEl, false);
               }
               setCarded(which);
             }
@@ -961,6 +978,8 @@ export function Scene03Fleets() {
             o.leaf[2] = left + laid.width;
             o.leaf[3] = top + laid.height;
             o.placed = true;
+            // (Laid: seen, and able to take the pointer and the focus.)
+            layLeaf(leafEl, true);
             gsap.to(leafEl, {
               opacity: 1,
               duration: 0.35,
@@ -971,6 +990,12 @@ export function Scene03Fleets() {
             // her text its description, its mark shown for the keyboard
             // alone (`keys.ts`, `focusCard`; the owner's edit of 30 November
             // 2026); and again for another ship's, so her name is read.
+            // (Not where it is laid again after a resize or a change of
+            // zoom: the focus stays where the reader has it, on "Close"
+            // perhaps, and a mouse reader's card takes no mark from the
+            // key that zoomed: stage B's review, M4.)
+            if (o.focused) return;
+            o.focused = true;
             if (leafEl.contains(document.activeElement))
               (document.activeElement as HTMLElement).blur();
             focusCard(leafEl, !keyed);
@@ -1006,6 +1031,11 @@ export function Scene03Fleets() {
             if (stills) return onStillsClick(event);
             if (event.button !== 0 || event.defaultPrevented || !director)
               return;
+            // (A double click's second click: by then the camera has turned
+            // toward her and a far ship is no longer under the pointer, so
+            // it fell on the sea and closed her card, or on another ship and
+            // flew on: stage B's review, M3.)
+            if (event.detail > 1) return;
             const target =
               event.target instanceof Element ? event.target : null;
             // (The leaf's own clicks are its own; so are a link's or a button's.)

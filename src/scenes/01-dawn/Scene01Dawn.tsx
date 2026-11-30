@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { GlitterRenderer } from "@/components/fx/glitter";
 import { HazeRenderer } from "@/components/fx/haze";
 import { reportProgress } from "@/lib/debug";
+import { cardsItalicOnly } from "@/lib/fonts";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { DESKTOP_QUERY, isDebug, REDUCED_MOTION_QUERY } from "@/lib/media";
 import { HANDOFF_LENGTH } from "../handoff";
@@ -200,6 +201,12 @@ export function Scene01Dawn() {
             },
           };
           const resplit = () => split?.split(splitVars);
+          // (Not for the cards' italic alone, which the title does not take
+          // and scene 3 asks for seconds after the first paint:
+          // `cardsItalicOnly`, stage B's review.)
+          const onFonts = (event: Event) => {
+            if (!cardsItalicOnly(event)) resplit();
+          };
           const onResize = () => {
             window.clearTimeout(resizeTimer);
             resizeTimer = window.setTimeout(resplit, 200);
@@ -209,7 +216,7 @@ export function Scene01Dawn() {
             context.add(() => {
               split = SplitText.create(title, splitVars);
             });
-            document.fonts.addEventListener("loadingdone", resplit);
+            document.fonts.addEventListener("loadingdone", onFonts);
             window.addEventListener("resize", onResize);
           });
 
@@ -253,7 +260,7 @@ export function Scene01Dawn() {
 
           return () => {
             cancelled = true;
-            document.fonts.removeEventListener("loadingdone", resplit);
+            document.fonts.removeEventListener("loadingdone", onFonts);
             window.removeEventListener("resize", onResize);
             window.clearTimeout(resizeTimer);
             document.removeEventListener("visibilitychange", onVisibility);

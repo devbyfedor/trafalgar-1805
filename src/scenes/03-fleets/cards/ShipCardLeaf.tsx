@@ -61,6 +61,21 @@ export const RULES: readonly (readonly [number, number, number])[] = [
  */
 export const FOCUS_RULE: readonly [number, number, number] = [0.5, 6.4, 0.7];
 
+/**
+ * The leaf laid in its place, or not yet (`data-laid`). It is rendered as
+ * its card is asked for, to be measured, and laid only once the camera
+ * rests by its ship, 0.9 to 1.4 s later: until then it is hidden, so it
+ * takes no pointer where it lies unseen (the frame's top left, or the last
+ * ship's place on a flight on) and is no dialog to a screen reader yet
+ * (stage B's review, I2: a click there neither closed the card nor flew on,
+ * and its unseen "Close" could be pressed). Hidden by a rule on the leaf not
+ * laid, so laid it takes its ancestors' visibility (a `visible` of its own
+ * would stand through a layer hidden for a still).
+ */
+export function layLeaf(leaf: HTMLElement | null, laid: boolean): void {
+  leaf?.toggleAttribute("data-laid", laid);
+}
+
 /** The outline of a leaf w by h, `t` px within its edge. */
 export const outline = (w: number, h: number, t: number): string =>
   `M${t} ${t}H${w - t}V${h - t}H${t}Z`;
@@ -155,7 +170,7 @@ export function ShipCardLeaf({
       aria-describedby="ship-card-rate ship-card-lines ship-card-text"
       tabIndex={-1}
       lang="en"
-      className={`${textItalicFace.variable} group/leaf pointer-events-auto absolute top-0 left-0 opacity-0 outline-none`}
+      className={`${textItalicFace.variable} group/leaf pointer-events-auto absolute top-0 left-0 opacity-0 outline-none [&:not([data-laid])]:invisible`}
       style={{
         width: `${LEAF_WIDTH_EM}em`,
         fontSize: "clamp(14px, 2vh, 23px)",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { cardsItalicOnly } from "@/lib/fonts";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
 import { restoreKerning } from "./01-dawn/choreography";
@@ -119,6 +120,11 @@ export function ToBeContinued() {
             },
           };
           const resplit = () => split?.split(splitVars);
+          // (Not for the cards' italic alone, which the card does not take:
+          // `cardsItalicOnly`, stage B's review.)
+          const onFonts = (event: Event) => {
+            if (!cardsItalicOnly(event)) resplit();
+          };
           const onResize = () => {
             window.clearTimeout(resizeTimer);
             resizeTimer = window.setTimeout(resplit, 200);
@@ -128,12 +134,12 @@ export function ToBeContinued() {
             context.add(() => {
               split = SplitText.create(title, splitVars);
             });
-            document.fonts.addEventListener("loadingdone", resplit);
+            document.fonts.addEventListener("loadingdone", onFonts);
             window.addEventListener("resize", onResize);
           });
           return () => {
             cancelled = true;
-            document.fonts.removeEventListener("loadingdone", resplit);
+            document.fonts.removeEventListener("loadingdone", onFonts);
             window.removeEventListener("resize", onResize);
             window.clearTimeout(resizeTimer);
             split?.revert();

@@ -10,7 +10,7 @@ import {
 } from "react";
 import { type Falls, softPatch } from "../../02-road/ink";
 import type { ShipCard } from "../cards/model";
-import { ShipCardLeaf } from "../cards/ShipCardLeaf";
+import { layLeaf, ShipCardLeaf } from "../cards/ShipCardLeaf";
 import type { IndexGroup } from "./entries";
 import {
   focusCard,
@@ -200,6 +200,8 @@ export function StillsIndex() {
       el.style.top = `${snap(Math.max(margin, Math.min(H - margin - ch, (H - ch) / 2)))}px`;
     };
     place();
+    // (Laid at once here, no camera to wait for: `layLeaf`.)
+    layLeaf(el, true);
     el.style.opacity = "1";
     focusCard(el, !keyed.current);
     setListed(null);

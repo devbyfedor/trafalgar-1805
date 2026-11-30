@@ -40,7 +40,10 @@ const RELEASE_S = 0.4;
  * scene's timeline brings it in from 0.12 after the review's start over
  * 0.15, and out from 0.3 before its end over 0.15; at these two it reads at
  * about two thirds. (From the review's very ends, a Tab focused a word not
- * yet drawn: the review of B3 part 2.) Its scrim is the box's, as before.
+ * yet drawn: the review of B3 part 2.) Its look is the timeline's, as
+ * before: out of that stretch it only takes no pointer and no focus (hidden
+ * by its visibility, it came in at two thirds at once, a step the frames
+ * against the base found at screen 9.6).
  */
 const WORD_IN = 0.2;
 const WORD_OUT = 0.22;
@@ -73,8 +76,13 @@ export function shipIndex(host: IndexHost) {
   /** The leaf's box as it was laid (left, top, right, bottom, CSS px of the frame). */
   const box = [0, 0, 0, 0];
   let margin: HTMLElement | null = null;
-  /** The running head's word, which takes the focus only where it is mostly in. */
+  /** The running head's word, which takes the pointer and the focus only where it is mostly in (`wordIn`). */
   let word: HTMLElement | null = null;
+  let wordIn = false;
+  const takes = (el: HTMLElement, yes: boolean) => {
+    el.tabIndex = yes ? 0 : -1;
+    el.style.pointerEvents = yes ? "" : "none";
+  };
   /** The running head's own box, out under the open leaf. */
   let fade: HTMLElement | null = null;
   const on = new Map<HTMLElement, boolean>();
@@ -221,13 +229,14 @@ export function shipIndex(host: IndexHost) {
       const show =
         clear && screens >= CARD_CLICKS[0] && screens <= CARD_CLICKS[1];
       set(margin, show);
-      if (word)
-        set(
-          word,
-          show &&
-            screens >= CARD_CLICKS[0] + WORD_IN &&
-            screens <= CARD_CLICKS[1] - WORD_OUT,
-        );
+      const inner =
+        show &&
+        screens >= CARD_CLICKS[0] + WORD_IN &&
+        screens <= CARD_CLICKS[1] - WORD_OUT;
+      if (word && inner !== wordIn) {
+        wordIn = inner;
+        takes(word, inner);
+      }
     }
   };
 
@@ -245,6 +254,8 @@ export function shipIndex(host: IndexHost) {
     on.clear();
     margin = host.root.querySelector<HTMLElement>("[data-el=index-inner]");
     word = margin?.querySelector<HTMLElement>("[data-el=index-word]") ?? null;
+    wordIn = false;
+    if (word) takes(word, false);
     fade = margin?.querySelector<HTMLElement>("[data-el=index-fade]") ?? null;
   };
 
@@ -254,9 +265,7 @@ export function shipIndex(host: IndexHost) {
 
   /** The running head, where it shows and so can take the keyboard's focus; else null. */
   const head = (): HTMLElement | null =>
-    margin && word && on.get(margin) === true && on.get(word) === true
-      ? word
-      : null;
+    margin && word && on.get(margin) === true && wordIn ? word : null;
 
   /** A turn of the wheel with the scroll held by the index: closes it; the scroll waits for the wheel to be still. */
   const wheel = () => {

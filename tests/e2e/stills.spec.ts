@@ -125,11 +125,19 @@ const RETAKE_BACK = 0.6;
 /**
  * The frame's clock, seconds: once the page's own frames have settled at
  * the frame (every drawing painted, every name come in), the scene's loop
- * stands by (`__fleets.hold`) and the frame is drawn at this time with the
- * sea and the drawings at rest (`__fleets.rest`: no smear by the eye's
- * motion), so the same frame whenever it is shot.
+ * stands by (`__fleets.hold`) and the frame is drawn by the scene's own
+ * hook (`__fleets.frameAt`) at this time, HELD_FRAMES times, with the sea
+ * and the drawings at rest (`__fleets.rest`: no smear by the eye's
+ * motion): the same frame whenever it is shot. The two takes of a run are
+ * equal to the pixel; from run to run the lossless frames (test-results)
+ * were equal, or differed in a few dozen pixels of the ships' drawings by
+ * one level of one channel, the GPU's own rounding (B3 part 1; holding the
+ * clock in steps through 60 frames did no better). The WebP encoder
+ * spreads such a change over its blocks, so the WebPs of two runs may
+ * differ more widely, by a few levels.
  */
 const HELD_TIME = 3600;
+const HELD_FRAMES = 6;
 
 /** Scene 3 brought to `to` screens from `from`, forward as a reader scrolls. */
 async function walk(page: Page, from: number, to: number): Promise<void> {
@@ -162,19 +170,19 @@ async function fleetsShot(page: Page, screens: number): Promise<Buffer> {
   await page.waitForTimeout(2000);
   await expect.poll(() => painted(page), { timeout: 120_000 }).toBe(true);
   await page.evaluate(
-    async ([s, time]) => {
+    async ([s, time, frames]) => {
       const f = window.__fleets;
       if (!f) return;
       f.hold(true);
       f.rest(true);
       const frame = () =>
         new Promise<void>((r) => requestAnimationFrame(() => r()));
-      for (let k = 0; k < 6; k++) {
+      for (let k = 0; k < frames; k++) {
         f.frameAt(s, time);
         await frame();
       }
     },
-    [screens, HELD_TIME] as const,
+    [screens, HELD_TIME, HELD_FRAMES] as const,
   );
   expect(await painted(page)).toBe(true);
   const png = await page.locator("#road").screenshot({ type: "png" });
@@ -230,6 +238,9 @@ test("renders one still per beat of scene 3", async ({ page }) => {
       `scene 3, ${beat} at ${screens}: the two takes differ in ${changed} pixels`,
     );
     expect(changed).toBe(0);
+    // The lossless frame too, outside the repository, to compare runs by
+    // (the WebP encoder's choices spread a small change over the frame).
+    await sharp(first).toFile(test.info().outputPath(`${beat}.png`));
     await sharp(first)
       .webp({ quality: 80, effort: 6, smartSubsample: true })
       .toFile(path.join(FLEETS_OUT, `${beat}.webp`));

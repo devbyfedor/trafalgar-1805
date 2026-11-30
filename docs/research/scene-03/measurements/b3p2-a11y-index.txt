@@ -1,5 +1,5 @@
 # The index of the ships' leaf, opened by the keyboard at screen 10.8, 1280x720
-# scripts/dev/index-keys.mjs on http://127.0.0.1:4180, the production build of 5f10062, 2026-11-30; headless Chromium 156.0.8078.4
+# scripts/dev/index-keys.mjs on http://127.0.0.1:4180, the production build of 2df702b, 2026-11-30; headless Chromium 156.0.8078.4
 
 ## Playwright, locator("[data-el=ship-index]").ariaSnapshot()
 

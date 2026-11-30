@@ -44,13 +44,23 @@ import { type IndexVariant, indexVariant } from "./shiplist/words";
  * all it needs load as a chunk of their own once scene 2's chart runs, and
  * the drawings' atlas is made only as the reader nears scene 2's end.
  *
- * With reduced motion, on the fallback screen and where the chart can't
- * run there is nothing of the scene yet: its stills and its list of ships
- * are stage B's. Its wrapper is hidden until its director draws on scene
- * 2's chart; where the chart can't run (no WebGL, its context lost for
- * good) or this scene's code fails to load, it stays hidden and scene 2's
- * pin ends with its own story, so the closing card follows scene 2's last
- * frame as before (stage A's review, 2.1; handoff.ts, `tail`).
+ * Its wrapper is hidden until its director draws on scene 2's chart. Where
+ * the chart can't run (no WebGL, its context lost for good) scene 2 goes to
+ * its stills and keeps its pin's tail, and this scene's text runs by the
+ * scroll as with the chart, over this scene's own stills in scene 2's stage
+ * (stage B, B3 part 1; `layers/FleetsStills.tsx`; `toStills` below): its
+ * `data-mode` is then "stills", the cards' hint and the index's word are
+ * hidden (globals.css) and nothing of the director loads. With reduced
+ * motion this effect does nothing: the scene is its stills stacked with
+ * their captions (`Scene03.tsx`). On the fallback screen there is nothing of
+ * the scene; the ships' list stands there (`components/experience/
+ * ShipList.tsx`). Only where this scene's own code fails to load does scene
+ * 2's pin end with its own story, the closing card following scene 2's last
+ * frame (stage A's review, 2.1; handoff.ts, `tail`).
+ *
+ * The index of the ships (stage B, B3 part 1; `shiplist/`): a leaf of the 60
+ * ships of the line, opened by a word, through the review; a click on a name
+ * flies to her and opens her card as a click on her does.
  */
 
 /** The chapter marker's scrim, as scene 2's hugs its marker (layers/RoadText.tsx). */

@@ -1,5 +1,6 @@
 import { FLEETS_BEATS, type FleetsBeat } from "../beats";
 import { type FleetsCaption, fleetsContent } from "../content";
+import { CARD_HINT } from "../shiplist/words";
 
 /**
  * Scene 3's stills (FleetsStills.tsx): which there are, their captions as
@@ -33,9 +34,10 @@ export const fleetsStillUrl = (beat: StillBeat) =>
  * pinned stage the scene's own captions hide it by CSS (globals.css,
  * `#fleets[data-mode="stills"] [data-el="card-hint"]`). A unit test holds
  * both captions to ending with this very sentence, so an edit of either
- * cannot slip past the cut.
+ * cannot slip past the cut. The sentence itself is written once, with the
+ * index's words (`shiplist/words.ts`), which set it in the span the CSS hides.
  */
-export const CARD_HINT = "Click any ship of the line to open her card.";
+export { CARD_HINT };
 
 /** The captions that end with the cards' hint. */
 export const HINTED: readonly FleetsCaption[] = ["british", "allied"];

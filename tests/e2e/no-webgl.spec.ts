@@ -246,13 +246,17 @@ test("without WebGL scene 3 is its stills under its own text, and the closing ca
     expect(loaded, at).toBeGreaterThan(0);
   }
   // Nothing can be clicked: the cards' hint at the end of the passes'
-  // captions is hidden (globals.css; its span is the cards' helper's, B3
-  // part 1: checked where it is in the page).
+  // captions is hidden (globals.css), the caption itself standing; and the
+  // index of the ships, which flies the chart's camera, has no word in the
+  // frame.
   await toScreens(11);
   const hint = page.locator(
     "#fleets [data-caption=british] [data-el=card-hint]",
   );
-  if ((await hint.count()) > 0) await expect(hint).toBeHidden();
+  await expect(hint).toHaveCount(1);
+  await expect(hint).toBeHidden();
+  await expect(page.locator("#fleets [data-caption=british]")).toBeVisible();
+  await expect(page.locator("#fleets [data-el=index-word]")).toBeHidden();
 
   // A screen and a bit past scene 3's end: the stage scrolls away into the
   // card, the approach's still the last seen.

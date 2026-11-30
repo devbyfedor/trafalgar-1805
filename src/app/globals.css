@@ -194,12 +194,16 @@
  * mode, set on #fleets by Scene03Fleets.tsx): as scene 2's, its chapter
  * marker's scrim at full strength (its card stands on scene 2's scrims,
  * above). Nothing can be clicked there, so the cards' hint, the last
- * sentence of the review's two passes' captions, is not shown.
+ * sentence of the review's two passes' captions, is not shown (in the
+ * index's `caption` variant that span also holds the words that open the
+ * index), nor is the index's running head in the frame's upper right
+ * (shiplist/openers.tsx): the index flies the chart's camera to a ship.
  */
 #fleets[data-mode="stills"] [data-el="scrim-chapter"] {
   /* biome-ignore lint/complexity/noImportantStyles: over the timeline's inline opacity */
   opacity: 1 !important;
 }
-#fleets[data-mode="stills"] [data-el="card-hint"] {
+#fleets[data-mode="stills"] [data-el="card-hint"],
+#fleets[data-mode="stills"] [data-el="index-box"] {
   display: none;
 }

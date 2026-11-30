@@ -137,3 +137,92 @@ test("reduced motion shows scene 3's stills with their captions after scene 2's"
 
   expect(errors).toEqual([]);
 });
+
+test("reduced motion: the index of the ships and the ships' cards open from the review's stills", async ({
+  page,
+}) => {
+  // The owner's order of 30 November 2026 (B3 part 2), point 1: on each
+  // still of the review its running head; the index's leaf and a card as
+  // modal dialogs fixed in the viewport, at once; Escape; the focus back
+  // to the very word; the page not scrolled meanwhile.
+  const errors = collectErrors(page);
+  await open(page, "/");
+  const figure = page
+    .locator("[data-fleets-stills=stacked] figure[data-still=review]")
+    .first();
+  const word = figure.locator("[data-el=stills-index-word]");
+  await expect(word).toHaveCount(1);
+  await expect(word).toHaveAccessibleName("Index of the ships");
+  await figure.evaluate((el) =>
+    window.scrollTo(0, Math.round(el.getBoundingClientRect().top + scrollY)),
+  );
+  await expect(word).toBeInViewport();
+  const y = await page.evaluate(() => window.scrollY);
+  const vw = await page.evaluate(() => document.documentElement.clientWidth);
+  const vh = page.viewportSize()?.height ?? 720;
+  const layer = page.locator("[data-el=stills-dialogs]");
+  const leaf = layer.locator("[data-el=ship-index]");
+  const card = layer.locator("[data-el=ship-card]");
+  const focus = () =>
+    page.evaluate(() => ({
+      el: document.activeElement?.getAttribute("data-el") ?? null,
+      ship: document.activeElement?.getAttribute("data-ship") ?? null,
+    }));
+
+  // By a click: the leaf where the scene lays it, the focus on a name; the
+  // keys that scroll a page scroll nothing; Escape, the focus back.
+  await word.click();
+  await expect(leaf).toBeVisible();
+  await expect(leaf).toHaveAttribute("role", "dialog");
+  const box = await leaf.boundingBox();
+  expect(box?.y ?? 0).toBeCloseTo(0.046 * vh, 0);
+  // (4.6vw: of the viewport's width with its scroll bar; the layer, and so
+  // the leaf's right, stops at the scroll bar.)
+  const iw = await page.evaluate(() => window.innerWidth);
+  expect(vw - (box?.x ?? 0) - (box?.width ?? 0)).toBeCloseTo(0.046 * iw, 0);
+  expect((await focus()).el).toBe("ship-index-name");
+  await page.keyboard.press("PageDown");
+  await page.keyboard.press("End");
+  await page.keyboard.press("Escape");
+  await expect(layer).toHaveCount(0);
+  expect((await focus()).el).toBe("stills-index-word");
+  expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(y, 0);
+
+  // By Enter, and a name: her card, centred in the viewport, the focus on
+  // its "Close"; Escape, the focus back on the word.
+  await page.keyboard.press("Enter");
+  await expect(leaf).toBeVisible();
+  await leaf
+    .locator('[data-el=ship-index-name][data-ship="neptune-fr"]')
+    .click();
+  await expect(card).toHaveAttribute("data-ship", "neptune-fr");
+  await expect(card).toBeVisible();
+  await expect(leaf).toHaveCount(0);
+  await expect(card.locator("[data-el=ship-card-name]")).toContainText(
+    "Neptune",
+  );
+  const c = await card.boundingBox();
+  expect(c).not.toBeNull();
+  if (c) {
+    expect(Math.abs(c.x - (vw - c.x - c.width))).toBeLessThan(1.5);
+    expect(Math.abs(c.y - (vh - c.y - c.height))).toBeLessThan(1.5);
+  }
+  expect((await focus()).el).toBe("ship-card-close");
+  await page.keyboard.press("ArrowDown");
+  await expect(card).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(layer).toHaveCount(0);
+  expect((await focus()).el).toBe("stills-index-word");
+
+  // A turn of the wheel closes it and scrolls nothing.
+  await word.click();
+  await leaf.locator('[data-el=ship-index-name][data-ship="victory"]').click();
+  await expect(card).toHaveAttribute("data-ship", "victory");
+  await page.mouse.move(40, vh / 2);
+  await page.mouse.wheel(0, 120);
+  await expect(layer).toHaveCount(0);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(y, 0);
+
+  expect(errors).toEqual([]);
+});

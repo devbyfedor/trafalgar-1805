@@ -482,7 +482,7 @@ for (const point of [
       const y = await page.evaluate(() => window.scrollY);
       const lost = await page.evaluate(() => {
         const lose = document
-          .querySelector<HTMLCanvasElement>("[data-chart-stage] canvas")
+          .querySelector<HTMLCanvasElement>("#road [data-layer=chart] canvas")
           ?.getContext("webgl2")
           ?.getExtension("WEBGL_lose_context");
         if (!lose) return false;

@@ -873,7 +873,7 @@ async function lost(size, label) {
     const y0 = await page.evaluate(() => window.scrollY);
     // Lost through the chart's own canvas, for good.
     const how = await page.evaluate(() => {
-      const canvas = document.querySelector("[data-chart-stage] canvas");
+      const canvas = document.querySelector("#road [data-layer=chart] canvas");
       const lose = canvas
         ?.getContext("webgl2")
         ?.getExtension("WEBGL_lose_context");

@@ -218,7 +218,10 @@ test("reduced motion: the index of the ships and the ships' cards open from the 
     expect(Math.abs(c.x - (vw - c.x - c.width))).toBeLessThan(1.5);
     expect(Math.abs(c.y - (vh - c.y - c.height))).toBeLessThan(1.5);
   }
-  expect((await focus()).el).toBe("ship-card-close");
+  // (Her name was clicked: opened by the pointer, the card takes the focus
+  // on its leaf, with no mark; by the keyboard it would be on "Close". B3
+  // part 2's review, `keys.ts`, `focusCard`.)
+  expect((await focus()).el).toBe("ship-card");
   await page.keyboard.press("ArrowDown");
   await expect(card).toBeVisible();
   await page.keyboard.press("Escape");

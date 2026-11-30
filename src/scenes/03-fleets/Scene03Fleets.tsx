@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { textItalicFace } from "@/fonts";
 import { reportProgress } from "@/lib/debug";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -25,7 +25,6 @@ import { type ShipIndex, shipIndex } from "./shiplist/controller";
 import type { IndexGroup } from "./shiplist/entries";
 import { CaptionText, IndexMarginWord } from "./shiplist/openers";
 import { ShipIndexLeaf } from "./shiplist/ShipIndexLeaf";
-import { type IndexVariant, indexVariant } from "./shiplist/words";
 
 /**
  * Scene 3, "The fleets and the plan" (docs/scene-03-brief.md; docs/
@@ -145,14 +144,10 @@ export function Scene03Fleets() {
   const closer = useRef<() => void>(() => {});
   // The index of the ships (stage B, B3 part 1; `shiplist/`): its groups
   // while it is open, its leaf's element, its opening and closing (made by
-  // the effect below), and the variant of its opening word, by the address.
+  // the effect below).
   const [listed, setListed] = useState<IndexGroup[] | null>(null);
-  const [variant, setVariant] = useState<IndexVariant>("margin");
   const indexLeaf = useRef<HTMLDivElement>(null);
   const indexer = useRef<ShipIndex | null>(null);
-  useEffect(() => setVariant(indexVariant(window.location.search)), []);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: its words found again once the variant's are on the page
-  useEffect(() => indexer.current?.refresh(), [variant]);
 
   useGSAP(
     () => {
@@ -360,7 +355,7 @@ export function Scene03Fleets() {
                 c,
               );
           }
-          // The index's running head (the `margin` variant): in and out with
+          // The index's running head: in and out with
           // the review, where a click on a ship opens her card. Its scrim
           // in before its words and out after them, as the chapter
           // marker's (its words at half strength on half its scrim read
@@ -525,7 +520,6 @@ export function Scene03Fleets() {
           // click on her.
           const index = shipIndex({
             root: el,
-            variant: indexVariant(window.location.search),
             leaf: () => indexLeaf.current,
             setListed,
             canOpen: () => {
@@ -1162,11 +1156,7 @@ export function Scene03Fleets() {
                     // whole width, so it is five lines and not six.)
                     className={`absolute top-0 left-0 text-ink opacity-0 ${id === "plan" ? "w-full" : "max-w-[30em]"}`}
                   >
-                    <CaptionText
-                      text={text}
-                      variant={variant}
-                      onOpen={() => indexer.current?.toggle()}
-                    />
+                    <CaptionText text={text} />
                   </p>
                 ))}
               </div>
@@ -1178,12 +1168,9 @@ export function Scene03Fleets() {
             card={carded}
             onClose={() => closer.current()}
           />
-          {/* The index of the ships: its running head (the `margin`
-              variant) and its leaf (shown by the effect above). */}
-          <IndexMarginWord
-            shown={variant === "margin"}
-            onOpen={() => indexer.current?.toggle()}
-          />
+          {/* The index of the ships: its running head and its leaf
+              (shown by the effect above). */}
+          <IndexMarginWord onOpen={() => indexer.current?.toggle()} />
           <ShipIndexLeaf
             ref={indexLeaf}
             groups={listed}

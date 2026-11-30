@@ -3,19 +3,14 @@
 import type { CSSProperties } from "react";
 import { textItalicFace } from "@/fonts";
 import { type Falls, softPatch } from "../../02-road/ink";
-import {
-  CARD_HINT,
-  HINT_SAMPLE,
-  INDEX_WORDS,
-  type IndexVariant,
-} from "./words";
+import { CARD_HINT, INDEX_WORDS } from "./words";
 
 /**
- * The words that open the index of the ships (stage B, B3 part 1), in the
- * two variants the page's address chooses between (`words.ts`). Each is a
- * `<button>` that looks like a word set in the text: in italic, as a
+ * The word that opens the index of the ships (stage B, B3; `words.ts`): a
+ * `<button>` that looks like a word set in the text, in italic, as a
  * cross-reference in a printed text, over a thin rule that thickens under
- * the hand and on focus. No box, no icon.
+ * the hand and on focus. No box, no icon. And the pass captions' text, with
+ * the cards' hint in a span of its own.
  */
 
 const italic: CSSProperties = {
@@ -46,24 +41,16 @@ const INSET = FALLS.map(
 export const INDEX_SCRIM = 0.68;
 
 /**
- * The `margin` variant: "Index of the ships" in the frame's upper right, a
- * running head opposite the chapter marker, through the whole review (the
- * scene's timeline brings it in and out with CARD_CLICKS; it goes out with
- * the caption while a card is open).
+ * "Index of the ships" in the frame's upper right, a running head opposite
+ * the chapter marker, through the whole review (the scene's timeline brings
+ * it in and out with CARD_CLICKS; it goes out with the caption while a card
+ * is open).
  */
-export function IndexMarginWord({
-  shown,
-  onOpen,
-}: {
-  /** False in the `caption` variant: not on the page at all. */
-  shown: boolean;
-  onOpen: () => void;
-}) {
+export function IndexMarginWord({ onOpen }: { onOpen: () => void }) {
   return (
     <div
       data-el="index-box"
       className="absolute top-[4.6vh] right-[4.6vw] text-[clamp(14px,2vh,21px)] leading-none opacity-0"
-      style={shown ? undefined : { display: "none" }}
     >
       {/* (Three boxes: its strength by the screen, the scene's timeline;
           by the `ground` share, out while a card is open; and out under
@@ -98,50 +85,16 @@ export function IndexMarginWord({
 
 /**
  * A caption's text: the two pass captions' hint sentence in a span of its
- * own (`data-el="card-hint"`, which the stills hide), as `content.ts` has
- * it; in the `caption` variant, the sample wording in its place, whose last
- * words open the index (the text layer takes no pointer: these words alone
- * do).
+ * own (`data-el="card-hint"`, which the stills hide), as `content.ts` has it.
  */
-export function CaptionText({
-  text,
-  variant,
-  onOpen,
-}: {
-  text: string;
-  variant: IndexVariant;
-  onOpen: () => void;
-}) {
+export function CaptionText({ text }: { text: string }) {
   const at = text.lastIndexOf(CARD_HINT);
   if (at < 0) return text;
-  const before = text.slice(0, at);
-  const after = text.slice(at + CARD_HINT.length);
-  if (variant !== "caption")
-    return (
-      <>
-        {before}
-        <span data-el="card-hint">{CARD_HINT}</span>
-        {after}
-      </>
-    );
   return (
     <>
-      {before}
-      <span data-el="card-hint">
-        {HINT_SAMPLE[0]}
-        <button
-          type="button"
-          data-el="index-word"
-          aria-haspopup="dialog"
-          onClick={onOpen}
-          className={`${LINK} pointer-events-auto text-ink`}
-          style={{ ...italic, visibility: "hidden" }}
-        >
-          {HINT_SAMPLE[1]}
-        </button>
-        {HINT_SAMPLE[2]}
-      </span>
-      {after}
+      {text.slice(0, at)}
+      <span data-el="card-hint">{CARD_HINT}</span>
+      {text.slice(at + CARD_HINT.length)}
     </>
   );
 }

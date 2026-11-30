@@ -19,7 +19,8 @@ import { dawnContent } from "@/scenes/01-dawn/content";
  * so desktop pages carry no second copy of the hero art. So is the list of
  * the ships of the line under the screen (`ShipList.tsx`, B3 part 1), a
  * chunk of its own: desktop pages load nothing of it, and the screen above
- * it keeps its height and every pixel (scripts/dev/phones-first-screen.mjs).
+ * it keeps its height; one line under the notice tells of it (B3 part 2),
+ * the rest of the screen as it was (scripts/dev/phones-first-screen.mjs).
  *
  * On a phone held sideways (landscape, at most 540px tall, browser bars
  * and all, down to 280px) the horizon rises to 40%, the ship is smaller and
@@ -50,6 +51,15 @@ const WATERLINE = -vb.y / vb.height;
  * asked for only when it renders, that is once the fallback query matches.
  */
 const ShipList = lazy(() => import("./ShipList"));
+
+/**
+ * The line under the notice that tells the reader of the list below (the
+ * owner's answer 2 of 30 November 2026, B3 part 2; his words). Real text,
+ * as the notice is. The rest of the first screen as it was: the text block
+ * stands on the screen's foot, so it rises by this line.
+ */
+const LIST_NOTICE =
+  "The sixty ships of the line, each with her card, are listed below.";
 
 function useFallbackMatch(): boolean {
   const [matches, setMatches] = useState(false);
@@ -148,10 +158,19 @@ export function Fallback() {
           <p className="mt-6 max-w-[28em] text-[16px] leading-[1.45] text-ink [@media(orientation:landscape)_and_(max-height:540px)]:mt-4 [@media(orientation:landscape)_and_(max-height:540px)]:text-[14px]">
             {dawnContent.fallbackNotice}
           </p>
+          {/* The line under it (the owner's answer 2 of B3 part 2): the
+              same face, size and colour, the next line of the same text,
+              no arrow and no mark. */}
+          <p
+            data-el="list-notice"
+            className="max-w-[28em] text-[16px] leading-[1.45] text-ink [@media(orientation:landscape)_and_(max-height:540px)]:text-[14px]"
+          >
+            {LIST_NOTICE}
+          </p>
         </div>
       </div>
-      {/* Under the screen, which keeps its height and every pixel: the
-          ships of the line and their cards. */}
+      {/* Under the screen, which keeps its height: the ships of the line
+          and their cards. */}
       {showArt ? (
         <Suspense fallback={null}>
           <ShipList />

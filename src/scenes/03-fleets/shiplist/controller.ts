@@ -1,7 +1,6 @@
 import { gsap } from "@/lib/gsap";
-import { CARD_CLICKS, FLEETS_CAPTIONS } from "../beats";
+import { CARD_CLICKS } from "../beats";
 import type { IndexGroup } from "./entries";
-import type { IndexVariant } from "./words";
 
 /**
  * The index of the ships' opening and closing (stage B, B3 part 1; the
@@ -19,11 +18,10 @@ import type { IndexVariant } from "./words";
  * as her card closes and the camera is back, as for a click on her). A click
  * on a ship on the chart while it is open: the same, for her.
  *
- * The words that open it are shown only where they can: through the review
- * (CARD_CLICKS) in the `margin` variant, while a pass caption stands in the
- * `caption` variant, and in neither while a card is open or the camera
- * glides (the scene's `ground` share); hidden, they take no pointer and no
- * focus. Their visibility is set here, from numbers the scene has, only
+ * The word that opens it (its running head) is shown only where it can be:
+ * through the review (CARD_CLICKS), and not while a card is open or the
+ * camera glides (the scene's `ground` share); hidden, it takes no pointer
+ * and no focus. Their visibility is set here, from numbers the scene has, only
  * when it changes: nothing is asked of the page each frame.
  */
 
@@ -32,12 +30,9 @@ const FADE_IN = 0.25;
 const FADE_OUT = 0.2;
 /** How long the wheel must be still after the leaf has closed before the scroll is let go, s. */
 const RELEASE_S = 0.4;
-/** The captions that carry the opening words in the `caption` variant. */
-const PASSES = ["british", "allied"] as const;
 
 export interface IndexHost {
   root: HTMLElement;
-  variant: IndexVariant;
   /** The leaf's element, once rendered. */
   leaf: () => HTMLElement | null;
   /** The leaf's groups to render; null closes it. */
@@ -61,8 +56,6 @@ export function shipIndex(host: IndexHost) {
   let release: gsap.core.Tween | null = null;
   /** The leaf's box as it was laid (left, top, right, bottom, CSS px of the frame). */
   const box = [0, 0, 0, 0];
-  /** The `caption` variant's words, each with its caption. */
-  let words: { caption: (typeof PASSES)[number]; el: HTMLElement }[] = [];
   let margin: HTMLElement | null = null;
   /** The running head's own box, out under the open leaf. */
   let fade: HTMLElement | null = null;
@@ -201,13 +194,6 @@ export function shipIndex(host: IndexHost) {
         clear && screens >= CARD_CLICKS[0] && screens <= CARD_CLICKS[1];
       set(margin, show);
     }
-    // (An indexed loop: nothing made a frame.)
-    for (let i = 0; i < words.length; i++) {
-      const word = words[i];
-      if (!word) continue;
-      const [a, , , d] = FLEETS_CAPTIONS[word.caption];
-      set(word.el, clear && screens > a && screens < d);
-    }
   };
 
   // (Shown, a word takes its ancestors' visibility, never "visible" of its
@@ -219,22 +205,11 @@ export function shipIndex(host: IndexHost) {
     el.style.visibility = show ? "" : "hidden";
   };
 
-  /** The opening words, found again once the page has them (the variant is set after the first render). */
+  /** The opening word, found in the page. */
   const refresh = () => {
     on.clear();
-    margin =
-      host.variant === "margin"
-        ? host.root.querySelector<HTMLElement>("[data-el=index-inner]")
-        : null;
+    margin = host.root.querySelector<HTMLElement>("[data-el=index-inner]");
     fade = margin?.querySelector<HTMLElement>("[data-el=index-fade]") ?? null;
-    words = [];
-    if (host.variant !== "caption") return;
-    for (const caption of PASSES) {
-      const el = host.root.querySelector<HTMLElement>(
-        `[data-caption=${caption}] [data-el=index-word]`,
-      );
-      if (el) words.push({ caption, el });
-    }
   };
 
   /** Is a point of the frame on the open leaf? */
@@ -286,7 +261,7 @@ export function shipIndex(host: IndexHost) {
     key,
     wheel,
     isOpen: () => open,
-    state: () => ({ open, shown, variant: host.variant, box: [...box] }),
+    state: () => ({ open, shown, box: [...box] }),
     contains: (target: Element) => host.leaf()?.contains(target) ?? false,
   };
 }

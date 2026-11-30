@@ -1,14 +1,14 @@
-// The index of the ships (stage B, B3 part 1), in both variants of its
-// opening word, at the four sizes (development only, not part of the site or
+// The index of the ships (stage B, B3), opened by its word (the running
+// head, the one way left by the owner's answer 1 of B3 part 2), at the four sizes (development only, not part of the site or
 // the tests):
 //   node scripts/dev/index-check.mjs
 // Needs a server with the production build (BASE, http://127.0.0.1:4180);
 // confirm it with served.mjs first. SIZES the sizes as WxH@scale, comma
-// separated (the four sizes); VARIANTS margin,caption; ALL=0 skips the 60
+// separated (the four sizes); ALL=0 skips the 60
 // names opened one by one at 1280x720 (ALL=1 by default). Exit 1 on any
 // failure. No timing.
 //
-// For each variant and size, at several screens through the review:
+// For each size, at several screens through the review:
 // - the opening word shows and takes a real mouse click (`page.mouse.click`
 //   at its middle), and the index opens;
 // - its leaf lies whole within the frame (the stage's own width, which a
@@ -21,22 +21,20 @@
 // - the keyboard's focus is in it;
 // - it closes, by "Close", Escape, a click on open sea and a turn of the
 //   wheel in turn, and the page's scroll is where it was.
-// Outside the review (and in the `caption` variant where no pass caption
-// stands) no opening word shows and the index does not open.
-// At 1280x720 at 1.5, in the `margin` variant: every one of the 60 opened by
+// Outside the review no opening word shows and the index does not open.
+// At 1280x720 at 1.5: every one of the 60 opened by
 // a real click on her name in the index from one point of the British pass,
 // her card's ship and printed name hers, her leaf whole in the frame, then
 // closed by Escape with the camera back and the scroll where it was before
 // the next; then the eight ships the passes never show and four far ones
-// from four other points of the review. In the `caption` variant two names
-// from each pass.
+// from four other points of the review.
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { build } from "esbuild";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const base = process.env.BASE ?? "http://127.0.0.1:4180";
-const variants = (process.env.VARIANTS ?? "margin,caption").split(",");
+const variants = ["margin"];
 const all = process.env.ALL !== "0";
 const sizes = (
   process.env.SIZES ?? "1280x720@1.5,1920x1080@1,2560x1440@1,3440x1440@1"
@@ -48,15 +46,13 @@ const sizes = (
     return { w: Number(m[1]), h: Number(m[2]), scale: Number(m[3] ?? 1) };
   });
 const FLEETS_LENGTH = 18;
-/** Where the index is opened and measured, a variant: through the review; in the `caption` variant only where a pass caption stands whole. */
+/** Where the index is opened and measured: through the review. */
 const SCREENS = {
   margin: [9.7, 10.8, 12.6, 14.0, 15.7, 16.1],
-  caption: [10.8, 11.4, 14.0, 14.4],
 };
 /** Where no opening word may show. */
 const OUTSIDE = {
   margin: [9.0, 16.9],
-  caption: [9.0, 9.7, 12.6, 15.7, 16.9],
 };
 /** The one point of the British pass the 60 are opened from. */
 const FROM = 10.8;
@@ -66,11 +62,6 @@ const OTHERS = [
   [12.6, ["scipion", "africa", "san-juan-nepomuceno"]],
   [14.0, ["intrepide", "formidable", "prince"]],
   [15.7, ["duguay-trouin", "mont-blanc", "defence"]],
-];
-/** The caption variant's names: two from each pass. */
-const CAPTION_NAMES = [
-  [10.8, ["mont-blanc", "royal-sovereign"]],
-  [14.0, ["africa", "santisima-trinidad"]],
 ];
 const CLOSERS = ["Close", "Escape", "sea", "wheel"];
 
@@ -93,7 +84,7 @@ const { indexGroups } = await import(
 );
 const expected = indexGroups().flatMap((g) => g.entries);
 const nameOf = new Map(expected.map((e) => [e.id, e.name]));
-for (const [, ids] of [...OTHERS, ...CAPTION_NAMES])
+for (const [, ids] of OTHERS)
   for (const id of ids)
     if (!nameOf.has(id)) throw new Error(`no ship of the line ${id}`);
 if (expected.length !== 60)
@@ -412,9 +403,7 @@ for (const variant of variants) {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
-    await page.goto(
-      `${base}/?quality=0${variant === "caption" ? "&index=caption" : ""}`,
-    );
+    await page.goto(`${base}/?quality=0`);
     await page.waitForFunction(
       () =>
         window.__road?.ready === true &&
@@ -487,9 +476,7 @@ for (const variant of variants) {
     for (const screen of OUTSIDE[variant]) {
       await toScreen(page, screen);
       const at = await opener(page);
-      // (Within the review the index can be opened in either variant, as a
-      // ship's card can; in the `caption` variant the mouse has no word for
-      // it there, which is what is checked. Outside it, nothing opens it.)
+      // (Outside the review nothing opens it.)
       const review = screen >= 9.4 && screen <= 16.4;
       const did =
         !review && (await page.evaluate(() => window.__fleetsIndex.open()));
@@ -508,16 +495,9 @@ for (const variant of variants) {
     );
     // Cards by their names.
     const names =
-      w === 1280 && variant === "margin"
+      w === 1280
         ? [...(all ? [[FROM, expected.map((e) => e.id)]] : []), ...OTHERS]
-        : w === 1280
-          ? CAPTION_NAMES
-          : [
-              [
-                SCREENS[variant][1],
-                [variant === "margin" ? "africa" : "neptuno"],
-              ],
-            ];
+        : [[SCREENS[variant][1], ["africa"]]];
     let cards = 0;
     let cardFails = 0;
     for (const [screen, ids] of names) {
@@ -620,5 +600,5 @@ if (failed) {
   process.exit(1);
 }
 console.log(
-  "index-check: the index opened by a click on its word in each variant at each size, whole within the frame, clear of the caption and the chapter marker, its 60 names in order; closed every way with the scroll where it was; every card asked for opened by her name",
+  "index-check: the index opened by a click on its word at each size, whole within the frame, clear of the caption and the chapter marker, its 60 names in order; closed every way with the scroll where it was; every card asked for opened by her name",
 );

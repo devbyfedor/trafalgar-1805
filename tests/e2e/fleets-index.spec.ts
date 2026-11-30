@@ -2,18 +2,14 @@ import { expect, type Page, test } from "@playwright/test";
 import { shipCards } from "../../src/scenes/03-fleets/cards/card";
 import { fleetsContent } from "../../src/scenes/03-fleets/content";
 import { indexGroups } from "../../src/scenes/03-fleets/shiplist/entries";
-import {
-  HINT_SAMPLE,
-  INDEX_WORDS,
-} from "../../src/scenes/03-fleets/shiplist/words";
+import { INDEX_WORDS } from "../../src/scenes/03-fleets/shiplist/words";
 import { collectErrors, open } from "./helpers";
 
 /**
  * Scene 3's index of the ships (stage B, B3 part 1; the owner's order of 30
  * November 2026; `src/scenes/03-fleets/shiplist/`), the short version of
- * scripts/dev/index-check.mjs: in both variants of its opening word (the
- * running head of `?index=margin`, the default, and the words in the pass
- * caption of `?index=caption`) the index opens by a real click on its word;
+ * scripts/dev/index-check.mjs: the index opens by a real click on its word,
+ * the running head (the one way left by the owner's answer 1 of B3 part 2);
  * it is a labelled dialog that takes the focus, keeps Tab within it and
  * gives the focus back as Escape closes it, with the scroll where it was; it
  * lists the 60 ships of the line in the data module's order; and a click on
@@ -28,8 +24,8 @@ const FLEETS_LENGTH = 18;
 /** A screen of the British pass, its caption whole. */
 const PASS = 10.8;
 
-async function openFleets(page: Page, query = ""): Promise<void> {
-  await open(page, `/?quality=0${query}`);
+async function openFleets(page: Page): Promise<void> {
+  await open(page, "/?quality=0");
   await page.waitForFunction(
     () =>
       window.__road?.ready === true &&
@@ -106,68 +102,62 @@ const expectedNames = () =>
   indexGroups().flatMap((g) => g.entries.map((e) => [e.id, e.name]));
 
 test.describe("scene 3's index of the ships", () => {
-  for (const variant of ["margin", "caption"] as const)
-    test(`the ${variant} variant: the index opens by a click on its word, lists the 60 in order, keeps the focus and gives it back`, async ({
-      page,
-    }) => {
-      test.setTimeout(300_000);
-      const errors = collectErrors(page);
-      await openFleets(page, variant === "caption" ? "&index=caption" : "");
-      await toScreen(page, PASS);
-      // The pass caption: the owner's very text, or the sample in its place.
-      const caption = (
-        await page.locator("#fleets [data-caption=british]").textContent()
-      )?.trim();
-      const hinted = fleetsContent.captions.british.replace(
-        "Click any ship of the line to open her card.",
-        HINT_SAMPLE.join(""),
-      );
-      expect(caption).toBe(
-        variant === "caption" ? hinted : fleetsContent.captions.british,
-      );
-      await expect(
-        page.locator("#fleets [data-caption=british] [data-el=card-hint]"),
-      ).toHaveCount(1);
-      // The running head only in its variant.
-      await expect(
-        page.getByRole("button", { name: INDEX_WORDS.opener, exact: true }),
-      ).toHaveCount(variant === "margin" ? 1 : 0);
-      const y = await page.evaluate(() => window.scrollY);
-      await openIndex(page);
-      const dialog = page.getByRole("dialog", { name: INDEX_WORDS.title });
-      await expect(dialog).toBeVisible();
-      await expect(dialog).toBeFocused();
-      // Three lists; the 60 names in the module's order.
-      await expect(dialog.locator("ol")).toHaveCount(3);
-      const names = await page.evaluate(() =>
-        [...document.querySelectorAll("[data-el=ship-index-name]")].map((b) => [
-          b.getAttribute("data-ship"),
-          b.textContent,
-        ]),
-      );
-      expect(names).toEqual(expectedNames());
-      expect(names).toHaveLength(60);
-      // Tab goes round its words: the first name, and back to "Close".
-      await page.keyboard.press("Tab");
-      await expect(
-        dialog.getByRole("button", { name: "Victory", exact: true }),
-      ).toBeFocused();
-      await page.keyboard.press("Shift+Tab");
-      await expect(
-        dialog.getByRole("button", { name: INDEX_WORDS.close }),
-      ).toBeFocused();
-      // Escape: gone, the focus back on the word that opened it, the
-      // scroll where it was.
-      await page.keyboard.press("Escape");
-      await indexGone(page);
-      expect(
-        await page.evaluate(
-          () => document.activeElement?.getAttribute("data-el") ?? null,
-        ),
-      ).toBe("index-word");
-      expect(await page.evaluate(() => window.scrollY)).toBe(y);
-      expect(errors).toEqual([]);
-    });
+  test("the index opens by a click on its word, lists the 60 in order, keeps the focus and gives it back", async ({
+    page,
+  }) => {
+    test.setTimeout(300_000);
+    const errors = collectErrors(page);
+    await openFleets(page);
+    await toScreen(page, PASS);
+    // The pass caption: the owner's very text.
+    const caption = (
+      await page.locator("#fleets [data-caption=british]").textContent()
+    )?.trim();
+    expect(caption).toBe(fleetsContent.captions.british);
+    await expect(
+      page.locator("#fleets [data-caption=british] [data-el=card-hint]"),
+    ).toHaveCount(1);
+    // The running head, the one opening word.
+    await expect(
+      page.getByRole("button", { name: INDEX_WORDS.opener, exact: true }),
+    ).toHaveCount(1);
+    await expect(page.locator("[data-el=index-word]")).toHaveCount(1);
+    const y = await page.evaluate(() => window.scrollY);
+    await openIndex(page);
+    const dialog = page.getByRole("dialog", { name: INDEX_WORDS.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toBeFocused();
+    // Three lists; the 60 names in the module's order.
+    await expect(dialog.locator("ol")).toHaveCount(3);
+    const names = await page.evaluate(() =>
+      [...document.querySelectorAll("[data-el=ship-index-name]")].map((b) => [
+        b.getAttribute("data-ship"),
+        b.textContent,
+      ]),
+    );
+    expect(names).toEqual(expectedNames());
+    expect(names).toHaveLength(60);
+    // Tab goes round its words: the first name, and back to "Close".
+    await page.keyboard.press("Tab");
+    await expect(
+      dialog.getByRole("button", { name: "Victory", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(
+      dialog.getByRole("button", { name: INDEX_WORDS.close }),
+    ).toBeFocused();
+    // Escape: gone, the focus back on the word that opened it, the
+    // scroll where it was.
+    await page.keyboard.press("Escape");
+    await indexGone(page);
+    expect(
+      await page.evaluate(
+        () => document.activeElement?.getAttribute("data-el") ?? null,
+      ),
+    ).toBe("index-word");
+    expect(await page.evaluate(() => window.scrollY)).toBe(y);
+    expect(errors).toEqual([]);
+  });
 
   test("a click on a name opens her card, as a click on her does", async ({
     page,

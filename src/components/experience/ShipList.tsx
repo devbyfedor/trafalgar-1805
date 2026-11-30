@@ -282,9 +282,8 @@ export default function ShipList() {
               The ships of the line
             </h2>
             <p className="sl-lede sl-it">
-              Sixty ships, by fleet and column: each British column from its
-              leader, the allied line from its van. Touch a name to read her
-              card.
+              By fleet and column: each British column from its leader, the
+              allied line from its van. Tap a name to read her card.
             </p>
             {fleets.map(({ fleet, columns }, f) => (
               <section

@@ -8,8 +8,8 @@ import { build } from "esbuild";
  * shiplist/`): its entries are the 60 ships of the line in the data
  * module's order under the three groups (27 British in two columns, 12 and
  * 15; 33 allied), each with the module's very name and guns, and in the very
- * order of the cards; the two pass captions end with the cards' hint, which
- * the `caption` variant's sample takes the place of. `npm run test:unit`.
+ * order of the cards; the two pass captions end with the cards' hint.
+ * `npm run test:unit`.
  *
  * The scene's modules use the bundler's paths, so they are bundled here with
  * esbuild and imported from memory (as tests/unit/ship-cards.test.ts).
@@ -40,8 +40,6 @@ interface Bundle {
   }[];
   captions: Record<string, string>;
   hint: string;
-  sample: readonly [string, string, string];
-  variant: (search: string) => string;
 }
 
 const entry = `
@@ -49,14 +47,12 @@ import { indexGroups } from "./src/scenes/03-fleets/shiplist/entries";
 import { shipCards } from "./src/scenes/03-fleets/cards/card";
 import { SHIPS } from "./src/scenes/03-fleets/ships.data";
 import { fleetsContent } from "./src/scenes/03-fleets/content";
-import { CARD_HINT, HINT_SAMPLE, indexVariant } from "./src/scenes/03-fleets/shiplist/words";
+import { CARD_HINT } from "./src/scenes/03-fleets/shiplist/words";
 export const groups = indexGroups();
 export const cards = shipCards();
 export const ships = SHIPS;
 export const captions = fleetsContent.captions;
 export const hint = CARD_HINT;
-export const sample = HINT_SAMPLE;
-export const variant = indexVariant;
 `;
 
 const bundled = await build({
@@ -137,17 +133,12 @@ describe("the index of the ships", () => {
     for (const id of UNSEEN) assert.ok(ids.has(id), id);
   });
 
-  test("the two pass captions end with the cards' hint, and the sample takes its place in the caption variant alone", () => {
+  test("the two pass captions, and they alone, end with the cards' hint", () => {
     for (const [id, text] of Object.entries(b.captions))
       assert.equal(
         text.endsWith(b.hint),
         id === "british" || id === "allied",
         id,
       );
-    assert.ok(b.sample.join("").startsWith(b.hint.slice(0, -1)));
-    assert.equal(b.variant("?index=caption"), "caption");
-    assert.equal(b.variant("?index=margin"), "margin");
-    assert.equal(b.variant(""), "margin");
-    assert.equal(b.variant("?index=other"), "margin");
   });
 });

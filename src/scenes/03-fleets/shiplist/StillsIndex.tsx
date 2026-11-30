@@ -8,12 +8,12 @@ import {
   useRef,
   useState,
 } from "react";
-import { textItalicFace } from "@/fonts";
 import { type Falls, softPatch } from "../../02-road/ink";
 import type { ShipCard } from "../cards/model";
 import { ShipCardLeaf } from "../cards/ShipCardLeaf";
 import type { IndexGroup } from "./entries";
 import { focusCard, focusIndex, indexKey, leafTab, SCROLL_KEYS } from "./keys";
+import { LINK } from "./openers";
 import { ShipIndexLeaf } from "./ShipIndexLeaf";
 import { INDEX_WORDS } from "./words";
 
@@ -63,9 +63,6 @@ const INSET = FALLS.map(
 const italic: CSSProperties = {
   fontFamily: "var(--font-text-italic-face), var(--font-text)",
 };
-
-/** A cross-reference, as the scene's running head (`openers.tsx`). */
-const LINK = `${textItalicFace.variable} cursor-pointer border-0 bg-transparent p-0 italic underline decoration-[0.045em] underline-offset-[0.24em] hover:decoration-[0.1em] focus-visible:decoration-[0.1em] focus-visible:outline-none`;
 
 /** How long the wheel must be still after a leaf has closed before the page scrolls by it again, ms (as the scene's). */
 const WHEEL_STILL_MS = 400;
@@ -203,14 +200,22 @@ export function StillsIndex() {
         event.preventDefault();
         return;
       }
-      // (The space bar on a word presses it.)
+      // (The space bar on a name in the index presses it; in a card it
+      // presses nothing: its one word is "Close", where its focus is, and
+      // the space bar is one of the keys a reader reads it with, as with the
+      // chart: `Scene03Fleets.tsx`, `onKey`.)
       if (
         event.key === " " &&
+        !carded &&
         event.target instanceof HTMLElement &&
         event.target.closest("button")
       )
         return;
       event.preventDefault();
+    };
+    // (A button's press by the space bar comes as the key goes up.)
+    const onKeyUp = (event: KeyboardEvent) => {
+      if (carded && event.key === " ") event.preventDefault();
     };
     const onClick = (event: MouseEvent) => {
       if (event.button !== 0) return;
@@ -227,11 +232,13 @@ export function StillsIndex() {
     });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey, { capture: true });
+    window.addEventListener("keyup", onKeyUp, { capture: true });
     window.addEventListener("click", onClick);
     return () => {
       window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey, { capture: true });
+      window.removeEventListener("keyup", onKeyUp, { capture: true });
       window.removeEventListener("click", onClick);
     };
   }, [open, carded, close]);

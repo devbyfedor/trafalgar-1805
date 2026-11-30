@@ -26,7 +26,7 @@ const italic: CSSProperties = {
  * doubled, as a printer's double rule (B3 part 2, the owner's point 2: the
  * focus always visible, and not the hover's mark).
  */
-const LINK = `${textItalicFace.variable} cursor-pointer border-0 bg-transparent p-0 italic underline decoration-[0.045em] underline-offset-[0.24em] hover:decoration-[0.1em] focus-visible:decoration-double focus-visible:decoration-[0.06em] focus-visible:outline-none`;
+export const LINK = `${textItalicFace.variable} cursor-pointer border-0 bg-transparent p-0 italic underline decoration-[0.045em] underline-offset-[0.24em] hover:decoration-[0.1em] focus-visible:decoration-double focus-visible:decoration-[0.06em] focus-visible:outline-none`;
 
 /**
  * The running head's scrim: the chapter marker's (Scene03Fleets.tsx,

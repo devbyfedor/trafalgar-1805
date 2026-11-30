@@ -268,3 +268,28 @@ for (const c of CASES) {
   );
   console.log(rows.at(-1));
 }
+
+// The run's verdict (B5's night chain): a case with a marked problem fails
+// it, and so does one with errors, but for the case without WebGL, whose
+// errors are three.js's own lines that no context could be made (they stand
+// in its record: B3 part 1). No case run is a failure too.
+const MARKS =
+  /A TAP OPENS NO CARD|SIDEWAYS SCROLL|CHART LOADED:|BLACK:|DOES NOT REACH ITS END|FOREIGN:/;
+const bad = rows.filter((row) => {
+  if (MARKS.test(row)) return true;
+  // (The fallback's list: the 60 ships of the line.)
+  const listed = row.match(/the list: (\d+) names/)?.[1];
+  if (listed !== undefined && listed !== "60") return true;
+  const errs = row.match(/ERRORS: (.*?); (?:FOREIGN:|same origin only)/)?.[1];
+  if (errs === undefined) return false;
+  return !(
+    /-no-webgl: /.test(row) &&
+    errs.split(" | ").every((e) => /WebGL context/.test(e))
+  );
+});
+console.log(
+  bad.length || !rows.length
+    ? `devices: ${bad.length} of ${rows.length} cases with a problem: ${bad.map((r) => r.split(":")[0]).join(", ")}`
+    : `devices: ${rows.length} cases, none with a problem (no black frame, every page reaches its end, same origin only, no errors but three.js's own where WebGL is off; on the fallback the list reads and nothing of the chart loads)`,
+);
+process.exit(bad.length || !rows.length ? 1 : 0);

@@ -6,7 +6,9 @@
 // frames: the pass script's bench opens such a page, and its first point
 // carries that). Development only.
 //   node scripts/dev/fleets-bench.mjs [p ...]
-// BASE (http://127.0.0.1:4180), W, H, S (1280, 720, 1.5), QUALITY (0), QUERY.
+// BASE (http://127.0.0.1:4180), W, H, S (1280, 720, 1.5), QUALITY (0), QUERY;
+// GPU_MS and CPU_MS: the budget to hold every point's p95 to (exit 1 over
+// either; without them the numbers alone, exit 0).
 import { chromium } from "@playwright/test";
 
 const base = process.env.BASE ?? "http://127.0.0.1:4180";
@@ -53,6 +55,9 @@ console.log(
   `build ${buildId} at ${base}; ${W}x${H} at ${S}; the layers made at scene 2's end before the timing (the atlas written in idle time over ${made.primeMs.toFixed(0)} ms)`,
 );
 console.log("    p  warm: GPU med  p95  max | CPU med  p95  max");
+const GPU_MS = Number(process.env.GPU_MS ?? 0);
+const CPU_MS = Number(process.env.CPU_MS ?? 0);
+const over = [];
 for (const p of points) {
   const r = await page.evaluate(
     ([q, k]) => window.__fleets.bench(k, q, undefined, false),
@@ -84,5 +89,27 @@ for (const p of points) {
   console.log(
     ` ${p.toFixed(3)}   ${f(quantile(g, 0.5))} ${f(quantile(g, 0.95))} ${f(Math.max(...g))} | ${f(quantile(c, 0.5))} ${f(quantile(c, 0.95))} ${f(Math.max(...c))}${ab.length ? ` || ${ab.join("; ")}` : ""}`,
   );
+  // GPU_MS, CPU_MS: the frame budget held (the brief's 11 and 5 ms at p95;
+  // B5's night chain): a point over either, or one whose GPU timer answered
+  // for under nine frames in ten, fails the run.
+  if (!(g.length >= 0.9 * 60))
+    over.push(`${p.toFixed(3)}: the GPU timer answered for ${g.length} of 60`);
+  if (GPU_MS && !(quantile(g, 0.95) <= GPU_MS))
+    over.push(
+      `${p.toFixed(3)}: GPU p95 ${quantile(g, 0.95).toFixed(2)} ms, over ${GPU_MS}`,
+    );
+  if (CPU_MS && !(quantile(c, 0.95) <= CPU_MS))
+    over.push(
+      `${p.toFixed(3)}: CPU p95 ${quantile(c, 0.95).toFixed(2)} ms, over ${CPU_MS}`,
+    );
 }
 await browser.close();
+if (GPU_MS || CPU_MS) {
+  for (const o of over) console.log(`  NOT MET: ${o}`);
+  console.log(
+    over.length
+      ? `fleets-bench: ${over.length} not met`
+      : `fleets-bench: every point within the budget (${points.length} points; GPU p95 at most ${GPU_MS || "-"} ms, CPU p95 at most ${CPU_MS || "-"})`,
+  );
+  process.exit(over.length || !points.length ? 1 : 0);
+}

@@ -8,8 +8,9 @@
 // part of the site or the tests.
 //   node scripts/dev/card-measure.mjs [out.json]
 // BASE (http://127.0.0.1:4180), W, H, S (1280, 720, 1.5), QUALITY (0), MODE
-// (a comma list of fly, card, budget; all by default), FLIES, CARDS, BUDGET
-// (the places, below), NUMBERS=1 (numbers only: the conditions are reported
+// (a comma list of fly, card, budget, index; the first three by default),
+// FLIES, CARDS, BUDGET, INDEX_AT, INDEX_FLIES (the places, below), NUMBERS=1
+// (numbers only: the conditions are reported
 // and do not fail the run; the owner's word for 2560x1440 and 3440x1440),
 // LIMITS (scales every step's time limit; 1).
 //
@@ -39,6 +40,14 @@
 //   MAIN_MS, the tests' method; no late frame and no long task in any
 //   sweep); and the chart's own frames (`__fleets.bench` with no point, so
 //   the card's view: GPU p95 at most GPU_MS, CPU p95 at most CPU_MS).
+// index (stage B, B5; the owner's order of 30 November 2026): the index of
+//   the ships at each screen of INDEX_AT opened by a click on its running
+//   head and closed in turn by "Close", by Escape and by a click on the
+//   open sea; each flight of INDEX_FLIES ("screen:ship", a ship the passes
+//   never show) from the index: its leaf, a click on her name, the glide to
+//   her, her card, Escape and the glide back; the same conditions as a
+//   flight's. And with the index's leaf open and at rest at each screen of
+//   INDEX_AT, the budget's conditions.
 //
 // A step that does not end in its time stops the run (exit 2) with what it
 // has written; a page error, a ship that cannot be clicked where asked, or a
@@ -753,6 +762,302 @@ if (MODES.has("budget")) {
             `${c.name}, sweep ${k + 1}: the GPU timer answered for ${s.gpuTimed} of ${s.frames} frames`,
           );
         hold(`${c.name}, sweep ${k + 1}`, s);
+      }
+    });
+  }
+}
+
+if (MODES.has("index")) {
+  const INDEX_AT = list(process.env.INDEX_AT, "10.8,14.2,12.6").map(Number);
+  const INDEX_FLIES = list(
+    process.env.INDEX_FLIES,
+    "10.8:neptuno,14.2:africa,15.7:mont-blanc",
+  );
+  const indexIn = () =>
+    page.waitForFunction(
+      () => {
+        const leaf = document.querySelector("[data-el=ship-index]");
+        return (
+          window.__fleetsIndex?.state().shown === true &&
+          leaf !== null &&
+          Number(getComputedStyle(leaf).opacity) > 0.999
+        );
+      },
+      null,
+      { timeout: 30_000, polling: "raf" },
+    );
+  // (Gone, and the scroll let go: it waits for the wheel to be still.)
+  const indexGone = () =>
+    page.waitForFunction(
+      () =>
+        document.querySelector("[data-el=ship-index]") === null &&
+        window.__fleetsIndex?.state().open === false &&
+        window.__fleets.card().held === false,
+      null,
+      { timeout: 30_000, polling: "raf" },
+    );
+  /** The middle of the running head, or of a name in the open leaf. */
+  const middle = (selector) =>
+    page.evaluate((s) => {
+      const r = document.querySelector(s)?.getBoundingClientRect();
+      return r && r.width > 0
+        ? [r.left + r.width / 2, r.top + r.height / 2]
+        : null;
+    }, selector);
+  const HEAD_WORD = "#fleets [data-el=index-word]";
+  /** The pointer onto the running head, the record begun, the click, the leaf in. Null where the head cannot be clicked. */
+  const openIndex = async (m) => {
+    const at = await middle(HEAD_WORD);
+    if (!at) return null;
+    await page.mouse.move(at[0], at[1]);
+    await page.waitForTimeout(400);
+    const gpu = await page.evaluate(() => window.__frames.start());
+    await page.waitForTimeout(300);
+    m.click = await now();
+    await page.mouse.click(at[0], at[1]);
+    await indexIn();
+    m.leaf = await now();
+    return { gpu };
+  };
+
+  console.log(
+    `\nindex: the index of the ships opened by a click on its running head and closed in turn by "Close", by Escape and by a click on the open sea: its leaf in, a second open, its leaf out and the scroll let go\n  screen, closed by: stretch | ${HEAD}`,
+  );
+  const ways = ["Close", "Escape", "a click on the sea"];
+  for (const [i, screen] of INDEX_AT.entries()) {
+    const way = ways[i % ways.length];
+    const name = `the index at ${screen}`;
+    await step(`index ${screen} ${way}`, 180, async () => {
+      await to(screen);
+      const m = {};
+      const begun = await openIndex(m);
+      if (!begun) {
+        fail(`${name}: the running head cannot be clicked there`);
+        return;
+      }
+      await page.mouse.move(8, H - 8);
+      await page.waitForTimeout(1000);
+      m.close = await now();
+      if (way === "Close")
+        await page.locator("[data-el=ship-index-close]").click();
+      else if (way === "Escape") await page.keyboard.press("Escape");
+      else {
+        const sea = await page.evaluate(() => {
+          const f = window.__fleets;
+          const h = window.innerHeight;
+          const leaf = document
+            .querySelector("[data-el=ship-index]")
+            ?.getBoundingClientRect();
+          for (let x = 30; x < window.innerWidth - 30; x += 40) {
+            if (leaf && x >= leaf.left - 4 && x <= leaf.right + 4) continue;
+            if (f.shipAt(x, h - 30) === null) return [x, h - 30];
+          }
+          return null;
+        });
+        if (!sea) {
+          fail(`${name}: no point of open sea to click`);
+          await page.keyboard.press("Escape");
+        } else await page.mouse.click(sea[0], sea[1]);
+      }
+      await indexGone();
+      m.gone = await now();
+      await page.waitForTimeout(300);
+      const run = await page.evaluate(() => window.__frames.stop());
+      const parts = [
+        ["whole", run.t0, run.t1],
+        ["its leaf in", m.click, m.leaf],
+        ["open", m.leaf, m.close],
+        ["its leaf out, the scroll let go", m.close, m.gone],
+      ];
+      const got = parts.map(([what, a, b]) => ({
+        what,
+        ms: b - a,
+        ...stats(run, a, b),
+      }));
+      result.steps.push({
+        mode: "index",
+        index: screen,
+        way,
+        gpuTimer: begun.gpu,
+        parts: got,
+      });
+      console.log(`  ${name}, closed by ${way}:`);
+      for (const g of got)
+        console.log(
+          `    ${g.what.padEnd(32)} ${(g.ms / 1000).toFixed(2).padStart(5)} s | ${row(g)}`,
+        );
+      if (!begun.gpu || gpuShort(got[0]))
+        fail(
+          `${name}: the GPU timer answered for ${got[0].gpuTimed} of ${got[0].frames} frames`,
+        );
+      hold(`${name} (${way})`, got[0]);
+    });
+  }
+
+  console.log(
+    `\nindex, the flight: a click on the running head, its leaf, a click on a name of a ship the passes never show, the index out and the glide to her, her leaf, a second open, Escape, the glide back\n  flight: stretch | ${HEAD}`,
+  );
+  for (const fl of flights(INDEX_FLIES)) {
+    await step(`index fly ${fl.name}`, 180, async () => {
+      await to(fl.screen);
+      const m = {};
+      const begun = await openIndex(m);
+      if (!begun) {
+        fail(`${fl.name}: the running head cannot be clicked there`);
+        return;
+      }
+      const her = await middle(
+        `[data-el=ship-index-name][data-ship="${fl.ship}"]`,
+      );
+      if (!her) {
+        fail(`${fl.name}: her name is not in the index`);
+        await page.evaluate(() => window.__frames.stop());
+        await page.keyboard.press("Escape");
+        await indexGone();
+        return;
+      }
+      await page.mouse.move(her[0], her[1]);
+      await page.waitForTimeout(300);
+      m.pick = await now();
+      await page.mouse.click(her[0], her[1]);
+      await atView();
+      m.atView = await now();
+      const secondsIn = (await card()).seconds;
+      await laid(fl.ship);
+      m.cardIn = await now();
+      await page.mouse.move(8, H - 8);
+      await page.waitForTimeout(1000);
+      m.close = await now();
+      await page.keyboard.press("Escape");
+      const secondsBack = (await card()).seconds;
+      const groundAt = groundWhole().then(() => now());
+      await backHome();
+      m.back = await now();
+      m.ground = await groundAt;
+      await page.waitForTimeout(300);
+      const run = await page.evaluate(() => window.__frames.stop());
+      const parts = [
+        ["whole", run.t0, run.t1],
+        ["the index's leaf in", m.click, m.leaf],
+        ["the index out, the glide to her", m.pick, m.atView],
+        ["her leaf in", m.atView, m.cardIn],
+        ["open", m.cardIn, m.close],
+        ["the glide back", m.close, m.back],
+        ...(m.ground > m.back
+          ? [["the page's own after it", m.back, m.ground]]
+          : []),
+      ];
+      const got = parts.map(([what, a, b]) => ({
+        what,
+        ms: b - a,
+        ...stats(run, a, b),
+      }));
+      result.steps.push({
+        mode: "index-fly",
+        flight: fl.name,
+        gpuTimer: begun.gpu,
+        seconds: { in: secondsIn, back: secondsBack },
+        parts: got,
+      });
+      console.log(
+        `  ${fl.name}, from the index: the glide to her ${secondsIn.toFixed(3)} s, back ${secondsBack.toFixed(3)} s; the caption, the date line and the chapter marker whole ${((m.ground - m.close) / 1000).toFixed(2)} s after the close`,
+      );
+      for (const g of got)
+        console.log(
+          `    ${g.what.padEnd(32)} ${(g.ms / 1000).toFixed(2).padStart(5)} s | ${row(g)}`,
+        );
+      if (!begun.gpu || gpuShort(got[0]))
+        fail(
+          `${fl.name}: the GPU timer answered for ${got[0].gpuTimed} of ${got[0].frames} frames`,
+        );
+      hold(`${fl.name} (from the index)`, got[0]);
+    });
+  }
+
+  console.log(
+    `\nindex, the budget: the index's leaf open and at rest; the page's own frames, ${SWEEPS} sweeps of ${FRAMES} (the best sweep's main thread p95 under ${MAIN_MS} ms and its intervals' p95 under ${INTERVAL_P95_MS}; no late frame and no long task in any sweep); the chart's own frames (__fleets.bench, ${BENCH} after ${SKIP}: GPU p95 at most ${GPU_MS} ms, CPU p95 at most ${CPU_MS})\n  screen: sweep | ${HEAD}`,
+  );
+  for (const screen of INDEX_AT) {
+    const name = `the index open at ${screen}`;
+    await step(`index budget ${screen}`, 240, async () => {
+      await to(screen);
+      const at = await middle(HEAD_WORD);
+      if (!at) {
+        fail(`${name}: the running head cannot be clicked there`);
+        return;
+      }
+      await page.mouse.move(at[0], at[1]);
+      await page.waitForTimeout(300);
+      await page.mouse.click(at[0], at[1]);
+      await indexIn();
+      await page.mouse.move(8, H - 8);
+      await settle();
+      const sweeps = [];
+      for (let k = 0; k < SWEEPS; k++) {
+        const gpu = await page.evaluate(() => window.__frames.start());
+        await page.waitForFunction(
+          (n) => window.__frames.frames.length >= n,
+          FRAMES,
+          { timeout: 60_000, polling: 100 },
+        );
+        const run = await page.evaluate(() => window.__frames.stop());
+        const s = stats(run);
+        sweeps.push({ gpuTimer: gpu, ...s });
+        console.log(`  ${name.padEnd(26)} ${k + 1} | ${row(s)}`);
+        await page.waitForTimeout(300);
+      }
+      const r = await page.evaluate(
+        (k) => window.__fleets.bench(k, undefined, undefined, false),
+        BENCH + SKIP,
+      );
+      const g = r.gpu.slice(SKIP);
+      const cpu = r.cpu.slice(SKIP);
+      const chart = {
+        gpuMedian: quantile(g, 0.5),
+        gpuP95: quantile(g, 0.95),
+        gpuMax: g.length ? Math.max(...g) : Number.NaN,
+        cpuMedian: quantile(cpu, 0.5),
+        cpuP95: quantile(cpu, 0.95),
+        cpuMax: cpu.length ? Math.max(...cpu) : Number.NaN,
+        gpuFrames: g.length,
+      };
+      const still = await page.evaluate(
+        () => window.__fleetsIndex?.state().shown === true,
+      );
+      await page.keyboard.press("Escape");
+      await indexGone();
+      const best = sweeps.reduce((a, b) => (b.mainP95 < a.mainP95 ? b : a));
+      result.steps.push({ mode: "index-budget", index: screen, sweeps, chart });
+      console.log(
+        `  ${name.padEnd(26)}   the chart's own frames: GPU med ${f2(chart.gpuMedian)} p95 ${f2(chart.gpuP95)} max ${f2(chart.gpuMax)} | CPU med ${f2(chart.cpuMedian)} p95 ${f2(chart.cpuP95)} max ${f2(chart.cpuMax)}; the best sweep: main p95 ${f2(best.mainP95)} ms, intervals p95 ${f2(best.intervalP95)}; the leaf still open through the bench: ${still}`,
+      );
+      if (!still) fail(`${name}: the leaf was not open through the bench`);
+      if (chart.gpuFrames < GPU_TIMED_LEAST * BENCH)
+        fail(
+          `${name}: the chart's GPU timer answered for ${chart.gpuFrames} of ${BENCH} frames`,
+        );
+      if (!(chart.gpuP95 <= GPU_MS))
+        fail(
+          `${name}: the chart's GPU p95 ${f2(chart.gpuP95)} ms, over ${GPU_MS}`,
+        );
+      if (!(chart.cpuP95 <= CPU_MS))
+        fail(
+          `${name}: the chart's CPU p95 ${f2(chart.cpuP95)} ms, over ${CPU_MS}`,
+        );
+      if (!(best.mainP95 < MAIN_MS))
+        fail(
+          `${name}: the main thread p95 ${f2(best.mainP95)} ms with the leaf open, not under ${MAIN_MS}`,
+        );
+      if (!(best.intervalP95 < INTERVAL_P95_MS))
+        fail(
+          `${name}: the intervals' p95 ${f2(best.intervalP95)} ms, not under ${INTERVAL_P95_MS}`,
+        );
+      for (const [k, s] of sweeps.entries()) {
+        if (!s.gpuTimer || gpuShort(s))
+          fail(
+            `${name}, sweep ${k + 1}: the GPU timer answered for ${s.gpuTimed} of ${s.frames} frames`,
+          );
+        hold(`${name}, sweep ${k + 1}`, s);
       }
     });
   }

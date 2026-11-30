@@ -119,7 +119,9 @@ export function StillsIndex() {
     }
     const which = cardsLoaded.get(id);
     if (!which) return;
-    setListed(null);
+    // (The index goes once her card has the focus, below: the focus moved
+    // from the name, not from nothing, so no focus mark shows after a
+    // click.)
     setCarded(which);
   }, []);
 
@@ -163,6 +165,7 @@ export function StillsIndex() {
     place();
     el.style.opacity = "1";
     focusCard(el);
+    setListed(null);
     const watch = new ResizeObserver(place);
     watch.observe(el);
     watch.observe(host);
@@ -242,12 +245,16 @@ export function StillsIndex() {
         data-el="stills-index-box"
         className="pointer-events-none absolute inset-x-0 top-0 aspect-video @container-size"
       >
+        {/* (Out while a leaf is open, as the scene's under its index: its
+            scrim would stand out round the leaf's corner. Not hidden: the
+            focus comes back to it as the leaf closes.) */}
         <div
           className="absolute leading-none"
           style={{
             top: "4.6cqh",
             right: "4.6cqw",
             fontSize: "clamp(14px, 2cqh, 21px)",
+            opacity: open ? 0 : undefined,
           }}
         >
           <div

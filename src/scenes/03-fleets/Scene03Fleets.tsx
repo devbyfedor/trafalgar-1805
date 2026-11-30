@@ -613,6 +613,9 @@ export function Scene03Fleets() {
             if (!opened) return;
             opened = null;
             const leafEl = leaf.current;
+            // (The running head can take the focus again at once: it is
+            // hidden while a card is open, and comes back in with the text.)
+            index.frame(roadHandoff.screens, 1);
             // The keyboard's focus back where it was before the card (for
             // one opened from the index, the word that opened the index).
             if (leafEl?.contains(document.activeElement)) {
@@ -1025,7 +1028,7 @@ export function Scene03Fleets() {
           // while a card is open (the `ground` share), as with the chart.
           const stillsFrame = (screens: number) => {
             if (opened && !opened.placed) placeLeaf();
-            index.frame(screens, ground.shown);
+            index.frame(screens, opened ? ground.shown : 1);
           };
           const tick = () => {
             if (!shown) return;

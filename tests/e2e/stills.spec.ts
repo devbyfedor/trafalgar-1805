@@ -192,6 +192,16 @@ async function fleetsShot(page: Page, screens: number): Promise<Buffer> {
     [screens, HELD_TIME, HELD_FRAMES] as const,
   );
   expect(await painted(page)).toBe(true);
+  // Nothing of the scene's HTML in a still.
+  expect(
+    await page.evaluate(
+      () =>
+        Array.from(
+          document.querySelectorAll("#fleets [data-layer=text] *"),
+        ).filter((el) => getComputedStyle(el).visibility !== "hidden").length,
+    ),
+    "scene 3's HTML showing in a still",
+  ).toBe(0);
   const png = await page.locator("#road").screenshot({ type: "png" });
   await page.evaluate(() => {
     window.__fleets?.rest(false);
@@ -223,9 +233,12 @@ test("renders one still per beat of scene 3", async ({ page }) => {
     null,
     { timeout: 180_000 },
   );
+  // (Scene 3's text layer and everything in it: an element with a
+  // visibility of its own stands through a hidden layer, and the index's
+  // running head came out in the review's still that way, B3 part 1.)
   await page.addStyleTag({
     content:
-      "#road [data-layer=text], #road [data-layer=sea], #fleets [data-layer=text] { visibility: hidden !important; }",
+      "#road [data-layer=text], #road [data-layer=sea], #fleets [data-layer=text], #fleets [data-layer=text] * { visibility: hidden !important; }",
   });
   // Scene 2's end as a reader comes to it, then on into scene 3.
   await scrollToRoad(page, 0.97);

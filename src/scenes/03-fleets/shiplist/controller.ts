@@ -210,10 +210,13 @@ export function shipIndex(host: IndexHost) {
     }
   };
 
+  // (Shown, a word takes its ancestors' visibility, never "visible" of its
+  // own: that would stand through a text layer hidden for a still's shot,
+  // and the review's still came out with the running head in it.)
   const set = (el: HTMLElement, show: boolean) => {
     if (on.get(el) === show) return;
     on.set(el, show);
-    el.style.visibility = show ? "visible" : "hidden";
+    el.style.visibility = show ? "" : "hidden";
   };
 
   /** The opening words, found again once the page has them (the variant is set after the first render). */

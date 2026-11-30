@@ -153,14 +153,8 @@ function printed(page: Page) {
     return {
       ship: leaf?.getAttribute("data-ship") ?? null,
       role: leaf?.getAttribute("role") ?? null,
-      label:
-        document.getElementById(leaf?.getAttribute("aria-labelledby") ?? "")
-          ?.textContent ?? null,
+      label: leaf?.getAttribute("aria-label") ?? null,
       name: text("name"),
-      shown:
-        leaf
-          ?.querySelector("[data-card-row=name]")
-          ?.firstChild?.textContent?.trim() ?? null,
       rate: text("rate"),
       lines: [
         ...(leaf?.querySelectorAll("[data-card-row=lines] > span") ?? []),
@@ -184,8 +178,7 @@ function expected(card: ShipCard) {
     role: "dialog",
     // (Her name and nation as a screen reader has them; her name as shown.)
     label: `${card.name}, ${cardNation(card)}`,
-    name: `${card.name}, ${cardNation(card)}`,
-    shown: card.name,
+    name: card.name,
     rate: card.rate,
     lines: [card.captain, ...(card.flag ? [card.flag] : []), card.place],
     battle: run(CARD_HEADS.battle, card.battle),

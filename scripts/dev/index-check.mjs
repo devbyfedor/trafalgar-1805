@@ -225,12 +225,7 @@ function measure(page) {
       wrapped,
       em,
       captionShown: caption[3] - caption[1],
-      // (Her name as shown: the button's first text, before the span with
-      // her nation that only a screen reader has; B3 part 2.)
-      names: names.map((b) => [
-        b.getAttribute("data-ship"),
-        b.firstChild?.textContent ?? null,
-      ]),
+      names: names.map((b) => [b.getAttribute("data-ship"), b.textContent]),
       focus: leaf.contains(document.activeElement),
       role: leaf.getAttribute("role"),
       label: document.getElementById(leaf.getAttribute("aria-labelledby") ?? "")
@@ -346,9 +341,7 @@ async function byName(page, id) {
     return {
       id: window.__fleets.card().id,
       ship: leaf.getAttribute("data-ship"),
-      name: leaf
-        .querySelector("[data-card-row=name]")
-        ?.firstChild?.textContent?.trim(),
+      name: leaf.querySelector("[data-card-row=name]")?.textContent?.trim(),
       leaf: [r.left, r.top, r.right, r.bottom],
       frame: [stage.clientWidth, stage.clientHeight],
       index: document.querySelector("[data-el=ship-index]") !== null,

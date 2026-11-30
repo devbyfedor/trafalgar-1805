@@ -220,8 +220,8 @@ test.describe("scene 3's index of the ships", () => {
     const names = await page.evaluate(() =>
       [...document.querySelectorAll("[data-el=ship-index-name]")].map((b) => [
         b.getAttribute("data-ship"),
-        b.firstChild?.textContent ?? null,
         b.textContent,
+        b.getAttribute("aria-label"),
       ]),
     );
     expect(names).toEqual(
@@ -277,11 +277,7 @@ test.describe("scene 3's index of the ships", () => {
       ).toBeFocused();
       expect((await focused(page)).visible, `${id}: a focus mark`).toBe(false);
       expect(
-        await page.evaluate(
-          () =>
-            document.querySelector("[data-card-row=name]")?.firstChild
-              ?.textContent ?? null,
-        ),
+        (await page.locator("[data-card-row=name]").textContent())?.trim(),
       ).toBe(card.name);
       await page.keyboard.press("Escape");
       await cardGone(page);

@@ -29,10 +29,11 @@ import { CARD_HEADS, cardNation, type ShipCard } from "./model";
  * strength are set there, on the element this gives back by `ref`, and the
  * keyboard's focus is given there as it opens to its "Close"
  * (`shiplist/keys.ts`, `focusCard`). It is a modal dialog labelled by her
- * name and her nation, "Neptune, British" (the nation in a span only a
- * screen reader has: B3 part 2, the owner's point 3), and described by her
- * rate line, her lines and her paragraphs, so a reader that enters it on
- * "Close" hears the card (its `tabIndex` -1 only for a script's last resort).
+ * name and her nation, "Neptune, British" (B3 part 2, the owner's point 3;
+ * by `aria-label`, as the index's names: `shiplist/ShipIndexLeaf.tsx`), and
+ * described by her rate line, her lines and her paragraphs, so a reader
+ * that enters it on "Close" hears the card (its `tabIndex` -1 only for a
+ * script's last resort).
  */
 
 /** The leaf's paper and its inks: the forenoon chart's (components/chart/light/states.ts), the paper a shade lighter, as a leaf laid on it. */
@@ -141,7 +142,7 @@ export function ShipCardLeaf({
       data-ship={card.id}
       role="dialog"
       aria-modal="true"
-      aria-labelledby="ship-card-name"
+      aria-label={`${card.name}, ${cardNation(card)}`}
       aria-describedby="ship-card-rate ship-card-lines ship-card-text"
       tabIndex={-1}
       lang="en"
@@ -190,7 +191,6 @@ export function ShipCardLeaf({
             className="font-display font-medium text-[2.15em] leading-[1.08] tracking-[-0.005em] [font-optical-sizing:auto]"
           >
             {card.name}
-            <span className="sr-only">, {cardNation(card)}</span>
           </h3>
           <p
             id="ship-card-rate"

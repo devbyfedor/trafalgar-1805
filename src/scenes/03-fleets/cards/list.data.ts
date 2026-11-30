@@ -1,0 +1,463 @@
+/**
+ * The ships of the line as the list for phones and tablets prints them
+ * (`src/components/experience/ShipList.tsx`): what `card.ts` makes by rule
+ * from the ships' data module, so the list need not load that module.
+ * Written by `npm run data:cards` (scripts/data/card-texts.ts); do not
+ * edit it by hand. tests/unit/ship-list.test.ts holds it to `shipCards()`
+ * and `CARD_GROUPS`.
+ */
+
+/** The columns and the line, in the order the list prints them (`card.ts`, CARD_GROUPS). */
+export const LIST_GROUPS = [
+  {
+    fleet: "The British fleet",
+    title: "Nelson's weather column",
+    formation: "weather column",
+  },
+  {
+    fleet: "The British fleet",
+    title: "Collingwood's lee column",
+    formation: "lee column",
+  },
+  {
+    fleet: "The combined fleet",
+    title: "The allied line, from the van",
+    formation: "allied line",
+  },
+] as const;
+
+export interface ListShip {
+  id: string;
+  /** As the data module spells her. */
+  name: string;
+  /** Her nation, her rate and her guns (`card.ts`, rateLine). */
+  rate: string;
+  /** Her place in her column or in the line (`card.ts`, placeLine). */
+  place: string;
+  /** Her group: its index in LIST_GROUPS. */
+  group: number;
+}
+
+/** The 60, by fleet and column and then by place (the order of `shipCards()`). */
+export const LIST_SHIPS: readonly ListShip[] = [
+  {
+    id: "victory",
+    name: "Victory",
+    rate: "British first rate, 100 guns",
+    place: "First of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "temeraire",
+    name: "Téméraire",
+    rate: "British second rate, 98 guns",
+    place: "Second of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "neptune-gb",
+    name: "Neptune",
+    rate: "British second rate, 98 guns",
+    place: "Third of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "conqueror",
+    name: "Conqueror",
+    rate: "British third rate, 74 guns",
+    place: "Fourth of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "leviathan",
+    name: "Leviathan",
+    rate: "British third rate, 74 guns",
+    place: "Fifth of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "britannia",
+    name: "Britannia",
+    rate: "British first rate, 100 guns",
+    place: "Sixth of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "ajax",
+    name: "Ajax",
+    rate: "British third rate, 74 guns",
+    place: "Seventh of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "orion",
+    name: "Orion",
+    rate: "British third rate, 74 guns",
+    place: "Eighth of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "agamemnon",
+    name: "Agamemnon",
+    rate: "British third rate, 64 guns",
+    place: "Ninth of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "minotaur",
+    name: "Minotaur",
+    rate: "British third rate, 74 guns",
+    place: "Tenth of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "spartiate",
+    name: "Spartiate",
+    rate: "British third rate, 74 guns",
+    place: "Eleventh of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "africa",
+    name: "Africa",
+    rate: "British third rate, 64 guns",
+    place: "Twelfth of twelve in Nelson's weather column",
+    group: 0,
+  },
+  {
+    id: "royal-sovereign",
+    name: "Royal Sovereign",
+    rate: "British first rate, 100 guns",
+    place: "First of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "belleisle",
+    name: "Belleisle",
+    rate: "British third rate, 74 guns",
+    place: "Second of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "mars",
+    name: "Mars",
+    rate: "British third rate, 74 guns",
+    place: "Third of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "tonnant",
+    name: "Tonnant",
+    rate: "British third rate, 80 guns",
+    place: "Fourth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "bellerophon",
+    name: "Bellerophon",
+    rate: "British third rate, 74 guns",
+    place: "Fifth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "colossus",
+    name: "Colossus",
+    rate: "British third rate, 74 guns",
+    place: "Sixth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "achille-gb",
+    name: "Achille",
+    rate: "British third rate, 74 guns",
+    place: "Seventh of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "dreadnought",
+    name: "Dreadnought",
+    rate: "British second rate, 98 guns",
+    place: "Eighth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "polyphemus",
+    name: "Polyphemus",
+    rate: "British third rate, 64 guns",
+    place: "Ninth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "revenge",
+    name: "Revenge",
+    rate: "British third rate, 74 guns",
+    place: "Tenth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "swiftsure-gb",
+    name: "Swiftsure",
+    rate: "British third rate, 74 guns",
+    place: "Eleventh of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "defiance",
+    name: "Defiance",
+    rate: "British third rate, 74 guns",
+    place: "Twelfth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "thunderer",
+    name: "Thunderer",
+    rate: "British third rate, 74 guns",
+    place: "Thirteenth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "defence",
+    name: "Defence",
+    rate: "British third rate, 74 guns",
+    place: "Fourteenth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "prince",
+    name: "Prince",
+    rate: "British second rate, 98 guns",
+    place: "Fifteenth of fifteen in Collingwood's lee column",
+    group: 1,
+  },
+  {
+    id: "neptuno",
+    name: "Neptuno",
+    rate: "Spanish two-decker, 80 guns",
+    place: "First of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "scipion",
+    name: "Scipion",
+    rate: "French two-decker, 74 guns",
+    place: "Second of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "intrepide",
+    name: "Intrépide",
+    rate: "French two-decker, 74 guns",
+    place: "Third of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "formidable",
+    name: "Formidable",
+    rate: "French two-decker, 80 guns",
+    place: "Fourth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "rayo",
+    name: "Rayo",
+    rate: "Spanish three-decker, 100 guns",
+    place: "Fifth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "duguay-trouin",
+    name: "Duguay-Trouin",
+    rate: "French two-decker, 74 guns",
+    place: "Sixth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "mont-blanc",
+    name: "Mont-Blanc",
+    rate: "French two-decker, 74 guns",
+    place: "Seventh of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "san-francisco-de-asis",
+    name: "San Francisco de Asís",
+    rate: "Spanish two-decker, 74 guns",
+    place: "Eighth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "san-agustin",
+    name: "San Agustín",
+    rate: "Spanish two-decker, 74 guns",
+    place: "Ninth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "heros",
+    name: "Héros",
+    rate: "French two-decker, 74 guns",
+    place: "Tenth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "santisima-trinidad",
+    name: "Santísima Trinidad",
+    rate: "Spanish four-decker, 136 guns",
+    place: "Eleventh of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "bucentaure",
+    name: "Bucentaure",
+    rate: "French two-decker, 80 guns",
+    place: "Twelfth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "neptune-fr",
+    name: "Neptune",
+    rate: "French two-decker, 80 guns",
+    place: "Thirteenth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "redoutable",
+    name: "Redoutable",
+    rate: "French two-decker, 74 guns",
+    place: "Fourteenth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "san-leandro",
+    name: "San Leandro",
+    rate: "Spanish two-decker, 64 guns",
+    place: "Fifteenth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "san-justo",
+    name: "San Justo",
+    rate: "Spanish two-decker, 74 guns",
+    place: "Sixteenth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "indomptable",
+    name: "Indomptable",
+    rate: "French two-decker, 80 guns",
+    place: "Seventeenth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "santa-ana",
+    name: "Santa Ana",
+    rate: "Spanish three-decker, 112 guns",
+    place: "Eighteenth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "fougueux",
+    name: "Fougueux",
+    rate: "French two-decker, 74 guns",
+    place: "Nineteenth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "monarca",
+    name: "Monarca",
+    rate: "Spanish two-decker, 74 guns",
+    place: "Twentieth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "pluton",
+    name: "Pluton",
+    rate: "French two-decker, 74 guns",
+    place: "Twenty-first of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "algesiras",
+    name: "Algésiras",
+    rate: "French two-decker, 74 guns",
+    place: "Twenty-second of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "bahama",
+    name: "Bahama",
+    rate: "Spanish two-decker, 74 guns",
+    place: "Twenty-third of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "aigle",
+    name: "Aigle",
+    rate: "French two-decker, 74 guns",
+    place: "Twenty-fourth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "montanes",
+    name: "Montañés",
+    rate: "Spanish two-decker, 74 guns",
+    place: "Twenty-fifth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "swiftsure-fr",
+    name: "Swiftsure",
+    rate: "French two-decker, 74 guns",
+    place: "Twenty-sixth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "argonaute",
+    name: "Argonaute",
+    rate: "French two-decker, 74 guns",
+    place: "Twenty-seventh of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "argonauta",
+    name: "Argonauta",
+    rate: "Spanish two-decker, 80 guns",
+    place: "Twenty-eighth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "san-ildefonso",
+    name: "San Ildefonso",
+    rate: "Spanish two-decker, 74 guns",
+    place: "Twenty-ninth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "achille-fr",
+    name: "Achille",
+    rate: "French two-decker, 74 guns",
+    place: "Thirtieth of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "principe-de-asturias",
+    name: "Príncipe de Asturias",
+    rate: "Spanish three-decker, 112 guns",
+    place: "Thirty-first of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "berwick",
+    name: "Berwick",
+    rate: "French two-decker, 74 guns",
+    place: "Thirty-second of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+  {
+    id: "san-juan-nepomuceno",
+    name: "San Juan Nepomuceno",
+    rate: "Spanish two-decker, 74 guns",
+    place: "Thirty-third of thirty-three in the allied line, from the van",
+    group: 2,
+  },
+];

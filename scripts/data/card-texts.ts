@@ -73,6 +73,85 @@ export function cardTextsMarkdown(): string {
   return `${out.join("\n")}\n`;
 }
 
+/**
+ * The list of the ships for phones and tablets (B3 part 1;
+ * `src/components/experience/ShipList.tsx`) must not load the ships' data
+ * module (418 KB): what `card.ts` makes by rule from it, for each of the 60
+ * (her id, her name, her line of nation, rate and guns, her place, her
+ * group), is written out here as a small module of its own; the list joins
+ * it with `CARD_PROSE` (`cards/list.ts`). tests/unit/ship-list.test.ts
+ * fails when it is not the cards as they are.
+ */
+const LIST_OUT = path.join(
+  "src",
+  "scenes",
+  "03-fleets",
+  "cards",
+  "list.data.ts",
+);
+
+/** The list's module, as `npm run data:cards` writes it. */
+export function listModuleSource(): string {
+  const cards = shipCards();
+  const formation = new Map(
+    SHIPS.map((ship) => [ship.id, ship.station.formation]),
+  );
+  const q = (s: string) => JSON.stringify(s);
+  const out = [
+    "/**",
+    " * The ships of the line as the list for phones and tablets prints them",
+    " * (`src/components/experience/ShipList.tsx`): what `card.ts` makes by rule",
+    " * from the ships' data module, so the list need not load that module.",
+    " * Written by `npm run data:cards` (scripts/data/card-texts.ts); do not",
+    " * edit it by hand. tests/unit/ship-list.test.ts holds it to `shipCards()`",
+    " * and `CARD_GROUPS`.",
+    " */",
+    "",
+    "/** The columns and the line, in the order the list prints them (`card.ts`, CARD_GROUPS). */",
+    "export const LIST_GROUPS = [",
+    ...CARD_GROUPS.flatMap((group) => [
+      "  {",
+      `    fleet: ${q(group.fleet)},`,
+      `    title: ${q(group.title)},`,
+      `    formation: ${q(group.formation)},`,
+      "  },",
+    ]),
+    "] as const;",
+    "",
+    "export interface ListShip {",
+    "  id: string;",
+    "  /** As the data module spells her. */",
+    "  name: string;",
+    "  /** Her nation, her rate and her guns (`card.ts`, rateLine). */",
+    "  rate: string;",
+    "  /** Her place in her column or in the line (`card.ts`, placeLine). */",
+    "  place: string;",
+    "  /** Her group: its index in LIST_GROUPS. */",
+    "  group: number;",
+    "}",
+    "",
+    "/** The 60, by fleet and column and then by place (the order of `shipCards()`). */",
+    "export const LIST_SHIPS: readonly ListShip[] = [",
+    ...cards.flatMap((card) => {
+      const group = CARD_GROUPS.findIndex(
+        (g) => g.formation === formation.get(card.id),
+      );
+      if (group < 0) throw new Error(`the list: ${card.id} has no group`);
+      return [
+        "  {",
+        `    id: ${q(card.id)},`,
+        `    name: ${q(card.name)},`,
+        `    rate: ${q(card.rate)},`,
+        `    place: ${q(card.place)},`,
+        `    group: ${group},`,
+        "  },",
+      ];
+    }),
+    "];",
+  ];
+  return `${out.join("\n")}\n`;
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
@@ -80,4 +159,6 @@ if (
   const text = cardTextsMarkdown();
   await writeFile(OUT, text, "utf8");
   console.log(`cards: ${shipCards().length} cards written to ${OUT}`);
+  await writeFile(LIST_OUT, listModuleSource(), "utf8");
+  console.log(`cards: the list's module written to ${LIST_OUT}`);
 }

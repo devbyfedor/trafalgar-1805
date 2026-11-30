@@ -12,6 +12,24 @@ test("a phone gets the fallback screen and no scroll machinery", async ({
 
   await expect(page.locator("[data-fallback]")).toBeVisible();
   await expect(page.getByText("designed for a desktop browser")).toBeVisible();
+  // Under it, on the first screen, the line that tells of the list below
+  // (B3 part 2, the owner's answer 2), in the notice's face, size and colour.
+  const line = page.locator("[data-el=list-notice]");
+  await expect(line).toHaveText(
+    "The sixty ships of the line, each with her card, are listed below.",
+  );
+  await expect(line).toBeInViewport({ ratio: 1 });
+  const styles = await page.evaluate(() => {
+    const keys = ["fontFamily", "fontSize", "color", "lineHeight"] as const;
+    const read = (el: Element | null) => {
+      if (!el) return null;
+      const cs = getComputedStyle(el);
+      return keys.map((k) => cs[k]);
+    };
+    const line = document.querySelector("[data-el=list-notice]");
+    return [read(line?.previousElementSibling ?? null), read(line)];
+  });
+  expect(styles[1]).toEqual(styles[0]);
   await expect(page.locator('#dawn [data-layer="art"]')).toBeHidden();
 
   await expect(page.locator("html")).not.toHaveClass(/lenis/);

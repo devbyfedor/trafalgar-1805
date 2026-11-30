@@ -47,7 +47,7 @@ const CSS = `
 .sl-body{padding:1.75rem 18px 1.5rem;border:.75px solid #3d3127;font-size:17px}
 .sl-it{font-family:var(--font-text-italic-face),var(--font-text);font-style:italic}
 .sl-display{font-family:var(--font-display-face),Georgia,serif;font-weight:500;font-optical-sizing:auto}
-.sl-h2{font-size:32px;line-height:1.06;letter-spacing:-.005em}
+.sl-h2{font-size:clamp(26px,8vw,32px);line-height:1.06;letter-spacing:-.005em;text-wrap:balance}
 .sl-lede{margin-top:.75rem;line-height:1.4}
 .sl-fleet{margin-top:2.5rem}
 .sl-h3{font-size:26px;line-height:1.1}
@@ -85,11 +85,16 @@ const CSS = `
 /**
  * One of the card's lines under her name (her commander, her admiral, her
  * place), as the desktop leaf sets them: where it is longer than the
- * measure it turns at a comma, not within a clause ("Flagship of
- * Vice-Admiral Lord Nelson, / commander-in-chief"), each clause kept whole
- * unless it is itself longer than the measure; a turned line hangs in by
- * an em, so it reads as the same line.
+ * measure it turns at a comma rather than within a clause ("Flagship of
+ * Vice-Admiral Lord Nelson, / commander-in-chief"); a turned line hangs in
+ * by an em, so it reads as the same line. Only a clause that fits the
+ * narrowest measure (a phone 360 px wide: "Captain Thomas Masterman", 24
+ * letters, fits, and no more) is kept whole; a longer one runs on as
+ * text, else it would stand alone and push the next clause to a line of
+ * its own.
  */
+const WHOLE_CLAUSE = 24;
+
 function Line({ text }: { text: string }) {
   const clauses = text.split(/(?<=,) /);
   return (
@@ -98,7 +103,11 @@ function Line({ text }: { text: string }) {
         // biome-ignore lint/suspicious/noArrayIndexKey: a line's clauses in their order, never reordered
         <span key={i}>
           {i > 0 ? " " : null}
-          <span className="sl-clause">{clause}</span>
+          {clause.length <= WHOLE_CLAUSE ? (
+            <span className="sl-clause">{clause}</span>
+          ) : (
+            clause
+          )}
         </span>
       ))}
     </span>

@@ -33,13 +33,21 @@ if (!outFile) {
 }
 const base = process.env.BASE ?? "http://127.0.0.1:4173";
 
+// DESKTOP=1: the owner's laptop instead (1280x720 at 1.5, a mouse), the
+// page left at its top: to show that a desktop page fetches nothing of
+// the list (no script holding it; its chart markers are expected there).
+const desktop = Boolean(process.env.DESKTOP);
 const browser = await chromium.launch();
-const context = await browser.newContext({
-  viewport: { width: 390, height: 844 },
-  deviceScaleFactor: 3,
-  isMobile: true,
-  hasTouch: true,
-});
+const context = await browser.newContext(
+  desktop
+    ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 }
+    : {
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 3,
+        isMobile: true,
+        hasTouch: true,
+      },
+);
 const page = await context.newPage();
 const responses = [];
 const pending = new Set();
@@ -61,21 +69,29 @@ const quiet = async () => {
 
 await page.goto(`${base}/`, { waitUntil: "load" });
 await quiet();
-const height = await page.evaluate(() => document.documentElement.scrollHeight);
-for (let y = 0; y <= height; y += 600) {
-  await page.evaluate((to) => window.scrollTo(0, to), y);
-  await page.waitForTimeout(60);
+let hasList = false;
+if (!desktop) {
+  const height = await page.evaluate(
+    () => document.documentElement.scrollHeight,
+  );
+  for (let y = 0; y <= height; y += 600) {
+    await page.evaluate((to) => window.scrollTo(0, to), y);
+    await page.waitForTimeout(60);
+  }
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
+  const name = page.locator("[data-ship-list] button[aria-expanded]").first();
+  hasList = (await name.count()) > 0;
+  if (hasList) {
+    await name.scrollIntoViewIfNeeded();
+    await name.tap();
+  }
+  await quiet();
+} else {
+  await page.waitForTimeout(3000);
+  hasList = (await page.locator("[data-ship-list]").count()) > 0;
 }
-await page.evaluate(() =>
-  window.scrollTo(0, document.documentElement.scrollHeight),
-);
-const name = page.locator("[data-ship-list] button[aria-expanded]").first();
-const hasList = (await name.count()) > 0;
-if (hasList) {
-  await name.scrollIntoViewIfNeeded();
-  await name.tap();
-}
-await quiet();
 
 const rows = [];
 for (const r of responses) {
@@ -125,9 +141,15 @@ if (was) {
 const chartFiles = rows.filter(
   (r) => r.chart.length || CHART_PATHS.some((p) => r.path.includes(p)),
 );
-console.log(
-  `${rows.length} responses; ${kb(raw)} raw, ${kb(sent)} transferred (bodies and headers); ${hasList ? "list opened a card" : "no list on this build"}; ${chartFiles.length ? `CHART LOADED: ${chartFiles.map((r) => r.path).join(" ")}` : "nothing of the chart (no path under /chart/, /stills/, /fonts/3d/, no script with a chart marker)"}`,
-);
+const listFiles = rows.filter((r) => r.list).map((r) => r.path);
+if (desktop)
+  console.log(
+    `desktop: ${rows.length} responses; ${kb(raw)} raw, ${kb(sent)} transferred; ${hasList ? "THE LIST IS IN THE PAGE" : "no list in the page"}; ${listFiles.length ? `SCRIPTS HOLDING THE LIST: ${listFiles.join(" ")}` : "no script holding the list"}; ${rows.some((r) => r.path.includes("Italic")) ? "the italic face fetched" : "no italic face fetched"}`,
+  );
+else
+  console.log(
+    `${rows.length} responses; ${kb(raw)} raw, ${kb(sent)} transferred (bodies and headers); ${hasList ? "list opened a card" : "no list on this build"}; ${chartFiles.length ? `CHART LOADED: ${chartFiles.map((r) => r.path).join(" ")}` : "nothing of the chart (no path under /chart/, /stills/, /fonts/3d/, no script with a chart marker)"}`,
+  );
 writeFileSync(
   outFile,
   JSON.stringify({ base, hasList, raw, transferred: sent, rows }, null, 2),

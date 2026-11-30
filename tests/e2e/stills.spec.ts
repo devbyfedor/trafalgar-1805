@@ -205,9 +205,34 @@ async function fleetsShot(page: Page, screens: number): Promise<Buffer> {
       f.rest(true);
       const frame = () =>
         new Promise<void>((r) => requestAnimationFrame(() => r()));
+      const done = () => {
+        const p = f.sprites;
+        return Boolean(
+          p &&
+            p.waiting === 0 &&
+            p.queued === 0 &&
+            p.inFlight === 0 &&
+            p.pending === 0,
+        );
+      };
       for (let k = 0; k < frames; k++) {
         f.frameAt(s, time);
         await frame();
+      }
+      // The held frame may ask for drawings the page's own frames had not
+      // (at the allied pass, B3 part 2: three queued and two in flight as
+      // the hold began, every one painted within five frames on a quiet
+      // machine, not within six on a busy one): drawn on, held, until every
+      // one is painted, then the frames again.
+      if (!done()) {
+        for (let k = 0; k < 600 && !done(); k++) {
+          f.frameAt(s, time);
+          await frame();
+        }
+        for (let k = 0; k < frames; k++) {
+          f.frameAt(s, time);
+          await frame();
+        }
       }
     },
     [screens, HELD_TIME, HELD_FRAMES] as const,

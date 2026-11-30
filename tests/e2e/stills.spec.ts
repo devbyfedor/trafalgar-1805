@@ -221,10 +221,10 @@ async function fleetsShot(page: Page, screens: number): Promise<Buffer> {
         await frame();
       }
       // The held frame may ask for drawings the page's own frames had not
-      // (at the allied pass, B3 part 2: three queued and two in flight as
-      // the hold began, every one painted within five frames on a quiet
-      // machine, not within six on a busy one): drawn on, held, until every
-      // one is painted, then the frames again.
+      // (at screen 14.15 of the allied pass, B3 part 2: three queued and
+      // two in flight as the hold began, every one painted within five
+      // frames on a quiet machine, not within six on a busy one): drawn
+      // on, held, until every one is painted, then the frames again.
       if (!done()) {
         for (let k = 0; k < 600 && !done(); k++) {
           f.frameAt(s, time);

@@ -394,6 +394,8 @@ export function Scene03Fleets() {
             /** Her drawing's box as last read, and for how many frames it has stood so. */
             box: number[];
             steady: number;
+            /** Her leaf's own box as it was laid (left, top, right, bottom, CSS px of the frame). */
+            leaf: number[];
           } | null = null;
           // The scroll held, from the click that opens a card until the
           // camera is back in the scroll's view: where the page stood, and
@@ -467,6 +469,7 @@ export function Scene03Fleets() {
               turns: 0,
               box: [Number.NaN, Number.NaN, Number.NaN, Number.NaN],
               steady: 0,
+              leaf: [0, 0, 0, 0],
             };
             // (Another ship's leaf, if one is open, goes first, quickly: the
             // new one comes in once it is laid.)
@@ -633,6 +636,13 @@ export function Scene03Fleets() {
             leafEl.style.top = `${top}px`;
             // The ships' names keep clear of the leaf, as of the scene's card.
             director.setText(0, left, top, left + cw, top + ch);
+            // Its own box, kept for the pointer's test (`shipUnder`): read
+            // once here, as it is laid, its size to the part of a px.
+            const laid = leafEl.getBoundingClientRect();
+            o.leaf[0] = left;
+            o.leaf[1] = top;
+            o.leaf[2] = left + laid.width;
+            o.leaf[3] = top + laid.height;
             o.placed = true;
             gsap.to(leafEl, {
               opacity: 1,
@@ -647,24 +657,28 @@ export function Scene03Fleets() {
           };
           // The ship of the line under a point of the page (her index, or
           // -1): in the review's own stretch of the scroll, or while a card
-          // is open or closing; never under the leaf.
+          // is open or closing; never under the leaf. Asked once a frame for
+          // the hand, so nothing is asked of the page for it (B2 part 4 read
+          // the stage's box and the leaf's from the page each time: a style
+          // recalculation brought forward and two small objects a frame;
+          // docs/backlog.md, "B2 part 4"). Both are known: through the
+          // review, and while the scroll is held, the stage is stuck to the
+          // frame's top left, so the page's point is the frame's; and the
+          // leaf lies where the scene laid it (`placeLeaf`).
           const shipUnder = (clientX: number, clientY: number) => {
             if (!director?.active) return -1;
             const s = roadHandoff.screens;
             if (!held && (s < CARD_CLICKS[0] || s > CARD_CLICKS[1])) return -1;
-            const host = el.getBoundingClientRect();
-            const leafEl = leaf.current;
-            if (leafEl && opened?.placed) {
-              const box = leafEl.getBoundingClientRect();
-              if (
-                clientX >= box.left &&
-                clientX <= box.right &&
-                clientY >= box.top &&
-                clientY <= box.bottom
-              )
-                return -1;
-            }
-            return director.shipAt(clientX - host.left, clientY - host.top);
+            const o = opened;
+            if (
+              o?.placed &&
+              clientX >= o.leaf[0] &&
+              clientX <= o.leaf[2] &&
+              clientY >= o.leaf[1] &&
+              clientY <= o.leaf[3]
+            )
+              return -1;
+            return director.shipAt(clientX, clientY);
           };
           const onClick = (event: MouseEvent) => {
             if (event.button !== 0 || event.defaultPrevented || !director)

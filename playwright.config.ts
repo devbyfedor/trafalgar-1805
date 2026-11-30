@@ -41,7 +41,11 @@ import { defineConfig, devices } from "@playwright/test";
  *   public/stills/scene-02 (`npm run stills`)
  */
 
-const PORT = 4174;
+/**
+ * 4174, or TRAFALGAR_E2E_PORT: a port of its own for a run beside another
+ * (helpers in their own working copies, each serving its own `out/`).
+ */
+const PORT = Number(process.env.TRAFALGAR_E2E_PORT) || 4174;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 const desktop = { ...devices["Desktop Chrome"], screen: undefined };
 

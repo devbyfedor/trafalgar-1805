@@ -1,5 +1,6 @@
+import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import sharp from "sharp";
 import { open, scrollToRoad } from "./helpers";
 
@@ -73,6 +74,166 @@ test("renders one still per beat", async ({ page }) => {
     await sharp(png)
       .webp({ quality: 80, effort: 6, smartSubsample: true })
       .toFile(path.join(OUT, `${beat}.webp`));
+  }
+});
+
+/**
+ * Scene 3's stills (layers/FleetsStills.tsx), one per beat after the join
+ * (the join is scene 2's last frame, whose still is scene 2's night), from
+ * the scene itself on the home page at 1920×1080, written as WebP to
+ * public/stills/scene-03/. As scene 2's: every HTML text hidden (scene 3's
+ * text layer and scene 2's, with their scrims), everything drawn on the
+ * chart kept (the ships' drawings, the hoists, the plan's ink and its
+ * admirals' names, the ships' names, the fleets' labels). Each frame by its
+ * beat's substance, as scene 2's (the owner's rule: a still is for a reader
+ * who sees nothing else), at a screen of the scene's scroll
+ * (`roadHandoff.screens`, 0 to FLEETS_LENGTH; beats.ts) chosen by looking
+ * (B3 part 1; the hours by `fleetsClock`). Not part of `npm run check`.
+ */
+const FLEETS_OUT = path.join(process.cwd(), "public", "stills", "scene-03");
+const FLEETS_FRAMES: readonly [beat: string, screens: number][] = [
+  // The low view at the way down's end (6.40), the colour come in and the
+  // flags in theirs: the Victory under her hoist, the frigates, the combined
+  // fleet's line on the horizon, the sun up.
+  ["dawn", 3.15],
+  // From astern of the Victory under Nelson's hoist for the course east
+  // (up from 3.29 to 3.94), about 6.55.
+  ["columns", 3.75],
+  // From the height over the combined fleet as it wears (8.15 to 8.45), the
+  // signal to wear still up on the Bucentaure (6.00 to 6.24), about 8.20.
+  ["wear", 6.2],
+  // The plan in ink whole at 10.30, both arrows and both admirals' names
+  // in, the combined fleet's label.
+  ["plan", 9.2],
+  // The pass along the British columns at 11.00 (the lee column near, the
+  // weather column beyond), the ships' names standing.
+  ["review", 11.0],
+  // The columns coming down on the allied line at the scene's end, 11.40.
+  ["approach", 17.95],
+];
+/** Must match FLEETS_LENGTH in src/scenes/handoff.ts. */
+const FLEETS_SCREENS = 18;
+/**
+ * The way to each frame, as a reader scrolls it: forward in steps of this
+ * many screens, each drawn for a while by the page's own loop, so the
+ * fleets' labels and the ships' names take the places a reader sees.
+ */
+const WALK_STEP = 0.1;
+const WALK_MS = 150;
+/** The second take comes to its frame again from this many screens back. */
+const RETAKE_BACK = 0.6;
+/**
+ * The frame's clock, seconds: once the page's own frames have settled at
+ * the frame (every drawing painted, every name come in), the scene's loop
+ * stands by (`__fleets.hold`) and the frame is drawn at this time with the
+ * sea and the drawings at rest (`__fleets.rest`: no smear by the eye's
+ * motion), so the same frame whenever it is shot.
+ */
+const HELD_TIME = 3600;
+
+/** Scene 3 brought to `to` screens from `from`, forward as a reader scrolls. */
+async function walk(page: Page, from: number, to: number): Promise<void> {
+  const steps = Math.max(1, Math.ceil((to - from) / WALK_STEP));
+  for (let k = 1; k <= steps; k++) {
+    const s = from + ((to - from) * k) / steps;
+    await page.evaluate((p) => window.__fleets?.jump(p), s / FLEETS_SCREENS);
+    await page.waitForTimeout(WALK_MS);
+  }
+}
+
+/** Every ship of the line large enough for her drawing shows it: no painter at work, none waiting. */
+async function painted(page: Page): Promise<boolean> {
+  return page.evaluate(() => {
+    const s = window.__fleets?.sprites;
+    return Boolean(
+      s &&
+        s.waiting === 0 &&
+        s.queued === 0 &&
+        s.inFlight === 0 &&
+        s.pending === 0,
+    );
+  });
+}
+
+/** The frame at `screens`, settled and held, as raw RGBA. */
+async function fleetsShot(page: Page, screens: number): Promise<Buffer> {
+  await expect.poll(() => painted(page), { timeout: 120_000 }).toBe(true);
+  // Long enough for a name or a label to come in whole and hold its place.
+  await page.waitForTimeout(2000);
+  await expect.poll(() => painted(page), { timeout: 120_000 }).toBe(true);
+  await page.evaluate(
+    async ([s, time]) => {
+      const f = window.__fleets;
+      if (!f) return;
+      f.hold(true);
+      f.rest(true);
+      const frame = () =>
+        new Promise<void>((r) => requestAnimationFrame(() => r()));
+      for (let k = 0; k < 6; k++) {
+        f.frameAt(s, time);
+        await frame();
+      }
+    },
+    [screens, HELD_TIME] as const,
+  );
+  expect(await painted(page)).toBe(true);
+  const png = await page.locator("#road").screenshot({ type: "png" });
+  await page.evaluate(() => {
+    window.__fleets?.rest(false);
+    window.__fleets?.hold(false);
+  });
+  return png;
+}
+
+/** Pixels in which two PNG shots differ. */
+async function differ(a: Buffer, b: Buffer): Promise<number> {
+  const [x, y] = await Promise.all(
+    [a, b].map((png) => sharp(png).ensureAlpha().raw().toBuffer()),
+  );
+  if (x.length !== y.length) return -1;
+  let n = 0;
+  for (let o = 0; o < x.length; o += 4)
+    if (x[o] !== y[o] || x[o + 1] !== y[o + 1] || x[o + 2] !== y[o + 2]) n++;
+  return n;
+}
+
+test("renders one still per beat of scene 3", async ({ page }) => {
+  test.setTimeout(900_000);
+  mkdirSync(FLEETS_OUT, { recursive: true });
+  // The chart's top quality rung, pinned: the ladder steps down on a busy
+  // machine's slow frames.
+  await open(page, "/?quality=0");
+  await page.waitForFunction(
+    () => window.__road?.ready && window.__road.baked,
+    null,
+    { timeout: 180_000 },
+  );
+  await page.addStyleTag({
+    content:
+      "#road [data-layer=text], #road [data-layer=sea], #fleets [data-layer=text] { visibility: hidden !important; }",
+  });
+  // Scene 2's end as a reader comes to it, then on into scene 3.
+  await scrollToRoad(page, 0.97);
+  await page.waitForTimeout(1500);
+  await scrollToRoad(page, 1);
+  await page.waitForFunction(() => window.__fleets?.ready, null, {
+    timeout: 180_000,
+  });
+  let at = 0;
+  for (const [beat, screens] of FLEETS_FRAMES) {
+    await walk(page, at, screens);
+    const first = await fleetsShot(page, screens);
+    await walk(page, screens - RETAKE_BACK, screens);
+    const second = await fleetsShot(page, screens);
+    const changed = await differ(first, second);
+    console.log(
+      `scene 3, ${beat} at ${screens}: the two takes differ in ${changed} pixels`,
+    );
+    expect(changed).toBe(0);
+    await sharp(first)
+      .webp({ quality: 80, effort: 6, smartSubsample: true })
+      .toFile(path.join(FLEETS_OUT, `${beat}.webp`));
+    at = screens;
   }
 });
 

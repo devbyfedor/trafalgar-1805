@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { Scene01Dawn } from "./01-dawn/Scene01Dawn";
 import { Scene02Road } from "./02-road/Scene02Road";
-import { Scene03Fleets } from "./03-fleets/Scene03Fleets";
+import { Scene03 } from "./03-fleets/Scene03";
 
 /**
  * Scenes in story order. The Experience renders them one after another; each
@@ -30,6 +30,6 @@ export const scenes: readonly SceneDefinition[] = [
     id: "fleets",
     chapter: "III",
     title: "The fleets and the plan",
-    Component: Scene03Fleets,
+    Component: Scene03,
   },
 ];

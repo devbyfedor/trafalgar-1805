@@ -686,7 +686,8 @@ export function Scene03Fleets() {
               ease: "sine.out",
               overwrite: true,
             });
-            focusCard(leafEl);
+            // (Not again where it is laid again after a resize.)
+            if (!leafEl.contains(document.activeElement)) focusCard(leafEl);
           };
           // Her card by her id over the stills: from the cards' own list.
           const openStillById = async (id: string) => {
@@ -1200,6 +1201,11 @@ export function Scene03Fleets() {
             measureText();
             index.measure();
             const o = opened;
+            // (Over the stills: laid again in the new frame's middle.)
+            if (stills && o) {
+              o.placed = false;
+              return;
+            }
             if (!o || !director) return;
             o.panPx = leafRoom() / 2;
             o.aimed = false;

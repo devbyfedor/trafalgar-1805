@@ -9,7 +9,10 @@ import { CARD_HINT, INDEX_WORDS } from "./words";
  * The word that opens the index of the ships (stage B, B3; `words.ts`): a
  * `<button>` that looks like a word set in the text, in italic, as a
  * cross-reference in a printed text, over a thin rule that thickens under
- * the hand and on focus. No box, no icon. And the pass captions' text, with
+ * the hand and doubles for the keyboard's focus. No box, no icon. It takes
+ * the keyboard's focus only while it shows (hidden, `controller.ts`); Tab
+ * from the scene reaches it (`Scene03Fleets.tsx`, `onKey`). And the pass
+ * captions' text, with
  * the cards' hint in a span of its own.
  */
 
@@ -17,8 +20,13 @@ const italic: CSSProperties = {
   fontFamily: "var(--font-text-italic-face), var(--font-text)",
 };
 
-/** A cross-reference: a thin rule under it, thicker under the hand and on focus. */
-const LINK = `${textItalicFace.variable} cursor-pointer border-0 bg-transparent p-0 italic underline decoration-[0.045em] underline-offset-[0.24em] hover:decoration-[0.1em] focus-visible:decoration-[0.1em] focus-visible:outline-none`;
+/**
+ * A cross-reference: a thin rule under it, thicker under the hand; for the
+ * keyboard's focus alone (`:focus-visible`, never after a click) the rule
+ * doubled, as a printer's double rule (B3 part 2, the owner's point 2: the
+ * focus always visible, and not the hover's mark).
+ */
+const LINK = `${textItalicFace.variable} cursor-pointer border-0 bg-transparent p-0 italic underline decoration-[0.045em] underline-offset-[0.24em] hover:decoration-[0.1em] focus-visible:decoration-double focus-visible:decoration-[0.06em] focus-visible:outline-none`;
 
 /**
  * The running head's scrim: the chapter marker's (Scene03Fleets.tsx,

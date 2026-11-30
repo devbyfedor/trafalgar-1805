@@ -12,8 +12,11 @@
  *   Home and End to its first name and its last.
  * - The keys that scroll a page (SCROLL_KEYS) never close a leaf, and while
  *   one is open they scroll nothing: a reader reads an open card with them
- *   (B2 part 5's item in docs/backlog.md). Escape closes it; the space bar on
- *   a word presses it, as on any button.
+ *   (B2 part 5's item in docs/backlog.md). Escape closes it; Enter on a word
+ *   presses it; the space bar presses a name in the index, as on any button,
+ *   but nothing in a card: there its one word is "Close", where its focus
+ *   is, and the space bar is one of the keys a reader reads it with (the
+ *   owner's point 2; B3 part 2, the keys helper).
  * - The focus as a leaf opens: the index's on the name last picked from it,
  *   else on its first; a card's on its "Close" (her text is the dialog's
  *   description, read with it). So the focus is on a word that shows it.

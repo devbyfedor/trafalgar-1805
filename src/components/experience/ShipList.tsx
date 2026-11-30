@@ -4,7 +4,11 @@ import { useState } from "react";
 import { textItalicFace } from "@/fonts";
 import { DESKTOP_QUERY } from "@/lib/media";
 import { type ListGroup, listGroups } from "@/scenes/03-fleets/cards/list";
-import { CARD_HEADS, type ShipCard } from "@/scenes/03-fleets/cards/model";
+import {
+  CARD_HEADS,
+  cardNation,
+  type ShipCard,
+} from "@/scenes/03-fleets/cards/model";
 
 /**
  * The list of the ships for phones and tablets (docs/scene-03-brief.md,
@@ -27,6 +31,10 @@ import { CARD_HEADS, type ShipCard } from "@/scenes/03-fleets/cards/model";
  * Several cards may stand open at once: opening one closes none, so nothing
  * above the tapped name moves under the finger. Folding a card whose name
  * has scrolled out above the screen brings the name back to its top.
+ *
+ * A name's accessible name is her name and her nation, "Neptune, British"
+ * (the nation in a span only a screen reader has, `.sl-sr`: B3 part 2, the
+ * owner's point 3), and her unfolded card is labelled by it.
  */
 
 /*
@@ -56,6 +64,7 @@ const CSS = `
 .sl-ship{border-bottom:1px solid rgba(61,49,39,.35)}
 .sl-name{display:flex;width:100%;min-height:48px;align-items:baseline;gap:.75rem;padding:.625rem 0;text-align:left;font-size:19px;line-height:1.25;cursor:pointer;text-decoration-thickness:.06em;text-underline-offset:.22em}
 .sl-name:focus-visible,.sl-close:focus-visible,.sl-close:hover{outline:none;text-decoration-line:underline}
+.sl-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .sl-num{width:1.4rem;flex-shrink:0;text-align:right;font-size:16px;opacity:.7;font-variant-numeric:oldstyle-nums}
 .sl-card{padding-bottom:1.25rem}
 .sl-rate{font-size:17px;line-height:1.35}
@@ -212,6 +221,7 @@ function Column({
                     {i + 1}
                   </span>
                   <span data-list-name>{card.name}</span>
+                  <span className="sl-sr">, {cardNation(card)}</span>
                 </button>
               </h5>
               {isOpen ? (

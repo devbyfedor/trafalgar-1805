@@ -23,6 +23,7 @@ import type { FleetsDirector } from "./director";
 import type { FleetsHooks } from "./hooks";
 import { type ShipIndex, shipIndex } from "./shiplist/controller";
 import type { IndexGroup } from "./shiplist/entries";
+import { focusCard, indexKey, leafTab, SCROLL_KEYS } from "./shiplist/keys";
 import { CaptionText, IndexMarginWord } from "./shiplist/openers";
 import { ShipIndexLeaf } from "./shiplist/ShipIndexLeaf";
 
@@ -114,16 +115,6 @@ const LEAF_STILL_PX = 0.25;
  */
 const GROUND_BACK = 0.4 / 0.9;
 const GROUND_IN = 0.35 / 0.9;
-/** The keys that scroll a page: while a card is open each closes it, as a turn of the wheel does, and scrolls nothing. */
-const SCROLL_KEYS = new Set([
-  "ArrowUp",
-  "ArrowDown",
-  "PageUp",
-  "PageDown",
-  "Home",
-  "End",
-  " ",
-]);
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */
 function idle(timeout: number): Promise<void> {
@@ -414,10 +405,12 @@ export function Scene03Fleets() {
           // for that view shows: beside her to the right, clear of her
           // drawing's box by LEAF_GAP_EM, the two together in the frame's
           // middle, never beyond the frame; then it comes in and takes the
-          // keyboard's focus. Escape, "Close", a click elsewhere, a turn of
-          // the wheel or a key that scrolls closes it: the camera glides back
-          // to the scroll's view, and then the scroll goes on from where it
-          // was. A click on another ship flies on to her.
+          // keyboard's focus, on its "Close". Escape, "Close", a click
+          // elsewhere or a turn of the wheel closes it: the camera glides
+          // back to the scroll's view, and then the scroll goes on from where
+          // it was. The keys that scroll a page scroll nothing while it is
+          // open and close nothing (`onKey`). A click on another ship flies
+          // on to her.
           const inner = el.querySelector<HTMLElement>("[data-el=card-inner]");
           const marker = el.querySelector<HTMLElement>(
             "[data-el=chapter-inner]",
@@ -461,6 +454,10 @@ export function Scene03Fleets() {
           // camera is back in the scroll's view: where the page stood, and
           // where the keyboard's focus was (given back as the card closes).
           let held: { y: number; focus: Element | null } | null = null;
+          // The focus to give back as a card closes, where its word cannot
+          // take it yet: the running head, hidden while the camera glides
+          // back (`controller.ts`, by the `ground` share); given as it shows.
+          let giveBack: HTMLElement | null = null;
           const shipBox = [0, 0, 0, 0];
           // (Declared below: the scene's own text measured for the plan's lettering.)
           let remeasure = () => {};
@@ -543,6 +540,7 @@ export function Scene03Fleets() {
             if (opened?.id === which.id) return true;
             const panPx = leafRoom() / 2;
             if (!director.openCard(index, panPx)) return false;
+            giveBack = null;
             hold();
             opened = {
               id: which.id,
@@ -594,16 +592,19 @@ export function Scene03Fleets() {
             opened = null;
             director?.closeCard(atOnce);
             const leafEl = leaf.current;
-            // The keyboard's focus back where it was before the card.
+            // The keyboard's focus back where it was before the card (for a
+            // card opened from the index, the running head that opened it,
+            // which the hold kept): at once, or as soon as it shows again.
             if (leafEl?.contains(document.activeElement)) {
               const was = held?.focus;
               if (
                 was instanceof HTMLElement &&
                 was.isConnected &&
                 was !== document.body
-              )
+              ) {
                 was.focus({ preventScroll: true });
-              else (document.activeElement as HTMLElement | null)?.blur?.();
+                if (document.activeElement !== was) giveBack = was;
+              } else (document.activeElement as HTMLElement | null)?.blur?.();
             }
             if (leafEl)
               gsap.to(leafEl, {
@@ -735,10 +736,12 @@ export function Scene03Fleets() {
               ease: "sine.out",
               overwrite: true,
             });
-            // A labelled dialog: the keyboard's focus on it as it opens (and
-            // again for another ship's, so her name is read).
-            if (document.activeElement === leafEl) leafEl.blur();
-            leafEl.focus({ preventScroll: true });
+            // A labelled dialog: the keyboard's focus on its "Close" as it
+            // opens, her card its description (`keys.ts`); and again for
+            // another ship's, so her name is read.
+            if (leafEl.contains(document.activeElement))
+              (document.activeElement as HTMLElement).blur();
+            focusCard(leafEl);
           };
           // The ship of the line under a point of the page (her index, or
           // -1): in the review's own stretch of the scroll, or while a card
@@ -786,39 +789,75 @@ export function Scene03Fleets() {
             else if (index.isOpen()) index.close();
           };
           window.addEventListener("click", onClick);
+          // The keyboard (`shiplist/keys.ts`, its one model; B3 part 2, the
+          // owner's point 2), taken before the page's smooth scroll hears of
+          // it. With nothing held, in the review: Tab or Shift+Tab where
+          // nothing has the focus (the reader in the scene: after a click on
+          // the chart, a card or the index closed by the mouse) to the
+          // running head, the page unmoved. (Let to the browser, Shift+Tab
+          // went to the page's last link, the credits', and scrolled there.)
+          // With a card open or the camera gliding (the scroll held): Escape
+          // closes it; Tab goes round its words, and none while it is not
+          // laid (the focus stays where it is); the keys that scroll a page
+          // scroll nothing and close nothing, a reader reads an open card
+          // with them (the owner's words), the space bar too, which would
+          // press its "Close". With the index open: Escape closes it; Tab
+          // goes round its words; the arrows, Home and End from name to name;
+          // the other keys that scroll scroll nothing; Enter or the space bar
+          // on a name presses it (her card, the camera's flight to her).
           const onKey = (event: KeyboardEvent) => {
-            if (!held) return;
-            const leafEl = leaf.current;
+            if (event.altKey || event.metaKey) return;
+            if (!held) {
+              if (event.key !== "Tab" || event.ctrlKey) return;
+              const head = index.head();
+              const at = document.activeElement;
+              if (
+                !head ||
+                (at && at !== document.body && at !== document.documentElement)
+              )
+                return;
+              event.preventDefault();
+              giveBack = null;
+              head.focus({ preventScroll: true });
+              return;
+            }
+            const cardEl = leaf.current;
+            const listEl =
+              !opened && index.isShown() ? indexLeaf.current : null;
             if (event.key === "Escape") {
               if (opened) closeLeaf();
               else if (index.isOpen()) index.close();
               return;
             }
             if (event.key === "Tab") {
-              // The focus stays in the dialog while it is open: on its one
-              // control. (Let out, the browser would scroll the page to
-              // whatever took it.) In the index's, round its names.
+              // (Let out, the browser would scroll the page to whatever
+              // took the focus.)
               event.preventDefault();
-              if (!opened && index.isOpen()) index.tab(event.shiftKey);
-              if (!opened) return;
-              leafEl
-                ?.querySelector<HTMLElement>("[data-el=ship-card-close]")
-                ?.focus({ preventScroll: true });
+              if (opened?.placed && cardEl) leafTab(cardEl, event.shiftKey);
+              else if (listEl) leafTab(listEl, event.shiftKey);
+              return;
+            }
+            if (listEl && indexKey(listEl, event.key)) {
+              event.preventDefault();
               return;
             }
             if (!SCROLL_KEYS.has(event.key)) return;
-            // (The space bar on "Close" presses it.)
             if (
               event.key === " " &&
-              event.target instanceof HTMLElement &&
+              listEl &&
+              event.target instanceof Element &&
+              listEl.contains(event.target) &&
               event.target.closest("button")
             )
               return;
             event.preventDefault();
-            if (opened) closeLeaf();
-            else if (index.isOpen()) index.key(event.key);
+          };
+          // (The space bar's press of a button comes as the key goes up.)
+          const onKeyUp = (event: KeyboardEvent) => {
+            if (held && opened && event.key === " ") event.preventDefault();
           };
           window.addEventListener("keydown", onKey, { capture: true });
+          window.addEventListener("keyup", onKeyUp, { capture: true });
           // The pointer over a ship of the line that can be clicked: the
           // hand, by the frame as last drawn (the ships move under a pointer
           // at rest as the camera does).
@@ -873,6 +912,21 @@ export function Scene03Fleets() {
             // opening words shown where they can be.
             if (index.isOpen() && !director?.active) index.close("now");
             index.frame(screens, director?.active ? ground.shown : 0);
+            // The focus given back to the running head as it shows again
+            // after a card (not where the reader has put it elsewhere).
+            if (giveBack) {
+              const at = document.activeElement;
+              if (
+                !giveBack.isConnected ||
+                (at && at !== document.body && !leaf.current?.contains(at)) ||
+                giveBack.getAttribute("data-el") !== "index-word"
+              )
+                giveBack = null;
+              else if (giveBack === index.head()) {
+                giveBack.focus({ preventScroll: true });
+                giveBack = null;
+              }
+            }
             // The hand over a ship of the line that can be clicked.
             setHand(pointer.x >= 0 && shipUnder(pointer.x, pointer.y) >= 0);
           };
@@ -1050,6 +1104,7 @@ export function Scene03Fleets() {
             cancelled = true;
             window.removeEventListener("resize", onResize);
             window.removeEventListener("keydown", onKey, { capture: true });
+            window.removeEventListener("keyup", onKeyUp, { capture: true });
             window.removeEventListener("click", onClick);
             window.removeEventListener("pointermove", onPointer);
             document.documentElement.removeEventListener(

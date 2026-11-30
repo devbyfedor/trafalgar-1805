@@ -1,6 +1,7 @@
 import { gsap } from "@/lib/gsap";
 import { CARD_CLICKS } from "../beats";
 import type { IndexGroup } from "./entries";
+import { focusIndex } from "./keys";
 
 /**
  * The index of the ships' opening and closing (stage B, B3 part 1; the
@@ -10,10 +11,13 @@ import type { IndexGroup } from "./entries";
  * through the same path as a click on her (`openById`).
  *
  * Opening holds the scroll; the leaf comes in by a short fade and takes the
- * keyboard's focus. "Close", Escape, a click elsewhere, a turn of the wheel
- * or a key that scrolls closes it and scrolls nothing (the scroll is let go
- * once the leaf is out and the wheel has been still for RELEASE_S), and the
- * focus goes back where it was. A click on a name: the leaf goes out and the
+ * keyboard's focus, on the name last picked from it, else on its first
+ * (`keys.ts`, the keyboard's one model; its keys are the scene's `onKey`).
+ * "Close", Escape, a click elsewhere or a turn of the wheel closes it and
+ * scrolls nothing (the scroll is let go once the leaf is out and the wheel
+ * has been still for RELEASE_S), and the focus goes back where it was; the
+ * keys that scroll a page move within it and close nothing (B3 part 2, the
+ * owner's point 2). A click on a name: the leaf goes out and the
  * camera flies to her and opens her card, the scroll held throughout (let go
  * as her card closes and the camera is back, as for a click on her). A click
  * on a ship on the chart while it is open: the same, for her.
@@ -154,9 +158,12 @@ export function shipIndex(host: IndexHost) {
     }
   };
   let focusWas: Element | null = null;
+  /** The id of the ship last picked from the leaf: its focus is on her name as it opens again. */
+  let last: string | null = null;
 
   /** A name in the leaf, or a ship on the chart while it is open: her card. */
   const pick = async (id: string) => {
+    last = id;
     close("ship");
     const ok = await host.openById(id);
     if (!ok && !host.carding()) host.letGo();
@@ -175,7 +182,9 @@ export function shipIndex(host: IndexHost) {
           ease: "sine.out",
           overwrite: true,
         });
-        el.focus({ preventScroll: true });
+        // The focus on the name last picked from it, else on its first
+        // (`keys.ts`).
+        focusIndex(el, last);
         measure();
         // (Its running head, which it covers, out under it: its scrim
         // would stand out round the leaf's corner.)
@@ -216,31 +225,11 @@ export function shipIndex(host: IndexHost) {
   const covers = (x: number, y: number) =>
     shown && x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3];
 
-  /** Tab within the leaf: its names and "Close", round and round. */
-  const tab = (back: boolean) => {
-    const el = host.leaf();
-    if (!el) return;
-    const all = Array.from(el.querySelectorAll<HTMLElement>("button"));
-    if (!all.length) return;
-    const at = all.indexOf(document.activeElement as HTMLElement);
-    const next =
-      at < 0
-        ? back
-          ? all.length - 1
-          : 0
-        : (at + (back ? all.length - 1 : 1)) % all.length;
-    all[next]?.focus({ preventScroll: true });
-  };
-
-  /** A key that scrolls the page, with the leaf open: the arrows go from name to name; the others close it. */
-  const key = (name: string) => {
-    if (name === "ArrowDown" || name === "ArrowUp") {
-      tab(name === "ArrowUp");
-      return;
-    }
-    if (name === "ArrowLeft" || name === "ArrowRight") return;
-    close("back");
-  };
+  /** The running head, where it shows and so can take the keyboard's focus; else null. */
+  const head = (): HTMLElement | null =>
+    margin && on.get(margin) === true
+      ? margin.querySelector<HTMLElement>("[data-el=index-word]")
+      : null;
 
   /** A turn of the wheel with the scroll held by the index: closes it; the scroll waits for the wheel to be still. */
   const wheel = () => {
@@ -257,10 +246,11 @@ export function shipIndex(host: IndexHost) {
     refresh,
     measure,
     covers,
-    tab,
-    key,
+    head,
     wheel,
     isOpen: () => open,
+    /** Is the open leaf in (rendered, and the focus given to it)? */
+    isShown: () => shown,
     state: () => ({ open, shown, box: [...box] }),
     contains: (target: Element) => host.leaf()?.contains(target) ?? false,
   };

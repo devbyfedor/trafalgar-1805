@@ -141,7 +141,8 @@ export default defineConfig({
       // seconds. overflow.spec.ts starts its own browser with classic
       // scroll bars (without --hide-scrollbars).
       name: "road",
-      testMatch: /[\\/](road|overflow|no-webgl|fleets-cards)\.spec\.ts$/,
+      testMatch:
+        /[\\/](road|overflow|no-webgl|fleets-cards|fleets-index)\.spec\.ts$/,
       use: {
         ...desktop,
         channel: "chromium",

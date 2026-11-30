@@ -9,7 +9,11 @@
 // failure. Nothing is timed: the waits are for states.
 //
 // MODE=nowebgl (Chromium without its 3D APIs: the pinned stills mode):
-// - the running head shows through the review and nowhere else (screens);
+// - the running head shows through the review and nowhere else (screens),
+//   on its scrim at full strength, its words 4.5:1 or more over the stills
+//   (measured as contrast.mjs measures a text: its colour against the 95th
+//   percentile of the ground under its line box, shot without it; also on
+//   each review still in MODE=reduced);
 // - the index opens by a click on it and by Enter on it, its leaf where the
 //   scene lays it (top 4.6vh, right 4.6vw), the focus on a name; Escape
 //   closes it, the focus back on the running head, the scroll unmoved;
@@ -34,6 +38,7 @@
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
+import sharp from "sharp";
 
 const base = process.env.BASE ?? "http://127.0.0.1:4180";
 const mode = process.env.MODE ?? "nowebgl";
@@ -120,6 +125,61 @@ async function newPage({ w, h, scale }, reduced = false) {
 }
 
 const pause = (page, ms) => page.waitForTimeout(ms);
+
+/** Each 8-bit channel's linear value, and a colour's relative luminance (WCAG). */
+const lin = (c) => {
+  const v = c / 255;
+  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+};
+const luminance = (r, g, b) =>
+  0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+
+/**
+ * A word's contrast as contrast.mjs takes a text's: its colour at full
+ * strength against the 95th percentile of the ground's luminance under its
+ * line boxes, the frame shot with the word made transparent.
+ */
+async function contrast(page, selector, scale) {
+  const info = await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const boxes = [...range.getClientRects()]
+      .filter((r) => r.width > 2 && r.height > 2)
+      .map((r) => [r.left, r.top, r.width, r.height]);
+    const color = getComputedStyle(el)
+      .color.match(/[\d.]+/g)
+      .map(Number);
+    el.style.setProperty("color", "transparent", "important");
+    return { boxes, color };
+  }, selector);
+  await pause(page, 150);
+  const png = await page.screenshot();
+  await page.evaluate(
+    (sel) => document.querySelector(sel)?.style.removeProperty("color"),
+    selector,
+  );
+  const { data, info: im } = await sharp(png)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const ground = [];
+  for (const [x, y, w, h] of info.boxes)
+    for (let py = Math.floor(y * scale); py < Math.ceil((y + h) * scale); py++)
+      for (
+        let px = Math.floor(x * scale);
+        px < Math.ceil((x + w) * scale);
+        px++
+      ) {
+        if (px < 0 || py < 0 || px >= im.width || py >= im.height) continue;
+        const o = (py * im.width + px) * im.channels;
+        ground.push(luminance(data[o], data[o + 1], data[o + 2]));
+      }
+  if (!ground.length) return 0;
+  ground.sort((a, b) => a - b);
+  const bg = ground[Math.floor(0.95 * (ground.length - 1))];
+  const fg = luminance(info.color[0], info.color[1], info.color[2]);
+  return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+}
 
 /** Pinned: to `screens` of scene 3's scroll, the scrub settled. */
 async function toScreens(page, screens) {
@@ -313,7 +373,17 @@ async function pinned(size, label) {
     "#road [data-fleets-stills=crossfade] [data-still=review]",
     { state: "attached", timeout: 30_000 },
   );
-  // The running head through the review and nowhere else.
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll("#road img")].every(
+        (img) => img.complete && img.naturalWidth > 0,
+      ),
+    null,
+    { timeout: 60_000 },
+  );
+  // The running head through the review and nowhere else, its words 4.5:1
+  // or more over the stills.
+  const ratios = [];
   for (const s of HEAD_ON) {
     await toScreens(page, s);
     const st = await pinnedState(page);
@@ -325,7 +395,17 @@ async function pinned(size, label) {
       st.scrim === 1,
       `screen ${s}: its scrim at ${st.scrim}, not full strength`,
     );
+    const ratio = await contrast(
+      page,
+      "#fleets [data-el=index-word]",
+      size.scale,
+    );
+    ratios.push(ratio);
+    check(ratio >= 4.5, `screen ${s}: the running head ${ratio.toFixed(2)}:1`);
   }
+  console.log(
+    `  the running head's contrast: ${ratios.map((r) => r.toFixed(2)).join(", ")} (least ${Math.min(...ratios).toFixed(2)}:1)`,
+  );
   for (const s of HEAD_OFF) {
     await toScreens(page, s);
     const st = await pinnedState(page);
@@ -617,6 +697,16 @@ async function stacked(size, label) {
         Math.round(fig.getBoundingClientRect().top + window.scrollY),
       );
     }, f.i);
+    await page.waitForFunction(
+      (i) => {
+        const img = document
+          .querySelectorAll("[data-fleets-stills=stacked] figure")
+          [i]?.querySelector("img");
+        return img?.complete && img.naturalWidth > 0;
+      },
+      f.i,
+      { timeout: 30_000 },
+    );
     await pause(page, 300);
     const y0 = await page.evaluate(() => window.scrollY);
     const shows = await page.evaluate(
@@ -624,6 +714,12 @@ async function stacked(size, label) {
       sel,
     );
     check(shows > 0.999, `figure ${f.i}: the running head at ${shows}`);
+    const ratio = await contrast(page, sel, size.scale);
+    console.log(`  figure ${f.i}: the running head ${ratio.toFixed(2)}:1`);
+    check(
+      ratio >= 4.5,
+      `figure ${f.i}: the running head ${ratio.toFixed(2)}:1`,
+    );
     if (n === 0) await shot(page, `${label}-head`);
     const openIndex = async (how, at) => {
       if (how === "click") {

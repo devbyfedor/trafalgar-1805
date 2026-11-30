@@ -1,0 +1,274 @@
+# The cards of the six ships of three shared names, each opened by the keyboard from the index at screen 10.8, 1280x720
+# scripts/dev/index-keys.mjs on http://127.0.0.1:4181, the production build of 9c3e14d, 2026-11-30; headless Chromium 156.0.8078.4
+
+## Neptune, British (neptune-gb)
+
+### Playwright, locator("[data-el=ship-card]").ariaSnapshot()
+
+- dialog "Neptune, British":
+  - heading "Neptune" [level=3]
+  - paragraph: British second rate, 98 guns
+  - paragraph: Captain Thomas Francis Fremantle Third of twelve in Nelson's weather column
+  - paragraph: The battle. Third through the allied line, she raked the Bucentaure's stern, bringing down her main and mizzen masts, then fought the Santísima Trinidad until the four-decker was totally dismasted. She had 10 killed and 34 wounded.
+  - paragraph: The storm. She towed the Royal Sovereign until 23 October, when Villeneuve and his staff were brought on board her; from 26 October she towed the Victory.
+  - paragraph: Afterwards. She was at the capture of Martinique in 1809 and was broken up at Plymouth in 1818.
+  - paragraph:
+    - button "Close"
+
+### CDP, Accessibility.getFullAXTree: the dialog's subtree
+
+dialog "Neptune, British" description="British second rate, 98 guns Captain Thomas Francis Fremantle Third of twelve in Nelson's weather column The battle. Third through the allied line, she raked the Bucentaure's stern, bringing down her main and mizzen masts, then fought the Santísima Trinidad until the four-decker was totally dismasted. She had 10 killed and 34 wounded. The storm. She towed the Royal Sovereign until 23 October, when Villeneuve and his staff were brought on board her; from 26 October she towed the Victory. Afterwards. She was at the capture of Martinique in 1809 and was broken up at Plymouth in 1818." [focusable=true, modal=true]
+  generic
+    sectionheader
+      heading "Neptune" [level=3]
+        StaticText "Neptune"
+      paragraph
+        StaticText "British second rate, 98 guns"
+      paragraph
+        StaticText "Captain Thomas Francis Fremantle"
+        StaticText "Third of twelve in Nelson's weather column"
+    generic
+      paragraph
+        StaticText "The battle."
+        StaticText " "
+        StaticText "Third through the allied line, she raked the Bucentaure's stern, bringing down her main and mizzen masts, then fought the Santísima Trinidad until the four-decker was totally dismasted. She had 10 killed and 34 wounded."
+      paragraph
+        StaticText "The storm."
+        StaticText " "
+        StaticText "She towed the Royal Sovereign until 23 October, when Villeneuve and his staff were brought on board her; from 26 October she towed the Victory."
+      paragraph
+        StaticText "Afterwards."
+        StaticText " "
+        StaticText "She was at the capture of Martinique in 1809 and was broken up at Plymouth in 1818."
+    paragraph
+      button "Close" [focusable=true, focused=true]
+        StaticText "Close"
+
+## Neptune, French (neptune-fr)
+
+### Playwright, locator("[data-el=ship-card]").ariaSnapshot()
+
+- dialog "Neptune, French":
+  - heading "Neptune" [level=3]
+  - paragraph: French two-decker, 80 guns
+  - paragraph: Captain Esprit-Tranquille Maistral Thirteenth of thirty-three in the allied line, from the van
+  - paragraph: The battle. She fired on the Royal Sovereign, the Victory and the Téméraire, then bore away to help Gravina's flagship, and rallied on him, little damaged. She had 15 killed and 39 wounded.
+  - paragraph: The storm. On 23 October her boats rescued men from the wrecked Bucentaure, and that evening she anchored in Cádiz roads.
+  - paragraph: Afterwards. She stayed at Cádiz, surrendered to the Spanish with Rosily's squadron in June 1808, and served Spain as the Neptuno.
+  - paragraph: In doubt. A regular French 80; Collingwood's list calls her an 84 and Troude gives 94.
+  - paragraph:
+    - button "Close"
+
+### CDP, Accessibility.getFullAXTree: the dialog's subtree
+
+dialog "Neptune, French" description="French two-decker, 80 guns Captain Esprit-Tranquille Maistral Thirteenth of thirty-three in the allied line, from the van The battle. She fired on the Royal Sovereign, the Victory and the Téméraire, then bore away to help Gravina's flagship, and rallied on him, little damaged. She had 15 killed and 39 wounded. The storm. On 23 October her boats rescued men from the wrecked Bucentaure, and that evening she anchored in Cádiz roads. Afterwards. She stayed at Cádiz, surrendered to the Spanish with Rosily's squadron in June 1808, and served Spain as the Neptuno. In doubt. A regular French 80; Collingwood's list calls her an 84 and Troude gives 94." [focusable=true, modal=true]
+  generic
+    sectionheader
+      heading "Neptune" [level=3]
+        StaticText "Neptune"
+      paragraph
+        StaticText "French two-decker, 80 guns"
+      paragraph
+        StaticText "Captain Esprit-Tranquille Maistral"
+        StaticText "Thirteenth of thirty-three in the allied line,"
+        StaticText "from the van"
+    generic
+      paragraph
+        StaticText "The battle."
+        StaticText " "
+        StaticText "She fired on the Royal Sovereign, the Victory and the Téméraire, then bore away to help Gravina's flagship, and rallied on him, little damaged. She had 15 killed and 39 wounded."
+      paragraph
+        StaticText "The storm."
+        StaticText " "
+        StaticText "On 23 October her boats rescued men from the wrecked Bucentaure, and that evening she anchored in Cádiz roads."
+      paragraph
+        StaticText "Afterwards."
+        StaticText " "
+        StaticText "She stayed at Cádiz, surrendered to the Spanish with Rosily's squadron in June 1808, and served Spain as the Neptuno."
+      paragraph
+        StaticText "In doubt."
+        StaticText " "
+        StaticText "A regular French 80; Collingwood's list calls her an 84 and Troude gives 94."
+    paragraph
+      button "Close" [focusable=true, focused=true]
+        StaticText "Close"
+
+## Achille, British (achille-gb)
+
+### Playwright, locator("[data-el=ship-card]").ariaSnapshot()
+
+- dialog "Achille, British":
+  - heading "Achille" [level=3]
+  - paragraph: British third rate, 74 guns
+  - paragraph: Captain Richard King Seventh of fifteen in Collingwood's lee column
+  - paragraph: The battle. She fought the Montañés until the Spanish ship sheered off, silenced the Argonauta, and took the French Berwick after more than an hour at close quarters. She had 13 killed and 59 wounded.
+  - paragraph: The storm. She towed the prize Monarca until the hawser parted, and rode out the gale under sail.
+  - paragraph: Afterwards. She served until 1865, when she was sold at Sheerness for breaking up.
+  - paragraph:
+    - button "Close"
+
+### CDP, Accessibility.getFullAXTree: the dialog's subtree
+
+dialog "Achille, British" description="British third rate, 74 guns Captain Richard King Seventh of fifteen in Collingwood's lee column The battle. She fought the Montañés until the Spanish ship sheered off, silenced the Argonauta, and took the French Berwick after more than an hour at close quarters. She had 13 killed and 59 wounded. The storm. She towed the prize Monarca until the hawser parted, and rode out the gale under sail. Afterwards. She served until 1865, when she was sold at Sheerness for breaking up." [focusable=true, modal=true]
+  generic
+    sectionheader
+      heading "Achille" [level=3]
+        StaticText "Achille"
+      paragraph
+        StaticText "British third rate, 74 guns"
+      paragraph
+        StaticText "Captain Richard King"
+        StaticText "Seventh of fifteen in Collingwood's lee column"
+    generic
+      paragraph
+        StaticText "The battle."
+        StaticText " "
+        StaticText "She fought the Montañés until the Spanish ship sheered off, silenced the Argonauta, and took the French Berwick after more than an hour at close quarters. She had 13 killed and 59 wounded."
+      paragraph
+        StaticText "The storm."
+        StaticText " "
+        StaticText "She towed the prize Monarca until the hawser parted, and rode out the gale under sail."
+      paragraph
+        StaticText "Afterwards."
+        StaticText " "
+        StaticText "She served until 1865, when she was sold at Sheerness for breaking up."
+    paragraph
+      button "Close" [focusable=true, focused=true]
+        StaticText "Close"
+
+## Achille, French (achille-fr)
+
+### Playwright, locator("[data-el=ship-card]").ariaSnapshot()
+
+- dialog "Achille, French":
+  - heading "Achille" [level=3]
+  - paragraph: French two-decker, 74 guns
+  - paragraph: Captain Louis-Gabriel Deniéport, killed in the battle Thirtieth of thirty-three in the allied line, from the van
+  - paragraph: The battle. She fought ship after ship, among them the Belleisle and the British Achille; a fire broke out in her foretop and could not be checked, and she blew up that evening, her colours never struck, by her officers' account. Her losses are not known; two of her junior officers reckoned about 480 killed, wounded and drowned.
+  - paragraph: In doubt. A survivor, Quiot, called her fourth from the rear; James and Troude make her thirty-second, Desbrière thirty-first.
+  - paragraph:
+    - button "Close"
+
+### CDP, Accessibility.getFullAXTree: the dialog's subtree
+
+dialog "Achille, French" description="French two-decker, 74 guns Captain Louis-Gabriel Deniéport, killed in the battle Thirtieth of thirty-three in the allied line, from the van The battle. She fought ship after ship, among them the Belleisle and the British Achille; a fire broke out in her foretop and could not be checked, and she blew up that evening, her colours never struck, by her officers' account. Her losses are not known; two of her junior officers reckoned about 480 killed, wounded and drowned. In doubt. A survivor, Quiot, called her fourth from the rear; James and Troude make her thirty-second, Desbrière thirty-first." [focusable=true, modal=true]
+  generic
+    sectionheader
+      heading "Achille" [level=3]
+        StaticText "Achille"
+      paragraph
+        StaticText "French two-decker, 74 guns"
+      paragraph
+        StaticText "Captain Louis-Gabriel Deniéport,"
+        StaticText "killed in the battle"
+        StaticText "Thirtieth of thirty-three in the allied line,"
+        StaticText "from the van"
+    generic
+      paragraph
+        StaticText "The battle."
+        StaticText " "
+        StaticText "She fought ship after ship, among them the Belleisle and the British Achille; a fire broke out in her foretop and could not be checked, and she blew up that evening, her colours never struck, by her officers' account. Her losses are not known; two of her junior officers reckoned about 480 killed, wounded and drowned."
+      paragraph
+        StaticText "In doubt."
+        StaticText " "
+        StaticText "A survivor, Quiot, called her fourth from the rear; James and Troude make her thirty-second, Desbrière thirty-first."
+    paragraph
+      button "Close" [focusable=true, focused=true]
+        StaticText "Close"
+
+## Swiftsure, British (swiftsure-gb)
+
+### Playwright, locator("[data-el=ship-card]").ariaSnapshot()
+
+- dialog "Swiftsure, British":
+  - heading "Swiftsure" [level=3]
+  - paragraph: British third rate, 74 guns
+  - paragraph: Captain William Gordon Rutherford Eleventh of fifteen in Collingwood's lee column
+  - paragraph: The battle. Late into the fight, she passed under the Belleisle's stern with the two crews cheering each other, and silenced the French Achille after about forty minutes. She had 9 killed and 8 wounded.
+  - paragraph: The storm. The Redoutable sank in her tow on the night of 22 October; some 170 of those aboard were saved.
+  - paragraph: Afterwards. She became a receiving hulk at Portsmouth, served as a target, and was disposed of in 1845.
+  - paragraph: In doubt. Eleventh by James and Newbolt, tenth in Collingwood's list, and left open by Desbrière.
+  - paragraph:
+    - button "Close"
+
+### CDP, Accessibility.getFullAXTree: the dialog's subtree
+
+dialog "Swiftsure, British" description="British third rate, 74 guns Captain William Gordon Rutherford Eleventh of fifteen in Collingwood's lee column The battle. Late into the fight, she passed under the Belleisle's stern with the two crews cheering each other, and silenced the French Achille after about forty minutes. She had 9 killed and 8 wounded. The storm. The Redoutable sank in her tow on the night of 22 October; some 170 of those aboard were saved. Afterwards. She became a receiving hulk at Portsmouth, served as a target, and was disposed of in 1845. In doubt. Eleventh by James and Newbolt, tenth in Collingwood's list, and left open by Desbrière." [focusable=true, modal=true]
+  generic
+    sectionheader
+      heading "Swiftsure" [level=3]
+        StaticText "Swiftsure"
+      paragraph
+        StaticText "British third rate, 74 guns"
+      paragraph
+        StaticText "Captain William Gordon Rutherford"
+        StaticText "Eleventh of fifteen in Collingwood's lee column"
+    generic
+      paragraph
+        StaticText "The battle."
+        StaticText " "
+        StaticText "Late into the fight, she passed under the Belleisle's stern with the two crews cheering each other, and silenced the French Achille after about forty minutes. She had 9 killed and 8 wounded."
+      paragraph
+        StaticText "The storm."
+        StaticText " "
+        StaticText "The Redoutable sank in her tow on the night of 22 October; some 170 of those aboard were saved."
+      paragraph
+        StaticText "Afterwards."
+        StaticText " "
+        StaticText "She became a receiving hulk at Portsmouth, served as a target, and was disposed of in 1845."
+      paragraph
+        StaticText "In doubt."
+        StaticText " "
+        StaticText "Eleventh by James and Newbolt, tenth in Collingwood's list, and left open by Desbrière."
+    paragraph
+      button "Close" [focusable=true, focused=true]
+        StaticText "Close"
+
+## Swiftsure, French (swiftsure-fr)
+
+### Playwright, locator("[data-el=ship-card]").ariaSnapshot()
+
+- dialog "Swiftsure, French":
+  - heading "Swiftsure" [level=3]
+  - paragraph: French two-decker, 74 guns
+  - paragraph: Captain Charles-Eusèbe Lhospitalier-Villemadrin Twenty-sixth of thirty-three in the allied line, from the van
+  - paragraph: The battle. Raked by the Colossus, she fought her for an hour and a half until, her masts gone and five feet of water in the hold, she struck. Her losses are not known; her captain put them at 260 to 300.
+  - paragraph: The storm. One of the four prizes the British kept, she was towed to Gibraltar, her pumps never stopping.
+  - paragraph: Afterwards. Renamed Irresistible in the Royal Navy, she was a prison hulk at Chatham.
+  - paragraph: In doubt. Directly astern of the Aigle by her captain; the lists put her twenty-fifth to twenty-seventh.
+  - paragraph:
+    - button "Close"
+
+### CDP, Accessibility.getFullAXTree: the dialog's subtree
+
+dialog "Swiftsure, French" description="French two-decker, 74 guns Captain Charles-Eusèbe Lhospitalier-Villemadrin Twenty-sixth of thirty-three in the allied line, from the van The battle. Raked by the Colossus, she fought her for an hour and a half until, her masts gone and five feet of water in the hold, she struck. Her losses are not known; her captain put them at 260 to 300. The storm. One of the four prizes the British kept, she was towed to Gibraltar, her pumps never stopping. Afterwards. Renamed Irresistible in the Royal Navy, she was a prison hulk at Chatham. In doubt. Directly astern of the Aigle by her captain; the lists put her twenty-fifth to twenty-seventh." [focusable=true, modal=true]
+  generic
+    sectionheader
+      heading "Swiftsure" [level=3]
+        StaticText "Swiftsure"
+      paragraph
+        StaticText "French two-decker, 74 guns"
+      paragraph
+        StaticText "Captain Charles-Eusèbe Lhospitalier-Villemadrin"
+        StaticText "Twenty-sixth of thirty-three in the allied line,"
+        StaticText "from the van"
+    generic
+      paragraph
+        StaticText "The battle."
+        StaticText " "
+        StaticText "Raked by the Colossus, she fought her for an hour and a half until, her masts gone and five feet of water in the hold, she struck. Her losses are not known; her captain put them at 260 to 300."
+      paragraph
+        StaticText "The storm."
+        StaticText " "
+        StaticText "One of the four prizes the British kept, she was towed to Gibraltar, her pumps never stopping."
+      paragraph
+        StaticText "Afterwards."
+        StaticText " "
+        StaticText "Renamed Irresistible in the Royal Navy, she was a prison hulk at Chatham."
+      paragraph
+        StaticText "In doubt."
+        StaticText " "
+        StaticText "Directly astern of the Aigle by her captain; the lists put her twenty-fifth to twenty-seventh."
+    paragraph
+      button "Close" [focusable=true, focused=true]
+        StaticText "Close"

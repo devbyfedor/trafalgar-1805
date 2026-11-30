@@ -1,0 +1,523 @@
+# The list of the ships on a phone (390x844, touch), the Neptune and the Neptune unfolded by a tap
+# scripts/dev/index-keys.mjs on http://127.0.0.1:4181, the production build of 9c3e14d, 2026-11-30; headless Chromium 156.0.8078.4
+
+## Playwright, locator("[data-ship-list]").ariaSnapshot()
+
+- region "The ships of the line":
+  - heading "The ships of the line" [level=2]
+  - paragraph: "By fleet and column: each British column from its leader, the allied line from its van. Tap a name to read her card."
+  - region "The British fleet":
+    - heading "The British fleet" [level=3]
+    - heading "Nelson's weather column" [level=4]
+    - list "Nelson's weather column":
+      - listitem:
+        - heading "Victory, British" [level=5]:
+          - button "Victory, British": Victory
+      - listitem:
+        - heading "Téméraire, British" [level=5]:
+          - button "Téméraire, British": Téméraire
+      - listitem:
+        - heading "Neptune, British" [level=5]:
+          - button "Neptune, British" [expanded]: Neptune
+        - region "Neptune, British":
+          - paragraph: British second rate, 98 guns
+          - paragraph: Captain Thomas Francis Fremantle Third of twelve in Nelson's weather column
+          - paragraph: The battle. Third through the allied line, she raked the Bucentaure's stern, bringing down her main and mizzen masts, then fought the Santísima Trinidad until the four-decker was totally dismasted. She had 10 killed and 34 wounded.
+          - paragraph: The storm. She towed the Royal Sovereign until 23 October, when Villeneuve and his staff were brought on board her; from 26 October she towed the Victory.
+          - paragraph: Afterwards. She was at the capture of Martinique in 1809 and was broken up at Plymouth in 1818.
+          - paragraph:
+            - button "Close"
+      - listitem:
+        - heading "Conqueror, British" [level=5]:
+          - button "Conqueror, British": Conqueror
+      - listitem:
+        - heading "Leviathan, British" [level=5]:
+          - button "Leviathan, British": Leviathan
+      - listitem:
+        - heading "Britannia, British" [level=5]:
+          - button "Britannia, British": Britannia
+      - listitem:
+        - heading "Ajax, British" [level=5]:
+          - button "Ajax, British": Ajax
+      - listitem:
+        - heading "Orion, British" [level=5]:
+          - button "Orion, British": Orion
+      - listitem:
+        - heading "Agamemnon, British" [level=5]:
+          - button "Agamemnon, British": Agamemnon
+      - listitem:
+        - heading "Minotaur, British" [level=5]:
+          - button "Minotaur, British": Minotaur
+      - listitem:
+        - heading "Spartiate, British" [level=5]:
+          - button "Spartiate, British": Spartiate
+      - listitem:
+        - heading "Africa, British" [level=5]:
+          - button "Africa, British": Africa
+    - heading "Collingwood's lee column" [level=4]
+    - list "Collingwood's lee column":
+      - listitem:
+        - heading "Royal Sovereign, British" [level=5]:
+          - button "Royal Sovereign, British": Royal Sovereign
+      - listitem:
+        - heading "Belleisle, British" [level=5]:
+          - button "Belleisle, British": Belleisle
+      - listitem:
+        - heading "Mars, British" [level=5]:
+          - button "Mars, British": Mars
+      - listitem:
+        - heading "Tonnant, British" [level=5]:
+          - button "Tonnant, British": Tonnant
+      - listitem:
+        - heading "Bellerophon, British" [level=5]:
+          - button "Bellerophon, British": Bellerophon
+      - listitem:
+        - heading "Colossus, British" [level=5]:
+          - button "Colossus, British": Colossus
+      - listitem:
+        - heading "Achille, British" [level=5]:
+          - button "Achille, British": Achille
+      - listitem:
+        - heading "Dreadnought, British" [level=5]:
+          - button "Dreadnought, British": Dreadnought
+      - listitem:
+        - heading "Polyphemus, British" [level=5]:
+          - button "Polyphemus, British": Polyphemus
+      - listitem:
+        - heading "Revenge, British" [level=5]:
+          - button "Revenge, British": Revenge
+      - listitem:
+        - heading "Swiftsure, British" [level=5]:
+          - button "Swiftsure, British": Swiftsure
+      - listitem:
+        - heading "Defiance, British" [level=5]:
+          - button "Defiance, British": Defiance
+      - listitem:
+        - heading "Thunderer, British" [level=5]:
+          - button "Thunderer, British": Thunderer
+      - listitem:
+        - heading "Defence, British" [level=5]:
+          - button "Defence, British": Defence
+      - listitem:
+        - heading "Prince, British" [level=5]:
+          - button "Prince, British": Prince
+  - region "The combined fleet":
+    - heading "The combined fleet" [level=3]
+    - heading "The allied line, from the van" [level=4]
+    - list "The allied line, from the van":
+      - listitem:
+        - heading "Neptuno, Spanish" [level=5]:
+          - button "Neptuno, Spanish": Neptuno
+      - listitem:
+        - heading "Scipion, French" [level=5]:
+          - button "Scipion, French": Scipion
+      - listitem:
+        - heading "Intrépide, French" [level=5]:
+          - button "Intrépide, French": Intrépide
+      - listitem:
+        - heading "Formidable, French" [level=5]:
+          - button "Formidable, French": Formidable
+      - listitem:
+        - heading "Rayo, Spanish" [level=5]:
+          - button "Rayo, Spanish": Rayo
+      - listitem:
+        - heading "Duguay-Trouin, French" [level=5]:
+          - button "Duguay-Trouin, French": Duguay-Trouin
+      - listitem:
+        - heading "Mont-Blanc, French" [level=5]:
+          - button "Mont-Blanc, French": Mont-Blanc
+      - listitem:
+        - heading "San Francisco de Asís, Spanish" [level=5]:
+          - button "San Francisco de Asís, Spanish": San Francisco de Asís
+      - listitem:
+        - heading "San Agustín, Spanish" [level=5]:
+          - button "San Agustín, Spanish": San Agustín
+      - listitem:
+        - heading "Héros, French" [level=5]:
+          - button "Héros, French": Héros
+      - listitem:
+        - heading "Santísima Trinidad, Spanish" [level=5]:
+          - button "Santísima Trinidad, Spanish": Santísima Trinidad
+      - listitem:
+        - heading "Bucentaure, French" [level=5]:
+          - button "Bucentaure, French": Bucentaure
+      - listitem:
+        - heading "Neptune, French" [level=5]:
+          - button "Neptune, French" [expanded]: Neptune
+        - region "Neptune, French":
+          - paragraph: French two-decker, 80 guns
+          - paragraph: Captain Esprit-Tranquille Maistral Thirteenth of thirty-three in the allied line, from the van
+          - paragraph: The battle. She fired on the Royal Sovereign, the Victory and the Téméraire, then bore away to help Gravina's flagship, and rallied on him, little damaged. She had 15 killed and 39 wounded.
+          - paragraph: The storm. On 23 October her boats rescued men from the wrecked Bucentaure, and that evening she anchored in Cádiz roads.
+          - paragraph: Afterwards. She stayed at Cádiz, surrendered to the Spanish with Rosily's squadron in June 1808, and served Spain as the Neptuno.
+          - paragraph: In doubt. A regular French 80; Collingwood's list calls her an 84 and Troude gives 94.
+          - paragraph:
+            - button "Close"
+      - listitem:
+        - heading "Redoutable, French" [level=5]:
+          - button "Redoutable, French": Redoutable
+      - listitem:
+        - heading "San Leandro, Spanish" [level=5]:
+          - button "San Leandro, Spanish": San Leandro
+      - listitem:
+        - heading "San Justo, Spanish" [level=5]:
+          - button "San Justo, Spanish": San Justo
+      - listitem:
+        - heading "Indomptable, French" [level=5]:
+          - button "Indomptable, French": Indomptable
+      - listitem:
+        - heading "Santa Ana, Spanish" [level=5]:
+          - button "Santa Ana, Spanish": Santa Ana
+      - listitem:
+        - heading "Fougueux, French" [level=5]:
+          - button "Fougueux, French": Fougueux
+      - listitem:
+        - heading "Monarca, Spanish" [level=5]:
+          - button "Monarca, Spanish": Monarca
+      - listitem:
+        - heading "Pluton, French" [level=5]:
+          - button "Pluton, French": Pluton
+      - listitem:
+        - heading "Algésiras, French" [level=5]:
+          - button "Algésiras, French": Algésiras
+      - listitem:
+        - heading "Bahama, Spanish" [level=5]:
+          - button "Bahama, Spanish": Bahama
+      - listitem:
+        - heading "Aigle, French" [level=5]:
+          - button "Aigle, French": Aigle
+      - listitem:
+        - heading "Montañés, Spanish" [level=5]:
+          - button "Montañés, Spanish": Montañés
+      - listitem:
+        - heading "Swiftsure, French" [level=5]:
+          - button "Swiftsure, French": Swiftsure
+      - listitem:
+        - heading "Argonaute, French" [level=5]:
+          - button "Argonaute, French": Argonaute
+      - listitem:
+        - heading "Argonauta, Spanish" [level=5]:
+          - button "Argonauta, Spanish": Argonauta
+      - listitem:
+        - heading "San Ildefonso, Spanish" [level=5]:
+          - button "San Ildefonso, Spanish": San Ildefonso
+      - listitem:
+        - heading "Achille, French" [level=5]:
+          - button "Achille, French": Achille
+      - listitem:
+        - heading "Príncipe de Asturias, Spanish" [level=5]:
+          - button "Príncipe de Asturias, Spanish": Príncipe de Asturias
+      - listitem:
+        - heading "Berwick, French" [level=5]:
+          - button "Berwick, French": Berwick
+      - listitem:
+        - heading "San Juan Nepomuceno, Spanish" [level=5]:
+          - button "San Juan Nepomuceno, Spanish": San Juan Nepomuceno
+
+## CDP, Accessibility.getFullAXTree: the list's region
+
+region "The ships of the line"
+  heading "The ships of the line" [level=2]
+    StaticText "The ships of the line"
+  paragraph
+    StaticText "By fleet and column: each British column from its leader, the allied line from its van. Tap a name to read her card."
+  region "The British fleet"
+    heading "The British fleet" [level=3]
+      StaticText "The British fleet"
+    heading "Nelson's weather column" [level=4]
+      StaticText "Nelson's weather column"
+    list "Nelson's weather column"
+      listitem [level=1]
+        heading "Victory, British" [level=5]
+          button "Victory, British" [focusable=true, expanded=false]
+            StaticText "Victory"
+      listitem [level=1]
+        heading "Téméraire, British" [level=5]
+          button "Téméraire, British" [focusable=true, expanded=false]
+            StaticText "Téméraire"
+      listitem [level=1]
+        heading "Neptune, British" [level=5]
+          button "Neptune, British" [focusable=true, expanded=true]
+            StaticText "Neptune"
+        region "Neptune, British"
+          paragraph
+            StaticText "British second rate, 98 guns"
+          StaticText "Captain Thomas Francis Fremantle"
+          StaticText "Third of twelve in Nelson's weather column"
+          paragraph
+            StaticText "The battle."
+            StaticText " "
+            StaticText "Third through the allied line, she raked the Bucentaure's stern, bringing down her main and mizzen masts, then fought the Santísima Trinidad until the four-decker was totally dismasted. She had 10 killed and 34 wounded."
+          paragraph
+            StaticText "The storm."
+            StaticText " "
+            StaticText "She towed the Royal Sovereign until 23 October, when Villeneuve and his staff were brought on board her; from 26 October she towed the Victory."
+          paragraph
+            StaticText "Afterwards."
+            StaticText " "
+            StaticText "She was at the capture of Martinique in 1809 and was broken up at Plymouth in 1818."
+          paragraph
+            button "Close" [focusable=true]
+              StaticText "Close"
+      listitem [level=1]
+        heading "Conqueror, British" [level=5]
+          button "Conqueror, British" [focusable=true, expanded=false]
+            StaticText "Conqueror"
+      listitem [level=1]
+        heading "Leviathan, British" [level=5]
+          button "Leviathan, British" [focusable=true, expanded=false]
+            StaticText "Leviathan"
+      listitem [level=1]
+        heading "Britannia, British" [level=5]
+          button "Britannia, British" [focusable=true, expanded=false]
+            StaticText "Britannia"
+      listitem [level=1]
+        heading "Ajax, British" [level=5]
+          button "Ajax, British" [focusable=true, expanded=false]
+            StaticText "Ajax"
+      listitem [level=1]
+        heading "Orion, British" [level=5]
+          button "Orion, British" [focusable=true, expanded=false]
+            StaticText "Orion"
+      listitem [level=1]
+        heading "Agamemnon, British" [level=5]
+          button "Agamemnon, British" [focusable=true, expanded=false]
+            StaticText "Agamemnon"
+      listitem [level=1]
+        heading "Minotaur, British" [level=5]
+          button "Minotaur, British" [focusable=true, expanded=false]
+            StaticText "Minotaur"
+      listitem [level=1]
+        heading "Spartiate, British" [level=5]
+          button "Spartiate, British" [focusable=true, expanded=false]
+            StaticText "Spartiate"
+      listitem [level=1]
+        heading "Africa, British" [level=5]
+          button "Africa, British" [focusable=true, expanded=false]
+            StaticText "Africa"
+    heading "Collingwood's lee column" [level=4]
+      StaticText "Collingwood's lee column"
+    list "Collingwood's lee column"
+      listitem [level=1]
+        heading "Royal Sovereign, British" [level=5]
+          button "Royal Sovereign, British" [focusable=true, expanded=false]
+            StaticText "Royal Sovereign"
+      listitem [level=1]
+        heading "Belleisle, British" [level=5]
+          button "Belleisle, British" [focusable=true, expanded=false]
+            StaticText "Belleisle"
+      listitem [level=1]
+        heading "Mars, British" [level=5]
+          button "Mars, British" [focusable=true, expanded=false]
+            StaticText "Mars"
+      listitem [level=1]
+        heading "Tonnant, British" [level=5]
+          button "Tonnant, British" [focusable=true, expanded=false]
+            StaticText "Tonnant"
+      listitem [level=1]
+        heading "Bellerophon, British" [level=5]
+          button "Bellerophon, British" [focusable=true, expanded=false]
+            StaticText "Bellerophon"
+      listitem [level=1]
+        heading "Colossus, British" [level=5]
+          button "Colossus, British" [focusable=true, expanded=false]
+            StaticText "Colossus"
+      listitem [level=1]
+        heading "Achille, British" [level=5]
+          button "Achille, British" [focusable=true, expanded=false]
+            StaticText "Achille"
+      listitem [level=1]
+        heading "Dreadnought, British" [level=5]
+          button "Dreadnought, British" [focusable=true, expanded=false]
+            StaticText "Dreadnought"
+      listitem [level=1]
+        heading "Polyphemus, British" [level=5]
+          button "Polyphemus, British" [focusable=true, expanded=false]
+            StaticText "Polyphemus"
+      listitem [level=1]
+        heading "Revenge, British" [level=5]
+          button "Revenge, British" [focusable=true, expanded=false]
+            StaticText "Revenge"
+      listitem [level=1]
+        heading "Swiftsure, British" [level=5]
+          button "Swiftsure, British" [focusable=true, expanded=false]
+            StaticText "Swiftsure"
+      listitem [level=1]
+        heading "Defiance, British" [level=5]
+          button "Defiance, British" [focusable=true, expanded=false]
+            StaticText "Defiance"
+      listitem [level=1]
+        heading "Thunderer, British" [level=5]
+          button "Thunderer, British" [focusable=true, expanded=false]
+            StaticText "Thunderer"
+      listitem [level=1]
+        heading "Defence, British" [level=5]
+          button "Defence, British" [focusable=true, expanded=false]
+            StaticText "Defence"
+      listitem [level=1]
+        heading "Prince, British" [level=5]
+          button "Prince, British" [focusable=true, expanded=false]
+            StaticText "Prince"
+  region "The combined fleet"
+    heading "The combined fleet" [level=3]
+      StaticText "The combined fleet"
+    heading "The allied line, from the van" [level=4]
+      StaticText "The allied line, from the van"
+    list "The allied line, from the van"
+      listitem [level=1]
+        heading "Neptuno, Spanish" [level=5]
+          button "Neptuno, Spanish" [focusable=true, expanded=false]
+            StaticText "Neptuno"
+      listitem [level=1]
+        heading "Scipion, French" [level=5]
+          button "Scipion, French" [focusable=true, expanded=false]
+            StaticText "Scipion"
+      listitem [level=1]
+        heading "Intrépide, French" [level=5]
+          button "Intrépide, French" [focusable=true, expanded=false]
+            StaticText "Intrépide"
+      listitem [level=1]
+        heading "Formidable, French" [level=5]
+          button "Formidable, French" [focusable=true, expanded=false]
+            StaticText "Formidable"
+      listitem [level=1]
+        heading "Rayo, Spanish" [level=5]
+          button "Rayo, Spanish" [focusable=true, expanded=false]
+            StaticText "Rayo"
+      listitem [level=1]
+        heading "Duguay-Trouin, French" [level=5]
+          button "Duguay-Trouin, French" [focusable=true, expanded=false]
+            StaticText "Duguay-Trouin"
+      listitem [level=1]
+        heading "Mont-Blanc, French" [level=5]
+          button "Mont-Blanc, French" [focusable=true, expanded=false]
+            StaticText "Mont-Blanc"
+      listitem [level=1]
+        heading "San Francisco de Asís, Spanish" [level=5]
+          button "San Francisco de Asís, Spanish" [focusable=true, expanded=false]
+            StaticText "San Francisco de Asís"
+      listitem [level=1]
+        heading "San Agustín, Spanish" [level=5]
+          button "San Agustín, Spanish" [focusable=true, expanded=false]
+            StaticText "San Agustín"
+      listitem [level=1]
+        heading "Héros, French" [level=5]
+          button "Héros, French" [focusable=true, expanded=false]
+            StaticText "Héros"
+      listitem [level=1]
+        heading "Santísima Trinidad, Spanish" [level=5]
+          button "Santísima Trinidad, Spanish" [focusable=true, expanded=false]
+            StaticText "Santísima Trinidad"
+      listitem [level=1]
+        heading "Bucentaure, French" [level=5]
+          button "Bucentaure, French" [focusable=true, expanded=false]
+            StaticText "Bucentaure"
+      listitem [level=1]
+        heading "Neptune, French" [level=5]
+          button "Neptune, French" [focusable=true, focused=true, expanded=true]
+            StaticText "Neptune"
+        region "Neptune, French"
+          paragraph
+            StaticText "French two-decker, 80 guns"
+          StaticText "Captain Esprit-Tranquille Maistral"
+          StaticText "Thirteenth of thirty-three in the allied line,"
+          StaticText "from the van"
+          paragraph
+            StaticText "The battle."
+            StaticText " "
+            StaticText "She fired on the Royal Sovereign, the Victory and the Téméraire, then bore away to help Gravina's flagship, and rallied on him, little damaged. She had 15 killed and 39 wounded."
+          paragraph
+            StaticText "The storm."
+            StaticText " "
+            StaticText "On 23 October her boats rescued men from the wrecked Bucentaure, and that evening she anchored in Cádiz roads."
+          paragraph
+            StaticText "Afterwards."
+            StaticText " "
+            StaticText "She stayed at Cádiz, surrendered to the Spanish with Rosily's squadron in June 1808, and served Spain as the Neptuno."
+          paragraph
+            StaticText "In doubt."
+            StaticText " "
+            StaticText "A regular French 80; Collingwood's list calls her an 84 and Troude gives 94."
+          paragraph
+            button "Close" [focusable=true]
+              StaticText "Close"
+      listitem [level=1]
+        heading "Redoutable, French" [level=5]
+          button "Redoutable, French" [focusable=true, expanded=false]
+            StaticText "Redoutable"
+      listitem [level=1]
+        heading "San Leandro, Spanish" [level=5]
+          button "San Leandro, Spanish" [focusable=true, expanded=false]
+            StaticText "San Leandro"
+      listitem [level=1]
+        heading "San Justo, Spanish" [level=5]
+          button "San Justo, Spanish" [focusable=true, expanded=false]
+            StaticText "San Justo"
+      listitem [level=1]
+        heading "Indomptable, French" [level=5]
+          button "Indomptable, French" [focusable=true, expanded=false]
+            StaticText "Indomptable"
+      listitem [level=1]
+        heading "Santa Ana, Spanish" [level=5]
+          button "Santa Ana, Spanish" [focusable=true, expanded=false]
+            StaticText "Santa Ana"
+      listitem [level=1]
+        heading "Fougueux, French" [level=5]
+          button "Fougueux, French" [focusable=true, expanded=false]
+            StaticText "Fougueux"
+      listitem [level=1]
+        heading "Monarca, Spanish" [level=5]
+          button "Monarca, Spanish" [focusable=true, expanded=false]
+            StaticText "Monarca"
+      listitem [level=1]
+        heading "Pluton, French" [level=5]
+          button "Pluton, French" [focusable=true, expanded=false]
+            StaticText "Pluton"
+      listitem [level=1]
+        heading "Algésiras, French" [level=5]
+          button "Algésiras, French" [focusable=true, expanded=false]
+            StaticText "Algésiras"
+      listitem [level=1]
+        heading "Bahama, Spanish" [level=5]
+          button "Bahama, Spanish" [focusable=true, expanded=false]
+            StaticText "Bahama"
+      listitem [level=1]
+        heading "Aigle, French" [level=5]
+          button "Aigle, French" [focusable=true, expanded=false]
+            StaticText "Aigle"
+      listitem [level=1]
+        heading "Montañés, Spanish" [level=5]
+          button "Montañés, Spanish" [focusable=true, expanded=false]
+            StaticText "Montañés"
+      listitem [level=1]
+        heading "Swiftsure, French" [level=5]
+          button "Swiftsure, French" [focusable=true, expanded=false]
+            StaticText "Swiftsure"
+      listitem [level=1]
+        heading "Argonaute, French" [level=5]
+          button "Argonaute, French" [focusable=true, expanded=false]
+            StaticText "Argonaute"
+      listitem [level=1]
+        heading "Argonauta, Spanish" [level=5]
+          button "Argonauta, Spanish" [focusable=true, expanded=false]
+            StaticText "Argonauta"
+      listitem [level=1]
+        heading "San Ildefonso, Spanish" [level=5]
+          button "San Ildefonso, Spanish" [focusable=true, expanded=false]
+            StaticText "San Ildefonso"
+      listitem [level=1]
+        heading "Achille, French" [level=5]
+          button "Achille, French" [focusable=true, expanded=false]
+            StaticText "Achille"
+      listitem [level=1]
+        heading "Príncipe de Asturias, Spanish" [level=5]
+          button "Príncipe de Asturias, Spanish" [focusable=true, expanded=false]
+            StaticText "Príncipe de Asturias"
+      listitem [level=1]
+        heading "Berwick, French" [level=5]
+          button "Berwick, French" [focusable=true, expanded=false]
+            StaticText "Berwick"
+      listitem [level=1]
+        heading "San Juan Nepomuceno, Spanish" [level=5]
+          button "San Juan Nepomuceno, Spanish" [focusable=true, expanded=false]
+            StaticText "San Juan Nepomuceno"

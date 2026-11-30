@@ -19,7 +19,9 @@
  *   owner's point 2; B3 part 2, the keys helper).
  * - The focus as a leaf opens: the index's on the name last picked from it,
  *   else on its first; a card's on its "Close" (her text is the dialog's
- *   description, read with it). So the focus is on a word that shows it.
+ *   description, read with it), and on the leaf itself where the pointer
+ *   opened it (`focusCard`). So the keyboard's focus is on a word that
+ *   shows it, and the mouse's shows nothing new.
  *   As a leaf closes, the focus goes back where it was before it opened (for
  *   a card opened from the index, the word that opened the index).
  */
@@ -129,8 +131,28 @@ export function focusIndex(leaf: HTMLElement, last: string | null): void {
     focus(leaf);
 }
 
-/** As a ship's card opens: the focus on its "Close". */
-export function focusCard(leaf: HTMLElement): void {
-  if (!focus(leaf.querySelector<HTMLElement>("[data-el=ship-card-close]")))
+/**
+ * As a ship's card opens: the focus on its "Close"; opened by the pointer
+ * (`byPointer`: a click on her, or on her name), on the leaf itself, a
+ * labelled dialog read with its description, from which Tab goes on to
+ * "Close". (A script's focus on "Close" after a click on the chart, where
+ * nothing had the focus, matched `:focus-visible` in Chromium and underlined
+ * it: a mouse reader must see nothing he did not see before.)
+ */
+export function focusCard(leaf: HTMLElement, byPointer = false): void {
+  if (
+    byPointer ||
+    !focus(leaf.querySelector<HTMLElement>("[data-el=ship-card-close]"))
+  )
     focus(leaf);
 }
+
+/** The keys that are only modifiers: they do not make the last input the keyboard's. */
+export const MODIFIER_KEYS: ReadonlySet<string> = new Set([
+  "Shift",
+  "Control",
+  "Alt",
+  "Meta",
+  "AltGraph",
+  "CapsLock",
+]);

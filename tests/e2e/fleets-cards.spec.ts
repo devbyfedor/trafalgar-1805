@@ -18,9 +18,10 @@ import { collectErrors, open, settleFrames } from "./helpers";
  * wheel or a key that scrolls closes the card and scrolls nothing) and goes
  * on from where it was; the card is a labelled dialog that takes the focus
  * and gives it back. B3 part 2 (the owner's points 2 and 3): the keys that
- * scroll a page leave a card open and scroll nothing; its focus is on its
- * "Close"; its label is her name and nation ("Royal Sovereign, British"),
- * her visible name unchanged.
+ * scroll a page leave a card open and scroll nothing; opened by the mouse
+ * its focus is on the dialog itself and nothing shows, Tab takes it to
+ * "Close", underlined; its label is her name and nation ("Royal Sovereign,
+ * British"), her visible name unchanged, her card's text its description.
  *
  * Runs on the machine's GPU (project "road"), on the production build. No
  * timing: how long a glide takes and how smooth it is are
@@ -430,12 +431,22 @@ test.describe("scene 3's ships' cards", () => {
     });
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAttribute("aria-modal", "true");
-    // Its focus on its one control, "Close" (her card its description),
-    // and Tab keeps it there.
-    await expect(page.getByRole("button", { name: "Close" })).toBeFocused();
+    // Opened by the mouse: the focus on the dialog itself, read with its
+    // description, and nothing shows (its "Close" not underlined); Tab goes
+    // to its one control, "Close", and keeps it there.
+    await expect(dialog).toBeFocused();
+    await expect(dialog).toHaveAccessibleDescription(
+      /^British first rate, 100 guns /,
+    );
     await expect(page.getByRole("button", { name: "Close" })).toHaveCSS(
       "text-decoration-line",
       "none",
+    );
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Close" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "Close" })).toHaveCSS(
+      "text-decoration-line",
+      "underline",
     );
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Close" })).toBeFocused();

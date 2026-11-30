@@ -272,14 +272,14 @@ test.describe("scene 3's index of the ships", () => {
       await cardLaid(page, id);
       await expect(page.locator("[data-el=ship-card]")).toHaveCount(1);
       await expect(page.locator("[data-el=ship-index]")).toHaveCount(0);
-      // Her dialog, named by her name and nation; its focus on "Close",
-      // with no mark after the mouse's clicks.
+      // Her dialog, named by her name and nation; opened by the mouse, the
+      // focus on the dialog itself, and no mark.
       const dialog = page.getByRole("dialog", { name: said, exact: true });
       await expect(dialog).toBeVisible();
+      await expect(dialog).toBeFocused();
       await expect(
         dialog.getByRole("button", { name: "Close", exact: true }),
-      ).toBeFocused();
-      expect((await focused(page)).visible, `${id}: a focus mark`).toBe(false);
+      ).toHaveCSS("text-decoration-line", "none");
       expect(
         (await page.locator("[data-card-row=name]").textContent())?.trim(),
       ).toBe(card.name);
@@ -429,11 +429,7 @@ test.describe("scene 3's index of the ships", () => {
     await cardLaid(page, "victory");
     // (The hand off every word, so only the focus could underline one.)
     await page.mouse.move(5, 360);
-    expect(await focused(page)).toEqual({
-      el: "ship-card-close",
-      ship: null,
-      visible: false,
-    });
+    expect((await focused(page)).el).toBe("ship-card");
     await expect(page.locator("[data-el=ship-card-close]")).toHaveCSS(
       "text-decoration-line",
       "none",

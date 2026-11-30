@@ -23,7 +23,13 @@ import type { FleetsDirector } from "./director";
 import type { FleetsHooks } from "./hooks";
 import { type ShipIndex, shipIndex } from "./shiplist/controller";
 import type { IndexGroup } from "./shiplist/entries";
-import { focusCard, indexKey, leafTab, SCROLL_KEYS } from "./shiplist/keys";
+import {
+  focusCard,
+  indexKey,
+  leafTab,
+  MODIFIER_KEYS,
+  SCROLL_KEYS,
+} from "./shiplist/keys";
 import { CaptionText, IndexMarginWord } from "./shiplist/openers";
 import { ShipIndexLeaf } from "./shiplist/ShipIndexLeaf";
 
@@ -461,6 +467,9 @@ export function Scene03Fleets() {
           // take it yet: the running head, hidden while the camera glides
           // back (`controller.ts`, by the `ground` share); given as it shows.
           let giveBack: HTMLElement | null = null;
+          // Was the last input the keyboard's (a key, not a modifier) and
+          // not the pointer's? (`onKey`, `onPointerDown`; for `focusCard`.)
+          let keyed = false;
           const shipBox = [0, 0, 0, 0];
           // (Declared below: the scene's own text measured for the plan's lettering.)
           let remeasure = () => {};
@@ -744,7 +753,7 @@ export function Scene03Fleets() {
             // another ship's, so her name is read.
             if (leafEl.contains(document.activeElement))
               (document.activeElement as HTMLElement).blur();
-            focusCard(leafEl);
+            focusCard(leafEl, !keyed);
           };
           // The ship of the line under a point of the page (her index, or
           // -1): in the review's own stretch of the scroll, or while a card
@@ -810,6 +819,7 @@ export function Scene03Fleets() {
           // the other keys that scroll scroll nothing; Enter or the space bar
           // on a name presses it (her card, the camera's flight to her).
           const onKey = (event: KeyboardEvent) => {
+            if (!MODIFIER_KEYS.has(event.key)) keyed = true;
             if (event.altKey || event.metaKey) return;
             if (!held) {
               if (event.key !== "Tab" || event.ctrlKey) return;
@@ -869,8 +879,15 @@ export function Scene03Fleets() {
           const onKeyUp = (event: KeyboardEvent) => {
             if (held && opened && event.key === " ") event.preventDefault();
           };
+          const onPointerDown = () => {
+            keyed = false;
+          };
           window.addEventListener("keydown", onKey, { capture: true });
           window.addEventListener("keyup", onKeyUp, { capture: true });
+          window.addEventListener("pointerdown", onPointerDown, {
+            capture: true,
+            passive: true,
+          });
           // The pointer over a ship of the line that can be clicked: the
           // hand, by the frame as last drawn (the ships move under a pointer
           // at rest as the camera does).
@@ -1118,6 +1135,9 @@ export function Scene03Fleets() {
             window.removeEventListener("resize", onResize);
             window.removeEventListener("keydown", onKey, { capture: true });
             window.removeEventListener("keyup", onKeyUp, { capture: true });
+            window.removeEventListener("pointerdown", onPointerDown, {
+              capture: true,
+            });
             window.removeEventListener("click", onClick);
             window.removeEventListener("pointermove", onPointer);
             document.documentElement.removeEventListener(

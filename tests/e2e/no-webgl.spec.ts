@@ -212,10 +212,10 @@ test("without WebGL scene 3 is its stills under its own text, and the closing ca
     ["columns", 4.3, "columns", "7."],
     ["wear", 6.9, "wear", "9."],
     ["plan", 8.7, "plan", "10.30"],
-    ["review", 11, "british", "11.00"],
-    ["review", 12.7, "victory", "11.00"],
-    ["review", 14.2, "allied", "11.00"],
-    ["review", 15.8, "trinidad", "11.00"],
+    ["british", 11, "british", "11.00"],
+    ["victory", 12.7, "victory", "11.00"],
+    ["allied", 14.2, "allied", "11.00"],
+    ["trinidad", 15.8, "trinidad", "11.00"],
     ["approach", 17.2, "approach", "11."],
   ];
   for (const [beat, screens, caption, hour] of beats) {

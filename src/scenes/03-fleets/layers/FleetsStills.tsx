@@ -12,20 +12,21 @@ import {
 } from "./stills";
 
 /**
- * Scene 3 as a sequence of stills, one per beat after the join (the join is
- * scene 2's last frame, whose still is scene 2's night), rendered from the
+ * Scene 3 as a sequence of stills, one per beat after the join and the
+ * review's one per caption (the join is scene 2's last frame, whose still is
+ * scene 2's night; `stills.ts`), rendered from the
  * scene itself (tests/e2e/stills.spec.ts, "renders one still per beat of
  * scene 3") into public/stills/scene-03/. Used where the chart can't run,
  * as scene 2's (02-road/layers/RoadStills.tsx):
  * - "stacked", for reduced motion: after scene 2's stills, each still with
- *   its beat's captions as real text (the review's four in the story's
- *   order, the cards' hint cut: `stills.ts`), one after another in the
- *   page, no pin; the captions are in the HTML in every mode, the images
- *   load only in that mode;
+ *   its caption as real text (the cards' hint cut: `stills.ts`), one after
+ *   another in the page, no pin; the captions are in the HTML in every
+ *   mode, the images load only in that mode;
  * - "crossfade", when WebGL is unavailable or its context is lost for good:
  *   inside scene 2's pinned stage, over scene 2's stills and under scene
  *   2's scrims, the still of scene 3's beat in progress by its scroll
- *   (`roadHandoff.screens`), crossfading about each beat's start, under the
+ *   (`roadHandoff.screens`), crossfading about each beat's start (the
+ *   review's in the gaps between its captions), under the
  *   scene's own chapter marker, date line and captions (Scene03Fleets.tsx,
  *   its stills' mode). Through the join scene 2's last still stands, as the
  *   chart's last frame does.
@@ -83,12 +84,12 @@ export function FleetsStills({
         data-fleets-stills="crossfade"
         className="absolute inset-0"
       >
-        {FLEETS_STILLS.map(({ beat }) => (
+        {FLEETS_STILLS.map(({ id }) => (
           // biome-ignore lint/performance/noImgElement: a static export, no image optimiser
           <img
-            key={beat}
-            data-still={beat}
-            src={fleetsStillUrl(beat)}
+            key={id}
+            data-still={id}
+            src={fleetsStillUrl(id)}
             alt=""
             className="absolute inset-0 h-full w-full object-cover opacity-0"
           />
@@ -102,12 +103,12 @@ export function FleetsStills({
       data-fleets-stills="stacked"
       className="hidden bg-deep-sea motion-reduce:block"
     >
-      {FLEETS_STILLS.map(({ beat, captions }) => (
-        <figure key={beat} data-still={beat} className="relative m-0">
+      {FLEETS_STILLS.map(({ id, captions }) => (
+        <figure key={id} data-still={id} className="relative m-0">
           {stacked ? (
             // biome-ignore lint/performance/noImgElement: a static export, no image optimiser
             <img
-              src={fleetsStillUrl(beat)}
+              src={fleetsStillUrl(id)}
               alt=""
               loading="lazy"
               className="block aspect-video w-full object-cover"

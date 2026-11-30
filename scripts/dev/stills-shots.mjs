@@ -1,14 +1,13 @@
 // Scene 3 as its stills, for the owner's look (B3 part 1; development
 // only, not part of the site or the tests):
 //   node scripts/dev/stills-shots.mjs [out-dir]
-// - with reduced motion, the stacked page: each of scene 3's six figures,
+// - with reduced motion, the stacked page: each of scene 3's nine figures,
 //   its still with its captions (layers/FleetsStills.tsx, "stacked"),
 //   named reduced-<W>x<H>-<n>-<beat>.png;
 // - without WebGL (the browser's 3D APIs off), the pinned stage at each
 //   beat: the still under the scene's chapter marker, date line and
-//   caption, named nowebgl-<W>x<H>-<n>-<beat>.png (the review at each of
-//   its four captions);
-// - and a contact sheet of the six stills as they are in
+//   caption, named nowebgl-<W>x<H>-<n>-<still>.png;
+// - and a contact sheet of the nine stills as they are in
 //   public/stills/scene-03/, contact-sheet.png.
 // Needs a server with the production build (BASE, http://127.0.0.1:4183);
 // confirm it with served.mjs first. SIZES as WxH@scale, comma separated
@@ -28,17 +27,27 @@ const sizes = (process.env.SIZES ?? "1280x720@1.5").split(",").map((s) => {
   if (!m) throw new Error(`a size is WxH@scale, not "${s}"`);
   return { w: Number(m[1]), h: Number(m[2]), scale: Number(m[3] ?? 1) };
 });
-const BEATS = ["dawn", "columns", "wear", "plan", "review", "approach"];
-/** The pinned stage's frames: the beat, a screen of scene 3's scroll where its caption is whole, the caption. */
+const BEATS = [
+  "dawn",
+  "columns",
+  "wear",
+  "plan",
+  "british",
+  "victory",
+  "allied",
+  "trinidad",
+  "approach",
+];
+/** The pinned stage's frames: the still, a screen of scene 3's scroll where its caption is whole, the caption. */
 const STAGE = [
   ["dawn", 2.4, "dawn"],
   ["columns", 4.4, "columns"],
   ["wear", 6.7, "wear"],
   ["plan", 8.8, "plan"],
-  ["review", 11.0, "british"],
-  ["review", 12.7, "victory"],
-  ["review", 14.2, "allied"],
-  ["review", 15.8, "trinidad"],
+  ["british", 11.0, "british"],
+  ["victory", 12.7, "victory"],
+  ["allied", 14.2, "allied"],
+  ["trinidad", 15.8, "trinidad"],
   ["approach", 17.2, "approach"],
 ];
 await mkdir(dir, { recursive: true });
@@ -149,7 +158,7 @@ const loaded = (img) =>
   await browser.close();
 }
 
-// The contact sheet: the six stills as committed, 3 by 2, each 640×360
+// The contact sheet: the nine stills as committed, 3 by 3, each 640×360
 // with its beat's name under it.
 {
   const W = 640;
@@ -157,7 +166,7 @@ const loaded = (img) =>
   const GAP = 16;
   const LABEL = 34;
   const cols = 3;
-  const rows = 2;
+  const rows = 3;
   const width = cols * W + (cols + 1) * GAP;
   const height = rows * (H + LABEL) + (rows + 1) * GAP;
   const parts = [];

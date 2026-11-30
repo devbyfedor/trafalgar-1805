@@ -75,10 +75,20 @@ test("reduced motion shows scene 3's stills with their captions after scene 2's"
     0,
   );
 
-  // One still per beat after the join, each loaded from this site, each
-  // with its beat's captions as real text, the review's four in the
+  // One still per beat after the join and the review's one per caption,
+  // each loaded from this site, each with its caption as real text, in the
   // story's order.
-  const beats = ["dawn", "columns", "wear", "plan", "review", "approach"];
+  const beats = [
+    "dawn",
+    "columns",
+    "wear",
+    "plan",
+    "british",
+    "victory",
+    "allied",
+    "trinidad",
+    "approach",
+  ];
   const figures = fleets.locator("figure");
   await expect(figures).toHaveCount(beats.length);
   for (const [i, beat] of beats.entries()) {
@@ -94,11 +104,10 @@ test("reduced motion shows scene 3's stills with their captions after scene 2's"
   }
   await expect(fleets.locator("figcaption")).toHaveCount(beats.length);
   expect(
-    await figures
-      .nth(4)
+    await fleets
       .locator("figcaption [data-caption]")
       .evaluateAll((els) => els.map((el) => el.getAttribute("data-caption"))),
-  ).toEqual(["british", "victory", "allied", "trinidad"]);
+  ).toEqual(beats);
   await expect(figures.nth(0).locator("figcaption")).toContainText(
     "First light, 21 October.",
   );

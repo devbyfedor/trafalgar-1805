@@ -126,12 +126,13 @@ const FLEETS_FRAMES: readonly [still: string, screens: number][] = [
   ["victory", 12.6],
   // the allied pass (13.8 to 14.5): the combined fleet's line running to
   // the horizon, French and Spanish ships of the line under their names
-  // (San Juan Nepomuceno, Swiftsure, Argonaute, Achille, Berwick, Santa
-  // Ana), the nearest large enough to read; allied ships under the caption
-  // about the allied fleet (at 13.85 a name was still coming in; at 14.3,
-  // B3 part 1's candidate, the line falls into two groups with sea between,
-  // the ships smaller);
-  ["allied", 14.15],
+  // (San Juan Nepomuceno, Algésiras, Achille, Berwick), the Príncipe de
+  // Asturias near on the right; allied ships under the caption about the
+  // allied fleet. (At 13.85 a name was still coming in. At 14.15, the
+  // fuller line, and at 14.3, B3 part 1's candidate, the two takes of a
+  // run differed in 4 to 130 pixels of the ships in most of a dozen tries,
+  // at 14.0 in none of five: B3 part 2.)
+  ["allied", 14.0],
   // the Santísima Trinidad's close-up (15.55 to 16.0, the camera at rest):
   // her four tiers, the white carving of the Holy Trinity at her head, the
   // Héros and the San Francisco de Asís beyond.

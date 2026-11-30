@@ -59,7 +59,8 @@ export function shipIndex(host: IndexHost) {
   let release: gsap.core.Tween | null = null;
   /** The leaf's box as it was laid (left, top, right, bottom, CSS px of the frame). */
   const box = [0, 0, 0, 0];
-  let words: HTMLElement[] = [];
+  /** The `caption` variant's words, each with its caption. */
+  let words: { caption: (typeof PASSES)[number]; el: HTMLElement }[] = [];
   let margin: HTMLElement | null = null;
   /** The running head's own box, out under the open leaf. */
   let fade: HTMLElement | null = null;
@@ -194,11 +195,12 @@ export function shipIndex(host: IndexHost) {
         clear && screens >= CARD_CLICKS[0] && screens <= CARD_CLICKS[1];
       set(margin, show);
     }
-    for (const [i, word] of words.entries()) {
-      const id = PASSES[i];
-      if (!id) continue;
-      const [a, , , d] = FLEETS_CAPTIONS[id];
-      set(word, clear && screens > a && screens < d);
+    // (An indexed loop: nothing made a frame.)
+    for (let i = 0; i < words.length; i++) {
+      const word = words[i];
+      if (!word) continue;
+      const [a, , , d] = FLEETS_CAPTIONS[word.caption];
+      set(word.el, clear && screens > a && screens < d);
     }
   };
 
@@ -216,15 +218,14 @@ export function shipIndex(host: IndexHost) {
         ? host.root.querySelector<HTMLElement>("[data-el=index-inner]")
         : null;
     fade = margin?.querySelector<HTMLElement>("[data-el=index-fade]") ?? null;
-    words =
-      host.variant === "caption"
-        ? PASSES.map(
-            (id) =>
-              host.root.querySelector<HTMLElement>(
-                `[data-caption=${id}] [data-el=index-word]`,
-              ) ?? null,
-          ).filter((w): w is HTMLElement => w !== null)
-        : [];
+    words = [];
+    if (host.variant !== "caption") return;
+    for (const caption of PASSES) {
+      const el = host.root.querySelector<HTMLElement>(
+        `[data-caption=${caption}] [data-el=index-word]`,
+      );
+      if (el) words.push({ caption, el });
+    }
   };
 
   /** Is a point of the frame on the open leaf? */

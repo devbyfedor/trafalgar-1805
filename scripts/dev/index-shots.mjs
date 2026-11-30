@@ -6,8 +6,8 @@
 // confirm it with served.mjs first. SIZES the sizes as WxH@scale, comma
 // separated (the four sizes); VARIANTS margin,caption; SCREEN the review's
 // screen of the frames (10.8, the British pass, its caption whole); HALF=1
-// saves the frames of 2560 px and wider at half size. The folder defaults
-// to docs/screenshots/scene-03/stage-b/index.
+// saves the frames of 2560 px and wider at half size (named -half). The
+// folder defaults to docs/screenshots/scene-03/stage-b/index.
 //
 // For each variant and size: the review with the opening word, the index
 // closed (index-<variant>-<W>x<H>-1-closed.png); the index open after a
@@ -41,8 +41,8 @@ await mkdir(dir, { recursive: true });
 const browser = await chromium.launch({ channel: "chromium" });
 let failed = 0;
 const shot = async (page, w, scale, name) => {
-  const file = join(dir, name);
   const small = half && w >= 2560;
+  const file = join(dir, small ? name.replace(/\.png$/, "-half.png") : name);
   const buffer = await page.screenshot({ path: small ? undefined : file });
   if (small)
     await sharp(buffer)

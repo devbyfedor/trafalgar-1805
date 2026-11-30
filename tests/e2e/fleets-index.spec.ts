@@ -130,7 +130,7 @@ test.describe("scene 3's index of the ships", () => {
       ).toHaveCount(1);
       // The running head only in its variant.
       await expect(
-        page.getByRole("button", { name: INDEX_WORDS.opener }),
+        page.getByRole("button", { name: INDEX_WORDS.opener, exact: true }),
       ).toHaveCount(variant === "margin" ? 1 : 0);
       const y = await page.evaluate(() => window.scrollY);
       await openIndex(page);

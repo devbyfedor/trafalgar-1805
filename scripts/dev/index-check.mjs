@@ -534,6 +534,82 @@ for (const variant of variants) {
     console.log(
       `  ${variant} ${w}x${h}: ${cards} cards opened by a click on a name in the index, ${cardFails} failed (from screens ${names.map(([s, ids]) => `${s}: ${ids.length}`).join(", ")})`,
     );
+    // A click on a ship on the chart with the index open: it goes, and the
+    // camera flies to her.
+    if (w === 1280) {
+      await toScreen(page, FROM);
+      const problem = await openIndex(page);
+      if (problem) fail(`a ship clicked with the index open: ${problem}`);
+      else {
+        const box = await page.evaluate(() => {
+          const r = document
+            .querySelector("[data-el=ship-index]")
+            .getBoundingClientRect();
+          return [r.left, r.top, r.right, r.bottom];
+        });
+        let hit = null;
+        for (const id of await page.evaluate(() =>
+          window.__fleets.shipNames().asked.map((a) => a.id),
+        )) {
+          const spot = await page.evaluate(
+            (id) => window.__fleets.shipSpot(id),
+            id,
+          );
+          if (
+            !spot ||
+            (spot[0] >= box[0] - 4 &&
+              spot[0] <= box[2] + 4 &&
+              spot[1] >= box[1] - 4 &&
+              spot[1] <= box[3] + 4)
+          )
+            continue;
+          await page.mouse.move(spot[0], spot[1]);
+          if (
+            (await page.evaluate(
+              ([x, y]) => window.__fleets.shipAt(x, y),
+              spot,
+            )) === id
+          ) {
+            hit = { id, spot };
+            break;
+          }
+        }
+        if (!hit) fail("no ship to click beside the open index");
+        else {
+          await page.mouse.down();
+          await page.mouse.up();
+          const laid = await page
+            .waitForFunction(
+              (id) => {
+                const leaf = document.querySelector("[data-el=ship-card]");
+                return (
+                  window.__fleets.card().placed &&
+                  leaf?.getAttribute("data-ship") === id &&
+                  document.querySelector("[data-el=ship-index]") === null
+                );
+              },
+              hit.id,
+              { timeout: 60_000 },
+            )
+            .then(
+              () => true,
+              () => false,
+            );
+          if (!laid)
+            fail(
+              `a click on ${hit.id} with the index open did not open her card`,
+            );
+          else
+            console.log(
+              `  ${variant} ${w}x${h}: a click on ${hit.id} on the chart with the index open closed it and opened her card`,
+            );
+          await page.keyboard.press("Escape");
+          await page.waitForFunction(() => !window.__fleets.card().held, null, {
+            timeout: 30_000,
+          });
+        }
+      }
+    }
     if (errors.length) fail(`page errors: ${errors.join("; ")}`);
     await context.close();
   }

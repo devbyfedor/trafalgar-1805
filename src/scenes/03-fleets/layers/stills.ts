@@ -1,4 +1,4 @@
-import { FLEETS_BEATS, type FleetsBeat } from "../beats";
+import { FLEETS_BEATS, FLEETS_CAPTIONS, type FleetsBeat } from "../beats";
 import { type FleetsCaption, fleetsContent } from "../content";
 import { CARD_HINT } from "../shiplist/words";
 
@@ -11,21 +11,33 @@ import { CARD_HINT } from "../shiplist/words";
 
 export type StillBeat = Exclude<FleetsBeat, "join">;
 
-/** The stills in the story's order, each with its beat's captions (the review's four in the order they show). */
-export const FLEETS_STILLS: readonly {
+/** A still: its file's name, its beat and the captions it stands under. */
+export interface FleetsStill {
+  /** The file (public/stills/scene-03/<id>.webp), and `data-still`. */
+  id: string;
   beat: StillBeat;
   captions: readonly FleetsCaption[];
-}[] = [
-  { beat: "dawn", captions: ["dawn"] },
-  { beat: "columns", captions: ["columns"] },
-  { beat: "wear", captions: ["wear"] },
-  { beat: "plan", captions: ["plan"] },
-  { beat: "review", captions: ["british", "victory", "allied", "trinidad"] },
-  { beat: "approach", captions: ["approach"] },
+}
+
+/**
+ * The stills in the story's order: one a beat, and the review one for each
+ * of its four captions (the owner's point 5 of B3 part 2: the British pass,
+ * the Victory's close-up, the allied pass, the Santísima Trinidad's
+ * close-up, so allied ships stand under the caption about the allied fleet).
+ */
+export const FLEETS_STILLS: readonly FleetsStill[] = [
+  { id: "dawn", beat: "dawn", captions: ["dawn"] },
+  { id: "columns", beat: "columns", captions: ["columns"] },
+  { id: "wear", beat: "wear", captions: ["wear"] },
+  { id: "plan", beat: "plan", captions: ["plan"] },
+  { id: "british", beat: "review", captions: ["british"] },
+  { id: "victory", beat: "review", captions: ["victory"] },
+  { id: "allied", beat: "review", captions: ["allied"] },
+  { id: "trinidad", beat: "review", captions: ["trinidad"] },
+  { id: "approach", beat: "approach", captions: ["approach"] },
 ];
 
-export const fleetsStillUrl = (beat: StillBeat) =>
-  `/stills/scene-03/${beat}.webp`;
+export const fleetsStillUrl = (id: string) => `/stills/scene-03/${id}.webp`;
 
 /**
  * The cards' hint, the last sentence of the review's two passes' captions
@@ -50,24 +62,36 @@ export function stillCaption(id: FleetsCaption): string {
     : text;
 }
 
-/** Half the crossfade's width about each beat's start, screens (the beat before's caption is gone by then and the next's not yet in). */
+/** Half the crossfade's width about where a still comes in, screens (the caption before is gone by then and the next's not yet in). */
 export const STILLS_FADE = 0.15;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-/** Where a still begins to come in, screens: about its beat's start, never within the join (where scene 2's last frame stands). */
+/**
+ * Where a still's crossfade is centred, screens: the first of its beat
+ * about the beat's start; a later one of the same beat (the review's) in
+ * the middle of the gap between the caption before going out and its own
+ * coming in, so a caption never changes its still while it shows.
+ */
+function centre(i: number): number {
+  const still = FLEETS_STILLS[i];
+  const before = FLEETS_STILLS[i - 1];
+  if (before?.beat !== still.beat) return FLEETS_BEATS[still.beat][0];
+  const out = FLEETS_CAPTIONS[before.captions[before.captions.length - 1]][3];
+  const into = FLEETS_CAPTIONS[still.captions[0]][0];
+  return (out + into) / 2;
+}
+
+/** Where a still begins to come in, screens: never within the join (where scene 2's last frame stands). */
 const comesIn = (i: number) =>
-  Math.max(
-    FLEETS_BEATS[FLEETS_STILLS[i].beat][0] - STILLS_FADE,
-    FLEETS_BEATS.join[1],
-  );
+  Math.max(centre(i) - STILLS_FADE, FLEETS_BEATS.join[1]);
 
 /**
  * Each still's opacity at a screen of scene 3's scroll: it comes in over
- * the one before about its beat's start (the dawn's from the join's end,
- * over scene 2's last still, as the chart's descent from it begins) and
- * that one stands whole under it until it is whole, so no crossfade shows
- * the stage's ground through both.
+ * the one before (the dawn's from the join's end, over scene 2's last
+ * still, as the chart's descent from it begins) and that one stands whole
+ * under it until it is whole, so no crossfade shows the stage's ground
+ * through both.
  */
 export function stillShares(screens: number, out: number[]): number[] {
   for (let i = 0; i < FLEETS_STILLS.length; i++) {

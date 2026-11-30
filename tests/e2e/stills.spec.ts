@@ -79,7 +79,8 @@ test("renders one still per beat", async ({ page }) => {
 
 /**
  * Scene 3's stills (layers/FleetsStills.tsx), one per beat after the join
- * (the join is scene 2's last frame, whose still is scene 2's night), from
+ * and the review's one per caption (the join is scene 2's last frame, whose
+ * still is scene 2's night; layers/stills.ts, FLEETS_STILLS), from
  * the scene itself on the home page at 1920×1080, written as WebP to
  * public/stills/scene-03/. As scene 2's: every HTML text hidden (scene 3's
  * text layer and scene 2's, with their scrims), everything drawn on the
@@ -91,7 +92,7 @@ test("renders one still per beat", async ({ page }) => {
  * (B3 part 1; the hours by `fleetsClock`). Not part of `npm run check`.
  */
 const FLEETS_OUT = path.join(process.cwd(), "public", "stills", "scene-03");
-const FLEETS_FRAMES: readonly [beat: string, screens: number][] = [
+const FLEETS_FRAMES: readonly [still: string, screens: number][] = [
   // The low view at the way down's end (6.40), the colour come in and the
   // flags in theirs: the Victory under her hoist, the frigates, the combined
   // fleet's line on the horizon, the sun up.
@@ -112,9 +113,30 @@ const FLEETS_FRAMES: readonly [beat: string, screens: number][] = [
   // The plan in ink whole at 10.30, both arrows and both admirals' names
   // in, the combined fleet's label.
   ["plan", 9.2],
-  // The pass along the British columns at 11.00 (the lee column near, the
-  // weather column beyond), the ships' names standing.
-  ["review", 11.0],
+  // The review, one still for each of its captions (B3 part 2, the owner's
+  // point 5), each from the stretch where its caption stands whole
+  // (beats.ts, FLEETS_CAPTIONS):
+  // the pass along the British columns at 11.00 (the lee column near, the
+  // weather column beyond), the ships' names standing (B3 part 1's
+  // review.webp, its file renamed);
+  ["british", 11.0],
+  // the Victory's close-up (12.4 to 12.95, the camera at rest on her bow):
+  // her paint "a la Nelson", black with ochre bands and black port lids,
+  // the royal arms at her head;
+  ["victory", 12.6],
+  // the allied pass (13.8 to 14.5): the combined fleet's line running to
+  // the horizon, French and Spanish ships of the line under their names
+  // (San Juan Nepomuceno, Algésiras, Achille, Berwick), the Príncipe de
+  // Asturias near on the right; allied ships under the caption about the
+  // allied fleet. (At 13.85 a name was still coming in. At 14.15, the
+  // fuller line, and at 14.3, B3 part 1's candidate, the two takes of a
+  // run differed in 4 to 130 pixels of the ships in most of a dozen tries,
+  // at 14.0 in none of five: B3 part 2.)
+  ["allied", 14.0],
+  // the Santísima Trinidad's close-up (15.55 to 16.0, the camera at rest):
+  // her four tiers, the white carving of the Holy Trinity at her head, the
+  // Héros and the San Francisco de Asís beyond.
+  ["trinidad", 15.75],
   // The columns coming down on the allied line at the scene's end, 11.40.
   ["approach", 17.95],
 ];
@@ -184,9 +206,34 @@ async function fleetsShot(page: Page, screens: number): Promise<Buffer> {
       f.rest(true);
       const frame = () =>
         new Promise<void>((r) => requestAnimationFrame(() => r()));
+      const done = () => {
+        const p = f.sprites;
+        return Boolean(
+          p &&
+            p.waiting === 0 &&
+            p.queued === 0 &&
+            p.inFlight === 0 &&
+            p.pending === 0,
+        );
+      };
       for (let k = 0; k < frames; k++) {
         f.frameAt(s, time);
         await frame();
+      }
+      // The held frame may ask for drawings the page's own frames had not
+      // (at the allied pass, B3 part 2: three queued and two in flight as
+      // the hold began, every one painted within five frames on a quiet
+      // machine, not within six on a busy one): drawn on, held, until every
+      // one is painted, then the frames again.
+      if (!done()) {
+        for (let k = 0; k < 600 && !done(); k++) {
+          f.frameAt(s, time);
+          await frame();
+        }
+        for (let k = 0; k < frames; k++) {
+          f.frameAt(s, time);
+          await frame();
+        }
       }
     },
     [screens, HELD_TIME, HELD_FRAMES] as const,
@@ -248,22 +295,22 @@ test("renders one still per beat of scene 3", async ({ page }) => {
     timeout: 180_000,
   });
   let at = 0;
-  for (const [beat, screens] of FLEETS_FRAMES) {
+  for (const [still, screens] of FLEETS_FRAMES) {
     await walk(page, at, screens);
     const first = await fleetsShot(page, screens);
     await walk(page, screens - RETAKE_BACK, screens);
     const second = await fleetsShot(page, screens);
     const changed = await differ(first, second);
     console.log(
-      `scene 3, ${beat} at ${screens}: the two takes differ in ${changed} pixels`,
+      `scene 3, ${still} at ${screens}: the two takes differ in ${changed} pixels`,
     );
     expect(changed).toBe(0);
     // The lossless frame too, outside the repository, to compare runs by
     // (the WebP encoder's choices spread a small change over the frame).
-    await sharp(first).toFile(test.info().outputPath(`${beat}.png`));
+    await sharp(first).toFile(test.info().outputPath(`${still}.png`));
     await sharp(first)
       .webp({ quality: 80, effort: 6, smartSubsample: true })
-      .toFile(path.join(FLEETS_OUT, `${beat}.webp`));
+      .toFile(path.join(FLEETS_OUT, `${still}.webp`));
     at = screens;
   }
 });

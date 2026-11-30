@@ -5,25 +5,32 @@
  * the stills' modes).
  *
  * - Tab and Shift+Tab go round the open leaf's own words (its buttons) and
- *   never out of it while it is open.
+ *   never out of it while it is open: a modal dialog's own round, which
+ *   Escape leaves. Outside an open leaf the Tab order is the browser's, and
+ *   no Tab is kept in the story (the owner's answer 1 of 30 November 2026,
+ *   B5 part 1: a locked Tab is a fault of accessibility).
  * - In the index: the up and down arrows go from name to name in the order
  *   of its lists (a column's last name, then the next column's first); the
  *   left and right arrows to the name nearest in height in the column beside;
  *   Home and End to its first name and its last.
  * - The keys that scroll a page (SCROLL_KEYS) never close a leaf, and while
  *   one is open they scroll nothing: a reader reads an open card with them
- *   (B2 part 5's item in docs/backlog.md). Escape closes it; Enter on a word
- *   presses it; the space bar presses a name in the index, as on any button,
- *   but nothing in a card: there its one word is "Close", where its focus
- *   is, and the space bar is one of the keys a reader reads it with (the
- *   owner's point 2; B3 part 2, the keys helper).
+ *   (B2 part 5's item in docs/backlog.md). Escape closes it; Enter or the
+ *   space bar on a word presses it, as on any button: a name in the index,
+ *   "Close" in a card once Tab has brought the focus to it (`onWord`). On
+ *   the card itself, where its focus stands as it opens, the space bar is
+ *   one of the keys a reader reads it with and presses nothing (the owner's
+ *   edit of 30 November 2026, B5 part 1; B3 part 2 had the focus on "Close"
+ *   and the space bar pressing nothing in a card).
  * - The focus as a leaf opens: the index's on the name last picked from it,
- *   else on its first; a card's on its "Close" (her text is the dialog's
- *   description, read with it); and on the leaf itself, the labelled dialog,
- *   where the pointer opened it (`focusIndex`, `focusCard`: after a click
- *   on a word the keyboard had focused, a script's focus on a name showed
- *   its mark, the review of B3 part 2). So the keyboard's focus is on a word that
- *   shows it, and the mouse's shows nothing new.
+ *   else on its first, and on the leaf itself where the pointer opened it
+ *   (`focusIndex`: after a click on a word the keyboard had focused, a
+ *   script's focus on a name showed its mark, the review of B3 part 2); a
+ *   card's always on the card itself, the labelled dialog, her text its
+ *   description (`focusCard`; the owner's edit), from which Tab goes to
+ *   "Close". Opened by the keyboard the card shows its focus, a third rule
+ *   within its two (`data-keyed`, `ShipCardLeaf.tsx`); opened by the pointer
+ *   it shows nothing new.
  *   As a leaf closes, the focus goes back where it was before it opened (for
  *   a card opened from the index, the word that opened the index).
  */
@@ -142,20 +149,44 @@ export function focusIndex(
     focus(leaf);
 }
 
+/** A card's leaf marked as focused by the keyboard (`focusCard`); the pointer takes the mark off (`unkey`). */
+export const KEYED = "data-keyed";
+
+/** The pointer's input: a card focused by the keyboard no longer shows it. */
+export function unkey(leaf: HTMLElement | null): void {
+  leaf?.removeAttribute(KEYED);
+}
+
 /**
- * As a ship's card opens: the focus on its "Close"; opened by the pointer
- * (`byPointer`: a click on her, or on her name), on the leaf itself, a
- * labelled dialog read with its description, from which Tab goes on to
- * "Close". (A script's focus on "Close" after a click on the chart, where
- * nothing had the focus, matched `:focus-visible` in Chromium and underlined
- * it: a mouse reader must see nothing he did not see before.)
+ * As a ship's card opens: the focus on the card itself, a labelled dialog
+ * read with its description, from which Tab goes on to "Close" (the owner's
+ * edit of 30 November 2026). Opened by the keyboard it is marked so
+ * (`data-keyed`: the leaf then shows its focus, `ShipCardLeaf.tsx`); opened
+ * by the pointer (`byPointer`: a click on her, or on her name) it is not, a
+ * mouse reader sees nothing he did not see before. (Not by `:focus-visible`:
+ * a script's focus after a click on the chart, where nothing had the focus,
+ * matches it in Chromium.)
  */
 export function focusCard(leaf: HTMLElement, byPointer = false): void {
-  if (
-    byPointer ||
-    !focus(leaf.querySelector<HTMLElement>("[data-el=ship-card-close]"))
-  )
-    focus(leaf);
+  leaf.toggleAttribute(KEYED, !byPointer);
+  focus(leaf);
+}
+
+/**
+ * Is a key's target one of an open leaf's own words (a button of its)? The
+ * space bar then presses it, as any button; anywhere else in a leaf it is a
+ * key the leaf is read with.
+ */
+export function onWord(
+  target: EventTarget | null,
+  leaf: HTMLElement | null,
+): boolean {
+  return (
+    leaf !== null &&
+    target instanceof Element &&
+    leaf.contains(target) &&
+    target.closest("button") !== null
+  );
 }
 
 /** The keys that are only modifiers: they do not make the last input the keyboard's. */

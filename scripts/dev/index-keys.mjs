@@ -17,13 +17,16 @@
 // the running head, which shows its focus, the page unmoved; Enter opens
 // the index; the arrows (from where the focus is, or from Home or End) go
 // to her name; Enter flies to her and opens her card; it is hers (her id,
-// her printed name), its focus on "Close", shown; the arrows, the space bar
-// and Page Down leave it open and the page unmoved; Tab and Shift+Tab keep
-// the focus in it; Escape closes it; the camera is back, the scroll where it
-// was, and the focus on the running head, shown.
+// her printed name), its focus on the card itself, shown by its third rule
+// (the owner's edit of 30 November 2026, B5 part 1: not on "Close"); the
+// arrows, the space bar and Page Down leave it open and the page unmoved;
+// Tab goes to its "Close", shown, and Tab and Shift+Tab keep the focus in
+// it; the arrows on "Close" leave it open; Escape closes it, or, for every
+// other ship, the space bar on "Close", as on any button; the camera is
+// back, the scroll where it was, and the focus on the running head, shown.
 // At each size: the index opened by the keyboard; the focus mark drawn on
-// the running head, on a name and on a card's "Close" (`:focus-visible`,
-// the rule it draws, and its pixels against the same word unfocused); the
+// the running head, on a name, on a card itself and on its "Close" (the
+// rule each draws, and its pixels against the same thing unfocused); the
 // index's leaf and the card's whole in the frame; outside the review (9.0,
 // 16.9) Tab does not reach the running head.
 // The trees (A11Y): the index's dialog with its three lists and 60 names,
@@ -157,6 +160,12 @@ function focused(page) {
       visible: a?.matches(":focus-visible") ?? false,
       line: s?.textDecorationLine ?? null,
       style: s?.textDecorationStyle ?? null,
+      // A card's leaf focused by the keyboard: its mark, a third rule.
+      keyed: a?.hasAttribute("data-keyed") ?? false,
+      rule: (() => {
+        const r = a?.querySelector?.("[data-el=leaf-focus]");
+        return r ? Number(getComputedStyle(r).opacity) : null;
+      })(),
     };
   });
 }
@@ -267,8 +276,8 @@ async function arrowTo(page, id) {
   return null;
 }
 
-/** One ship by the keyboard alone, from the screen the page is at; null or what went wrong. */
-async function byKeys(page, id) {
+/** One ship by the keyboard alone, from the screen the page is at, her card closed by Escape or by the space bar on its "Close" (`closeBy`); null or what went wrong. */
+async function byKeys(page, id, closeBy = "Escape") {
   const problems = [];
   const before = await place(page);
   const view = await camera(page);
@@ -307,9 +316,9 @@ async function byKeys(page, id) {
     problems.push(`her card prints "${got.name}"`);
   if (got.index) problems.push("the index is still on the page");
   let f = await focused(page);
-  if (f.el !== "ship-card-close" || !f.visible || f.line !== "underline")
+  if (f.el !== "ship-card" || f.ship !== id || !f.keyed || f.rule !== 1)
     problems.push(
-      `the card's focus: ${f.el}, focus-visible ${f.visible}, ${f.line}`,
+      `the card's focus: ${f.el} ${f.ship}, marked ${f.keyed}, its rule ${f.rule}`,
     );
   for (const key of READING) {
     await page.keyboard.press(key);
@@ -326,9 +335,28 @@ async function byKeys(page, id) {
     f = await focused(page);
     if (f.el !== "ship-card-close")
       problems.push(`${key} took the focus to ${f.el}`);
+    else if (!f.visible || f.line !== "underline")
+      problems.push(`after ${key} the focus on "Close" does not show`);
   }
-  await page.keyboard.press("Escape");
-  if (!(await cardGone(page))) problems.push("Escape did not close her card");
+  // On "Close" the arrows still read the card: open, the page unmoved.
+  for (const key of ["ArrowDown", "ArrowUp", "PageDown"]) {
+    await page.keyboard.press(key);
+    await page.waitForTimeout(150);
+    const c = await page.evaluate(() => window.__fleets.card());
+    const at = await place(page);
+    if (c.id !== id || !c.placed)
+      problems.push(`${JSON.stringify(key)} on "Close" closed the card`);
+    if (at.y !== before.y || Math.abs(at.s - before.s) > 1e-9)
+      problems.push(`${JSON.stringify(key)} on "Close" moved the page`);
+  }
+  // Escape; or the space bar on "Close", which presses it as any button.
+  await page.keyboard.press(closeBy === "Space" ? " " : "Escape");
+  if (!(await cardGone(page)))
+    problems.push(
+      closeBy === "Space"
+        ? 'the space bar on "Close" did not close her card'
+        : "Escape did not close her card",
+    );
   const back = await until(
     page,
     () => document.activeElement?.getAttribute("data-el") === "index-word",
@@ -416,6 +444,53 @@ async function mark(page, what, again, shot) {
   );
   if (marked < 30 + 3 * noise)
     return `${what}: its focus mark is not drawn (${marked} px, noise ${noise})`;
+  return null;
+}
+
+/**
+ * The focus mark of a card focused by the keyboard, in pixels: its leaf with
+ * the focus on it against it blurred, and the noise of two blurred shots.
+ * Leaves the focus on nothing (Tab then goes to its "Close"). Null or what
+ * went wrong.
+ */
+async function cardMark(page, shot) {
+  const f = await focused(page);
+  if (f.el !== "ship-card" || !f.keyed || f.rule !== 1)
+    return `the card's focus is on ${f.el}, marked ${f.keyed}, its rule ${f.rule}`;
+  const clip = await page.evaluate(() => {
+    const r = document.activeElement.getBoundingClientRect();
+    const x = Math.max(0, Math.floor(r.left - 4));
+    const y = Math.max(0, Math.floor(r.top - 4));
+    return {
+      x,
+      y,
+      width: Math.min(window.innerWidth - x, Math.ceil(r.width + 8)),
+      height: Math.min(window.innerHeight - y, Math.ceil(r.height + 8)),
+    };
+  });
+  const on = await page.screenshot({ clip });
+  if (shot) {
+    await page.screenshot({ path: `${shot}.png` });
+    const meta = await sharp(on).metadata();
+    const cw = Math.min(meta.width, 330);
+    const ch = Math.min(meta.height, 240);
+    await sharp(on)
+      .extract({ left: 0, top: 0, width: cw, height: ch })
+      .resize({ width: cw * 4, kernel: "nearest" })
+      .toFile(`${shot}-crop.png`);
+  }
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.waitForTimeout(120);
+  const off = await page.screenshot({ clip });
+  await page.waitForTimeout(120);
+  const off2 = await page.screenshot({ clip });
+  const marked = await differ(on, off);
+  const noise = await differ(off, off2);
+  console.log(
+    `    the card itself: its focus mark ${marked} device px against it unfocused (noise ${noise})`,
+  );
+  if (marked < 30 + 3 * noise)
+    return `the card itself: its focus mark is not drawn (${marked} px, noise ${noise})`;
   return null;
 }
 
@@ -681,6 +756,11 @@ for (const { w, h, scale } of sizes) {
         else {
           problem = await whole(page, "[data-el=ship-card]");
           if (problem) fail(`${w}x${h}: ${problem}`);
+          // The card itself, where its focus stands as it opens; then Tab
+          // to its "Close".
+          problem = await cardMark(page, shot("card-focused"));
+          if (problem) fail(`${w}x${h}: ${problem}`);
+          await tab();
           problem = await mark(
             page,
             "the card's Close",
@@ -726,8 +806,10 @@ for (const { w, h, scale } of sizes) {
     ]) {
       await toScreen(page, screen);
       let bad = 0;
+      let turn = 0;
       for (const id of ids) {
-        const p = await byKeys(page, id);
+        // (Every other card closed by the space bar on its "Close".)
+        const p = await byKeys(page, id, turn++ % 2 ? "Space" : "Escape");
         if (p) {
           bad++;
           fail(`screen ${screen}, ${id}: ${p}`);
@@ -751,5 +833,5 @@ if (failed) {
   process.exit(1);
 }
 console.log(
-  "index-keys: every card asked for opened by the keyboard alone and closed by Escape, the page unmoved, the camera back, the focus on the running head and shown; the focus marks drawn at each size; the trees as written",
+  'index-keys: every card asked for opened by the keyboard alone, its focus on the card itself and shown, and closed by Escape or by the space bar on its "Close" in turn, the page unmoved, the camera back, the focus on the running head and shown; the focus marks drawn at each size; the trees as written',
 );

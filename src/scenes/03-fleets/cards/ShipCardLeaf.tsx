@@ -27,13 +27,15 @@ import { CARD_HEADS, cardNation, type ShipCard } from "./model";
  *
  * The scene lays it beside its ship (`Scene03Fleets.tsx`): its place and its
  * strength are set there, on the element this gives back by `ref`, and the
- * keyboard's focus is given there as it opens to its "Close"
- * (`shiplist/keys.ts`, `focusCard`). It is a modal dialog labelled by her
- * name and her nation, "Neptune, British" (B3 part 2, the owner's point 3;
- * by `aria-label`, as the index's names: `shiplist/ShipIndexLeaf.tsx`), and
+ * focus is given there as it opens, to the card itself (`shiplist/keys.ts`,
+ * `focusCard`; the owner's edit of 30 November 2026: not to its "Close",
+ * which Tab reaches from it). It is a modal dialog labelled by her name and
+ * her nation, "Neptune, British" (B3 part 2, the owner's point 3; by
+ * `aria-label`, as the index's names: `shiplist/ShipIndexLeaf.tsx`), and
  * described by her rate line, her lines and her paragraphs, so a reader
- * that enters it on "Close" hears the card (its `tabIndex` -1 only for a
- * script's last resort).
+ * that enters it hears the card. Focused by the keyboard (`data-keyed`, set
+ * there) it shows it by a third rule within its two (`FOCUS_RULE`), ink on
+ * its own paper; focused by the pointer it shows nothing.
  */
 
 /** The leaf's paper and its inks: the forenoon chart's (components/chart/light/states.ts), the paper a shade lighter, as a leaf laid on it. */
@@ -51,6 +53,13 @@ export const RULES: readonly (readonly [number, number, number])[] = [
   [0.5, 0, 1.7],
   [0.5, 3.6, 0.7],
 ];
+
+/**
+ * The keyboard's focus on the leaf itself: a third rule, the thin one again,
+ * as far within it as it lies within the thick (the centres 2.8 px apart at
+ * a 14.4 px em, the thin rule's own gap from the thick one's inner edge).
+ */
+export const FOCUS_RULE: readonly [number, number, number] = [0.5, 6.4, 0.7];
 
 /** The outline of a leaf w by h, `t` px within its edge. */
 export const outline = (w: number, h: number, t: number): string =>
@@ -146,7 +155,7 @@ export function ShipCardLeaf({
       aria-describedby="ship-card-rate ship-card-lines ship-card-text"
       tabIndex={-1}
       lang="en"
-      className={`${textItalicFace.variable} pointer-events-auto absolute top-0 left-0 opacity-0 outline-none`}
+      className={`${textItalicFace.variable} group/leaf pointer-events-auto absolute top-0 left-0 opacity-0 outline-none`}
       style={{
         width: `${LEAF_WIDTH_EM}em`,
         fontSize: "clamp(14px, 2vh, 23px)",
@@ -180,6 +189,15 @@ export function ShipCardLeaf({
               strokeWidth={thick * k}
             />
           ))}
+          {/* The keyboard's focus on the leaf itself (`focusCard`). */}
+          <path
+            data-el="leaf-focus"
+            d={outline(w, h, FOCUS_RULE[0] * em + FOCUS_RULE[1] * k)}
+            fill="none"
+            stroke={RULE}
+            strokeWidth={FOCUS_RULE[2] * k}
+            className="opacity-0 group-data-keyed/leaf:group-focus/leaf:opacity-100"
+          />
         </svg>
       ) : null}
       <div className="relative" style={{ padding: "1.9em 2.1em 1.45em" }}>

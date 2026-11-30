@@ -28,7 +28,9 @@ import {
   indexKey,
   leafTab,
   MODIFIER_KEYS,
+  onWord,
   SCROLL_KEYS,
+  unkey,
 } from "./shiplist/keys";
 import { CaptionText, IndexMarginWord } from "./shiplist/openers";
 import { ShipIndexLeaf } from "./shiplist/ShipIndexLeaf";
@@ -427,7 +429,7 @@ export function Scene03Fleets() {
           // for that view shows: beside her to the right, clear of her
           // drawing's box by LEAF_GAP_EM, the two together in the frame's
           // middle, never beyond the frame; then it comes in and takes the
-          // keyboard's focus, on its "Close". Escape, "Close", a click
+          // focus, on the card itself. Escape, "Close", a click
           // elsewhere or a turn of the wheel closes it: the camera glides
           // back to the scroll's view, and then the scroll goes on from where
           // it was. The keys that scroll a page scroll nothing while it is
@@ -721,9 +723,9 @@ export function Scene03Fleets() {
               ease: "sine.out",
               overwrite: true,
             });
-            // (Not again where it is laid again after a resize. On its
-            // "Close" for the keyboard; on the leaf itself, with no mark,
-            // after the pointer, as with the chart: `placeLeaf`.)
+            // (Not again where it is laid again after a resize. On the leaf
+            // itself, its mark shown for the keyboard alone, as with the
+            // chart: `placeLeaf`.)
             if (!leafEl.contains(document.activeElement))
               focusCard(leafEl, !keyed);
           };
@@ -965,9 +967,10 @@ export function Scene03Fleets() {
               ease: "sine.out",
               overwrite: true,
             });
-            // A labelled dialog: the keyboard's focus on its "Close" as it
-            // opens, her card its description (`keys.ts`); and again for
-            // another ship's, so her name is read.
+            // A labelled dialog: the focus on the card itself as it opens,
+            // her text its description, its mark shown for the keyboard
+            // alone (`keys.ts`, `focusCard`; the owner's edit of 30 November
+            // 2026); and again for another ship's, so her name is read.
             if (leafEl.contains(document.activeElement))
               (document.activeElement as HTMLElement).blur();
             focusCard(leafEl, !keyed);
@@ -1026,16 +1029,20 @@ export function Scene03Fleets() {
           // chart, a card or the index closed by the mouse) to the running
           // head, its focus shown, the page unmoved. (Let to the browser,
           // Shift+Tab went to the page's last link, the credits', and
-          // scrolled there.)
+          // scrolled there.) From the running head on, and wherever it
+          // cannot take the focus, the Tab order is the browser's: no Tab
+          // is kept in the story (the owner's answer 1 of 30 November 2026).
           // With a card open or the camera gliding (the scroll held): Escape
           // closes it; Tab goes round its words, and none while it is not
           // laid (the focus stays where it is); the keys that scroll a page
           // scroll nothing and close nothing, a reader reads an open card
-          // with them (the owner's words), the space bar too, which would
-          // press its "Close". With the index open: Escape closes it; Tab
-          // goes round its words; the arrows, Home and End from name to name;
-          // the other keys that scroll scroll nothing; Enter or the space bar
-          // on a name presses it (her card, the camera's flight to her).
+          // with them (the owner's words), the space bar too while the focus
+          // is on the card itself; on its "Close" the space bar presses it,
+          // as any button (his edit of 30 November 2026). With the index
+          // open: Escape closes it; Tab goes round its words; the arrows,
+          // Home and End from name to name; the other keys that scroll
+          // scroll nothing; Enter or the space bar on a name presses it (her
+          // card, the camera's flight to her).
           const onKey = (event: KeyboardEvent) => {
             const wasKeyed = keyed;
             if (!MODIFIER_KEYS.has(event.key)) keyed = true;
@@ -1053,20 +1060,12 @@ export function Scene03Fleets() {
               const hidden = at === head && !wasKeyed;
               const nowhere =
                 !at || at === document.body || at === document.documentElement;
-              if (!head) {
-                // (At the review's very ends its word is not yet in and takes
-                // no focus: there Tab from nothing does nothing. Let to the
-                // browser, it went to the credits and the story to its end.)
-                const s = roadHandoff.screens;
-                if (
-                  shown &&
-                  nowhere &&
-                  s >= CARD_CLICKS[0] &&
-                  s <= CARD_CLICKS[1]
-                )
-                  event.preventDefault();
-                return;
-              }
+              // (At the review's very ends its word is not yet in and takes
+              // no focus: there, as outside the review, Tab is the browser's.
+              // B3 part 2 swallowed it there, since the browser takes it to
+              // the credits and the story to its end; a Tab that does
+              // nothing is a locked one, the owner's answer 1.)
+              if (!head) return;
               if (!hidden && !nowhere) return;
               event.preventDefault();
               giveBack = null;
@@ -1095,25 +1094,20 @@ export function Scene03Fleets() {
               return;
             }
             if (!SCROLL_KEYS.has(event.key)) return;
+            // (The space bar on a word of the open leaf, a name of the
+            // index's or a card's "Close", presses it as the key goes up.)
             if (
               event.key === " " &&
-              listEl &&
-              event.target instanceof Element &&
-              listEl.contains(event.target) &&
-              event.target.closest("button")
+              onWord(event.target, opened ? cardEl : listEl)
             )
               return;
             event.preventDefault();
           };
-          // (The space bar's press of a button comes as the key goes up.)
-          const onKeyUp = (event: KeyboardEvent) => {
-            if (held && opened && event.key === " ") event.preventDefault();
-          };
           const onPointerDown = () => {
             keyed = false;
+            unkey(leaf.current);
           };
           window.addEventListener("keydown", onKey, { capture: true });
-          window.addEventListener("keyup", onKeyUp, { capture: true });
           window.addEventListener("pointerdown", onPointerDown, {
             capture: true,
             passive: true,
@@ -1410,7 +1404,6 @@ export function Scene03Fleets() {
             cancelled = true;
             window.removeEventListener("resize", onResize);
             window.removeEventListener("keydown", onKey, { capture: true });
-            window.removeEventListener("keyup", onKeyUp, { capture: true });
             window.removeEventListener("pointerdown", onPointerDown, {
               capture: true,
             });

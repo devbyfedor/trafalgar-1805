@@ -18,7 +18,9 @@ import {
   indexKey,
   leafTab,
   MODIFIER_KEYS,
+  onWord,
   SCROLL_KEYS,
+  unkey,
 } from "./keys";
 import { LINK } from "./openers";
 import { ShipIndexLeaf } from "./ShipIndexLeaf";
@@ -44,7 +46,8 @@ import { INDEX_WORDS } from "./words";
  * open the page does not scroll (the wheel closes it, and the page's own
  * use of it waits until the wheel has been still; the keys that scroll a
  * page are swallowed). The keyboard by `keys.ts`, the one model: the focus
- * on the name last picked (else the first), on a card's "Close"; Tab round
+ * on the name last picked (else the first), on a card itself (the owner's
+ * edit of 30 November 2026), from which Tab goes to its "Close"; Tab round
  * the leaf's words; the arrows, Home and End from name to name; and as the
  * leaf closes the focus goes back to the very word it was opened from.
  *
@@ -155,6 +158,7 @@ export function StillsIndex() {
     };
     const onPointerDown = () => {
       keyed.current = false;
+      unkey(cardLeaf.current);
     };
     window.addEventListener("keydown", onKeyDown, { capture: true });
     window.addEventListener("pointerdown", onPointerDown, {
@@ -179,7 +183,7 @@ export function StillsIndex() {
 
   // Her card in at once, centred in the viewport within the frame's
   // margins (and again as its size or the viewport's changes), the focus on
-  // its "Close".
+  // the card itself, its mark shown for the keyboard alone (`focusCard`).
   useLayoutEffect(() => {
     const el = cardLeaf.current;
     const host = layer.current;
@@ -238,22 +242,13 @@ export function StillsIndex() {
         event.preventDefault();
         return;
       }
-      // (The space bar on a name in the index presses it; in a card it
-      // presses nothing: its one word is "Close", where its focus is, and
-      // the space bar is one of the keys a reader reads it with, as with the
-      // chart: `Scene03Fleets.tsx`, `onKey`.)
-      if (
-        event.key === " " &&
-        !carded &&
-        event.target instanceof HTMLElement &&
-        event.target.closest("button")
-      )
-        return;
+      // (The space bar on a word of the open leaf, a name of the index's or
+      // a card's "Close", presses it as the key goes up, as any button; on
+      // the card itself, where its focus stands as it opens, it is one of
+      // the keys a reader reads it with, as with the chart:
+      // `Scene03Fleets.tsx`, `onKey`; the owner's edit of 30 November 2026.)
+      if (event.key === " " && onWord(event.target, el)) return;
       event.preventDefault();
-    };
-    // (A button's press by the space bar comes as the key goes up.)
-    const onKeyUp = (event: KeyboardEvent) => {
-      if (carded && event.key === " ") event.preventDefault();
     };
     const onClick = (event: MouseEvent) => {
       if (event.button !== 0) return;
@@ -270,13 +265,11 @@ export function StillsIndex() {
     });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey, { capture: true });
-    window.addEventListener("keyup", onKeyUp, { capture: true });
     window.addEventListener("click", onClick);
     return () => {
       window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey, { capture: true });
-      window.removeEventListener("keyup", onKeyUp, { capture: true });
       window.removeEventListener("click", onClick);
     };
   }, [open, carded, close]);

@@ -167,6 +167,22 @@ function focused(page: Page) {
   });
 }
 
+/**
+ * The open card's own focus mark (`ShipCardLeaf.tsx`, `FOCUS_RULE`): is the
+ * card marked as focused by the keyboard, and how strong is its third rule
+ * drawn (1 with the keyboard's focus on the card itself, else 0).
+ */
+function cardMark(page: Page) {
+  return page.evaluate(() => {
+    const leaf = document.querySelector("[data-el=ship-card]");
+    const rule = leaf?.querySelector("[data-el=leaf-focus]");
+    return {
+      keyed: leaf?.hasAttribute("data-keyed") ?? false,
+      rule: rule ? Number(getComputedStyle(rule).opacity) : -1,
+    };
+  });
+}
+
 /** The camera of the frame last drawn: the eye, the aim (world km) and the lens (degrees). */
 async function camera(page: Page): Promise<number[]> {
   await page.evaluate(() => window.__fleets?.flight(true));
@@ -353,15 +369,13 @@ test.describe("scene 3's index of the ships", () => {
       true,
     );
     // Enter on her name: the camera flies to her and her card opens, its
-    // focus on "Close", shown.
+    // focus on the card itself, shown by its third rule (the owner's edit
+    // of 30 November 2026: not on "Close").
     const id = list[12].id;
     await page.keyboard.press("Enter");
     await cardLaid(page, id);
-    expect(await focused(page)).toEqual({
-      el: "ship-card-close",
-      ship: null,
-      visible: true,
-    });
+    expect(await focused(page)).toMatchObject({ el: "ship-card", ship: id });
+    expect(await cardMark(page)).toEqual({ keyed: true, rule: 1 });
     const hers = await camera(page);
     expect(Math.hypot(hers[0] - view[0], hers[1] - view[1])).toBeGreaterThan(
       0.05,
@@ -382,11 +396,25 @@ test.describe("scene 3's index of the ships", () => {
       expect(c?.id, `${JSON.stringify(key)} closed the card`).toBe(id);
       expect(await page.evaluate(() => window.scrollY), key).toBe(y);
     }
-    // Tab stays in it.
+    // Tab goes to its "Close", shown, and stays in it; the card's own mark
+    // is off while the focus is on its word.
     await page.keyboard.press("Tab");
-    expect((await focused(page)).el).toBe("ship-card-close");
+    expect(await focused(page)).toEqual({
+      el: "ship-card-close",
+      ship: null,
+      visible: true,
+    });
+    expect((await cardMark(page)).rule).toBe(0);
     await page.keyboard.press("Shift+Tab");
     expect((await focused(page)).el).toBe("ship-card-close");
+    // On "Close" too the arrows read the card: open, nothing scrolls.
+    for (const key of ["ArrowDown", "ArrowUp", "PageDown"]) {
+      await page.keyboard.press(key);
+      await page.waitForTimeout(250);
+      const c = await page.evaluate(() => window.__fleets?.card?.());
+      expect(c?.id, `${key} on "Close" closed the card`).toBe(id);
+      expect(await page.evaluate(() => window.scrollY), key).toBe(y);
+    }
     // Escape: closed, the camera back, the scroll where it was, the focus
     // on the running head and shown.
     await page.keyboard.press("Escape");
@@ -418,22 +446,44 @@ test.describe("scene 3's index of the ships", () => {
     expect((await focused(page)).el).toBe("index-word");
     expect(await page.evaluate(() => window.scrollY)).toBe(y);
     // The space bar on a name presses it as Enter does (on the running
-    // head too); in her card it presses nothing.
+    // head too); on her card itself it presses nothing, a key she is read
+    // with; on its "Close" it presses it, as any button (the owner's edit).
     await page.keyboard.press(" ");
     await indexIn(page);
     await page.keyboard.press("ArrowDown");
     expect((await focused(page)).ship).toBe(list[13].id);
     await page.keyboard.press(" ");
     await cardLaid(page, list[13].id);
-    expect((await focused(page)).el).toBe("ship-card-close");
+    expect((await focused(page)).el).toBe("ship-card");
     await page.keyboard.press(" ");
     await page.waitForTimeout(400);
     expect((await page.evaluate(() => window.__fleets?.card?.()))?.id).toBe(
       list[13].id,
     );
-    await page.keyboard.press("Escape");
-    await cardGone(page);
     expect(await page.evaluate(() => window.scrollY)).toBe(y);
+    await page.keyboard.press("Tab");
+    expect((await focused(page)).el).toBe("ship-card-close");
+    await page.keyboard.press(" ");
+    await cardGone(page);
+    // Closed by the keyboard: the focus back on the running head, shown,
+    // the scroll where it was, the camera back.
+    await page.waitForFunction(
+      () => document.activeElement?.getAttribute("data-el") === "index-word",
+      null,
+      { timeout: 10_000 },
+    );
+    expect(await focused(page)).toEqual({
+      el: "index-word",
+      ship: null,
+      visible: true,
+    });
+    expect(await page.evaluate(() => window.scrollY)).toBe(y);
+    const again = await camera(page);
+    for (let k = 0; k < view.length; k++)
+      expect(again[k], `the camera's ${k} after the space bar`).toBeCloseTo(
+        view[k],
+        9,
+      );
     expect(errors).toEqual([]);
   });
 
@@ -452,10 +502,14 @@ test.describe("scene 3's index of the ships", () => {
     // (The hand off every word, so only the focus could underline one.)
     await page.mouse.move(5, 360);
     expect((await focused(page)).el).toBe("ship-card");
+    expect(await cardMark(page)).toEqual({ keyed: false, rule: 0 });
     await expect(page.locator("[data-el=ship-card-close]")).toHaveCSS(
       "text-decoration-line",
       "none",
     );
+    // (Nor after a key she is read with.)
+    await page.keyboard.press("ArrowDown");
+    expect(await cardMark(page)).toEqual({ keyed: false, rule: 0 });
     await page.locator("[data-el=ship-card-close]").click();
     await cardGone(page);
     await page.waitForTimeout(500);

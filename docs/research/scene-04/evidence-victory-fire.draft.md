@@ -293,7 +293,13 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 **EB27. When No. 16 was shot away: still not found; Lucas's list of her losses re-read.**
 - Lucas lists the Victory's losses "dans l'action": "son mât d'artimon, ... son petit mât de hune et ... son grand mât de perroquet, toutes ses vergues en général ... brisées, ainsi que la barre et la roue de son gouvernail" (Desbrière, annexes p. 204, re-read from the OCR, where the words are garbled but legible).
 - The list is untimed and covers the whole action (the mizzen mast fell at 5). It confirms that a main topgallant mast came down at some point, which would bring No. 16 with it, but not when.
-- T12's reading that Lucas and Magendie have the main topgallant mast down before the break (desbriere-annexes pp. 180, 200) was not re-read here for want of time.
+- Lucas's narrative re-read (Desbrière, annexes pp. 199–200):
+  - At "11 h. 3/4" by his clock (the manuscript has other figures, Desbrière's notes 2–3), the Bucentaure and her second ahead began to fire on the Victory. Their shots "portaient trop bas et tombaient à l'eau".
+  - At 11.45 the Redoutable's first gun cut the Victory's fore topsail yard.
+  - Then "en moins de dix minutes ce même vaisseau fut démâté de son mât d'artimon, de son petit mât de hune et de son grand mât de perroquet". After that she persisted in trying to cut the line ahead of the Redoutable, and only then fell on board.
+  - So Lucas is the one source that times the main topgallant mast, and with it No. 16. He puts it within ten minutes of the Redoutable's first shot, before the falling on board, as an interval on his own clock.
+  - Lucas is partial: the damage is credited to his own fire. The British accounts of the approach name only the mizzen topmast (V27, which already weighs this). The Dover letter's replaced main topmast (EB31) shows the main top hamper went at some time, not when.
+  - Leans: unresolved. Lucas alone for "before the break", against British silence. Low.
 - Pasco's "until shot away" is unchanged.
 
 **EB28. Her heading: the committee's mean course and the Héros's tack.**
@@ -343,7 +349,8 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - **When No. 16 was shot away:**
   - NRS II's British logs were searched for "No. 16", "close action", "engage closer" and "topgallant". No log records the Victory's signal coming down or her main topgallant mast falling.
   - Lucas's damage list (Desbrière annexes p. 204) and the Dover letter (EB31) are untimed.
-  - T12's reading of Lucas p. 200 and Magendie p. 180 (her main topgallant mast down before the break) was not re-read. A search of the Desbrière OCR for "perroquet" did not find it near those pages; Magendie's p. 180 passage on masts falling is about the Bucentaure's own.
+  - Lucas p. 200 was re-read: the only timed claim, within ten minutes of the Redoutable's first gun, before the break (EB27).
+  - Magendie's p. 180 was not found to say it. The passage on masts falling there is about the Bucentaure's own (her main and mizzen falling to starboard), so T12's citation of p. 180 for the Victory should be checked by part 2.
 - **Her heading at the break in degrees:** not found in any log, in James, in Beatty, in the committee's text, or in Troude. Only the inferences in EB25 and EB28, and James's "steering about east" at the first shot (EB32).
 - **When the ports were opened, beyond the Euryalus letter:** nothing new in NRS II, Beatty, James, Fraser 1913, Field 1924, the Dover letter or the committee. The Héros and the committee (EB13, EB14) imply fire, and so open lids, after the bear-up.
 - **Clock times for the main topgallant hole, the booms and the wheel:** none in the logs. Only the event-tied times in EB29.

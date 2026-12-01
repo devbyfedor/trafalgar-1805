@@ -1,0 +1,98 @@
+B5's night: the page's main thread at the pauses (scripts/dev/fleets-rest.mjs at the same screens: 3 sweeps of 90 frames, each place keeping its best; p95 under 8 ms, the intervals' p95 under 20, no frame over 25 ms, no long task); on the production build Fc7rALWIeR1sHL7MNOmqC of c2e2cea ((source db61e7e0c80c, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/b5-out/night.log); 2026-11-30.
+
+--- 1280x720@1.5, rest: exit 0, 5 min 27 s
+build Fc7rALWIeR1sHL7MNOmqC at http://127.0.0.1:4180; 1280x720 at 1.5, quality 0; the page's own frames at rest, 90 a point after the drawings settle, 3 sweeps; the limits (tests/e2e/chart-frames.spec.ts, scene 2's hold): main thread p95 under 8 ms, no frame over 25 ms, the intervals' p95 under 20 ms
+
+sweep 1
+  screen | frames | interval med  p95  max late | main med  p95  max | chart GPU (frame window) med p95 | long tasks | where the page drew (screens)
+   4.000 |     93 |  16.70 16.80 16.80    0 | 2.10 3.10 3.50 | 7.97 13.39 | 0 | 4.00
+   6.300 |     94 |  16.70 16.80 17.00    0 | 2.50 3.20 3.60 | 9.62 14.96 | 0 | 6.30
+   8.200 |     94 |  16.70 16.80 16.90    0 | 4.00 4.80 6.00 | 8.60 12.97 | 0 | 8.20
+   8.800 |     94 |  16.70 16.90 17.10    0 | 3.20 4.10 4.60 | 8.50 12.69 | 0 | 8.80
+   9.200 |     95 |  16.70 16.90 17.00    0 | 4.00 5.20 5.70 | 8.22 12.73 | 0 | 9.20
+  10.900 |     96 |  16.70 16.80 17.10    0 | 3.00 3.70 4.50 | 7.56 11.88 | 0 | 10.90
+  11.500 |     95 |  16.70 16.90 17.00    0 | 2.70 3.30 4.20 | 6.89 11.83 | 0 | 11.50
+  14.100 |     94 |  16.70 16.80 17.20    0 | 3.00 3.50 4.10 | 6.35 11.30 | 0 | 14.10
+  14.600 |     94 |  16.70 16.80 17.10    0 | 2.70 3.50 3.90 | 6.23 11.03 | 0 | 14.60
+  17.200 |     93 |  16.70 16.80 16.90    0 | 1.80 2.90 3.30 | 6.96 12.01 | 0 | 17.20
+  12.100 |     96 |  16.70 16.80 17.00    0 | 2.70 3.40 4.40 | 6.58 10.98 | 0 | 12.10
+  12.250 |     95 |  16.70 16.90 17.10    0 | 2.70 3.30 3.40 | 6.93 11.32 | 0 | 12.25
+  12.675 |     95 |  16.70 16.90 16.90    0 | 2.70 3.30 3.50 | 6.94 11.32 | 0 | 12.67
+  13.100 |     93 |  16.70 16.80 17.20    0 | 2.70 3.30 3.90 | 6.34 10.71 | 0 | 13.10
+  13.250 |     96 |  16.70 16.90 17.10    0 | 2.90 3.60 4.20 | 5.26 9.94 | 0 | 13.25
+  15.300 |     95 |  16.70 16.80 17.00    0 | 3.00 3.70 4.10 | 5.55 9.65 | 0 | 15.30
+  15.450 |     95 |  16.70 16.80 17.00    0 | 2.70 3.20 3.60 | 6.14 10.27 | 0 | 15.45
+  15.775 |     90 |  16.70 16.90 17.20    0 | 2.80 3.30 3.50 | 6.22 10.15 | 0 | 15.77
+  16.100 |     94 |  16.70 16.80 16.90    0 | 2.80 3.30 4.30 | 5.95 9.74 | 0 | 16.10
+  16.250 |     95 |  16.70 16.90 17.00    0 | 2.90 3.60 4.90 | 5.13 8.72 | 0 | 16.25
+
+sweep 2
+  screen | frames | interval med  p95  max late | main med  p95  max | chart GPU (frame window) med p95 | long tasks | where the page drew (screens)
+   4.000 |     96 |  16.70 16.90 16.90    0 | 2.20 3.10 3.40 | 4.99 8.80 | 0 | 4.00
+   6.300 |     95 |  16.70 16.80 16.80    0 | 2.20 3.10 3.20 | 6.95 10.48 | 0 | 6.30
+   8.200 |     95 |  16.70 16.80 16.90    0 | 4.10 5.00 5.80 | 4.95 8.27 | 0 | 8.20
+   8.800 |     96 |  16.70 16.90 17.00    0 | 3.70 4.60 5.10 | 5.10 7.98 | 0 | 8.80
+   9.200 |     95 |  16.70 16.80 17.30    0 | 4.10 5.20 5.40 | 5.03 7.81 | 0 | 9.20
+  10.900 |     95 |  16.70 16.90 17.40    0 | 3.00 3.60 3.80 | 4.73 6.73 | 0 | 10.90
+  11.500 |     96 |  16.70 16.90 16.90    0 | 2.70 3.40 4.70 | 4.71 6.75 | 0 | 11.50
+  14.100 |     90 |  16.70 16.80 16.90    0 | 2.50 3.40 3.50 | 4.71 6.50 | 0 | 14.10
+  14.600 |     96 |  16.70 16.90 17.00    0 | 2.60 3.10 3.70 | 4.41 6.08 | 0 | 14.60
+  17.200 |     96 |  16.70 16.90 17.00    0 | 2.50 3.00 3.60 | 4.66 6.11 | 0 | 17.20
+  12.100 |     97 |  16.70 16.80 17.00    0 | 2.90 3.40 3.90 | 4.67 6.01 | 0 | 12.10
+  12.250 |     96 |  16.70 16.90 17.00    0 | 2.60 3.20 4.00 | 5.34 6.28 | 0 | 12.25
+  12.675 |     96 |  16.70 16.80 16.90    0 | 2.30 2.90 3.40 | 5.57 6.42 | 0 | 12.67
+  13.100 |     96 |  16.70 16.80 16.90    0 | 2.60 3.00 3.40 | 5.11 5.91 | 0 | 13.10
+  13.250 |     96 |  16.70 16.90 17.00    0 | 3.00 3.60 3.80 | 4.40 5.05 | 0 | 13.25
+  15.300 |     90 |  16.70 16.90 16.90    0 | 3.00 3.60 4.10 | 4.53 5.27 | 0 | 15.30
+  15.450 |     91 |  16.70 16.80 17.00    0 | 2.80 3.30 3.80 | 5.17 5.76 | 0 | 15.45
+  15.775 |     91 |  16.70 16.80 16.90    0 | 2.80 3.30 4.30 | 5.30 5.91 | 0 | 15.77
+  16.100 |     91 |  16.70 16.90 17.20    0 | 2.80 3.40 3.50 | 5.07 5.69 | 0 | 16.10
+  16.250 |     91 |  16.70 16.90 17.00    0 | 3.00 3.70 3.70 | 4.27 5.03 | 0 | 16.25
+
+sweep 3
+  screen | frames | interval med  p95  max late | main med  p95  max | chart GPU (frame window) med p95 | long tasks | where the page drew (screens)
+   4.000 |     97 |  16.70 16.90 17.00    0 | 2.60 3.40 3.80 | 4.27 5.08 | 0 | 4.00
+   6.300 |     95 |  16.70 17.10 17.20    0 | 2.40 3.30 3.90 | 6.39 8.69 | 0 | 6.30
+   8.200 |     91 |  16.60 16.90 17.10    0 | 3.50 4.80 6.00 | 4.69 8.12 | 0 | 8.20
+   8.800 |     94 |  16.70 16.80 17.00    0 | 2.40 3.70 4.30 | 5.28 7.12 | 0 | 8.80
+   9.200 |     96 |  16.70 16.90 17.00    0 | 3.90 4.90 5.40 | 4.64 7.97 | 0 | 9.20
+  10.900 |     94 |  16.70 16.90 17.10    0 | 2.80 3.70 4.70 | 4.26 6.28 | 0 | 10.90
+  11.500 |     95 |  16.70 16.90 17.20    0 | 2.60 3.50 3.90 | 4.32 5.83 | 0 | 11.50
+  14.100 |     95 |  16.70 16.90 17.10    0 | 2.70 3.80 4.30 | 4.32 5.37 | 0 | 14.10
+  14.600 |     95 |  16.70 16.90 17.10    0 | 2.50 3.60 4.50 | 4.23 5.69 | 0 | 14.60
+  17.200 |     94 |  16.70 16.80 17.10    0 | 1.90 2.80 3.30 | 4.34 5.19 | 0 | 17.20
+  12.100 |     95 |  16.70 16.80 17.10    0 | 2.60 3.50 4.90 | 4.26 5.04 | 0 | 12.10
+  12.250 |     95 |  16.70 16.90 17.20    0 | 2.40 3.40 3.90 | 5.04 5.78 | 0 | 12.25
+  12.675 |     94 |  16.70 16.90 17.20    0 | 2.50 3.60 4.00 | 5.14 5.65 | 0 | 12.67
+  13.100 |     94 |  16.70 16.90 17.50    0 | 2.60 3.30 3.90 | 4.81 5.46 | 0 | 13.10
+  13.250 |     94 |  16.70 16.90 17.10    0 | 2.70 3.40 4.50 | 4.18 5.00 | 0 | 13.25
+  15.300 |     94 |  16.70 16.80 17.00    0 | 2.20 3.40 3.70 | 4.44 5.31 | 0 | 15.30
+  15.450 |     95 |  16.70 16.90 16.90    0 | 2.50 3.40 4.00 | 5.03 5.58 | 0 | 15.45
+  15.775 |     94 |  16.70 16.90 16.90    0 | 2.50 3.20 3.80 | 5.12 5.74 | 0 | 15.77
+  16.100 |     94 |  16.70 16.90 17.00    0 | 2.60 3.30 3.60 | 4.98 5.62 | 0 | 16.10
+  16.250 |     93 |  16.70 16.90 17.00    0 | 2.70 3.50 4.10 | 4.31 5.05 | 0 | 16.25
+
+by point, the best sweep (the least main thread p95, the test's method) and the worst:
+   4.000: best main p95 3.10 ms (max 3.50), late 0, intervals p95 16.80; worst sweep main p95 3.40 (max 3.80), late 0; long tasks in all sweeps 0
+   6.300: best main p95 3.10 ms (max 3.20), late 0, intervals p95 16.80; worst sweep main p95 3.30 (max 3.90), late 0; long tasks in all sweeps 0
+   8.200: best main p95 4.80 ms (max 6.00), late 0, intervals p95 16.80; worst sweep main p95 5.00 (max 5.80), late 0; long tasks in all sweeps 0
+   8.800: best main p95 3.70 ms (max 4.30), late 0, intervals p95 16.80; worst sweep main p95 4.60 (max 5.10), late 0; long tasks in all sweeps 0
+   9.200: best main p95 4.90 ms (max 5.40), late 0, intervals p95 16.90; worst sweep main p95 5.20 (max 5.70), late 0; long tasks in all sweeps 0
+  10.900: best main p95 3.60 ms (max 3.80), late 0, intervals p95 16.90; worst sweep main p95 3.70 (max 4.50), late 0; long tasks in all sweeps 0
+  11.500: best main p95 3.30 ms (max 4.20), late 0, intervals p95 16.90; worst sweep main p95 3.50 (max 3.90), late 0; long tasks in all sweeps 0
+  14.100: best main p95 3.40 ms (max 3.50), late 0, intervals p95 16.80; worst sweep main p95 3.80 (max 4.30), late 0; long tasks in all sweeps 0
+  14.600: best main p95 3.10 ms (max 3.70), late 0, intervals p95 16.90; worst sweep main p95 3.60 (max 4.50), late 0; long tasks in all sweeps 0
+  17.200: best main p95 2.80 ms (max 3.30), late 0, intervals p95 16.80; worst sweep main p95 3.00 (max 3.60), late 0; long tasks in all sweeps 0
+  12.100: best main p95 3.40 ms (max 4.40), late 0, intervals p95 16.80; worst sweep main p95 3.50 (max 4.90), late 0; long tasks in all sweeps 0
+  12.250: best main p95 3.20 ms (max 4.00), late 0, intervals p95 16.90; worst sweep main p95 3.40 (max 3.90), late 0; long tasks in all sweeps 0
+  12.675: best main p95 2.90 ms (max 3.40), late 0, intervals p95 16.80; worst sweep main p95 3.60 (max 4.00), late 0; long tasks in all sweeps 0
+  13.100: best main p95 3.00 ms (max 3.40), late 0, intervals p95 16.80; worst sweep main p95 3.30 (max 3.90), late 0; long tasks in all sweeps 0
+  13.250: best main p95 3.40 ms (max 4.50), late 0, intervals p95 16.90; worst sweep main p95 3.60 (max 3.80), late 0; long tasks in all sweeps 0
+  15.300: best main p95 3.40 ms (max 3.70), late 0, intervals p95 16.80; worst sweep main p95 3.70 (max 4.10), late 0; long tasks in all sweeps 0
+  15.450: best main p95 3.20 ms (max 3.60), late 0, intervals p95 16.80; worst sweep main p95 3.40 (max 4.00), late 0; long tasks in all sweeps 0
+  15.775: best main p95 3.20 ms (max 3.80), late 0, intervals p95 16.90; worst sweep main p95 3.30 (max 3.50), late 0; long tasks in all sweeps 0
+  16.100: best main p95 3.30 ms (max 4.30), late 0, intervals p95 16.80; worst sweep main p95 3.40 (max 3.50), late 0; long tasks in all sweeps 0
+  16.250: best main p95 3.50 ms (max 4.10), late 0, intervals p95 16.90; worst sweep main p95 3.70 (max 3.70), late 0; long tasks in all sweeps 0
+
+all 60 readings: main thread p95 at most 5.20 ms (the best sweeps' most 4.90), frames over 25 ms 0, long tasks 0
+passed

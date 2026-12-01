@@ -25,6 +25,7 @@ Never mark anything as approved on your own judgement. "Complete" means every do
 Log:
 - 2026-12-01 — brief written; stage A not started.
 - 2026-12-01 — session 84: stage A begun with A1 part 1 (the history), on the branch `scene4-a1` from `main` (`b6d005a`); this brief committed; the owner's decisions in `decisions.md`.
+- 2026-12-01 — session 84: A1 part 1 done: the research's drafts in `docs/research/scene-04/` (seven drafts by group, four evidence files on their disagreements, a README reading them together, a licences check), not yet checked; on `scene4-a1`, not merged. Status unchanged. Next: A1 part 2 (the check, the rulings, the section in `history-notes.md`, the merge).
 
 ## <context>
 

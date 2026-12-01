@@ -204,11 +204,12 @@ The committee gives no minute for the break. On its scale (its noon is the Royal
   - The phrases "Captain Tizard's report", "Tizard's plan", "Victory's time" and "by Victory's time": only the RUSI reprint and Corbett.
   - Web search, standard and extended: catalogue records (WorldCat OCLC 10539627; Royal Museums Greenwich library; Exeter CMHS Rasor bibliography); a 2008 facsimile reprint for sale (Naval & Military Press, ISBN 9781845743413, not free); a T&F abstract page of the RUSI reprint. No full view.
   - HathiTrust's full-text search page returned 403 again; its catalogue API was not tried (blocked in this session's tools).
-  - Not tried: Google Books by ISBN or by phrase; the UK Parliamentary Papers (ProQuest, subscription); Wikisource (no transcription found by the web search).
+  - The Google Books API search for the title phrase returned 429 (too many requests) twice.
+  - Not tried: Google Books by ISBN; the UK Parliamentary Papers (ProQuest, subscription); Wikisource (no transcription found by the web search).
 - **James's source for "About 20 m. past 12"** in the Polyphemus entry: the 1837 and 1902 editions agree with each other. The first edition (1822–24) was not read. The Polyphemus captain's log (National Archives ADM 51) is not online.
 - **The Royal Sovereign's own speed at the finish**: no log survives (the committee: lost with her master). Corbett's "apparently" 3 kn is his inference from the logs he read. Not found elsewhere.
 - **The Victory's log**: the NRS table was read on the page images (EA23), not in the OCR, which loses it. Atkinson's rough log was sold at Sotheby's in 1911 and again in 1919, and was not traced further. The fair copy (Public Record Office, now the National Archives, ADM 52) is not digitised.
-- **The two further Spanish reports** in Desbrière's Spanish annexes that time their own opening fire at noon (one with the open-fire signal at 11.30) were seen in the OCR but not identified by ship in this pass [desbriere-esp, around the San Leandro's and the San Justo's reports]. They are not in the table.
+- **The second Spanish rear-ship report** that times its own fire at noon (EA19; desbriere-esp pp. 371–372) was not identified by ship. The Monarca's report (Croquer's biography of Argumosa) was not reached, as in the drafts. Neither is in the table; the Bahama is in EA19 only.
 
 ## Sources
 

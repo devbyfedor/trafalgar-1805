@@ -101,7 +101,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const args = process.argv.slice(2);
@@ -299,13 +299,15 @@ const verdict = (step, size, code, note = "") => {
 // 80: the control's record stopped the chain at the end of main's part).
 const PENDING = join(OUT, "pending");
 const pending = [];
+/** The records this run has written into RECORDS. */
+const written = new Set();
 const record = (step, title, parts) => {
   const name = `b5-${tagged(step)}.txt`;
   const onBranch = git("branch", "--show-current") === BRANCH;
   if (!onBranch) {
     mkdirSync(PENDING, { recursive: true });
     pending.push(name);
-  }
+  } else written.add(name);
   const file = join(onBranch ? RECORDS : PENDING, name);
   writeFileSync(
     file,
@@ -322,8 +324,31 @@ const flushPending = () => {
     const name = pending.shift();
     copyFileSync(join(PENDING, name), join(RECORDS, name));
     rmSync(join(PENDING, name));
+    written.add(name);
     log(`record: ${join(RECORDS, name)}`);
   }
+};
+// This run's records out of the tree before main is checked out, a record the
+// branch tracks put back as committed (a changed one blocks the checkout: B5
+// part 2's second full run, session 80, at main's second part); they come
+// back by flushPending once the branch is back.
+const holdRecords = () => {
+  const held = [];
+  for (const name of written) {
+    const file = join(RECORDS, name);
+    if (!existsSync(file)) continue;
+    mkdirSync(PENDING, { recursive: true });
+    copyFileSync(file, join(PENDING, name));
+    rmSync(file);
+    if (!pending.includes(name)) pending.push(name);
+    const path = relative(root, file).replaceAll("\\", "/");
+    if (git("ls-files", "--", path)) git("checkout", "-q", "--", path);
+    held.push(name);
+  }
+  if (held.length)
+    log(
+      `held while main is checked out (back once the branch is): ${held.join(", ")}`,
+    );
 };
 const end = async (code) => {
   await unserve();
@@ -534,6 +559,7 @@ const LOOK_STRAY = "4";
 /** Main checked out, built, served and confirmed; `jobs` run on its build; then back to the branch, whatever happened. */
 const onMain = async (name, jobs) => {
   log(`checkout ${MAIN} (${name})`);
+  holdRecords();
   const sw = spawnSync("git", ["checkout", "-q", MAIN], {
     cwd: root,
     encoding: "utf8",

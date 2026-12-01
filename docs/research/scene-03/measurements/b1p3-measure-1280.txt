@@ -1,0 +1,174 @@
+Session 68 (B1 part 3): items 4 and 5 at 1280x720 at 1.5: the frame budget in the plan's beat (screens 8.30, 8.72, 9.00, 9.15, 9.50) with the plan's layer's own cost A/B (scripts/dev/fleets-bench.mjs AB=plan: the layer off on odd frames of one run, its update skipped as well as its drawing; the layers made at scene 2's end first), before the mending (the build f2TagRZETgPO04dIW3fLe of 7f3dc39, source 29c16d2a094a, cc306e6's code) and after it (the build 6VAUtz4h-3NhBhRkm3WVl of 6ed70cf, source 76bc613abf36, babcce4's code); the page's main thread at rest there (A5's aid .claude/a5/fleets-rest.mjs, 90 frames, three sweeps), before and after; a reader's pass through scene 3 whole on the branch's build (pass-measure.mjs as item 3's); 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop; nothing else run during the chains); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- the chain's log (.claude/b1p3/out/c1/log.txt)
+=== 00:50:11 checkout main
+4f2763e Session 65 (A6): progress, where we stopped (about 17:30, some 45 of 120 minutes): stage A merged into main (c290294) and approved by owner; how to look at the scene's end on main
+build main exit 0 00:50:19
+build stamp: 9ACarwx8BF8dBUMOa2Vj9 from 4f2763e, source 399679f4ffe7, without the lab pages, in D:\dev\trafalgar-1805
+=== 00:50:19 item 3: the control pass on main's build
+OK: http://127.0.0.1:4180 serves build 9ACarwx8BF8dBUMOa2Vj9, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+pass exit 0 00:53:08
+OK: http://127.0.0.1:4180 serves build 9ACarwx8BF8dBUMOa2Vj9, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+gate: 300 fwd 0 late of 2739; 300 back 0 late of 2739; 800 fwd 0 late of 1085; 800 back 0 late of 1084; a worker's drawing 11.9, 12.5, 11.7, 12.5 ms
+gate: A5's state (0 late frames, every drawing at most 16 ms)
+=== 00:53:09 checkout 7f3dc39 (the code before the mending)
+7f3dc39 Session 67: progress, the real time we stopped (about 23:42, some 97 of 150 minutes)
+build before exit 0 00:53:18
+build stamp: f2TagRZETgPO04dIW3fLe from 7f3dc39, source 29c16d2a094a, without the lab pages, in D:\dev\trafalgar-1805
+=== 00:53:18 before: the frame budget, the layer A/B (fleets-bench AB=plan; p: 0.46111 0.48444 0.50000 0.50833 0.52778)
+OK: http://127.0.0.1:4180 serves build f2TagRZETgPO04dIW3fLe, made from 7f3dc39 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+bench exit 0 00:53:49
+=== 00:53:49 before: the main thread at rest (fleets-rest)
+OK: http://127.0.0.1:4180 serves build f2TagRZETgPO04dIW3fLe, made from 7f3dc39 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+rest exit 0 00:55:19
+=== 00:55:20 back to the branch
+6ed70cf Session 68 (B1 part 3): the order, the owner's three answers, answer 1's test and why not two boxes, the control's criterion fixed before the run (decisions.md); progress: the plan of the session
+build after exit 0 00:55:28
+build stamp: 6VAUtz4h-3NhBhRkm3WVl from 6ed70cf, source 76bc613abf36, without the lab pages, in D:\dev\trafalgar-1805
+=== 00:55:28 after: the frame budget, the layer A/B (fleets-bench AB=plan; p: 0.46111 0.48444 0.50000 0.50833 0.52778)
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+bench exit 0 00:55:59
+=== 00:55:59 after: the main thread at rest (fleets-rest)
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+rest exit 0 00:57:30
+=== 00:57:30 item 5: the pass through scene 3 on the branch's build
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+pass exit 0 01:00:17
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+chain1 finished 01:00:19
+
+--- BEFORE the mending: fleets-bench.mjs AB=plan
+build f2TagRZETgPO04dIW3fLe at http://127.0.0.1:4180; 1280x720 at 1.5; the layers made at scene 2's end before the timing (the atlas written in idle time over 2081 ms)
+    p  warm: GPU med  p95  max | CPU med  p95  max
+ 0.461    3.91  5.15  5.88 |  3.50  5.00  5.80 || plan: GPU p95  4.26 with,  4.57 without; CPU p95  6.30 /  3.80
+ 0.484    3.59  3.95  4.14 |  2.70  4.50  4.90 || plan: GPU p95  4.07 with,  3.67 without; CPU p95  4.60 /  3.50
+ 0.500    3.54  3.87  3.98 |  3.90  6.60  7.80 || plan: GPU p95  4.85 with,  3.78 without; CPU p95  7.00 /  3.50
+ 0.508    3.36  4.13  4.74 |  4.30  6.10  6.60 || plan: GPU p95  4.30 with,  3.77 without; CPU p95  6.20 /  3.20
+ 0.528    3.36  3.71  3.81 |  4.60  5.90  6.30 || plan: GPU p95  3.80 with,  3.82 without; CPU p95  5.90 /  3.40
+
+--- AFTER the mending: fleets-bench.mjs AB=plan
+build 6VAUtz4h-3NhBhRkm3WVl at http://127.0.0.1:4180; 1280x720 at 1.5; the layers made at scene 2's end before the timing (the atlas written in idle time over 1965 ms)
+    p  warm: GPU med  p95  max | CPU med  p95  max
+ 0.461    3.57  4.43  4.98 |  2.80  4.20  4.60 || plan: GPU p95  4.38 with,  4.44 without; CPU p95  4.30 /  3.90
+ 0.484    3.63  3.92  3.93 |  2.10  3.60  3.90 || plan: GPU p95  3.80 with,  3.65 without; CPU p95  3.70 /  3.60
+ 0.500    3.60  3.82  3.93 |  2.80  4.50  4.60 || plan: GPU p95  4.05 with,  3.74 without; CPU p95  4.40 /  3.40
+ 0.508    3.33  3.71  4.71 |  3.60  4.20  4.40 || plan: GPU p95  3.64 with,  3.64 without; CPU p95  4.20 /  3.30
+ 0.528    3.44  3.77  4.60 |  3.50  4.30  4.50 || plan: GPU p95  3.80 with,  3.72 without; CPU p95  4.10 /  3.50
+
+--- BEFORE the mending: fleets-rest.mjs
+build f2TagRZETgPO04dIW3fLe at http://127.0.0.1:4180; 1280x720 at 1.5, quality 0; the page's own frames at rest, 90 a point after the drawings settle, 3 sweeps; the limits (tests/e2e/chart-frames.spec.ts, scene 2's hold): main thread p95 under 8 ms, no frame over 25 ms, the intervals' p95 under 20 ms
+
+sweep 1
+  screen | frames | interval med  p95  max late | main med  p95  max | chart GPU (frame window) med p95 | long tasks | where the page drew (screens)
+   8.300 |     95 |  16.70 17.00 17.00    0 | 3.80 5.80 6.90 | 4.95 6.24 | 0 | 8.30
+   8.720 |     95 |  16.70 16.90 17.40    0 | 4.10 5.60 5.80 | 4.49 5.94 | 0 | 8.72
+   9.000 |     95 |  16.70 17.00 17.10    0 | 5.40 6.80 7.30 | 4.43 5.86 | 0 | 9.00
+   9.150 |     95 |  16.70 17.00 17.30    0 | 5.60 6.70 7.30 | 4.46 5.91 | 0 | 9.15
+   9.500 |     94 |  16.70 17.00 17.10    0 | 4.90 6.90 7.50 | 4.41 5.91 | 0 | 9.50
+
+sweep 2
+  screen | frames | interval med  p95  max late | main med  p95  max | chart GPU (frame window) med p95 | long tasks | where the page drew (screens)
+   8.300 |     95 |  16.70 17.10 17.40    0 | 5.30 6.30 6.50 | 4.32 7.14 | 0 | 8.30
+   8.720 |     95 |  16.70 17.00 17.20    0 | 4.60 5.60 6.00 | 4.40 5.55 | 0 | 8.72
+   9.000 |     95 |  16.70 17.00 17.50    0 | 5.60 7.00 7.30 | 4.42 5.99 | 0 | 9.00
+   9.150 |     95 |  16.70 17.00 17.20    0 | 5.70 7.10 7.20 | 4.35 6.07 | 0 | 9.15
+   9.500 |     95 |  16.70 17.00 17.30    0 | 5.20 6.50 6.80 | 4.41 5.51 | 0 | 9.50
+
+sweep 3
+  screen | frames | interval med  p95  max late | main med  p95  max | chart GPU (frame window) med p95 | long tasks | where the page drew (screens)
+   8.300 |     96 |  16.70 17.00 17.20    0 | 4.60 6.30 6.50 | 4.29 5.34 | 0 | 8.30
+   8.720 |     94 |  16.70 17.00 17.20    0 | 4.80 5.70 5.90 | 4.44 5.50 | 0 | 8.72
+   9.000 |     95 |  16.70 17.00 17.30    0 | 5.80 6.90 7.30 | 4.30 5.22 | 0 | 9.00
+   9.150 |     95 |  16.70 17.00 17.30    0 | 5.50 6.90 7.30 | 4.58 5.19 | 0 | 9.15
+   9.500 |     96 |  16.70 17.00 17.10    0 | 4.50 6.80 7.30 | 4.68 5.47 | 0 | 9.50
+
+by point, the best sweep (the least main thread p95, the test's method) and the worst:
+   8.300: best main p95 5.80 ms (max 6.90), late 0, intervals p95 17.00; worst sweep main p95 6.30 (max 6.50), late 0; long tasks in all sweeps 0
+   8.720: best main p95 5.60 ms (max 5.80), late 0, intervals p95 16.90; worst sweep main p95 5.70 (max 5.90), late 0; long tasks in all sweeps 0
+   9.000: best main p95 6.80 ms (max 7.30), late 0, intervals p95 17.00; worst sweep main p95 7.00 (max 7.30), late 0; long tasks in all sweeps 0
+   9.150: best main p95 6.70 ms (max 7.30), late 0, intervals p95 17.00; worst sweep main p95 7.10 (max 7.20), late 0; long tasks in all sweeps 0
+   9.500: best main p95 6.50 ms (max 6.80), late 0, intervals p95 17.00; worst sweep main p95 6.90 (max 7.50), late 0; long tasks in all sweeps 0
+
+all 15 readings: main thread p95 at most 7.10 ms (the best sweeps' most 6.80), frames over 25 ms 0, long tasks 0
+passed
+
+--- AFTER the mending: fleets-rest.mjs
+build 6VAUtz4h-3NhBhRkm3WVl at http://127.0.0.1:4180; 1280x720 at 1.5, quality 0; the page's own frames at rest, 90 a point after the drawings settle, 3 sweeps; the limits (tests/e2e/chart-frames.spec.ts, scene 2's hold): main thread p95 under 8 ms, no frame over 25 ms, the intervals' p95 under 20 ms
+
+sweep 1
+  screen | frames | interval med  p95  max late | main med  p95  max | chart GPU (frame window) med p95 | long tasks | where the page drew (screens)
+   8.300 |     96 |  16.70 16.80 16.90    0 | 2.80 4.30 5.00 | 4.84 8.84 | 0 | 8.30
+   8.720 |     95 |  16.70 17.00 17.10    0 | 3.90 4.60 5.10 | 4.53 6.68 | 0 | 8.72
+   9.000 |     95 |  16.70 17.00 17.10    0 | 4.10 5.20 5.50 | 4.63 7.67 | 0 | 9.00
+   9.150 |     95 |  16.70 17.00 17.30    0 | 3.90 5.00 5.40 | 4.48 8.92 | 0 | 9.15
+   9.500 |     94 |  16.70 17.00 17.10    0 | 4.30 5.30 5.50 | 4.62 6.73 | 0 | 9.50
+
+sweep 2
+  screen | frames | interval med  p95  max late | main med  p95  max | chart GPU (frame window) med p95 | long tasks | where the page drew (screens)
+   8.300 |     95 |  16.70 17.00 17.20    0 | 4.00 4.90 5.60 | 4.48 6.93 | 0 | 8.30
+   8.720 |     93 |  16.70 16.90 17.00    0 | 3.00 4.40 4.80 | 4.66 8.14 | 0 | 8.72
+   9.000 |     95 |  16.70 16.90 17.10    0 | 4.20 5.40 5.80 | 4.55 5.56 | 0 | 9.00
+   9.150 |     94 |  16.70 17.00 17.10    0 | 4.60 5.20 5.30 | 4.38 5.63 | 0 | 9.15
+   9.500 |     95 |  16.70 16.80 16.90    0 | 2.90 5.20 5.50 | 5.04 6.42 | 0 | 9.50
+
+sweep 3
+  screen | frames | interval med  p95  max late | main med  p95  max | chart GPU (frame window) med p95 | long tasks | where the page drew (screens)
+   8.300 |     96 |  16.70 17.20 17.50    0 | 4.20 5.00 5.10 | 4.47 5.99 | 0 | 8.30
+   8.720 |     94 |  16.70 16.80 17.20    0 | 3.40 4.50 4.90 | 4.79 6.61 | 0 | 8.72
+   9.000 |     94 |  16.70 17.10 17.50    0 | 4.20 5.40 5.50 | 4.60 6.16 | 0 | 9.00
+   9.150 |     94 |  16.70 16.90 17.20    0 | 4.20 5.20 5.70 | 4.73 5.51 | 0 | 9.15
+   9.500 |     94 |  16.70 17.00 17.30    0 | 4.20 5.20 5.90 | 4.61 5.75 | 0 | 9.50
+
+by point, the best sweep (the least main thread p95, the test's method) and the worst:
+   8.300: best main p95 4.30 ms (max 5.00), late 0, intervals p95 16.80; worst sweep main p95 5.00 (max 5.10), late 0; long tasks in all sweeps 0
+   8.720: best main p95 4.40 ms (max 4.80), late 0, intervals p95 16.90; worst sweep main p95 4.60 (max 5.10), late 0; long tasks in all sweeps 0
+   9.000: best main p95 5.20 ms (max 5.50), late 0, intervals p95 17.00; worst sweep main p95 5.40 (max 5.80), late 0; long tasks in all sweeps 0
+   9.150: best main p95 5.00 ms (max 5.40), late 0, intervals p95 17.00; worst sweep main p95 5.20 (max 5.30), late 0; long tasks in all sweeps 0
+   9.500: best main p95 5.20 ms (max 5.50), late 0, intervals p95 16.80; worst sweep main p95 5.30 (max 5.50), late 0; long tasks in all sweeps 0
+
+all 15 readings: main thread p95 at most 5.40 ms (the best sweeps' most 5.20), frames over 25 ms 0, long tasks 0
+passed
+
+--- item 5, the pass through scene 3 whole on the branch's build
+build 6VAUtz4h-3NhBhRkm3WVl at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0; headless Chromium: a late frame is a tick over 25 ms after the last by the page's own clock, not by a screen's refresh
+
+scroll: the wheel through Lenis from p -0.03 to 0.99 (18.36 screens) and back
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished by what is drawn (ship-frames drawn under what the layer meant), yields, handovers in/out, jerks of place (over 0.1 of her height) / of size (over 0.05) (the largest of each; the largest size jerk in device px)
+    300 fwd |   2739 | 16.70 16.80 17.30   0 | 2.40 4.10 8.40 | 6.13 9.33 22.55 | 0 0.00 | 0.00 || 0 (0), 261, 275/267, 0/0 (0.008, 0.019; 0.0 px), over 116 px drawn at least 0.97 of her own (0 of 1620 ship-frames under 0.9); 44.1 s, asked 300 px/s, measured 299 px/s (99.7 % of 13219 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 2679 (worker mean 11.8 ms), uploads 2679 (mean 0.03 ms; the longest since the page loaded 0.50 ms), evicted 2105, refused for want of a cell 0, dropped for the plan for want of room 0
+     the paths by these frames: a ship's step over the sea is at most 60.2 m a frame and changes by at most 7.24 m in a frame (san-francisco-de-asis), of which the path's own bend, the scroll's changes of speed taken out, 7.29 m (0.121 of a hull's length; san-francisco-de-asis); her turn is at most 13.5 deg a frame and changes by at most 2.32 deg in a frame (rayo), the path's own 2.23 deg (neptuno)
+     the workers: 2679 drawings asked for and drawn in the pass (61 a second; a drawing 11.8 ms of a worker); at most 171 waiting or being drawn at once; some waiting in 1366 of 2567 frames, the longest run 364 frames (6067 ms); ships large enough for a drawing (40 device px) shown as their glyph alone: 15 of 5738 ship-frames, the longest 2 frames (33 ms)
+     the atlas's cells by size (48/96/192/432 px): the most in use since the page loaded 408/96/48/18; given up in this pass 558/790/473/284; refused for want of a cell 0/0/0/0
+     the GPU timer answered for 1370 of 1370 frames
+     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median 6.13, p95 9.33, most 22.55 ms; the frame's own drawing alone median 5.49, p95 8.06, most 11.75 ms (1369 frames)
+     by half a screen, GPU median/most | main thread most, ms: -1.0: 11.1/22.6 | 5.30, -0.5: 8.3/10.6 | 4.00, 0.0: 0.5/8.5 | 3.30, 0.5: 8.3/12.6 | 4.80, 1.0: 8.1/11.6 | 5.00, 1.5: 7.4/11.5 | 4.10, 2.0: 6.4/10.5 | 4.30, 2.5: 6.5/9.3 | 5.00, 3.0: 5.0/7.8 | 3.50, 3.5: 5.2/7.1 | 3.60, 4.0: 4.8/7.7 | 4.00, 4.5: 5.3/8.2 | 3.70, 5.0: 5.7/8.9 | 4.00, 5.5: 7.4/10.1 | 3.80, 6.0: 7.6/9.5 | 4.60, 6.5: 6.9/9.4 | 3.80, 7.0: 5.8/9.1 | 3.90, 7.5: 5.9/8.4 | 5.30, 8.0: 6.1/9.4 | 5.50, 8.5: 5.0/10.2 | 5.40, 9.0: 5.1/9.1 | 6.30, 9.5: 6.8/9.5 | 5.70, 10.0: 5.7/8.0 | 3.80, 10.5: 5.4/8.7 | 3.20, 11.0: 5.4/8.0 | 3.30, 11.5: 5.1/7.8 | 3.30, 12.0: 6.0/9.1 | 3.70, 12.5: 6.5/9.6 | 3.40, 13.0: 6.1/12.8 | 2.80, 13.5: 6.5/11.6 | 2.80, 14.0: 5.9/8.6 | 2.90, 14.5: 6.6/9.8 | 3.30, 15.0: 7.3/13.1 | 4.30, 15.5: 7.6/12.4 | 3.80, 16.0: 7.0/9.3 | 3.30, 16.5: 6.3/8.5 | 3.50, 17.0: 5.1/8.1 | 3.80, 17.5: 5.5/7.3 | 3.30
+     as glyphs, by ship (frames of her large ones, her longest run, between screens, her truck device px): bucentaure 2/136 (2; 16.98-16.99; 46-48), algesiras 2/74 (2; 15.38-15.39; 41-42), dreadnought 1/74 (1; 5.52-5.52; 41-41), fougueux 1/58 (1; 15.02-15.02; 45-45), santisima-trinidad 1/197 (1; 16.98-16.98; 54-54), heros 1/230 (1; 16.98-16.98; 51-51), rayo 1/18 (1; 16.98-16.98; 56-56), san-agustin 1/129 (1; 16.98-16.98; 53-53), principe-de-asturias 1/27 (1; 15.40-15.40; 41-41), achille-fr 1/70 (1; 15.41-15.41; 41-41), argonaute 1/71 (1; 15.40-15.40; 41-41), swiftsure-fr 1/69 (1; 15.38-15.38; 40-40), rhin 1/16 (1; 14.99-14.99; 41-41)
+     as glyphs, by half a screen (glyph/large ship-frames): 5.5: 1/23, 14.5: 1/451, 15.0: 7/450, 16.5: 6/81
+    300 back|   2743 | 16.70 16.90 17.30   0 | 2.60 4.40 6.10 | 5.60 13.05 17.20 | 0 0.00 | 0.00 || 0 (0), 278, 270/278, 0/0 (0.003, 0.029; 0.0 px), over 116 px drawn at least 0.99 of her own (0 of 1616 ship-frames under 0.9); 44.2 s, asked 300 px/s, measured 298 px/s (99.7 % of 13219 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 2096 (worker mean 12.5 ms), uploads 2096 (mean 0.04 ms; the longest since the page loaded 0.50 ms), evicted 2094, refused for want of a cell 0, dropped for the plan for want of room 0
+     the paths by these frames: a ship's step over the sea is at most 62.7 m a frame and changes by at most 9.42 m in a frame (africa), of which the path's own bend, the scroll's changes of speed taken out, 7.63 m (0.127 of a hull's length; san-francisco-de-asis); her turn is at most 13.9 deg a frame and changes by at most 2.30 deg in a frame (neptuno), the path's own 2.18 deg (neptuno)
+     the workers: 2096 drawings asked for and drawn in the pass (47 a second; a drawing 12.5 ms of a worker); at most 214 waiting or being drawn at once; some waiting in 1147 of 2499 frames, the longest run 201 frames (3350 ms); ships large enough for a drawing (40 device px) shown as their glyph alone: 14 of 5395 ship-frames, the longest 3 frames (50 ms)
+     the atlas's cells by size (48/96/192/432 px): the most in use since the page loaded 408/96/48/18; given up in this pass 569/760/437/328; refused for want of a cell 0/0/0/0
+     the GPU timer answered for 1372 of 1372 frames
+     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median 5.60, p95 13.05, most 17.20 ms; the frame's own drawing alone median 4.86, p95 6.89, most 9.61 ms (1371 frames)
+     by half a screen, GPU median/most | main thread most, ms: -1.0: 8.0/17.2 | 4.40, -0.5: 7.7/12.8 | 4.50, 0.0: 0.0/7.7 | 2.40, 0.5: 7.6/14.9 | 3.60, 1.0: 7.0/14.3 | 4.40, 1.5: 7.0/15.2 | 3.90, 2.0: 6.2/14.1 | 4.30, 2.5: 5.3/12.7 | 4.60, 3.0: 4.6/6.0 | 3.30, 3.5: 4.8/12.4 | 3.70, 4.0: 4.9/12.8 | 3.80, 4.5: 4.9/12.8 | 3.90, 5.0: 5.3/13.2 | 3.60, 5.5: 6.5/13.6 | 3.70, 6.0: 6.6/14.6 | 3.90, 6.5: 6.2/14.7 | 4.30, 7.0: 5.1/6.6 | 4.80, 7.5: 5.0/12.1 | 5.30, 8.0: 4.9/13.0 | 5.50, 8.5: 5.3/13.0 | 5.70, 9.0: 5.1/13.1 | 6.10, 9.5: 6.2/12.9 | 4.20, 10.0: 4.9/13.5 | 4.50, 10.5: 4.8/13.3 | 3.60, 11.0: 4.9/13.8 | 3.50, 11.5: 6.1/14.7 | 3.00, 12.0: 5.5/14.2 | 3.40, 12.5: 5.5/14.4 | 3.60, 13.0: 5.5/15.4 | 3.40, 13.5: 4.9/14.4 | 3.70, 14.0: 6.2/15.4 | 3.50, 14.5: 6.6/14.2 | 3.00, 15.0: 6.1/7.8 | 3.10, 15.5: 6.0/14.3 | 3.30, 16.0: 6.3/15.9 | 3.20, 16.5: 5.5/15.1 | 4.20, 17.0: 4.9/13.8 | 3.90, 17.5: 5.0/14.6 | 4.30
+     as glyphs, by ship (frames of her large ones, her longest run, between screens, her truck device px): ajax 3/38 (3; 13.32-13.33; 41-42), fougueux 2/58 (2; 16.47-16.48; 41-45), santa-ana 2/89 (2; 16.48-16.49; 42-45), san-leandro 2/122 (2; 16.48-16.49; 49-54), leviathan 1/83 (1; 13.34-13.34; 75-75), britannia 1/109 (1; 13.33-13.33; 52-52), san-justo 1/116 (1; 16.48-16.48; 73-73), euryalus 1/240 (1; 13.34-13.34; 76-76), rhin 1/16 (1; 16.47-16.47; 41-41)
+     as glyphs, by half a screen (glyph/large ship-frames): 13.0: 6/234, 16.0: 8/430
+    800 fwd |   1085 | 16.70 16.80 17.10   0 | 2.30 4.00 5.70 | 6.37 9.17 16.52 | 0 0.00 | 0.00 || 0 (0), 244, 211/203, 0/0 (0.004, 0.027; 0.0 px), over 116 px drawn at least 0.68 of her own (28 of 605 ship-frames under 0.9); 16.6 s, asked 800 px/s, measured 790 px/s (99.1 % of 13219 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 1367 (worker mean 11.7 ms), uploads 1367 (mean 0.03 ms; the longest since the page loaded 0.50 ms), evicted 1363, refused for want of a cell 0, dropped for the plan for want of room 0
+     the paths by these frames: a ship's step over the sea is at most 156.1 m a frame and changes by at most 42.31 m in a frame (san-francisco-de-asis), of which the path's own bend, the scroll's changes of speed taken out, 40.40 m (0.673 of a hull's length; san-francisco-de-asis); her turn is at most 35.6 deg a frame and changes by at most 12.75 deg in a frame (neptuno), the path's own 12.18 deg (neptuno)
+     the workers: 1367 drawings asked for and drawn in the pass (82 a second; a drawing 11.7 ms of a worker); at most 225 waiting or being drawn at once; some waiting in 571 of 1010 frames, the longest run 235 frames (3917 ms); ships large enough for a drawing (40 device px) shown as their glyph alone: 43 of 2373 ship-frames, the longest 3 frames (50 ms)
+     the atlas's cells by size (48/96/192/432 px): the most in use since the page loaded 408/96/48/18; given up in this pass 480/466/268/149; refused for want of a cell 0/0/0/0
+     the GPU timer answered for 543 of 543 frames
+     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median 6.37, p95 9.17, most 16.52 ms; the frame's own drawing alone median 5.78, p95 8.11, most 11.67 ms (542 frames)
+     by half a screen, GPU median/most | main thread most, ms: -1.0: 11.7/16.5 | 4.10, -0.5: 9.2/11.1 | 3.30, 0.0: 0.8/8.5 | 2.50, 0.5: 6.7/10.0 | 3.20, 1.0: 7.8/9.6 | 4.50, 1.5: 8.3/9.9 | 3.50, 2.0: 6.7/8.7 | 2.80, 2.5: 6.6/8.4 | 3.90, 3.0: 5.2/6.9 | 2.80, 3.5: 5.8/7.7 | 3.00, 4.0: 5.4/8.0 | 3.30, 4.5: 5.2/6.5 | 2.90, 5.0: 6.6/9.2 | 3.10, 5.5: 7.2/9.2 | 3.80, 6.0: 7.6/10.5 | 4.30, 6.5: 6.9/8.1 | 3.80, 7.0: 6.1/8.3 | 3.90, 7.5: 5.5/8.6 | 4.70, 8.0: 6.3/9.2 | 5.70, 8.5: 5.3/8.7 | 4.70, 9.0: 7.1/8.7 | 5.30, 9.5: 7.6/12.9 | 5.40, 10.0: 5.7/7.6 | 3.30, 10.5: 6.1/7.4 | 2.90, 11.0: 6.5/8.5 | 2.80, 11.5: 5.9/8.1 | 2.60, 12.0: 7.3/11.1 | 3.10, 12.5: 7.2/9.5 | 4.20, 13.0: 5.6/7.1 | 2.40, 13.5: 5.7/8.9 | 3.10, 14.0: 5.8/7.6 | 2.80, 14.5: 5.6/7.5 | 2.40, 15.0: 6.5/8.5 | 2.80, 15.5: 7.6/10.8 | 2.90, 16.0: 7.1/9.1 | 2.80, 16.5: 7.2/9.7 | 3.20, 17.0: 6.3/8.1 | 3.10, 17.5: 5.9/8.7 | 3.80
+     as glyphs, by ship (frames of her large ones, her longest run, between screens, her truck device px): indomptable 3/28 (3; 17.05-17.08; 40-45), bucentaure 3/52 (3; 17.05-17.08; 41-45), heros 3/86 (3; 17.05-17.08; 42-48), san-agustin 3/48 (3; 17.05-17.08; 43-49), santisima-trinidad 2/74 (2; 17.05-17.07; 48-51), santa-ana 2/34 (2; 15.10-15.12; 41-45), rayo 2/6 (2; 17.05-17.07; 50-53), neptuno 2/6 (2; 17.05-17.07; 50-54), monarca 2/14 (1; 15.40-16.29; 42-45), san-francisco-de-asis 2/86 (2; 17.05-17.07; 52-56), san-justo 2/45 (1; 15.06-17.08; 43-71), argonaute 2/27 (1; 15.45-16.25; 40-41), leviathan 1/31 (1; 11.71-11.71; 41-41), britannia 1/42 (1; 11.77-11.77; 40-40), and 13 more
+     as glyphs, by half a screen (glyph/large ship-frames): 5.0: 1/37, 5.5: 3/12, 11.5: 3/138, 13.5: 1/40, 15.0: 8/174, 16.0: 6/131, 17.0: 21/40
+    800 back|   1086 | 16.70 16.80 17.20   0 | 2.40 3.90 5.60 | 6.63 11.88 19.56 | 0 0.00 | 0.00 || 0 (0), 232, 207/215, 0/0 (0.009, 0.029; 0.0 px), over 116 px drawn at least 0.91 of her own (0 of 600 ship-frames under 0.9); 16.6 s, asked 800 px/s, measured 790 px/s (99.1 % of 13219 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 1332 (worker mean 12.5 ms), uploads 1332 (mean 0.04 ms; the longest since the page loaded 0.50 ms), evicted 1330, refused for want of a cell 0, dropped for the plan for want of room 0
+     the paths by these frames: a ship's step over the sea is at most 156.6 m a frame and changes by at most 45.47 m in a frame (san-francisco-de-asis), of which the path's own bend, the scroll's changes of speed taken out, 40.12 m (0.669 of a hull's length; san-francisco-de-asis); her turn is at most 35.4 deg a frame and changes by at most 11.94 deg in a frame (duguay-trouin), the path's own 12.67 deg (neptuno)
+     the workers: 1332 drawings asked for and drawn in the pass (80 a second; a drawing 12.5 ms of a worker); at most 288 waiting or being drawn at once; some waiting in 593 of 946 frames, the longest run 240 frames (4000 ms); ships large enough for a drawing (40 device px) shown as their glyph alone: 27 of 2057 ship-frames, the longest 4 frames (67 ms)
+     the atlas's cells by size (48/96/192/432 px): the most in use since the page loaded 408/96/48/18; given up in this pass 455/444/270/161; refused for want of a cell 0/0/0/0
+     the GPU timer answered for 543 of 543 frames
+     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median 6.63, p95 11.88, most 19.56 ms; the frame's own drawing alone median 5.78, p95 9.04, most 14.30 ms (543 frames)
+     by half a screen, GPU median/most | main thread most, ms: -1.0: 9.8/19.6 | 5.00, -0.5: 8.4/11.0 | 3.80, 0.0: 0.3/1.8 | 1.50, 0.5: 8.0/9.5 | 3.70, 1.0: 7.7/10.7 | 3.80, 1.5: 7.0/8.2 | 3.40, 2.0: 6.2/8.8 | 3.40, 2.5: 6.8/9.3 | 3.20, 3.0: 6.5/7.9 | 3.10, 3.5: 6.0/7.3 | 2.70, 4.0: 6.0/7.1 | 2.80, 4.5: 6.8/9.1 | 3.40, 5.0: 7.0/11.1 | 3.70, 5.5: 8.2/10.2 | 3.50, 6.0: 7.3/8.6 | 4.40, 6.5: 6.3/8.2 | 3.80, 7.0: 5.5/8.4 | 3.60, 7.5: 5.4/7.0 | 3.40, 8.0: 4.9/7.6 | 4.80, 8.5: 4.7/7.6 | 4.90, 9.0: 5.5/8.3 | 5.60, 9.5: 6.2/9.6 | 3.90, 10.0: 7.2/10.7 | 3.70, 10.5: 12.0/14.2 | 3.80, 11.0: 7.3/15.0 | 3.90, 11.5: 8.2/13.1 | 4.60, 12.0: 7.6/10.0 | 3.20, 12.5: 7.2/9.4 | 3.10, 13.0: 6.6/7.5 | 2.90, 13.5: 5.7/7.6 | 2.70, 14.0: 5.7/8.2 | 3.00, 14.5: 5.8/8.3 | 3.00, 15.0: 6.8/12.9 | 3.10, 15.5: 7.5/9.5 | 3.00, 16.0: 5.6/8.0 | 3.10, 16.5: 5.5/7.4 | 2.90, 17.0: 6.2/7.5 | 3.40, 17.5: 5.9/8.1 | 3.00
+     as glyphs, by ship (frames of her large ones, her longest run, between screens, her truck device px): ajax 4/15 (4; 13.22-13.28; 41-42), fougueux 3/21 (2; 16.37-16.43; 41-44), santa-ana 3/35 (3; 16.39-16.43; 41-47), britannia 2/41 (2; 13.26-13.28; 52-53), san-justo 2/44 (2; 16.41-16.43; 61-71), san-leandro 2/45 (2; 16.41-16.43; 46-49), san-ildefonso 2/25 (2; 15.26-15.28; 41-46), furet 2/10 (2; 14.83-14.85; 48-52), indomptable 1/27 (1; 16.41-16.41; 89-89), monarca 1/14 (1; 15.22-15.22; 42-42), san-francisco-de-asis 1/86 (1; 14.59-14.59; 381-381), achille-fr 1/27 (1; 15.30-15.30; 42-42), argonaute 1/28 (1; 15.28-15.28; 40-40), swiftsure-fr 1/27 (1; 15.26-15.26; 40-40), and 1 more
+     as glyphs, by half a screen (glyph/large ship-frames): 13.0: 6/79, 14.0: 1/208, 14.5: 3/169, 15.0: 6/141, 16.0: 11/159
+
+drawings counted at 4 steps: every one drawn is on the GPU, waiting for its upload or cleared by the measurement

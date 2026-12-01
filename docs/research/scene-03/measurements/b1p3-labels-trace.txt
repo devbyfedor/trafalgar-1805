@@ -1,0 +1,59 @@
+Session 68 (B1 part 3): item 8, a deterministic check beside A5's way: the fleets' labels' every decision frame by frame on a held clock (a local aid, .claude/b1p3/labels-trace.mjs: scene 2's whole scroll at a reader's 300 px/s by window.__road.labels(p), the labels' clock at a sixtieth of a second a frame as label-flicker.mjs, and with SCENE3=1 the plan's beat 7.6 to 9.8 at 300 px/s and back at 800 by __fleets.frameAt with the names' clock held too; each frame one JSON line: every place each label read with its room and every factor of it, HeadLabels.explain, rounded as it rounds them, rooms to 0.001 and outlines to 0.1 px; every drawing as drawn, routeLabels(false); the plan's names, planNames()), on the branch's build twice, on main's build (scene 2) and on the build of 7f3dc39, the code before the mending; two traces held against each other line for line (--compare; ONLY=road for scene 2 alone); 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop; nothing else run during the chains); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- what a trace holds (the branch's take A)
+scene 2: 5098 frames, 3145 with a label drawn; 265370 places read; 5643 drawings; 0 name drawings; labels fleet-british, fleet-combined, villeneuve, nelson, orde, calder
+the plan: 436 frames, 353 with a label drawn; 34209 places read; 538 drawings; 264 name drawings; labels fleet-british, fleet-combined
+
+--- the chain's log, with the comparisons at its end (.claude/b1p3/out/trace/log.txt)
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+=== 02:01:03 the branch, take A
+OK: http://127.0.0.1:4180 serves build 0ylEystdRM33Cy5pORWCm, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+0ylEystdRM33Cy5pORWCm: 5534 frames into .claude/b1p3/out/trace/branch-a.ndjson.gz
+trace branch-a exit 0 02:01:44
+OK: http://127.0.0.1:4180 serves build 0ylEystdRM33Cy5pORWCm, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:01:45 checkout main
+4f2763e Session 65 (A6): progress, where we stopped (about 17:30, some 45 of 120 minutes): stage A merged into main (c290294) and approved by owner; how to look at the scene's end on main
+build main exit 0 02:01:53
+build stamp: 3XGkH3WW6y3Nru9YHFQLL from 4f2763e, source 399679f4ffe7, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build 3XGkH3WW6y3Nru9YHFQLL, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+3XGkH3WW6y3Nru9YHFQLL: 5098 frames into .claude/b1p3/out/trace/main.ndjson.gz
+trace main exit 0 02:02:11
+OK: http://127.0.0.1:4180 serves build 3XGkH3WW6y3Nru9YHFQLL, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:02:12 checkout 7f3dc39 (before the mending)
+build before exit 0 02:02:21
+build stamp: u-BR7uSfCv7dbLgWCpyPn from 7f3dc39, source 29c16d2a094a, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build u-BR7uSfCv7dbLgWCpyPn, made from 7f3dc39 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+u-BR7uSfCv7dbLgWCpyPn: 5534 frames into .claude/b1p3/out/trace/before.ndjson.gz
+trace before exit 0 02:03:02
+OK: http://127.0.0.1:4180 serves build u-BR7uSfCv7dbLgWCpyPn, made from 7f3dc39 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:03:03 back to the branch
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+build branch exit 0 02:03:11
+build stamp: XZ6XboRQ4YSsrT4ms6B55 from 82b8483, source 76bc613abf36, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build XZ6XboRQ4YSsrT4ms6B55, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:03:12 the branch, take B
+XZ6XboRQ4YSsrT4ms6B55: 5534 frames into .claude/b1p3/out/trace/branch-b.ndjson.gz
+trace branch-b exit 0 02:03:52
+OK: http://127.0.0.1:4180 serves build XZ6XboRQ4YSsrT4ms6B55, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:03:53 the comparisons
+--- branch-a against branch-b (all)
+a: {"build":"0ylEystdRM33Cy5pORWCm","viewport":"1280x720@1.5"}
+b: {"build":"XZ6XboRQ4YSsrT4ms6B55","viewport":"1280x720@1.5"}
+5534 frames (scene 2 5098, the plan 436): 0 differ
+compare exit 0
+--- before against branch-a (all)
+a: {"build":"u-BR7uSfCv7dbLgWCpyPn","viewport":"1280x720@1.5"}
+b: {"build":"0ylEystdRM33Cy5pORWCm","viewport":"1280x720@1.5"}
+5534 frames (scene 2 5098, the plan 436): 0 differ
+compare exit 0
+--- main against branch-a (scene 2)
+a: {"build":"3XGkH3WW6y3Nru9YHFQLL","viewport":"1280x720@1.5"}
+b: {"build":"0ylEystdRM33Cy5pORWCm","viewport":"1280x720@1.5"}
+5098 frames (scene 2 5098): 0 differ
+compare exit 0
+--- main against before (scene 2)
+a: {"build":"3XGkH3WW6y3Nru9YHFQLL","viewport":"1280x720@1.5"}
+b: {"build":"u-BR7uSfCv7dbLgWCpyPn","viewport":"1280x720@1.5"}
+5098 frames (scene 2 5098): 0 differ
+compare exit 0
+chain4 finished 02:03:55

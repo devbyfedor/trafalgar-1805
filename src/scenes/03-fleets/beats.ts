@@ -115,6 +115,66 @@ export const FLEETS_CAPTIONS = {
  */
 export const FLEETS_CARD_OUT = [17.45, 17.75] as const;
 
+/**
+ * The plan in ink (stage B, B1; `plan/PlanInk.ts`), by the scroll's screen,
+ * while the clock stands at 10.30 (the plan's beat) and the camera all but
+ * rests: the pen draws the line along the allied crescent from its rear to
+ * its van, then Collingwood's arrow and Nelson's, each from its column's
+ * head, each arrow's head (two strokes) after its shaft and its admiral's
+ * name after that; the whole stands until the review begins, and goes out
+ * as it does (the ships get under way again: the ink is gone before a
+ * column's head comes up to her arrow's foot).
+ *
+ * `fleet`: the British fleet's own label ("Nelson, 27 sail") gives way
+ * between these two screens, before Nelson's name comes in at his arrow, so
+ * no name stands twice in a frame (the owner's rule of 27 November 2026);
+ * the combined fleet's label stays.
+ */
+export const PLAN_INK = {
+  line: [8.12, 8.5],
+  collingwood: [8.5, 8.8],
+  nelson: [8.64, 8.94],
+  /** An arrow's head is drawn over this many screens after its shaft. */
+  head: 0.05,
+  names: {
+    collingwood: [8.8, 8.94],
+    nelson: [8.94, 9.08],
+  },
+  out: [FLEETS_BEATS.plan[1], FLEETS_BEATS.plan[1] + 0.2],
+  fleet: [8.5, 8.66],
+} as const;
+
+/**
+ * The ships' names on the chart (stage B, B2; `names/ShipNames.ts`), by the
+ * scroll's screen: in the review's beat alone (the owner's decision 1 of 28
+ * November 2026). They come in on the camera's way down to the lee
+ * column's tail, once the plan's ink and names and the fleets' labels have
+ * gone (PLAN_INK.out ends at 9.6: no lettering of the plan's view stands
+ * with a ship's name), each as her ship grows large enough to be named;
+ * and they go out before the approach begins. Through a close-up's glide
+ * they give way of themselves (`ShipNames.shown`).
+ */
+export const SHIP_NAMES = {
+  in: [9.65, 9.9],
+  out: [FLEETS_BEATS.review[1] - 0.15, FLEETS_BEATS.review[1]],
+} as const;
+
+/**
+ * The ships' cards (stage B, B2 part 4): a click on a ship of the line
+ * flies to her and opens her card between these two screens, the whole of
+ * the review (the owner's decision of 28 November 2026, a departure from
+ * the brief, which had a hold over both fleets for it: the scene has none
+ * and stays 18 screens): the way down from the plan's view, both passes and
+ * both close-ups. The way down is in it because only there is every ship of
+ * the line in the frame: the passes never bring the allied van's six (the
+ * Neptuno, the Scipion, the Intrépide, the Formidable, the Duguay-Trouin,
+ * the Mont-Blanc) nor the weather column's last two (the Spartiate, the
+ * Africa) into it, and from the review's first screens, still high over
+ * both fleets, each of them can be clicked. From the approach on the ships
+ * close and the scene ends.
+ */
+export const CARD_CLICKS = FLEETS_BEATS.review;
+
 /** The screen at which the clock reads 8.00, the allied signal to wear. */
 const WEAR_SIGNAL_AT = 6;
 

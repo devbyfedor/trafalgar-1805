@@ -1,0 +1,13 @@
+Session 73 (B2 part 4): the review's two captions with the hint within their card (scripts/dev/captions-fit.mjs on the served production build, at the four sizes: the British pass's caption at screen 10.9 and the allied pass's at 14.15, each whole there; its lines as the browser breaks them against the captions' own field of the card, four lines of the caption's type; the frames hint-<size>-<caption>.png in docs/screenshots/scene-03/stage-b/fly-to/).
+
+OK: http://127.0.0.1:4180 serves build Oou6Lxm1XdDAmsIXiRrCX, made from 37b97b7 (source d50f753746f2, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 16476: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+1280x720@1.5 british at screen 10.9: met; 4 lines of 16.9 px type, the last ending 1.5 px above its field's foot (the field 98 px tall, 576 wide); its card's foot 45 px above the frame's
+1280x720@1.5 allied at screen 14.15: met; 4 lines of 16.9 px type, the last ending 1.5 px above its field's foot (the field 98 px tall, 576 wide); its card's foot 45 px above the frame's
+1920x1080@1 british at screen 10.9: met; 4 lines of 25.4 px type, the last ending 2.9 px above its field's foot (the field 147 px tall, 864 wide); its card's foot 67 px above the frame's
+1920x1080@1 allied at screen 14.15: met; 4 lines of 25.4 px type, the last ending 2.9 px above its field's foot (the field 147 px tall, 864 wide); its card's foot 67 px above the frame's
+2560x1440@1 british at screen 10.9: met; 4 lines of 27.0 px type, the last ending 2.2 px above its field's foot (the field 157 px tall, 1152 wide); its card's foot 89 px above the frame's
+2560x1440@1 allied at screen 14.15: met; 4 lines of 27.0 px type, the last ending 2.2 px above its field's foot (the field 157 px tall, 1152 wide); its card's foot 89 px above the frame's
+3440x1440@1 british at screen 10.9: met; 4 lines of 27.0 px type, the last ending 2.2 px above its field's foot (the field 157 px tall, 1152 wide); its card's foot 89 px above the frame's
+3440x1440@1 allied at screen 14.15: met; 4 lines of 27.0 px type, the last ending 2.2 px above its field's foot (the field 157 px tall, 1152 wide); its card's foot 89 px above the frame's
+captions-fit: each caption whole, with the hint at its end, within its card's field
+exit 0

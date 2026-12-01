@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { cardsItalicOnly } from "@/lib/fonts";
 import { ScrollTrigger } from "@/lib/gsap";
 import { scenes } from "@/scenes/registry";
 import { ToBeContinued } from "@/scenes/ToBeContinued";
@@ -24,11 +25,16 @@ export function Experience() {
     const refresh = () => {
       if (!cancelled) ScrollTrigger.refresh();
     };
+    // (Not for the cards' italic alone, which scene 3 asks for seconds
+    // after the first paint and which no pin's layout takes: `cardsItalicOnly`.)
+    const onFonts = (event: Event) => {
+      if (!cardsItalicOnly(event)) refresh();
+    };
     document.fonts?.ready.then(refresh);
-    document.fonts?.addEventListener("loadingdone", refresh);
+    document.fonts?.addEventListener("loadingdone", onFonts);
     return () => {
       cancelled = true;
-      document.fonts?.removeEventListener("loadingdone", refresh);
+      document.fonts?.removeEventListener("loadingdone", onFonts);
     };
   }, []);
 

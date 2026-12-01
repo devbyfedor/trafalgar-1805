@@ -1,0 +1,10 @@
+B5's night: every decision of the label engine over the whole of scene 2, frame by frame on a held clock, against main's (scripts/dev/labels-trace.mjs at 1280x720 at 1.5: each place's room and every factor of it, every drawing as drawn; a reader's 300 px/s, the labels' clock a sixtieth of a second a frame): 0 frames differ. (main's part not run tonight: --no-control; main's data as the night kept it); on the production build I7HGWAhsVHe_pX69yRttg of 71512d7 ((source db61e7e0c80c, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/b5-out/night.log); 2026-12-01.
+
+--- main against the branch
+main: X30shEs9fgq8DZL6pYXl5: 5098 frames into D:\dev\trafalgar-1805\.claude\night\b5-out\main\trace-main.ndjson.gz
+the branch (exit 0): I7HGWAhsVHe_pX69yRttg: 5098 frames into d:\dev\trafalgar-1805\.claude\night\b5-out\trace-branch.ndjson.gz
+
+--- labels-trace.mjs --compare (ONLY=road), exit 0
+a: {"build":"X30shEs9fgq8DZL6pYXl5","viewport":"1280x720@1.5"}
+b: {"build":"I7HGWAhsVHe_pX69yRttg","viewport":"1280x720@1.5"}
+5098 frames (scene 2 5098): 0 differ

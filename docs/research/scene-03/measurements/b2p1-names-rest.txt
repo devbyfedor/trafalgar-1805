@@ -1,0 +1,109 @@
+Session 69 (B2 part 1): the ships' names at rest (scripts/dev/names-check.mjs rest: screens 9.4 to 16.4 every 0.02, 351 frames a run, each as it settles, the names' clock run out; every name that shows at 0.05 or more against every vessel's box as the names' own rule boxes her, every other name and the scene's text boxes, a gap of 0 or less one thing lying on another; and the ships named readably in one settled frame at least, as the pass reads it), the four sizes, the three variants; on the build 7-F98O88j63dUkYSrGLp2 of 42da5ee (source 575590f1d6aa); 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- the scene's own (lying on the chart, its line east as all the chart's lettering; the page as it is), 1280x720 at 1.5
+7-F98O88j63dUkYSrGLp2 chart 1280x720 at 1.5, rest: 351 frames (screens 9.4 to 16.4), a name in 131, the most at once 6 (at 11.74)
+  a name and a name            least gap 8.1 px at 12.000 (Conqueror 0.99 / Leviathan 0.99)
+  a name and a ship            least gap 8.3 px at 11.680 (Neptune / temeraire)
+  a name and the scene's text  least gap 89.5 px at 13.360 (Britannia / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 255 name-frames (the 5th centile / the median / the 95th): the letters' lean 36 / 81 / 85 degrees (readable to 20), the line's slope 1 / 4 / 165 degrees (to 20), the height shown 0.52 / 0.74 / 1.06 of the letters' own (from 0.5)
+at rest: 5 of 60 ships named readably in a settled frame at least; never: victory, conqueror, leviathan, britannia, ajax, agamemnon, spartiate, africa, royal-sovereign, belleisle, mars, tonnant, bellerophon, colossus, achille-gb, dreadnought, polyphemus, revenge, swiftsure-gb, defiance, thunderer, defence, neptuno, scipion, intrepide, formidable, rayo, duguay-trouin, mont-blanc, san-francisco-de-asis, san-agustin, heros, santisima-trinidad, bucentaure, neptune-fr, redoutable, san-leandro, san-justo, indomptable, santa-ana, fougueux, monarca, pluton, algesiras, bahama, aigle, montanes, swiftsure-fr, argonaute, argonauta, san-ildefonso, achille-fr, principe-de-asturias, berwick, san-juan-nepomuceno
+
+--- the scene's own (lying on the chart, its line east as all the chart's lettering; the page as it is), 1920x1080 at 1
+7-F98O88j63dUkYSrGLp2 chart 1920x1080 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 143, the most at once 7 (at 11.76)
+  a name and a ship            least gap 8.0 px at 14.280 (San Leandro / santa-ana)
+  a name and a name            least gap 8.0 px at 10.180 (Dreadnought 0.98 / Polyphemus 0.83)
+  a name and the scene's text  least gap 127.9 px at 13.360 (Britannia / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 298 name-frames (the 5th centile / the median / the 95th): the letters' lean 37 / 81 / 85 degrees (readable to 20), the line's slope 1 / 4 / 164 degrees (to 20), the height shown 0.52 / 0.73 / 1.07 of the letters' own (from 0.5)
+at rest: 5 of 60 ships named readably in a settled frame at least; never: victory, neptune-gb, conqueror, britannia, ajax, agamemnon, spartiate, africa, royal-sovereign, belleisle, mars, tonnant, bellerophon, colossus, achille-gb, dreadnought, polyphemus, revenge, swiftsure-gb, defiance, thunderer, defence, neptuno, scipion, intrepide, formidable, rayo, duguay-trouin, mont-blanc, san-francisco-de-asis, san-agustin, heros, santisima-trinidad, bucentaure, neptune-fr, redoutable, san-leandro, san-justo, indomptable, santa-ana, fougueux, monarca, pluton, algesiras, bahama, aigle, montanes, swiftsure-fr, argonaute, argonauta, san-ildefonso, achille-fr, principe-de-asturias, berwick, san-juan-nepomuceno
+
+--- the scene's own (lying on the chart, its line east as all the chart's lettering; the page as it is), 2560x1440 at 1
+7-F98O88j63dUkYSrGLp2 chart 2560x1440 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 166, the most at once 10 (at 13.64)
+  a name and a name            least gap 7.8 px at 13.840 (Santa Ana 0.97 / Pluton 0.71)
+  a name and a ship            least gap 8.7 px at 14.260 (San Ildefonso / san-ildefonso)
+  a name and the scene's text  least gap 162.8 px at 13.360 (Ajax / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 524 name-frames (the 5th centile / the median / the 95th): the letters' lean 39 / 82 / 86 degrees (readable to 20), the line's slope 0 / 3 / 169 degrees (to 20), the height shown 0.52 / 0.69 / 1.02 of the letters' own (from 0.5)
+at rest: 7 of 60 ships named readably in a settled frame at least; never: neptune-gb, conqueror, britannia, ajax, spartiate, africa, royal-sovereign, belleisle, mars, tonnant, bellerophon, colossus, achille-gb, dreadnought, polyphemus, revenge, swiftsure-gb, defiance, thunderer, defence, neptuno, scipion, intrepide, formidable, rayo, duguay-trouin, mont-blanc, san-francisco-de-asis, san-agustin, heros, santisima-trinidad, bucentaure, neptune-fr, redoutable, san-leandro, san-justo, indomptable, santa-ana, fougueux, monarca, pluton, algesiras, bahama, aigle, montanes, swiftsure-fr, argonaute, argonauta, san-ildefonso, achille-fr, principe-de-asturias, berwick, san-juan-nepomuceno
+
+--- the scene's own (lying on the chart, its line east as all the chart's lettering; the page as it is), 3440x1440 at 1
+7-F98O88j63dUkYSrGLp2 chart 3440x1440 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 178, the most at once 11 (at 13.62)
+  a name and a name            least gap 7.8 px at 13.840 (Santa Ana 0.97 / Pluton 0.71)
+  a name and a ship            least gap 8.5 px at 14.520 (Bucentaure / san-agustin)
+  a name and the scene's text  least gap 139.9 px at 13.360 (Agamemnon / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 662 name-frames (the 5th centile / the median / the 95th): the letters' lean 42 / 83 / 86 degrees (readable to 20), the line's slope 1 / 3 / 174 degrees (to 20), the height shown 0.52 / 0.69 / 1.06 of the letters' own (from 0.5)
+at rest: 8 of 60 ships named readably in a settled frame at least; never: neptune-gb, conqueror, britannia, ajax, africa, royal-sovereign, belleisle, mars, tonnant, bellerophon, colossus, achille-gb, dreadnought, polyphemus, revenge, swiftsure-gb, defiance, thunderer, defence, neptuno, scipion, intrepide, formidable, rayo, duguay-trouin, mont-blanc, san-francisco-de-asis, san-agustin, heros, santisima-trinidad, bucentaure, neptune-fr, redoutable, san-leandro, san-justo, indomptable, santa-ana, fougueux, monarca, pluton, algesiras, bahama, aigle, montanes, swiftsure-fr, argonaute, argonauta, san-ildefonso, achille-fr, principe-de-asturias, berwick, san-juan-nepomuceno
+
+--- the variant ?names=square (lying on the chart, its line square to the eye's bearing), 1280x720 at 1.5
+7-F98O88j63dUkYSrGLp2 square 1280x720 at 1.5, rest: 351 frames (screens 9.4 to 16.4), a name in 162, the most at once 7 (at 11.60)
+  a name and a ship            least gap 7.9 px at 14.020 (Algésiras / achille-fr)
+  a name and a name            least gap 8.9 px at 14.240 (Monarca 0.99 / Pluton 0.47)
+  a name and the scene's text  least gap 90.6 px at 13.360 (Britannia / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 355 name-frames (the 5th centile / the median / the 95th): the letters' lean 0 / 0 / 29 degrees (readable to 20), the line's slope 0 / 1 / 2 degrees (to 20), the height shown 0.62 / 0.70 / 1.01 of the letters' own (from 0.5)
+at rest: 29 of 60 ships named readably in a settled frame at least; never: agamemnon, spartiate, africa, mars, bellerophon, colossus, achille-gb, polyphemus, revenge, defiance, defence, neptuno, scipion, intrepide, formidable, rayo, duguay-trouin, mont-blanc, san-francisco-de-asis, heros, santisima-trinidad, bucentaure, redoutable, montanes, swiftsure-fr, argonaute, argonauta, achille-fr, principe-de-asturias, berwick, san-juan-nepomuceno
+
+--- the variant ?names=square (lying on the chart, its line square to the eye's bearing), 1920x1080 at 1
+7-F98O88j63dUkYSrGLp2 square 1920x1080 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 171, the most at once 7 (at 11.54)
+  a name and a ship            least gap 7.9 px at 12.000 (Leviathan / conqueror)
+  a name and a name            least gap 8.9 px at 14.260 (Monarca 0.99 / Pluton 0.74)
+  a name and the scene's text  least gap 129.4 px at 13.360 (Britannia / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 408 name-frames (the 5th centile / the median / the 95th): the letters' lean 0 / 0 / 30 degrees (readable to 20), the line's slope 0 / 1 / 2 degrees (to 20), the height shown 0.62 / 0.71 / 1.04 of the letters' own (from 0.5)
+at rest: 35 of 60 ships named readably in a settled frame at least; never: spartiate, africa, mars, bellerophon, polyphemus, revenge, defiance, defence, neptuno, scipion, intrepide, formidable, rayo, duguay-trouin, mont-blanc, san-francisco-de-asis, heros, santisima-trinidad, redoutable, montanes, argonaute, achille-fr, principe-de-asturias, berwick, san-juan-nepomuceno
+
+--- the variant ?names=square (lying on the chart, its line square to the eye's bearing), 2560x1440 at 1
+7-F98O88j63dUkYSrGLp2 square 2560x1440 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 196, the most at once 10 (at 13.60)
+  a name and a ship            least gap 7.9 px at 13.560 (Aigle / san-ildefonso)
+  a name and a name            least gap 8.0 px at 14.200 (Santa Ana 0.98 / Fougueux 0.96)
+  a name and the scene's text  least gap 157.5 px at 13.360 (Orion / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 708 name-frames (the 5th centile / the median / the 95th): the letters' lean 0 / 0 / 26 degrees (readable to 20), the line's slope 0 / 1 / 2 degrees (to 20), the height shown 0.59 / 0.70 / 1.01 of the letters' own (from 0.5)
+at rest: 44 of 60 ships named readably in a settled frame at least; never: spartiate, africa, defiance, defence, neptuno, scipion, intrepide, formidable, duguay-trouin, mont-blanc, san-francisco-de-asis, heros, santisima-trinidad, montanes, principe-de-asturias, berwick
+
+--- the variant ?names=square (lying on the chart, its line square to the eye's bearing), 3440x1440 at 1
+7-F98O88j63dUkYSrGLp2 square 3440x1440 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 199, the most at once 13 (at 13.60)
+  a name and a ship            least gap 7.9 px at 13.560 (Aigle / san-ildefonso)
+  a name and a name            least gap 8.0 px at 14.200 (Santa Ana 0.98 / Fougueux 0.96)
+  a name and the scene's text  least gap 142.3 px at 13.360 (Agamemnon / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 839 name-frames (the 5th centile / the median / the 95th): the letters' lean 0 / 0 / 26 degrees (readable to 20), the line's slope 0 / 1 / 2 degrees (to 20), the height shown 0.59 / 0.74 / 1.08 of the letters' own (from 0.5)
+at rest: 47 of 60 ships named readably in a settled frame at least; never: africa, defiance, defence, neptuno, scipion, intrepide, formidable, duguay-trouin, mont-blanc, san-francisco-de-asis, santisima-trinidad, montanes, principe-de-asturias
+
+--- the sample ?names=upright (standing over the mastheads), 1280x720 at 1.5
+7-F98O88j63dUkYSrGLp2 upright 1280x720 at 1.5, rest: 351 frames (screens 9.4 to 16.4), a name in 206, the most at once 8 (at 14.32)
+  a name and a ship            least gap 6.5 px at 14.240 (San Juan Nepomuceno / argonaute)
+  a name and a name            least gap 8.2 px at 14.360 (San Leandro 0.77 / San Justo 0.45)
+  a name and the scene's text  least gap 13.3 px at 13.360 (Britannia / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 678 name-frames (the 5th centile / the median / the 95th): the letters' lean 0 / 0 / 0 degrees (readable to 20), the line's slope 0 / 0 / 0 degrees (to 20), the height shown 0.69 / 0.70 / 0.97 of the letters' own (from 0.5)
+at rest: 49 of 60 ships named readably in a settled frame at least; never: agamemnon, spartiate, africa, neptuno, scipion, intrepide, formidable, rayo, duguay-trouin, mont-blanc, argonauta
+
+--- the sample ?names=upright (standing over the mastheads), 1920x1080 at 1
+7-F98O88j63dUkYSrGLp2 upright 1920x1080 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 208, the most at once 9 (at 14.24)
+  a name and a ship            least gap 6.4 px at 11.040 (Revenge / britannia)
+  a name and a name            least gap 6.7 px at 13.880 (Montañés 0.19 / San Juan Nepomuceno 0.41)
+  a name and the scene's text  least gap 21.2 px at 13.360 (Britannia / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 788 name-frames (the 5th centile / the median / the 95th): the letters' lean 0 / 0 / 0 degrees (readable to 20), the line's slope 0 / 0 / 0 degrees (to 20), the height shown 0.69 / 0.70 / 0.97 of the letters' own (from 0.5)
+at rest: 51 of 60 ships named readably in a settled frame at least; never: spartiate, africa, neptuno, scipion, intrepide, formidable, rayo, duguay-trouin, mont-blanc
+
+--- the sample ?names=upright (standing over the mastheads), 2560x1440 at 1
+7-F98O88j63dUkYSrGLp2 upright 2560x1440 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 221, the most at once 12 (at 13.76)
+  a name and a name            least gap 6.4 px at 13.900 (Aigle 0.07 / San Juan Nepomuceno 0.36)
+  a name and a ship            least gap 6.5 px at 14.560 (Indomptable / san-justo)
+  a name and the scene's text  least gap 45.4 px at 13.360 (Britannia / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 1077 name-frames (the 5th centile / the median / the 95th): the letters' lean 0 / 0 / 0 degrees (readable to 20), the line's slope 0 / 0 / 0 degrees (to 20), the height shown 0.69 / 0.70 / 0.97 of the letters' own (from 0.5)
+at rest: 52 of 60 ships named readably in a settled frame at least; never: spartiate, africa, neptuno, scipion, intrepide, formidable, duguay-trouin, mont-blanc
+
+--- the sample ?names=upright (standing over the mastheads), 3440x1440 at 1
+7-F98O88j63dUkYSrGLp2 upright 3440x1440 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 224, the most at once 14 (at 13.76)
+  a name and a name            least gap 6.4 px at 13.900 (Aigle 0.07 / San Juan Nepomuceno 0.36)
+  a name and a ship            least gap 6.5 px at 14.560 (Indomptable / san-justo)
+  a name and the scene's text  least gap 24.6 px at 15.360 (San Agustín / text)
+things lying on one another: 0 (a name on a name with both at 0.5 or more: 0)
+names lettered at 0.5 or more, 1275 name-frames (the 5th centile / the median / the 95th): the letters' lean 0 / 0 / 0 degrees (readable to 20), the line's slope 0 / 0 / 0 degrees (to 20), the height shown 0.69 / 0.70 / 0.97 of the letters' own (from 0.5)
+at rest: 53 of 60 ships named readably in a settled frame at least; never: africa, neptuno, scipion, intrepide, formidable, duguay-trouin, mont-blanc

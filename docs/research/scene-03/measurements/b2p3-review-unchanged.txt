@@ -1,0 +1,9 @@
+Session 72 (B2 part 3): scene 3's review as it was (scripts/dev/names-shots.mjs 11.15 14.5 at 1280×720 at 1.5 on the served production build, each frame against the one kept in docs/screenshots/scene-03/stage-b/names/ from session 70's build of 82e9894, pixel by pixel: .claude/b2p3/compare.mjs).
+
+OK: http://127.0.0.1:4180 serves build GlWHWpDiTDkr-vNN__RXG, made from db736a7 (source ba18d01bcd19, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to b7953e6 since, with the same source; pid 19120: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+names-1280x720-11.15: 7 asked, 7 lettered: Leviathan 0.51, Britannia 0.97, Royal Sovereign 0.99, Belleisle 0.99, Mars 1.00, Tonnant 1.00, Bellerophon 1.00
+names-1280x720-14.50: 6 asked, 5 lettered: San Leandro 0.99, San Justo 0.99, Santa Ana 1.00, Fougueux 0.99, Pluton 0.99
+exit 0
+names-1280x720-11.15.png against names-1280x720-1-the-british-pass-11.15.png: of 2073600 px, 124 differ at all, 0 by over 2 levels, 0 by over 8
+names-1280x720-14.50.png against names-1280x720-3-the-allied-pass-14.50.png: of 2073600 px, 110 differ at all, 0 by over 2 levels, 0 by over 8
+OK: http://127.0.0.1:4180 serves build GlWHWpDiTDkr-vNN__RXG, made from db736a7 (source ba18d01bcd19, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to b7953e6 since, with the same source; pid 19120: "C:\Program Files\nodejs\node.exe" D:\dev\trafalgar-1805\node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching

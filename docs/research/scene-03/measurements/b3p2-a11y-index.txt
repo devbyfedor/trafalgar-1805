@@ -1,0 +1,470 @@
+# The index of the ships' leaf, opened by the keyboard at screen 10.8, 1280x720
+# scripts/dev/index-keys.mjs on http://127.0.0.1:4180, the production build of 56b1700, 2026-11-30; headless Chromium 156.0.8078.4
+
+## Playwright, locator("[data-el=ship-index]").ariaSnapshot()
+
+- dialog "The ships of the line":
+  - heading "The ships of the line" [level=3]
+  - region "The British fleet":
+    - heading "The British fleet" [level=4]
+    - region "Nelson's weather column":
+      - heading "Nelson's weather column" [level=5]
+      - list:
+        - listitem:
+          - button "Victory, British": Victory
+          - text: "100"
+        - listitem:
+          - button "Téméraire, British": Téméraire
+          - text: "98"
+        - listitem:
+          - button "Neptune, British": Neptune
+          - text: "98"
+        - listitem:
+          - button "Conqueror, British": Conqueror
+          - text: "74"
+        - listitem:
+          - button "Leviathan, British": Leviathan
+          - text: "74"
+        - listitem:
+          - button "Britannia, British": Britannia
+          - text: "100"
+        - listitem:
+          - button "Ajax, British": Ajax
+          - text: "74"
+        - listitem:
+          - button "Orion, British": Orion
+          - text: "74"
+        - listitem:
+          - button "Agamemnon, British": Agamemnon
+          - text: "64"
+        - listitem:
+          - button "Minotaur, British": Minotaur
+          - text: "74"
+        - listitem:
+          - button "Spartiate, British": Spartiate
+          - text: "74"
+        - listitem:
+          - button "Africa, British": Africa
+          - text: "64"
+    - region "Collingwood's lee column":
+      - heading "Collingwood's lee column" [level=5]
+      - list:
+        - listitem:
+          - button "Royal Sovereign, British": Royal Sovereign
+          - text: "100"
+        - listitem:
+          - button "Belleisle, British": Belleisle
+          - text: "74"
+        - listitem:
+          - button "Mars, British": Mars
+          - text: "74"
+        - listitem:
+          - button "Tonnant, British": Tonnant
+          - text: "80"
+        - listitem:
+          - button "Bellerophon, British": Bellerophon
+          - text: "74"
+        - listitem:
+          - button "Colossus, British": Colossus
+          - text: "74"
+        - listitem:
+          - button "Achille, British": Achille
+          - text: "74"
+        - listitem:
+          - button "Dreadnought, British": Dreadnought
+          - text: "98"
+        - listitem:
+          - button "Polyphemus, British": Polyphemus
+          - text: "64"
+        - listitem:
+          - button "Revenge, British": Revenge
+          - text: "74"
+        - listitem:
+          - button "Swiftsure, British": Swiftsure
+          - text: "74"
+        - listitem:
+          - button "Defiance, British": Defiance
+          - text: "74"
+        - listitem:
+          - button "Thunderer, British": Thunderer
+          - text: "74"
+        - listitem:
+          - button "Defence, British": Defence
+          - text: "74"
+        - listitem:
+          - button "Prince, British": Prince
+          - text: "98"
+  - region "The combined fleet":
+    - heading "The combined fleet" [level=4]
+    - region "The allied line, from the van":
+      - heading "The allied line, from the van" [level=5]
+      - list:
+        - listitem:
+          - button "Neptuno, Spanish": Neptuno
+          - text: "80"
+        - listitem:
+          - button "Scipion, French": Scipion
+          - text: "74"
+        - listitem:
+          - button "Intrépide, French": Intrépide
+          - text: "74"
+        - listitem:
+          - button "Formidable, French": Formidable
+          - text: "80"
+        - listitem:
+          - button "Rayo, Spanish": Rayo
+          - text: "100"
+        - listitem:
+          - button "Duguay-Trouin, French": Duguay-Trouin
+          - text: "74"
+        - listitem:
+          - button "Mont-Blanc, French": Mont-Blanc
+          - text: "74"
+        - listitem:
+          - button "San Francisco de Asís, Spanish": San Francisco de Asís
+          - text: "74"
+        - listitem:
+          - button "San Agustín, Spanish": San Agustín
+          - text: "74"
+        - listitem:
+          - button "Héros, French": Héros
+          - text: "74"
+        - listitem:
+          - button "Santísima Trinidad, Spanish": Santísima Trinidad
+          - text: "136"
+        - listitem:
+          - button "Bucentaure, French": Bucentaure
+          - text: "80"
+        - listitem:
+          - button "Neptune, French": Neptune
+          - text: "80"
+        - listitem:
+          - button "Redoutable, French": Redoutable
+          - text: "74"
+        - listitem:
+          - button "San Leandro, Spanish": San Leandro
+          - text: "64"
+        - listitem:
+          - button "San Justo, Spanish": San Justo
+          - text: "74"
+        - listitem:
+          - button "Indomptable, French": Indomptable
+          - text: "80"
+        - listitem:
+          - button "Santa Ana, Spanish": Santa Ana
+          - text: "112"
+        - listitem:
+          - button "Fougueux, French": Fougueux
+          - text: "74"
+        - listitem:
+          - button "Monarca, Spanish": Monarca
+          - text: "74"
+        - listitem:
+          - button "Pluton, French": Pluton
+          - text: "74"
+        - listitem:
+          - button "Algésiras, French": Algésiras
+          - text: "74"
+        - listitem:
+          - button "Bahama, Spanish": Bahama
+          - text: "74"
+        - listitem:
+          - button "Aigle, French": Aigle
+          - text: "74"
+        - listitem:
+          - button "Montañés, Spanish": Montañés
+          - text: "74"
+        - listitem:
+          - button "Swiftsure, French": Swiftsure
+          - text: "74"
+        - listitem:
+          - button "Argonaute, French": Argonaute
+          - text: "74"
+        - listitem:
+          - button "Argonauta, Spanish": Argonauta
+          - text: "80"
+        - listitem:
+          - button "San Ildefonso, Spanish": San Ildefonso
+          - text: "74"
+        - listitem:
+          - button "Achille, French": Achille
+          - text: "74"
+        - listitem:
+          - button "Príncipe de Asturias, Spanish": Príncipe de Asturias
+          - text: "112"
+        - listitem:
+          - button "Berwick, French": Berwick
+          - text: "74"
+        - listitem:
+          - button "San Juan Nepomuceno, Spanish": San Juan Nepomuceno
+          - text: "74"
+  - paragraph:
+    - button "Close"
+
+## CDP, Accessibility.getFullAXTree: the dialog's subtree
+
+dialog "The ships of the line" [focusable=true, modal=true]
+  generic
+    heading "The ships of the line" [level=3]
+      StaticText "The ships of the line"
+    region "The British fleet"
+      heading "The British fleet" [level=4]
+        StaticText "The British fleet"
+      region "Nelson's weather column"
+        heading "Nelson's weather column" [level=5]
+          StaticText "Nelson's weather column"
+        list
+          listitem [level=1]
+            button "Victory, British" [focusable=true]
+              StaticText "Victory"
+            StaticText "100"
+          listitem [level=1]
+            button "Téméraire, British" [focusable=true]
+              StaticText "Téméraire"
+            StaticText "98"
+          listitem [level=1]
+            button "Neptune, British" [focusable=true]
+              StaticText "Neptune"
+            StaticText "98"
+          listitem [level=1]
+            button "Conqueror, British" [focusable=true]
+              StaticText "Conqueror"
+            StaticText "74"
+          listitem [level=1]
+            button "Leviathan, British" [focusable=true]
+              StaticText "Leviathan"
+            StaticText "74"
+          listitem [level=1]
+            button "Britannia, British" [focusable=true]
+              StaticText "Britannia"
+            StaticText "100"
+          listitem [level=1]
+            button "Ajax, British" [focusable=true]
+              StaticText "Ajax"
+            StaticText "74"
+          listitem [level=1]
+            button "Orion, British" [focusable=true]
+              StaticText "Orion"
+            StaticText "74"
+          listitem [level=1]
+            button "Agamemnon, British" [focusable=true]
+              StaticText "Agamemnon"
+            StaticText "64"
+          listitem [level=1]
+            button "Minotaur, British" [focusable=true]
+              StaticText "Minotaur"
+            StaticText "74"
+          listitem [level=1]
+            button "Spartiate, British" [focusable=true]
+              StaticText "Spartiate"
+            StaticText "74"
+          listitem [level=1]
+            button "Africa, British" [focusable=true, focused=true]
+              StaticText "Africa"
+            StaticText "64"
+      region "Collingwood's lee column"
+        heading "Collingwood's lee column" [level=5]
+          StaticText "Collingwood's lee column"
+        list
+          listitem [level=1]
+            button "Royal Sovereign, British" [focusable=true]
+              StaticText "Royal Sovereign"
+            StaticText "100"
+          listitem [level=1]
+            button "Belleisle, British" [focusable=true]
+              StaticText "Belleisle"
+            StaticText "74"
+          listitem [level=1]
+            button "Mars, British" [focusable=true]
+              StaticText "Mars"
+            StaticText "74"
+          listitem [level=1]
+            button "Tonnant, British" [focusable=true]
+              StaticText "Tonnant"
+            StaticText "80"
+          listitem [level=1]
+            button "Bellerophon, British" [focusable=true]
+              StaticText "Bellerophon"
+            StaticText "74"
+          listitem [level=1]
+            button "Colossus, British" [focusable=true]
+              StaticText "Colossus"
+            StaticText "74"
+          listitem [level=1]
+            button "Achille, British" [focusable=true]
+              StaticText "Achille"
+            StaticText "74"
+          listitem [level=1]
+            button "Dreadnought, British" [focusable=true]
+              StaticText "Dreadnought"
+            StaticText "98"
+          listitem [level=1]
+            button "Polyphemus, British" [focusable=true]
+              StaticText "Polyphemus"
+            StaticText "64"
+          listitem [level=1]
+            button "Revenge, British" [focusable=true]
+              StaticText "Revenge"
+            StaticText "74"
+          listitem [level=1]
+            button "Swiftsure, British" [focusable=true]
+              StaticText "Swiftsure"
+            StaticText "74"
+          listitem [level=1]
+            button "Defiance, British" [focusable=true]
+              StaticText "Defiance"
+            StaticText "74"
+          listitem [level=1]
+            button "Thunderer, British" [focusable=true]
+              StaticText "Thunderer"
+            StaticText "74"
+          listitem [level=1]
+            button "Defence, British" [focusable=true]
+              StaticText "Defence"
+            StaticText "74"
+          listitem [level=1]
+            button "Prince, British" [focusable=true]
+              StaticText "Prince"
+            StaticText "98"
+    region "The combined fleet"
+      heading "The combined fleet" [level=4]
+        StaticText "The combined fleet"
+      region "The allied line, from the van"
+        heading "The allied line, from the van" [level=5]
+          StaticText "The allied line, from the van"
+        list
+          listitem [level=1]
+            button "Neptuno, Spanish" [focusable=true]
+              StaticText "Neptuno"
+            StaticText "80"
+          listitem [level=1]
+            button "Scipion, French" [focusable=true]
+              StaticText "Scipion"
+            StaticText "74"
+          listitem [level=1]
+            button "Intrépide, French" [focusable=true]
+              StaticText "Intrépide"
+            StaticText "74"
+          listitem [level=1]
+            button "Formidable, French" [focusable=true]
+              StaticText "Formidable"
+            StaticText "80"
+          listitem [level=1]
+            button "Rayo, Spanish" [focusable=true]
+              StaticText "Rayo"
+            StaticText "100"
+          listitem [level=1]
+            button "Duguay-Trouin, French" [focusable=true]
+              StaticText "Duguay-Trouin"
+            StaticText "74"
+          listitem [level=1]
+            button "Mont-Blanc, French" [focusable=true]
+              StaticText "Mont-Blanc"
+            StaticText "74"
+          listitem [level=1]
+            button "San Francisco de Asís, Spanish" [focusable=true]
+              StaticText "San Francisco de Asís"
+            StaticText "74"
+          listitem [level=1]
+            button "San Agustín, Spanish" [focusable=true]
+              StaticText "San Agustín"
+            StaticText "74"
+          listitem [level=1]
+            button "Héros, French" [focusable=true]
+              StaticText "Héros"
+            StaticText "74"
+          listitem [level=1]
+            button "Santísima Trinidad, Spanish" [focusable=true]
+              StaticText "Santísima Trinidad"
+            StaticText "136"
+          listitem [level=1]
+            button "Bucentaure, French" [focusable=true]
+              StaticText "Bucentaure"
+            StaticText "80"
+          listitem [level=1]
+            button "Neptune, French" [focusable=true]
+              StaticText "Neptune"
+            StaticText "80"
+          listitem [level=1]
+            button "Redoutable, French" [focusable=true]
+              StaticText "Redoutable"
+            StaticText "74"
+          listitem [level=1]
+            button "San Leandro, Spanish" [focusable=true]
+              StaticText "San Leandro"
+            StaticText "64"
+          listitem [level=1]
+            button "San Justo, Spanish" [focusable=true]
+              StaticText "San Justo"
+            StaticText "74"
+          listitem [level=1]
+            button "Indomptable, French" [focusable=true]
+              StaticText "Indomptable"
+            StaticText "80"
+          listitem [level=1]
+            button "Santa Ana, Spanish" [focusable=true]
+              StaticText "Santa Ana"
+            StaticText "112"
+          listitem [level=1]
+            button "Fougueux, French" [focusable=true]
+              StaticText "Fougueux"
+            StaticText "74"
+          listitem [level=1]
+            button "Monarca, Spanish" [focusable=true]
+              StaticText "Monarca"
+            StaticText "74"
+          listitem [level=1]
+            button "Pluton, French" [focusable=true]
+              StaticText "Pluton"
+            StaticText "74"
+          listitem [level=1]
+            button "Algésiras, French" [focusable=true]
+              StaticText "Algésiras"
+            StaticText "74"
+          listitem [level=1]
+            button "Bahama, Spanish" [focusable=true]
+              StaticText "Bahama"
+            StaticText "74"
+          listitem [level=1]
+            button "Aigle, French" [focusable=true]
+              StaticText "Aigle"
+            StaticText "74"
+          listitem [level=1]
+            button "Montañés, Spanish" [focusable=true]
+              StaticText "Montañés"
+            StaticText "74"
+          listitem [level=1]
+            button "Swiftsure, French" [focusable=true]
+              StaticText "Swiftsure"
+            StaticText "74"
+          listitem [level=1]
+            button "Argonaute, French" [focusable=true]
+              StaticText "Argonaute"
+            StaticText "74"
+          listitem [level=1]
+            button "Argonauta, Spanish" [focusable=true]
+              StaticText "Argonauta"
+            StaticText "80"
+          listitem [level=1]
+            button "San Ildefonso, Spanish" [focusable=true]
+              StaticText "San Ildefonso"
+            StaticText "74"
+          listitem [level=1]
+            button "Achille, French" [focusable=true]
+              StaticText "Achille"
+            StaticText "74"
+          listitem [level=1]
+            button "Príncipe de Asturias, Spanish" [focusable=true]
+              StaticText "Príncipe de Asturias"
+            StaticText "112"
+          listitem [level=1]
+            button "Berwick, French" [focusable=true]
+              StaticText "Berwick"
+            StaticText "74"
+          listitem [level=1]
+            button "San Juan Nepomuceno, Spanish" [focusable=true]
+              StaticText "San Juan Nepomuceno"
+            StaticText "74"
+    paragraph
+      button "Close" [focusable=true]
+        StaticText "Close"

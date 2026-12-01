@@ -9,9 +9,12 @@ import {
   FONT_FILES,
 } from "../src/components/chart/lettering/fonts.ts";
 import { GAZETTEER } from "../src/scenes/02-road/gazetteer.ts";
+import { SHIPS } from "../src/scenes/03-fleets/ships.data.ts";
 
 /**
- * Checks that every character of every name on the chart is in its font,
+ * Checks that every character of every name on the chart is in its font
+ * (the gazetteer's names, and the names of the ships of the line lettered
+ * in scene 3's review in the notes' italic: src/scenes/03-fleets/names/),
  * and that the soundings' face has every figure (a 2D canvas draws them,
  * and would quietly take a missing one from a system face).
  * troika fetches a fallback font from a CDN for any character neither the
@@ -64,6 +67,22 @@ for (const label of GAZETTEER) {
   }
 }
 
+// The ships' names (scene 3, stage B): the 60 ships of the line, in the
+// notes' italic, as the fleets' labels are lettered.
+const SHIP_NAMES = SHIPS.filter((s) => s.kind === "ship-of-the-line").map(
+  (s) => s.name,
+);
+const note = await font(FONT_FILES.note);
+for (const text of SHIP_NAMES)
+  for (const char of text) {
+    const cp = char.codePointAt(0) ?? 0;
+    if (note.supportsCodePoint(cp)) continue;
+    const name = `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`;
+    if (fallback.supportsCodePoint(cp))
+      fallbacks.push(`"${text}": ${name} comes from ${DEFAULT_FONT_FILE}`);
+    else problems.push(`"${text}": ${name} is in neither font`);
+  }
+
 const figures = await font(SOUNDING_FONT_FILE);
 for (const char of SOUNDING_CHARS) {
   const cp = char.codePointAt(0) ?? 0;
@@ -79,5 +98,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `lettering: ${GAZETTEER.length} names and the soundings' ${SOUNDING_CHARS.length} figures, every character in its font`,
+  `lettering: ${GAZETTEER.length} names, ${SHIP_NAMES.length} ships' names and the soundings' ${SOUNDING_CHARS.length} figures, every character in its font`,
 );

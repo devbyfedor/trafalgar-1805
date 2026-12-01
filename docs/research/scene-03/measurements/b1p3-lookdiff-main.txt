@@ -1,0 +1,1519 @@
+Session 68 (B1 part 3): item 8, scene 2 against main frame for frame, A5's way: main's build in the main tree (git checkout, npm run build) shot four times (look-diff.mjs REF=1 PAGES=road ALL=1, the chart alone and with scene 2's text, 84 points, the four sizes); the branch built again and held against main's first take with its second as the noise (REF2); a take of the branch's own; each branch take against all of main's (lookdiff-sets.mjs); the branch's tools throughout; 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop; nothing else run during the chains); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- the chain's log (item 8's part)
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+=== 01:01:58 item 6, the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+labels 1280 finished 01:02:40
+=== 01:02:40 item 6, the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 1920x1080@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+labels 1920 finished 01:03:21
+=== 01:03:21 item 6, the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 2560x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+labels 2560 finished 01:04:04
+=== 01:04:04 item 6, the labels (label-flicker SCENE=fleets 7.6..9.8, 300 and 800, both ways), 3440x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+labels 3440 finished 01:04:47
+=== 01:04:47 plan-clear, 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:06:45
+=== 01:06:45 plan-clear, 1920x1080@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:08:44
+=== 01:08:44 plan-clear, 2560x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:10:41
+=== 01:10:41 plan-clear, 3440x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:12:39
+=== 01:12:39 contrast, scene 3, 7.7..9.7:0.05, 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:14:26
+=== 01:14:26 contrast, scene 3, 7.7..9.7:0.05, 1920x1080@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:16:12
+=== 01:16:12 contrast, scene 3, 7.7..9.7:0.05, 2560x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:18:04
+=== 01:18:04 contrast, scene 3, 7.7..9.7:0.05, 3440x1440@1
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+exit 0 01:19:58
+OK: http://127.0.0.1:4180 serves build 6VAUtz4h-3NhBhRkm3WVl, made from 6ed70cf (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 82b8483 since, with the same source; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:19:59 item 8: checkout main
+4f2763e Session 65 (A6): progress, where we stopped (about 17:30, some 45 of 120 minutes): stage A merged into main (c290294) and approved by owner; how to look at the scene's end on main
+build main exit 0 01:20:07
+build stamp: KFdkhqe8bwogdKBREgzam from 4f2763e, source 399679f4ffe7, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:20:08 main, the chart, take 1
+exit 0 01:22:54
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:22:55 main, with the text, take 1
+exit 0 01:25:45
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:25:46 main, the chart, take 2
+exit 0 01:28:31
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:28:33 main, with the text, take 2
+exit 0 01:31:22
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:31:23 main, the chart, take 3
+exit 0 01:34:08
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:34:09 main, with the text, take 3
+exit 0 01:37:00
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:37:01 main, the chart, take 4
+exit 0 01:39:46
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:39:47 main, with the text, take 4
+exit 0 01:42:38
+OK: http://127.0.0.1:4180 serves build KFdkhqe8bwogdKBREgzam, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:42:40 back to the branch
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+build branch exit 0 01:42:48
+build stamp: W5xXemHzOyfNEcTUSWIke from 82b8483, source 76bc613abf36, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:42:49 the branch, the chart, against main's take 1, take 2 its noise
+exit 0 01:45:46
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:45:48 the branch, with the text, against main's take 1, take 2 its noise
+exit 0 01:48:49
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:48:51 the branch, a take of its own (REF=1), the chart and with the text
+exit 0 01:51:36
+exit 0 01:54:29
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:54:30 the sets: the branch's take against main's four
+sets chart exit 1
+sets text exit 1
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+chain2 finished 01:54:57
+
+--- main, the chart, take 1
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- main, with the text, take 1
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- main, the chart, take 2
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- main, with the text, take 2
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- main, the chart, take 3
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- main, with the text, take 3
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- main, the chart, take 4
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- main, with the text, take 4
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- the branch, the chart, against main's take 1 (take 2 its noise, REF2)
+road 1280x720@1.5 p 0.000 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.020 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.040 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.060 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.080 | mean   0.0022 | >8:   0.0003 % | >24:   0.0000 % | max   9 | 1561 px differ; the reference's own noise 1512 px in x 1107..1255, y 530..752; outside it 1156
+road 1280x720@1.5 p 0.100 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.120 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.140 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.160 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.180 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.200 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.220 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.240 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.260 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.280 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.300 | mean   0.0001 | >8:   0.0000 % | >24:   0.0000 % | max   2 | 309 px differ; the reference's own noise 309 px in x 1171..1306, y 437..458; outside it 0
+road 1280x720@1.5 p 0.320 | mean   0.0302 | >8:   0.0765 % | >24:   0.0398 % | max 132 | 2311 px differ; the reference's own noise 888 px in x 1608..1745, y 549..590; outside it 1423
+road 1280x720@1.5 p 0.340 | mean   0.0478 | >8:   0.0594 % | >24:   0.0489 % | max 174 | 2041 px differ; the reference's own noise 199 px in x 1357..1473, y 402..417; outside it 1439
+road 1280x720@1.5 p 0.360 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.380 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.400 | mean   0.0001 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 222 px differ; the reference's own noise 698 px in x 974..1105, y 530..561; outside it 0
+road 1280x720@1.5 p 0.420 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.440 | mean   0.0006 | >8:   0.0000 % | >24:   0.0000 % | max   6 | 482 px differ; the reference's own noise 843 px in x 866..1005, y 104..243; outside it 0
+road 1280x720@1.5 p 0.460 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 455 px in x 805..914, y 301..314; outside it 0
+road 1280x720@1.5 p 0.480 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.500 | mean   0.0016 | >8:   0.0033 % | >24:   0.0000 % | max  11 | 991 px differ; the reference's own noise 662 px in x 858..956, y 488..539; outside it 333
+road 1280x720@1.5 p 0.520 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.540 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 580 px in x 1132..1252, y 766..781; outside it 0
+road 1280x720@1.5 p 0.560 | mean   0.0028 | >8:   0.0008 % | >24:   0.0000 % | max   9 | 1536 px differ; the reference's own noise 0 px; outside it 1536
+road 1280x720@1.5 p 0.580 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 125 px in x 562..678, y 394..464; outside it 0
+road 1280x720@1.5 p 0.600 | mean   0.0017 | >8:   0.0013 % | >24:   0.0000 % | max   9 | 893 px differ; the reference's own noise 893 px in x 636..761, y 589..672; outside it 0
+road 1280x720@1.5 p 0.620 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.640 | mean   0.0127 | >8:   0.0304 % | >24:   0.0213 % | max  85 | 820 px differ; the reference's own noise 1496 px in x 46..308, y 364..459; outside it 0
+road 1280x720@1.5 p 0.660 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.680 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.700 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.720 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.740 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.760 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.780 | mean   0.0002 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 340 px differ; the reference's own noise 0 px; outside it 340
+road 1280x720@1.5 p 0.800 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.820 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.840 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.860 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.880 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.900 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.920 | mean   0.0014 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 804 px differ; the reference's own noise 797 px in x 857..899, y 405..528; outside it 0
+road 1280x720@1.5 p 0.940 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.960 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 1 px differ; the reference's own noise 1 px in x 934..934, y 463..463; outside it 0
+road 1280x720@1.5 p 0.980 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 1 px differ; the reference's own noise 1 px in x 1062..1062, y 430..430; outside it 0
+road 1280x720@1.5 p 1.000 | mean   0.0001 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 107 px differ; the reference's own noise 6 px in x 977..1264, y 431..461; outside it 31
+road 1920x1080@1  p 0.000 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1920x1080@1  p 0.100 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1920x1080@1  p 0.200 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max  57 | 1 px differ; the reference's own noise 0 px; outside it 1
+road 1920x1080@1  p 0.300 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 2 px differ; the reference's own noise 2 px in x 1187..1194, y 430..433; outside it 0
+road 1920x1080@1  p 0.400 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 683 px in x 973..1102, y 531..562; outside it 0
+road 1920x1080@1  p 0.500 | mean   0.0002 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 327 px differ; the reference's own noise 1201 px in x 856..1584, y 449..614; outside it 0
+road 1920x1080@1  p 0.600 | mean   0.0002 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 312 px differ; the reference's own noise 0 px; outside it 312
+road 1920x1080@1  p 0.700 | mean   0.0014 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 832 px differ; the reference's own noise 0 px; outside it 832
+road 1920x1080@1  p 0.800 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1920x1080@1  p 0.900 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1920x1080@1  p 1.000 | mean   0.0012 | >8:   0.0054 % | >24:   0.0000 % | max  18 | 643 px differ; the reference's own noise 638 px in x 714..1341, y 412..475; outside it 0
+road 2560x1440@1  p 0.000 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 0.100 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 0.200 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 0.300 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 2 px differ; the reference's own noise 2 px in x 1603..1617, y 601..605; outside it 0
+road 2560x1440@1  p 0.400 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 0.500 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 151 px in x 1138..1231, y 616..663; outside it 0
+road 2560x1440@1  p 0.600 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 859 px in x 907..1027, y 779..859; outside it 0
+road 2560x1440@1  p 0.700 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 207 px in x 1532..1697, y 815..843; outside it 0
+road 2560x1440@1  p 0.800 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 0.900 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 1.000 | mean   0.0001 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 190 px differ; the reference's own noise 854 px in x 951..1782, y 549..625; outside it 0
+road 3440x1440@1  p 0.000 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 0.100 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 0.200 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 0.300 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 0.400 | mean   0.0007 | >8:   0.0024 % | >24:   0.0000 % | max  12 | 709 px differ; the reference's own noise 709 px in x 1728..1858, y 748..780; outside it 0
+road 3440x1440@1  p 0.500 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 131 px differ; the reference's own noise 131 px in x 1578..1669, y 615..663; outside it 0
+road 3440x1440@1  p 0.600 | mean   0.0001 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 306 px differ; the reference's own noise 862 px in x 1347..1467, y 779..859; outside it 0
+road 3440x1440@1  p 0.700 | mean   0.0004 | >8:   0.0000 % | >24:   0.0000 % | max   6 | 764 px differ; the reference's own noise 751 px in x 1970..2138, y 815..844; outside it 0
+road 3440x1440@1  p 0.800 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 0.900 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 1.000 | mean   0.0004 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 877 px differ; the reference's own noise 10 px in x 1423..1936, y 552..609; outside it 333
+worst mean: 0.0478 (road 1280x720@1.5 p 0.34)
+worst over8: 0.0765 (road 1280x720@1.5 p 0.32)
+worst over24: 0.0489 (road 1280x720@1.5 p 0.34)
+worst max: 174 (road 1280x720@1.5 p 0.34)
+84 points, 28 differ at all, 10 by more than 8 levels somewhere; images of the worst 6 in .claude/b1p3/out/lookdiff/diff-chart
+held against the reference's own noise (its second take, .claude/b1p3/out/lookdiff/ref-chart-2): 11 of 84 points differ outside it: road 1280x720@1.5 p 0.08 (1156 px), road 1280x720@1.5 p 0.32 (1423 px), road 1280x720@1.5 p 0.34 (1439 px), road 1280x720@1.5 p 0.5 (333 px), road 1280x720@1.5 p 0.56 (1536 px), road 1280x720@1.5 p 0.78 (340 px), road 1280x720@1.5 p 1 (31 px), road 1920x1080@1 p 0.2 (1 px), road 1920x1080@1 p 0.6 (312 px), road 1920x1080@1 p 0.7 (832 px), road 3440x1440@1 p 1 (333 px)
+
+--- the branch, with the text, against main's take 1 (take 2 its noise, REF2)
+road 1280x720@1.5 p 0.000 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.020 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.040 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.060 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.080 | mean   0.0041 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 2662 px differ; the reference's own noise 773 px in x 849..1255, y 530..768; outside it 0
+road 1280x720@1.5 p 0.100 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.120 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.140 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.160 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.180 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.200 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max  57 | 1 px differ; the reference's own noise 0 px; outside it 1
+road 1280x720@1.5 p 0.220 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.240 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.260 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.280 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.300 | mean   0.0024 | >8:   0.0079 % | >24:   0.0000 % | max  13 | 1227 px differ; the reference's own noise 1229 px in x 1164..1307, y 422..460; outside it 0
+road 1280x720@1.5 p 0.320 | mean   0.0002 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 367 px differ; the reference's own noise 1703 px in x 696..1745, y 549..604; outside it 0
+road 1280x720@1.5 p 0.340 | mean   0.0011 | >8:   0.0007 % | >24:   0.0000 % | max  10 | 602 px differ; the reference's own noise 607 px in x 1356..1474, y 401..417; outside it 0
+road 1280x720@1.5 p 0.360 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.380 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.400 | mean   0.0013 | >8:   0.0003 % | >24:   0.0000 % | max  10 | 694 px differ; the reference's own noise 692 px in x 974..1105, y 530..561; outside it 0
+road 1280x720@1.5 p 0.420 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.440 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 35 px differ; the reference's own noise 843 px in x 866..1005, y 104..243; outside it 0
+road 1280x720@1.5 p 0.460 | mean   0.0008 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 450 px differ; the reference's own noise 0 px; outside it 450
+road 1280x720@1.5 p 0.480 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.500 | mean   0.0203 | >8:   0.0517 % | >24:   0.0366 % | max  85 | 1399 px differ; the reference's own noise 3060 px in x 856..1720, y 448..738; outside it 0
+road 1280x720@1.5 p 0.520 | mean   0.0159 | >8:   0.0383 % | >24:   0.0262 % | max 101 | 994 px differ; the reference's own noise 993 px in x 905..1052, y 553..591; outside it 0
+road 1280x720@1.5 p 0.540 | mean   0.0012 | >8:   0.0018 % | >24:   0.0000 % | max  10 | 580 px differ; the reference's own noise 585 px in x 1132..1252, y 766..781; outside it 0
+road 1280x720@1.5 p 0.560 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 1544 px in x 1143..1304, y 509..638; outside it 0
+road 1280x720@1.5 p 0.580 | mean   0.0386 | >8:   0.0597 % | >24:   0.0475 % | max 142 | 2218 px differ; the reference's own noise 2223 px in x 92..678, y 343..466; outside it 0
+road 1280x720@1.5 p 0.600 | mean   0.0423 | >8:   0.0792 % | >24:   0.0612 % | max 120 | 2017 px differ; the reference's own noise 2017 px in x 636..837, y 588..672; outside it 0
+road 1280x720@1.5 p 0.620 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.640 | mean   0.0108 | >8:   0.0299 % | >24:   0.0195 % | max  74 | 820 px differ; the reference's own noise 820 px in x 46..169, y 392..459; outside it 0
+road 1280x720@1.5 p 0.660 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.680 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.700 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 1 px in x 1919..1919, y 254..254; outside it 0
+road 1280x720@1.5 p 0.720 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.740 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.760 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.780 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 1036 px in x 1533..1722, y 397..420; outside it 0
+road 1280x720@1.5 p 0.800 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.820 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.840 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.860 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.880 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.900 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1280x720@1.5 p 0.920 | mean   0.0013 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 801 px differ; the reference's own noise 801 px in x 857..899, y 405..528; outside it 0
+road 1280x720@1.5 p 0.940 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 2632 px in x 764..1146, y 392..539; outside it 0
+road 1280x720@1.5 p 0.960 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 25 px differ; the reference's own noise 60587 px in x 0..1155, y 413..1079; outside it 0
+road 1280x720@1.5 p 0.980 | mean   0.0001 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 288 px differ; the reference's own noise 314 px in x 872..1331, y 419..531; outside it 0
+road 1280x720@1.5 p 1.000 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 147 px in x 717..1281, y 413..465; outside it 0
+road 1920x1080@1  p 0.000 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1920x1080@1  p 0.100 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1920x1080@1  p 0.200 | mean   0.0001 | >8:   0.0001 % | >24:   0.0001 % | max  57 | 2 px differ; the reference's own noise 2 px in x 1869..1919, y 224..360; outside it 0
+road 1920x1080@1  p 0.300 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 2 px differ; the reference's own noise 2 px in x 1187..1194, y 430..433; outside it 0
+road 1920x1080@1  p 0.400 | mean   0.0013 | >8:   0.0006 % | >24:   0.0000 % | max   9 | 677 px differ; the reference's own noise 0 px; outside it 677
+road 1920x1080@1  p 0.500 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 327 px in x 857..1583, y 449..612; outside it 0
+road 1920x1080@1  p 0.600 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 312 px in x 642..760, y 589..669; outside it 0
+road 1920x1080@1  p 0.700 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 423 px in x 1125..1296, y 626..657; outside it 0
+road 1920x1080@1  p 0.800 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1920x1080@1  p 0.900 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 1920x1080@1  p 1.000 | mean   0.0001 | >8:   0.0000 % | >24:   0.0000 % | max 120 | 85 px differ; the reference's own noise 644 px in x 714..1341, y 412..475; outside it 1
+road 2560x1440@1  p 0.000 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 0.100 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 0.200 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 0.300 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 2 px in x 1603..1617, y 601..605; outside it 0
+road 2560x1440@1  p 0.400 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 284 px in x 1288..1418, y 749..780; outside it 0
+road 2560x1440@1  p 0.500 | mean   0.0005 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 585 px differ; the reference's own noise 0 px; outside it 585
+road 2560x1440@1  p 0.600 | mean   0.0001 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 306 px differ; the reference's own noise 0 px; outside it 306
+road 2560x1440@1  p 0.700 | mean   0.0007 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 782 px differ; the reference's own noise 0 px; outside it 782
+road 2560x1440@1  p 0.800 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 0.900 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 2560x1440@1  p 1.000 | mean   0.0006 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 867 px differ; the reference's own noise 84 px in x 953..1782, y 549..624; outside it 0
+road 3440x1440@1  p 0.000 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 0.100 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 0.200 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 0.300 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 3 px differ; the reference's own noise 0 px; outside it 3
+road 3440x1440@1  p 0.400 | mean   0.0007 | >8:   0.0019 % | >24:   0.0000 % | max  12 | 701 px differ; the reference's own noise 0 px; outside it 701
+road 3440x1440@1  p 0.500 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   1 | 151 px differ; the reference's own noise 590 px in x 1578..1672, y 615..663; outside it 0
+road 3440x1440@1  p 0.600 | mean   0.0095 | >8:   0.0279 % | >24:   0.0184 % | max  70 | 1882 px differ; the reference's own noise 1882 px in x 1347..1541, y 778..859; outside it 0
+road 3440x1440@1  p 0.700 | mean   0.0002 | >8:   0.0000 % | >24:   0.0000 % | max   3 | 621 px differ; the reference's own noise 581 px in x 1971..2138, y 815..843; outside it 0
+road 3440x1440@1  p 0.800 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 0.900 | mean   0.0000 | >8:   0.0000 % | >24:   0.0000 % | max   0 | 0 px differ; the reference's own noise 0 px; outside it 0
+road 3440x1440@1  p 1.000 | mean   0.0004 | >8:   0.0000 % | >24:   0.0000 % | max   8 | 857 px differ; the reference's own noise 245 px in x 1392..2222, y 549..624; outside it 0
+worst mean: 0.0423 (road 1280x720@1.5 p 0.6)
+worst over8: 0.0792 (road 1280x720@1.5 p 0.6)
+worst over24: 0.0612 (road 1280x720@1.5 p 0.6)
+worst max: 142 (road 1280x720@1.5 p 0.58)
+84 points, 31 differ at all, 15 by more than 8 levels somewhere; images of the worst 6 in .claude/b1p3/out/lookdiff/diff-text
+held against the reference's own noise (its second take, .claude/b1p3/out/lookdiff/ref-text-2): 9 of 84 points differ outside it: road 1280x720@1.5 p 0.2 (1 px), road 1280x720@1.5 p 0.46 (450 px), road 1920x1080@1 p 0.4 (677 px), road 1920x1080@1 p 1 (1 px), road 2560x1440@1 p 0.5 (585 px), road 2560x1440@1 p 0.6 (306 px), road 2560x1440@1 p 0.7 (782 px), road 3440x1440@1 p 0.3 (3 px), road 3440x1440@1 p 0.4 (701 px)
+
+--- the branch's own take, the chart
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- the branch's own take, with the text
+road-1280x720s1.5-p0.000.png
+road-1280x720s1.5-p0.020.png
+road-1280x720s1.5-p0.040.png
+road-1280x720s1.5-p0.060.png
+road-1280x720s1.5-p0.080.png
+road-1280x720s1.5-p0.100.png
+road-1280x720s1.5-p0.120.png
+road-1280x720s1.5-p0.140.png
+road-1280x720s1.5-p0.160.png
+road-1280x720s1.5-p0.180.png
+road-1280x720s1.5-p0.200.png
+road-1280x720s1.5-p0.220.png
+road-1280x720s1.5-p0.240.png
+road-1280x720s1.5-p0.260.png
+road-1280x720s1.5-p0.280.png
+road-1280x720s1.5-p0.300.png
+road-1280x720s1.5-p0.320.png
+road-1280x720s1.5-p0.340.png
+road-1280x720s1.5-p0.360.png
+road-1280x720s1.5-p0.380.png
+road-1280x720s1.5-p0.400.png
+road-1280x720s1.5-p0.420.png
+road-1280x720s1.5-p0.440.png
+road-1280x720s1.5-p0.460.png
+road-1280x720s1.5-p0.480.png
+road-1280x720s1.5-p0.500.png
+road-1280x720s1.5-p0.520.png
+road-1280x720s1.5-p0.540.png
+road-1280x720s1.5-p0.560.png
+road-1280x720s1.5-p0.580.png
+road-1280x720s1.5-p0.600.png
+road-1280x720s1.5-p0.620.png
+road-1280x720s1.5-p0.640.png
+road-1280x720s1.5-p0.660.png
+road-1280x720s1.5-p0.680.png
+road-1280x720s1.5-p0.700.png
+road-1280x720s1.5-p0.720.png
+road-1280x720s1.5-p0.740.png
+road-1280x720s1.5-p0.760.png
+road-1280x720s1.5-p0.780.png
+road-1280x720s1.5-p0.800.png
+road-1280x720s1.5-p0.820.png
+road-1280x720s1.5-p0.840.png
+road-1280x720s1.5-p0.860.png
+road-1280x720s1.5-p0.880.png
+road-1280x720s1.5-p0.900.png
+road-1280x720s1.5-p0.920.png
+road-1280x720s1.5-p0.940.png
+road-1280x720s1.5-p0.960.png
+road-1280x720s1.5-p0.980.png
+road-1280x720s1.5-p1.000.png
+road-1920x1080s1-p0.000.png
+road-1920x1080s1-p0.100.png
+road-1920x1080s1-p0.200.png
+road-1920x1080s1-p0.300.png
+road-1920x1080s1-p0.400.png
+road-1920x1080s1-p0.500.png
+road-1920x1080s1-p0.600.png
+road-1920x1080s1-p0.700.png
+road-1920x1080s1-p0.800.png
+road-1920x1080s1-p0.900.png
+road-1920x1080s1-p1.000.png
+road-2560x1440s1-p0.000.png
+road-2560x1440s1-p0.100.png
+road-2560x1440s1-p0.200.png
+road-2560x1440s1-p0.300.png
+road-2560x1440s1-p0.400.png
+road-2560x1440s1-p0.500.png
+road-2560x1440s1-p0.600.png
+road-2560x1440s1-p0.700.png
+road-2560x1440s1-p0.800.png
+road-2560x1440s1-p0.900.png
+road-2560x1440s1-p1.000.png
+road-3440x1440s1-p0.000.png
+road-3440x1440s1-p0.100.png
+road-3440x1440s1-p0.200.png
+road-3440x1440s1-p0.300.png
+road-3440x1440s1-p0.400.png
+road-3440x1440s1-p0.500.png
+road-3440x1440s1-p0.600.png
+road-3440x1440s1-p0.700.png
+road-3440x1440s1-p0.800.png
+road-3440x1440s1-p0.900.png
+road-3440x1440s1-p1.000.png
+
+--- the sets, the chart: the branch's take against main's four (A5's lookdiff-sets.mjs)
+main's takes: .claude/b1p3/out/lookdiff/ref-chart-1, .claude/b1p3/out/lookdiff/ref-chart-2, .claude/b1p3/out/lookdiff/ref-chart-3, .claude/b1p3/out/lookdiff/ref-chart-4; the branch's: .claude/b1p3/out/lookdiff/b1-chart; 84 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-1280x720s1.5-p0.000: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.020: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.040: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.060: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.080: main's own m1/m2 1512, m1/m3 0, m1/m4 2669, m2/m3 1512, m2/m4 1157, m3/m4 2669 (box x 847..1255, y 530..768) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.100: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.120: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.140: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.160: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.180: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.200: main's own m1/m2 0, m1/m3 0, m1/m4 1, m2/m3 0, m2/m4 1, m3/m4 1 (box x 1919..1919, y 224..224) | b1: nearest m4, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.220: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.240: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.260: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.280: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.300: main's own m1/m2 309, m1/m3 309, m1/m4 0, m2/m3 0, m2/m4 309, m3/m4 309 (box x 1171..1306, y 437..458) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.320: main's own m1/m2 888, m1/m3 1709, m1/m4 802, m2/m3 821, m2/m4 880, m3/m4 1701 (box x 696..1745, y 549..604) | b1: nearest m2, 1423 px (846 by more than 8, at most 35 levels; x 696..855, y 563..611), outside main's own box 0
+road-1280x720s1.5-p0.340: main's own m1/m2 199, m1/m3 0, m1/m4 0, m2/m3 199, m2/m4 199, m3/m4 0 (box x 1357..1473, y 402..417) | b1: nearest m2, 2036 px (1221 by more than 8, at most 174 levels; x 609..1474, y 401..699), outside main's own box 1439  OUTSIDE  <- does not hold
+road-1280x720s1.5-p0.360: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.380: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.400: main's own m1/m2 698, m1/m3 222, m1/m4 222, m2/m3 701, m2/m4 701, m3/m4 0 (box x 974..1105, y 530..561) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.420: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.440: main's own m1/m2 843, m1/m3 500, m1/m4 0, m2/m3 445, m2/m4 843, m3/m4 500 (box x 866..1005, y 104..243) | b1: nearest m2, 403 px (0 by more than 8, at most 2 levels; x 866..1005, y 104..121), outside main's own box 0
+road-1280x720s1.5-p0.460: main's own m1/m2 455, m1/m3 455, m1/m4 450, m2/m3 0, m2/m4 113, m3/m4 113 (box x 805..914, y 301..314) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.480: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.500: main's own m1/m2 662, m1/m3 662, m1/m4 3065, m2/m3 0, m2/m4 3070, m3/m4 3070 (box x 856..1720, y 448..738) | b1: nearest m1, 1404 px (1082 by more than 8, at most 85 levels; x 856..956, y 448..540), outside main's own box 0
+road-1280x720s1.5-p0.520: main's own m1/m2 0, m1/m3 0, m1/m4 995, m2/m3 0, m2/m4 995, m3/m4 995 (box x 905..1052, y 553..591) | b1: nearest m4, 504 px (0 by more than 8, at most 7 levels; x 906..1011, y 562..591), outside main's own box 0
+road-1280x720s1.5-p0.540: main's own m1/m2 580, m1/m3 580, m1/m4 580, m2/m3 0, m2/m4 0, m3/m4 0 (box x 1132..1252, y 766..781) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.560: main's own m1/m2 0, m1/m3 426, m1/m4 426, m2/m3 426, m2/m4 426, m3/m4 0 (box x 1144..1302, y 509..638) | b1: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.580: main's own m1/m2 125, m1/m3 726, m1/m4 721, m2/m3 723, m2/m4 714, m3/m4 164 (box x 560..678, y 393..466) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.600: main's own m1/m2 893, m1/m3 900, m1/m4 0, m2/m3 301, m2/m4 893, m3/m4 900 (box x 636..761, y 589..672) | b1: nearest m2, 2017 px (1644 by more than 8, at most 120 levels; x 636..837, y 588..672), outside main's own box 549  OUTSIDE  <- does not hold
+road-1280x720s1.5-p0.620: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.640: main's own m1/m2 1496, m1/m3 0, m1/m4 820, m2/m3 1496, m2/m4 1380, m3/m4 820 (box x 46..308, y 364..459) | b1: nearest m4, 679 px (0 by more than 8, at most 5 levels; x 46..169, y 392..459), outside main's own box 0
+road-1280x720s1.5-p0.660: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.680: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 1 px (1 by more than 8, at most 47 levels; x 1874..1874, y 472..472), outside main's own box 1  OUTSIDE  <- does not hold
+road-1280x720s1.5-p0.700: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.720: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.740: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.760: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.780: main's own m1/m2 0, m1/m3 340, m1/m4 340, m2/m3 340, m2/m4 340, m3/m4 0 (box x 1534..1721, y 398..420) | b1: nearest m3, 1030 px (26 by more than 8, at most 9 levels; x 1533..1722, y 397..420), outside main's own box 0  OUTSIDE  <- does not hold
+road-1280x720s1.5-p0.800: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.820: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.840: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.860: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.880: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.900: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.920: main's own m1/m2 797, m1/m3 804, m1/m4 804, m2/m3 243, m2/m4 243, m3/m4 0 (box x 857..899, y 405..528) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.940: main's own m1/m2 0, m1/m3 22, m1/m4 99, m2/m3 22, m2/m4 99, m3/m4 121 (box x 899..1164, y 391..513) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.960: main's own m1/m2 1, m1/m3 6, m1/m4 9, m2/m3 7, m2/m4 8, m3/m4 15 (box x 744..1044, y 397..483) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.980: main's own m1/m2 1, m1/m3 90, m1/m4 279, m2/m3 89, m2/m4 278, m3/m4 366 (box x 828..1331, y 419..571) | b1: nearest m2, 33 px (0 by more than 8, at most 1 levels; x 955..1331, y 419..475), outside main's own box 0
+road-1280x720s1.5-p1.000: main's own m1/m2 6, m1/m3 108, m1/m4 8, m2/m3 106, m2/m4 2, m3/m4 108 (box x 717..1281, y 414..465) | b1: nearest m3, 66 px (0 by more than 8, at most 1 levels; x 717..1263, y 413..463), outside main's own box 0
+road-1920x1080s1-p0.000: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.100: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.200: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.300: main's own m1/m2 2, m1/m3 2, m1/m4 2, m2/m3 0, m2/m4 0, m3/m4 0 (box x 1187..1194, y 430..433) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.400: main's own m1/m2 683, m1/m3 245, m1/m4 680, m2/m3 688, m2/m4 236, m3/m4 685 (box x 973..1102, y 531..562) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.500: main's own m1/m2 1201, m1/m3 327, m1/m4 1197, m2/m3 1205, m2/m4 273, m3/m4 1201 (box x 856..1584, y 449..614) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.600: main's own m1/m2 0, m1/m3 874, m1/m4 0, m2/m3 874, m2/m4 0, m3/m4 874 (box x 640..762, y 589..670) | b1: nearest m1, 312 px (0 by more than 8, at most 1 levels; x 642..760, y 589..669), outside main's own box 0
+road-1920x1080s1-p0.700: main's own m1/m2 0, m1/m3 221, m1/m4 0, m2/m3 221, m2/m4 0, m3/m4 221 (box x 1125..1294, y 626..657) | b1: nearest m1, 830 px (0 by more than 8, at most 8 levels; x 1123..1297, y 626..657), outside main's own box 0  OUTSIDE  <- does not hold
+road-1920x1080s1-p0.800: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.900: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p1.000: main's own m1/m2 638, m1/m3 643, m1/m4 645, m2/m3 181, m2/m4 197, m3/m4 45 (box x 714..1341, y 412..475) | b1: nearest m4, 13 px (0 by more than 8, at most 1 levels; x 763..1332, y 416..464), outside main's own box 0
+road-2560x1440s1-p0.000: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.100: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.200: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.300: main's own m1/m2 2, m1/m3 2, m1/m4 0, m2/m3 0, m2/m4 2, m3/m4 2 (box x 1603..1617, y 601..605) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.400: main's own m1/m2 0, m1/m3 708, m1/m4 709, m2/m3 708, m2/m4 709, m3/m4 277 (box x 1288..1418, y 748..780) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.500: main's own m1/m2 151, m1/m3 583, m1/m4 151, m2/m3 585, m2/m4 0, m3/m4 585 (box x 1138..1232, y 615..663) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.600: main's own m1/m2 859, m1/m3 1882, m1/m4 306, m2/m3 1879, m2/m4 862, m3/m4 1882 (box x 907..1101, y 778..859) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.700: main's own m1/m2 207, m1/m3 0, m1/m4 782, m2/m3 207, m2/m4 785, m3/m4 782 (box x 1530..1698, y 815..844) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.800: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.900: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p1.000: main's own m1/m2 854, m1/m3 864, m1/m4 854, m2/m3 84, m2/m4 13, m3/m4 77 (box x 951..1782, y 549..625) | b1: nearest m1, 193 px (0 by more than 8, at most 1 levels; x 953..1780, y 549..624), outside main's own box 0
+road-3440x1440s1-p0.000: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.100: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.200: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.300: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 1 px (0 by more than 8, at most 1 levels; x 1244..1244, y 768..768), outside main's own box 1  OUTSIDE  <- does not hold
+road-3440x1440s1-p0.400: main's own m1/m2 709, m1/m3 709, m1/m4 709, m2/m3 0, m2/m4 0, m3/m4 0 (box x 1728..1858, y 748..780) | b1: nearest m2, 295 px (0 by more than 8, at most 1 levels; x 1728..1858, y 749..780), outside main's own box 0
+road-3440x1440s1-p0.500: main's own m1/m2 131, m1/m3 0, m1/m4 131, m2/m3 131, m2/m4 0, m3/m4 131 (box x 1578..1669, y 615..663) | b1: nearest m2, 1 px (0 by more than 8, at most 1 levels; x 2927..2927, y 305..305), outside main's own box 1  OUTSIDE  <- does not hold
+road-3440x1440s1-p0.600: main's own m1/m2 862, m1/m3 1882, m1/m4 0, m2/m3 1879, m2/m4 862, m3/m4 1882 (box x 1347..1541, y 778..859) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.700: main's own m1/m2 751, m1/m3 764, m1/m4 631, m2/m3 207, m2/m4 684, m3/m4 702 (box x 1970..2138, y 815..844) | b1: nearest m1, 221 px (0 by more than 8, at most 1 levels; x 1972..2138, y 815..843), outside main's own box 0
+road-3440x1440s1-p0.800: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.900: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p1.000: main's own m1/m2 10, m1/m3 866, m1/m4 25, m2/m3 865, m2/m4 27, m3/m4 866 (box x 1391..2222, y 549..625) | b1: nearest m3, 90 px (0 by more than 8, at most 1 levels; x 1393..2222, y 549..624), outside main's own box 0
+
+84 points, 7 where a branch take is outside main's own spread
+
+--- the sets, with the text: the branch's take against main's four
+main's takes: .claude/b1p3/out/lookdiff/ref-text-1, .claude/b1p3/out/lookdiff/ref-text-2, .claude/b1p3/out/lookdiff/ref-text-3, .claude/b1p3/out/lookdiff/ref-text-4; the branch's: .claude/b1p3/out/lookdiff/b1-text; 84 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-1280x720s1.5-p0.000: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.020: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.040: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.060: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.080: main's own m1/m2 773, m1/m3 434, m1/m4 1164, m2/m3 339, m2/m4 1592, m3/m4 1598 (box x 847..1255, y 530..768) | b1: nearest m1, 1519 px (0 by more than 8, at most 8 levels; x 1107..1255, y 530..752), outside main's own box 0
+road-1280x720s1.5-p0.100: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.120: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.140: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.160: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.180: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.200: main's own m1/m2 0, m1/m3 1, m1/m4 0, m2/m3 1, m2/m4 0, m3/m4 1 (box x 1919..1919, y 224..224) | b1: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.220: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.240: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.260: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.280: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.300: main's own m1/m2 1229, m1/m3 77, m1/m4 327, m2/m3 1224, m2/m4 1234, m3/m4 404 (box x 1164..1307, y 422..460) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.320: main's own m1/m2 1703, m1/m3 2322, m1/m4 815, m2/m3 1423, m2/m4 888, m3/m4 2311 (box x 696..1745, y 549..611) | b1: nearest m1, 293 px (0 by more than 8, at most 1 levels; x 697..826, y 564..603), outside main's own box 0
+road-1280x720s1.5-p0.340: main's own m1/m2 607, m1/m3 1436, m1/m4 602, m2/m3 2043, m2/m4 219, m3/m4 2038 (box x 609..1474, y 401..699) | b1: nearest m1, 195 px (0 by more than 8, at most 1 levels; x 1356..1472, y 402..417), outside main's own box 0
+road-1280x720s1.5-p0.360: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.380: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.400: main's own m1/m2 692, m1/m3 694, m1/m4 692, m2/m3 214, m2/m4 0, m3/m4 214 (box x 974..1105, y 530..561) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.420: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.440: main's own m1/m2 843, m1/m3 843, m1/m4 843, m2/m3 0, m2/m4 0, m3/m4 0 (box x 866..1005, y 104..243) | b1: nearest m2, 403 px (0 by more than 8, at most 2 levels; x 866..1005, y 104..121), outside main's own box 0
+road-1280x720s1.5-p0.460: main's own m1/m2 0, m1/m3 450, m1/m4 450, m2/m3 450, m2/m4 450, m3/m4 0 (box x 805..914, y 301..314) | b1: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.480: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.500: main's own m1/m2 3060, m1/m3 1399, m1/m4 0, m2/m3 1661, m2/m4 3060, m3/m4 1399 (box x 856..1720, y 448..738) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.520: main's own m1/m2 993, m1/m3 993, m1/m4 0, m2/m3 0, m2/m4 993, m3/m4 993 (box x 905..1052, y 553..591) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.540: main's own m1/m2 585, m1/m3 197, m1/m4 197, m2/m3 589, m2/m4 589, m3/m4 0 (box x 1132..1252, y 766..781) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.560: main's own m1/m2 1544, m1/m3 0, m1/m4 1519, m2/m3 1544, m2/m4 873, m3/m4 1519 (box x 1143..1304, y 509..638) | b1: nearest m2, 463 px (0 by more than 8, at most 1 levels; x 1145..1303, y 510..637), outside main's own box 0
+road-1280x720s1.5-p0.580: main's own m1/m2 2223, m1/m3 1656, m1/m4 2218, m2/m3 726, m2/m4 140, m3/m4 721 (box x 92..678, y 343..466) | b1: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.600: main's own m1/m2 2017, m1/m3 900, m1/m4 0, m2/m3 2019, m2/m4 2017, m3/m4 900 (box x 636..837, y 588..672) | b1: nearest m1, 301 px (0 by more than 8, at most 1 levels; x 637..761, y 591..672), outside main's own box 0
+road-1280x720s1.5-p0.620: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.640: main's own m1/m2 820, m1/m3 820, m1/m4 820, m2/m3 0, m2/m4 0, m3/m4 0 (box x 46..169, y 392..459) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.660: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.680: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.700: main's own m1/m2 1, m1/m3 1, m1/m4 1, m2/m3 0, m2/m4 0, m3/m4 0 (box x 1919..1919, y 254..254) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.720: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.740: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.760: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.780: main's own m1/m2 1036, m1/m3 1036, m1/m4 0, m2/m3 0, m2/m4 1036, m3/m4 1036 (box x 1533..1722, y 397..420) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.800: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.820: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.840: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.860: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.880: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.900: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.920: main's own m1/m2 801, m1/m3 804, m1/m4 0, m2/m3 234, m2/m4 801, m3/m4 804 (box x 857..899, y 405..528) | b1: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.940: main's own m1/m2 2632, m1/m3 0, m1/m4 0, m2/m3 2632, m2/m4 2632, m3/m4 0 (box x 764..1146, y 392..539) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.960: main's own m1/m2 60587, m1/m3 73, m1/m4 25, m2/m3 60617, m2/m4 60566, m3/m4 55 (box x 0..1155, y 412..1079) | b1: nearest m4, 1 px (0 by more than 8, at most 1 levels; x 934..934, y 463..463), outside main's own box 0
+road-1280x720s1.5-p0.980: main's own m1/m2 314, m1/m3 10, m1/m4 9, m2/m3 324, m2/m4 323, m3/m4 1 (box x 872..1331, y 419..531) | b1: nearest m2, 79 px (0 by more than 8, at most 1 levels; x 876..1331, y 419..531), outside main's own box 0
+road-1280x720s1.5-p1.000: main's own m1/m2 147, m1/m3 73, m1/m4 143, m2/m3 154, m2/m4 15, m3/m4 149 (box x 716..1281, y 413..465) | b1: nearest m4, 70 px (0 by more than 8, at most 1 levels; x 717..1265, y 413..464), outside main's own box 0
+road-1920x1080s1-p0.000: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.100: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.200: main's own m1/m2 2, m1/m3 1, m1/m4 2, m2/m3 1, m2/m4 0, m3/m4 1 (box x 1869..1919, y 224..360) | b1: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.300: main's own m1/m2 2, m1/m3 0, m1/m4 2, m2/m3 2, m2/m4 0, m3/m4 2 (box x 1187..1194, y 430..433) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.400: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 680 px (27 by more than 8, at most 10 levels; x 973..1101, y 531..562), outside main's own box 680  OUTSIDE  <- does not hold
+road-1920x1080s1-p0.500: main's own m1/m2 327, m1/m3 327, m1/m4 327, m2/m3 0, m2/m4 0, m3/m4 0 (box x 857..1583, y 449..612) | b1: nearest m1, 1197 px (0 by more than 8, at most 8 levels; x 856..1584, y 449..614), outside main's own box 0  OUTSIDE  <- does not hold
+road-1920x1080s1-p0.600: main's own m1/m2 312, m1/m3 312, m1/m4 0, m2/m3 0, m2/m4 312, m3/m4 312 (box x 642..760, y 589..669) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.700: main's own m1/m2 423, m1/m3 0, m1/m4 0, m2/m3 423, m2/m4 423, m3/m4 0 (box x 1125..1296, y 626..657) | b1: nearest m1, 221 px (0 by more than 8, at most 1 levels; x 1125..1294, y 626..657), outside main's own box 0
+road-1920x1080s1-p0.800: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.900: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p1.000: main's own m1/m2 644, m1/m3 53, m1/m4 0, m2/m3 643, m2/m4 644, m3/m4 53 (box x 714..1341, y 412..475) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.000: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.100: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.200: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.300: main's own m1/m2 2, m1/m3 2, m1/m4 0, m2/m3 0, m2/m4 2, m3/m4 2 (box x 1603..1617, y 601..605) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.400: main's own m1/m2 284, m1/m3 284, m1/m4 0, m2/m3 0, m2/m4 284, m3/m4 284 (box x 1288..1418, y 749..780) | b1: nearest m2, 699 px (25 by more than 8, at most 10 levels; x 1288..1418, y 748..780), outside main's own box 0  OUTSIDE  <- does not hold
+road-2560x1440s1-p0.500: main's own m1/m2 0, m1/m3 185, m1/m4 185, m2/m3 185, m2/m4 185, m3/m4 0 (box x 1138..1231, y 615..663) | b1: nearest m1, 582 px (0 by more than 8, at most 8 levels; x 1138..1232, y 615..663), outside main's own box 0  OUTSIDE  <- does not hold
+road-2560x1440s1-p0.600: main's own m1/m2 0, m1/m3 0, m1/m4 862, m2/m3 0, m2/m4 862, m3/m4 862 (box x 907..1027, y 779..859) | b1: nearest m4, 1879 px (1349 by more than 8, at most 64 levels; x 907..1101, y 778..859), outside main's own box 507  OUTSIDE  <- does not hold
+road-2560x1440s1-p0.700: main's own m1/m2 0, m1/m3 0, m1/m4 207, m2/m3 0, m2/m4 207, m3/m4 207 (box x 1532..1697, y 815..843) | b1: nearest m1, 782 px (0 by more than 8, at most 8 levels; x 1530..1698, y 815..844), outside main's own box 0  OUTSIDE  <- does not hold
+road-2560x1440s1-p0.800: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p0.900: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-2560x1440s1-p1.000: main's own m1/m2 84, m1/m3 870, m1/m4 868, m2/m3 879, m2/m4 877, m3/m4 42 (box x 951..1782, y 549..625) | b1: nearest m4, 1 px (0 by more than 8, at most 1 levels; x 1327..1327, y 606..606), outside main's own box 0
+road-3440x1440s1-p0.000: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.100: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.200: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.300: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.400: main's own m1/m2 0, m1/m3 0, m1/m4 701, m2/m3 0, m2/m4 701, m3/m4 701 (box x 1728..1858, y 748..780) | b1: nearest m1, 293 px (0 by more than 8, at most 1 levels; x 1728..1858, y 749..780), outside main's own box 0
+road-3440x1440s1-p0.500: main's own m1/m2 590, m1/m3 151, m1/m4 590, m2/m3 588, m2/m4 0, m3/m4 588 (box x 1578..1672, y 615..663) | b1: nearest m2, 327 px (0 by more than 8, at most 2 levels; x 1578..1671, y 615..663), outside main's own box 0
+road-3440x1440s1-p0.600: main's own m1/m2 1882, m1/m3 1882, m1/m4 1882, m2/m3 292, m2/m4 521, m3/m4 306 (box x 1347..1541, y 778..859) | b1: nearest m1, 853 px (40 by more than 8, at most 11 levels; x 1423..1540, y 778..858), outside main's own box 0
+road-3440x1440s1-p0.700: main's own m1/m2 581, m1/m3 784, m1/m4 659, m2/m3 799, m2/m4 726, m3/m4 752 (box x 1970..2138, y 815..844) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.800: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p0.900: main's own m1/m2 0, m1/m3 0, m1/m4 0, m2/m3 0, m2/m4 0, m3/m4 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-3440x1440s1-p1.000: main's own m1/m2 245, m1/m3 855, m1/m4 853, m2/m3 877, m2/m4 876, m3/m4 27 (box x 1391..2222, y 549..625) | b1: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+
+84 points, 6 where a branch take is outside main's own spread
+
+--- the control's log (chain 3: two more takes of the branch and of main at the 13 points)
+=== 01:56:05 the branch, takes 2 and 3
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+  b2 chart 1280 exit 0 01:56:20
+  b2 chart 1920 exit 0 01:56:28
+  b2 chart 3440 exit 0 01:56:39
+  b2 text 1920 exit 0 01:56:49
+  b2 text 2560 exit 0 01:57:04
+  b3 chart 1280 exit 0 01:57:18
+  b3 chart 1920 exit 0 01:57:27
+  b3 chart 3440 exit 0 01:57:38
+  b3 text 1920 exit 0 01:57:48
+  b3 text 2560 exit 0 01:58:03
+OK: http://127.0.0.1:4180 serves build W5xXemHzOyfNEcTUSWIke, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 01:58:04 checkout main
+4f2763e Session 65 (A6): progress, where we stopped (about 17:30, some 45 of 120 minutes): stage A merged into main (c290294) and approved by owner; how to look at the scene's end on main
+build main exit 0 01:58:12
+build stamp: r_OgqoIOnYl_bXCbWmoij from 4f2763e, source 399679f4ffe7, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build r_OgqoIOnYl_bXCbWmoij, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+  m5 chart 1280 exit 0 01:58:28
+  m5 chart 1920 exit 0 01:58:36
+  m5 chart 3440 exit 0 01:58:47
+  m5 text 1920 exit 0 01:58:58
+  m5 text 2560 exit 0 01:59:12
+  m6 chart 1280 exit 0 01:59:25
+  m6 chart 1920 exit 0 01:59:34
+  m6 chart 3440 exit 0 01:59:44
+  m6 text 1920 exit 0 01:59:54
+  m6 text 2560 exit 0 02:00:10
+OK: http://127.0.0.1:4180 serves build r_OgqoIOnYl_bXCbWmoij, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:00:11 back to the branch
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+build branch exit 0 02:00:19
+build stamp: 0ylEystdRM33Cy5pORWCm from 82b8483, source 76bc613abf36, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build 0ylEystdRM33Cy5pORWCm, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:00:21 the sets
+sets chart exit 1
+sets text exit 1
+chain3 finished 02:00:27
+
+--- the control's sets, the chart: the branch's three takes against main's six
+main's takes: .claude/b1p3/out/lookdiff/ref-chart-1, .claude/b1p3/out/lookdiff/ref-chart-2, .claude/b1p3/out/lookdiff/ref-chart-3, .claude/b1p3/out/lookdiff/ref-chart-4, .claude/b1p3/out/lookdiff/ctl/m5-chart, .claude/b1p3/out/lookdiff/ctl/m6-chart; the branch's: .claude/b1p3/out/lookdiff/b1-chart, .claude/b1p3/out/lookdiff/ctl/b2-chart, .claude/b1p3/out/lookdiff/ctl/b3-chart; 7 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-1280x720s1.5-p0.340: main's own m1/m2 199, m1/m3 0, m1/m4 0, m1/m5 2272, m1/m6 2272, m2/m3 199, m2/m4 199, m2/m5 2273, m2/m6 2273, m3/m4 0, m3/m5 2272, m3/m6 2272, m4/m5 2272, m4/m6 2272, m5/m6 0 (box x 609..1474, y 401..738) | b1: nearest m2, 2036 px (1221 by more than 8, at most 174 levels; x 609..1474, y 401..699), outside main's own box 0 | b2: nearest m5, 2090 px (301 by more than 8, at most 16 levels; x 639..1484, y 426..738), outside main's own box 4  OUTSIDE | b3: nearest m5, 1700 px (78 by more than 8, at most 10 levels; x 690..1484, y 426..741), outside main's own box 2  OUTSIDE  <- does not hold
+road-1280x720s1.5-p0.600: main's own m1/m2 893, m1/m3 900, m1/m4 0, m1/m5 1906, m1/m6 1006, m2/m3 301, m2/m4 893, m2/m5 1904, m2/m6 1004, m3/m4 900, m3/m5 1904, m3/m6 1004, m4/m5 1906, m4/m6 1006, m5/m6 1816 (box x 636..837, y 588..672) | b1: nearest m5, 1013 px (804 by more than 8, at most 104 levels; x 715..837, y 588..671), outside main's own box 0 | b2: nearest m5, 958 px (493 by more than 8, at most 24 levels; x 715..837, y 588..671), outside main's own box 0 | b3: nearest m5, 182 px (0 by more than 8, at most 1 levels; x 719..837, y 590..670), outside main's own box 0
+road-1280x720s1.5-p0.680: main's own m1/m2 0, m1/m3 0, m1/m4 0, m1/m5 1057, m1/m6 1057, m2/m3 0, m2/m4 0, m2/m5 1057, m2/m6 1057, m3/m4 0, m3/m5 1057, m3/m6 1057, m4/m5 1057, m4/m6 1057, m5/m6 303 (box x 1252..1413, y 742..778) | b1: nearest m1, 1 px (1 by more than 8, at most 47 levels; x 1874..1874, y 472..472), outside main's own box 1  OUTSIDE | b2: nearest m6, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m5, 945 px (3 by more than 8, at most 9 levels; x 1253..1413, y 742..778), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.780: main's own m1/m2 0, m1/m3 340, m1/m4 340, m1/m5 1994, m1/m6 1174, m2/m3 340, m2/m4 340, m2/m5 1994, m2/m6 1174, m3/m4 0, m3/m5 1996, m3/m6 1174, m4/m5 1996, m4/m6 1174, m5/m6 2038 (box x 1532..1722, y 368..420) | b1: nearest m3, 1030 px (26 by more than 8, at most 9 levels; x 1533..1722, y 397..420), outside main's own box 0 | b2: nearest m5, 1205 px (0 by more than 8, at most 4 levels; x 1533..1722, y 368..420), outside main's own box 0 | b3: nearest m6, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.700: main's own m1/m2 0, m1/m3 221, m1/m4 0, m1/m5 940, m1/m6 940, m2/m3 221, m2/m4 0, m2/m5 940, m2/m6 940, m3/m4 221, m3/m5 940, m3/m6 940, m4/m5 940, m4/m6 940, m5/m6 791 (box x 1123..1297, y 626..657) | b1: nearest m1, 830 px (0 by more than 8, at most 8 levels; x 1123..1297, y 626..657), outside main's own box 0 | b2: nearest m6, 1 px (1 by more than 8, at most 54 levels; x 1919..1919, y 254..254), outside main's own box 1  OUTSIDE | b3: nearest m6, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-3440x1440s1-p0.300: main's own m1/m2 0, m1/m3 0, m1/m4 0, m1/m5 459, m1/m6 434, m2/m3 0, m2/m4 0, m2/m5 459, m2/m6 434, m3/m4 0, m3/m5 459, m3/m6 434, m4/m5 459, m4/m6 434, m5/m6 365 (box x 2007..2096, y 592..609) | b1: nearest m1, 1 px (0 by more than 8, at most 1 levels; x 1244..1244, y 768..768), outside main's own box 1  OUTSIDE | b2: nearest m6, 251 px (0 by more than 8, at most 2 levels; x 2007..2095, y 592..609), outside main's own box 0 | b3: nearest m5, 443 px (0 by more than 8, at most 4 levels; x 2007..2096, y 592..609), outside main's own box 0  <- does not hold
+road-3440x1440s1-p0.500: main's own m1/m2 131, m1/m3 0, m1/m4 131, m1/m5 1968, m1/m6 1936, m2/m3 131, m2/m4 0, m2/m5 1967, m2/m6 1933, m3/m4 131, m3/m5 1968, m3/m6 1936, m4/m5 1967, m4/m6 1933, m5/m6 1394 (box x 1464..1671, y 589..670) | b1: nearest m2, 1 px (0 by more than 8, at most 1 levels; x 2927..2927, y 305..305), outside main's own box 1  OUTSIDE | b2: nearest m1, 820 px (561 by more than 8, at most 53 levels; x 1516..1638, y 589..647), outside main's own box 0 | b3: nearest m5, 2680 px (1324 by more than 8, at most 136 levels; x 1464..1671, y 572..674), outside main's own box 59  OUTSIDE  <- does not hold
+
+7 points, 5 where a branch take is outside main's own spread
+
+--- the control's sets, with the text: the branch's three takes against main's six
+main's takes: .claude/b1p3/out/lookdiff/ref-text-1, .claude/b1p3/out/lookdiff/ref-text-2, .claude/b1p3/out/lookdiff/ref-text-3, .claude/b1p3/out/lookdiff/ref-text-4, .claude/b1p3/out/lookdiff/ctl/m5-text, .claude/b1p3/out/lookdiff/ctl/m6-text; the branch's: .claude/b1p3/out/lookdiff/b1-text, .claude/b1p3/out/lookdiff/ctl/b2-text, .claude/b1p3/out/lookdiff/ctl/b3-text; 6 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-1920x1080s1-p0.400: main's own m1/m2 0, m1/m3 0, m1/m4 0, m1/m5 751, m1/m6 751, m2/m3 0, m2/m4 0, m2/m5 751, m2/m6 751, m3/m4 0, m3/m5 751, m3/m6 751, m4/m5 751, m4/m6 751, m5/m6 0 (box x 973..1102, y 531..562) | b1: nearest m1, 680 px (27 by more than 8, at most 10 levels; x 973..1101, y 531..562), outside main's own box 0 | b2: nearest m5, 657 px (0 by more than 8, at most 8 levels; x 973..1101, y 531..562), outside main's own box 0 | b3: nearest m5, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.500: main's own m1/m2 327, m1/m3 327, m1/m4 327, m1/m5 0, m1/m6 1284, m2/m3 0, m2/m4 0, m2/m5 327, m2/m6 1287, m3/m4 0, m3/m5 327, m3/m6 1287, m4/m5 327, m4/m6 1287, m5/m6 1284 (box x 856..1584, y 449..613) | b1: nearest m1, 1197 px (0 by more than 8, at most 8 levels; x 856..1584, y 449..614), outside main's own box 0 | b2: nearest m2, 2393 px (1112 by more than 8, at most 149 levels; x 734..1583, y 405..613), outside main's own box 1342  OUTSIDE | b3: nearest m1, 2538 px (1106 by more than 8, at most 149 levels; x 734..1584, y 405..614), outside main's own box 1341  OUTSIDE  <- does not hold
+road-2560x1440s1-p0.400: main's own m1/m2 284, m1/m3 284, m1/m4 0, m1/m5 766, m1/m6 766, m2/m3 0, m2/m4 284, m2/m5 766, m2/m6 766, m3/m4 284, m3/m5 766, m3/m6 766, m4/m5 766, m4/m6 766, m5/m6 671 (box x 1288..1419, y 748..780) | b1: nearest m2, 699 px (25 by more than 8, at most 10 levels; x 1288..1418, y 748..780), outside main's own box 0 | b2: nearest m5, 1440 px (516 by more than 8, at most 28 levels; x 1288..1424, y 728..780), outside main's own box 190  OUTSIDE | b3: nearest m5, 1438 px (510 by more than 8, at most 27 levels; x 1288..1424, y 728..780), outside main's own box 188  OUTSIDE  <- does not hold
+road-2560x1440s1-p0.500: main's own m1/m2 0, m1/m3 185, m1/m4 185, m1/m5 978, m1/m6 2900, m2/m3 185, m2/m4 185, m2/m5 978, m2/m6 2900, m3/m4 0, m3/m5 793, m3/m6 2900, m4/m5 793, m4/m6 2900, m5/m6 2894 (box x 1012..2487, y 305..674) | b1: nearest m1, 582 px (0 by more than 8, at most 8 levels; x 1138..1232, y 615..663), outside main's own box 0 | b2: nearest m6, 1977 px (1169 by more than 8, at most 150 levels; x 1012..2487, y 305..674), outside main's own box 0 | b3: nearest m6, 589 px (0 by more than 8, at most 7 levels; x 1067..2487, y 305..674), outside main's own box 0
+road-2560x1440s1-p0.600: main's own m1/m2 0, m1/m3 0, m1/m4 862, m1/m5 898, m1/m6 521, m2/m3 0, m2/m4 862, m2/m5 898, m2/m6 521, m3/m4 862, m3/m5 898, m3/m6 521, m4/m5 864, m4/m6 859, m5/m6 898 (box x 907..1027, y 779..859) | b1: nearest m5, 1874 px (1306 by more than 8, at most 64 levels; x 907..1101, y 778..859), outside main's own box 507  OUTSIDE | b2: nearest m6, 292 px (0 by more than 8, at most 1 levels; x 910..1026, y 780..856), outside main's own box 0 | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-2560x1440s1-p0.700: main's own m1/m2 0, m1/m3 0, m1/m4 207, m1/m5 782, m1/m6 777, m2/m3 0, m2/m4 207, m2/m5 782, m2/m6 777, m3/m4 207, m3/m5 782, m3/m6 777, m4/m5 785, m4/m6 781, m5/m6 221 (box x 1530..1698, y 815..844) | b1: nearest m5, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m5, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+
+6 points, 3 where a branch take is outside main's own spread
+
+--- the build before the mending (7f3dc39), two takes at the 13 points (chain 5's log)
+=== 02:04:42 checkout 7f3dc39 (before the mending)
+build before exit 0 02:04:50
+build stamp: 6Z7paZNkn-hcfOZb9VRTA from 7f3dc39, source 29c16d2a094a, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build 6Z7paZNkn-hcfOZb9VRTA, made from 7f3dc39 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+  p1 chart 1280 exit 0 02:05:05
+  p1 chart 1920 exit 0 02:05:14
+  p1 chart 3440 exit 0 02:05:25
+  p1 text 1920 exit 0 02:05:35
+  p1 text 2560 exit 0 02:05:50
+  p2 chart 1280 exit 0 02:06:03
+  p2 chart 1920 exit 0 02:06:11
+  p2 chart 3440 exit 0 02:06:22
+  p2 text 1920 exit 0 02:06:32
+  p2 text 2560 exit 0 02:06:47
+OK: http://127.0.0.1:4180 serves build 6Z7paZNkn-hcfOZb9VRTA, made from 7f3dc39 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:06:48 back to the branch
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+build branch exit 0 02:06:56
+build stamp: RzAhJfrxI1CMP73o9XJaA from 82b8483, source 76bc613abf36, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build RzAhJfrxI1CMP73o9XJaA, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:06:58 the sets
+sets before (chart) against main exit 1
+sets before (text) against main exit 1
+sets branch (text) against before exit 1
+sets branch (chart) against before exit 1
+chain5 finished 02:07:06
+
+--- the sets, the chart: the build before the mending's two takes against main's six
+main's takes: .claude/b1p3/out/lookdiff/ref-chart-1, .claude/b1p3/out/lookdiff/ref-chart-2, .claude/b1p3/out/lookdiff/ref-chart-3, .claude/b1p3/out/lookdiff/ref-chart-4, .claude/b1p3/out/lookdiff/ctl/m5-chart, .claude/b1p3/out/lookdiff/ctl/m6-chart; the branch's: .claude/b1p3/out/lookdiff/ctl/p1-chart, .claude/b1p3/out/lookdiff/ctl/p2-chart; 7 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-1280x720s1.5-p0.340: main's own m1/m2 199, m1/m3 0, m1/m4 0, m1/m5 2272, m1/m6 2272, m2/m3 199, m2/m4 199, m2/m5 2273, m2/m6 2273, m3/m4 0, m3/m5 2272, m3/m6 2272, m4/m5 2272, m4/m6 2272, m5/m6 0 (box x 609..1474, y 401..738) | b1: nearest m5, 1656 px (0 by more than 8, at most 4 levels; x 690..1484, y 426..741), outside main's own box 2  OUTSIDE | b2: nearest m5, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.600: main's own m1/m2 893, m1/m3 900, m1/m4 0, m1/m5 1906, m1/m6 1006, m2/m3 301, m2/m4 893, m2/m5 1904, m2/m6 1004, m3/m4 900, m3/m5 1904, m3/m6 1004, m4/m5 1906, m4/m6 1006, m5/m6 1816 (box x 636..837, y 588..672) | b1: nearest m5, 961 px (515 by more than 8, at most 26 levels; x 715..837, y 588..671), outside main's own box 0 | b2: nearest m5, 975 px (578 by more than 8, at most 34 levels; x 715..837, y 588..671), outside main's own box 0
+road-1280x720s1.5-p0.680: main's own m1/m2 0, m1/m3 0, m1/m4 0, m1/m5 1057, m1/m6 1057, m2/m3 0, m2/m4 0, m2/m5 1057, m2/m6 1057, m3/m4 0, m3/m5 1057, m3/m6 1057, m4/m5 1057, m4/m6 1057, m5/m6 303 (box x 1252..1413, y 742..778) | b1: nearest m5, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m5, 945 px (3 by more than 8, at most 9 levels; x 1253..1413, y 742..778), outside main's own box 0
+road-1280x720s1.5-p0.780: main's own m1/m2 0, m1/m3 340, m1/m4 340, m1/m5 1994, m1/m6 1174, m2/m3 340, m2/m4 340, m2/m5 1994, m2/m6 1174, m3/m4 0, m3/m5 1996, m3/m6 1174, m4/m5 1996, m4/m6 1174, m5/m6 2038 (box x 1532..1722, y 368..420) | b1: nearest m5, 941 px (0 by more than 8, at most 4 levels; x 1533..1722, y 397..420), outside main's own box 0 | b2: nearest m6, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.700: main's own m1/m2 0, m1/m3 221, m1/m4 0, m1/m5 940, m1/m6 940, m2/m3 221, m2/m4 0, m2/m5 940, m2/m6 940, m3/m4 221, m3/m5 940, m3/m6 940, m4/m5 940, m4/m6 940, m5/m6 791 (box x 1123..1297, y 626..657) | b1: nearest m6, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m5, 158 px (0 by more than 8, at most 1 levels; x 1128..1294, y 626..655), outside main's own box 0
+road-3440x1440s1-p0.300: main's own m1/m2 0, m1/m3 0, m1/m4 0, m1/m5 459, m1/m6 434, m2/m3 0, m2/m4 0, m2/m5 459, m2/m6 434, m3/m4 0, m3/m5 459, m3/m6 434, m4/m5 459, m4/m6 434, m5/m6 365 (box x 2007..2096, y 592..609) | b1: nearest m6, 339 px (0 by more than 8, at most 2 levels; x 2007..2096, y 592..609), outside main's own box 0 | b2: nearest m1, 299 px (0 by more than 8, at most 2 levels; x 2007..2095, y 592..609), outside main's own box 0
+road-3440x1440s1-p0.500: main's own m1/m2 131, m1/m3 0, m1/m4 131, m1/m5 1968, m1/m6 1936, m2/m3 131, m2/m4 0, m2/m5 1967, m2/m6 1933, m3/m4 131, m3/m5 1968, m3/m6 1936, m4/m5 1967, m4/m6 1933, m5/m6 1394 (box x 1464..1671, y 589..670) | b1: nearest m5, 2801 px (1661 by more than 8, at most 138 levels; x 1464..1671, y 572..674), outside main's own box 59  OUTSIDE | b2: nearest m5, 2761 px (1442 by more than 8, at most 126 levels; x 1464..1671, y 572..674), outside main's own box 59  OUTSIDE  <- does not hold
+
+7 points, 2 where a branch take is outside main's own spread
+
+--- the sets, with the text: the build before the mending's two takes against main's six
+main's takes: .claude/b1p3/out/lookdiff/ref-text-1, .claude/b1p3/out/lookdiff/ref-text-2, .claude/b1p3/out/lookdiff/ref-text-3, .claude/b1p3/out/lookdiff/ref-text-4, .claude/b1p3/out/lookdiff/ctl/m5-text, .claude/b1p3/out/lookdiff/ctl/m6-text; the branch's: .claude/b1p3/out/lookdiff/ctl/p1-text, .claude/b1p3/out/lookdiff/ctl/p2-text; 6 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-1920x1080s1-p0.400: main's own m1/m2 0, m1/m3 0, m1/m4 0, m1/m5 751, m1/m6 751, m2/m3 0, m2/m4 0, m2/m5 751, m2/m6 751, m3/m4 0, m3/m5 751, m3/m6 751, m4/m5 751, m4/m6 751, m5/m6 0 (box x 973..1102, y 531..562) | b1: nearest m5, 669 px (0 by more than 8, at most 8 levels; x 973..1101, y 531..562), outside main's own box 0 | b2: nearest m5, 200 px (0 by more than 8, at most 1 levels; x 974..1101, y 532..561), outside main's own box 0
+road-1920x1080s1-p0.500: main's own m1/m2 327, m1/m3 327, m1/m4 327, m1/m5 0, m1/m6 1284, m2/m3 0, m2/m4 0, m2/m5 327, m2/m6 1287, m3/m4 0, m3/m5 327, m3/m6 1287, m4/m5 327, m4/m6 1287, m5/m6 1284 (box x 856..1584, y 449..613) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 1276 px (407 by more than 8, at most 16 levels; x 856..1584, y 449..613), outside main's own box 0
+road-2560x1440s1-p0.400: main's own m1/m2 284, m1/m3 284, m1/m4 0, m1/m5 766, m1/m6 766, m2/m3 0, m2/m4 284, m2/m5 766, m2/m6 766, m3/m4 284, m3/m5 766, m3/m6 766, m4/m5 766, m4/m6 766, m5/m6 671 (box x 1288..1419, y 748..780) | b1: nearest m5, 1422 px (430 by more than 8, at most 19 levels; x 1288..1424, y 728..780), outside main's own box 183  OUTSIDE | b2: nearest m5, 577 px (0 by more than 8, at most 3 levels; x 1288..1418, y 748..780), outside main's own box 0  <- does not hold
+road-2560x1440s1-p0.500: main's own m1/m2 0, m1/m3 185, m1/m4 185, m1/m5 978, m1/m6 2900, m2/m3 185, m2/m4 185, m2/m5 978, m2/m6 2900, m3/m4 0, m3/m5 793, m3/m6 2900, m4/m5 793, m4/m6 2900, m5/m6 2894 (box x 1012..2487, y 305..674) | b1: nearest m6, 1313 px (2 by more than 8, at most 9 levels; x 1012..2487, y 305..674), outside main's own box 0 | b2: nearest m5, 1325 px (0 by more than 8, at most 8 levels; x 1076..1231, y 589..663), outside main's own box 0
+road-2560x1440s1-p0.600: main's own m1/m2 0, m1/m3 0, m1/m4 862, m1/m5 898, m1/m6 521, m2/m3 0, m2/m4 862, m2/m5 898, m2/m6 521, m3/m4 862, m3/m5 898, m3/m6 521, m4/m5 864, m4/m6 859, m5/m6 898 (box x 907..1027, y 779..859) | b1: nearest m4, 308 px (0 by more than 8, at most 1 levels; x 909..1026, y 780..857), outside main's own box 0 | b2: nearest m4, 737 px (0 by more than 8, at most 5 levels; x 907..1027, y 779..859), outside main's own box 0
+road-2560x1440s1-p0.700: main's own m1/m2 0, m1/m3 0, m1/m4 207, m1/m5 782, m1/m6 777, m2/m3 0, m2/m4 207, m2/m5 782, m2/m6 777, m3/m4 207, m3/m5 782, m3/m6 777, m4/m5 785, m4/m6 781, m5/m6 221 (box x 1530..1698, y 815..844) | b1: nearest m5, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m6, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+
+6 points, 1 where a branch take is outside main's own spread
+
+--- the sets, the chart: the branch's three takes against the build before the mending's two
+main's takes: .claude/b1p3/out/lookdiff/ctl/p1-chart, .claude/b1p3/out/lookdiff/ctl/p2-chart; the branch's: .claude/b1p3/out/lookdiff/b1-chart, .claude/b1p3/out/lookdiff/ctl/b2-chart, .claude/b1p3/out/lookdiff/ctl/b3-chart; 7 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-1280x720s1.5-p0.340: main's own m1/m2 1656 (box x 690..1484, y 426..741) | b1: nearest m2, 2306 px (1180 by more than 8, at most 174 levels; x 639..1474, y 401..738), outside main's own box 994  OUTSIDE | b2: nearest m1, 1993 px (301 by more than 8, at most 16 levels; x 639..1484, y 426..741), outside main's own box 294  OUTSIDE | b3: nearest m1, 728 px (0 by more than 8, at most 6 levels; x 690..1482, y 427..741), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.600: main's own m1/m2 879 (box x 716..837, y 588..671) | b1: nearest m2, 1011 px (732 by more than 8, at most 70 levels; x 715..837, y 588..671), outside main's own box 0  OUTSIDE | b2: nearest m1, 663 px (0 by more than 8, at most 3 levels; x 715..837, y 589..671), outside main's own box 0 | b3: nearest m1, 964 px (521 by more than 8, at most 27 levels; x 715..837, y 588..671), outside main's own box 0  OUTSIDE  <- does not hold
+road-1280x720s1.5-p0.680: main's own m1/m2 945 (box x 1253..1413, y 742..778) | b1: nearest m1, 1058 px (759 by more than 8, at most 59 levels; x 1252..1874, y 472..778), outside main's own box 1  OUTSIDE | b2: nearest m1, 303 px (0 by more than 8, at most 1 levels; x 1252..1413, y 742..777), outside main's own box 0 | b3: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.780: main's own m1/m2 2038 (box x 1532..1722, y 368..420) | b1: nearest m2, 1170 px (906 by more than 8, at most 83 levels; x 1532..1722, y 397..420), outside main's own box 0 | b2: nearest m1, 264 px (0 by more than 8, at most 1 levels; x 1535..1716, y 368..390), outside main's own box 0 | b3: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1920x1080s1-p0.700: main's own m1/m2 801 (box x 1123..1297, y 626..657) | b1: nearest m1, 938 px (717 by more than 8, at most 77 levels; x 1123..1297, y 626..657), outside main's own box 0  OUTSIDE | b2: nearest m1, 1 px (1 by more than 8, at most 54 levels; x 1919..1919, y 254..254), outside main's own box 1  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-3440x1440s1-p0.300: main's own m1/m2 247 (box x 2007..2095, y 592..609) | b1: nearest m2, 300 px (0 by more than 8, at most 2 levels; x 1244..2095, y 592..768), outside main's own box 1  OUTSIDE | b2: nearest m1, 171 px (0 by more than 8, at most 1 levels; x 2008..2096, y 592..609), outside main's own box 0 | b3: nearest m1, 473 px (0 by more than 8, at most 7 levels; x 2007..2096, y 592..609), outside main's own box 0  OUTSIDE  <- does not hold
+road-3440x1440s1-p0.500: main's own m1/m2 1353 (box x 1503..1624, y 572..674) | b1: nearest m2, 2856 px (1685 by more than 8, at most 152 levels; x 1503..2927, y 305..674), outside main's own box 306  OUTSIDE | b2: nearest m2, 2843 px (1641 by more than 8, at most 126 levels; x 1503..1671, y 572..674), outside main's own box 305  OUTSIDE | b3: nearest m1, 1140 px (292 by more than 8, at most 20 levels; x 1504..1624, y 573..674), outside main's own box 0  <- does not hold
+
+7 points, 6 where a branch take is outside main's own spread
+
+--- the sets, with the text: the branch's three takes against the build before the mending's two
+main's takes: .claude/b1p3/out/lookdiff/ctl/p1-text, .claude/b1p3/out/lookdiff/ctl/p2-text; the branch's: .claude/b1p3/out/lookdiff/b1-text, .claude/b1p3/out/lookdiff/ctl/b2-text, .claude/b1p3/out/lookdiff/ctl/b3-text; 6 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-1920x1080s1-p0.400: main's own m1/m2 663 (box x 973..1101, y 531..562) | b1: nearest m1, 757 px (569 by more than 8, at most 69 levels; x 973..1102, y 531..562), outside main's own box 0  OUTSIDE | b2: nearest m2, 664 px (1 by more than 8, at most 9 levels; x 973..1101, y 531..562), outside main's own box 0  OUTSIDE | b3: nearest m2, 200 px (0 by more than 8, at most 1 levels; x 974..1101, y 532..561), outside main's own box 0  <- does not hold
+road-1920x1080s1-p0.500: main's own m1/m2 1276 (box x 856..1584, y 449..613) | b1: nearest m1, 1201 px (0 by more than 8, at most 8 levels; x 856..1584, y 449..614), outside main's own box 0 | b2: nearest m1, 2393 px (1112 by more than 8, at most 149 levels; x 734..1583, y 405..613), outside main's own box 1342  OUTSIDE | b3: nearest m1, 2542 px (1106 by more than 8, at most 149 levels; x 734..1584, y 405..614), outside main's own box 1341  OUTSIDE  <- does not hold
+road-2560x1440s1-p0.400: main's own m1/m2 1412 (box x 1288..1424, y 728..780) | b1: nearest m2, 764 px (519 by more than 8, at most 44 levels; x 1288..1419, y 748..780), outside main's own box 0 | b2: nearest m1, 680 px (3 by more than 8, at most 9 levels; x 1294..1423, y 729..760), outside main's own box 0 | b3: nearest m1, 674 px (0 by more than 8, at most 8 levels; x 1294..1423, y 729..760), outside main's own box 0
+road-2560x1440s1-p0.500: main's own m1/m2 2934 (box x 1012..1232, y 589..674) | b1: nearest m2, 1387 px (400 by more than 8, at most 16 levels; x 1076..1232, y 589..663), outside main's own box 0 | b2: nearest m1, 1894 px (1121 by more than 8, at most 150 levels; x 1012..1185, y 572..674), outside main's own box 59  OUTSIDE | b3: nearest m1, 724 px (2 by more than 8, at most 9 levels; x 1012..1135, y 593..652), outside main's own box 0  <- does not hold
+road-2560x1440s1-p0.600: main's own m1/m2 760 (box x 907..1027, y 779..859) | b1: nearest m1, 1879 px (1348 by more than 8, at most 64 levels; x 907..1101, y 778..859), outside main's own box 507  OUTSIDE | b2: nearest m2, 820 px (0 by more than 8, at most 7 levels; x 907..1027, y 779..859), outside main's own box 0  OUTSIDE | b3: nearest m2, 826 px (0 by more than 8, at most 8 levels; x 907..1027, y 779..859), outside main's own box 0  OUTSIDE  <- does not hold
+road-2560x1440s1-p0.700: main's own m1/m2 221 (box x 1534..1697, y 815..843) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 777 px (0 by more than 8, at most 7 levels; x 1530..1698, y 815..844), outside main's own box 0  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+
+6 points, 5 where a branch take is outside main's own spread
+
+--- the count (chain 6's log): five more takes from a fresh page each, of the branch and of main, with the text at 1920 p 0.5 and 2560 p 0.4
+=== 02:07:35 the branch, five takes
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+OK: http://127.0.0.1:4180 serves build RzAhJfrxI1CMP73o9XJaA, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+  cb1 text 1920 exit 0 02:07:45
+  cb1 text 2560 exit 0 02:07:53
+  cb2 text 1920 exit 0 02:08:02
+  cb2 text 2560 exit 0 02:08:10
+  cb3 text 1920 exit 0 02:08:18
+  cb3 text 2560 exit 0 02:08:27
+  cb4 text 1920 exit 0 02:08:35
+  cb4 text 2560 exit 0 02:08:44
+  cb5 text 1920 exit 0 02:08:52
+  cb5 text 2560 exit 0 02:09:01
+OK: http://127.0.0.1:4180 serves build RzAhJfrxI1CMP73o9XJaA, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:09:02 checkout main
+build main exit 0 02:09:10
+build stamp: W171VSHpe0BbOvctoiTaX from 4f2763e, source 399679f4ffe7, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build W171VSHpe0BbOvctoiTaX, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+  cm1 text 1920 exit 0 02:09:20
+  cm1 text 2560 exit 0 02:09:28
+  cm2 text 1920 exit 0 02:09:38
+  cm2 text 2560 exit 0 02:09:47
+  cm3 text 1920 exit 0 02:09:55
+  cm3 text 2560 exit 0 02:10:04
+  cm4 text 1920 exit 0 02:10:13
+  cm4 text 2560 exit 0 02:10:21
+  cm5 text 1920 exit 0 02:10:29
+  cm5 text 2560 exit 0 02:10:38
+OK: http://127.0.0.1:4180 serves build W171VSHpe0BbOvctoiTaX, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+=== 02:10:39 back to the branch
+82b8483 B1 part 3, items 2 to 5 met: the control on main in A5's state (0 late frames, a worker's drawing 11.7 to 12.5 ms); the plan's beat's CPU p95 at most 4.50 ms after the mending (before 6.60), the layer's own 0.1 to 1.0 ms (before 1.1 to 3.5); the main thread at rest at most 5.40; the pass through scene 3 clean (records b1p3-control-main.txt, b1p3-measure-1280.txt)
+build branch exit 0 02:10:48
+build stamp: BMeZImPyx1KBnzNa3pnli from 82b8483, source 76bc613abf36, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build BMeZImPyx1KBnzNa3pnli, made from 82b8483 (source 76bc613abf36, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 12272: "node"   "D:\dev\trafalgar-1805\node_modules\.bin\\..\serve\build\main.js" out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+chain6 finished 02:10:49
+
+--- the count's sets: the branch's eight takes against main's eleven
+main's takes: .claude/b1p3/out/lookdiff/ref-text-1, .claude/b1p3/out/lookdiff/ref-text-2, .claude/b1p3/out/lookdiff/ref-text-3, .claude/b1p3/out/lookdiff/ref-text-4, .claude/b1p3/out/lookdiff/ctl/m5-text, .claude/b1p3/out/lookdiff/ctl/m6-text, .claude/b1p3/out/lookdiff/ctl/cm1-text, .claude/b1p3/out/lookdiff/ctl/cm2-text, .claude/b1p3/out/lookdiff/ctl/cm3-text, .claude/b1p3/out/lookdiff/ctl/cm4-text, .claude/b1p3/out/lookdiff/ctl/cm5-text; the branch's: .claude/b1p3/out/lookdiff/b1-text, .claude/b1p3/out/lookdiff/ctl/b2-text, .claude/b1p3/out/lookdiff/ctl/b3-text, .claude/b1p3/out/lookdiff/ctl/cb1-text, .claude/b1p3/out/lookdiff/ctl/cb2-text, .claude/b1p3/out/lookdiff/ctl/cb3-text, .claude/b1p3/out/lookdiff/ctl/cb4-text, .claude/b1p3/out/lookdiff/ctl/cb5-text; 2 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-1920x1080s1-p0.500: main's own m1/m2 327, m1/m3 327, m1/m4 327, m1/m5 0, m1/m6 1284, m1/m7 1319, m1/m8 2625, m1/m9 2870, m1/m10 2121, m1/m11 3476, m2/m3 0, m2/m4 0, m2/m5 327, m2/m6 1287, m2/m7 1321, m2/m8 2627, m2/m9 2872, m2/m10 2123, m2/m11 3476, m3/m4 0, m3/m5 327, m3/m6 1287, m3/m7 1321, m3/m8 2627, m3/m9 2872, m3/m10 2123, m3/m11 3476, m4/m5 327, m4/m6 1287, m4/m7 1321, m4/m8 2627, m4/m9 2872, m4/m10 2123, m4/m11 3476, m5/m6 1284, m5/m7 1319, m5/m8 2625, m5/m9 2870, m5/m10 2121, m5/m11 3476, m6/m7 1296, m6/m8 2602, m6/m9 2847, m6/m10 2098, m6/m11 3469, m7/m8 1306, m7/m9 1551, m7/m10 802, m7/m11 2338, m8/m9 1338, m8/m10 1288, m8/m11 2311, m9/m10 1526, m9/m11 2371, m10/m11 2311 (box x 682..1676, y 405..882) | b1: nearest m1, 1197 px (0 by more than 8, at most 8 levels; x 856..1584, y 449..614), outside main's own box 0 | b2: nearest m8, 2161 px (1372 by more than 8, at most 109 levels; x 734..1676, y 425..882), outside main's own box 0 | b3: nearest m8, 2102 px (1044 by more than 8, at most 105 levels; x 734..1676, y 425..882), outside main's own box 0 | b4: nearest m8, 1641 px (1177 by more than 8, at most 149 levels; x 693..1676, y 426..882), outside main's own box 0 | b5: nearest m7, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b6: nearest m8, 2 px (0 by more than 8, at most 1 levels; x 1290..1676, y 535..882), outside main's own box 0 | b7: nearest m8, 746 px (26 by more than 8, at most 10 levels; x 734..1676, y 425..882), outside main's own box 0 | b8: nearest m10, 713 px (1 by more than 8, at most 9 levels; x 785..905, y 405..461), outside main's own box 0
+road-2560x1440s1-p0.400: main's own m1/m2 284, m1/m3 284, m1/m4 0, m1/m5 766, m1/m6 766, m1/m7 760, m1/m8 1468, m1/m9 1515, m1/m10 1506, m1/m11 1531, m2/m3 0, m2/m4 284, m2/m5 766, m2/m6 766, m2/m7 760, m2/m8 1468, m2/m9 1515, m2/m10 1506, m2/m11 1531, m3/m4 284, m3/m5 766, m3/m6 766, m3/m7 760, m3/m8 1468, m3/m9 1515, m3/m10 1506, m3/m11 1531, m4/m5 766, m4/m6 766, m4/m7 760, m4/m8 1468, m4/m9 1515, m4/m10 1506, m4/m11 1531, m5/m6 671, m5/m7 733, m5/m8 1400, m5/m9 1447, m5/m10 1438, m5/m11 1463, m6/m7 698, m6/m8 1429, m6/m9 1476, m6/m10 1467, m6/m11 1492, m7/m8 1447, m7/m9 1494, m7/m10 1485, m7/m11 1510, m8/m9 735, m8/m10 716, m8/m11 762, m9/m10 645, m9/m11 712, m10/m11 728 (box x 1288..1424, y 728..780) | b1: nearest m2, 699 px (25 by more than 8, at most 10 levels; x 1288..1418, y 748..780), outside main's own box 0 | b2: nearest m10, 210 px (0 by more than 8, at most 1 levels; x 1295..1423, y 729..759), outside main's own box 0 | b3: nearest m10, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b4: nearest m5, 429 px (0 by more than 8, at most 2 levels; x 1288..1418, y 749..780), outside main's own box 0 | b5: nearest m10, 197 px (0 by more than 8, at most 1 levels; x 1295..1422, y 730..758), outside main's own box 0 | b6: nearest m8, 661 px (0 by more than 8, at most 6 levels; x 1294..1424, y 728..760), outside main's own box 0 | b7: nearest m8, 661 px (0 by more than 8, at most 6 levels; x 1294..1424, y 728..760), outside main's own box 0 | b8: nearest m5, 698 px (0 by more than 8, at most 8 levels; x 1288..1418, y 748..780), outside main's own box 0
+
+2 points, 0 where a branch take is outside main's own spread
+
+--- the count at 1920 p 0.5 by where "Villeneuve, 20 sail" stands (a local aid, .claude/b1p3/label-states.mjs: each take's pixels in the label's band against main's first take, A, and the branch's second control take, B; main's takes ref-text-1..4, m5, m6, cm1..5; the build before the mending p1, p2; the branch's b1, b2, b3, cb1..5)
+road-1920x1080s1-p0.500.png, band 700,380,1620,640: A .claude/b1p3/out/lookdiff/ref-text-1/road-1920x1080s1-p0.500.png, B .claude/b1p3/out/lookdiff/ctl/b2-text/road-1920x1080s1-p0.500.png (A against B: 1112 px)
+  .claude/b1p3/out/lookdiff/ref-text-1: against A 0 px, against B 1112 px: A
+  .claude/b1p3/out/lookdiff/ref-text-2: against A 0 px, against B 1112 px: A
+  .claude/b1p3/out/lookdiff/ref-text-3: against A 0 px, against B 1112 px: A
+  .claude/b1p3/out/lookdiff/ref-text-4: against A 0 px, against B 1112 px: A
+  .claude/b1p3/out/lookdiff/ctl/m5-text: against A 0 px, against B 1112 px: A
+  .claude/b1p3/out/lookdiff/ctl/m6-text: against A 496 px, against B 1686 px: other
+  .claude/b1p3/out/lookdiff/ctl/cm1-text: against A 642 px, against B 1832 px: other
+  .claude/b1p3/out/lookdiff/ctl/cm2-text: against A 1584 px, against B 1372 px: other
+  .claude/b1p3/out/lookdiff/ctl/cm3-text: against A 1801 px, against B 1724 px: other
+  .claude/b1p3/out/lookdiff/ctl/cm4-text: against A 1250 px, against B 1757 px: other
+  .claude/b1p3/out/lookdiff/ctl/cm5-text: against A 2495 px, against B 2566 px: other
+  .claude/b1p3/out/lookdiff/ctl/p1-text: against A 0 px, against B 1112 px: A
+  .claude/b1p3/out/lookdiff/ctl/p2-text: against A 428 px, against B 1329 px: other
+  .claude/b1p3/out/lookdiff/b1-text: against A 0 px, against B 1233 px: A
+  .claude/b1p3/out/lookdiff/ctl/b2-text: against A 1112 px, against B 0 px: B
+  .claude/b1p3/out/lookdiff/ctl/b3-text: against A 1106 px, against B 121 px: other
+  .claude/b1p3/out/lookdiff/ctl/cb1-text: against A 2008 px, against B 2094 px: other
+  .claude/b1p3/out/lookdiff/ctl/cb2-text: against A 642 px, against B 1832 px: other
+  .claude/b1p3/out/lookdiff/ctl/cb3-text: against A 1584 px, against B 1372 px: other
+  .claude/b1p3/out/lookdiff/ctl/cb4-text: against A 1623 px, against B 1353 px: other
+  .claude/b1p3/out/lookdiff/ctl/cb5-text: against A 1235 px, against B 1775 px: other
+  A 7, B 1, neither 13

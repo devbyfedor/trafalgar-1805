@@ -117,47 +117,427 @@ test("without WebGL the scene is its stills, with Boulogne's view from the sea t
   expect(errors).toEqual([]);
 });
 
-test("without WebGL the closing card follows scene 2's end, with nothing of scene 3", async ({
+/** Must match FLEETS_LENGTH in src/scenes/handoff.ts. */
+const FLEETS_SCREENS = 18;
+
+/** What scene 3 shows now over its stills: each still's opacity, its text's. */
+function fleetsReadout(page: Page) {
+  return page.evaluate(() => {
+    const op = (el: Element | null) =>
+      el ? Number(getComputedStyle(el).opacity) : Number.NaN;
+    const stills: Record<string, number> = {};
+    for (const img of document.querySelectorAll(
+      "#road [data-fleets-stills=crossfade] [data-still]",
+    ))
+      stills[img.getAttribute("data-still") ?? ""] = op(img);
+    const captions: Record<string, number> = {};
+    for (const p of document.querySelectorAll("#fleets [data-caption]"))
+      captions[p.getAttribute("data-caption") ?? ""] = op(p);
+    // The index's running head as it shows: its strength through its boxes.
+    const word = document.querySelector<HTMLElement>(
+      "#fleets [data-el=index-word]",
+    );
+    let head = word && getComputedStyle(word).visibility === "visible" ? 1 : 0;
+    for (
+      let e: Element | null = word;
+      e && e.id !== "fleets";
+      e = e.parentElement
+    )
+      head *= op(e);
+    return {
+      head,
+      headScrim: op(document.querySelector("#fleets [data-el=scrim-index]")),
+      mode: document.querySelector("#fleets")?.getAttribute("data-mode"),
+      night: op(document.querySelector("#road [data-still=night]")),
+      stills,
+      captions,
+      card: op(document.querySelector("#fleets [data-el=card]")),
+      chapter: op(document.querySelector("#fleets [data-el=chapter-box]")),
+      chapterScrim: op(
+        document.querySelector("#fleets [data-el=scrim-chapter]"),
+      ),
+      roadCard: op(document.querySelector("#road [data-el=card]")),
+      date: document
+        .querySelector("#fleets [data-el=dateline]")
+        ?.textContent?.trim(),
+    };
+  });
+}
+
+test("without WebGL scene 3 is its stills under its own text, and the closing card follows its end", async ({
   page,
 }) => {
-  // Stage A's review, 2.1: scene 2's pin ran on for scene 3's 18 screens,
-  // its night still standing under scene 3's captions with nothing of
-  // scene 3 drawn. Where the chart can't run the pin ends with the scene's
-  // own story, as before scene 3, and scene 3 is not on the page.
-  test.setTimeout(120_000);
+  // Stage A's review, 2.1, had the pin end with scene 2's story where the
+  // chart can't run, for scene 3 had nothing to show there. Now scene 3
+  // shows as its stills (B3 part 1): scene 2's pin keeps its tail, scene
+  // 3's stills crossfade by its scroll in scene 2's stage under scene 3's
+  // chapter marker, date line and captions, and the closing card follows
+  // scene 3's end.
+  test.setTimeout(180_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await open(page, "/");
   await expect(page.locator("#road [data-still=boulogne]")).toBeAttached({
     timeout: 30_000,
   });
+  await expect(
+    page.locator("#road [data-fleets-stills=crossfade] [data-still=dawn]"),
+  ).toBeAttached();
   const vh = page.viewportSize()?.height ?? 720;
   const road = page.locator("#road");
   const fleets = page.locator("#fleets");
   const card = page.getByRole("heading", { name: "To be continued" });
-  // The page ends a screen after scene 2's (the card and the credits), not
-  // twenty.
+  // The page runs on through scene 3's screens after scene 2's story, then
+  // the card and the credits.
   const { end, max } = await page.evaluate(() => ({
     end: window.__roadScroll?.scrollFor(1) ?? Number.NaN,
     max: document.documentElement.scrollHeight - window.innerHeight,
   }));
   expect(Number.isFinite(end)).toBe(true);
-  expect((max - end) / vh).toBeLessThan(1.5);
+  expect((max - end) / vh).toBeGreaterThan(FLEETS_SCREENS);
+  expect((max - end) / vh).toBeLessThan(FLEETS_SCREENS + 1.5);
+  const toScreens = async (screens: number) => {
+    await scrollToY(page, end + screens * vh);
+    // The scrub takes 0.6 s.
+    await page.waitForTimeout(1400);
+  };
 
-  // The scene's end: its last still, pinned, the card not up yet.
+  // Scene 2's end: its last still, its own text, nothing of scene 3's yet.
   await scrollTo(page, { p: 1 });
   expect((await road.boundingBox())?.y).toBeCloseTo(0, 0);
   await expect(card).not.toBeInViewport();
-  await expect(fleets).toBeHidden();
+  let r = await fleetsReadout(page);
+  expect(r.mode).toBe("stills");
+  expect(r.night).toBe(1);
+  expect(Object.values(r.stills).every((v) => v === 0)).toBe(true);
+  expect(r.roadCard).toBe(1);
 
-  // A screen and a bit past it: scene 2 scrolls away into the card.
-  await scrollToY(page, end + 1.2 * vh);
-  await page.waitForTimeout(1400);
+  // Each beat: its still whole, alone of scene 3's, under its caption, the
+  // date line with the hour, the chapter marker on its scrim at full
+  // strength; the stage still pinned.
+  const beats: [
+    beat: string,
+    screens: number,
+    caption: string,
+    hour: string,
+  ][] = [
+    ["dawn", 2, "dawn", "6."],
+    ["columns", 4.3, "columns", "7."],
+    ["wear", 6.9, "wear", "9."],
+    ["plan", 8.7, "plan", "10.30"],
+    ["british", 11, "british", "11.00"],
+    ["victory", 12.7, "victory", "11.00"],
+    ["allied", 14.2, "allied", "11.00"],
+    ["trinidad", 15.8, "trinidad", "11.00"],
+    ["approach", 17.2, "approach", "11."],
+  ];
+  for (const [beat, screens, caption, hour] of beats) {
+    await toScreens(screens);
+    r = await fleetsReadout(page);
+    const at = `${beat} at screen ${screens}`;
+    expect((await road.boundingBox())?.y, at).toBeCloseTo(0, 0);
+    expect(await fleets.isVisible(), at).toBe(true);
+    expect(r.stills[beat], at).toBe(1);
+    expect(
+      Object.entries(r.stills).filter(([id, v]) => id !== beat && v > 0),
+      at,
+    ).toEqual([]);
+    expect(r.captions[caption], at).toBe(1);
+    expect(
+      Object.entries(r.captions).filter(([id, v]) => id !== caption && v > 0),
+      at,
+    ).toEqual([]);
+    expect(r.card, at).toBe(1);
+    expect(r.roadCard, at).toBe(0);
+    expect(r.chapter, at).toBe(1);
+    expect(r.chapterScrim, at).toBe(1);
+    expect(r.date, at).toMatch(/^21 October 1805, \d{1,2}\.\d\d a\.m\.$/);
+    expect(r.date, at).toContain(`, ${hour}`);
+    // The index's running head through the review, as with the chart, on
+    // its scrim at full strength (B3 part 2); nowhere else.
+    if (["british", "victory", "allied", "trinidad"].includes(beat)) {
+      expect(r.head, at).toBeGreaterThan(0.999);
+      expect(r.headScrim, at).toBe(1);
+    } else expect(r.head, at).toBe(0);
+    const loaded = await page
+      .locator(`#road [data-fleets-stills=crossfade] [data-still=${beat}]`)
+      .evaluate((el) => (el as HTMLImageElement).naturalWidth);
+    expect(loaded, at).toBeGreaterThan(0);
+  }
+  // No ship on a still can be clicked: the cards' hint at the end of the
+  // passes' captions is hidden (globals.css), the caption itself standing;
+  // the index of the ships has its word in the frame (below).
+  await toScreens(11);
+  const hint = page.locator(
+    "#fleets [data-caption=british] [data-el=card-hint]",
+  );
+  await expect(hint).toHaveCount(1);
+  await expect(hint).toBeHidden();
+  await expect(page.locator("#fleets [data-caption=british]")).toBeVisible();
+  await expect(page.locator("#fleets [data-el=index-word]")).toBeVisible();
+
+  // A screen and a bit past scene 3's end: the stage scrolls away into the
+  // card, the approach's still the last seen.
+  await toScreens(FLEETS_SCREENS + 1.2);
   expect((await road.boundingBox())?.y ?? 0).toBeLessThan(-10);
   await expect(card).toBeInViewport();
-  await expect(fleets).toBeHidden();
+  r = await fleetsReadout(page);
+  expect(r.stills.approach).toBe(1);
   expect(errors).toEqual([]);
 });
+
+/** Scene 3's screens over its stills: to `screens`, the scrub settled. */
+async function toFleets(page: Page, screens: number): Promise<void> {
+  const y = await page.evaluate(
+    (s) =>
+      Math.round(
+        (window.__roadScroll?.scrollFor(1) ?? Number.NaN) +
+          s * window.innerHeight,
+      ),
+    screens,
+  );
+  expect(Number.isFinite(y)).toBe(true);
+  await scrollToY(page, y);
+  // The scrub takes 0.6 s.
+  await page.waitForTimeout(1400);
+}
+
+/** What the keyboard's focus is on: its `data-el`, and its ship's id. */
+const focusOn = (page: Page) =>
+  page.evaluate(() => ({
+    el: document.activeElement?.getAttribute("data-el") ?? null,
+    ship: document.activeElement?.getAttribute("data-ship") ?? null,
+    connected: document.activeElement?.isConnected ?? false,
+  }));
+
+/**
+ * Over the stills, through the review: the index opened by its running head
+ * (a click, Enter), and a name opening her card at once in the frame's
+ * middle, with no camera; Escape closes each, the focus back on the running
+ * head, the scroll unmoved. `ship`: her id and her printed name.
+ */
+async function indexAndCard(
+  page: Page,
+  ship: { id: string; name: string },
+): Promise<void> {
+  const word = page.locator("#fleets [data-el=index-word]");
+  const leaf = page.locator("#fleets [data-el=ship-index]");
+  const card = page.locator("#fleets [data-el=ship-card]");
+  await expect(word).toBeVisible();
+  const y = await page.evaluate(() => window.scrollY);
+  const shown = (el: Element | null) => {
+    let o = 1;
+    for (let e = el; e; e = e.parentElement)
+      o *= Number(getComputedStyle(e).opacity);
+    return el ? o : 0;
+  };
+  // By a click, and Escape.
+  await word.click();
+  await expect(leaf).toHaveAttribute("role", "dialog");
+  await expect.poll(() => leaf.evaluate(shown)).toBeGreaterThan(0.999);
+  expect(await page.evaluate(() => window.__fleetsIndex?.state().open)).toBe(
+    true,
+  );
+  await page.keyboard.press("Escape");
+  await expect(leaf).toHaveCount(0);
+  expect((await focusOn(page)).el).toBe("index-word");
+  // Let go once the wheel has been still.
+  await expect
+    .poll(() => page.evaluate(() => window.__fleetsStills?.card().held))
+    .toBe(false);
+  // By the keyboard, and a name: her card, at once, no camera.
+  await word.focus();
+  await page.keyboard.press("Enter");
+  await expect.poll(() => leaf.evaluate(shown)).toBeGreaterThan(0.999);
+  await leaf
+    .locator(`[data-el=ship-index-name][data-ship="${ship.id}"]`)
+    .click();
+  await expect(card).toHaveAttribute("data-ship", ship.id);
+  await expect.poll(() => card.evaluate(shown)).toBeGreaterThan(0.999);
+  await expect(card.locator("[data-el=ship-card-name]")).toContainText(
+    ship.name,
+  );
+  expect(await page.evaluate(() => window.__fleets)).toBeUndefined();
+  // The leaf whole in the frame and centred in it; the caption and the
+  // chapter marker out under it, the running head too.
+  const box = await card.boundingBox();
+  const vw = page.viewportSize()?.width ?? 1280;
+  const vh = page.viewportSize()?.height ?? 720;
+  const frame = await page.locator("#fleets").boundingBox();
+  const W = frame?.width ?? vw;
+  expect(box).not.toBeNull();
+  if (box) {
+    expect(box.x).toBeGreaterThan(0);
+    expect(box.y).toBeGreaterThan(0);
+    expect(box.x + box.width).toBeLessThan(W);
+    expect(box.y + box.height).toBeLessThan(vh);
+    expect(Math.abs(box.x - (W - box.x - box.width))).toBeLessThan(1.5);
+    expect(Math.abs(box.y - (vh - box.y - box.height))).toBeLessThan(1.5);
+  }
+  expect(
+    await page.locator("#fleets [data-el=card-inner]").evaluate(shown),
+  ).toBeLessThan(0.001);
+  expect(await word.evaluate(shown)).toBeLessThan(0.001);
+  expect((await focusOn(page)).el).toMatch(/^ship-card/);
+  await page.keyboard.press("Escape");
+  await expect(card).toHaveCount(0);
+  expect((await focusOn(page)).el).toBe("index-word");
+  expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(y, 0);
+  await expect
+    .poll(() => page.evaluate(() => window.__fleetsStills?.card().held))
+    .toBe(false);
+}
+
+test("without WebGL the index of the ships and the ships' cards open over scene 3's stills, without a camera", async ({
+  page,
+}) => {
+  // The owner's order of 30 November 2026 (B3 part 2), point 1.
+  test.setTimeout(180_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await open(page, "/");
+  await expect(page.locator("#fleets[data-mode=stills]")).toBeAttached({
+    timeout: 30_000,
+  });
+  await toFleets(page, 11);
+  // The French Neptune, of the two: her own card.
+  await indexAndCard(page, { id: "neptune-fr", name: "Neptune" });
+  await indexAndCard(page, { id: "victory", name: "Victory" });
+  // A turn of the wheel closes a card and scrolls nothing; so does a click
+  // elsewhere.
+  const y = await page.evaluate(() => window.scrollY);
+  for (const how of ["wheel", "click"]) {
+    await page.locator("#fleets [data-el=index-word]").click();
+    await page
+      .locator(
+        '#fleets [data-el=ship-index-name][data-ship="santisima-trinidad"]',
+      )
+      .click();
+    await expect(page.locator("#fleets [data-el=ship-card]")).toHaveAttribute(
+      "data-ship",
+      "santisima-trinidad",
+    );
+    await page.mouse.move(60, 360);
+    if (how === "wheel") await page.mouse.wheel(0, 120);
+    else await page.mouse.click(60, 360);
+    await expect(page.locator("#fleets [data-el=ship-card]")).toHaveCount(0);
+    await expect
+      .poll(() => page.evaluate(() => window.__fleetsStills?.card().held))
+      .toBe(false);
+    expect(await page.evaluate(() => window.scrollY), how).toBeCloseTo(y, 0);
+  }
+  // Outside the review the running head is gone and nothing opens.
+  await toFleets(page, 8.7);
+  await expect(page.locator("#fleets [data-el=index-word]")).toBeHidden();
+  expect(await page.evaluate(() => window.__fleetsIndex?.open())).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+/**
+ * The chart's context lost in the middle of scene 3 (the owner's point 4),
+ * in a browser with WebGL of its own (this file's runs without it), through
+ * the chart's own canvas and not given back: after the chart's wait scene 2
+ * goes to its stills and scene 3 to its pinned stills, the scroll where it
+ * was, a card open closed and the scroll let go; then the stills by the
+ * scroll, the running head, the index, a card without a flight, Escape, and
+ * the scroll on to the closing card.
+ */
+for (const point of [
+  { name: "at the British pass", screens: 10.8, card: null },
+  { name: "with a card open", screens: 10.8, card: "victory" },
+] as const)
+  test(`the chart's context lost mid-scene 3 ${point.name}: the page goes on over the stills`, async ({
+    playwright,
+    baseURL,
+  }) => {
+    test.setTimeout(240_000);
+    // (The runner gives its browser type this file's launch options, the 3D
+    // APIs off: `args` of its own, with them on.)
+    const browser = await playwright.chromium.launch({
+      channel: "chromium",
+      args: [],
+    });
+    try {
+      const context = await browser.newContext({
+        baseURL,
+        viewport: { width: 1280, height: 720 },
+        deviceScaleFactor: 1.5,
+      });
+      const page = await context.newPage();
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await open(page, "/?quality=0");
+      await page.waitForFunction(
+        () => window.__road?.ready === true && window.__fleets?.ready === true,
+        null,
+        { timeout: 120_000 },
+      );
+      await toFleets(page, point.screens);
+      // The director drawing the review's frame.
+      await page.waitForFunction(
+        () => {
+          const st = window.__fleets?.state();
+          return st?.made && st.active;
+        },
+        null,
+        { timeout: 120_000 },
+      );
+      if (point.card) {
+        // Her card after a flight, as a click on her opens it.
+        expect(
+          await page.evaluate(
+            (id) => window.__fleets?.openCard?.(id),
+            point.card,
+          ),
+        ).toBe(true);
+        await page.waitForFunction(
+          () => window.__fleets?.card?.().placed === true,
+          null,
+          { timeout: 120_000 },
+        );
+      }
+      const y = await page.evaluate(() => window.scrollY);
+      const lost = await page.evaluate(() => {
+        const lose = document
+          .querySelector<HTMLCanvasElement>("#road [data-layer=chart] canvas")
+          ?.getContext("webgl2")
+          ?.getExtension("WEBGL_lose_context");
+        if (!lose) return false;
+        lose.loseContext();
+        return true;
+      });
+      expect(lost).toBe(true);
+      await expect(page.locator("#fleets[data-mode=stills]")).toBeAttached({
+        timeout: 20_000,
+      });
+      await page.waitForTimeout(800);
+      expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(y, 0);
+      await expect(page.locator("#fleets [data-el=ship-card]")).toHaveCount(0);
+      expect(await page.evaluate(() => window.__fleetsStills?.card())).toEqual({
+        id: null,
+        placed: false,
+        held: false,
+      });
+      expect((await focusOn(page)).connected).toBe(true);
+      expect(await page.evaluate(() => window.__fleets)).toBeUndefined();
+      // The stills by the scroll: the review's, the index and a card.
+      await toFleets(page, 11);
+      expect(
+        await page
+          .locator("#road [data-fleets-stills=crossfade] [data-still=british]")
+          .evaluate((el) => Number(getComputedStyle(el).opacity)),
+      ).toBe(1);
+      await indexAndCard(page, { id: "neptune-fr", name: "Neptune" });
+      // On to the closing card.
+      await toFleets(page, FLEETS_SCREENS + 1.2);
+      await expect(
+        page.getByRole("heading", { name: "To be continued" }),
+      ).toBeInViewport();
+      expect(errors).toEqual([]);
+    } finally {
+      await browser.close();
+    }
+  });
 
 test.describe("on a wide screen", () => {
   test.use({ viewport: { width: 1720, height: 720 }, deviceScaleFactor: 2 });

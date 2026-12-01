@@ -1,0 +1,114 @@
+Session 70 (B2 part 2): the ships' names at rest (scripts/dev/names-check.mjs rest 9.4..16.4:0.01: 701 frames a run, each as it settles, the names' clock run out; every name that shows at 0.05 or more against every other vessel's box as the names' own rule boxes her, every other name that shows and the scene's text boxes, a gap of 0 or less one thing lying on another, the run failing on any; no name twice; and the ships named readably, at 0.5 or more and wholly in the frame, in one settled frame at least, with the reason for each of the others), the four sizes; on the build OieXeyv37XmeJPATgHdAz of 82e9894 (source e4a9e7d028dd), chain B's second run (its contrast step stopped by the owner's stop at 13:50); 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- chain B's log (.claude/b2p2/out/b/log.txt)
+82e9894 B2 part 2: a name coming in reckons with the motion as it turns (each thing's move eased over a few frames): its place clear both where the motion as it is and as it turns takes things, its own box against the frame's edge both ways, and slow enough to be read as its speed will be 0.4 s ahead; the layer's header gives the rules in motion
+=== 13:38:56 frames
+OK: http://127.0.0.1:4180 serves build OieXeyv37XmeJPATgHdAz, made from 82e9894 (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 9904: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js -l tcp://127.0.0.1:4180 out
+shots exit 0 13:42:25
+=== 13:42:25 rest 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build OieXeyv37XmeJPATgHdAz, made from 82e9894 (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 9904: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js -l tcp://127.0.0.1:4180 out
+rest 1280 exit 0 13:42:42
+pass 1280 300 fwd exit 0 13:42:57
+pass 1280 300 back exit 0 13:43:11
+pass 1280 800 fwd exit 0 13:43:21
+pass 1280 800 back exit 0 13:43:32
+=== 13:43:32 rest 1920x1080@1
+OK: http://127.0.0.1:4180 serves build OieXeyv37XmeJPATgHdAz, made from 82e9894 (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 9904: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js -l tcp://127.0.0.1:4180 out
+rest 1920 exit 0 13:43:50
+pass 1920 300 fwd exit 0 13:44:08
+pass 1920 300 back exit 0 13:44:25
+pass 1920 800 fwd exit 0 13:44:37
+pass 1920 800 back exit 0 13:44:49
+=== 13:44:49 rest 2560x1440@1
+OK: http://127.0.0.1:4180 serves build OieXeyv37XmeJPATgHdAz, made from 82e9894 (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 9904: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js -l tcp://127.0.0.1:4180 out
+rest 2560 exit 0 13:45:16
+pass 2560 300 fwd exit 0 13:45:44
+pass 2560 300 back exit 0 13:46:11
+pass 2560 800 fwd exit 0 13:46:26
+pass 2560 800 back exit 0 13:46:41
+=== 13:46:41 rest 3440x1440@1
+OK: http://127.0.0.1:4180 serves build OieXeyv37XmeJPATgHdAz, made from 82e9894 (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 9904: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js -l tcp://127.0.0.1:4180 out
+rest 3440 exit 0 13:47:13
+pass 3440 300 fwd exit 0 13:47:45
+pass 3440 300 back exit 0 13:48:17
+pass 3440 800 fwd exit 0 13:48:35
+pass 3440 800 back exit 0 13:48:52
+=== 13:48:52 contrast 1280x720@1.5
+OK: http://127.0.0.1:4180 serves build OieXeyv37XmeJPATgHdAz, made from 82e9894 (source e4a9e7d028dd, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 9904: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js -l tcp://127.0.0.1:4180 out
+contrast 1280 exit 127 13:50:05
+=== 13:50:05 contrast 1920x1080@1
+MISMATCH: nothing answers at http://127.0.0.1:4180 (ECONNREFUSED)
+served failed
+
+--- 1280x720 at 1.5
+OieXeyv37XmeJPATgHdAz 1280x720 at 1.5, rest: 701 frames (screens 9.4 to 16.4), a name in 414, the most at once 8 (at 11.01)
+  a name and a ship            least gap 6.6 px at 13.340 (Neptune 0.18 / temeraire)
+  a name and a name            least gap 6.7 px at 14.840 (Neptune 0.22 / Redoutable 0.42)
+  a name and the scene's text  least gap 13.3 px at 13.360 (Britannia 0.98 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+at rest: 49 of 60 ships named readably in a settled frame at least
+  named (the first screen): Defiance 10.08, Dreadnought 10.13, Defence 10.14, Polyphemus 10.17, Thunderer 10.17, Minotaur 10.25, Swiftsure 10.53, Prince 10.53, Achille 10.83, Orion 10.86, Revenge 10.86, Colossus 10.93, Britannia 10.94, Ajax 10.96, Bellerophon 10.97, Tonnant 11.01, Mars 11.04, Belleisle 11.05, Royal Sovereign 11.13, Leviathan 11.15, Téméraire 11.21, Conqueror 11.23, Victory 11.32, Neptune 11.94, San Juan Nepomuceno 13.69, Achille 13.71, San Ildefonso 13.72, Algésiras 13.73, Berwick 13.83, Argonaute 13.91, Príncipe de Asturias 13.94, Santa Ana 14.12, Swiftsure 14.19, Monarca 14.20, Pluton 14.25, Bahama 14.26, Argonauta 14.28, San Leandro 14.30, Aigle 14.30, San Justo 14.37, Fougueux 14.47, Neptune 14.52, Indomptable 14.57, San Agustín 14.60, Bucentaure 14.62, San Francisco de Asís 14.65, Redoutable 14.66, Héros 14.67, Santísima Trinidad 14.71
+  not named: agamemnon: asked for at most 0.21, held back by her ship too small on screen (there her truck 1.53 ems tall, her foot 1.00 in the frame; named from 1.5 ems)
+  not named: spartiate: the frame's edge: 3 frames
+  not named: africa: never in the frame at a size to be named
+  not named: neptuno: never in the frame at a size to be named
+  not named: scipion: never in the frame at a size to be named
+  not named: intrepide: never in the frame at a size to be named
+  not named: formidable: never in the frame at a size to be named
+  not named: rayo: never in the frame at a size to be named
+  not named: duguay-trouin: never in the frame at a size to be named
+  not named: mont-blanc: never in the frame at a size to be named
+  not named: montanes: a nearer ship's name (algesiras): 13 frames; a nearer ship's name (san-juan-nepomuceno): 11 frames; a nearer ship's name (achille-fr): 10 frames; a nearer ship's name (berwick): 7 frames; a nearer ship's name (san-ildefonso): 4 frames; a nearer ship's name (argonaute): 4 frames; a nearer ship's name (argonauta): 4 frames; a ship (santa-ana): 2 frames; the frame's edge: 2 frames; a nearer ship's name (swiftsure-fr): 1 frames; a nearer ship's name (aigle): 1 frames
+
+--- 1920x1080 at 1
+OieXeyv37XmeJPATgHdAz 1920x1080 at 1, rest: 701 frames (screens 9.4 to 16.4), a name in 417, the most at once 9 (at 14.29)
+  a name and a ship            least gap 6.5 px at 11.760 (Téméraire 0.06 / neptune-gb)
+  a name and a name            least gap 6.5 px at 11.240 (Mars 0.11 / Tonnant 0.38)
+  a name and the scene's text  least gap 21.2 px at 13.360 (Britannia 0.53 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+at rest: 50 of 60 ships named readably in a settled frame at least
+  named (the first screen): Defiance 10.07, Dreadnought 10.12, Defence 10.14, Polyphemus 10.16, Thunderer 10.16, Minotaur 10.25, Swiftsure 10.28, Prince 10.53, Agamemnon 10.77, Orion 10.82, Achille 10.83, Revenge 10.86, Britannia 10.91, Ajax 10.91, Colossus 10.93, Bellerophon 10.97, Tonnant 11.01, Mars 11.04, Belleisle 11.05, Leviathan 11.12, Royal Sovereign 11.12, Téméraire 11.17, Conqueror 11.18, Victory 11.32, Neptune 11.94, San Juan Nepomuceno 13.68, Achille 13.70, Berwick 13.70, San Ildefonso 13.71, Algésiras 13.72, Santa Ana 13.78, Argonaute 13.90, Príncipe de Asturias 13.94, Swiftsure 14.14, Monarca 14.20, Pluton 14.24, Bahama 14.26, Argonauta 14.28, San Leandro 14.29, Aigle 14.29, San Justo 14.36, Fougueux 14.47, Neptune 14.52, Indomptable 14.56, San Agustín 14.60, Bucentaure 14.62, San Francisco de Asís 14.65, Redoutable 14.66, Héros 14.67, Santísima Trinidad 14.71
+  not named: spartiate: the frame's edge: 3 frames
+  not named: africa: never in the frame at a size to be named
+  not named: neptuno: never in the frame at a size to be named
+  not named: scipion: never in the frame at a size to be named
+  not named: intrepide: never in the frame at a size to be named
+  not named: formidable: never in the frame at a size to be named
+  not named: rayo: never in the frame at a size to be named
+  not named: duguay-trouin: never in the frame at a size to be named
+  not named: mont-blanc: never in the frame at a size to be named
+  not named: montanes: a nearer ship's name (algesiras): 14 frames; a nearer ship's name (san-juan-nepomuceno): 10 frames; a nearer ship's name (achille-fr): 10 frames; a nearer ship's name (berwick): 7 frames; a nearer ship's name (argonauta): 5 frames; a nearer ship's name (san-ildefonso): 4 frames; a nearer ship's name (argonaute): 4 frames; a ship (santa-ana): 4 frames; the frame's edge: 2 frames; a nearer ship's name (swiftsure-fr): 1 frames; a nearer ship's name (aigle): 1 frames
+
+--- 2560x1440 at 1
+OieXeyv37XmeJPATgHdAz 2560x1440 at 1, rest: 701 frames (screens 9.4 to 16.4), a name in 450, the most at once 12 (at 11.01)
+  a name and a name            least gap 6.4 px at 10.560 (Polyphemus 0.36 / Swiftsure 0.06)
+  a name and a ship            least gap 6.4 px at 13.350 (Neptune 0.06 / temeraire)
+  a name and the scene's text  least gap 40.7 px at 16.170 (San Agustín 0.47 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+at rest: 51 of 60 ships named readably in a settled frame at least
+  named (the first screen): Dreadnought 10.00, Defiance 10.00, Thunderer 10.03, Swiftsure 10.04, Polyphemus 10.06, Defence 10.13, Minotaur 10.14, Achille 10.28, Agamemnon 10.32, Prince 10.45, Orion 10.48, Ajax 10.56, Britannia 10.59, Leviathan 10.80, Revenge 10.86, Téméraire 10.88, Neptune 10.88, Colossus 10.93, Bellerophon 10.97, Conqueror 11.00, Tonnant 11.00, Royal Sovereign 11.03, Mars 11.03, Belleisle 11.05, Victory 11.21, Rayo 13.43, Santa Ana 13.45, San Ildefonso 13.55, Algésiras 13.57, Monarca 13.60, San Juan Nepomuceno 13.61, Bahama 13.62, Achille 13.64, Berwick 13.69, San Leandro 13.70, Aigle 13.75, Pluton 13.76, Swiftsure 13.86, Argonaute 13.89, Príncipe de Asturias 13.94, Fougueux 14.14, San Justo 14.26, Argonauta 14.26, Neptune 14.39, Indomptable 14.56, San Agustín 14.60, Bucentaure 14.62, Redoutable 14.65, San Francisco de Asís 14.66, Héros 14.67, Santísima Trinidad 14.70
+  not named: spartiate: the frame's edge: 10 frames
+  not named: africa: never in the frame at a size to be named
+  not named: neptuno: never in the frame at a size to be named
+  not named: scipion: never in the frame at a size to be named
+  not named: intrepide: never in the frame at a size to be named
+  not named: formidable: never in the frame at a size to be named
+  not named: duguay-trouin: never in the frame at a size to be named
+  not named: mont-blanc: never in the frame at a size to be named
+  not named: montanes: a nearer ship's name (san-ildefonso): 23 frames; a ship (santa-ana): 17 frames; a nearer ship's name (algesiras): 13 frames; a nearer ship's name (argonaute): 9 frames; a nearer ship's name (achille-fr): 8 frames; a nearer ship's name (san-juan-nepomuceno): 6 frames; a nearer ship's name (argonauta): 6 frames; a nearer ship's name (berwick): 4 frames; a nearer ship's name (swiftsure-fr): 3 frames; a nearer ship's name (aigle): 2 frames; the frame's edge: 2 frames
+
+--- 3440x1440 at 1
+OieXeyv37XmeJPATgHdAz 3440x1440 at 1, rest: 701 frames (screens 9.4 to 16.4), a name in 454, the most at once 14 (at 11.03)
+  a name and a name            least gap 6.4 px at 10.560 (Polyphemus 0.36 / Swiftsure 0.06)
+  a name and a ship            least gap 6.4 px at 13.350 (Neptune 0.06 / temeraire)
+  a name and the scene's text  least gap 21.7 px at 13.170 (Neptune 0.59 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+at rest: 53 of 60 ships named readably in a settled frame at least
+  named (the first screen): Defiance 9.99, Defence 9.99, Dreadnought 10.00, Thunderer 10.03, Swiftsure 10.04, Polyphemus 10.06, Minotaur 10.14, Spartiate 10.14, Achille 10.28, Agamemnon 10.32, Prince 10.45, Orion 10.48, Ajax 10.56, Britannia 10.59, Revenge 10.75, Leviathan 10.80, Royal Sovereign 10.82, Colossus 10.85, Téméraire 10.88, Neptune 10.88, Mars 10.88, Bellerophon 10.89, Tonnant 10.92, Belleisle 10.99, Conqueror 11.00, Victory 11.21, Rayo 13.43, Santa Ana 13.45, San Ildefonso 13.55, San Juan Nepomuceno 13.55, Algésiras 13.57, Berwick 13.58, Monarca 13.60, Achille 13.60, Bahama 13.62, San Leandro 13.70, Aigle 13.75, Pluton 13.76, Swiftsure 13.86, Argonaute 13.89, Príncipe de Asturias 13.91, Fougueux 14.14, San Justo 14.26, Argonauta 14.26, San Agustín 14.29, Montañés 14.37, Neptune 14.39, Indomptable 14.56, Bucentaure 14.60, San Francisco de Asís 14.63, Héros 14.63, Santísima Trinidad 14.64, Redoutable 14.65
+  not named: africa: never in the frame at a size to be named
+  not named: neptuno: never in the frame at a size to be named
+  not named: scipion: never in the frame at a size to be named
+  not named: intrepide: never in the frame at a size to be named
+  not named: formidable: never in the frame at a size to be named
+  not named: duguay-trouin: never in the frame at a size to be named
+  not named: mont-blanc: never in the frame at a size to be named

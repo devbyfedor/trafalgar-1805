@@ -1,0 +1,805 @@
+# B3 part 2 (session 77, 30 November 2026): the checks of the record run
+# The production build fxTBJ2n44PCRLz88KrOPz of 2df702b, served on 4180, served.mjs OK before and after each lane;
+# the base for scene 3's frames: the build BefWVsu9uLVe3sLiCdzb4 of fc31142 (a copy of its out/), served on 4175.
+# No timing. The lines below are the scripts' own, trimmed to their results.
+
+## The lanes' logs
+=== 15:11:10 look on 2df702b
+OK: http://127.0.0.1:4180 serves build fxTBJ2n44PCRLz88KrOPz, made from 2df702b (source 722a981d7be0, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 23580: "C:\Program Files\nodejs\node.exe" node_modules/serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching -L
+BefWVsu9uLVe3sLiCdzb4
+  s3-base-1 exit 0 15:12:04
+  s3-final-1 exit 0 15:12:57
+  s3-base-2 exit 0 15:13:51
+  s3-final-2 exit 0 15:14:44
+  s3-base-3 exit 0 15:15:37
+  sets-s3 exit 1 15:15:38
+look finished 15:15:38
+
+=== 15:17:38 lane A on 2df702b
+OK: http://127.0.0.1:4180 serves build fxTBJ2n44PCRLz88KrOPz, made from 2df702b (source 722a981d7be0, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 23580: "C:\Program Files\nodejs\node.exe" node_modules/serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching -L
+  index-check exit 0 15:24:30
+  index-keys exit 0 15:31:07
+OK: http://127.0.0.1:4180 serves build fxTBJ2n44PCRLz88KrOPz, made from 2df702b (source 722a981d7be0, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 73194b7 since, with the same source; pid 23580: "C:\Program Files\nodejs\node.exe" node_modules/serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching -L
+lane-a finished 15:31:09
+
+=== 15:17:41 lane B on 2df702b
+OK: http://127.0.0.1:4180 serves build fxTBJ2n44PCRLz88KrOPz, made from 2df702b (source 722a981d7be0, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 23580: "C:\Program Files\nodejs\node.exe" node_modules/serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching -L
+  dialogs-nowebgl exit 0 15:20:55
+  dialogs-reduced exit 0 15:21:13
+  dialogs-lost exit 0 15:22:49
+  stills-captions exit 0 15:26:00
+  first-line exit 0 15:26:32
+  devices exit 0 15:28:32
+  contrast-nowebgl-1280 exit 0 15:30:55
+  contrast-nowebgl-index-1280 exit 0 15:31:05
+  contrast-nowebgl-card-1280 exit 0 15:31:15
+  contrast-reduced-1280 exit 0 15:31:32
+  contrast-reduced-index-1280 exit 0 15:31:41
+  contrast-reduced-card-1280 exit 0 15:31:47
+  contrast-nowebgl-1920 exit 0 15:34:09
+  contrast-nowebgl-index-1920 exit 0 15:34:19
+  contrast-nowebgl-card-1920 exit 0 15:34:30
+  contrast-reduced-1920 exit 0 15:34:46
+  contrast-reduced-index-1920 exit 0 15:34:54
+  contrast-reduced-card-1920 exit 0 15:34:59
+  contrast-nowebgl-2560 exit 0 15:37:41
+  contrast-nowebgl-index-2560 exit 0 15:37:51
+  contrast-nowebgl-card-2560 exit 0 15:38:02
+  contrast-reduced-2560 exit 0 15:38:20
+  contrast-reduced-index-2560 exit 0 15:38:28
+  contrast-reduced-card-2560 exit 0 15:38:34
+  contrast-nowebgl-3440 exit 0 15:41:17
+  contrast-nowebgl-index-3440 exit 0 15:41:29
+  contrast-nowebgl-card-3440 exit 0 15:41:39
+  contrast-reduced-3440 exit 0 15:41:59
+  contrast-reduced-index-3440 exit 0 15:42:07
+  contrast-reduced-card-3440 exit 0 15:42:13
+  contrast-phone-390x844 exit 0 15:42:23
+  contrast-phone-844x390 exit 0 15:42:37
+  contrast-phone-360x640 exit 0 15:42:48
+  contrast-phone-412x915 exit 0 15:42:58
+  contrast-phone-820x1180 exit 0 15:43:07
+  contrast-phone-1180x820 exit 0 15:43:17
+  contrast-phone-1024x1366 exit 0 15:43:26
+  contrast-phone-1366x1024 exit 0 15:43:36
+  contrast-phone-1366x768 exit 0 15:43:47
+OK: http://127.0.0.1:4180 serves build fxTBJ2n44PCRLz88KrOPz, made from 2df702b (source 722a981d7be0, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 003b1da since, with the same source; pid 23580: "C:\Program Files\nodejs\node.exe" node_modules/serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching -L
+lane-b finished 15:43:50
+
+=== 15:43:59 lane D on 003b1da
+OK: http://127.0.0.1:4180 serves build fxTBJ2n44PCRLz88KrOPz, made from 2df702b (source 722a981d7be0, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has moved on to 003b1da since, with the same source; pid 23580: "C:\Program Files\nodejs\node.exe" node_modules/serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching -L
+  stills-command exit 0 15:46:16
+  stills-same-2 exit 1 15:46:17
+  stills-same-3 exit 1 15:46:19
+  lint exit 0 15:46:24
+  typecheck exit 0 15:46:28
+  unit exit 0 15:46:43
+  lettering exit 0 15:46:44
+  notices exit 0 15:46:45
+  e2e exit 1 16:08:29
+lane-d finished 16:08:29
+
+
+## index-keys.mjs (the index by the keyboard; the trees)
+1280x720@1.5:
+    the running head: its focus mark 290 device px against it unfocused (noise 0)
+    a name in the index: its focus mark 120 device px against it unfocused (noise 0)
+    the card's Close: its focus mark 104 device px against it unfocused (noise 0)
+  1280x720: the marks and the leaves checked
+  1280x720: outside the review (9, 16.9) Tab does not reach the running head
+  1280x720: 60 cards opened by the keyboard alone from screen 10.8, 0 failed
+  1280x720: 8 cards opened by the keyboard alone from screen 9.7, 0 failed
+  trees: the index's dialog has 3 lists, 60 list items, 61 buttons (60 names and "Close"), 61 names told apart; the six: Neptune, British / Neptune, French / Achille, British / Achille, French / Swiftsure, British / Swiftsure, French
+  trees: neptune-gb: the dialog "Neptune, British", modal, its description 587 characters, from "British second rate, 98 guns Captain Tho"
+  trees: neptune-fr: the dialog "Neptune, French", modal, its description 650 characters, from "French two-decker, 80 guns Captain Espri"
+  trees: achille-gb: the dialog "Achille, British", modal, its description 477 characters, from "British third rate, 74 guns Captain Rich"
+  trees: achille-fr: the dialog "Achille, French", modal, its description 597 characters, from "French two-decker, 74 guns Captain Louis"
+  trees: swiftsure-gb: the dialog "Swiftsure, British", modal, its description 621 characters, from "British third rate, 74 guns Captain Will"
+  trees: swiftsure-fr: the dialog "Swiftsure, French", modal, its description 638 characters, from "French two-decker, 74 guns Captain Charl"
+  trees: the phones' list: 60 names, 60 told apart; the six once each: true; the two cards unfolded labelled "Neptune, British" and "Neptune, French": 2
+1920x1080@1:
+    the running head: its focus mark 144 device px against it unfocused (noise 0)
+    a name in the index: its focus mark 59 device px against it unfocused (noise 0)
+    the card's Close: its focus mark 52 device px against it unfocused (noise 0)
+  1920x1080: the marks and the leaves checked
+  1920x1080: outside the review (9, 16.9) Tab does not reach the running head
+2560x1440@1:
+    the running head: its focus mark 143 device px against it unfocused (noise 0)
+    a name in the index: its focus mark 63 device px against it unfocused (noise 0)
+    the card's Close: its focus mark 55 device px against it unfocused (noise 0)
+  2560x1440: the marks and the leaves checked
+  2560x1440: outside the review (9, 16.9) Tab does not reach the running head
+3440x1440@1:
+    the running head: its focus mark 143 device px against it unfocused (noise 0)
+    a name in the index: its focus mark 63 device px against it unfocused (noise 0)
+    the card's Close: its focus mark 55 device px against it unfocused (noise 0)
+  3440x1440: the marks and the leaves checked
+  3440x1440: outside the review (9, 16.9) Tab does not reach the running head
+index-keys: every card asked for opened by the keyboard alone and closed by Escape, the page unmoved, the camera back, the focus on the running head and shown; the focus marks drawn at each size; the trees as written
+
+## index-check.mjs (the index by the mouse)
+margin 1280x720@1.5:
+  margin 1280x720: opened at 6 of 6 screens; the leaf 813 x 485 px (67.4 % of the frame's height); at least 32 px above the caption and 181 px right of the chapter marker; no opening word at 9, 16.9
+  margin 1280x720: 72 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 60, 9.7: 3, 12.6: 3, 14: 3, 15.7: 3)
+  margin 1280x720: a click on agamemnon on the chart with the index open closed it and opened her card
+margin 1920x1080@1:
+  margin 1920x1080: opened at 6 of 6 screens; the leaf 1219 x 728 px (67.4 % of the frame's height); at least 49 px above the caption and 279 px right of the chapter marker; no opening word at 9, 16.9
+  margin 1920x1080: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+margin 2560x1440@1:
+  margin 2560x1440: opened at 6 of 6 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 781 px right of the chapter marker; no opening word at 9, 16.9
+  margin 2560x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+margin 3440x1440@1:
+  margin 3440x1440: opened at 6 of 6 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 1580 px right of the chapter marker; no opening word at 9, 16.9
+  margin 3440x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+index-check: the index opened by a click on its word at each size, whole within the frame, clear of the caption and the chapter marker, its 60 names in order; closed every way with the scroll where it was; every card asked for opened by her name
+## stills-dialogs.mjs MODE=nowebgl
+nowebgl-1280x720
+  the running head's contrast: 8.11, 8.11, 7.24, 8.10, 8.10, 6.20, 6.20 (least 6.20:1)
+  the running head: on at 9.8, 10.8, 12, 13.5, 14.5, 15.5, 16; off at 2, 6.9, 8.7, 9.2, 16.7, 17.2
+  60 cards: the tallest 72.4% of the frame; off centre at most 1.14 px
+nowebgl-2560x1440
+  the running head's contrast: 8.11, 8.11, 7.33, 8.11, 8.11, 6.22, 6.22 (least 6.22:1)
+  the running head: on at 9.8, 10.8, 12, 13.5, 14.5, 15.5, 16; off at 2, 6.9, 8.7, 9.2, 16.7, 17.2
+  60 cards: the tallest 57.8% of the frame; off centre at most 1.44 px
+all clean
+## stills-dialogs.mjs MODE=reduced
+reduced-1280x720
+  the running head on figures 4 (review), 5 (review), 6 (review), 7 (review) of 9
+  figure 4: the running head 8.11:1
+  60 cards: the tallest 72.4% of the viewport; off centre at most 1.14 px
+  figure 5: the running head 6.19:1
+  figure 6: the running head 8.10:1
+  figure 7: the running head 6.20:1
+reduced-2560x1440
+  the running head on figures 4 (review), 5 (review), 6 (review), 7 (review) of 9
+  figure 4: the running head 8.11:1
+  60 cards: the tallest 57.8% of the viewport; off centre at most 1.44 px
+  figure 5: the running head 6.26:1
+  figure 6: the running head 8.11:1
+  figure 7: the running head 6.22:1
+all clean
+## stills-dialogs.mjs MODE=lost
+lost-1280x720 plan (screen 9)
+  after: mode stills, scroll moved 0 px, focus on the page, held false
+lost-1280x720 british (screen 10.8)
+  after: mode stills, scroll moved 0 px, focus on the page, held false
+lost-1280x720 card (screen 10.8)
+  after: mode stills, scroll moved 0 px, focus on the page, held false
+  frame lost-1280x720-after-card.png
+lost-1280x720 index (screen 11)
+  after: mode stills, scroll moved 0 px, focus on index-word, held false
+lost-1280x720 approach (screen 17)
+  after: mode stills, scroll moved 0 px, focus on the page, held false
+all clean
+## stills-captions.mjs
+418 checks, 0 failed
+all checks passed
+## phones-first-line.mjs
+phone-390x844 (390x844 at 3):
+  the line in 2 line(s), 16px textFace rgb(243, 234, 216), directly under the notice (0.00 px), its foot 48.0 px above the screen's foot (the padding 48); the date line, the title and the notice the same, each up by 46.38, 46.38, 46.38 px; outside the text 0 pixels differ; the text's top 612.7 (was 659.0), the ship's box to 472.6, meeting it no (before: no); without it, part 1's frame to the pixel
+phone-landscape-844x390 (844x390 at 3):
+  the line in 1 line(s), 14px textFace rgb(243, 234, 216), directly under the notice (0.00 px), its foot 16.0 px above the screen's foot (the padding 16); the date line, the title and the notice the same, each up by 20.30, 20.30, 20.30 px; outside the text 0 pixels differ; the text's top 238.0 (was 258.3), the ship's box to 179.4, meeting it no (before: no); without it, part 1's frame to the pixel
+phone-360x640 (360x640 at 2):
+  the line in 2 line(s), 16px textFace rgb(243, 234, 216), directly under the notice (0.00 px), its foot 48.0 px above the screen's foot (the padding 48); the date line, the title and the notice the same, each up by 46.38, 46.38, 46.38 px; outside the text 0 pixels differ; the text's top 413.2 (was 459.6), the ship's box to 358.4, meeting it no (before: no); without it, part 1's frame to the pixel
+android-412x915 (412x915 at 2.625):
+  the line in 2 line(s), 16px textFace rgb(243, 234, 216), directly under the notice (0.00 px), its foot 48.0 px above the screen's foot (the padding 48); the date line, the title and the notice the same, each up by 46.38, 46.38, 46.38 px; outside the text 0 pixels differ; the text's top 680.3 (was 726.7), the ship's box to 512.4, meeting it no (before: no)
+tablet-820x1180 (820x1180 at 2):
+  the line in 1 line(s), 16px textFace rgb(243, 234, 216), directly under the notice (0.00 px), its foot 48.0 px above the screen's foot (the padding 48); the date line, the title and the notice the same, each up by 23.19, 23.19, 23.19 px; outside the text 0 pixels differ; the text's top 939.9 (was 963.1), the ship's box to 660.8, meeting it no (before: no); without it, part 1's frame to the pixel
+tablet-landscape-1180x820 (1180x820 at 2):
+  the line in 1 line(s), 16px textFace rgb(243, 234, 216), directly under the notice (0.00 px), its foot 48.0 px above the screen's foot (the padding 48); the date line, the title and the notice the same, each up by 23.19, 23.19, 23.19 px; outside the text 0 pixels differ; the text's top 579.9 (was 603.1), the ship's box to 459.2, meeting it no (before: no); without it, part 1's frame to the pixel
+tablet-pro-1024x1366 (1024x1366 at 2):
+  the line in 1 line(s), 16px textFace rgb(243, 234, 216), directly under the notice (0.00 px), its foot 48.0 px above the screen's foot (the padding 48); the date line, the title and the notice the same, each up by 23.19, 23.19, 23.19 px; outside the text 0 pixels differ; the text's top 1125.9 (was 1149.1), the ship's box to 764.9, meeting it no (before: no)
+tablet-pro-landscape-1366x1024 (1366x1024 at 2):
+  the line in 1 line(s), 16px textFace rgb(243, 234, 216), directly under the notice (0.00 px), its foot 48.0 px above the screen's foot (the padding 48); the date line, the title and the notice the same, each up by 23.19, 23.19, 23.19 px; outside the text 0 pixels differ; the text's top 783.9 (was 807.1), the ship's box to 573.4, meeting it no (before: no)
+touch-laptop-1366x768 (1366x768 at 1.5):
+  the line in 1 line(s), 16px textFace rgb(243, 234, 216), directly under the notice (0.00 px), its foot 48.0 px above the screen's foot (the padding 48); the date line, the title and the notice the same, each up by 23.19, 23.19, 23.19 px; outside the text 0 pixels differ; the text's top 527.9 (was 551.1), the ship's box to 430.1, meeting it no (before: no)
+phones-first-line: the new line at all 9 devices; the rest of the first screen as it was
+
+## devices.mjs
+phone-390x844: fallback (coarse pointer); frames top 101/66, list-25 206/58, list-50 207/57, list-75 207/56, list-100 195/72, card 180/84; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+phone-landscape-844x390: fallback (coarse pointer); frames top 94/63, list-25 165/95, list-50 165/95, list-75 165/95, list-100 138/102, card 163/96; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+phone-360x640: fallback (coarse pointer); frames top 102/67, list-25 205/58, list-50 206/58, list-75 205/58, list-100 190/77, card 201/64; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+android-412x915: fallback (coarse pointer); frames top 101/66, list-25 195/72, list-50 208/54, list-75 207/55, list-100 197/69, card 177/86; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+tablet-820x1180: fallback (coarse pointer); frames top 100/68, list-25 135/101, list-50 169/93, list-75 169/93, list-100 159/97, card 139/101; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+tablet-landscape-1180x820: fallback (coarse pointer); frames top 100/67, list-25 127/103, list-50 128/103, list-75 128/103, list-100 119/102, card 116/101; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+tablet-pro-1024x1366: fallback (coarse pointer); frames top 100/68, list-25 107/97, list-50 142/102, list-75 142/102, list-100 136/102, card 116/100; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+tablet-pro-landscape-1366x1024: fallback (coarse pointer); frames top 99/67, list-25 103/98, list-50 115/102, list-75 115/102, list-100 109/100, card 100/97; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+touch-laptop-1366x768: fallback (coarse pointer); frames top 100/66, list-25 115/101, list-50 115/102, list-75 115/101, list-100 107/100, card 107/99; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+window-1024x768: scene (chart); frames top 56/31, at-3 108/64, at-20 134/50, at-50 145/73, at-80 96/15, at-100 42/29; none black; reaches its end; no errors; same origin only
+window-portrait-1024x1366: scene (chart); frames top 56/31, at-3 111/69, at-20 133/51, at-50 140/74, at-80 96/15, at-100 43/31; none black; reaches its end; no errors; same origin only
+window-1024x768-no-webgl: scene (stills); frames top 56/31, at-3 108/65, at-20 108/59, at-50 69/38, at-80 89/49, at-100 42/29; none black; reaches its end; ERRORS: console: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch | console: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch | console: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context. | console: scene 2: Error: THREE.WebGLRenderer: Error creating WebGL context.
+## contrast.mjs (each run: its worst row per element and its count)
+### nowebgl 1280
+worst per element (nowebgl, 1280x720 at 1.5):
+  chapter                      6.15 at 5.60 "III. The fleets and the plan"
+  index-word                   6.19 at 12.35 "Index of the ships"
+  plan                         12.93 at 9.35 (opacity 0.59) "Nelson's plan, given to his captains twelve days"
+  allied                       13.27 at 13.60 (opacity 0.50) "The combined fleet waits, almost without way: th"
+  british                      13.43 at 10.10 (opacity 0.31) "Eleven o'clock. The British come down at two or "
+  approach                     13.55 at 16.85 (opacity 0.97) "The columns come on. By twenty to twelve they ar"
+  dateline                     13.56 at 13.60 "21 October 1805, 11.00 a.m."
+  victory                      13.80 at 12.35 (opacity 0.92) "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  wear                         13.86 at 5.85 (opacity 0.50) "At eight Villeneuve signals the combined fleet t"
+  trinidad                     14.11 at 15.60 "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  columns                      14.16 at 5.35 (opacity 0.26) "Ship by ship the British have borne up for the e"
+  dawn                         14.17 at 1.10 (opacity 0.50) "First light, 21 October. Twenty-seven British sh"
+below 4.5:1: 0 of 222
+### nowebgl 1920
+worst per element (nowebgl, 1920x1080 at 1):
+  chapter                      6.15 at 5.60 "III. The fleets and the plan"
+  index-word                   6.19 at 12.35 "Index of the ships"
+  plan                         12.91 at 9.35 (opacity 0.59) "Nelson's plan, given to his captains twelve days"
+  allied                       13.27 at 13.60 (opacity 0.50) "The combined fleet waits, almost without way: th"
+  british                      13.43 at 10.10 (opacity 0.31) "Eleven o'clock. The British come down at two or "
+  approach                     13.55 at 16.85 (opacity 0.97) "The columns come on. By twenty to twelve they ar"
+  dateline                     13.56 at 13.60 "21 October 1805, 11.00 a.m."
+  victory                      13.80 at 12.35 (opacity 0.92) "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  wear                         13.85 at 5.85 (opacity 0.50) "At eight Villeneuve signals the combined fleet t"
+  trinidad                     14.11 at 15.60 "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  dawn                         14.16 at 3.10 (opacity 0.59) "First light, 21 October. Twenty-seven British sh"
+  columns                      14.16 at 5.35 (opacity 0.26) "Ship by ship the British have borne up for the e"
+below 4.5:1: 0 of 222
+### nowebgl 2560
+worst per element (nowebgl, 2560x1440 at 1):
+  chapter                      6.17 at 5.60 "III. The fleets and the plan"
+  index-word                   6.22 at 15.35 "Index of the ships"
+  plan                         12.85 at 8.35 "Nelson's plan, given to his captains twelve days"
+  dateline                     13.99 at 13.60 "21 October 1805, 11.00 a.m."
+  allied                       14.12 at 13.60 (opacity 0.50) "The combined fleet waits, almost without way: th"
+  approach                     14.16 at 16.85 (opacity 0.97) "The columns come on. By twenty to twelve they ar"
+  british                      14.27 at 10.10 (opacity 0.31) "Eleven o'clock. The British come down at two or "
+  victory                      14.27 at 12.35 (opacity 0.92) "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  trinidad                     14.40 at 15.60 "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  wear                         14.44 at 5.85 (opacity 0.50) "At eight Villeneuve signals the combined fleet t"
+  columns                      14.60 at 5.35 (opacity 0.26) "Ship by ship the British have borne up for the e"
+  dawn                         14.71 at 3.10 (opacity 0.59) "First light, 21 October. Twenty-seven British sh"
+below 4.5:1: 0 of 222
+### nowebgl 3440
+worst per element (nowebgl, 3440x1440 at 1):
+  chapter                      6.77 at 12.35 "III. The fleets and the plan"
+  index-word                   7.44 at 13.60 "Index of the ships"
+  plan                         12.78 at 9.35 (opacity 0.59) "Nelson's plan, given to his captains twelve days"
+  dateline                     13.87 at 13.60 "21 October 1805, 11.00 a.m."
+  allied                       13.99 at 13.60 (opacity 0.50) "The combined fleet waits, almost without way: th"
+  british                      14.12 at 10.10 (opacity 0.31) "Eleven o'clock. The British come down at two or "
+  approach                     14.16 at 16.85 (opacity 0.97) "The columns come on. By twenty to twelve they ar"
+  columns                      14.44 at 3.60 (opacity 0.97) "Ship by ship the British have borne up for the e"
+  wear                         14.44 at 5.85 (opacity 0.50) "At eight Villeneuve signals the combined fleet t"
+  trinidad                     14.54 at 15.60 "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  dawn                         14.55 at 3.10 (opacity 0.59) "First light, 21 October. Twenty-seven British sh"
+  victory                      14.59 at 12.35 (opacity 0.92) "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+below 4.5:1: 0 of 222
+### nowebgl-index 1280
+worst per element (nowebgl, 1280x720 at 1.5):
+  chapter                      8.10 at 14.20 "III. The fleets and the plan"
+  index:title                  11.91 at 10.80 "The ships of the line"
+  index:fleet                  11.91 at 10.80 "The British fleet"
+  index:column                 11.91 at 10.80 "Nelson's weather column"
+  index:ship                   11.91 at 10.80 "Victory100"
+  index:close                  11.91 at 10.80 "Close"
+  allied                       13.27 at 14.20 "The combined fleet waits, almost without way: th"
+  british                      13.43 at 10.80 "Eleven o'clock. The British come down at two or "
+  dateline                     13.56 at 14.20 "21 October 1805, 11.00 a.m."
+below 4.5:1: 0 of 140
+### nowebgl-index 1920
+worst per element (nowebgl, 1920x1080 at 1):
+  chapter                      8.10 at 14.20 "III. The fleets and the plan"
+  index:title                  11.91 at 10.80 "The ships of the line"
+  index:fleet                  11.91 at 10.80 "The British fleet"
+  index:column                 11.91 at 10.80 "Nelson's weather column"
+  index:ship                   11.91 at 10.80 "Victory100"
+  index:close                  11.91 at 10.80 "Close"
+  allied                       13.27 at 14.20 "The combined fleet waits, almost without way: th"
+  british                      13.43 at 10.80 "Eleven o'clock. The British come down at two or "
+  dateline                     13.56 at 14.20 "21 October 1805, 11.00 a.m."
+below 4.5:1: 0 of 140
+### nowebgl-index 2560
+worst per element (nowebgl, 2560x1440 at 1):
+  chapter                      8.11 at 10.80 "III. The fleets and the plan"
+  index:title                  11.91 at 10.80 "The ships of the line"
+  index:fleet                  11.91 at 10.80 "The British fleet"
+  index:column                 11.91 at 10.80 "Nelson's weather column"
+  index:ship                   11.91 at 10.80 "Victory100"
+  index:close                  11.91 at 10.80 "Close"
+  dateline                     13.99 at 14.20 "21 October 1805, 11.00 a.m."
+  allied                       14.12 at 14.20 "The combined fleet waits, almost without way: th"
+  british                      14.27 at 10.80 "Eleven o'clock. The British come down at two or "
+below 4.5:1: 0 of 140
+### nowebgl-index 3440
+worst per element (nowebgl, 3440x1440 at 1):
+  chapter                      7.37 at 14.20 "III. The fleets and the plan"
+  index:title                  11.91 at 10.80 "The ships of the line"
+  index:fleet                  11.91 at 10.80 "The British fleet"
+  index:column                 11.91 at 10.80 "Nelson's weather column"
+  index:ship                   11.91 at 10.80 "Victory100"
+  index:close                  11.91 at 10.80 "Close"
+  dateline                     13.87 at 14.20 "21 October 1805, 11.00 a.m."
+  allied                       13.99 at 14.20 "The combined fleet waits, almost without way: th"
+  british                      14.12 at 10.80 "Eleven o'clock. The British come down at two or "
+below 4.5:1: 0 of 140
+### nowebgl-card 1280
+worst per element (nowebgl, 1280x720 at 1.5):
+  card:name                    11.91 at 11.00 "Victory"
+  card:rate                    11.91 at 11.00 "British first rate, 100 guns"
+  card:lines                   11.91 at 11.00 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  card:battle                  11.91 at 11.00 "The battle. She led the weather column into the "
+  card:storm                   11.91 at 11.00 "The storm. Towed through the gale, she anchored "
+  card:after                   11.91 at 11.00 "Afterwards. She carried Nelson's body home in De"
+  card:doubt                   11.91 at 11.00 "In doubt. Rated at 100 guns; James counts 102 mo"
+  card:close                   11.91 at 11.00 "Close"
+below 4.5:1: 0 of 16
+### nowebgl-card 1920
+worst per element (nowebgl, 1920x1080 at 1):
+  card:name                    11.91 at 11.00 "Victory"
+  card:rate                    11.91 at 11.00 "British first rate, 100 guns"
+  card:lines                   11.91 at 11.00 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  card:battle                  11.91 at 11.00 "The battle. She led the weather column into the "
+  card:storm                   11.91 at 11.00 "The storm. Towed through the gale, she anchored "
+  card:after                   11.91 at 11.00 "Afterwards. She carried Nelson's body home in De"
+  card:doubt                   11.91 at 11.00 "In doubt. Rated at 100 guns; James counts 102 mo"
+  card:close                   11.91 at 11.00 "Close"
+below 4.5:1: 0 of 16
+### nowebgl-card 2560
+worst per element (nowebgl, 2560x1440 at 1):
+  card:name                    11.91 at 11.00 "Victory"
+  card:rate                    11.91 at 11.00 "British first rate, 100 guns"
+  card:lines                   11.91 at 11.00 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  card:battle                  11.91 at 11.00 "The battle. She led the weather column into the "
+  card:storm                   11.91 at 11.00 "The storm. Towed through the gale, she anchored "
+  card:after                   11.91 at 11.00 "Afterwards. She carried Nelson's body home in De"
+  card:doubt                   11.91 at 11.00 "In doubt. Rated at 100 guns; James counts 102 mo"
+  card:close                   11.91 at 11.00 "Close"
+below 4.5:1: 0 of 16
+### nowebgl-card 3440
+worst per element (nowebgl, 3440x1440 at 1):
+  card:name                    11.91 at 11.00 "Victory"
+  card:rate                    11.91 at 11.00 "British first rate, 100 guns"
+  card:lines                   11.91 at 11.00 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  card:battle                  11.91 at 11.00 "The battle. She led the weather column into the "
+  card:storm                   11.91 at 11.00 "The storm. Towed through the gale, she anchored "
+  card:after                   11.91 at 11.00 "Afterwards. She carried Nelson's body home in De"
+  card:doubt                   11.91 at 11.00 "In doubt. Rated at 100 guns; James counts 102 mo"
+  card:close                   11.91 at 11.00 "Close"
+below 4.5:1: 0 of 16
+### reduced 1280
+worst per element (reduced, 1280x720 at 1.5):
+  stills-index-word            6.19 at victory:still "Index of the ships"
+  dawn                         13.08 at dawn:caption "First light, 21 October. Twenty-seven British sh"
+  columns                      13.08 at columns:caption "Ship by ship the British have borne up for the e"
+  wear                         13.08 at wear:caption "At eight Villeneuve signals the combined fleet t"
+  plan                         13.08 at plan:caption "Nelson's plan, given to his captains twelve days"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  victory                      13.08 at victory:caption "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  approach                     13.08 at approach:caption "The columns come on. By twenty to twelve they ar"
+below 4.5:1: 0 of 13
+### reduced 1920
+worst per element (reduced, 1920x1080 at 1):
+  stills-index-word            6.19 at victory:still "Index of the ships"
+  dawn                         13.08 at dawn:caption "First light, 21 October. Twenty-seven British sh"
+  columns                      13.08 at columns:caption "Ship by ship the British have borne up for the e"
+  wear                         13.08 at wear:caption "At eight Villeneuve signals the combined fleet t"
+  plan                         13.08 at plan:caption "Nelson's plan, given to his captains twelve days"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  victory                      13.08 at victory:caption "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  approach                     13.08 at approach:caption "The columns come on. By twenty to twelve they ar"
+below 4.5:1: 0 of 13
+### reduced 2560
+worst per element (reduced, 2560x1440 at 1):
+  stills-index-word            6.22 at trinidad:still "Index of the ships"
+  dawn                         13.08 at dawn:caption "First light, 21 October. Twenty-seven British sh"
+  columns                      13.08 at columns:caption "Ship by ship the British have borne up for the e"
+  wear                         13.08 at wear:caption "At eight Villeneuve signals the combined fleet t"
+  plan                         13.08 at plan:caption "Nelson's plan, given to his captains twelve days"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  victory                      13.08 at victory:caption "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  approach                     13.08 at approach:caption "The columns come on. By twenty to twelve they ar"
+below 4.5:1: 0 of 13
+### reduced 3440
+worst per element (reduced, 3440x1440 at 1):
+  stills-index-word            6.22 at trinidad:still "Index of the ships"
+  dawn                         13.08 at dawn:caption "First light, 21 October. Twenty-seven British sh"
+  columns                      13.08 at columns:caption "Ship by ship the British have borne up for the e"
+  wear                         13.08 at wear:caption "At eight Villeneuve signals the combined fleet t"
+  plan                         13.08 at plan:caption "Nelson's plan, given to his captains twelve days"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  victory                      13.08 at victory:caption "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  approach                     13.08 at approach:caption "The columns come on. By twenty to twelve they ar"
+below 4.5:1: 0 of 13
+### reduced-index 1280
+worst per element (reduced, 1280x720 at 1.5):
+  index:title                  11.91 at british:still "The ships of the line"
+  index:fleet                  11.91 at british:still "The British fleet"
+  index:column                 11.91 at british:still "Nelson's weather column"
+  index:ship                   11.91 at british:still "Victory100"
+  index:close                  11.91 at british:still "Close"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+below 4.5:1: 0 of 136
+### reduced-index 1920
+worst per element (reduced, 1920x1080 at 1):
+  index:title                  11.91 at british:still "The ships of the line"
+  index:fleet                  11.91 at british:still "The British fleet"
+  index:column                 11.91 at british:still "Nelson's weather column"
+  index:ship                   11.91 at british:still "Victory100"
+  index:close                  11.91 at british:still "Close"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+below 4.5:1: 0 of 136
+### reduced-index 2560
+worst per element (reduced, 2560x1440 at 1):
+  index:title                  11.91 at british:still "The ships of the line"
+  index:fleet                  11.91 at british:still "The British fleet"
+  index:column                 11.91 at british:still "Nelson's weather column"
+  index:ship                   11.91 at british:still "Victory100"
+  index:close                  11.91 at british:still "Close"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+below 4.5:1: 0 of 136
+### reduced-index 3440
+worst per element (reduced, 3440x1440 at 1):
+  index:title                  11.91 at british:still "The ships of the line"
+  index:fleet                  11.91 at british:still "The British fleet"
+  index:column                 11.91 at british:still "Nelson's weather column"
+  index:ship                   11.91 at british:still "Victory100"
+  index:close                  11.91 at british:still "Close"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+below 4.5:1: 0 of 136
+### reduced-card 1280
+worst per element (reduced, 1280x720 at 1.5):
+  card:name                    11.91 at trinidad:still "Santísima Trinidad"
+  card:rate                    11.91 at trinidad:still "Spanish four-decker, 136 guns"
+  card:lines                   11.91 at trinidad:still "Brigadier Francisco Javier de UriarteFlagship of"
+  card:battle                  11.91 at trinidad:still "The battle. She closed up on the Bucentaure and "
+  card:storm                   11.91 at trinidad:still "The storm. Sinking in tow of the Prince, she was"
+  card:doubt                   11.91 at trinidad:still "In doubt. The Spanish rated her at 136 guns; Col"
+  card:close                   11.91 at trinidad:still "Close"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+below 4.5:1: 0 of 8
+### reduced-card 1920
+worst per element (reduced, 1920x1080 at 1):
+  card:name                    11.91 at trinidad:still "Santísima Trinidad"
+  card:rate                    11.91 at trinidad:still "Spanish four-decker, 136 guns"
+  card:lines                   11.91 at trinidad:still "Brigadier Francisco Javier de UriarteFlagship of"
+  card:battle                  11.91 at trinidad:still "The battle. She closed up on the Bucentaure and "
+  card:storm                   11.91 at trinidad:still "The storm. Sinking in tow of the Prince, she was"
+  card:doubt                   11.91 at trinidad:still "In doubt. The Spanish rated her at 136 guns; Col"
+  card:close                   11.91 at trinidad:still "Close"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+below 4.5:1: 0 of 8
+### reduced-card 2560
+worst per element (reduced, 2560x1440 at 1):
+  card:name                    11.91 at trinidad:still "Santísima Trinidad"
+  card:rate                    11.91 at trinidad:still "Spanish four-decker, 136 guns"
+  card:lines                   11.91 at trinidad:still "Brigadier Francisco Javier de UriarteFlagship of"
+  card:battle                  11.91 at trinidad:still "The battle. She closed up on the Bucentaure and "
+  card:storm                   11.91 at trinidad:still "The storm. Sinking in tow of the Prince, she was"
+  card:doubt                   11.91 at trinidad:still "In doubt. The Spanish rated her at 136 guns; Col"
+  card:close                   11.91 at trinidad:still "Close"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+below 4.5:1: 0 of 8
+### reduced-card 3440
+worst per element (reduced, 3440x1440 at 1):
+  card:name                    11.91 at trinidad:still "Santísima Trinidad"
+  card:rate                    11.91 at trinidad:still "Spanish four-decker, 136 guns"
+  card:lines                   11.91 at trinidad:still "Brigadier Francisco Javier de UriarteFlagship of"
+  card:battle                  11.91 at trinidad:still "The battle. She closed up on the Bucentaure and "
+  card:storm                   11.91 at trinidad:still "The storm. Sinking in tow of the Prince, she was"
+  card:doubt                   11.91 at trinidad:still "In doubt. The Spanish rated her at 136 guns; Col"
+  card:close                   11.91 at trinidad:still "Close"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+below 4.5:1: 0 of 8
+### phone 390x844
+worst per element (phone, 390x844 at 3):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            9.75 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               10.06 at first-screen "Trafalgar"
+  fallback:notice              11.51 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.71 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+below 4.5:1: 0 of 180
+### phone 844x390
+worst per element (phone, 844x390 at 3):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            8.40 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               8.95 at first-screen "Trafalgar"
+  fallback:notice              11.55 at first-screen "This story is designed for a desktop browser."
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-1 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-1 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-1 "Close"
+  fallback:list-notice         11.99 at first-screen "The sixty ships of the line, each with her card,"
+below 4.5:1: 0 of 187
+### phone 360x640
+worst per element (phone, 360x640 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            8.38 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               8.93 at first-screen "Trafalgar"
+  fallback:notice              11.09 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.43 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-1 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-1 "Close"
+below 4.5:1: 0 of 198
+### phone 412x915
+worst per element (phone, 412x915 at 2.625):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            10.03 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               10.32 at first-screen "Trafalgar"
+  fallback:notice              11.57 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.84 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+below 4.5:1: 0 of 196
+### phone 820x1180
+worst per element (phone, 820x1180 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            10.77 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               10.93 at first-screen "Trafalgar"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+  fallback:notice              12.00 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         12.15 at first-screen "The sixty ships of the line, each with her card,"
+below 4.5:1: 0 of 214
+### phone 1180x820
+worst per element (phone, 1180x820 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            9.48 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               9.73 at first-screen "Trafalgar"
+  fallback:notice              11.69 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.86 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+below 4.5:1: 0 of 174
+### phone 1024x1366
+worst per element (phone, 1024x1366 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            11.10 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               11.23 at first-screen "Trafalgar"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+  fallback:notice              12.01 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         12.17 at first-screen "The sixty ships of the line, each with her card,"
+below 4.5:1: 0 of 191
+### phone 1366x1024
+worst per element (phone, 1366x1024 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            10.32 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               10.49 at first-screen "Trafalgar"
+  fallback:notice              11.85 at first-screen "This story is designed for a desktop browser."
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+  fallback:list-notice         12.01 at first-screen "The sixty ships of the line, each with her card,"
+below 4.5:1: 0 of 175
+### phone 1366x768
+worst per element (phone, 1366x768 at 1.5):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            9.18 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               9.36 at first-screen "Trafalgar"
+  fallback:notice              11.59 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.86 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+below 4.5:1: 0 of 193
+## scene 3's frames against the base (lookdiff-sets.mjs), and the one repeat at 14.2 and 15.8
+main's takes: .claude/b3p2/look3/base-s3-1, .claude/b3p2/look3/base-s3-2, .claude/b3p2/look3/base-s3-3; the branch's: .claude/b3p2/look3/final-s3-1, .claude/b3p2/look3/final-s3-2; 12 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-s3-1.20: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-10.80: main's own m1/m2 8, m1/m3 0, m2/m3 8 (box x 620..620, y 462..492) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-12.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-14.20: main's own m1/m2 7, m1/m3 12, m2/m3 19 (box x 910..1293, y 457..520) | b1: nearest m1, 25 px (0 by more than 8, at most 1 levels; x 960..1079, y 481..550), outside main's own box 10  OUTSIDE | b2: nearest m1, 2 px (0 by more than 8, at most 1 levels; x 960..960, y 457..464), outside main's own box 0  <- does not hold
+road-s3-15.80: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 416 px (0 by more than 8, at most 1 levels; x 45..1753, y 0..296), outside main's own box 416  OUTSIDE  <- does not hold
+road-s3-17.20: main's own m1/m2 0, m1/m3 4, m2/m3 4 (box x 476..476, y 472..487) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-2.60: main's own m1/m2 1, m1/m3 10, m2/m3 11 (box x 689..1297, y 678..850) | b1: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-3.10: main's own m1/m2 5, m1/m3 0, m2/m3 5 (box x 1217..1217, y 478..492) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 1 px (0 by more than 8, at most 1 levels; x 1217..1217, y 480..480), outside main's own box 0
+road-s3-4.40: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-6.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-8.90: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-9.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+
+12 points, 2 where a branch take is outside main's own spread
+
+main's takes: .claude/b3p2/look3r/base-1, .claude/b3p2/look3r/base-2, .claude/b3p2/look3r/base-3; the branch's: .claude/b3p2/look3r/final-1, .claude/b3p2/look3r/final-2, .claude/b3p2/look3r/final-3; 2 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+road-s3-14.20: main's own m1/m2 12, m1/m3 5, m2/m3 17 (box x 969..1293, y 460..520) | b1: nearest m1, 4 px (0 by more than 8, at most 1 levels; x 1019..1019, y 479..487), outside main's own box 0 | b2: nearest m3, 4 px (0 by more than 8, at most 1 levels; x 1019..1019, y 479..487), outside main's own box 0 | b3: nearest m3, 4 px (0 by more than 8, at most 1 levels; x 1019..1019, y 479..487), outside main's own box 0
+road-s3-15.80: main's own m1/m2 465, m1/m3 0, m2/m3 465 (box x 45..1806, y 0..296) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+
+2 points, 0 where a branch take is outside main's own spread
+
+## the owner's stills command and what it wrote
+scene 3, dawn at 3.15: the two takes differ in 0 pixels
+scene 3, columns at 4.8: the two takes differ in 0 pixels
+scene 3, wear at 6.2: the two takes differ in 0 pixels
+scene 3, plan at 9.2: the two takes differ in 0 pixels
+scene 3, british at 11: the two takes differ in 0 pixels
+scene 3, victory at 12.6: the two takes differ in 0 pixels
+scene 3, allied at 14: the two takes differ in 0 pixels
+scene 3, trinidad at 15.75: the two takes differ in 0 pixels
+scene 3, approach at 17.95: the two takes differ in 0 pixels
+  2 passed (2.1m)
+ M public/stills/scene-02/night.webp
+ M public/stills/scene-02/transition.webp
+ M public/stills/scene-03/allied.webp
+ M public/stills/scene-03/approach.webp
+ M public/stills/scene-03/british.webp
+ M public/stills/scene-03/columns.webp
+ M public/stills/scene-03/trinidad.webp
+
+transition: 387298 of 2073600 pixels differ (largest 132) first at 82,0; bytes differ
+boulogne: 0 of 2073600 pixels differ (largest 0); bytes equal
+chase: 0 of 2073600 pixels differ (largest 0); bytes equal
+finisterre: 0 of 2073600 pixels differ (largest 0); bytes equal
+cadiz: 0 of 2073600 pixels differ (largest 0); bytes equal
+night: 61314 of 2073600 pixels differ (largest 22) first at 800,0; bytes differ
+2 of 6 not the same
+dawn: 0 of 2073600 pixels differ (largest 0); bytes equal
+columns: 72891 of 2073600 pixels differ (largest 22) first at 212,636; bytes differ
+wear: 0 of 2073600 pixels differ (largest 0); bytes equal
+plan: 0 of 2073600 pixels differ (largest 0); bytes equal
+british: 366496 of 2073600 pixels differ (largest 28) first at 0,0; bytes differ
+victory: 0 of 2073600 pixels differ (largest 0); bytes equal
+allied: 97571 of 2073600 pixels differ (largest 22) first at 568,439; bytes differ
+trinidad: 869506 of 2073600 pixels differ (largest 27) first at 287,6; bytes differ
+approach: 150229 of 2073600 pixels differ (largest 22) first at 1091,382; bytes differ
+5 of 9 not the same
+## lint, type check, unit tests, lettering, notices
+Checked 504 files in 2s. No fixes applied.
+Found 2 infos.
+> next typegen && tsc --noEmit
+ℹ tests 108
+ℹ pass 108
+ℹ fail 0
+unsupported GPOS table LookupType 5 format 1
+unsupported GSUB table LookupType 6 format 1
+lettering: 82 names, 60 ships' names and the soundings' 11 figures, every character in its font
+> trafalgar-1805@0.1.0 check:notices
+> node scripts/notices.mjs --check
+third-party notices: up to date
+## npm run test:e2e
+== npm run build:labs
+> trafalgar-1805@0.1.0 build:labs
+> node scripts/dev/build-labs.mjs
+  Creating an optimized production build ...
+build stamp: u9WD0FIcr3lvgTnXrLQTt from 003b1da, source 722a981d7be0, with the lab pages, in D:\dev\trafalgar-1805
+== labs: playwright test --project=chart --project=chart-gpu
+  6 passed (6.8m)
+== labs-frames: playwright test --project=chart-frames --no-deps
+    Error: GPU per frame, 95th percentile, ms
+    expect(received).toBeLessThan(expected)
+    Expected: < 11
+    Received:   12.422187
+  1 failed
+== npm run build
+> trafalgar-1805@0.1.0 build
+> next build
+  Creating an optimized production build ...
+> trafalgar-1805@0.1.0 postbuild
+> node scripts/dev/build-stamp.mjs
+build stamp: MTOidCyxo0MwBgKwuv3sB from 003b1da, source 722a981d7be0, without the lab pages, in D:\dev\trafalgar-1805
+== site: playwright test --project=laptop --project=desktop-1080 --project=phone --project=perf --project=road --project=regression
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "ship-card-close"
+    Received: "ship-card"
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "ship-card-close"
+    Received: "ship-card"
+  2 failed
+  45 passed (10.9m)
+== site-frames: playwright test --project=road-frames --no-deps
+    Error: the page's main thread per frame through the hold, 95th percentile, ms
+    expect(received).toBeLessThan(expected)
+    Expected: < 8
+    Received:   9.799999998882413
+    Error: longest task while scrolling through the interlude, ms
+    expect(received).toBeLessThan(expected)
+    Expected: < 50
+    Received:   76
+  2 failed
+== test:e2e
+  npm run build:labs: ok
+  labs: passed
+  labs-frames: FAILED
+  npm run build: ok
+  site: FAILED
+  site-frames: FAILED
+## after it: reduced-motion.spec.ts with its focus expectation corrected (a card opened by a click on her name takes the focus on its leaf), laptop and desktop-1080: 6 passed
+## the one repeat of the two timing groups (the owner's rule), scene 2's interlude frames on the public build, the chart lab's on the labs build
+road interlude frames {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","worstGpuP95":8.891718,"worstCpuP95":2.800000000745058,"holdMainP95":5.5,"holdChartGpuP95":1.030781}
+road interlude scroll [{"longTasks":[],"longestTask":0,"longAnimationFrames":0,"worstFrameBlocking":0}]
+  2 passed (1.7m)
+chart frames {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","worstGpuP95":8.738125,"worstCpuP95":3.800000000745058}
+  2 passed (1.3m)

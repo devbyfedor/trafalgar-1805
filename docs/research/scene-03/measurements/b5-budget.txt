@@ -1,0 +1,129 @@
+B5's night: the frame budget with a card open (scripts/dev/card-measure.mjs MODE=budget: the Victory, the Mars, the Santa Ana, the Bucentaure, the Victory in her close-up, the Santísima Trinidad in hers; the chart's GPU p95 at most 11 ms and CPU p95 at most 5; the page's main thread p95 under 8 ms with the card open, the best of three sweeps; no late frame and no long task at rest); on the production build Fc7rALWIeR1sHL7MNOmqC of c2e2cea ((source db61e7e0c80c, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/b5-out/night.log); 2026-11-30.
+
+--- 1280x720@1.5, budget: exit 0, 1 min 55 s
+build Fc7rALWIeR1sHL7MNOmqC at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0; the conditions fail the run; headless Chromium: a late frame is a frame over 25 ms after the last by the page's own clock; a long task is the browser's (over 50 ms)
+
+budget: a card open and at rest; the page's own frames, 3 sweeps of 90 (the best sweep's main thread p95 under 8 ms and its intervals' p95 under 20, the tests' method; no late frame and no long task in any sweep); the chart's own frames (__fleets.bench, 60 after 6: GPU p95 at most 11 ms, CPU p95 at most 5)
+  card: sweep | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  11.2:victory               1 |    94 | 16.70 16.90  17.20   0 | 2.40 2.90   3.40 | 3.94 4.62   4.87 | 0 0.00 | 0.00
+  11.2:victory               2 |    96 | 16.70 16.90  17.10   0 | 2.30 3.00   3.80 | 3.89 4.49   4.86 | 0 0.00 | 0.00
+  11.2:victory               3 |    95 | 16.70 16.90  17.00   0 | 2.30 2.90   3.50 | 4.02 4.63   5.64 | 0 0.00 | 0.00
+  11.2:victory                 the chart's own frames: GPU med 2.66 p95 2.98 max 3.28 | CPU med 1.90 p95 2.40 max 2.80; the best sweep: main p95 2.90 ms, intervals p95 16.90; the card still open through the bench: true
+  11.2:mars                  1 |    94 | 16.70 16.80  16.90   0 | 2.60 3.20   3.60 | 5.99 6.84   7.44 | 0 0.00 | 0.00
+  11.2:mars                  2 |    95 | 16.70 16.80  16.90   0 | 2.60 3.60   4.20 | 5.89 7.16   8.48 | 0 0.00 | 0.00
+  11.2:mars                  3 |    94 | 16.70 16.80  17.00   0 | 2.60 3.70   3.90 | 6.03 7.06   8.62 | 0 0.00 | 0.00
+  11.2:mars                    the chart's own frames: GPU med 2.82 p95 3.37 max 3.52 | CPU med 2.20 p95 2.80 max 3.10; the best sweep: main p95 3.20 ms, intervals p95 16.80; the card still open through the bench: true
+  14.3:santa-ana             1 |    94 | 16.70 16.80  17.00   0 | 2.50 3.50   3.80 | 5.84 6.76   7.91 | 0 0.00 | 0.00
+  14.3:santa-ana             2 |    93 | 16.70 16.80  16.80   0 | 2.60 3.60   5.00 | 5.99 7.36   7.54 | 0 0.00 | 0.00
+  14.3:santa-ana             3 |    93 | 16.70 16.80  16.80   0 | 2.60 3.40   4.10 | 5.97 6.77   7.75 | 0 0.00 | 0.00
+  14.3:santa-ana               the chart's own frames: GPU med 3.14 p95 3.48 max 3.64 | CPU med 1.40 p95 1.80 max 2.10; the best sweep: main p95 3.40 ms, intervals p95 16.80; the card still open through the bench: true
+  14.6:bucentaure            1 |    93 | 16.70 16.90  17.00   0 | 2.30 3.00   3.30 | 5.95 6.74   7.45 | 0 0.00 | 0.00
+  14.6:bucentaure            2 |    94 | 16.70 16.90  17.00   0 | 2.50 3.50   4.10 | 5.93 6.72   7.07 | 0 0.00 | 0.00
+  14.6:bucentaure            3 |    95 | 16.70 16.90  17.10   0 | 2.40 3.50   3.90 | 5.92 6.98   7.81 | 0 0.00 | 0.00
+  14.6:bucentaure              the chart's own frames: GPU med 2.87 p95 3.23 max 3.58 | CPU med 1.90 p95 2.60 max 3.10; the best sweep: main p95 3.00 ms, intervals p95 16.90; the card still open through the bench: true
+  12.6:victory               1 |    94 | 16.70 16.90  17.10   0 | 2.30 3.20   4.30 | 5.79 6.53   7.18 | 0 0.00 | 0.00
+  12.6:victory               2 |    95 | 16.70 16.80  17.00   0 | 2.10 3.20   3.80 | 5.58 6.74   7.06 | 0 0.00 | 0.00
+  12.6:victory               3 |    95 | 16.70 16.80  17.10   0 | 2.10 3.20   3.80 | 5.78 7.39   8.68 | 0 0.00 | 0.00
+  12.6:victory                 the chart's own frames: GPU med 2.88 p95 3.45 max 3.56 | CPU med 1.30 p95 2.30 max 2.50; the best sweep: main p95 3.20 ms, intervals p95 16.90; the card still open through the bench: true
+  15.7:santisima-trinidad    1 |    94 | 16.70 16.80  16.90   0 | 2.30 3.40   3.90 | 5.67 6.84   7.28 | 0 0.00 | 0.00
+  15.7:santisima-trinidad    2 |    93 | 16.70 16.80  16.90   0 | 2.40 3.10   3.60 | 5.72 6.54   7.90 | 0 0.00 | 0.00
+  15.7:santisima-trinidad    3 |    93 | 16.70 16.80  16.90   0 | 2.30 3.30   4.30 | 5.77 6.76   7.61 | 0 0.00 | 0.00
+  15.7:santisima-trinidad      the chart's own frames: GPU med 2.78 p95 3.23 max 3.52 | CPU med 1.90 p95 2.60 max 2.90; the best sweep: main p95 3.10 ms, intervals p95 16.80; the card still open through the bench: true
+
+card-measure 1280x720@1.5: every condition met
+
+--- 1920x1080@1, budget: exit 0, 1 min 56 s
+build Fc7rALWIeR1sHL7MNOmqC at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1920x1080 at 1, quality 0; the conditions fail the run; headless Chromium: a late frame is a frame over 25 ms after the last by the page's own clock; a long task is the browser's (over 50 ms)
+
+budget: a card open and at rest; the page's own frames, 3 sweeps of 90 (the best sweep's main thread p95 under 8 ms and its intervals' p95 under 20, the tests' method; no late frame and no long task in any sweep); the chart's own frames (__fleets.bench, 60 after 6: GPU p95 at most 11 ms, CPU p95 at most 5)
+  card: sweep | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  11.2:victory               1 |    95 | 16.70 16.80  16.90   0 | 2.30 3.20   4.40 | 3.84 4.51   4.65 | 0 0.00 | 0.00
+  11.2:victory               2 |    94 | 16.70 16.80  17.20   0 | 2.30 2.80   3.40 | 3.79 4.43   4.73 | 0 0.00 | 0.00
+  11.2:victory               3 |    95 | 16.70 16.90  17.10   0 | 2.40 2.90   3.40 | 3.86 4.45   5.09 | 0 0.00 | 0.00
+  11.2:victory                 the chart's own frames: GPU med 2.77 p95 3.13 max 3.19 | CPU med 1.80 p95 2.40 max 2.70; the best sweep: main p95 2.80 ms, intervals p95 16.80; the card still open through the bench: true
+  11.2:mars                  1 |    93 | 16.70 16.90  17.60   0 | 2.90 3.90   4.80 | 6.28 7.29   8.89 | 0 0.00 | 0.00
+  11.2:mars                  2 |    94 | 16.60 16.90  16.90   0 | 2.70 3.70   4.30 | 6.22 7.02   7.20 | 0 0.00 | 0.00
+  11.2:mars                  3 |    93 | 16.70 16.90  17.00   0 | 2.80 3.70   3.80 | 6.28 7.27   8.16 | 0 0.00 | 0.00
+  11.2:mars                    the chart's own frames: GPU med 3.49 p95 4.06 max 4.28 | CPU med 1.50 p95 2.80 max 2.90; the best sweep: main p95 3.70 ms, intervals p95 16.90; the card still open through the bench: true
+  14.3:santa-ana             1 |    94 | 16.70 16.80  16.90   0 | 2.60 3.40   4.20 | 6.03 6.94   7.93 | 0 0.00 | 0.00
+  14.3:santa-ana             2 |    93 | 16.70 16.90  17.10   0 | 2.50 3.30   4.00 | 6.03 6.90   7.41 | 0 0.00 | 0.00
+  14.3:santa-ana             3 |    95 | 16.70 16.90  17.00   0 | 2.50 3.50   4.40 | 5.98 7.06   7.78 | 0 0.00 | 0.00
+  14.3:santa-ana               the chart's own frames: GPU med 3.28 p95 3.58 max 4.01 | CPU med 2.20 p95 2.80 max 3.30; the best sweep: main p95 3.30 ms, intervals p95 16.90; the card still open through the bench: true
+  14.6:bucentaure            1 |    96 | 16.70 16.80  16.90   0 | 2.60 3.50   3.80 | 5.97 7.13   7.55 | 0 0.00 | 0.00
+  14.6:bucentaure            2 |    94 | 16.70 16.80  16.90   0 | 2.50 3.50   3.80 | 5.88 7.05   7.22 | 0 0.00 | 0.00
+  14.6:bucentaure            3 |    94 | 16.70 16.80  16.90   0 | 2.50 3.50   4.30 | 5.96 7.44   8.53 | 0 0.00 | 0.00
+  14.6:bucentaure              the chart's own frames: GPU med 2.90 p95 3.40 max 3.59 | CPU med 2.00 p95 2.50 max 2.70; the best sweep: main p95 3.50 ms, intervals p95 16.80; the card still open through the bench: true
+  12.6:victory               1 |    94 | 16.70 16.90  17.10   0 | 2.30 3.20   3.50 | 5.64 6.74   7.33 | 0 0.00 | 0.00
+  12.6:victory               2 |    93 | 16.70 16.90  16.90   0 | 2.30 3.20   3.40 | 5.73 6.73   8.28 | 0 0.00 | 0.00
+  12.6:victory               3 |    94 | 16.70 16.90  17.00   0 | 2.30 3.00   3.40 | 5.65 6.67   7.03 | 0 0.00 | 0.00
+  12.6:victory                 the chart's own frames: GPU med 2.78 p95 3.08 max 3.15 | CPU med 1.80 p95 2.40 max 2.80; the best sweep: main p95 3.00 ms, intervals p95 16.90; the card still open through the bench: true
+  15.7:santisima-trinidad    1 |    93 | 16.70 16.90  17.00   0 | 2.40 3.40   4.20 | 5.00 6.63   7.69 | 0 0.00 | 0.00
+  15.7:santisima-trinidad    2 |    95 | 16.70 16.90  17.00   0 | 2.30 3.30   5.10 | 5.17 6.85   7.74 | 0 0.00 | 0.00
+  15.7:santisima-trinidad    3 |    95 | 16.70 16.90  16.90   0 | 2.30 3.20   3.40 | 5.18 6.43   7.34 | 0 0.00 | 0.00
+  15.7:santisima-trinidad      the chart's own frames: GPU med 2.72 p95 3.39 max 3.45 | CPU med 1.80 p95 2.40 max 2.60; the best sweep: main p95 3.20 ms, intervals p95 16.90; the card still open through the bench: true
+
+card-measure 1920x1080@1: every condition met
+
+--- 2560x1440@1, budget: exit 0, 1 min 56 s
+build Fc7rALWIeR1sHL7MNOmqC at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 2560x1440 at 1, quality 0; numbers only (the conditions reported, not failing the run); headless Chromium: a late frame is a frame over 25 ms after the last by the page's own clock; a long task is the browser's (over 50 ms)
+
+budget: a card open and at rest; the page's own frames, 3 sweeps of 90 (the best sweep's main thread p95 under 8 ms and its intervals' p95 under 20, the tests' method; no late frame and no long task in any sweep); the chart's own frames (__fleets.bench, 60 after 6: GPU p95 at most 11 ms, CPU p95 at most 5)
+  card: sweep | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  11.2:victory               1 |    94 | 16.70 16.90  17.40   0 | 2.40 3.10   3.70 | 5.74 7.45   7.69 | 0 0.00 | 0.00
+  11.2:victory               2 |    94 | 16.70 16.90  17.10   0 | 2.40 3.20   3.90 | 5.73 7.30   8.08 | 0 0.00 | 0.00
+  11.2:victory               3 |    93 | 16.70 16.90  17.20   0 | 2.40 3.20   3.70 | 5.67 7.38   7.83 | 0 0.00 | 0.00
+  11.2:victory                 the chart's own frames: GPU med 4.16 p95 4.54 max 4.61 | CPU med 1.80 p95 2.40 max 2.70; the best sweep: main p95 3.10 ms, intervals p95 16.90; the card still open through the bench: true
+  11.2:mars                  1 |    95 | 16.70 16.80  17.00   0 | 2.80 3.70   4.80 | 7.73 9.01   9.65 | 0 0.00 | 0.00
+  11.2:mars                  2 |    94 | 16.60 16.90  17.00   0 | 2.90 3.80   4.40 | 7.99 9.25  10.15 | 0 0.00 | 0.00
+  11.2:mars                  3 |    92 | 16.70 16.90  17.00   0 | 2.80 3.90   4.00 | 7.72 8.86   9.13 | 0 0.00 | 0.00
+  11.2:mars                    the chart's own frames: GPU med 4.53 p95 5.30 max 5.62 | CPU med 2.40 p95 3.20 max 3.70; the best sweep: main p95 3.70 ms, intervals p95 16.80; the card still open through the bench: true
+  14.3:santa-ana             1 |    95 | 16.70 16.90  17.00   0 | 2.60 3.50   3.90 | 7.72 8.63   9.62 | 0 0.00 | 0.00
+  14.3:santa-ana             2 |    94 | 16.70 16.90  17.00   0 | 2.50 3.40   4.10 | 7.63 9.07   9.71 | 0 0.00 | 0.00
+  14.3:santa-ana             3 |    94 | 16.70 16.90  17.00   0 | 2.40 3.40   3.80 | 7.50 8.65   9.75 | 0 0.00 | 0.00
+  14.3:santa-ana               the chart's own frames: GPU med 4.97 p95 5.75 max 6.05 | CPU med 1.40 p95 2.50 max 2.90; the best sweep: main p95 3.40 ms, intervals p95 16.90; the card still open through the bench: true
+  14.6:bucentaure            1 |    94 | 16.70 16.90  17.00   0 | 2.50 3.70   4.00 | 7.66 9.40   9.93 | 0 0.00 | 0.00
+  14.6:bucentaure            2 |    93 | 16.70 16.80  16.80   0 | 2.50 3.00   3.30 | 7.66 8.71   9.16 | 0 0.00 | 0.00
+  14.6:bucentaure            3 |    94 | 16.70 16.80  16.90   0 | 2.40 3.20   3.60 | 7.56 8.60   9.32 | 0 0.00 | 0.00
+  14.6:bucentaure              the chart's own frames: GPU med 4.32 p95 4.70 max 4.76 | CPU med 2.00 p95 2.60 max 2.80; the best sweep: main p95 3.00 ms, intervals p95 16.80; the card still open through the bench: true
+  12.6:victory               1 |    94 | 16.70 16.90  17.00   0 | 2.30 3.20   3.30 | 7.30 8.12   9.78 | 0 0.00 | 0.00
+  12.6:victory               2 |    96 | 16.70 16.80  17.10   0 | 1.60 2.80   3.10 | 7.30 9.32  10.19 | 0 0.00 | 0.00
+  12.6:victory               3 |    94 | 16.70 16.90  17.20   0 | 2.10 3.00   3.60 | 7.22 8.48  10.01 | 0 0.00 | 0.00
+  12.6:victory                 the chart's own frames: GPU med 4.30 p95 4.91 max 5.01 | CPU med 1.70 p95 2.20 max 2.40; the best sweep: main p95 2.80 ms, intervals p95 16.80; the card still open through the bench: true
+  15.7:santisima-trinidad    1 |    95 | 16.70 16.90  17.10   0 | 2.30 3.10   3.60 | 7.30 8.53   9.37 | 0 0.00 | 0.00
+  15.7:santisima-trinidad    2 |    93 | 16.70 16.90  17.00   0 | 2.40 3.20   3.50 | 7.43 8.27   9.38 | 0 0.00 | 0.00
+  15.7:santisima-trinidad    3 |    95 | 16.70 16.90  17.00   0 | 2.40 3.30   3.40 | 7.53 8.62   9.68 | 0 0.00 | 0.00
+  15.7:santisima-trinidad      the chart's own frames: GPU med 4.12 p95 4.56 max 5.24 | CPU med 2.00 p95 2.40 max 2.90; the best sweep: main p95 3.10 ms, intervals p95 16.90; the card still open through the bench: true
+
+card-measure 2560x1440@1: every condition met
+
+--- 3440x1440@1, budget: exit 0, 1 min 56 s
+build Fc7rALWIeR1sHL7MNOmqC at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 3440x1440 at 1, quality 0; numbers only (the conditions reported, not failing the run); headless Chromium: a late frame is a frame over 25 ms after the last by the page's own clock; a long task is the browser's (over 50 ms)
+
+budget: a card open and at rest; the page's own frames, 3 sweeps of 90 (the best sweep's main thread p95 under 8 ms and its intervals' p95 under 20, the tests' method; no late frame and no long task in any sweep); the chart's own frames (__fleets.bench, 60 after 6: GPU p95 at most 11 ms, CPU p95 at most 5)
+  card: sweep | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  11.2:victory               1 |    95 | 16.70 16.90  17.00   0 | 2.40 3.10   3.70 | 14.36 15.75  19.10 | 0 0.00 | 0.00
+  11.2:victory               2 |    94 | 16.70 16.90  17.10   0 | 2.30 2.80   3.60 | 14.06 15.67  19.41 | 0 0.00 | 0.00
+  11.2:victory               3 |    94 | 16.70 16.90  17.20   0 | 2.40 3.10   3.40 | 14.40 15.65  15.92 | 0 0.00 | 0.00
+  11.2:victory                 the chart's own frames: GPU med 5.54 p95 5.85 max 5.92 | CPU med 1.60 p95 2.30 max 2.30; the best sweep: main p95 2.80 ms, intervals p95 16.90; the card still open through the bench: true
+  11.2:mars                  1 |    93 | 16.70 16.90  17.00   0 | 2.60 3.30   3.80 | 9.21 10.40  10.91 | 0 0.00 | 0.00
+  11.2:mars                  2 |    93 | 16.70 16.90  16.90   0 | 2.50 3.30   4.60 | 9.18 10.60  11.76 | 0 0.00 | 0.00
+  11.2:mars                  3 |    94 | 16.70 16.90  17.00   0 | 2.50 3.10   3.70 | 9.27 10.31  10.46 | 0 0.00 | 0.00
+  11.2:mars                    the chart's own frames: GPU med 5.70 p95 6.13 max 6.46 | CPU med 2.10 p95 2.80 max 3.10; the best sweep: main p95 3.10 ms, intervals p95 16.90; the card still open through the bench: true
+  14.3:santa-ana             1 |    93 | 16.70 16.80  17.00   0 | 2.20 3.00   3.70 | 8.70 9.63  10.53 | 0 0.00 | 0.00
+  14.3:santa-ana             2 |    95 | 16.70 16.90  17.10   0 | 2.30 3.00   3.50 | 8.71 9.64  11.03 | 0 0.00 | 0.00
+  14.3:santa-ana             3 |    94 | 16.70 16.90  17.40   0 | 2.30 3.00   3.30 | 8.66 9.49  11.06 | 0 0.00 | 0.00
+  14.3:santa-ana               the chart's own frames: GPU med 5.27 p95 5.62 max 6.69 | CPU med 2.00 p95 2.50 max 3.50; the best sweep: main p95 3.00 ms, intervals p95 16.80; the card still open through the bench: true
+  14.6:bucentaure            1 |    94 | 16.70 16.90  17.10   0 | 2.30 3.20   3.60 | 8.80 9.89  12.40 | 0 0.00 | 0.00
+  14.6:bucentaure            2 |    93 | 16.70 16.90  17.10   0 | 2.30 3.10   3.80 | 9.08 9.99  10.73 | 0 0.00 | 0.00
+  14.6:bucentaure            3 |    95 | 16.70 16.90  17.00   0 | 2.30 3.00   3.80 | 9.02 10.19  11.61 | 0 0.00 | 0.00
+  14.6:bucentaure              the chart's own frames: GPU med 5.60 p95 6.07 max 6.13 | CPU med 1.80 p95 2.70 max 3.00; the best sweep: main p95 3.00 ms, intervals p95 16.90; the card still open through the bench: true
+  12.6:victory               1 |    94 | 16.70 16.90  17.00   0 | 2.10 3.00   3.30 | 8.64 10.36  11.36 | 0 0.00 | 0.00
+  12.6:victory               2 |    94 | 16.70 16.80  16.90   0 | 2.10 2.60   2.70 | 8.67 9.53  10.69 | 0 0.00 | 0.00
+  12.6:victory               3 |    94 | 16.70 16.90  17.20   0 | 2.10 2.70   3.00 | 8.56 9.50  11.04 | 0 0.00 | 0.00
+  12.6:victory                 the chart's own frames: GPU med 5.55 p95 6.03 max 6.58 | CPU med 1.60 p95 2.20 max 2.20; the best sweep: main p95 2.60 ms, intervals p95 16.80; the card still open through the bench: true
+  15.7:santisima-trinidad    1 |    94 | 16.70 16.80  17.00   0 | 2.10 2.90   4.00 | 8.63 10.05  12.56 | 0 0.00 | 0.00
+  15.7:santisima-trinidad    2 |    94 | 16.60 16.90  17.10   0 | 2.10 2.90   3.10 | 8.38 10.01  10.58 | 0 0.00 | 0.00
+  15.7:santisima-trinidad    3 |    94 | 16.70 16.90  17.00   0 | 2.10 2.80   2.80 | 8.44 10.09  11.35 | 0 0.00 | 0.00
+  15.7:santisima-trinidad      the chart's own frames: GPU med 5.52 p95 5.90 max 6.84 | CPU med 1.70 p95 2.20 max 2.30; the best sweep: main p95 2.80 ms, intervals p95 16.90; the card still open through the bench: true
+
+card-measure 3440x1440@1: every condition met

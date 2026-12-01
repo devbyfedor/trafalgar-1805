@@ -1,0 +1,292 @@
+B5's night: the fleets' labels and the admirals' names on a reader's scroll, 300 and 800 px/s forward and back, frame by frame with the labels' clock held to a sixtieth of a second (scripts/dev/label-flicker.mjs, every flag listed): 0 jerks in every run; scene 2's output the same as main's, line for line (its blinks are main's own); scene 3's blinks, flashes and flicks listed for their explanation (accepted so far, docs/decisions.md, B1 parts 2 and 3: the flashes at 800 px/s in the plan's beat). (main's part not run tonight: --no-control; main's data as the night kept it); on the production build I7HGWAhsVHe_pX69yRttg of 71512d7 ((source db61e7e0c80c, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/b5-out/night.log); 2026-12-01.
+
+--- scene 2 at 1280x720@1.5, 0 to 1 and back: the branch's output is main's own, line for line; 92 flagged
+--- the branch
+== label-flicker 0 1 300
+fleet-british: 12 moves; 3 flagged
+  blink p 0.0589 (5.00 s): down to 0.01 for 0.25 s
+  flick p 0.0608 (5.17 s): place 24 -> 40 after 0.43 s
+  flick p 0.0885 (7.52 s): place 24 -> 26 after 0.32 s
+  read:  27 sail 0.98 s 295 px |  27 sail 2.87 s 860 px |  23 sail 0.83 s 250 px |  27 sail 1.45 s 435 px |  27 sail 1.77 s 530 px |  27 sail 5.65 s 1695 px
+fleet-combined: 22 moves; 7 flagged
+  blink p 0.6801 (57.78 s): down to 0.06 for 0.28 s
+  blink p 0.7131 (60.58 s): down to 0.00 for 0.33 s
+  flick p 0.7046 (59.87 s): place 81 -> 82 after 0.42 s
+  flick p 0.7792 (66.20 s): place 80 -> 84 after 0.47 s
+  flick p 0.9149 (77.73 s): place 45 -> 39 after 0.30 s
+  flick p 0.9187 (78.05 s): place 39 -> 67 after 0.32 s
+  flick p 0.9826 (83.48 s): place 58 -> 69 after 0.30 s
+  read:  33 sail 2.95 s 885 px |  33 sail 1.20 s 360 px |  33 sail 2.52 s 755 px |  33 sail 1.07 s 320 px |  33 sail 2.23 s 670 px | ?33 sail 0.57 s 170 px |  33 sail 1.13 s 340 px |  33 sail 3.17 s 950 px
+villeneuve: 17 moves; 9 flagged
+  blink p 0.4688 (39.83 s): down to 0.02 for 0.27 s
+  blink p 0.5251 (44.62 s): down to 0.00 for 0.42 s
+  flash p 0.5665 (48.13 s): up to 0.90 for 0.42 s
+  blink p 0.5707 (48.48 s): down to 0.23 for 0.15 s
+  flash p 0.5716 (48.57 s): up to 0.72 for 0.25 s
+  flick p 0.3321 (28.22 s): place 34 -> 47 after 0.18 s
+  flick p 0.3861 (32.80 s): place 33 -> 41 after 0.27 s
+  flick p 0.4710 (40.02 s): place 34 -> 42 after 0.27 s
+  flick p 0.4959 (42.13 s): place 32 -> 42 after 0.02 s
+  read: ?11 sail 0.52 s 155 px |  14 sail 5.67 s 1700 px | ?14 sail 0.38 s 115 px |  18 sail 1.77 s 530 px | ?20 sail 0.23 s 70 px |  20 sail 1.60 s 480 px |  20 sail 4.52 s 1355 px |  20 sail 1.25 s 375 px |  18 sail 0.88 s 265 px | ?18 sail 0.28 s 85 px | ?13 sail 0.20 s 60 px |  29 sail 1.90 s 570 px
+nelson: 12 moves; 6 flagged
+  flash p 0.4149 (35.25 s): up to 0.62 for 0.18 s
+  flash p 0.4618 (39.23 s): up to 0.79 for 0.32 s
+  flash p 0.4806 (40.83 s): up to 0.89 for 0.43 s
+  flash p 0.4995 (42.43 s): up to 0.77 for 0.28 s
+  flash p 0.5816 (49.42 s): up to 0.58 for 0.30 s
+  flick p 0.5903 (50.15 s): place 33 -> 42 after 0.48 s
+  read:  11 sail 3.32 s 995 px | ?10 sail 0.05 s 15 px |  11 sail 0.97 s 290 px | ?11 sail 0.18 s 55 px | ?11 sail 0.28 s 85 px | ?11 sail 0.15 s 45 px | ?11 sail 0.07 s 20 px | ?3 sail 0.58 s 175 px
+orde: 0 moves; 0 flagged
+  read:  6 sail 1.05 s 315 px
+calder: 4 moves; 4 flagged
+  blink p 0.4996 (42.45 s): down to 0.00 for 0.37 s
+  blink p 0.5251 (44.62 s): down to 0.00 for 0.42 s
+  blink p 0.5599 (47.57 s): down to 0.17 for 0.25 s
+  flash p 0.5620 (47.75 s): up to 0.60 for 0.18 s
+  read: ?15 sail 0.25 s 75 px |  15 sail 1.80 s 540 px |  15 sail 2.53 s 760 px | ?15 sail 0.07 s 20 px
+5098 frames (85.0 s at 300 px/s, 25488 px per p): 0 jerks, 17 blinks, 12 flicks
+== label-flicker 1 0 300
+fleet-combined: 22 moves; 6 flagged
+  blink p 0.9284 (6.08 s): down to 0.07 for 0.40 s
+  blink p 0.7693 (19.60 s): down to 0.23 for 0.20 s
+  flick p 0.9247 (6.40 s): place 31 -> 65 after 0.17 s
+  flick p 0.9211 (6.70 s): place 65 -> 78 after 0.30 s
+  flick p 0.0672 (79.25 s): place 37 -> 45 after 0.13 s
+  flick p 0.0652 (79.42 s): place 45 -> 48 after 0.17 s
+  read:  33 sail 3.43 s 1030 px | ?33 sail 0.68 s 205 px |  33 sail 1.25 s 375 px |  33 sail 1.83 s 550 px |  33 sail 1.30 s 390 px |  33 sail 3.07 s 920 px |  33 sail 1.82 s 545 px | ?33 sail 0.28 s 85 px
+fleet-british: 14 moves; 6 flagged
+  blink p 0.9249 (6.38 s): down to 0.07 for 0.23 s
+  blink p 0.0676 (79.22 s): down to 0.12 for 0.33 s
+  flick p 0.9200 (6.80 s): place 40 -> 34 after 0.27 s
+  flick p 0.6904 (26.30 s): place 31 -> 49 after 0.32 s
+  flick p 0.0670 (79.27 s): place 24 -> 32 after 0.25 s
+  flick p 0.0647 (79.47 s): place 32 -> 40 after 0.20 s
+  read:  27 sail 4.88 s 1465 px | ?27 sail 0.12 s 35 px | ?27 sail 0.27 s 80 px |  27 sail 1.85 s 555 px |  27 sail 0.85 s 255 px |  23 sail 0.83 s 250 px |  27 sail 2.22 s 665 px |  27 sail 1.42 s 425 px
+nelson: 15 moves; 10 flagged
+  flash p 0.6526 (29.52 s): up to 0.64 for 0.32 s
+  flash p 0.6428 (30.35 s): up to 0.68 for 0.37 s
+  blink p 0.5818 (35.53 s): down to 0.24 for 0.23 s
+  flash p 0.5802 (35.67 s): up to 0.59 for 0.22 s
+  flash p 0.4388 (47.68 s): up to 0.61 for 0.28 s
+  flash p 0.4168 (49.55 s): up to 0.85 for 0.35 s
+  blink p 0.3232 (57.50 s): down to 0.00 for 0.40 s
+  flash p 0.3193 (57.83 s): up to 0.54 for 0.15 s
+  flick p 0.4335 (48.13 s): place 39 -> 38 after 0.47 s
+  flick p 0.4315 (48.30 s): place 38 -> 37 after 0.17 s
+  read: ?3 sail 0.17 s 50 px | ?3 sail 0.20 s 60 px | ?11 sail 0.60 s 180 px | ?11 sail 0.05 s 15 px | ?11 sail 0.72 s 215 px | ?11 sail 0.55 s 165 px | ?11 sail 0.40 s 120 px | ?11 sail 0.10 s 30 px | ?10 sail 0.22 s 65 px |  11 sail 2.52 s 755 px | ?11 sail 0.02 s 5 px
+villeneuve: 19 moves; 8 flagged
+  flash p 0.6143 (32.77 s): up to 0.75 for 0.27 s
+  blink p 0.5884 (34.97 s): down to 0.00 for 0.25 s
+  blink p 0.5225 (40.57 s): down to 0.16 for 0.35 s
+  blink p 0.4703 (45.00 s): down to 0.02 for 0.43 s
+  flash p 0.3036 (59.17 s): up to 0.80 for 0.28 s
+  flash p 0.2846 (60.78 s): up to 0.68 for 0.22 s
+  flick p 0.5586 (37.50 s): place 47 -> 37 after 0.45 s
+  flick p 0.3356 (56.45 s): place 34 -> 35 after 0.48 s
+  read: ?29 sail 0.13 s 40 px |  29 sail 1.03 s 310 px | ?13 sail 0.25 s 75 px | ?18 sail 0.25 s 75 px | ?18 sail 0.02 s 5 px | ?18 sail 0.23 s 70 px |  20 sail 1.87 s 560 px |  20 sail 2.92 s 875 px | ?20 sail 0.47 s 140 px |  20 sail 1.32 s 395 px | ?20 sail 0.73 s 220 px |  18 sail 1.30 s 390 px |  14 sail 4.00 s 1200 px |  14 sail 1.65 s 495 px | ?11 sail 0.08 s 25 px
+calder: 4 moves; 2 flagged
+  blink p 0.5561 (37.72 s): down to 0.00 for 0.43 s
+  blink p 0.5225 (40.57 s): down to 0.16 for 0.35 s
+  read: ?15 sail 0.45 s 135 px |  15 sail 2.42 s 725 px |  15 sail 2.10 s 630 px
+orde: 0 moves; 0 flagged
+  read:  6 sail 1.12 s 335 px
+5098 frames (85.0 s at 300 px/s, 25488 px per p): 0 jerks, 20 blinks, 12 flicks
+== label-flicker 0 1 800
+fleet-british: 6 moves; 0 flagged
+  read:  27 sail 1.03 s 827 px | ?23 sail 0.32 s 253 px | ?27 sail 0.63 s 507 px | ?27 sail 0.55 s 440 px |  27 sail 2.08 s 1667 px
+fleet-combined: 8 moves; 6 flagged
+  blink p 0.7125 (22.70 s): down to 0.11 for 0.20 s
+  flash p 0.7167 (22.83 s): up to 0.99 for 0.45 s
+  flash p 0.9217 (29.37 s): up to 0.86 for 0.38 s
+  blink p 0.9317 (29.68 s): down to 0.07 for 0.30 s
+  flick p 0.6717 (21.40 s): place 69 -> 81 after 0.28 s
+  flick p 0.9212 (29.35 s): place 45 -> 67 after 0.23 s
+  read:  33 sail 0.88 s 707 px |  33 sail 1.35 s 1080 px | ?33 sail 0.07 s 53 px | ?33 sail 0.35 s 280 px |  33 sail 0.92 s 733 px | ?33 sail 0.25 s 200 px |  33 sail 0.90 s 720 px
+villeneuve: 7 moves; 5 flagged
+  blink p 0.3861 (12.30 s): down to 0.02 for 0.33 s
+  blink p 0.4190 (13.35 s): down to 0.05 for 0.28 s
+  flash p 0.4258 (13.57 s): up to 0.63 for 0.27 s
+  blink p 0.5284 (16.83 s): down to 0.00 for 0.37 s
+  flash p 0.5917 (18.85 s): up to 0.65 for 0.22 s
+  read:  14 sail 1.75 s 1400 px | ?18 sail 0.72 s 573 px | ?20 sail 0.13 s 107 px | ?20 sail 0.65 s 520 px |  20 sail 1.72 s 1373 px | ?20 sail 0.17 s 133 px | ?18 sail 0.40 s 320 px | ?29 sail 0.08 s 67 px
+nelson: 4 moves; 5 flagged
+  blink p 0.3432 (10.93 s): down to 0.16 for 0.25 s
+  flash p 0.3489 (11.12 s): up to 0.68 for 0.25 s
+  flash p 0.4488 (14.30 s): up to 0.72 for 0.28 s
+  flash p 0.5801 (18.48 s): up to 0.50 for 0.17 s
+  flash p 0.6413 (20.43 s): up to 0.93 for 0.37 s
+  read: ?11 sail 0.53 s 427 px | ?11 sail 0.12 s 93 px | ?11 sail 0.15 s 120 px | ?11 sail 0.02 s 13 px | ?3 sail 0.27 s 213 px
+orde: 0 moves; 1 flagged
+  flash p 0.2935 (9.35 s): up to 0.93 for 0.42 s
+  read: ?6 sail 0.33 s 267 px
+calder: 1 moves; 1 flagged
+  blink p 0.5289 (16.85 s): down to 0.00 for 0.35 s
+  read: ?15 sail 0.72 s 573 px | ?15 sail 0.73 s 587 px
+1912 frames (31.9 s at 800 px/s, 25488 px per p): 0 jerks, 16 blinks, 2 flicks
+== label-flicker 1 0 800
+fleet-combined: 10 moves; 3 flagged
+  flash p 0.7824 (6.93 s): up to 0.67 for 0.27 s
+  flick p 0.9179 (2.62 s): place 65 -> 78 after 0.15 s
+  flick p 0.6893 (9.90 s): place 85 -> 84 after 0.32 s
+  read:  33 sail 1.22 s 973 px | ?33 sail 0.10 s 80 px | ?33 sail 0.40 s 320 px | ?33 sail 0.52 s 413 px |  33 sail 0.97 s 773 px | ?33 sail 0.70 s 560 px
+fleet-british: 7 moves; 1 flagged
+  blink p 0.0673 (29.72 s): down to 0.05 for 0.22 s
+  read:  27 sail 1.88 s 1507 px | ?27 sail 0.67 s 533 px | ?27 sail 0.32 s 253 px | ?23 sail 0.30 s 240 px | ?27 sail 0.72 s 573 px | ?27 sail 0.43 s 347 px
+nelson: 5 moves; 3 flagged
+  flash p 0.5873 (13.15 s): up to 0.63 for 0.28 s
+  flash p 0.4973 (16.02 s): up to 0.60 for 0.25 s
+  flick p 0.4387 (17.88 s): place 33 -> 39 after 0.25 s
+  read: ?11 sail 0.13 s 107 px | ?11 sail 0.05 s 40 px | ?11 sail 0.05 s 40 px |  11 sail 0.83 s 667 px
+villeneuve: 7 moves; 4 flagged
+  flash p 0.5904 (13.05 s): up to 0.88 for 0.47 s
+  blink p 0.5187 (15.33 s): down to 0.05 for 0.33 s
+  flash p 0.4335 (18.05 s): up to 0.87 for 0.48 s
+  blink p 0.3403 (21.02 s): down to 0.05 for 0.32 s
+  read: ?29 sail 0.07 s 53 px | ?13 sail 0.15 s 120 px | ?20 sail 0.70 s 560 px | ?20 sail 0.05 s 40 px |  20 sail 1.87 s 1493 px | ?20 sail 0.28 s 227 px | ?18 sail 0.10 s 80 px |  14 sail 1.62 s 1293 px | ?14 sail 0.50 s 400 px
+calder: 1 moves; 1 flagged
+  blink p 0.5187 (15.33 s): down to 0.05 for 0.33 s
+  read: ?15 sail 0.63 s 507 px | ?15 sail 0.05 s 40 px | ?15 sail 0.47 s 373 px
+orde: 0 moves; 1 flagged
+  flash p 0.3037 (22.18 s): up to 0.93 for 0.42 s
+  read: ?6 sail 0.33 s 267 px
+1912 frames (31.9 s at 800 px/s, 25488 px per p): 0 jerks, 10 blinks, 3 flicks
+
+--- scene 3 at 1280x720@1.5, screens 0.6 to 18 and back: 0 jerks; 3 blinks, flashes and flicks, each below, to be explained
+== label-flicker 0.6 18 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.45 s 435 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 3.72 s 1115 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+2506 frames (41.8 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 18 0.6 300
+plan-collingwood: 1 moves; 0 flagged
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 3.72 s 1115 px
+plan-nelson: 0 moves; 0 flagged
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.58 s 475 px
+2506 frames (41.8 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 0.6 18 800
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 1.32 s 1053 px
+fleet-british: 0 moves; 1 flagged
+  flash p 8.2111 (6.85 s): up to 0.97 for 0.37 s
+  read: ?27 sail 0.27 s 213 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 1 flagged
+  flash p 9.0815 (7.63 s): up to 0.96 for 0.42 s
+940 frames (15.7 s at 800 px/s, 720 px per p): 0 jerks, 2 blinks, 0 flicks
+== label-flicker 18 0.6 800
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 1.33 s 1067 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 1 flagged
+  flash p 9.1296 (7.98 s): up to 0.54 for 0.13 s
+fleet-british: 0 moves; 0 flagged
+  read: ?27 sail 0.52 s 413 px
+940 frames (15.7 s at 800 px/s, 720 px per p): 0 jerks, 1 blinks, 0 flicks
+
+--- scene 3 at 1920x1080@1, screens 0.6 to 18 and back: 0 jerks; 1 blinks, flashes and flicks, each below, to be explained
+== label-flicker 0.6 18 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 2.43 s 730 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 5.57 s 1670 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+3759 frames (62.6 s at 300 px/s, 1080 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 18 0.6 300
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 5.57 s 1670 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 2.43 s 730 px
+3759 frames (62.6 s at 300 px/s, 1080 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 0.6 18 800
+fleet-british: 1 moves; 0 flagged
+  read: ?27 sail 0.05 s 40 px | ?27 sail 0.65 s 520 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.05 s 1640 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+1410 frames (23.5 s at 800 px/s, 1080 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 18 0.6 800
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 1 flagged
+  flash p 9.2840 (11.77 s): up to 0.96 for 0.42 s
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 2.05 s 1640 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 0.83 s 667 px
+1410 frames (23.5 s at 800 px/s, 1080 px per p): 0 jerks, 1 blinks, 0 flicks
+
+--- scene 3 at 2560x1440@1, screens 0.6 to 18 and back: 0 jerks; 0 blinks, flashes and flicks, each below, to be explained
+== label-flicker 0.6 18 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 3.23 s 970 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.43 s 2230 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+5012 frames (83.5 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 18 0.6 300
+plan-collingwood: 2 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.43 s 2230 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 3.25 s 975 px
+5012 frames (83.5 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 0.6 18 800
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.20 s 960 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+1880 frames (31.3 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 18 0.6 800
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.15 s 920 px
+1880 frames (31.3 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+
+--- scene 3 at 3440x1440@1, screens 0.6 to 18 and back: 0 jerks; 0 blinks, flashes and flicks, each below, to be explained
+== label-flicker 0.6 18 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 3.23 s 970 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.43 s 2230 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+5012 frames (83.5 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 18 0.6 300
+plan-collingwood: 2 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.43 s 2230 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 3.25 s 975 px
+5012 frames (83.5 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 0.6 18 800
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.20 s 960 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+1880 frames (31.3 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+== label-flicker 18 0.6 800
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.15 s 920 px
+1880 frames (31.3 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks

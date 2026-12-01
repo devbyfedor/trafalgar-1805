@@ -1,0 +1,238 @@
+Scene 3, stage B, B3 part 1 (session 76, 30 November 2026): the checks on the merged production builds.
+No timing. Every build confirmed by scripts/dev/served.mjs before and after its chain. The numbers are the scripts' own lines.
+
+== The builds
+OK: http://127.0.0.1:4180 serves build 2FO34F-2u8CmLpEvA_GiG, made from f6f4486 (source c24b64095e90, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 18248: "C:\ ...
+OK: http://127.0.0.1:4180 serves build 2FO34F-2u8CmLpEvA_GiG, made from f6f4486 (source c24b64095e90, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; the folder has  ...
+build stamp: hXge_iyTfLC1QUD6LqSF9 from feaab34, source 50c4d6a4f5b9, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build hXge_iyTfLC1QUD6LqSF9, made from feaab34 (source 50c4d6a4f5b9, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 18248: "C:\ ...
+build stamp: LI-cnhX1j1qpc3EF0s6JU from d79bef0, source c24b64095e90, without the lab pages, in D:\dev\trafalgar-1805
+OK: http://127.0.0.1:4180 serves build LI-cnhX1j1qpc3EF0s6JU, made from d79bef0 (source c24b64095e90, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 18248: "C:\ ...
+OK: http://127.0.0.1:4180 serves build dQWNpl-kz56ENDVpjEeKD, made from 9d938a0 (source e68ecbece935, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 11052: "C:\ ...
+OK: http://127.0.0.1:4180 serves build dQWNpl-kz56ENDVpjEeKD, made from 9d938a0 (source e68ecbece935, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 11052: "C:\ ...
+
+== The label engine's every decision on a held clock (.claude/b1p3/labels-trace.mjs, SCENE3=1), the base (feaab34's source) against the merged build
+a: {"build":"6IBscB0YfyZjeymki1iGQ","viewport":"1280x720@1.5"}
+b: {"build":"2FO34F-2u8CmLpEvA_GiG","viewport":"1280x720@1.5"}
+5534 frames (scene 2 5098, the plan 436): 0 differ
+
+after the mending of 9d938a0:
+a: {"build":"6IBscB0YfyZjeymki1iGQ","viewport":"1280x720@1.5"}
+b: {"build":"dQWNpl-kz56ENDVpjEeKD","viewport":"1280x720@1.5"}
+5534 frames (scene 2 5098, the plan 436): 0 differ
+
+
+== Scene 3's whole frames at twelve screens, 1280x720 at 1.5 (three takes of the base against two of the merged build; .claude/a5/lookdiff-sets.mjs)
+road-s3-1.20: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-10.80: main's own m1/m2 0, m1/m3 8, m2/m3 8 (box x 620..620, y 462..492) | b1: nearest m1, 94298 px (59581 by more than 8, at most 104 levels; x 1431..1915, y 3..202), outside main's own box 94298  OUTSIDE | b2: nearest m3, 94298 px (59581 by more than 8, at most 104 levels; x 1431..1915, y 3..202), outside main's own box 94298  OUTSIDE  <- does not hold
+road-s3-12.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 94020 px (65531 by more than 8, at most 138 levels; x 1431..1915, y 3..202), outside main's own box 94020  OUTSIDE | b2: nearest m1, 94020 px (65531 by more than 8, at most 138 levels; x 1431..1915, y 3..202), outside main's own box 94020  OUTSIDE  <- does not hold
+road-s3-14.20: main's own m1/m2 16, m1/m3 19, m2/m3 15 (box x 910..1293, y 457..526) | b1: nearest m1, 94304 px (59581 by more than 8, at most 103 levels; x 960..1915, y 3..526), outside main's own box 94298  OUTSIDE | b2: nearest m1, 94301 px (59581 by more than 8, at most 103 levels; x 960..1915, y 3..481), outside main's own box 94298  OUTSIDE  <- does not hold
+road-s3-15.80: main's own m1/m2 0, m1/m3 431, m2/m3 431 (box x 45..1753, y 0..296) | b1: nearest m1, 92694 px (64051 by more than 8, at most 149 levels; x 1431..1915, y 3..202), outside main's own box 30147  OUTSIDE | b2: nearest m1, 92694 px (64051 by more than 8, at most 149 levels; x 1431..1915, y 3..202), outside main's own box 30147  OUTSIDE  <- does not hold
+road-s3-17.20: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-2.60: main's own m1/m2 10, m1/m3 10, m2/m3 0 (box x 1297..1297, y 813..850) | b1: nearest m1, 1 px (0 by more than 8, at most 1 levels; x 689..689, y 678..678), outside main's own box 1  OUTSIDE | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-s3-3.10: main's own m1/m2 51, m1/m3 51, m2/m3 0 (box x 784..1217, y 473..594) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-4.40: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-6.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-8.90: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-9.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 94285 px (62238 by more than 8, at most 125 levels; x 1431..1915, y 3..202), outside main's own box 94285  OUTSIDE | b2: nearest m1, 94285 px (62238 by more than 8, at most 125 levels; x 1431..1915, y 3..202), outside main's own box 94285  OUTSIDE  <- does not hold
+12 points, 6 where a branch take is outside main's own spread
+after the mending of 9d938a0 (the base against the mended build):
+road-s3-1.20: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-10.80: main's own m1/m2 0, m1/m3 8, m2/m3 8 (box x 620..620, y 462..492) | b1: nearest m1, 94298 px (59581 by more than 8, at most 104 levels; x 1431..1915, y 3..202), outside main's own box 94298  OUTSIDE | b2: nearest m3, 94298 px (59581 by more than 8, at most 104 levels; x 1431..1915, y 3..202), outside main's own box 94298  OUTSIDE  <- does not hold
+road-s3-12.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 94020 px (65531 by more than 8, at most 138 levels; x 1431..1915, y 3..202), outside main's own box 94020  OUTSIDE | b2: nearest m1, 94020 px (65531 by more than 8, at most 138 levels; x 1431..1915, y 3..202), outside main's own box 94020  OUTSIDE  <- does not hold
+road-s3-14.20: main's own m1/m2 16, m1/m3 19, m2/m3 15 (box x 910..1293, y 457..526) | b1: nearest m1, 94304 px (59581 by more than 8, at most 103 levels; x 969..1915, y 3..501), outside main's own box 94298  OUTSIDE | b2: nearest m1, 94300 px (59581 by more than 8, at most 103 levels; x 960..1915, y 3..464), outside main's own box 94298  OUTSIDE  <- does not hold
+road-s3-15.80: main's own m1/m2 0, m1/m3 431, m2/m3 431 (box x 45..1753, y 0..296) | b1: nearest m3, 92694 px (64051 by more than 8, at most 149 levels; x 1431..1915, y 3..202), outside main's own box 30147  OUTSIDE | b2: nearest m1, 92694 px (64051 by more than 8, at most 149 levels; x 1431..1915, y 3..202), outside main's own box 30147  OUTSIDE  <- does not hold
+road-s3-17.20: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-2.60: main's own m1/m2 10, m1/m3 10, m2/m3 0 (box x 1297..1297, y 813..850) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-3.10: main's own m1/m2 51, m1/m3 51, m2/m3 0 (box x 784..1217, y 473..594) | b1: nearest m2, 5 px (0 by more than 8, at most 1 levels; x 1217..1217, y 478..492), outside main's own box 0 | b2: nearest m2, 5 px (0 by more than 8, at most 1 levels; x 1217..1217, y 478..492), outside main's own box 0
+road-s3-4.40: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-6.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-8.90: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-s3-9.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 94285 px (62238 by more than 8, at most 125 levels; x 1431..1915, y 3..202), outside main's own box 94285  OUTSIDE | b2: nearest m1, 94285 px (62238 by more than 8, at most 125 levels; x 1431..1915, y 3..202), outside main's own box 94285  OUTSIDE  <- does not hold
+12 points, 5 where a branch take is outside main's own spread
+
+== Scene 2's frames (scripts/dev/look-diff.mjs, 51 points, the chart alone and with its HTML): the base's three takes, made while the helpers ran, against the merged build's two
+51 points, 10 where a branch take is outside main's own spread
+51 points, 19 where a branch take is outside main's own spread
+== the same at every point that did not hold, the base and the merged build taken one after the other on the quiet machine, three takes each
+the chart alone:
+road-1280x720s1.5-p0.320: main's own m1/m2 813, m1/m3 0, m2/m3 813 (box x 1608..1745, y 549..590) | b1: nearest m2, 356 px (0 by more than 8, at most 1 levels; x 1611..1745, y 550..590), outside main's own box 0 | b2: nearest m2, 645 px (0 by more than 8, at most 3 levels; x 1608..1745, y 549..590), outside main's own box 0 | b3: nearest m1, 321 px (0 by more than 8, at most 1 levels; x 1610..1744, y 550..589), outside main's own box 0
+road-1280x720s1.5-p0.340: main's own m1/m2 1375, m1/m3 1299, m2/m3 1453 (box x 752..1474, y 401..738) | b1: nearest m3, 855 px (476 by more than 8, at most 26 levels; x 752..896, y 719..738), outside main's own box 0 | b2: nearest m3, 1195 px (0 by more than 8, at most 5 levels; x 752..1474, y 401..738), outside main's own box 0 | b3: nearest m1, 1330 px (38 by more than 8, at most 10 levels; x 752..1473, y 401..738), outside main's own box 0
+road-1280x720s1.5-p0.400: main's own m1/m2 0, m1/m3 711, m2/m3 711 (box x 974..1105, y 529..561) | b1: nearest m1, 259 px (0 by more than 8, at most 1 levels; x 974..1104, y 530..561), outside main's own box 0 | b2: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.460: main's own m1/m2 418, m1/m3 0, m2/m3 418 (box x 806..913, y 284..296) | b1: nearest m1, 129 px (0 by more than 8, at most 1 levels; x 809..912, y 284..296), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.580: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.600: main's own m1/m2 0, m1/m3 2019, m2/m3 2019 (box x 636..837, y 588..672) | b1: nearest m1, 900 px (48 by more than 8, at most 10 levels; x 636..761, y 589..672), outside main's own box 0 | b2: nearest m1, 900 px (48 by more than 8, at most 10 levels; x 636..761, y 589..672), outside main's own box 0 | b3: nearest m1, 900 px (48 by more than 8, at most 10 levels; x 636..761, y 589..672), outside main's own box 0
+road-1280x720s1.5-p0.860: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+road-1280x720s1.5-p0.920: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 273 px (0 by more than 8, at most 1 levels; x 858..897, y 406..527), outside main's own box 273  OUTSIDE | b2: nearest m1, 789 px (0 by more than 8, at most 8 levels; x 857..898, y 405..528), outside main's own box 789  OUTSIDE | b3: nearest m1, 789 px (0 by more than 8, at most 8 levels; x 857..898, y 405..528), outside main's own box 789  OUTSIDE  <- does not hold
+road-1280x720s1.5-p0.980: main's own m1/m2 63, m1/m3 479, m2/m3 534 (box x 821..1340, y 420..571) | b1: nearest m3, 1 px (0 by more than 8, at most 1 levels; x 1126..1126, y 456..456), outside main's own box 0 | b2: nearest m3, 84 px (0 by more than 8, at most 2 levels; x 829..1340, y 420..571), outside main's own box 0 | b3: nearest m3, 3 px (0 by more than 8, at most 1 levels; x 911..1266, y 429..463), outside main's own box 0
+road-1280x720s1.5-p1.000: main's own m1/m2 140, m1/m3 99, m2/m3 69 (box x 717..1338, y 413..465) | b1: nearest m3, 1 px (0 by more than 8, at most 1 levels; x 884..884, y 425..425), outside main's own box 0 | b2: nearest m2, 48 px (0 by more than 8, at most 1 levels; x 718..1332, y 415..461), outside main's own box 0 | b3: nearest m1, 4 px (0 by more than 8, at most 1 levels; x 882..998, y 423..455), outside main's own box 0
+10 points, 1 where a branch take is outside main's own spread
+with scene 2's HTML:
+road-1280x720s1.5-p0.120: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 2 px (0 by more than 8, at most 1 levels; x 896..1123, y 167..923), outside main's own box 2  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.200: main's own m1/m2 1, m1/m3 1, m2/m3 0 (box x 1919..1919, y 224..224) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 1 px (0 by more than 8, at most 1 levels; x 1269..1269, y 528..528), outside main's own box 1  OUTSIDE | b3: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.220: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 2 px (0 by more than 8, at most 1 levels; x 325..1146, y 397..471), outside main's own box 2  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.320: main's own m1/m2 0, m1/m3 1019, m2/m3 1019 (box x 696..855, y 563..610) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m3, 707 px (0 by more than 8, at most 3 levels; x 381..827, y 356..604), outside main's own box 1  OUTSIDE | b3: nearest m3, 706 px (0 by more than 8, at most 3 levels; x 696..827, y 563..604), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.380: main's own m1/m2 1073, m1/m3 1073, m2/m3 654 (box x 598..854, y 545..594) | b1: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m3, 187 px (0 by more than 8, at most 1 levels; x 52..854, y 503..560), outside main's own box 2  OUTSIDE | b3: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.400: main's own m1/m2 0, m1/m3 214, m2/m3 214 (box x 974..1103, y 531..560) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 1 px (0 by more than 8, at most 1 levels; x 877..877, y 574..574), outside main's own box 1  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.420: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 2 px (0 by more than 8, at most 1 levels; x 792..942, y 479..778), outside main's own box 2  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.460: main's own m1/m2 272, m1/m3 272, m2/m3 0 (box x 705..913, y 273..313) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m2, 591 px (0 by more than 8, at most 8 levels; x 703..843, y 272..285), outside main's own box 0  OUTSIDE  <- does not hold
+road-1280x720s1.5-p0.500: main's own m1/m2 690, m1/m3 690, m2/m3 0 (box x 1494..1584, y 553..612) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 1599 px (844 by more than 8, at most 34 levels; x 1290..1719, y 535..882), outside main's own box 859  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.520: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m1, 508 px (0 by more than 8, at most 7 levels; x 906..1011, y 562..591), outside main's own box 508  OUTSIDE  <- does not hold
+road-1280x720s1.5-p0.580: main's own m1/m2 0, m1/m3 380, m2/m3 380 (box x 561..677, y 394..465) | b1: nearest m3, 38 px (0 by more than 8, at most 1 levels; x 566..671, y 401..462), outside main's own box 0 | b2: nearest m1, 3 px (0 by more than 8, at most 1 levels; x 1157..1591, y 100..981), outside main's own box 3  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.600: main's own m1/m2 2019, m1/m3 0, m2/m3 2019 (box x 636..837, y 588..672) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 2 px (0 by more than 8, at most 1 levels; x 1050..1573, y 40..769), outside main's own box 2  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.620: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 3 px (0 by more than 8, at most 1 levels; x 413..1375, y 714..941), outside main's own box 3  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.640: main's own m1/m2 820, m1/m3 682, m2/m3 820 (box x 46..169, y 392..459) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 4 px (0 by more than 8, at most 1 levels; x 119..1054, y 50..799), outside main's own box 4  OUTSIDE | b3: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.660: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 2 px (0 by more than 8, at most 1 levels; x 655..1119, y 271..722), outside main's own box 2  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.860: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 1 px (0 by more than 8, at most 1 levels; x 373..373, y 599..599), outside main's own box 1  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.880: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 1 px (0 by more than 8, at most 1 levels; x 1250..1250, y 383..383), outside main's own box 1  OUTSIDE | b3: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+road-1280x720s1.5-p0.980: main's own m1/m2 0, m1/m3 810, m2/m3 810 (box x 718..1341, y 414..571) | b1: nearest m1, 184 px (0 by more than 8, at most 2 levels; x 744..1340, y 416..571), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b3: nearest m1, 20 px (0 by more than 8, at most 1 levels; x 861..1331, y 422..467), outside main's own box 0
+road-1280x720s1.5-p1.000: main's own m1/m2 86, m1/m3 112, m2/m3 100 (box x 716..1340, y 413..493) | b1: nearest m2, 39 px (0 by more than 8, at most 1 levels; x 739..1332, y 414..493), outside main's own box 0 | b2: nearest m2, 8 px (0 by more than 8, at most 1 levels; x 811..1135, y 416..447), outside main's own box 0 | b3: nearest m2, 6 px (0 by more than 8, at most 1 levels; x 1085..1125, y 432..454), outside main's own box 0
+19 points, 17 where a branch take is outside main's own spread
+
+== The index (scripts/dev/index-check.mjs: both variants, the four sizes), the merged build
+  margin 1280x720: opened at 6 of 6 screens; the leaf 813 x 485 px (67.4 % of the frame's height); at least 32 px above the caption and 181 px right of the chapter marker; no opening word at 9, 16.9
+  margin 1280x720: 72 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 60, 9.7: 3, 12.6: 3, 14: 3, 15.7: 3)
+  margin 1280x720: a click on agamemnon on the chart with the index open closed it and opened her card
+  margin 1920x1080: opened at 6 of 6 screens; the leaf 1219 x 728 px (67.4 % of the frame's height); at least 49 px above the caption and 279 px right of the chapter marker; no opening word at 9, 16.9
+  margin 1920x1080: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+  margin 2560x1440: opened at 6 of 6 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 781 px right of the chapter marker; no opening word at 9, 16.9
+  margin 2560x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+  margin 3440x1440: opened at 6 of 6 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 1580 px right of the chapter marker; no opening word at 9, 16.9
+  margin 3440x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+  caption 1280x720: opened at 4 of 4 screens; the leaf 813 x 485 px (67.4 % of the frame's height); at least 32 px above the caption and 181 px right of the chapter marker; no opening word at 9, 9.7, 12.6, 15.7, 16.9
+  caption 1280x720: 4 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 2, 14: 2)
+  caption 1280x720: a click on agamemnon on the chart with the index open closed it and opened her card
+  caption 1920x1080: opened at 4 of 4 screens; the leaf 1219 x 728 px (67.4 % of the frame's height); at least 49 px above the caption and 279 px right of the chapter marker; no opening word at 9, 9.7, 12.6, 15.7, 16.9
+  caption 1920x1080: 1 cards opened by a click on a name in the index, 0 failed (from screens 11.4: 1)
+  caption 2560x1440: opened at 4 of 4 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 781 px right of the chapter marker; no opening word at 9, 9.7, 12.6, 15.7, 16.9
+  caption 2560x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 11.4: 1)
+  caption 3440x1440: opened at 4 of 4 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 1580 px right of the chapter marker; no opening word at 9, 9.7, 12.6, 15.7, 16.9
+  caption 3440x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 11.4: 1)
+index-check: the index opened by a click on its word in each variant at each size, whole within the frame, clear of the caption and the chapter marker, its 60 names in order; closed every way with the scroll where it was; every card asked for opened by her name
+the same after the mending of 9d938a0:
+  margin 1280x720: opened at 6 of 6 screens; the leaf 813 x 485 px (67.4 % of the frame's height); at least 32 px above the caption and 181 px right of the chapter marker; no opening word at 9, 16.9
+  margin 1280x720: 72 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 60, 9.7: 3, 12.6: 3, 14: 3, 15.7: 3)
+  margin 1280x720: a click on agamemnon on the chart with the index open closed it and opened her card
+  margin 1920x1080: opened at 6 of 6 screens; the leaf 1219 x 728 px (67.4 % of the frame's height); at least 49 px above the caption and 279 px right of the chapter marker; no opening word at 9, 16.9
+  margin 1920x1080: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+  margin 2560x1440: opened at 6 of 6 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 781 px right of the chapter marker; no opening word at 9, 16.9
+  margin 2560x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+  margin 3440x1440: opened at 6 of 6 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 1580 px right of the chapter marker; no opening word at 9, 16.9
+  margin 3440x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+  caption 1280x720: opened at 4 of 4 screens; the leaf 813 x 485 px (67.4 % of the frame's height); at least 32 px above the caption and 181 px right of the chapter marker; no opening word at 9, 9.7, 12.6, 15.7, 16.9
+  caption 1280x720: 4 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 2, 14: 2)
+  caption 1280x720: a click on agamemnon on the chart with the index open closed it and opened her card
+  caption 1920x1080: opened at 4 of 4 screens; the leaf 1219 x 728 px (67.4 % of the frame's height); at least 49 px above the caption and 279 px right of the chapter marker; no opening word at 9, 9.7, 12.6, 15.7, 16.9
+  caption 1920x1080: 1 cards opened by a click on a name in the index, 0 failed (from screens 11.4: 1)
+  caption 2560x1440: opened at 4 of 4 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 781 px right of the chapter marker; no opening word at 9, 9.7, 12.6, 15.7, 16.9
+  caption 2560x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 11.4: 1)
+  caption 3440x1440: opened at 4 of 4 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption and 1580 px right of the chapter marker; no opening word at 9, 9.7, 12.6, 15.7, 16.9
+  caption 3440x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 11.4: 1)
+index-check: the index opened by a click on its word in each variant at each size, whole within the frame, clear of the caption and the chapter marker, its 60 names in order; closed every way with the scroll where it was; every card asked for opened by her name
+
+== The captions' fit (scripts/dev/captions-fit.mjs), the default variant
+1280x720@1.5 british at screen 10.9: met; 4 lines of 16.9 px type, the last ending 1.5 px above its field's foot (the field 98 px tall, 576 wide); its card's foot 45 px above the frame's
+1280x720@1.5 allied at screen 14.15: met; 4 lines of 16.9 px type, the last ending 1.5 px above its field's foot (the field 98 px tall, 576 wide); its card's foot 45 px above the frame's
+1920x1080@1 british at screen 10.9: met; 4 lines of 25.4 px type, the last ending 2.9 px above its field's foot (the field 147 px tall, 864 wide); its card's foot 67 px above the frame's
+1920x1080@1 allied at screen 14.15: met; 4 lines of 25.4 px type, the last ending 2.9 px above its field's foot (the field 147 px tall, 864 wide); its card's foot 67 px above the frame's
+2560x1440@1 british at screen 10.9: met; 4 lines of 27.0 px type, the last ending 2.2 px above its field's foot (the field 157 px tall, 1152 wide); its card's foot 89 px above the frame's
+2560x1440@1 allied at screen 14.15: met; 4 lines of 27.0 px type, the last ending 2.2 px above its field's foot (the field 157 px tall, 1152 wide); its card's foot 89 px above the frame's
+3440x1440@1 british at screen 10.9: met; 4 lines of 27.0 px type, the last ending 2.2 px above its field's foot (the field 157 px tall, 1152 wide); its card's foot 89 px above the frame's
+3440x1440@1 allied at screen 14.15: met; 4 lines of 27.0 px type, the last ending 2.2 px above its field's foot (the field 157 px tall, 1152 wide); its card's foot 89 px above the frame's
+captions-fit: each caption whole, with the hint at its end, within its card's field
+
+== The contrast of the new text (scripts/dev/contrast.mjs, SCENE=fleets): the running head (9.5..16.3:0.4), the words in the caption (QUERY=index=caption, 10.1..11.8:0.34 and 13.5..14.8:0.26), the open leaf (INDEX=1 at 9.7, 10.8, 12.6, 14, 15.7)
+margin at 1280: index-word 4.96 at 13.90; below 4.5:1: 0 of 110
+caption at 1280: index-word 7.79 at 14.02; below 4.5:1: 0 of 89
+leaf at 1280: index:title 11.91 at 9.70; index:fleet 11.91 at 9.70; index:column 11.91 at 9.70; index:ship 11.91 at 9.70; index:close 11.91 at 9.70; below 4.5:1: 0 of 350
+margin at 1920: index-word 4.96 at 13.90; below 4.5:1: 0 of 116
+caption at 1920: index-word 7.83 at 14.02; below 4.5:1: 0 of 95
+leaf at 1920: index:title 11.91 at 9.70; index:fleet 11.91 at 9.70; index:column 11.91 at 9.70; index:ship 11.91 at 9.70; index:close 11.91 at 9.70; below 4.5:1: 0 of 350
+margin at 2560: index-word 4.96 at 13.90; below 4.5:1: 0 of 130
+caption at 2560: index-word 8.30 at 14.02; below 4.5:1: 0 of 116
+leaf at 2560: index:title 11.91 at 9.70; index:fleet 11.91 at 9.70; index:column 11.91 at 9.70; index:ship 11.91 at 9.70; index:close 11.91 at 9.70; below 4.5:1: 0 of 355
+margin at 3440: index-word 4.80 at 13.90; below 4.5:1: 0 of 139
+caption at 3440: index-word 8.19 at 14.02; below 4.5:1: 0 of 129
+leaf at 3440: index:title 11.91 at 9.70; index:fleet 11.91 at 9.70; index:column 11.91 at 9.70; index:ship 11.91 at 9.70; index:close 11.91 at 9.70; below 4.5:1: 0 of 358
+after the mending of 9d938a0:
+contrast-margin-1280: index-word 4.96 at 13.90; below 4.5:1: 0 of 110
+contrast-caption-1280: index-word 7.79 at 14.02; below 4.5:1: 0 of 89
+contrast-margin-3440: index-word 4.80 at 13.90; below 4.5:1: 0 of 139
+
+== The fallback's first screen, the page at its top, before the list and after it (scripts/dev/phones-first-screen.mjs --compare)
+phone-390x844: 1170x2532 device px, 0 pixels differ
+phone-360x640: 720x1280 device px, 0 pixels differ
+tablet-820x1180: 1640x2360 device px, 0 pixels differ
+phone-landscape-844x390: 2532x1170 device px, 0 pixels differ
+tablet-landscape-1180x820: 2360x1640 device px, 0 pixels differ
+all 5 first screens identical
+
+== The devices (scripts/dev/devices.mjs, whole)
+phone-390x844: fallback (coarse pointer); frames top 100/66, list-25 206/58, list-50 207/56, list-75 207/57, list-100 195/72, card 185/81; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+phone-landscape-844x390: fallback (coarse pointer); frames top 94/63, list-25 165/95, list-50 165/95, list-75 165/95, list-100 138/102, card 163/96; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+phone-360x640: fallback (coarse pointer); frames top 101/66, list-25 205/58, list-50 206/58, list-75 205/58, list-100 190/77, card 200/64; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+android-412x915: fallback (coarse pointer); frames top 100/65, list-25 195/72, list-50 208/54, list-75 207/55, list-100 197/69, card 177/86; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+tablet-820x1180: fallback (coarse pointer); frames top 100/68, list-25 136/101, list-50 169/93, list-75 168/93, list-100 159/97, card 142/101; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+tablet-landscape-1180x820: fallback (coarse pointer); frames top 100/67, list-25 127/103, list-50 128/103, list-75 128/103, list-100 119/102, card 119/102; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+tablet-pro-1024x1366: fallback (coarse pointer); frames top 100/68, list-25 108/97, list-50 142/102, list-75 142/102, list-100 136/102, card 117/101; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+tablet-pro-landscape-1366x1024: fallback (coarse pointer); frames top 99/67, list-25 103/98, list-50 115/102, list-75 115/102, list-100 109/100, card 102/98; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+touch-laptop-1366x768: fallback (coarse pointer); frames top 99/66, list-25 115/101, list-50 115/102, list-75 115/101, list-100 107/100, card 110/100; none black; reaches its end; the list: 60 names, a tap opens her card (109 words), smallest text 16 px, shortest row 48.0 px, no sideways scroll, nothing of the chart (18 requests, 11 scripts read); no errors; same origin only
+window-1024x768: scene (chart); frames top 56/31, at-3 107/63, at-20 109/58, at-50 145/73, at-80 96/15, at-100 42/29; none black; reaches its end; no errors; same origin only
+window-portrait-1024x1366: scene (chart); frames top 56/31, at-3 111/69, at-20 112/58, at-50 140/74, at-80 96/15, at-100 43/31; none black; reaches its end; no errors; same origin only
+window-1024x768-no-webgl: scene (stills); frames top 56/31, at-3 108/65, at-20 108/59, at-50 69/38, at-80 89/49, at-100 42/29; none black; reaches its end; ERRORS: console: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch | console: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch | console: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context. | console: scene 2: Error: THREE.WebGLRenderer: Error creating WebGL context.
+
+== What a phone fetches (scripts/dev/phones-weight.mjs, 390x844; against the base's run)
+/ (document, 200, br): 2600.0 KB raw, 318.0 KB sent
+new /_next/static/chunks/0alqg-pr4-v-y.css (stylesheet, 200, br): 1.3 KB raw, 0.4 KB sent
+new /_next/static/chunks/1y4vgfb__en5y.css (stylesheet, 200, br): 25.2 KB raw, 6.3 KB sent
+/_next/static/chunks/0j1we3cwg31qe.js (script, 200, br): 16.6 KB raw, 5.9 KB sent
+new /_next/static/chunks/1xg0xf_sfmlzz.js (script, 200, br): 5.7 KB raw, 2.4 KB sent
+/_next/static/chunks/3qfy96eoyh-ek.js (script, 200, br): 13.7 KB raw, 3.5 KB sent
+/_next/static/chunks/turbopack-2u1d16houkiyo.js (script, 200, br): 9.7 KB raw, 3.9 KB sent
+new /_next/static/chunks/42vnc-bfo6iue.js (script, 200, br): 29.5 KB raw, 11.5 KB sent
+new /_next/static/chunks/0uppxbf4xn_0s.js (script, 200, br): 94.5 KB raw, 31.2 KB sent
+/_next/static/chunks/16d9m7jc71162.js (script, 200, br): 182.9 KB raw, 48.4 KB sent
+new /_next/static/chunks/1qvkqt5aog10v.js (script, 200, br): 80.7 KB raw, 32.2 KB sent
+/_next/static/chunks/39_j1bdzreq0m.js (script, 200, br): 223.9 KB raw, 69.9 KB sent
+new /_next/static/chunks/31kyfbgc-kkha.js (script, 200, br): 179.4 KB raw, 69.4 KB sent
+/_next/static/media/Baskervville_Variable.p.25cldxwwiub07.woff2 (font, 200, none): 56.5 KB raw, 56.5 KB sent
+/_next/static/media/BodoniModa_Variable.p.1dr5hqhcdqepx.woff2 (font, 200, none): 72.1 KB raw, 72.1 KB sent
+new /_next/static/chunks/1sh7_qhkeimw9.js (script, 200, br): 47.1 KB raw, 13.7 KB sent; holds the list
+new /_next/static/media/Baskervville_Italic_Variable.3onir4oknvh4b.woff2 (font, 200, none): 48.4 KB raw, 48.4 KB sent
+gone /_next/static/chunks/0_de5f0rtoa05.css
+gone /_next/static/chunks/1ahu3-stdz1g6.css
+gone /_next/static/chunks/3y9yx6h-xc4qt.js
+gone /_next/static/chunks/064ca1hb045pr.js
+gone /_next/static/chunks/2agxmv9mitm1a.js
+gone /_next/static/chunks/2isyhpdahd7v_.js
+gone /_next/static/chunks/04s_t1ch9jyxu.js
+17 responses; 3687.4 KB raw, 799.6 KB transferred (bodies and headers); list opened a card; nothing of the chart (no path under /chart/, /stills/, /fonts/3d/, no script with a chart marker)
+
+== The stills, by the owner's command (npx playwright test --project=stills -g "one still per beat"), run by the author in the main tree
+on the merged build LI-cnhX1j1qpc3EF0s6JU of d79bef0 (03:17 to 03:19): 2 passed (1.8 min); scene 3, each of the six stills: the two takes differ in 0 pixels
+  scene 2 against the committed files (scripts/dev/stills-same.mjs): transition 27099 of 2073600 pixels differ (largest 138); boulogne, chase, finisterre, cadiz 0 pixels, bytes equal; night 61314 (largest 22)
+  scene 3 against the committed files, as decoded from WebP: dawn, wear, plan 0 pixels, bytes equal; columns 73121 (largest 22); approach 171558 (largest 21); review 586902 (largest 114): THE INDEX'S RUNNING HEAD STOOD IN THE REVIEW'S STILL (mended in 9d938a0)
+on the mended build dQWNpl-kz56ENDVpjEeKD of 9d938a0 (03:20 to 03:22): 2 passed (1.8 min), with the test's new guard (nothing of scene 3's HTML showing in a still); each of the six: the two takes differ in 0 pixels
+  scene 2 against the committed files: transition 398118 of 2073600 pixels differ (largest 120); boulogne, chase, finisterre, cadiz 0 pixels, bytes equal; night 64884 (largest 22)
+  scene 3 against the committed files, as decoded from WebP: dawn, wear, plan 0 pixels, bytes equal; columns 162916 (largest 21); review 355563 (largest 28); approach 46872 (largest 15)
+on the same build again (03:39 to 03:40): 2 passed (1.8 min); the two runs' lossless frames of scene 3 (test-results, PNG) against each other:
+  dawn, plan, wear 0 of 2073600 pixels; approach 19 pixels by 1 level (x 431..1776, y 584..631); columns 13 by 1 level (x 213..595, y 562..638); review 57 by 1 level (x 1412..1902, y 461..529)
+the helper's runs on the base's own code (feaab34), before any change, scene 2 against the committed files: transition 17838 and 396740 pixels (largest 113 and 129); night 61314 twice (largest 22); the other four 0, bytes equal
+the committed files of both scenes restored after every run (git checkout -- public/stills/scene-02 public/stills/scene-03): scene 2's are untouched since session 39
+
+
+== npm run check, whole, on 05003cc (the site's code of 9d938a0), 03:41 to 03:59:32, exit 0
+lint (biome check): no errors (2 infos in scripts/dev/hscroll.mjs, as before)
+typecheck (next typegen && tsc --noEmit): clean
+test:unit: tests 107, pass 107, fail 0
+check:lettering: 82 names, 60 ships' names and the soundings' 11 figures, every character in its font
+check:notices: third-party notices: up to date
+test:e2e:
+  npm run build:labs: ok
+  labs (chart, chart-gpu): 6 passed (5.3m)
+  labs-frames (chart-frames): 2 passed (1.3m)
+  npm run build: ok (the public build)
+  site (laptop, desktop-1080, phone, perf, road, regression): 40 passed (9.7m); scene 1 matches its approved frames at p = 0, 0.5 and 0.75
+  site-frames (road-frames): 2 passed (1.7m)
+50 of 50 end-to-end tests
+

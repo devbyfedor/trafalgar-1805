@@ -28,12 +28,17 @@ import type { ClashResult } from "@/components/chart/glyphs/clash";
 import { glyphPxAt } from "@/components/chart/glyphs/height";
 import { GlyphLayout } from "@/components/chart/glyphs/layout";
 import { GlyphProbe } from "@/components/chart/glyphs/probe";
+import { tapClearance } from "@/components/chart/lettering/clearance";
 import {
   type HeadLabelState,
   HeadLabels,
 } from "@/components/chart/lettering/HeadLabels";
-import type { LabelState } from "@/components/chart/lettering/Lettering";
+import type {
+  LabelState,
+  ScreenText,
+} from "@/components/chart/lettering/Lettering";
 import type { TrackLabelState } from "@/components/chart/lettering/TrackLabels";
+import type { CoastField } from "@/components/chart/terrain/coast";
 import type { WaterLift } from "@/components/chart/terrain/liftProbe";
 import type { InterludePhase } from "../alive/interlude";
 import { CAPTIONS } from "./beats";
@@ -113,6 +118,13 @@ export interface RoadStage {
     /** The fleets' labels (given way to the ships in the last frame). */
     heads: HeadLabels;
     rig: CameraRig;
+    /**
+     * For scene 3's own lettering on the chart (the plan in ink, stage B):
+     * the chart's coast on the CPU, and the chart's names on screen, which
+     * the fleets' labels keep clear of (`heads.setKeepClear`).
+     */
+    coast: CoastField;
+    names: ScreenText;
   };
   /**
    * Sets the chart's state for progress p as a frame of `draw` does (the
@@ -286,6 +298,14 @@ export interface RoadStage {
    * or null for the frame's own time (HeadLabels.setClock).
    */
   labelClock(step: number | null): void;
+  /**
+   * The checks: every clearance the labels read (lettering/clearance.ts,
+   * clearOf), on from `true`; `false` stops and returns what was read, 18
+   * floats a reading (the place's quad, the other quad, the weight, the
+   * clearance), as the bytes of a Float64Array in base64, so every bit
+   * comes through (scripts/dev/clear-record.mjs).
+   */
+  clearance(on: boolean): string | null;
   /** Development: the tracks' dates and legends as they stood in the frame last drawn (Tracks.snapshot). */
   trackLabels(
     explain?: boolean,
@@ -701,10 +721,20 @@ export async function createRoadStage(
     };
     let probes: [GlyphProbe, GlyphProbe] | null = null;
     let sampled = Number.NaN;
+    /** The checks: the clearances read while recording (clearance). */
+    let clearanceRead: number[] = [];
     const stage: RoadStage = {
       chart,
       director,
-      handoff: { fleets, layout, lanterns, heads, rig },
+      handoff: {
+        fleets,
+        layout,
+        lanterns,
+        heads,
+        rig,
+        coast,
+        names: lettering.screen,
+      },
       sample(p, mode = 0) {
         probes ??= [new GlyphProbe(fleets), new GlyphProbe(squadrons)];
         // Another mode at the same p reads the frame already drawn.
@@ -1207,6 +1237,25 @@ export async function createRoadStage(
         heads.setClock(step);
         lights.setClock(step);
         hoists.setClock(step);
+      },
+      clearance(on) {
+        if (on) {
+          const read: number[] = [];
+          clearanceRead = read;
+          tapClearance((q, other, weight, r) => {
+            for (let i = 0; i < 8; i++) read.push(q[i]);
+            for (let i = 0; i < 8; i++) read.push(other[i]);
+            read.push(weight, r);
+          });
+          return null;
+        }
+        tapClearance(null);
+        const bytes = new Uint8Array(Float64Array.from(clearanceRead).buffer);
+        clearanceRead = [];
+        let s = "";
+        for (let i = 0; i < bytes.length; i += 0x8000)
+          s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        return btoa(s);
       },
       trackLabels(explain) {
         return explain ? tracks.explain() : tracks.snapshot();

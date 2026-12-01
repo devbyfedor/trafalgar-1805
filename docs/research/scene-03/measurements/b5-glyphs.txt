@@ -1,0 +1,115 @@
+B5's night: scene 2's ships: no ink on land and no glyph on another (scripts/dev/glyph-clash.mjs, scene 2 every 0.01 and its last tenth every 0.0005) and no jerk of a glyph's place, height or opacity (scripts/dev/glyph-motion.mjs, every 0.0005), at the four sizes; on the production build I7HGWAhsVHe_pX69yRttg of 71512d7 ((source db61e7e0c80c, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/b5-out/night.log); 2026-12-01.
+
+--- glyph-clash road 0 1 0.01 at 1280x720@1.5,1920x1080@1,2560x1440@1,3440x1440@1: exit 0
+road 1280x720@1.5: 101 frames (p 0 to 1, step 0.01) in 4 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 1920x1080@1: 101 frames (p 0 to 1, step 0.01) in 4 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 2560x1440@1: 101 frames (p 0 to 1, step 0.01) in 6 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 3440x1440@1: 101 frames (p 0 to 1, step 0.01) in 8 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+--- glyph-clash road 0.9 1 0.0005 at 1280x720@1.5,1920x1080@1,2560x1440@1,3440x1440@1: exit 0
+road 1280x720@1.5: 201 frames (p 0.9 to 1, step 0.0005) in 8 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 1920x1080@1: 201 frames (p 0.9 to 1, step 0.0005) in 8 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 2560x1440@1: 201 frames (p 0.9 to 1, step 0.0005) in 12 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+road 3440x1440@1: 201 frames (p 0.9 to 1, step 0.0005) in 17 s
+  ink on land: 0 frames, 0 px
+  glyph on glyph: 0 frames, 0 px
+  wake on land: 0 frames, 0 px
+
+--- glyph-motion at 1280x720@1.5: exit 0
+motion 1280x720@1.5: 2001 frames (p 0 to 1, step 0.0005)
+  worst second differences: place 0.281 of a glyph's height, height 3.4 %, opacity 0.075
+  flags: 0 (fade 0, grow 0, move 0, not a number 0)
+  turns of the paths themselves (not flags): 71, worst 1.401 of a glyph's height
+    path Sirius: 5 steps, worst 1.401 at p 0.771
+    path Hermione: 1 steps, worst 1.352 at p 0.05
+    path Pickle: 3 steps, worst 1.248 at p 0.771
+    path Naiad: 6 steps, worst 1.219 at p 0.711
+    path Britannia: 3 steps, worst 1.189 at p 0.035
+    path Phoebe: 6 steps, worst 1.055 at p 0.771
+    path Euryalus: 5 steps, worst 1.022 at p 0.771
+    path Weazle: 2 steps, worst 0.875 at p 0.771
+    path Agamemnon: 3 steps, worst 0.868 at p 0.7925
+    path Conqueror: 1 steps, worst 0.753 at p 0.0315
+    path villeneuve:18: 2 steps, worst 0.749 at p 0.555
+    path Defence: 2 steps, worst 0.711 at p 0.792
+
+--- glyph-motion at 1920x1080@1: exit 0
+motion 1920x1080@1: 2001 frames (p 0 to 1, step 0.0005)
+  worst second differences: place 0.259 of a glyph's height, height 2.6 %, opacity 0.088
+  flags: 0 (fade 0, grow 0, move 0, not a number 0)
+  turns of the paths themselves (not flags): 131, worst 2.446 of a glyph's height
+    path Minotaur: 1 steps, worst 2.446 at p 0.05
+    path Neptune: 2 steps, worst 1.928 at p 0.05
+    path Britannia: 5 steps, worst 1.784 at p 0.035
+    path Monarca: 1 steps, worst 1.766 at p 0.05
+    path Rayo: 1 steps, worst 1.672 at p 0.05
+    path Naiad: 8 steps, worst 1.656 at p 0.711
+    path Neptuno: 1 steps, worst 1.610 at p 0.05
+    path Santa Ana: 1 steps, worst 1.541 at p 0.05
+    path Téméraire: 1 steps, worst 1.519 at p 0.05
+    path Héros: 1 steps, worst 1.485 at p 0.05
+    path Sirius: 6 steps, worst 1.450 at p 0.771
+    path Santísima Trinidad: 1 steps, worst 1.412 at p 0.05
+
+--- glyph-motion at 2560x1440@1: exit 0
+motion 2560x1440@1: 2001 frames (p 0 to 1, step 0.0005)
+  worst second differences: place 0.173 of a glyph's height, height 1.6 %, opacity 0.139
+  flags: 0 (fade 0, grow 0, move 0, not a number 0)
+  turns of the paths themselves (not flags): 137, worst 3.204 of a glyph's height
+    path Minotaur: 1 steps, worst 3.204 at p 0.05
+    path Neptune: 2 steps, worst 2.525 at p 0.05
+    path Britannia: 6 steps, worst 2.378 at p 0.035
+    path Naiad: 9 steps, worst 2.189 at p 0.711
+    path Téméraire: 1 steps, worst 1.989 at p 0.05
+    path Entreprenante: 1 steps, worst 1.857 at p 0.05
+    path Conqueror: 4 steps, worst 1.759 at p 0.05
+    path Weazle: 3 steps, worst 1.750 at p 0.771
+    path Agamemnon: 8 steps, worst 1.735 at p 0.7925
+    path Rayo: 1 steps, worst 1.734 at p 0.05
+    path Neptuno: 1 steps, worst 1.670 at p 0.05
+    path Phoebe: 3 steps, worst 1.658 at p 0.05
+
+--- glyph-motion at 3440x1440@1: exit 0
+motion 3440x1440@1: 2001 frames (p 0 to 1, step 0.0005)
+  worst second differences: place 0.173 of a glyph's height, height 4.3 %, opacity 0.139
+  flags: 0 (fade 0, grow 0, move 0, not a number 0)
+  turns of the paths themselves (not flags): 180, worst 4.753 of a glyph's height
+    path Conqueror: 6 steps, worst 4.753 at p 0.0305
+    path Britannia: 7 steps, worst 3.894 at p 0.0345
+    path Minotaur: 1 steps, worst 3.204 at p 0.05
+    path Neptune: 2 steps, worst 2.525 at p 0.05
+    path San Leandro: 1 steps, worst 2.359 at p 0.05
+    path Mars: 13 steps, worst 2.196 at p 0.7975
+    path Naiad: 11 steps, worst 2.189 at p 0.711
+    path Agamemnon: 13 steps, worst 2.186 at p 0.793
+    path Defence: 13 steps, worst 2.167 at p 0.793
+    path San Justo: 1 steps, worst 2.083 at p 0.05
+    path San Francisco de Asís: 1 steps, worst 2.013 at p 0.05
+    path Téméraire: 1 steps, worst 1.989 at p 0.05

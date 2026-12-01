@@ -1,0 +1,1731 @@
+B5's night: the contrast of every readable text with the chart (scripts/dev/contrast.mjs: 0 rows under 4.5:1): scene 2 (its own points and Boulogne's interlude); scene 3 (every 0.25 screen, the review every 0.1 with the ships' names, the scene's end every 0.01); with a card open (the Victory from 11.2, the Santísima Trinidad from 14.6, the Aigle from 14.3, the Intrépide from 9.5); with the index open (9.7, 10.8, 12.6, 14, 15.7); on the production build I7HGWAhsVHe_pX69yRttg of 71512d7 ((source db61e7e0c80c, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/b5-out/night.log); 2026-12-01.
+
+--- 1280x720@1.5, scene-2: exit 0, 5 min 34 s
+0.0850  route:fleet-british 6.19@0.87  route:fleet-combined 3.90@0.84  chapter 4.93
+    0.0950  route:fleet-british 6.36@0.40  chapter 5.54
+    0.1050  chapter 5.60
+    0.1150  chapter 6.28
+    0.1250  chapter 5.41
+    0.1350  chapter 5.28
+    0.1450  chapter 5.14  dateline 10.11@0.26
+    0.1550  chapter 4.98  dateline 9.30  boulogne 9.59@0.20
+    0.1650  chapter 5.72  dateline 8.99  boulogne 9.66
+    0.1750  chapter 5.62  dateline 6.07  boulogne 6.60
+    0.1850  chapter 5.03  dateline 6.70  boulogne 6.73
+    0.1950  chapter 5.07  dateline 6.70  boulogne 6.72
+    0.2050  chapter 5.13  dateline 6.02  boulogne 6.24
+    0.2150  chapter 5.00  dateline 6.70  boulogne 6.72
+    0.2250  chapter 4.93  dateline 6.70  boulogne 6.72@0.92
+    0.2350  chapter 5.00  dateline 9.21
+    0.2450  chapter 7.04  dateline 6.16
+    0.2550  chapter 6.13  dateline 10.01  chase 10.63@0.53
+    0.2650  chapter 5.35  dateline 12.12  chase 5.61
+    0.2750  chapter 5.12  dateline 10.96  chase 11.07
+    0.2850  route:villeneuve 8.20@0.13  chapter 11.53  dateline 8.58  chase 8.57
+    0.2950  route:villeneuve 9.45@0.24  route:orde 10.34@0.93  chapter 11.65  dateline 8.56  chase 8.01
+    0.3050  route:villeneuve 7.35@0.18  route:orde 10.45@0.55  chapter 10.62  dateline 8.55  chase 8.53
+    0.3150  chapter 10.59  dateline 8.91  chase 8.88
+    0.3250  route:villeneuve 8.93@0.63  route:nelson 8.48@0.89  chapter 5.05  dateline 11.37  chase 11.39
+    0.3350  route:villeneuve 10.05@0.92  route:nelson 6.47@0.88  chapter 5.05  dateline 10.83  chase 12.36
+    0.3450  route:villeneuve 10.16@0.92  route:nelson 6.87@0.86  chapter 5.05  dateline 11.11  chase 8.13
+    0.3550  route:villeneuve 9.30@0.92  route:nelson 5.77@0.33  chapter 5.06  dateline 9.72  chase 7.70
+    0.3650  route:villeneuve 8.77@0.73  route:villeneuve 8.55@0.18  chapter 5.11  dateline 9.70  chase 7.72
+    0.3750  route:villeneuve 8.13@0.89  chapter 5.11  dateline 9.37  chase 7.70
+    0.3850  route:villeneuve 7.43@0.29  chapter 8.89  dateline 6.31  chase 6.90
+    0.3950  route:villeneuve 7.54@0.90  chapter 8.06  dateline 6.27  chase 7.12
+    0.4050  route:villeneuve 7.70@0.90  chapter 8.09  dateline 6.08  chase 7.47
+    0.4150  route:nelson 8.03@0.91  chapter 8.31  dateline 10.18  chase 7.82
+    0.4250  chapter 8.31  dateline 11.11  chase 8.07
+    0.4350  route:villeneuve 5.10@0.16  route:nelson 5.88@0.27  chapter 8.73  dateline 11.09  chase 8.74
+    0.4450  route:villeneuve 5.25@0.21  route:nelson 5.79@0.33  chapter 5.06  dateline 11.64  chase 8.64
+    0.4550  route:villeneuve 5.86@0.79  chapter 5.11  dateline 11.41  chase 8.36
+    0.4650  route:villeneuve 6.47@0.87  chapter 5.21  dateline 12.09  chase 8.38
+    0.4750  route:villeneuve 6.47@0.87  chapter 5.05  dateline 10.97  chase 12.28
+    0.4850  route:villeneuve 6.68@0.28  route:nelson 6.79@0.29  chapter 5.28  dateline 11.49  chase 11.44
+    0.4950  route:villeneuve 6.70@0.66  route:calder 6.76@0.34  chapter 10.53  dateline 5.79  chase 8.66@0.46
+    0.5050  route:villeneuve 6.79@0.89  route:calder 6.89@0.35  chapter 10.37  dateline 8.39
+    0.5150  route:villeneuve 6.66@0.88  route:calder 6.79@0.88  chapter 9.73  dateline 5.66  finisterre 8.29@0.33
+    0.5250  chapter 5.08  dateline 7.64  finisterre 8.01@0.99
+    0.5350  route:villeneuve 5.96@0.85  route:calder 6.57@0.85  chapter 5.15  dateline 7.76  finisterre 8.04
+    0.5450  route:villeneuve 6.14@0.86  route:calder 6.68@0.86  chapter 5.50  dateline 7.87  finisterre 8.14
+    0.5550  route:villeneuve 6.66@0.89  route:calder 6.99@0.89  chapter 9.17  dateline 8.15  finisterre 8.28
+    0.5650  route:villeneuve 7.12@0.29  route:calder 6.90@0.27  chapter 10.97  dateline 6.03  finisterre 8.42
+    0.5750  route:villeneuve 6.68@0.35  chapter 5.20  dateline 8.39  finisterre 8.42
+    0.5850  route:villeneuve 6.47@0.87  route:nelson 5.31@0.13  chapter 5.28  dateline 7.72  finisterre 8.29
+    0.5950  route:villeneuve 6.77@0.59  route:villeneuve 6.57@0.28  chapter 5.13  dateline 8.29  finisterre 8.30
+    0.6050  route:villeneuve 7.12@0.09  chapter 5.05  dateline 8.27  finisterre 8.07
+    0.6150  route:villeneuve 10.55@0.10  chapter 5.20  dateline 7.85  finisterre 7.92
+    0.6250  chapter 5.12  dateline 9.79  finisterre 9.85
+    0.6350  chapter 5.06  dateline 12.35  finisterre 5.42
+    0.6450  route:nelson 10.50@0.61  chapter 10.68  dateline 11.88  finisterre 4.88@0.46
+    0.6550  chapter 4.96  dateline 8.55
+    0.6650  route:fleet-british 6.87@0.44  route:fleet-combined 5.74@0.44  chapter 7.42  dateline 8.00
+    0.6750  route:fleet-british 6.31@0.83  route:fleet-combined 5.29@0.81  chapter 6.09  dateline 7.70  cadiz 8.11@0.33
+    0.6850  route:fleet-british 5.96@0.79  route:fleet-combined 5.00@0.49  route:fleet-combined 4.94@0.24  chapter 5.12  dateline 7.90  cadiz 8.44@0.99
+    0.6950  route:fleet-british 5.69@0.41  route:fleet-british 5.77@0.36  route:fleet-combined 5.28@0.77  chapter 5.33  dateline 9.12  cadiz 9.42
+    0.7050  route:fleet-combined 6.21@0.84  chapter 6.30  dateline 8.75  cadiz 8.78
+    0.7150  chapter 5.49  dateline 14.15  cadiz 9.81
+    0.7250  route:fleet-combined 6.10@0.97  chapter 8.92  dateline 8.00  cadiz 7.88
+    0.7350  chapter 8.92  dateline 7.86  cadiz 7.73
+    0.7450  route:fleet-combined 6.10@0.40  chapter 8.92  dateline 7.86  cadiz 7.73
+    0.7550  route:fleet-combined 6.08@0.53  route:fleet-combined 6.08@0.46  chapter 11.09  dateline 14.17  cadiz 13.91
+    0.7650  route:fleet-combined 5.82@0.96  chapter 11.38  dateline 8.41  cadiz 8.08
+    0.7750  chapter 9.99  dateline 9.47  cadiz 8.80
+    0.7850  route:fleet-combined 5.39@0.79  chapter 10.07  dateline 9.58  cadiz 9.72
+    0.7950  route:fleet-british 7.88@0.93  chapter 8.32  dateline 10.01  cadiz 10.04
+    0.8050  route:fleet-british 8.57@0.53  route:fleet-british 8.69@0.46  chapter 11.41  dateline 10.32  cadiz 10.31
+    0.8150  chapter 11.30  dateline 10.32  cadiz 10.31@0.46
+    0.8250  chapter 11.29  dateline 10.32
+    0.8350  chapter 11.30  dateline 10.32
+    0.8450  chapter 6.95  dateline 12.44
+    0.8550  chapter 13.63  dateline 8.96
+    0.8650  chapter 12.64  dateline 9.29  night 9.14@0.53
+    0.8750  chapter 10.53  dateline 9.45  night 9.05
+    0.8850  chapter 9.79  dateline 9.35  night 9.04
+    0.8950  chapter 7.73  dateline 9.04  night 9.29
+    0.9050  chapter 13.46  dateline 14.31  night 9.45
+    0.9150  route:fleet-british 6.78@0.45  route:fleet-combined 6.85@0.30  chapter 7.61  dateline 9.43  night 9.62
+    0.9250  route:fleet-british 6.52@0.89  route:fleet-combined 6.78@0.89  chapter 7.74  dateline 9.01  night 9.76
+    0.9350  route:fleet-british 6.56@0.88  route:fleet-combined 6.48@0.60  chapter 13.76  dateline 13.52  night 10.53
+    0.9450  route:fleet-british 6.77@0.79  route:fleet-british 6.78@0.13  route:fleet-combined 6.51@0.90  chapter 12.54  dateline 13.81  night 13.23
+    0.9550  route:fleet-british 6.98@0.92  route:fleet-combined 6.12@0.85  chapter 7.04  dateline 12.43  night 12.39
+    0.9650  route:fleet-british 7.04@0.94  route:fleet-combined 5.37@0.72  chapter 6.82  dateline 11.01  night 11.05
+    0.9750  route:fleet-british 6.89@0.95  route:fleet-combined 5.09@0.23  chapter 6.15  dateline 9.73  night 9.87@0.97
+    0.9850  route:fleet-british 6.66@0.10  route:fleet-combined 5.08@0.27  chapter 5.28  dateline 9.01  night 9.06@0.42
+    0.9950  chapter 4.95  dateline 8.66
+    1.0000  chapter 4.95  dateline 8.66
+dive:0.000  chapter 5.06  dateline 6.70  boulogne 6.72
+dive:0.050  chapter 5.13  dateline 6.70  boulogne 6.72
+dive:0.100  chapter 5.29  dateline 6.70  boulogne 6.74
+dive:0.150  chapter 5.63  dateline 6.70  boulogne 6.84
+dive:0.200  chapter 6.02  dateline 6.71  boulogne 7.05
+dive:0.250  chapter 6.37  dateline 7.11  boulogne 7.26
+dive:0.300  chapter 6.46  dateline 7.13  boulogne 7.15
+dive:0.350  chapter 6.69  dateline 6.44  boulogne 6.74
+dive:0.400  chapter 8.28  dateline 5.81  boulogne 6.41
+dive:0.450  (no text shows)
+dive:0.500  (no text shows)
+dive:0.550  (no text shows)
+dive:0.600  (no text shows)
+dive:0.650  (no text shows)
+dive:0.700  (no text shows)
+dive:0.750  (no text shows)
+dive:0.800  (no text shows)
+dive:0.850  (no text shows)
+dive:0.900  (no text shows)
+dive:0.950  chapter 6.62@0.64  dateline 7.18@0.64  boulogne 8.29@0.64
+dive:1.000  chapter 6.70  dateline 8.38  boulogne 9.18
+hold:0.000  chapter 6.70  dateline 8.78  boulogne 9.06
+hold:0.250  chapter 6.91  dateline 8.23  boulogne 9.22
+hold:0.500  chapter 8.37  dateline 8.61  boulogne 9.75
+hold:0.750  chapter 9.45  dateline 9.24  boulogne 10.88
+hold:1.000  chapter 9.60  dateline 9.24  boulogne 10.92
+rise:0.000  chapter 9.60  dateline 9.36  boulogne 10.80
+rise:0.050  chapter 9.52@0.64  dateline 8.44@0.64  boulogne 9.81@0.64
+rise:0.100  (no text shows)
+rise:0.150  (no text shows)
+rise:0.200  (no text shows)
+rise:0.250  (no text shows)
+rise:0.300  (no text shows)
+rise:0.350  (no text shows)
+rise:0.400  (no text shows)
+rise:0.450  (no text shows)
+rise:0.500  (no text shows)
+rise:0.550  (no text shows)
+rise:0.600  chapter 8.28  dateline 5.81  boulogne 6.41
+rise:0.650  chapter 6.69  dateline 6.44  boulogne 6.75
+rise:0.700  chapter 6.46  dateline 7.13  boulogne 7.15
+rise:0.750  chapter 6.37  dateline 7.11  boulogne 7.26
+rise:0.800  chapter 6.02  dateline 6.71  boulogne 7.05
+rise:0.850  chapter 5.63  dateline 6.70  boulogne 6.84
+rise:0.900  chapter 5.29  dateline 6.70  boulogne 6.74
+rise:0.950  chapter 5.13  dateline 6.70  boulogne 6.72
+rise:1.000  chapter 5.06  dateline 6.70  boulogne 6.72
+worst per element:
+  route:fleet-combined         3.90 at 0.0850 (opacity 0.84) "Villeneuve, 33 sail"
+  finisterre                   4.88 at 0.6450 (opacity 0.46)
+  chapter                      4.93 at 0.2250
+  route:villeneuve             5.10 at 0.4350 (opacity 0.16) "Villeneuve, 20 sail"
+  route:nelson                 5.31 at 0.5850 (opacity 0.13) "Nelson, 11 sail"
+  chase                        5.61 at 0.2650
+  dateline                     5.66 at 0.5150
+  route:fleet-british          5.69 at 0.6950 (opacity 0.41) "Nelson, 27 sail"
+  boulogne                     6.24 at 0.2050
+  route:calder                 6.57 at 0.5350 (opacity 0.85) "Calder, 15 sail"
+  cadiz                        7.73 at 0.7350
+  night                        9.04 at 0.8850
+  route:orde                   10.34 at 0.2950 (opacity 0.93) "Orde, 6 sail"
+route labels below 4.5:1: 1 of 91; across a coast: 0
+in the interlude, below 4.5:1: 0 of 81
+below 4.5:1: 1 of 427
+
+--- 1280x720@1.5, scene-3: exit 0, 4 min 57 s
+0.10  dateline 8.76
+      0.35  chapter 4.95@0.32  dateline 8.76
+      0.60  chapter 4.95  dateline 8.76
+      0.85  chapter 4.83  dateline 8.79
+      1.10  chapter 4.96  dateline 8.97  dawn 9.06@0.50
+      1.35  chapter 5.08  dateline 9.11  dawn 9.13
+      1.60  chapter 5.48  dateline 9.09  dawn 9.11
+      1.85  chapter 5.75  dateline 9.06  dawn 9.08
+      2.10  chapter 5.93  dateline 8.94  dawn 8.97
+      2.35  chapter 6.23  dateline 8.67  dawn 8.95
+      2.60  chapter 6.07  dateline 8.65  dawn 8.97
+      2.85  chapter 6.25  dateline 9.02  dawn 9.22
+      3.10  chapter 7.06  dateline 8.63  dawn 8.93@0.59
+      3.35  chapter 7.03  dateline 8.79
+      3.60  chapter 6.93  dateline 7.62  columns 8.09@0.97
+      3.85  chapter 6.72  dateline 8.38  columns 9.06
+      4.10  chapter 6.49  dateline 8.50  columns 8.95
+      4.35  chapter 6.39  dateline 7.88  columns 8.27
+      4.60  chapter 6.20  dateline 8.15  columns 8.96
+      4.85  chapter 5.93  dateline 7.08  columns 7.64
+      5.10  chapter 5.77  dateline 8.27  columns 8.45
+      5.35  chapter 5.88  dateline 8.27  columns 8.28@0.26
+      5.60  chapter 5.82  dateline 7.94
+      5.85  chapter 5.27  dateline 7.74  wear 7.74@0.50
+      6.10  chapter 4.93  dateline 7.60  wear 7.63
+      6.35  chapter 4.81  dateline 7.38  wear 7.27
+      6.60  chapter 4.82  dateline 7.17  wear 6.99
+      6.85  chapter 4.83  dateline 6.98  wear 6.86
+      7.10  chapter 4.82  dateline 6.86  wear 6.69
+      7.35  chapter 4.77  dateline 6.77  wear 6.58
+      7.60  chapter 9.16  dateline 6.77  wear 6.67@0.26
+      7.85  route:fleet-british 5.17@0.25  route:fleet-combined 5.26@0.26  chapter 8.87  dateline 6.78
+      8.10  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.70
+      8.35  route:fleet-british 5.26@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.75  plan 6.09
+      8.60  route:fleet-british 5.26@0.31  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.85  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.28  chapter 8.87  dateline 6.77  plan 6.11
+      9.10  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.96  chapter 8.87  dateline 6.77  plan 6.11
+      9.35  route:fleet-combined 5.26@0.91  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.94@0.96  chapter 8.74  dateline 6.77  plan 6.11@0.59
+      9.40  route:fleet-combined 5.26@0.73  route:plan-collingwood 5.09@0.97  route:plan-nelson 4.88@0.96  chapter 8.74  dateline 6.78  plan 6.11@0.31
+      9.50  route:fleet-combined 5.26@0.26  route:plan-collingwood 5.02@0.48  route:plan-nelson 4.81@0.48  chapter 8.30  dateline 6.78
+      9.60  chapter 6.48  dateline 6.77  index-word 4.77@0.74
+      9.70  chapter 4.89  dateline 6.65  index-word 4.89
+      9.80  chapter 5.42  dateline 6.37  index-word 5.42
+      9.90  chapter 6.01  dateline 6.28  index-word 6.01
+     10.00  chapter 6.31  dateline 6.16  index-word 6.24
+     10.10  route:name-defiance 10.59@0.97  chapter 6.22  dateline 6.18  british 6.55@0.31  index-word 6.22
+     10.20  route:name-dreadnought 10.46@0.97  route:name-polyphemus 10.46@0.98  route:name-defiance 10.46@0.99  route:name-thunderer 10.46@0.97  route:name-defence 10.46@0.99  chapter 5.87  dateline 6.23  british 6.25@0.81  index-word 5.80
+     10.30  route:name-minotaur 10.46@0.97  route:name-dreadnought 10.46@0.98  route:name-defiance 10.39  route:name-thunderer 10.46@0.98  route:name-defence 10.46  chapter 5.36  dateline 6.06  british 6.77  index-word 5.36
+     10.40  route:name-minotaur 10.46@0.98  route:name-dreadnought 10.46@0.99  route:name-defiance 10.46  chapter 5.05  dateline 6.42  british 6.57  index-word 5.04
+     10.50  chapter 4.96  dateline 6.16  british 6.66  index-word 4.96
+     10.60  route:name-polyphemus 10.46  route:name-thunderer 10.46  chapter 4.97  dateline 6.08  british 6.44  index-word 4.97
+     10.70  route:name-dreadnought 10.46  route:name-thunderer 10.46  chapter 5.03  dateline 6.16  british 6.28  index-word 5.03
+     10.80  route:name-agamemnon 10.46@0.21  route:name-prince 10.46@0.99  chapter 5.03  dateline 6.04  british 6.77  index-word 5.03
+     10.90  route:name-britannia 10.46@0.06  route:name-orion 10.39@0.95  route:name-achille-gb 10.46  route:name-revenge 10.46@0.99  chapter 5.03  dateline 6.44  british 6.49  index-word 5.03
+     11.00  route:name-ajax 10.46@0.79  route:name-orion 10.46@0.97  route:name-bellerophon 10.46@0.99  route:name-colossus 10.46  route:name-achille-gb 10.46  route:name-revenge 10.46@0.16  chapter 5.03  dateline 6.25  british 6.53  index-word 5.03
+     11.10  route:name-britannia 10.46@0.97  route:name-belleisle 10.46@0.99  route:name-mars 10.46  route:name-tonnant 10.46  route:name-colossus 10.46  chapter 5.03  dateline 6.08  british 6.46  index-word 5.03
+     11.20  route:name-britannia 10.46@0.97  route:name-royal-sovereign 10.46@0.99  route:name-belleisle 10.46@0.99  route:name-mars 10.46  route:name-tonnant 10.46  chapter 4.97  dateline 6.23  british 6.28  index-word 4.97
+     11.30  route:name-conqueror 10.46@0.97  route:name-leviathan 10.46@0.97  route:name-britannia 10.46@0.97  route:name-belleisle 10.46  chapter 4.96  dateline 6.44  british 6.24  index-word 4.96
+     11.40  route:name-victory 10.46@0.97  route:name-temeraire 10.39@0.97  route:name-conqueror 10.46@0.97  route:name-britannia 10.46@0.96  route:name-belleisle 10.46  chapter 4.97  dateline 5.97  british 6.27  index-word 4.97
+     11.50  route:name-victory 10.46@0.97  route:name-temeraire 10.46@0.98  route:name-conqueror 10.39@0.97  route:name-leviathan 10.46@0.97  route:name-britannia 10.46@0.96  route:name-royal-sovereign 10.46  route:name-belleisle 10.46  chapter 5.03  dateline 5.98  british 6.46  index-word 5.03
+     11.60  route:name-victory 10.46@0.98  route:name-temeraire 10.46@0.98  route:name-conqueror 10.46@0.98  route:name-leviathan 10.46@0.98  route:name-britannia 10.46@0.97  chapter 5.03  dateline 6.35  british 6.36@0.97  index-word 5.03
+     11.70  route:name-victory 10.46@0.99  route:name-conqueror 10.39@0.99  route:name-leviathan 10.46@0.99  route:name-britannia 10.46@0.98  route:name-ajax 10.46@0.97  chapter 4.97  dateline 5.46  british 6.16@0.71  index-word 4.97
+     11.80  route:name-victory 10.25  route:name-conqueror 10.36@0.99  route:name-leviathan 10.36@0.99  route:name-britannia 10.36@0.98  chapter 4.96  dateline 6.25  british 6.76@0.26  index-word 4.96
+     11.90  route:name-victory 10.00  route:name-temeraire 10.03@0.17  route:name-conqueror 10.25@0.99  route:name-leviathan 10.27@0.99  chapter 5.04  dateline 6.44  index-word 5.04
+     12.00  route:name-victory 9.67@0.99  route:name-temeraire 9.87@0.99  route:name-neptune-gb 10.00@0.99  route:name-leviathan 10.25@0.98  chapter 6.52  dateline 5.82  index-word 6.52
+     12.10  route:name-victory 8.60@0.53  route:name-neptune-gb 9.56@0.79  chapter 7.22  dateline 5.84  index-word 7.22
+     12.20  chapter 5.96  dateline 5.54  index-word 6.50
+     12.30  chapter 7.56  dateline 6.15  victory 6.39@0.71  index-word 6.28
+     12.40  chapter 7.95  dateline 5.02  victory 7.50  index-word 6.26
+     12.50  chapter 7.95  dateline 5.02  victory 7.50  index-word 6.26
+     12.60  chapter 7.95  dateline 4.98  victory 7.44  index-word 6.26
+     12.70  chapter 7.95  dateline 4.98  victory 7.44  index-word 6.26
+     12.80  chapter 7.95  dateline 4.98  victory 7.42  index-word 6.26
+     12.90  chapter 7.95  dateline 4.99  victory 7.39  index-word 6.26
+     13.00  chapter 7.71  dateline 7.20  victory 7.07@0.92  index-word 6.26
+     13.10  chapter 6.05  dateline 5.85  victory 5.80@0.38  index-word 6.39
+     13.20  route:name-victory 8.21@0.10  route:name-neptune-gb 7.99@0.72  chapter 7.09  dateline 5.61  index-word 7.09
+     13.30  route:name-victory 9.76@0.98  route:name-temeraire 9.89@0.98  route:name-neptune-gb 10.00@0.98  route:name-leviathan 10.25@0.98  chapter 7.60  dateline 6.25  index-word 7.60
+     13.40  chapter 11.87  dateline 6.89  index-word 11.73
+     13.50  chapter 7.33  dateline 6.54  index-word 7.33
+     13.60  chapter 6.02  dateline 5.89  allied 6.57@0.50  index-word 5.93
+     13.70  route:name-san-juan-nepomuceno 6.73@0.36  chapter 4.88  dateline 5.96  allied 6.37@0.87  index-word 4.88
+     13.80  route:name-santa-ana 10.48@0.16  route:name-algesiras 7.77@0.98  route:name-san-ildefonso 8.04@0.98  route:name-achille-fr 6.73@0.98  route:name-san-juan-nepomuceno 6.24@0.99  chapter 4.80  dateline 6.25  allied 6.36  index-word 4.79
+     13.90  route:name-san-ildefonso 10.46@0.98  route:name-achille-fr 10.58@0.99  route:name-berwick 10.58@0.99  route:name-san-juan-nepomuceno 10.58@0.99  chapter 4.96  dateline 5.81  allied 6.08  index-word 4.96
+     14.00  route:name-algesiras 10.46@0.98  route:name-achille-fr 10.39@0.99  route:name-principe-de-asturias 10.46  route:name-berwick 10.46  route:name-san-juan-nepomuceno 10.46@0.27  chapter 5.03  dateline 5.93  allied 6.16  index-word 5.03
+     14.10  route:name-algesiras 10.46@0.99  route:name-achille-fr 10.46  route:name-berwick 10.46  chapter 5.03  dateline 6.28  allied 6.57  index-word 5.03
+     14.20  route:name-santa-ana 10.46@0.97  route:name-monarca 10.46@0.98  route:name-argonaute 10.46  route:name-san-ildefonso 10.46@0.99  route:name-achille-fr 10.46  chapter 5.03  dateline 5.98  allied 6.17  index-word 5.03
+     14.30  route:name-san-leandro 10.46@0.91  route:name-santa-ana 10.46@0.98  route:name-monarca 10.46@0.99  route:name-pluton 10.46@0.97  route:name-algesiras 10.46  route:name-aigle 10.46@0.99  route:name-argonauta 10.46@0.99  route:name-san-ildefonso 10.46  chapter 5.03  dateline 5.89  allied 6.36  index-word 5.03
+     14.40  route:name-san-leandro 10.46@0.98  route:name-san-justo 10.46@0.97  route:name-santa-ana 10.39@0.99  route:name-monarca 10.46  route:name-pluton 10.46@0.99  chapter 5.03  dateline 5.59  allied 5.67  index-word 5.03
+     14.50  route:name-san-leandro 10.46  route:name-san-justo 10.46@0.99  route:name-santa-ana 10.46  route:name-fougueux 10.46@0.99  route:name-pluton 10.46  chapter 5.03  dateline 6.07  allied 6.72  index-word 5.03
+     14.60  route:name-san-agustin 10.46  route:name-neptune-fr 10.46@0.98  route:name-san-justo 10.39  route:name-indomptable 10.46@0.99  chapter 4.97  dateline 6.06  allied 6.25@0.87  index-word 4.96
+     14.70  route:name-heros 10.39  route:name-bucentaure 10.46  chapter 4.96  dateline 6.05  allied 6.17@0.50  index-word 4.96
+     14.80  route:name-santisima-trinidad 10.46  route:name-bucentaure 10.46  route:name-neptune-fr 10.46@0.99  route:name-redoutable 10.46@0.86  chapter 5.69  dateline 5.81  index-word 5.61
+     14.90  route:name-santisima-trinidad 10.23  route:name-neptune-fr 10.46  chapter 7.37  dateline 6.35  index-word 7.37
+     15.00  route:name-santisima-trinidad 9.55  route:name-bucentaure 10.11  route:name-san-justo 10.59@0.99  route:name-pluton 10.48@0.97  chapter 7.33  dateline 6.46  index-word 7.25
+     15.10  route:name-heros 10.11  route:name-santisima-trinidad 9.34  route:name-bucentaure 9.77  chapter 7.60  dateline 5.84  index-word 7.60
+     15.20  route:name-san-agustin 10.23@0.98  route:name-santisima-trinidad 9.34@0.98  route:name-bucentaure 9.65@0.98  chapter 7.73  dateline 6.18  index-word 7.73
+     15.30  route:name-san-agustin 9.98@0.72  route:name-santisima-trinidad 7.93@0.10  chapter 7.09  dateline 6.08  index-word 7.09
+     15.40  chapter 8.33  dateline 5.45  trinidad 5.36@0.38  index-word 6.39
+     15.50  chapter 6.28  dateline 8.34  trinidad 7.60@0.92  index-word 6.28
+     15.60  chapter 6.28  dateline 8.95  trinidad 7.78  index-word 6.28
+     15.70  chapter 6.28  dateline 8.98  trinidad 7.82  index-word 6.28
+     15.80  chapter 6.28  dateline 8.87  trinidad 7.83  index-word 6.28
+     15.90  chapter 6.28  dateline 8.98  trinidad 7.84  index-word 6.28
+     16.00  chapter 6.28  dateline 8.96  trinidad 7.82  index-word 6.28
+     16.10  chapter 6.30  dateline 5.24  trinidad 5.58@0.71  index-word 6.30
+     16.20  route:name-san-agustin 9.31@0.63  chapter 6.87  dateline 6.03  index-word 6.87@0.50
+     16.30  route:name-san-agustin 10.23@0.72  route:name-santisima-trinidad 9.32@0.48  route:name-bucentaure 9.63@0.72  chapter 7.73  dateline 6.16
+     16.40  chapter 7.46  dateline 6.05
+     16.50  chapter 7.19  dateline 5.41
+     16.75  chapter 7.82  dateline 6.18  approach 6.75@0.71
+     17.00  chapter 6.87  dateline 6.39  approach 7.10
+     17.25  chapter 4.96  dateline 6.05  approach 6.00
+     17.50  chapter 4.89  dateline 6.15@0.97  approach 6.56@0.97
+     17.75  chapter 4.73
+     18.00  chapter 4.58
+     17.95  chapter 4.59
+     17.96  chapter 4.58
+     17.97  chapter 4.58
+     17.98  chapter 4.58
+     17.99  chapter 4.58
+     18.00  chapter 4.58  chapter 4.58
+worst per element:
+  chapter                      4.58 at 18.00
+  index-word                   4.77 at 9.60 (opacity 0.74)
+  route:plan-nelson            4.81 at 9.50 (opacity 0.48) "Nelson"
+  dateline                     4.98 at 12.60
+  route:plan-collingwood       5.02 at 9.50 (opacity 0.48) "Collingwood"
+  route:fleet-british          5.17 at 7.85 (opacity 0.25) "Nelson, 27 sail"
+  route:fleet-combined         5.26 at 7.85 (opacity 0.26) "Villeneuve, 33 sail"
+  trinidad                     5.36 at 15.40 (opacity 0.38)
+  allied                       5.67 at 14.40
+  victory                      5.80 at 13.10 (opacity 0.38)
+  approach                     6.00 at 17.25
+  plan                         6.09 at 8.35
+  british                      6.16 at 11.70 (opacity 0.71)
+  route:name-san-juan-nepomuceno 6.24 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  wear                         6.58 at 7.35
+  route:name-achille-fr        6.73 at 13.80 (opacity 0.98) "Achille"
+  columns                      7.64 at 4.85
+  route:name-algesiras         7.77 at 13.80 (opacity 0.98) "Algésiras"
+  route:name-santisima-trinidad 7.93 at 15.30 (opacity 0.10) "Santísima Trinidad"
+  route:name-neptune-gb        7.99 at 13.20 (opacity 0.72) "Neptune"
+  route:name-san-ildefonso     8.04 at 13.80 (opacity 0.98) "San Ildefonso"
+  route:name-victory           8.21 at 13.20 (opacity 0.10) "Victory"
+  dawn                         8.93 at 3.10 (opacity 0.59)
+  route:name-san-agustin       9.31 at 16.20 (opacity 0.63) "San Agustín"
+  route:name-bucentaure        9.63 at 16.30 (opacity 0.72) "Bucentaure"
+  route:name-temeraire         9.87 at 12.00 (opacity 0.99) "Téméraire"
+  route:name-heros             10.11 at 15.10 "Héros"
+  route:name-conqueror         10.25 at 11.90 (opacity 0.99) "Conqueror"
+  route:name-leviathan         10.25 at 12.00 (opacity 0.98) "Leviathan"
+  route:name-britannia         10.36 at 11.80 (opacity 0.98) "Britannia"
+  route:name-defiance          10.39 at 10.30 "Defiance"
+  route:name-orion             10.39 at 10.90 (opacity 0.95) "Orion"
+  route:name-santa-ana         10.39 at 14.40 (opacity 0.99) "Santa Ana"
+  route:name-san-justo         10.39 at 14.60 "San Justo"
+  route:name-dreadnought       10.46 at 10.20 (opacity 0.97) "Dreadnought"
+  route:name-polyphemus        10.46 at 10.20 (opacity 0.98) "Polyphemus"
+  route:name-thunderer         10.46 at 10.20 (opacity 0.97) "Thunderer"
+  route:name-defence           10.46 at 10.20 (opacity 0.99) "Defence"
+  route:name-minotaur          10.46 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-agamemnon         10.46 at 10.80 (opacity 0.21) "Agamemnon"
+  route:name-prince            10.46 at 10.80 (opacity 0.99) "Prince"
+  route:name-achille-gb        10.46 at 10.90 "Achille"
+  route:name-revenge           10.46 at 10.90 (opacity 0.99) "Revenge"
+  route:name-ajax              10.46 at 11.00 (opacity 0.79) "Ajax"
+  route:name-bellerophon       10.46 at 11.00 (opacity 0.99) "Bellerophon"
+  route:name-colossus          10.46 at 11.00 "Colossus"
+  route:name-belleisle         10.46 at 11.10 (opacity 0.99) "Belleisle"
+  route:name-mars              10.46 at 11.10 "Mars"
+  route:name-tonnant           10.46 at 11.10 "Tonnant"
+  route:name-royal-sovereign   10.46 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-berwick           10.46 at 14.00 "Berwick"
+  route:name-principe-de-asturias 10.46 at 14.00 "Príncipe de Asturias"
+  route:name-monarca           10.46 at 14.20 (opacity 0.98) "Monarca"
+  route:name-argonaute         10.46 at 14.20 "Argonaute"
+  route:name-san-leandro       10.46 at 14.30 (opacity 0.91) "San Leandro"
+  route:name-pluton            10.46 at 14.30 (opacity 0.97) "Pluton"
+  route:name-aigle             10.46 at 14.30 (opacity 0.99) "Aigle"
+  route:name-argonauta         10.46 at 14.30 (opacity 0.99) "Argonauta"
+  route:name-fougueux          10.46 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-neptune-fr        10.46 at 14.60 (opacity 0.98) "Neptune"
+  route:name-indomptable       10.46 at 14.60 (opacity 0.99) "Indomptable"
+  route:name-redoutable        10.46 at 14.80 (opacity 0.86) "Redoutable"
+route labels below 4.5:1: 0 of 177; across a coast: 0
+ships' names below 4.5:1: 0 of 155 (the least 6.24, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 145
+below 4.5:1: 0 of 561
+
+--- 1280x720@1.5, card-victory: exit 0, 0 min 12 s
+11.20  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  card:name                    11.91 at 11.20
+  card:rate                    11.91 at 11.20
+  card:lines                   11.91 at 11.20
+  card:battle                  11.91 at 11.20
+  card:storm                   11.91 at 11.20
+  card:after                   11.91 at 11.20
+  card:doubt                   11.91 at 11.20
+  card:close                   11.91 at 11.20
+below 4.5:1: 0 of 8
+
+--- 1280x720@1.5, card-santisima-trinidad: exit 0, 0 min 13 s
+14.60  route:name-san-agustin 9.65  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  route:name-san-agustin       9.65 at 14.60 "San Agustín"
+  card:name                    11.91 at 14.60
+  card:rate                    11.91 at 14.60
+  card:lines                   11.91 at 14.60
+  card:battle                  11.91 at 14.60
+  card:storm                   11.91 at 14.60
+  card:doubt                   11.91 at 14.60
+  card:close                   11.91 at 14.60
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.65, the median 9.65); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 8
+
+--- 1280x720@1.5, card-aigle: exit 0, 0 min 14 s
+14.30  route:name-san-ildefonso 8.71  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:close 11.91
+worst per element:
+  route:name-san-ildefonso     8.71 at 14.30 "San Ildefonso"
+  card:name                    11.91 at 14.30
+  card:rate                    11.91 at 14.30
+  card:lines                   11.91 at 14.30
+  card:battle                  11.91 at 14.30
+  card:storm                   11.91 at 14.30
+  card:close                   11.91 at 14.30
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 8.71, the median 8.71); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 7
+
+--- 1280x720@1.5, card-intrepide: exit 0, 0 min 12 s
+9.50  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:close 11.91
+worst per element:
+  card:name                    11.91 at 9.50
+  card:rate                    11.91 at 9.50
+  card:lines                   11.91 at 9.50
+  card:battle                  11.91 at 9.50
+  card:storm                   11.91 at 9.50
+  card:close                   11.91 at 9.50
+below 4.5:1: 0 of 6
+
+--- 1280x720@1.5, index: exit 0, 0 min 24 s
+9.70  chapter 4.89  dateline 6.65  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     10.80  route:name-agamemnon 10.46@0.21  chapter 5.03  dateline 6.04  british 6.77  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     12.60  chapter 7.95  dateline 4.98  victory 7.44  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     14.00  chapter 5.03  dateline 5.93  allied 6.16  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     15.70  chapter 6.28  dateline 8.98  trinidad 7.82  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+worst per element:
+  chapter                      4.89 at 9.70
+  dateline                     4.98 at 12.60
+  allied                       6.16 at 14.00
+  british                      6.77 at 10.80
+  victory                      7.44 at 12.60
+  trinidad                     7.82 at 15.70
+  route:name-agamemnon         10.46 at 10.80 (opacity 0.21) "Agamemnon"
+  index:title                  11.91 at 9.70
+  index:fleet                  11.91 at 9.70
+  index:column                 11.91 at 9.70
+  index:ship                   11.91 at 9.70
+  index:close                  11.91 at 9.70
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 10.46, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 0
+below 4.5:1: 0 of 350
+
+--- 1920x1080@1, scene-2: exit 0, 5 min 30 s
+0.0850  route:fleet-british 6.08@0.87  route:fleet-combined 5.26@0.84  chapter 4.93
+    0.0950  route:fleet-british 6.36@0.08  route:fleet-combined 5.24@0.45  chapter 5.54
+    0.1050  chapter 5.60
+    0.1150  chapter 6.35
+    0.1250  chapter 5.25
+    0.1350  chapter 5.28
+    0.1450  chapter 5.14  dateline 10.29@0.26
+    0.1550  chapter 4.98  dateline 9.90  boulogne 9.97@0.20
+    0.1650  chapter 5.72  dateline 9.15  boulogne 9.65
+    0.1750  chapter 5.62  dateline 6.14  boulogne 6.61
+    0.1850  chapter 5.03  dateline 6.70  boulogne 6.72
+    0.1950  chapter 5.07  dateline 6.70  boulogne 6.72
+    0.2050  chapter 5.13  dateline 6.08  boulogne 6.23
+    0.2150  chapter 5.00  dateline 6.71  boulogne 6.72
+    0.2250  chapter 4.93  dateline 6.70  boulogne 6.72@0.92
+    0.2350  chapter 5.00  dateline 9.32
+    0.2450  chapter 7.04  dateline 6.18
+    0.2550  chapter 6.13  dateline 10.01  chase 10.63@0.53
+    0.2650  chapter 5.35  dateline 12.15  chase 5.61
+    0.2750  chapter 5.12  dateline 11.06  chase 11.07
+    0.2850  route:villeneuve 8.15@0.18  chapter 11.53  dateline 8.65  chase 8.57
+    0.2950  route:villeneuve 9.52@0.18  route:orde 10.15@0.93  chapter 11.65  dateline 8.58  chase 8.24
+    0.3050  route:villeneuve 7.35@0.37  route:orde 10.45@0.55  chapter 10.62  dateline 8.63  chase 8.55
+    0.3150  chapter 11.20  dateline 8.93  chase 8.94
+    0.3250  route:villeneuve 8.91@0.93  route:nelson 8.53@0.89  chapter 5.05  dateline 11.40  chase 11.38
+    0.3350  route:villeneuve 10.07@0.43  route:villeneuve 10.20@0.49  chapter 5.05  dateline 11.43  chase 12.44
+    0.3450  route:villeneuve 10.16@0.92  route:nelson 7.20@0.86  chapter 5.05  dateline 12.09  chase 8.12
+    0.3550  route:villeneuve 9.90@0.92  route:nelson 5.71@0.08  chapter 5.11  dateline 9.84  chase 7.70
+    0.3650  route:villeneuve 9.31@0.91  chapter 5.11  dateline 10.03  chase 7.70
+    0.3750  route:villeneuve 8.79@0.89  chapter 5.11  dateline 9.61  chase 7.61
+    0.3850  route:villeneuve 7.56@0.54  chapter 9.32  dateline 6.31  chase 6.88
+    0.3950  route:villeneuve 7.54@0.61  chapter 8.19  dateline 6.29  chase 7.12
+    0.4050  route:villeneuve 7.76@0.90  chapter 8.34  dateline 6.03  chase 7.47
+    0.4150  route:villeneuve 7.89@0.81  route:villeneuve 8.39@0.09  route:nelson 8.03@0.91  chapter 8.73  dateline 10.05  chase 7.81
+    0.4250  route:villeneuve 6.56@0.82  chapter 8.73  dateline 11.92  chase 8.04
+    0.4350  route:villeneuve 5.34@0.16  route:nelson 5.88@0.83  chapter 9.14  dateline 12.15  chase 8.71
+    0.4450  route:villeneuve 5.25@0.21  route:nelson 5.79@0.37  chapter 5.06  dateline 12.31  chase 8.62
+    0.4550  route:villeneuve 5.86@0.79  route:nelson 6.07@0.08  chapter 5.11  dateline 12.28  chase 8.35
+    0.4650  route:villeneuve 6.47@0.87  route:nelson 6.68@0.23  chapter 5.06  dateline 12.46  chase 8.36
+    0.4750  route:villeneuve 6.47@0.87  chapter 5.05  dateline 11.27  chase 12.35
+    0.4850  route:villeneuve 6.68@0.23  route:nelson 6.80@0.72  chapter 5.28  dateline 11.49  chase 11.42
+    0.4950  route:villeneuve 6.70@0.89  route:nelson 8.83@0.23  route:calder 6.78@0.74  chapter 10.53  dateline 7.06  chase 8.84@0.46
+    0.5050  route:villeneuve 6.79@0.89  route:calder 6.89@0.48  chapter 10.37  dateline 8.39
+    0.5150  route:villeneuve 6.66@0.88  route:calder 6.79@0.88  chapter 9.73  dateline 7.93  finisterre 8.28@0.33
+    0.5250  chapter 5.08  dateline 7.65  finisterre 8.01@0.99
+    0.5350  route:villeneuve 5.98@0.85  route:calder 6.47@0.85  chapter 5.15  dateline 7.78  finisterre 8.04
+    0.5450  route:villeneuve 6.17@0.86  route:calder 6.66@0.86  chapter 5.50  dateline 7.89  finisterre 8.14
+    0.5550  route:villeneuve 6.66@0.89  route:calder 6.89@0.89  chapter 9.17  dateline 8.15  finisterre 8.28
+    0.5650  route:villeneuve 6.60@0.36  route:calder 6.89@0.27  chapter 10.97  dateline 8.28  finisterre 8.42
+    0.5750  route:villeneuve 6.79@0.35  chapter 5.20  dateline 8.40  finisterre 8.42
+    0.5850  route:villeneuve 6.47@0.87  route:nelson 4.83@0.48  chapter 5.26  dateline 8.37  finisterre 8.30
+    0.5950  route:villeneuve 6.68@0.47  route:villeneuve 6.57@0.41  chapter 5.13  dateline 8.37  finisterre 8.32
+    0.6050  route:villeneuve 7.01@0.91  chapter 5.05  dateline 8.28  finisterre 8.18
+    0.6150  route:villeneuve 10.63@0.14  chapter 5.26  dateline 7.89  finisterre 8.01
+    0.6250  chapter 5.12  dateline 10.02  finisterre 10.14
+    0.6350  chapter 5.06  dateline 12.46  finisterre 5.42
+    0.6450  route:nelson 10.50@0.91  chapter 10.68  dateline 11.95  finisterre 4.84@0.46
+    0.6550  chapter 4.98  dateline 8.59
+    0.6650  route:fleet-british 6.87@0.44  route:fleet-combined 5.58@0.32  chapter 8.06  dateline 8.01
+    0.6750  route:fleet-british 6.31@0.83  route:fleet-combined 5.06@0.81  chapter 6.27  dateline 7.71  cadiz 8.11@0.33
+    0.6850  route:fleet-british 5.96@0.79  route:fleet-combined 4.84@0.73  chapter 5.12  dateline 7.92  cadiz 8.44@0.99
+    0.6950  route:fleet-british 5.69@0.58  route:fleet-british 5.77@0.20  route:fleet-combined 5.22@0.77  chapter 5.33  dateline 9.12  cadiz 9.42
+    0.7050  route:fleet-combined 6.00@0.84  chapter 6.30  dateline 8.79  cadiz 8.78
+    0.7150  chapter 5.49  dateline 14.15  cadiz 9.80  (1 fleet labels unseen)
+    0.7250  route:fleet-combined 6.10@0.91  chapter 10.11  dateline 8.07  cadiz 7.87
+    0.7350  chapter 10.11  dateline 7.94  cadiz 7.73
+    0.7450  chapter 10.11  dateline 7.94  cadiz 7.73
+    0.7550  route:fleet-combined 6.08@0.98  chapter 11.09  dateline 14.17  cadiz 13.91
+    0.7650  route:fleet-combined 5.89@0.96  chapter 11.38  dateline 8.44  cadiz 8.08
+    0.7750  route:fleet-combined 5.33@0.65  chapter 9.99  dateline 9.48  cadiz 8.80
+    0.7850  route:fleet-combined 5.39@0.79  chapter 10.07  dateline 9.66  cadiz 9.71
+    0.7950  route:fleet-british 7.88@0.93  chapter 8.48  dateline 10.01  cadiz 10.04
+    0.8050  route:fleet-british 8.57@0.52  route:fleet-british 8.69@0.46  chapter 11.41  dateline 10.33  cadiz 10.31
+    0.8150  chapter 11.30  dateline 10.33  cadiz 10.31@0.46
+    0.8250  chapter 11.29  dateline 10.33
+    0.8350  chapter 11.30  dateline 10.33
+    0.8450  chapter 6.95  dateline 12.44
+    0.8550  chapter 13.76  dateline 9.56
+    0.8650  chapter 12.79  dateline 9.31  night 9.08@0.53
+    0.8750  chapter 10.53  dateline 9.48  night 9.04
+    0.8850  chapter 9.79  dateline 9.44  night 9.04
+    0.8950  chapter 7.73  dateline 9.05  night 9.29
+    0.9050  chapter 13.51  dateline 14.39  night 9.47
+    0.9150  route:fleet-british 6.85@0.45  route:fleet-combined 6.95@0.24  chapter 7.61  dateline 9.44  night 9.62
+    0.9250  route:fleet-british 6.62@0.47  route:fleet-british 5.57@0.41  route:fleet-combined 6.78@0.89  chapter 7.74  dateline 9.04  night 9.76
+    0.9350  route:fleet-british 6.55@0.88  route:fleet-combined 6.48@0.88  chapter 13.76  dateline 13.52  night 10.53
+    0.9450  route:fleet-british 6.77@0.92  route:fleet-combined 6.51@0.90  chapter 12.54  dateline 13.81  night 13.23
+    0.9550  route:fleet-british 6.98@0.92  route:fleet-combined 6.12@0.68  route:fleet-combined 5.75@0.17  chapter 7.04  dateline 12.46  night 12.40
+    0.9650  route:fleet-british 7.04@0.94  route:fleet-combined 5.37@0.72  chapter 6.82  dateline 11.02  night 11.05
+    0.9750  route:fleet-british 6.89@0.95  route:fleet-combined 5.09@0.29  chapter 6.15  dateline 9.74  night 9.87@0.97
+    0.9850  route:fleet-combined 5.06@0.10  chapter 5.28  dateline 9.03  night 9.06@0.42
+    0.9950  chapter 4.95  dateline 8.75
+    1.0000  chapter 4.95  dateline 8.75
+dive:0.000  chapter 5.06  dateline 6.70  boulogne 6.72
+dive:0.050  chapter 5.13  dateline 6.71  boulogne 6.72
+dive:0.100  chapter 5.29  dateline 6.71  boulogne 6.74
+dive:0.150  chapter 5.56  dateline 6.71  boulogne 6.84
+dive:0.200  chapter 6.02  dateline 6.73  boulogne 7.05
+dive:0.250  chapter 6.37  dateline 7.13  boulogne 7.26
+dive:0.300  chapter 6.46  dateline 7.14  boulogne 7.06
+dive:0.350  chapter 6.69  dateline 6.52  boulogne 6.74
+dive:0.400  chapter 8.28  dateline 5.82  boulogne 6.40
+dive:0.450  (no text shows)
+dive:0.500  (no text shows)
+dive:0.550  (no text shows)
+dive:0.600  (no text shows)
+dive:0.650  (no text shows)
+dive:0.700  (no text shows)
+dive:0.750  (no text shows)
+dive:0.800  (no text shows)
+dive:0.850  (no text shows)
+dive:0.900  (no text shows)
+dive:0.950  chapter 6.63@0.63  dateline 7.09@0.63  boulogne 8.38@0.63
+dive:1.000  chapter 6.72  dateline 8.68  boulogne 9.06
+hold:0.000  chapter 6.72  dateline 8.66  boulogne 9.18
+hold:0.250  chapter 6.92  dateline 8.75  boulogne 9.17
+hold:0.500  chapter 8.44  dateline 8.83  boulogne 9.75
+hold:0.750  chapter 9.54  dateline 9.39  boulogne 10.72
+hold:1.000  chapter 9.68  dateline 9.36  boulogne 10.82
+rise:0.000  chapter 9.68  dateline 9.33  boulogne 10.92
+rise:0.050  chapter 9.54@0.63  dateline 8.50@0.63  boulogne 9.85@0.63
+rise:0.100  (no text shows)
+rise:0.150  (no text shows)
+rise:0.200  (no text shows)
+rise:0.250  (no text shows)
+rise:0.300  (no text shows)
+rise:0.350  (no text shows)
+rise:0.400  (no text shows)
+rise:0.450  (no text shows)
+rise:0.500  (no text shows)
+rise:0.550  (no text shows)
+rise:0.600  chapter 8.28  dateline 5.82  boulogne 6.40
+rise:0.650  chapter 6.69  dateline 6.52  boulogne 6.74
+rise:0.700  chapter 6.46  dateline 7.14  boulogne 7.06
+rise:0.750  chapter 6.37  dateline 7.13  boulogne 7.26
+rise:0.800  chapter 6.02  dateline 6.73  boulogne 7.05
+rise:0.850  chapter 5.56  dateline 6.71  boulogne 6.84
+rise:0.900  chapter 5.29  dateline 6.71  boulogne 6.74
+rise:0.950  chapter 5.13  dateline 6.71  boulogne 6.72
+rise:1.000  chapter 5.06  dateline 6.70  boulogne 6.72
+worst per element:
+  route:nelson                 4.83 at 0.5850 (opacity 0.48) "Nelson, 11 sail"
+  route:fleet-combined         4.84 at 0.6850 (opacity 0.73) "Villeneuve, 33 sail"
+  finisterre                   4.84 at 0.6450 (opacity 0.46)
+  chapter                      4.93 at 0.2250
+  route:villeneuve             5.25 at 0.4450 (opacity 0.21) "Villeneuve, 20 sail"
+  route:fleet-british          5.57 at 0.9250 (opacity 0.41) "Nelson, 27 sail"
+  chase                        5.61 at 0.2650
+  dateline                     5.82 at dive:0.400
+  boulogne                     6.23 at 0.2050
+  route:calder                 6.47 at 0.5350 (opacity 0.85) "Calder, 15 sail"
+  cadiz                        7.73 at 0.7350
+  night                        9.04 at 0.8750
+  route:orde                   10.15 at 0.2950 (opacity 0.93) "Orde, 6 sail"
+route labels below 4.5:1: 0 of 95; across a coast: 0
+in the interlude, below 4.5:1: 0 of 81
+below 4.5:1: 0 of 431
+
+--- 1920x1080@1, scene-3: exit 0, 4 min 57 s
+0.10  dateline 8.77
+      0.35  chapter 4.95@0.32  dateline 8.77
+      0.60  chapter 4.95  dateline 8.77
+      0.85  chapter 4.83  dateline 8.81
+      1.10  chapter 4.96  dateline 9.03  dawn 9.06@0.50
+      1.35  chapter 5.08  dateline 9.18  dawn 9.10
+      1.60  chapter 5.48  dateline 9.18  dawn 9.10
+      1.85  chapter 5.75  dateline 9.08  dawn 9.08
+      2.10  chapter 5.93  dateline 9.04  dawn 8.99
+      2.35  chapter 6.23  dateline 8.68  dawn 8.94
+      2.60  chapter 6.07  dateline 8.68  dawn 9.06
+      2.85  chapter 6.25  dateline 9.04  dawn 9.23
+      3.10  chapter 7.06  dateline 8.65  dawn 8.93@0.59
+      3.35  chapter 7.03  dateline 8.87
+      3.60  chapter 6.93  dateline 7.63  columns 8.04@0.97
+      3.85  chapter 6.72  dateline 8.39  columns 9.06
+      4.10  chapter 6.49  dateline 8.52  columns 8.95
+      4.35  chapter 6.39  dateline 7.79  columns 8.26
+      4.60  chapter 6.20  dateline 8.25  columns 8.94
+      4.85  chapter 5.93  dateline 7.17  columns 7.63
+      5.10  chapter 5.77  dateline 8.29  columns 8.44
+      5.35  chapter 5.88  dateline 8.27  columns 8.21@0.26
+      5.60  chapter 5.82  dateline 7.95
+      5.85  chapter 5.27  dateline 7.85  wear 7.73@0.50
+      6.10  chapter 4.93  dateline 7.61  wear 7.63
+      6.35  chapter 4.81  dateline 7.41  wear 7.27
+      6.60  chapter 4.82  dateline 7.19  wear 6.98
+      6.85  chapter 4.83  dateline 7.06  wear 6.86
+      7.10  chapter 4.82  dateline 6.87  wear 6.69
+      7.35  chapter 4.77  dateline 6.78  wear 6.57
+      7.60  chapter 9.16  dateline 6.86  wear 6.68@0.26
+      7.85  route:fleet-british 5.18@0.25  route:fleet-combined 5.26@0.26  chapter 8.87  dateline 6.87
+      8.10  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77
+      8.35  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.09
+      8.60  route:fleet-british 5.24@0.31  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 6.77  plan 6.10
+      8.85  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.28  chapter 8.87  dateline 6.78  plan 6.10
+      9.10  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.87  dateline 6.78  plan 6.11
+      9.35  route:fleet-combined 5.26@0.91  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.74  dateline 6.79  plan 6.11@0.59
+      9.40  route:fleet-combined 5.26@0.73  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.74  dateline 6.79  plan 6.11@0.31
+      9.50  route:fleet-combined 5.26@0.26  route:plan-collingwood 5.17@0.48  route:plan-nelson 4.88@0.48  chapter 8.30  dateline 6.85
+      9.60  chapter 6.48  dateline 6.78  index-word 4.77@0.74
+      9.70  chapter 4.89  dateline 6.66  index-word 4.89
+      9.80  chapter 5.42  dateline 6.45  index-word 5.42
+      9.90  chapter 6.01  dateline 6.34  index-word 6.01
+     10.00  chapter 6.24  dateline 6.18  index-word 6.24
+     10.10  route:name-defiance 10.39@0.97  chapter 6.22  dateline 6.24  british 6.54@0.31  index-word 6.22
+     10.20  route:name-dreadnought 10.46@0.97  route:name-polyphemus 10.46@0.98  route:name-defiance 10.46@0.99  route:name-thunderer 10.46@0.97  route:name-defence 10.46@0.99  chapter 5.87  dateline 6.25  british 6.25@0.81  index-word 5.80
+     10.30  route:name-minotaur 10.46@0.97  route:name-dreadnought 10.46@0.98  route:name-polyphemus 10.46@0.99  route:name-swiftsure-gb 10.46@0.98  route:name-defiance 10.46  route:name-thunderer 10.46@0.98  route:name-defence 10.46  chapter 5.36  dateline 6.07  british 6.77  index-word 5.36
+     10.40  route:name-minotaur 10.46@0.98  route:name-dreadnought 10.46@0.99  route:name-polyphemus 10.46@0.99  route:name-swiftsure-gb 10.46@0.99  route:name-defiance 10.46  chapter 5.05  dateline 6.45  british 6.56  index-word 5.04
+     10.50  route:name-dreadnought 10.46@0.99  route:name-polyphemus 10.46  route:name-swiftsure-gb 10.46@0.99  chapter 4.96  dateline 6.24  british 6.66  index-word 4.96
+     10.60  route:name-dreadnought 10.46  route:name-polyphemus 10.46  route:name-thunderer 10.46  chapter 4.97  dateline 6.16  british 6.44  index-word 4.97
+     10.70  route:name-agamemnon 10.46@0.24  route:name-dreadnought 10.46  route:name-thunderer 10.46  chapter 5.03  dateline 6.18  british 6.26  index-word 5.03
+     10.80  route:name-orion 10.46@0.22  route:name-agamemnon 10.46@0.70  route:name-prince 10.46@0.99  chapter 5.03  dateline 6.07  british 6.76  index-word 5.03
+     10.90  route:name-britannia 10.46@0.48  route:name-ajax 10.46@0.37  route:name-orion 10.46@0.97  route:name-achille-gb 10.46  route:name-revenge 10.46@0.99  chapter 5.03  dateline 6.44  british 6.47  index-word 5.03
+     11.00  route:name-ajax 10.46@0.97  route:name-orion 10.46@0.97  route:name-bellerophon 10.46@0.99  route:name-colossus 10.46  route:name-achille-gb 10.46  route:name-revenge 10.46  chapter 5.03  dateline 6.26  british 6.47  index-word 5.03
+     11.10  route:name-leviathan 10.46@0.24  route:name-britannia 10.46@0.97  route:name-belleisle 10.46@0.99  route:name-mars 10.46  route:name-tonnant 10.46  route:name-bellerophon 10.46@0.95  route:name-colossus 10.46  chapter 5.03  dateline 6.16  british 6.45  index-word 5.03
+     11.20  route:name-temeraire 10.46@0.96  route:name-britannia 10.46@0.97  route:name-royal-sovereign 10.46@0.99  route:name-belleisle 10.46@0.99  route:name-mars 10.46  route:name-tonnant 10.46  chapter 4.97  dateline 6.25  british 6.34  index-word 4.97
+     11.30  route:name-conqueror 10.46@0.97  route:name-leviathan 10.46@0.97  route:name-britannia 10.46@0.97  route:name-ajax 10.46@0.12  route:name-royal-sovereign 10.46  route:name-belleisle 10.46  chapter 4.96  dateline 6.52  british 6.19  index-word 4.96
+     11.40  route:name-victory 10.46@0.97  route:name-temeraire 10.46@0.97  route:name-conqueror 10.46@0.97  route:name-britannia 10.46@0.96  route:name-belleisle 10.46  chapter 4.97  dateline 6.03  british 6.25  index-word 4.97
+     11.50  route:name-victory 10.46@0.97  route:name-temeraire 10.46@0.98  route:name-conqueror 10.46@0.97  route:name-leviathan 10.46@0.97  route:name-britannia 10.46@0.96  route:name-royal-sovereign 10.46  route:name-belleisle 10.46  chapter 5.03  dateline 5.98  british 6.46  index-word 5.03
+     11.60  route:name-victory 10.46@0.98  route:name-temeraire 10.46@0.98  route:name-conqueror 10.46@0.98  route:name-leviathan 10.46@0.98  route:name-britannia 10.46@0.97  route:name-ajax 10.46@0.09  chapter 5.03  dateline 6.42  british 6.35@0.97  index-word 5.03
+     11.70  route:name-victory 10.46@0.99  route:name-temeraire 10.46@0.99  route:name-conqueror 10.46@0.99  route:name-leviathan 10.46@0.99  route:name-britannia 10.46@0.98  route:name-ajax 10.46@0.97  route:name-orion 10.46@0.21  chapter 4.97  dateline 5.70  british 6.16@0.71  index-word 4.97
+     11.80  route:name-victory 10.27  route:name-conqueror 10.36@0.99  route:name-leviathan 10.36@0.99  route:name-britannia 10.36@0.98  chapter 4.96  dateline 6.32  british 6.78@0.26  index-word 4.96
+     11.90  route:name-victory 10.00  route:name-temeraire 10.03  route:name-conqueror 10.27@0.99  route:name-leviathan 10.34@0.99  chapter 5.04  dateline 6.45  index-word 5.04
+     12.00  route:name-victory 9.67@0.99  route:name-temeraire 9.87@0.99  route:name-neptune-gb 10.00@0.99  route:name-leviathan 10.25@0.98  chapter 6.52  dateline 5.91  index-word 6.52
+     12.10  route:name-victory 8.60@0.53  route:name-neptune-gb 9.63@0.79  chapter 7.22  dateline 5.89  index-word 7.22
+     12.20  chapter 5.96  dateline 5.62  index-word 6.50
+     12.30  chapter 7.56  dateline 6.50  victory 6.31@0.71  index-word 6.28
+     12.40  chapter 7.95  dateline 7.80  victory 7.41  index-word 6.26
+     12.50  chapter 7.95  dateline 7.75  victory 7.41  index-word 6.26
+     12.60  chapter 7.95  dateline 7.74  victory 7.36  index-word 6.26
+     12.70  chapter 7.95  dateline 7.70  victory 7.37  index-word 6.26
+     12.80  chapter 7.95  dateline 7.64  victory 7.31  index-word 6.26
+     12.90  chapter 7.95  dateline 7.61  victory 7.29  index-word 6.26
+     13.00  chapter 7.71  dateline 7.18  victory 6.98@0.92  index-word 6.26
+     13.10  chapter 6.05  dateline 5.93  victory 5.79@0.38  index-word 6.39
+     13.20  route:name-victory 8.21@0.10  route:name-neptune-gb 8.34@0.72  chapter 7.09  dateline 5.70  index-word 7.09
+     13.30  route:name-victory 9.76@0.98  route:name-temeraire 9.89@0.98  route:name-neptune-gb 10.00@0.98  route:name-leviathan 10.25@0.98  chapter 7.60  dateline 6.28  index-word 7.60
+     13.40  chapter 11.87  dateline 6.91  index-word 11.73
+     13.50  chapter 7.33  dateline 6.55  index-word 7.25
+     13.60  chapter 6.02  dateline 6.05  allied 6.56@0.50  index-word 5.93
+     13.70  route:name-san-ildefonso 7.07@0.33  route:name-achille-fr 7.59@0.66  route:name-berwick 7.87@0.59  route:name-san-juan-nepomuceno 6.67@0.97  chapter 4.88  dateline 5.98  allied 6.38@0.87  index-word 4.88
+     13.80  route:name-santa-ana 10.48@0.64  route:name-algesiras 7.73@0.98  route:name-san-ildefonso 7.68@0.98  route:name-achille-fr 6.67@0.98  route:name-san-juan-nepomuceno 6.09@0.99  chapter 4.80  dateline 6.27  allied 6.37  index-word 4.79
+     13.90  route:name-argonaute 10.46@0.99  route:name-san-ildefonso 10.46@0.98  route:name-achille-fr 10.60@0.99  route:name-berwick 10.60@0.99  route:name-san-juan-nepomuceno 10.58@0.92  chapter 4.96  dateline 5.89  allied 6.08  index-word 4.96
+     14.00  route:name-algesiras 10.46@0.98  route:name-achille-fr 10.46@0.99  route:name-principe-de-asturias 10.46  route:name-berwick 10.46  route:name-san-juan-nepomuceno 10.46@0.99  chapter 5.03  dateline 5.97  allied 6.16  index-word 5.03
+     14.10  route:name-achille-fr 10.46  route:name-berwick 10.46  route:name-san-juan-nepomuceno 10.46  chapter 5.03  dateline 6.34  allied 6.57  index-word 5.03
+     14.20  route:name-santa-ana 10.46@0.97  route:name-monarca 10.46@0.98  route:name-algesiras 10.46@0.99  route:name-argonaute 10.46  route:name-san-ildefonso 10.46@0.99  route:name-achille-fr 10.46  route:name-san-juan-nepomuceno 10.46  chapter 5.03  dateline 6.05  allied 6.17  index-word 5.03
+     14.30  route:name-san-leandro 10.46@0.97  route:name-santa-ana 10.46@0.98  route:name-monarca 10.46@0.99  route:name-pluton 10.46@0.97  route:name-algesiras 10.46  route:name-aigle 10.46@0.99  route:name-argonauta 10.46@0.99  route:name-san-ildefonso 10.46  chapter 5.03  dateline 5.97  allied 6.35  index-word 5.03
+     14.40  route:name-san-leandro 10.46@0.98  route:name-san-justo 10.46@0.97  route:name-santa-ana 10.46@0.99  route:name-monarca 10.46  route:name-pluton 10.46@0.99  chapter 5.03  dateline 5.53  allied 5.63  index-word 5.03
+     14.50  route:name-san-leandro 10.46  route:name-san-justo 10.46@0.99  route:name-santa-ana 10.46  route:name-fougueux 10.46@0.99  route:name-pluton 10.46  chapter 5.03  dateline 6.13  allied 6.69  index-word 5.03
+     14.60  route:name-san-agustin 10.46  route:name-neptune-fr 10.46@0.98  route:name-san-justo 10.46  route:name-indomptable 10.46@0.99  chapter 4.97  dateline 6.08  allied 6.25@0.87  index-word 4.96
+     14.70  route:name-heros 10.46  route:name-bucentaure 10.46  chapter 4.96  dateline 6.06  allied 6.19@0.50  index-word 4.96
+     14.80  route:name-santisima-trinidad 10.46  route:name-bucentaure 10.46  route:name-neptune-fr 10.46@0.99  route:name-redoutable 10.46  chapter 5.69  dateline 5.87  index-word 5.61
+     14.90  route:name-santisima-trinidad 10.23  route:name-neptune-fr 10.46  route:name-redoutable 10.46  chapter 7.37  dateline 6.37  index-word 7.37
+     15.00  route:name-santisima-trinidad 9.55  route:name-bucentaure 10.11  route:name-san-justo 10.59@0.99  route:name-pluton 10.48@0.97  chapter 7.33  dateline 6.48  index-word 7.25
+     15.10  route:name-heros 10.11  route:name-santisima-trinidad 9.34  route:name-bucentaure 9.79  chapter 7.60  dateline 5.87  index-word 7.60
+     15.20  route:name-san-agustin 10.23@0.98  route:name-santisima-trinidad 9.34@0.98  route:name-bucentaure 9.65@0.98  chapter 7.73  dateline 6.24  index-word 7.73
+     15.30  route:name-san-agustin 9.98@0.72  route:name-santisima-trinidad 7.93@0.10  chapter 7.09  dateline 6.16  index-word 7.09
+     15.40  chapter 8.33  dateline 5.51  trinidad 5.36@0.38  index-word 6.39
+     15.50  chapter 6.28  dateline 7.42  trinidad 7.57@0.92  index-word 6.28
+     15.60  chapter 6.28  dateline 6.40  trinidad 7.90  index-word 6.28
+     15.70  chapter 6.28  dateline 6.39  trinidad 7.94  index-word 6.28
+     15.80  chapter 6.28  dateline 6.42  trinidad 7.94  index-word 6.28
+     15.90  chapter 6.28  dateline 6.40  trinidad 7.96  index-word 6.28
+     16.00  chapter 6.28  dateline 6.41  trinidad 7.92  index-word 6.28
+     16.10  chapter 6.30  dateline 5.48  trinidad 5.59@0.71  index-word 6.30
+     16.20  route:name-san-agustin 9.32@0.63  chapter 6.87  dateline 6.05  index-word 6.87@0.50
+     16.30  route:name-san-agustin 10.23@0.72  route:name-santisima-trinidad 9.32@0.48  route:name-bucentaure 9.63@0.72  chapter 7.73  dateline 6.18
+     16.40  chapter 7.46  dateline 6.36
+     16.50  chapter 7.19  dateline 5.94
+     16.75  chapter 7.82  dateline 6.18  approach 6.75@0.71
+     17.00  chapter 6.87  dateline 6.40  approach 7.10
+     17.25  chapter 4.96  dateline 6.05  approach 6.00
+     17.50  chapter 4.89  dateline 6.16@0.97  approach 6.56@0.97
+     17.75  chapter 4.73
+     18.00  chapter 4.58
+     17.95  chapter 4.59
+     17.96  chapter 4.58
+     17.97  chapter 4.58
+     17.98  chapter 4.58
+     17.99  chapter 4.58
+     18.00  chapter 4.58  chapter 4.58
+worst per element:
+  chapter                      4.58 at 18.00
+  index-word                   4.77 at 9.60 (opacity 0.74)
+  route:plan-nelson            4.88 at 9.10 (opacity 0.96) "Nelson"
+  route:plan-collingwood       5.03 at 8.85 (opacity 0.28) "Collingwood"
+  route:fleet-british          5.18 at 7.85 (opacity 0.25) "Nelson, 27 sail"
+  route:fleet-combined         5.26 at 7.85 (opacity 0.26) "Villeneuve, 33 sail"
+  trinidad                     5.36 at 15.40 (opacity 0.38)
+  dateline                     5.48 at 16.10
+  allied                       5.63 at 14.40
+  victory                      5.79 at 13.10 (opacity 0.38)
+  approach                     6.00 at 17.25
+  plan                         6.09 at 8.35
+  route:name-san-juan-nepomuceno 6.09 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  british                      6.16 at 11.70 (opacity 0.71)
+  wear                         6.57 at 7.35
+  route:name-achille-fr        6.67 at 13.80 (opacity 0.98) "Achille"
+  route:name-san-ildefonso     7.07 at 13.70 (opacity 0.33) "San Ildefonso"
+  columns                      7.63 at 4.85
+  route:name-algesiras         7.73 at 13.80 (opacity 0.98) "Algésiras"
+  route:name-berwick           7.87 at 13.70 (opacity 0.59) "Berwick"
+  route:name-santisima-trinidad 7.93 at 15.30 (opacity 0.10) "Santísima Trinidad"
+  route:name-victory           8.21 at 13.20 (opacity 0.10) "Victory"
+  route:name-neptune-gb        8.34 at 13.20 (opacity 0.72) "Neptune"
+  dawn                         8.93 at 3.10 (opacity 0.59)
+  route:name-san-agustin       9.32 at 16.20 (opacity 0.63) "San Agustín"
+  route:name-bucentaure        9.63 at 16.30 (opacity 0.72) "Bucentaure"
+  route:name-temeraire         9.87 at 12.00 (opacity 0.99) "Téméraire"
+  route:name-heros             10.11 at 15.10 "Héros"
+  route:name-leviathan         10.25 at 12.00 (opacity 0.98) "Leviathan"
+  route:name-conqueror         10.27 at 11.90 (opacity 0.99) "Conqueror"
+  route:name-britannia         10.36 at 11.80 (opacity 0.98) "Britannia"
+  route:name-defiance          10.39 at 10.10 (opacity 0.97) "Defiance"
+  route:name-dreadnought       10.46 at 10.20 (opacity 0.97) "Dreadnought"
+  route:name-polyphemus        10.46 at 10.20 (opacity 0.98) "Polyphemus"
+  route:name-thunderer         10.46 at 10.20 (opacity 0.97) "Thunderer"
+  route:name-defence           10.46 at 10.20 (opacity 0.99) "Defence"
+  route:name-minotaur          10.46 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-swiftsure-gb      10.46 at 10.30 (opacity 0.98) "Swiftsure"
+  route:name-agamemnon         10.46 at 10.70 (opacity 0.24) "Agamemnon"
+  route:name-orion             10.46 at 10.80 (opacity 0.22) "Orion"
+  route:name-prince            10.46 at 10.80 (opacity 0.99) "Prince"
+  route:name-ajax              10.46 at 10.90 (opacity 0.37) "Ajax"
+  route:name-achille-gb        10.46 at 10.90 "Achille"
+  route:name-revenge           10.46 at 10.90 (opacity 0.99) "Revenge"
+  route:name-bellerophon       10.46 at 11.00 (opacity 0.99) "Bellerophon"
+  route:name-colossus          10.46 at 11.00 "Colossus"
+  route:name-belleisle         10.46 at 11.10 (opacity 0.99) "Belleisle"
+  route:name-mars              10.46 at 11.10 "Mars"
+  route:name-tonnant           10.46 at 11.10 "Tonnant"
+  route:name-royal-sovereign   10.46 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-santa-ana         10.46 at 14.20 (opacity 0.97) "Santa Ana"
+  route:name-argonaute         10.46 at 13.90 (opacity 0.99) "Argonaute"
+  route:name-principe-de-asturias 10.46 at 14.00 "Príncipe de Asturias"
+  route:name-monarca           10.46 at 14.20 (opacity 0.98) "Monarca"
+  route:name-san-leandro       10.46 at 14.30 (opacity 0.97) "San Leandro"
+  route:name-pluton            10.46 at 14.30 (opacity 0.97) "Pluton"
+  route:name-aigle             10.46 at 14.30 (opacity 0.99) "Aigle"
+  route:name-argonauta         10.46 at 14.30 (opacity 0.99) "Argonauta"
+  route:name-san-justo         10.46 at 14.40 (opacity 0.97) "San Justo"
+  route:name-fougueux          10.46 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-neptune-fr        10.46 at 14.60 (opacity 0.98) "Neptune"
+  route:name-indomptable       10.46 at 14.60 (opacity 0.99) "Indomptable"
+  route:name-redoutable        10.46 at 14.80 "Redoutable"
+route labels below 4.5:1: 0 of 203; across a coast: 0
+ships' names below 4.5:1: 0 of 181 (the least 6.09, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 169
+below 4.5:1: 0 of 587
+
+--- 1920x1080@1, card-victory: exit 0, 0 min 13 s
+11.20  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  card:name                    11.91 at 11.20
+  card:rate                    11.91 at 11.20
+  card:lines                   11.91 at 11.20
+  card:battle                  11.91 at 11.20
+  card:storm                   11.91 at 11.20
+  card:after                   11.91 at 11.20
+  card:doubt                   11.91 at 11.20
+  card:close                   11.91 at 11.20
+below 4.5:1: 0 of 8
+
+--- 1920x1080@1, card-santisima-trinidad: exit 0, 0 min 13 s
+14.60  route:name-san-agustin 9.65  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  route:name-san-agustin       9.65 at 14.60 "San Agustín"
+  card:name                    11.91 at 14.60
+  card:rate                    11.91 at 14.60
+  card:lines                   11.91 at 14.60
+  card:battle                  11.91 at 14.60
+  card:storm                   11.91 at 14.60
+  card:doubt                   11.91 at 14.60
+  card:close                   11.91 at 14.60
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.65, the median 9.65); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 8
+
+--- 1920x1080@1, card-aigle: exit 0, 0 min 13 s
+14.30  route:name-san-ildefonso 8.71  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:close 11.91
+worst per element:
+  route:name-san-ildefonso     8.71 at 14.30 "San Ildefonso"
+  card:name                    11.91 at 14.30
+  card:rate                    11.91 at 14.30
+  card:lines                   11.91 at 14.30
+  card:battle                  11.91 at 14.30
+  card:storm                   11.91 at 14.30
+  card:close                   11.91 at 14.30
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 8.71, the median 8.71); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 7
+
+--- 1920x1080@1, card-intrepide: exit 0, 0 min 12 s
+9.50  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:close 11.91
+worst per element:
+  card:name                    11.91 at 9.50
+  card:rate                    11.91 at 9.50
+  card:lines                   11.91 at 9.50
+  card:battle                  11.91 at 9.50
+  card:storm                   11.91 at 9.50
+  card:close                   11.91 at 9.50
+below 4.5:1: 0 of 6
+
+--- 1920x1080@1, index: exit 0, 0 min 25 s
+9.70  chapter 4.89  dateline 6.66  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     10.80  route:name-agamemnon 10.46@0.70  chapter 5.03  dateline 6.07  british 6.76  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     12.60  chapter 7.95  dateline 7.74  victory 7.36  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     14.00  chapter 5.03  dateline 5.97  allied 6.16  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     15.70  chapter 6.28  dateline 6.39  trinidad 7.94  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+worst per element:
+  chapter                      4.89 at 9.70
+  dateline                     5.97 at 14.00
+  allied                       6.16 at 14.00
+  british                      6.76 at 10.80
+  victory                      7.36 at 12.60
+  trinidad                     7.94 at 15.70
+  route:name-agamemnon         10.46 at 10.80 (opacity 0.70) "Agamemnon"
+  index:title                  11.91 at 9.70
+  index:fleet                  11.91 at 9.70
+  index:column                 11.91 at 9.70
+  index:ship                   11.91 at 9.70
+  index:close                  11.91 at 9.70
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 10.46, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 350
+
+--- 2560x1440@1, scene-2: exit 0, 5 min 54 s
+0.0850  route:fleet-british 6.00@0.87  route:fleet-combined 6.17@0.84  chapter 4.93
+    0.0950  route:fleet-british 6.46@0.63  route:fleet-combined 5.16@0.84  chapter 5.54
+    0.1050  chapter 5.60
+    0.1150  chapter 6.35
+    0.1250  chapter 5.17
+    0.1350  chapter 5.28
+    0.1450  chapter 5.14  dateline 11.05@0.26
+    0.1550  chapter 4.98  dateline 11.27  boulogne 11.64@0.20
+    0.1650  chapter 5.79  dateline 10.17  boulogne 10.96
+    0.1750  chapter 5.70  dateline 6.96  boulogne 7.70
+    0.1850  chapter 5.06  dateline 7.45  boulogne 7.82
+    0.1950  chapter 5.13  dateline 7.45  boulogne 7.82
+    0.2050  chapter 5.13  dateline 6.79  boulogne 7.35
+    0.2150  chapter 5.06  dateline 7.48  boulogne 7.85
+    0.2250  chapter 4.98  dateline 7.55  boulogne 7.82@0.92
+    0.2350  chapter 5.00  dateline 10.02
+    0.2450  chapter 7.07  dateline 9.71
+    0.2550  chapter 6.13  dateline 10.92  chase 11.71@0.53
+    0.2650  chapter 5.35  dateline 12.58  chase 11.27
+    0.2750  route:villeneuve 6.57@0.35  chapter 5.12  dateline 11.65  chase 11.96
+    0.2850  route:villeneuve 7.70@0.18  chapter 11.50  dateline 9.33  chase 9.49
+    0.2950  route:orde 9.52@0.93  chapter 11.65  dateline 9.31  chase 9.62
+    0.3050  route:villeneuve 7.35@0.37  route:orde 9.33@0.55  chapter 10.59  dateline 9.31  chase 9.62
+    0.3150  chapter 11.20  dateline 9.58  chase 9.87
+    0.3250  route:villeneuve 8.93@0.93  route:nelson 6.80@0.89  chapter 5.05  dateline 11.84  chase 12.16
+    0.3350  route:villeneuve 10.05@0.68  route:villeneuve 10.17@0.24  route:nelson 8.51@0.41  route:nelson 6.18@0.47  chapter 7.71  dateline 12.23  chase 13.04
+    0.3450  route:villeneuve 10.05@0.92  chapter 5.05  dateline 10.63  chase 8.06
+    0.3550  route:villeneuve 9.88@0.92  chapter 5.06  dateline 6.88  chase 7.83
+    0.3650  route:villeneuve 9.30@0.91  chapter 5.11  dateline 7.14  chase 7.82
+    0.3750  route:villeneuve 8.77@0.89  chapter 5.11  dateline 6.78  chase 7.82
+    0.3850  route:villeneuve 7.68@0.60  chapter 9.62  dateline 6.76  chase 7.58
+    0.3950  route:villeneuve 7.89@0.90  chapter 8.47  dateline 6.81  chase 7.37
+    0.4050  route:villeneuve 8.01@0.90  chapter 8.86  dateline 6.99  chase 7.61
+    0.4150  route:nelson 7.80@0.91  chapter 9.62  dateline 7.12  chase 7.82
+    0.4250  route:villeneuve 6.56@0.86  chapter 8.86  dateline 7.02  chase 7.97
+    0.4350  route:villeneuve 5.34@0.16  route:nelson 5.96@0.83  chapter 9.01  dateline 12.74  chase 8.52
+    0.4450  route:villeneuve 5.26@0.21  route:nelson 5.79@0.33  chapter 5.06  dateline 12.27  chase 8.45
+    0.4550  route:villeneuve 6.05@0.79  chapter 5.11  dateline 11.57  chase 8.23
+    0.4650  route:villeneuve 6.57@0.87  route:nelson 6.68@0.23  chapter 5.06  dateline 11.95  chase 8.26
+    0.4750  route:villeneuve 6.47@0.87  chapter 5.05  dateline 11.32  chase 13.04
+    0.4850  route:villeneuve 6.59@0.59  route:nelson 6.79@0.48  chapter 5.28  dateline 11.97  chase 12.31
+    0.4950  route:villeneuve 6.70@0.89  route:calder 6.79@0.74  chapter 10.41  dateline 9.46  chase 9.86@0.46
+    0.5050  route:villeneuve 6.79@0.89  route:calder 6.88@0.89  chapter 10.37  dateline 9.07
+    0.5150  route:villeneuve 6.66@0.88  route:calder 6.79@0.88  chapter 9.73  dateline 8.92  finisterre 9.33@0.33
+    0.5250  chapter 5.08  dateline 8.48  finisterre 9.05@0.99
+    0.5350  route:villeneuve 6.05@0.85  route:calder 6.47@0.85  chapter 5.10  dateline 8.63  finisterre 9.16
+    0.5450  route:villeneuve 6.25@0.86  route:calder 6.57@0.86  chapter 5.50  dateline 8.64  finisterre 9.18
+    0.5550  route:villeneuve 6.68@0.89  route:calder 6.88@0.89  chapter 9.15  dateline 8.90  finisterre 9.33
+    0.5650  route:villeneuve 6.40@0.36  route:calder 6.71@0.45  chapter 10.85  dateline 9.03  finisterre 9.47
+    0.5750  route:villeneuve 6.70@0.42  chapter 5.20  dateline 9.05  finisterre 9.47
+    0.5850  route:villeneuve 6.47@0.87  route:nelson 5.29@0.44  chapter 5.20  dateline 9.06  finisterre 9.31
+    0.5950  route:villeneuve 6.68@0.88  chapter 8.91  dateline 9.05  finisterre 9.46  (1 fleet labels unseen)
+    0.6050  route:villeneuve 7.01@0.91  chapter 8.78  dateline 8.94  finisterre 9.36
+    0.6150  chapter 7.41  dateline 8.64  finisterre 9.13
+    0.6250  chapter 5.12  dateline 11.05  finisterre 11.65
+    0.6350  chapter 5.13  dateline 12.86  finisterre 12.92
+    0.6450  route:nelson 10.30@0.91  chapter 10.68  dateline 12.31  finisterre 12.61@0.46
+    0.6550  chapter 10.23  dateline 9.28
+    0.6650  route:fleet-british 6.87@0.44  route:fleet-combined 5.41@0.44  chapter 8.72  dateline 8.76
+    0.6750  route:fleet-british 6.31@0.83  route:fleet-combined 4.98@0.81  chapter 6.45  dateline 8.47  cadiz 9.15@0.33
+    0.6850  route:fleet-british 5.96@0.79  route:fleet-combined 4.84@0.73  chapter 5.12  dateline 8.70  cadiz 9.40@0.99
+    0.6950  route:fleet-british 5.69@0.78  route:fleet-combined 5.21@0.77  chapter 5.33  dateline 9.82  cadiz 10.31
+    0.7050  route:fleet-combined 5.76@0.63  chapter 6.33  dateline 9.66  cadiz 9.97
+    0.7150  route:fleet-combined 8.46@0.96  chapter 5.49  dateline 14.45  cadiz 14.55
+    0.7250  route:fleet-combined 6.12@0.79  chapter 10.43  dateline 8.73  cadiz 8.98
+    0.7350  chapter 10.43  dateline 8.59  cadiz 8.84
+    0.7450  chapter 10.43  dateline 8.59  cadiz 8.84
+    0.7550  route:fleet-combined 6.07@0.93  chapter 11.09  dateline 14.44  cadiz 14.57
+    0.7650  route:fleet-combined 5.89@0.96  chapter 11.38  dateline 9.10  cadiz 9.23
+    0.7750  route:fleet-combined 5.18@0.35  chapter 9.99  dateline 10.16  cadiz 9.89
+    0.7850  chapter 10.07  dateline 10.27  cadiz 10.61
+    0.7950  route:fleet-british 7.88@0.93  chapter 8.47  dateline 10.62  cadiz 10.93
+    0.8050  route:fleet-british 8.59@0.43  route:fleet-british 8.69@0.50  chapter 11.41  dateline 10.92  cadiz 11.10
+    0.8150  chapter 11.27  dateline 10.92  cadiz 11.10@0.46
+    0.8250  chapter 11.26  dateline 10.92
+    0.8350  chapter 11.29  dateline 10.92
+    0.8450  chapter 6.98  dateline 12.93
+    0.8550  chapter 13.76  dateline 13.16
+    0.8650  chapter 12.79  dateline 9.91  night 9.91@0.53
+    0.8750  chapter 10.55  dateline 10.09  night 10.06
+    0.8850  chapter 9.91  dateline 10.04  night 10.06
+    0.8950  chapter 7.73  dateline 9.72  night 10.03
+    0.9050  chapter 13.48  dateline 14.54  night 10.06
+    0.9150  route:fleet-british 6.63@0.45  route:fleet-combined 6.63@0.24  chapter 7.71  dateline 10.18  night 9.92
+    0.9250  route:fleet-british 6.62@0.23  route:fleet-british 6.05@0.66  route:fleet-combined 5.73@0.89  chapter 7.74  dateline 9.62  night 10.22
+    0.9350  route:fleet-british 6.56@0.88  route:fleet-combined 5.45@0.29  route:fleet-combined 6.41@0.59  chapter 13.76  dateline 13.68  night 10.48
+    0.9450  route:fleet-british 6.77@0.92  route:fleet-combined 6.51@0.90  chapter 12.54  dateline 13.98  night 13.97
+    0.9550  route:fleet-british 6.98@0.92  route:fleet-combined 6.12@0.85  chapter 7.04  dateline 12.90  night 13.07
+    0.9650  route:fleet-british 7.04@0.94  route:fleet-combined 5.29@0.72  chapter 6.93  dateline 11.65  night 11.84
+    0.9750  route:fleet-british 6.79@0.08  route:fleet-combined 4.47@0.29  chapter 6.19  dateline 10.45  night 10.77@0.97
+    0.9850  chapter 5.30  dateline 9.72  night 10.06@0.42
+    0.9950  chapter 4.95  dateline 9.46
+    1.0000  chapter 4.95  dateline 9.46
+dive:0.000  chapter 5.07  dateline 7.48  boulogne 7.82
+dive:0.050  chapter 5.13  dateline 7.48  boulogne 7.82
+dive:0.100  chapter 5.29  dateline 7.48  boulogne 7.84
+dive:0.150  chapter 5.63  dateline 7.47  boulogne 7.94
+dive:0.200  chapter 6.04  dateline 7.56  boulogne 8.09
+dive:0.250  chapter 6.46  dateline 7.91  boulogne 8.31
+dive:0.300  chapter 6.47  dateline 7.93  boulogne 8.08
+dive:0.350  chapter 6.71  dateline 7.36  boulogne 7.73
+dive:0.400  chapter 8.28  dateline 6.77  boulogne 7.58
+dive:0.450  (no text shows)
+dive:0.500  (no text shows)
+dive:0.550  (no text shows)
+dive:0.600  (no text shows)
+dive:0.650  (no text shows)
+dive:0.700  (no text shows)
+dive:0.750  (no text shows)
+dive:0.800  (no text shows)
+dive:0.850  (no text shows)
+dive:0.900  (no text shows)
+dive:0.950  chapter 6.73@0.64  dateline 8.68@0.64  boulogne 8.80@0.64
+dive:1.000  chapter 6.81  dateline 9.29  boulogne 10.50
+hold:0.000  chapter 6.81  dateline 9.28  boulogne 10.50
+hold:0.250  chapter 7.02  dateline 9.62  boulogne 10.64
+hold:0.500  chapter 8.50  dateline 10.49  boulogne 11.43
+hold:0.750  chapter 9.66  dateline 10.97  boulogne 12.29
+hold:1.000  chapter 9.83  dateline 11.10  boulogne 12.37
+rise:0.000  chapter 9.83  dateline 11.10  boulogne 12.26
+rise:0.050  chapter 9.68@0.64  dateline 9.79@0.64  boulogne 10.75@0.64
+rise:0.100  (no text shows)
+rise:0.150  (no text shows)
+rise:0.200  (no text shows)
+rise:0.250  (no text shows)
+rise:0.300  (no text shows)
+rise:0.350  (no text shows)
+rise:0.400  (no text shows)
+rise:0.450  (no text shows)
+rise:0.500  (no text shows)
+rise:0.550  (no text shows)
+rise:0.600  chapter 8.28  dateline 6.77  boulogne 7.58
+rise:0.650  chapter 6.71  dateline 7.36  boulogne 7.73
+rise:0.700  chapter 6.47  dateline 7.93  boulogne 8.08
+rise:0.750  chapter 6.46  dateline 7.91  boulogne 8.31
+rise:0.800  chapter 6.04  dateline 7.56  boulogne 8.09
+rise:0.850  chapter 5.63  dateline 7.47  boulogne 7.94
+rise:0.900  chapter 5.29  dateline 7.48  boulogne 7.84
+rise:0.950  chapter 5.13  dateline 7.48  boulogne 7.82
+rise:1.000  chapter 5.07  dateline 7.48  boulogne 7.82
+worst per element:
+  route:fleet-combined         4.47 at 0.9750 (opacity 0.29) "Villeneuve, 33 sail"
+  chapter                      4.93 at 0.0850
+  route:villeneuve             5.26 at 0.4450 (opacity 0.21) "Villeneuve, 20 sail"
+  route:nelson                 5.29 at 0.5850 (opacity 0.44) "Nelson, 11 sail"
+  route:fleet-british          5.69 at 0.6950 (opacity 0.78) "Nelson, 27 sail"
+  route:calder                 6.47 at 0.5350 (opacity 0.85) "Calder, 15 sail"
+  dateline                     6.76 at 0.3850
+  boulogne                     7.35 at 0.2050
+  chase                        7.37 at 0.3950
+  cadiz                        8.84 at 0.7350
+  finisterre                   9.05 at 0.5250 (opacity 0.99)
+  route:orde                   9.33 at 0.3050 (opacity 0.55) "Orde, 6 sail"
+  night                        9.91 at 0.8650 (opacity 0.53)
+route labels below 4.5:1: 1 of 87; across a coast: 1
+in the interlude, below 4.5:1: 0 of 81
+below 4.5:1: 1 of 423
+
+--- 2560x1440@1, scene-3: exit 0, 5 min 19 s
+0.10  dateline 9.47
+      0.35  chapter 4.95@0.32  dateline 9.47
+      0.60  chapter 4.95  dateline 9.47
+      0.85  chapter 4.85  dateline 9.60
+      1.10  chapter 4.98  dateline 9.74  dawn 10.04@0.50
+      1.35  chapter 5.19  dateline 9.78  dawn 10.06
+      1.60  chapter 5.57  dateline 9.87  dawn 10.06
+      1.85  chapter 5.77  dateline 9.73  dawn 10.04
+      2.10  chapter 6.02  dateline 9.64  dawn 9.89
+      2.35  chapter 6.23  dateline 9.49  dawn 9.77
+      2.60  chapter 6.09  dateline 9.43  dawn 9.60
+      2.85  chapter 6.27  dateline 9.70  dawn 10.19
+      3.10  chapter 7.16  dateline 9.59  dawn 10.17@0.59
+      3.35  chapter 7.06  dateline 9.60
+      3.60  chapter 6.93  dateline 7.92  columns 8.95@0.97
+      3.85  chapter 6.74  dateline 9.00  columns 9.72
+      4.10  chapter 6.59  dateline 9.19  columns 9.75
+      4.35  chapter 6.39  dateline 8.62  columns 9.17
+      4.60  chapter 6.20  dateline 9.44  columns 9.88
+      4.85  chapter 5.95  dateline 8.63  columns 9.32
+      5.10  chapter 5.77  dateline 9.47  columns 9.19
+      5.35  chapter 5.90  dateline 9.09  columns 8.88@0.26
+      5.60  chapter 5.90  dateline 8.67
+      5.85  chapter 5.27  dateline 8.40  wear 8.82@0.50
+      6.10  chapter 4.93  dateline 8.21  wear 8.70
+      6.35  chapter 4.86  dateline 8.21  wear 8.32
+      6.60  chapter 4.82  dateline 7.97  wear 8.19
+      6.85  chapter 4.83  dateline 7.75  wear 7.97
+      7.10  chapter 4.83  dateline 7.62  wear 7.76
+      7.35  chapter 4.77  dateline 7.52  wear 7.73
+      7.60  chapter 9.16  dateline 7.62  wear 7.75@0.26
+      7.85  route:fleet-british 5.18@0.25  route:fleet-combined 5.26@0.26  chapter 8.87  dateline 7.61
+      8.10  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50
+      8.35  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.50  plan 6.10
+      8.60  route:fleet-british 5.24@0.31  route:fleet-combined 5.26@0.98  chapter 8.87  dateline 7.51  plan 6.10
+      8.85  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.28  chapter 8.87  dateline 7.51  plan 6.11
+      9.10  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.87  dateline 7.51  plan 6.11
+      9.35  route:fleet-combined 5.26@0.91  route:plan-collingwood 5.02@0.97  route:plan-nelson 4.87@0.96  chapter 8.74  dateline 7.52  plan 6.11@0.59
+      9.40  route:fleet-combined 5.26@0.73  route:plan-collingwood 5.02@0.97  route:plan-nelson 4.87@0.96  chapter 8.71  dateline 7.52  plan 6.11@0.31
+      9.50  route:fleet-combined 5.26@0.26  route:plan-collingwood 5.11@0.48  route:plan-nelson 4.88@0.48  chapter 8.30  dateline 7.52
+      9.60  chapter 6.48  dateline 7.51  index-word 4.77@0.74
+      9.70  chapter 4.89  dateline 7.38  index-word 4.89
+      9.80  chapter 5.43  dateline 7.19  index-word 5.43
+      9.90  chapter 6.01  dateline 7.08  index-word 6.01
+     10.00  route:name-dreadnought 5.73@0.60  route:name-defiance 5.33@0.95  chapter 6.33  dateline 6.96  index-word 6.33
+     10.10  route:name-dreadnought 10.49@0.96  route:name-defiance 7.59@0.97  route:name-thunderer 10.79@0.96  chapter 6.24  dateline 7.07  british 7.72@0.31  index-word 6.22
+     10.20  route:name-dreadnought 10.51@0.97  route:name-polyphemus 10.57@0.98  route:name-defiance 10.51@0.99  route:name-thunderer 10.51@0.97  route:name-defence 10.58@0.99  chapter 5.87  dateline 7.07  british 7.49@0.81  index-word 5.87
+     10.30  route:name-agamemnon 10.51@0.17  route:name-minotaur 10.51@0.97  route:name-dreadnought 10.51@0.98  route:name-polyphemus 10.58@0.99  route:name-swiftsure-gb 10.51@0.98  route:name-defiance 10.48  route:name-thunderer 10.51@0.98  route:name-defence 10.58  chapter 5.37  dateline 6.83  british 7.73  index-word 5.37
+     10.40  route:name-agamemnon 10.51@0.96  route:name-minotaur 10.51@0.98  route:name-dreadnought 10.51@0.99  route:name-polyphemus 10.58@0.99  route:name-swiftsure-gb 10.51@0.99  route:name-defiance 10.51  route:name-thunderer 10.51@0.98  chapter 5.05  dateline 7.28  british 7.75  index-word 5.05
+     10.50  route:name-agamemnon 10.51@0.96  route:name-dreadnought 10.51@0.99  route:name-polyphemus 10.58  route:name-swiftsure-gb 10.51@0.99  chapter 4.97  dateline 7.04  british 7.72  index-word 4.97
+     10.60  route:name-britannia 10.51@0.86  route:name-dreadnought 10.51  route:name-polyphemus 10.51  route:name-thunderer 10.51  route:name-prince 10.51@0.98  chapter 5.03  dateline 6.94  british 7.59  index-word 5.03
+     10.70  route:name-britannia 10.58@0.94  route:name-ajax 10.51@0.95  route:name-orion 10.51@0.96  route:name-agamemnon 10.51@0.97  route:name-dreadnought 10.57  route:name-thunderer 10.51  chapter 5.03  dateline 7.07  british 7.38  index-word 5.03
+     10.80  route:name-leviathan 10.51@0.64  route:name-britannia 10.51@0.95  route:name-ajax 10.51@0.96  route:name-orion 10.51@0.96  route:name-agamemnon 10.58@0.97  route:name-prince 10.51@0.99  chapter 5.03  dateline 6.86  british 7.72  index-word 5.03
+     10.90  route:name-temeraire 10.51@0.89  route:name-neptune-gb 10.58@0.88  route:name-leviathan 10.51@0.95  route:name-britannia 10.51@0.96  route:name-ajax 10.48@0.96  route:name-orion 10.51@0.97  route:name-achille-gb 10.48  route:name-revenge 10.58@0.99  chapter 5.03  dateline 7.37  british 7.62  index-word 5.03
+     11.00  route:name-temeraire 10.51@0.95  route:name-neptune-gb 10.51@0.94  route:name-conqueror 10.51@0.95  route:name-ajax 10.51@0.97  route:name-orion 10.51@0.97  route:name-tonnant 10.51@0.99  route:name-bellerophon 10.58@0.99  route:name-colossus 10.51  route:name-achille-gb 10.51  route:name-revenge 10.51@0.96  chapter 5.05  dateline 7.05  british 7.63  index-word 5.05
+     11.10  route:name-neptune-gb 10.51@0.95  route:name-conqueror 10.51@0.96  route:name-leviathan 10.51@0.96  route:name-britannia 10.51@0.97  route:name-belleisle 10.57@0.99  route:name-mars 10.51  route:name-tonnant 10.51  route:name-bellerophon 10.51@0.78  route:name-colossus 10.48  chapter 5.03  dateline 6.97  british 7.62  index-word 5.03
+     11.20  route:name-temeraire 10.51@0.96  route:name-britannia 10.57@0.97  route:name-royal-sovereign 10.51@0.99  route:name-belleisle 10.51@0.99  route:name-mars 10.48  route:name-tonnant 10.51  chapter 5.03  dateline 7.07  british 7.38  index-word 5.03
+     11.30  route:name-neptune-gb 10.58@0.97  route:name-conqueror 10.51@0.97  route:name-leviathan 10.51@0.97  route:name-britannia 10.51@0.97  route:name-ajax 10.58@0.96  route:name-royal-sovereign 10.51  route:name-belleisle 10.51  chapter 4.97  dateline 7.38  british 7.38  index-word 4.96
+     11.40  route:name-victory 10.51@0.97  route:name-temeraire 10.51@0.97  route:name-neptune-gb 10.51@0.97  route:name-conqueror 10.48@0.97  route:name-britannia 10.51@0.96  route:name-ajax 10.51@0.96  route:name-orion 10.51@0.96  route:name-belleisle 10.58  chapter 5.03  dateline 6.84  british 7.22  index-word 5.03
+     11.50  route:name-victory 10.58@0.97  route:name-temeraire 10.51@0.98  route:name-conqueror 10.48@0.97  route:name-leviathan 10.51@0.97  route:name-britannia 10.51@0.96  route:name-royal-sovereign 10.57  route:name-belleisle 10.60  chapter 5.03  dateline 7.17  british 7.59  index-word 5.03
+     11.60  route:name-victory 10.58@0.98  route:name-temeraire 10.51@0.98  route:name-conqueror 10.51@0.98  route:name-leviathan 10.51@0.98  route:name-britannia 10.51@0.97  route:name-ajax 10.57@0.96  route:name-orion 10.51@0.96  chapter 5.03  dateline 7.26  british 7.40@0.97  index-word 5.03
+     11.70  route:name-victory 10.58@0.99  route:name-temeraire 10.51@0.69  route:name-conqueror 10.51@0.99  route:name-leviathan 10.51@0.99  route:name-britannia 10.51@0.98  route:name-ajax 10.58@0.97  route:name-orion 10.51@0.96  chapter 5.03  dateline 6.54  british 7.21@0.71  index-word 5.03
+     11.80  route:name-victory 10.36  route:name-conqueror 10.48@0.99  route:name-leviathan 10.48@0.99  route:name-britannia 10.48@0.98  chapter 4.96  dateline 7.35  british 7.84@0.26  index-word 4.96
+     11.90  route:name-victory 10.11  route:name-temeraire 10.11  route:name-conqueror 10.36@0.99  route:name-leviathan 10.36@0.99  chapter 5.04  dateline 7.50  index-word 5.04
+     12.00  route:name-victory 9.78@0.99  route:name-temeraire 9.98@0.99  route:name-neptune-gb 10.10@0.99  route:name-leviathan 10.36@0.98  route:name-britannia 10.36@0.97  chapter 6.54  dateline 6.71  index-word 6.52
+     12.10  route:name-victory 8.71@0.53  route:name-neptune-gb 9.67@0.79  chapter 7.22  dateline 6.83  index-word 7.22
+     12.20  chapter 6.52  dateline 6.32  index-word 6.52
+     12.30  chapter 7.95  dateline 6.80  victory 7.07@0.71  index-word 6.28
+     12.40  chapter 7.95  dateline 7.98  victory 7.09  index-word 6.26
+     12.50  chapter 7.95  dateline 7.89  victory 7.04  index-word 6.26
+     12.60  chapter 7.95  dateline 7.89  victory 7.04  index-word 6.26
+     12.70  chapter 7.95  dateline 7.85  victory 7.01  index-word 6.26
+     12.80  chapter 7.95  dateline 7.76  victory 6.99  index-word 6.26
+     12.90  chapter 7.95  dateline 7.73  victory 6.95  index-word 6.26
+     13.00  chapter 7.71  dateline 7.27  victory 7.05@0.92  index-word 6.28
+     13.10  chapter 5.99  dateline 6.69  victory 7.00@0.38  index-word 6.39
+     13.20  route:name-victory 8.30@0.10  route:name-neptune-gb 9.54@0.72  chapter 7.09  dateline 6.51  index-word 7.09
+     13.30  route:name-victory 9.78@0.98  route:name-temeraire 9.98@0.98  route:name-neptune-gb 10.11@0.98  route:name-leviathan 10.36@0.98  route:name-britannia 10.36@0.97  chapter 7.60  dateline 7.03  index-word 7.60
+     13.40  chapter 11.87  dateline 7.63  index-word 11.73
+     13.50  route:name-rayo 10.58@0.64  route:name-santisima-trinidad 10.51@0.10  route:name-santa-ana 10.51@0.93  chapter 7.35  dateline 7.61  index-word 7.35
+     13.60  route:name-santa-ana 10.60@0.94  route:name-monarca 10.70@0.63  route:name-algesiras 10.72@0.95  route:name-bahama 10.70@0.13  route:name-san-ildefonso 10.62@0.95  chapter 6.02  dateline 7.35  allied 7.60@0.50  index-word 6.02
+     13.70  route:name-san-leandro 8.19@0.55  route:name-santa-ana 8.44@0.95  route:name-monarca 7.66@0.96  route:name-algesiras 6.17@0.97  route:name-bahama 7.48@0.96  route:name-san-ildefonso 5.92@0.97  route:name-achille-fr 5.74@0.97  route:name-berwick 6.40@0.97  route:name-san-juan-nepomuceno 5.49@0.97  chapter 4.88  dateline 7.27  allied 7.36@0.87  index-word 4.88
+     13.80  route:name-san-leandro 10.72@0.79  route:name-santa-ana 10.79@0.96  route:name-monarca 8.94@0.97  route:name-pluton 10.79@0.95  route:name-algesiras 6.17@0.98  route:name-san-ildefonso 6.24@0.98  route:name-achille-fr 5.73@0.98  route:name-san-juan-nepomuceno 5.14@0.99  chapter 4.80  dateline 7.07  allied 7.71  index-word 4.80
+     13.90  route:name-santa-ana 10.51@0.95  route:name-monarca 10.51@0.97  route:name-argonaute 10.70@0.99  route:name-san-ildefonso 10.58@0.98  route:name-achille-fr 8.88@0.99  route:name-berwick 8.91@0.99  route:name-san-juan-nepomuceno 8.06@0.99  chapter 4.96  dateline 6.95  allied 7.49  index-word 4.96
+     14.00  route:name-algesiras 10.51@0.98  route:name-achille-fr 10.48@0.99  route:name-principe-de-asturias 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.58@0.99  chapter 5.03  dateline 6.71  allied 7.18  index-word 5.03
+     14.10  route:name-san-leandro 10.51@0.34  route:name-algesiras 10.51@0.99  route:name-achille-fr 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.51  chapter 5.03  dateline 6.97  allied 7.62  index-word 5.03
+     14.20  route:name-san-leandro 10.51@0.95  route:name-santa-ana 10.51@0.97  route:name-monarca 10.51@0.98  route:name-algesiras 10.51@0.99  route:name-argonaute 10.48  route:name-san-ildefonso 10.51@0.99  route:name-achille-fr 10.51  route:name-san-juan-nepomuceno 10.51  chapter 5.03  dateline 6.71  allied 7.17  index-word 5.03
+     14.30  route:name-san-leandro 10.51@0.97  route:name-san-justo 10.51@0.96  route:name-santa-ana 10.51@0.98  route:name-monarca 10.51@0.99  route:name-pluton 10.51@0.97  route:name-algesiras 10.51  route:name-aigle 10.58@0.99  route:name-swiftsure-fr 10.58  route:name-argonauta 10.51@0.99  route:name-san-ildefonso 10.48  chapter 5.03  dateline 6.69  allied 7.17  index-word 5.03
+     14.40  route:name-neptune-fr 10.51@0.92  route:name-san-leandro 10.51@0.98  route:name-san-justo 10.51@0.97  route:name-santa-ana 10.48@0.99  route:name-monarca 10.51  route:name-pluton 10.51@0.99  chapter 5.03  dateline 6.52  allied 6.71  index-word 5.03
+     14.50  route:name-neptune-fr 10.58@0.96  route:name-san-leandro 10.51  route:name-san-justo 10.51@0.99  route:name-santa-ana 10.51  route:name-fougueux 10.51@0.99  route:name-pluton 10.51  chapter 5.03  dateline 6.82  allied 7.49  index-word 5.03
+     14.60  route:name-san-agustin 10.51  route:name-neptune-fr 10.58@0.98  route:name-san-justo 10.51  route:name-indomptable 10.48@0.99  chapter 5.03  dateline 7.17  allied 7.63@0.87  index-word 4.97
+     14.70  route:name-santisima-trinidad 10.51  route:name-bucentaure 10.51  route:name-neptune-fr 10.58@0.99  chapter 4.96  dateline 6.97  allied 7.40@0.50  index-word 4.96
+     14.80  route:name-santisima-trinidad 10.51  route:name-bucentaure 10.51  route:name-neptune-fr 10.51@0.99  route:name-redoutable 10.51  chapter 5.69  dateline 6.85  index-word 5.69
+     14.90  route:name-santisima-trinidad 10.27  route:name-neptune-fr 10.58  chapter 7.37  dateline 7.39  index-word 7.37
+     15.00  route:name-santisima-trinidad 9.66  route:name-bucentaure 10.23  route:name-san-justo 10.69@0.99  route:name-pluton 10.58@0.97  chapter 7.33  dateline 7.19  index-word 7.33
+     15.10  route:name-heros 10.23  route:name-santisima-trinidad 9.43  route:name-bucentaure 9.88  chapter 7.71  dateline 6.69  index-word 7.60
+     15.20  route:name-san-agustin 10.27@0.98  route:name-santisima-trinidad 9.45@0.98  route:name-bucentaure 9.76@0.98  chapter 7.73  dateline 7.05  index-word 7.73
+     15.30  route:name-san-agustin 10.03@0.72  route:name-santisima-trinidad 8.01@0.10  chapter 7.09  dateline 6.95  index-word 7.09
+     15.40  chapter 8.33  dateline 6.31  trinidad 6.48@0.38  index-word 6.41
+     15.50  chapter 6.28  dateline 8.11  trinidad 7.93@0.92  index-word 6.28
+     15.60  chapter 6.28  dateline 6.85  trinidad 8.07  index-word 6.28
+     15.70  chapter 6.28  dateline 6.85  trinidad 8.09  index-word 6.28
+     15.80  chapter 6.28  dateline 6.84  trinidad 8.19  index-word 6.28
+     15.90  chapter 6.28  dateline 6.85  trinidad 8.14  index-word 6.28
+     16.00  chapter 6.28  dateline 6.84  trinidad 8.18  index-word 6.28
+     16.10  chapter 6.30  dateline 6.14  trinidad 6.42@0.71  index-word 6.30
+     16.20  route:name-san-agustin 9.91@0.63  route:name-argonauta 10.48@0.59  chapter 6.95  dateline 6.83  index-word 6.95@0.50
+     16.30  route:name-san-agustin 10.27@0.72  route:name-santisima-trinidad 9.43@0.48  route:name-bucentaure 9.67@0.72  chapter 7.73  dateline 6.96
+     16.40  chapter 7.46  dateline 6.29
+     16.50  chapter 7.22  dateline 6.51
+     16.75  chapter 7.84  dateline 6.91  approach 7.36@0.71
+     17.00  chapter 6.89  dateline 7.14  approach 7.83
+     17.25  chapter 4.96  dateline 6.66  approach 7.15
+     17.50  chapter 4.89  dateline 6.95@0.97  approach 7.41@0.97
+     17.75  chapter 4.74
+     18.00  chapter 4.58
+     17.95  chapter 4.64
+     17.96  chapter 4.64
+     17.97  chapter 4.59
+     17.98  chapter 4.59
+     17.99  chapter 4.59
+     18.00  chapter 4.58  chapter 4.58
+worst per element:
+  chapter                      4.58 at 18.00
+  index-word                   4.77 at 9.60 (opacity 0.74)
+  route:plan-nelson            4.87 at 9.35 (opacity 0.96) "Nelson"
+  route:plan-collingwood       5.02 at 9.35 (opacity 0.97) "Collingwood"
+  route:name-san-juan-nepomuceno 5.14 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  route:fleet-british          5.18 at 7.85 (opacity 0.25) "Nelson, 27 sail"
+  route:fleet-combined         5.26 at 7.85 (opacity 0.26) "Villeneuve, 33 sail"
+  route:name-defiance          5.33 at 10.00 (opacity 0.95) "Defiance"
+  route:name-achille-fr        5.73 at 13.80 (opacity 0.98) "Achille"
+  route:name-dreadnought       5.73 at 10.00 (opacity 0.60) "Dreadnought"
+  route:name-san-ildefonso     5.92 at 13.70 (opacity 0.97) "San Ildefonso"
+  plan                         6.10 at 8.35
+  dateline                     6.14 at 16.10
+  route:name-algesiras         6.17 at 13.70 (opacity 0.97) "Algésiras"
+  route:name-berwick           6.40 at 13.70 (opacity 0.97) "Berwick"
+  trinidad                     6.42 at 16.10 (opacity 0.71)
+  allied                       6.71 at 14.40
+  victory                      6.95 at 12.90
+  approach                     7.15 at 17.25
+  british                      7.21 at 11.70 (opacity 0.71)
+  route:name-bahama            7.48 at 13.70 (opacity 0.96) "Bahama"
+  route:name-monarca           7.66 at 13.70 (opacity 0.96) "Monarca"
+  wear                         7.73 at 7.35
+  route:name-santisima-trinidad 8.01 at 15.30 (opacity 0.10) "Santísima Trinidad"
+  route:name-san-leandro       8.19 at 13.70 (opacity 0.55) "San Leandro"
+  route:name-victory           8.30 at 13.20 (opacity 0.10) "Victory"
+  route:name-santa-ana         8.44 at 13.70 (opacity 0.95) "Santa Ana"
+  columns                      8.88 at 5.35 (opacity 0.26)
+  route:name-neptune-gb        9.54 at 13.20 (opacity 0.72) "Neptune"
+  dawn                         9.60 at 2.60
+  route:name-bucentaure        9.67 at 16.30 (opacity 0.72) "Bucentaure"
+  route:name-san-agustin       9.91 at 16.20 (opacity 0.63) "San Agustín"
+  route:name-temeraire         9.98 at 12.00 (opacity 0.99) "Téméraire"
+  route:name-heros             10.23 at 15.10 "Héros"
+  route:name-britannia         10.36 at 12.00 (opacity 0.97) "Britannia"
+  route:name-leviathan         10.36 at 11.90 (opacity 0.99) "Leviathan"
+  route:name-conqueror         10.36 at 11.90 (opacity 0.99) "Conqueror"
+  route:name-ajax              10.48 at 10.90 (opacity 0.96) "Ajax"
+  route:name-achille-gb        10.48 at 10.90 "Achille"
+  route:name-colossus          10.48 at 11.10 "Colossus"
+  route:name-mars              10.48 at 11.20 "Mars"
+  route:name-argonaute         10.48 at 14.20 "Argonaute"
+  route:name-argonauta         10.48 at 16.20 (opacity 0.59) "Argonauta"
+  route:name-indomptable       10.48 at 14.60 (opacity 0.99) "Indomptable"
+  route:name-thunderer         10.51 at 10.20 (opacity 0.97) "Thunderer"
+  route:name-polyphemus        10.51 at 10.60 "Polyphemus"
+  route:name-agamemnon         10.51 at 10.30 (opacity 0.17) "Agamemnon"
+  route:name-minotaur          10.51 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-swiftsure-gb      10.51 at 10.30 (opacity 0.98) "Swiftsure"
+  route:name-prince            10.51 at 10.60 (opacity 0.98) "Prince"
+  route:name-orion             10.51 at 10.70 (opacity 0.96) "Orion"
+  route:name-revenge           10.51 at 11.00 (opacity 0.96) "Revenge"
+  route:name-tonnant           10.51 at 11.00 (opacity 0.99) "Tonnant"
+  route:name-bellerophon       10.51 at 11.10 (opacity 0.78) "Bellerophon"
+  route:name-belleisle         10.51 at 11.20 (opacity 0.99) "Belleisle"
+  route:name-royal-sovereign   10.51 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-pluton            10.51 at 14.30 (opacity 0.97) "Pluton"
+  route:name-principe-de-asturias 10.51 at 14.00 "Príncipe de Asturias"
+  route:name-san-justo         10.51 at 14.30 (opacity 0.96) "San Justo"
+  route:name-neptune-fr        10.51 at 14.40 (opacity 0.92) "Neptune"
+  route:name-fougueux          10.51 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-redoutable        10.51 at 14.80 "Redoutable"
+  route:name-defence           10.58 at 10.20 (opacity 0.99) "Defence"
+  route:name-rayo              10.58 at 13.50 (opacity 0.64) "Rayo"
+  route:name-aigle             10.58 at 14.30 (opacity 0.99) "Aigle"
+  route:name-swiftsure-fr      10.58 at 14.30 "Swiftsure"
+route labels below 4.5:1: 0 of 261; across a coast: 0
+ships' names below 4.5:1: 0 of 239 (the least 5.14, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 232
+below 4.5:1: 0 of 645
+
+--- 2560x1440@1, card-victory: exit 0, 0 min 13 s
+11.20  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  card:name                    11.91 at 11.20
+  card:rate                    11.91 at 11.20
+  card:lines                   11.91 at 11.20
+  card:battle                  11.91 at 11.20
+  card:storm                   11.91 at 11.20
+  card:after                   11.91 at 11.20
+  card:doubt                   11.91 at 11.20
+  card:close                   11.91 at 11.20
+below 4.5:1: 0 of 8
+
+--- 2560x1440@1, card-santisima-trinidad: exit 0, 0 min 14 s
+14.60  route:name-san-agustin 9.74  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  route:name-san-agustin       9.74 at 14.60 "San Agustín"
+  card:name                    11.91 at 14.60
+  card:rate                    11.91 at 14.60
+  card:lines                   11.91 at 14.60
+  card:battle                  11.91 at 14.60
+  card:storm                   11.91 at 14.60
+  card:doubt                   11.91 at 14.60
+  card:close                   11.91 at 14.60
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 9.74, the median 9.74); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 8
+
+--- 2560x1440@1, card-aigle: exit 0, 0 min 14 s
+14.30  route:name-argonauta 7.29  route:name-san-ildefonso 8.81  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:close 11.91
+worst per element:
+  route:name-argonauta         7.29 at 14.30 "Argonauta"
+  route:name-san-ildefonso     8.81 at 14.30 "San Ildefonso"
+  card:name                    11.91 at 14.30
+  card:rate                    11.91 at 14.30
+  card:lines                   11.91 at 14.30
+  card:battle                  11.91 at 14.30
+  card:storm                   11.91 at 14.30
+  card:close                   11.91 at 14.30
+route labels below 4.5:1: 0 of 2; across a coast: 0
+ships' names below 4.5:1: 0 of 2 (the least 7.29, the median 8.81); readable ones (0.5 or more) below 4.5:1: 0 of 2
+below 4.5:1: 0 of 8
+
+--- 2560x1440@1, card-intrepide: exit 0, 0 min 12 s
+9.50  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:close 11.91
+worst per element:
+  card:name                    11.91 at 9.50
+  card:rate                    11.91 at 9.50
+  card:lines                   11.91 at 9.50
+  card:battle                  11.91 at 9.50
+  card:storm                   11.91 at 9.50
+  card:close                   11.91 at 9.50
+below 4.5:1: 0 of 6
+
+--- 2560x1440@1, index: exit 0, 0 min 27 s
+9.70  chapter 4.89  dateline 7.38  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     10.80  route:name-orion 10.51@0.96  route:name-agamemnon 10.58@0.97  route:name-prince 10.51@0.99  chapter 5.03  dateline 6.86  british 7.72  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     12.60  chapter 7.95  dateline 7.89  victory 7.04  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     14.00  route:name-algesiras 10.51@0.98  route:name-achille-fr 10.48@0.99  route:name-san-juan-nepomuceno 10.58@0.99  chapter 5.03  dateline 6.71  allied 7.18  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     15.70  chapter 6.28  dateline 6.85  trinidad 8.09  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+worst per element:
+  chapter                      4.89 at 9.70
+  dateline                     6.71 at 14.00
+  victory                      7.04 at 12.60
+  allied                       7.18 at 14.00
+  british                      7.72 at 10.80
+  trinidad                     8.09 at 15.70
+  route:name-achille-fr        10.48 at 14.00 (opacity 0.99) "Achille"
+  route:name-orion             10.51 at 10.80 (opacity 0.96) "Orion"
+  route:name-prince            10.51 at 10.80 (opacity 0.99) "Prince"
+  route:name-algesiras         10.51 at 14.00 (opacity 0.98) "Algésiras"
+  route:name-agamemnon         10.58 at 10.80 (opacity 0.97) "Agamemnon"
+  route:name-san-juan-nepomuceno 10.58 at 14.00 (opacity 0.99) "San Juan Nepomuceno"
+  index:title                  11.91 at 9.70
+  index:fleet                  11.91 at 9.70
+  index:column                 11.91 at 9.70
+  index:ship                   11.91 at 9.70
+  index:close                  11.91 at 9.70
+route labels below 4.5:1: 0 of 6; across a coast: 0
+ships' names below 4.5:1: 0 of 6 (the least 10.48, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 6
+below 4.5:1: 0 of 355
+
+--- 3440x1440@1, scene-2: exit 0, 6 min 12 s
+0.0850  route:fleet-british 6.00@0.87  route:fleet-combined 5.08@0.84  chapter 5.23
+    0.0950  route:fleet-british 5.89@0.83  route:fleet-combined 5.16@0.84  chapter 5.54
+    0.1050  chapter 5.49
+    0.1150  chapter 6.02
+    0.1250  chapter 5.10
+    0.1350  chapter 5.13
+    0.1450  chapter 5.07  dateline 10.35@0.26
+    0.1550  chapter 4.98  dateline 7.02  boulogne 7.94@0.20
+    0.1650  chapter 5.70  dateline 8.54  boulogne 10.68
+    0.1750  chapter 5.62  dateline 6.41  boulogne 7.53
+    0.1850  chapter 5.03  dateline 7.32  boulogne 7.70
+    0.1950  chapter 5.13  dateline 7.32  boulogne 7.70
+    0.2050  chapter 5.13  dateline 6.65  boulogne 7.30
+    0.2150  chapter 5.06  dateline 7.32  boulogne 7.79
+    0.2250  chapter 4.98  dateline 7.35  boulogne 7.80@0.92
+    0.2350  chapter 5.00  dateline 9.99
+    0.2450  chapter 6.92  dateline 7.08
+    0.2550  chapter 6.10  dateline 10.59  chase 11.40@0.53
+    0.2650  chapter 6.59  dateline 12.45  chase 12.78
+    0.2750  route:villeneuve 6.57@0.35  chapter 10.24  dateline 11.49  chase 11.82
+    0.2850  route:villeneuve 7.70@0.18  chapter 11.34  dateline 9.18  chase 9.48
+    0.2950  route:orde 9.52@0.93  chapter 11.46  dateline 9.08  chase 9.48
+    0.3050  route:villeneuve 7.35@0.37  route:orde 9.33@0.55  chapter 11.17  dateline 9.06  chase 9.48
+    0.3150  chapter 5.05  dateline 9.34  chase 9.78
+    0.3250  route:villeneuve 8.27@0.93  route:nelson 6.80@0.89  chapter 5.05  dateline 5.10  chase 6.49
+    0.3350  route:villeneuve 9.04@0.43  route:villeneuve 9.03@0.49  route:nelson 8.51@0.41  route:nelson 6.18@0.47  chapter 5.11  dateline 6.94  chase 7.95
+    0.3450  route:villeneuve 8.80@0.92  chapter 7.30  dateline 12.27  chase 7.70
+    0.3550  route:villeneuve 8.80@0.92  chapter 6.22  dateline 11.10  chase 7.01
+    0.3650  route:villeneuve 8.36@0.91  chapter 5.12  dateline 7.07  chase 7.11
+    0.3750  route:villeneuve 7.88@0.89  chapter 5.17  dateline 6.66  chase 6.91
+    0.3850  route:villeneuve 7.09@0.54  chapter 8.07  dateline 7.10  chase 7.13
+    0.3950  route:villeneuve 7.13@0.90  chapter 5.05  dateline 7.02  chase 7.23
+    0.4050  route:villeneuve 7.31@0.90  chapter 5.05  dateline 7.02  chase 7.44
+    0.4150  route:nelson 7.12@0.91  chapter 5.05  dateline 6.98  chase 7.55
+    0.4250  route:villeneuve 6.56@0.86  chapter 5.05  dateline 6.85  chase 7.61
+    0.4350  route:villeneuve 5.34@0.16  route:nelson 5.96@0.83  chapter 8.25  dateline 6.91  chase 7.78
+    0.4450  route:villeneuve 5.26@0.21  route:nelson 5.88@0.33  chapter 5.12  dateline 6.91  chase 7.82
+    0.4550  route:villeneuve 6.05@0.79  chapter 5.12  dateline 7.23  chase 7.73
+    0.4650  route:villeneuve 6.57@0.87  route:nelson 6.68@0.35  chapter 6.95  dateline 12.26  chase 7.81
+    0.4750  route:villeneuve 6.47@0.87  chapter 5.11  dateline 10.94  chase 12.77
+    0.4850  route:villeneuve 6.59@0.59  route:nelson 6.79@0.48  chapter 5.06  dateline 11.81  chase 12.13
+    0.4950  route:villeneuve 6.79@0.89  route:calder 6.88@0.74  chapter 5.80  dateline 9.30  chase 9.60@0.46
+    0.5050  route:villeneuve 6.79@0.89  route:calder 6.88@0.89  chapter 9.92  dateline 8.92
+    0.5150  route:villeneuve 6.66@0.88  route:calder 6.79@0.88  chapter 9.27  dateline 8.75  finisterre 9.07@0.33
+    0.5250  chapter 4.93  dateline 8.21  finisterre 8.79@0.99
+    0.5350  route:villeneuve 6.05@0.85  route:calder 6.47@0.85  chapter 4.99  dateline 8.35  finisterre 8.91
+    0.5450  route:villeneuve 6.25@0.86  route:calder 6.57@0.86  chapter 5.31  dateline 8.38  finisterre 9.00
+    0.5550  route:villeneuve 6.68@0.89  route:calder 6.88@0.89  chapter 8.72  dateline 8.64  finisterre 9.16
+    0.5650  route:villeneuve 6.40@0.36  route:calder 6.71@0.45  chapter 10.53  dateline 8.92  finisterre 9.31
+    0.5750  route:villeneuve 6.70@0.41  chapter 10.07  dateline 8.92  finisterre 9.31
+    0.5850  route:villeneuve 6.47@0.87  route:nelson 5.08@0.48  chapter 9.89  dateline 8.90  finisterre 9.19
+    0.5950  route:villeneuve 6.68@0.88  chapter 9.78  dateline 8.88  finisterre 9.22  (1 fleet labels unseen)
+    0.6050  route:villeneuve 7.01@0.91  chapter 9.19  dateline 8.86  finisterre 9.21
+    0.6150  chapter 6.92  dateline 8.43  finisterre 8.91
+    0.6250  chapter 7.30  dateline 11.04  finisterre 11.47
+    0.6350  chapter 5.06  dateline 12.74  finisterre 12.94
+    0.6450  route:nelson 9.60@0.91  chapter 10.35  dateline 12.30  finisterre 12.47@0.46
+    0.6550  chapter 9.90  dateline 9.05
+    0.6650  route:fleet-british 6.87@0.44  route:fleet-combined 5.41@0.44  chapter 8.30  dateline 8.58
+    0.6750  route:fleet-british 6.31@0.83  route:fleet-combined 4.98@0.81  chapter 6.12  dateline 8.19  cadiz 8.88@0.33
+    0.6850  route:fleet-british 5.96@0.79  route:fleet-combined 4.84@0.73  chapter 5.38  dateline 8.40  cadiz 9.13@0.99
+    0.6950  route:fleet-british 5.69@0.78  route:fleet-combined 5.21@0.77  chapter 5.33  dateline 9.66  cadiz 10.15
+    0.7050  route:fleet-combined 5.64@0.64  chapter 6.30  dateline 9.66  cadiz 9.89
+    0.7150  route:fleet-combined 6.87@0.96  chapter 5.49  dateline 14.45  cadiz 14.46
+    0.7250  route:fleet-combined 6.10@0.79  chapter 4.89  dateline 8.82  cadiz 8.86
+    0.7350  chapter 4.89  dateline 8.71  cadiz 8.71
+    0.7450  chapter 4.89  dateline 8.71  cadiz 8.71
+    0.7550  route:fleet-combined 6.08@0.93  chapter 10.93  dateline 14.55  cadiz 14.45
+    0.7650  route:fleet-combined 5.89@0.96  chapter 11.35  dateline 9.12  cadiz 9.23
+    0.7750  route:fleet-combined 5.18@0.35  chapter 9.66  dateline 10.29  cadiz 10.17
+    0.7850  route:fleet-british 6.29@0.81  route:fleet-combined 4.99@0.54  chapter 9.76  dateline 10.11  cadiz 10.46
+    0.7950  route:fleet-british 7.88@0.88  chapter 7.69  dateline 10.59  cadiz 10.79  (1 fleet labels unseen)
+    0.8050  route:fleet-british 8.69@0.93  chapter 11.06  dateline 10.81  cadiz 11.07
+    0.8150  chapter 11.07  dateline 10.81  cadiz 11.07@0.46
+    0.8250  chapter 10.94  dateline 10.81
+    0.8350  chapter 10.96  dateline 10.92
+    0.8450  chapter 7.06  dateline 13.05
+    0.8550  chapter 11.30  dateline 13.51
+    0.8650  chapter 12.77  dateline 10.04  night 9.92@0.53
+    0.8750  chapter 10.99  dateline 10.20  night 10.04
+    0.8850  chapter 10.08  dateline 10.09  night 10.09
+    0.8950  chapter 7.76  dateline 10.03  night 9.76
+    0.9050  chapter 7.97  dateline 9.80  night 13.74
+    0.9150  route:fleet-british 6.63@0.45  route:fleet-combined 6.63@0.30  chapter 7.73  dateline 9.91  night 9.92
+    0.9250  route:fleet-british 6.62@0.29  route:fleet-british 6.53@0.60  route:fleet-combined 5.73@0.89  chapter 7.86  dateline 10.44  night 9.77
+    0.9350  route:fleet-british 6.56@0.88  route:fleet-combined 6.41@0.88  chapter 13.60  dateline 10.44  night 10.21
+    0.9450  route:fleet-british 6.77@0.92  route:fleet-combined 6.44@0.90  chapter 12.55  dateline 13.94  night 14.10
+    0.9550  route:fleet-british 6.98@0.92  route:fleet-combined 6.10@0.08  route:fleet-combined 6.12@0.77  chapter 7.16  dateline 12.92  night 13.07
+    0.9650  route:fleet-british 7.04@0.94  route:fleet-combined 5.29@0.72  chapter 6.90  dateline 11.65  night 11.82
+    0.9750  route:fleet-british 6.79@0.08  route:fleet-combined 4.47@0.29  chapter 6.14  dateline 10.43  night 10.74@0.97
+    0.9850  chapter 5.26  dateline 9.59  night 10.02@0.42
+    0.9950  chapter 4.87  dateline 9.33
+    1.0000  chapter 4.87  dateline 9.33
+dive:0.000  chapter 5.06  dateline 7.32  boulogne 7.77
+dive:0.050  chapter 5.13  dateline 7.33  boulogne 7.78
+dive:0.100  chapter 5.29  dateline 7.35  boulogne 7.70
+dive:0.150  chapter 5.54  dateline 7.45  boulogne 7.80
+dive:0.200  chapter 5.93  dateline 7.45  boulogne 7.84
+dive:0.250  chapter 6.35  dateline 7.56  boulogne 8.18
+dive:0.300  chapter 6.35  dateline 7.81  boulogne 7.95
+dive:0.350  chapter 6.67  dateline 7.25  boulogne 7.62
+dive:0.400  chapter 7.93  dateline 6.75  boulogne 7.43
+dive:0.450  (no text shows)
+dive:0.500  (no text shows)
+dive:0.550  (no text shows)
+dive:0.600  (no text shows)
+dive:0.650  (no text shows)
+dive:0.700  (no text shows)
+dive:0.750  (no text shows)
+dive:0.800  (no text shows)
+dive:0.850  (no text shows)
+dive:0.900  (no text shows)
+dive:0.950  chapter 7.06@0.64  dateline 8.26@0.64  boulogne 9.20@0.64
+dive:1.000  chapter 7.14  dateline 9.46  boulogne 10.50
+hold:0.000  chapter 7.14  dateline 9.64  boulogne 10.62
+hold:0.250  chapter 7.35  dateline 9.92  boulogne 10.61
+hold:0.500  chapter 8.89  dateline 10.48  boulogne 11.27
+hold:0.750  chapter 10.01  dateline 11.08  boulogne 12.11
+hold:1.000  chapter 10.16  dateline 11.00  boulogne 12.23
+rise:0.000  chapter 10.16  dateline 11.13  boulogne 12.23
+rise:0.050  chapter 10.04@0.64  dateline 9.82@0.64  boulogne 10.78@0.64
+rise:0.100  (no text shows)
+rise:0.150  (no text shows)
+rise:0.200  (no text shows)
+rise:0.250  (no text shows)
+rise:0.300  (no text shows)
+rise:0.350  (no text shows)
+rise:0.400  (no text shows)
+rise:0.450  (no text shows)
+rise:0.500  (no text shows)
+rise:0.550  (no text shows)
+rise:0.600  chapter 7.93  dateline 6.73  boulogne 7.43
+rise:0.650  chapter 6.65  dateline 7.25  boulogne 7.62
+rise:0.700  chapter 6.35  dateline 7.81  boulogne 7.95
+rise:0.750  chapter 6.35  dateline 7.56  boulogne 8.18
+rise:0.800  chapter 5.93  dateline 7.45  boulogne 7.84
+rise:0.850  chapter 5.54  dateline 7.45  boulogne 7.80
+rise:0.900  chapter 5.29  dateline 7.35  boulogne 7.70
+rise:0.950  chapter 5.13  dateline 7.33  boulogne 7.78
+rise:1.000  chapter 5.06  dateline 7.32  boulogne 7.77
+worst per element:
+  route:fleet-combined         4.47 at 0.9750 (opacity 0.29) "Villeneuve, 33 sail"
+  chapter                      4.87 at 0.9950
+  route:nelson                 5.08 at 0.5850 (opacity 0.48) "Nelson, 11 sail"
+  dateline                     5.10 at 0.3250
+  route:villeneuve             5.26 at 0.4450 (opacity 0.21) "Villeneuve, 20 sail"
+  route:fleet-british          5.69 at 0.6950 (opacity 0.78) "Nelson, 27 sail"
+  route:calder                 6.47 at 0.5350 (opacity 0.85) "Calder, 15 sail"
+  chase                        6.49 at 0.3250
+  boulogne                     7.30 at 0.2050
+  cadiz                        8.71 at 0.7350
+  finisterre                   8.79 at 0.5250 (opacity 0.99)
+  route:orde                   9.33 at 0.3050 (opacity 0.55) "Orde, 6 sail"
+  night                        9.76 at 0.8950
+route labels below 4.5:1: 1 of 88; across a coast: 0
+in the interlude, below 4.5:1: 0 of 81
+below 4.5:1: 1 of 424
+
+--- 3440x1440@1, scene-3: exit 0, 5 min 34 s
+0.10  dateline 9.42
+      0.35  chapter 4.87@0.32  dateline 9.43
+      0.60  chapter 4.87  dateline 9.43
+      0.85  chapter 4.82  dateline 9.47
+      1.10  chapter 4.96  dateline 9.61  dawn 9.91@0.50
+      1.35  chapter 5.13  dateline 9.76  dawn 10.04
+      1.60  chapter 5.54  dateline 9.75  dawn 10.03
+      1.85  chapter 5.75  dateline 9.73  dawn 9.92
+      2.10  chapter 5.91  dateline 9.60  dawn 9.84
+      2.35  chapter 6.19  dateline 9.59  dawn 9.88
+      2.60  chapter 5.94  dateline 8.93  dawn 9.59
+      2.85  chapter 5.97  dateline 9.23  dawn 9.76
+      3.10  chapter 6.82  dateline 9.16  dawn 9.88@0.59
+      3.35  chapter 6.72  dateline 9.30
+      3.60  chapter 6.60  dateline 8.45  columns 9.00@0.97
+      3.85  chapter 6.49  dateline 8.79  columns 9.44
+      4.10  chapter 6.26  dateline 8.75  columns 9.30
+      4.35  chapter 6.09  dateline 8.77  columns 9.48
+      4.60  chapter 5.98  dateline 8.87  columns 9.38
+      4.85  chapter 5.73  dateline 8.79  columns 9.45
+      5.10  chapter 5.58  dateline 8.76  columns 9.16
+      5.35  chapter 5.80  dateline 9.06  columns 9.16@0.26
+      5.60  chapter 5.80  dateline 8.51
+      5.85  chapter 5.27  dateline 8.18  wear 8.68@0.50
+      6.10  chapter 4.93  dateline 8.19  wear 8.41
+      6.35  chapter 4.88  dateline 8.11  wear 8.32
+      6.60  chapter 4.87  dateline 7.96  wear 8.08
+      6.85  chapter 4.82  dateline 7.83  wear 7.86
+      7.10  chapter 4.83  dateline 7.62  wear 7.73
+      7.35  chapter 4.77  dateline 7.61  wear 7.63
+      7.60  chapter 8.87  dateline 7.63  wear 7.65@0.26
+      7.85  route:fleet-british 5.18@0.25  route:fleet-combined 5.26@0.26  chapter 8.71  dateline 7.63
+      8.10  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52
+      8.35  route:fleet-british 5.24@0.97  route:fleet-combined 5.26@0.98  chapter 8.68  dateline 7.52  plan 6.09
+      8.60  route:fleet-british 5.24@0.31  route:fleet-combined 5.26@0.98  chapter 8.71  dateline 7.52  plan 6.09
+      8.85  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.28  chapter 8.68  dateline 7.52  plan 6.09
+      9.10  route:fleet-combined 5.26@0.98  route:plan-collingwood 5.03@0.97  route:plan-nelson 4.88@0.96  chapter 8.68  dateline 7.54  plan 6.09
+      9.35  route:fleet-combined 5.26@0.91  route:plan-collingwood 5.02@0.97  route:plan-nelson 4.87@0.96  chapter 8.58  dateline 7.60  plan 6.10@0.59
+      9.40  route:fleet-combined 5.26@0.73  route:plan-collingwood 5.02@0.97  route:plan-nelson 4.87@0.96  chapter 8.56  dateline 7.60  plan 6.10@0.31
+      9.50  route:fleet-combined 5.26@0.26  route:plan-collingwood 5.11@0.48  route:plan-nelson 4.88@0.48  chapter 8.03  dateline 7.60
+      9.60  chapter 6.20  dateline 7.52  index-word 4.77@0.74
+      9.70  chapter 4.89  dateline 7.40  index-word 4.89
+      9.80  chapter 5.34  dateline 7.18  index-word 5.34
+      9.90  chapter 5.90  dateline 7.06  index-word 5.90
+     10.00  route:name-dreadnought 5.73@0.60  route:name-defiance 5.33@0.95  route:name-defence 4.98@0.96  chapter 6.13  dateline 7.13  index-word 6.13
+     10.10  route:name-dreadnought 10.49@0.96  route:name-defiance 7.59@0.97  route:name-thunderer 10.79@0.96  route:name-defence 7.19@0.98  chapter 6.04  dateline 6.76  british 7.36@0.31  index-word 6.04
+     10.20  route:name-spartiate 10.51@0.96  route:name-dreadnought 10.51@0.97  route:name-polyphemus 10.57@0.98  route:name-defiance 10.51@0.99  route:name-thunderer 10.51@0.97  route:name-defence 10.58@0.99  chapter 5.70  dateline 6.92  british 7.50@0.81  index-word 5.70
+     10.30  route:name-agamemnon 10.51@0.17  route:name-minotaur 10.51@0.97  route:name-spartiate 10.51@0.98  route:name-achille-gb 10.51@0.94  route:name-dreadnought 10.51@0.98  route:name-polyphemus 10.58@0.99  route:name-swiftsure-gb 10.51@0.98  route:name-defiance 10.48  route:name-thunderer 10.51@0.98  route:name-defence 10.58  chapter 5.20  dateline 6.83  british 7.33  index-word 5.20
+     10.40  route:name-agamemnon 10.51@0.96  route:name-minotaur 10.51@0.98  route:name-spartiate 10.57@0.98  route:name-achille-gb 10.51@0.95  route:name-dreadnought 10.51@0.99  route:name-polyphemus 10.58@0.99  route:name-swiftsure-gb 10.51@0.99  route:name-defiance 10.51  route:name-thunderer 10.51@0.98  chapter 4.90  dateline 7.14  british 7.73  index-word 4.90
+     10.50  route:name-agamemnon 10.51@0.96  route:name-achille-gb 10.51@0.96  route:name-dreadnought 10.51@0.99  route:name-polyphemus 10.58  route:name-swiftsure-gb 10.51@0.99  route:name-defiance 10.51  route:name-thunderer 10.51@0.99  chapter 4.87  dateline 6.93  british 7.49  index-word 4.80
+     10.60  route:name-britannia 10.51@0.86  route:name-dreadnought 10.51  route:name-polyphemus 10.51  route:name-thunderer 10.51  route:name-prince 10.51@0.98  chapter 4.88  dateline 6.83  british 7.41  index-word 4.87
+     10.70  route:name-britannia 10.58@0.94  route:name-ajax 10.51@0.95  route:name-orion 10.51@0.96  route:name-agamemnon 10.51@0.97  route:name-achille-gb 10.51@0.98  route:name-dreadnought 10.57  route:name-swiftsure-gb 10.51  route:name-thunderer 10.51  chapter 4.89  dateline 7.14  british 7.40  index-word 4.89
+     10.80  route:name-leviathan 10.51@0.64  route:name-britannia 10.51@0.95  route:name-ajax 10.51@0.96  route:name-orion 10.51@0.96  route:name-agamemnon 10.58@0.97  route:name-achille-gb 10.51@0.99  route:name-revenge 10.57@0.99  route:name-prince 10.51@0.99  chapter 4.89  dateline 7.04  british 7.38  index-word 4.89
+     10.90  route:name-temeraire 10.51@0.89  route:name-neptune-gb 10.58@0.88  route:name-leviathan 10.51@0.95  route:name-britannia 10.51@0.96  route:name-ajax 10.48@0.96  route:name-orion 10.51@0.97  route:name-bellerophon 10.51@0.99  route:name-colossus 10.51@0.99  route:name-achille-gb 10.48  route:name-revenge 10.58@0.99  route:name-prince 10.51@0.99  chapter 4.89  dateline 6.75  british 7.72  index-word 4.89
+     11.00  route:name-temeraire 10.51@0.95  route:name-neptune-gb 10.51@0.94  route:name-conqueror 10.51@0.95  route:name-ajax 10.51@0.97  route:name-orion 10.51@0.97  route:name-belleisle 10.51@0.98  route:name-tonnant 10.51@0.99  route:name-bellerophon 10.58@0.99  route:name-colossus 10.51  route:name-achille-gb 10.51  route:name-revenge 10.51@0.96  chapter 4.89  dateline 6.82  british 7.50  index-word 4.89
+     11.10  route:name-neptune-gb 10.51@0.95  route:name-conqueror 10.51@0.96  route:name-leviathan 10.51@0.96  route:name-britannia 10.51@0.97  route:name-ajax 10.57@0.97  route:name-belleisle 10.57@0.99  route:name-mars 10.51  route:name-tonnant 10.51  route:name-bellerophon 10.51@0.78  route:name-colossus 10.48  chapter 4.89  dateline 6.51  british 7.49  index-word 4.89
+     11.20  route:name-temeraire 10.51@0.96  route:name-britannia 10.57@0.97  route:name-ajax 10.57@0.97  route:name-royal-sovereign 10.51@0.99  route:name-belleisle 10.51@0.99  route:name-mars 10.48  route:name-tonnant 10.51  chapter 4.88  dateline 6.74  british 7.31  index-word 4.87
+     11.30  route:name-neptune-gb 10.58@0.97  route:name-conqueror 10.51@0.97  route:name-leviathan 10.51@0.97  route:name-britannia 10.51@0.97  route:name-ajax 10.58@0.96  route:name-orion 10.51@0.96  route:name-royal-sovereign 10.51  route:name-belleisle 10.51  route:name-mars 10.51  chapter 4.80  dateline 7.15  british 7.60  index-word 4.80
+     11.40  route:name-victory 10.51@0.97  route:name-temeraire 10.51@0.97  route:name-neptune-gb 10.51@0.97  route:name-conqueror 10.48@0.97  route:name-britannia 10.51@0.96  route:name-ajax 10.51@0.96  route:name-orion 10.51@0.96  route:name-belleisle 10.58  chapter 4.88  dateline 6.82  british 7.04  index-word 4.87
+     11.50  route:name-victory 10.58@0.97  route:name-temeraire 10.51@0.98  route:name-conqueror 10.48@0.97  route:name-leviathan 10.51@0.97  route:name-britannia 10.51@0.96  route:name-royal-sovereign 10.57  route:name-belleisle 10.60  chapter 4.89  dateline 6.63  british 7.74  index-word 4.89
+     11.60  route:name-victory 10.58@0.98  route:name-temeraire 10.51@0.98  route:name-conqueror 10.51@0.98  route:name-leviathan 10.51@0.98  route:name-britannia 10.51@0.97  route:name-ajax 10.57@0.96  route:name-orion 10.51@0.96  chapter 4.89  dateline 7.14  british 7.27@0.97  index-word 4.89
+     11.70  route:name-victory 10.58@0.99  route:name-temeraire 10.51@0.69  route:name-conqueror 10.51@0.99  route:name-leviathan 10.51@0.99  route:name-britannia 10.51@0.98  route:name-ajax 10.58@0.97  route:name-orion 10.51@0.96  chapter 4.88  dateline 6.41  british 6.95@0.71  index-word 4.87
+     11.80  route:name-victory 10.36  route:name-conqueror 10.48@0.99  route:name-leviathan 10.48@0.99  route:name-britannia 10.48@0.98  route:name-ajax 10.48@0.97  route:name-orion 10.48@0.97  chapter 4.80  dateline 6.97  british 7.86@0.26  index-word 4.80
+     11.90  route:name-victory 10.11  route:name-temeraire 10.11  route:name-conqueror 10.36@0.99  route:name-leviathan 10.36@0.99  route:name-britannia 10.39@0.98  route:name-orion 10.48@0.97  chapter 4.88  dateline 7.17  index-word 4.88
+     12.00  route:name-victory 9.78@0.99  route:name-temeraire 9.98@0.99  route:name-neptune-gb 10.10@0.99  route:name-leviathan 10.36@0.98  route:name-britannia 10.36@0.97  chapter 6.40  dateline 6.62  index-word 6.40
+     12.10  route:name-victory 8.71@0.53  route:name-temeraire 9.34@0.79  route:name-neptune-gb 9.67@0.79  chapter 7.22  dateline 6.73  index-word 7.22
+     12.20  chapter 6.50  dateline 6.40  index-word 6.50
+     12.30  chapter 7.70  dateline 5.77  victory 6.88@0.71  index-word 6.28
+     12.40  chapter 7.98  dateline 7.52  victory 7.34  index-word 6.26
+     12.50  chapter 7.98  dateline 7.43  victory 7.32  index-word 6.26
+     12.60  chapter 7.98  dateline 7.42  victory 7.31  index-word 6.26
+     12.70  chapter 7.98  dateline 7.40  victory 7.28  index-word 6.26
+     12.80  chapter 7.98  dateline 7.30  victory 7.22  index-word 6.26
+     12.90  chapter 7.98  dateline 7.28  victory 7.19  index-word 6.26
+     13.00  chapter 7.98  dateline 6.32  victory 7.01@0.92  index-word 6.28
+     13.10  chapter 5.89  dateline 6.70  victory 6.91@0.38  index-word 6.39
+     13.20  route:name-victory 8.30@0.10  route:name-neptune-gb 9.54@0.72  chapter 7.07  dateline 6.41  index-word 7.07
+     13.30  route:name-victory 9.78@0.98  route:name-temeraire 9.98@0.98  route:name-neptune-gb 10.11@0.98  route:name-leviathan 10.36@0.98  route:name-britannia 10.36@0.97  chapter 7.46  dateline 6.95  index-word 7.46
+     13.40  chapter 11.73  dateline 7.65  index-word 11.71
+     13.50  route:name-rayo 10.58@0.64  route:name-santisima-trinidad 10.51@0.10  route:name-santa-ana 10.51@0.93  chapter 7.23  dateline 7.40  index-word 7.23
+     13.60  route:name-rayo 10.58@0.19  route:name-santa-ana 10.60@0.94  route:name-monarca 10.70@0.63  route:name-algesiras 10.72@0.95  route:name-bahama 10.70@0.13  route:name-san-ildefonso 10.62@0.95  route:name-achille-fr 10.72@0.95  route:name-berwick 10.70@0.95  route:name-san-juan-nepomuceno 10.49@0.96  chapter 5.92  dateline 7.24  allied 7.50@0.50  index-word 5.92
+     13.70  route:name-san-leandro 8.19@0.55  route:name-santa-ana 8.44@0.95  route:name-monarca 7.66@0.96  route:name-algesiras 6.17@0.97  route:name-bahama 7.48@0.96  route:name-san-ildefonso 5.92@0.97  route:name-achille-fr 5.74@0.97  route:name-berwick 6.40@0.97  route:name-san-juan-nepomuceno 5.49@0.97  chapter 4.73  dateline 7.06  allied 7.17@0.87  index-word 4.73
+     13.80  route:name-san-leandro 10.72@0.79  route:name-santa-ana 10.79@0.96  route:name-monarca 8.94@0.97  route:name-pluton 10.79@0.95  route:name-algesiras 6.17@0.98  route:name-san-ildefonso 6.24@0.98  route:name-achille-fr 5.73@0.98  route:name-berwick 5.85@0.98  route:name-san-juan-nepomuceno 5.14@0.99  chapter 4.66  dateline 6.80  allied 7.27  index-word 4.66
+     13.90  route:name-santa-ana 10.51@0.95  route:name-monarca 10.51@0.97  route:name-argonaute 10.70@0.99  route:name-san-ildefonso 10.58@0.98  route:name-achille-fr 8.88@0.99  route:name-berwick 8.91@0.99  route:name-san-juan-nepomuceno 8.06@0.99  chapter 4.80  dateline 6.94  allied 7.49  index-word 4.80
+     14.00  route:name-algesiras 10.51@0.98  route:name-achille-fr 10.48@0.99  route:name-principe-de-asturias 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.58@0.99  chapter 4.89  dateline 7.03  allied 7.17  index-word 4.89
+     14.10  route:name-san-leandro 10.51@0.34  route:name-algesiras 10.51@0.99  route:name-achille-fr 10.51  route:name-principe-de-asturias 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.51  chapter 4.89  dateline 6.83  allied 7.38  index-word 4.89
+     14.20  route:name-san-leandro 10.51@0.95  route:name-santa-ana 10.51@0.97  route:name-monarca 10.51@0.98  route:name-algesiras 10.51@0.99  route:name-argonaute 10.48  route:name-san-ildefonso 10.51@0.99  route:name-achille-fr 10.51  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.51  chapter 4.89  dateline 6.64  allied 7.12  index-word 4.89
+     14.30  route:name-san-agustin 10.51@0.91  route:name-san-leandro 10.51@0.97  route:name-san-justo 10.51@0.96  route:name-santa-ana 10.51@0.98  route:name-monarca 10.51@0.99  route:name-pluton 10.51@0.97  route:name-algesiras 10.51  route:name-aigle 10.58@0.99  route:name-swiftsure-fr 10.58  route:name-argonauta 10.51@0.99  route:name-san-ildefonso 10.48  chapter 4.89  dateline 6.58  allied 6.92  index-word 4.89
+     14.40  route:name-san-agustin 10.51@0.96  route:name-neptune-fr 10.51@0.92  route:name-san-leandro 10.51@0.98  route:name-san-justo 10.51@0.97  route:name-santa-ana 10.48@0.99  route:name-monarca 10.51  route:name-pluton 10.51@0.99  chapter 4.89  dateline 6.63  allied 6.83  index-word 4.89
+     14.50  route:name-san-agustin 10.51@0.98  route:name-neptune-fr 10.58@0.96  route:name-san-leandro 10.51  route:name-san-justo 10.51@0.99  route:name-santa-ana 10.51  route:name-fougueux 10.51@0.99  route:name-pluton 10.51  chapter 4.89  dateline 6.58  allied 7.06  index-word 4.89
+     14.60  route:name-san-agustin 10.51  route:name-bucentaure 10.51@0.99  route:name-neptune-fr 10.58@0.98  route:name-san-justo 10.51  route:name-indomptable 10.48@0.99  chapter 4.87  dateline 7.27  allied 7.71@0.87  index-word 4.87
+     14.70  route:name-santisima-trinidad 10.51  route:name-bucentaure 10.51  route:name-neptune-fr 10.58@0.99  route:name-indomptable 10.57@0.99  chapter 4.80  dateline 7.08  allied 7.49@0.50  index-word 4.80
+     14.80  route:name-santisima-trinidad 10.51  route:name-bucentaure 10.51  route:name-neptune-fr 10.51@0.99  route:name-redoutable 10.51  chapter 5.51  dateline 6.92  index-word 5.51
+     14.90  route:name-santisima-trinidad 10.27  route:name-neptune-fr 10.58  chapter 7.24  dateline 7.28  index-word 7.24
+     15.00  route:name-san-agustin 10.58  route:name-santisima-trinidad 9.66  route:name-bucentaure 10.23  route:name-san-justo 10.69@0.99  route:name-santa-ana 10.48@0.97  route:name-monarca 10.58@0.96  route:name-pluton 10.58@0.97  chapter 7.22  dateline 7.39  index-word 7.22
+     15.10  route:name-heros 10.23  route:name-santisima-trinidad 9.43  route:name-bucentaure 9.88  chapter 7.46  dateline 6.30  index-word 7.46
+     15.20  route:name-san-agustin 10.27@0.98  route:name-santisima-trinidad 9.45@0.98  route:name-bucentaure 9.76@0.98  chapter 7.60  dateline 7.02  index-word 7.60
+     15.30  route:name-san-agustin 10.03@0.72  route:name-santisima-trinidad 8.01@0.10  route:name-san-leandro 10.36@0.71  chapter 7.07  dateline 6.84  index-word 7.07
+     15.40  chapter 6.41  dateline 6.33  trinidad 6.43@0.38  index-word 6.41
+     15.50  chapter 6.28  dateline 6.26  trinidad 7.54@0.92  index-word 6.28
+     15.60  chapter 6.28  dateline 7.87  trinidad 7.77  index-word 6.28
+     15.70  chapter 6.28  dateline 7.82  trinidad 7.79  index-word 6.28
+     15.80  chapter 6.28  dateline 7.68  trinidad 7.82  index-word 6.28
+     15.90  chapter 6.28  dateline 7.87  trinidad 7.76  index-word 6.28
+     16.00  chapter 6.28  dateline 7.80  trinidad 7.82  index-word 6.28
+     16.10  chapter 6.57  dateline 6.11  trinidad 6.22@0.71  index-word 6.30
+     16.20  route:name-san-agustin 9.91@0.63  route:name-san-leandro 10.36@0.62  route:name-argonauta 10.48@0.59  chapter 6.87  dateline 6.83  index-word 6.87@0.50
+     16.30  route:name-san-agustin 10.27@0.72  route:name-santisima-trinidad 9.43@0.48  route:name-bucentaure 9.67@0.72  chapter 7.60  dateline 6.70
+     16.40  chapter 7.35  dateline 7.27
+     16.50  chapter 7.11  dateline 7.28
+     16.75  chapter 7.71  dateline 6.92  approach 7.07@0.71
+     17.00  chapter 6.77  dateline 7.27  approach 7.31
+     17.25  chapter 4.80  dateline 6.74  approach 7.28
+     17.50  chapter 4.74  dateline 7.04@0.97  approach 7.49@0.97
+     17.75  chapter 4.58
+     18.00  chapter 4.51
+     17.95  chapter 4.51
+     17.96  chapter 4.51
+     17.97  chapter 4.51
+     17.98  chapter 4.51
+     17.99  chapter 4.51
+     18.00  chapter 4.51  chapter 4.51
+worst per element:
+  chapter                      4.51 at 18.00
+  index-word                   4.66 at 13.80
+  route:plan-nelson            4.87 at 9.35 (opacity 0.96) "Nelson"
+  route:name-defence           4.98 at 10.00 (opacity 0.96) "Defence"
+  route:plan-collingwood       5.02 at 9.35 (opacity 0.97) "Collingwood"
+  route:name-san-juan-nepomuceno 5.14 at 13.80 (opacity 0.99) "San Juan Nepomuceno"
+  route:fleet-british          5.18 at 7.85 (opacity 0.25) "Nelson, 27 sail"
+  route:fleet-combined         5.26 at 7.85 (opacity 0.26) "Villeneuve, 33 sail"
+  route:name-defiance          5.33 at 10.00 (opacity 0.95) "Defiance"
+  route:name-achille-fr        5.73 at 13.80 (opacity 0.98) "Achille"
+  route:name-dreadnought       5.73 at 10.00 (opacity 0.60) "Dreadnought"
+  dateline                     5.77 at 12.30
+  route:name-berwick           5.85 at 13.80 (opacity 0.98) "Berwick"
+  route:name-san-ildefonso     5.92 at 13.70 (opacity 0.97) "San Ildefonso"
+  plan                         6.09 at 8.35
+  route:name-algesiras         6.17 at 13.70 (opacity 0.97) "Algésiras"
+  trinidad                     6.22 at 16.10 (opacity 0.71)
+  allied                       6.83 at 14.40
+  victory                      6.88 at 12.30 (opacity 0.71)
+  british                      6.95 at 11.70 (opacity 0.71)
+  approach                     7.07 at 16.75 (opacity 0.71)
+  route:name-bahama            7.48 at 13.70 (opacity 0.96) "Bahama"
+  wear                         7.63 at 7.35
+  route:name-monarca           7.66 at 13.70 (opacity 0.96) "Monarca"
+  route:name-santisima-trinidad 8.01 at 15.30 (opacity 0.10) "Santísima Trinidad"
+  route:name-san-leandro       8.19 at 13.70 (opacity 0.55) "San Leandro"
+  route:name-victory           8.30 at 13.20 (opacity 0.10) "Victory"
+  route:name-santa-ana         8.44 at 13.70 (opacity 0.95) "Santa Ana"
+  columns                      9.00 at 3.60 (opacity 0.97)
+  route:name-temeraire         9.34 at 12.10 (opacity 0.79) "Téméraire"
+  route:name-neptune-gb        9.54 at 13.20 (opacity 0.72) "Neptune"
+  dawn                         9.59 at 2.60
+  route:name-bucentaure        9.67 at 16.30 (opacity 0.72) "Bucentaure"
+  route:name-san-agustin       9.91 at 16.20 (opacity 0.63) "San Agustín"
+  route:name-heros             10.23 at 15.10 "Héros"
+  route:name-britannia         10.36 at 12.00 (opacity 0.97) "Britannia"
+  route:name-leviathan         10.36 at 11.90 (opacity 0.99) "Leviathan"
+  route:name-conqueror         10.36 at 11.90 (opacity 0.99) "Conqueror"
+  route:name-achille-gb        10.48 at 10.90 "Achille"
+  route:name-ajax              10.48 at 10.90 (opacity 0.96) "Ajax"
+  route:name-orion             10.48 at 11.80 (opacity 0.97) "Orion"
+  route:name-colossus          10.48 at 11.10 "Colossus"
+  route:name-mars              10.48 at 11.20 "Mars"
+  route:name-argonaute         10.48 at 14.20 "Argonaute"
+  route:name-argonauta         10.48 at 16.20 (opacity 0.59) "Argonauta"
+  route:name-indomptable       10.48 at 14.60 (opacity 0.99) "Indomptable"
+  route:name-thunderer         10.51 at 10.20 (opacity 0.97) "Thunderer"
+  route:name-spartiate         10.51 at 10.20 (opacity 0.96) "Spartiate"
+  route:name-polyphemus        10.51 at 10.60 "Polyphemus"
+  route:name-agamemnon         10.51 at 10.30 (opacity 0.17) "Agamemnon"
+  route:name-minotaur          10.51 at 10.30 (opacity 0.97) "Minotaur"
+  route:name-swiftsure-gb      10.51 at 10.30 (opacity 0.98) "Swiftsure"
+  route:name-prince            10.51 at 10.60 (opacity 0.98) "Prince"
+  route:name-revenge           10.51 at 11.00 (opacity 0.96) "Revenge"
+  route:name-bellerophon       10.51 at 10.90 (opacity 0.99) "Bellerophon"
+  route:name-belleisle         10.51 at 11.00 (opacity 0.98) "Belleisle"
+  route:name-tonnant           10.51 at 11.00 (opacity 0.99) "Tonnant"
+  route:name-royal-sovereign   10.51 at 11.20 (opacity 0.99) "Royal Sovereign"
+  route:name-pluton            10.51 at 14.30 (opacity 0.97) "Pluton"
+  route:name-principe-de-asturias 10.51 at 14.00 "Príncipe de Asturias"
+  route:name-san-justo         10.51 at 14.30 (opacity 0.96) "San Justo"
+  route:name-neptune-fr        10.51 at 14.40 (opacity 0.92) "Neptune"
+  route:name-fougueux          10.51 at 14.50 (opacity 0.99) "Fougueux"
+  route:name-redoutable        10.51 at 14.80 "Redoutable"
+  route:name-rayo              10.58 at 13.50 (opacity 0.64) "Rayo"
+  route:name-aigle             10.58 at 14.30 (opacity 0.99) "Aigle"
+  route:name-swiftsure-fr      10.58 at 14.30 "Swiftsure"
+route labels below 4.5:1: 0 of 305; across a coast: 0
+ships' names below 4.5:1: 0 of 283 (the least 4.98, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 275
+below 4.5:1: 0 of 689
+
+--- 3440x1440@1, card-victory: exit 0, 0 min 15 s
+11.20  route:name-neptune-gb 8.71  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  route:name-neptune-gb        8.71 at 11.20 "Neptune"
+  card:name                    11.91 at 11.20
+  card:rate                    11.91 at 11.20
+  card:lines                   11.91 at 11.20
+  card:battle                  11.91 at 11.20
+  card:storm                   11.91 at 11.20
+  card:after                   11.91 at 11.20
+  card:doubt                   11.91 at 11.20
+  card:close                   11.91 at 11.20
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 8.71, the median 8.71); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 9
+
+--- 3440x1440@1, card-santisima-trinidad: exit 0, 0 min 14 s
+14.60  route:name-san-agustin 9.74  route:name-san-leandro 10.23@0.98  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+worst per element:
+  route:name-san-agustin       9.74 at 14.60 "San Agustín"
+  route:name-san-leandro       10.23 at 14.60 (opacity 0.98) "San Leandro"
+  card:name                    11.91 at 14.60
+  card:rate                    11.91 at 14.60
+  card:lines                   11.91 at 14.60
+  card:battle                  11.91 at 14.60
+  card:storm                   11.91 at 14.60
+  card:doubt                   11.91 at 14.60
+  card:close                   11.91 at 14.60
+route labels below 4.5:1: 0 of 2; across a coast: 0
+ships' names below 4.5:1: 0 of 2 (the least 9.74, the median 10.23); readable ones (0.5 or more) below 4.5:1: 0 of 2
+below 4.5:1: 0 of 9
+
+--- 3440x1440@1, card-aigle: exit 0, 0 min 14 s
+14.30  route:name-monarca 9.78  route:name-argonauta 7.29  route:name-san-ildefonso 8.81  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:close 11.91
+worst per element:
+  route:name-argonauta         7.29 at 14.30 "Argonauta"
+  route:name-san-ildefonso     8.81 at 14.30 "San Ildefonso"
+  route:name-monarca           9.78 at 14.30 "Monarca"
+  card:name                    11.91 at 14.30
+  card:rate                    11.91 at 14.30
+  card:lines                   11.91 at 14.30
+  card:battle                  11.91 at 14.30
+  card:storm                   11.91 at 14.30
+  card:close                   11.91 at 14.30
+route labels below 4.5:1: 0 of 3; across a coast: 0
+ships' names below 4.5:1: 0 of 3 (the least 7.29, the median 8.81); readable ones (0.5 or more) below 4.5:1: 0 of 3
+below 4.5:1: 0 of 9
+
+--- 3440x1440@1, card-intrepide: exit 0, 0 min 13 s
+9.50  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:close 11.91
+worst per element:
+  card:name                    11.91 at 9.50
+  card:rate                    11.91 at 9.50
+  card:lines                   11.91 at 9.50
+  card:battle                  11.91 at 9.50
+  card:storm                   11.91 at 9.50
+  card:close                   11.91 at 9.50
+below 4.5:1: 0 of 6
+
+--- 3440x1440@1, index: exit 0, 0 min 29 s
+9.70  chapter 4.89  dateline 7.40  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     10.80  route:name-britannia 10.51@0.95  route:name-ajax 10.51@0.96  route:name-orion 10.51@0.96  route:name-agamemnon 10.58@0.97  route:name-prince 10.51@0.99  chapter 4.89  dateline 7.04  british 7.38  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     12.60  chapter 7.98  dateline 7.42  victory 7.31  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     14.00  route:name-algesiras 10.51@0.98  route:name-achille-fr 10.48@0.99  route:name-berwick 10.51  route:name-san-juan-nepomuceno 10.58@0.99  chapter 4.89  dateline 7.03  allied 7.17  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+     15.70  chapter 6.28  dateline 7.82  trinidad 7.79  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+worst per element:
+  chapter                      4.89 at 10.80
+  dateline                     7.03 at 14.00
+  allied                       7.17 at 14.00
+  victory                      7.31 at 12.60
+  british                      7.38 at 10.80
+  trinidad                     7.79 at 15.70
+  route:name-achille-fr        10.48 at 14.00 (opacity 0.99) "Achille"
+  route:name-britannia         10.51 at 10.80 (opacity 0.95) "Britannia"
+  route:name-ajax              10.51 at 10.80 (opacity 0.96) "Ajax"
+  route:name-orion             10.51 at 10.80 (opacity 0.96) "Orion"
+  route:name-prince            10.51 at 10.80 (opacity 0.99) "Prince"
+  route:name-algesiras         10.51 at 14.00 (opacity 0.98) "Algésiras"
+  route:name-berwick           10.51 at 14.00 "Berwick"
+  route:name-agamemnon         10.58 at 10.80 (opacity 0.97) "Agamemnon"
+  route:name-san-juan-nepomuceno 10.58 at 14.00 (opacity 0.99) "San Juan Nepomuceno"
+  index:title                  11.91 at 9.70
+  index:fleet                  11.91 at 9.70
+  index:column                 11.91 at 9.70
+  index:ship                   11.91 at 9.70
+  index:close                  11.91 at 9.70
+route labels below 4.5:1: 0 of 9; across a coast: 0
+ships' names below 4.5:1: 0 of 9 (the least 10.48, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 9
+below 4.5:1: 0 of 358

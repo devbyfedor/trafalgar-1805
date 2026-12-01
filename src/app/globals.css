@@ -188,3 +188,23 @@
   /* biome-ignore lint/complexity/noImportantStyles: over the timeline's inline opacity */
   opacity: 1 !important;
 }
+
+/*
+ * Scene 3 over its stills (03-fleets/layers/FleetsStills.tsx; its stills'
+ * mode, set on #fleets by Scene03Fleets.tsx): as scene 2's, its chapter
+ * marker's scrim at full strength (its card stands on scene 2's scrims,
+ * above), and so the index's running head's opposite it
+ * (shiplist/openers.tsx), which stands through the review as with the
+ * chart (B3 part 2: the index opens there, and a name opens her card,
+ * without the camera). No ship on a still can be clicked, so the cards'
+ * hint, the last sentence of the review's two passes' captions, is not
+ * shown (the owner).
+ */
+#fleets[data-mode="stills"] [data-el="scrim-chapter"],
+#fleets[data-mode="stills"] [data-el="scrim-index"] {
+  /* biome-ignore lint/complexity/noImportantStyles: over the timeline's inline opacity */
+  opacity: 1 !important;
+}
+#fleets[data-mode="stills"] [data-el="card-hint"] {
+  display: none;
+}

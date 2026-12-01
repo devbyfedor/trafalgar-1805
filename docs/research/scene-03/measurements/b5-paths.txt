@@ -1,0 +1,37 @@
+B5's night: scene 3's ships through the morning, no ship on the land and no two hulls meeting (scripts/dev/pass-morning-check.mjs on the fleet pass lab's morning, every minute of the story's clock from 6.00 to 11.40), at the four sizes; on the labs build of 71512d7: OK: http://127.0.0.1:4180 serves build GS3ogxNQyv4KoEdlMbpSb, made from 71512d7 (source db61e7e0c80c, with the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 14100: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching.
+
+--- 1280x720@1.5: exit 0
+the paths' checks on http://127.0.0.1:4180 (build GS3ogxNQyv4KoEdlMbpSb), 1280x720 at 1.5
+73 ships at 341 minutes of the clock, 6.00 to 11.40:
+- on the land: 0 (the nearest any ship comes to it: 12.8 km of sea, formidable at 6.00)
+- the nearest two ships, centre to centre: 139 m (pluton and santisima-trinidad at 8.20)
+- the least room between two hulls however they lie (the centres' distance less half of each length): 82 m (pluton and santisima-trinidad at 8.20)
+- the least gap between two hulls as they lie (boxes of their length and beam on their headings): 82 m (bucentaure and santisima-trinidad at 9.07)
+all passed
+
+--- 1920x1080@1: exit 0
+the paths' checks on http://127.0.0.1:4180 (build GS3ogxNQyv4KoEdlMbpSb), 1920x1080 at 1
+73 ships at 341 minutes of the clock, 6.00 to 11.40:
+- on the land: 0 (the nearest any ship comes to it: 12.8 km of sea, formidable at 6.00)
+- the nearest two ships, centre to centre: 139 m (pluton and santisima-trinidad at 8.20)
+- the least room between two hulls however they lie (the centres' distance less half of each length): 82 m (pluton and santisima-trinidad at 8.20)
+- the least gap between two hulls as they lie (boxes of their length and beam on their headings): 82 m (bucentaure and santisima-trinidad at 9.07)
+all passed
+
+--- 2560x1440@1: exit 0
+the paths' checks on http://127.0.0.1:4180 (build GS3ogxNQyv4KoEdlMbpSb), 2560x1440 at 1
+73 ships at 341 minutes of the clock, 6.00 to 11.40:
+- on the land: 0 (the nearest any ship comes to it: 12.8 km of sea, formidable at 6.00)
+- the nearest two ships, centre to centre: 139 m (pluton and santisima-trinidad at 8.20)
+- the least room between two hulls however they lie (the centres' distance less half of each length): 82 m (pluton and santisima-trinidad at 8.20)
+- the least gap between two hulls as they lie (boxes of their length and beam on their headings): 82 m (bucentaure and santisima-trinidad at 9.07)
+all passed
+
+--- 3440x1440@1: exit 0
+the paths' checks on http://127.0.0.1:4180 (build GS3ogxNQyv4KoEdlMbpSb), 3440x1440 at 1
+73 ships at 341 minutes of the clock, 6.00 to 11.40:
+- on the land: 0 (the nearest any ship comes to it: 12.8 km of sea, formidable at 6.00)
+- the nearest two ships, centre to centre: 139 m (pluton and santisima-trinidad at 8.20)
+- the least room between two hulls however they lie (the centres' distance less half of each length): 82 m (pluton and santisima-trinidad at 8.20)
+- the least gap between two hulls as they lie (boxes of their length and beam on their headings): 82 m (bucentaure and santisima-trinidad at 9.07)
+all passed

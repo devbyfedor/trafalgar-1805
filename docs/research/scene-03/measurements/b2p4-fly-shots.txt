@@ -1,0 +1,13 @@
+Session 73 (B2 part 4): the frames of a fly-to and of the way back (scripts/dev/fly-shots.mjs on the served production build, at the four sizes: the Téméraire from the British pass, screen 11.0, and the Santa Ana from the allied, screen 14.3; her card opened by a real click on her and closed by Escape; the frames in docs/screenshots/scene-03/stage-b/fly-to/, those of 2560 px and wider at half size: 1 before, 2 the middle of the glide to her, 3 her card, 4 the middle of the glide back, 5 after). A line a flight: its own check (the leaf whole in the frame and off her, the focus on the card, the scroll where it was, the frame after against the frame before).
+
+OK: http://127.0.0.1:4180 serves build Oou6Lxm1XdDAmsIXiRrCX, made from 37b97b7 (source d50f753746f2, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 16476: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+1280x720@1.5 temeraire from screen 11: met; clicked at 732, 307; the scroll 35568 before, 35568 after; the frame after against the frame before: 0 px of 2073600 differ by more than two levels (0.0000 %)
+1280x720@1.5 santa-ana from screen 14.3: met; clicked at 314, 313; the scroll 37944 before, 37944 after; the frame after against the frame before: 0 px of 2073600 differ by more than two levels (0.0000 %)
+1920x1080@1 temeraire from screen 11: met; clicked at 1099, 461; the scroll 53352 before, 53352 after; the frame after against the frame before: 0 px of 2073600 differ by more than two levels (0.0000 %)
+1920x1080@1 santa-ana from screen 14.3: met; clicked at 470, 470; the scroll 56916 before, 56916 after; the frame after against the frame before: 0 px of 2073600 differ by more than two levels (0.0000 %)
+2560x1440@1 temeraire from screen 11: met; clicked at 1465, 614; the scroll 71136 before, 71136 after; the frame after against the frame before: 0 px of 3686400 differ by more than two levels (0.0000 %)
+2560x1440@1 santa-ana from screen 14.3: met; clicked at 627, 626; the scroll 75888 before, 75888 after; the frame after against the frame before: 0 px of 3686400 differ by more than two levels (0.0000 %)
+3440x1440@1 temeraire from screen 11: met; clicked at 1905, 614; the scroll 71136 before, 71136 after; the frame after against the frame before: 0 px of 4953600 differ by more than two levels (0.0000 %)
+3440x1440@1 santa-ana from screen 14.3: met; clicked at 1067, 626; the scroll 75888 before, 75888 after; the frame after against the frame before: 0 px of 4953600 differ by more than two levels (0.0000 %)
+fly-shots: the frames are in docs/screenshots/scene-03/stage-b/fly-to
+exit 0

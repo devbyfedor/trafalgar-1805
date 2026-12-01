@@ -70,6 +70,12 @@ const amp = Number(process.env.AMP ?? 8);
 const pages = (process.env.PAGES ?? "road,lab").split(",");
 const only = process.env.P ? process.env.P.split(",").map(Number) : null;
 const withText = process.env.TEXT === "1";
+// LABELS=0: the fleets' labels out of the shots (`__road.hideRouteLabels`,
+// as contrast.mjs hides them: they stay placed). A label's state at a point
+// hangs on the real clock and on the way there, so fresh takes of one build
+// scatter over several states (A5's control; B1 part 3); their decisions and
+// drawings are held frame by frame on a held clock instead (labels-trace.mjs).
+const noLabels = process.env.LABELS === "0";
 const ref2Dir = process.env.REF2 ?? null;
 const margin = Number(process.env.NOISE_MARGIN ?? 8);
 
@@ -291,6 +297,7 @@ for (const size of sizes) {
       { timeout: 240_000 },
     );
     await tab.addStyleTag({ content: HIDE });
+    if (noLabels) await tab.evaluate(() => window.__road.hideRouteLabels(true));
     for (const p of pointsOf("road", size)) {
       // The page's own map from p to scroll where it has one (Boulogne's
       // interlude lengthened the pin), else the old linear pin.

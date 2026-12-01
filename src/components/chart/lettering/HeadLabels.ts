@@ -4,6 +4,7 @@ import type { ChartLayer, FrameInfo } from "../engine/Chart";
 import type { GlyphDrawn } from "../glyphs/Glyphs";
 import type { CoastField } from "../terrain/coast";
 import type { TerrainField } from "../terrain/field";
+import { clearOf, quadSides, SIDES } from "./clearance";
 import { FONT_FILES, fontUrl } from "./fonts";
 import {
   ChartGround,
@@ -12,7 +13,7 @@ import {
   type Rgb,
   waterlineInk,
 } from "./ground";
-import { quadsApart, type ScreenText, YIELD_PX } from "./Lettering";
+import { type ScreenText, YIELD_PX } from "./Lettering";
 import {
   chartText,
   chartTextBatch,
@@ -68,6 +69,18 @@ export interface HeadSpec {
    * ground judged face on, and gone at HAZE_CLEAR of the haze.
    */
   judged?: boolean;
+  /**
+   * Its letters' height on the chart, as a multiple of their own (1 without
+   * it: every label of scene 2). Lettering that lies on the chart is
+   * squeezed on screen by the view's slant, and a judged label has no place
+   * where it shows less than READ_TALL of its height; a label that must
+   * stand at a given place in a view of a known slant (scene 3's plan in
+   * ink: an admiral's name by his arrow) is lettered taller on the chart by
+   * this much, as lettering painted on a road is, so that it shows at its
+   * height there. Its room, its outline and its ground are those of the
+   * taller lettering; how tall it shows is measured against its own height.
+   */
+  rise?: number;
 }
 
 /** A label's state in the last frame, for development and the contrast check. */
@@ -439,6 +452,8 @@ export class HeadLabels implements ChartLayer {
   /** Three points on screen (foreshortening), reused. */
   private readonly probe = new Float64Array(6);
   private readonly v = new Vector3();
+  /** The sides of the place being read (room; clearance.ts, quadSides), reused. */
+  private readonly sides = new Float64Array(SIDES);
   /** The labels' clock (seconds), the frame's time it last read, and a step a check holds it to (setClock). */
   private clock = 0;
   private lastTime = Number.NaN;
@@ -945,8 +960,10 @@ export class HeadLabels implements ChartLayer {
         top = Math.max(top, b[3]);
         bottom = Math.min(bottom, b[1]);
       });
-      h.top = top;
-      h.bottom = bottom;
+      // (Taller on the chart by its spec's rise; 1, and so unchanged, without it.)
+      const rise = h.spec.rise ?? 1;
+      h.top = top * rise;
+      h.bottom = bottom * rise;
     }
     this.sized = true;
   }
@@ -1144,10 +1161,10 @@ export class HeadLabels implements ChartLayer {
       const mx = 0.5 * (q[6] - q[0] + q[4] - q[2]);
       const my = 0.5 * (q[7] - q[1] + q[5] - q[3]);
       const base = Math.sqrt(bx * bx + by * by);
-      const tall =
-        base > 1e-6
-          ? Math.abs(bx * my - by * mx) / base / ((h.top - h.bottom) * h.emPx)
-          : 0;
+      // (Against its letters' own height: a label lettered taller on the
+      // chart, HeadSpec.rise, shows taller by that much.)
+      const face = ((h.top - h.bottom) * h.emPx) / (h.spec.rise ?? 1);
+      const tall = base > 1e-6 ? Math.abs(bx * my - by * mx) / base / face : 0;
       s.tall = tall;
       why[8] = smooth(READ_TALL[0], READ_TALL[1], tall);
     }
@@ -1155,22 +1172,34 @@ export class HeadLabels implements ChartLayer {
     // past one that leaves too little, the rest (the ground last, the
     // dearest) are not read (why -1; every place is read every frame).
     if (why[1] * why[8] <= ROOM_FROM) return this.unread(s, true);
+    // Its sides, for the cheap test before each quad's distance (clearOf).
+    const sides = this.sides;
+    quadSides(q, sides);
     // Clear of the lettering before it: the names and the caption's card.
     for (const screen of this.keepClear)
       for (let j = 0; j < screen.count; j++) {
         const weight = screen.weights[j];
-        if (weight > 0.001) why[3] *= clearOf(q, screen.quads[j], weight);
+        if (weight > 0.001)
+          why[3] *= clearOf(q, sides, screen.quads[j], weight, YIELD_PX);
       }
     // The labels before it this frame.
     for (const other of this.heads) {
       if (other === h) break;
       for (const c of other.copies)
-        if (c.opacity > 0.001) why[4] *= clearOf(q, c.quad, c.opacity);
+        if (c.opacity > 0.001)
+          why[4] *= clearOf(q, sides, c.quad, c.opacity, YIELD_PX);
     }
     for (const other of this.heads)
       for (let i = 0; i < other.lineCount; i++)
-        why[5] *= clearOf(q, other.lines[i], other === h ? 1 : other.presence);
-    if (blockWeight > 0) why[6] = clearOf(q, this.block, blockWeight);
+        why[5] *= clearOf(
+          q,
+          sides,
+          other.lines[i],
+          other === h ? 1 : other.presence,
+          YIELD_PX,
+        );
+    if (blockWeight > 0)
+      why[6] = clearOf(q, sides, this.block, blockWeight, YIELD_PX);
     // Every ship drawn, the near ones only (clearOf is 1 beyond YIELD_PX).
     if (h.spec.judged && this.shipCount > 0) {
       let qx0 = q[0];
@@ -1193,7 +1222,13 @@ export class HeadLabels implements ChartLayer {
           b[4 * j + 3] < qy0 - m
         )
           continue;
-        why[6] *= clearOf(q, this.ships[j], this.shipWeight[j]);
+        why[6] *= clearOf(
+          q,
+          sides,
+          this.ships[j],
+          this.shipWeight[j],
+          YIELD_PX,
+        );
       }
     }
     // why[7] (how well its ink reads there) is inside why[2]; why[8] is how
@@ -1680,8 +1715,10 @@ export class HeadLabels implements ChartLayer {
     }
     const ox = c.ox;
     const oy = c.oy;
+    // (Its height on the chart by its spec's rise: em itself without it.)
+    const tall = em * (h.spec.rise ?? 1);
     c.name.position.set(ox, oy, 0);
-    c.name.scale.setScalar(em);
+    c.name.scale.set(em, tall, em);
     c.name.fillOpacity = c.opacity;
     const cx = ox + (h.nameRight + SPACE_EM) * em;
     c.count = 0;
@@ -1696,7 +1733,7 @@ export class HeadLabels implements ChartLayer {
         continue;
       }
       t.position.set(cx, oy, 0);
-      t.scale.setScalar(em);
+      t.scale.set(em, tall, em);
       t.fillOpacity = a;
     }
   }
@@ -1729,13 +1766,6 @@ export class HeadLabels implements ChartLayer {
     quad[i * 2 + 1] = (0.5 - v.y * 0.5) * (frame.height / frame.dpr);
     return true;
   }
-}
-
-/** How much room a quad leaves another that holds as firmly as `weight` (0..1). */
-function clearOf(q: Float64Array, other: Float64Array, weight: number): number {
-  if (Number.isNaN(other[0])) return 1;
-  const apart = quadsApart(q, other);
-  return 1 - weight * (1 - smooth(YIELD_PX[0], YIELD_PX[1], apart));
 }
 
 function smooth(e0: number, e1: number, x: number): number {

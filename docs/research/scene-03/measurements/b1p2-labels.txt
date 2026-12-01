@@ -1,0 +1,156 @@
+Session 67 (B1 part 2): the fleets' labels and the admirals' names on a reader's scroll through the plan's beat (SCENE=fleets scripts/dev/label-flicker.mjs, screens 7.6 to 9.8 and back, 300 and 800 px/s, frame by frame at 60 a second with the labels' clocks held to a sixtieth of a second; the names are plan-collingwood and plan-nelson; a jerk is a change of more than 0.25 in a frame; a blink a dip from 0.5 or more to under 0.25 and back within 0.5 s, or a flash, up to 0.5 from under 0.25 and back within it; a flick a move less than 0.5 s after the last); on the production build eXWAivuDMw9oV4qIBJ0Gr of c89583b (source 29c16d2a094a; the later commits are frames and docs, the same source), served on 4180 by the main tree's serve; served.mjs OK before each step (the chain's log first); 27 November 2026, the machine quiet (Chrome and the preview closed, nobody at the laptop; nothing else run during the chains).
+
+--- 1280x720 at 1.5
+== SCENE=fleets W=1280 H=720 S=1.5 label-flicker 7.6 9.8 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.45 s 435 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 3.72 s 1115 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+317 frames (5.3 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1280 H=720 S=1.5 label-flicker 9.8 7.6 300
+plan-collingwood: 1 moves; 0 flagged
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 3.72 s 1115 px
+plan-nelson: 0 moves; 0 flagged
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.58 s 475 px
+317 frames (5.3 s at 300 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1280 H=720 S=1.5 label-flicker 7.6 9.8 800
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 1.32 s 1053 px
+fleet-british: 0 moves; 1 flagged
+  flash p 8.2296 (0.57 s): up to 0.97 for 0.35 s
+  read: ?27 sail 0.25 s 200 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 1 flagged
+  flash p 9.0815 (1.33 s): up to 0.96 for 0.42 s
+119 frames (2.0 s at 800 px/s, 720 px per p): 0 jerks, 2 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1280 H=720 S=1.5 label-flicker 9.8 7.6 800
+plan-collingwood: 0 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 1.33 s 1067 px
+plan-nelson: 0 moves; 0 flagged
+fleet-british: 0 moves; 0 flagged
+  read: ?27 sail 0.52 s 413 px
+119 frames (2.0 s at 800 px/s, 720 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+
+--- 1920x1080 at 1
+== SCENE=fleets W=1920 H=1080 S=1 label-flicker 7.6 9.8 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 2.43 s 730 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 5.57 s 1670 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+476 frames (7.9 s at 300 px/s, 1080 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1920 H=1080 S=1 label-flicker 9.8 7.6 300
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+fleet-combined: 1 moves; 0 flagged
+  read:  33 sail 5.58 s 1675 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 2.42 s 725 px
+476 frames (7.9 s at 300 px/s, 1080 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1920 H=1080 S=1 label-flicker 7.6 9.8 800
+fleet-british: 1 moves; 0 flagged
+  read: ?27 sail 0.05 s 40 px | ?27 sail 0.63 s 507 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.05 s 1640 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+179 frames (3.0 s at 800 px/s, 1080 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=1920 H=1080 S=1 label-flicker 9.8 7.6 800
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 1 flagged
+  flash p 9.2691 (0.72 s): up to 0.96 for 0.38 s
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.05 s 1640 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 0.83 s 667 px
+179 frames (3.0 s at 800 px/s, 1080 px per p): 0 jerks, 1 blinks, 0 flicks
+exit 0
+
+--- 2560x1440 at 1
+== SCENE=fleets W=2560 H=1440 S=1 label-flicker 7.6 9.8 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 3.23 s 970 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.43 s 2230 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+634 frames (10.6 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=2560 H=1440 S=1 label-flicker 9.8 7.6 300
+plan-collingwood: 2 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.42 s 2225 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 3.25 s 975 px
+634 frames (10.6 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=2560 H=1440 S=1 label-flicker 7.6 9.8 800
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.20 s 960 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+238 frames (4.0 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=2560 H=1440 S=1 label-flicker 9.8 7.6 800
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.15 s 920 px
+238 frames (4.0 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+
+--- 3440x1440 at 1
+== SCENE=fleets W=3440 H=1440 S=1 label-flicker 7.6 9.8 300
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 3.23 s 970 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.43 s 2230 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+634 frames (10.6 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=3440 H=1440 S=1 label-flicker 9.8 7.6 300
+plan-collingwood: 2 moves; 0 flagged
+plan-nelson: 1 moves; 0 flagged
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 7.42 s 2225 px
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 3.25 s 975 px
+634 frames (10.6 s at 300 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=3440 H=1440 S=1 label-flicker 7.6 9.8 800
+fleet-british: 1 moves; 0 flagged
+  read:  27 sail 1.20 s 960 px
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 0 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+238 frames (4.0 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0
+== SCENE=fleets W=3440 H=1440 S=1 label-flicker 9.8 7.6 800
+fleet-combined: 0 moves; 0 flagged
+  read:  33 sail 2.77 s 2213 px
+plan-collingwood: 1 moves; 0 flagged
+plan-nelson: 0 moves; 0 flagged
+fleet-british: 0 moves; 0 flagged
+  read:  27 sail 1.15 s 920 px
+238 frames (4.0 s at 800 px/s, 1440 px per p): 0 jerks, 0 blinks, 0 flicks
+exit 0

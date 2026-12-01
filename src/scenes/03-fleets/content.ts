@@ -29,6 +29,12 @@
  * followed without any order (docs/history-notes.md, "A fashion, not an
  * order", "The name"); not the modern "Nelson chequer".
  * The approach's says "the centre of the line" (his edit of session 59).
+ *
+ * The review's two passes' captions (`british`, `allied`) end with the one
+ * hint of the ships' cards, the owner's sentence (28 November 2026, session
+ * 73; docs/decisions.md, "Scene 3, stage B: B2 part 4"): "Click any ship of
+ * the line to open her card." No other hint: none that pops up, none by the
+ * pointer.
  */
 export const fleetsContent = {
   chapter: "III. The fleets and the plan",
@@ -41,13 +47,13 @@ export const fleetsContent = {
     wear: "At eight Villeneuve signals the combined fleet to wear together and stand north, back toward Cádiz. In faint airs and a heavy westerly swell the turn takes nearly two hours. The line comes out of it bent into a crescent, with ships doubled in places.",
     plan: "Nelson's plan, given to his captains twelve days earlier: no single line of battle. The fleet attacks as it sails, in two columns. Collingwood is to cut off the enemy's rear and overwhelm it; Nelson is to keep the rest from coming to its help. “No Captain can do very wrong if he places his Ship alongside that of an Enemy.”",
     british:
-      "Eleven o'clock. The British come down at two or three knots, under every sail they can set. Collingwood in the Royal Sovereign leads the lee column, fifteen ships; Nelson in the Victory leads the weather column, twelve.",
+      "Eleven o'clock. The British come down at two or three knots, under every sail they can set. Collingwood in the Royal Sovereign leads the lee column, fifteen ships; Nelson in the Victory leads the weather column, twelve. Click any ship of the line to open her card.",
     victory:
       "The Victory, 100 guns: Vice-Admiral Lord Nelson's flagship, Thomas Masterman Hardy her captain. Black, with ochre bands and black port lids: painted “a la Nelson”, as most of his captains painted theirs, without any order.",
     trinidad:
       "The Santísima Trinidad, 136 guns: Rear-Admiral Cisneros's flagship, Brigadier Uriarte her captain. A three-decker given a fourth tier of guns in 1795; at her head, a white carving of the Holy Trinity.",
     allied:
-      "The combined fleet waits, almost without way: thirty-three ships of the line, eighteen French and fifteen Spanish, under Villeneuve in the Bucentaure. Not one shows her colours yet.",
+      "The combined fleet waits, almost without way: thirty-three ships of the line, eighteen French and fifteen Spanish, under Villeneuve in the Bucentaure. Not one shows her colours yet. Click any ship of the line to open her card.",
     approach:
       "The columns come on. By twenty to twelve they are a mile and a half from the line, the Royal Sovereign coming down on the Santa Ana, the Victory on the centre of the line. Within half an hour the first gun will fire.",
   },

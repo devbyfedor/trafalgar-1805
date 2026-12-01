@@ -547,6 +547,8 @@ export class ShipSprites implements ChartLayer {
   readonly dispX: Float32Array;
   readonly dispY: Float32Array;
   readonly dispTruck: Float32Array;
+  /** Per ship: her quad's scale in the last frame she was drawn, the frame's px a metre of her drawing (`boxOf`). */
+  private readonly dispScale: Float32Array;
   readonly ownX: Float32Array;
   readonly ownY: Float32Array;
   readonly inFrame: Uint8Array;
@@ -608,6 +610,20 @@ export class ShipSprites implements ChartLayer {
    * and its hysteresis.
    */
   resting = false;
+  /**
+   * A fly-to's glide (stage B, B2 part 4; set by the scene's director for
+   * its frames): every drawing is to stand at her own size and place, not
+   * to grow to them from her glyph's. In a glide a ship far off grows on
+   * screen by a fifth a frame; her glyph, laid out by scene 2's own eased
+   * layout, is then well behind her true size, and a drawing that came in
+   * at the glyph's scale and grew from it caught up in a surge (at 3440 ×
+   * 1440 the Victory's drawing 45, 63, 77, 105 px in four frames where her
+   * own size was 87 to 120: a jerk of 0.18 by the pass's rule, 0.05
+   * allowed). The growth's spring still runs, its aim her own size: a
+   * drawing that stood part way at the glide's start goes there from rest,
+   * and comes back by the spring after it.
+   */
+  gliding = false;
   private readonly fineRefs: (Sprite | null)[] = [null, null, null, null];
   private readonly fineW = new Float32Array([1, 0, 0, 0]);
   /** How far her handover from the glyph's scale to her own has gone, 0 to 1. */
@@ -742,6 +758,7 @@ export class ShipSprites implements ChartLayer {
     this.dispX = new Float32Array(MAX_SHIPS);
     this.dispY = new Float32Array(MAX_SHIPS);
     this.dispTruck = new Float32Array(MAX_SHIPS);
+    this.dispScale = new Float32Array(MAX_SHIPS);
     this.ownX = new Float32Array(MAX_SHIPS);
     this.ownY = new Float32Array(MAX_SHIPS);
     this.inFrame = new Uint8Array(MAX_SHIPS);
@@ -1890,7 +1907,11 @@ export class ShipSprites implements ChartLayer {
       // had while unseen, the San Francisco de Asís at her glyph's 29 px
       // where her own was 360, and her own the frame after.)
       const g =
-        this.drawAlpha[i] <= UNSEEN ? smooth(hB, 2 * hB, own) : this.grow[i];
+        this.drawAlpha[i] <= UNSEEN
+          ? this.gliding
+            ? 1
+            : smooth(hB, 2 * hB, own)
+          : this.grow[i];
       const ratio = this.gRatio[i] + (1 - this.gRatio[i]) * g;
       const sDisp = v.s * ratio;
       const ax = v.sx + this.gOffX[i] * (1 - g);
@@ -2125,7 +2146,8 @@ export class ShipSprites implements ChartLayer {
       // 800 px/s it carried her size up in six frames and let it go at
       // once (5 to 9 device px in a frame: review 2.3, its second cause).
       const full = want > 0 && this.drawAlpha[i] >= 0.999;
-      const least = want > 0 ? smooth(hB, 2 * hB, own) : 0;
+      // (In a fly-to's glide her own size from the first: `gliding`.)
+      const least = want > 0 ? (this.gliding ? 1 : smooth(hB, 2 * hB, own)) : 0;
       let g0 = g;
       let gv = this.growV[i];
       // (Set, not only raised: a ship whose drawing had gone out and came
@@ -2137,7 +2159,7 @@ export class ShipSprites implements ChartLayer {
         g0 = least;
         gv = 0;
       }
-      const gt = full ? smooth(hA, hB, own) : least;
+      const gt = full && !this.gliding ? smooth(hA, hB, own) : least;
       // The spring is stiffer the further she is past the handover (a fast
       // eye must not leave her small as she passes), and its pull is held
       // to what her drawn size's logarithm may change its speed by.
@@ -2270,6 +2292,7 @@ export class ShipSprites implements ChartLayer {
       // (review 1.14: she was drawn the type's size, 11 % too large).
       // (In the frame's own px: her sizes are the top rung's, `ref`.)
       const sQuad = (sDisp * this.scaleOf[i]) / this.ref;
+      this.dispScale[i] = sQuad;
       // Her atlas drawing goes out under the large one of the whole of her
       // once that is wholly in (and is not drawn at all then: a quad
       // larger than the screen, for nothing).
@@ -2579,6 +2602,80 @@ export class ShipSprites implements ChartLayer {
   shownKey(i: number): number {
     const id = this.shownId[i];
     return id >= 0 ? id : -1;
+  }
+
+  /**
+   * The box of ship i's drawing on screen in the last frame, in the frame's
+   * own px from its top left (left, top, right, bottom, written to `out`):
+   * what the drawings she showed cover about her anchor, each its own box
+   * (`look/draw.ts`, `frameOf`: her hull, her spars and sails as set, her
+   * flags as they stream, with a clear margin). For what is laid out beside
+   * her (her card). False where she showed no drawing, and while she is
+   * still coming from her glyph's scale and place to her own.
+   */
+  boxOf(i: number, out: Float32Array | number[]): boolean {
+    const s = this.dispScale[i];
+    if (!(this.dispTruck[i] > 0) || !(s > 0)) return false;
+    // (Not while she is still growing from her glyph's scale and place to
+    // her own, the handover: her box is not yet where it will stand.)
+    if (this.grow[i] < 0.999) return false;
+    let left = 0;
+    let top = 0;
+    let right = 0;
+    let bottom = 0;
+    let any = false;
+    for (let k = 0; k < 4; k++) {
+      const sp = this.curRefs[i * 4 + k];
+      if (!sp || this.curW[i * 4 + k] <= 0) continue;
+      // Her drawing's px a px of the screen.
+      const tpp = sp.k / s;
+      left = Math.min(left, -sp.ox / tpp);
+      top = Math.min(top, -sp.oy / tpp);
+      right = Math.max(right, (sp.w - sp.ox) / tpp);
+      bottom = Math.max(bottom, (sp.h - sp.oy) / tpp);
+      any = true;
+    }
+    if (!any) return false;
+    out[0] = this.dispX[i] + left;
+    out[1] = this.dispY[i] + top;
+    out[2] = this.dispX[i] + right;
+    out[3] = this.dispY[i] + bottom;
+    return true;
+  }
+
+  /**
+   * What a drawing covers about her anchor, in metres of her (left, top,
+   * right, bottom, into `out`; left and top negative), once it is on the GPU:
+   * its own box (`boxOf`), before any frame shows it, for what is laid out
+   * beside her ahead of the camera (the fly-to's card). False until it is
+   * ready.
+   */
+  extentOf(key: number, out: Float32Array | number[]): boolean {
+    const sp = this.sprites.get(key);
+    if (!sp?.ready || !(sp.k > 0)) return false;
+    out[0] = -sp.ox / sp.k;
+    out[1] = -sp.oy / sp.k;
+    out[2] = (sp.w - sp.ox) / sp.k;
+    out[3] = (sp.h - sp.oy) / sp.k;
+    return true;
+  }
+
+  /**
+   * Would the large drawing be asked for ship i as an eye at `eye` looking
+   * at `target` through `fov` sees her (`wantLarge`: only where that frame
+   * shows her larger than the atlas's largest drawing)? Nothing is asked and
+   * nothing let go.
+   */
+  largeWanted(i: number, eye: Vector3, target: Vector3, fov: number): boolean {
+    if (!this.atlas.ok || i < 0 || this.lookOf[i] < 0) return false;
+    const pxPerRadian = this.height / (2 * Math.tan((fov * DEG) / 2));
+    const f = this.dir.subVectors(target, eye).normalize();
+    if (Math.hypot(f.x, f.y) < 1e-6) return false;
+    const sh = this.ships[i];
+    const depth = (sh.x - eye.x) * f.x + (sh.y - eye.y) * f.y - eye.z * f.z;
+    if (!(depth > 1e-6)) return false;
+    const truck = (this.truckM[i] * pxPerRadian) / (depth * this.mPerKm);
+    return truck > SIZE_PX[3] * LARGE_OVER;
   }
 
   /** Is a drawing's key at her depression step and within three of her fine steps of her bearing? */

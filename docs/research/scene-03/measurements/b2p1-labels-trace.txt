@@ -1,0 +1,16 @@
+Session 69 (B2 part 1): the label engine's every decision on a held clock (B1 part 3's local aid, .claude/b1p3/labels-trace.mjs: scene 2's whole scroll at a reader's 300 px/s, the labels' clock at a sixtieth of a second a frame, and with SCENE3=1 the plan's beat 7.6 to 9.8 at 300 px/s and back at 800; each frame one JSON line: every place each label read with its room and every factor of it, every drawing as drawn, the plan's names), on main's build (G51wQTGj3kUb0WFZbd8uI of 4f2763e: scene 2), on the build before the engine was touched (glziAMxoQhSqG7gFNM5xw of af4f3e8, source 76bc613abf36: scene 2 and the plan) and on the branch's (UyfkqUDxc-2jovvtL71J- of 98555c1, source 575590f1d6aa, 42da5ee's code); two traces held against each other line for line; 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- the traces
+G51wQTGj3kUb0WFZbd8uI: 5098 frames into .claude/b2p1/out/c/trace-main.ndjson.gz
+glziAMxoQhSqG7gFNM5xw: 5534 frames into .claude/b2p1/out/c/trace-before.ndjson.gz
+UyfkqUDxc-2jovvtL71J-: 5534 frames into .claude/b2p1/out/c/trace-branch.ndjson.gz
+
+--- main against the branch, scene 2 (ONLY=road)
+a: {"build":"G51wQTGj3kUb0WFZbd8uI","viewport":"1280x720@1.5"}
+b: {"build":"UyfkqUDxc-2jovvtL71J-","viewport":"1280x720@1.5"}
+5098 frames (scene 2 5098): 0 differ
+
+--- the build before the engine was touched against the branch, scene 2 and the plan
+a: {"build":"glziAMxoQhSqG7gFNM5xw","viewport":"1280x720@1.5"}
+b: {"build":"UyfkqUDxc-2jovvtL71J-","viewport":"1280x720@1.5"}
+5534 frames (scene 2 5098, the plan 436): 0 differ

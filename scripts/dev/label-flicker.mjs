@@ -66,6 +66,16 @@ const series = await page.evaluate(
       const f = window.__fleets;
       const ds = (Math.sign(to - from) * speed) / FPS / window.innerHeight;
       road.labelClock?.(1 / FPS);
+      // The plan in ink's names (stage B), by the same rules and clock, as
+      // labels of their own (plan-<admiral>).
+      f.planClock?.(1 / FPS);
+      const label = (l, prefix) => ({
+        id: `${prefix}${l.id}`,
+        text: l.text,
+        opacity: l.opacity,
+        slot: l.slot ?? -1,
+        share: l.share ?? 1,
+      });
       f.hold(true);
       const frames = [];
       try {
@@ -74,18 +84,16 @@ const series = await page.evaluate(
           f.frameAt(s);
           frames.push({
             p: s,
-            labels: road.routeLabels(false).map((l) => ({
-              id: l.id,
-              text: l.text,
-              opacity: l.opacity,
-              slot: l.slot ?? -1,
-              share: l.share ?? 1,
-            })),
+            labels: [
+              ...road.routeLabels(false).map((l) => label(l, "")),
+              ...(f.planNames?.() ?? []).map((l) => label(l, "plan-")),
+            ],
           });
         }
       } finally {
         f.hold(false);
         road.labelClock?.(null);
+        f.planClock?.(null);
       }
       return { pxPerP: window.innerHeight, frames };
     }

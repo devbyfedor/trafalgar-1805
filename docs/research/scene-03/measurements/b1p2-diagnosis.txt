@@ -1,0 +1,247 @@
+Session 67 (B1 part 2): after item 8 failed, a diagnosis for the report (no change of code): a CPU profile of the plan's beat (a local aid, .claude/b1p2/plan-profile.mjs: the layers made at scene 2's end as fleets-bench.mjs makes them, then 180 frames drawn and timed by the scene's bench at screens 8.3 and 9.15 while a sampling profile is recorded; the production build's class methods keep their names); the problem places' frames (fleets-check.mjs shots); a control: the same pass through scene 3 on main's build (DNwJprhy9CqTImjwTlZ7b of 4f2763e, the branch's pass script), to tell the machine's state from the plan's cost; on the production build eXWAivuDMw9oV4qIBJ0Gr of c89583b (source 29c16d2a094a; the later commits are frames and docs, the same source), served on 4180 by the main tree's serve; served.mjs OK before each step (the chain's log first); 27 November 2026, the machine quiet (Chrome and the preview closed, nobody at the laptop; nothing else run during the chains).
+
+--- the chain's log
+=== 23:22:18 the CPU profile of the plan's beat (plan-profile 8.3 9.15)
+OK: http://127.0.0.1:4180 serves build 8hh-dflcJY4I_yGMh5Djq, made from cc306e6 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 23:22:46
+=== 23:22:46 the problem places' frames (fleets-check shots; 0.01222 0.47222 0.76278 0.82056 0.82667 0.83500)
+OK: http://127.0.0.1:4180 serves build 8hh-dflcJY4I_yGMh5Djq, made from cc306e6 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+exit 0 23:23:21
+=== 23:23:21 checkout main for the control pass
+4f2763e Session 65 (A6): progress, where we stopped (about 17:30, some 45 of 120 minutes): stage A merged into main (c290294) and approved by owner; how to look at the scene's end on main
+build main exit 0 23:23:31
+OK: http://127.0.0.1:4180 serves build mMQGjlutZsbaKsQUQ4RFv, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+=== 23:23:32 main: scene 3 whole at 1280x720@1.5 (as the branch's pass)
+exit 0 23:26:44
+OK: http://127.0.0.1:4180 serves build mMQGjlutZsbaKsQUQ4RFv, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+=== 23:26:46 main, with the text, take 5
+exit 0 23:30:04
+OK: http://127.0.0.1:4180 serves build mMQGjlutZsbaKsQUQ4RFv, made from 4f2763e (source 399679f4ffe7, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+=== 23:30:05 back to the branch
+cc306e6 B1 part 2: the plan's frames after answer 1 (the arrows dashed) replace part 1's two variants
+build branch exit 0 23:30:15
+OK: http://127.0.0.1:4180 serves build 2ZEqg6mahNRT1bTSe7F5J, made from cc306e6 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+=== 23:30:16 the branch, with the text, against main's take 2, take 3 its noise
+exit 0 23:33:26
+=== 23:33:26 the sets, with the text: the branch's take against main's takes 2 to 5
+sets text exit 1
+OK: http://127.0.0.1:4180 serves build 2ZEqg6mahNRT1bTSe7F5J, made from cc306e6 (source 29c16d2a094a, without the lab pages) in D:\dev\trafalgar-1805, source unchanged since; pid 14364: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out -l tcp://127.0.0.1:4180 --no-clipboard
+done 23:33:41
+
+--- the profile
+screen 8.3: 180 frames; the bench's CPU a frame median 7.90, p95 10.40 ms; profiled 3906 ms in all; ms a frame:
+ self time:
+    9.568  (idle) :-1:-1
+    3.646  (program) :-1:-1
+    2.688  room 3nkoi_urx2im7.js:341:71392
+    0.326  (anonymous) 3nkoi_urx2im7.js:577:944
+    0.296  R 1e5e_ju7y4-wi.js:34:2380
+    0.291  o 3nkoi_urx2im7.js:582:5777
+    0.197  distance 1e5e_ju7y4-wi.js:34:1238
+    0.162  sea 3nkoi_urx2im7.js:582:6406
+    0.136  viewOf 13bavql9peyic.js:623:5821
+    0.133  commonOf 1e5e_ju7y4-wi.js:734:19135
+    0.123  hasOutline 3nkoi_urx2im7.js:577:432
+    0.116  (anonymous) 3nkoi_urx2im7.js:341:29533
+    0.114  obstacleFit 1e5e_ju7y4-wi.js:734:16016
+    0.111  bufferSubData :-1:-1
+    0.107  _prepareForRender 3nkoi_urx2im7.js:529:7956
+    0.102  updateMatrix 3nkoi_urx2im7.js:0:57729
+    0.099  update 3nkoi_urx2im7.js:582:2491
+    0.089  c 3nkoi_urx2im7.js:341:62962
+    0.079  corner 3nkoi_urx2im7.js:341:78444
+    0.079  k 3nkoi_urx2im7.js:1222:11232
+    0.073  bindBuffer :-1:-1
+    0.073  t 31kyfbgc-kkha.js:0:49519
+    0.071  frame 1e5e_ju7y4-wi.js:527:11544
+    0.071  slack 1e5e_ju7y4-wi.js:734:16407
+    0.066  getHex 3nkoi_urx2im7.js:0:69293
+ inclusive time:
+   21.700  (root) :-1:-1
+    9.568  (idle) :-1:-1
+    8.241  draw 13bavql9peyic.js:623:38587
+    8.198  M 3h7i5h4jd_afi.js:0:2032
+    8.036  draw 1e5e_ju7y4-wi.js:1363:32747
+    7.688  frame 1e5e_ju7y4-wi.js:527:11544
+    7.417  r 2bs6pn3hw2s1p.js:0:202
+    5.134  prepareFrame 1e5e_ju7y4-wi.js:527:12188
+    3.945  update 3nkoi_urx2im7.js:341:66180
+    3.890  roomAt 3nkoi_urx2im7.js:341:75651
+    3.861  room 3nkoi_urx2im7.js:341:71392
+    3.646  (program) :-1:-1
+    2.480  render 3nkoi_urx2im7.js:341:45254
+    1.709  e3 3nkoi_urx2im7.js:341:39242
+    1.700  e5 3nkoi_urx2im7.js:341:41124
+    1.680  e6 3nkoi_urx2im7.js:341:41356
+    1.059  ground 3nkoi_urx2im7.js:341:73468
+    0.858  (anonymous) 3nkoi_urx2im7.js:577:944
+    0.858  _prepareForRender 3nkoi_urx2im7.js:577:522
+    0.832  bench 3h7i5h4jd_afi.js:0:5032
+    0.769  renderBufferDirect 3nkoi_urx2im7.js:341:29434
+    0.593  update 1e5e_ju7y4-wi.js:734:9951
+    0.574  (anonymous) 3nkoi_urx2im7.js:341:29533
+    0.531  sea 3nkoi_urx2im7.js:582:6406
+    0.468  layoutFree 1e5e_ju7y4-wi.js:734:20132
+    0.432  distance 1e5e_ju7y4-wi.js:34:1238
+    0.322  e2 3nkoi_urx2im7.js:341:38158
+    0.321  apply 3nkoi_urx2im7.js:1222:31219
+    0.317  updateMatrixWorld 3nkoi_urx2im7.js:0:58008
+    0.314  applyState 3nkoi_urx2im7.js:1222:31277
+    0.304  updateMatrixWorld 3nkoi_urx2im7.js:577:126
+    0.301  _prepareForRender 3nkoi_urx2im7.js:529:7956
+    0.296  R 1e5e_ju7y4-wi.js:34:2380
+    0.294  updateBounds 3nkoi_urx2im7.js:577:189
+    0.291  o 3nkoi_urx2im7.js:582:5777
+    0.289  (anonymous) 3nkoi_urx2im7.js:577:258
+    0.280  ep 3nkoi_urx2im7.js:295:4915
+    0.265  A 3nkoi_urx2im7.js:317:48395
+    0.260  update 3nkoi_urx2im7.js:249:6442
+    0.235  update 3nkoi_urx2im7.js:0:193734
+    0.218  landFit 1e5e_ju7y4-wi.js:734:16970
+    0.200  slack 1e5e_ju7y4-wi.js:734:16407
+    0.197  I 3nkoi_urx2im7.js:317:51347
+    0.193  plan 13bavql9peyic.js:623:39179
+    0.191  (anonymous) 3nkoi_urx2im7.js:0:195003
+screen 9.15: 180 frames; the bench's CPU a frame median 7.70, p95 12.10 ms; profiled 3678 ms in all; ms a frame:
+ self time:
+    9.260  (idle) :-1:-1
+    3.010  room 3nkoi_urx2im7.js:341:71392
+    2.995  (program) :-1:-1
+    0.327  bufferSubData :-1:-1
+    0.292  R 1e5e_ju7y4-wi.js:34:2380
+    0.287  o 3nkoi_urx2im7.js:582:5777
+    0.245  (anonymous) 3nkoi_urx2im7.js:577:944
+    0.201  distance 1e5e_ju7y4-wi.js:34:1238
+    0.191  ground 3nkoi_urx2im7.js:341:73468
+    0.169  sea 3nkoi_urx2im7.js:582:6406
+    0.136  obstacleFit 1e5e_ju7y4-wi.js:734:16016
+    0.134  hasOutline 3nkoi_urx2im7.js:577:432
+    0.131  commonOf 1e5e_ju7y4-wi.js:734:19135
+    0.112  (anonymous) 3nkoi_urx2im7.js:0:360883
+    0.110  _prepareForRender 3nkoi_urx2im7.js:529:7956
+    0.101  updateMatrix 3nkoi_urx2im7.js:0:57729
+    0.092  viewOf 13bavql9peyic.js:623:5821
+    0.091  update 13bavql9peyic.js:623:14103
+    0.084  (anonymous) 3nkoi_urx2im7.js:341:29533
+    0.071  corner 3nkoi_urx2im7.js:341:78444
+    0.070  fromArray 3nkoi_urx2im7.js:0:36340
+    0.067  bindBuffer :-1:-1
+    0.059  update 3nkoi_urx2im7.js:582:2491
+    0.057  clear :-1:-1
+    0.056  texParameteri :-1:-1
+ inclusive time:
+   20.431  (root) :-1:-1
+    9.260  (idle) :-1:-1
+    8.009  draw 13bavql9peyic.js:623:38587
+    7.959  M 3h7i5h4jd_afi.js:0:2032
+    7.801  draw 1e5e_ju7y4-wi.js:1363:32747
+    7.596  frame 1e5e_ju7y4-wi.js:527:11544
+    7.022  r 2bs6pn3hw2s1p.js:0:202
+    5.261  prepareFrame 1e5e_ju7y4-wi.js:527:12188
+    4.283  update 3nkoi_urx2im7.js:341:66180
+    4.239  roomAt 3nkoi_urx2im7.js:341:75651
+    4.233  room 3nkoi_urx2im7.js:341:71392
+    2.995  (program) :-1:-1
+    2.296  render 3nkoi_urx2im7.js:341:45254
+    2.197  update 13bavql9peyic.js:623:31269
+    2.056  update 13bavql9peyic.js:53:5965
+    1.472  e3 3nkoi_urx2im7.js:341:39242
+    1.468  e5 3nkoi_urx2im7.js:341:41124
+    1.440  e6 3nkoi_urx2im7.js:341:41356
+    1.175  ground 3nkoi_urx2im7.js:341:73468
+    0.976  bench 3h7i5h4jd_afi.js:0:5032
+    0.739  renderBufferDirect 3nkoi_urx2im7.js:341:29434
+    0.664  _prepareForRender 3nkoi_urx2im7.js:577:522
+    0.655  (anonymous) 3nkoi_urx2im7.js:577:944
+    0.575  sea 3nkoi_urx2im7.js:582:6406
+    0.545  update 1e5e_ju7y4-wi.js:734:9951
+    0.486  e2 3nkoi_urx2im7.js:341:38158
+    0.446  (anonymous) 3nkoi_urx2im7.js:341:29533
+    0.439  update 3nkoi_urx2im7.js:249:6442
+    0.419  update 3nkoi_urx2im7.js:0:193734
+    0.406  distance 1e5e_ju7y4-wi.js:34:1238
+    0.397  (anonymous) 3nkoi_urx2im7.js:0:195003
+    0.393  layoutFree 1e5e_ju7y4-wi.js:734:20132
+    0.327  bufferSubData :-1:-1
+    0.292  R 1e5e_ju7y4-wi.js:34:2380
+    0.287  o 3nkoi_urx2im7.js:582:5777
+    0.254  updateMatrixWorld 3nkoi_urx2im7.js:0:58008
+    0.239  updateBounds 3nkoi_urx2im7.js:577:189
+    0.239  updateMatrixWorld 3nkoi_urx2im7.js:577:126
+    0.237  ep 3nkoi_urx2im7.js:295:4915
+    0.233  (anonymous) 3nkoi_urx2im7.js:577:258
+    0.227  A 3nkoi_urx2im7.js:317:48395
+    0.226  _prepareForRender 3nkoi_urx2im7.js:529:7956
+    0.195  setup 3nkoi_urx2im7.js:0:360573
+    0.194  plan 13bavql9peyic.js:623:39179
+    0.193  I 3nkoi_urx2im7.js:317:51347
+
+--- the frames
+build 8hh-dflcJY4I_yGMh5Djq at http://127.0.0.1:4180; 1280x720 at 1.5
+p 0.012 (0.22 screens, 6.00): the eye 6.5 km up; 0 ships in the frame, 0 as drawings, 0 of 40 CSS px or more (the largest 0); cells 0/0/0/0 -> .claude\b1p2\out\after\shots\fleets-0.012.png
+p 0.472 (8.50 screens, 10.30): the eye 6 km up; 73 ships in the frame, 0 as drawings, 0 of 40 CSS px or more (the largest 7); cells 0/0/0/0 -> .claude\b1p2\out\after\shots\fleets-0.472.png
+p 0.763 (13.73 screens, 11.00): the eye 0.3 km up; 22 ships in the frame, 5 as drawings, 0 of 40 CSS px or more (the largest 25); cells 106/29/7/2 -> .claude\b1p2\out\after\shots\fleets-0.763.png
+p 0.821 (14.77 screens, 11.00): the eye 0.1 km up; 7 ships in the frame, 7 as drawings, 4 of 40 CSS px or more (the largest 164); cells 137/59/30/14 -> .claude\b1p2\out\after\shots\fleets-0.821.png
+p 0.827 (14.88 screens, 11.00): the eye 0.1 km up; 6 ships in the frame, 6 as drawings, 5 of 40 CSS px or more (the largest 248); cells 147/69/39/18 -> .claude\b1p2\out\after\shots\fleets-0.827.png
+p 0.835 (15.03 screens, 11.00): the eye 0.1 km up; 25 ships in the frame, 22 as drawings, 4 of 40 CSS px or more (the largest 302); cells 162/73/44/18 -> .claude\b1p2\out\after\shots\fleets-0.835.png
+
+--- the control pass on main
+build mMQGjlutZsbaKsQUQ4RFv at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0; headless Chromium: a late frame is a tick over 25 ms after the last by the page's own clock, not by a screen's refresh
+
+scroll: the wheel through Lenis from p -0.03 to 0.99 (18.36 screens) and back
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max | long tasks, longest | LoAF worst || vanished by what is drawn (ship-frames drawn under what the layer meant), yields, handovers in/out, jerks of place (over 0.1 of her height) / of size (over 0.05) (the largest of each; the largest size jerk in device px)
+    300 fwd |   2700 | 16.70 17.40 233.20  15 | 4.40 6.50 16.20 | 5.26 7.46 20.76 | 0 0.00 | 0.00 || 0 (0), 257, 261/253, 0/18 (0.007, 0.082; 3.0 px), over 116 px drawn at least 0.97 of her own (0 of 1617 ship-frames under 0.9); 44.2 s, asked 300 px/s, measured 298 px/s (99.7 % of 13219 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 1966 (worker mean 27.0 ms), uploads 1966 (mean 0.06 ms; the longest since the page loaded 1.50 ms), evicted 1392, refused for want of a cell 0, dropped for the plan for want of room 0
+     a late frame: 233.2 ms at screen -0.54, the frame before it main thread 9.30 ms, GPU 8.16 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 33.4 ms at screen -0.53, the frame before it main thread 6.40 ms, GPU 6.32 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 50.0 ms at screen -0.53, the frame before it main thread 8.60 ms, GPU 6.29 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 33.7 ms at screen -0.52, the frame before it main thread 8.00 ms, GPU 7.53 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 33.4 ms at screen -0.47, the frame before it main thread 6.90 ms, GPU 8.63 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 49.9 ms at screen -0.43, the frame before it main thread 6.70 ms, GPU 6.35 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 33.2 ms at screen -0.39, the frame before it main thread 6.50 ms, GPU 7.18 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 33.4 ms at screen -0.36, the frame before it main thread 4.10 ms, GPU 6.13 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 33.3 ms at screen -0.34, the frame before it main thread 6.20 ms, GPU 7.46 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 33.3 ms at screen -0.31, the frame before it main thread 4.70 ms, GPU 7.50 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 149.8 ms at screen -0.28, the frame before it main thread 6.00 ms, GPU 8.85 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 83.0 ms at screen -0.24, the frame before it main thread 6.90 ms, GPU 9.84 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 49.7 ms at screen -0.21, the frame before it main thread 3.80 ms, GPU 10.04 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 50.0 ms at screen -0.15, the frame before it main thread 3.70 ms, GPU 6.35 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     a late frame: 50.1 ms at screen 0.13, the frame before it main thread 0.90 ms, GPU 0.00 ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): 
+     the paths by these frames: a ship's step over the sea is at most 94.1 m a frame and changes by at most 71.89 m in a frame (africa), of which the path's own bend, the scroll's changes of speed taken out, 7.04 m (0.117 of a hull's length; san-francisco-de-asis); her turn is at most 20.5 deg a frame and changes by at most 10.23 deg in a frame (san-agustin), the path's own 2.47 deg (neptuno)
+     the workers: 1966 drawings asked for and drawn in the pass (45 a second; a drawing 27.0 ms of a worker); at most 191 waiting or being drawn at once; some waiting in 1812 of 2573 frames, the longest run 402 frames (6700 ms); ships large enough for a drawing (40 device px) shown as their glyph alone: 23 of 5766 ship-frames, the longest 4 frames (67 ms)
+     the atlas's cells by size (48/96/192/432 px): the most in use since the page loaded 408/96/48/18; given up in this pass 440/467/277/208; refused for want of a cell 0/0/0/0
+     the GPU timer answered for 1350 of 1350 frames
+     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median 5.26, p95 7.46, most 20.76 ms; the frame's own drawing alone median 4.65, p95 7.09, most 12.24 ms (1350 frames)
+     by half a screen, GPU median/most | main thread most, ms: -1.0: 7.5/9.3 | 11.70, -0.5: 7.7/9.8 | 7.30, 0.0: 0.1/8.2 | 3.40, 0.5: 7.6/9.7 | 13.50, 1.0: 6.9/9.7 | 6.20, 1.5: 6.9/8.0 | 7.60, 2.0: 6.3/20.8 | 11.40, 2.5: 5.3/6.4 | 11.00, 3.0: 4.9/5.8 | 5.70, 3.5: 5.1/6.5 | 6.20, 4.0: 5.1/5.6 | 5.30, 4.5: 5.1/5.8 | 5.90, 5.0: 5.6/6.8 | 6.60, 5.5: 6.7/8.7 | 5.80, 6.0: 6.9/7.8 | 5.90, 6.5: 6.8/7.5 | 7.30, 7.0: 5.5/7.4 | 8.70, 7.5: 4.9/8.4 | 7.90, 8.0: 5.1/7.2 | 13.80, 8.5: 5.0/7.7 | 7.40, 9.0: 5.0/7.4 | 16.20, 9.5: 6.1/15.1 | 13.30, 10.0: 4.9/6.5 | 6.10, 10.5: 4.7/6.3 | 5.10, 11.0: 4.9/6.3 | 5.40, 11.5: 4.7/5.7 | 5.70, 12.0: 5.6/7.2 | 5.60, 12.5: 5.8/6.8 | 5.20, 13.0: 5.3/12.1 | 4.80, 13.5: 5.1/7.2 | 4.90, 14.0: 5.0/7.3 | 4.50, 14.5: 4.8/9.3 | 4.50, 15.0: 5.0/8.5 | 4.90, 15.5: 5.7/6.8 | 6.70, 16.0: 5.4/6.7 | 6.30, 16.5: 5.2/6.3 | 4.90, 17.0: 5.1/7.5 | 6.00, 17.5: 5.2/7.1 | 5.30
+     as glyphs, by ship (frames of her large ones, her longest run, between screens, her truck device px): monarca 4/37 (4; 15.34-15.36; 40-46), fougueux 3/58 (3; 15.01-15.02; 43-46), bucentaure 2/138 (2; 16.98-16.99; 46-48), principe-de-asturias 2/28 (2; 15.40-15.41; 40-42), algesiras 2/75 (2; 15.39-15.39; 41-43), dreadnought 1/74 (1; 5.52-5.52; 41-41), santisima-trinidad 1/197 (1; 16.98-16.98; 54-54), heros 1/231 (1; 16.98-16.98; 51-51), rayo 1/18 (1; 16.98-16.98; 57-57), neptuno 1/18 (1; 16.98-16.98; 57-57), san-agustin 1/131 (1; 16.98-16.98; 53-53), achille-fr 1/70 (1; 15.42-15.42; 42-42), aigle 1/46 (1; 15.38-15.38; 40-40), swiftsure-fr 1/70 (1; 15.38-15.38; 41-41), and 1 more
+     as glyphs, by half a screen (glyph/large ship-frames): 5.5: 1/21, 15.0: 15/456, 16.5: 7/87
+     jerks of size, by ship and screen (the step, her own truck px): neptune-fr at 17.21 0.082 (26), ajax at 11.99 0.074 (42), furet at 14.99 0.068 (59), neptuno at 17.01 0.065 (51), rhin at 14.59 0.065 (57), rayo at 17.44 0.063 (25), conqueror at 16.90 0.054 (24), rayo at 17.43 0.054 (26), san-francisco-de-asis at 17.01 0.054 (52), san-francisco-de-asis at 17.32 0.054 (27), heros at 17.01 0.053 (45), san-agustin at 17.01 0.053 (46)
+    300 back|   2738 | 16.70 17.10 18.50   0 | 4.00 5.90 9.60 | 7.54 13.55 47.72 | 0 0.00 | 0.00 || 0 (0), 270, 272/280, 0/0 (0.006, 0.036; 0.0 px), over 116 px drawn at least 0.99 of her own (0 of 1619 ship-frames under 0.9); 44.1 s, asked 300 px/s, measured 298 px/s (99.6 % of 13219 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 1610 (worker mean 26.7 ms), uploads 1610 (mean 0.06 ms; the longest since the page loaded 1.50 ms), evicted 1608, refused for want of a cell 0, dropped for the plan for want of room 0
+     the paths by these frames: a ship's step over the sea is at most 73.0 m a frame and changes by at most 44.57 m in a frame (africa), of which the path's own bend, the scroll's changes of speed taken out, 7.64 m (0.127 of a hull's length; san-francisco-de-asis); her turn is at most 14.5 deg a frame and changes by at most 7.20 deg in a frame (furet), the path's own 2.13 deg (neptuno)
+     the workers: 1610 drawings asked for and drawn in the pass (36 a second; a drawing 26.7 ms of a worker); at most 240 waiting or being drawn at once; some waiting in 1547 of 2498 frames, the longest run 249 frames (4150 ms); ships large enough for a drawing (40 device px) shown as their glyph alone: 10 of 5389 ship-frames, the longest 2 frames (33 ms)
+     the atlas's cells by size (48/96/192/432 px): the most in use since the page loaded 408/96/48/18; given up in this pass 517/524/345/222; refused for want of a cell 0/0/0/0
+     the GPU timer answered for 1369 of 1369 frames
+     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median 7.54, p95 13.55, most 47.72 ms; the frame's own drawing alone median 5.28, p95 8.10, most 39.68 ms (1369 frames)
+     by half a screen, GPU median/most | main thread most, ms: -1.0: 11.1/25.9 | 6.90, -0.5: 9.1/15.6 | 6.30, 0.0: 0.2/7.4 | 3.30, 0.5: 8.1/14.1 | 6.60, 1.0: 8.4/15.3 | 6.10, 1.5: 8.4/14.1 | 5.20, 2.0: 6.9/47.7 | 5.80, 2.5: 7.3/13.1 | 5.70, 3.0: 5.5/15.8 | 5.40, 3.5: 7.6/11.9 | 5.90, 4.0: 7.4/12.4 | 5.70, 4.5: 7.3/12.3 | 5.30, 5.0: 7.7/13.3 | 6.50, 5.5: 7.9/14.7 | 5.20, 6.0: 8.6/13.8 | 5.50, 6.5: 8.7/14.1 | 5.20, 7.0: 9.4/13.7 | 6.00, 7.5: 6.9/14.2 | 7.10, 8.0: 8.1/11.9 | 7.10, 8.5: 7.7/12.0 | 7.50, 9.0: 6.9/12.2 | 8.40, 9.5: 7.2/14.1 | 6.00, 10.0: 6.3/13.6 | 6.30, 10.5: 6.4/12.4 | 5.30, 11.0: 7.7/13.2 | 4.40, 11.5: 6.4/13.8 | 5.50, 12.0: 9.8/15.3 | 4.60, 12.5: 8.0/15.1 | 5.00, 13.0: 7.9/13.2 | 6.50, 13.5: 8.7/12.6 | 5.40, 14.0: 8.1/13.3 | 4.70, 14.5: 6.1/13.2 | 5.10, 15.0: 6.2/13.6 | 5.30, 15.5: 8.3/13.9 | 4.80, 16.0: 7.2/14.3 | 4.40, 16.5: 5.7/13.0 | 6.10, 17.0: 7.8/15.0 | 6.10, 17.5: 7.1/14.0 | 4.80
+     as glyphs, by ship (frames of her large ones, her longest run, between screens, her truck device px): ajax 2/39 (2; 13.33-13.34; 42-43), fougueux 2/58 (2; 16.48-16.48; 41-44), santa-ana 2/87 (2; 16.48-16.49; 42-45), britannia 1/110 (1; 13.34-13.34; 53-53), san-justo 1/116 (1; 16.48-16.48; 72-72), san-leandro 1/122 (1; 16.49-16.49; 53-53), rhin 1/15 (1; 16.48-16.48; 41-41)
+     as glyphs, by half a screen (glyph/large ship-frames): 13.0: 3/236, 16.0: 7/430
+    800 fwd |   1085 | 16.70 16.90 17.70   0 | 4.00 5.50 8.40 | 8.25 12.68 19.05 | 0 0.00 | 0.00 || 0 (0), 251, 188/180, 0/0 (0.004, 0.031; 0.0 px), over 116 px drawn at least 0.47 of her own (39 of 601 ship-frames under 0.9); 16.6 s, asked 800 px/s, measured 790 px/s (99.0 % of 13219 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 732 (worker mean 28.3 ms), uploads 732 (mean 0.06 ms; the longest since the page loaded 1.50 ms), evicted 728, refused for want of a cell 0, dropped for the plan for want of room 0
+     the paths by these frames: a ship's step over the sea is at most 156.8 m a frame and changes by at most 41.45 m in a frame (san-francisco-de-asis), of which the path's own bend, the scroll's changes of speed taken out, 41.53 m (0.692 of a hull's length; san-francisco-de-asis); her turn is at most 35.6 deg a frame and changes by at most 14.64 deg in a frame (neptuno), the path's own 13.38 deg (neptuno)
+     the workers: 732 drawings asked for and drawn in the pass (44 a second; a drawing 28.3 ms of a worker); at most 353 waiting or being drawn at once; some waiting in 676 of 1012 frames, the longest run 500 frames (8333 ms); ships large enough for a drawing (40 device px) shown as their glyph alone: 130 of 2368 ship-frames, the longest 12 frames (200 ms)
+     the atlas's cells by size (48/96/192/432 px): the most in use since the page loaded 408/96/48/18; given up in this pass 246/251/142/89; refused for want of a cell 0/0/0/0
+     the GPU timer answered for 543 of 543 frames
+     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median 8.25, p95 12.68, most 19.05 ms; the frame's own drawing alone median 6.46, p95 9.45, most 13.83 ms (542 frames)
+     by half a screen, GPU median/most | main thread most, ms: -1.0: 16.2/17.6 | 6.90, -0.5: 13.5/15.9 | 7.00, 0.0: 1.1/13.1 | 3.50, 0.5: 8.8/14.0 | 5.10, 1.0: 10.0/15.4 | 5.80, 1.5: 8.5/10.8 | 4.00, 2.0: 8.2/10.1 | 4.80, 2.5: 8.1/9.0 | 4.60, 3.0: 7.8/8.5 | 4.50, 3.5: 7.9/9.8 | 5.40, 4.0: 8.9/14.0 | 5.60, 4.5: 10.0/18.1 | 7.90, 5.0: 10.9/19.1 | 5.30, 5.5: 9.2/11.8 | 4.90, 6.0: 9.4/13.9 | 4.90, 6.5: 9.0/11.2 | 4.10, 7.0: 8.5/9.4 | 4.20, 7.5: 7.0/11.3 | 6.30, 8.0: 7.3/11.2 | 7.00, 8.5: 7.4/10.9 | 5.80, 9.0: 9.2/11.3 | 6.10, 9.5: 11.1/15.2 | 6.30, 10.0: 8.2/10.9 | 5.70, 10.5: 8.1/8.9 | 4.70, 11.0: 7.3/9.6 | 5.10, 11.5: 8.2/10.1 | 5.20, 12.0: 8.4/10.0 | 4.80, 12.5: 8.9/10.2 | 4.90, 13.0: 7.5/9.7 | 5.00, 13.5: 8.8/12.3 | 5.30, 14.0: 8.0/10.2 | 5.40, 14.5: 7.6/9.6 | 5.10, 15.0: 7.5/10.1 | 5.40, 15.5: 8.1/10.4 | 5.30, 16.0: 8.7/11.0 | 5.00, 16.5: 9.0/10.2 | 5.50, 17.0: 8.2/10.1 | 5.10, 17.5: 7.6/11.2 | 6.00
+     as glyphs, by ship (frames of her large ones, her longest run, between screens, her truck device px): monarca 13/14 (12; 14.32-15.41; 41-111), san-leandro 13/45 (12; 14.45-15.10; 40-125), fougueux 11/22 (9; 14.48-15.10; 40-86), indomptable 9/27 (6; 14.57-17.08; 41-59), santa-ana 9/32 (7; 14.32-15.12; 40-54), san-justo 9/42 (7; 14.52-17.08; 41-68), algesiras 7/29 (5; 14.13-16.26; 40-53), montanes 7/13 (7; 14.21-14.32; 40-49), bahama 6/12 (6; 14.24-14.33; 41-49), san-juan-nepomuceno 5/32 (2; 13.84-16.24; 40-87), rhin 5/5 (5; 14.57-14.65; 42-57), aigle 4/17 (4; 14.13-14.19; 41-45), redoutable 3/19 (3; 14.69-14.72; 48-57), bucentaure 3/51 (3; 17.04-17.08; 41-46), and 16 more
+     as glyphs, by half a screen (glyph/large ship-frames): 5.0: 1/33, 5.5: 4/14, 11.5: 2/135, 13.5: 1/38, 14.0: 46/233, 14.5: 42/165, 15.0: 9/174, 16.0: 4/127, 17.0: 21/42
+    800 back|   1087 | 16.70 17.20 19.40   0 | 4.40 6.30 9.10 | 9.43 21.86 34.00 | 0 0.00 | 0.00 || 0 (0), 235, 194/202, 0/1 (0.012, 0.076; 0.7 px), over 116 px drawn at least 0.91 of her own (0 of 597 ship-frames under 0.9); 16.6 s, asked 800 px/s, measured 790 px/s (99.2 % of 13219 px when the last turn was sent, 100.0 % at rest); in this pass: drawn 722 (worker mean 30.4 ms), uploads 722 (mean 0.06 ms; the longest since the page loaded 1.50 ms), evicted 720, refused for want of a cell 0, dropped for the plan for want of room 0
+     the paths by these frames: a ship's step over the sea is at most 202.7 m a frame and changes by at most 137.68 m in a frame (africa), of which the path's own bend, the scroll's changes of speed taken out, 45.00 m (0.750 of a hull's length; san-francisco-de-asis); her turn is at most 34.4 deg a frame and changes by at most 14.88 deg in a frame (duguay-trouin), the path's own 12.54 deg (neptuno)
+     the workers: 722 drawings asked for and drawn in the pass (44 a second; a drawing 30.4 ms of a worker); at most 413 waiting or being drawn at once; some waiting in 708 of 947 frames, the longest run 382 frames (6367 ms); ships large enough for a drawing (40 device px) shown as their glyph alone: 45 of 2059 ship-frames, the longest 12 frames (200 ms)
+     the atlas's cells by size (48/96/192/432 px): the most in use since the page loaded 408/96/48/18; given up in this pass 263/225/143/89; refused for want of a cell 0/0/0/0
+     the GPU timer answered for 544 of 544 frames
+     the GPU timer's two windows, on alternate frames of this pass: the whole frame's interval (the columns above) median 9.43, p95 21.86, most 34.00 ms; the frame's own drawing alone median 5.88, p95 8.78, most 10.06 ms (543 frames)
+     by half a screen, GPU median/most | main thread most, ms: -1.0: 12.9/34.0 | 7.00, -0.5: 15.4/24.0 | 5.30, 0.0: 1.1/16.1 | 1.80, 0.5: 23.1/24.2 | 4.30, 1.0: 10.4/22.1 | 4.70, 1.5: 21.5/23.4 | 5.40, 2.0: 10.9/21.5 | 6.60, 2.5: 9.1/19.3 | 5.90, 3.0: 8.8/19.6 | 6.40, 3.5: 18.9/20.0 | 6.20, 4.0: 19.5/20.5 | 5.50, 4.5: 9.2/19.7 | 6.80, 5.0: 9.9/12.0 | 6.80, 5.5: 11.0/22.1 | 5.10, 6.0: 21.1/22.2 | 5.70, 6.5: 12.2/21.7 | 5.80, 7.0: 9.5/19.9 | 6.20, 7.5: 19.2/20.1 | 9.10, 8.0: 11.0/20.4 | 8.60, 8.5: 19.8/21.3 | 6.80, 9.0: 12.6/20.8 | 8.10, 9.5: 8.2/12.4 | 7.90, 10.0: 5.5/10.4 | 6.80, 10.5: 5.3/8.2 | 4.20, 11.0: 5.1/8.3 | 4.20, 11.5: 6.1/8.9 | 5.10, 12.0: 7.1/11.6 | 6.90, 12.5: 6.0/9.3 | 4.40, 13.0: 6.3/9.8 | 4.90, 13.5: 5.2/9.4 | 6.00, 14.0: 5.7/9.9 | 6.30, 14.5: 5.3/12.7 | 5.50, 15.0: 6.0/10.2 | 5.60, 15.5: 5.9/10.3 | 4.90, 16.0: 6.0/9.7 | 5.00, 16.5: 6.0/10.0 | 5.30, 17.0: 6.0/10.4 | 6.30, 17.5: 7.2/9.7 | 5.40
+     as glyphs, by ship (frames of her large ones, her longest run, between screens, her truck device px): monarca 14/16 (12; 14.14-15.24; 40-112), ajax 4/14 (4; 13.22-13.27; 41-42), santa-ana 4/34 (3; 14.42-16.43; 41-157), fougueux 3/23 (2; 16.37-16.43; 40-42), britannia 2/42 (2; 13.25-13.27; 52-52), san-justo 2/42 (2; 16.41-16.43; 61-68), san-leandro 2/45 (2; 16.41-16.43; 47-47), san-juan-nepomuceno 2/31 (1; 14.18-15.30; 43-163), furet 2/11 (2; 14.85-14.87; 51-57), leviathan 1/31 (1; 13.27-13.27; 73-73), indomptable 1/26 (1; 16.41-16.41; 85-85), san-francisco-de-asis 1/87 (1; 14.59-14.59; 344-344), algesiras 1/28 (1; 15.28-15.28; 44-44), achille-fr 1/26 (1; 15.30-15.30; 41-41), and 5 more
+     as glyphs, by half a screen (glyph/large ship-frames): 13.0: 8/78, 14.0: 16/206, 14.5: 3/177, 15.0: 7/139, 16.0: 11/156
+     jerks of size, by ship and screen (the step, her own truck px): furet at 14.63 0.076 (37)
+
+drawings counted at 4 steps: every one drawn is on the GPU, waiting for its upload or cleared by the measurement

@@ -1,0 +1,47 @@
+B5's night: the stills by the owner's command alone, npx playwright test --project=stills -g "one still per beat" (Playwright's own server on 4174 serving out/, the production build of 71512d7); exit 0, 2 min 6 s. Held: the command passes (each of scene 3's nine stills taken twice, 0 pixels between the takes); scene 2's four steady stills come out as committed, to the pixel; what it wrote restored (git checkout), the committed stills untouched after. Scene 2's transition and night never come out as committed (B3 part 1's finding) and five of scene 3's differ from run to run by the GPU's last level: their lines are numbers.
+
+--- the command's lines
+scene 3, dawn at 3.15: the two takes differ in 0 pixels
+scene 3, columns at 4.8: the two takes differ in 0 pixels
+scene 3, wear at 6.2: the two takes differ in 0 pixels
+scene 3, plan at 9.2: the two takes differ in 0 pixels
+scene 3, british at 11: the two takes differ in 0 pixels
+scene 3, victory at 12.6: the two takes differ in 0 pixels
+scene 3, allied at 14: the two takes differ in 0 pixels
+scene 3, trinidad at 15.75: the two takes differ in 0 pixels
+scene 3, approach at 17.95: the two takes differ in 0 pixels
+  2 passed (2.0m)
+
+--- what it wrote (git status --short public/stills)
+M public/stills/scene-02/night.webp
+ M public/stills/scene-03/allied.webp
+ M public/stills/scene-03/approach.webp
+ M public/stills/scene-03/british.webp
+ M public/stills/scene-03/trinidad.webp
+
+--- scene 2's four steady stills against the committed (stills-same.mjs, exit 0)
+boulogne: 0 of 2073600 pixels differ (largest 0); bytes equal
+chase: 0 of 2073600 pixels differ (largest 0); bytes equal
+finisterre: 0 of 2073600 pixels differ (largest 0); bytes equal
+cadiz: 0 of 2073600 pixels differ (largest 0); bytes equal
+all 4 the same to the pixel as HEAD
+
+--- scene 2's transition and night (numbers)
+transition: 0 of 2073600 pixels differ (largest 0); bytes equal
+night: 66580 of 2073600 pixels differ (largest 22) first at 800,0; bytes differ
+1 of 2 not the same
+
+--- scene 3's nine against the committed (numbers)
+dawn: 0 of 2073600 pixels differ (largest 0); bytes equal
+columns: 0 of 2073600 pixels differ (largest 0); bytes equal
+wear: 0 of 2073600 pixels differ (largest 0); bytes equal
+plan: 0 of 2073600 pixels differ (largest 0); bytes equal
+british: 373158 of 2073600 pixels differ (largest 29) first at 0,0; bytes differ
+victory: 0 of 2073600 pixels differ (largest 0); bytes equal
+allied: 102620 of 2073600 pixels differ (largest 19) first at 568,439; bytes differ
+trinidad: 948404 of 2073600 pixels differ (largest 26) first at 416,0; bytes differ
+approach: 151178 of 2073600 pixels differ (largest 22) first at 1091,382; bytes differ
+4 of 9 not the same
+
+--- after the restore (git status --short public/stills)
+(clean)

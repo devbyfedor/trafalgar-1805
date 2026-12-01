@@ -1,0 +1,235 @@
+Session 69 (B2 part 1): the lint, the type check, the unit tests, the lettering check and the public build, on the branch after its last code commit; 28 November 2026, the machine quiet (rebooted, on the charger, Chrome and the preview closed, nobody at the laptop); served on 4180 by the main tree's serve, served.mjs OK before every step (the chain's log).
+
+--- npm run lint
+
+> trafalgar-1805@0.1.0 lint
+> biome check
+
+scripts\dev\hscroll.mjs:24:16 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    22 │   document.documentElement.appendChild(s);
+    23 │ });
+  > 24 │ await tab.goto(base + "/");
+       │                ^^^^^^^^^^
+    25 │ await tab.waitForFunction(() => window.__road?.ready === true, null, {
+    26 │   timeout: 60000,
+  
+  i Unsafe fix: Use a template literal.
+  
+    22 22 │     document.documentElement.appendChild(s);
+    23 23 │   });
+    24    │ - await·tab.goto(base·+·"/");
+       24 │ + await·tab.goto(`${base}/`);
+    25 25 │   await tab.waitForFunction(() => window.__road?.ready === true, null, {
+    26 26 │     timeout: 60000,
+  
+
+scripts\dev\hscroll.mjs:52:51 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    50 │         if (!clipped)
+    51 │           wide.push(
+  > 52 │             `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}.${(el.className?.baseVal ?? el.className ?? "").toString().slice(0, 70)} [${b.left.toFixed(1)},${b.right.toFixed(1)}] pos=${getComputedStyle(el).position} w=${getComputedStyle(el).width}`,
+       │                                                   ^^^^^^^^^^^
+    53 │           );
+    54 │       }
+  
+  i Unsafe fix: Use a template literal.
+  
+    50 50 │           if (!clipped)
+    51 51 │             wide.push(
+    52    │ - ············`${el.tagName.toLowerCase()}${el.id·?·"#"·+·el.id·:·""}.${(el.className?.baseVal·??·el.className·??·"").toString().slice(0,·70)}·[${b.left.toFixed(1)},${b.right.toFixed(1)}]·pos=${getComputedStyle(el).position}·w=${getComputedStyle(el).width}`,
+       52 │ + ············`${el.tagName.toLowerCase()}${el.id·?·`#${el.id}`·:·""}.${(el.className?.baseVal·??·el.className·??·"").toString().slice(0,·70)}·[${b.left.toFixed(1)},${b.right.toFixed(1)}]·pos=${getComputedStyle(el).position}·w=${getComputedStyle(el).width}`,
+    53 53 │             );
+    54 54 │         }
+  
+
+Checked 461 files in 555ms. No fixes applied.
+Found 2 infos.
+
+--- npm run typecheck
+
+> trafalgar-1805@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+--- npm run test:unit
+
+> trafalgar-1805@0.1.0 test:unit
+
+the eye's least distance from a ship's box: 122 m (rayo at 14.930 screens); its least height 45 m; in the close-ups 51 m (victory at 12.500 screens), its least height there 11.0 m
+victory: the largest change of her size's step in 1/400 of a screen 0.00059 (of its logarithm)
+trinidad: the largest change of her size's step in 1/400 of a screen 0.00106 (of its logarithm)
+▶ scene 3's camera and clock
+  ✔ the flight begins on scene 2's last frame and holds it through the join (1.4899ms)
+  ✔ the clock runs from 6.00 to 11.40, never back, and stands through its holds (1.1226ms)
+  ✔ the eye never passes through a ship, her sails or her rigging (89.5941ms)
+  ✔ a close-up keeps the eye on one bearing and depression from her, and its glide is eased (22.0107ms)
+✔ scene 3's camera and clock (115.6602ms)
+▶ scene 3's sun by the clock
+  ✔ held at scene 2's last frame's, 4.1° up at 102.5°, until 6.50 (1.3317ms)
+  ✔ the computed table's at each of its hours from 7.00 (0.6003ms)
+  ✔ never back and without a step: at most 0.7° of azimuth and 0.25° of altitude a minute (the hand-over takes up 4.9° over the ten minutes to 7.00) (0.7364ms)
+✔ scene 3's sun by the clock (4.2415ms)
+▶ scene 3's drawings' light by the clock
+  ✔ the change to the forenoon's light falls where every ship is her glyph (screens 5.8 to 5.95) (0.4347ms)
+  ✔ the forenoon's sails in the dawn's light from the sails' change to it, every ship (0.2946ms)
+✔ scene 3's drawings' light by the clock (1.0434ms)
+▶ scene 3's plan in ink
+  ✔ it is drawn while the clock stands, inside the plan's beat, and goes out as the review begins (1.6068ms)
+  ✔ no stroke lies on a ship, while the plan stands and while it goes out (98.5555ms)
+  ✔ each arrow begins ahead of its column's head, on her course, and ends on the line abreast of the ship she steers for (0.9355ms)
+  ✔ the line runs from the rear to the van, and bellies to leeward between its horns (0.1957ms)
+✔ scene 3's plan in ink (102.8443ms)
+▶ the labels' clearance: the cheap test changes nothing
+  ✔ the yield's edges are Lettering's (2.3354ms)
+  ✔ the recording has both scenes (0.5461ms)
+  ✔ scene 2: every reading recorded, old and new and the page's the same to the bit (49.8279ms)
+  ℹ 46419 readings, 43767 (94.3 %) decided by the box
+  ✔ scene 2: every place against every quad of its frame, at every weight read (56.9768ms)
+  ℹ 52276 pairs; the box decided 47804 place-quad pairs
+  ✔ scene 3's plan: every reading recorded, old and new and the page's the same to the bit (113.6945ms)
+  ℹ 220693 readings, 218628 (99.1 %) decided by the box
+  ✔ scene 3's plan: every place against every quad of its frame, at every weight read (151.9ms)
+  ℹ 243219 pairs; the box decided 240097 place-quad pairs
+  ✔ quadsApart moved to clearance.ts word for word (21.5265ms)
+  ✔ a box test alone would not do: two squares turned 45°, boxes 10 px apart, read 7.07 (0.4673ms)
+  ✔ made-up quads about the yield's far edge: old and new the same to the bit (1342.8574ms)
+  ℹ 2400000 readings, 261558 pairs decided by the box, 55112 within 1 px of the far edge
+✔ the labels' clearance: the cheap test changes nothing (1742.8824ms)
+▶ scene 3: the fleets' paths from dawn to 11.40
+  ✔ 73 ships, each with a path, from 6.00 to 11.40 (1.51ms)
+  ✔ at 6.00 every ship stands where scene 2's last frame has her, to the bit (0.7853ms)
+  ✔ no two ships within 130 m of each other at any quarter of a minute (142.8747ms)
+  ✔ no ship's place, speed or heading jumps (every tenth of a minute) (65.8271ms)
+  ✔ the columns end on their two ships: the Victory on the Bucentaure, the Royal Sovereign on the Santa Ana (0.3241ms)
+  ✔ the allied fleet has worn by 9.00: every ship of the line heads north (0.2814ms)
+✔ scene 3: the fleets' paths from dawn to 11.40 (213.1869ms)
+▶ scene 3: one list of the 73 vessels (review 3.1)
+  ✔ scene 2's ships at dawn have 73 ids, no two alike (1.0415ms)
+  ✔ each is in the ships' data, in the roster, and has a look; and none is left over (0.4945ms)
+  ✔ the namesakes are told apart by their side (1.3569ms)
+✔ scene 3: one list of the 73 vessels (review 3.1) (4.2074ms)
+▶ the ships' names on the chart
+  ✔ exactly the 60 ships of the line, 27 British and 33 allied (1.3881ms)
+  ✔ each spelt as the ships' data module spells her (0.5795ms)
+  ✔ every ship of the line of the data module is named, and no other vessel (1.406ms)
+  ✔ each name is tied to her own ship among the scene's vessels (0.4067ms)
+  ✔ the accents the fleets wrote are kept (0.3021ms)
+  ✔ the names show in the review's beat alone (0.2531ms)
+✔ the ships' names on the chart (6.0036ms)
+▶ the fleets
+  ✔ 60 ships of the line: 27 British and 33 allied (1.8224ms)
+  ✔ 13 frigates and small craft, with their fleets and in no line (0.6311ms)
+  ✔ ids unique and in kebab-case; names unique within a fleet (1.9051ms)
+  ✔ each column and the line in full: every place once (0.9045ms)
+  ✔ the flagships and the one four-decker (0.6395ms)
+✔ the fleets (7.8117ms)
+▶ every field present or explicitly unknown
+  ✔ no field missing, empty, or null where the type does not allow it (6.0259ms)
+  ✔ null means none, by its rule; an unknown says why (1.0329ms)
+✔ every field present or explicitly unknown (7.4277ms)
+▶ every source named
+  ✔ every field that holds something has its sources (1.3075ms)
+  ✔ every reference names a work with its citation and link (72.5042ms)
+✔ every source named (74.2314ms)
+▶ the owner's answers
+  ✔ guns by rate for every ship, the Victory 100 (0.7518ms)
+  ✔ a note on the guns only where the sources disagree (0.8623ms)
+  ✔ the columns in full, a line of doubt on their tails (0.6874ms)
+✔ the owner's answers (2.6112ms)
+▶ the module and the research
+  ✔ it is current: built again from the research and the notes, the same (128.684ms)
+  ✔ a fact about the guns is left off the card only for a date in its gloss (review 3.2) (0.3515ms)
+  ✔ the cards' lines read as card lines (6.1602ms)
+  ✔ every character is one the cards' faces have (2.0639ms)
+✔ the module and the research (137.5735ms)
+▶ scene 3: the atlas sets how pixels are read through three's state (review 1.4)
+  ✔ priming and an upload: never behind three's back, and the three values each time (150.0636ms)
+✔ scene 3: the atlas sets how pixels are read through three's state (review 1.4) (150.8123ms)
+▶ scene 3: the atlas's priming and its uploads never cross
+  ✔ an upload into a cell not yet primed is refused and writes nothing (0.4638ms)
+  ✔ primed in pieces, with uploads between: no drawing is ever wiped (665.8957ms)
+  ✔ the storage refused: nothing written, nothing to wait for (review 1.1) (0.2985ms)
+  ✔ a lost context restored: a new texture, every cell free, primed anew (review 1.1) (879.6295ms)
+✔ scene 3: the atlas's priming and its uploads never cross (1546.5779ms)
+▶ scene 3: the atlas's layers belong to their sizes (review 1.2)
+  ✔ the plan: one layer a size, the rest to the largest two in turn (0.2313ms)
+  ✔ six layers hold 408, 96, 48 and 12 drawings, whatever was taken first (2.5098ms)
+✔ scene 3: the atlas's layers belong to their sizes (review 1.2) (2.9935ms)
+4718592 drawings' boxes; the fullest, as shares of the cell (width, height): 48 px 0.775, 0.869; 96 px 0.772, 0.869; 192 px 0.770, 0.865; 432 px 0.765, 0.879
+▶ scene 3: a ship's drawing fits its cell of the atlas
+  ✔ the roster has its looks, and the cells their sizes (1.0713ms)
+  ✔ ships share a drawing only if they are painted alike (review 4.1) (0.4622ms)
+  ✔ every look, state, heading, depression, bearing and size (11229.8796ms)
+✔ scene 3: a ship's drawing fits its cell of the atlas (11232.8051ms)
+▶ scene 3: a painter that fails is made again (review 1.8)
+  ✔ a drawing is given, answered and waits for the page (2.9765ms)
+  ✔ a painter's error: it is stopped and made again, its drawing drawn after all (2.2213ms)
+  ✔ a painter that does not answer runs out of time; another draws its key meanwhile (0.8239ms)
+  ✔ a drawing that fails twice is answered as failed, and not asked of a painter again (0.553ms)
+  ✔ a painter is made again only so many times; with none left the pool is not available (0.3586ms)
+  ✔ a worker that cannot be made leaves the others to draw (0.2777ms)
+  ✔ what the plan stops asking for is dropped from the queue, and the page told (review 1.7) (0.4044ms)
+  ✔ cancel forgets what is in flight: its answer is dropped, and a failure does not ask again (0.293ms)
+✔ scene 3: a painter that fails is made again (review 1.8) (9.7627ms)
+ℹ tests 71
+ℹ suites 18
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11640.6395
+
+--- npm run check:lettering
+
+> trafalgar-1805@0.1.0 check:lettering
+
+unsupported GSUB table LookupType 6 format 1
+unsupported GPOS table LookupType 5 format 1
+unsupported GPOS table LookupType 5 format 1
+unsupported GSUB table LookupType 6 format 1
+unsupported GPOS table LookupType 5 format 1
+unsupported GSUB table LookupType 6 format 1
+lettering: 82 names, 60 ships' names and the soundings' 11 figures, every character in its font
+
+--- npm run build
+
+> trafalgar-1805@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.production.local
+✓ Running next.config.ts took 46ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.2s
+  Running TypeScript ...
+  Finished TypeScript in 457ms ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/5) ...
+  Generating static pages using 6 workers (1/5) 
+  Generating static pages using 6 workers (2/5) 
+  Generating static pages using 6 workers (3/5) 
+✓ Generating static pages using 6 workers (5/5) in 1018ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ○ /apple-icon.png
+
+
+○  (Static)  prerendered as static content
+
+
+> trafalgar-1805@0.1.0 postbuild
+> node scripts/dev/build-stamp.mjs
+
+build stamp: P-eQRuO-6OxOMKhT99A0q from 98555c1, source 575590f1d6aa, without the lab pages, in d:\dev\trafalgar-1805

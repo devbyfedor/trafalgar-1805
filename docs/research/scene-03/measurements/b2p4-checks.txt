@@ -1,0 +1,56 @@
+Session 73 (B2 part 4): the type check, the lint, every unit test, the end-to-end tests of the road project with the new tests of the cards among them, and the public build (npm run typecheck, npm run lint, npm run test:unit, npx playwright test --project=road on the build every check of this part was run on; npm run build's stamp).
+
+== git
+37b97b7 B2 part 4: fly-check holds the frame's own time too (frameAt takes a time), so the
+?? desktop.ini
+?? docs/screenshots/scene-03/stage-b/fly-to/
+== node scripts/dev/served.mjs 4180 .
+OK: http://127.0.0.1:4180 serves build Oou6Lxm1XdDAmsIXiRrCX, made from 37b97b7 (source d50f753746f2, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 16476: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+== npm run typecheck
+
+> trafalgar-1805@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+exit 0
+== npm run lint
+  
+
+Checked 474 files in 518ms. No fixes applied.
+Found 2 infos.
+exit 0
+== npm run test:unit
+ℹ tests 93
+ℹ suites 24
+ℹ pass 93
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+exit 0
+== node scripts/dev/served.mjs 4180 . (after)
+OK: http://127.0.0.1:4180 serves build Oou6Lxm1XdDAmsIXiRrCX, made from 37b97b7 (source d50f753746f2, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 16476: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching
+== npx playwright test --project=road (the production build in out/, served by the tests' own server on 4174)
+started 00:24:35
+  ok  2 [road] › tests\e2e\road.spec.ts:105:7 › scene 2 › scrolls the whole scene and back with no errors, same-origin only (19.1s)
+  ok  3 [road] › tests\e2e\road.spec.ts:160:7 › scene 2 › renders the chart at its beats, not a blank canvas (13.9s)
+  ok  4 [road] › tests\e2e\road.spec.ts:191:7 › scene 2 › holds its pin to the end and releases into the closing card (6.2s)
+  ok  5 [road] › tests\e2e\road.spec.ts:242:7 › scene 2 › where scene 3's code fails to load, its pin ends with its story and releases into the closing card (6.1s)
+  ok  6 [road] › tests\e2e\road.spec.ts:282:7 › scene 2 › stops the story for Boulogne's interlude and takes it up again (42.4s)
+  ok  7 [road] › tests\e2e\no-webgl.spec.ts:58:5 › without WebGL the scene is its stills, with Boulogne's view from the sea through the interlude (10.8s)
+  ok  8 [road] › tests\e2e\no-webgl.spec.ts:120:5 › without WebGL the closing card follows scene 2's end, with nothing of scene 3 (4.1s)
+  ok  9 [road] › tests\e2e\no-webgl.spec.ts:165:7 › on a wide screen › the view from the sea is the wide still (2.5s)
+  ok 10 [road] › tests\e2e\overflow.spec.ts:130:7 › the page's width with classic scroll bars › never scrolls sideways through Boulogne's interlude (38.5s)
+  ok 11 [road] › tests\e2e\overflow.spec.ts:164:7 › the page's width with classic scroll bars › catches an element as wide as the window with its scroll bar (11.6s)
+  ok  1 [road] › tests\e2e\fleets-cards.spec.ts:210:7 › scene 3's ships' cards › the card of each of the 60 ships of the line opens by a click on her, and says what the module has (6.8m)
+  ok 12 [road] › tests\e2e\fleets-cards.spec.ts:254:7 › scene 3's ships' cards › Escape and Close bring the page back to the same scroll position and the camera to the scroll's view (13.5s)
+  ok 13 [road] › tests\e2e\fleets-cards.spec.ts:298:7 › scene 3's ships' cards › a click on another ship with a card open flies on to her (12.3s)
+  ok 14 [road] › tests\e2e\fleets-cards.spec.ts:346:7 › scene 3's ships' cards › the scroll stands while a card is open, and goes on from where it was (19.4s)
+  ok 15 [road] › tests\e2e\fleets-cards.spec.ts:399:7 › scene 3's ships' cards › the card is a labelled dialog that takes the focus, keeps it and gives it back (17.1s)
+  15 passed (8.0m)
+exit 0
+ended 00:32:37
+== the public build (npm run build, made after the commit 37b97b7 and before the chain)
+build stamp: Oou6Lxm1XdDAmsIXiRrCX from 37b97b7, source d50f753746f2, without the lab pages
+== node scripts/dev/served.mjs 4180 . (after the end-to-end tests)
+OK: http://127.0.0.1:4180 serves build Oou6Lxm1XdDAmsIXiRrCX, made from 37b97b7 (source d50f753746f2, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 16476: "C:\Program Files\nodejs\node.exe" node_modules\.bin/../serve/build/main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching

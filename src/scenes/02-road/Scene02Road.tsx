@@ -6,6 +6,7 @@ import { chartPixelRatio } from "@/components/chart/engine/quality";
 import { registerChartReadout, reportProgress } from "@/lib/debug";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { DESKTOP_QUERY, isDebug, REDUCED_MOTION_QUERY } from "@/lib/media";
+import { FleetsStills } from "../03-fleets/layers/FleetsStills";
 import {
   type InterludePhase,
   InterludeScroll,
@@ -49,10 +50,11 @@ const COVERED = coveredSpan(BOULOGNE);
 /**
  * The pin's whole length, screens: the scene's own scroll and, after it,
  * scene 3's (its tail), through which the pin holds this scene's last frame
- * in place for scene 3 to draw on from (scenes/handoff.ts). Where scene 3
- * can't run (this scene in its stills, or scene 3 failed to start) the tail
- * is dropped and the pin ends with the scene's own story, as it did before
- * scene 3 (`roadHandoff.tail`).
+ * in place for scene 3 to draw on from (scenes/handoff.ts); with this scene
+ * in its stills, scene 3's stills through it (`roadHandoff.stills`). Where
+ * scene 3 can't run (it failed to start) the tail is dropped and the pin
+ * ends with the scene's own story, as it did before scene 3
+ * (`roadHandoff.tail`).
  */
 const pinLength = (tail: number) => SCROLL.length + tail;
 
@@ -329,13 +331,17 @@ export function Scene02Road() {
             gsap.ticker.add(stillsTick);
             setMode("stills");
             // Scene 3 can't draw on the chart: it lets go of the stage (the
-            // chart's context is gone, so it touches nothing of it), and the
-            // pin ends with this scene's story.
+            // chart's context is gone, so it touches nothing of it), and
+            // shows as its own stills (03-fleets/layers/FleetsStills.tsx,
+            // mounted below) under its own text through the pin's tail,
+            // which stays for it. (Where scene 3 had failed to start, the
+            // tail was ended then, and it stays ended.)
             if (roadHandoff.stage) {
               roadHandoff.stage = null;
               roadHandoff.onStage?.(null);
             }
-            endTail();
+            roadHandoff.stills = true;
+            roadHandoff.onStills?.();
           };
           let stage: RoadStage | null = null;
           let render: ((time: number) => void) | null = null;
@@ -623,6 +629,7 @@ export function Scene02Road() {
                 drawn = -1;
                 s.labelClock(step);
               },
+              clearance: (on: boolean) => s.clearance(on),
               trackLabels: (explain?: boolean) => s.trackLabels(explain),
               hideRouteLabels: (hidden: boolean) => {
                 s.hideRouteLabels(hidden);
@@ -686,6 +693,7 @@ export function Scene02Road() {
             roadHandoff.screens = 0;
             roadHandoff.endTail = null;
             roadHandoff.tail = FLEETS_LENGTH;
+            roadHandoff.stills = false;
             stage?.dispose();
             stage = null;
             canvas.remove();
@@ -726,6 +734,9 @@ export function Scene02Road() {
             sea={readSea}
           />
         ) : null}
+        {/* Scene 3's stills, over this scene's and under its scrims, by
+            scene 3's scroll (the pin's tail). */}
+        {mode === "stills" ? <FleetsStills variant="crossfade" /> : null}
         <RoadText />
       </section>
       <RoadStills variant="stacked" showImages={mode === "stacked"} />
@@ -869,6 +880,8 @@ declare global {
       hideRouteLabels: (hidden: boolean) => void;
       /** Development and the checks: the fleets' labels' clock (RoadStage.labelClock). */
       labelClock: (step: number | null) => void;
+      /** The checks: the labels' clearances recorded (RoadStage.clearance). */
+      clearance: (on: boolean) => string | null;
       /** Development: the tracks' dates and legends last drawn (RoadStage.trackLabels). */
       trackLabels: (
         explain?: boolean,

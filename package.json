@@ -29,6 +29,7 @@
     "data:build": "npm run data:download && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/data/build.ts",
     "data:soundings": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/data/soundings.ts",
     "data:ships": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/data/ships.ts",
+    "data:cards": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/research/lib/site-imports.mjs scripts/data/card-texts.ts",
     "data:movements": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/research/lib/site-imports.mjs scripts/data/movements.ts",
     "deploy": "npm run build && node scripts/deploy-check.mjs && wrangler deploy",
     "stills": "npm run build:labs && playwright test --project=stills"

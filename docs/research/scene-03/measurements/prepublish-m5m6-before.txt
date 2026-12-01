@@ -1,0 +1,50 @@
+# The review's M5 and M6 reproduced on main's build (session 83, 1 December 2026)
+
+No timing. Build HucU4oSQF9PGB3V0KGE-i of 74be6a5 (main; source db61e7e0c80c), served on 127.0.0.1:4180, served.mjs OK.
+Command: node scripts/dev/index-chunks.mjs (then a local copy in .claude/prepublish/m5m6.mjs); 1280x720 at 1.5, ?quality=0.
+A state line: screens, scrollY, the index open/shown/leaf in the page, the card open/placed, the scroll held, the focus, the opacity of card-inner (the caption and the date line).
+
+the index's first opening asked for: /_next/static/chunks/3e2x8cmum9qqr.js
+a first card after it asked for: /_next/static/chunks/0r1sq_zewa3rx.js
+
+== m5-open
+  before the click: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after a click on the running head: {"screens":10.8,"y":35424,"index":true,"shown":false,"leaf":false,"card":null,"placed":false,"held":true,"focus":"index-word","caption":"1"}
+  1.5 s after one turn of the wheel (300 px): {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  1.5 s after a second turn: {"screens":11.078,"y":35624,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  the network back, a click again: {"screens":10.522,"y":35224,"index":true,"shown":true,"leaf":true,"card":null,"placed":false,"held":true,"focus":"ship-index","caption":"1"}
+  errors: console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | ChunkLoadError: Failed to load chunk /_next/static/chunks/3e2x8cmum9qqr.js from module 43760
+
+== m5-pick
+  the index open: {"screens":10.8,"y":35424,"index":true,"shown":true,"leaf":true,"card":null,"placed":false,"held":true,"focus":"ship-index","caption":"1"}
+  2.5 s after a click on the Victory's name: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":true,"focus":"BODY","caption":"1"}
+  1.5 s after turn 1 of the wheel: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":true,"focus":"BODY","caption":"1"}
+  1.5 s after turn 2 of the wheel: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":true,"focus":"BODY","caption":"1"}
+  1.5 s after turn 3 of the wheel: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":true,"focus":"BODY","caption":"1"}
+  1.5 s after Page Down: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":true,"focus":"BODY","caption":"1"}
+  errors: console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | ChunkLoadError: Failed to load chunk /_next/static/chunks/0r1sq_zewa3rx.js from module 79320
+
+== m6-out
+  ready at 7.5 s; the cards' chunk delayed 25000 ms
+  at 12.7 s a click on santisima-trinidad at 212,233: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  0.3 s after: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  the reader scrolled on (600 px): {"screens":16.656,"y":39640,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  at 40.1 s: {"screens":16.656,"y":39640,"index":false,"shown":false,"leaf":false,"card":"santisima-trinidad","placed":true,"held":true,"focus":"ship-card","caption":"0"}
+  the cards' chunk: asked at 12.7 s; given at 37.7 s
+  errors: none
+
+== m6-in
+  ready at 5.2 s; the cards' chunk delayed 25000 ms
+  at 10.4 s a click on temeraire at 993,303: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  0.3 s after: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  at 38.3 s: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":"temeraire","placed":true,"held":true,"focus":"ship-card","caption":"0"}
+  the cards' chunk: asked at 10.5 s; given at 35.5 s
+  errors: none
+
+== m6-preload
+  ready at 5.6 s; the cards' chunk delayed 4000 ms
+  at 10.9 s a click on santisima-trinidad at 212,233: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  0.3 s after: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  at 17.4 s: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":"santisima-trinidad","placed":true,"held":true,"focus":"ship-card","caption":"0"}
+  the cards' chunk: asked at 10.9 s; given at 14.9 s
+  errors: none

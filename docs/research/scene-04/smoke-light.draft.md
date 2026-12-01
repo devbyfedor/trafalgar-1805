@@ -116,6 +116,7 @@ Apparent noon at 12.10 UT; equation of time +15.25 min; declination −10.66°. 
 
 ## Doubts and liberties to rule
 
+- Whose smoke is the first puff of beat 2: the Fougueux's (the French and Spanish journals, James) or the Royal Sovereign's? Paul Harris Nicolas (Belleisle, 1829) has the Royal Sovereign fire three guns about 11.30 to make the enemy show colours [bijou1829 p. 68]; the Santísima Trinidad's account has the action begin with the Royal Sovereign's fire on the Santa Ana [desbriere-esp p. 365]; Lucas has the rear open on her first and her answer "de loin" with a few guns [desbriere-annexes p. 198]. Group (a) rules the order; the smoke is the same either way: a few single puffs before any broadside.
 - The brief's "the Royal Sovereign dark against the glitter" (beat 3) does not fit a sun 43° high and a low camera (S3). Part 2 and A2 to choose: a view nearer the sun's azimuth (190°), a higher camera, or the Royal Sovereign against the bright hazy horizon instead of the glitter.
 - Fleet time as apparent time (scene 3's licence) carries into the sun's azimuth: ±10 minutes moves it ±3.4°.
 - The smoke's colour, height and the flash are licences from chemistry and inference (S9, S10, S13); part 2 to record them in decisions.md.

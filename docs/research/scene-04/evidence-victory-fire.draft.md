@@ -272,10 +272,73 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - So the launch, the largest boat, stayed in the waist on the booms, not towed. The towed boats were the quarter boats.
 - Whether the towed boats survived: not found. The Victory's log as NRS prints it (21 October only, pp. 183–187, with the casualty list) and Hardy's journal extracts for the following days (NRS II pp. 192–193) were searched for "boat", "cutter", "barge" and "launch", with no hit.
 
+**EB31. A visitor's letter of December 1805: a shot "carried away four spokes" from her wheel, and none of the men steering was hurt. The tiller ropes were slack, and the tackles Nelson ordered on them were still there (new; bears on V22, Q22, T29 and on the wheel's look in beat 5).**
+- The source is a letter to the editor of the *Naval Chronicle*, dated Dover, 16 December 1805, signed "R. J.". The writer had "just come from on board the Victory", which lay off Dover from the 12th to the 16th.
+- Her damage as he saw it:
+  - "upwards of 80 shot between wind and water";
+  - the foremast "very badly wounded", fished, and sunk about six inches;
+  - the mainmast badly wounded and "very full of musket shots";
+  - "she has a jury mizen-mast, and fore and main-top-masts";
+  - many shot in her bowsprit and bows;
+  - one of the figures supporting the arms on her head had both legs shot off.
+- On Nelson: he was hit from the Redoutable's maintop (sic), standing on the starboard side of the quarterdeck facing aft. While being carried below he "observed the tiller ropes were not sufficiently tight, and ordered tackles to be got on them, which now remain".
+- On the wheel: "a shot carried away four spokes from the wheel of the Victory, and never killed or wounded any of the men steering" (NC XV pp. 34–35).
+- What it bears on:
+  - **The wheel.** It is against James's "knocked to pieces" (James III p. 398; Clowes and P. H. Nicolas after him) and against the brief's and Q18's helmsmen "gone from it". It describes four spokes lost and the helmsmen unhurt. It names no time.
+  - **The steering.** It fits Beatty's tiller ropes, which were slack and given tackles, better than James's gunroom steering because the wheel was destroyed. With four spokes gone the wheel still worked. The two can still be joined: the ropes were cut or slack, so she was steered by the tiller, while the wheel itself survived damaged. That is my reading.
+  - **The main topgallant mast** (README 5, No. 16). "Jury ... fore and main-top-masts" is ambiguous: jury fore and main topmasts, or a jury mizzen mast and (new) fore and main topmasts. Either way, her main topmast, and so the main topgallant mast above it where No. 16 flew, was replaced before December. It is untimed and agrees with Lucas (EB27).
+- The writer is a visitor reporting what her people told him seven weeks later. Medium for the physical damage he saw (spokes, masts), low-medium for the hearsay.
+- *The Naval Chronicle* XV (1806), pp. 34–35, https://archive.org/details/navalchronicleco15londiala.
+
+**EB32. James re-read on her course and the studding sails at the first shot (for README 5 and 4a.16).**
+- "At 20 minutes past noon ... the Bucentaure fired a shot at the Victory, then, with studding-sails set on both sides, steering about east and going scarcely a knot and a half through the water" (James III p. 397).
+- "Every studding-sail boom on the foremast (the Victory, unlike other ships, had no booms rigged out upon her mainmast) had been shot off close to the yard arm" (James III p. 399).
+- "Steering about east" at the first shot is the only course in words for the Victory after noon found here. James gives no source. It is not the heading at the break.
+- The foremast-only booms are James alone. Beatty's "all her studding-sails and their booms, on both sides" names no mast. No second source was found (README 5).
+- https://archive.org/details/navalhistoryofgr03jameuoft
+
 ## Not found
 
-(in progress)
+- **When No. 16 was shot away:**
+  - NRS II's British logs were searched for "No. 16", "close action", "engage closer" and "topgallant". No log records the Victory's signal coming down or her main topgallant mast falling.
+  - Lucas's damage list (Desbrière annexes p. 204) and the Dover letter (EB31) are untimed.
+  - T12's reading of Lucas p. 200 and Magendie p. 180 (her main topgallant mast down before the break) was not re-read. A search of the Desbrière OCR for "perroquet" did not find it near those pages; Magendie's p. 180 passage on masts falling is about the Bucentaure's own.
+- **Her heading at the break in degrees:** not found in any log, in James, in Beatty, in the committee's text, or in Troude. Only the inferences in EB25 and EB28, and James's "steering about east" at the first shot (EB32).
+- **When the ports were opened, beyond the Euryalus letter:** nothing new in NRS II, Beatty, James, Fraser 1913, Field 1924, the Dover letter or the committee. The Héros and the committee (EB13, EB14) imply fire, and so open lids, after the bear-up.
+- **Clock times for the main topgallant hole, the booms and the wheel:** none in the logs. Only the event-tied times in EB29.
+- **Where the mizzen topmast fell, in writing:**
+  - Not found in Beatty, James ("shot away about two-thirds up", nothing on where it fell), the logs, the Dover letter, Fraser, Field or Troude.
+  - Turner's painting (V31) remains the only source.
+- **Staysails and headsails at noon:** not found. Searched Beatty, James, NRS II's Victory log and Hardy's journal for "stay", "staysail" and "jib".
+- **A second source for studding sails on the foremast only:** not found (EB32).
+- **Whether the towed boats survived:**
+  - Not found (EB30).
+  - Not searched: the Victory's own log for 22–31 October, which is not printed in NRS II, and the boatswain's and carpenter's expense accounts for 1805, which are in the National Archives and not online.
+- **Sources tried with nothing for this cluster:**
+  - Broadley and Bartelot, *Nelson's Hardy* (1909): Hardy's letters, no approach detail.
+  - Field, *Britain's Sea Soldiers* I (1924): follows James; no Rotely account of the approach. Rotely's account as printed was not found.
+  - Pettigrew II and Clarke and M'Arthur II, keyword search only: nothing beyond Beatty.
+  - *Naval Chronicle* XIV, keyword search: only the Euryalus letter (EB15a).
+  - The RUSI Journal reprint of the 1913 committee: no studding-sail or port detail beyond EB6, EB14 and EB23. The committee's appendix (Cd. 7120, App. I) is not online.
+- **Not reached:**
+  - Marshall's *Royal Naval Biography* (Quilliam, Pasco): found on archive.org (royalnavalbiogr02mars and the supplements) but not read.
+  - the Victory officers' letters in print before 1900 beyond Browne's (NRS II pp. 197–198) and the Dover visitor's (EB31);
+  - Rivers's notes as quoted in print;
+  - Atkinson's own words;
+  - the Spanish Uriarte's and Cisneros's reports for her fire (positions.draft.md has Uriarte);
+  - Prigny and Contamine on her ports.
 
 ## Sources
 
-(in progress)
+- **nrs2**: T. Sturges Jackson (ed.), *Logs of the Great Sea Fights 1794–1805*, vol. II, Navy Records Society XVIII, 1900. Read for: the Euryalus p. 150, the Victory pp. 183–187, Hardy's journal pp. 192–193, Browne pp. 197–198, the Britannia (Barclay) pp. 213–214, the Téméraire p. 219, the Prince pp. 228–229, the Dreadnought p. 235, the Belleisle p. 238, the Revenge p. 241, the Spartiate pp. 249–250, the Defiance pp. 253–254, the Conqueror p. 258, the Defence p. 262, the Minotaur p. 275, the Orion pp. 278–279, the Ajax p. 286, the Polyphemus pp. 292–293, the Africa p. 298, the Agamemnon pp. 300–301, the Phoebe p. 307, the Sirius pp. 313–314, the Pickle pp. 317–318, the Entreprenante p. 320. https://archive.org/details/logsofgreatseaf02jack
+- **james3**: William James, *The Naval History of Great Britain*, new ed. 1902, vol. III, pp. 397–399. https://archive.org/details/navalhistoryofgr03jameuoft
+- **beatty**: William Beatty, *Authentic Narrative of the Death of Lord Nelson* (1807 text), pp. 20, 25, 28. https://archive.org/details/authenticnarrati00beat
+- **desbriere-annexes**: Édouard Desbrière, *La campagne maritime de 1805: Trafalgar* (1907), annexes (separately paged). The Héros's account (Conor) p. 168; Lucas's report, damage list p. 204. https://archive.org/details/la-campagne-maritime-de-1805
+- **rusi1913**: the report of the Admiralty committee of 1913 on Nelson's tactics at Trafalgar, as printed in the *Journal of the Royal United Service Institution* vol. 57, November 1913, from p. 1504; read at pp. 1514–1515. https://archive.org/details/sim_rusi-journal_1913-11_57_429
+- **troude3**: O. Troude, *Batailles navales de la France*, vol. III, 1867, pp. 377, 390. https://archive.org/details/bataillesnavale03trougoog
+- **fraser-sailors**: Edward Fraser, *The Sailors Whom Nelson Led: Their Doings Described by Themselves*, 1913, pp. 222, 228, 229–230. https://archive.org/details/sailorswhomnelso00fras
+- **navchron14**: *The Naval Chronicle*, vol. XIV (1805), p. 468, the Euryalus letter. https://archive.org/details/navalchronicleco14londiala
+- **navchron15**: *The Naval Chronicle*, vol. XV (1806), pp. 34–35, the letter from Dover, 16 December 1805, signed R. J. https://archive.org/details/navalchronicleco15londiala
+- **seadrift**: Hercules Robinson, *Sea Drift*, 1858, pp. 206–207. https://archive.org/details/seadrift00robigoog
+- **field1**: Cyril Field, *Britain's Sea Soldiers*, vol. I, 1924 (searched; nothing new). https://archive.org/details/britains-sea-soldiers-royal-marines-vol-1-to-1815
+- **broadley-hardy**: A. M. Broadley and R. G. Bartelot, *Nelson's Hardy, His Life, Letters and Friends*, 1909 (searched; nothing new). https://archive.org/details/nelsonshardyhisl00broauoft

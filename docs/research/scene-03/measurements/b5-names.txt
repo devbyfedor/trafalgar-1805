@@ -1,0 +1,357 @@
+B5's night: the ships' names in the review (scripts/dev/names-check.mjs): at rest every 0.02 screen and on a reader's scroll at 300 and 800 px/s forward and back, nothing at half strength or more lying on a ship, on a name or on the scene's text, 0 jerks; each blink and flash listed with the layer's own reason; on the production build I7HGWAhsVHe_pX69yRttg of 71512d7 ((source db61e7e0c80c, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/b5-out/night.log); 2026-12-01.
+
+--- 1280x720@1.5, rest: exit 0, 0 min 13 s
+I7HGWAhsVHe_pX69yRttg 1280x720 at 1.5, rest: 351 frames (screens 9.4 to 16.4), a name in 207, the most at once 8 (at 14.26)
+  a name and a ship            least gap 6.6 px at 13.340 (Neptune 0.18 / temeraire)
+  a name and a name            least gap 6.7 px at 14.840 (Neptune 0.22 / Redoutable 0.42)
+  a name and the scene's text  least gap 13.3 px at 13.360 (Britannia 0.98 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+at rest: 49 of 60 ships named readably in a settled frame at least
+  named (the first screen): Defiance 10.08, Dreadnought 10.14, Defence 10.14, Polyphemus 10.18, Thunderer 10.18, Minotaur 10.26, Swiftsure 10.54, Prince 10.54, Achille 10.84, Orion 10.86, Revenge 10.86, Britannia 10.94, Colossus 10.94, Ajax 10.96, Bellerophon 10.98, Tonnant 11.02, Mars 11.04, Belleisle 11.06, Royal Sovereign 11.14, Leviathan 11.16, Téméraire 11.22, Conqueror 11.24, Victory 11.32, Neptune 11.94, San Ildefonso 13.72, Achille 13.72, San Juan Nepomuceno 13.72, Algésiras 13.74, Berwick 13.84, Argonaute 13.92, Príncipe de Asturias 13.94, Santa Ana 14.12, Monarca 14.20, Swiftsure 14.24, Pluton 14.26, Bahama 14.26, Argonauta 14.28, San Leandro 14.30, Aigle 14.30, San Justo 14.38, Fougueux 14.48, Neptune 14.52, Indomptable 14.58, San Agustín 14.60, Bucentaure 14.62, San Francisco de Asís 14.66, Redoutable 14.66, Héros 14.68, Santísima Trinidad 14.72
+  not named: agamemnon: asked for at most 0.21, held back by her ship too small on screen (there her truck 1.53 ems tall, her foot 1.00 in the frame; named from 1.5 ems)
+  not named: spartiate: the frame's edge: 2 frames
+  not named: africa: never in the frame at a size to be named
+  not named: neptuno: never in the frame at a size to be named
+  not named: scipion: never in the frame at a size to be named
+  not named: intrepide: never in the frame at a size to be named
+  not named: formidable: never in the frame at a size to be named
+  not named: rayo: never in the frame at a size to be named
+  not named: duguay-trouin: never in the frame at a size to be named
+  not named: mont-blanc: never in the frame at a size to be named
+  not named: montanes: a nearer ship's name (algesiras): 6 frames; a nearer ship's name (san-juan-nepomuceno): 6 frames; a nearer ship's name (achille-fr): 5 frames; a nearer ship's name (argonaute): 3 frames; a nearer ship's name (berwick): 3 frames; a nearer ship's name (argonauta): 2 frames; the frame's edge: 2 frames; a nearer ship's name (aigle): 1 frames; a nearer ship's name (san-ildefonso): 1 frames
+
+--- 1280x720@1.5, pass-300-fwd: exit 0, 0 min 14 s
+I7HGWAhsVHe_pX69yRttg 1280x720 at 1.5, pass at 300 px/s forward: 1009 frames (screens 9.4 to 16.4), a name in 183, the most at once 5 (at 11.53)
+  a name and a ship            least gap 5.2 px at 11.713 (Téméraire 0.16 / neptune-gb)
+  a name and a name            least gap 28.8 px at 11.532 (Conqueror 0.25 / Leviathan 0.08)
+  a name and the scene's text  least gap 174.1 px at 12.011 (Leviathan 0.16 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Britannia at 11.393: up to 0.92 for 0.22 s (a nearer ship's name (royal-sovereign))
+  blink: Britannia at 11.469: down to 0.08 for 0.12 s (a nearer ship's name (royal-sovereign))
+  flash: Orion at 10.942: up to 0.95 for 0.23 s (too swift across the frame to be read)
+  flash: Tonnant at 11.143: up to 0.54 for 0.10 s (too swift across the frame to be read)
+  flash: San Leandro at 14.414: up to 0.99 for 0.28 s (too swift across the frame to be read)
+  flash: San Justo at 14.490: up to 0.78 for 0.18 s (too swift across the frame to be read)
+  flash: Santa Ana at 14.254: up to 0.99 for 0.48 s (too swift across the frame to be read)
+  flash: Pluton at 14.379: up to 0.75 for 0.18 s (too swift across the frame to be read)
+the names frame to frame: 0 jerks, 1 blinks, 7 flashes
+for the record, named readably on this pass: 11 of 60; the longest unbroken: Victory 1.45, Leviathan 1.03, Conqueror 0.92, Britannia 0.75, Téméraire 0.43, Santa Ana 0.42, San Leandro 0.20, Orion 0.13, San Justo 0.10, Pluton 0.10, Tonnant 0.02
+
+--- 1280x720@1.5, pass-300-back: exit 0, 0 min 13 s
+I7HGWAhsVHe_pX69yRttg 1280x720 at 1.5, pass at 300 px/s back: 1009 frames (screens 16.4 to 9.4), a name in 122, the most at once 2 (at 11.66)
+  a name and a ship            least gap 11.8 px at 11.706 (Leviathan 0.99 / phoebe)
+  a name and a name            least gap 173.6 px at 11.532 (Britannia 0.97 / Leviathan 0.97)
+  a name and the scene's text  least gap 208.6 px at 11.824 (Leviathan 0.08 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  blink: Britannia at 11.449: down to 0.13 for 0.12 s (a nearer ship's name (belleisle))
+the names frame to frame: 0 jerks, 1 blinks, 0 flashes
+for the record, named readably on this pass: 2 of 60; the longest unbroken: Britannia 0.90, Leviathan 0.87
+
+--- 1280x720@1.5, pass-800-fwd: exit 0, 0 min 11 s
+I7HGWAhsVHe_pX69yRttg 1280x720 at 1.5, pass at 800 px/s forward: 379 frames (screens 9.4 to 16.4), a name in 0, the most at once 0 (at 0.00)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+the names frame to frame: 0 jerks, 0 blinks, 0 flashes
+for the record, named readably on this pass: 0 of 60; the longest unbroken: 
+no name came in on this pass (none at 0.05 or more in any frame)
+
+--- 1280x720@1.5, pass-800-back: exit 0, 0 min 10 s
+I7HGWAhsVHe_pX69yRttg 1280x720 at 1.5, pass at 800 px/s back: 379 frames (screens 16.4 to 9.4), a name in 0, the most at once 0 (at 0.00)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+the names frame to frame: 0 jerks, 0 blinks, 0 flashes
+for the record, named readably on this pass: 0 of 60; the longest unbroken: 
+no name came in on this pass (none at 0.05 or more in any frame)
+
+--- 1920x1080@1, rest: exit 0, 0 min 11 s
+I7HGWAhsVHe_pX69yRttg 1920x1080 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 209, the most at once 8 (at 11.14)
+  a name and a ship            least gap 6.5 px at 11.760 (Téméraire 0.06 / neptune-gb)
+  a name and a name            least gap 6.5 px at 11.240 (Mars 0.11 / Tonnant 0.38)
+  a name and the scene's text  least gap 21.2 px at 13.360 (Britannia 0.53 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+at rest: 50 of 60 ships named readably in a settled frame at least
+  named (the first screen): Defiance 10.08, Dreadnought 10.12, Defence 10.14, Polyphemus 10.16, Thunderer 10.16, Minotaur 10.26, Swiftsure 10.28, Prince 10.54, Agamemnon 10.78, Orion 10.82, Achille 10.84, Revenge 10.86, Britannia 10.92, Ajax 10.92, Colossus 10.94, Bellerophon 10.98, Tonnant 11.02, Mars 11.04, Belleisle 11.06, Leviathan 11.12, Royal Sovereign 11.12, Conqueror 11.18, Téméraire 11.20, Victory 11.32, Neptune 11.94, San Juan Nepomuceno 13.68, Achille 13.70, Berwick 13.70, Algésiras 13.72, San Ildefonso 13.72, Santa Ana 13.78, Argonaute 13.90, Príncipe de Asturias 13.94, Swiftsure 14.14, Monarca 14.20, Pluton 14.24, Bahama 14.26, Argonauta 14.28, San Leandro 14.30, Aigle 14.30, San Justo 14.36, Fougueux 14.48, Neptune 14.52, Indomptable 14.56, San Agustín 14.60, Bucentaure 14.62, San Francisco de Asís 14.66, Redoutable 14.66, Héros 14.68, Santísima Trinidad 14.72
+  not named: spartiate: the frame's edge: 1 frames
+  not named: africa: never in the frame at a size to be named
+  not named: neptuno: never in the frame at a size to be named
+  not named: scipion: never in the frame at a size to be named
+  not named: intrepide: never in the frame at a size to be named
+  not named: formidable: never in the frame at a size to be named
+  not named: rayo: never in the frame at a size to be named
+  not named: duguay-trouin: never in the frame at a size to be named
+  not named: mont-blanc: never in the frame at a size to be named
+  not named: montanes: a nearer ship's name (algesiras): 7 frames; a nearer ship's name (san-juan-nepomuceno): 5 frames; a nearer ship's name (achille-fr): 5 frames; a nearer ship's name (argonaute): 3 frames; a nearer ship's name (berwick): 3 frames; a nearer ship's name (san-ildefonso): 2 frames; a nearer ship's name (argonauta): 2 frames; a ship (santa-ana): 2 frames; the frame's edge: 2 frames; a nearer ship's name (aigle): 1 frames
+
+--- 1920x1080@1, pass-300-fwd: exit 0, 0 min 16 s
+I7HGWAhsVHe_pX69yRttg 1920x1080 at 1, pass at 300 px/s forward: 1513 frames (screens 9.4 to 16.4), a name in 672, the most at once 6 (at 11.67)
+  a name and a ship            least gap 6.4 px at 11.761 (Téméraire 0.05 / neptune-gb)
+  a name and a name            least gap 8.0 px at 10.544 (Polyphemus 0.16 / Swiftsure 0.16)
+  a name and the scene's text  least gap 37.4 px at 12.141 (Neptune 0.17 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Neptune at 12.025: up to 0.90 for 0.42 s (the scene's text)
+  flash: Conqueror at 11.307: up to 0.50 for 0.08 s (a nearer ship's name (royal-sovereign))
+  flash: Leviathan at 11.317: up to 0.75 for 0.17 s (a nearer ship's name (royal-sovereign))
+  flash: Ajax at 11.678: up to 0.97 for 0.47 s (the frame's edge)
+  flash: Mars at 11.127: up to 1.00 for 0.37 s (a farther ship's name going out (britannia))
+  flash: Tonnant at 11.094: up to 1.00 for 0.43 s (too swift across the frame to be read)
+  flash: Bellerophon at 11.053: up to 0.75 for 0.25 s (too swift across the frame to be read)
+  flash: Colossus at 11.016: up to 0.72 for 0.22 s (too swift across the frame to be read)
+  flash: Achille at 10.914: up to 0.67 for 0.20 s (too swift across the frame to be read)
+  flash: Revenge at 10.946: up to 0.56 for 0.18 s (too swift across the frame to be read)
+  flash: Thunderer at 10.622: up to 0.89 for 0.35 s (too swift across the frame to be read)
+  flash: Defence at 10.280: up to 1.00 for 0.37 s (too swift across the frame to be read)
+  flash: Prince at 10.794: up to 0.99 for 0.40 s (asked for less)
+  flash: San Agustín at 15.266: up to 0.75 for 0.28 s (the scene's text)
+  flash: Redoutable at 14.863: up to 0.83 for 0.18 s (a ship (neptune-fr))
+  flash: Santa Ana at 13.817: up to 0.62 for 0.23 s (asked for less)
+  flash: Monarca at 14.284: up to 0.99 for 0.45 s (too swift across the frame to be read)
+  flash: Algésiras at 13.789: up to 0.98 for 0.30 s (a nearer ship's name (san-juan-nepomuceno))
+  flash: San Ildefonso at 14.247: up to 0.94 for 0.25 s (too swift across the frame to be read)
+  flash: Berwick at 14.048: up to 1.00 for 0.40 s (too swift across the frame to be read)
+  flash: San Juan Nepomuceno at 14.104: up to 1.00 for 0.47 s (too swift across the frame to be read)
+the names frame to frame: 0 jerks, 0 blinks, 21 flashes
+for the record, named readably on this pass: 36 of 60; the longest unbroken: Victory 2.33, Leviathan 1.78, Conqueror 1.60, Achille 1.17, Dreadnought 1.15, Defiance 1.05, Téméraire 0.95, Santa Ana 0.90, Britannia 0.88, San Ildefonso 0.75, Polyphemus 0.73, Thunderer 0.57, San Leandro 0.57, Bucentaure 0.53, Belleisle 0.52, Orion 0.48, Pluton 0.48, San Justo 0.43, Royal Sovereign 0.42, Swiftsure 0.42, Ajax 0.40, Monarca 0.37, San Juan Nepomuceno 0.35, Neptune 0.33, Tonnant 0.33, Prince 0.32, Berwick 0.32, Mars 0.30, Defence 0.28, Algésiras 0.22, San Agustín 0.20, Colossus 0.12, Redoutable 0.12, Achille 0.10, Bellerophon 0.08, Revenge 0.03
+
+--- 1920x1080@1, pass-300-back: exit 0, 0 min 16 s
+I7HGWAhsVHe_pX69yRttg 1920x1080 at 1, pass at 300 px/s back: 1513 frames (screens 16.4 to 9.4), a name in 498, the most at once 5 (at 11.71)
+  a name and a ship            least gap 10.6 px at 13.803 (San Juan Nepomuceno 0.99 / hermione)
+  a name and a name            least gap 11.2 px at 13.696 (Achille 0.14 / San Juan Nepomuceno 0.06)
+  a name and the scene's text  least gap 44.2 px at 13.182 (Neptune 0.14 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Neptune at 13.215: up to 0.64 for 0.12 s (too swift across the frame to be read)
+  flash: Conqueror at 11.256: up to 0.58 for 0.12 s (a ship (tonnant))
+  flash: Leviathan at 11.280: up to 0.97 for 0.25 s (a ship (tonnant))
+  blink: Britannia at 11.460: down to 0.00 for 0.47 s (a nearer ship's name (belleisle))
+  flash: Ajax at 11.706: up to 0.97 for 0.35 s (asked for less)
+  flash: Orion at 10.923: up to 0.97 for 0.45 s (asked for less)
+  flash: Royal Sovereign at 11.252: up to 0.99 for 0.42 s (a ship (tonnant))
+  flash: Belleisle at 11.145: up to 0.99 for 0.43 s (the frame's edge)
+  blink: Santísima Trinidad at 14.956: down to 0.04 for 0.13 s (too swift across the frame to be read)
+  flash: Bucentaure at 16.307: up to 0.87 for 0.22 s (too swift across the frame to be read)
+  flash: Bucentaure at 15.113: up to 1.00 for 0.42 s (a ship (santisima-trinidad))
+  flash: Santa Ana at 13.821: up to 0.64 for 0.25 s (asked for less)
+the names frame to frame: 0 jerks, 2 blinks, 10 flashes
+for the record, named readably on this pass: 17 of 60; the longest unbroken: Conqueror 1.60, Leviathan 1.57, Britannia 1.55, Victory 1.48, San Juan Nepomuceno 0.88, Achille 0.85, Santísima Trinidad 0.65, Téméraire 0.60, Thunderer 0.53, Minotaur 0.48, Orion 0.33, Royal Sovereign 0.33, Belleisle 0.33, Bucentaure 0.33, Ajax 0.25, Santa Ana 0.12, Neptune 0.03
+
+--- 1920x1080@1, pass-800-fwd: exit 0, 0 min 11 s
+I7HGWAhsVHe_pX69yRttg 1920x1080 at 1, pass at 800 px/s forward: 568 frames (screens 9.4 to 16.4), a name in 47, the most at once 2 (at 11.57)
+  a name and a ship            least gap 6.3 px at 11.770 (Téméraire 0.16 / neptune-gb)
+  a name and a name            least gap 92.7 px at 11.573 (Téméraire 0.08 / Victory 0.17)
+  a name and the scene's text  least gap 435.2 px at 11.770 (Téméraire 0.16 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Téméraire at 11.598: up to 0.99 for 0.23 s (a ship (neptune-gb))
+the names frame to frame: 0 jerks, 0 blinks, 1 flashes
+for the record, named readably on this pass: 2 of 60; the longest unbroken: Victory 0.65, Téméraire 0.15
+
+--- 1920x1080@1, pass-800-back: exit 0, 0 min 11 s
+I7HGWAhsVHe_pX69yRttg 1920x1080 at 1, pass at 800 px/s back: 568 frames (screens 16.4 to 9.4), a name in 0, the most at once 0 (at 0.00)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+the names frame to frame: 0 jerks, 0 blinks, 0 flashes
+for the record, named readably on this pass: 0 of 60; the longest unbroken: 
+no name came in on this pass (none at 0.05 or more in any frame)
+
+--- 2560x1440@1, rest: exit 0, 0 min 12 s
+I7HGWAhsVHe_pX69yRttg 2560x1440 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 224, the most at once 11 (at 11.04)
+  a name and a name            least gap 6.4 px at 10.560 (Polyphemus 0.36 / Swiftsure 0.06)
+  a name and a ship            least gap 7.1 px at 11.880 (Téméraire 0.55 / neptune-gb)
+  a name and the scene's text  least gap 45.4 px at 13.360 (Britannia 0.98 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+at rest: 51 of 60 ships named readably in a settled frame at least
+  named (the first screen): Dreadnought 10.00, Defiance 10.00, Thunderer 10.04, Polyphemus 10.06, Minotaur 10.14, Defence 10.14, Swiftsure 10.24, Achille 10.28, Agamemnon 10.32, Prince 10.46, Orion 10.48, Ajax 10.56, Britannia 10.60, Leviathan 10.80, Revenge 10.86, Téméraire 10.88, Neptune 10.88, Colossus 10.94, Bellerophon 10.98, Conqueror 11.00, Tonnant 11.00, Royal Sovereign 11.04, Mars 11.04, Belleisle 11.06, Victory 11.22, Rayo 13.44, Santa Ana 13.46, San Ildefonso 13.56, Algésiras 13.58, Monarca 13.60, Bahama 13.62, San Juan Nepomuceno 13.62, Achille 13.64, San Leandro 13.70, Berwick 13.70, Pluton 13.76, Aigle 13.76, Swiftsure 13.86, Argonaute 13.90, Príncipe de Asturias 13.94, Fougueux 14.14, San Justo 14.26, Argonauta 14.26, Neptune 14.40, Indomptable 14.56, San Agustín 14.60, Bucentaure 14.62, San Francisco de Asís 14.66, Redoutable 14.66, Héros 14.68, Santísima Trinidad 14.70
+  not named: spartiate: the frame's edge: 5 frames
+  not named: africa: never in the frame at a size to be named
+  not named: neptuno: never in the frame at a size to be named
+  not named: scipion: never in the frame at a size to be named
+  not named: intrepide: never in the frame at a size to be named
+  not named: formidable: never in the frame at a size to be named
+  not named: duguay-trouin: never in the frame at a size to be named
+  not named: mont-blanc: never in the frame at a size to be named
+  not named: montanes: a nearer ship's name (san-ildefonso): 12 frames; a ship (santa-ana): 8 frames; a nearer ship's name (algesiras): 7 frames; a nearer ship's name (argonaute): 4 frames; a nearer ship's name (achille-fr): 4 frames; a nearer ship's name (san-juan-nepomuceno): 3 frames; a nearer ship's name (argonauta): 3 frames; a nearer ship's name (berwick): 2 frames; a nearer ship's name (swiftsure-fr): 2 frames; the frame's edge: 2 frames
+
+--- 2560x1440@1, pass-300-fwd: exit 0, 0 min 22 s
+I7HGWAhsVHe_pX69yRttg 2560x1440 at 1, pass at 300 px/s forward: 2017 frames (screens 9.4 to 16.4), a name in 1126, the most at once 7 (at 11.29)
+  a name and a name            least gap 0.0 px at 11.244 (Britannia 0.47 / Mars 0.15)
+  a name and a ship            least gap 1.8 px at 14.716 (Neptune 0.18 / santisima-trinidad)
+  a name and the scene's text  least gap 41.2 px at 12.147 (Neptune 0.16 / text)
+things lying on one another: 1 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Téméraire at 11.261: up to 0.75 for 0.17 s (a nearer ship's name (royal-sovereign))
+  flash: Neptune at 11.275: up to 0.75 for 0.17 s (a nearer ship's name (royal-sovereign))
+  flash: Conqueror at 11.285: up to 0.97 for 0.42 s (a nearer ship's name (belleisle))
+  flash: Leviathan at 11.292: up to 0.97 for 0.48 s (a nearer ship's name (belleisle))
+  blink: Leviathan at 11.386: down to 0.00 for 0.48 s (a nearer ship's name (belleisle))
+  flash: Orion at 11.376: up to 0.96 for 0.45 s (a nearer ship's name (belleisle))
+  flash: Agamemnon at 10.511: up to 0.97 for 0.38 s (a nearer ship's name (polyphemus))
+  flash: Achille at 10.890: up to 1.00 for 0.32 s (a farther ship's name going out (leviathan))
+  flash: Revenge at 10.924: up to 0.92 for 0.47 s (too swift across the frame to be read)
+  flash: Neptune at 14.834: up to 0.99 for 0.43 s (too swift across the frame to be read)
+  flash: Redoutable at 14.834: up to 1.00 for 0.28 s (a ship (neptune-fr))
+  flash: Algésiras at 14.258: up to 0.92 for 0.25 s (too swift across the frame to be read)
+  flash: Príncipe de Asturias at 14.015: up to 1.00 for 0.43 s (asked for less)
+the names frame to frame: 0 jerks, 1 blinks, 12 flashes
+for the record, named readably on this pass: 41 of 60; the longest unbroken: Victory 3.25, Leviathan 2.58, Achille 2.33, Conqueror 2.32, Dreadnought 2.13, Santísima Trinidad 2.02, Santa Ana 2.00, San Leandro 1.85, Defiance 1.82, Ajax 1.50, Britannia 1.35, Polyphemus 1.33, Berwick 1.33, Téméraire 1.30, Thunderer 1.28, Neptune 1.25, Belleisle 1.22, San Justo 1.22, Monarca 1.20, Orion 1.15, Swiftsure 1.15, Pluton 1.00, Algésiras 1.00, Bucentaure 0.87, San Juan Nepomuceno 0.87, Defence 0.85, Tonnant 0.73, Neptune 0.65, Mars 0.63, San Agustín 0.57, Prince 0.53, San Ildefonso 0.53, Royal Sovereign 0.50, Colossus 0.47, Bahama 0.42, Revenge 0.38, Príncipe de Asturias 0.33, Agamemnon 0.30, Bellerophon 0.27, Achille 0.23, Redoutable 0.20
+
+--- 2560x1440@1, pass-300-back: exit 0, 0 min 22 s
+I7HGWAhsVHe_pX69yRttg 2560x1440 at 1, pass at 300 px/s back: 2017 frames (screens 16.4 to 9.4), a name in 1113, the most at once 8 (at 11.24)
+  a name and a ship            least gap 0.0 px at 14.733 (Neptune 0.16 / santisima-trinidad)
+  a name and a name            least gap 9.4 px at 14.261 (San Justo 0.28 / San Leandro 0.14)
+  a name and the scene's text  least gap 37.0 px at 13.174 (Neptune 0.40 / text)
+things lying on one another: 1 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Téméraire at 13.254: up to 0.75 for 0.17 s (asked for less)
+  flash: Téméraire at 11.230: up to 0.58 for 0.12 s (a ship (tonnant))
+  flash: Neptune at 13.261: up to 0.85 for 0.43 s (the scene's text)
+  flash: Neptune at 11.410: up to 0.83 for 0.18 s (a nearer ship's name (belleisle))
+  flash: Neptune at 11.244: up to 0.83 for 0.18 s (a ship (tonnant))
+  flash: Conqueror at 11.285: up to 0.97 for 0.32 s (a ship (tonnant))
+  flash: Leviathan at 11.306: up to 0.97 for 0.45 s (a ship (tonnant))
+  flash: Leviathan at 10.879: up to 0.94 for 0.48 s (asked for less)
+  blink: Britannia at 11.456: down to 0.00 for 0.47 s (a nearer ship's name (belleisle))
+  blink: Britannia at 11.254: down to 0.14 for 0.12 s (a nearer ship's name (tonnant))
+  flash: Agamemnon at 10.518: up to 0.96 for 0.32 s (a ship (defiance))
+  flash: Tonnant at 11.056: up to 0.99 for 0.35 s (the frame's edge)
+  blink: Polyphemus at 10.247: down to 0.00 for 0.45 s (a farther ship's name going out (swiftsure-gb))
+  flash: Polyphemus at 10.164: up to 0.75 for 0.17 s (a ship (africa))
+  flash: Revenge at 10.907: up to 0.99 for 0.32 s (the frame's edge)
+  flash: Swiftsure at 10.299: up to 0.98 for 0.30 s (a nearer ship's name (polyphemus))
+  flash: Thunderer at 10.601: up to 0.99 for 0.45 s (the frame's edge)
+  flash: Rayo at 13.466: up to 0.63 for 0.18 s (the frame's edge)
+  flash: San Agustín at 16.254: up to 0.77 for 0.40 s (the scene's text)
+  flash: Bucentaure at 16.331: up to 0.88 for 0.38 s (asked for less)
+  flash: Neptune at 14.782: up to 0.99 for 0.23 s (a ship (santisima-trinidad))
+  flash: San Leandro at 14.358: up to 0.97 for 0.47 s (a farther ship's name going out (san-justo))
+  blink: San Leandro at 14.268: down to 0.00 for 0.45 s (a farther ship's name going out (san-justo))
+  flash: San Leandro at 14.185: up to 0.95 for 0.43 s (asked for less)
+  flash: Indomptable at 14.612: up to 0.92 for 0.22 s (a ship (san-justo))
+  flash: Bahama at 13.674: up to 0.95 for 0.35 s (asked for less)
+the names frame to frame: 0 jerks, 4 blinks, 22 flashes
+for the record, named readably on this pass: 41 of 60; the longest unbroken: Victory 2.82, Dreadnought 2.52, Leviathan 2.35, Conqueror 2.30, Santa Ana 2.12, Achille 1.90, Santísima Trinidad 1.83, Defiance 1.62, Britannia 1.43, San Ildefonso 1.25, Thunderer 1.20, Algésiras 1.17, Ajax 1.13, Monarca 1.13, Orion 1.10, Belleisle 1.10, Berwick 0.98, Téméraire 0.95, Mars 0.88, Royal Sovereign 0.85, Minotaur 0.77, Polyphemus 0.70, Bucentaure 0.70, San Juan Nepomuceno 0.70, Pluton 0.68, Neptune 0.65, Colossus 0.60, Achille 0.53, Neptune 0.53, San Leandro 0.53, Prince 0.48, San Justo 0.42, Príncipe de Asturias 0.40, San Agustín 0.30, Bahama 0.25, Agamemnon 0.23, Tonnant 0.23, Revenge 0.22, Swiftsure 0.22, Indomptable 0.13, Rayo 0.12
+
+--- 2560x1440@1, pass-800-fwd: exit 0, 0 min 14 s
+I7HGWAhsVHe_pX69yRttg 2560x1440 at 1, pass at 800 px/s forward: 757 frames (screens 9.4 to 16.4), a name in 178, the most at once 6 (at 11.67)
+  a name and a ship            least gap 4.9 px at 11.743 (Téméraire 0.16 / neptune-gb)
+  a name and a name            least gap 10.9 px at 11.835 (Ajax 0.14 / Britannia 0.15)
+  a name and the scene's text  least gap 366.8 px at 12.011 (Leviathan 0.16 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Téméraire at 11.539: up to 0.99 for 0.37 s (a ship (neptune-gb))
+  flash: Ajax at 10.872: up to 0.96 for 0.43 s (too swift across the frame to be read)
+  flash: Ajax at 11.687: up to 0.97 for 0.27 s (the frame's edge)
+  flash: San Leandro at 14.252: up to 0.99 for 0.48 s (too swift across the frame to be read)
+  flash: San Justo at 14.437: up to 0.95 for 0.23 s (too swift across the frame to be read)
+the names frame to frame: 0 jerks, 0 blinks, 5 flashes
+for the record, named readably on this pass: 8 of 60; the longest unbroken: Leviathan 1.85, Britannia 1.05, Victory 0.98, Conqueror 0.60, San Leandro 0.40, Ajax 0.32, Téméraire 0.28, San Justo 0.15
+
+--- 2560x1440@1, pass-800-back: exit 0, 0 min 12 s
+I7HGWAhsVHe_pX69yRttg 2560x1440 at 1, pass at 800 px/s back: 757 frames (screens 16.4 to 9.4), a name in 115, the most at once 5 (at 11.43)
+  a name and a ship            least gap 10.2 px at 11.206 (Leviathan 0.47 / tonnant)
+  a name and a name            least gap 66.7 px at 10.669 (Ajax 0.12 / Orion 0.71)
+  a name and the scene's text  least gap 450.3 px at 11.317 (Orion 0.91 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  blink: Leviathan at 10.965: down to 0.20 for 0.08 s (a ship (achille-gb))
+  flash: Leviathan at 10.946: up to 0.95 for 0.32 s (asked for less)
+  flash: Ajax at 10.826: up to 0.95 for 0.28 s (a ship (thunderer))
+  flash: Orion at 10.835: up to 0.96 for 0.35 s (a nearer ship's name (prince))
+  flash: Royal Sovereign at 11.196: up to 0.58 for 0.12 s (a ship (tonnant))
+the names frame to frame: 0 jerks, 1 blinks, 4 flashes
+for the record, named readably on this pass: 5 of 60; the longest unbroken: Britannia 1.77, Ajax 0.62, Leviathan 0.53, Orion 0.42, Royal Sovereign 0.03
+
+--- 3440x1440@1, rest: exit 0, 0 min 12 s
+I7HGWAhsVHe_pX69yRttg 3440x1440 at 1, rest: 351 frames (screens 9.4 to 16.4), a name in 226, the most at once 13 (at 11.04)
+  a name and a name            least gap 6.4 px at 10.560 (Polyphemus 0.36 / Swiftsure 0.06)
+  a name and a ship            least gap 7.1 px at 11.880 (Téméraire 0.55 / neptune-gb)
+  a name and the scene's text  least gap 24.6 px at 15.360 (San Agustín 0.45 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+at rest: 52 of 60 ships named readably in a settled frame at least
+  named (the first screen): Dreadnought 10.00, Defiance 10.00, Defence 10.00, Thunderer 10.04, Polyphemus 10.06, Minotaur 10.14, Spartiate 10.14, Swiftsure 10.24, Achille 10.28, Agamemnon 10.32, Prince 10.46, Orion 10.48, Ajax 10.56, Britannia 10.60, Revenge 10.76, Leviathan 10.80, Royal Sovereign 10.82, Colossus 10.86, Téméraire 10.88, Neptune 10.88, Mars 10.88, Bellerophon 10.90, Tonnant 10.92, Conqueror 11.00, Belleisle 11.00, Victory 11.22, Rayo 13.44, Santa Ana 13.46, San Ildefonso 13.56, San Juan Nepomuceno 13.56, Algésiras 13.58, Berwick 13.58, Monarca 13.60, Achille 13.60, Bahama 13.62, San Leandro 13.70, Pluton 13.76, Aigle 13.76, Swiftsure 13.86, Argonaute 13.90, Príncipe de Asturias 13.92, Fougueux 14.14, San Justo 14.26, Argonauta 14.26, San Agustín 14.30, Neptune 14.40, Indomptable 14.56, Bucentaure 14.60, San Francisco de Asís 14.64, Héros 14.64, Santísima Trinidad 14.64, Redoutable 14.66
+  not named: africa: never in the frame at a size to be named
+  not named: neptuno: never in the frame at a size to be named
+  not named: scipion: never in the frame at a size to be named
+  not named: intrepide: never in the frame at a size to be named
+  not named: formidable: never in the frame at a size to be named
+  not named: duguay-trouin: never in the frame at a size to be named
+  not named: mont-blanc: never in the frame at a size to be named
+  not named: montanes: a nearer ship's name (san-ildefonso): 12 frames; a ship (santa-ana): 11 frames; a nearer ship's name (algesiras): 7 frames; a nearer ship's name (argonaute): 4 frames; a nearer ship's name (achille-fr): 4 frames; a nearer ship's name (argonauta): 4 frames; a nearer ship's name (san-juan-nepomuceno): 3 frames; a nearer ship's name (berwick): 2 frames; a nearer ship's name (swiftsure-fr): 2 frames
+
+--- 3440x1440@1, pass-300-fwd: exit 0, 0 min 23 s
+I7HGWAhsVHe_pX69yRttg 3440x1440 at 1, pass at 300 px/s forward: 2017 frames (screens 9.4 to 16.4), a name in 1101, the most at once 9 (at 10.95)
+  a name and a name            least gap 0.0 px at 11.244 (Britannia 0.47 / Mars 0.15)
+  a name and a ship            least gap 4.1 px at 12.032 (Leviathan 0.14 / temeraire)
+  a name and the scene's text  least gap 85.9 px at 15.355 (San Agustín 0.15 / text)
+things lying on one another: 2 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Téméraire at 11.261: up to 0.75 for 0.17 s (a nearer ship's name (royal-sovereign))
+  flash: Neptune at 11.275: up to 0.75 for 0.17 s (a nearer ship's name (royal-sovereign))
+  flash: Conqueror at 11.285: up to 0.97 for 0.42 s (a nearer ship's name (belleisle))
+  flash: Leviathan at 11.292: up to 0.97 for 0.48 s (a nearer ship's name (belleisle))
+  blink: Leviathan at 11.386: down to 0.00 for 0.48 s (a nearer ship's name (belleisle))
+  flash: Agamemnon at 10.511: up to 0.97 for 0.38 s (a nearer ship's name (polyphemus))
+  flash: Agamemnon at 10.827: up to 0.97 for 0.35 s (asked for less)
+  flash: Royal Sovereign at 11.546: up to 0.65 for 0.15 s (too swift across the frame to be read)
+  flash: Swiftsure at 10.685: up to 0.68 for 0.15 s (too swift across the frame to be read)
+  flash: Rayo at 13.532: up to 0.52 for 0.30 s (asked for less)
+  flash: Neptune at 14.834: up to 0.99 for 0.43 s (too swift across the frame to be read)
+  flash: Redoutable at 14.834: up to 1.00 for 0.28 s (a ship (neptune-fr))
+  flash: Algésiras at 14.258: up to 0.92 for 0.25 s (too swift across the frame to be read)
+  flash: Príncipe de Asturias at 14.015: up to 1.00 for 0.45 s (too swift across the frame to be read)
+the names frame to frame: 0 jerks, 1 blinks, 13 flashes
+for the record, named readably on this pass: 44 of 60; the longest unbroken: Ajax 3.27, Victory 3.25, Thunderer 2.88, Leviathan 2.58, Achille 2.55, Berwick 2.52, Orion 2.33, Conqueror 2.32, Dreadnought 2.13, Santísima Trinidad 2.02, Santa Ana 2.00, San Leandro 1.85, Defiance 1.82, Belleisle 1.50, Polyphemus 1.33, Britannia 1.32, Téméraire 1.30, San Agustín 1.23, San Justo 1.22, Monarca 1.20, Tonnant 1.17, Swiftsure 1.15, Defence 1.15, Achille 1.07, Pluton 1.00, Algésiras 1.00, Bucentaure 0.98, Revenge 0.93, Spartiate 0.87, San Juan Nepomuceno 0.87, Colossus 0.85, Neptune 0.75, Prince 0.72, Neptune 0.65, Mars 0.63, Bellerophon 0.63, Minotaur 0.60, San Ildefonso 0.53, Royal Sovereign 0.50, Bahama 0.42, Príncipe de Asturias 0.37, Agamemnon 0.30, Redoutable 0.20, Rayo 0.05
+
+--- 3440x1440@1, pass-300-back: exit 0, 0 min 24 s
+I7HGWAhsVHe_pX69yRttg 3440x1440 at 1, pass at 300 px/s back: 2017 frames (screens 16.4 to 9.4), a name in 1120, the most at once 9 (at 11.24)
+  a name and a ship            least gap 0.0 px at 14.733 (Neptune 0.16 / santisima-trinidad)
+  a name and a name            least gap 7.8 px at 13.584 (Achille 0.08 / Berwick 0.28)
+  a name and the scene's text  least gap 81.9 px at 13.174 (Neptune 0.15 / text)
+things lying on one another: 1 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Téméraire at 13.247: up to 0.78 for 0.23 s (too swift across the frame to be read)
+  flash: Téméraire at 11.230: up to 0.58 for 0.12 s (a ship (tonnant))
+  flash: Neptune at 13.261: up to 0.85 for 0.42 s (the scene's text)
+  flash: Neptune at 11.410: up to 0.83 for 0.18 s (a nearer ship's name (belleisle))
+  flash: Neptune at 11.244: up to 0.83 for 0.18 s (a ship (tonnant))
+  flash: Conqueror at 11.285: up to 0.97 for 0.32 s (a ship (tonnant))
+  flash: Leviathan at 11.306: up to 0.97 for 0.45 s (a ship (tonnant))
+  flash: Leviathan at 10.879: up to 0.94 for 0.48 s (asked for less)
+  blink: Britannia at 11.456: down to 0.00 for 0.47 s (a nearer ship's name (belleisle))
+  flash: Agamemnon at 10.817: up to 0.97 for 0.33 s (a nearer ship's name (thunderer))
+  blink: Agamemnon at 10.754: down to 0.14 for 0.12 s (a nearer ship's name (thunderer))
+  flash: Agamemnon at 10.740: up to 0.97 for 0.30 s (a nearer ship's name (dreadnought))
+  flash: Agamemnon at 10.518: up to 0.96 for 0.32 s (a ship (defiance))
+  flash: Tonnant at 11.056: up to 0.99 for 0.33 s (a farther ship's name going out (belleisle))
+  blink: Polyphemus at 10.247: down to 0.00 for 0.45 s (a farther ship's name going out (swiftsure-gb))
+  flash: Polyphemus at 10.164: up to 0.75 for 0.17 s (a ship (africa))
+  flash: Swiftsure at 10.299: up to 0.98 for 0.30 s (a nearer ship's name (polyphemus))
+  flash: San Agustín at 16.254: up to 0.77 for 0.40 s (the scene's text)
+  flash: Bucentaure at 16.331: up to 0.88 for 0.45 s (too swift across the frame to be read)
+  flash: Neptune at 14.782: up to 0.99 for 0.23 s (a ship (santisima-trinidad))
+  flash: San Leandro at 14.358: up to 0.97 for 0.47 s (a farther ship's name going out (san-justo))
+  blink: San Leandro at 14.268: down to 0.00 for 0.45 s (a farther ship's name going out (san-justo))
+  flash: San Leandro at 14.185: up to 0.95 for 0.43 s (asked for less)
+  flash: Indomptable at 14.608: up to 0.83 for 0.18 s (a ship (san-justo))
+  flash: Bahama at 13.674: up to 0.95 for 0.35 s (asked for less)
+the names frame to frame: 0 jerks, 4 blinks, 21 flashes
+for the record, named readably on this pass: 42 of 60; the longest unbroken: Ajax 3.23, Victory 2.82, Achille 2.70, Berwick 2.58, Leviathan 2.52, Thunderer 2.45, Conqueror 2.30, Britannia 2.23, Santa Ana 2.12, Santísima Trinidad 1.83, Dreadnought 1.82, Orion 1.68, Defiance 1.62, Achille 1.42, Belleisle 1.30, San Ildefonso 1.25, Algésiras 1.17, Monarca 1.13, Colossus 1.02, Téméraire 0.95, Royal Sovereign 0.85, Spartiate 0.83, Mars 0.78, Revenge 0.77, Polyphemus 0.70, Bucentaure 0.70, San Juan Nepomuceno 0.70, Pluton 0.68, Neptune 0.67, Prince 0.67, Príncipe de Asturias 0.65, Neptune 0.53, San Leandro 0.53, Rayo 0.52, Minotaur 0.50, San Agustín 0.48, San Justo 0.42, Agamemnon 0.25, Tonnant 0.25, Bahama 0.25, Swiftsure 0.22, Indomptable 0.12
+
+--- 3440x1440@1, pass-800-fwd: exit 0, 0 min 15 s
+I7HGWAhsVHe_pX69yRttg 3440x1440 at 1, pass at 800 px/s forward: 757 frames (screens 9.4 to 16.4), a name in 208, the most at once 7 (at 11.69)
+  a name and a name            least gap 0.0 px at 14.613 (Neptune 0.33 / San Agustín 0.31)
+  a name and a ship            least gap 4.9 px at 11.743 (Téméraire 0.16 / neptune-gb)
+  a name and the scene's text  least gap 311.5 px at 12.094 (Orion 0.17 / text)
+things lying on one another: 2 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  flash: Téméraire at 11.539: up to 0.99 for 0.37 s (a ship (neptune-gb))
+  flash: Belleisle at 11.159: up to 1.00 for 0.32 s (too swift across the frame to be read)
+  flash: Thunderer at 10.502: up to 0.92 for 0.22 s (too swift across the frame to be read)
+  flash: San Agustín at 14.456: up to 0.99 for 0.30 s (too swift across the frame to be read)
+  flash: Neptune at 14.548: up to 0.50 for 0.08 s (a nearer ship's name (san-agustin))
+  blink: Neptune at 14.585: down to 0.17 for 0.08 s (a nearer ship's name (san-agustin))
+  flash: Neptune at 14.604: up to 0.60 for 0.13 s (too swift across the frame to be read)
+  flash: San Leandro at 14.252: up to 0.99 for 0.48 s (too swift across the frame to be read)
+  flash: San Justo at 14.437: up to 0.95 for 0.23 s (too swift across the frame to be read)
+the names frame to frame: 0 jerks, 1 blinks, 8 flashes
+for the record, named readably on this pass: 13 of 60; the longest unbroken: Leviathan 1.85, Britannia 1.05, Ajax 1.02, Victory 0.98, Orion 0.63, Conqueror 0.60, San Leandro 0.40, Téméraire 0.28, Belleisle 0.25, San Agustín 0.22, San Justo 0.15, Thunderer 0.13, Neptune 0.05
+
+--- 3440x1440@1, pass-800-back: exit 0, 0 min 13 s
+I7HGWAhsVHe_pX69yRttg 3440x1440 at 1, pass at 800 px/s back: 757 frames (screens 16.4 to 9.4), a name in 115, the most at once 5 (at 11.43)
+  a name and a ship            least gap 10.2 px at 11.206 (Leviathan 0.47 / tonnant)
+  a name and a name            least gap 66.7 px at 10.669 (Ajax 0.12 / Orion 0.58)
+  a name and the scene's text  least gap 448.3 px at 11.270 (Orion 0.83 / text)
+things lying on one another: 0 name-frames (a name at 0.05 or more); with a name at 0.5 or more: 0 (on a ship 0, on a name 0, on the text 0, a name twice 0)
+  blink: Leviathan at 10.965: down to 0.20 for 0.08 s (a ship (achille-gb))
+  flash: Leviathan at 10.946: up to 0.95 for 0.32 s (asked for less)
+  flash: Orion at 10.817: up to 0.83 for 0.32 s (a nearer ship's name (prince))
+  flash: Royal Sovereign at 11.196: up to 0.58 for 0.12 s (a ship (tonnant))
+the names frame to frame: 0 jerks, 1 blinks, 3 flashes
+for the record, named readably on this pass: 5 of 60; the longest unbroken: Britannia 1.77, Ajax 1.62, Orion 0.68, Leviathan 0.53, Royal Sovereign 0.03

@@ -1,0 +1,28 @@
+B5's night: scripts/dev/b5-night.mjs --only=trace,look,join,glyphs,labels,names,contrast,contrast-stills,stills,devices,paths,check --no-control; from 02:08:36 to 04:05:11, 116 min 35 s; exit 1.
+The branch scene3-stage-b at 71512d7; the chain's log in .claude/night/b5-out/night.log.
+
+trace 1280x720@1.5: met (5098 frames (scene 2 5098): 0 differ)
+look the four sizes: NOT MET (77 points held to main's own spread, 0 where a branch take is outside it; 18 takes held as stray pixels (at most 4 px in all); 7 points of the last stretch (p over 0.92) not held, 1 of them outside (numbers); 77 points held to main's own spread, 1 where a branch take is outside it; 16 takes held as stray pixels (at most 4 px in all); 7 points of the last stretch (p over 0.92) not held, 1 of them outside (numbers))
+join 1280x720@1.5: met (0 min 39 s)
+glyphs 1280x720@1.5,1920x1080@1,2560x1440@1,3440x1440@1: met
+labels 1280x720@1.5,1920x1080@1,2560x1440@1,3440x1440@1: met (scene 2: main's own line for line; scene 3 at 1280x720@1.5: 3 flagged; scene 3 at 1920x1080@1: 1 flagged; scene 3 at 2560x1440@1: 0 flagged; scene 3 at 3440x1440@1: 0 flagged)
+names 1280x720@1.5: met (1 min 7 s)
+names 1920x1080@1: met (1 min 13 s)
+names 2560x1440@1: met (1 min 29 s)
+names 3440x1440@1: met (1 min 34 s)
+contrast 1280x720@1.5: met (11 min 56 s)
+contrast 1920x1080@1: met (11 min 51 s)
+contrast 2560x1440@1: met (12 min 42 s)
+contrast 3440x1440@1: met (13 min 20 s)
+contrast-stills 1280x720@1.5: met (3 min 13 s)
+contrast-stills 1920x1080@1: met (3 min 12 s)
+contrast-stills 2560x1440@1: met (3 min 29 s)
+contrast-stills 3440x1440@1: met (3 min 36 s)
+contrast-phones 9 sizes: met
+stills 1920x1080@1: met (2 min 6 s; 9 pairs of takes)
+devices 1280x720@1.5: met (1 min 50 s)
+paths 1280x720@1.5: met
+paths 1920x1080@1: met
+paths 2560x1440@1: met
+paths 3440x1440@1: met
+check -: met (18 min 43 s)

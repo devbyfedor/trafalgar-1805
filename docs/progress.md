@@ -20,7 +20,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [ ] **5. The merge:** not made (the condition not met).
 - [x] **6.** `decisions.md`, the brief's log (the status unchanged), this file; all committed; the report.
 
-**Session times** (`Get-Date`): **started 23:16:35 (30 November), ended SESSION_END**.
+**Session times** (`Get-Date`): **started 23:16:35 (30 November), ended 04:24:28 (1 December), 5 h 7 min 53 s in all** (of the 450 minutes allowed).
 
 **Where we stopped (the end of session 80, 1 December 2026).** On the branch `scene3-stage-b`, all committed (the last commit is the one with this entry), nothing pushed, nothing merged into `main`, nothing deployed; `main` untouched at `4f2763e` (checked out and back by the chain's runs only, nothing written to it). No chain, server or headless browser left (4180 free; checked by process). `out/` holds the branch's public build `Cx8PRMwoA3unxI7trNgvG` (the site's source `db61e7e0c80c`, the same as every branch build tonight). No stash, no merge or rebase in progress. The status stays "Stage B — in progress". The night's raw outputs in `.claude/night/` (git-ignored): `b5-out-run1/` (the first full run), `b5-out/` (the second run and the steps not timed; `main/` holds main's data), `b5-out-again/` (the repeats), each run's console `b5-console-*.txt`; the frames' sources in `.claude/b5p2/shots/`.
 - **What the reader of the site can see changed:** nothing (no site code changed this session).

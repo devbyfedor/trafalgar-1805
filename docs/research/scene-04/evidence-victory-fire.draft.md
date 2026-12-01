@@ -87,7 +87,7 @@ Clock conventions are those of `times-signals.draft.md`: a correction "+N" means
 **EB4. The Dreadnought's log joins the Victory and the van in one entry (re-read).** "At 12.45, the enemy commenced with the Victory [and?] the van", as the OCR reads it; one word is probably lost between "Victory" and "the van" (NRS II p. 235). On the Dreadnought's −5 that is 12.40 fleet: late, probably the general broadsides (T4). The Dreadnought was in the lee column.
 
 **EB5. Troude (1867), a French naval historian not used by any draft, gives the Bucentaure and the ships near her, 20 minutes after the rear opened on the Royal Sovereign (new).**
-- "Vingt minutes après que l'arrière-garde eut commencé à canonner le Royal Sovereign, le vaisseau amiral français et les autres placés près de lui ouvrirent leur feu sur le Victory" (Troude, *Batailles navales de la France* III, p. 377).
+- Troude: twenty minutes after the allied rear began to cannonade the Royal Sovereign, the French flagship and the ships placed near her opened fire on the Victory ("ouvrirent leur feu sur le Victory") (Troude, *Batailles navales de la France* III, p. 377).
 - As an interval from the first allied gun (12.05 fleet), that is about 12.25 fleet, with no clock involved.
 - Troude wrote after James and Desbrière's sources were in the French archives. He names no witness and is probably not independent of James. In the same passage he wrongly has the Victory lose her mizzen mast and fore topmast as she fell on board the Redoutable (EB18), so his weight is low.
 - https://archive.org/details/bataillesnavale03trougoog
@@ -119,7 +119,7 @@ The British logs that name a source of fire name the van, or the van and centre 
 - Beatty's "without firing a single gun, excepting one accidentally discharged" agrees (Beatty p. 28, re-read: "The Victory by this time, having approached close to the Enemy's van, had suffered very severely without firing a single gun ...").
 
 **EB9. Lt Barclay of the Britannia puts her first fire at the break, from both sides, after "a most galling fire in running down" (new as words; the drafts use his time only).**
-- "About ¼ before 1, Lord Nelson, after having sustained a most galling fire in running down, opened both sides of the Victory on the headmost ships of their centre division. He was close followed up by the Téméraire, Neptune, Conqueror, Leviathan and this ship, and pushed through their line about the 14th from the van" (NRS II pp. 213–214, Lieutenant John Barclay's journal).
+- "About ¼ before 1", Nelson, after a most galling fire in running down, "opened both sides of the Victory" on the headmost ships of the allied centre; closely followed by the Téméraire, Neptune, Conqueror, Leviathan and the journal's own ship, he pushed through their line about the 14th ship from the van (NRS II pp. 213–214, Lieutenant John Barclay's journal; paraphrased except the quoted words).
 - The Britannia's correction is −10 to 0, which gives 12.35–12.45 fleet.
 - For Barclay, "running down" was the time under fire, and her opening "both sides" was the break. That is the same as Beatty's "at four minutes past twelve o'clock she opened her fire, from both sides of her decks" (Beatty p. 28), and Beatty goes straight on to Hardy saying they could not pass through without running on board.
 -
@@ -130,7 +130,7 @@ The British logs that name a source of fire name the van, or the van and centre 
 - Neither separates any earlier gun from the break. Both are well astern, the Prince in the lee column and the Defiance at the tail of the lee column.
 
 **EB11. The Téméraire, a ship's length astern of her, logged the Victory's fire seven minutes after the fire on them, and steered clear of her at once (re-read).**
-- "Running down with lower topmast and topgallant studding sails set on the larboard side within a ship's length of the Victory ... Quarter past noon, cut away the studding sails and hauled to the wind. At 18 minutes past noon the enemy began to fire. At 25 minutes past noon the Victory opened her fire. Immediately put our helm aport to steer clear of the Victory, and opened our fire on the Santisima Trinidad and two ships ahead of her" (NRS II p. 219, her master's log).
+- Her master's log: running down with lower topmast and topgallant studding sails set on the larboard side, "within a ship's length of the Victory"; at a quarter past noon cut away the studding sails and hauled to the wind; at 18 minutes past noon the enemy began to fire; "At 25 minutes past noon the Victory opened her fire"; then she put her helm a-port to steer clear of the Victory and opened fire on the Santísima Trinidad and two ships ahead of her (NRS II p. 219; paraphrased except the quoted words).
 - On her +5 to +15, those times are 12.23–12.33 and 12.30–12.40 fleet.
 - "Immediately put our helm aport to steer clear of the Victory" follows the Victory's fire in one sentence. Read as a sequence, the Téméraire hauled out from behind her when the Victory opened. That fits her opening at the turn or the break rather than early on the van, but it is a reading.
 
@@ -145,7 +145,7 @@ The British logs that name a source of fire name the van, or the van and centre 
 - The British three-deckers at the head of the weather column were the Victory, the Téméraire and the Neptune.
 
 **EB14. The 1913 committee's own reading: no reply until after the turn to starboard, then fire while passing down the line before the break (re-read; README 4a.6 summarises it as "no reply until the turn").**
-- "Nelson, it is clear, bore a little to port, and then bore up to starboard, and passed down the line almost immediately after the enemy's van opened fire upon him, and did not reply to their fire till after his turn to starboard."
+- "Nelson, it is clear, bore a little to port, and then bore up to starboard, and passed down the line almost immediately after the enemy's van opened fire upon him"; and, the committee goes on, he did not answer their fire until after his turn to starboard.
 - It then quotes Conor's two three-deckers (EB13) and says "The second three-decker referred to was the Téméraire", quoting the Téméraire's "At 25 minutes past noon the Victory opened her fire" (EB11).
 - So the committee placed the Victory's first real fire between the bear-up and the break, with the Héros and the Trinidad as her targets. The committee is not a witness, but its reading is more specific than either "silent to the break" or "firing on the van".
 - RUSI 1913 p. 1515, same link as EB6.
@@ -162,7 +162,7 @@ The British logs that name a source of fire name the van, or the van and centre 
 - A gun fired before the break, other than one in a lidless port, needs its lid up. So if part 2 accepts EB13 and EB14 (fire after the turn), the larboard forward lids were up from the turn, not only at the break. This is my inference.
 
 **EB15b. On one clock, her own records give 16 minutes between her opening fire and falling on board; a modern reading takes it that way (re-read and new).**
-- The source is the Victory's log as NRS prints it: "At 4 minutes past 12, opened our fire on the enemy's van in passing down their line. At 20 minutes past 12, in attempting to pass through the enemy's line, fell on board of the 10th and 11th ships of the enemy's line" (NRS II p. 184).
+- The source is the Victory's log as NRS prints it: at 4 minutes past 12, "opened our fire on the enemy's van in passing down their line"; at 20 minutes past 12, in attempting to pass through the line, "fell on board of the 10th and 11th ships of the enemy's line" (NRS II p. 184).
 - Beatty's 12.04, "she opened her fire, from both sides of her decks", is followed by his 12.20 for the tiller ropes and running on board the Redoutable (Beatty pp. 28–29).
 - On one clock (Nelson's watch, T1) the interval is 16 minutes, free of any offset.
 - Nicolas's printing of the same log gives no minute for falling on board (Nicolas VII p. 153n). So the 16 minutes rest on the NRS printing's "At 20 minutes past 12" and on Beatty's 12.20.
@@ -186,7 +186,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - Dreadnought: "At 12.25, the Royal Sovereign broke the enemy's line near the centre. At 12.45, the enemy commenced with the Victory [and?] the van. At 12.55, observed the Victory's mizen topmast shot away" (NRS II p. 235). With −5 that is 12.50 fleet, 30 minutes after the Royal Sovereign broke on the Dreadnought's own clock.
 - Conqueror: "At 12.45, Victory commenced action. At 1, Victory's mizen topmast shot away in close action" (NRS II p. 258). With −15 to 0 that is 12.45–1.00 fleet. "In close action" is the master's description of her state when it fell.
 - Minotaur: 1.05, "by a Spanish three-decker, she not having fired a shot" (NRS II p. 275). With −13 to 0 that is 12.52–1.05.
-- Spartiate: "12.59. H.M.S. Victory ... commenced firing at a ship ahead of her, she then bearing down on a Spanish four-decker, Santisima Trinidad, and a French two-decker, with an admiral's flag at the fore ... 1.5. The Victory lost her mizen topmast" (NRS II pp. 249–250). No correction is used.
+- Spartiate: "12.59. H.M.S. Victory ... commenced firing at a ship ahead of her", then bearing down on a Spanish four-decker (the Santísima Trinidad) and a French two-decker "with an admiral's flag at the fore"; at 1.5 the Victory lost her mizzen topmast (NRS II pp. 249–250). No correction is used.
 - The Spartiate's entry is the one log that says, before the topmast, where the Victory was heading: "bearing down on" the Trinidad and an admiral's two-decker, firing at "a ship ahead of her". That fits EB13 and EB14 (fire at ships ahead before the break).
 - Note for 4a.15: the OCR reads "an admiral's flag at the fore". James's footnote quotes the same entry as "admiral's flags at the main" (James III p. 397n).
 
@@ -200,7 +200,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - For 4a.6: "a few" guns forward to starboard, not one, and not called an accident. Her "heavy fire" follows the topmast and is joined by the Téméraire. That is the Téméraire's own "Victory opened her fire" and helm aport (EB11).
 
 **EB17. On the order, James and Beatty re-read; nothing new.**
-- James III p. 398: "Just as she had got within about 500 yards of the larboard-beam of the Bucentaure the Victory's mizen-topmast was shot away about two-thirds up. A shot also struck and knocked to pieces the wheel ... Scarcely had two minutes elapsed before a double-headed shot killed eight marines on the poop ... Presently a shot ... struck the fore-brace bits", then Hardy's buckle.
+- James III p. 398, in this order: at about 500 yards from the Bucentaure's larboard beam the mizzen topmast was shot away "about two-thirds up"; another shot "knocked to pieces the wheel"; scarcely two minutes later a double-headed shot killed eight marines on the poop; soon after, a shot struck the fore-brace bits; then Hardy's buckle.
 - James puts Scott's death before the topmast, in the paragraph on the fire opening (James III p. 397: "Mr. John Scott ... while he was conversing with Captain Hardy").
 - Beatty p. 28 gives Scott, the marines and the buckle, then sums up: the topmast, the studding sails and the booms "by this time".
 - In James the topmast does not precede Scott. It precedes the marines and the buckle by "two minutes" and "presently". So if the topmast falls late, James's order puts only the marines and the buckle late, not Scott (re-read for README 4a.7).
@@ -217,19 +217,19 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 ### 4a.14. No. 16's beat (T12, W3, W9)
 
 **EB19. The Defiance's log, not among T12's records, places her answer to No. 16 after No. 63 and after the Royal Sovereign broke (new to T12).**
-- "At 12, answered general signal, 'England expects that every man will do his duty.' ... 12.15. Answered signal to prepare to anchor after close of day. 12.25. The Royal Sovereign commenced the action in the centre of the enemy's fleet, and passed through their line. 2.33. Answered general signal to engage closer" (NRS II pp. 253–254).
+- The log, in order: at 12, answered the general signal "England expects that every man will do his duty"; at 12.15, answered the signal to prepare to anchor after the close of day; at 12.25, the Royal Sovereign commenced the action in the centre of the enemy's fleet and passed through their line; "2.33. Answered general signal to engage closer" (NRS II pp. 253–254; paraphrased except the quoted words).
 - The editor's footnote: "This evidently should be 12.33."
 - With −10 to −5: "England expects" at 11.50–11.55, No. 63 at 12.05–12.10, the Royal Sovereign at 12.15–12.20, and No. 16 answered at 12.23–12.28 fleet.
 - So the Defiance answered No. 16, 18 minutes after No. 63. The Defiance was near the tail of the lee column, so her answer may lag the hoist.
 -
 
 **EB20. The Prince's forenoon entry puts an answered "close action" signal before "England expects" (new as an exception).**
-- "At 8 o'clock, set main topmast steering sails and all sail. Steering down for the enemy, which had formed the line to receive us. Answered signal for close action. Steering down between the lines with all sail set. At noon ... Answered telegraph signal, 'England expects every man will do his duty'" (NRS II pp. 228–229).
+- The forenoon block, in order: at 8 o'clock set the main topmast studding sails ("steering sails") and all sail, steering down for the enemy, who had formed the line to receive them; "Answered signal for close action"; steering down between the lines with all sail set; at noon, answered the telegraph signal "England expects every man will do his duty" (NRS II pp. 228–229; paraphrased except the quoted words).
 - The Prince was in Collingwood's column, so this may be Collingwood's own signal for closer action. The Belleisle logs it at 11.55, about 12.05 fleet (T12; NRS II p. 238, re-read: "11.55. Enemy from centre to rear opened their fire on Royal Sovereign and Belleisle, which was returned by the Royal Sovereign, and the Admiral made the signal for closer action").
 - The Prince's forenoon block is a summary, not a minute-by-minute record. Low. It does not support Pasco's order for the Victory's No. 16.
 
 **EB21. Pasco's words re-read, and Fraser's 1913 reading of them with the logs.**
-- Pasco, as Fraser prints him: "When Lord Nelson's message had been answered by a few ships in the van, he ordered me to make the signal for 'Close Action' and keep it up. Accordingly I hoisted No. 16 at the top-gallant masthead, and there it remained until shot away" (Fraser p. 222; the same text as Nicolas VII p. 150).
+- Pasco, as Fraser prints him: when a few ships in the van had answered Nelson's message, Nelson ordered him to make the signal for close action and keep it up; he hoisted No. 16 "at the top-gallant masthead, and there it remained until shot away" (Fraser p. 222; the same text as Nicolas VII p. 150).
 - Fraser's gloss: No. 16 "went up at the Victory's main-top-gallant masthead a little after twelve o'clock; after the enemy had begun firing" (Fraser p. 222). A secondary reading that agrees with T12.
 - Fraser also calls it "the very last signal that Nelson made to the fleet before the battle opened".
 - Wharton (1884, new; a naval officer's compiled history of the ship): after "England expects", "at 11.40" by his reckoning, No. 16 "was hoisted at the main, and there remained until the mast was shot away" (Wharton p. 40).
@@ -243,7 +243,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 ### 4a.16. The move to port, and what rests on it (P4, D1, V33, T39, T25)
 
 **EB22. The Orion's master's log, written in 1805, records the feint before Codrington's later note (re-read; the drafts cite the memoir and the log page, and the wording matters).**
-- "The Victory, after making a feint of attacking their van, hauled to starboard so as to reach their centre, and then wore round to pass under the lee of the Bucentaure. Each ship of our fleet passed through the enemy's line with studding sails, but hauled them down, or cut them away as she arrived up in succession" (NRS II pp. 278–279, Cass Halliday, master).
+- "The Victory, after making a feint of attacking their van, hauled to starboard so as to reach their centre, and then wore round to pass under the lee of the Bucentaure"; each British ship went through the line with studding sails set, but hauled them down or cut them away as she came up in turn (NRS II pp. 278–279, Cass Halliday, master; the second part paraphrased).
 - "Wore round" is odd for a ship running free. It probably means her final turn under the Bucentaure's stern (my reading).
 - The log is the Orion's, so it is Codrington's ship but not his pen. He was her captain, and the master's log may share his view.
 - The same entry, earlier: "At 15 minutes past [noon], the general signal to engage more closely. The Victory made the Leviathan's signal to lead the van, and the Mars to lead the lee line" (NRS II p. 278).
@@ -257,7 +257,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - RUSI 1913 pp. 1514–1515.
 - **The same log, both printings re-read.**
   - Nicolas prints the whole log (Nicolas VII p. 153n). After the 8 a.m. entry: "Still standing for the Enemy's van — the Royal Sovereign and her Line of Battle steering for the centre of the Enemy's Line — the Enemy's Line extending about N.N.E. and S.S.W." This is the committee's quotation.
-  - The forenoon block then ends: "at 11.50 the Enemy began firing upon us, and 12.4 opened our larboard guns at the Enemy's van. Light airs and cloudy — standing towards the Enemy's van with all sails set. P.M. At 12.4 opened our fire on the Enemy's van."
+  - The forenoon block then ends, in this order: at 11.50 the enemy began firing upon her, and "12.4 opened our larboard guns at the Enemy's van"; light airs and cloudy, standing towards the enemy's van with all sails set; then, after "P.M.", "At 12.4 opened our fire on the Enemy's van" (paraphrased except the quoted words).
   - The NRS printing has the same remarks without the "P.M." break, and with "in passing down their line" (NRS II p. 184).
   - So in her own log, "standing towards the Enemy's van with all sails set" is the remark for the last forenoon hour, up to her noon, which is about 12.25–12.35 fleet on T1's +25 to +35. Her first fire on the van then came "in passing down their line".
   - It is the Victory's own witness, twice in the forenoon, for a course toward the van, not the centre, until about the first fire on her. It does not say whether that course was 080° or a turn to port from it.
@@ -265,7 +265,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 **EB24. Beatty: she had "approached close to the Enemy's van" by the time she had lost her studding sails and booms (re-read for this item).** "The Victory by this time, having approached close to the Enemy's van, had suffered very severely without firing a single gun ... Her mizen-topmast, and all her studding-sails and their booms, on both sides were shot away" (Beatty p. 28). This describes her place, not her course, but it is a Victory witness putting her near the van, not the centre, before her own fire.
 
 **EB25. The Héros saw the two leading three-deckers slowly take the starboard tack while the rest of their group kept the larboard tack toward the van (new for this item).**
-- "Ces deux vaisseaux prirent lentement tribord amures, tandis que les autres vaisseaux du même peloton, se conservant à nos mêmes amures (bâbord), menaçaient notre avant-garde" (Desbrière, annexes p. 168).
+- The two ships "prirent lentement tribord amures" (slowly took the starboard tack), while the other ships of the same group kept on the Héros's own tack (larboard) and threatened the allied van (Desbrière, annexes p. 168; paraphrased except the quoted words).
 - My reading of the tack, with the wind about W to WNW (Maistral's "west to WNW", cited in positions.draft.md):
   - A ship running at 080° has the wind on her larboard quarter, so she is already on the larboard tack.
   - To be on the starboard tack she must head south of the wind's line, east of about 090°–110°.
@@ -295,12 +295,12 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 ### README 5. The Victory's unanswered items
 
 **EB27. When No. 16 was shot away: still not found; Lucas's list of her losses re-read.**
-- Lucas lists the Victory's losses "dans l'action": "son mât d'artimon, ... son petit mât de hune et ... son grand mât de perroquet, toutes ses vergues en général ... brisées, ainsi que la barre et la roue de son gouvernail" (Desbrière, annexes p. 204, re-read from the OCR, where the words are garbled but legible).
+- Lucas lists the Victory's losses "dans l'action": her mizzen mast, her fore topmast and her main topgallant mast, her yards in general broken, "ainsi que la barre et la roue de son gouvernail" (and the tiller and the wheel) (Desbrière, annexes p. 204, re-read from the OCR, where the words are garbled but legible; paraphrased except the quoted words).
 - The list is untimed and covers the whole action (the mizzen mast fell at 5). It confirms that a main topgallant mast came down at some point, which would bring No. 16 with it, but not when.
 - Lucas's narrative re-read (Desbrière, annexes pp. 199–200):
   - At "11 h. 3/4" by his clock (the manuscript has other figures, Desbrière's notes 2–3), the Bucentaure and her second ahead began to fire on the Victory. Their shots "portaient trop bas et tombaient à l'eau".
   - At 11.45 the Redoutable's first gun cut the Victory's fore topsail yard.
-  - Then "en moins de dix minutes ce même vaisseau fut démâté de son mât d'artimon, de son petit mât de hune et de son grand mât de perroquet". After that she persisted in trying to cut the line ahead of the Redoutable, and only then fell on board.
+  - Then, "en moins de dix minutes" (in less than ten minutes), the same ship lost her mizzen mast, her fore topmast and her main topgallant mast. After that she persisted in trying to cut the line ahead of the Redoutable, and only then fell on board.
   - So Lucas is the one source that times the main topgallant mast, and with it No. 16. He puts it within ten minutes of the Redoutable's first shot, before the falling on board, as an interval on his own clock.
   - Lucas is partial: the damage is credited to his own fire. The British accounts of the approach name only the mizzen topmast (V27, which already weighs this). The Dover letter's replaced main topmast (EB31) shows the main top hamper went at some time, not when.
   - Against Lucas, from her own log (re-read, Nicolas VII p. 153n): after 5 p.m., "struck topgallant-masts, got up runners and tackles to secure lower masts". On the 22nd she "struck the foretopmast for a fish for the foremast" (V27 already cites both). Topgallant masts still aloft to be struck that evening means her main topgallant mast probably stood through the action.

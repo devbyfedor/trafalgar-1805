@@ -84,8 +84,7 @@ Conventions. **Fleet time** is scene 3's story clock: the middle of the British 
 
 **T6. The words and their hoists.**
 - The hoists, in order: Popham's telegraph flag; 253 England; 269 expects; 863 that; 261 every; 471 man; 958 will; 220 do; 370 his; 4, 21, 19, 24 D-U-T-Y [james3 p. 393n; perrin pp. 177–178 and n.]; the Orion's log has the same numbers, with 21, 19, 24 and no 4 printed (an OCR or printing loss) [nrs2 p. 278]. Nicolas prints "his" as 374 [nicolas7 p. 149n]; Popham's 1803 vocabulary has 370 "His" and 374 "Honour" [popham1803, vocabulary, under H], so 374 is Nicolas's slip.
-- Popham's 1803 book confirms the words' numbers: 253 England-ish, 269 Expect-ed-ing-ation, 863 That, 261 Ever-y-thing-where (number read from the column order), 471 Man, men, 958 Will-ing-ly, 220 Did, do, does, doing, done [popham1803, https://archive.org/details/bub_gb_qxZEAAAAYAAJ]. Its numerical alphabet runs 1 A … 9 I/J, 10 K … 19 T, **20 V, 21 U**, 22 W, 23 X, 24 Y, 25 Z [popham1803, "Table of figures, letters and flags"], which is why U is 21; Perrin explains it the same way [perrin p. 177].
-- Flag by flag, with scene 3's numeral designs (C20; history-notes, "What the hoists looked like"), first digit uppermost:
+- Popham's 1803 book confirms the words' numbers: 253 England-ish, 269 Expect-ed-ing-ation, 863 That, 261 Ever-y-thing-where (number read from the column order), 471 Man, men, 958 Will-ing-ly, 220 Did, do, does, doing, done [popham1803, https://archive.org/details/bub_gb_qxZEAAAAYAAJ]. Its numerical alphabet runs 1 A … 9 I/J, 10 K … 19 T, **20 V, 21 U**, 22 W, 23 X, 24 Y, 25 Z [popham1803 p. 9, "Table of figures, letters and flags", page image read], which is why U is 21; Perrin explains it the same way [perrin p. 177].- Flag by flag, with scene 3's numeral designs (C20; history-notes, "What the hoists looked like"), first digit uppermost:
   - telegraph flag (diagonal, red and white; T7);
   - 253: 2 (blue, white centre rectangle) / 5 (yellow, red, yellow horizontal) / 3 (blue, yellow saltire);
   - 269: 2 / 6 (blue, white, red horizontal) / 9 (yellow hoist, blue fly);
@@ -258,7 +257,8 @@ Conventions. **Fleet time** is scene 3's story clock: the middle of the British 
 - **The Victory's first gun's side (T28):** her log (Nicolas's printing) says larboard at the van; James and Beatty an accidental gun (James: starboard). Rule which the scene shows; both can be shown.
 - **The Euryalus's afternoon minutes (T4):** not used for intervals (a ruling needed, since scene 3 used her clock's offset).
 - **Liberties the scene will need:** the masthead of "England expects" (mizzen topgallant, after James; T7); where the telegraph flag flies and whether it stays at the head of each hoist (T7); the duration of each hoist and of the message (T7); how long No. 63 flies (T11); when No. 16 is shot away (not found, T12); the size and proportions of the signal flags in the painting (T32); the colours of the ships' distinguishing pendants with No. 269 (scene 3: not found).
-- **Lucas's damage claims** (fore topsail yard, fore topmast, main topgallant mast within ten minutes) against the British silence (T29): group (c) to rule; if the main topgallant mast fell, No. 16 went with it.
+- **Lucas's and Magendie's damage claims** (fore topsail yard, fore topmast, main topgallant mast, besides the mizzen topmast, before the break) against the British silence (T29): group (c) to rule; if the main topgallant mast fell, No. 16 went with it.
+- **James's forty minutes** (T27) and his 1.00 for the raking broadside lean on the Spartiate's 12.59, from a watch her own master found 34 minutes fast (T30): part 2 to rule how much weight James keeps for the interval.
 
 ## Not found or not yet researched
 
@@ -268,7 +268,7 @@ Conventions. **Fleet time** is scene 3's story clock: the middle of the British 
 - The size of the Victory's signal flags in 1805; Perrin, the 1808 *Regulations*, the logs. Not searched: the Admiralty's flag-making orders (National Archives ADM), Goodwin's or Lavery's modern works on the Victory's equipment, the National Maritime Museum's surviving signal flags.
 - The Polyphemus's log entry James quotes for the accidental starboard gun (not in the master's log printed in NRS II).
 - The Santa Ana's report on the Royal Sovereign's raking broadside: Desbrière notes that her report (Cádiz, 30 October 1805) gives only her state and losses, nothing of the battle [desbriere-esp p. 368n]; the 400 killed and wounded rest on James's report of the Spanish officers. The Monarca's report (printed in a Spanish biography of her captain) not read. Corbett's "App. 305" for the Santísima Trinidad's account is Desbrière's p. 365 (read).
-- Which half of the telegraph flag was red (scene 3's open question): Popham's 1803 text says only "diagonal red and white"; his plate, if coloured, was not read.
+- Which half of the telegraph flag was red (scene 3's open question): Popham's 1803 text says only "diagonal red and white". His "Table of figures, letters and flags" (p. 9, page image read: https://archive.org/details/bub_gb_qxZEAAAAYAAJ/page/n13) has an empty column where the flags were to be painted in by hand, and this copy's were never painted; so the book shows neither the telegraph flag nor its numerals' colours. Another, painted copy was not found.
 - The Royal Sovereign's own masthead for her closer-action signal; her signal log.
 - The flags of the French signal to open fire (scene 3's C30, C39).
 

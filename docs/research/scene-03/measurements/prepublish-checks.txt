@@ -1,0 +1,509 @@
+# Scene 3 before publication: the checks (session 83, 1 December 2026)
+
+No timing anywhere. The build 0VDgkX0SBQ8MB8s2Kdy3e of e3b3e72 (scene3-prepublish; the site's source 0c8ca659a430), served on 127.0.0.1:4180 by the main tree's node_modules/.bin/serve, served.mjs OK before every run. The scripts are the repository's (scripts/dev/) unless named under .claude/prepublish/ (local aids, git-ignored). The raw outputs are in .claude/prepublish/.
+
+## node scripts/dev/index-check.mjs (the four sizes; the 60 by the mouse at 1280x720)
+
+margin 1280x720@1.5:
+  screen 9.7: opened by a click on its word; the leaf 408,33,1221,616 in the frame 1280x720, on the caption's card 59,550,635,675: the caption and the date line gone (0.000), scene 2's scrims opacity(0), 181 px right of the chapter marker; names 24.00 px tall at the least, 24.00 px apart; "Close" 19.5 px tall, 46.8 px from the nearest name; 60 names in order; closed by Close, the scroll where it was, the caption back (1.000)
+  screen 10.8: opened by a click on its word; the leaf 408,33,1221,616 in the frame 1280x720, on the caption's card 59,550,635,675: the caption and the date line gone (0.000), scene 2's scrims opacity(0), 181 px right of the chapter marker; names 24.00 px tall at the least, 24.00 px apart; "Close" 19.5 px tall, 46.8 px from the nearest name; 60 names in order; closed by Escape, the scroll where it was, the caption back (1.000)
+  screen 12.6: opened by a click on its word; the leaf 408,33,1221,616 in the frame 1280x720, on the caption's card 59,550,635,675: the caption and the date line gone (0.000), scene 2's scrims opacity(0), 181 px right of the chapter marker; names 24.00 px tall at the least, 24.00 px apart; "Close" 19.5 px tall, 46.8 px from the nearest name; 60 names in order; closed by sea, the scroll where it was, the caption back (1.000)
+  screen 14: opened by a click on its word; the leaf 408,33,1221,616 in the frame 1280x720, on the caption's card 59,550,635,675: the caption and the date line gone (0.000), scene 2's scrims opacity(0), 181 px right of the chapter marker; names 24.00 px tall at the least, 24.00 px apart; "Close" 19.5 px tall, 46.8 px from the nearest name; 60 names in order; closed by wheel, the scroll where it was, the caption back (1.000)
+  screen 15.7: opened by a click on its word; the leaf 408,33,1221,616 in the frame 1280x720, on the caption's card 59,550,635,675: the caption and the date line gone (0.000), scene 2's scrims opacity(0), 181 px right of the chapter marker; names 24.00 px tall at the least, 24.00 px apart; "Close" 19.5 px tall, 46.8 px from the nearest name; 60 names in order; closed by Close, the scroll where it was, the caption back (1.000)
+  screen 16.1: opened by a click on its word; the leaf 408,33,1221,616 in the frame 1280x720, on the caption's card 59,550,635,675: the caption and the date line gone (0.000), scene 2's scrims opacity(0), 181 px right of the chapter marker; names 24.00 px tall at the least, 24.00 px apart; "Close" 19.5 px tall, 46.8 px from the nearest name; 60 names in order; closed by Escape, the scroll where it was, the caption back (1.000)
+  margin 1280x720: opened at 6 of 6 screens; the leaf 813 x 583 px (80.9 % of the frame's height); on the caption's card at 6 (the caption and the date line gone while open); 181 px right of the chapter marker; the names 24.00 px tall at the least, 24.00 px apart; "Close" 19.5 px tall, 46.8 px from the nearest name; no opening word at 9, 16.9
+  margin 1280x720: 72 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 60, 9.7: 3, 12.6: 3, 14: 3, 15.7: 3)
+  margin 1280x720: a click on agamemnon on the chart with the index open closed it and opened her card
+margin 1920x1080@1:
+  screen 9.7: opened by a click on its word; the leaf 613,50,1832,777 in the frame 1920x1080, 49 px above the caption, which stays (1.000), 279 px right of the chapter marker; names 27.42 px tall at the least, 27.42 px apart; "Close" 29.2 px tall, 62.5 px from the nearest name; 60 names in order; closed by Close, the scroll where it was, the caption back (1.000)
+  screen 10.8: opened by a click on its word; the leaf 613,50,1832,777 in the frame 1920x1080, 49 px above the caption, which stays (1.000), 279 px right of the chapter marker; names 27.42 px tall at the least, 27.42 px apart; "Close" 29.2 px tall, 62.5 px from the nearest name; 60 names in order; closed by Escape, the scroll where it was, the caption back (1.000)
+  screen 12.6: opened by a click on its word; the leaf 613,50,1832,777 in the frame 1920x1080, 49 px above the caption, which stays (1.000), 279 px right of the chapter marker; names 27.42 px tall at the least, 27.42 px apart; "Close" 29.2 px tall, 62.5 px from the nearest name; 60 names in order; closed by sea, the scroll where it was, the caption back (1.000)
+  screen 14: opened by a click on its word; the leaf 613,50,1832,777 in the frame 1920x1080, 49 px above the caption, which stays (1.000), 279 px right of the chapter marker; names 27.42 px tall at the least, 27.42 px apart; "Close" 29.2 px tall, 62.5 px from the nearest name; 60 names in order; closed by wheel, the scroll where it was, the caption back (1.000)
+  screen 15.7: opened by a click on its word; the leaf 613,50,1832,777 in the frame 1920x1080, 49 px above the caption, which stays (1.000), 279 px right of the chapter marker; names 27.42 px tall at the least, 27.42 px apart; "Close" 29.2 px tall, 62.5 px from the nearest name; 60 names in order; closed by Close, the scroll where it was, the caption back (1.000)
+  screen 16.1: opened by a click on its word; the leaf 613,50,1832,777 in the frame 1920x1080, 49 px above the caption, which stays (1.000), 279 px right of the chapter marker; names 27.42 px tall at the least, 27.42 px apart; "Close" 29.2 px tall, 62.5 px from the nearest name; 60 names in order; closed by Escape, the scroll where it was, the caption back (1.000)
+  margin 1920x1080: opened at 6 of 6 screens; the leaf 1219 x 728 px (67.4 % of the frame's height); at least 49 px above the caption at 6; 279 px right of the chapter marker; the names 27.42 px tall at the least, 27.42 px apart; "Close" 29.2 px tall, 62.5 px from the nearest name; no opening word at 9, 16.9
+  margin 1920x1080: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+margin 2560x1440@1:
+  screen 9.7: opened by a click on its word; the leaf 1144,66,2442,841 in the frame 2560x1440, 310 px above the caption, which stays (1.000), 781 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by Close, the scroll where it was, the caption back (1.000)
+  screen 10.8: opened by a click on its word; the leaf 1144,66,2442,841 in the frame 2560x1440, 310 px above the caption, which stays (1.000), 781 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by Escape, the scroll where it was, the caption back (1.000)
+  screen 12.6: opened by a click on its word; the leaf 1144,66,2442,841 in the frame 2560x1440, 310 px above the caption, which stays (1.000), 781 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by sea, the scroll where it was, the caption back (1.000)
+  screen 14: opened by a click on its word; the leaf 1144,66,2442,841 in the frame 2560x1440, 310 px above the caption, which stays (1.000), 781 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by wheel, the scroll where it was, the caption back (1.000)
+  screen 15.7: opened by a click on its word; the leaf 1144,66,2442,841 in the frame 2560x1440, 310 px above the caption, which stays (1.000), 781 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by Close, the scroll where it was, the caption back (1.000)
+  screen 16.1: opened by a click on its word; the leaf 1144,66,2442,841 in the frame 2560x1440, 310 px above the caption, which stays (1.000), 781 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by Escape, the scroll where it was, the caption back (1.000)
+  margin 2560x1440: opened at 6 of 6 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption at 6; 781 px right of the chapter marker; the names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; no opening word at 9, 16.9
+  margin 2560x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+margin 3440x1440@1:
+  screen 9.7: opened by a click on its word; the leaf 1984,66,3282,841 in the frame 3440x1440, 310 px above the caption, which stays (1.000), 1580 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by Close, the scroll where it was, the caption back (1.000)
+  screen 10.8: opened by a click on its word; the leaf 1984,66,3282,841 in the frame 3440x1440, 310 px above the caption, which stays (1.000), 1580 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by Escape, the scroll where it was, the caption back (1.000)
+  screen 12.6: opened by a click on its word; the leaf 1984,66,3282,841 in the frame 3440x1440, 310 px above the caption, which stays (1.000), 1580 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by sea, the scroll where it was, the caption back (1.000)
+  screen 14: opened by a click on its word; the leaf 1984,66,3282,841 in the frame 3440x1440, 310 px above the caption, which stays (1.000), 1580 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by wheel, the scroll where it was, the caption back (1.000)
+  screen 15.7: opened by a click on its word; the leaf 1984,66,3282,841 in the frame 3440x1440, 310 px above the caption, which stays (1.000), 1580 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by Close, the scroll where it was, the caption back (1.000)
+  screen 16.1: opened by a click on its word; the leaf 1984,66,3282,841 in the frame 3440x1440, 310 px above the caption, which stays (1.000), 1580 px right of the chapter marker; names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; 60 names in order; closed by Escape, the scroll where it was, the caption back (1.000)
+  margin 3440x1440: opened at 6 of 6 screens; the leaf 1298 x 775 px (53.8 % of the frame's height); at least 310 px above the caption at 6; 1580 px right of the chapter marker; the names 29.20 px tall at the least, 29.20 px apart; "Close" 31.1 px tall, 66.6 px from the nearest name; no opening word at 9, 16.9
+  margin 3440x1440: 1 cards opened by a click on a name in the index, 0 failed (from screens 10.8: 1)
+index-check: the index opened by a click on its word at each size, whole within the frame, clear of the chapter marker, clear of the caption or the caption and the date line gone while it is open and back after, every name at least 24 px tall and the rows 24 px apart, its 60 names in order; closed every way with the scroll where it was; every card asked for opened by her name
+exit 0
+
+## node scripts/dev/index-keys.mjs (the keyboard; OUT=.claude/prepublish/a11y FRAMES=.claude/prepublish/keys-frames BUILT=e3b3e72)
+
+1280x720@1.5:
+    the running head: its focus mark 290 device px against it unfocused (noise 0)
+    a name in the index: its focus mark 120 device px against it unfocused (noise 0)
+    the card itself: its focus mark 4282 device px against it unfocused (noise 0)
+    the card's Close: its focus mark 104 device px against it unfocused (noise 0)
+  1280x720: the marks and the leaves checked
+  1280x720: outside the review (9, 16.9) Tab does not reach the running head
+  1280x720: 60 cards opened by the keyboard alone from screen 10.8, 0 failed
+  1280x720: 8 cards opened by the keyboard alone from screen 9.7, 0 failed
+  trees: the index's dialog has 3 lists, 60 list items, 61 buttons (60 names and "Close"), 61 names told apart; the six: Neptune, British / Neptune, French / Achille, British / Achille, French / Swiftsure, British / Swiftsure, French
+  trees: neptune-gb: the dialog "Neptune, British", modal, its description 587 characters, from "British second rate, 98 guns Captain Tho"
+  trees: neptune-fr: the dialog "Neptune, French", modal, its description 650 characters, from "French two-decker, 80 guns Captain Espri"
+  trees: achille-gb: the dialog "Achille, British", modal, its description 477 characters, from "British third rate, 74 guns Captain Rich"
+  trees: achille-fr: the dialog "Achille, French", modal, its description 597 characters, from "French two-decker, 74 guns Captain Louis"
+  trees: swiftsure-gb: the dialog "Swiftsure, British", modal, its description 621 characters, from "British third rate, 74 guns Captain Will"
+  trees: swiftsure-fr: the dialog "Swiftsure, French", modal, its description 638 characters, from "French two-decker, 74 guns Captain Charl"
+  trees: the phones' list: 60 names, 60 told apart; the six once each: true; the two cards unfolded labelled "Neptune, British" and "Neptune, French": 2
+1920x1080@1:
+    the running head: its focus mark 144 device px against it unfocused (noise 0)
+    a name in the index: its focus mark 59 device px against it unfocused (noise 0)
+    the card itself: its focus mark 2400 device px against it unfocused (noise 0)
+    the card's Close: its focus mark 52 device px against it unfocused (noise 0)
+  1920x1080: the marks and the leaves checked
+  1920x1080: outside the review (9, 16.9) Tab does not reach the running head
+2560x1440@1:
+    the running head: its focus mark 143 device px against it unfocused (noise 0)
+    a name in the index: its focus mark 63 device px against it unfocused (noise 0)
+    the card itself: its focus mark 5108 device px against it unfocused (noise 0)
+    the card's Close: its focus mark 55 device px against it unfocused (noise 0)
+  2560x1440: the marks and the leaves checked
+  2560x1440: outside the review (9, 16.9) Tab does not reach the running head
+3440x1440@1:
+    the running head: its focus mark 143 device px against it unfocused (noise 0)
+    a name in the index: its focus mark 63 device px against it unfocused (noise 0)
+    the card itself: its focus mark 5108 device px against it unfocused (noise 0)
+    the card's Close: its focus mark 55 device px against it unfocused (noise 0)
+  3440x1440: the marks and the leaves checked
+  3440x1440: outside the review (9, 16.9) Tab does not reach the running head
+index-keys: every card asked for opened by the keyboard alone, its focus on the card itself and shown, and closed by Escape or by the space bar on its "Close" in turn, the page unmoved, the camera back, the focus on the running head and shown; the focus marks drawn at each size; the trees as written
+exit 0
+
+## contrast.mjs SCENE=fleets INDEX=1, 1280 wide, at 9.7 10.8 12.6 14 15.7 (the worst row of each element and the count)
+
+worst per element:
+  chapter                      4.89 at 9.70
+  route:name-agamemnon         10.46 at 10.80 (opacity 0.21) "Agamemnon"
+  index:title                  11.91 at 9.70
+  index:fleet                  11.91 at 9.70
+  index:column                 11.91 at 9.70
+  index:ship                   11.91 at 9.70
+  index:close                  11.91 at 9.70
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 10.46, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 0
+below 4.5:1: 0 of 341
+
+## contrast.mjs SCENE=fleets INDEX=1, 1920 wide, at 9.7 10.8 12.6 14 15.7 (the worst row of each element and the count)
+
+worst per element:
+  chapter                      4.89 at 9.70
+  dateline                     5.97 at 14.00
+  allied                       6.16 at 14.00
+  british                      6.76 at 10.80
+  victory                      7.36 at 12.60
+  trinidad                     7.94 at 15.70
+  route:name-agamemnon         10.46 at 10.80 (opacity 0.70) "Agamemnon"
+  index:title                  11.91 at 9.70
+  index:fleet                  11.91 at 9.70
+  index:column                 11.91 at 9.70
+  index:ship                   11.91 at 9.70
+  index:close                  11.91 at 9.70
+route labels below 4.5:1: 0 of 1; across a coast: 0
+ships' names below 4.5:1: 0 of 1 (the least 10.46, the median 10.46); readable ones (0.5 or more) below 4.5:1: 0 of 1
+below 4.5:1: 0 of 350
+
+## contrast.mjs SCENE=fleets INDEX=1, 2560 wide, at 9.7 10.8 12.6 14 15.7 (the worst row of each element and the count)
+
+worst per element:
+  chapter                      4.89 at 9.70
+  dateline                     6.71 at 14.00
+  victory                      7.04 at 12.60
+  allied                       7.18 at 14.00
+  british                      7.72 at 10.80
+  trinidad                     8.09 at 15.70
+  route:name-achille-fr        10.48 at 14.00 (opacity 0.99) "Achille"
+  route:name-orion             10.51 at 10.80 (opacity 0.96) "Orion"
+  route:name-prince            10.51 at 10.80 (opacity 0.99) "Prince"
+  route:name-algesiras         10.51 at 14.00 (opacity 0.98) "Algésiras"
+  route:name-agamemnon         10.58 at 10.80 (opacity 0.97) "Agamemnon"
+  route:name-san-juan-nepomuceno 10.58 at 14.00 (opacity 0.99) "San Juan Nepomuceno"
+  index:title                  11.91 at 9.70
+  index:fleet                  11.91 at 9.70
+  index:column                 11.91 at 9.70
+  index:ship                   11.91 at 9.70
+  index:close                  11.91 at 9.70
+route labels below 4.5:1: 0 of 6; across a coast: 0
+ships' names below 4.5:1: 0 of 6 (the least 10.48, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 6
+below 4.5:1: 0 of 355
+
+## contrast.mjs SCENE=fleets INDEX=1, 3440 wide, at 9.7 10.8 12.6 14 15.7 (the worst row of each element and the count)
+
+worst per element:
+  chapter                      4.89 at 10.80
+  dateline                     7.03 at 14.00
+  allied                       7.17 at 14.00
+  victory                      7.31 at 12.60
+  british                      7.38 at 10.80
+  trinidad                     7.79 at 15.70
+  route:name-achille-fr        10.48 at 14.00 (opacity 0.99) "Achille"
+  route:name-britannia         10.51 at 10.80 (opacity 0.95) "Britannia"
+  route:name-ajax              10.51 at 10.80 (opacity 0.96) "Ajax"
+  route:name-orion             10.51 at 10.80 (opacity 0.96) "Orion"
+  route:name-prince            10.51 at 10.80 (opacity 0.99) "Prince"
+  route:name-algesiras         10.51 at 14.00 (opacity 0.98) "Algésiras"
+  route:name-berwick           10.51 at 14.00 "Berwick"
+  route:name-agamemnon         10.58 at 10.80 (opacity 0.97) "Agamemnon"
+  route:name-san-juan-nepomuceno 10.58 at 14.00 (opacity 0.99) "San Juan Nepomuceno"
+  index:title                  11.91 at 9.70
+  index:fleet                  11.91 at 9.70
+  index:column                 11.91 at 9.70
+  index:ship                   11.91 at 9.70
+  index:close                  11.91 at 9.70
+route labels below 4.5:1: 0 of 9; across a coast: 0
+ships' names below 4.5:1: 0 of 9 (the least 10.48, the median 10.51); readable ones (0.5 or more) below 4.5:1: 0 of 9
+below 4.5:1: 0 of 358
+
+## contrast.mjs SCENE=fleets NOWEBGL=1 INDEX=1, 1280x720 at 1.5, at 10.8 14.2
+
+worst per element (nowebgl, 1280x720 at 1.5):
+  chapter                      8.10 at 14.20 "III. The fleets and the plan"
+  index:title                  11.91 at 10.80 "The ships of the line"
+  index:fleet                  11.91 at 10.80 "The British fleet"
+  index:column                 11.91 at 10.80 "Nelson's weather column"
+  index:ship                   11.91 at 10.80 "Victory100"
+  index:close                  11.91 at 10.80 "Close"
+below 4.5:1: 0 of 136
+
+## contrast.mjs SCENE=fleets REDUCED=1 INDEX=1, 1280x720 at 1.5, british allied
+
+worst per element (reduced, 1280x720 at 1.5):
+  index:title                  11.91 at british:still "The ships of the line"
+  index:fleet                  11.91 at british:still "The British fleet"
+  index:column                 11.91 at british:still "Nelson's weather column"
+  index:ship                   11.91 at british:still "Victory100"
+  index:close                  11.91 at british:still "Close"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+below 4.5:1: 0 of 136
+
+## MODE=nowebgl node scripts/dev/stills-dialogs.mjs
+
+nowebgl-1280x720
+  the running head's contrast: 8.11, 8.11, 7.24, 8.10, 8.10, 6.20, 6.20 (least 6.20:1)
+  the running head: on at 9.8, 10.8, 12, 13.5, 14.5, 15.5, 16; off at 2, 6.9, 8.7, 9.2, 16.7, 17.2
+  frame nowebgl-1280x720-head.png
+  frame nowebgl-1280x720-index.png
+  frame nowebgl-1280x720-card-victory.png
+  frame nowebgl-1280x720-card-santisima-trinidad.png
+  60 cards: the tallest 72.4% of the frame; off centre at most 1.14 px
+
+nowebgl-2560x1440
+  the running head's contrast: 8.11, 8.11, 7.33, 8.11, 8.11, 6.22, 6.22 (least 6.22:1)
+  the running head: on at 9.8, 10.8, 12, 13.5, 14.5, 15.5, 16; off at 2, 6.9, 8.7, 9.2, 16.7, 17.2
+  frame nowebgl-2560x1440-head.png
+  frame nowebgl-2560x1440-index.png
+  frame nowebgl-2560x1440-card-victory.png
+  frame nowebgl-2560x1440-card-santisima-trinidad.png
+  60 cards: the tallest 57.8% of the frame; off centre at most 1.44 px
+
+all clean
+
+## MODE=reduced node scripts/dev/stills-dialogs.mjs
+
+reduced-1280x720
+  the running head on figures 4 (review), 5 (review), 6 (review), 7 (review) of 9
+  figure 4: the running head 8.11:1
+  frame reduced-1280x720-head.png
+  frame reduced-1280x720-index.png
+  frame reduced-1280x720-card-victory.png
+  60 cards: the tallest 72.4% of the viewport; off centre at most 1.14 px
+  figure 5: the running head 6.19:1
+  figure 6: the running head 8.10:1
+  figure 7: the running head 6.20:1
+
+reduced-2560x1440
+  the running head on figures 4 (review), 5 (review), 6 (review), 7 (review) of 9
+  figure 4: the running head 8.11:1
+  frame reduced-2560x1440-head.png
+  frame reduced-2560x1440-index.png
+  frame reduced-2560x1440-card-victory.png
+  60 cards: the tallest 57.8% of the viewport; off centre at most 1.44 px
+  figure 5: the running head 6.26:1
+  figure 6: the running head 8.11:1
+  figure 7: the running head 6.22:1
+
+all clean
+
+## The caption under the open index without WebGL (.claude/prepublish/nowebgl-caption.mjs)
+
+$ node .claude/prepublish/nowebgl-caption.mjs   (build EYRXuJmctooUReh0GF3vb of 7539d9d, served.mjs OK; Chromium --disable-3d-apis; screen 10.8; exit 0)
+1280x720 no WebGL: the caption 1.000 before, 0.000 with the index open (leaf 408,33,1221,616, the caption's card 59,550,635,675), 1.000 after Escape; the names 24.00 px tall at the least: as it should; page errors 0
+1920x1080 no WebGL: the caption 1.000 before, 1.000 with the index open (leaf 613,50,1832,778, the caption's card 88,826,952,1013), 1.000 after Escape; the names 27.44 px tall at the least: as it should; page errors 0
+
+## node scripts/dev/index-chunks.mjs (M5 and M6, on this build)
+
+asked for in the 8 s after the page is up: /_next/static/chunks/0r1sq_zewa3rx.js
+the index's first opening asked for: /_next/static/chunks/3e2x8cmum9qqr.js
+the cards' chunk (asked for in those 8 s or at a first card): /_next/static/chunks/0r1sq_zewa3rx.js
+
+== m5-open
+  before the click: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after a click on the running head: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  1.5 s after one turn of the wheel (300 px): {"screens":11.078,"y":35624,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  1.5 s after a second turn: {"screens":11.356,"y":35824,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  the network back, a click again: {"screens":10.8,"y":35424,"index":true,"shown":true,"leaf":true,"card":null,"placed":false,"held":true,"focus":"ship-index","caption":"0"}
+  errors: console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+
+== m5-pick
+  the index open: {"screens":10.8,"y":35424,"index":true,"shown":true,"leaf":true,"card":null,"placed":false,"held":true,"focus":"ship-index","caption":"0"}
+  2.5 s after a click on the Victory's name: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after turn 1 of the wheel: {"screens":11.078,"y":35624,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after turn 2 of the wheel: {"screens":11.356,"y":35824,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after turn 3 of the wheel: {"screens":11.633,"y":36024,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after Page Down: {"screens":12.508,"y":36654,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  errors: console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+
+== m5-keys
+  Tab from the scene: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  Enter: {"screens":10.8,"y":35424,"index":true,"shown":true,"leaf":true,"card":null,"placed":false,"held":true,"focus":"ship-index-name","caption":"0"}, on victory
+  2.5 s after Enter on victory: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  1.5 s after Page Down: {"screens":11.675,"y":36054,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  errors: console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+
+== m6-out
+  ready at 4.2 s; the cards' chunk delayed 25000 ms
+  at 9.0 s a click on santisima-trinidad at 212,233: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  0.3 s after: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  the reader scrolled on (600 px): {"screens":16.656,"y":39640,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  at 44.9 s: {"screens":16.656,"y":39640,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  the cards' chunk: asked at 4.3 s; given at 29.3 s
+  errors: none
+
+== m6-in
+  ready at 4.1 s; the cards' chunk delayed 25000 ms
+  at 8.9 s a click on temeraire at 993,303: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  0.3 s after: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  at 32.1 s: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":"temeraire","placed":true,"held":true,"focus":"ship-card","caption":"0"}
+  the cards' chunk: asked at 4.2 s; given at 29.2 s
+  errors: none
+
+== m6-preload
+  ready at 4.1 s; the cards' chunk delayed 4000 ms
+  at 8.9 s a click on santisima-trinidad at 212,233: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  0.3 s after: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":"santisima-trinidad","placed":false,"held":true,"focus":"BODY","caption":"0"}
+  at 11.2 s: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":"santisima-trinidad","placed":true,"held":true,"focus":"ship-card","caption":"0"}
+  the cards' chunk: asked at 4.2 s; given at 8.2 s
+  errors: none
+
+## The rows laid out, main's build HucU4oSQF9PGB3V0KGE-i (port 4181, its id read from the page) beside this build (.claude/prepublish/rows-layout.mjs; layout only)
+
+$ node .claude/prepublish/rows-layout.mjs   (main's build HucU4oSQF9PGB3V0KGE-i of 74be6a5 on 4181, served from .claude/prepublish/out-main, its id read from the page; the branch's build 0f_Y0Z2HqI2JmAwBrsP3K of 83d1389 with the change of e3b3e72 uncommitted on 4180, served.mjs OK. The same files as e3b3e72's; build-stamp.mjs's source id hashes the commit's tree and the uncommitted diff, so it reads 3dbfd3bc5fa6 there and 0c8ca659a430 once committed. Layout only.)
+http://127.0.0.1:4181 1280x720: "b":"HucU4oSQF9PGB3V0KGE-i" leaf 408.016,33.109,1221.125,518.563; li line-height 18.288px, button 18.288px; first name top 158.8281 h 18.2813; last name top 433.0469
+http://127.0.0.1:4181 1920x1080: "b":"HucU4oSQF9PGB3V0KGE-i" leaf 612.516,49.672,1831.688,777.422; li line-height 27.432px, button 27.432px; first name top 237.7813 h 27.4219; last name top 649.1094
+http://127.0.0.1:4181 2560x1440: "b":"HucU4oSQF9PGB3V0KGE-i" leaf 1144.094,66.234,2442.250,841.188; li line-height 29.21px, button 29.21px; first name top 266.5000 h 29.2031; last name top 704.5469
+http://127.0.0.1:4181 3440x1440: "b":"HucU4oSQF9PGB3V0KGE-i" leaf 1983.609,66.234,3281.766,841.188; li line-height 29.21px, button 29.21px; first name top 266.5000 h 29.2031; last name top 704.5469
+http://127.0.0.1:4180 1280x720: "b":"0f_Y0Z2HqI2JmAwBrsP3K" leaf 408.016,33.109,1221.125,615.781; li line-height 24px, button 24px; first name top 158.8281 h 24.0000; last name top 518.8281
+http://127.0.0.1:4180 1920x1080: "b":"0f_Y0Z2HqI2JmAwBrsP3K" leaf 612.516,49.672,1831.688,777.422; li line-height 27.432px, button 27.432px; first name top 237.7813 h 27.4219; last name top 649.1094
+http://127.0.0.1:4180 2560x1440: "b":"0f_Y0Z2HqI2JmAwBrsP3K" leaf 1144.094,66.234,2442.250,841.188; li line-height 29.21px, button 29.21px; first name top 266.5000 h 29.2031; last name top 704.5469
+http://127.0.0.1:4180 3440x1440: "b":"0f_Y0Z2HqI2JmAwBrsP3K" leaf 1983.609,66.234,3281.766,841.188; li line-height 29.21px, button 29.21px; first name top 266.5000 h 29.2031; last name top 704.5469
+1280: the names' tops and heights differ by 91.5000 px at the most; the leaf's box by 97.2188 px
+1920: the names' tops and heights differ by 0.0000 px at the most; the leaf's box by 0.0000 px
+2560: the names' tops and heights differ by 0.0000 px at the most; the leaf's box by 0.0000 px
+3440: the names' tops and heights differ by 0.0000 px at the most; the leaf's box by 0.0000 px
+
+(Before the media query, on the build EYRXuJmctooUReh0GF3vb of 7539d9d with max(1.27em, 24px): at 1920x1080 the button 27.4375 px against main's 27.4219, the last name's top 649.3438 against 649.1094, the leaf's foot 777.688 against 777.422: "the names' tops and heights differ by 0.2500 px at the most; the leaf's box by 0.2656 px".)
+
+## The rows at frame heights between the four sizes (.claude/prepublish/rows-heights.mjs)
+
+$ node .claude/prepublish/rows-heights.mjs   (build 0VDgkX0SBQ8MB8s2Kdy3e of e3b3e72)
+1280x700: the leaf's em 14px, the shortest name 24.0000 px, the leaf's foot at 610.0 of 700, the caption 0.000 while it is open
+1366x768: the leaf's em 15.36px, the shortest name 24.0000 px, the leaf's foot at 629.6 of 768, the caption 0.000 while it is open
+1600x900: the leaf's em 18px, the shortest name 24.0000 px, the leaf's foot at 667.5 of 900, the caption 1.000 while it is open
+1680x944: the leaf's em 18.88px, the shortest name 24.0000 px, the leaf's foot at 680.2 of 944, the caption 1.000 while it is open
+1680x945: the leaf's em 18.9px, the shortest name 24.0000 px, the leaf's foot at 680.5 of 945, the caption 1.000 while it is open
+1680x946: the leaf's em 18.92px, the shortest name 24.0156 px, the leaf's foot at 681.0 of 946, the caption 1.000 while it is open
+1680x1050: the leaf's em 21px, the shortest name 26.6563 px, the leaf's foot at 755.8 of 1050, the caption 1.000 while it is open
+
+## The review's frames with the index closed, main against this branch (review-shots.mjs; PREFIX=fleets look-sets.mjs)
+
+$ PREFIX=fleets node scripts/dev/look-sets.mjs main-1,main-2,main-3 branch-1,branch-2   (the first run; main 74be6a5 build S94MKuPp7HFfMpYLcXGnf, the branch c98c37a build UaYNRbbcR5UxKS0SuAhXh, the site source 0c8ca659a430 as checked; 1280x720 at 1.5 and 1920x1080, screens 9.7 10.8 12.6 14 15.7 16.1; served.mjs OK before each)
+main's takes: .claude/prepublish/frames/main-1, .claude/prepublish/frames/main-2, .claude/prepublish/frames/main-3; the branch's: .claude/prepublish/frames/branch-1, .claude/prepublish/frames/branch-2; 12 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+fleets-1280x720-p09.70: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1280x720-p10.80: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1280x720-p12.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1280x720-p14.00: main's own m1/m2 2, m1/m3 24, m2/m3 22 (box x 589..779, y 470..516) | b1: nearest m3, 2 px (0 by more than 8, at most 1 levels; x 589..589, y 482..483), outside main's own box 0 | b2: nearest m3, 12 px (0 by more than 8, at most 1 levels; x 547..874, y 479..507), outside main's own box 10  OUTSIDE  <- does not hold
+fleets-1280x720-p15.70: main's own m1/m2 467, m1/m3 467, m2/m3 0 (box x 45..1806, y 0..296) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1280x720-p16.10: main's own m1/m2 40, m1/m3 183, m2/m3 143 (box x 392..1617, y 1..348) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1920x1080-p09.70: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1920x1080-p10.80: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1920x1080-p12.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1920x1080-p14.00: main's own m1/m2 3, m1/m3 0, m2/m3 3 (box x 874..874, y 504..507) | b1: nearest m2, 1 px (0 by more than 8, at most 1 levels; x 586..586, y 480..480), outside main's own box 1  OUTSIDE | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0  <- does not hold
+fleets-1920x1080-p15.70: main's own m1/m2 0, m1/m3 627, m2/m3 627 (box x 45..1753, y 0..296) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 211 px (0 by more than 8, at most 2 levels; x 729..1647, y 165..241), outside main's own box 0
+fleets-1920x1080-p16.10: main's own m1/m2 149, m1/m3 187, m2/m3 38 (box x 392..1617, y 1..346) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+
+12 points held to main's own spread, 2 where a branch take is outside it
+exit 1
+
+$ the branch shot again once (branch-3, branch-4), STRAY_PX=4 as the night chain holds
+main's takes: .claude/prepublish/frames/main-1, .claude/prepublish/frames/main-2, .claude/prepublish/frames/main-3; the branch's: .claude/prepublish/frames/branch-3, .claude/prepublish/frames/branch-4; 12 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+fleets-1280x720-p09.70: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1280x720-p10.80: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1280x720-p12.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1280x720-p14.00: main's own m1/m2 2, m1/m3 24, m2/m3 22 (box x 589..779, y 470..516) | b1: nearest m1, 7 px (0 by more than 8, at most 1 levels; x 547..547, y 479..495), outside main's own box 7  OUTSIDE | b2: nearest m3, 12 px (0 by more than 8, at most 1 levels; x 547..874, y 479..507), outside main's own box 10  OUTSIDE  <- does not hold
+fleets-1280x720-p15.70: main's own m1/m2 467, m1/m3 467, m2/m3 0 (box x 45..1806, y 0..296) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1280x720-p16.10: main's own m1/m2 40, m1/m3 183, m2/m3 143 (box x 392..1617, y 1..348) | b1: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m3, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1920x1080-p09.70: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1920x1080-p10.80: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1920x1080-p12.60: main's own m1/m2 0, m1/m3 0, m2/m3 0 (box -) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1920x1080-p14.00: main's own m1/m2 3, m1/m3 0, m2/m3 3 (box x 874..874, y 504..507) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+fleets-1920x1080-p15.70: main's own m1/m2 0, m1/m3 627, m2/m3 627 (box x 45..1753, y 0..296) | b1: nearest m1, 211 px (0 by more than 8, at most 2 levels; x 729..1647, y 165..241), outside main's own box 0 | b2: nearest m1, 211 px (0 by more than 8, at most 2 levels; x 729..1647, y 165..241), outside main's own box 0
+fleets-1920x1080-p16.10: main's own m1/m2 149, m1/m3 187, m2/m3 38 (box x 392..1617, y 1..346) | b1: nearest m1, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0 | b2: nearest m2, 0 px (0 by more than 8, at most 0 levels; -), outside main's own box 0
+
+12 points held to main's own spread, 1 where a branch take is outside it; 0 takes held as stray pixels (at most 4 px in all)
+exit 1
+
+$ main shot five more times at 1280x720 p14.00 alone (main-4..8; build cCn6bYxbmJzzBtCNQJpJI of 74be6a5, served.mjs OK), the takes grouped (.claude/prepublish/p14-groups.mjs)
+fleets-1280x720-p14.00.png: 12 takes, 10 distinct frames
+  frame A: main-1
+  frame B: main-2
+  frame C: main-3
+  frame D: main-4
+  frame E: main-5, main-8
+  frame F: main-6
+  frame G: main-7
+  frame H: branch-1
+  frame I: branch-2, branch-4
+  frame J: branch-3
+  A against B: 2 px, at most 1 levels, x 589..589, y 482..483
+  A against C: 24 px, at most 1 levels, x 589..779, y 470..516
+  A against D: 36 px, at most 1 levels, x 547..1422, y 470..542
+  A against E: 39 px, at most 1 levels, x 547..1422, y 470..542
+  A against F: 17 px, at most 1 levels, x 547..1422, y 479..542
+  A against G: 14 px, at most 1 levels, x 547..1422, y 479..542
+  A against H: 22 px, at most 1 levels, x 779..779, y 470..516
+  A against I: 32 px, at most 1 levels, x 547..874, y 470..516
+  A against J: 7 px, at most 1 levels, x 547..547, y 479..495
+  B against C: 22 px, at most 1 levels, x 779..779, y 470..516
+  B against D: 38 px, at most 1 levels, x 547..1422, y 470..542
+  B against E: 41 px, at most 1 levels, x 547..1422, y 470..542
+  B against F: 19 px, at most 1 levels, x 547..1422, y 479..542
+  B against G: 16 px, at most 1 levels, x 547..1422, y 479..542
+  B against H: 24 px, at most 1 levels, x 589..779, y 470..516
+  B against I: 34 px, at most 1 levels, x 547..874, y 470..516
+  B against J: 9 px, at most 1 levels, x 547..589, y 479..495
+  C against D: 16 px, at most 1 levels, x 547..1422, y 479..542
+  C against E: 19 px, at most 1 levels, x 547..1422, y 479..542
+  C against F: 41 px, at most 1 levels, x 547..1422, y 470..542
+  C against G: 38 px, at most 1 levels, x 547..1422, y 470..542
+  C against H: 2 px, at most 1 levels, x 589..589, y 482..483
+  C against I: 12 px, at most 1 levels, x 547..874, y 479..507
+  C against J: 31 px, at most 1 levels, x 547..779, y 470..516
+  D against E: 3 px, at most 1 levels, x 874..874, y 504..507
+  D against F: 25 px, at most 1 levels, x 779..874, y 470..516
+  D against G: 22 px, at most 1 levels, x 779..779, y 470..516
+  D against H: 14 px, at most 1 levels, x 547..1422, y 479..542
+  D against I: 10 px, at most 1 levels, x 750..1422, y 504..542
+  D against J: 29 px, at most 1 levels, x 750..1422, y 470..542
+  E against F: 22 px, at most 1 levels, x 779..779, y 470..516
+  E against G: 25 px, at most 1 levels, x 779..874, y 470..516
+  E against H: 17 px, at most 1 levels, x 547..1422, y 479..542
+  E against I: 7 px, at most 1 levels, x 750..1422, y 508..542
+  E against J: 32 px, at most 1 levels, x 750..1422, y 470..542
+  F against G: 3 px, at most 1 levels, x 874..874, y 504..507
+  F against H: 39 px, at most 1 levels, x 547..1422, y 470..542
+  F against I: 29 px, at most 1 levels, x 750..1422, y 470..542
+  F against J: 10 px, at most 1 levels, x 750..1422, y 504..542
+  G against H: 36 px, at most 1 levels, x 547..1422, y 470..542
+  G against I: 32 px, at most 1 levels, x 750..1422, y 470..542
+  G against J: 7 px, at most 1 levels, x 750..1422, y 508..542
+  H against I: 10 px, at most 1 levels, x 547..874, y 479..507
+  H against J: 29 px, at most 1 levels, x 547..779, y 470..516
+  I against J: 25 px, at most 1 levels, x 779..874, y 470..516
+
+$ PREFIX=fleets node scripts/dev/look-sets.mjs main-1..8 branch-1..4   (that point)
+main's takes: .claude/prepublish/frames/main-1, .claude/prepublish/frames/main-2, .claude/prepublish/frames/main-3, .claude/prepublish/frames/main-4, .claude/prepublish/frames/main-5, .claude/prepublish/frames/main-6, .claude/prepublish/frames/main-7, .claude/prepublish/frames/main-8; the branch's: .claude/prepublish/frames/branch-1, .claude/prepublish/frames/branch-2, .claude/prepublish/frames/branch-3, .claude/prepublish/frames/branch-4; 1 points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, 8 px about it)
+fleets-1280x720-p14.00: main's own m1/m2 2, m1/m3 24, m1/m4 36, m1/m5 39, m1/m6 17, m1/m7 14, m1/m8 39, m2/m3 22, m2/m4 38, m2/m5 41, m2/m6 19, m2/m7 16, m2/m8 41, m3/m4 16, m3/m5 19, m3/m6 41, m3/m7 38, m3/m8 19, m4/m5 3, m4/m6 25, m4/m7 22, m4/m8 3, m5/m6 22, m5/m7 25, m5/m8 0, m6/m7 3, m6/m8 22, m7/m8 25 (box x 547..1422, y 470..542) | b1: nearest m3, 2 px (0 by more than 8, at most 1 levels; x 589..589, y 482..483), outside main's own box 0 | b2: nearest m5, 7 px (0 by more than 8, at most 1 levels; x 750..1422, y 508..542), outside main's own box 0 | b3: nearest m1, 7 px (0 by more than 8, at most 1 levels; x 547..547, y 479..495), outside main's own box 0 | b4: nearest m5, 7 px (0 by more than 8, at most 1 levels; x 750..1422, y 508..542), outside main's own box 0
+
+1 points held to main's own spread, 0 where a branch take is outside it
+exit 0
+
+## The other checks
+
+$ npm run typecheck
+
+Generating route types...
+✓ Types generated successfully
+exit 0
+
+$ npm run lint
+
+Checked 512 files in 613ms. No fixes applied.
+Found 2 infos.
+exit 0
+
+$ npm run test:unit
+ℹ tests 108
+ℹ pass 108
+ℹ fail 0
+exit 0
+
+$ npm run build
+build stamp: c1LdmhJIrqFY5-BlJ8rdy from 2acaf7c, source 0c8ca659a430, without the lab pages, in d:\dev\trafalgar-1805
+exit 0
+
+$ npm run test:e2e   (the whole; 14:39:17 to 15:00:30; the owner's Chrome open on the machine, 23 processes with its GPU process; another project's session busy earlier)
+== npm run build:labs
+== labs: playwright test --project=chart --project=chart-gpu
+  6 passed (7.0m)
+== labs-frames: playwright test --project=chart-frames --no-deps
+  2 passed (1.3m)
+== npm run build
+== site: playwright test --project=laptop --project=desktop-1080 --project=phone --project=perf --project=road --project=regression
+  47 passed (10.6m)
+== site-frames: playwright test --project=road-frames --no-deps
+road interlude frames {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","worstGpuP95":8.394062,"worstCpuP95":3.3999999910593033,"holdMainP95":9.5,"holdChartGpuP95":4.514843}
+  x  1 [road-frames] › tests\e2e\chart-frames.spec.ts:251:7 › scene 2's frame budget through Boulogne's interlude › draws the dive, the hold and the rise well inside a 60 fps frame (1.4m)
+    Expected: < 8
+    Received:   9.5
+  1 failed
+  1 passed (1.9m)
+== test:e2e
+  labs: passed
+  labs-frames: passed
+  site: passed
+  site-frames: FAILED
+exit 1
+
+$ npm run test:e2e -- -g "draws the dive, the hold and the rise"   (the speed-bound test run again once, on the branch, c98c37a, the site source 0c8ca659a430)
+build stamp: GeTHmJHx1OfuEvmclPkpi from c98c37a, source 0c8ca659a430, with the lab pages, in d:\dev\trafalgar-1805
+build stamp: yWBkqQVROhtthb57dWYAU from c98c37a, source 0c8ca659a430, without the lab pages, in d:\dev\trafalgar-1805
+road interlude frames {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","worstGpuP95":9.921875,"worstCpuP95":4.100000008940697,"holdMainP95":9.200000002980232,"holdChartGpuP95":3.260572}
+    Expected: < 8
+    Received:   9.200000002980232
+  1 failed
+  labs: passed
+  labs-frames: passed
+  site: passed
+  site-frames: FAILED
+exit 1
+
+$ the same on main (74be6a5) checked out, to tell the machine from the code
+build stamp: T7uryHBte0-u9cmPGu_xJ from 74be6a5, source db61e7e0c80c, with the lab pages, in d:\dev\trafalgar-1805
+build stamp: ZdkHVZz7SX6ht0zFGyI1- from 74be6a5, source db61e7e0c80c, without the lab pages, in d:\dev\trafalgar-1805
+road interlude frames {"renderer":"ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)","worstGpuP95":9.048229,"worstCpuP95":5.4000000059604645,"holdMainP95":8.800000011920929,"holdChartGpuP95":4.073593}
+    Expected: < 5
+    Received:   5.4000000059604645
+  1 failed
+  labs: passed
+  labs-frames: passed
+  site: passed
+  site-frames: FAILED
+exit 1

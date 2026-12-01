@@ -114,10 +114,17 @@ export function StillsIndex() {
   const picking = useRef(0);
   const open = listed !== null || carded !== null;
 
+  // (Where a chunk does not load, nothing opens and nothing is held: the
+  // index stays closed, or open on its names; the next try asks again. As
+  // the scene's, stage B's review, M5.)
   const openIndex = useCallback(async () => {
     if (!groupsLoaded) {
-      const { indexGroups } = await import("./entries");
-      groupsLoaded = indexGroups();
+      try {
+        const { indexGroups } = await import("./entries");
+        groupsLoaded = indexGroups();
+      } catch {
+        return;
+      }
     }
     setListed(groupsLoaded);
   }, []);
@@ -126,8 +133,12 @@ export function StillsIndex() {
     picked.current = id;
     const n = ++picking.current;
     if (!cardsLoaded) {
-      const { shipCards } = await import("../cards/card");
-      cardsLoaded = new Map(shipCards().map((card) => [card.id, card]));
+      try {
+        const { shipCards } = await import("../cards/card");
+        cardsLoaded = new Map(shipCards().map((card) => [card.id, card]));
+      } catch {
+        return;
+      }
     }
     const which = cardsLoaded.get(id);
     if (!which || n !== picking.current) return;

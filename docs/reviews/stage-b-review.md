@@ -7,6 +7,8 @@
 
 **Counts:** Critical 0, Important 2, Minor 10, Taste 6.
 
+**Mended since:** I1, I2, M3, M4 and M7 in session 78 (`docs/decisions.md`, "The review's fixes"); M5, M6 and M9 before publication, in session 83 (`docs/decisions.md`, "Scene 3 before publication"). The rest are in `docs/backlog.md`, "Scene 3, stage B, B5 part 1".
+
 ---
 
 ## Critical
@@ -74,6 +76,7 @@ None found. Nothing read breaks the page, a merge condition, or scene 1 or 2 by 
 
 ### M5. A chunk that fails to load leaves the index "open" with nothing on screen and the scroll held
 
+- **Status: mended** before publication (session 83, 1 December 2026, the owner's order; `docs/decisions.md`, "Scene 3 before publication", (2)). Reproduced on `main`'s build first, worse than read here: the build loads the cards' chunk apart from the index's, so a name picked with the cards' chunk failing held the scroll for good. `openIt` and `pick` now catch the failure: nothing open, the caption and the focus back, the scroll let go; the next opening asks again. Checked after by `scripts/dev/index-chunks.mjs` (`docs/research/scene-03/measurements/prepublish-m5m6-before.txt`, `-after.txt`).
 - **Where:** `src/scenes/03-fleets/shiplist/controller.ts:111-126` (`openIt`), `:191-196` (`pick`); the callers `void` the promises.
 - **What happens:** `openIt` holds the scroll and sets `open` before `await import("./entries")`. If that rejects (offline; a tab kept open across a deploy, the old chunk gone), `open` stays true, no leaf comes, the running head still stands, and the first turn of the wheel is swallowed (it "closes" the index; the scroll goes on 0.4 s later). `pick` has no error path either: were `openById` to reject, the hold would never be let go; today it cannot by the network (the `entries` chunk has brought `cards/card` already), only by a throw.
 - **Smallest fix:** `try`/`catch` in `openIt` (`open = false; host.letGo()`), `try`/`finally` in `pick`.
@@ -82,6 +85,7 @@ None found. Nothing read breaks the page, a merge condition, or scene 1 or 2 by 
 
 ### M6. The first click's card opens wherever the reader has got to while its chunk loads
 
+- **Status: mended** before publication (session 83, 1 December 2026, the owner's order; `docs/decisions.md`, "Scene 3 before publication", (3)). Reproduced on `main`'s build first (a card opened at screen 16.66, out of the review). The cards' chunk is now asked for in idle time once the scene runs, and a card whose chunk had to be waited for opens only where the reader is still in the review. Checked after by `scripts/dev/index-chunks.mjs`.
 - **Where:** `src/scenes/03-fleets/Scene03Fleets.tsx:1302-1312`.
 - **What happens:** the first click on a ship awaits `import("./cards/card")` with nothing held. `openLeaf` then runs at whatever screen the scroll has reached and does not ask again whether it is in `CARD_CLICKS`: a click at the review's end followed by a scroll opens a card in the approach. Until the chunk comes the click shows nothing at all.
 - **Smallest fix:** ask for the chunk in idle time once the director is made; or check the review's bounds again after the `await`.
@@ -103,6 +107,7 @@ None found. Nothing read breaks the page, a merge condition, or scene 1 or 2 by 
 
 ### M9. The index's names stand 18.3 px apart at 1280×720: under WCAG 2.2's target size (2.5.8) by one reading
 
+- **Status: mended** before publication by the owner's answer (session 83, 1 December 2026; `docs/decisions.md`, "Scene 3 before publication", (1)): each name's row is at least 24 px (`max(1.27em, 24px)`, so at 1280×720 alone), the four columns kept; at 1280×720 the caption and the date line go while the index is open, its leaf no longer fitting above them.
 - **Where:** `src/scenes/03-fleets/shiplist/ShipIndexLeaf.tsx:225-240` (`leading-[1.27]` at `clamp(14px, 2vh, 23px)`).
 - **What happens:** each name is a button one line tall, 18.3 px at the owner's viewport, with the next name directly under it; 2.5.8 asks 24 × 24 CSS px or that much spacing. Its "inline" exception covers targets whose size is set by the line-height of non-target text; each row does carry her guns beside her name, so the exception can be argued. At 1920×1080 the rows are 27 px and pass outright.
 - **Why it matters:** the brief holds the stage to WCAG 2.2 AA; this is the one criterion the index does not plainly meet, and the four columns in that height are the owner's, so the call is his.

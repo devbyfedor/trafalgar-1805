@@ -1,0 +1,60 @@
+# The review's M5 and M6 after the fix (session 83, 1 December 2026)
+
+No timing. Build EYRXuJmctooUReh0GF3vb of 7539d9d (scene3-prepublish; source a5b43d31ae6d), served on 127.0.0.1:4180, served.mjs OK.
+Command: node scripts/dev/index-chunks.mjs (all cases; the discovery made to find the cards' chunk loaded ahead in idle time), then node scripts/dev/index-chunks.mjs m5-keys (a case added after the first run; not run on main's build).
+A state line: screens, scrollY, the index open/shown/leaf in the page, the card open/placed, the scroll held, the focus, the opacity of card-inner (the caption and the date line: 0 under the open index at 1280x720).
+The console's 'Failed to load resource' lines are the aborted requests themselves; no page error (main's build had an uncaught ChunkLoadError in m5-open and m5-pick).
+
+asked for in the 8 s after the page is up: /_next/static/chunks/0r1sq_zewa3rx.js
+the index's first opening asked for: /_next/static/chunks/3e2x8cmum9qqr.js
+the cards' chunk (asked for in those 8 s or at a first card): /_next/static/chunks/0r1sq_zewa3rx.js
+
+== m5-open
+  before the click: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after a click on the running head: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  1.5 s after one turn of the wheel (300 px): {"screens":11.078,"y":35624,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  1.5 s after a second turn: {"screens":11.356,"y":35824,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  the network back, a click again: {"screens":10.8,"y":35424,"index":true,"shown":true,"leaf":true,"card":null,"placed":false,"held":true,"focus":"ship-index","caption":"0"}
+  errors: console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+
+== m5-pick
+  the index open: {"screens":10.8,"y":35424,"index":true,"shown":true,"leaf":true,"card":null,"placed":false,"held":true,"focus":"ship-index","caption":"0"}
+  2.5 s after a click on the Victory's name: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after turn 1 of the wheel: {"screens":11.078,"y":35624,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after turn 2 of the wheel: {"screens":11.356,"y":35824,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after turn 3 of the wheel: {"screens":11.633,"y":36024,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  1.5 s after Page Down: {"screens":12.508,"y":36654,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  errors: console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+
+== m6-out
+  ready at 4.9 s; the cards' chunk delayed 25000 ms
+  at 11.0 s a click on santisima-trinidad at 212,233: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  0.3 s after: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  the reader scrolled on (600 px): {"screens":16.656,"y":39640,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  at 47.1 s: {"screens":16.656,"y":39640,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  the cards' chunk: asked at 5.0 s; given at 30.0 s
+  errors: none
+
+== m6-in
+  ready at 5.1 s; the cards' chunk delayed 25000 ms
+  at 10.3 s a click on temeraire at 993,303: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  0.3 s after: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  at 33.1 s: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":"temeraire","placed":true,"held":true,"focus":"ship-card","caption":"0"}
+  the cards' chunk: asked at 5.2 s; given at 30.2 s
+  errors: none
+
+== m6-preload
+  ready at 5.0 s; the cards' chunk delayed 4000 ms
+  at 10.3 s a click on santisima-trinidad at 212,233: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"BODY","caption":"1"}
+  0.3 s after: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":"santisima-trinidad","placed":false,"held":true,"focus":"BODY","caption":"0"}
+  at 12.7 s: {"screens":16.1,"y":39240,"index":false,"shown":false,"leaf":false,"card":"santisima-trinidad","placed":true,"held":true,"focus":"ship-card","caption":"0"}
+  the cards' chunk: asked at 5.1 s; given at 9.1 s
+  errors: none
+
+# node scripts/dev/index-chunks.mjs m5-keys
+== m5-keys
+  Tab from the scene: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  Enter: {"screens":10.8,"y":35424,"index":true,"shown":true,"leaf":true,"card":null,"placed":false,"held":true,"focus":"ship-index-name","caption":"0"}, on victory
+  2.5 s after Enter on victory: {"screens":10.8,"y":35424,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  1.5 s after Page Down: {"screens":11.675,"y":36054,"index":false,"shown":false,"leaf":false,"card":null,"placed":false,"held":false,"focus":"index-word","caption":"1"}
+  errors: console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED

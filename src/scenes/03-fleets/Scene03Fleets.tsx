@@ -144,6 +144,13 @@ const STILL_LEAF_IN = 0.35;
 const STILL_LEAF_OUT = 0.2;
 const STILL_GROUND_IN = 0.35;
 const STILL_RELEASE_S = 0.4;
+/**
+ * Under the open index, where its leaf would lie on the beat's caption: the
+ * caption and the date line out as the leaf comes in, s, and back as it goes
+ * (as the leaf's own fades, `shiplist/controller.ts`).
+ */
+const INDEX_ASIDE_OUT = 0.25;
+const INDEX_ASIDE_BACK = 0.2;
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */
 function idle(timeout: number): Promise<void> {
@@ -455,14 +462,44 @@ export function Scene03Fleets() {
             "[data-el=index-inner]",
           );
           const ground = { shown: 1 };
+          // The caption and the date line, with scene 2's scrims under
+          // them, go also from under the open index where its leaf would lie
+          // on them (at 1280×720, its rows opened to 24 px; before
+          // publication, the owner's order of 1 December 2026): by a share
+          // of their own, the lesser of the two counting.
+          const aside = { shown: 1 };
           const setGround = () => {
             const whole = ground.shown >= 0.999;
             const share = whole ? "" : `${ground.shown}`;
-            if (inner) inner.style.opacity = share;
+            const text = Math.min(ground.shown, aside.shown);
+            const textWhole = text >= 0.999;
+            if (inner) inner.style.opacity = textWhole ? "" : `${text}`;
             if (marker) marker.style.opacity = share;
             if (indexInner) indexInner.style.opacity = share;
             for (const scrim of theirScrims)
-              scrim.style.filter = whole ? "" : `opacity(${ground.shown})`;
+              scrim.style.filter = textWhole ? "" : `opacity(${text})`;
+          };
+          const toAside = (to: number, duration: number) => {
+            if (duration <= 0) {
+              gsap.killTweensOf(aside);
+              aside.shown = to;
+              setGround();
+              return;
+            }
+            if (aside.shown === to && !gsap.isTweening(aside)) return;
+            gsap.to(aside, {
+              shown: to,
+              duration,
+              ease: "sine.inOut",
+              overwrite: true,
+              onUpdate: setGround,
+            });
+          };
+          // (A card's own share takes them as it opens; as it closes they
+          // come back with the rest, whatever the index left.)
+          const asideBack = () => {
+            gsap.killTweensOf(aside);
+            aside.shown = 1;
           };
           let opened: {
             id: string;
@@ -581,6 +618,31 @@ export function Scene03Fleets() {
               box
                 ? director?.setText(2, box[0], box[1], box[2], box[3])
                 : director?.setText(2, Number.NaN, 0, Number.NaN, 0),
+            // The leaf on the caption's card or within its own em of it:
+            // the caption and the date line out as the leaf comes in, back
+            // as it goes (read as it opens and at a resize, not a frame).
+            aside: (box, how = "back") => {
+              if (!box) {
+                if (how !== "ship")
+                  toAside(1, how === "now" ? 0 : INDEX_ASIDE_BACK);
+                return;
+              }
+              const card = el
+                .querySelector<HTMLElement>("[data-el=card]")
+                ?.getBoundingClientRect();
+              const leafEl = indexLeaf.current;
+              const em =
+                (leafEl &&
+                  Number.parseFloat(getComputedStyle(leafEl).fontSize)) ||
+                14;
+              const on =
+                card !== undefined &&
+                box[0] < card.right + em &&
+                card.left - em < box[2] &&
+                box[1] < card.bottom + em &&
+                card.top - em < box[3];
+              toAside(on ? 0 : 1, INDEX_ASIDE_OUT);
+            },
           });
           indexer.current = index;
           index.refresh();
@@ -685,6 +747,7 @@ export function Scene03Fleets() {
                 },
               });
             else setCarded(null);
+            asideBack();
             gsap.to(ground, {
               shown: 1,
               duration: STILL_GROUND_IN,
@@ -742,12 +805,11 @@ export function Scene03Fleets() {
           };
           // Her card by her id over the stills: from the cards' own list.
           const openStillById = async (id: string) => {
-            if (!cards) {
-              const { shipCards } = await import("./cards/card");
-              cards = new Map(shipCards().map((card) => [card.id, card]));
-            }
-            const which = cards.get(id);
-            if (!which || cancelled || !stills) return false;
+            const waited = !cards;
+            const loaded = cards ?? (await loadCards());
+            if (!loaded || cancelled || !stills) return false;
+            const which = loaded.get(id);
+            if (!which || (waited && !inReview())) return false;
             return openStillLeaf(which);
           };
           // A click over the stills: on nothing of the leaves' own, it
@@ -867,6 +929,7 @@ export function Scene03Fleets() {
             // (The glide back's time, known as it is asked for.)
             const glideS = director?.cardSeconds ?? Number.NaN;
             const backS = Number.isFinite(glideS) ? glideS : 0.9;
+            asideBack();
             gsap.to(ground, {
               shown: 1,
               duration: atOnce ? 0.35 : GROUND_IN * backS,
@@ -1323,21 +1386,53 @@ export function Scene03Fleets() {
             void document.fonts
               .load(`italic 16px ${textItalicFace.style.fontFamily}`)
               .catch(() => {});
+            // And the cards' texts, in idle time (M6).
+            loadCardsWhenIdle();
           };
           // A ship of the line's card: by her place among the scene's ships
-          // (a click on her) or by her id (the checks' `__fleets.openCard`;
-          // B3's index will come here). The cards' texts are a part of this
-          // scene's code loaded with the first card.
+          // (a click on her) or by her id (the index's names; the checks'
+          // `__fleets.openCard`). The cards' texts are a chunk of this
+          // scene's code of their own, asked for in idle time once the scene
+          // runs (`attach`, `toStills`), so a first click finds them; else at
+          // that click, and again after a failure (stage B's review, M6).
           let cards: Map<string, ShipCard> | null = null;
+          let cardsLoading: Promise<Map<string, ShipCard> | null> | null = null;
+          const loadCards = () => {
+            if (cards) return Promise.resolve(cards);
+            cardsLoading ??= import("./cards/card").then(
+              ({ shipCards }) => {
+                cards = new Map(shipCards().map((card) => [card.id, card]));
+                return cards;
+              },
+              () => {
+                cardsLoading = null;
+                return null;
+              },
+            );
+            return cardsLoading;
+          };
+          const loadCardsWhenIdle = () =>
+            void idle(4000).then(() => {
+              if (!cancelled) void loadCards();
+            });
+          // Is the reader still where a card can open: in the review, the
+          // index not opened meanwhile? (A card whose chunk came seconds
+          // after the click opened wherever the reader had scrolled to, in
+          // the approach: M6.)
+          const inReview = () => {
+            const s = roadHandoff.screens;
+            return (
+              !index.isOpen() && s >= CARD_CLICKS[0] && s <= CARD_CLICKS[1]
+            );
+          };
           const openByIndex = async (index: number) => {
             const id = director?.moves.ids[index];
             if (id === undefined) return false;
-            if (!cards) {
-              const { shipCards } = await import("./cards/card");
-              cards = new Map(shipCards().map((card) => [card.id, card]));
-            }
-            const which = cards.get(id);
-            if (!which || cancelled || !director) return false;
+            const waited = !cards;
+            const loaded = cards ?? (await loadCards());
+            if (!loaded || cancelled || !director) return false;
+            const which = loaded.get(id);
+            if (!which || (waited && !inReview())) return false;
             return openLeaf(which, index);
           };
           const openById = (id: string) => {
@@ -1426,6 +1521,8 @@ export function Scene03Fleets() {
                 held: held !== null,
               }),
             };
+            // The cards' texts in idle time, as with the chart (M6).
+            loadCardsWhenIdle();
           };
           roadHandoff.onStills = toStills;
           if (roadHandoff.stills) toStills();
@@ -1445,6 +1542,7 @@ export function Scene03Fleets() {
             );
             gsap.killTweensOf(ground);
             ground.shown = 1;
+            asideBack();
             setGround();
             gsap.ticker.remove(tick);
             roadHandoff.onStage = null;

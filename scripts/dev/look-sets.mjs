@@ -2,7 +2,8 @@
 // branch's (A5's local aid, session 64; in the repository since B5 part 1
 // for the night's chain, scripts/dev/b5-night.mjs), compared pair by pair at
 // each point
-// they share (look-diff.mjs's frames, REF=1 takes: road-<size>-p<p>.png).
+// they share (look-diff.mjs's frames, REF=1 takes: road-<size>-p<p>.png;
+// PREFIX=fleets for review-shots.mjs's of scene 3's review).
 // For each point: every pair's differing pixels (any channel by more than
 // 0 levels; and by more than 8) and their box; main's own spread (the most
 // pixels any two of its takes differ by); for each branch take, the main
@@ -37,11 +38,17 @@ const last = process.env.LAST
   ? Number(process.env.LAST)
   : Number.POSITIVE_INFINITY;
 const stray = Number(process.env.STRAY_PX ?? 0);
+// (PREFIX=fleets: review-shots.mjs's frames of scene 3, fleets-<size>-p<screen>.png.)
+const prefix = process.env.PREFIX ?? "road";
 const pOf = (file) => Number(file.match(/-p([\d.]+)\.png$/)?.[1] ?? Number.NaN);
 const mains = mainArg.split(",");
 const branches = branchArg.split(",");
 const names = async (d) =>
-  new Set((await readdir(d)).filter((f) => /^road-.*\.png$/.test(f)));
+  new Set(
+    (await readdir(d)).filter(
+      (f) => f.startsWith(`${prefix}-`) && f.endsWith(".png"),
+    ),
+  );
 const sets = await Promise.all([...mains, ...branches].map(names));
 const shared = [...sets[0]].filter((f) => sets.every((s) => s.has(f))).sort();
 // (Nothing compared is not "every point holds".)

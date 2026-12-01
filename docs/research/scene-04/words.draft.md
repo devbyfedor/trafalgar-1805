@@ -138,7 +138,7 @@ Beatty's 1807 narrative has the short form [beatty p. 22]. So the short form was
 ## Sources
 
 - nrs2 = T. Sturges Jackson (ed.), *Logs of the Great Sea Fights 1794–1805*, vol. II, Navy Records Society XVIII, 1900: the Euryalus pp. 149–150, the Victory pp. 183–185, Browne p. 197, Collingwood's journal pp. 202–203, Barclay p. 213, Harvey p. 225, the Prince p. 228, the Revenge p. 241, the Defiance p. 253, the Orion pp. 277–278. https://archive.org/details/logsofgreatseaf02jack (e.g. /page/150)
-- nicolas7 = N. H. Nicolas, *The Dispatches and Letters of Vice Admiral Lord Viscount Nelson*, vol. VII, 1846: the Naiad's signal table p. 146; the Téméraire p. 147n–148; Blackwood, James and Pasco pp. 149–150; the logs pp. 143n, 155n, 167n, 201n, 203n; Blackwood's letter pp. 225–226. https://archive.org/details/dispatchesletter07nelsuoft (e.g. /page/150)
+- nicolas7 = N. H. Nicolas, *The Dispatches and Letters of Vice Admiral Lord Viscount Nelson*, vol. VII, 1846: the Naiad's signal table pp. 145–146; the Téméraire p. 147n–148; Blackwood, James and Pasco pp. 149–150; James quoted on the two remarks p. 152; the logs pp. 144n, 155n, 167n, 201n, 203n; Blackwood's letter pp. 225–226. https://archive.org/details/dispatchesletter07nelsuoft (e.g. /page/150)
 - beatty = William Beatty, *Authentic Narrative of the Death of Lord Nelson*, 1807 text (read in the 1825 printing): pp. 17–29. https://archive.org/details/authenticnarrati00beat
 - james3 = William James, *The Naval History of Great Britain*, new edition 1902, vol. III: pp. 393–399. https://archive.org/details/navalhistoryofgr03jameuoft (e.g. /page/394)
 - james4 = James's history in the 1837 edition, vol. IV, p. 34, as quoted in nicolas7 p. 149 (not read directly).

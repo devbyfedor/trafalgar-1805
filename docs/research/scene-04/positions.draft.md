@@ -234,7 +234,7 @@ Confidence: high for the geometry given the places; the places carry P16's confi
 
 ## Sources
 
-- **nrs2**: T. Sturges Jackson (ed.), *Logs of the Great Sea Fights, 1794–1805*, vol. II, Navy Records Society XVIII, 1900: the Victory's master pp. 183–184, Browne pp. 196–198, the Téméraire's master p. 219, the Neptune's log pp. 231–232, the Belleisle p. 238, the Orion's master pp. 278–279 <https://archive.org/details/logsofgreatseaf02jack/page/219>
+- **nrs2**: T. Sturges Jackson (ed.), *Logs of the Great Sea Fights, 1794–1805*, vol. II, Navy Records Society XVIII, 1900: the Victory's master pp. 183–184, Browne pp. 196–198, the Téméraire's master p. 219, the Neptune's log pp. 231–232, the Belleisle p. 238, the Conqueror's master pp. 257–258, the Leviathan's master p. 267, the Orion's master pp. 278–279 <https://archive.org/details/logsofgreatseaf02jack/page/219>
 - **james3**: William James, *The Naval History of Great Britain*, new ed., vol. III (the archive.org copy read in scene 3): pp. 394–401 <https://archive.org/details/navalhistoryofgr03jameuoft/page/397>
 - **corbett**: Julian S. Corbett, *The Campaign of Trafalgar*, 1910: pp. 372–383 and notes <https://archive.org/details/campaignoftrafal00corb/page/380>; the "Plan of Trafalgar attached to the Report of Captain Prigny" (from Desbrière), facing p. 360, viewed on the page image (leaf n396) <https://archive.org/details/campaignoftrafal00corb/page/n396>
 - **gazette-15858**: The London Gazette Extraordinary, no. 15858, 6 November 1805 (Collingwood's dispatch of 22 October), as reprinted in nicolas7 pp. 212–214 <https://www.thegazette.co.uk/London/issue/15858>

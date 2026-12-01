@@ -56,7 +56,7 @@ Avoid:
 - **Thomas Atkinson** (master) and **John Quilliam** (first lieutenant), who took the steering in the gunroom when the wheel went [james3 p. 398; beatty p. 29];
 - **Thomas Whipple** (captain's clerk), speaking with **midshipman George Westphal** when he was killed (time not given) [james3 p. 425n];
 - **Lieutenant Lewis Rotely** of the marines, marked on a quarterdeck diagram in Turner's sketchbook (Tate D05469) beside Nelson, Scott, Adair and the eight marines [tate-d05469]; Beatty has the Redoutable's mizzen-top marksmen firing later at Hardy, Adair, Rotely and some of the midshipmen "on the Victory's poop" [beatty p. 57];
-- midshipmen **Pollard** and **Collingwood** on the poop later in the action [nicolas7 p. 244n];
+- midshipmen **Pollard** and **Collingwood**, who later in the action fired at the Redoutable's mizzen top (Southey and other biographers, as Nicolas reports them, not an eyewitness text) [nicolas7 p. 244n];
 - **Blackwood** and **Prowse** until shot passed over (Q10).
 - Below, not on deck: the surgeon Beatty, the chaplain Dr Alexander Scott, the purser Burke [beatty pp. 20, 30–33].
 - **High** for the named officers' presence (Beatty, an eyewitness, and Blackwood's and Pasco's own accounts).

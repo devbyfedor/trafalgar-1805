@@ -131,6 +131,8 @@ Apparent noon at 12.10 UT; equation of time +15.25 min; declination −10.66°. 
 - (a), (c) The hole in the main topgallant sail as the signal for the broadsides [beatty p. 25; james3 p. 397]; the Redoutable's first shot cut the Victory's fore topsail yard (Lucas [desbriere-annexes p. 199]).
 - (b) James: when the Bucentaure fired her second shot the Victory was about a mile and a quarter off [james3 p. 397]; she steered about east at 12.20 [james3 p. 397].
 - (d, others) The Royal Sovereign seen through smoke: the memoir's gun fired to cover her with smoke [collingwood-corr p. 110].
+- (a) (second pass) Dumanoir: at noon the firing began between the rear and the southern column; at 12.15 the northern column engaged the van, a cannonade of about 40 minutes [desbriere-annexes p. 150]. The Montañés's journal: at 11.30 by its clock the general's signal to open fire, and her fire on the head of the right-hand column [desbriere-esp p. 376].
+- (c) (second pass) James: at the raking of the Bucentaure the Victory's larboard main yard-arm, as she rolled, touched the Bucentaure's gaff vangs, and her crew were nearly suffocated by the smoke entering her ports [james3 p. 400].
 
 ## Doubts and liberties to rule
 
@@ -148,10 +150,12 @@ Apparent noon at 12.10 UT; equation of time +15.25 min; declination −10.66°. 
 ## Not found or not yet researched
 
 - Any period word for the smoke's colour. (second pass: found, James's "black smoke" at point-blank range, S16; none yet for the smoke seen at a distance in sunlight.)
-- Any period description of a gun's flash in daylight at a distance, or of a splash's height on the 21st.
+- Any period description of a gun's flash in daylight at a distance, or of a splash's height on the 21st. (second pass: the flame's reach found, S21; the look at a distance and the splash still not found after searching the NRS logs, Nicolas VII, James III, Beatty, Fraser, Desbrière, the Naval Chronicle XIV–XV, Robinson, Badcock, Paul Harris Nicolas, Codrington, Ellis and Douglas for "splash", "spray", "ricochet", "fell short", "flash" and "flame".)
 - Paul Harris Nicolas's letter of December 1805 at Royal Museums Greenwich (manuscript, not online); his printed account in *The Bijou* (1829) was read (S8, S14).
-- Jack Nastyface (William Robinson, *Nautical Economy*, 1836) on the Revenge's approach: not downloaded.
-- The height and period of the swell (scene 3: never recorded).
+- Jack Nastyface (William Robinson, *Nautical Economy*, 1836) on the Revenge's approach: not downloaded. (second pass: no full text of the 1836 edition found online; archive.org has only a modern excerpt and a 1983 edition, both in copyright.)
+- The height and period of the swell (scene 3: never recorded). (second pass: searched again in the new texts; only "heavy", "great", "ominous", nothing measured.)
+- (second pass) A period description of the sea's colour that day: none in the texts read.
+- (second pass) Read for the smoke and light and not useful for the hour: Codrington's letters (the Orion held her fire, a clear view after 1 p.m., S20); the Ellis memoir (no smoke in the approach); the Bellerophon letter (smoke clearing after the action).
 - (The Victory's p.m. wind column was read from the page image: S5.)
 - Howard Douglas's *Treatise on Naval Gunnery*: read in the second edition (1829), not the first (1820); the passages used (S10, S13, S14) should be checked against the first edition in part 2.
 

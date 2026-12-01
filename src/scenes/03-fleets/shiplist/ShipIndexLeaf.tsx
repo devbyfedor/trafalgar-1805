@@ -21,8 +21,17 @@ import { INDEX_WORDS } from "./words";
  * ship's guns after her name in the text's own old-style figures, and
  * "Close" a word. Four columns: Nelson's weather column (12), Collingwood's
  * lee column (15), and the allied line from the van in two (17 and 16, one
- * list set in two columns), so the leaf stands above the scene's caption at
- * 1280×720 (33 names will not stand in one column there).
+ * list set in two columns; 33 names will not stand in one column at
+ * 1280×720).
+ *
+ * Each name's row, and so its button, is at least ROW_PX tall (before
+ * publication, the owner's order of 1 December 2026: WCAG 2.2's target size,
+ * 2.5.8; stage B's review, M9): its line is 1.27 of the leaf's em, 18.3 px
+ * at 1280×720, so there the rows are opened to 24 px, and from a frame some
+ * 945 px tall up they stand as before. At 1280×720 the leaf is then too tall
+ * to stand above the beat's caption: the caption and the date line go while
+ * it is open, as they go for a ship's card (the scene's `aside` share,
+ * `Scene03Fleets.tsx`).
  *
  * Each name is a `<button>` that looks like a word, as "Close" on the card
  * (an underline under the hand, and for the keyboard's focus alone,
@@ -43,6 +52,8 @@ import { INDEX_WORDS } from "./words";
 const COLUMN_EM = 10.4;
 const ALLIED_EM = 12.7;
 const GAP_EM = 1.5;
+/** A name's row at the least, CSS px: a target that tall (WCAG 2.2, 2.5.8). */
+const ROW_PX = 24;
 
 const italic: CSSProperties = {
   fontFamily: "var(--font-text-italic-face), var(--font-text)",
@@ -222,7 +233,10 @@ export function ShipIndexLeaf({
                           <li
                             key={entry.id}
                             data-index-row="ship"
-                            className="flex items-baseline justify-between gap-x-[0.6em] leading-[1.27] break-inside-avoid"
+                            className="flex items-baseline justify-between gap-x-[0.6em] break-inside-avoid"
+                            // (Its button takes the line's height: the
+                            // page's buttons inherit the font whole.)
+                            style={{ lineHeight: `max(1.27em, ${ROW_PX}px)` }}
                           >
                             <button
                               type="button"

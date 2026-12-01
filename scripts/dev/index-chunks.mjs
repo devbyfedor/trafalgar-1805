@@ -146,12 +146,16 @@ async function shipToClick(page) {
 }
 
 const found = await discover();
-console.log(`the index's first opening asked for: ${found.index.join(", ") || "(nothing)"}`);
-console.log(`a first card after it asked for: ${found.cards.join(", ") || "(nothing)"}`);
+console.log(
+  `the index's first opening asked for: ${found.index.join(", ") || "(nothing)"}`,
+);
+console.log(
+  `a first card after it asked for: ${found.cards.join(", ") || "(nothing)"}`,
+);
 
 for (const name of cases) {
   console.log(`\n== ${name}`);
-  const { context, page, errors, asked } = await fresh();
+  const { context, page, errors } = await fresh();
   if (name === "m5-open") {
     for (const u of found.index)
       await page.route(`${base}${u}`, (r) => r.abort("internetdisconnected"));
@@ -161,14 +165,20 @@ for (const name of cases) {
     const at = await opener(page);
     await page.mouse.click(at[0], at[1]);
     await page.waitForTimeout(1500);
-    console.log(`  1.5 s after a click on the running head: ${JSON.stringify(await state(page))}`);
+    console.log(
+      `  1.5 s after a click on the running head: ${JSON.stringify(await state(page))}`,
+    );
     await page.mouse.move(0.15 * 1280, 0.45 * 720);
     await page.mouse.wheel(0, 300);
     await page.waitForTimeout(1500);
-    console.log(`  1.5 s after one turn of the wheel (300 px): ${JSON.stringify(await state(page))}`);
+    console.log(
+      `  1.5 s after one turn of the wheel (300 px): ${JSON.stringify(await state(page))}`,
+    );
     await page.mouse.wheel(0, 300);
     await page.waitForTimeout(1500);
-    console.log(`  1.5 s after a second turn: ${JSON.stringify(await state(page))}`);
+    console.log(
+      `  1.5 s after a second turn: ${JSON.stringify(await state(page))}`,
+    );
     // The network back: does the next click open it?
     await page.unrouteAll();
     await page.mouse.wheel(0, -600);
@@ -177,7 +187,9 @@ for (const name of cases) {
     if (again) {
       await page.mouse.click(again[0], again[1]);
       await page.waitForTimeout(2500);
-      console.log(`  the network back, a click again: ${JSON.stringify(await state(page))}`);
+      console.log(
+        `  the network back, a click again: ${JSON.stringify(await state(page))}`,
+      );
     } else console.log("  the network back: no running head shows");
   } else if (name === "m5-pick") {
     for (const u of found.cards)
@@ -186,9 +198,11 @@ for (const name of cases) {
     await toScreen(page, 10.8);
     const at = await opener(page);
     await page.mouse.click(at[0], at[1]);
-    await page.waitForFunction(() => window.__fleetsIndex.state().shown, null, {
-      timeout: 30_000,
-    }).catch(() => {});
+    await page
+      .waitForFunction(() => window.__fleetsIndex.state().shown, null, {
+        timeout: 30_000,
+      })
+      .catch(() => {});
     await page.waitForTimeout(800);
     console.log(`  the index open: ${JSON.stringify(await state(page))}`);
     const name = await page.evaluate(() => {
@@ -199,16 +213,22 @@ for (const name of cases) {
     });
     await page.mouse.click(name[0], name[1]);
     await page.waitForTimeout(2500);
-    console.log(`  2.5 s after a click on the Victory's name: ${JSON.stringify(await state(page))}`);
+    console.log(
+      `  2.5 s after a click on the Victory's name: ${JSON.stringify(await state(page))}`,
+    );
     await page.mouse.move(0.15 * 1280, 0.45 * 720);
     for (let k = 1; k <= 3; k++) {
       await page.mouse.wheel(0, 300);
       await page.waitForTimeout(1500);
-      console.log(`  1.5 s after turn ${k} of the wheel: ${JSON.stringify(await state(page))}`);
+      console.log(
+        `  1.5 s after turn ${k} of the wheel: ${JSON.stringify(await state(page))}`,
+      );
     }
     await page.keyboard.press("PageDown");
     await page.waitForTimeout(1500);
-    console.log(`  1.5 s after Page Down: ${JSON.stringify(await state(page))}`);
+    console.log(
+      `  1.5 s after Page Down: ${JSON.stringify(await state(page))}`,
+    );
   } else if (name.startsWith("m6")) {
     const delay = Number(
       process.env.DELAY ?? (name === "m6-preload" ? 4000 : 25000),
@@ -223,21 +243,27 @@ for (const name of cases) {
         when.push(`given at ${((Date.now() - t0) / 1000).toFixed(1)} s`);
       });
     await ready(page);
-    console.log(`  ready at ${((Date.now() - t0) / 1000).toFixed(1)} s; the cards' chunk delayed ${delay} ms`);
+    console.log(
+      `  ready at ${((Date.now() - t0) / 1000).toFixed(1)} s; the cards' chunk delayed ${delay} ms`,
+    );
     const screen = name === "m6-in" ? 10.8 : 16.1;
     await toScreen(page, screen);
     const hit = await shipToClick(page);
     if (!hit) {
       console.log("  no ship to click");
     } else {
-      console.log(`  at ${((Date.now() - t0) / 1000).toFixed(1)} s a click on ${hit.id} at ${hit.spot.join(",")}: ${JSON.stringify(await state(page))}`);
+      console.log(
+        `  at ${((Date.now() - t0) / 1000).toFixed(1)} s a click on ${hit.id} at ${hit.spot.join(",")}: ${JSON.stringify(await state(page))}`,
+      );
       await page.mouse.click(hit.spot[0], hit.spot[1]);
       await page.waitForTimeout(300);
       console.log(`  0.3 s after: ${JSON.stringify(await state(page))}`);
       if (name === "m6-out") {
         await page.mouse.wheel(0, 600);
         await page.waitForTimeout(1500);
-        console.log(`  the reader scrolled on (600 px): ${JSON.stringify(await state(page))}`);
+        console.log(
+          `  the reader scrolled on (600 px): ${JSON.stringify(await state(page))}`,
+        );
       }
       const until = Date.now() + delay + 8000;
       let s = await state(page);
@@ -246,7 +272,9 @@ for (const name of cases) {
         s = await state(page);
       }
       await page.waitForTimeout(1000);
-      console.log(`  at ${((Date.now() - t0) / 1000).toFixed(1)} s: ${JSON.stringify(await state(page))}`);
+      console.log(
+        `  at ${((Date.now() - t0) / 1000).toFixed(1)} s: ${JSON.stringify(await state(page))}`,
+      );
     }
     console.log(`  the cards' chunk: ${when.join("; ") || "never asked"}`);
   }

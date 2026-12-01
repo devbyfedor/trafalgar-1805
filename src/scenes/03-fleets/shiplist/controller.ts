@@ -22,6 +22,12 @@ import { focusIndex } from "./keys";
  * as her card closes and the camera is back, as for a click on her). A click
  * on a ship on the chart while it is open: the same, for her.
  *
+ * Where the open leaf would lie on the beat's caption (at 1280×720, its rows
+ * opened to 24 px), the caption and the date line go while it is open and
+ * come back as it closes (`aside`; before publication, the owner's order of
+ * 1 December 2026). Where a chunk of its code does not load, nothing stays
+ * open and the scroll is let go: everything as it was (stage B's review, M5).
+ *
  * The word that opens it (its running head) is shown only where it can be:
  * through the review (CARD_CLICKS), and not while a card is open or the
  * camera glides (the scene's `ground` share); hidden, it takes no pointer
@@ -66,6 +72,13 @@ export interface IndexHost {
   openById: (id: string) => Promise<boolean>;
   /** The open leaf's box (left, top, right, bottom, CSS px of the frame) for the chart's lettering to keep clear of; null: none. */
   keepClear: (box: readonly number[] | null) => void;
+  /**
+   * The beat's caption and the date line out from under the open leaf where
+   * it would lie on them (its box), back as it closes (null): `back` as it
+   * goes, `now` at once, `ship` left out for her card, whose own share takes
+   * them and gives them back as it closes.
+   */
+  aside: (box: readonly number[] | null, how?: "back" | "ship" | "now") => void;
 }
 
 export function shipIndex(host: IndexHost) {
@@ -98,6 +111,9 @@ export function shipIndex(host: IndexHost) {
     // The ships' names and the plan's lettering keep clear of it (a name
     // half under its edge read 2.58:1 at 1280×720).
     host.keepClear(box);
+    // And the caption goes from under it where it would lie on it (at
+    // 1280×720, its rows opened to 24 px: `ShipIndexLeaf.tsx`).
+    host.aside(box);
   };
 
   const letGoLater = () => {
@@ -117,8 +133,22 @@ export function shipIndex(host: IndexHost) {
     open = true;
     shown = false;
     if (!groups) {
-      const { indexGroups } = await import("./entries");
-      groups = indexGroups();
+      try {
+        const { indexGroups } = await import("./entries");
+        groups = indexGroups();
+      } catch {
+        // Its chunk did not load (offline, or a tab kept open across a
+        // deploy): nothing is open and the scroll is let go at once, the
+        // running head and the focus as they were; the next opening asks
+        // for it again. (It stood "open" with nothing shown, the scroll held
+        // until a turn of the wheel: stage B's review, M5.) Closed by the
+        // wheel meanwhile, its own wait lets the scroll go.
+        if (open) {
+          open = false;
+          host.letGo();
+        }
+        return false;
+      }
     }
     if (!open) return false;
     host.setListed(groups);
@@ -141,6 +171,7 @@ export function shipIndex(host: IndexHost) {
     open = false;
     shown = false;
     host.keepClear(null);
+    host.aside(null, how);
     const el = host.leaf();
     if (how !== "ship" && el?.contains(document.activeElement)) {
       // (The scroll's hold has kept where the focus was: the opening word.
@@ -190,9 +221,30 @@ export function shipIndex(host: IndexHost) {
   /** A name in the leaf, or a ship on the chart while it is open: her card. */
   const pick = async (id: string) => {
     last = id;
+    const was = focusWas;
     close("ship");
-    const ok = await host.openById(id);
-    if (!ok && !host.carding()) host.letGo();
+    let ok = false;
+    try {
+      ok = await host.openById(id);
+    } catch {
+      ok = false;
+    }
+    if (ok) return;
+    // Her card could not open (its chunk did not load): everything as it
+    // was before the index, the caption back, the keyboard's focus on the
+    // word that opened it, the scroll let go. (A throw held the scroll for
+    // good: stage B's review, M5.)
+    host.aside(null, "back");
+    const at = document.activeElement;
+    if (
+      host.keyed() &&
+      was instanceof HTMLElement &&
+      was.isConnected &&
+      was !== document.body &&
+      (!at || at === document.body || host.leaf()?.contains(at))
+    )
+      was.focus({ preventScroll: true });
+    if (!host.carding()) host.letGo();
   };
 
   /** Each frame, from the scene's tick: the leaf in as it is rendered; the opening words shown where they can be. */

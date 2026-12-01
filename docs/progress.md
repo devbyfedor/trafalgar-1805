@@ -20,7 +20,7 @@ Live checklist. A later session picks up from here. The briefs are `docs/scene-0
 - [x] **4. The verdict** (`a3690c8`): by the order's step 4, **no merge; the status stays "Stage B — in progress"**; what was checked, what is ruled out and three untested leads in `decisions.md`, "The verdict: no merge; the cause found in part". Nothing measured after the hour (04:30 to 05:30).
 - [x] **5.** `decisions.md`, the brief's log (the status unchanged), this file; all committed; the report.
 
-**Session times** (`Get-Date`): **started 04:29:57, ended SESSION_END, SESSION_TOOK in all** (of the 210 minutes allowed).
+**Session times** (`Get-Date`): **started 04:29:57, ended 05:25:22, 55 min 25 s in all** (of the 210 minutes allowed; the hour for the cause, 04:30 to 05:30, was the limit that ended it).
 
 **Where we stopped (the end of session 81, 1 December 2026).** On the branch `scene3-stage-b`, all committed (the last commit is the one with this entry), nothing pushed, nothing merged into `main`, nothing deployed; `main` untouched at `4f2763e` (checked out and back by the two chains only, nothing written to it). No chain, server or headless browser left (4180 free; no node or browser process). `out/` holds the branch's public build `40ytlBIjdIqZdR_9Y6lNR` (of `8b329bb`, the site's source `db61e7e0c80c`, unchanged by this session). No stash, no merge or rebase in progress. The raw outputs (git-ignored): `.claude/s81/` (the comparison: every pass's JSON and output, `chain.log`, `summary.txt`), `.claude/night/b5-out-s81/` (the `sizes` step) and main's two whole passes in `.claude/night/b5-out/main/pass-main-a-3440.*`, `pass-main-b-3440.*`.
 - **What the reader of the site can see changed:** nothing (no site code changed this session).

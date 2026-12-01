@@ -182,7 +182,7 @@ Medium-high for "a few foremost starboard guns before the mizzen topmast" as thi
 - Appendix V (signal 76's history), and Appendix V p. 100.
 - Captain Tizard's Report, pp. 68, 79, 80, 81, 87, with plans 1–3 and a track chart [rusi1913 pp. 1504–1505, 1509, 1513–1516].
 
-Sotheby's (EA3) gives Cd. 7120 pp. 62–63 for the Victory's rough-log signals. So Appendix I's p. 63 is Atkinson's deck log (to 9.15 a.m.), and the committee's morning times for the Victory (No. 72 at 6.10 and so on) come from it. Its noon times came from the log written up the day after (EA3, EA4). High for the references; the appendices themselves were not seen.
+Sotheby's (EA3) gives Cd. 7120 pp. 62–63 for the Victory's rough-log signals. So Appendix I's p. 63, which the reprint cites for the Victory's morning signals, is probably Atkinson's deck log (to 9.15 a.m.). If so, the committee's morning times for the Victory (No. 72 at 6.10 and so on) come from a record kept as the signals were made. Its noon times, by contrast, came from the battle account written up the day after (EA3, EA4). That split is the likeliest answer to scene 3's open question (`continuity.md` C2) of why her morning times agree with the fleet's and her noon times do not. High for the references; medium for p. 63 being the deck log; the appendices themselves were not seen.
 
 **EA28. The committee on the hour, first-hand from the reprint.**
 - Six of the lee division were engaged within about twenty minutes of the Royal Sovereign.

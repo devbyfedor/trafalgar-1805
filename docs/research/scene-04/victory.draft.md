@@ -28,7 +28,7 @@ By beat (the brief's `<beats>`):
   8. **one foremost gun on the starboard side goes off by accident** (James; the Polyphemus's log), the only gun she fires, from a forward lidless opening (the lids stay shut); she does not answer.
   
   By the time she reached the line she had about **20 killed and 30 wounded** (Beatty, the only origin; V25).
-- **Beat 6 (about 12.40).** Under the Bucentaure's stern: courses still set, studding sails gone, mizzen topmast gone, main topgallant sail holed, foresail torn, No. 16 still flying (group a), the ensign at the peak, the jacks on the stays. As her bow comes under the stern, **the port lids go up and the guns run out** on both sides, all three decks: the last held frame before the broadside (V6: a letter from the fleet has the ports opened only after the Bucentaure's fourth broadside; low-medium).
+- **Beat 6 (about 12.40).** Under the Bucentaure's stern: courses still set, studding sails gone, mizzen topmast gone (the fore and main topmasts and topgallant masts standing, against two French reports, V27), main topgallant sail holed, foresail torn, sails hanging in rags, No. 16 still flying (group a), the ensign at the peak, the jacks on the stays. As her bow comes under the stern, **the port lids go up and the guns run out** on both sides, all three decks: the last held frame before the broadside (V6: a letter from the fleet has the ports opened only after the Bucentaure's fourth broadside; low-medium).
 
 Avoid:
 - The Victory with studding sails on the main or mizzen: she had booms rigged on the foremast only (James; V3, medium).
@@ -150,6 +150,14 @@ The order below is James's [james3 pp. 397–399], which is the fullest; Beatty'
 
 **V25. Her killed and wounded before she fired.** Beatty: by the time she was close to the van she "had lost about twenty men killed, and had about thirty wounded" [beatty p. 28]. James: "the loss on board the Victory amounted to 20 officers and men killed, and 30 wounded", at the moment Hardy told Nelson they could not pass without running aboard [james3 p. 399]. Clarke and M'Arthur: about 20 killed and 30 wounded "before she returned shot" [cm2 p. 448]. James cites Beatty; Clarke and M'Arthur used Beatty's 1807 text. So one origin. Her total loss in the battle: 57 killed and 102 wounded by the official return plus 27 who reported later (James: 54 named killed with Nelson and Scott; the returns vary) [james3 p. 425; nicolas7 p. 184]. **Medium** (single origin, "about").
 
+**V27. What the French saw of her damage at the break: more than the British record.**
+- Lucas (Redoutable), his report: at 11.45 by his clock the Bucentaure and her second ahead began firing on the Victory; he brought his gun captains on deck to show them how badly the allied ships were firing, every shot too low and falling into the water, and told them to fire to dismast. At the same time the Redoutable opened with one shot from her lower battery which, he says, cut the Victory's fore topsail yard; within ten minutes the Victory had lost her mizzen mast, her fore topmast and her main topgallant mast [desbriere-annexes pp. 199–200]. Lucas's clock ran 45–50 minutes slow (history-notes, scene 3: look-french C13), so his 11.45 is about **12.30–12.35 fleet** (his draft, the "minute", gives 11.20 for this fire and 11.00 for the colours [desbriere-annexes p. 199n], which would make the offset larger still; left to group a), and "within ten minutes" about 12.40–12.45.
+- Magendie (captain of the Bucentaure), his report: as the Victory bore up to pass astern of him she was, though dismasted of her mizzen mast and main topgallant mast, her fore topmast and its yard cut and all her sails hanging in disorder ("en pantenne"), still coming on [desbriere-annexes p. 180].
+- Lucas, in the report as Fraser translates it: the Victory lost her mizzen topmast and main topgallant mast in the action, and her wheel [fraser p. 172].
+- **Against them:** the Victory's own people name only the mizzen topmast before she fired [beatty p. 28; james3 pp. 398–399]; her log, on the 22nd, "struck the foretopmast for a fish for the foremast" [nicolas7 p. 154n], so a fore topmast was still aloft after the battle, and on the evening of the 21st "struck topgallant-masts" [nicolas7 p. 153n]; James's damage list has the mizzen topmast shot away and the fore and main masts, yards, main topmast and cap "badly wounded", not gone [james3 pp. 424–425]. Collingwood's journal, about 2.20, saw the Victory "with her fore and mizen topmasts gone" [nrs2 p. 203], late in the close action.
+- Reading: the French saw her in smoke from close aboard and wrote after the defeat; the mizzen (topmast) is common to all; the fore topmast and main topgallant mast, if lost at all, went in the close action, after the scene. Lucas's fore topsail yard hit and Magendie's sails "en pantenne" fit the British "every sail like a riddle" and the foresail torn from its yard.
+- **Provisional for beat 6:** the mizzen topmast gone; the fore and main topmasts and topgallant masts standing; the fore topsail yard possibly wounded (Lucas), shown at most as a yard slightly askew; the sails torn and some hanging from their yards; the studding sails gone. **Medium** for the British list; **low** for the French additions. Lucas's remark that the allied shots fell short into the water at first is an allied witness for V16 (short shots).
+
 ### Port interiors
 
 **V26. What a viewer would see through an open port: not settled; Goodwin not read first-hand.**
@@ -186,6 +194,7 @@ The order below is James's [james3 pp. 397–399], which is the fullest; Beatty'
 7. **The order of the studding sails' loss** (V20): a liberty.
 8. **Port interiors** (V26): Goodwin unread; red linings a liberty pending him or the owner.
 9. **Killed and wounded before she fired** (V25): Beatty's "about 20 and 30" is the only origin.
+10. **The French accounts of her damage at the break** (V27): Lucas and Magendie add the fore topmast, the main topgallant mast and the fore topsail yard; the British record only the mizzen topmast before she fired, and her log strikes a fore topmast on the 22nd. Provisional: the British list.
 
 ## Not found or not yet researched
 

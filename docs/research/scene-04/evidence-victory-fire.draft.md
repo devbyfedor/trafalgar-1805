@@ -14,12 +14,16 @@ Clock conventions are those of `times-signals.draft.md`: a correction "+N" means
   - Against these: the Téméraire, a ship's length astern, and the Conqueror log her opening fire 7 and 15 minutes before the break or the topmast (EB11, EB12).
   - The Héros was cannonaded by two three-deckers before they cut the line, and the 1913 committee read that as the Victory and the Téméraire firing after the turn to starboard (EB13, EB14).
   - The Defence logged "Victory fired the first gun" (EB15).
+  - On one clock, her own log and Beatty give 16 minutes from her opening fire "in passing down their line" to falling on board. Newbolt (1905) reads it that way (EB15b).
+  - The Polyphemus log in Nicolas has "a few of her foremost guns on the starboard side" early, then the topmast, then "a heavy fire, which was joined by the Temeraire" (EB16a; cluster A's EA25).
 
   Nothing new was found on the ports. **Leans:** to a short spell of her own fire between the turn to starboard and the break (the committee's own reading), rather than to either a long larboard exchange with the van or silence to the last gun. Low-medium.
 - **4a.7, the mizzen topmast.** The five logs were re-read and their wording checked:
   - The Revenge ties the topmast to her "breaking the enemy's van" (EB16).
   - The Conqueror has it "in close action".
   - The Minotaur has it before she fired.
+  - The Polyphemus log in Nicolas puts it between her few forward starboard guns and her heavy fire (EB16a).
+  - James's order has Scott before the topmast, so a late topmast takes only the marines and the buckle with it (EB17).
 
   The two late modern retellings, Fraser and Troude, add nothing usable (EB18). **Leans:** to the last minutes before the break, as V28 has it, with James's order (the topmast, then the wheel). No new evidence on the marines and the buckle. Medium for the order, low for the minute.
 - **4a.14, No. 16's beat.**
@@ -31,6 +35,7 @@ Clock conventions are those of `times-signals.draft.md`: a correction "+N" means
 - **4a.16, the move to port.**
   - The Orion's own master's log (1805, not Codrington's later note) records the feint on the van and the hauling to starboard (EB22).
   - The 1913 committee, citing the logs of the Victory and the Orion, says Nelson "bore a little to port, and then bore up to starboard". It quotes the Victory's master's log, "Still standing for the enemy's van", for the period just before Collingwood's attack (EB23).
+  - The Victory's log as NRS prints it has, in its p.m. block, "Standing towards the enemy's van with all sail set" just before her 12.04 fire "in passing down their line" (EB23). That is after her noon, about 12.25–12.35 fleet.
   - Beatty says she had "approached close to the Enemy's van" when she had lost her studding sails (EB24).
   - The Héros saw the two leading three-deckers slowly take the starboard tack while the rest of their group kept the larboard tack toward the van. This is evidence for the swing to starboard, not by itself for a move to port (EB25).
 

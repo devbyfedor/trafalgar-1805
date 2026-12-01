@@ -715,5 +715,5 @@ if (failed) {
   process.exit(1);
 }
 console.log(
-  "index-check: the index opened by a click on its word at each size, whole within the frame, clear of the caption and the chapter marker, its 60 names in order; closed every way with the scroll where it was; every card asked for opened by her name",
+  "index-check: the index opened by a click on its word at each size, whole within the frame, clear of the chapter marker, clear of the caption or the caption and the date line gone while it is open and back after, every name at least 24 px tall and the rows 24 px apart, its 60 names in order; closed every way with the scroll where it was; every card asked for opened by her name",
 );

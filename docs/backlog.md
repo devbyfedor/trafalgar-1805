@@ -357,6 +357,8 @@ The review is `docs/reviews/stage-b-review.md` (one reviewer on Fable 5.2; criti
 
 Stage B is to be merged into `main` with these three known debts; each is to be mended before the site is published (`decisions.md`, "Scene 3, stage B: B5 part 2", his answers).
 
+**All three mended in session 83 (1 December 2026; `decisions.md`, "Scene 3 before publication")**, checked without timing. **Left before publication, by the owner's order:** the night chain's `index` and `contrast` steps (`scripts/dev/b5-night.mjs`), run with scene 4's night checks: the index's smoothness is measured again then (`progress.md`, session 83, step 6, with the trap of the chain's branch name).
+
 - **The index's rows at least 24 px apart** (now 18.3 px at 1280×720, 27 at 1920×1080; the review's M9, WCAG 2.2's 2.5.8, under "B5 part 1" above). His answer 3: spaced to 24 px before publication, not before the merge. The leaf's four columns must still fit the frame at 1280×720 and stay clear of the caption and the chapter marker (`scripts/dev/index-check.mjs`), and its contrast and the keyboard's marks be checked again.
 - **The review's M5: a chunk that fails to load leaves the index "open" with nothing shown and the scroll held until the next turn of the wheel** (`shiplist/controller.ts`, `openIt` and `pick` without an error path; under "B5 part 1" above).
 - **The review's M6: the first click's card opens wherever the reader has scrolled to while its chunk loads** (a slow line; no bound asked again after the `await`; under "B5 part 1" above).

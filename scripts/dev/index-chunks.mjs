@@ -2,20 +2,22 @@
 // session 83; no timing):
 //   node scripts/dev/index-chunks.mjs [case ...]
 // Cases: m5-open (the index's chunk fails), m5-pick (the cards' chunk fails
-// at a name picked in the index), m6-out (the first click's card while its
+// at a name picked in the index; m5-keys, the same by the keyboard), m6-out (the first click's card while its
 // chunk is slow, the reader scrolled out of the review), m6-in (the same,
 // the reader still in the review), m6-preload (the chunk slow, the click
 // long after the page is up). BASE the server (http://127.0.0.1:4180),
 // DELAY the slow chunk's delay in ms (m6: 25000; m6-preload: 4000).
-// Each case finds the chunks by a first page of its own (the requests a
-// first opening makes), then reproduces the case on a fresh page.
+// Each case finds the chunks by a first page of its own (the requests made in
+// the 8 s after the page is up, and those a
+// first opening of the index and a first card make), then reproduces the case
+// on a fresh page. Exit 2 where a chunk is not found.
 import { chromium } from "@playwright/test";
 
 const base = process.env.BASE ?? "http://127.0.0.1:4180";
 const FLEETS_LENGTH = 18;
 const cases = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["m5-open", "m5-pick", "m6-out", "m6-in", "m6-preload"];
+  : ["m5-open", "m5-pick", "m5-keys", "m6-out", "m6-in", "m6-preload"];
 const browser = await chromium.launch({ channel: "chromium" });
 
 async function fresh() {
@@ -103,12 +105,20 @@ const state = (page) =>
     })(),
   }));
 
-/** The chunks a first opening of the index asks for, and a first card's after it. */
+/**
+ * The chunks a first opening of the index asks for, and a first card's after
+ * it; with the cards' (`cards`) any chunk asked for in the 8 s after the page
+ * is up (where the cards' chunk is loaded ahead, in idle time, the first card
+ * asks for nothing).
+ */
 async function discover() {
   const { context, page, asked } = await fresh();
   await ready(page);
-  await toScreen(page, 10.8);
   let seen = asked.length;
+  await page.waitForTimeout(8000);
+  const idle = asked.slice(seen).filter((u) => !u.includes("worker"));
+  await toScreen(page, 10.8);
+  seen = asked.length;
   const at = await opener(page);
   await page.mouse.click(at[0], at[1]);
   await page.waitForFunction(() => window.__fleetsIndex.state().shown, null, {
@@ -125,7 +135,11 @@ async function discover() {
   });
   const cards = asked.slice(seen).filter((u) => !u.includes("worker"));
   await context.close();
-  return { index: [...new Set(index)], cards: [...new Set(cards)] };
+  return {
+    idle: [...new Set(idle)],
+    index: [...new Set(index)],
+    cards: [...new Set([...idle, ...cards])],
+  };
 }
 
 /** A ship of the line under the pointer at this screen: her id and the point. */
@@ -147,11 +161,18 @@ async function shipToClick(page) {
 
 const found = await discover();
 console.log(
+  `asked for in the 8 s after the page is up: ${found.idle.join(", ") || "(nothing)"}`,
+);
+console.log(
   `the index's first opening asked for: ${found.index.join(", ") || "(nothing)"}`,
 );
 console.log(
-  `a first card after it asked for: ${found.cards.join(", ") || "(nothing)"}`,
+  `the cards' chunk (asked for in those 8 s or at a first card): ${found.cards.join(", ") || "(nothing)"}`,
 );
+if (!found.index.length || !found.cards.length) {
+  console.error("index-chunks: a chunk was not found; nothing reproduced");
+  process.exit(2);
+}
 
 for (const name of cases) {
   console.log(`\n== ${name}`);
@@ -224,6 +245,37 @@ for (const name of cases) {
         `  1.5 s after turn ${k} of the wheel: ${JSON.stringify(await state(page))}`,
       );
     }
+    await page.keyboard.press("PageDown");
+    await page.waitForTimeout(1500);
+    console.log(
+      `  1.5 s after Page Down: ${JSON.stringify(await state(page))}`,
+    );
+  } else if (name === "m5-keys") {
+    for (const u of found.cards)
+      await page.route(`${base}${u}`, (r) => r.abort("internetdisconnected"));
+    await ready(page);
+    await toScreen(page, 10.8);
+    await page.mouse.click(200, 400);
+    await page.waitForTimeout(300);
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(300);
+    console.log(`  Tab from the scene: ${JSON.stringify(await state(page))}`);
+    await page.keyboard.press("Enter");
+    await page
+      .waitForFunction(() => window.__fleetsIndex.state().shown, null, {
+        timeout: 30_000,
+      })
+      .catch(() => {});
+    await page.waitForTimeout(800);
+    const on = await page.evaluate(() =>
+      document.activeElement?.getAttribute("data-ship"),
+    );
+    console.log(`  Enter: ${JSON.stringify(await state(page))}, on ${on}`);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(2500);
+    console.log(
+      `  2.5 s after Enter on ${on}: ${JSON.stringify(await state(page))}`,
+    );
     await page.keyboard.press("PageDown");
     await page.waitForTimeout(1500);
     console.log(

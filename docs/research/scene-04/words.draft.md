@@ -76,7 +76,7 @@ Beatty's 1807 narrative has the short form [beatty p. 22]. So the short form was
 - The Collingwood memoir (1828): said to Captain Blackwood, "See how that noble fellow, Collingwood, takes his ship into action. How I envy him!", when the nearest British ship was about a mile astern of the Royal Sovereign [collingwood-corr p. 110].
 - Paul Harris Nicolas (1845): "See, how nobly Collingwood carries his ship into action" [ph-nicolas1 pp. 346–347, after James].
 - Mahan (1897) and Corbett (1910) repeat James [mahan2; corbett].
-- Not found: in Beatty, in Clarke and M'Arthur's 1809 text (its OCR is letter-spaced and poor; a search for the key words found nothing, so this is weak), in any log or letter of 1805.
+- Not found: in Beatty; in Clarke and M'Arthur, whose account of the battle (read in the one-volume edition of 1810, pp. 665–675, a clean OCR) has Blackwood's narrative, "England expects" and the farewell to Blackwood but neither remark [clarke-mcarthur1810 pp. 667–671]; in any log or letter of 1805. So the earliest datable print of "noble fellow" found is Southey's of 1813, unless Dibdin's song is earlier.
 - Hearer: only the memoir names one, Blackwood, who was still on the Victory then (he left when the enemy began to fire on her [nicolas7 p. 225]).
 - Provisional choice for a caption: "See how that noble fellow Collingwood carries his ship into action!" (Southey's and James's words, the most repeated; the memoir's "takes … How I envy him!" kept as the variant). Confidence: medium that he said something like it; low for the exact words.
 
@@ -123,7 +123,7 @@ Beatty's 1807 narrative has the short form [beatty p. 22]. So the short form was
 - The "noble fellow" remark has no 1805 witness; part 2 to rule whether a caption may quote it, and in which form (Southey/James "carries" or the memoir's "takes … How I envy him!"). A liberty if used: it rests on Southey (1813) and the memoir (1828).
 - Collingwood's "What would Nelson give to be here!": the same weakness; with or without "Rotheram".
 - Whether the captions use Beatty's "Collingwood is doing well" (a witness chain) instead of, or beside, "See how that noble fellow…".
-- Clarke and M'Arthur (1809) should be read properly (a clean OCR or the page images) for the earliest form of both remarks; the letter-spaced OCR here is not good enough to prove absence.
+- Clarke and M'Arthur: the 1810 one-volume edition was read and lacks both remarks; the 1809 quarto (vol. II) was only searched in a poor OCR, so their absence there is assumed from the 1810 text, not proven.
 - The Naval Chronicle vol. XV (1806) and the 1805 newspapers were not searched (XIV is in W2).
 - Villeneuve's instruction: the page in Desbrière's annexes to confirm, and its date (the instruction itself predates the battle).
 
@@ -148,6 +148,7 @@ Beatty's 1807 narrative has the short form [beatty p. 22]. So the short form was
 - newbolt = Henry Newbolt, *The Year of Trafalgar*, 1905: Charles Dibdin, "The Death of Nelson", p. 221. https://archive.org/details/yearoftrafalgarb00newbuoft
 - ph-nicolas1 = Paul Harris Nicolas, *Historical Record of the Royal Marine Forces*, 1845, vol. I (the Trafalgar narrative, after James). https://archive.org/details/historicalrecord01nico
 - navchron14 = *The Naval Chronicle*, vol. XIV (July to December 1805): title page; pp. 462, 478, 500. https://archive.org/details/navalchronicleco14londiala
+- clarke-mcarthur1810 = J. S. Clarke and J. M'Arthur, *The Life of Admiral Lord Nelson*, one-volume edition, 1810: pp. 665–675 (Trafalgar). https://archive.org/details/lifeofadmirallor00claruoft
 - clarke-mcarthur2 = J. S. Clarke and J. M'Arthur, *The Life of Admiral Lord Nelson*, 1809, vol. II, pp. 443, 446 (as quoted by Nicolas; the OCR read here is letter-spaced). https://archive.org/details/the-life-of-admiral-lord-nelson-k-b-vol-2
 - robinson = Hercules Robinson, *Sea Drift*, 1858: pp. 205–209. https://archive.org/details/seadrift00robigoog
 - mahan2 = A. T. Mahan, *The Life of Nelson*, 1897. https://archive.org/details/lifenelsonembod01mahagoog

@@ -50,7 +50,12 @@ Conventions. This note settles wording, not minutes: the times of the signals be
 - Why the forms differ: the code had one group per word and left person, tense and mood to the reader [perrin p. 177]; the logs were written up afterwards from memory or the signal slate.
 - Provisional choice for the caption: "England expects that every man will do his duty." It is what the flags said (the Orion's numbers), what the repeating frigates read and logged (the Euryalus, the Naiad), and what Browne of the Victory wrote. Confidence: high.
 
-**W2. The earliest printed form.** The logs and Browne's and Blackwood's letters are of October to December 1805 (printed 1846 and 1900). In print in 1805–1807: the Naval Chronicle vol. XIV (late 1805) was not searched for the wording here (time); Beatty's 1807 narrative has the short form [beatty p. 22]. Not resolved which printed form came first; it does not change the choice in W1. Confidence: medium.
+**W2. Both forms were in print within weeks, the short one more often.** The logs and Browne's and Blackwood's letters are of October to December 1805 (printed 1846 and 1900). The *Naval Chronicle*'s volume for July to December 1805 (published early in 1806) has:
+- the short form as the volume's motto on its title page, "England expects every man will do his duty" [navchron14, title page];
+- the short form in its "Naval Anecdotes", in an account of the battle [navchron14 p. 462];
+- the short form as the words to be inscribed on the Liverpool monument, resolved at a town meeting [navchron14 p. 478];
+- the form with "that" as Fame's words in Cumberland's dramatic sketch for Nelson at Drury Lane [navchron14 p. 500].
+Beatty's 1807 narrative has the short form [beatty p. 22]. So the short form was the public's from the start, the full form the flags' and the repeating frigates'. It does not change the choice in W1. Confidence: high for both forms in print by early 1806.
 
 ### Nelson's first wording
 
@@ -119,7 +124,7 @@ Conventions. This note settles wording, not minutes: the times of the signals be
 - Collingwood's "What would Nelson give to be here!": the same weakness; with or without "Rotheram".
 - Whether the captions use Beatty's "Collingwood is doing well" (a witness chain) instead of, or beside, "See how that noble fellow…".
 - Clarke and M'Arthur (1809) should be read properly (a clean OCR or the page images) for the earliest form of both remarks; the letter-spaced OCR here is not good enough to prove absence.
-- The Naval Chronicle vol. XIV (1805) and XV (1806) should be searched for the earliest printed "England expects".
+- The Naval Chronicle vol. XV (1806) and the 1805 newspapers were not searched (XIV is in W2).
 - Villeneuve's instruction: the page in Desbrière's annexes to confirm, and its date (the instruction itself predates the battle).
 
 ## Not found or not yet researched
@@ -128,7 +133,7 @@ Conventions. This note settles wording, not minutes: the times of the signals be
 - Any period quotation of Collingwood's displeasure at the signal (only reported speech).
 - An 1805 source for "See how that noble fellow…" or "What would Nelson give to be here!".
 - The date of Dibdin's "The Death of Nelson".
-- The earliest printed "England expects" in 1805 newspapers or the Naval Chronicle.
+- The earliest printed "England expects" in 1805 newspapers (the Naval Chronicle XIV is done, W2).
 
 ## Sources
 
@@ -142,6 +147,7 @@ Conventions. This note settles wording, not minutes: the times of the signals be
 - southey2 = Robert Southey, *The Life of Nelson* (1813), vol. II, read in the 1830 printing: about pp. 289–290. https://archive.org/details/lifenelson02soutgoog
 - newbolt = Henry Newbolt, *The Year of Trafalgar*, 1905: Charles Dibdin, "The Death of Nelson", p. 221. https://archive.org/details/yearoftrafalgarb00newbuoft
 - ph-nicolas1 = Paul Harris Nicolas, *Historical Record of the Royal Marine Forces*, 1845, vol. I (the Trafalgar narrative, after James). https://archive.org/details/historicalrecord01nico
+- navchron14 = *The Naval Chronicle*, vol. XIV (July to December 1805): title page; pp. 462, 478, 500. https://archive.org/details/navalchronicleco14londiala
 - clarke-mcarthur2 = J. S. Clarke and J. M'Arthur, *The Life of Admiral Lord Nelson*, 1809, vol. II, pp. 443, 446 (as quoted by Nicolas; the OCR read here is letter-spaced). https://archive.org/details/the-life-of-admiral-lord-nelson-k-b-vol-2
 - robinson = Hercules Robinson, *Sea Drift*, 1858: pp. 205–209. https://archive.org/details/seadrift00robigoog
 - mahan2 = A. T. Mahan, *The Life of Nelson*, 1897. https://archive.org/details/lifenelsonembod01mahagoog

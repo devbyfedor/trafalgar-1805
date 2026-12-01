@@ -276,6 +276,9 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - No source is given. It does not match Perrin's numerals of the 1799 signal book as scene 3 read them: 1 white with a blue cross, 6 blue, white and red horizontal (C20).
 - Like Turner's sketch (V32), it puts red at the top of the hoist. Fraser may have taken it from a centenary reproduction of the signal, or from a different signal book.
 - Low. It is recorded so that part 2 knows a printed source differs from Perrin.
+- **A lead on why depictions differ.** Perrin records that the numeral flags were changed after the signal book was compromised: an Admiralty circular of 4 November 1803 enclosed a painted copy of new numeral flags. The Mediterranean fleet changed its flags' values on 16 January 1804. "These new numeral flags were the ones used at Trafalgar, and, in fact, until the end of 1810" (Perrin pp. 179–180, Plate XIII, last column).
+- So a depiction drawn from the 1799 set, or from a later set, would show other colours for "1" and "6". Fraser's and Turner's red-topped flag should be checked against Perrin's Plate XIII, all columns, which was not seen here (the OCR has no plate).
+- https://archive.org/details/britishflagsthei00perruoft
 
 ### README 5. The Victory's unanswered items
 

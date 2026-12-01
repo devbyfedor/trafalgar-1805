@@ -127,6 +127,7 @@ Avoid:
 - **Atkinson, the master:** square and large, light hair, grey eyes, 5 ft 11 in. **Adair:** broad, rather tall and dark, 5 ft 10 in. **Lieutenant Williams:** middle-sized, small dark eyes, 5 ft 8 in. A midshipman (Robins): young, dark eyes, rather small, good teeth, 5 ft 9 in. The **boatswain:** dark, arched eyebrows, forward chin, sharp look. A seaman Marshall: young, a long tail of hair, round face, broad lips, 5 ft 2 in [tate-d05462]. Useful for the figures in the close-up and its background. **Medium.**
 - **The marines at the guns:** a note reads, as I take it, that a marine stood at each gun, aft, with eight others (the Tate reads it as the gun crews of the lighter upper guns, eight men each); not the poop's marines. **Low.**
 - Turner used these men in his painting (Q19's caveats apply: drawn from their recollection, after the battle).
+- Another page (Tate D05465, seen as an image) notes, as I read it, "Mr Pasco was carried down the G. W. [gangway] by 4 men, wore Boot[s]", beside studies of figures, among them an officer with a sword belt and a marine with white belts [tate-d05465]. Pasco's wound belongs to the close action; the note gives one more piece of dress on that deck (boots for the signal lieutenant). **Low-medium.**
 
 ### What happened there, in order
 
@@ -221,5 +222,6 @@ Avoid:
 - (second pass) **rmg-uni0078** = Royal Museums Greenwich, boat cloak, about 1805, UNI0078 (Hardy among associated names): https://www.rmg.co.uk/collections/objects/rmgc-object-71292
 - (second pass) **rmg-uni0042** = Royal Museums Greenwich, undress coat of a captain of over three years, pattern 1795–1812, UNI0042: https://rmg.co.uk/collections/objects/rmgc-object-71256
 - (second pass) **tate-d05462** = Tate, J. M. W. Turner, *Notes on Officers and Men of the 'Victory' (Inscriptions by Turner)*, 1805, D05462 (Turner Bequest LXXXIX 14), entry by David Blayney Brown, March 2006: https://www.tate.org.uk/art/research-publications/jmw-turner/joseph-mallord-william-turner-notes-on-officers-and-men-of-the-victory-inscriptions-by-r1139257 (image examined at https://media.tate.org.uk/art/images/work/D/D05/D05462_10.jpg; not kept)
+- (second pass) **tate-d05465** = Tate, J. M. W. Turner, page of the "Nelson" sketchbook with figures and a note on Pasco, 1805, D05465 (Turner Bequest LXXXIX 17), examined as the Tate's image https://media.tate.org.uk/art/images/work/D/D05/D05465_10.jpg (not kept); entry reached through https://www.tate.org.uk/art/research-publications/jmw-turner/nelson-sketchbook-r1108732
 - (second pass) **rmg-slr0512** = Royal Museums Greenwich, model of the Victory at her launch (1765), SLR0512 (the double wheel): https://www.rmg.co.uk/collections/objects/rmgc-object-66473
 - (second pass) **desbriere-annexes** p. 204 = the end of Lucas's report (the Victory's damage, the tiller and the wheel): https://archive.org/details/la-campagne-maritime-de-1805

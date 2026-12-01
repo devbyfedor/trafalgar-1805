@@ -1,0 +1,26 @@
+B5's night: the chart's frame at rest at scene 3's places (scripts/dev/fleets-bench.mjs, the layers made at scene 2's end first; screens 4, 6.3, 8.2, 8.8, 9.2, 10.9, 11.5, 14.1, 14.6, 17.2, 12.1, 12.25, 12.675, 13.1, 13.25, 15.3, 15.45, 15.775, 16.1, 16.25; GPU p95 at most 11 ms and CPU p95 at most 5 at every one, the brief's budget at 1280x720 at 1.5); on the production build CA74wj5ZS86QipwYmMqVU of 269fb34 ((source db61e7e0c80c, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/b5-out-again/night.log); 2026-12-01.
+
+--- 1280x720@1.5, bench: exit 0, 0 min 41 s
+build CA74wj5ZS86QipwYmMqVU at http://127.0.0.1:4180; 1280x720 at 1.5; the layers made at scene 2's end before the timing (the atlas written in idle time over 2150 ms)
+    p  warm: GPU med  p95  max | CPU med  p95  max
+ 0.222    3.31  3.82  4.00 |  2.30  2.80  2.80
+ 0.350    4.95  5.50  5.88 |  2.30  2.90  3.00
+ 0.456    3.44  3.66  4.15 |  3.30  4.40  5.20
+ 0.489    3.28  3.61  3.82 |  3.20  3.80  4.50
+ 0.511    3.46  3.72  4.58 |  3.20  4.50  4.70
+ 0.606    3.14  3.70  4.04 |  2.60  3.40  3.90
+ 0.639    2.98  3.45  3.91 |  2.20  2.90  3.20
+ 0.783    3.18  3.54  3.72 |  2.50  3.10  3.40
+ 0.811    3.07  3.59  3.81 |  2.20  3.00  3.20
+ 0.956    3.08  3.41  3.85 |  2.00  2.70  2.90
+ 0.672    3.26  3.63  3.64 |  2.40  2.80  3.50
+ 0.681    3.79  4.10  4.20 |  2.10  2.40  2.60
+ 0.704    4.00  4.74  5.22 |  2.00  2.60  2.70
+ 0.728    3.57  4.00  4.30 |  2.10  2.70  3.10
+ 0.736    3.10  3.47  3.81 |  2.20  2.80  3.40
+ 0.850    3.24  3.94  4.34 |  2.40  3.10  3.90
+ 0.858    3.92  4.24  4.69 |  2.20  3.00  3.40
+ 0.876    4.02  4.34  4.78 |  2.00  2.60  2.90
+ 0.894    3.86  4.27  4.42 |  2.30  3.00  3.40
+ 0.903    3.05  3.48  3.56 |  2.50  3.10  3.50
+fleets-bench: every point within the budget (20 points; GPU p95 at most 11 ms, CPU p95 at most 5)

@@ -1,0 +1,9 @@
+B5's night: scripts/dev/b5-night.mjs --only=bench,sizes --tag=again --sizes=2560x1440@1,3440x1440@1; from 01:31:54 to 02:06:08, 34 min 14 s; exit 1.
+The branch scene3-stage-b at 269fb34; the chain's log in .claude/night/b5-out-again/night.log.
+
+control-main 1280x720@1.5: met (the machine quiet)
+bench 1280x720@1.5: met (0 min 43 s)
+pass 2560x1440@1: met (4 min 60 s; numbers: pass: 5 not met (numbers only at this size))
+pass 3440x1440@1: met (4 min 59 s; numbers: pass: 8 not met (numbers only at this size))
+sizes 2560x1440@1: met (the branch 4 jerks of size, 0 of place, 0 vanished; main at the most 5, 0, 0 (2 of its two passes); late frames, numbers: the branch 33, main 6 and 3)
+sizes 3440x1440@1: NOT MET (the branch 213 jerks of size, 0 of place, 0 vanished; main at the most 65, 0, 0 (2 of its two passes); late frames, numbers: the branch 156, main 65 and 123)

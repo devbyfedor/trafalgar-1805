@@ -122,6 +122,7 @@ Apparent noon at 12.10 UT; equation of time +15.25 min; declination −10.66°. 
 - Pocock, *The Battle of Trafalgar: Beginning of the Action* (about 1808, BHC0548), one of six made for Clarke and M'Arthur's *Life* (1809): a bird's-eye view from the north-east; the page gives no account of smoke or light; Pocock worked from his annotated drawings and sketch plans and was valued for accuracy [rmg-bhc0548]. His pencil sketch "Victory & San Trinidada", inscribed "at 1 o Clock" (PAD8774), has no description [rmg-pad8774].
 - Stanfield, *The Battle of Trafalgar* (1836, United Service Club): it shows about 2.30 p.m.; the 1836 critic praised its truth, nothing on smoke [victorianweb-stanfield].
 - Whitcombe, Luny, Dighton, Chambers: no museum page found that describes their smoke or light.
+- (second pass) Samuel Drummond, *The Battle of Trafalgar* (early 19th century, BHC0550): the museum's page has the Royal Sovereign breaking the line in the background and smoke partly hiding the ships beside the Victory, and calls the picture highly stylised; nothing on the smoke's colour or the light [rmg-bhc0550]. Pocock's pen study of the opening, "viewed from the head of the French squadron" (about 1806–07, PAD8783), the near-final study for the 1809 engraving: the page says nothing of smoke or light [rmg-pad8783]. Still silent.
 - Reading: the paintings can be looked at by A2 as references (kept outside the repository), but their museum texts give no verbal evidence for this note. Confidence: high that the pages are silent.
 
 ## For other groups
@@ -187,5 +188,7 @@ Apparent noon at 12.10 UT; equation of time +15.25 min; declination −10.66°. 
 - victorianweb-turner = Victorian Web, Turner's painting N00480. https://www.victorianweb.org/painting/turner/paintings/37.html
 - rmg-bhc0548 = Royal Museums Greenwich, Pocock, *The Battle of Trafalgar, 21 October 1805: Beginning of the Action*, BHC0548. https://rmg.co.uk/collections/objects/rmgc-object-12040
 - rmg-pad8774 = Royal Museums Greenwich, Pocock, *Trafalgar, 21 Oct 1805. Victory & San Trinidada*, PAD8774. https://www.rmg.co.uk/collections/objects/rmgc-object-112925
+- rmg-bhc0550 = Royal Museums Greenwich, Samuel Drummond, *The Battle of Trafalgar, 21 October 1805*, BHC0550. https://rmg.co.uk/collections/objects/rmgc-object-12042 (second pass)
+- rmg-pad8783 = Royal Museums Greenwich, Nicholas Pocock, *The Battle of Trafalgar, 21 October 1805; the attack viewed from the head of the French squadron of the Combined Fleet*, PAD8783. https://www.rmg.co.uk/collections/objects/rmgc-object-112934 (second pass)
 - victorianweb-stanfield = Victorian Web, Stanfield, *The Battle of Trafalgar* (1836), with the Art-Journal's notice of 1836. https://victorianweb.org/painting/stanfield/paintings/5.html
 - Scene 3's notes: `docs/history-notes.md`, "Weather and light through the morning", "Wind, swell and sea", "The light on the ships and the views"; `docs/research/scene-03/weather-light.md`.

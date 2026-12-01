@@ -249,6 +249,9 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - It quotes the Victory master's log: "Still standing for the enemy's van", which it dates to "the period immediately preceding Collingwood's attack".
 - It calls the van cannonade the one "which Codrington terms a feint of attacking the van" and judges it "much shorter than Dumanoir alleges".
 - RUSI 1913 pp. 1514–1515.
+- **The same log as NRS prints it** (re-read): the p.m. block opens "At 4 minutes past 12, opened our fire on the enemy's van. Light airs and cloudy. Standing towards the enemy's van with all sail set. At 4 minutes past 12, opened our fire on the enemy's van in passing down their line" (NRS II p. 184; the two 12.04 entries are as printed).
+  - So in her own log, after her noon (about 12.25–12.35 fleet on T1's +25 to +35), she was still "standing towards the enemy's van with all sail set", and she first fired on the van "in passing down their line".
+  - It is the Victory's own witness for a course held toward the van after noon, before the turn. It agrees with the committee's quotation, "Still standing for the enemy's van", which may come from a different copy of the master's log.
 
 **EB24. Beatty: she had "approached close to the Enemy's van" by the time she had lost her studding sails and booms (re-read for this item).** "The Victory by this time, having approached close to the Enemy's van, had suffered very severely without firing a single gun ... Her mizen-topmast, and all her studding-sails and their booms, on both sides were shot away" (Beatty p. 28). This describes her place, not her course, but it is a Victory witness putting her near the van, not the centre, before her own fire.
 
@@ -374,6 +377,8 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - **navchron15**: *The Naval Chronicle*, vol. XV (1806), pp. 34–35, the letter from Dover, 16 December 1805, signed R. J. https://archive.org/details/navalchronicleco15londiala
 - **seadrift**: Hercules Robinson, *Sea Drift*, 1858, pp. 206–207. https://archive.org/details/seadrift00robigoog
 - **field1**: Cyril Field, *Britain's Sea Soldiers*, vol. I, 1924 (searched; nothing new). https://archive.org/details/britains-sea-soldiers-royal-marines-vol-1-to-1815
+- **perrin**: W. G. Perrin, *British Flags*, 1922, pp. 179–180 and Plate XIII (the plate not seen). https://archive.org/details/britishflagsthei00perruoft
+- **nicolas7**: N. H. Nicolas, *Dispatches and Letters of Vice Admiral Lord Viscount Nelson*, vol. VII, 1846, pp. 155–156 n. 7 (the Polyphemus log). https://archive.org/details/dispatchesletter07nelsuoft
 - **newbolt**: Henry Newbolt, *The Year of Trafalgar*, 1905, p. 136. https://archive.org/details/yearoftrafalgarb00newbuoft
 - **wharton1884**: Captain W. J. L. Wharton, R.N., *A Short History of H.M.S. Victory*, 1884, p. 40. https://archive.org/details/shorthistoryofhm00wharrich
 - **broadley-hardy**: A. M. Broadley and R. G. Bartelot, *Nelson's Hardy, His Life, Letters and Friends*, 1909 (searched; nothing new). https://archive.org/details/nelsonshardyhisl00broauoft

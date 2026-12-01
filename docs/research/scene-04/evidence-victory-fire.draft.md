@@ -37,13 +37,14 @@ Clock conventions are those of `times-signals.draft.md`: a correction "+N" means
   **Leans:** to a small move to port before the bear-up, as in P4 and D1, at medium-low. That supports V33 and T39 being kept, but gives no degrees or minutes.
 - **4a.17, the flags of No. 16.** Fraser (1913) describes the hoist as an upper flag with three horizontal bars, red, yellow and red, over a flag divided diagonally white and blue, with no source given (EB26). That does not match Perrin's 1 over 6, but like Turner's sketch it puts red at the top. **Leans:** nowhere new. Perrin and scene 3's C20 stay the reasoned reading. Low.
 - **README 5, the Victory:**
-  - When No. 16 was shot away: still not found. Lucas's list of her losses is untimed and covers the whole action (EB27).
-  - Her heading at the break: no figure was found. The committee gives her mean course from 6.46 to noon as E by N, 079° (EB28). The Héros's "starboard tack" for the two leading three-deckers gives a lower bound for the swing, as an inference (EB25).
+  - When No. 16 was shot away: still not found. Lucas's list of her losses is untimed and covers the whole action (EB27). A December 1805 visitor found her main topmast replaced (EB31). Wharton (1884) says No. 16 stayed "until the mast was shot away", untimed (EB21).
+  - Her heading at the break: no figure was found. James has her "steering about east" at the first shot (EB32). The committee gives her mean course from 6.46 to noon as E by N, 079° (EB28). The Héros's "starboard tack" for the two leading three-deckers gives a lower bound for the swing, as an inference (EB25).
+  - **The wheel (new, bears on V22 and Q18).** A visitor aboard in December 1805 wrote that a shot "carried away four spokes from the wheel" and hurt none of the men steering. He adds that tackles were put on the slack tiller ropes at Nelson's order (EB31). This is against James's "knocked to pieces". Medium-low.
   - When her ports were opened: nothing new beyond EB13 and EB14 and the Euryalus letter.
   - Clock times for her damage: the main topgallant hole, the booms and the wheel are tied in the sources only to other events (EB29).
   - Where the mizzen topmast fell: not found in writing.
   - Staysails and headsails at noon: not found.
-  - Studding sails on the foremast only: no second source. Beatty says "on both sides", without naming masts.
+  - Studding sails on the foremast only: no second source. James alone says she had no main booms rigged out (EB32). Beatty says "on both sides", without naming masts.
   - The boats: Beatty gives the quarter boats lowered and towed astern. James has the launch hit on the booms, so the launch stayed aboard (EB30). Whether the towed boats survived: not found.
 
 ## Items
@@ -200,6 +201,10 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - Pasco, as Fraser prints him: "When Lord Nelson's message had been answered by a few ships in the van, he ordered me to make the signal for 'Close Action' and keep it up. Accordingly I hoisted No. 16 at the top-gallant masthead, and there it remained until shot away" (Fraser p. 222; the same text as Nicolas VII p. 150).
 - Fraser's gloss: No. 16 "went up at the Victory's main-top-gallant masthead a little after twelve o'clock; after the enemy had begun firing" (Fraser p. 222). A secondary reading that agrees with T12.
 - Fraser also calls it "the very last signal that Nelson made to the fleet before the battle opened".
+- Wharton (1884, new; a naval officer's compiled history of the ship): after "England expects", "at 11.40" by his reckoning, No. 16 "was hoisted at the main, and there remained until the mast was shot away" (Wharton p. 40).
+  - Her mainmast stood all day; the mizzen mast fell at 5. So Wharton's "mast" can only be the main topgallant mast or the topmast (my reading). He gives no time and no source.
+  - On the same page he has the Victory pass under the Bucentaure's stern "not having as yet fired a single shot" (for 4a.6, following Beatty).
+  - A secondary source, low.
 - The other logs (re-read): Orion "At 15 minutes past [noon], the general signal to engage more closely", before the Royal Sovereign broke at 35 past (NRS II p. 278). Agamemnon "At noon ... The action commenced. Answered general signal No. 16" (NRS II p. 300). Africa, No. 16 to the Africa at 12 and general at 12.15 (NRS II p. 298). Ajax answered No. 16 at 12.18, then "32 past 12, general signal No. 16; the Victory commenced her fire on the enemy" (NRS II p. 286). The Ajax's second No. 16 may be a repeat or a second hoist. Conqueror 12.25, Minotaur 12.50 (NRS II pp. 258, 275).
 
 **Where it leans.** Every timed log that also has No. 63 puts No. 16 after it: the Defiance, Agamemnon, Ajax and Conqueror. Most put it after or with the first allied fire. Pasco's "answered by a few ships in the van" is compatible with that if the answers took some minutes. The evidence leans to beat 2, about 12.05–12.15, as T12 has it. Medium.
@@ -341,4 +346,5 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - **navchron15**: *The Naval Chronicle*, vol. XV (1806), pp. 34–35, the letter from Dover, 16 December 1805, signed R. J. https://archive.org/details/navalchronicleco15londiala
 - **seadrift**: Hercules Robinson, *Sea Drift*, 1858, pp. 206–207. https://archive.org/details/seadrift00robigoog
 - **field1**: Cyril Field, *Britain's Sea Soldiers*, vol. I, 1924 (searched; nothing new). https://archive.org/details/britains-sea-soldiers-royal-marines-vol-1-to-1815
+- **wharton1884**: Captain W. J. L. Wharton, R.N., *A Short History of H.M.S. Victory*, 1884, p. 40. https://archive.org/details/shorthistoryofhm00wharrich
 - **broadley-hardy**: A. M. Broadley and R. G. Bartelot, *Nelson's Hardy, His Life, Letters and Friends*, 1909 (searched; nothing new). https://archive.org/details/nelsonshardyhisl00broauoft

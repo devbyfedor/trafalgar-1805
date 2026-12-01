@@ -144,10 +144,11 @@ Beatty's 1807 narrative has the short form [beatty p. 22]. So the short form was
 - Collingwood's "What would Nelson give to be here!": the same weakness; with or without "Rotheram".
 - Whether the captions use Beatty's "Collingwood is doing well" (a witness chain) instead of, or beside, "See how that noble fellow…".
 - Clarke and M'Arthur: the 1810 one-volume edition was read and lacks both remarks; the 1809 quarto (vol. II) was only searched in a poor OCR, so their absence there is assumed from the 1810 text, not proven.
-- The Naval Chronicle vol. XV (1806) and the 1805 newspapers were not searched (XIV is in W2).
+- The Naval Chronicle vol. XV (1806) and the 1805 newspapers were not searched (XIV is in W2). (second pass: vol. XV searched; it holds the 1806 forms of both remarks, W11, and the Bellerophon letter, W12–W13. The newspapers of 1805 were not searched, apart from the Gibraltar Chronicle of 2 November 1805 as the Naval Chronicle XIV reprints it, which has neither remark.)
+- (second pass) The "noble fellow" remark now has an 1806 print, still no named witness (W11): part 2 to rule whether that is enough for a quoted caption.
 - Villeneuve's instruction: the page in Desbrière's annexes to confirm, and its date (the instruction itself predates the battle). (second pass: p. 122 confirmed by its running head; Decrès's quotation p. 125 by the page sequence; issued at Cadiz before sailing, W10.)
 - (second pass) The 1806 forms of both remarks (W11) against Southey's 1813 forms: which the captions use. Proposed: the 1806 forms, as the earliest. The three 1806 prints are one source; the newspaper behind them, if any, was not found.
-- (second pass) Cheering at "England expects": the Bellerophon's officer (1805) against Robinson of the Euryalus (1858), who calls it a legend (W12). Nothing for a caption.
+- (second pass) Cheering at "England expects": the Bellerophon's officer (1805) against Robinson of the Euryalus (1858), who calls it a legend (W12). Nothing for a caption. Since then three more ships' papers and a memoir (the Neptune's log, the Britannia's journal, Walker's manuscript letter, Ellis of the Ajax) support cheering in the ships of the line.
 
 ## Not found or not yet researched
 
@@ -156,6 +157,8 @@ Beatty's 1807 narrative has the short form [beatty p. 22]. So the short form was
 - An 1805 source for "See how that noble fellow…" or "What would Nelson give to be here!". (second pass: both are in print in 1806 in an earlier form, W11; the newspaper of 1805 that may lie behind the 1806 prints was not found, and no witness is named.)
 - The date of Dibdin's "The Death of Nelson".
 - The earliest printed "England expects" in 1805 newspapers (the Naval Chronicle XIV is done, W2).
+- (second pass) The London or Portsmouth paper of late 1805 behind the 1806 "Look at that noble fellow" (a web search for the exact words found nothing).
+- (second pass) Clarke and M'Arthur's 1809 quarto: still not read in a clean text.
 
 ## Sources
 

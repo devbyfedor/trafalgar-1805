@@ -61,6 +61,33 @@ These agree with S20 and S22: within half an hour of the first fire the smoke at
 
 **ED17. No period colour word for distant smoke found in the texts read.** The battle accounts call it "thick" (Collingwood, Harvey), "dense" (Montañés: "denso humo"), a "cloud" (Falconer, Guillemard), "masses" and "many-piled wreaths" (Hunter at Acre, 1840, ED4). The only colour word found near a gun is "lurid" for the flash in smoke (ED4). Searched for "white smoke", "grey smoke", "blue smoke", "black smoke", "sulphurous" across every local text; none in a battle context.
 
+### 5. The swell's height and period on 21 October 1805, and the sea's colour (README 5, the weather and the light; S6, S6a; scene 3's C11–C13)
+
+**ED18. The British logs' weather words at and after noon, exactly (no figures in any).** From the logs as NRS prints them (each ship's own day, p.m. = the afternoon of the 21st by the sea day):
+- Euryalus, a.m.: "Light winds and hazy with a great swell from the westward"; at noon, "light winds and a great swell from the westward" [nrs2 pp. 149–150].
+- Royal Sovereign, p.m.: first and middle parts light winds "inclinable to calm", latter part fresh breezes and squally, "with a heavy swell from the westward" [nrs2 p. 202].
+- Belleisle, a.m. (when two cables from the Royal Sovereign): "Light airs with a heavy swell"; p.m.: "Light airs and hazy with a heavy swell" [nrs2 p. 238].
+- Prince, a.m.: "Light winds and a swell"; p.m.: "Light airs and westerly swell" [nrs2 pp. 228–229].
+- Spartiate, p.m.: light winds from the westward, "with a swell from that quarter" [nrs2 p. 249].
+- Bellerophon (both journals printed): 4 a.m., light airs "inclinable to calm, with a heavy swell from the westward"; p.m., "Light breezes, with a swell from the westward" [nrs2 pp. 272–273].
+- Colossus, p.m.: "Light winds and hazy weather" (no swell word) [nrs2 p. 265].
+"Great" and "heavy" are the logs' only grades. No scale for the sea existed in 1805 (Beaufort's wind scale was begun in his own journal in January 1806; sea-state scales came a century later), so the words cannot be turned into feet. Direction: every British log that gives one says west.
+
+**ED19. The French and Spanish words: "la mer (très) houleuse", "la grosse houle", from the west or the south-west; and its effect on gunnery.** From Desbrière's annexes (the reports written in late 1805):
+- Villeneuve's report: the wind very light from the west, "la mer très houleuse" [desbriere p. 129].
+- The report of the army's major-general (Contamine, in the Bucentaure): calm, "la mer houleuse du S.-O.", the ships handling with difficulty [desbriere p. 134]; and "the swell took our ships on the beam, made them roll a great deal and made our shots uncertain", while the constant calm kept them from manoeuvring [desbriere pp. 134–135]. This is the period statement that bears on the scene's fire: the allied ships rolled on the beam swell as they fired at the approaching columns.
+- Dumanoir's report: at dawn the wind west, almost calm, "la mer houleuse"; "le calme et la grosse houle" prevented the order (to form line) being carried out [desbriere p. 147].
+- The frigate Rhin's journal: 4 to 8 a.m., light wind from WNW, fine, "la mer houleuse de S.-O."; 4 to 6 p.m., light wind WNW, cloudy, "grosse houle du S.-O." [desbriere pp. 207–209].
+- The Aigle (report of Lieutenant Asmus Classen): the winds very light from WSW, "la mer houleuse de cette direction", fairly fine [desbriere p. 324, the OCR's running head; part 2 to check the page].
+- Desbrière's own summary of the French journals: in all of them the wind was very light and "la houle de l'Ouest très forte" [desbriere p. 290].
+Where the evidence leans on direction: the British say west; the French say west (Villeneuve's "Ouest" wind, Desbrière's summary) or south-west (Contamine, the Rhin) or WSW (the Aigle). Scene 3's "about WSW true" (C11) sits between them once the British magnetic "westward" is corrected by about 21° (west magnetic is about WSW true). Height and period: none of the eleven ships' texts read gives either.
+
+**ED20. Wheeler's reconstruction from the logs (Investigaciones Geográficas 14, 1995): light airs and calms under anticyclonic weather for three weeks before; the British making little more than two knots; a growing westerly swell that announced the coming gale, noted by Lucas of the Redoutable as early as the night of the 20th and in most British logs a little later; the gale most probably reaching the fleets near noon on the 22nd and lasting with lulls to the 29th, winds between west and SSW; a cut-off low ("gota fría") the most likely cause.** Dennis Wheeler, "El tiempo durante la batalla de Trafalgar (octubre 1805)", *Investigaciones Geográficas* 14 (1995), pp. 175–189, read in full (open access), pp. 178–181. He quotes a 19th-century pilot's description of the local south-westerly gales (vendavales): at the start the wind blows from the south for six or eight hours, "but at the same time the sea is from the west" (p. 181): the period pattern of a westerly swell running ahead of a southerly wind, as on the 21st. He gives no swell height or period. His English papers (Weather 40, 1985, pp. 338–346; J. Meteorology 23, 1998, pp. 257–263; Climatic Change 48, 2001) were not read (paywalled or not online). [wheeler1995 pp. 178–181]
+
+**ED21. Paul Harris Nicolas (Belleisle, 1829): at daylight "a light air from the N.W. with a heavy swell"; at 3.30, dismasted, "a mere hulk ... rolling with the swell".** [bijou1829 pp. 66, 72]. Adds a witness to the logs; no height.
+
+**ED22. The sea's colour that day: no period description found.** Searched the British logs (NRS II), Nicolas 1829, Robinson, Fraser, the Collingwood memoir, the Naval Chronicle XIV and XV, Desbrière, Ferrer de Couto, Newbolt, for blue, green, azure, glassy, smooth, "bleu", "azul" near the sea: nothing for the 21st. The nearest are the weather words: "hazy" (Euryalus, Belleisle, Colossus, and scene 3's list), and the Montañés's "horizontes calimosos" (scene 3). S6a's optics stand unopposed.
+
 ## Not found
 
 (in progress)

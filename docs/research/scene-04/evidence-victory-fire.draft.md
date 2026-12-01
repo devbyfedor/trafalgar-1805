@@ -147,10 +147,17 @@ The British logs that name a source of fire name the van, or the van and centre 
 - The two texts do not agree. The Robinson memory is the weaker for the Victory's own lids.
 - A gun fired before the break, other than one in a lidless port, needs its lid up. So if part 2 accepts EB13 and EB14 (fire after the turn), the larboard forward lids were up from the turn, not only at the break. This is my inference.
 
+**EB15b. On one clock, her own records give 16 minutes between her opening fire and falling on board; a modern reading takes it that way (re-read and new).**
+- The source is the Victory's log as NRS prints it: "At 4 minutes past 12, opened our fire on the enemy's van in passing down their line. At 20 minutes past 12, in attempting to pass through the enemy's line, fell on board of the 10th and 11th ships of the enemy's line" (NRS II p. 184).
+- Beatty's 12.04, "she opened her fire, from both sides of her decks", is followed by his 12.20 for the tiller ropes and running on board the Redoutable (Beatty pp. 28–29).
+- On one clock (Nelson's watch, T1) the interval is 16 minutes, free of any offset.
+- Newbolt (*The Year of Trafalgar*, 1905, p. 136, new to the drafts) reads it so: "Her counterstroke was long delayed ... Sixteen minutes after opening fire she passed under the Bucentaure's stern". Secondary, but it shows the log can be read as 16 minutes of her own fire before the break.
+- The log's "in passing down their line" fits the committee's "passed down the line ... after his turn to starboard" (EB14) better than a run toward the van. This is my reading of the phrase. Part 2 should weigh it against Beatty's "without firing a single gun" on the same page (p. 28), which comes just before his own 12.04.
+
 **Where it leans.** Three readings remain:
 - Silence to the break, except one accidental gun: Beatty, the Minotaur, Barclay, the Prince, the Defiance, the Euryalus letter.
 - Fire on the van while passing: the Victory's own log ("opened our larboard guns at the enemy's van"), Desbrière, T39.
-- Fire after the bear-up on the ships ahead of the Bucentaure, then the break: the committee, the Héros, the Téméraire, the Conqueror.
+- Fire after the bear-up on the ships ahead of the Bucentaure, then the break: the committee, the Héros, the Téméraire, the Conqueror, and her own log's 16 minutes "in passing down their line" (EB15b).
 
 The new witnesses (Barclay, the Héros) sit on the first and third readings, not on the second. The evidence leans away from a long exchange with the van by the Victory herself. Between silence and a short spell of fire after the bear-up it is balanced. Low-medium.
 
@@ -346,5 +353,6 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - **navchron15**: *The Naval Chronicle*, vol. XV (1806), pp. 34–35, the letter from Dover, 16 December 1805, signed R. J. https://archive.org/details/navalchronicleco15londiala
 - **seadrift**: Hercules Robinson, *Sea Drift*, 1858, pp. 206–207. https://archive.org/details/seadrift00robigoog
 - **field1**: Cyril Field, *Britain's Sea Soldiers*, vol. I, 1924 (searched; nothing new). https://archive.org/details/britains-sea-soldiers-royal-marines-vol-1-to-1815
+- **newbolt**: Henry Newbolt, *The Year of Trafalgar*, 1905, p. 136. https://archive.org/details/yearoftrafalgarb00newbuoft
 - **wharton1884**: Captain W. J. L. Wharton, R.N., *A Short History of H.M.S. Victory*, 1884, p. 40. https://archive.org/details/shorthistoryofhm00wharrich
 - **broadley-hardy**: A. M. Broadley and R. G. Bartelot, *Nelson's Hardy, His Life, Letters and Friends*, 1909 (searched; nothing new). https://archive.org/details/nelsonshardyhisl00broauoft

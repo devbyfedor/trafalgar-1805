@@ -1,0 +1,4 @@
+B5's night: scripts/dev/b5-night.mjs --only=look --no-control --tag=again; from 04:05:51 to 04:17:47, 11 min 56 s; exit 0.
+The branch scene3-stage-b at f5e0507; the chain's log in .claude/night/b5-out-again/night.log.
+
+look the four sizes: met (77 points held to main's own spread, 0 where a branch take is outside it; 2 takes held as stray pixels (at most 4 px in all); 7 points of the last stretch (p over 0.92) not held, 3 of them outside (numbers); 77 points held to main's own spread, 0 where a branch take is outside it; 15 takes held as stray pixels (at most 4 px in all); 7 points of the last stretch (p over 0.92) not held, 1 of them outside (numbers))

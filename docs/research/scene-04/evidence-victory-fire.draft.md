@@ -62,9 +62,18 @@ Clock conventions are those of `times-signals.draft.md`: a correction "+N" means
 
 **EB2. The Polyphemus entry that James quotes names the enemy's van as the first to fire on the Victory (re-read).**
 - James quotes the log of the Polyphemus: "About 20 m. past 12, Victory fired upon by the enemy's van, which was returned with a few of her foremost guns on the starboard side" (James III p. 398).
-- That log is not the master's log NRS prints (README 5). Fraser (1913) quotes another entry from "the log of the Polyphemus": "At 12.15 the Victory made the general telegraphic signal" "England expects", answered by three cheers and returned by the Dreadnought on her starboard beam (Fraser, *The Sailors Whom Nelson Led*, p. 228).
-- If both entries come from the same lost log (my inference; neither author names the log's keeper), it puts "England expects" only five minutes before the fire on the Victory. Its minutes are compressed or on an unfixable clock. "England expects" was at about 11.45–11.50 fleet (T5–T7), and the fire on the Victory at about 12.10–12.25 (T4).
-- So the Polyphemus's evidence is in its words ("the enemy's van"), not its minutes. She was in the lee column, far to the south.
+- The log itself is not the master's log NRS prints. Nicolas prints it as a footnote to James's passage: "Log of H. M. Ship Polyphemus, from the morning of Monday the 21st, to Noon on Tuesday the 22nd of October 1805" (Nicolas VII pp. 155–156 n. 7). Cluster A's evidence file found it independently and treats it in full (evidence-hour.draft.md EA25, EA26).
+- Re-read here, in its forenoon block, in this order:
+  - England expects, answered with three cheers and returned by the Dreadnought;
+  - the Royal Sovereign breaking the line;
+  - the enemy's centre firing on the Tonnant, the Belleisle and the Bellerophon;
+  - "about 20 before 12 observed the Victory fired upon by the Enemy's van, which was returned with a few of her foremost guns on the starboard side";
+  - "the Enemy shortly after shot away her mizenmast, when the Victory opened a heavy fire, which was joined by the Temeraire";
+  - "lost sight of the Commander-in-Chief owing to the smoke";
+  - "At noon the Dreadnought hailed us".
+- Nicolas's text has "20 before 12", where James's quotation has "20 m. past 12". The clock is discussed in EA26.
+- Fraser (1913) quotes the same log's cheering sentence with a time Nicolas's text does not give: "At 12.15 the Victory made the general telegraphic signal ..." (Fraser p. 228). That is a third variant of this log's minutes, so its minutes are not usable. Its words and its order are.
+- For this item: a lee-column witness names "the Enemy's van" as firing upon the Victory. For 4a.6 and 4a.7 see EB16a.
 
 **EB3. The Euryalus's log, which repeated the signals from the Victory's larboard quarter, names the van and the centre together (re-read).**
 - "At 12.21, the van and centre of the enemy's line opened a heavy fire upon the Victory and the ships she was leading into action" (NRS II p. 150). With the Euryalus's −10 that is 12.11 fleet, but T4 shows her afternoon minutes are schematic.
@@ -174,6 +183,15 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - Spartiate: "12.59. H.M.S. Victory ... commenced firing at a ship ahead of her, she then bearing down on a Spanish four-decker, Santisima Trinidad, and a French two-decker, with an admiral's flag at the fore ... 1.5. The Victory lost her mizen topmast" (NRS II pp. 249–250). No correction is used.
 - The Spartiate's entry is the one log that says, before the topmast, where the Victory was heading: "bearing down on" the Trinidad and an admiral's two-decker, firing at "a ship ahead of her". That fits EB13 and EB14 (fire at ships ahead before the break).
 - Note for 4a.15: the OCR reads "an admiral's flag at the fore". James's footnote quotes the same entry as "admiral's flags at the main" (James III p. 397n).
+
+**EB16a. The Polyphemus log in Nicolas gives an order for her guns and the topmast (re-read from Nicolas VII pp. 155–156 n. 7; see EB2 and cluster A's EA25–EA26).**
+- The sequence is:
+  - the van fires on her;
+  - "a few of her foremost guns on the starboard side" reply;
+  - "the Enemy shortly after shot away her mizenmast" (her mizzen mast stood until 5 p.m., so this can only be the topmast);
+  - "when the Victory opened a heavy fire, which was joined by the Temeraire".
+- For 4a.7: the topmast falls between her first few starboard guns and her heavy fire, which the Téméraire joined. That agrees with the Minotaur (EB8: before she had fired a shot, counting the few starboard guns as nothing) and with the Revenge's "breaking the enemy's van" (EB16). It puts the topmast just before her main fire, that is, just before the bear-up or the break.
+- For 4a.6: "a few" guns forward to starboard, not one, and not called an accident. Her "heavy fire" follows the topmast and is joined by the Téméraire. That is the Téméraire's own "Victory opened her fire" and helm aport (EB11).
 
 **EB17. On the order, James and Beatty re-read; nothing new.**
 - James III p. 398: "Just as she had got within about 500 yards of the larboard-beam of the Bucentaure the Victory's mizen-topmast was shot away about two-thirds up. A shot also struck and knocked to pieces the wheel ... Scarcely had two minutes elapsed before a double-headed shot killed eight marines on the poop ... Presently a shot ... struck the fore-brace bits", then Hardy's buckle.

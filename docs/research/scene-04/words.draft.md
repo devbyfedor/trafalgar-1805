@@ -1,6 +1,6 @@
 # Words for the captions
 
-Scene 4 research, session 84 (1 December 2026), A1 part 1, group (d). Status: draft, not yet checked (the independent check and the rulings are A1 part 2).
+Scene 4 research, session 84 (1 December 2026), A1 part 1, group (d). Status: draft, not yet checked (the independent check and the rulings are A1 part 2). A second researcher made a completeness pass in the same session: every claim or note it added is marked "(second pass)"; where it disagrees with a first-pass claim it says "disputed (second pass)" and leaves the claim standing for part 2 to rule.
 
 Conventions. This note settles wording, not minutes: the times of the signals belong to group (a) (`times-signals.draft.md`). Where a time is given it is the source's own clock, with fleet time beside it by scene 3's offsets (history-notes, "Clocks and the date line"; `research/scene-03/signals.md` C1): the Victory's clock 25–35 minutes slow at noon, the Euryalus about 10 minutes fast, a log's own offset taken from the time it gives for the enemy's first fire against fleet time's 12.05. Quotations are short phrases from public-domain period texts (1805–1858, and Nicolas 1846), given only because the exact words are the evidence; everything else is paraphrase. "Earliest" means the earliest form found in print or in a log, not the date the words were spoken. The source keys are listed at the end; every page is a printed page from the OCR's running heads.
 

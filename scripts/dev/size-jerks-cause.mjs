@@ -58,7 +58,12 @@ const log = (l) => {
 // The branch's tools, copied before main is checked out (main's tree has
 // its own, older ones). They find the site's source two folders up, so the
 // copy stands at the same depth as scripts/dev: .claude/<out>-tools.
-for (const f of ["pass-measure.mjs", "pass-judge.mjs", "served.mjs"])
+for (const f of [
+  "pass-measure.mjs",
+  "pass-judge.mjs",
+  "served.mjs",
+  "build-stamp.mjs",
+])
   copyFileSync(join(import.meta.dirname, f), join(TOOLS, f));
 const git = (...a) => spawnSync("git", a, { cwd: root, encoding: "utf8" });
 const head = () => git("rev-parse", "--short", "HEAD").stdout.trim();

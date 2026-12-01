@@ -1,5 +1,6 @@
 // The index of the ships (stage B, B3), opened by its word (the running
-// head, the one way left by the owner's answer 1 of B3 part 2), at the four sizes (development only, not part of the site or
+// head, the one way left by the owner's answer 1 of B3 part 2), at the four
+// sizes (development only, not part of the site or
 // the tests):
 //   node scripts/dev/index-check.mjs
 // Needs a server with the production build (BASE, http://127.0.0.1:4180);
@@ -13,9 +14,15 @@
 //   at its middle), and the index opens;
 // - its leaf lies whole within the frame (the stage's own width, which a
 //   classic scroll bar narrows), its rows within it, no name on two lines;
-//   its box does not meet the caption card's (the date line and the caption,
-//   with any caption that runs below the card's box) nor the chapter
-//   marker's;
+//   its box does not meet the chapter marker's;
+// - each name a target at least 24 px tall, the rows at least 24 px apart
+//   (before publication, the owner's order of 1 December 2026), and "Close"
+//   24 px tall or 12 px from every name (WCAG 2.5.8's spacing);
+// - where its box meets the caption card's (the date line and the caption,
+//   with any caption that runs below the card's box), the caption and the
+//   date line are gone while it is open (their strength at most 0.01), with
+//   scene 2's scrims under them; where it does not, the caption stays as it
+//   was; closed, the caption is back as it was;
 // - it lists the 60 ships of the line in the data module's order, each her
 //   module's very name (`shiplist/entries.ts`, bundled here);
 // - the keyboard's focus is in it;
@@ -64,6 +71,8 @@ const OTHERS = [
   [15.7, ["duguay-trouin", "mont-blanc", "defence"]],
 ];
 const CLOSERS = ["Close", "Escape", "sea", "wheel"];
+/** A name's row and target at the least, CSS px (`ShipIndexLeaf.tsx`, ROW_PX). */
+const ROW_PX = 24;
 
 // The index's entries as the site makes them.
 const bundled = await build({
@@ -96,6 +105,20 @@ const fail = (line) => {
   failed++;
   console.log(`  FAILED: ${line}`);
 };
+
+/** The caption and the date line's strength (the card's inner box with its ancestors). */
+function captionStrength(page) {
+  return page.evaluate(() => {
+    let o = 1;
+    for (
+      let a = document.querySelector("#fleets [data-el=card-inner]");
+      a;
+      a = a.parentElement
+    )
+      o *= Number(getComputedStyle(a).opacity);
+    return o;
+  });
+}
 
 async function toScreen(page, screen) {
   await page.evaluate((q) => window.__fleets.jump(q), screen / FLEETS_LENGTH);
@@ -212,11 +235,59 @@ function measure(page) {
     }
     const em = Number.parseFloat(getComputedStyle(leaf).fontSize);
     const names = [...leaf.querySelectorAll("[data-el=ship-index-name]")];
-    // A name on two lines: its button taller than a line and a half.
+    // A name on two lines: its button taller than a line and a half (of
+    // its row's own height, at least 24 px since the rows were opened).
     const wrapped = names
-      .filter((b) => b.getBoundingClientRect().height > 1.6 * em)
+      .filter(
+        (b) =>
+          b.getBoundingClientRect().height >
+          1.6 * Number.parseFloat(getComputedStyle(b).lineHeight),
+      )
       .map((b) => b.textContent);
+    // Each name a target: its button's height, and the rows' pitch (the
+    // distance from one name's top to the next's in the same column).
+    const heights = names.map((b) => b.getBoundingClientRect().height);
+    const shortest = names.reduce(
+      (best, b, i) =>
+        heights[i] < best.h ? { h: heights[i], name: b.textContent } : best,
+      { h: Number.POSITIVE_INFINITY, name: "" },
+    );
+    let pitch = Number.POSITIVE_INFINITY;
+    for (let i = 1; i < names.length; i++) {
+      const a = names[i - 1].getBoundingClientRect();
+      const b = names[i].getBoundingClientRect();
+      if (Math.abs(a.left - b.left) < 1 && b.top > a.top)
+        pitch = Math.min(pitch, b.top - a.top);
+    }
+    // "Close", the leaf's other target: its height, and its room (from its
+    // middle to the nearest name's box; WCAG 2.5.8's spacing asks 12 px).
+    const closeEl = leaf.querySelector("[data-el=ship-index-close]");
+    const c2 = closeEl.getBoundingClientRect();
+    const cx = c2.left + c2.width / 2;
+    const cy = c2.top + c2.height / 2;
+    let closeRoom = Number.POSITIVE_INFINITY;
+    for (const b of names) {
+      const r = b.getBoundingClientRect();
+      const dx = Math.max(r.left - cx, 0, cx - r.right);
+      const dy = Math.max(r.top - cy, 0, cy - r.bottom);
+      closeRoom = Math.min(closeRoom, Math.hypot(dx, dy));
+    }
+    // The caption and the date line (the card's inner box), and scene 2's
+    // scrims under them: their strength now.
+    const inner = document.querySelector("#fleets [data-el=card-inner]");
+    const scrims = [
+      ...document.querySelectorAll(
+        "[data-scene=road] [data-el=scrim], [data-scene=road] [data-el=scrim-deep]",
+      ),
+    ].map((s) => getComputedStyle(s).filter);
     return {
+      captionStrength: strength(inner),
+      innerOpacity: getComputedStyle(inner).opacity,
+      scrims,
+      shortest,
+      pitch,
+      closeH: c2.height,
+      closeRoom,
       frame: [W, H],
       leaf: box(l),
       caption,
@@ -416,17 +487,25 @@ for (const variant of variants) {
     let opened = 0;
     let lowest = Number.POSITIVE_INFINITY;
     let room = Number.POSITIVE_INFINITY;
+    let gone = 0;
+    let shortest = Number.POSITIVE_INFINITY;
+    let pitch = Number.POSITIVE_INFINITY;
+    let closeH = 0;
+    let closeRoom = Number.POSITIVE_INFINITY;
     let leafH = 0;
     let leafW = 0;
     for (const screen of SCREENS[variant]) {
       await toScreen(page, screen);
       const y0 = await page.evaluate(() => window.scrollY);
+      const captionBefore = await captionStrength(page);
       const problem = await openIndex(page);
       if (problem) {
         fail(`screen ${screen}: ${problem}`);
         continue;
       }
       opened++;
+      // (The caption's own fade, as long as the leaf's.)
+      await page.waitForTimeout(300);
       const m = await measure(page);
       const [W, H] = m.frame;
       const [l, t, r, b] = m.leaf;
@@ -438,10 +517,41 @@ for (const variant of variants) {
       if (m.cut) problems.push(`${m.cut} of its rows beyond its box`);
       if (m.wrapped.length)
         problems.push(`names on two lines: ${m.wrapped.join(", ")}`);
-      if (meets(m.leaf, m.caption))
+      // Each name a target at least ROW_PX tall, its rows that far apart
+      // (before publication, the owner's order of 1 December 2026).
+      if (!(m.shortest.h >= ROW_PX - 0.01))
         problems.push(
-          `the leaf meets the caption card ${m.caption.map((v) => v.toFixed(0)).join(",")}`,
+          `a name ${m.shortest.h.toFixed(2)} px tall (${m.shortest.name}), under ${ROW_PX}`,
         );
+      if (!(m.pitch >= ROW_PX - 0.01))
+        problems.push(`names ${m.pitch.toFixed(2)} px apart, under ${ROW_PX}`);
+      if (!(m.closeH >= ROW_PX - 0.01 || m.closeRoom >= ROW_PX / 2))
+        problems.push(
+          `"Close" ${m.closeH.toFixed(1)} px tall with ${m.closeRoom.toFixed(1)} px to the nearest name`,
+        );
+      shortest = Math.min(shortest, m.shortest.h);
+      pitch = Math.min(pitch, m.pitch);
+      closeH = m.closeH;
+      closeRoom = Math.min(closeRoom, m.closeRoom);
+      // The leaf on the caption's card: the caption and the date line gone
+      // while it is open, with scene 2's scrims under them, as for a card;
+      // clear of it: the caption as it was.
+      const onCaption = meets(m.leaf, m.caption);
+      if (onCaption) {
+        gone++;
+        if (!(m.captionStrength <= 0.01))
+          problems.push(
+            `the leaf meets the caption card ${m.caption.map((v) => v.toFixed(0)).join(",")} and the caption shows at ${m.captionStrength.toFixed(3)}`,
+          );
+        if (m.scrims.some((f) => f !== "opacity(0)"))
+          problems.push(`scene 2's scrims under it: ${m.scrims.join(", ")}`);
+      } else {
+        lowest = Math.min(lowest, m.caption[1] - b);
+        if (Math.abs(m.captionStrength - captionBefore) > 0.01)
+          problems.push(
+            `the leaf clear of the caption, which went from ${captionBefore.toFixed(3)} to ${m.captionStrength.toFixed(3)}`,
+          );
+      }
       if (meets(m.leaf, m.chapter))
         problems.push("the leaf meets the chapter marker");
       const ids = m.names.map(([id]) => id).join(",");
@@ -454,7 +564,6 @@ for (const variant of variants) {
       if (m.role !== "dialog" || !m.label)
         problems.push("not a labelled dialog");
       if (m.lists !== 3) problems.push(`${m.lists} lists, not 3`);
-      lowest = Math.min(lowest, m.caption[1] - b);
       room = Math.min(room, l - m.chapter[2]);
       leafH = Math.max(leafH, b - t);
       leafW = Math.max(leafW, r - l);
@@ -466,10 +575,16 @@ for (const variant of variants) {
       const y1 = await page.evaluate(() => window.scrollY);
       if (Math.abs(y1 - y0) > 0.5)
         problems.push(`the scroll moved from ${y0} to ${y1} (${how})`);
+      // The caption back as it was.
+      const captionAfter = await captionStrength(page);
+      if (Math.abs(captionAfter - captionBefore) > 0.01)
+        problems.push(
+          `the caption at ${captionAfter.toFixed(3)} after the index closed, ${captionBefore.toFixed(3)} before`,
+        );
       if (problems.length) fail(`screen ${screen}: ${problems.join("; ")}`);
       else
         console.log(
-          `  screen ${screen}: opened by a click on its word; the leaf ${m.leaf.map((v) => v.toFixed(0)).join(",")} in the frame ${W}x${H}, ${(m.caption[1] - b).toFixed(0)} px above the caption, ${(l - m.chapter[2]).toFixed(0)} px right of the chapter marker; 60 names in order; closed by ${how}, the scroll where it was`,
+          `  screen ${screen}: opened by a click on its word; the leaf ${m.leaf.map((v) => v.toFixed(0)).join(",")} in the frame ${W}x${H}, ${onCaption ? `on the caption's card ${m.caption.map((v) => v.toFixed(0)).join(",")}: the caption and the date line gone (${m.captionStrength.toFixed(3)}), scene 2's scrims ${[...new Set(m.scrims)].join(", ")}` : `${(m.caption[1] - b).toFixed(0)} px above the caption, which stays (${m.captionStrength.toFixed(3)})`}, ${(l - m.chapter[2]).toFixed(0)} px right of the chapter marker; names ${m.shortest.h.toFixed(2)} px tall at the least, ${m.pitch.toFixed(2)} px apart; "Close" ${m.closeH.toFixed(1)} px tall, ${m.closeRoom.toFixed(1)} px from the nearest name; 60 names in order; closed by ${how}, the scroll where it was, the caption back (${captionAfter.toFixed(3)})`,
         );
     }
     // Nowhere else.
@@ -491,7 +606,7 @@ for (const variant of variants) {
       }
     }
     console.log(
-      `  ${variant} ${w}x${h}: opened at ${opened} of ${SCREENS[variant].length} screens; the leaf ${leafW.toFixed(0)} x ${leafH.toFixed(0)} px (${((leafH / h) * 100).toFixed(1)} % of the frame's height); at least ${lowest.toFixed(0)} px above the caption and ${room.toFixed(0)} px right of the chapter marker; no opening word at ${OUTSIDE[variant].join(", ")}`,
+      `  ${variant} ${w}x${h}: opened at ${opened} of ${SCREENS[variant].length} screens; the leaf ${leafW.toFixed(0)} x ${leafH.toFixed(0)} px (${((leafH / h) * 100).toFixed(1)} % of the frame's height); ${gone ? `on the caption's card at ${gone} (the caption and the date line gone while open)` : ""}${gone && Number.isFinite(lowest) ? ", " : ""}${Number.isFinite(lowest) ? `at least ${lowest.toFixed(0)} px above the caption at ${SCREENS[variant].length - gone}` : ""}; ${room.toFixed(0)} px right of the chapter marker; the names ${shortest.toFixed(2)} px tall at the least, ${pitch.toFixed(2)} px apart; "Close" ${closeH.toFixed(1)} px tall, ${closeRoom.toFixed(1)} px from the nearest name; no opening word at ${OUTSIDE[variant].join(", ")}`,
     );
     // Cards by their names.
     const names =

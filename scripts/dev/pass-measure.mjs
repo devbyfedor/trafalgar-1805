@@ -147,6 +147,19 @@ const LATE_MS = 25;
 const MIN_SCROLLED = Number(process.env.MIN_SCROLLED ?? 0.97);
 const JERK_PLACE = 0.1;
 const JERK_SIZE = 0.05;
+// The cause of a jerk of size (session 81, the owner's order of 1 December
+// 2026: the jerks at 3440x1440). A count beside the condition, not a
+// condition: the jerk above is reckoned a frame on a frame, and a drawing
+// that grows evenly by the clock steps unevenly by the frame wherever the
+// frames themselves come unevenly (a frame's tick late and the next on the
+// beat again). So each jerk is also told by the ships' record's own time of
+// each frame: whether the two intervals about it differ by more than
+// UNEVEN_MS, what the same step is reckoned by the clock (the change of the
+// ratio's rate between the two intervals, times one even frame), and
+// whether a step of the chart's quality ladder fell within RUNG_MS of it.
+const EVEN_MS = 1000 / 60;
+const UNEVEN_MS = 4;
+const RUNG_MS = 100;
 /** Twice the handover's end (58 device px): from here a drawing is to be her own size. */
 const NEAR_PX = 116;
 /** ALLOW_NO_CELL=1: drawings refused for want of a cell are counted, not a failure (a larger screen). */
@@ -238,6 +251,10 @@ function frameRecorder() {
       cpu: Number.NaN,
       gpu: Number.NaN,
       win: afterDraw(i) ? 1 : 0,
+      // The chart's quality rung as its last frame drew (session 81: whether
+      // a jerk of size falls with a step of the ladder); -1 where the page
+      // has no scene 3 hooks.
+      q: window.__fleets?.stats?.quality ?? -1,
     });
     lastTs = ts;
     channel.port2.postMessage(i);
@@ -535,7 +552,15 @@ async function stopFrames() {
   const within = (e) => e.start >= rec.t0 && e.start <= rec.t1;
   return {
     // (With each frame's time and the page's scroll then: `screenAtOf`.)
-    frames: rec.frames.map((f) => [f.dt, f.cpu, f.gpu, f.start, f.y, f.win]),
+    frames: rec.frames.map((f) => [
+      f.dt,
+      f.cpu,
+      f.gpu,
+      f.start,
+      f.y,
+      f.win,
+      f.q,
+    ]),
     longTasks: rec.longTasks.filter(within),
     loafs: rec.loafs.filter(within),
   };
@@ -842,6 +867,19 @@ function analyse(rec, dpr, at0 = null) {
   let handOut = 0;
   let jerks = 0;
   let sizeJerks = 0;
+  // The jerks of size by the frames' own clock (`EVEN_MS`): those at an
+  // uneven pair of intervals, those within `RUNG_MS` of a step of the
+  // quality ladder, the count reckoned by the clock, and the frames off the
+  // even beat; and where the jerks fall, by half a screen.
+  const tOf = (k) => data[k * stride];
+  let sizeJerksUneven = 0;
+  let sizeJerksAtRung = 0;
+  let sizeJerksByClock = 0;
+  let maxSizeByClock = 0;
+  let unevenFrames = 0;
+  for (let k = 1; k < frames; k++)
+    if (Math.abs(tOf(k) - tOf(k - 1) - EVEN_MS) > UNEVEN_MS) unevenFrames++;
+  const jerkScreens = new Map();
   let maxMove = 0;
   let maxSize = 0;
   // How far a drawing wholly in is drawn under her own size once she is
@@ -975,6 +1013,22 @@ function analyse(rec, dpr, at0 = null) {
         maxSize = Math.max(maxSize, size);
         if (move > JERK_PLACE) jerks++;
         if (size > JERK_SIZE) sizeJerks++;
+        const dtA = tOf(k) - tOf(k - 1);
+        const dtB = tOf(k + 1) - tOf(k);
+        const byClock =
+          dtA > 0.5 && dtB > 0.5
+            ? Math.abs((r(k + 1) - r(k)) / dtB - (r(k) - r(k - 1)) / dtA) *
+              EVEN_MS
+            : Number.NaN;
+        if (byClock > JERK_SIZE) sizeJerksByClock++;
+        if (byClock > maxSizeByClock) maxSizeByClock = byClock;
+        if (size > JERK_SIZE) {
+          if (Math.abs(dtB - dtA) > UNEVEN_MS) sizeJerksUneven++;
+          if (at0?.rungs?.some((c) => Math.abs(c.t - tOf(k)) <= RUNG_MS))
+            sizeJerksAtRung++;
+          const bin = Math.floor(screenOf(k) * 2) / 2;
+          jerkScreens.set(bin, (jerkScreens.get(bin) ?? 0) + 1);
+        }
         // The size's jerks themselves, for mending them, and the three
         // largest steps whether jerks or not: her drawn truck and her own
         // (device px), the step in px, the ratio's logarithm over the three
@@ -990,6 +1044,12 @@ function analyse(rec, dpr, at0 = null) {
             truck: Math.round(h),
             own: Math.round(at(k, i, 7)),
             px: Number((size * h).toFixed(1)),
+            // The two intervals about the frame by the record's own clock,
+            // ms, and the step reckoned by the clock.
+            dt: [Number(dtA.toFixed(1)), Number(dtB.toFixed(1))],
+            byClock: Number.isFinite(byClock)
+              ? Number(byClock.toFixed(3))
+              : null,
             r: [r(k - 1), r(k), r(k + 1)].map((v) => Number(v.toFixed(3))),
             glyph: [at(k - 1, i, 0), at(k, i, 0), at(k + 1, i, 0)].map((v) =>
               Number(v.toFixed(2)),
@@ -1028,6 +1088,12 @@ function analyse(rec, dpr, at0 = null) {
     handOut,
     jerks,
     sizeJerks,
+    sizeJerksUneven,
+    sizeJerksAtRung,
+    sizeJerksByClock,
+    maxSizeByClock,
+    unevenFrames,
+    sizeJerkScreens: [...jerkScreens.entries()].sort((a, b) => a[0] - b[0]),
     maxMove,
     maxSize,
     nearLeast,
@@ -1108,6 +1174,17 @@ if (MODES.has("scroll")) {
           );
           await finish(1);
         }
+        // HIDE (session 81, an A/B of stage B's layers; a comma list): the
+        // ships' names ("names"), the plan's names ("plan-names") or its ink
+        // ("plan-ink") out of the frame for the pass. A build without the
+        // hook (main's) is left as it is.
+        if (process.env.HIDE)
+          await page.evaluate((list) => {
+            const f = window.__fleets;
+            if (list.includes("names")) f?.hideShipNames?.(true);
+            if (list.includes("plan-names")) f?.hidePlanNames?.(true);
+            if (list.includes("plan-ink")) f?.hidePlanInk?.(true);
+          }, process.env.HIDE.split(","));
         doing = "waiting for the drawings to settle at the pass's start";
         await settle(page);
         await page.mouse.move(W / 2, H / 2);
@@ -1156,9 +1233,24 @@ if (MODES.has("scroll")) {
           ...(window.__pass.sprites ?? {}),
         }));
         doing = "reckoning the pass";
+        // The steps of the chart's quality ladder in the pass (the page's
+        // frames carry the rung the chart's last frame drew at).
+        const rungs = [];
+        for (let i = 1; i < run.frames.length; i++) {
+          const q0 = run.frames[i - 1][6];
+          const q1 = run.frames[i][6];
+          if (q0 >= 0 && q1 >= 0 && q0 !== q1)
+            rungs.push({
+              t: run.frames[i][3],
+              screen: screenAtOf(run, y00, vh)(run.frames[i][3]),
+              from: q0,
+              to: q1,
+            });
+        }
         const a2 = analyse(ships, dpr, {
           ids: shipIds,
           screenAt: screenAtOf(run, y00, vh),
+          rungs,
         });
         const paths = MORNING ? pathJerks(ships) : null;
         const gained = (key) => (sp[key] ?? 0) - (sp0[key] ?? 0);
@@ -1186,6 +1278,14 @@ if (MODES.has("scroll")) {
           gpuTimer: gpu,
           ...frameStats(run),
           ships: a2,
+          rungs,
+          rungAtStart: run.frames[0]?.[6] ?? -1,
+          rungAtEnd: run.frames.at(-1)?.[6] ?? -1,
+          // The page's ticks off the even beat (the intervals the late
+          // frames are counted by).
+          unevenTicks: run.frames.filter(
+            (f) => Math.abs(f[0] - EVEN_MS) > UNEVEN_MS,
+          ).length,
           paths,
           // In this pass, and since the page loaded.
           pass,
@@ -1239,6 +1339,12 @@ if (MODES.has("scroll")) {
           console.log(
             `     a late frame: ${l.dt.toFixed(1)} ms at screen ${l.screen.toFixed(2)}, the frame before it main thread ${f2(l.mainBefore)} ms, GPU ${f2(l.gpuBefore)} ms; the layer in the frames about it (ms from the late frame's start: layer ms, upload ms, waiting+drawn, atlas bytes, writes): ${l.near.map((x) => `${x.ms.toFixed(0)}: ${x.layerMs.toFixed(1)}, ${x.uploadMs.toFixed(1)}, ${x.queued}+${x.inFlight}, ${x.bytes}, ${x.writes}`).join("; ")}`,
           );
+        console.log(
+          `     the jerks of size by the frames' own clock: ${a2.sizeJerksUneven} of ${a2.sizeJerks} at a pair of intervals differing by over ${UNEVEN_MS} ms; reckoned by the clock (the change of the ratio's rate, times one even frame) ${a2.sizeJerksByClock} over ${JERK_SIZE} (the largest ${a2.maxSizeByClock.toFixed(3)}); frames off the even beat by over ${UNEVEN_MS} ms: ${a2.unevenFrames} of ${a2.frames} by the ships' record's clock, ${row.unevenTicks} of ${row.frames} by the page's ticks; the jerks by half a screen: ${a2.sizeJerkScreens.map(([s, c]) => `${s}: ${c}`).join(", ") || "none"}`,
+        );
+        console.log(
+          `     the chart's quality rung: ${row.rungAtStart} at the pass's start, ${row.rungAtEnd} at its end; its steps: ${rungs.map((c) => `${c.from} to ${c.to} at screen ${c.screen.toFixed(2)}`).join(", ") || "none"}; jerks of size within ${RUNG_MS} ms of a step: ${a2.sizeJerksAtRung} of ${a2.sizeJerks}`,
+        );
         if (paths)
           console.log(
             `     the paths by these frames: a ship's step over the sea is at most ${paths.step.toFixed(1)} m a frame and changes by at most ${paths.move.toFixed(2)} m in a frame (${paths.moveShip}), of which the path's own bend, the scroll's changes of speed taken out, ${paths.ownMove.toFixed(2)} m (${(paths.ownMove / 60).toFixed(3)} of a hull's length; ${paths.ownMoveShip}); her turn is at most ${paths.spin.toFixed(1)} deg a frame and changes by at most ${paths.turn.toFixed(2)} deg in a frame (${paths.turnShip}), the path's own ${paths.ownTurn.toFixed(2)} deg (${paths.ownTurnShip})`,

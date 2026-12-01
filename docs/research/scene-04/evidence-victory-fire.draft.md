@@ -72,7 +72,7 @@ Clock conventions are those of `times-signals.draft.md`: a correction "+N" means
 **EB4. The Dreadnought's log joins the Victory and the van in one entry (re-read).** "At 12.45, the enemy commenced with the Victory [and?] the van", as the OCR reads it; one word is probably lost between "Victory" and "the van" (NRS II p. 235). On the Dreadnought's −5 that is 12.40 fleet: late, probably the general broadsides (T4). The Dreadnought was in the lee column.
 
 **EB5. Troude (1867), a French naval historian not used by any draft, gives the Bucentaure and the ships near her, 20 minutes after the rear opened on the Royal Sovereign (new).**
-- "Vingt minutes après que l'arrière-garde eut commencé à canonner le Royal Sovereign, le vaisseau amiral français et les autres placés près de lui ouvrirent leur feu sur le Victory" (Troude, *Batailles navales de la France* III, at the paragraph beginning "Tandis que les choses se passaient ainsi").
+- "Vingt minutes après que l'arrière-garde eut commencé à canonner le Royal Sovereign, le vaisseau amiral français et les autres placés près de lui ouvrirent leur feu sur le Victory" (Troude, *Batailles navales de la France* III, p. 377).
 - As an interval from the first allied gun (12.05 fleet), that is about 12.25 fleet, with no clock involved.
 - Troude wrote after James and Desbrière's sources were in the French archives. He names no witness and is probably not independent of James. In the same passage he wrongly has the Victory lose her mizzen mast and fore topmast as she fell on board the Redoutable (EB18), so his weight is low.
 - https://archive.org/details/bataillesnavale03trougoog
@@ -107,7 +107,7 @@ The British logs that name a source of fire name the van, or the van and centre 
 - "About ¼ before 1, Lord Nelson, after having sustained a most galling fire in running down, opened both sides of the Victory on the headmost ships of their centre division. He was close followed up by the Téméraire, Neptune, Conqueror, Leviathan and this ship, and pushed through their line about the 14th from the van" (NRS II pp. 213–214, Lieutenant John Barclay's journal).
 - The Britannia's correction is −10 to 0, which gives 12.35–12.45 fleet.
 - For Barclay, "running down" was the time under fire, and her opening "both sides" was the break. That is the same as Beatty's "at four minutes past twelve o'clock she opened her fire, from both sides of her decks" (Beatty p. 28), and Beatty goes straight on to Hardy saying they could not pass through without running on board.
-- https://archive.org/details/logsofgreatseaf02jack/page/n231
+-
 
 **EB10. Two more logs join her first fire to the break in one entry (re-read, read here for wording).**
 - The Prince: "At 12.20, Victory commenced action, and broke enemy's line, and fell on board the enemy" (NRS II p. 229). The correction is −5 to 0, which gives 12.15–12.20 fleet; that is early (T4).
@@ -175,7 +175,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 
 **EB18. Two retellings add nothing usable.**
 - Fraser (1913): "At six hundred yards off the Victory's mizen topmast was shot away, and soon after that her steering-wheel was smashed", then the foremast shot through, Scott, the splinter (pp. 229–230). The distance differs from James's 500 yards to the Bucentaure's beam, and the order differs from James's (Scott first). No source is given.
-- Troude III: as the Redoutable forced her to come to port earlier than intended, the Victory, "perdant subitement son erre, et démâté de son mât d'artimon et de son petit mât de hune", fell on board the Redoutable. That is wrong: her mizzen mast fell at 5 p.m. (V28). Lucas's list (EB27) is probably his source. Not usable for the minute.
+- Troude III p. 390: as the Redoutable forced her to come to port earlier than intended, the Victory, "perdant subitement son erre, et démâté de son mât d'artimon et de son petit mât de hune", fell on board the Redoutable. That is wrong: her mizzen mast fell at 5 p.m. (V28). Lucas's list (EB27) is probably his source. Not usable for the minute.
 
 **Where it leans.**
 - Every log that times the topmast puts it close to the break. The Revenge's "breaking" and the Conqueror's "in close action" say so in words.
@@ -189,7 +189,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - The editor's footnote: "This evidently should be 12.33."
 - With −10 to −5: "England expects" at 11.50–11.55, No. 63 at 12.05–12.10, the Royal Sovereign at 12.15–12.20, and No. 16 answered at 12.23–12.28 fleet.
 - So the Defiance answered No. 16, 18 minutes after No. 63. The Defiance was near the tail of the lee column, so her answer may lag the hoist.
-- https://archive.org/details/logsofgreatseaf02jack/page/n271
+-
 
 **EB20. The Prince's forenoon entry puts an answered "close action" signal before "England expects" (new as an exception).**
 - "At 8 o'clock, set main topmast steering sails and all sail. Steering down for the enemy, which had formed the line to receive us. Answered signal for close action. Steering down between the lines with all sail set. At noon ... Answered telegraph signal, 'England expects every man will do his duty'" (NRS II pp. 228–229).
@@ -211,7 +211,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - "Wore round" is odd for a ship running free. It probably means her final turn under the Bucentaure's stern (my reading).
 - The log is the Orion's, so it is Codrington's ship but not his pen. He was her captain, and the master's log may share his view.
 - The same entry, earlier: "At 15 minutes past [noon], the general signal to engage more closely. The Victory made the Leviathan's signal to lead the van, and the Mars to lead the lee line" (NRS II p. 278).
-- https://archive.org/details/logsofgreatseaf02jack/page/n297
+-
 
 **EB23. The 1913 committee, citing the logs of the Victory and the Orion, says she bore a little to port before bearing up (re-read).**
 - "Nelson, it is clear, bore a little to port, and then bore up to starboard". Its footnote: "See the Logs of the 'Victory' and the 'Orion', App. I., pp. 40, 63" (the committee's own appendix, not online).
@@ -267,10 +267,10 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - No log names the wheel.
 
 **EB30. The boats: lowered and towed; the launch stayed on the booms and was hit there (re-read).**
-- Beatty: "The boats on the quarters of the ship, being found in the way of the guns, were now lowered down, and towed astern" (Beatty p. 18, just after the order sending men to quarters).
+- Beatty: "The boats on the quarters of the ship, being found in the way of the guns, were now lowered down, and towed astern" (Beatty p. 20, just after the order sending men to quarters).
 - James: a shot "that had come through a thickness of four hammocks near the larboard chess-tree, and had carried away a part of the larboard-quarter of the launch as she lay on the booms, struck the fore-brace bits" (James III p. 398).
 - So the launch, the largest boat, stayed in the waist on the booms, not towed. The towed boats were the quarter boats.
-- Whether the towed boats survived: not found. The Victory's log for 22–24 October as NRS prints it (pp. 185–186) and Hardy's journal extracts (NRS II pp. 195–196) were searched for "boat", "cutter", "barge" and "launch", with no hit.
+- Whether the towed boats survived: not found. The Victory's log as NRS prints it (21 October only, pp. 183–187, with the casualty list) and Hardy's journal extracts for the following days (NRS II pp. 192–193) were searched for "boat", "cutter", "barge" and "launch", with no hit.
 
 ## Not found
 

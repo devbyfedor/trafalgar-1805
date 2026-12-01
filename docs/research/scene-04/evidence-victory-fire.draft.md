@@ -35,7 +35,7 @@ Clock conventions are those of `times-signals.draft.md`: a correction "+N" means
 - **4a.16, the move to port.**
   - The Orion's own master's log (1805, not Codrington's later note) records the feint on the van and the hauling to starboard (EB22).
   - The 1913 committee, citing the logs of the Victory and the Orion, says Nelson "bore a little to port, and then bore up to starboard". It quotes the Victory's master's log, "Still standing for the enemy's van", for the period just before Collingwood's attack (EB23).
-  - The Victory's log as NRS prints it has, in its p.m. block, "Standing towards the enemy's van with all sail set" just before her 12.04 fire "in passing down their line" (EB23). That is after her noon, about 12.25–12.35 fleet.
+  - The Victory's own log, in both printings, has "Still standing for the Enemy's van" after 8 a.m. It ends the forenoon with "standing towards the Enemy's van with all sails set", the remark for the hour to her noon, about 12.25–12.35 fleet. Then comes her first fire "in passing down their line" (EB23).
   - Beatty says she had "approached close to the Enemy's van" when she had lost her studding sails (EB24).
   - The Héros saw the two leading three-deckers slowly take the starboard tack while the rest of their group kept the larboard tack toward the van. This is evidence for the swing to starboard, not by itself for a move to port (EB25).
 
@@ -254,9 +254,12 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - It quotes the Victory master's log: "Still standing for the enemy's van", which it dates to "the period immediately preceding Collingwood's attack".
 - It calls the van cannonade the one "which Codrington terms a feint of attacking the van" and judges it "much shorter than Dumanoir alleges".
 - RUSI 1913 pp. 1514–1515.
-- **The same log as NRS prints it** (re-read): the p.m. block opens "At 4 minutes past 12, opened our fire on the enemy's van. Light airs and cloudy. Standing towards the enemy's van with all sail set. At 4 minutes past 12, opened our fire on the enemy's van in passing down their line" (NRS II p. 184; the two 12.04 entries are as printed).
-  - So in her own log, after her noon (about 12.25–12.35 fleet on T1's +25 to +35), she was still "standing towards the enemy's van with all sail set", and she first fired on the van "in passing down their line".
-  - It is the Victory's own witness for a course held toward the van after noon, before the turn. It agrees with the committee's quotation, "Still standing for the enemy's van", which may come from a different copy of the master's log.
+- **The same log, both printings re-read.**
+  - Nicolas prints the whole log (Nicolas VII p. 153n). After the 8 a.m. entry: "Still standing for the Enemy's van — the Royal Sovereign and her Line of Battle steering for the centre of the Enemy's Line — the Enemy's Line extending about N.N.E. and S.S.W." This is the committee's quotation.
+  - The forenoon block then ends: "at 11.50 the Enemy began firing upon us, and 12.4 opened our larboard guns at the Enemy's van. Light airs and cloudy — standing towards the Enemy's van with all sails set. P.M. At 12.4 opened our fire on the Enemy's van."
+  - The NRS printing has the same remarks without the "P.M." break, and with "in passing down their line" (NRS II p. 184).
+  - So in her own log, "standing towards the Enemy's van with all sails set" is the remark for the last forenoon hour, up to her noon, which is about 12.25–12.35 fleet on T1's +25 to +35. Her first fire on the van then came "in passing down their line".
+  - It is the Victory's own witness, twice in the forenoon, for a course toward the van, not the centre, until about the first fire on her. It does not say whether that course was 080° or a turn to port from it.
 
 **EB24. Beatty: she had "approached close to the Enemy's van" by the time she had lost her studding sails and booms (re-read for this item).** "The Victory by this time, having approached close to the Enemy's van, had suffered very severely without firing a single gun ... Her mizen-topmast, and all her studding-sails and their booms, on both sides were shot away" (Beatty p. 28). This describes her place, not her course, but it is a Victory witness putting her near the van, not the centre, before her own fire.
 
@@ -299,7 +302,10 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
   - Then "en moins de dix minutes ce même vaisseau fut démâté de son mât d'artimon, de son petit mât de hune et de son grand mât de perroquet". After that she persisted in trying to cut the line ahead of the Redoutable, and only then fell on board.
   - So Lucas is the one source that times the main topgallant mast, and with it No. 16. He puts it within ten minutes of the Redoutable's first shot, before the falling on board, as an interval on his own clock.
   - Lucas is partial: the damage is credited to his own fire. The British accounts of the approach name only the mizzen topmast (V27, which already weighs this). The Dover letter's replaced main topmast (EB31) shows the main top hamper went at some time, not when.
-  - Leans: unresolved. Lucas alone for "before the break", against British silence. Low.
+  - Against Lucas, from her own log (re-read, Nicolas VII p. 153n): after 5 p.m., "struck topgallant-masts, got up runners and tackles to secure lower masts". On the 22nd she "struck the foretopmast for a fish for the foremast" (V27 already cites both). Topgallant masts still aloft to be struck that evening means her main topgallant mast probably stood through the action.
+    - If so, No. 16 came down with its halyards or as torn flags, not with the mast. Pasco's "there it remained until shot away" fits that.
+    - Wharton's "until the mast was shot away" (EB21) does not.
+  - Leans: unresolved. Lucas alone for "before the break", against British silence. Her own log suggests the mast stood. Low.
 - Pasco's "until shot away" is unchanged.
 
 **EB28. Her heading: the committee's mean course and the Héros's tack.**

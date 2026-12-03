@@ -2,18 +2,18 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of evidence-victory-fire.draft.md.
 
-Status: complete for every item's main source. A few side citations and page numbers were not re-opened; they are listed under Other problems. Verdicts: 35 confirmed, 1 corrected, 0 disputed, 0 unverifiable, 0 not reached; 10 missing items.
+Status: complete for every item's main source. A few page numbers were not re-checked, and Magendie and Perrin's plate image were not opened; they are listed under Other problems. Verdicts: 34 confirmed, 2 corrected, 0 disputed, 0 unverifiable, 0 not reached; 10 missing items.
 
 Method. Read from session 84's archive.org OCR, round each hit, with my own searches:
 - NRS II (logsofgreatseaf02jack): the editor's note on the frigates' times pp. 141–142; the Euryalus pp. 150–151; the Victory's log p. 184; Barclay's journal (Britannia) pp. 213–214; the Téméraire (F. Price, master) p. 219; the Prince pp. 228–229; the Neptune (Fremantle's log) pp. 231–232; the Dreadnought p. 235; the Belleisle p. 238; the Revenge p. 241; the Spartiate (F. Whitney, master) pp. 249–250; the Defiance pp. 253–254; the Conqueror p. 258; the Defence p. 262; the Minotaur p. 275; the Orion (Cass Halliday, master) pp. 278–279; the Ajax p. 286; the Polyphemus (R. Louthear, master) pp. 292–293; the Agamemnon p. 300; the Phoebe (J. Burton, master) pp. 306–307.
 - Nicolas VII: the Victory's log pp. 153–154 n.; the Polyphemus log pp. 155–156 n. 7; Nicolas's note on the logs' times p. 158 n.; the Spartiate's log with its watch note p. 168; the Neptune's log p. 186 n. 7; p. 244 n. 8.
-- James III (1902): pp. 397, 398, 399, 445. Beatty (1807 text): pp. 20, 26–29, 33–34.
+- James III (1902): pp. 397, 398, 399, 445. Beatty (1807 text): pp. 20, 24–29, 33–34. Pasco's words at Nicolas VII p. 150. The Africa, NRS II p. 298. The Revenge's entry is Captain Moorsom's journal (NRS II p. 241), as the draft says. Perrin's text on the 1804 numerals (words read; the plate image not seen). Scene 3's `signals.md` C20 for the plate's reading.
 - Desbrière, annexes: the Héros (Conor) p. 168; Lucas's narrative and his list of the Victory's damage (words read; the OCR has lost the page numbers there, so the draft's pp. 199–200 and 204 were not re-checked).
 - RUSI Journal 1913, pp. 1514–1515.
-- Words only (pages not re-checked): Troude III; Fraser 1913; Wharton 1884; Newbolt 1905; *Sea Drift*; the Euryalus letter in *Naval Chronicle* XIV. Read on the page: *Naval Chronicle* XV pp. 34–35.
+- Words only (pages not re-checked): Troude III; Fraser 1913; Wharton 1884; Newbolt 1905; *Sea Drift*. Read with their pages: the Euryalus letter, *Naval Chronicle* XIV p. 468; the Dover letter, *Naval Chronicle* XV pp. 34–35.
 - A web search for any other first-hand account of the wheel found nothing.
 - OCR: every quoted minute was legible except two. The Dreadnought's lost word is as the draft says. Barclay's "¼ before 1" is printed "\ before i"; his other quarters use the same glyph.
-- Not opened: Perrin pp. 179–180 and Plate XIII; Pasco at Nicolas VII p. 150; the Africa p. 298; Beatty p. 25; Magendie.
+- Not opened: Perrin's Plate XIII as an image (scene 3 read it); Magendie.
 
 ## Verdicts
 
@@ -40,7 +40,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 **EB7. The Bucentaure.** Confirmed as to the facts.
 - Fraser's 800 yards, his four shots, the pause and the "topsails" are as quoted.
 - Lucas (desbriere-annexes, his narrative): at "11 h. 3/4" the enemy group heading for "notre corps de bataille" came within range, and the Bucentaure and "son matelot d'avant" (the Trinidad) began to fire on the Victory. Their shots fell short ("tombaient à l'eau").
-- The draft's lean, and README 4a.5's, that the Bucentaure "is still James's alone", does not follow. Lucas was an eyewitness astern of the Bucentaure, writing in 1805–1806, and could not have read James (1823). His short-falling shots match James's first shot, which "fell short". His clock is unusable, but his order (the Bucentaure and the Trinidad first, then his own gun) is evidence. See 4a.5.
+- The draft's lean, and README 4a.5's, that the Bucentaure "is still James's alone", does not follow. Lucas was an eyewitness astern of the Bucentaure, and his report to the minister was written long before James's history first appeared (1822–24). His short-falling shots match James's first shot, which "fell short". His clock is unusable, but his order (the Bucentaure and the Trinidad first, then his own gun) is evidence. See 4a.5.
 
 **EB8. The Minotaur.** Confirmed [nrs2 p. 275]: "At 1.5, the Victory's mizen topmast shot away by a Spanish three-decker, she not having fired a shot." I agree that "she" is the Victory. On her own clock the Royal Sovereign "commenced action" at 12.18, so the topmast falls 47 minutes after it. Beatty's words are confirmed [beatty pp. 27–28].
 
@@ -94,8 +94,8 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 
 **EB21. Pasco, Fraser, Wharton and the logs.** Confirmed.
 - Fraser's gloss and Wharton's words are as quoted: No. 16 "was hoisted at the main, and there remained until the mast was shot away".
-- The logs are as quoted: the Orion p. 278, the Agamemnon p. 300, the Ajax p. 286, the Conqueror p. 258, the Minotaur p. 275.
-- Not re-read: Pasco at Nicolas VII p. 150, and the Africa p. 298.
+- The logs are as quoted: the Orion p. 278, the Agamemnon p. 300, the Ajax p. 286, the Conqueror p. 258, the Minotaur p. 275. The Africa has No. 16 to herself at 12 and general at 12.15 (p. 298).
+- Pasco's words are as Fraser prints them: when the message "had been answered by a few Ships in the Van", No. 16 went up "at the top-gallant mast-head, and there it remained until shot away" [nicolas7 p. 150].
 - Two better-timed records are missing: the Phoebe and the Euryalus (Missing 1, 2).
 
 **EB22. The Orion's feint.** Confirmed [nrs2 pp. 278–279; Cass Halliday, master].
@@ -114,13 +114,15 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - The Héros has all the British ships with "les bonnettes hautes et basses" (upper and lower studding sails), without sides [desbriere-annexes p. 168].
 - James's "with studding-sails set on both sides" at the first shot is now re-read, and it stands [james3 p. 397] (EB32).
 
-**EB26. Fraser's flags.** Confirmed as to Fraser's words. Perrin pp. 179–180 and Plate XIII were not opened in this check.
+**EB26. Fraser's flags.** Corrected. Fraser's words are as quoted, and so is Perrin's text: the Mediterranean flags were changed in value on 16 January 1804, "and these new numeral flags were the ones used at Trafalgar" [perrin pp. 179–180, words read; Plate XIII not seen]. Two corrections:
+- The draft calls C20 "Perrin's numerals of the 1799 signal book as scene 3 read them". It is not. Scene 3 read Plate XIII's column "1803–1810" from the page image, that is, the 1804 values, the ones used at Trafalgar (`research/scene-03/signals.md` C20). So the "lead" in EB26 (check other columns) was already done for the right column.
+- Against that column, Fraser's lower flag, "diagonally divided white and blue", is numeral 0. His upper flag, "red, yellow, red" in bars, is numeral 5 (yellow, red, yellow) with the colours reversed. So his hoist is not No. 16 in the set used at Trafalgar; it reads more like a garbled 5 over 0. It is evidence of an error, not of a different No. 16.
 
 **EB27. When No. 16 came down.** Confirmed: Lucas's narrative and damage list [desbriere-annexes, words], and her own log's "struck topgallant-masts, got up runners and tackles to secure lower masts" [nicolas7 p. 153 n.]. Lucas's ten-minute list begins with her "mât d'artimon", which stood until 5 p.m. That error lowers the rest of the list. The lean is unchanged.
 
 **EB28. Her heading.** Confirmed [rusi1913 p. 1514]: "E. by N.", 078.75°.
 
-**EB29. Times for the damage.** Confirmed as inference. An addition: James ties three things to the moment of Hardy's remark, just before the break [james3 p. 399]:
+**EB29. Times for the damage.** Confirmed as inference. Beatty's hole is as cited: the ships "lying immediately ahead of her and across her bows" fired single guns to find the range, "eight or nine" of them, until a shot went through her "main-top-gallant-sail"; then their broadsides opened [beatty pp. 24–25]. An addition: James ties three things to the moment of Hardy's remark, just before the break [james3 p. 399]:
 - the foremast booms, all shot off close to the yardarm;
 - the riddled sails, "especially on the foremast";
 - the "almost new foresail", with "from 80 to 100 yards of it stripped from the yard".
@@ -143,6 +145,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - The draft and the README misread the evidence when they call the Bucentaure "James's alone". Lucas is an eyewitness who wrote before James.
 - The British logs' "van" comes from lee-column or frigate views (the Polyphemus copy, the Dreadnought, the Euryalus's "van and centre"). From there, everything north of the Santa Ana is "the van" (the draft's own note in EB16). So these logs do not exclude the Bucentaure.
 - The van's own officers confirm long-range fire between the van and the head of the northern column (EB6), without claiming to have been first.
+- Beatty names no ship: the ranging guns came from "their ships lying immediately ahead of her and across her bows", "eight or nine" of them [beatty pp. 24–25]. That is the centre's head and the van together, which fits this lean.
 - A small point, my geometry: while she stood toward the van, the centre's head lay on her starboard bow and the van on her larboard. The Polyphemus copy's reply "on the starboard side" then fits fire from the centre's head (low).
 
 **4a.6 Her own fire before the break.** Lean, in plain words: no broadside before the break, but a few guns at two moments.
@@ -201,7 +204,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
   - From her starboard quarter, both sides show, the larboard ones beyond the far edges.
   - With James's "no booms rigged out upon her mainmast", these are fore studding sails only: the lower, the topmast and the topgallant.
 
-**4a.17 The flags of No. 16.** Lean unchanged: Perrin and scene 3's C20 stay the reasoned reading. Fraser's flags have no source. Low. Perrin's lead (pp. 179–180) was not checked here.
+**4a.17 The flags of No. 16.** Lean: 1 over 6 in the 1804 set (Perrin's 1803–1810 column, scene 3's C20): white with a blue cross, over blue, white and red. Medium, firmer than the draft's lean. Nicolas's note confirms the upper flag ("the uppermost flag (No. 1) was white with a blue cross", nicolas7 151n, in C20). Fraser's hoist is not a second reading: it matches a reversed 5 over 0 in the same set (EB26). The draft and the README's third-pass line misdescribe C20 as the 1799 set. Turner's red-topped sketch stays unexplained, and is low either way.
 
 **README 5, the Victory's items.**
 - **When No. 16 was shot away:** not found. Lucas's ten minutes rest on a list that begins with an error (EB27). Her own log strikes topgallant masts that evening. Low.
@@ -240,7 +243,8 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - **EB11, the Téméraire's offset.** On T2's +5 to +15, the fire on her column begins at 12.23–12.33 fleet. That is later than README 4a.3's lean of 12.15–12.20 for the first shots at the Victory. If 4a.3 holds, her offset is about 0, and by her log the Victory opens about 12.22–12.27 fleet. Part 2 should apply one or the other, not both.
 - **EB13–EB14:** the committee's identification of the Héros's two three-deckers (the Victory and the Téméraire) fits neither the Héros's own cut points nor the committee's own placing of the Téméraire to starboard.
 - **EB2 with EA26, the Polyphemus copy's clock.** EA26's +55 is arithmetic on the copy's "At noon", which may be the forenoon block's boundary rather than a reading. Treat the copy's minutes as unusable, as EB2 already says.
-- **Not opened in this check:** the draft cites these, and I confirm only their words where I saw them. Perrin pp. 179–180 and Plate XIII; Pasco at Nicolas VII p. 150; the Africa p. 298; Beatty p. 25; Magendie. The page numbers of Troude, Fraser, Wharton, Newbolt, *Sea Drift* and Desbrière's Lucas were not re-checked.
+- **EB26 and README 4a.17:** C20 is misdescribed as the 1799 set; it is Perrin's 1803–1810 column, the values used at Trafalgar (corrected above).
+- **Not opened in this check:** Magendie (T4, desbriere-annexes pp. 179–180) and Perrin's Plate XIII as an image. The page numbers of Troude, Fraser, Wharton, Newbolt, *Sea Drift* and Desbrière's Lucas were not re-checked; their words were.
 - **Quotations:** every quoted phrase checked comes from a text printed before 1926 and is short. Nothing to add to the licences scan.
 
 ## Sources

@@ -225,7 +225,7 @@ Method.
   - The French Neptune's 11.45 is on p. 192, not p. 193 (EA1 agrees).
   - The Héros's marginal entry is timed "Midi 35"; it is not undated [p. 168, page image].
   - The Héros's own clock is −15 (T3). So her "dès midi" for the open-fire signal is about 11.45 fleet.
-- Missing: Bazin's own report, "Vers les 11 heures, l'amiral fit le signal de tirer" [desbriere-annexes p. 214, page image]; his second report has "A 11 heures" [p. 217]. On the Fougueux's +20 that is about 11.20. It is probably the source of Desbrière's "11 heures".
+- Missing: Bazin's own report, "Vers les 11 heures, l'amiral fit le signal de tirer sur l'ennemi aussitôt qu'on en serait à portée" [desbriere-annexes p. 214, page image]; his second report has "A 11 heures" [p. 217]. On the Fougueux's +20 that is about 11.20. It is probably the source of Desbrière's "11 heures".
 
 **T16. The colours.** Confirmed.
 - Bazin: "le pavillon et la flamme ... salués d'une bordée entière" [desbriere p. 198]. The Scipion: "l'armée a arboré le pavillon de poupe" [p. 155]. Magendie: the command flag and the stern ensign at noon, "Vive l'Empereur", the eagle [p. 179]. Lucas: 11 h. 1/2, with "11 heures" in the minute [p. 199].
@@ -257,6 +257,7 @@ Method.
   - Desbrière's "trois vaisseaux seulement" is his own inference from Bazin [desbriere p. 198]. On p. 199 he adds the Monarca and probably the Indomptable.
   - The Bellerophon's 12.10 is the Royal Sovereign opening fire; it is not logged as a reply [nrs2 p. 272].
   - P. H. Nicolas has "as many as ten ships" bringing their broadsides to bear [bijou1829 p. 69].
+  - The Aigle has the leading three-decker reply at once, "de toute sa volée", and hold her course before the wind [desbriere-annexes p. 224]. Bazin has "l'ennemi riposta de suite" [p. 214, page image]. So two French witnesses have her reply at once with her broadside, against Browne's fifteen minutes.
 
 **T21. The Royal Sovereign through the line.** Corrected.
 - "Let fall her main topsail" is Desbrière's paraphrase, "largué son grand hunier" [desbriere p. 199].

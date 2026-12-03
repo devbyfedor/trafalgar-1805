@@ -175,7 +175,12 @@ The first pass's 072° and 068° were wrong. James's lee-bow principle is on p. 
 
 **P29. The Téméraire kept astern by yawing.** Confirmed [james3 p. 419; nicolas7 pp. 178–179 and 178n; nrs2 p. 219] (with EC6–EC9, EC12).
 
-**P24. What the plans show.** Confirmed for Lucas's sketch and Prigny's page; the other plans not reached.
+**P24. What the plans show.** Confirmed for Lucas's sketch and Prigny's no. 2; the other plans not reached.
+- Prigny's diagram no. 2, viewed [desbriere-sketches, page image https://archive.org/details/la-campagne-maritime-de-1805/page/n214]:
+  - it has a north arrow, up;
+  - the weather column comes in on about east;
+  - its head's dotted track curves to starboard and crosses the line just south of the flagged ship I take for the Bucentaure.
+- The plan is not to scale. On its own spacing of ships in the allied line, the curve begins only two or three ship-spacings west of the line, not half a mile out. Low weight, but it leans toward a bear-up close in rather than early.
 - Lucas's sketch, measured on the page image (north up by its own cross):
   - the Victory 0.52 nm west of the Bucentaure;
   - the Royal Sovereign 1.27 nm at 162° from the Victory, and 0.41 nm west of the Santa Ana;
@@ -371,6 +376,7 @@ The first pass's 072° and 068° were wrong. James's lee-bow principle is on p. 
 
 **4a.16 The move to port.** Lean: her course held toward the head of the centre, the van on her port bow, until the van's fire on her; then a bear-up of about 10°–15° about 12.20–12.30, by the committee's own sentence (P4); then the hard swing at the last (P22).
 - Confidence medium for the bear-up after the van's fire and the late swing. Low for any haul to port beyond the crab's dropping, with no degrees or minutes.
+- Where the bear-up starts is weakly bounded. Prigny's own plan starts the curve two or three ship-spacings from the line (P24). chrono's bear-up at 12.30 starts 0.56 nm from the Bucentaure. A later or gentler bear-up, 12.35–12.40 at about 0.3–0.4 nm, would sit between the plan and the Bucentaure's officers' single late swing (P22).
 - The README's "third pass" line is right that Desbrière's run must go (P33). Its Héros line (EB25) bears on the followers, not the Victory (P5).
 
 **4b The allied line's curve (D15).** I read the sentence first-hand (D15). It is a moment's state that the admiral corrected by signal, not the line's shape through the hour. Lean: record it in the open doubts and keep scene 3's crescent. Low.

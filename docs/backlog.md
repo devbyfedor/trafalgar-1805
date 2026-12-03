@@ -17,8 +17,9 @@ A deliberate moment before battle, not something already flying.
 
 ## When a scene shows the ports open
 
-### Port interiors
-- **History.** The museum's specifications paint the port linings and the inner faces of the lids red, but a summary of Goodwin's 2013 *Mariner's Mirror* paint article says the 1805 accounts list no red. Unresolved: read Goodwin first-hand, or ask the owner, before drawing open ports.
+### Port interiors (for scene 5; the owner's answer of 3 December 2026)
+- **When.** The Victory's port lids stay shut to the end of scene 4; **her ports open in scene 5, with the first broadside** (the owner's answer 1 of 3 December 2026, `decisions.md`, "Scene 4, stage A: A1 part 2"). Goodwin is not taken (zero budget: his 2013 article is paywalled and his books are lent, not free).
+- **History.** The museum's specifications paint the port linings and the inner faces of the lids red, but a summary of Goodwin's 2013 *Mariner's Mirror* paint article says the 1805 accounts list no red. Unresolved: read Goodwin first-hand, or ask the owner, before drawing open ports. *Scene 4's research (session 84), not first-hand:* Kerry Jang, *Victory: 100-gun First Rate 1765* (Seaforth, 2022), read only as Google Books snippets, quotes the Victory's carpenter's accounts of 1805: the lower and middle gun decks whitewashed (an entry of 18 August 1805), the inboard upper works yellow ochre, the lids' inner faces a dull red by a contract of unclear date (`docs/research/scene-04/victory.draft.md` V26, V34). The museum's launch model of 1765 (SLR0512) has red linings and lid faces: the convention forty years earlier, not 1805 (`evidence-sea-fire-deck.draft.md` ED31, ED32). **Jang 2022 is the fallback source for scene 5** (the owner's word): white inside the lower and middle-deck ports, yellow ochre inboard above, a dull red lid face, a black muzzle. Goodwin's 2013 article (*The Mariner's Mirror* 99:3) is the one to read first if it is ever free.
 - **Engine.** `paint.portLining` (`#a6432a` today) is used only for the lidless upper-deck, quarterdeck and forecastle openings. Open lids, raised and hinged at the top, and guns run out are not modelled: a deck needs an "open" state and the lid geometry.
 
 ## The start-up dip (closed by the owner, 12 November 2026)

@@ -26,6 +26,7 @@ Log:
 - 2026-12-01 — brief written; stage A not started.
 - 2026-12-01 — session 84: stage A begun with A1 part 1 (the history), on the branch `scene4-a1` from `main` (`b6d005a`); this brief committed; the owner's decisions in `decisions.md`.
 - 2026-12-01 — session 84: A1 part 1 done: the research's drafts in `docs/research/scene-04/` (seven drafts by group, four evidence files on their disagreements, a README reading them together, a licences check), not yet checked; on `scene4-a1`, not merged. Status unchanged. Next: A1 part 2 (the check, the rulings, the section in `history-notes.md`, the merge).
+- 2026-12-03 — session 85: A1 part 2 begun. By the owner's answer 3 of 3 December 2026 ("truth over the picture"), `<concept>`'s line on the first gun and the Royal Sovereign corrected: she is dark against the bright haze of the south, the sun's glitter path to the right of her, not dark against the glitter (at 12.10 to 12.20 the sun stands 23° to 29° right of her bearing from the Victory and 43° up, so its glitter lies on the sea on that side, not behind her: `docs/research/scene-04/positions.draft.md` P17, P19). Beat 3's "the camera turns into the sun" is read the same way: toward the south, the sun high and to the right of her. His other two answers (the ports shut to the end of the scene; both camera frames and the end frame on A2's samples) are in `decisions.md`.
 
 ## <context>
 
@@ -108,7 +109,7 @@ Public-repository rule: paraphrase with links; quote verbatim only short public-
 
 **The signals.** Painted flags of their real designs (`history-notes.md`, "What the hoists looked like"), at the masthead the research chooses, rising and breaking out by the scroll. The caption gives the words; on samples, try the caption building the sentence word by word as each hoist goes up. The owner chooses.
 
-**The first gun and the Royal Sovereign.** The camera turns from the Victory toward the south-east, into the noon sun. The Royal Sovereign, alone ahead of her column, dark against the glitter, goes through the line astern of the Santa Ana; her broadside's smoke rolls over the gap. The Victory's bow or rig stays at the edge of the frame where the composition allows, so the viewer knows where he stands.
+**The first gun and the Royal Sovereign.** The camera turns from the Victory toward the south-south-east, the noon sun high and a little to the right. The Royal Sovereign, alone ahead of her column, dark against the bright haze of the south, the sun's glitter path on the sea to the right of her, goes through the line astern of the Santa Ana; her broadside's smoke rolls over the gap. The Victory's bow or rig stays at the edge of the frame where the composition allows, so the viewer knows where he stands.
 
 **Under fire.** The allied centre's smoke builds along the line ahead. The first shots fall short, then go over, then strike. The frames show the fire by what it does: splashes on the swell, holes opening in her sails, booms and studding sails gone, the mizzen topmast coming down. She keeps her course and does not answer.
 

@@ -2,7 +2,7 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of evidence-hour.draft.md.
 
-Status: complete for EA1 to EA30, with two parts not re-read (the Victory log's K and F speed columns on the page image, EA23; the Hinks web page, EA11) and James's 1837 edition not opened (EA25). Verdicts: 24 confirmed, 6 corrected, 0 disputed, 0 unverifiable, 0 not reached; 11 missing items.
+Status: complete for EA1 to EA30. Three things were not opened: the Hinks web page (EA11), James's 1837 edition (EA25), and the Victory log's morning speeds on p. 183 (EA23). Verdicts: 23 confirmed, 7 corrected, 0 disputed, 0 unverifiable, 0 not reached; 11 missing items.
 
 Method. Every page below was opened in the archive.org OCR texts downloaded in session 84 (index: `.claude/s84/sources-INDEX.md`), and the lines round each hit were read. The table's 45 rows were re-read in two halves by two read-only helpers working from the same texts (rows 4–26 and the British logs the table leaves out; rows 28–45, the Bahama and Montañés reports, Fraser and Desbrière's narrative), and I re-read myself rows 1–3 and 27 and every passage the priority items rest on:
 - the Victory's log [nrs2 p. 184; nicolas7 p. 153n], Beatty [beatty pp. 24–25, 28–29], Browne [nrs2 pp. 193–197], James [james3 pp. 397–399 and n.];
@@ -10,7 +10,12 @@ Method. Every page below was opened in the archive.org OCR texts downloaded in s
 - Nicolas's Polyphemus log [nicolas7 pp. 155–156 n. 7] and his note on the Spartiate [nicolas7 p. 158n, pointing to p. 168n];
 - Corbett's notes [corbett pp. 378 n. 2, 383 nn.], Clowes's footnote [clowes5 p. 140n], Ferrer [ferrer p. 138];
 - Villeneuve's report [desbriere-annexes p. 130] and Desbrière's narrative on signal no. 5 [desbriere pp. 212–213].
-Page image read: the Rhin's journal, Desbrière annexes p. 210 (https://archive.org/details/la-campagne-maritime-de-1805/page/n489): it prints "A midi 1/4" plainly. The OCR line has "A midi" with nothing after it. Not reached: the Victory log's speed columns on the NRS page images (EA23), the Hinks page on the Naval Marine Archive site (EA11), James's 1837 edition (EA25). Not reachable here: the Blue Book Cd. 7120 itself.
+Page images read:
+- the Rhin's journal, Desbrière annexes p. 210 (https://archive.org/details/la-campagne-maritime-de-1805/page/n489). It prints "A midi 1/4" plainly; the OCR line has "A midi" with nothing after it.
+- the Victory's log, NRS p. 184 (n201), for the speed columns;
+- Barclay's journal, NRS pp. 213–214 (n230, n231), for the fractions the OCR loses;
+- Lucas's report, Desbrière annexes p. 199 (n478), for Desbrière's notes on the manuscript.
+Not reached: the Hinks page on the Naval Marine Archive site (EA11), James's 1837 edition (EA25). Not reachable here: the Blue Book Cd. 7120 itself.
 
 ## Verdicts
 
@@ -20,8 +25,8 @@ Page image read: the Rhin's journal, Desbrière annexes p. 210 (https://archive.
 - Row 3, Browne. Confirmed: at 11.40 the enemy opened on the Royal Sovereign, "which she received for fifteen minutes without returning a shot, then broke through"; the fire on the Victory at 11.47; "returned precisely at noon" [nrs2 p. 197].
 - Row 4, the Euryalus. Confirmed, but the row leaves out her 12.17, "Admiral Collingwood returned the enemy's fire" [nrs2 p. 150]. That is the Royal Sovereign's own opening, 5 minutes before her 12.22 "broke through".
 - Row 5, the Téméraire. Her 12.18 says only that the enemy began to fire, not that the fire was on the Victory [nrs2 p. 219].
-- Row 13, the Spartiate. The 11.55 is a British gun ("supposed to have been from the Bellerophon"), not allied fire on the Royal Sovereign, so column (a) should be empty. The note that the watch was 34 minutes fast is not in NRS's text. It is printed in Nicolas [nicolas7 p. 168n, cited from p. 158n] and in Corbett, who quotes the master's journal [corbett p. 383n].
-- Row 17, Barclay. The OCR prints every fraction as a backslash. His "\ past 4" and "\ past 5" match the master's 4.30 and 5.30, so the sign is probably ½. That gives England expects about 11.30, Collingwood about 12.30 (as the master has it), and Nelson "\ before 1", about 12.30. The draft's 11.45, 12.15 and 12.45 are not proven [nrs2 pp. 213–214].
+- Row 13, the Spartiate. The 11.55 is a British gun ("supposed to have been from the Bellerophon"), not allied fire on the Royal Sovereign, so column (a) should be empty. The note that the watch was 34 minutes fast is not in NRS's text. It is printed in Nicolas [nicolas7 p. 168n, cited from p. 158n] and in Corbett, who quotes the master's journal [corbett p. 380n].
+- Row 17, Barclay. The OCR prints every fraction as a backslash, so I read the page images (https://archive.org/details/logsofgreatseaf02jack/page/n230 and /page/n231). They print "At ¼ before 12" for England expects (11.45, as the draft has it), "½ past 12" for Collingwood commencing the action (12.30, not the draft's 12.15; the Britannia's master also has 12.30), and "About ¼ before 1" for Nelson opening both sides of the Victory (12.45, as the draft has it) [nrs2 pp. 213–214]. The row should read b 12.30, and b→d is 15 minutes, not 30. Barclay also times the fall of the masts of a ship "supposed to be the Bucentaure" at "¼ past 1" (1.15), and "Several raking shot" about 10 minutes after the Victory [nrs2 p. 214].
 - Rows 23 and 25, the Polyphemus and the Africa. The 11.30 and the 11.32 belong in column (b), not (a). The Polyphemus has "the van of the larboard division began to engage", which is British fire. The Africa's 11.32 is the Royal Sovereign "commenced the action" [nrs2 pp. 293, 297]. Both clocks are therefore a little further behind than +35 and +33.
 - Row 21, Lovell's Neptune. At 12.25 the Neptune was raked; she did not rake [lovell p. 48].
 - Row 28, the Hortense. This is Captain La Marre-Lamellerie's report, not a journal. The times are confirmed: "A midi et cinq minutes" the Fougueux fired; "A midi 3o, l'amiral a fait feu" [desbriere-annexes p. 189].
@@ -40,7 +45,7 @@ Page image read: the Rhin's journal, Desbrière annexes p. 210 (https://archive.
 - Clocks that time both her fire and her passage: the Euryalus 5, the Bellerophon 10, the Swiftsure 15 [nrs2 pp. 150, 272–273, 282].
 - From the first gun to the break, add two long-family records: the Scipion about 50 (12.25 to about 1.15) and Contamine under 50.
 - The (a)→(c) list stands, but it mixes the first ranging shot (the Victory's log, Browne, the Euryalus) with fire "within range" (Magendie, the Rhin, Dumanoir) and with ships' own broadsides (the Héros, the Hortense).
-- Row 17's three intervals are void until the fractions are read on the page image (EA1).
+- Row 17 on the page image: Barclay's b→d is 15 minutes, not 30, which brings (b)→(d) closer to the Britannia master's 10 (EA1).
 
 **EA3. Atkinson's rough log, as Sotheby's described it.** Confirmed [sothebys1919 pp. 2–4]. The catalogue's own words:
 - It is the master's "Private Log", written up "from day to day as his scanty leisure permitted". A fair copy was deposited at the Admiralty and is now at the Public Record Office.
@@ -57,9 +62,9 @@ New: the committee quotes the a.m. words with "larboard guns" as the private log
 
 **EA6. James: the minutes were written up next day.** Confirmed. James's footnote is attached to his 1 p.m. carronade into the Bucentaure's stern windows. It says the log's 12.04 would leave "fourteen minutes only" (the log's own 11.50 to 12.04) to cover at least a mile and a half; that the log minutes were written "the next day", after the deaths of "the two persons whose places (in succession) it was to take minutes"; and it quotes the Spartiate's 12.59 [james3 p. 399n]. Clowes's footnote says the log was "not written up till the 22nd" and calls the 12.4 "obviously much too early" [clowes5 p. 140n]. "The 22nd" has the same nautical-date caution as EA3, and Clowes follows James.
 
-**EA7. Nicolas on the Spartiate's watch.** Confirmed [nicolas7 p. 158n, citing p. 168n]. The words "appears to have been too fast 34 minutes" are the Spartiate master's added note, printed by Nicolas. Nicolas's note gives the Neptune's log 4 minutes past noon for the Victory, while the copy he prints has "At noon": the slip the draft notes. Corbett cites the 12.59 from the captain's log and the 34 minutes from the master's journal [corbett p. 383n].
+**EA7. Nicolas on the Spartiate's watch.** Confirmed [nicolas7 p. 158n, citing p. 168n]. The words "appears to have been too fast 34 minutes" are the Spartiate master's added note, printed by Nicolas. Nicolas's note gives the Neptune's log 4 minutes past noon for the Victory, while the copy he prints has "At noon": the slip the draft notes. Corbett cites the 12.59 from the captain's log and the 34 minutes from the master's journal [corbett p. 380n].
 
-**EA8. Corbett's conversions.** Confirmed [corbett p. 383n]. In his words, the Spartiate's 12.59 is "half-an-hour faster still by Victory's time", which makes it the Victory's 11.55. He also gives the Téméraire's clock as 20 minutes ahead of the Victory's, and the Neptune's 11.50 as 7 minutes before the Royal Sovereign's fire, "which Victory says was at 11.40". I read these as the notes on p. 383 and did not check the pages one by one.
+**EA8. Corbett's conversions.** Confirmed [corbett pp. 380n, 383n]. In his words, the Spartiate's 12.59 is "half-an-hour faster still by Victory's time", which makes it the Victory's 11.55. He also gives the Téméraire's clock as 20 minutes ahead of the Victory's, and the Neptune's 11.50 as 7 minutes before the Royal Sovereign's fire, "which Victory says was at 11.40". By the OCR's page heads, the Spartiate note is at the foot of p. 380 and the Téméraire and Neptune notes are on p. 383, as the draft has them.
 
 **EA9. The Rhin's 12.15.** Confirmed on the page image (p. 210, leaf n489; the scan index here is the printed page + 279). It reads "A midi 1/4", then: the second enemy group, heading for the stern of "notre amiral", came within range, "le combat s'est engagé de part et d'autre", and the leading three-decker "a coupé et doublé le corps de bataille sur notre amiral". The smoke then hid the rest, and "A 1 heure, le combat était général". The cut stands in the same sentence as the 12.15 and has no separate time. Read strictly, the Rhin's entry compresses the first fire and the break into one entry; it cannot be taken as timing either alone. The Hortense's times are confirmed (row 28).
 
@@ -81,7 +86,7 @@ New: the committee quotes the a.m. words with "larboard guns" as the private log
 
 **EA16. Intervals on allied clocks to the first fire on the weather column.** Confirmed [desbriere-annexes pp. 150, 155, 168, 179–180, 189, 210]. Each record's interval and its correction check out: the Rhin 12.15, Magendie 12.20, Dumanoir 12.20, the Scipion 12.15, the Héros 12.30 and the Hortense 12.30 on fleet time. The Héros's exact words are "il commença pour nous à midi 3/4, et pour l'arrière du centre à midi 20".
 
-**EA17. Lucas.** Confirmed [desbriere-annexes p. 199 and notes]: "A 11 h. 1/2" the colours; "A 11 h. 3/4" the Bucentaure and her second ahead fired on the Victory, and the Redoutable fired. The OCR of Desbrière's note on the manuscript reads 11 h. and "11 h. 1/3". The 1/3 is odd, and the print should be checked on the page image before 11.20 is used. Reading the colours as the first gun is T16's inference.
+**EA17. Lucas.** Corrected, on the page image of p. 199 (https://archive.org/details/la-campagne-maritime-de-1805/page/n478). The printed report has "A 11 h. 1/2" for the colours and "A 11 h. 3/4" for the Bucentaure and her second ahead firing on the Victory. At 11 h. 3/4 also, the Redoutable's first shot, from her lower deck, cut the Victory's fore topsail yard. Desbrière's notes read: (2) the minute of this report "donne 11 heures"; (3) it "donne 11 h. 1/2". So the manuscript has 11.00 and 11.30, not 11.00 and 11.20 as the draft says (the OCR's "1/3" misled it). Lucas's interval from the colours to the fire on the Victory is 15 minutes in the printed report and 30 in the manuscript, not 20. The reading of the colours as the first gun is T16's inference, but the Scipion supports it: her report puts the army's colours going up "en même temps" as the first fire between the rear and the southern column [desbriere-annexes p. 155].
 
 **EA18. The Victory's people.** Confirmed: Browne 7 minutes, the log and Beatty 20, James 20 (rows 1–3, EA14). P8's distances were not re-derived.
 
@@ -99,7 +104,7 @@ The lean (Spanish centre and staff early, rear near fleet time) is weaker than s
 
 **EA22. The anchor.** Confirmed. The Hortense, 12.05 [desbriere-annexes p. 189]; the Rhin, "A midi 5" [p. 209]; the Phoebe, 12.05, "the enemy's centre commence firing at our van ships, shortly after which the Royal Sovereign commenced firing" [nrs2 p. 307].
 
-**EA23. Speeds.** Confirmed for Corbett's note [corbett p. 378 n. 2]. Its words are as the draft gives them, including "Victory and Royal Sovereign apparently were doing 3 at the finish". The OCR prints "1*4", "2 "4" and "3*4" beside a true "1^", which fits the draft's reading of knots and fathoms (8 fathoms to the knot, so ·4 is ½ knot). Not re-read: the Victory's K and F columns on the NRS page images.
+**EA23. Speeds.** Confirmed for Corbett's note [corbett p. 378 n. 2]. Its words are as the draft gives them, including "Victory and Royal Sovereign apparently were doing 3 at the finish". The OCR prints "1*4", "2 "4" and "3*4" beside a true "1^", which fits the draft's reading of knots and fathoms (8 fathoms to the knot, so ·4 is ½ knot). The Victory's columns, read on the page image of p. 184 (https://archive.org/details/logsofgreatseaf02jack/page/n201), show K 3 at 11 a.m. and K 2, F 4 at 12. From 1 to 8 p.m. there is nothing, and the entries resume at 9 p.m. with 1 kn 4 fathoms. Confirmed. The earlier morning hours on p. 183 were not re-read.
 
 **EA24. Speed and distance.** Confirmed, arithmetic redone:
 - The Royal Sovereign's 0.89 nm takes 17.8 minutes at 3 kn, 21.4 at 2.5 and 26.7 at 2.
@@ -172,8 +177,9 @@ For the first broadsides from the van, my estimate is about 12.20–12.25, with 
 ## Other problems
 
 - The scan-index offsets in Desbrière's annexes are not constant: about +270 at p. 129, +273 at p. 179, +277 at p. 189, +279 at p. 210 and about +280 at p. 369. The draft's general "+ 281" gives wrong links. Check each page image before linking.
-- Row 13: the Spartiate's 34-minute note is cited to NRS; it is in Nicolas VII p. 168n and Corbett p. 383n.
-- Row 17: Barclay's fractions are not ¼ as given (EA1).
+- Row 13: the Spartiate's 34-minute note is cited to NRS; it is in Nicolas VII p. 168n and Corbett p. 380n.
+- Row 17: Barclay's Collingwood is "½ past 12" on the page image, not 12.15 (EA1).
+- Row 34, EA2 and EA17: Lucas's manuscript gives 11 h. 1/2 for the fire on the Victory, not 11.20, so its interval is 30 minutes, not 20 (page image, EA17).
 - Rows 23, 25 and 43: British fire read as the allied first gun (EA1, EA15).
 - Row 28: the Hortense is a captain's report, not a journal. Row 41: p. 192. The Bahama: p. 369.
 - EA26: "mizzen (topmast)" should be the log's "mizenmast".

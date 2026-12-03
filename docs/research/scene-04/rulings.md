@@ -1,6 +1,6 @@
 # Scene 4 research: the rulings
 
-Session 85 (3 December 2026), A1 part 2, branch `scene4-a1`. **Status: in progress** (written while the independent checks run; revised against them before the merge).
+Session 85 (3 December 2026), A1 part 2, branch `scene4-a1`. **Status: ruled.** Written while the independent checks ran and revised against all eleven of them.
 
 This file rules every disagreement the research left open: the README's seventeen disagreements between the drafts (its section 4a) and the eight points where a draft disputes scene 3's rulings or an earlier note (4b). Each ruling gives the choice, the reason and the confidence, with the evidence's numbers, and what the scene takes from it. With the section "Scene 4: England expects" in `docs/history-notes.md` it is the word on scene 4's history. The drafts and the evidence files stay as the evidence, each read with its independent check (`<key>.check.md`); where a check corrects a claim, the correction holds (section 3).
 
@@ -220,4 +220,4 @@ Each is a liberty, recorded with its reason in `decisions.md` ("Scene 4, stage A
 
 ## 4b. The checks, in sum
 
-All eleven files checked, by eight helpers, none of them a writer of what it checked: **214 claims confirmed, 129 corrected, 13 disputed, 8 unverifiable, none left unread; 124 missing items found.** No check overturned a ruling's direction; they moved minutes, confidences and attributions, and added witnesses: for the break at about 12.55 (the Scipion, signal No. 5), for the Bucentaure and the Trinidad as the first to fire on her (Lucas), for her own fire before the break as two moments (her log read with Beatty), for the wheel's four spokes (the visitor of 1805), and against Turner's painting as a record of the mizzen topmast.
+All eleven files checked, by eight helpers, none of them a writer of what it checked: **Of 355 claims and items, 216 confirmed, 121 corrected, 13 disputed, 5 unverifiable, none left unread; 124 missing items found** (summed from the eleven checks' own counts). No check overturned a ruling's direction; they moved minutes, confidences and attributions, and added witnesses: for the break at about 12.55 (the Scipion, signal No. 5), for the Bucentaure and the Trinidad as the first to fire on her (Lucas), for her own fire before the break as two moments (her log read with Beatty), for the wheel's four spokes (the visitor of 1805), and against Turner's painting as a record of the mizzen topmast.

@@ -1,6 +1,6 @@
 # Scene 4 research: the drafts, read together
 
-Session 84 (1 December 2026), A1 part 1, branch `scene4-a1`. Status: **drafts, not yet checked.** Nothing in this folder is a ruling yet.
+Session 84 (1 December 2026), A1 part 1, branch `scene4-a1`. Status of this README: **written before the check; kept as it was.** **Since session 85 (3 December 2026, A1 part 2) every draft and evidence file has its independent check beside it (`<key>.check.md`), and every disagreement listed below is ruled in `rulings.md`, which with the section "Scene 4: England expects" in `docs/history-notes.md` is the word.** Where this README and `rulings.md` differ, `rulings.md` holds.
 
 ## 1. What this folder is
 

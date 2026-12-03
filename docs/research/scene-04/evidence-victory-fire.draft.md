@@ -145,7 +145,7 @@ The British logs that name a source of fire name the van, or the van and centre 
 - The British three-deckers at the head of the weather column were the Victory, the Téméraire and the Neptune.
 
 **EB14. The 1913 committee's own reading: no reply until after the turn to starboard, then fire while passing down the line before the break (re-read; README 4a.6 summarises it as "no reply until the turn").**
-- "Nelson, it is clear, bore a little to port, and then bore up to starboard, and passed down the line almost immediately after the enemy's van opened fire upon him"; and, the committee goes on, he did not answer their fire until after his turn to starboard.
+- Nelson, "it is clear, bore a little to port, and then bore up to starboard", passing down the line almost as soon as the enemy's van opened fire on him; and, the committee goes on, he did not answer their fire until after his turn to starboard.
 - It then quotes Conor's two three-deckers (EB13) and says "The second three-decker referred to was the Téméraire", quoting the Téméraire's "At 25 minutes past noon the Victory opened her fire" (EB11).
 - So the committee placed the Victory's first real fire between the bear-up and the break, with the Héros and the Trinidad as her targets. The committee is not a witness, but its reading is more specific than either "silent to the break" or "firing on the van".
 - RUSI 1913 p. 1515, same link as EB6.
@@ -225,7 +225,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 
 **EB20. The Prince's forenoon entry puts an answered "close action" signal before "England expects" (new as an exception).**
 - The forenoon block, in order: at 8 o'clock set the main topmast studding sails ("steering sails") and all sail, steering down for the enemy, who had formed the line to receive them; "Answered signal for close action"; steering down between the lines with all sail set; at noon, answered the telegraph signal "England expects every man will do his duty" (NRS II pp. 228–229; paraphrased except the quoted words).
-- The Prince was in Collingwood's column, so this may be Collingwood's own signal for closer action. The Belleisle logs it at 11.55, about 12.05 fleet (T12; NRS II p. 238, re-read: "11.55. Enemy from centre to rear opened their fire on Royal Sovereign and Belleisle, which was returned by the Royal Sovereign, and the Admiral made the signal for closer action").
+- The Prince was in Collingwood's column, so this may be Collingwood's own signal for closer action. The Belleisle logs it at 11.55, about 12.05 fleet (T12; NRS II p. 238, re-read: at 11.55 the enemy's centre and rear opened on the Royal Sovereign and the Belleisle, the Royal Sovereign returned it, and "the Admiral made the signal for closer action").
 - The Prince's forenoon block is a summary, not a minute-by-minute record. Low. It does not support Pasco's order for the Victory's No. 16.
 
 **EB21. Pasco's words re-read, and Fraser's 1913 reading of them with the logs.**
@@ -243,7 +243,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 ### 4a.16. The move to port, and what rests on it (P4, D1, V33, T39, T25)
 
 **EB22. The Orion's master's log, written in 1805, records the feint before Codrington's later note (re-read; the drafts cite the memoir and the log page, and the wording matters).**
-- "The Victory, after making a feint of attacking their van, hauled to starboard so as to reach their centre, and then wore round to pass under the lee of the Bucentaure"; each British ship went through the line with studding sails set, but hauled them down or cut them away as she came up in turn (NRS II pp. 278–279, Cass Halliday, master; the second part paraphrased).
+- the Victory, "after making a feint of attacking their van", hauled to starboard for their centre, then turned to pass under the lee of the Bucentaure; each British ship went through the line with studding sails set, but hauled them down or cut them away as she came up in turn (NRS II pp. 278–279, Cass Halliday, master; the second part paraphrased).
 - "Wore round" is odd for a ship running free. It probably means her final turn under the Bucentaure's stern (my reading).
 - The log is the Orion's, so it is Codrington's ship but not his pen. He was her captain, and the master's log may share his view.
 - The same entry, earlier: "At 15 minutes past [noon], the general signal to engage more closely. The Victory made the Leviathan's signal to lead the van, and the Mars to lead the lee line" (NRS II p. 278).
@@ -256,13 +256,13 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - It calls the van cannonade the one "which Codrington terms a feint of attacking the van" and judges it "much shorter than Dumanoir alleges".
 - RUSI 1913 pp. 1514–1515.
 - **The same log, both printings re-read.**
-  - Nicolas prints the whole log (Nicolas VII p. 153n). After the 8 a.m. entry: "Still standing for the Enemy's van — the Royal Sovereign and her Line of Battle steering for the centre of the Enemy's Line — the Enemy's Line extending about N.N.E. and S.S.W." This is the committee's quotation.
+  - Nicolas prints the whole log (Nicolas VII p. 153n). After the 8 a.m. entry: "Still standing for the Enemy's van", the Royal Sovereign and her line steering for the enemy's centre, the enemy's line running about NNE and SSW. This is the committee's quotation.
   - The forenoon block then ends, in this order: at 11.50 the enemy began firing upon her, and "12.4 opened our larboard guns at the Enemy's van"; light airs and cloudy, standing towards the enemy's van with all sails set; then, after "P.M.", "At 12.4 opened our fire on the Enemy's van" (paraphrased except the quoted words).
   - The NRS printing has the same remarks without the "P.M." break, and with "in passing down their line" (NRS II p. 184).
   - So in her own log, "standing towards the Enemy's van with all sails set" is the remark for the last forenoon hour, up to her noon, which is about 12.25–12.35 fleet on T1's +25 to +35. Her first fire on the van then came "in passing down their line".
   - It is the Victory's own witness, twice in the forenoon, for a course toward the van, not the centre, until about the first fire on her. It does not say whether that course was 080° or a turn to port from it.
 
-**EB24. Beatty: she had "approached close to the Enemy's van" by the time she had lost her studding sails and booms (re-read for this item).** "The Victory by this time, having approached close to the Enemy's van, had suffered very severely without firing a single gun ... Her mizen-topmast, and all her studding-sails and their booms, on both sides were shot away" (Beatty p. 28). This describes her place, not her course, but it is a Victory witness putting her near the van, not the centre, before her own fire.
+**EB24. Beatty: she had "approached close to the Enemy's van" by the time she had lost her studding sails and booms (re-read for this item).** by then, close to the enemy's van, she had suffered very severely "without firing a single gun", and "all her studding-sails and their booms, on both sides were shot away" with her mizzen topmast (Beatty p. 28). This describes her place, not her course, but it is a Victory witness putting her near the van, not the centre, before her own fire.
 
 **EB25. The Héros saw the two leading three-deckers slowly take the starboard tack while the rest of their group kept the larboard tack toward the van (new for this item).**
 - The two ships "prirent lentement tribord amures" (slowly took the starboard tack), while the other ships of the same group kept on the Héros's own tack (larboard) and threatened the allied van (Desbrière, annexes p. 168; paraphrased except the quoted words).
@@ -322,7 +322,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 
 **EB30. The boats: lowered and towed; the launch stayed on the booms and was hit there (re-read).**
 - Beatty: "The boats on the quarters of the ship, being found in the way of the guns, were now lowered down, and towed astern" (Beatty p. 20, just after the order sending men to quarters).
-- James: a shot "that had come through a thickness of four hammocks near the larboard chess-tree, and had carried away a part of the larboard-quarter of the launch as she lay on the booms, struck the fore-brace bits" (James III p. 398).
+- James: a shot came through "a thickness of four hammocks near the larboard chess-tree", carried away part of the launch's larboard quarter on the booms, and "struck the fore-brace bits" (James III p. 398).
 - So the launch, the largest boat, stayed in the waist on the booms, not towed. The towed boats were the quarter boats.
 - Whether the towed boats survived: not found. The Victory's log as NRS prints it (21 October only, pp. 183–187, with the casualty list) and Hardy's journal extracts for the following days (NRS II pp. 192–193) were searched for "boat", "cutter", "barge" and "launch", with no hit.
 
@@ -345,7 +345,7 @@ The new witnesses (Barclay, the Héros) sit on the first and third readings, not
 - *The Naval Chronicle* XV (1806), pp. 34–35, https://archive.org/details/navalchronicleco15londiala.
 
 **EB32. James re-read on her course and the studding sails at the first shot (for README 5 and 4a.16).**
-- "At 20 minutes past noon ... the Bucentaure fired a shot at the Victory, then, with studding-sails set on both sides, steering about east and going scarcely a knot and a half through the water" (James III p. 397).
+- At twenty minutes past noon (his time) the Bucentaure fired a shot at the Victory, which was then "with studding-sails set on both sides, steering about east", going "scarcely a knot and a half through the water" (James III p. 397).
 - "Every studding-sail boom on the foremast (the Victory, unlike other ships, had no booms rigged out upon her mainmast) had been shot off close to the yard arm" (James III p. 399).
 - "Steering about east" at the first shot is the only course in words for the Victory after noon found here. James gives no source. It is not the heading at the break.
 - The foremast-only booms are James alone. Beatty's "all her studding-sails and their booms, on both sides" names no mast. No second source was found (README 5).

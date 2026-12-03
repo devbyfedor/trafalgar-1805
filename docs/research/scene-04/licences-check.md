@@ -77,3 +77,12 @@ Approximate counts of quoted spans of four words or more above each file's Sourc
 ## Not scanned
 
 None. All eleven drafts were scanned; README.md was read only.
+
+## Session 85 (3 December 2026): the second scan, after the checks
+
+By the owner's order of A1 part 2 ("verbatim only short passages of old sources, the rest in our own words"), every file in this folder was scanned again, the eleven new checks and `rulings.md` included, with the history section "Scene 4: England expects" in `docs/history-notes.md`: each quoted passage measured in words, the long ones read in their place.
+
+- **The rule applied:** a verbatim quotation of 30 words or more is cut to the phrase that is the evidence, the rest paraphrased; shorter ones stay only where the exact wording is the evidence and the source was printed before 1926; modern texts (books, articles, museum and catalogue pages) are paraphrased with a link, never quoted beyond a title or a word or two.
+- **Cut:** three quotations in `evidence-sea-fire-deck.check.md` (Robinson's *Sea Drift* of 1858, 44 words; Contamine's report, 35; Dumanoir's report, 36) and thirteen in four drafts (`evidence-victory-fire.draft.md` seven: Beatty, James three times, the Victory's log, the Orion's log, the 1913 committee, a log; `victory.draft.md` two: James, the Codrington memoir of 1873; `evidence-ships-flags.draft.md` two: the Spartiate's log, the Codrington memoir; `positions.draft.md` two: the Orion's log, the committee), each to its key phrase with the rest in our words.
+- **Kept:** about thirty quotations of 24 to 29 words, all from texts printed before 1926 (the logs of 1805, Harvey's letter of 23 October 1805, Beatty 1807, James, the Polyphemus log as Nicolas prints it in 1846, the 1913 committee, the Héros's and Villeneuve's reports), each where the wording itself is what is weighed (the side of a gun, the minute of an entry, the words of a signal); and the 1913 report's title.
+- **Not found:** any verbatim modern text beyond titles and two- or three-word phrases; any image, PDF or saved page in the repository (the checks' downloads stayed in the session's scratchpad).

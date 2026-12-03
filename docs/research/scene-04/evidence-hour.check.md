@@ -2,7 +2,7 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of evidence-hour.draft.md.
 
-Status: complete for EA1 to EA30. Two things were not opened: the Hinks web page (EA11) and James's 1837 edition (EA25). Verdicts: 23 confirmed, 7 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
+Status: complete for EA1 to EA30. The Hinks web page (EA11) was not opened. Verdicts: 23 confirmed, 7 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
 
 Method. Every page below was opened in the archive.org OCR texts downloaded in session 84 (index: `.claude/s84/sources-INDEX.md`), and the lines round each hit were read. The table's 45 rows were re-read in two halves by two read-only helpers working from the same texts (rows 4–26 and the British logs the table leaves out; rows 28–45, the Bahama and Montañés reports, Fraser and Desbrière's narrative), and I re-read myself rows 1–3 and 27 and every passage the priority items rest on:
 - the Victory's log [nrs2 p. 184; nicolas7 p. 153n], Beatty [beatty pp. 24–25, 28–29], Browne [nrs2 pp. 193–197], James [james3 pp. 397–399 and n.];
@@ -16,7 +16,7 @@ Page images read:
 - the Belleisle's journal, NRS p. 238 (n255), for her distance at noon;
 - Barclay's journal, NRS pp. 213–214 (n230, n231), for the fractions the OCR loses;
 - Lucas's report, Desbrière annexes p. 199 (n478), for Desbrière's notes on the manuscript.
-Not reached: the Hinks page on the Naval Marine Archive site (EA11), James's 1837 edition (EA25). Not reachable here: the Blue Book Cd. 7120 itself.
+Also fetched and read: James's 1837 edition, vol. IV (archive.org OCR, the draft's key james1837), for the Polyphemus quotation. Not reached: the Hinks page on the Naval Marine Archive site (EA11). Not reachable here: the Blue Book Cd. 7120 itself.
 
 ## Verdicts
 
@@ -113,7 +113,7 @@ The lean (Spanish centre and staff early, rear near fleet time) is weaker than s
 - 1.25 nm in 30 minutes is 2.5 kn. 1.17 nm in 50 minutes is 1.40 kn. The Belleisle's 0.75 nm in 13 minutes is 3.46 kn.
 P13's and P16's distances were taken as given. The Belleisle's "¾ of a mile" at noon is confirmed on the page image of p. 238 (https://archive.org/details/logsofgreatseaf02jack/page/n255; the OCR prints "f of a mile"). But the same noon entry puts the Royal Sovereign "2 cables' lengths" from the Belleisle, and the next entry has her cutting the line at 0.5. That makes about 0.55 nm in 5 minutes for the Royal Sovereign, some 6–7 kn, in "light airs with a heavy swell". The journal's distances are estimates by eye, so the Belleisle is no speed evidence, and the draft's support for the 10-minute interval from her 3.5 kn is weak.
 
-**EA25. The Polyphemus entry.** Confirmed [nicolas7 pp. 155–156 n. 7; james3 p. 398]. Nicolas's log, unlabelled as to captain's or master's, has "about 20 before 12 observed the Victory fired upon by the Enemy's van, which was returned with a few of her foremost guns on the starboard side". It goes on: the enemy "shortly after shot away her mizenmast", then the Victory opened a heavy fire, joined by the Téméraire, "who was shortly dismasted"; then "At noon the Dreadnought hailed us". James prints "About 20 m. past 12". That is the very minute of his own Bucentaure's first shot (EA14), so he may have put it on his own scale. That James read another copy of the log cannot be ruled out either. The 1837 edition was not opened by me.
+**EA25. The Polyphemus entry.** Confirmed [nicolas7 pp. 155–156 n. 7; james3 p. 398]. Nicolas's log, unlabelled as to captain's or master's, has "about 20 before 12 observed the Victory fired upon by the Enemy's van, which was returned with a few of her foremost guns on the starboard side". It goes on: the enemy "shortly after shot away her mizenmast", then the Victory opened a heavy fire, joined by the Téméraire, "who was shortly dismasted"; then "At noon the Dreadnought hailed us". James prints "About 20 m. past 12". That is the very minute of his own Bucentaure's first shot (EA14), so he may have put it on his own scale. That James read another copy of the log cannot be ruled out either. The 1837 edition has the same "About 20 m. past 12" (vol. IV, about p. 38 by the OCR's page numbers) [james1837]. His first edition (1822–24) was not read.
 
 **EA26. What the entry says.** Confirmed, with two notes:
 - The log says "mizenmast", not "mizzen topmast". In the same breath the Téméraire is "shortly dismasted", which happened hours later. It is a compressed narrative written after the event, so its order of events is weak evidence.
@@ -191,7 +191,7 @@ For the first broadsides from the van, my estimate is about 12.20–12.25, with 
 
 ## Sources
 
-The draft's keys (nrs2, nicolas7, james3, beatty, corbett, clowes5, rusi1913, sothebys1919, desbriere, desbriere-annexes, desbriere-esp, fraser, ferrer, lovell, navchron14) as in its Sources list. Pages read in this check are given in the verdicts. Page images read, with their links:
+The draft's keys (nrs2, nicolas7, james3, james1837, beatty, corbett, clowes5, rusi1913, sothebys1919, desbriere, desbriere-annexes, desbriere-esp, fraser, ferrer, lovell, navchron14) as in its Sources list. Pages read in this check are given in the verdicts. Page images read, with their links:
 - **desbriere-annexes p. 210**, the Rhin's journal: https://archive.org/details/la-campagne-maritime-de-1805/page/n489
 - **desbriere-annexes p. 199**, Lucas's report and Desbrière's notes on the manuscript: https://archive.org/details/la-campagne-maritime-de-1805/page/n478
 - **nrs2 p. 184**, the Victory's log, the K and F columns: https://archive.org/details/logsofgreatseaf02jack/page/n201

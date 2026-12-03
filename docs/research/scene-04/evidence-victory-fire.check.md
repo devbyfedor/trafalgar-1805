@@ -2,11 +2,12 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of evidence-victory-fire.draft.md.
 
-Status: complete for every item's main source. A few page numbers were not re-checked, and Magendie and Perrin's plate image were not opened; they are listed under Other problems. Verdicts: 34 confirmed, 2 corrected, 0 disputed, 0 unverifiable, 0 not reached; 10 missing items.
+Status: complete for every item's main source. A few page numbers were not re-checked, and Magendie and Perrin's plate image were not opened; they are listed under Other problems. Verdicts: 33 confirmed, 3 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
 
 Method. Read from session 84's archive.org OCR, round each hit, with my own searches:
 - NRS II (logsofgreatseaf02jack): the editor's note on the frigates' times pp. 141–142; the Euryalus pp. 150–151; the Victory's log p. 184; Barclay's journal (Britannia) pp. 213–214; the Téméraire (F. Price, master) p. 219; the Prince pp. 228–229; the Neptune (Fremantle's log) pp. 231–232; the Dreadnought p. 235; the Belleisle p. 238; the Revenge p. 241; the Spartiate (F. Whitney, master) pp. 249–250; the Defiance pp. 253–254; the Conqueror p. 258; the Defence p. 262; the Minotaur p. 275; the Orion (Cass Halliday, master) pp. 278–279; the Ajax p. 286; the Polyphemus (R. Louthear, master) pp. 292–293; the Agamemnon p. 300; the Phoebe (J. Burton, master) pp. 306–307.
-- Nicolas VII: the Victory's log pp. 153–154 n.; the Polyphemus log pp. 155–156 n. 7; Nicolas's note on the logs' times p. 158 n.; the Spartiate's log with its watch note p. 168; the Neptune's log p. 186 n. 7; p. 244 n. 8.
+- Nicolas VII: the Victory's log pp. 153–154 n.; Codrington's note on the feint p. 154 n.; the Polyphemus log pp. 155–156 n. 7; Nicolas's note on the logs' times p. 158 n.; the Spartiate's log with its watch note p. 168; the Neptune's log p. 186 n. 7; the Thunderer's log p. 202 n. 4; p. 244 n. 8.
+- The Codrington memoir (1873) vol. I, its reprint of Codrington's note with the editor's footnote on Rivers and Brown (memoirlifeadmir01codrgoog, the page headed 79 and the one before).
 - James III (1902): pp. 397, 398, 399, 445. Beatty (1807 text): pp. 20, 24–29, 33–34. Pasco's words at Nicolas VII p. 150. The Africa, NRS II p. 298. The Revenge's entry is Captain Moorsom's journal (NRS II p. 241), as the draft says. Perrin's text on the 1804 numerals (words read; the plate image not seen). Scene 3's `signals.md` C20 for the plate's reading.
 - Desbrière, annexes: the Héros (Conor) p. 168; Lucas's narrative and his list of the Victory's damage (words read; the OCR has lost the page numbers there, so the draft's pp. 199–200 and 204 were not re-checked).
 - RUSI Journal 1913, pp. 1514–1515.
@@ -112,7 +113,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - The British weather group was "en portant entre l'avant-garde et le centre" (bearing down between the van and the centre).
 - "Les dix autres vaisseaux du même peloton" took the starboard tack at 1.15, after the two.
 
-**EB25a. Studding sails: the sides.** Confirmed. Two additions:
+**EB25a. Studding sails: the sides.** Corrected. The draft's items are right as far as they go, but its last line, "No source read here says which of the Victory's were set during a move to port", is wrong. Codrington's note says it: in the feint she took in her "larboard and weather studding-sails" and kept "her starboard and lee studding-sails set and shaking" [nicolas7 p. 154 n.] (see 4a.16). Two additions:
 - The Héros has all the British ships with "les bonnettes hautes et basses" (upper and lower studding sails), without sides [desbriere-annexes p. 168].
 - James's "with studding-sails set on both sides" at the first shot is now re-read, and it stands [james3 p. 397] (EB32).
 
@@ -160,7 +161,8 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
   - the Téméraire: the Victory opened her fire, and "Some time after" fell on board (EB11);
   - the Spartiate: she "commenced firing at a ship ahead of her", while still bearing down on the Trinidad and an admiral's two-decker (EB16);
   - the Conqueror: "commenced action" 15 minutes before the topmast (EB12);
-  - the Defence's first gun and Barclay's both sides, each 30 minutes after the Royal Sovereign's opening on its own clock, about 12.35–12.40 fleet (EB15, EB9).
+  - the Defence's first gun and Barclay's both sides, each 30 minutes after the Royal Sovereign's opening on its own clock, about 12.35–12.40 fleet (EB15, EB9);
+  - the Thunderer: she altered course toward the centre, and "20 before 1 she opened her fire", 10 minutes after the Royal Sovereign's break on that clock (Missing 11).
 - Why: Beatty and her log do not conflict as the draft supposes. Beatty's "without firing a single gun, excepting one accidentally discharged" is the state "by this time", before his own 12.04, which is the log's minute. Beatty then has her open fire at 12.04, 16 minutes before the helm went to port (EB15b). So her two records agree: silent but for one gun until 12.04 by her clock, then firing for about a quarter of an hour before she ran on board. They differ only on the side: larboard in the log, both in Beatty.
 - The other logs fall into two groups by their own interval from the first allied gun:
   - 7–19 minutes: the Euryalus, the Téméraire, the Prince, the Phoebe, the Ajax. This fits the first moment, or a confusion with her neighbours' fire.
@@ -190,8 +192,10 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - The Ajax answered it at 18 past 12, five minutes after the first fire on her clock [nrs2 p. 286].
 - No record puts No. 16 before the first allied gun. The draft missed the Phoebe and the Euryalus.
 
-**4a.16 The move to port.** Lean: her course was toward the van, north of the centre, until about the first fire on her; then she bore up to starboard for the Bucentaure's stern. Medium for "toward the van, then a bear-up". Low for an actual turn to port from about 080°.
-- No text gives a turn to port except the committee's "bore a little to port". The logs it cites (its App. I) are not online, and the lines it quotes say only "standing for the enemy's van".
+**4a.16 The move to port.** Lean: her course was toward the van, north of the centre, until about the first fire on her, with a short haul to port as a feint; then she bore up to starboard for the Bucentaure's stern. Medium for "toward the van, then a bear-up". Low-medium for the haul to port itself, with no degrees or minutes.
+- The one eyewitness to the turn and its sails is Codrington, in the Orion, writing to Nicolas some 40 years on. He had "no doubt of the Victory having hauled out to port for a short space". He called his first lieutenant's attention to her "larboard and weather studding-sails" taken in, "whilst she kept her starboard and lee studding-sails set and shaking", to show it was a feint. He adds that this exposed her to "the raking fire of several of the Ships ahead of the French centre" [nicolas7 p. 154 n.]. Nicolas notes that her log does not record it, and finds support in the Orion's journal. The memoir of 1873 adds that Rivers and Joseph Brown, both of the Victory, confirmed it [codrington1873 vol. I pp. 77–78, the editor's footnote].
+- The committee's "bore a little to port" cites logs (its App. I) that are not online; the lines it quotes say only "standing for the enemy's van".
+- For the bear-up: the Thunderer, in a log Nicolas prints, "observed the Victory alter her course, and lead the starboard division towards the Enemy's centre", after the Royal Sovereign broke the line [nicolas7 p. 202 n. 4; Missing 11].
 - For a course toward the van:
   - her own log, twice (EB23);
   - the Ajax, a ship of her own column: "Our weather division bearing down towards the van" [nrs2 p. 286; Missing 3];
@@ -203,7 +207,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
   - The Neptune's log in Nicolas: at 11.50 by her clock Blackwood told them that Nelson meant to cut through about the 13th or 14th ship, "then to make sail on the larboard tack for their van" [nicolas7 p. 186 n. 7]. So the van was the aim after the break, and the cut always meant the centre.
 - What rests on it:
   - T39's larboard fire does not need a move to port. After the bear-up, the ships ahead of the Bucentaure lay to larboard (4a.6).
-  - V33's starboard-only studding sails have no text behind them. James has them set on both sides at the first shot (p. 397). Beatty has them shot away on both sides before her own fire (p. 28). The Héros has all the British ships under upper and lower studding sails. The larboard-only sails are the Téméraire's, not the Victory's.
+  - V33's starboard-only studding sails rest on Codrington's note alone (with the memoir's report of Rivers and Brown), and only for the "short space" of the feint. Before and after it, the texts have both sides: James has them set on both sides at the first shot (p. 397), and Beatty has them, with their booms, shot away on both sides before her own fire (p. 28). The Héros has all the British ships under upper and lower studding sails. So a reading consistent with all of them: both sides set, the larboard ones taken in for the feint (Codrington), the starboard ones kept until shot away. Whether the larboard ones were set again before the first shot (James) is not shown. The draft's EB25a ("No source read here says which") overlooks Codrington's note, which V33 itself uses.
 - What a camera on her starboard side sees (my geometry, low):
   - From abeam, the starboard studding sails stand nearest, outboard of the square sails' near edges. The larboard ones are behind the square sails and show only where they reach past the outline.
   - From her starboard quarter, both sides show, the larboard ones beyond the far edges.
@@ -239,6 +243,8 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 8. **Two phrases from the Héros:** "les bonnettes hautes et basses" for all the British ships, and their weather group "en portant entre l'avant-garde et le centre" [desbriere-annexes p. 168].
 9. **Lucas's** "le peloton ennemi qui se dirigeait sur notre corps de bataille": a French view against the feint (EB7).
 10. **The intervals on one clock** for her first fire, set side by side (4a.6). The draft gives only offsets.
+11. **The Thunderer's log as Nicolas prints it** [nicolas7 p. 202 n. 4]. At half past 12 the Royal Sovereign broke the line; the Victory then altered course and led "the starboard division towards the Enemy's centre"; "20 before 1 she opened her fire". So she opened fire after the bear-up, 10 minutes after the Royal Sovereign's break on this clock. It bears on 4a.6 (the second moment) and 4a.16. Nicolas himself cites it in Codrington's support (the memoir's reprint of his note).
+12. **Codrington's own words** on the feint and the sails [nicolas7 p. 154 n.]. The draft cites "Codrington's later note" (EB22) but does not use its words in EB25a or for 4a.16.
 
 ## Other problems
 
@@ -256,7 +262,8 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 
 Only sources not already in the draft's list, or pages it does not cite:
 - **nrs2**, more pages: the editor's note pp. 141–142; the Euryalus pp. 150–151; the Neptune (Fremantle's log) pp. 231–232; the Ajax p. 286; the Polyphemus (master's log) pp. 292–293; the Phoebe pp. 306–307. https://archive.org/details/logsofgreatseaf02jack
-- **nicolas7**, more pages: p. 158 n. (the logs' times); p. 168 (the Spartiate's log and its watch note); p. 186 n. 7 (the Neptune's log); p. 244 n. 8 (James's doubt of the tiller-rope order). https://archive.org/details/dispatchesletter07nelsuoft
+- **nicolas7**, more pages: p. 154 n. (Codrington's note on the feint); p. 158 n. (the logs' times); p. 168 (the Spartiate's log and its watch note); p. 186 n. 7 (the Neptune's log); p. 202 n. 4 (the Thunderer's log); p. 244 n. 8 (James's doubt of the tiller-rope order). https://archive.org/details/dispatchesletter07nelsuoft
+- **codrington1873**: Lady Bourchier (ed.), *Memoir of the Life of Admiral Sir Edward Codrington*, 1873, vol. I pp. 77–78 (the note reprinted; the footnote on Rivers and Joseph Brown). https://archive.org/details/memoirlifeadmir01codrgoog
 - **james3**, more pages: p. 399 (the foresail, the booms "at this moment"); p. 445 (the tiller-rope doubt). https://archive.org/details/navalhistoryofgr03jameuoft
 - **beatty**, more pages: pp. 24–29 and 33–34 (the ranging guns, the order, 12.04, 12.20, the tiller ropes). https://archive.org/details/authenticnarrati00beat
 - **sotheby1919**: Sotheby, Wilkinson and Hodge, sale catalogue of 30 June 1919, pp. 2–4: Thomas Atkinson's rough deck log of the Victory, its battle entry quoted, and his obituary from the *Hampshire Telegraph* (1836) copied into it. https://archive.org/details/cataloguesothebys19190630

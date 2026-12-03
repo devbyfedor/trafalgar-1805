@@ -2,7 +2,7 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of positions.draft.md.
 
-Status: complete. Verdicts: 21 confirmed, 25 corrected, 3 disputed, 0 unverifiable, 2 not reached (P24, D15); 6 missing items.
+Status: complete. Verdicts: 23 confirmed, 25 corrected, 3 disputed, 0 unverifiable, 0 not reached (within P24, Prigny's and Dumanoir's plans and Desbrière's plate were not viewed); 6 missing items.
 
 Method.
 - **The computations, re-run.** From the repository root, on the tree of this session (branch scene4-a1), with nothing edited: `beats.ts`, `swing.mjs`, `drift-check.mjs` (session 84) and `.claude/s85/positions/chrono.ts` (the main session's run on its provisional rulings). Each output is identical to its saved `.out.txt`, apart from a process id in a Node warning. `frame1140.ts` writes its JSON beside itself, so I ran a copy from my scratch folder, with only its import paths made absolute. Its printout and its JSON are identical to the saved ones.
@@ -22,6 +22,8 @@ Method.
   - "Probable Track of Victory": about 045° for 0.80 nm, then a curve to about 118° for 0.36 nm, ending 0.96 nm at 066° from her, on the windward side between the Héros and the Santísima Trinidad.
 
   These agree with scene 3's frame and with P4's measurement within an eye-reading's error of about 10 %.
+- **James's diagram, viewed** [james3 p. 400, page image https://archive.org/details/navalhistoryofgr03jameuoft/page/n417].
+- **Lucas's sketch, viewed and measured** [desbriere-annexes, page image https://archive.org/details/la-campagne-maritime-de-1805/page/n476]. It has its own N–S–E–O cross. I scaled it by the Bucentaure–Santa Ana spacing taken as the site's 1.21 nm (394 px in my view).
 - **Period texts opened.** All are the session-84 archive.org OCR, grepped and read round each hit:
   - the RUSI reprint, pp. 1514–1515 with nn. 1–4 (the move to port, Conor's paragraph, the deployment, the front of three);
   - NRS II: the Euryalus's noon entry, the Phoebe's, the Téméraire's "within a ship's length", the Neptune's "following the Victory into action", the Conqueror's "Victory east, 1 mile", the Orion's feint entry;
@@ -29,7 +31,8 @@ Method.
 - **A helper's reading.** A helper I briefed read the cited pages of these: Desbrière and his annexes (Villeneuve, Contamine, Prigny, Maistral, Magendie, Lucas, Conor, Infernet, the Scipion, Dumanoir, Cajigal, Cisneros, Uriarte, Quevedo), James III pp. 394–401 and 419, Corbett pp. 380–383, Nicolas VII pp. 154, 178–179, 202, the Naval Chronicle XIV p. 468, Lovell pp. 45–48, and Ferrer pp. 136–139. I re-read its main corrections against its quotations.
   - The OCR's running heads are garbled in Desbrière. The page sequence fixes the numbers. Cajigal's page is headed 363 but is 362.
 - **Where the finished checks cover a claim, I used them and say so:** evidence-hour.check.md (EA), evidence-victory-fire.check.md (EB), evidence-ships-flags.check.md (EC). I did not redo their items.
-- **Not reached:** Lucas's sketch, Prigny's and Dumanoir's plans and Desbrière's plate (P24); Maistral's sentence on the curve (D15); James's 1 P.M. diagram (I did not view it myself); Colomb.
+- **Maistral's report** [desbriere-annexes p. 194]: I read it in the OCR for D15 and P20.
+- **Not reached:** Prigny's and Dumanoir's plans and Desbrière's "Aspect probable" plate (P24); Colomb.
 
 ## Verdicts
 
@@ -100,6 +103,17 @@ Four fixes:
 
 The reading (aim at the Trinidad–Bucentaure gap, then a hard swing at the last) stands.
 
+James's 1 P.M. diagram, viewed [james3 p. 400]. The draft's reading is right:
+- the allied ships' heads point right;
+- the Victory and the Téméraire point down the page, so the Victory is square to the line;
+- the Bucentaure's stern is on her port bow;
+- the Redoutable is on her starboard bow;
+- the French Neptune is ahead and to leeward, broadside on;
+- the Trinidad is ahead of the Bucentaure and to leeward of her line;
+- the Téméraire is on her starboard quarter.
+
+The draft says the plate has no north mark. It has an "S" at its left edge, a mark at its right edge (probably N) and an arrow at the top pointing down the page (probably the wind, from the west). These support the inferred orientation: north to the right, east down the page.
+
 **P6. Aim and course.** Corrected, as the second pass says. I recomputed from Tizard's 12.00 place to the Bucentaure's stern at 12.45 (stern 0.018 nm abaft her centre on 350°, the model's bow offset):
 
 | Drift north | Course | Speed |
@@ -161,7 +175,19 @@ The first pass's 072° and 068° were wrong. James's lee-bow principle is on p. 
 
 **P29. The Téméraire kept astern by yawing.** Confirmed [james3 p. 419; nicolas7 pp. 178–179 and 178n; nrs2 p. 219] (with EC6–EC9, EC12).
 
-**P24. What the plans show.** Not reached, apart from one point. The committee's n. 4 confirms that Prigny's second diagram is at Desbrière p. 186, as P5 and P24 cite.
+**P24. What the plans show.** Confirmed for Lucas's sketch and Prigny's page; the other plans not reached.
+- Lucas's sketch, measured on the page image (north up by its own cross):
+  - the Victory 0.52 nm west of the Bucentaure;
+  - the Royal Sovereign 1.27 nm at 162° from the Victory, and 0.41 nm west of the Santa Ana;
+  - the Téméraire 0.39 nm at 245° from the Victory.
+
+  All of these are as the draft gives them.
+- The sketch's own observations say three things:
+  - he marked the ships whose names he did not know only roughly;
+  - he left the frigates off, being unable to tell them apart;
+  - an erratum: the Royal Sovereign wore her flag at the fore, not the mizzen.
+- The committee's n. 4 confirms that Prigny's second diagram is at Desbrière p. 186 [rusi1913 p. 1515].
+- Not viewed: Prigny's and Dumanoir's plans and Desbrière's plate.
 
 **P10. The centre closing up.** Corrected.
 - Prigny [desbriere-annexes pp. 142–143], Lucas [pp. 199–200], Conor [p. 168], Uriarte [p. 365] and James [pp. 398–399] are confirmed.
@@ -188,6 +214,7 @@ The first pass's 072° and 068° were wrong. James's lee-bow principle is on p. 
   - Maistral's own report [desbriere-annexes pp. 193–194];
   - Ferrer [p. 137].
 - Two stages fit all of them: a sag to leeward first, then the bear-away to fire at the Royal Sovereign.
+- Maistral's own sentence dates the first stage. "At the moment the admiral made the signal" to open fire (11.45 on his journal), the San Justo came down across him to windward and passed ahead, which made him "tomber un peu sous le vent" and draw away from the flagship [desbriere-annexes p. 194].
 - Villeneuve says only that the Redoutable "occupait la place du Neptune derrière moi" [p. 130]. "Having fallen to leeward" is Fraser's gloss.
 - Maistral came back to port against ships "qui avaient coupé la ligne à l'avant-garde", not astern of the flagship [pp. 192–193].
 - The order "the Neptune off, then the Redoutable into her place" stands (high). Its start may be before 12.20.
@@ -197,7 +224,7 @@ The first pass's 072° and 068° were wrong. James's lee-bow principle is on p. 
 - Cisneros writes "las gavias" (the topsails, plural), all on p. 363. "Backed the main topsail" narrows it.
 - The site's Trinidad is to leeward already, not "a little to windward" (P11).
 
-**P13. The Royal Sovereign's run.**
+**P13. The Royal Sovereign's run.** Corrected.
 - Confirmed:
   - "S 80 E" by compass is 079° true;
   - the line from Tizard's place to the gap runs 097°–100°;
@@ -279,7 +306,7 @@ The first pass's 072° and 068° were wrong. James's lee-bow principle is on p. 
 
 **D14.** Confirmed.
 
-**D15.** Not reached: Maistral's sentence on p. 194 was not reopened.
+**D15.** Confirmed. Maistral writes that at the signal to open fire the van and the rear were "un peu sous le vent du corps de bataille". That, he says, is why the admiral signalled them to keep the wind before the action [desbriere-annexes p. 194]. It describes the line's ends at about 11.45, before they hauled their wind. Record only.
 
 **D16.** Corrected (BOW, P16).
 
@@ -346,7 +373,7 @@ The first pass's 072° and 068° were wrong. James's lee-bow principle is on p. 
 - Confidence medium for the bear-up after the van's fire and the late swing. Low for any haul to port beyond the crab's dropping, with no degrees or minutes.
 - The README's "third pass" line is right that Desbrière's run must go (P33). Its Héros line (EB25) bears on the followers, not the Victory (P5).
 
-**4b The allied line's curve (D15).** Not reached first-hand (Maistral p. 194). On the draft's own words the sentence describes the ends at about 11.45, before they hauled their wind. Lean: record only, as the draft says; low.
+**4b The allied line's curve (D15).** I read the sentence first-hand (D15). It is a moment's state that the admiral corrected by signal, not the line's shape through the hour. Lean: record it in the open doubts and keep scene 3's crescent. Low.
 
 **4b The crab (D2, D18).**
 - The 15° crab (hull 064.7°, track 080°) is scene 3's licence. No source asks to keep it or to drop it.

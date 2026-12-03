@@ -8,7 +8,7 @@ Method. Every page below was opened in the archive.org OCR texts downloaded in s
 - the Victory's log [nrs2 p. 184; nicolas7 p. 153n], Beatty [beatty pp. 24–25, 28–29], Browne [nrs2 pp. 193–197], James [james3 pp. 397–399 and n.];
 - the committee's report [rusi1913 pp. 1504–1505, 1508–1509, 1513–1515 and notes], Sotheby's catalogue [sothebys1919 pp. 2–4];
 - Nicolas's Polyphemus log [nicolas7 pp. 155–156 n. 7] and his note on the Spartiate [nicolas7 p. 158n, pointing to p. 168n];
-- Corbett's notes [corbett pp. 378 n. 2, 383 nn.], Clowes's footnote [clowes5 p. 140n], Ferrer [ferrer p. 138];
+- Corbett's notes [corbett pp. 378 n. 2, 380n, 383 nn.], Clowes's footnote [clowes5 p. 140n], Ferrer [ferrer p. 138];
 - Villeneuve's report [desbriere-annexes p. 130] and Desbrière's narrative on signal no. 5 [desbriere pp. 212–213].
 Page images read:
 - the Rhin's journal, Desbrière annexes p. 210 (https://archive.org/details/la-campagne-maritime-de-1805/page/n489). It prints "A midi 1/4" plainly; the OCR line has "A midi" with nothing after it.
@@ -29,7 +29,7 @@ Not reached: the Hinks page on the Naval Marine Archive site (EA11), James's 183
 - Row 17, Barclay. The OCR prints every fraction as a backslash, so I read the page images (https://archive.org/details/logsofgreatseaf02jack/page/n230 and /page/n231). They print "At ¼ before 12" for England expects (11.45, as the draft has it), "½ past 12" for Collingwood commencing the action (12.30, not the draft's 12.15; the Britannia's master also has 12.30), and "About ¼ before 1" for Nelson opening both sides of the Victory (12.45, as the draft has it) [nrs2 pp. 213–214]. The row should read b 12.30, and b→d is 15 minutes, not 30. Barclay also times the fall of the masts of a ship "supposed to be the Bucentaure" at "¼ past 1" (1.15), and "Several raking shot" about 10 minutes after the Victory [nrs2 p. 214].
 - Rows 23 and 25, the Polyphemus and the Africa. The 11.30 and the 11.32 belong in column (b), not (a). The Polyphemus has "the van of the larboard division began to engage", which is British fire. The Africa's 11.32 is the Royal Sovereign "commenced the action" [nrs2 pp. 293, 297]. Both clocks are therefore a little further behind than +35 and +33.
 - Row 21, Lovell's Neptune. At 12.25 the Neptune was raked; she did not rake [lovell p. 48].
-- Row 28, the Hortense. This is Captain La Marre-Lamellerie's report, not a journal. The times are confirmed: "A midi et cinq minutes" the Fougueux fired; "A midi 3o, l'amiral a fait feu" [desbriere-annexes p. 189].
+- Row 28, the Hortense. This is Captain Delamare-Lamellerie's report, not a journal. The times are confirmed: "A midi et cinq minutes" the Fougueux fired; "A midi 3o, l'amiral a fait feu" [desbriere-annexes p. 189].
 - Row 29, the Rhin. Confirmed on the page image (EA9).
 - Row 36, the Scipion. The row leaves out her time for the break. The enemy cut astern of the admiral, "il était à peu près 1 h. 1/4" [desbriere-annexes p. 156].
 - Row 39, Rigodit. "Vers midi" is when the van took the northern column's first fire, so it belongs in column (c), not (a). "A midi 1/2" both cuts were made [desbriere-annexes p. 163].
@@ -68,7 +68,7 @@ New: the committee quotes the a.m. words with "larboard guns" as the private log
 
 **EA9. The Rhin's 12.15.** Confirmed on the page image (p. 210, leaf n489; the scan index here is the printed page + 279). It reads "A midi 1/4", then: the second enemy group, heading for the stern of "notre amiral", came within range, "le combat s'est engagé de part et d'autre", and the leading three-decker "a coupé et doublé le corps de bataille sur notre amiral". The smoke then hid the rest, and "A 1 heure, le combat était général". The cut stands in the same sentence as the 12.15 and has no separate time. Read strictly, the Rhin's entry compresses the first fire and the break into one entry; it cannot be taken as timing either alone. The Hortense's times are confirmed (row 28).
 
-**EA10. Decrès.** Confirmed [desbriere-annexes p. 126; the report begins on p. 125]: "midi un quart ... moins d'un quart d'heure après, l'amiral était enveloppé et sa ligne coupée". It is second-hand, low. The draft leaves out two things in the same report. On p. 127 Decrès has the fight begin for the Bucentaure "vers midi et demi". On p. 126 he says the chief of staff fixed the signal to ships not engaged at about 3. So even Decrès has the Bucentaure engaged a quarter of an hour after the first gun, not cut off.
+**EA10. Decrès.** Confirmed [desbriere-annexes p. 126; the report begins on p. 125]: "midi un quart ... moins d'un quart d'heure après, l'amiral était enveloppé et sa ligne coupée". It is second-hand, low. The draft leaves out two things in the same report. On p. 127 Decrès has the fight begin for the Bucentaure "vers midi et demi". On p. 126 he says the chief of staff fixed the signal to ships not engaged at about 3. So on p. 127 Decrès has the Bucentaure only beginning to fight a quarter of an hour after his first gun. That sits ill with his own "cut off within a quarter of an hour" on p. 126, and weakens the short interval further.
 
 **EA11. The committee's civil time.** Confirmed for the reprint: "Here and elsewhere in this Report we use civil time", with n. 3 pointing to Appendix I, p. 1 [rusi1913 p. 1505 and n. 3]. The Hinks page (hinks-nma) was not opened.
 
@@ -190,5 +190,9 @@ For the first broadsides from the van, my estimate is about 12.20–12.25, with 
 
 ## Sources
 
-The draft's keys (nrs2, nicolas7, james3, beatty, corbett, clowes5, rusi1913, sothebys1919, desbriere, desbriere-annexes, desbriere-esp, fraser, ferrer, lovell) as in its Sources list. Pages read in this check are given in the verdicts. One link added:
-- **desbriere-annexes p. 210, page image**: Édouard Desbrière, *La campagne maritime de 1805: Trafalgar*, 1907, annexes, the Rhin's journal. https://archive.org/details/la-campagne-maritime-de-1805/page/n489
+The draft's keys (nrs2, nicolas7, james3, beatty, corbett, clowes5, rusi1913, sothebys1919, desbriere, desbriere-annexes, desbriere-esp, fraser, ferrer, lovell, navchron14) as in its Sources list. Pages read in this check are given in the verdicts. Page images read, with their links:
+- **desbriere-annexes p. 210**, the Rhin's journal: https://archive.org/details/la-campagne-maritime-de-1805/page/n489
+- **desbriere-annexes p. 199**, Lucas's report and Desbrière's notes on the manuscript: https://archive.org/details/la-campagne-maritime-de-1805/page/n478
+- **nrs2 p. 184**, the Victory's log, the K and F columns: https://archive.org/details/logsofgreatseaf02jack/page/n201
+- **nrs2 pp. 213–214**, Barclay's journal: https://archive.org/details/logsofgreatseaf02jack/page/n230 and https://archive.org/details/logsofgreatseaf02jack/page/n231
+- **nrs2 p. 199**, Lieutenant Simmond's Royal Sovereign journal (read in the OCR; the page link by the volume's printed page + 17): https://archive.org/details/logsofgreatseaf02jack/page/n216

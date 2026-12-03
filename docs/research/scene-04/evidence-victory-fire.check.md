@@ -2,7 +2,7 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of evidence-victory-fire.draft.md.
 
-Status: complete for every item's main source. A few page numbers were not re-checked, and Magendie and Perrin's plate image were not opened; they are listed under Other problems. Verdicts: 33 confirmed, 3 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
+Status: complete for every item's main source. A few page numbers were not re-checked, and Perrin's plate image was not opened; they are listed under Other problems. Verdicts: 33 confirmed, 3 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
 
 Method. Read from session 84's archive.org OCR, round each hit, with my own searches:
 - NRS II (logsofgreatseaf02jack): the editor's note on the frigates' times pp. 141–142; the Euryalus pp. 150–151; the Victory's log p. 184; Barclay's journal (Britannia) pp. 213–214; the Téméraire (F. Price, master) p. 219; the Prince pp. 228–229; the Neptune (Fremantle's log) pp. 231–232; the Dreadnought p. 235; the Belleisle p. 238; the Revenge p. 241; the Spartiate (F. Whitney, master) pp. 249–250; the Defiance pp. 253–254; the Conqueror p. 258; the Defence p. 262; the Minotaur p. 275; the Orion (Cass Halliday, master) pp. 278–279; the Ajax p. 286; the Polyphemus (R. Louthear, master) pp. 292–293; the Agamemnon p. 300; the Phoebe (J. Burton, master) pp. 306–307.
@@ -14,11 +14,12 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - Words only (pages not re-checked): Troude III; Fraser 1913; Wharton 1884; Newbolt 1905; *Sea Drift*. Read with their pages: the Euryalus letter, *Naval Chronicle* XIV p. 468; the Dover letter, *Naval Chronicle* XV pp. 34–35.
 - A web search for any other first-hand account of the wheel found nothing.
 - OCR: every quoted minute was legible except two. The Dreadnought's lost word is as the draft says. Barclay's "¼ before 1" is printed "\ before i"; his other quarters use the same glyph.
-- Not opened: Perrin's Plate XIII as an image (scene 3 read it); Magendie.
+- Desbrière, annexes: Magendie's report (the Héros's first fire; the Victory's last turn), words read.
+- Not opened: Perrin's Plate XIII as an image (scene 3 read it).
 
 ## Verdicts
 
-**EB1. The Héros replied, and late.** Confirmed [desbriere-annexes p. 168]. "Dès midi" the signal to begin firing had been made. The fire began "pour nous à midi 3/4, et pour l'arrière du centre à midi 20". Two three-deckers of the leading group came down "en larguant" to cannonade her, and "on leur riposta avec vivacité". The arithmetic is right: −15 gives 12.30 and 12.05 fleet, 25 minutes apart. One nuance: "il commença pour nous" is the fight beginning for her, given or received. So 12.45 is the start of her action, not strictly her first gun; the word "riposta" carries the point. Magendie (T4) was not re-read here.
+**EB1. The Héros replied, and late.** Confirmed [desbriere-annexes p. 168]. "Dès midi" the signal to begin firing had been made. The fire began "pour nous à midi 3/4, et pour l'arrière du centre à midi 20". Two three-deckers of the leading group came down "en larguant" to cannonade her, and "on leur riposta avec vivacité". The arithmetic is right: −15 gives 12.30 and 12.05 fleet, 25 minutes apart. One nuance: "il commença pour nous" is the fight beginning for her, given or received. So 12.45 is the start of her action, not strictly her first gun; the word "riposta" carries the point. Magendie's words are as T4 has them: at "midi un quart" they were within cannon range, and "le vaisseau français le Héros commença le feu étant le plus au vent de la ligne" [desbriere-annexes, Magendie's report; page not re-checked].
 
 **EB2. The Polyphemus entry.** Confirmed.
 - Nicolas VII pp. 155–156 n. 7 prints the log as the draft gives it, in that order.
@@ -101,7 +102,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - Pasco's words are as Fraser prints them: when the message "had been answered by a few Ships in the Van", No. 16 went up "at the top-gallant mast-head, and there it remained until shot away" [nicolas7 p. 150].
 - Two better-timed records are missing: the Phoebe and the Euryalus (Missing 1, 2).
 
-**EB22. The Orion's feint.** Confirmed [nrs2 pp. 278–279; Cass Halliday, master].
+**EB22. The Orion's feint.** Confirmed [nrs2 pp. 278–279; Cass Halliday, master]. The draft's reading of "wore round" as her final turn under the Bucentaure's stern is supported by Magendie. The Victory "paraissait d'abord vouloir passer de l'avant du Bucentaure", then "se rangea sur tribord lorsqu'il fut à petite portée de fusil pour me passer de l'arrière", and he fired several broadsides into her in that position [desbriere-annexes, Magendie's report]. So the record has two turns to starboard: the end of the feint ("hauled to starboard so as to reach their centre") and the last turn at short musket range ("wore round"; Magendie; the Euryalus letter's "obliged to go under her stern").
 
 **EB23. The committee and her log on the van.** Confirmed [rusi1913 p. 1514; nicolas7 p. 153 n.; nrs2 p. 184].
 - In Nicolas, "Still standing for the Enemy's van" follows the 8 a.m. entry and comes before 11.40. The committee says "No definite time is added" and refers it to the period just before Collingwood's attack.
@@ -173,6 +174,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
   - The Prince and the Defiance each have a one-line entry.
   - The Euryalus letter has the lids opened at the raking broadside.
 - This is the committee's reading: no reply until the turn, then fire while passing down the line. The quarter of an hour depends on 12.04 by her clock being before the break, not the raking broadside itself (README 4a.1).
+- "The turn" here is the first of two turns to starboard, the end of the feint, not the last turn at short musket range under the Bucentaure's stern (EB22, Magendie).
 - For the owner's ruling (lids shut to the end of the scene):
   - Fire at the second moment, to larboard, comes from lids the camera never sees, on her far side. It shows as smoke and flashes beyond her.
   - A starboard gun at the first moment needs no lid raised. By victory-hull.md, the upper deck's central eight ports (3rd to 10th from forward) and the forward quarterdeck openings had no lids, so a forward gun there, or on the forecastle, can fire with every lid shut (V24 already proposes this).
@@ -256,7 +258,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - **EB2 with EA26, the Polyphemus copy's clock.** EA26's +55 is arithmetic on the copy's "At noon", which may be the forenoon block's boundary rather than a reading. Treat the copy's minutes as unusable, as EB2 already says.
 - **EB26 and README 4a.17:** C20 is misdescribed as the 1799 set; it is Perrin's 1803–1810 column, the values used at Trafalgar (corrected above).
 - **The feint has no minute (for V33 and group b).** V33 says the Orion's journal puts the end of the feint at about 12.35 by her clock. In both texts the 12.35 belongs to the Royal Sovereign's break, and the feint follows in the narrative with no time of its own: the master's log ("At 35 minutes past, the Royal Sovereign broke through", nrs2 p. 278) and the journal Nicolas prints ("at 12.35 past the Royal Sovereign broke the Enemy's line", nicolas7 p. 192 n.). The memoir's "at about thirty-five minutes past noon" for the feint is the same misreading.
-- **Not opened in this check:** Magendie (T4, desbriere-annexes pp. 179–180) and Perrin's Plate XIII as an image. The page numbers of Troude, Fraser, Wharton, Newbolt, *Sea Drift* and Desbrière's Lucas were not re-checked; their words were.
+- **Not opened in this check:** Perrin's Plate XIII as an image. The page numbers of Troude, Fraser, Wharton, Newbolt, *Sea Drift*, and Desbrière's Lucas and Magendie were not re-checked; their words were.
 - **Quotations:** every quoted phrase checked comes from a text printed before 1926 and is short. Nothing to add to the licences scan.
 
 ## Sources

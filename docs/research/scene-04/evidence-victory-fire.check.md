@@ -70,7 +70,9 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 
 **EB15b. Sixteen minutes on one clock.** Confirmed [nrs2 p. 184; beatty pp. 28–29; nicolas7 p. 153 n.; Newbolt's words]. Three additions:
 - NRS prints "At 4 minutes past 12, opened our fire on the enemy's van" twice: once in the forenoon remarks, and once followed by "in passing down their line".
-- The committee says which text is which. The "larboard guns" entry is "the private Log of the Master of the 'Victory'". The "in passing down their line" wording is "another version of the entry" [rusi1913 pp. 1514–1515]. So these are two versions of one officer's log, and both have her opening fire on "the enemy's van" before she fell on board.
+- The committee names its two texts. The "larboard guns" entry is "the private Log of the Master of the 'Victory'". The "in passing down their line" wording is "another version of the entry" [rusi1913 pp. 1514–1515].
+- Atkinson's rough deck log, written the day after the action, has the second wording in its afternoon entry, with "At 20 past 12" for falling on board [sotheby1919 p. 3]. The catalogue does not quote its forenoon line, so whether "larboard guns" stands there too is not shown.
+- So these are copies of one officer's log. Every copy has her opening fire on "the enemy's van" at 12.04 by her clock, before she fell on board.
 - Beatty's 12.20 is the tiller ropes and the helm put to port, after which she "was soon run on board the Redoutable".
 
 **EB16. The five logs.** Corrected, in one detail. The words and pages are confirmed: the Revenge p. 241, the Dreadnought p. 235, the Conqueror p. 258, the Minotaur p. 275, the Spartiate pp. 249–250.
@@ -135,6 +137,8 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - So James's "knocked to pieces" and his doubt of Beatty are one argument. The Dover letter, printed in 1806, a year before Beatty's book (1807), independently records the tiller-rope order Beatty tells. It is the only text from the time on the wheel's state.
 - Lucas lists among her damage for the whole action "la barre et la roue de son gouvernail" broken, untimed [desbriere-annexes, Lucas's list]. Fraser follows James ("smashed"). Neither printing of her log mentions the wheel.
 - The letter does not say whether the writer saw the spokes or was told of them, and seven weeks of repairs lay between. For the spokes it is a report, not an inspection.
+- The master's own anecdote names the tiller ropes, not the wheel. Atkinson's obituary (*Hampshire Telegraph*, 1836), copied into his rough log and printed in the Sotheby's catalogue of 1919, says that "During the heat of the action the Victory's tiller-ropes were shot away". He was going down the quarterdeck ladder to see them replaced when Nelson spoke to him, and a shot took away the step he stood on [sotheby1919 p. 4]. Neither the log's battle entry nor the obituary mentions the wheel. This is Q22's source; it is hearsay of his story, 30 years on.
+- So three Victory-side texts (Beatty, the Dover letter, Atkinson's story) put the steering failure in the tiller ropes. Only James has the wheel "knocked to pieces", with no source, and Lucas has the wheel and tiller broken at some time in the action.
 
 **EB32. James on her course and booms.** Confirmed [james3 p. 397; p. 399].
 
@@ -169,7 +173,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - This is the committee's reading: no reply until the turn, then fire while passing down the line. The quarter of an hour depends on 12.04 by her clock being before the break, not the raking broadside itself (README 4a.1).
 - For the owner's ruling (lids shut to the end of the scene):
   - Fire at the second moment, to larboard, comes from lids the camera never sees, on her far side. It shows as smoke and flashes beyond her.
-  - A starboard gun at the first moment needs its lid up on the camera's side, unless it fired from an upper-deck or forecastle port without a lid. victory-hull.md should settle which of her ports had lids.
+  - A starboard gun at the first moment needs no lid raised. By victory-hull.md, the upper deck's central eight ports (3rd to 10th from forward) and the forward quarterdeck openings had no lids, so a forward gun there, or on the forecastle, can fire with every lid shut (V24 already proposes this).
   - If "she does not answer" is kept literally, the first moment can be the single accidental gun, as V24 has it. The second moment is where the evidence presses hardest against silence.
 - The README's third-pass line reads EB8–EB16a fairly. But "new evidence on both sides" understates that her own two records agree on about a quarter of an hour of fire before she fell on board.
 
@@ -178,6 +182,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - The decisive evidence is the logs' own intervals from the Royal Sovereign's opening: 15, 30, 40 and 47 minutes, a median of about 35, so about 12.40–12.45 fleet (EB16). Then the order: Beatty, the Minotaur and the Polyphemus copy put the topmast before her own fire; the Conqueror puts it after her first fire, "in close action".
 - If her fire began at 12.04 by her clock (12.30–12.40 fleet), Beatty's order puts the topmast no later than that. That is a little earlier than V28's 12.45–1.05; T29's 12.45–12.55 is at the late edge.
 - So the draft's "last minutes" may be a little late. James's order still puts the marines and the buckle after the topmast, and Scott before it (EB17 is right).
+- One dissenting text on the quarterdeck: Atkinson's obituary (1836) has him wounded by a splinter from "the fore-brace struck off by the shot which killed Scott" [sotheby1919 p. 4]. That makes Scott's death and the fore-brace-bits shot one shot, against Beatty and James, who have them minutes apart. It is hearsay 30 years on. Low, but part 2 should know of it.
 
 **4a.14 No. 16's beat.** Lean: beat 2, about 12.05–12.15 fleet, after No. 63 and with the first allied guns. Medium, a little firmer than the draft's lean.
 - The Phoebe's clock reads the first gun at 12.05, fleet time's own anchor. She "Repeated No. 16" just after the Royal Sovereign answered, and before the Victory's fire at 12.17 [nrs2 p. 307].
@@ -217,10 +222,10 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 - **Staysails and headsails at noon:** not searched further.
 - **Studding sails on the foremast only:** James alone (p. 399); no second source found.
 - **The towed boats:** Beatty p. 20 has them lowered and towed. Their fate is not found.
-- **The wheel:** lean: draw it hit but standing, with spokes carried away and the men at it unhurt, as the only text from the time has it (EB31). Medium-low.
-  - In the scene the hit comes at about the topmast's minute (James), so in beat 5, and the wheel still steers.
-  - The steering went below later. Beatty's tiller ropes, and the master sent below to put the helm to port, are at 12.20 by her clock, at the falling on board, after the scene's end. Tackles were then put on the tiller ropes (the Dover letter).
-  - James's "knocked to pieces" is his own, with no source, and his doubt of Beatty rests on it.
+- **The wheel:** lean: the wheel stands and is manned through scene 4. At most a few spokes are shot away, with the men at it unhurt, as the only text from the time has it (EB31). Medium-low.
+  - The minute of the spokes is unknown. James's minute (with the topmast, beat 5) belongs to his "knocked to pieces", which the earlier letter contradicts. So the picture may show the wheel whole, or with a few spokes gone in beat 5; not a shattered wheel, and not the helmsmen gone from it.
+  - The steering failure is the tiller ropes, at or after the break. Beatty's tiller ropes, and the master sent below to put the helm to port, are at 12.20 by her clock, at the falling on board, after the scene's end. Atkinson's story has them "During the heat of the action". Tackles were put on them at Nelson's order (the Dover letter).
+  - James's "knocked to pieces" is his own, with no source, and his doubt of Beatty rests on it. The brief's and Q18's helmsmen "gone from" the wheel in beat 5 have no support found.
 
 ## Missing
 
@@ -229,7 +234,7 @@ Method. Read from session 84's archive.org OCR, round each hit, with my own sear
 3. **The Ajax** (weather column): "Our weather division bearing down towards the van", and the Victory's fire at 32 past 12, 19 minutes after the first fire on her clock [nrs2 p. 286]. It bears on 4a.16 and 4a.6.
 4. **The Neptune's log as Nicolas prints it** [nicolas7 p. 186 n. 7]. The Royal Sovereign fires at 11.57; the Victory opens her fire at noon; the Neptune opens on the Bucentaure at 12.10. It also has Blackwood's message of Nelson's intention. Nicolas's note p. 158 n. says the logs vary "from 12.4 to 12.59" for the Victory's first fire, and gives the Neptune's as 12.04. NRS's Neptune log (Fremantle) has none of these minutes [nrs2 pp. 231–232].
 5. **The committee's statement** that the "larboard guns" entry is the master's private log and "in passing down their line" another version [rusi1913 pp. 1514–1515] (EB15b).
-6. **James's own doubt of the tiller-rope order,** because the wheel was gone [james3 p. 445; nicolas7 p. 244 n. 8] (EB31).
+6. **James's own doubt of the tiller-rope order,** because the wheel was gone [james3 p. 445; nicolas7 p. 244 n. 8], and Atkinson's tiller-rope story [sotheby1919 p. 4]. V22 and Q22 record them; EB31 does not weigh them against the Dover letter.
 7. **James's foresail,** "from 80 to 100 yards of it stripped from the yard", and the riddled fore sails, at Hardy's remark [james3 p. 399]. A painting detail for beats 5–6.
 8. **Two phrases from the Héros:** "les bonnettes hautes et basses" for all the British ships, and their weather group "en portant entre l'avant-garde et le centre" [desbriere-annexes p. 168].
 9. **Lucas's** "le peloton ennemi qui se dirigeait sur notre corps de bataille": a French view against the feint (EB7).
@@ -253,4 +258,6 @@ Only sources not already in the draft's list, or pages it does not cite:
 - **nrs2**, more pages: the editor's note pp. 141–142; the Euryalus pp. 150–151; the Neptune (Fremantle's log) pp. 231–232; the Ajax p. 286; the Polyphemus (master's log) pp. 292–293; the Phoebe pp. 306–307. https://archive.org/details/logsofgreatseaf02jack
 - **nicolas7**, more pages: p. 158 n. (the logs' times); p. 168 (the Spartiate's log and its watch note); p. 186 n. 7 (the Neptune's log); p. 244 n. 8 (James's doubt of the tiller-rope order). https://archive.org/details/dispatchesletter07nelsuoft
 - **james3**, more pages: p. 399 (the foresail, the booms "at this moment"); p. 445 (the tiller-rope doubt). https://archive.org/details/navalhistoryofgr03jameuoft
-- **beatty**, more pages: pp. 26–29 and 33–34 (the order, 12.04, 12.20, the tiller ropes). https://archive.org/details/authenticnarrati00beat
+- **beatty**, more pages: pp. 24–29 and 33–34 (the ranging guns, the order, 12.04, 12.20, the tiller ropes). https://archive.org/details/authenticnarrati00beat
+- **sotheby1919**: Sotheby, Wilkinson and Hodge, sale catalogue of 30 June 1919, pp. 2–4: Thomas Atkinson's rough deck log of the Victory, its battle entry quoted, and his obituary from the *Hampshire Telegraph* (1836) copied into it. https://archive.org/details/cataloguesothebys19190630
+- **victory-hull**: `docs/research/victory-hull.md` (the lidless ports).

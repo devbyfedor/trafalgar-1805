@@ -2,7 +2,7 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of evidence-hour.draft.md.
 
-Status: complete for EA1 to EA30. Three things were not opened: the Hinks web page (EA11), James's 1837 edition (EA25), and the Victory log's morning speeds on p. 183 (EA23). Verdicts: 23 confirmed, 7 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
+Status: complete for EA1 to EA30. Two things were not opened: the Hinks web page (EA11) and James's 1837 edition (EA25). Verdicts: 23 confirmed, 7 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
 
 Method. Every page below was opened in the archive.org OCR texts downloaded in session 84 (index: `.claude/s84/sources-INDEX.md`), and the lines round each hit were read. The table's 45 rows were re-read in two halves by two read-only helpers working from the same texts (rows 4–26 and the British logs the table leaves out; rows 28–45, the Bahama and Montañés reports, Fraser and Desbrière's narrative), and I re-read myself rows 1–3 and 27 and every passage the priority items rest on:
 - the Victory's log [nrs2 p. 184; nicolas7 p. 153n], Beatty [beatty pp. 24–25, 28–29], Browne [nrs2 pp. 193–197], James [james3 pp. 397–399 and n.];
@@ -12,7 +12,8 @@ Method. Every page below was opened in the archive.org OCR texts downloaded in s
 - Villeneuve's report [desbriere-annexes p. 130] and Desbrière's narrative on signal no. 5 [desbriere pp. 212–213].
 Page images read:
 - the Rhin's journal, Desbrière annexes p. 210 (https://archive.org/details/la-campagne-maritime-de-1805/page/n489). It prints "A midi 1/4" plainly; the OCR line has "A midi" with nothing after it.
-- the Victory's log, NRS p. 184 (n201), for the speed columns;
+- the Victory's log, NRS pp. 183–184 (n200, n201), for the speed columns;
+- the Belleisle's journal, NRS p. 238 (n255), for her distance at noon;
 - Barclay's journal, NRS pp. 213–214 (n230, n231), for the fractions the OCR loses;
 - Lucas's report, Desbrière annexes p. 199 (n478), for Desbrière's notes on the manuscript.
 Not reached: the Hinks page on the Naval Marine Archive site (EA11), James's 1837 edition (EA25). Not reachable here: the Blue Book Cd. 7120 itself.
@@ -104,13 +105,13 @@ The lean (Spanish centre and staff early, rear near fleet time) is weaker than s
 
 **EA22. The anchor.** Confirmed. The Hortense, 12.05 [desbriere-annexes p. 189]; the Rhin, "A midi 5" [p. 209]; the Phoebe, 12.05, "the enemy's centre commence firing at our van ships, shortly after which the Royal Sovereign commenced firing" [nrs2 p. 307].
 
-**EA23. Speeds.** Confirmed for Corbett's note [corbett p. 378 n. 2]. Its words are as the draft gives them, including "Victory and Royal Sovereign apparently were doing 3 at the finish". The OCR prints "1*4", "2 "4" and "3*4" beside a true "1^", which fits the draft's reading of knots and fathoms (8 fathoms to the knot, so ·4 is ½ knot). The Victory's columns, read on the page image of p. 184 (https://archive.org/details/logsofgreatseaf02jack/page/n201), show K 3 at 11 a.m. and K 2, F 4 at 12. From 1 to 8 p.m. there is nothing, and the entries resume at 9 p.m. with 1 kn 4 fathoms. Confirmed. The earlier morning hours on p. 183 were not re-read.
+**EA23. Speeds.** Confirmed for Corbett's note [corbett p. 378 n. 2]. Its words are as the draft gives them, including "Victory and Royal Sovereign apparently were doing 3 at the finish". The OCR prints "1*4", "2 "4" and "3*4" beside a true "1^", which fits the draft's reading of knots and fathoms (8 fathoms to the knot, so ·4 is ½ knot). The Victory's columns, read on the page image of p. 184 (https://archive.org/details/logsofgreatseaf02jack/page/n201), show K 3 at 11 a.m. and K 2, F 4 at 12. From 1 to 8 p.m. there is nothing, and the entries resume at 9 p.m. with 1 kn 4 fathoms. On p. 183 (n200) the morning hours read 2 kn 6 fathoms at 1 and 2 a.m., 3 at 3, 2 kn 4 fathoms at 4, and 3 kn at each hour from 5 to 10. That is the draft's list, except that it leaves out the 3 kn at 3 a.m. Confirmed.
 
 **EA24. Speed and distance.** Confirmed, arithmetic redone:
 - The Royal Sovereign's 0.89 nm takes 17.8 minutes at 3 kn, 21.4 at 2.5 and 26.7 at 2.
 - The Victory's 1.17 nm takes 23.4 minutes at 3 kn, 28.1 at 2.5 and 46.8 at 1.5.
 - 1.25 nm in 30 minutes is 2.5 kn. 1.17 nm in 50 minutes is 1.40 kn. The Belleisle's 0.75 nm in 13 minutes is 3.46 kn.
-P13's and P16's distances were taken as given.
+P13's and P16's distances were taken as given. The Belleisle's "¾ of a mile" at noon is confirmed on the page image of p. 238 (https://archive.org/details/logsofgreatseaf02jack/page/n255; the OCR prints "f of a mile"). But the same noon entry puts the Royal Sovereign "2 cables' lengths" from the Belleisle, and the next entry has her cutting the line at 0.5. That makes about 0.55 nm in 5 minutes for the Royal Sovereign, some 6–7 kn, in "light airs with a heavy swell". The journal's distances are estimates by eye, so the Belleisle is no speed evidence, and the draft's support for the 10-minute interval from her 3.5 kn is weak.
 
 **EA25. The Polyphemus entry.** Confirmed [nicolas7 pp. 155–156 n. 7; james3 p. 398]. Nicolas's log, unlabelled as to captain's or master's, has "about 20 before 12 observed the Victory fired upon by the Enemy's van, which was returned with a few of her foremost guns on the starboard side". It goes on: the enemy "shortly after shot away her mizenmast", then the Victory opened a heavy fire, joined by the Téméraire, "who was shortly dismasted"; then "At noon the Dreadnought hailed us". James prints "About 20 m. past 12". That is the very minute of his own Bucentaure's first shot (EA14), so he may have put it on his own scale. That James read another copy of the log cannot be ruled out either. The 1837 edition was not opened by me.
 

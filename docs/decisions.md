@@ -3919,3 +3919,8 @@ Each is a choice where the sources give a range or nothing; none is stated as fa
 18. **The quarterdeck's unknowns** (the wheel's colour, Nelson's particular hat beyond the documented type, the companion, the helmsmen's faces and names): shown on A2's samples of the quarterdeck for the owner's eye, not stated as fact.
 19. **The Royal Sovereign under all sail at 11.40** (scene 3's R9, kept). Reason: scene 3's last frame, fixed, shows her so; her own records are weak on it, and the Collingwood memoir has her crowd of sail set just before the first gun (`others.check.md`, O2).
 20. **The glitter to the right of the Royal Sovereign** (the owner's answer 3) is drawn as the optics give it: a faint sheen and sparkle on the near water some 35° to 50° to her right, not a bright path to the horizon. Reason: "truth over the picture", his words; a path to the horizon under a sun 43° high would itself be a licence (S3 as checked).
+
+### The merge (A1 part 2, step 6)
+
+- **Only documents on the branch, by git:** `git diff --name-only main...scene4-a1` listed 30 files, all under `docs/` (the brief, `decisions.md`, `progress.md`, `backlog.md`, `history-notes.md` and `docs/research/scene-04/`): no code, no script, no configuration. The site's source is unchanged from `main`'s `b6d005a`, so nothing was built, type-checked or measured (no measurements, by the owner's order; a build would give the same site).
+- **Merged by a true merge, not a squash:** `main` checked out, `git merge --no-ff scene4-a1`: **`f0a7ff1`** (parents `b6d005a` and `cbb54fe`; its tree the branch's, `99c40bb`). The branch `scene4-a1` kept. Nothing pushed or deployed. The brief's status unchanged ("Stage A — in progress").

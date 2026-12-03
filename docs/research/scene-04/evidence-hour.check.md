@@ -2,7 +2,7 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of evidence-hour.draft.md.
 
-Status: complete for EA1 to EA30. The Hinks web page (EA11) was not opened. Verdicts: 23 confirmed, 7 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
+Status: complete for EA1 to EA30. Verdicts: 23 confirmed, 7 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
 
 Method. Every page below was opened in the archive.org OCR texts downloaded in session 84 (index: `.claude/s84/sources-INDEX.md`), and the lines round each hit were read. The table's 45 rows were re-read in two halves by two read-only helpers working from the same texts (rows 4–26 and the British logs the table leaves out; rows 28–45, the Bahama and Montañés reports, Fraser and Desbrière's narrative), and I re-read myself rows 1–3 and 27 and every passage the priority items rest on:
 - the Victory's log [nrs2 p. 184; nicolas7 p. 153n], Beatty [beatty pp. 24–25, 28–29], Browne [nrs2 pp. 193–197], James [james3 pp. 397–399 and n.];
@@ -16,7 +16,7 @@ Page images read:
 - the Belleisle's journal, NRS p. 238 (n255), for her distance at noon;
 - Barclay's journal, NRS pp. 213–214 (n230, n231), for the fractions the OCR loses;
 - Lucas's report, Desbrière annexes p. 199 (n478), for Desbrière's notes on the manuscript.
-Also fetched and read: James's 1837 edition, vol. IV (archive.org OCR, the draft's key james1837), for the Polyphemus quotation. Not reached: the Hinks page on the Naval Marine Archive site (EA11). Not reachable here: the Blue Book Cd. 7120 itself.
+Also fetched and read: James's 1837 edition, vol. IV (archive.org OCR, the draft's key james1837), for the Polyphemus quotation. The Hinks page on the Naval Marine Archive site (EA11) was opened on the web. Not reachable here: the Blue Book Cd. 7120 itself.
 
 ## Verdicts
 
@@ -71,7 +71,7 @@ New: the committee quotes the a.m. words with "larboard guns" as the private log
 
 **EA10. Decrès.** Confirmed [desbriere-annexes p. 126; the report begins on p. 125]: "midi un quart ... moins d'un quart d'heure après, l'amiral était enveloppé et sa ligne coupée". It is second-hand, low. The draft leaves out two things in the same report. On p. 127 Decrès has the fight begin for the Bucentaure "vers midi et demi". On p. 126 he says the chief of staff fixed the signal to ships not engaged at about 3. So on p. 127 Decrès has the Bucentaure only beginning to fight a quarter of an hour after his first gun. That sits ill with his own "cut off within a quarter of an hour" on p. 126, and weakens the short interval further.
 
-**EA11. The committee's civil time.** Confirmed for the reprint: "Here and elsewhere in this Report we use civil time", with n. 3 pointing to Appendix I, p. 1 [rusi1913 p. 1505 and n. 3]. The Hinks page (hinks-nma) was not opened.
+**EA11. The committee's civil time.** Confirmed for the reprint: "Here and elsewhere in this Report we use civil time", with n. 3 pointing to Appendix I, p. 1 [rusi1913 p. 1505 and n. 3]. The Hinks page (hinks-nma), opened in this check, attributes its notes to A. R. Hinks, editor of the Geographical Journal, August 1935. It quotes the 1913 committee on the nautical day beginning at noon, twelve hours before the civil day, so that the log entries of 20 October hold the afternoon of the 19th and the morning of the 20th. The page does not say whether the passage comes from the report or from Appendix I; the draft's "appendix" is an assumption. It says nothing about the Victory's corrected time.
 
 **EA12. The committee's noon is the Royal Sovereign's opening.** Confirmed [rusi1913 pp. 1505, 1514 and n. 2].
 - The third plan gives the British places at noon, "which is taken as the time when the battle began, because it was at that hour that the 'Royal Sovereign' opened fire".

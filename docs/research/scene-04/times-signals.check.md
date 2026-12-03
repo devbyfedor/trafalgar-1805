@@ -2,7 +2,7 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of times-signals.draft.md.
 
-Status: complete for T1 to T39, except Perrin's Plate XIII (T32's proportions), which was not re-measured. Verdicts: 16 confirmed, 21 corrected, 1 disputed, 0 unverifiable, 1 not reached (T32, in part); 14 missing items.
+Status: complete for T1 to T39. Not opened: the Flags of the World page, the Tate's Turner key and the Greenwich records (the pendant prints were checked in EC29). Verdicts: 17 confirmed, 21 corrected, 1 disputed, 0 unverifiable, 0 not reached; 14 missing items.
 
 Method.
 - Read in session 84's archive.org OCR (index `.claude/s84/sources-INDEX.md`), round every hit. Three read-only helpers worked in parallel under my brief and quoted the raw words back: one on T1 to T4, T14, T33; one on T15 to T24, T37; one on T25 to T30, T34, T35, T39. I read their quotations against the texts where a verdict turned on them, and I did the signals myself (T5 to T13, T31, T32, T36, T38).
@@ -11,6 +11,7 @@ Method.
   - Corbett's signal table p. 462, leaf n503: https://archive.org/details/campaignoftrafal00corb/page/n503; and p. 461 (a helper's image).
   - NRS II p. 202 (Collingwood's journal, n219) and p. 213 (Barclay, n230).
   - Desbrière's annexes p. 168 (the Héros) and p. 214 (Bazin's own report). Desbrière's leaves n223 to n226 were opened to test T19's link.
+  - NRS II p. 278 (the Orion's hoists), leaf n295. Perrin's Plate XIII, leaf n212.
 - Opened in the OCR:
   - Popham 1803 pp. 6–9 (instructions, the table of figures and letters) and the vocabulary entries for 220, 370, 374, 471, 863, 958 and 1178. Perrin pp. 172–173, 177–178.
   - James III pp. 392–399 and notes. Nicolas VII pp. 146–150, 153n, 155–156 n. 7, 158n, 168n, 186n, 213. Beatty pp. 17, 22–29. Corbett pp. 375, 380–384 and notes.
@@ -18,7 +19,7 @@ Method.
   - Desbrière's narrative pp. 193, 198–199, 208–209, 212–213. Annexes pp. 129–130, 135–136, 140, 150, 155–156, 160, 163, 167–168, 179–180, 189, 192–193, 199–200, 206, 209–210, 214, 217, 221, 224, 233, 250. Spanish reports pp. 363–365.
   - rusi1913 pp. 1505, 1513–1515. Lovell pp. 45–48. Ferrer p. 138. The Bijou (1829) pp. 68–70. The Collingwood memoir pp. 109–113. Robinson pp. 205–206. *Naval Chronicle* XIV pp. 461–462 and XV pp. 207–208. Steel (1794), "Flags" and "Staff".
   - The code: `src/components/chart/fx/Hoists.ts`, lines 56–136 and the fragment shader.
-- Not opened: Perrin's Plate XIII; the Flags of the World page; the Tate's Turner key; the Royal Museums Greenwich records. The pendant prints were checked by eye in `evidence-ships-flags.check.md` (EC29); I rely on that.
+- Not opened: the Flags of the World page; the Tate's Turner key; the Royal Museums Greenwich records. The pendant prints were checked by eye in `evidence-ships-flags.check.md` (EC29); I rely on that.
 - Where a T claim rests on the same record as an item of `evidence-hour.check.md` or `evidence-victory-fire.check.md`, I read that check and say whether I agree; I did not redo it.
 
 ## Verdicts
@@ -102,7 +103,8 @@ Method.
 - The same page shows why the OCR's columns mislead: Popham omits 242, 252, 262 and 272. Perrin says Popham left out numbers that a single set of flags could not make without more substitutes [perrin p. 178].
 - In the OCR, beside their words: 220 "Did, do, does, doing, done"; 370 "His"; 374 "Honour-ed-able-ably"; 471 "Man, men"; 863 "That"; 958 "Will-ing-ly-ness". Also 1178 "Confidence-tly-tial", in the second part.
 - Popham p. 9, "Table of figures, letters and flags": 19 T, 20 V, 21 U, 24 Y. So "duty" is 4, 21, 19, 24. Perrin explains it the same way: V precedes U [perrin p. 177].
-- The numbers are confirmed in James's table [james3 p. 393, from the note on p. 392], in the Orion's log [nrs2 p. 278] and in Nicolas's note with "374" [nicolas7 p. 149 n. 7]. The OCR of the Orion's "370" and "4" is garbled ("37o>> 2i"); I did not read that page image.
+- The numbers are confirmed in James's table [james3 p. 393, from the note on p. 392], in the Orion's log [nrs2 p. 278] and in Nicolas's note with "374" [nicolas7 p. 149 n. 7].
+- The Orion's log prints all twelve numbers, the 4 included, on the page image [nrs2 p. 278, https://archive.org/details/logsofgreatseaf02jack/page/n295]. The draft's "no 4 printed" is a loss in the OCR, not in the book.
 - Popham's substitute "is to represent the same figure as the flag immediately above it" [popham1803 p. 7]. So 220 is 2, substitute, 0, and it is the only one of the twelve hoists with a repeated digit.
 - Thirty-one flags in all, the largest hoist three: recounted, right. "Confides" in eleven flags and eight hoists: Perrin pp. 177–178, and it is right for C-O-N-F-I-D-E-S.
 
@@ -158,7 +160,7 @@ Method.
 - The times are confirmed against Corbett's table [corbett p. 462]: the Africa C 11.32, the Neptune M 11.46, the Bellerophon M, the Naiad M, the Euryalus M and the Dreadnought M 12.0, the Ajax and the Defence 12.5, the Téméraire M and the Conqueror M 12.10 (Corbett: "Log quotes '62' in error"), the Defiance M 12.15. The Belleisle has 11.53 in her journal [nrs2 p. 238].
 - Three corrections:
   - The Euryalus's 12.00 is not on nrs2 p. 150 (T7). Cite Corbett p. 462.
-  - The Orion M & C 12.0 is left out.
+  - The Orion M & C 12.0 is left out. Her log has "The signal was made to prepare to anchor if necessary" as the first entry of her afternoon [nrs2 p. 278].
   - The Conqueror's own entry ends "after the close of day" [nrs2 p. 258]. That is the white flag's meaning, which supports the draft's reading of her "62" as 63, a copying slip.
 - James's 11.30, before the message [james3 p. 392], and Nicolas's note 3 (by the Naiad, not until 12 o'clock) [nicolas7 p. 148]: confirmed. The conversions are right. Median about 12.00.
 
@@ -175,8 +177,9 @@ Method.
 - The Phoebe and the Euryalus (12.20, "the British fleet to engage close") are missing. EB21 and the victory-fire check already say so.
 - A reading the draft and EB20 get the other way: the Belleisle's journal at 11.55, "the Admiral made the signal for closer action" [nrs2 p. 238].
   - The draft reads this as Collingwood's own signal.
-  - The same journal writes "Royal Sovereign made" for each of Collingwood's signals (8.15, 9.20, 9.40, 11.50). It writes "Admiral made general signal" for No. 63 at 11.53, which is Nelson's.
-  - By the journal's own usage, "the Admiral" at 11.55 is Nelson, and this is No. 16 at about 12.05 fleet (her +10). It is then the earliest record of No. 16, at the first gun. Low-medium; the clause follows "returned by the Royal Sovereign", so the other reading stays possible.
+  - The same journal writes "Royal Sovereign made" for each of Collingwood's signals (one past 8, whose fraction the OCR garbles, then 9.20, 9.40 and 11.50). It writes "Admiral made general signal" for No. 63 at 11.53, which is Nelson's.
+  - By the journal's own usage, "the Admiral" at 11.55 is Nelson, and this is No. 16 at about 12.05 fleet (her +10). It is then the earliest record of No. 16, at the first gun.
+  - Low-medium. The clause follows "returned by the Royal Sovereign", so the other reading stays possible. Her 9.00 "Admiral made general signal" to alter course one point to port is unidentified, and Corbett thinks it an error (scene 3's `signals.md`), so the usage test is not clean.
 - Turner's key [tate-d08266] was not opened.
 
 **T13. No. 269.** Corrected (one attribution).
@@ -346,9 +349,12 @@ Method.
 - In the fragment shader the telegraph flag is red where `p.x / s.x > p.y / s.y`. The vertex stage draws `-local.y`, so y runs down from the flag's head. Red is therefore the triangle above the diagonal from the upper hoist corner to the lower fly corner, as the draft says.
 - The list of needs follows from the hoists (T6, T11, T13): No. 269 with two pendants makes five elements, beyond `HOIST_MAX`.
 
-**T32. Designs, proportions, size.** Not reached, in part.
-- Confirmed in Popham: the preparative "a diagonal red and white flag", the finish "a diagonal blue and yellow flag" [popham1803 p. 6]. Perrin has the same flag "divided diagonally into white and red" [p. 178]. Neither order of words tells which half was red.
-- Perrin's Plate XIII was not opened, so the 1 : 1.4 proportion was not re-measured. The Flags of the World page was not opened. The size: not found, as the draft says.
+**T32. Designs, proportions, size.** Confirmed.
+- Popham: the preparative is "a diagonal red and white flag", the finish "a diagonal blue and yellow flag" [popham1803 p. 6]. Perrin has the same flag "divided diagonally into white and red" [p. 178]. Neither order of words tells which half was red, as the draft says.
+- Perrin's Plate XIII, on the page image [https://archive.org/details/britishflagsthei00perruoft/page/n212]:
+  - Measured on the screen, each flag of the 1803–1810 column is about 92–94 units along the staff by about 130 in the fly. So hoist to fly is about 1 : 1.4, as the draft says.
+  - With the plate turned so that the staffs stand at the left, I read the column's designs as the draft and scene 3's C20 give them. The 0 is white in the upper hoist and blue in the lower fly. The 9 is yellow at the hoist and blue in the fly. The 5 and the 6 are horizontal stripes. The 7 is vertical stripes. The substitute is yellow with black bands top and bottom. The preparative has five horizontal stripes, blue outermost.
+- The Flags of the World page was not opened. The size: not found, as the draft says.
 
 **T38. How a flag went up.** Confirmed.
 - Steel, "Flags": halyards "reeve through sheaves in the trucks at the mast-heads, or small-blocks, seized where wanted"; the two ends spliced together; one part bent to the upper part of the tabling, the lower end and several places between; pendants' halyards bent to slings round the stick [steel1794, "Flags"].
@@ -454,5 +460,7 @@ The draft's keys (nrs2, nicolas7, james3, beatty, corbett, desbriere, desbriere-
 - **corbett p. 462**, the signal table (the message, No. 63, No. 269): https://archive.org/details/campaignoftrafal00corb/page/n503
 - **corbett p. 461**, the signal table (307, 88, 56): read on a helper's image; presumably the leaf before p. 462 (n502), not checked
 - **nrs2 p. 202**, Collingwood's journal: https://archive.org/details/logsofgreatseaf02jack/page/n219
+- **nrs2 p. 278**, the Orion's log: https://archive.org/details/logsofgreatseaf02jack/page/n295
+- **perrin Plate XIII**, the numeral flags 1790–1810: https://archive.org/details/britishflagsthei00perruoft/page/n212
 - **desbriere-annexes p. 168**, the Héros: https://archive.org/details/la-campagne-maritime-de-1805/page/n441
 - **desbriere-annexes p. 214**, Bazin's report: https://archive.org/details/la-campagne-maritime-de-1805/page/n493

@@ -2,52 +2,141 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of words.draft.md.
 
-Status: partial (in progress; this skeleton is filled as the check goes).
+Status: complete. Verdicts: 6 confirmed, 7 corrected, 1 disputed, 0 unverifiable, 0 not reached; 12 missing items.
 
-Method. To be filled.
+Method. Every page the draft cites was opened in the archive.org OCR of session 84, and every quoted wording compared word for word. Page images read where the OCR could not be trusted: NRS II p. 278 (the Orion's code numbers), Nicolas VII p. 149 (the footnote with the code numbers), Beatty 1825 p. 27 ("too warm work"). Text read: NRS II pp. 149–150, 196–197, 213, 228, 241–244, 253, 278, 322–324; Nicolas VII pp. 146–152, 155n, 167–168n, 201n, 203n, 225–226; Beatty (1825 printing) pp. 17–28; Beatty, first edition of 1807 (fetched this session, Wellcome copy), pp. 24–30; Churchill 1808 p. 87; James III (1902) pp. 392–395, 398–399; Perrin pp. 177–179; the Collingwood memoir (1828) pp. 108–110; Clarke and M'Arthur 1809 vol. II pp. 443–448 (OCR with the letter-spacing removed) and the 1810 one-volume edition (searched); Southey (1830 printing, vol. II) pp. 294–296; Charnock 1806, title page and pp. 412–413; Harrison 1806 vol. II pp. 496–497; the Naval Chronicle XIV, title page, pp. 461–462, 479, 483–487 (the Gibraltar Chronicle extracts), 500; the Naval Chronicle XV pp. 29, 114, 203–206, 371; Newbolt p. 221; P. H. Nicolas 1845 vol. I pp. 346–347; Codrington's memoir vol. I pp. 59–60; Lovell (Badcock) pp. 46–48; Robinson's *Sea Drift* pp. 204–209; Ellis 1866 pp. 4–5; Desbrière's annexes pp. 121–125, 128–130, 140 and Magendie's report; Fraser 1906 pp. 53–54 and the passage on Villeneuve's last signal. Web: a search for the earliest newspaper print of "England expects" (a blog transcribing *Trewman's Exeter Flying Post* of 7 November 1805, and Wikipedia's pages on the signal and on the *Gibraltar Chronicle*); a search for the date of Villeneuve's instruction (nothing decisive). Not reached: the London papers of November–December 1805 themselves, the *Gibraltar Chronicle* supplement of 2 November 1805 itself, Southey's first edition of 1813, James's first edition (1822–24), the date of Dibdin's song.
 
 ## Verdicts
 
-**W1.** Not reached (in progress).
+**W1. The logged forms of "England expects"; the flags spelt "that".** Corrected (pages and one reading; the substance and the caption choice stand).
+- With "that", each checked word for word: the Euryalus, "At 11.56, repeated Lord Nelson's telegraph message" with "that" [nrs2 pp. 149–150]; the Naiad's signal table, "England expects that every man will do his duty", Victory, General, 11 35, "Repeated by the Naiad immediately" [nicolas7 p. 146]; the Defiance, "At 12 answered general signal" with "that" [nrs2 p. 253; nicolas7 p. 203n]; Lieutenant Browne, letter dated "Victory, Spithead: December 4, 1805", when about three miles from the enemy and the people had just finished dinner [nrs2 pp. 196–197].
+- Without "that": the Prince at noon [nrs2 p. 228]; the Revenge after 12.10 p.m. [nrs2 p. 241; nicolas7 p. 201n]; the Polyphemus [nicolas7 p. 155n]; Beatty [1825 printing p. 22; first edition 1807 p. 24]; Blackwood's narrative as Clarke and M'Arthur print it, in small capitals without "that" [clarke-mcarthur2 p. 444; nicolas7 p. 149]. The Spartiate's entry ("11.59 the Victory ... made telegraph signal") is on p. 168 of the footnote that begins on p. 167, so [nicolas7 pp. 167–168n].
+- Other wordings: Barclay, "England expects every man to do his duty," [nrs2 p. 213]; the Collingwood memoir, the same "to do" form [collingwood-corr p. 109]; Blackwood to his wife, headed "Tuesday 22nd, 1 o'clock at night", "every officer and man will do their utmost duty" [nicolas7 pp. 225–226]. All as the draft says.
+- The code: the page image of NRS II p. 278 reads "253, 269, 863, 261, 471, 958, 220, 370, 4, 21, 19, 24", the bracketed sentence after it being the editor's gloss (the OCR had dropped the "4"). James [james3 p. 393n] and Perrin [perrin p. 178n] have the same. **Correction:** Nicolas's "374" for "his" is his printed figure, not an OCR slip: the page image of p. 149 reads "220 374 4 21 19 24". So the print has a misprint or a variant; three sources against one keep 370.
+- Perrin p. 177 does say that person, tense and mood were left to the reader. James adds (p. 392n) that no publication he knew gave the message "precisely as it was delivered".
+- Caption choice with "that": well founded (the Orion's numbers, the repeating frigates, Browne, the Defiance). Confidence high.
 
-**W2.** Not reached (in progress).
+**W2. Both forms in print within weeks, the short one more often.** Corrected.
+- The Naval Chronicle XIV: the title-page motto is the short form (confirmed); the "Naval Anecdotes" account on p. 462 is confirmed, but it is a letter from "an Officer on board of His Majesty's Ship Euryalus" to a friend at Plymouth Dock (heading on p. 461). So the short form came from the repeating frigate's own wardroom, whose log has "that": worth saying, because it shows the short form was how people wrote it, not a printer's change. The Liverpool resolution is on p. 479, not p. 478. Cumberland's sketch, "England expects that every man will do his duty", is on p. 500 (confirmed).
+- The draft leaves out the third form in print: "England expects every man to do his duty" is in the Naval Chronicle XV p. 29 (the January 1806 number), in Harrison 1806 vol. II p. 496, and in Southey (1830 printing vol. II p. 294, with "!"). Southey made the "to do" form the popular one; the draft's avoid-list names it only from Barclay and the memoir.
+- Earliest print: the draft's earliest is the Naval Chronicle (late 1805 to early 1806). Earlier, found this session at second hand: *Trewman's Exeter Flying Post* of 7 November 1805, in a Plymouth report of 5 November, gave a garbled "every British ship to do its duty" form (a book-history blog transcribing the paper; see Sources). And a lead, not verified: Wikipedia's page on the *Gibraltar Chronicle* says its supplement of 2 November 1805 carried the signal with "that", without a source; the extracts of that supplement reprinted in the Naval Chronicle XIV (pp. 484–487) do not include the signal, but the correspondent says he chose only facts "unnoticed, or imperfectly related" in English papers. The Times of 26 December 1805 is reported (Wikipedia, citing the *Yale Book of Quotations*) to have printed "every officer and man to do his duty this day". Confidence for "both forms in print by early 1806": high.
 
-**W3.** Not reached (in progress).
+**W3. "England confides"; Pasco proposed "expects".** Confirmed.
+- Nicolas VII p. 150, word for word: "England confides that every man will do his duty", "you must be quick, for I have one more to make, which is for Close Action", "the word expects is in the vocabulary, and confides must be spelt", "That will do, Pasco, make it directly", "When it had been answered by a few Ships in the Van", "I hoisted No. 16 at the top-gallant mast-head, and there it remained until shot away". Nicolas says Pasco testified to the account's accuracy in a letter to him. Earliest print: Nicolas, 1846.
+- Codrington's memoir [codrington1 pp. 59–60]: Pasco's letter of 29 October 1840 to Mr Cole of Upper Norton Street, Plymouth, printed 1873, with small differences ("Pascoe"; "sooner be completed"; "but the word 'confides' must be spelt"); Sir William Rae's confirmation of March 1871. Confirmed.
+- Perrin pp. 177–178: "expects" three flags in one hoist, "confides" eleven flags in eight hoists; Perrin also notes that in Popham's 1812 code "confides" would have been the shorter word. Confirmed.
+- James's rival story is in James III p. 392 directly (the 1902 edition reprints the 1837 text): "Nelson expects every man to do his duty", an officer's "England expects", up at 11h 40m to the mizen topgallant masthead. Nicolas quotes it as James's own text, not as one of Chamier's additions. It names no witness. Set aside, as the draft says.
 
-**W4.** Not reached (in progress).
+**W4. Collingwood wished Nelson would make no more signals.** Confirmed. The memoir: when he first saw it he said he wished Nelson would make no more signals, for they all understood what they were to do; told its purport, he expressed great delight and admiration and made it known to the officers and ship's company [collingwood-corr p. 109]. Reported speech only; the familiar quoted sentence is not there.
 
-**W5.** Not reached (in progress).
+**W5. Nelson's remark on Collingwood: the forms.** Corrected.
+- Dibdin's song: "How gallantly first into action / That fine fellow, Collingwood, carries his ship!" [newbolt p. 221]. Confirmed; date still unknown.
+- Southey: the page is wrong. In the 1830 printing, vol. II, the remark is on **p. 296** (running heads 294, 295, 296 legible), not about pp. 289–290. Wording confirmed: "see how that noble fellow, Collingwood, carries his ship into action!", as she steered for the centre, cut through astern of the Santa Anna and engaged her.
+- James III p. 395: confirmed, but he ends it with a full stop and puts Collingwood's remark first, Nelson's "by a singular coincidence" at the same moment, as she passed between the Santa Ana and the Fougueux.
+- The memoir p. 110: confirmed, "takes his ship into action. How I envy him!", said to Captain Blackwood, while she pressed alone into the combined fleets with the nearest British ship about a mile astern.
+- P. H. Nicolas: confirmed on p. 347, "See, how nobly Collingwood carries his ship into action", set at ten minutes past noon as she fired into the Santa Ana.
+- Not in Beatty: confirmed in both the 1807 and 1825 texts. Not in the 1810 one-volume Clarke and M'Arthur: confirmed by search.
+- The first pass's "earliest datable print ... Southey's of 1813" is wrong, as the second pass says: 1806 (W11) and 1809 (W14).
 
-**W6.** Not reached (in progress).
+**W6. Collingwood's remark: the forms.** Corrected (page and punctuation).
+- Southey: on p. 296 (not p. 290), "Rotherham, what would Nelson give to be here !" Confirmed wording.
+- James III p. 395: "called out to his captain", the same words with "!". Confirmed.
+- The memoir p. 110: "What would Nelson give to be here!", "observed", no addressee. Confirmed; the memoir spells the captain Rotheram (pp. 109–110), and so does Nicolas, both in his quotation of the remark (p. 152) and in his list of officers.
+- The Naval Chronicle XV p. 371: "What would Nelson give to be in our situation!", "saying to those about him". Confirmed.
+- Clarke and M'Arthur 1809 vol. II p. 447: "Rotherham, what would NELSON give to be here?" with a question mark, "turning to his Captain", "delighted at having first got into action", after she cut through astern of the Santa Anna. Confirmed. A caption copying 1809 has "?", Southey and James "!".
 
-**W7.** Not reached (in progress).
+**W7. "Collingwood is doing well."** Confirmed, with one reading corrected. The words, Pasco's "There is a top-gallant-yard gone", Nelson's question and smile, are word for word in the 1825 printing p. 24 and in the 1807 first edition p. 26, set just after the Royal Sovereign got under the Santa Anna's stern (Beatty's 11.30 and ten minutes after, on the Victory's clock). Beatty had gone below before the enemy fired on the Royal Sovereign (pp. 19–20, confirmed). But Beatty names Pasco as the man who spoke to Nelson, not as his informant: the remark "was heard", by an unnamed hearer. So it has a named party, not a named witness. It is still the only form in print by 1807 from inside the Victory.
 
-**W8.** Not reached (in progress).
+**W8. The quarterdeck words in Beatty.** Confirmed, with notes.
+- "Is that poor Scott that is gone?" and "Poor fellow!" [1825 p. 25; 1807 pp. 27–28]. Confirmed.
+- "This is too warm work, Hardy, to last long;" [1825 p. 27, page image: a comma after "work", which the OCR misread as a full stop; 1807 pp. 28–29, the same]. The note grounding it on two officers standing by, and James's withdrawal of his doubt: confirmed [1825 pp. 26–27n]. Churchill 1808 p. 87 has it in the same words. James III p. 399 quotes Beatty.
+- The answer to Hardy: Beatty has "I cannot help it: it does not signify which we run on board of; go on board which you please; take your choice." [1825 p. 28; 1807 p. 30], at the moment she opened her fire, after Hardy said it "appeared impracticable" to pass through without going on board one of their ships. James's quotation [james3 p. 399] repunctuates it ("of. Go on board which you please: take your choice."). The draft's "For the scene" gives James's punctuation under Beatty's name (see Other problems).
+- Blackwood's farewell: "God bless you, Blackwood, I shall never speak to you again", when Nelson "found the shot pass over the Victory" [clarke-mcarthur2 pp. 446–447; nicolas7 p. 150]. Confirmed. Southey has "I shall never see you again" [southey2 p. 296, not p. 289]. "Now I can do no more ... the justice of our cause" [nicolas7 p. 149; clarke-mcarthur2 p. 444]: confirmed.
+- Chamier's hail to Harvey: confirmed as Chamier's addition quoted by Nicolas [nicolas7 p. 147n], with Blackwood's account on p. 148. Low, as the draft says.
+- Earliest print: Beatty's remarks are in the first edition of 1807 in the same words (checked this session); the draft could only infer it from Churchill.
 
-**W9.** Not reached (in progress).
+**W9. The signals' words.** Corrected (one page).
+- No. 16: "Engage the enemy more closely", "fast belayed" at the Victory's main topgallant masthead [james3 p. 394]; Pasco's "the signal for Close Action" [nicolas7 p. 150]. Confirmed.
+- No. 63: the Naiad's table "Prepare to anchor ... immediately after the close of day", 12 0 [nicolas7 p. 146]; Beatty "prepare to anchor after the close of the day" is on p. 22 of the 1825 printing (the last line before p. 23), not p. 23. Confirmed otherwise. The Orion's master has it as "prepare to anchor if necessary", in the afternoon entry [nrs2 p. 278].
+- The Royal Sovereign's telegraph that the enemy's commander-in-chief was in a frigate [beatty 1825 p. 23; james3 p. 394]. Confirmed.
+- No. 269: "At 12.15 Victory 269, Temeraire, with the Victory's pendant", the Conqueror's log [nicolas7 p. 148n]. Confirmed.
 
-**W10.** Not reached (in progress).
+**W10. Villeneuve's order to open fire; his standing instruction.** Corrected (a missing primary source; the date's confidence).
+- Prigny: "A midi, on fit le signal de commencer le combat aussitôt qu'on serait à portée" [desbriere-annexes p. 140]. Confirmed word for word. Magendie: at noon, by a latitude sight of 36°8′ N, the admiral made the signal to open fire when they thought themselves within range, and the Bucentaure hoisted her flag of command and her ensign, greeted with "Vive l'Empereur!". Confirmed in substance (page not re-read from a running head).
+- Missing: Villeneuve's own report to the Minister, dated on board the Euryalus, 15 November 1805: at noon he made the signal to begin the action as soon as within range ("dès qu'on serait à portée"), and at a quarter past noon the Fougueux and the Santa Ana fired the first shots at the Royal Sovereign [desbriere-annexes p. 129]. So the noon signal has the admiral's own word, not only two of his officers'.
+- The instruction: both sentences confirmed on p. 122 ("Tout capitaine commandant qui ne serait pas dans le feu ne serait pas à son poste"; "un capitaine qui n'est pas dans le feu n'est pas à son poste", the admiral perhaps "enveloppé dans la fumée"), from a copy in the Archives de la Marine (BB4 337), under Desbrière's heading "Dernières instructions de Villeneuve" (p. 121). Decrès's undated report says Villeneuve delivered these instructions to each captain before leaving Cadiz and quotes the passage [desbriere-annexes p. 125]. **Correction to the confidence:** the text itself speaks of avoiding the enemy to reach "ma destination", of British crews worn by "une croisière de deux ans", and of French seamanship equal to theirs "dans un mois", which read more like the Toulon instruction of the winter of 1804–05 than an order of October 1805. Desbrière prints no date. That it predates the battle is certain; that it was issued at Cadiz rests on Decrès alone. Medium, not high.
+- A trap for the captions: Fraser (1906) quotes a different text, a signal Villeneuve made during the battle, "Tout vaisseau qui ne combat point n'est pas à son poste ..." [fraser p. 54 and the passage on his last signal]. That signal belongs to the fight after the break, outside scene 4. The scene's caption, if any, is the instruction (before the battle) or the noon signal.
 
-**W11.** Not reached (in progress).
+**W11. Both remarks in print in 1806.** Confirmed.
+- The Naval Chronicle XV p. 371: "Look at that noble fellow: Observe the style in which he carries his ship into action!" (a colon after "fellow" in this print) and "What would Nelson give to be in our situation!", "saying to those about him". Confirmed.
+- Charnock 1806 (title page dated 1806): "Look at that noble fellow! observe the style in which he carries his ship into action!", Nelson "turning round with the highest exultation and joy" [charnock1806 pp. 412–413]. Confirmed.
+- Harrison 1806 vol. II: "Look at that noble fellow! Observe the stile in which he carries his ship into action!", "turning round to his officers" [harrison1806 pp. 496–497]. Confirmed; also "England expects every man to do his duty" and "exactly at twelve o'clock" on p. 496.
+- Charnock's and Harrison's framing sentences are nearly word for word the same (confirmed). The Naval Chronicle's framing is different and shares only the quoted words. So "one source" holds for Charnock and Harrison; for the Chronicle, "not independent" is the safe word. The Gibraltar Chronicle extracts (Naval Chronicle XIV pp. 484–485) do have the "happiest day" remark and the flash setting the Redoutable on fire, as the draft says, and neither remark.
 
-**W12.** Not reached (in progress).
+**W12. Cheering at "England expects".** Corrected (one identification), with four witnesses the draft missed (see Missing 1–4).
+- The Naval Chronicle XV letter, "Bellerophon, off the Start, Dec. 2, 1805", from Mr Muttley's Portsmouth paper: "loud and repeated cheering"; "At noon precisely" the Fougueux and the Monarca opened on the Royal Sovereign [navchron15 pp. 205–206, the head of p. 206 misread as 208 by the OCR]. Confirmed.
+- Walker's manuscript letter: "with three cheers and a general shout of, 'No fear of that!'" [nrs2 p. 324]. Confirmed. **But** that letter is dated "Bellerophon at Sea, latitude 50° 12′ N., longitude 14° 06′ W., 22 November, 1805" and addressed to his mother [nrs2 p. 322]; the Chronicle's is dated 2 December off the Start. They are two letters, not one (see W13).
+- Barclay's "joyfully welcomed by the ship's company" [nrs2 p. 213]; the Neptune's log as Badcock prints it, Fremantle making the signal known on the decks, "received with cheers" [lovell pp. 47–48]; the forecastle crews cheering the ship ahead when the enemy began to fire [lovell pp. 46–47]; Ellis of the Ajax, murmurs and then "cheered vociferously" [ellis1866 pp. 4–5], in the "to do" form. All confirmed.
+- Robinson calls the "shouts of acclamation" a "historical lie", says it was noted in the signal book and the logs and no more, and that in the Euryalus they heard nothing of it until they came home [robinson pp. 204–205, garbled; he returns to it on p. 208 or 209: he could hardly have forgotten it had it been told them at the moment]. Confirmed.
+- With the four more witnesses (Missing 1–4), cheering in the ships of the line is well attested. No caption needs it.
 
-**W13.** Not reached (in progress).
+**W13. The same letter in two printings.** Disputed.
+- The two texts are two letters, not one letter in two printings. NRS prints the manuscript to his mother, dated at sea on 22 November 1805, beginning with a few lines written earlier "from on board the Leviathan" [nrs2 p. 322]. The Chronicle prints a letter dated off the Start on 2 December 1805 whose writer says he had written to his aunt from off Cadiz on 21 September. So that letter is not addressed to the aunt, as the draft reads it: the addressee is unnamed [navchron15 p. 203].
+- They share sentences and the same log extract, so one writer is likely (Walker). But then the short form may be his own second wording, not the paper's: "either way the short form came in with print" does not follow. What stands: the earlier manuscript has "that", and the later printed letter does not.
+- W13's "the hand closest to the flags" fits the Euryalus and the Naiad, not a midshipman of the Bellerophon. Its support for W1's caption is slight; W1 stands without it.
 
-**W14.** Not reached (in progress).
+**W14. The familiar forms in Clarke and M'Arthur, 1809.** Confirmed.
+- Vol. II p. 447 (between the running numbers 447 and 448 in the OCR): at half past eleven the enemy began firing on the Royal Sovereign; "See, exclaimed NELSON, see how that noble fellow Collingwood carries his ship into action." Ten minutes later she opened fire and cut through astern of the Santa Anna; Collingwood, "turning to his Captain", "Rotherham, what would NELSON give to be here?" Confirmed word for word. The authors' voice, no source named, as the draft says.
+- The "shout ... throughout the Fleet" on p. 444 is inside Blackwood's own narrative ("continues Captain Blackwood"), not the authors' voice (see Missing 2).
+- Their half past eleven and ten minutes after are Beatty's minutes of 1807. So the 1809 form of Nelson's remark is set at the enemy's first fire on the Royal Sovereign, before she cut through. That bears on the beat (see Other problems 1).
 
 ## The README's items in this file's scope
 
-To be filled.
+None of the README's items is the words' own. Two bear on them.
+
+**4a.14 No. 16's beat.** Lean: beat 2, after the first gun on the Royal Sovereign, as T12 has it; medium. The words draft's "Beat 1, No. 16 (high)" rests on Pasco's order of events ("when it had been answered by a few Ships in the Van"), which gives no minute. Two logs give minutes on one clock each. The Bellerophon's log, quoted in the 2 December letter, has the Royal Sovereign opening fire at 12.10 and "answered 16 general" at 12.13 [navchron15 p. 206]. The Orion's master has the general signal to engage more closely at 15 minutes past noon [nrs2 p. 278, page image; the "[noon]" is the editor's]. Both put No. 16 a few minutes after the first fire on the Royal Sovereign. The "high" belongs to the signal's words, not to its beat.
+
+**4a.11 Villeneuve's signal to open fire.** Lean: nothing here moves the third pass's reading, but its "noon as a repeat" needs to meet one more record: Villeneuve's own report of 15 November 1805 says he made the signal at noon, with the first shots a quarter of an hour later [desbriere-annexes p. 129]. With Prigny (p. 140) and Magendie (noon by a latitude sight), the flagship's three accounts agree on noon. The early records (EC14) may log an earlier making, or a different signal; the words cannot decide which. Low-medium.
 
 ## Missing
 
-To be filled.
+1. The Polyphemus's log: the signal, "being told to the Ship's company, was answered with three cheers, and returned by the Dreadnought on our starboard beam" [nicolas7 p. 155n]. A fourth ship's paper of 1805 for cheering (W12).
+2. Blackwood's own narrative, printed in 1809: "The shout with which it was received throughout the Fleet was truly sublime" [clarke-mcarthur2 p. 444; nicolas7 p. 149]. The eyewitness source of the "shout" that Robinson calls a lie; W12 should weigh it as Blackwood's, not as the authors'.
+3. Beatty: the signal "spread and received throughout the Fleet with enthusiasm", and the Victory's crew's lively emotions when it was made known to them [1825 p. 22; 1807 pp. 24–25].
+4. James: "greeted with three cheers on board of every ship in the fleet" [james3 p. 393]. The later historian's form of the cheering, to set beside Robinson's denial.
+5. The Neptune's log, as Badcock prints it, gives the short form at 11 by her clock [lovell p. 47]; W1's list of short forms leaves it out.
+6. Captain Moorsom's letter (the Revenge), printed after her log: Nelson's words as "England expects every man to do his duty" [nrs2 p. 244]. A captain's "to do" form of 1805 for W1.
+7. The "to do" form in print early: the Naval Chronicle XV p. 29 (January 1806), Harrison 1806 vol. II p. 496, Southey (1830 printing) vol. II p. 294 (W2).
+8. The earliest prints: *Trewman's Exeter Flying Post*, 7 November 1805, a garbled "every British ship to do its duty" (via a blog's transcription); the *Gibraltar Chronicle* supplement of 2 November 1805, said without a source to carry the form with "that" (a lead to verify: it would be the earliest print and with "that"); *The Times* of 26 December 1805, "every officer and man to do his duty this day" (as cited by Wikipedia from the *Yale Book of Quotations*). See Sources.
+9. Villeneuve's own report of 15 November 1805 on the noon signal [desbriere-annexes p. 129] (W10).
+10. Beatty's first edition (1807) read: every remark the draft quotes from the 1825 printing is there in the same words; pages 24 (the signal), 26 ("Collingwood is doing well"), 27–28 (Scott), 28–29 ("too warm work"), 30 ("take your choice").
+11. James's own text of the "Nelson expects" story [james3 p. 392], and his footnote that no publication gave the message as delivered: the draft cited it only through Nicolas.
+12. For the smoke-light check, not the words: P. H. Nicolas, a marine officer in the Belleisle, sets the first gun "just at noon", the wind very light, the sea smooth with a heavy ground-swell from the westward, and the sun shining on the "fresh-painted sides" of the allied line [ph-nicolas1 pp. 346–347].
 
 ## Other problems
 
-To be filled.
+1. **The beat of the proposed caption for Nelson's remark.** The draft proposes the 1809 form (W14) and puts it in "Beat 3", and its avoid-list says "every source" sets the remark as she went alone into the line astern of the Santa Ana. Its own 1809 source sets it when the enemy began firing on the Royal Sovereign, ten minutes before she cut through: that is beat 2. The 1806 prints set it as she began the attack and broke through; Southey as she cut through and engaged; James as she passed between the Santa Ana and the Fougueux; the memoir while she pressed on alone after the Fougueux opened. So the sources spread over beats 2–3. The avoid line should say: not before the first gun on the Royal Sovereign.
+2. "For the scene" gives Nelson's answer to Hardy in James's punctuation under Beatty's name. Beatty's own (1807 p. 30; 1825 p. 28): "I cannot help it: it does not signify which we run on board of; go on board which you please; take your choice." Hardy's words, if quoted, are Beatty's "it appeared impracticable to pass through the Enemy's line without going on board some one of their ships".
+3. Pages: the Spartiate's entry, nicolas7 pp. 167–168n (the entry on p. 168); the Liverpool resolution, navchron14 p. 479; Southey's signal p. 294 and his farewell and both remarks p. 296 (1830 printing, vol. II); Beatty's No. 63, 1825 printing p. 22; P. H. Nicolas, p. 347.
+4. Nicolas's "374" is printed so (page image of p. 149), not an OCR misreading; the draft's "the OCR may misread the figure" should go.
+5. W12's "the Bellerophon letter is Midshipman Henry Walker's" treats the 2 December letter and the 22 November manuscript as one document; they are two (W13).
+6. W7 calls "Collingwood is doing well" the only remark of the moment "with a named witness"; Beatty names Pasco as a party to the exchange, and the hearer is unnamed.
+7. W10's "High" for the instruction issued at Cadiz rests on Decrès alone; the text reads like an earlier order (W10).
+8. The draft's "For the scene", "Beat 1, No. 16 (high)": the "high" is for the words, not the minute (4a.14).
+9. The licences scan's ground: every quotation in the draft is from a text printed before 1926 and short; nothing modern is quoted. No problem found.
 
 ## Sources
 
-To be filled.
+The draft's keys stand, with these corrections and additions.
+- beatty1807 = William Beatty, *Authentic Narrative of the Death of Lord Nelson*, London, 1807, first edition (Wellcome Library copy): pp. 24–30. https://archive.org/details/b22036611_0001
+- beatty (the draft's key) = the 1825 printing, https://archive.org/details/authenticnarrati00beat; p. 27 read on the page image (IIIF leaf 0037).
+- southey2: pages in the 1830 printing, vol. II: the signal p. 294, the farewell and both remarks p. 296. https://archive.org/details/lifenelson02soutgoog
+- nrs2 additions: Browne's letter heading p. 196; Moorsom's letter p. 244; Walker's letter heading and date p. 322; p. 278 read on the page image. https://archive.org/details/logsofgreatseaf02jack/page/278
+- nicolas7 addition: p. 149 read on the page image (IIIF leaf 0185). https://archive.org/details/dispatchesletter07nelsuoft
+- navchron14 additions: the Euryalus officer's letter, pp. 461–462; the Gibraltar Chronicle extracts with the correspondent's note, pp. 484–487. https://archive.org/details/navalchronicleco14londiala
+- navchron15 additions: p. 29 (the "to do" form, January 1806); p. 114 (procession banners). https://archive.org/details/navalchronicleco15londiala
+- desbriere-annexes additions: Villeneuve's report of 15 November 1805, pp. 128–130 (the noon signal p. 129); Decrès's report p. 125. https://archive.org/details/la-campagne-maritime-de-1805
+- fraser = Edward Fraser, *The Enemy at Trafalgar*, 1906: p. 54 (Villeneuve's forecast at his captains' meetings) and the passage quoting his signal in the battle. https://archive.org/details/enemyattrafalgar00frasuoft
+- exeter-blog = a book-history blog post transcribing Exeter newspapers on Trafalgar, including *Trewman's Exeter Flying Post*, 7 November 1805 (paraphrased here). https://bookhistory.blogspot.com/2014/09/exeter-newspapers-nelson-and-trafalgar.html
+- wiki-gibchron = Wikipedia, "Gibraltar Chronicle" (says, without a source, that the supplement of 2 November 1805 carried the signal with "that"; paraphrased). https://en.wikipedia.org/wiki/Gibraltar_Chronicle
+- wiki-signal = Wikipedia, "England expects that every man will do his duty" (The Times of 26 December 1805, citing the *Yale Book of Quotations*; paraphrased). https://en.wikipedia.org/wiki/England_expects

@@ -2066,13 +2066,14 @@ One timeline on fleet time, with the minutes the scene takes and where every shi
 
 ### Assumptions and licences
 
-The scene's liberties, each with its reason, are in `decisions.md`, "Scene 4, stage A: A1 part 2", "The liberties": the minutes inside each source's range (the chronology above); the Victory's track and the allied drift after 12.00; the open-fire hoist in the scene's first minutes; the mastheads and lengths of the signals; the telegraph flag's red half; the signal flags' size; No. 16 flying to the end; the second jack's minute; her shots before the break from her guns without lids; the topmast's fall as Turner painted it; the swell's size; the splash and the flash; the smoke's colours by optics; the towed boats; the Téméraire's and the British Neptune's places as modelled.
+The scene's liberties, each with its reason, are in `decisions.md`, "Scene 4, stage A: A1 part 2", "The liberties": the minutes inside each source's range (the chronology above); the Victory's track and the allied drift after 12.00; the open-fire hoist in the scene's first minutes; the mastheads and lengths of the signals; the telegraph flag's red half; the signal flags' size; No. 16 flying to the end; the second jack's minute; her shots before the break from her guns without lids; the mizzen topmast's fall, no longer resting on Turner's painting; the swell's size; the splash and the flash; the smoke's colours by optics; the towed boats; the Téméraire's and the British Neptune's places as modelled; the Royal Sovereign under all sail at 11.40 (scene 3's R9, kept as a licence); the glitter to the right of the Royal Sovereign as a faint sheen on the near water.
 
 ### Open doubts
 
 - The break's minute: 12.45 to 1.05 by the sources, 12.55 chosen (4a.1). The Royal Sovereign's minute through the line hangs on Tizard's distance for her, the weak figure the scene inherits (4a.13).
 - Her own fire before the break: how many guns, which, when (4a.6); the lidless guns are the owner's answer's consequence, not the sources'.
-- The topmast's minute (12.35 to 12.55 between the two checks' readings of the same logs) and its place between Scott and the marines (James alone) (4a.7).
+- The topmast's minute (12.35 to 12.55 between the checks' readings of the same logs) and its place between Scott and the marines (James alone); where it fell (no writing; Turner's painting most probably shows the mainmast); Hardy's warning, which Beatty sets soon after her own fire opened and James just before the swing (4a.7).
+- The Royal Sovereign's sail at 11.40: all sail by scene 3's licence, her crowd of sail set just before the first gun by the Collingwood memoir (4b).
 - Who fired the first shot at her: the Bucentaure and the Trinidad by Lucas and James, the van by the British logs' word (4a.5).
 - Villeneuve's flag: whether it could be made out from the Victory at all (4a.15).
 - The allied clocks, above all the Spanish (4a.4).

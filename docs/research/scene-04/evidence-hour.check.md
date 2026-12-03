@@ -2,7 +2,7 @@
 
 Scene 4 research, session 85 (3 December 2026), A1 part 2: independent check of evidence-hour.draft.md.
 
-Status: complete for EA1 to EA30. Three things were not opened: the Hinks web page (EA11), James's 1837 edition (EA25), and the Victory log's morning speeds on p. 183 (EA23). Verdicts: 23 confirmed, 7 corrected, 0 disputed, 0 unverifiable, 0 not reached; 11 missing items.
+Status: complete for EA1 to EA30. Three things were not opened: the Hinks web page (EA11), James's 1837 edition (EA25), and the Victory log's morning speeds on p. 183 (EA23). Verdicts: 23 confirmed, 7 corrected, 0 disputed, 0 unverifiable, 0 not reached; 12 missing items.
 
 Method. Every page below was opened in the archive.org OCR texts downloaded in session 84 (index: `.claude/s84/sources-INDEX.md`), and the lines round each hit were read. The table's 45 rows were re-read in two halves by two read-only helpers working from the same texts (rows 4–26 and the British logs the table leaves out; rows 28–45, the Bahama and Montañés reports, Fraser and Desbrière's narrative), and I re-read myself rows 1–3 and 27 and every passage the priority items rest on:
 - the Victory's log [nrs2 p. 184; nicolas7 p. 153n], Beatty [beatty pp. 24–25, 28–29], Browne [nrs2 pp. 193–197], James [james3 pp. 397–399 and n.];
@@ -157,7 +157,7 @@ For the first broadsides from the van, my estimate is about 12.20–12.25, with 
 
 **4a.4 How to read the allied clocks.** Lean: correct ship by ship, from each record's own first-gun entry. Where there is none, use the open-fire signal, which the records put at 11.15 to noon (Missing 8). Scene 3's C1, "within 10 minutes", holds for the two frigates, Magendie, Contamine, the Intrépide and Dumanoir. It fails for Villeneuve and Prigny (−10), the Héros (−15), the Scipion (−20) and Lucas (about +35). Confidence: medium.
 
-**4a.13 The Royal Sovereign's minute through the line.** Lean: through at about 12.15–12.20 fleet, centre 12.17. On five clocks that time both, she went through 7–15 minutes after the first gun (median about 12–15). Her own first fire came at once or within 2 minutes on most clocks (EA2). The first gun's 12.05 stands (EA22). As the draft says, the weak figure is Tizard's 0.89 nm for her at a frame the committee defines as her own opening (EA12, EA24). Confidence: medium.
+**4a.13 The Royal Sovereign's minute through the line.** Lean: through at about 12.15–12.20 fleet, centre 12.17. On five clocks that time both, she went through 7–15 minutes after the first gun (median about 12–15). Her own first fire came at once or within 2 minutes on most clocks (EA2). The first gun's 12.05 stands (EA22). As the draft says, the weak figure is Tizard's 0.89 nm for her at a frame the committee defines as her own opening (EA12, EA24). Her own lieutenant's journal times her engaging the Santa Ana at 11.50 on her clock, with no other ship in action by noon (Missing 12). It gives no first-gun entry, so it cannot move the minute; it does confirm that she fought alone for some minutes. Confidence: medium.
 
 **4b The allied clocks.** The README's third-pass lines at section 3 (Cisneros's 11.30 at about 11.55–12.05; the Trinidad holding her fire to about 12.25–12.35) say Escaño's entry supports T26's correction. That holds only if Escaño's three-decker is the Royal Sovereign, which he does not say. T26's correction is an inference, with Uriarte's 11.30 as its other prop. Lean: there are three groups, as the draft says, but the early group is thinner than it states. Uriarte and the Polyphemus and Africa entries time British fire. Escaño's ship is unnamed. The Montañés's two papers differ by 30 minutes (EA19). French records near the centre are within 5 minutes of fleet time. The van runs late by 15–20 minutes, and Lucas early. Confidence: medium for the French, low for the Spanish.
 
@@ -174,6 +174,7 @@ For the first broadsides from the van, my estimate is about 12.20–12.25, with 
 9. The reprint's note naming the Victory's "M. 2" log at Appendix I, p. 63 (EA27).
 10. The Montañés's report and Rubalcava's diary, 30 minutes apart (EA19).
 11. The Defiance's "2.33" for the signal to engage closer, which the NRS editor reads as 12.33 [nrs2 p. 254]. It is a further timed event on the same clock.
+12. The one record from the Royal Sovereign herself: Lieutenant J. Simmond's journal [nrs2 p. 199, https://archive.org/details/logsofgreatseaf02jack/page/n216]. "At 11.50, began to engage a Spanish 3-deck ship. At noon ... No other ship in action." In the p.m. it has the three-decker striking at 12.40, which is far too early: the Santa Ana struck in mid-afternoon. So its afternoon minutes are unreliable. Its 11.50 is her engaging the Santa Ana on her own clock. If that is about 12.15 fleet, her clock is about +25, in the early group with the Victory's. Its "no other ship in action" at noon fits the Belleisle's 8 minutes from the Royal Sovereign's cut to her own (row 6). The draft's "Not found" says no Royal Sovereign log survives, quoting the committee on her master's log. That is true of the master's log only, so this journal should be in the table and in EA21.
 
 ## Other problems
 

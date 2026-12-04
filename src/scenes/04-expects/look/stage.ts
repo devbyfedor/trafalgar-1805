@@ -19,7 +19,7 @@ import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import type { LookType } from "@/scenes/03-fleets/look/types";
 import { type ShipAt, shipsAt, sunAt, victoryAt } from "./chrono";
-import { DrawnBoards, requestFor } from "./drawn/Boards";
+import { DrawnBoards } from "./drawn/Boards";
 import { DrawnPainter } from "./drawn/painter";
 import type { DrawnReply } from "./drawn/protocol";
 import { farRequest } from "./far";
@@ -32,37 +32,92 @@ import {
   pxPerMetre,
 } from "./frames";
 import { nearStateAt } from "./near";
-import { type Depth, NOON, type NoonLight, Painting } from "./paint";
+import {
+  type Depth,
+  NOON,
+  type NoonLight,
+  Painting,
+  type ShadowUniforms,
+} from "./paint";
 import { NoonSea, type SeaShip } from "./sea/NoonSea";
 import { NoonSky } from "./sea/NoonSky";
 import { type BuiltShip, buildShip, buildVictory, SHADOW_LAYER } from "./ship";
-import { alongBearing, bearingDir, shipYaw } from "./space";
+import { bearingDir, shipYaw } from "./space";
 import { VICTORY_SAMPLE, VICTORY_TYPE, type VictoryState } from "./victory";
 
 /**
  * The stage of scene 4's look (A2 part 1): one WebGL canvas with the sky,
  * the sea and the Victory at noon as painted geometry, seen through one of
- * the chronology's frames. The lab page drives it on the shared ticker; it
- * owns no clock and allocates nothing per frame.
+ * the chronology's frames at one of its minutes. The lab page drives it on
+ * the shared ticker; it owns no clock and allocates nothing per frame.
  *
- * The ways of painting compared in A2 part 1 (`way`): "gpu", her armature
- * as geometry painted on the GPU; "drawn", one drawing of her by scene 3's
- * painter in a worker, on a board, drawn again when the eye moves; "svg",
- * no ship here at all: the lab lays scene 1's SVG over the frame. The far
- * ships of the quarter frame are worker drawings on boards in every way.
+ * The way of painting the owner accepted (4 December 2026): the Victory
+ * and every ship near her as geometry painted on the GPU, the far ships as
+ * worker drawings on boards; scene 1's SVG is not used. The two ways not
+ * chosen for her (one worker drawing of her, scene 1's SVG) left the code
+ * after A2 part 1, as the brief has it.
  */
-
-export type Way = "gpu" | "drawn" | "svg";
 
 /**
- * The cast shadows (depth 2, her geometry only): her surfaces' depth from
- * the sun, drawn every frame into a square map of this size (16 bits of
- * depth and the one-byte colour buffer WebGL asks for), over a box this
- * far round her middle, m.
+ * The cast shadows (depth 2, the ships built as geometry): the surfaces'
+ * depth from the sun, drawn every frame into a square map (16 bits of
+ * depth and the one-byte buffer of the cloths' numbers) over a box this
+ * far round a ship's middle, m. The Victory has one of 2048 texels; a near
+ * ship has one of her own (A2 part 2a, `decisions.md`) if she stands
+ * within `SHADOW_NEAR` of the eye: 2048 texels within `SHADOW_FINE`, 1024
+ * beyond, where her yards are a few pixels across and the coarser map
+ * still cuts their shadows clean. Four maps at the most.
  */
-const SHADOW_SIZE = 2048;
 const SHADOW_REACH = 60;
-const SHADOW_BYTES = SHADOW_SIZE * SHADOW_SIZE * 3;
+const SHADOW_NEAR = 260;
+const SHADOW_FINE = 160;
+const SHADOW_MAPS = 4;
+
+/** A map of the sun's view about one ship, for her cast shadows (her surfaces and whatever else stands in its box). */
+interface ShadowSlot {
+  id: string;
+  /** The box's middle: her middle on the water, raised to about half her rig. */
+  centre: V3;
+  size: number;
+  target: WebGLRenderTarget;
+  camera: OrthographicCamera;
+  /** World to the map's clip space, written every frame. */
+  matrix: Matrix4;
+  /** Her materials' shadow uniforms (the Victory's are the painting's own). */
+  uniforms: ShadowUniforms;
+}
+
+function shadowSlot(
+  id: string,
+  centre: V3,
+  size: number,
+  uniforms: ShadowUniforms,
+): ShadowSlot {
+  const depth = new DepthTexture(size, size);
+  depth.format = DepthFormat;
+  depth.type = UnsignedShortType;
+  depth.minFilter = NearestFilter;
+  depth.magFilter = NearestFilter;
+  const target = new WebGLRenderTarget(size, size, {
+    format: RedFormat,
+    type: UnsignedByteType,
+    depthTexture: depth,
+    stencilBuffer: false,
+    generateMipmaps: false,
+    minFilter: NearestFilter,
+    magFilter: NearestFilter,
+  });
+  const camera = new OrthographicCamera(
+    -SHADOW_REACH,
+    SHADOW_REACH,
+    SHADOW_REACH,
+    -SHADOW_REACH,
+    1,
+    SHADOW_REACH * 2 + 20,
+  );
+  camera.layers.set(SHADOW_LAYER);
+  return { id, centre, size, target, camera, matrix: new Matrix4(), uniforms };
+}
 
 /** The far ships are drawn this many times larger than they are shown, and the texture keeps its smaller copies. */
 const FAR_OVER = 2;
@@ -118,8 +173,7 @@ export interface StageOptions {
   height?: number;
   /** The sea and the sky drawn (off: the ship alone on a flat ground, for counting her own cost). */
   setting?: boolean;
-  way?: Way;
-  /** The far ships at their noon places (the quarter frame has them unless told otherwise). */
+  /** The far ships at their places (on unless told otherwise). */
   far?: boolean;
   /** The frame shifted so that she stands this far right of its middle, in half frames (the lab's comparison). */
   shift?: number;
@@ -141,16 +195,16 @@ export interface DrawnStats {
 export interface StageStats {
   calls: number;
   triangles: number;
-  way: Way;
-  /** The ship's own figures (`ship.ts`); none of them in the drawn and SVG ways. */
+  /** The Victory's own figures (`ship.ts`). */
   ship: BuiltShip["stats"];
   /** The other ships built as geometry: their ids and their figures summed. */
   near: { ids: string[]; stats: BuiltShip["stats"] };
+  /** The sun's maps: whose, and their size in texels. */
+  shadowMaps: string[];
   /** The minute shown (after 11.40) and her head then. */
   minute: number;
   heading: number;
-  /** The Victory's drawing (the drawn way) and the far ships' drawings. */
-  drawn: DrawnStats | null;
+  /** The far ships' drawings. */
   far: DrawnStats | null;
   /** Bytes on the GPU: the ship's buffers and atlas, the sea's and the sky's textures, the shadow's map. */
   bytes: {
@@ -183,30 +237,17 @@ export class LookStage {
   readonly camera = new PerspectiveCamera(40, 16 / 9, 2, 60000);
   readonly painting: Painting;
   readonly options: StageOptions;
-  private readonly way: Way;
-  private readonly ship: BuiltShip | null;
+  private readonly ship: BuiltShip;
   private painter: DrawnPainter | null = null;
-  private readonly board: DrawnBoards | null;
   private readonly farBoards: DrawnBoards | null;
-  /** The eye and the scale her drawing was last asked for; the far ships' likewise, in coarse steps. */
-  private readonly boardFor = [Number.NaN, 0, 0, 0];
+  /** The eye and the frame's size the far ships were last drawn for, in coarse steps. */
   private readonly farFor = [Number.NaN, 0, 0, 0, 0];
-  private drawing = false;
   private farDrawing = false;
-  private drawnStats: DrawnStats | null = null;
   private farStats: DrawnStats | null = null;
   private disposed = false;
-  private readonly shadow: WebGLRenderTarget | null;
+  /** The sun's maps: the Victory's first, then the near ships' that have one. */
+  private readonly shadows: ShadowSlot[] = [];
   private readonly shadowDepth: ShaderMaterial | null;
-  private readonly sunCamera = new OrthographicCamera(
-    -SHADOW_REACH,
-    SHADOW_REACH,
-    SHADOW_REACH,
-    -SHADOW_REACH,
-    1,
-    SHADOW_REACH * 2 + 20,
-  );
-  private readonly sunMatrix = new Matrix4();
   private readonly eye: [number, number, number] = [0, 0, 0];
   private readonly yaw = new Group();
   private readonly motion = new Group();
@@ -259,15 +300,11 @@ export class LookStage {
     if (this.sky) this.scene.add(this.sky.object);
     if (this.sea) this.scene.add(this.sea.object);
     const anisotropy = renderer.capabilities.getMaxAnisotropy();
-    this.way = options.way ?? "gpu";
-    this.ship =
-      this.way === "gpu"
-        ? buildVictory(
-            this.painting,
-            { ...(options.state ?? VICTORY_SAMPLE), heading: this.heading },
-            anisotropy,
-          )
-        : null;
+    this.ship = buildVictory(
+      this.painting,
+      { ...(options.state ?? VICTORY_SAMPLE), heading: this.heading },
+      anisotropy,
+    );
 
     // The other ships: the near ones as geometry, the rest as far drawings.
     const others = shipsAt(this.minute);
@@ -297,6 +334,66 @@ export class LookStage {
     this.farShips = others.filter(
       (s) => !this.near.some((n) => n.at.id === s.id),
     );
+    const spec = VICTORY_TYPE.spec;
+    this.truck = Math.max(...spec.rig.masts.map((m) => m.truckY));
+    // Her middle on the waterline is the group's origin: she heaves, rolls
+    // and pitches about it.
+    this.ship.object.position.set(-spec.hull.waterlineLength / 2, 0, 0);
+    this.motion.add(this.ship.object);
+
+    // The sun's maps (depth 2): hers, and a near ship's own where she
+    // stands near enough the eye for her shadows to read.
+    if (options.depth === 2 && options.shadows !== false) {
+      const pass = this.painting.depthPass();
+      pass.polygonOffset = true;
+      pass.polygonOffsetFactor = 1.5;
+      pass.polygonOffsetUnits = 2;
+      this.shadowDepth = pass;
+      this.shadows.push(
+        shadowSlot(
+          "victory",
+          [0, this.truck * 0.45, 0],
+          2048,
+          this.painting.uniforms,
+        ),
+      );
+      const f = FRAMES[options.frame];
+      const eye = frameView(f, options.eye, this.at, this.heading, {
+        bearing: options.bearing,
+        distance: options.distance,
+        eye: options.height,
+      }).eye;
+      const byEye = this.near
+        .map((n) => ({ n, d: Math.hypot(n.at.x - eye[0], n.at.z - eye[2]) }))
+        .filter((x) => x.d < SHADOW_NEAR)
+        .sort((a, b) => a.d - b.d)
+        .slice(0, SHADOW_MAPS - 1);
+      for (const { n, d } of byEye) {
+        const truck = Math.max(...n.type.spec.rig.masts.map((m) => m.truckY));
+        const u = this.painting.shadowUniforms();
+        Painting.layShadow(n.built.object, u);
+        this.shadows.push(
+          shadowSlot(
+            n.at.id,
+            [n.at.x, truck * 0.45, n.at.z],
+            d < SHADOW_FINE ? 2048 : 1024,
+            u,
+          ),
+        );
+      }
+    } else {
+      this.shadowDepth = null;
+    }
+    const mapOf = (id: string): SeaShip["shadow"] => {
+      const slot = this.shadows.find((x) => x.id === id);
+      return slot
+        ? {
+            depth: slot.target.depthTexture as DepthTexture,
+            matrix: slot.matrix,
+            texel: 1 / slot.size,
+          }
+        : null;
+    };
     // Every ship's marks on the water: hers, the near ones', the far ones'.
     const seaShips: SeaShip[] = [
       {
@@ -306,6 +403,7 @@ export class LookStage {
         knots: this.knots,
         type: VICTORY_TYPE,
         near: true,
+        shadow: mapOf("victory"),
       },
       ...this.near.map((n) => ({
         x: n.at.x,
@@ -314,6 +412,7 @@ export class LookStage {
         knots: n.at.knots,
         type: n.type,
         near: true,
+        shadow: mapOf(n.at.id),
       })),
     ];
     for (const s of this.farShips) {
@@ -329,42 +428,7 @@ export class LookStage {
         });
     }
     this.sea?.setShips(seaShips);
-    const spec = VICTORY_TYPE.spec;
-    this.truck = Math.max(...spec.rig.masts.map((m) => m.truckY));
-    // Her middle on the waterline is the group's origin: she heaves, rolls
-    // and pitches about it.
-    if (this.ship) {
-      this.ship.object.position.set(-spec.hull.waterlineLength / 2, 0, 0);
-      this.motion.add(this.ship.object);
-    }
-    if (this.ship && options.depth === 2 && options.shadows !== false) {
-      const depth = new DepthTexture(SHADOW_SIZE, SHADOW_SIZE);
-      depth.format = DepthFormat;
-      depth.type = UnsignedShortType;
-      depth.minFilter = NearestFilter;
-      depth.magFilter = NearestFilter;
-      this.shadow = new WebGLRenderTarget(SHADOW_SIZE, SHADOW_SIZE, {
-        format: RedFormat,
-        type: UnsignedByteType,
-        depthTexture: depth,
-        stencilBuffer: false,
-        generateMipmaps: false,
-        minFilter: NearestFilter,
-        magFilter: NearestFilter,
-      });
-      const pass = this.painting.depthPass();
-      pass.polygonOffset = true;
-      pass.polygonOffsetFactor = 1.5;
-      pass.polygonOffsetUnits = 2;
-      this.shadowDepth = pass;
-      this.sunCamera.layers.set(SHADOW_LAYER);
-    } else {
-      this.shadow = null;
-      this.shadowDepth = null;
-    }
     this.renderer.info.autoReset = false;
-    this.board = this.way === "drawn" ? new DrawnBoards(this.painting) : null;
-    if (this.board) this.scene.add(this.board.object);
     const far = options.far ?? true;
     this.farBoards = far && setting ? new DrawnBoards(this.painting) : null;
     if (this.farBoards) this.scene.add(this.farBoards.object);
@@ -428,10 +492,6 @@ export class LookStage {
     this.eye[0] = view.eye[0];
     this.eye[1] = view.eye[1];
     this.eye[2] = view.eye[2];
-    if (this.board) {
-      this.board.object.position.y = heave;
-      this.drawVictory(view.look);
-    }
     if (this.farBoards) this.drawFar(view.look);
     this.sky?.update(time, this.camera);
     this.sea?.update(time, this.camera);
@@ -440,39 +500,42 @@ export class LookStage {
     this.renderer.render(this.scene, this.camera);
   }
 
-  /** Her surfaces' depth as the sun sees them, for this frame's shadows. */
+  /** The surfaces' depth as the sun sees them about each ship with a map, for this frame's shadows. */
   private castShadows(): void {
-    const target = this.shadow;
-    if (!target || !this.shadowDepth) return;
+    if (!this.shadowDepth) return;
     const sun = this.painting.sun;
-    const cam = this.sunCamera;
-    const cy = this.truck * 0.45;
     const far = SHADOW_REACH + 10;
-    cam.position.set(
-      this.at[0] + sun[0] * far,
-      cy + sun[1] * far,
-      this.at[2] + sun[2] * far,
-    );
-    cam.up.set(0, 1, 0);
-    cam.lookAt(this.at[0], cy, this.at[2]);
-    cam.updateMatrixWorld(true);
-    this.sunMatrix.multiplyMatrices(
-      cam.projectionMatrix,
-      cam.matrixWorldInverse,
-    );
-    this.painting.setShadow(null);
     this.scene.overrideMaterial = this.shadowDepth;
-    this.renderer.setRenderTarget(target);
-    this.renderer.clear();
-    this.renderer.render(this.scene, cam);
+    for (const slot of this.shadows) {
+      const cam = slot.camera;
+      const c = slot.centre;
+      cam.position.set(
+        c[0] + sun[0] * far,
+        c[1] + sun[1] * far,
+        c[2] + sun[2] * far,
+      );
+      cam.up.set(0, 1, 0);
+      cam.lookAt(c[0], c[1], c[2]);
+      cam.updateMatrixWorld(true);
+      slot.matrix.multiplyMatrices(
+        cam.projectionMatrix,
+        cam.matrixWorldInverse,
+      );
+      this.painting.setShadow(null, null, undefined, slot.size, slot.uniforms);
+      this.renderer.setRenderTarget(slot.target);
+      this.renderer.clear();
+      this.renderer.render(this.scene, cam);
+    }
     this.renderer.setRenderTarget(null);
     this.scene.overrideMaterial = null;
-    this.painting.setShadow(
-      target.depthTexture,
-      target.texture,
-      this.sunMatrix,
-      SHADOW_SIZE,
-    );
+    for (const slot of this.shadows)
+      this.painting.setShadow(
+        slot.target.depthTexture,
+        slot.target.texture,
+        slot.matrix,
+        slot.size,
+        slot.uniforms,
+      );
   }
 
   private get worker(): DrawnPainter {
@@ -486,60 +549,6 @@ export class LookStage {
     const depth =
       (p[0] - this.eye[0]) * d[0] + (p[2] - this.eye[2]) * d[2] || 1;
     return pxPerMetre(FRAMES[this.options.frame].vfov, this.height, depth);
-  }
-
-  /** The drawn way: her drawing asked of the worker again whenever the eye or the size has changed. */
-  private drawVictory(look: number): void {
-    const board = this.board;
-    if (!board) return;
-    if (this.drawing) return;
-    const k = this.scaleAt(this.at, look);
-    const e = this.eye;
-    const was = this.boardFor;
-    if (
-      Math.abs(e[0] - was[0]) < 0.05 &&
-      Math.abs(e[1] - was[1]) < 0.05 &&
-      Math.abs(e[2] - was[2]) < 0.05 &&
-      Math.abs(k - was[3]) < 0.001
-    )
-      return;
-    was[0] = e[0];
-    was[1] = e[1];
-    was[2] = e[2];
-    was[3] = k;
-    // One drawing in the worker at a time: while it is made the board
-    // keeps the last one, drawn for where the eye was.
-    this.drawing = true;
-    const eye: V3 = [e[0], e[1], e[2]];
-    this.worker
-      .paint(
-        requestFor(
-          "victory",
-          "noon",
-          this.at,
-          this.heading,
-          eye,
-          k,
-          this.painting.light,
-        ),
-      )
-      .then((reply) => {
-        this.drawing = false;
-        if (this.disposed) return;
-        board.lay([{ reply, at: this.at }], eye);
-        this.drawnStats = {
-          drawings: 1,
-          ms: reply.ms,
-          msMax: reply.ms,
-          width: reply.w,
-          height: reply.h,
-          bytes: board.bytes,
-        };
-      })
-      .catch((err) => {
-        this.drawing = false;
-        console.error(err);
-      });
   }
 
   /** The far ships: one drawing each for this eye, on one texture. */
@@ -617,42 +626,7 @@ export class LookStage {
 
   /** Whether every drawing asked of the worker is laid. */
   get settled(): boolean {
-    return (
-      (!this.board || this.drawnStats !== null) &&
-      (!this.farBoards || this.farStats !== null)
-    );
-  }
-
-  /**
-   * The worker's time for her drawing at this frame's scale from `n` bearings
-   * round her (the drawn way's cost of a moving camera), ms each. Rough: the
-   * machine's state is in it.
-   */
-  async bench(n = 12): Promise<number[]> {
-    const f = FRAMES[this.options.frame];
-    const dist = this.options.distance ?? f.distance;
-    const k = pxPerMetre(f.vfov, this.height, dist);
-    const out: number[] = [];
-    for (let i = 0; i < n; i++) {
-      const eye = alongBearing(
-        [this.at[0], this.eye[1], this.at[2]],
-        this.heading + (i * 360) / n + 15,
-        dist,
-      );
-      const r = await this.worker.paint(
-        requestFor(
-          "victory",
-          "noon",
-          this.at,
-          this.heading,
-          eye,
-          k,
-          this.painting.light,
-        ),
-      );
-      out.push(r.ms);
-    }
-    return out;
+    return !this.farBoards || this.farStats !== null;
   }
 
   stats(): StageStats {
@@ -661,8 +635,9 @@ export class LookStage {
     const info = this.renderer.info.render;
     const k = pxPerMetre(f.vfov, this.height, o.distance ?? f.distance);
     const setting = (this.sea?.bytes ?? 0) + (this.sky?.bytes ?? 0);
-    const s = this.ship?.stats ?? NO_SHIP;
-    const drawn = (this.board?.bytes ?? 0) + (this.farBoards?.bytes ?? 0);
+    const s = this.ship.stats;
+    const drawn = this.farBoards?.bytes ?? 0;
+    const shadow = this.shadows.reduce((a, x) => a + x.size * x.size * 3, 0);
     const near = { ...NO_SHIP };
     for (const n of this.near) {
       const t = n.built.stats;
@@ -676,23 +651,21 @@ export class LookStage {
     const geometry = s.geometryBytes + near.geometryBytes;
     const atlas = s.atlasBytes + near.atlasBytes;
     return {
-      way: this.way,
       calls: info.calls,
       triangles: info.triangles,
       ship: s,
       near: { ids: this.near.map((n) => n.at.id), stats: near },
+      shadowMaps: this.shadows.map((x) => `${x.id} ${x.size}`),
       minute: this.minute,
       heading: this.heading,
-      drawn: this.drawnStats,
       far: this.farStats,
       bytes: {
         geometry,
         atlas,
         setting,
-        shadow: this.shadow ? SHADOW_BYTES : 0,
+        shadow,
         drawn,
-        total:
-          geometry + atlas + setting + drawn + (this.shadow ? SHADOW_BYTES : 0),
+        total: geometry + atlas + setting + drawn + shadow,
       },
       pxPerMetre: k,
       rigShare: (this.truck * k) / this.height,
@@ -703,12 +676,13 @@ export class LookStage {
 
   dispose(): void {
     this.disposed = true;
-    this.ship?.dispose();
+    this.ship.dispose();
     for (const n of this.near) n.built.dispose();
-    this.shadow?.depthTexture?.dispose();
-    this.shadow?.dispose();
+    for (const slot of this.shadows) {
+      slot.target.depthTexture?.dispose();
+      slot.target.dispose();
+    }
     this.shadowDepth?.dispose();
-    this.board?.dispose();
     this.farBoards?.dispose();
     this.painter?.dispose();
     this.sea?.dispose();

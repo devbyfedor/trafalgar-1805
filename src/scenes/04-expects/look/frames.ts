@@ -14,7 +14,7 @@ import { bearingDir } from "./space";
  * the composition wants it.
  */
 
-export type FrameId = "beam" | "quarter" | "bow" | "sovereign";
+export type FrameId = "side" | "quarter" | "bow" | "sovereign" | "end";
 export type EyeId = "low" | "high";
 
 export interface Frame {
@@ -34,14 +34,19 @@ export interface Frame {
 }
 
 /**
- * Abeam: 0.075 nm (140 m) off her starboard side, looking at her; her rig
- * 24° high, three fifths of a 40° frame (a 66° frame across at 16:9), the
- * waterline where scene 1 has it.
+ * Her side: 140 m off her starboard side, 28° before her beam (62° from
+ * her bow), looking at her; her rig 24° high, three fifths of a 40° frame
+ * (a 66° frame across at 16:9), the waterline where scene 1 has it.
+ *
+ * The owner's decision 1 of 4 December 2026: the scene's side view is
+ * this one, where her sails are seen whole; from exactly abeam (the
+ * chronology's computed frame, A2 part 1) her square sails stand edge-on
+ * with the wind on her quarter, and the scene does not use it.
  */
-const BEAM: Frame = {
-  id: "beam",
-  label: "abeam, 140 m off her starboard side",
-  bearing: 90,
+const SIDE: Frame = {
+  id: "side",
+  label: "her starboard side, 28° before her beam, 140 m off",
+  bearing: 62,
   distance: 140,
   eye: { low: 3, high: 20 },
   lookRight: 0,
@@ -102,11 +107,31 @@ const SOVEREIGN: Frame = {
   horizon: { low: 0.64, high: 0.58 },
 };
 
+/**
+ * The end, 12.55 (beat 6; history-notes, "The camera's frames": "from her
+ * starboard bow, the Redoutable stands in front of her bow and the
+ * Bucentaure, the Trinidad and the Héros beyond her"): on her starboard
+ * bow after the last swing, low, her bow under the Bucentaure's stern and
+ * the Redoutable at her starboard bow, between the eye and the gap. The
+ * places of the three are the end's own (`chrono.ts`, `END_PLACES`).
+ */
+const END: Frame = {
+  id: "end",
+  label: "the end, 12.55: on her starboard bow, under the Bucentaure's stern",
+  bearing: 38,
+  distance: 190,
+  eye: { low: 3, high: 20 },
+  lookRight: 4,
+  vfov: 46,
+  horizon: { low: 0.68, high: 0.58 },
+};
+
 export const FRAMES: Record<FrameId, Frame> = {
-  beam: BEAM,
+  side: SIDE,
   quarter: QUARTER,
   bow: BOW,
   sovereign: SOVEREIGN,
+  end: END,
 };
 
 export interface FrameView {

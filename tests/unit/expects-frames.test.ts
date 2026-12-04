@@ -4,13 +4,17 @@ import { describe, test } from "node:test";
 import { build } from "esbuild";
 
 /**
- * Scene 4's frames for the look's samples (A2 part 1;
- * `src/scenes/04-expects/look/frames.ts`, `space.ts`, `far.ts`), against
+ * Scene 4's frames for the look's samples (A2;
+ * `src/scenes/04-expects/look/frames.ts`, `space.ts`, `chrono.ts`), against
  * what the history's chronology computed (docs/history-notes.md, "The
- * camera's frames, computed for A2's samples"): from abeam the Victory's
- * rig fills three fifths of the frame's height; on her quarter it stands
- * 16° high in an 80° frame, with the head of the allied centre to the
- * right of her; the noon sun is behind the camera. `npm run test:unit`.
+ * camera's frames, computed for A2's samples"): from her side (28° before
+ * her beam, the owner's decision 1 of 4 December 2026) the Victory's rig
+ * fills three fifths of the frame's height; on her quarter it stands 16°
+ * high in an 80° frame, with the head of the allied centre to the right of
+ * her; the noon sun is behind the camera's side. And the chronology's
+ * table read back at its minutes: the Téméraire right astern within a
+ * ship's length at 12.20, the Bucentaure ahead at the end, her last swing.
+ * `npm run test:unit`.
  *
  * The scene's modules use the bundler's paths, so they are bundled here
  * with esbuild and imported from memory (as tests/unit/fleets-camera.test.ts).
@@ -30,11 +34,13 @@ interface Frame {
 }
 
 interface Bundle {
-  frames: Record<"beam" | "quarter" | "bow", Frame>;
+  frames: Record<"side" | "quarter" | "bow", Frame>;
   heading: number;
   truck: number;
   sun: { azimuth: number; elevation: number };
-  far: { id: string; range: number; bearing: number }[];
+  ships: (minute: number) => { id: string; range: number; bearing: number }[];
+  victoryAt: (minute: number) => { heading: number; knots: number };
+  minuteOf: (fleet: string) => number;
   nm: number;
   view: (id: string, eye: "low" | "high") => { eye: V3; look: number };
   pxPerMetre: (vfov: number, height: number, distance: number) => number;
@@ -48,7 +54,7 @@ interface Bundle {
 async function load(): Promise<Bundle> {
   const entry = `
     import { FRAMES, frameView, pxPerMetre } from "@/scenes/04-expects/look/frames";
-    import { FAR_AT_NOON } from "@/scenes/04-expects/look/far";
+    import { minuteOf, shipsAt, victoryAt } from "@/scenes/04-expects/look/chrono";
     import { alongBearing, bearingDir, bearingOf, NM, shipYaw, skyDir } from "@/scenes/04-expects/look/space";
     import { VICTORY_HEADING, VICTORY_TYPE } from "@/scenes/04-expects/look/victory";
     export const bundle = {
@@ -57,7 +63,9 @@ async function load(): Promise<Bundle> {
       truck: Math.max(...VICTORY_TYPE.spec.rig.masts.map((m) => m.truckY)),
       // Noon's sun (history-notes, "12.00": 43.2° up at 180°).
       sun: { azimuth: 180, elevation: 43.2 },
-      far: FAR_AT_NOON,
+      ships: shipsAt,
+      victoryAt,
+      minuteOf,
       nm: NM,
       view: (id, eye) => frameView(FRAMES[id], eye, [0, 0, 0], VICTORY_HEADING),
       pxPerMetre,
@@ -109,9 +117,9 @@ describe("scene 4's frames for the look's samples", async () => {
     );
   });
 
-  test("abeam, her rig fills three fifths of the frame's height, at any size", () => {
-    const f = b.frames.beam;
-    assert.equal(f.bearing, 90);
+  test("from her side, 28° before her beam, her rig fills three fifths of the frame's height, at any size", () => {
+    const f = b.frames.side;
+    assert.equal(f.bearing, 62);
     for (const h of [1080, 1440]) {
       const share = (b.truck * b.pxPerMetre(f.vfov, h, f.distance)) / h;
       assert.ok(
@@ -123,7 +131,7 @@ describe("scene 4's frames for the look's samples", async () => {
 
   test("every frame's eye stands off her starboard side, low by the water and from a little height", () => {
     const starboard = b.bearingDir(b.heading + 90);
-    for (const id of ["beam", "quarter", "bow"] as const) {
+    for (const id of ["side", "quarter", "bow"] as const) {
       const lo = b.view(id, "low");
       const hi = b.view(id, "high");
       assert.ok(lo.eye[0] * starboard[0] + lo.eye[2] * starboard[2] > 0, id);
@@ -163,10 +171,11 @@ describe("scene 4's frames for the look's samples", async () => {
       her < 0 && her > -half,
       `she stands ${her.toFixed(1)}° off the frame's middle`,
     );
+    const noon = b.ships(20);
     for (const id of ["heros", "santisima-trinidad", "bucentaure"]) {
-      const s = b.far.find((x) => x.id === id);
+      const s = noon.find((x) => x.id === id);
       assert.ok(s, id);
-      const at = b.alongBearing([0, 0, 0], s.bearing, s.range * b.nm);
+      const at = b.alongBearing([0, 0, 0], s.bearing, s.range);
       const off = turn(v.look, b.bearingOf(v.eye, at));
       assert.ok(off > her, `${id} is right of her`);
       assert.ok(
@@ -176,12 +185,37 @@ describe("scene 4's frames for the look's samples", async () => {
     }
   });
 
-  test("abeam, the noon sun is behind the camera, 145° to 160° off its line", () => {
-    const v = b.view("beam", "low");
+  test("from her side, the noon sun is behind the camera's shoulder, 120° to 135° off its line", () => {
+    const v = b.view("side", "low");
     const off = Math.abs(turn(v.look, b.sun.azimuth));
     assert.ok(
-      off >= 145 && off <= 160,
+      off >= 120 && off <= 135,
       `the sun is ${off.toFixed(1)}° off the camera's line`,
     );
+  });
+
+  test("the chronology's table read back at its minutes", () => {
+    assert.equal(b.minuteOf("11.40"), 0);
+    assert.equal(b.minuteOf("12.00"), 20);
+    assert.equal(b.minuteOf("12.55"), 75);
+    // 12.00, Tizard's frame (history-notes): the Bucentaure 1.17 nm at 078°.
+    const buc = b.ships(20).find((s) => s.id === "bucentaure");
+    assert.ok(buc);
+    assert.ok(Math.abs(buc.range / b.nm - 1.17) < 0.01, `${buc.range / b.nm}`);
+    assert.ok(Math.abs(buc.bearing - 78) < 1, `${buc.bearing}`);
+    // 12.20: the Téméraire right astern, within a ship's length.
+    const tem = b.ships(40).find((s) => s.id === "temeraire");
+    assert.ok(tem);
+    assert.ok(tem.range < 90, `the Téméraire ${tem.range.toFixed(0)} m off`);
+    assert.ok(
+      Math.abs(turn(64.7 + 180, tem.bearing)) < 12,
+      `at ${tem.bearing.toFixed(0)}°`,
+    );
+    // Her head: 064.7° to 12.30, her run about 076° after the bear-up, 095° after the last swing.
+    assert.ok(Math.abs(b.victoryAt(20).heading - 64.7) < 0.1);
+    assert.ok(Math.abs(b.victoryAt(65).heading - 76.2) < 0.5);
+    assert.ok(Math.abs(b.victoryAt(75).heading - 95) < 0.1);
+    const way = b.victoryAt(40).knots;
+    assert.ok(way > 1.2 && way < 1.7, `her way ${way.toFixed(2)} kn`);
   });
 });

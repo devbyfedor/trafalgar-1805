@@ -14,32 +14,30 @@ import {
   pxPerMetre,
 } from "@/scenes/04-expects/look/frames";
 import type { Depth } from "@/scenes/04-expects/look/paint";
-import {
-  LookStage,
-  type StageStats,
-  type Way,
-} from "@/scenes/04-expects/look/stage";
+import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
 
 /**
- * Development page for scene 4's look (A2 part 1): the Victory at noon as
- * the painting's geometry, on the noon sea, through the chronology's frames.
+ * Development page for scene 4's look (A2): the Victory at noon and the
+ * ships about her, as the painting's geometry near and the worker's
+ * drawings far, on the noon sea, through the chronology's frames.
  *
- * Query: `?frame=` beam | quarter | bow (the eye's place, `look/frames.ts`);
+ * Query: `?at=` fleet time, 11.40 to 12.55 (12.00 by default): every
+ * ship's place by the chronology, her state, the sun; `?frame=` side |
+ * quarter | bow | sovereign | end (the eye's place, `look/frames.ts`);
  * `?eye=` low | high (by the water, or from a little height); `?depth=` 1 |
- * 2 (the painting's depth: as scene 1, or richer); `?way=` gpu | drawn |
- * svg (the ways of painting compared: her geometry painted on the GPU; one
- * drawing of her by scene 3's painter in a worker; scene 1's SVG, which has
- * the one view from abeam); `?view=compare` (scene 1's Victory at dawn and
- * this one at noon, side by side at one scale); `?bearing=`, `?dist=`,
- * `?height=` override the frame's eye (degrees from her bow, metres);
- * `?far=on|off` the far ships at their noon places (on in the quarter
- * frame); `?time=` holds the idle clock at that second (for frames that
- * compare); `?setting=off` draws her alone; `?panel=off` hides the figures;
- * `?orbit=` seconds: the eye goes round her by itself, from her bow (45°)
- * to her quarter (150°) and back in that time, to judge the way while the
- * camera moves; `?finish=1` waits for the GPU inside each frame's timed span (a rough
- * whole-frame time for the ways' comparison, never a measurement that
- * counts); `?shadows=off` leaves the cast shadows out.
+ * 2 (the painting's depth: as scene 1, or the richer one the owner chose);
+ * `?near=` the other ships built as geometry (roster ids, comma-separated,
+ * or `none`; by default those within 300 m whose drawing is built);
+ * `?view=compare` (scene 1's Victory at dawn and this one at noon from
+ * abeam, side by side at one scale); `?bearing=`, `?dist=`, `?height=`
+ * override the frame's eye (degrees from her bow, metres); `?far=off`
+ * leaves the far ships out; `?time=` holds the idle clock at that second
+ * (for frames that compare); `?setting=off` draws her alone; `?panel=off`
+ * hides the figures; `?orbit=` seconds: the eye goes round her by itself,
+ * from her bow (45°) to her quarter (150°) and back in that time;
+ * `?finish=1` waits for the GPU inside each frame's timed span (rough,
+ * never a measurement that counts); `?shadows=off` leaves the cast
+ * shadows out.
  */
 
 function num(q: URLSearchParams, name: string): number | undefined {
@@ -61,10 +59,6 @@ declare global {
       gpu?: () => string;
       /** The GPU's and the main thread's time for `frames` frames, the lab's own loop held (the chart's bench; rough here: by day, on a busy machine). */
       rough?: (frames: number) => Promise<BenchResult>;
-      /** The worker's time for her drawing from twelve bearings, ms each (rough). */
-      bench?: () => Promise<number[]>;
-      /** Scene 1's SVG as laid over the frame: its elements and its box, device px. */
-      svg?: () => { elements: number; width: number; height: number } | null;
     };
   }
 }
@@ -114,22 +108,35 @@ const LINKS: {
   links: { label: string; set: Record<string, string | null> }[];
 }[] = [
   {
+    row: "time",
+    links: [
+      { label: "11.45, England expects", set: { at: "11.45" } },
+      { label: "12.00", set: { at: "12.00" } },
+      { label: "12.07, No. 16", set: { at: "12.07" } },
+      { label: "12.15", set: { at: "12.15" } },
+      { label: "12.20", set: { at: "12.20" } },
+      { label: "12.30", set: { at: "12.30" } },
+      { label: "12.45", set: { at: "12.45" } },
+      { label: "12.55, the end", set: { at: "12.55" } },
+    ],
+  },
+  {
     row: "frame",
     links: [
-      { label: "abeam", set: { frame: "beam" } },
-      { label: "28° before her beam", set: { frame: "beam", bearing: "62" } },
-      { label: "28° abaft it", set: { frame: "beam", bearing: "118" } },
+      { label: "her side, 28° before her beam", set: { frame: "side" } },
       { label: "on her quarter", set: { frame: "quarter" } },
       { label: "on her bow", set: { frame: "bow" } },
       {
-        label: "astern",
-        set: { frame: "quarter", bearing: "178", dist: "120", far: "off" },
+        label: "toward the Royal Sovereign",
+        set: { frame: "sovereign", at: "12.15" },
       },
+      { label: "the end", set: { frame: "end", at: "12.55" } },
       {
-        label: "close on her quarter",
-        set: { frame: "quarter", dist: "95", far: "off" },
+        label: "astern",
+        set: { frame: "quarter", bearing: "178", dist: "120" },
       },
-      { label: "close abeam", set: { frame: "beam", dist: "75" } },
+      { label: "close on her quarter", set: { frame: "quarter", dist: "95" } },
+      { label: "close on her side", set: { frame: "side", dist: "75" } },
     ],
   },
   {
@@ -142,16 +149,8 @@ const LINKS: {
   {
     row: "depth",
     links: [
-      { label: "1, as scene 1", set: { depth: "1" } },
-      { label: "2, richer", set: { depth: "2" } },
-    ],
-  },
-  {
-    row: "way",
-    links: [
-      { label: "geometry on the GPU", set: { way: "gpu" } },
-      { label: "a worker's drawing", set: { way: "drawn" } },
-      { label: "scene 1's SVG (abeam)", set: { way: "svg", frame: "beam" } },
+      { label: "2, the owner's", set: { depth: "2" } },
+      { label: "1, as scene 1 (not developed)", set: { depth: "1" } },
     ],
   },
   {
@@ -165,7 +164,15 @@ const LINKS: {
 ];
 
 /** What a frame's link clears, so one frame's own places do not stay in the next. */
-const FRAME_KEYS = ["bearing", "dist", "height", "far", "view", "orbit"];
+const FRAME_KEYS = [
+  "bearing",
+  "dist",
+  "height",
+  "far",
+  "near",
+  "view",
+  "orbit",
+];
 
 function address(
   search: string,
@@ -197,15 +204,10 @@ export function ExpectsLab() {
     const q = new URLSearchParams(window.location.search);
     setSearch(window.location.search);
     const comparing = q.get("view") === "compare";
-    const frame = comparing ? "beam" : ((q.get("frame") ?? "beam") as FrameId);
+    // The comparison is from abeam, where scene 1's elevation stands.
+    const frame = comparing ? "side" : ((q.get("frame") ?? "side") as FrameId);
     const eye = (q.get("eye") ?? "low") as EyeId;
     const depth = (q.get("depth") === "1" ? 1 : 2) as Depth;
-    const asked = q.get("way");
-    const way: Way = comparing
-      ? "gpu"
-      : asked === "drawn" || asked === "svg"
-        ? asked
-        : "gpu";
     const held = num(q, "time");
     // Fleet time, "12.55" (11.40 to 12.55): the ships' places, her head, the sun.
     const at = q.get("at");
@@ -229,14 +231,13 @@ export function ExpectsLab() {
     let stage: LookStage;
     try {
       stage = new LookStage(canvas, {
-        frame: frame in FRAMES ? frame : "beam",
+        frame: frame in FRAMES ? frame : "side",
         eye: eye === "high" ? "high" : "low",
         depth,
-        way,
         minute:
           minute !== undefined && Number.isFinite(minute) ? minute : undefined,
-        near,
-        bearing: num(q, "bearing"),
+        near: comparing ? [] : near,
+        bearing: comparing ? 90 : num(q, "bearing"),
         distance,
         height: num(q, "height"),
         setting: q.get("setting") !== "off",
@@ -260,14 +261,14 @@ export function ExpectsLab() {
       const w = window.innerWidth;
       const h = window.innerHeight;
       stage.resize(w, h, window.devicePixelRatio);
-      if (way !== "svg" && !comparing) return;
+      if (!comparing) return;
       // Scene 1's elevation at the frame's scale, her waterline amidships
       // where the frame has it: under the horizon by the eye's height.
       const k = pxPerMetre(f.vfov, h, o.distance ?? f.distance);
       const box = buildShip(VICTORY_1805).viewBox;
       const horizon = f.horizon[o.eye] * h;
       const waterline = horizon + (o.height ?? f.eye[o.eye]) * k;
-      const cx = comparing ? w / 4 : w / 2;
+      const cx = w / 4;
       setOverlay({
         left: cx - (VICTORY_1805.hull.waterlineLength / 2 - box.x) * k,
         top: waterline + box.y * k,
@@ -313,27 +314,14 @@ export function ExpectsLab() {
         const lines = [
           comparing
             ? "one scale: scene 1's Victory at dawn (her SVG) and scene 4's at noon"
-            : `${fleetTime(s.minute)}, her head ${s.heading.toFixed(0)}°; ${f.label}; eye ${o.eye}; depth ${o.depth}; way ${s.way}`,
+            : `${fleetTime(s.minute)}, her head ${s.heading.toFixed(0)}°; ${f.label}; eye ${o.eye}; depth ${o.depth}`,
           `${s.width} × ${s.height} px; ${s.pxPerMetre.toFixed(1)} px a metre; her rig ${(s.rigShare * 100).toFixed(0)} % of the frame's height`,
           `${s.calls} draw calls, ${s.triangles.toLocaleString("en")} triangles a frame`,
+          `the Victory: ${s.ship.triangles.toLocaleString("en")} triangles (${s.ship.lineSegments.toLocaleString("en")} line segments), built in ${s.ship.buildMs.toFixed(0)} ms`,
         ];
-        if (s.way === "gpu")
-          lines.push(
-            `the ship: ${s.ship.triangles.toLocaleString("en")} triangles (${s.ship.lineSegments.toLocaleString("en")} line segments), built in ${s.ship.buildMs.toFixed(0)} ms`,
-          );
         if (s.near.ids.length)
           lines.push(
             `near, as geometry: ${s.near.ids.join(", ")}; ${s.near.stats.triangles.toLocaleString("en")} triangles, built in ${s.near.stats.buildMs.toFixed(0)} ms`,
-          );
-        if (s.drawn)
-          lines.push(
-            `her drawing: ${s.drawn.width} × ${s.drawn.height} px, ${s.drawn.ms.toFixed(0)} ms in the worker, again for every view`,
-          );
-        if (s.way === "svg")
-          lines.push(
-            o.frame === "beam"
-              ? "scene 1's SVG: her starboard elevation, the one view it has"
-              : "scene 1's SVG has one view, from abeam: nothing to show here",
           );
         if (s.far)
           lines.push(
@@ -367,18 +355,6 @@ export function ExpectsLab() {
           ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
           : gl.getParameter(gl.RENDERER),
       );
-    };
-    window.__expectsLab.bench = () => stage.bench();
-    window.__expectsLab.svg = () => {
-      const el = shipRef.current;
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      const dpr = window.devicePixelRatio;
-      return {
-        elements: el.querySelectorAll("*").length,
-        width: Math.round(r.width * dpr),
-        height: Math.round(r.height * dpr),
-      };
     };
     window.__expectsLab.frames = () => {
       const n = Math.min(timed, times.length);

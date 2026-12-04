@@ -3,7 +3,9 @@ import {
   DoubleSide,
   GLSL3,
   Matrix4,
+  type Mesh,
   NormalBlending,
+  type Object3D,
   ShaderMaterial,
   type Texture,
   Vector2,
@@ -35,6 +37,15 @@ import { skyDir } from "./space";
  */
 
 export type Depth = 1 | 2;
+
+/** The cast shadows' uniforms, the painting's own or a ship's own. */
+export interface ShadowUniforms {
+  uShadow: { value: Texture | null };
+  uShadowPiece: { value: Texture | null };
+  uShadowMat: { value: Matrix4 };
+  uShadowOn: { value: number };
+  uShadowTexel: { value: Vector2 };
+}
 
 export interface NoonLight {
   /** The sun: degrees from north, clockwise, and above the horizon. */
@@ -211,17 +222,53 @@ void main() {
   if (!gl_FrontFacing) n = -n;
   float d = dot(n, uSun);
   bool cloth = vKind > 0.5;
+  bool sail = vKind > 0.5 && vKind < 1.5;
   float rich = step(1.5, uDepth);
 
   // The sun's tone, in steps.
   float two = edge(0.06, d);
   float many = 0.34 * edge(0.04, d) + 0.26 * edge(0.3, d) +
     0.22 * edge(0.58, d) + 0.18 * edge(0.84, d);
-  float sun = mix(two * 0.86, many, rich);
+  // Canvas keeps depth 1's warm light at depth 2 (the owner's decision 2
+  // of 4 December 2026): a square sail meets the noon sun at a slant, and
+  // the many steps left it a grey of the sky's blue. In the sun or out of
+  // it, by its side, and one step brighter where it turns to the sun.
+  float canvas = 0.86 * two + 0.14 * edge(0.5, d);
+  float sun = mix(two * 0.86, sail ? canvas : many, rich);
   float shade = mix(1.0, shadowAt(vWorld, n, d, vKind, vUv.x), rich);
-  // A crisp shadow's edge, whatever the filter gave.
-  shade = mix(shade, smoothstep(0.35, 0.65, shade), 0.85);
-  sun *= shade;
+  // Both edges are worked here, where every pixel of the quad runs.
+  float crisp = edge(0.5, shade);
+  float firm = mix(shade, smoothstep(0.35, 0.65, shade), 0.85);
+
+  vec3 pigment = toLinear(vPigment);
+  if (uMapOn > 0.5) {
+    vec4 t = texture(uMap, vUv);
+    if (t.a < 0.5) discard;
+    pigment = toLinear(t.rgb);
+  }
+
+  if (sail) {
+    // A shadow on a sail is laid as a brush lays it: one crisp edge, a
+    // pixel wide, where the filter's mean crosses a half (no soft fringe
+    // to read as a smudge), and inside it the canvas a warm step darker:
+    // thin cloth in a noon light keeps a share of the sun through it and
+    // from the sails about it, not a dark stain.
+    shade = crisp;
+    sun *= mix(0.32, 1.0, shade);
+  } else {
+    // A crisp shadow's edge, whatever the filter gave.
+    shade = firm;
+    sun *= shade;
+    // Dark paint out of the sun is painted a step darker, as the light
+    // paints are, never a hole: the sky's blue alone left the black side
+    // a blue-black void where a boat's shadow fell on it (the owner's note
+    // of 4 December 2026, the black oval under her quarter boat). Out of
+    // the sun, a dark pigment keeps a share of the sun's own warm light,
+    // the noon's bounce from the sea and her own side (depth 2).
+    float lum = dot(pigment, vec3(0.2126, 0.7152, 0.0722));
+    float lift = 0.2 * (1.0 - smoothstep(0.03, 0.16, lum)) * rich;
+    sun = max(sun, lift);
+  }
 
   // The sky from above and the sea from below.
   float up = n.y;
@@ -231,18 +278,18 @@ void main() {
   vec3 light = uSunCol * (uStrength.x * sun) + uSkyCol * (uStrength.y * sky) +
     uSeaCol * (uStrength.z * sea) + vec3(uStrength.w);
 
-  // Canvas against the sun: the light coming through it, warm.
+  // Canvas against the sun: the light coming through it, warm. At depth 2
+  // a sail seen against the sun glows a warm buff, as a painter has it (the
+  // owner's decision 2: the side view 28° before her beam sees the sails'
+  // fore faces with the noon sun behind them, and a weaker glow left them
+  // grey), and a shadow on it is the same canvas a step darker.
   if (cloth) {
-    float through = (vKind > 1.5 ? 0.5 : 0.3) * edge(0.1, -d) * (0.55 + 0.45 * shade);
+    float glow = vKind > 1.5 ? 0.5 : mix(0.3, 0.55, rich);
+    float back = mix(edge(0.1, -d), edge(0.02, -d), rich);
+    float through = glow * back * (0.55 + 0.45 * shade);
     light += uSunCol * vec3(1.0, 0.9, 0.72) * (uStrength.x * through);
   }
 
-  vec3 pigment = toLinear(vPigment);
-  if (uMapOn > 0.5) {
-    vec4 t = texture(uMap, vUv);
-    if (t.a < 0.5) discard;
-    pigment = toLinear(t.rgb);
-  }
   vec3 c = shoulder(pigment * light * uExposure);
   c = aerial(c, distance(vWorld, cameraPosition));
   outColour = vec4(toSrgb(c), 1.0);
@@ -471,14 +518,20 @@ export class Painting {
     });
   }
 
-  /** The sun's depth map, the pieces of cloth it saw first, and the matrix into it (world to its clip space); none: no cast shadows. */
+  /**
+   * The sun's depth map, the pieces of cloth it saw first, and the matrix
+   * into it (world to its clip space); none: no cast shadows. Into the
+   * painting's own uniforms (the Victory's map, which the sea reads too),
+   * or into a ship's own set (`shadowUniforms`).
+   */
   setShadow(
     map: Texture | null,
     pieces: Texture | null = null,
     matrix?: Matrix4,
     size = 2048,
+    into: ShadowUniforms = this.uniforms,
   ): void {
-    const u = this.uniforms;
+    const u = into;
     u.uShadow.value = map;
     u.uShadowPiece.value = pieces;
     u.uShadowOn.value = map ? 1 : 0;
@@ -486,11 +539,36 @@ export class Painting {
     u.uShadowTexel.value.set(1 / size, 1 / size);
   }
 
+  /**
+   * A ship's own shadow uniforms (A2 part 2a: a near ship with a map of her
+   * own): laid over her materials' shared ones before their first draw
+   * (`layShadow`), so her surfaces and her lines look into her map.
+   */
+  shadowUniforms(): ShadowUniforms {
+    return {
+      uShadow: { value: null },
+      uShadowPiece: { value: null },
+      uShadowMat: { value: new Matrix4() },
+      uShadowOn: { value: 0 },
+      uShadowTexel: { value: new Vector2(1 / 2048, 1 / 2048) },
+    };
+  }
+
+  /** Points every painting material under `root` at `u` (before the first draw: three.js keeps a material's uniform objects from its first compile). */
+  static layShadow(root: Object3D, u: ShadowUniforms): void {
+    root.traverse((o) => {
+      const m = (o as Mesh).material as ShaderMaterial | undefined;
+      if (m?.uniforms && "uShadow" in m.uniforms) Object.assign(m.uniforms, u);
+    });
+  }
+
   /** The lines' material (`LineBuilder`): drawn after the surfaces, tested against them. */
   lines(): ShaderMaterial {
     return new ShaderMaterial({
       glslVersion: GLSL3,
-      uniforms: this.uniforms,
+      // Its own table of the shared uniforms, so a ship's own shadow map
+      // can be laid over it (`layShadow`).
+      uniforms: { ...this.uniforms },
       vertexShader: LINE_VERT,
       fragmentShader: LINE_FRAG,
       transparent: true,

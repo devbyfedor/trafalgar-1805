@@ -144,11 +144,13 @@ in float vKind;
 in vec2 vUv;
 out vec4 outColour;
 
-float shadowAt(vec3 world, vec3 n) {
+float shadowAt(vec3 world, vec3 n, float facing) {
   if (uShadowOn < 0.5) return 1.0;
-  // The lookup stands a little off the surface toward the light, so a
-  // surface never shades itself.
-  vec4 s = uShadowMat * vec4(world + n * 0.10 + uSun * 0.22, 1.0);
+  // The lookup stands a little off the surface on the sun's side of it,
+  // farther where the sun grazes it, so a surface never shades itself
+  // (and a cloth seen from behind is shaded only by what stands before it).
+  vec3 sunward = facing >= 0.0 ? n : -n;
+  vec4 s = uShadowMat * vec4(world + sunward * (0.07 + 0.2 * (1.0 - abs(facing))) + uSun * 0.22, 1.0);
   vec3 c = s.xyz * 0.5 + 0.5;
   if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
   float lit = 0.0;
@@ -172,7 +174,7 @@ void main() {
   float many = 0.34 * edge(0.04, d) + 0.26 * edge(0.3, d) +
     0.22 * edge(0.58, d) + 0.18 * edge(0.84, d);
   float sun = mix(two * 0.86, many, rich);
-  float shade = mix(1.0, shadowAt(vWorld, n), rich);
+  float shade = mix(1.0, shadowAt(vWorld, n, d), rich);
   // A crisp shadow's edge, whatever the filter gave.
   shade = mix(shade, smoothstep(0.35, 0.65, shade), 0.85);
   sun *= shade;
@@ -200,6 +202,24 @@ void main() {
   vec3 c = shoulder(pigment * light * uExposure);
   c = aerial(c, distance(vWorld, cameraPosition));
   outColour = vec4(toSrgb(c), 1.0);
+}
+`;
+
+/** The surfaces as the sun sees them: their depth alone, moved as the painting moves them. */
+const DEPTH_VERT = /* glsl */ `
+in vec3 aWave;
+in vec2 aMotion;
+uniform float uTime;
+void main() {
+  vec3 p = position + aWave * sin(uTime * aMotion.y + aMotion.x);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+}
+`;
+
+const DEPTH_FRAG = /* glsl */ `
+out vec4 outColour;
+void main() {
+  outColour = vec4(1.0);
 }
 `;
 
@@ -352,6 +372,27 @@ export class Painting {
       fragmentShader: PAINT_FRAG,
       side: DoubleSide,
     });
+  }
+
+  /** The surfaces' depth from the sun, for the cast shadows (`stage.ts`). */
+  depthPass(): ShaderMaterial {
+    return new ShaderMaterial({
+      glslVersion: GLSL3,
+      uniforms: { uTime: this.uniforms.uTime },
+      vertexShader: DEPTH_VERT,
+      fragmentShader: DEPTH_FRAG,
+      side: DoubleSide,
+      colorWrite: false,
+    });
+  }
+
+  /** The sun's depth map and the matrix into it (world to its clip space); none: no cast shadows. */
+  setShadow(map: Texture | null, matrix?: Matrix4, size = 2048): void {
+    const u = this.uniforms;
+    u.uShadow.value = map;
+    u.uShadowOn.value = map ? 1 : 0;
+    if (matrix) u.uShadowMat.value.copy(matrix);
+    u.uShadowTexel.value.set(1 / size, 1 / size);
   }
 
   /** The lines' material (`LineBuilder`): drawn after the surfaces, tested against them. */

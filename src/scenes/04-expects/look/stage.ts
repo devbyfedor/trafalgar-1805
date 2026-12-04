@@ -1,9 +1,19 @@
 import {
+  DepthFormat,
+  DepthTexture,
   Group,
   LinearSRGBColorSpace,
+  Matrix4,
+  NearestFilter,
+  OrthographicCamera,
   PerspectiveCamera,
+  RedFormat,
   Scene,
+  type ShaderMaterial,
+  UnsignedByteType,
+  UnsignedShortType,
   WebGLRenderer,
+  WebGLRenderTarget,
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import { DrawnBoards, requestFor } from "./drawn/Boards";
@@ -21,7 +31,7 @@ import {
 import { type Depth, NOON, type NoonLight, Painting } from "./paint";
 import { NoonSea } from "./sea/NoonSea";
 import { NoonSky } from "./sea/NoonSky";
-import { type BuiltShip, buildVictory } from "./ship";
+import { type BuiltShip, buildVictory, SHADOW_LAYER } from "./ship";
 import { alongBearing, bearingDir, NM, shipYaw } from "./space";
 import {
   VICTORY_HEADING,
@@ -45,6 +55,16 @@ import {
 
 export type Way = "gpu" | "drawn" | "svg";
 
+/**
+ * The cast shadows (depth 2, her geometry only): her surfaces' depth from
+ * the sun, drawn every frame into a square map of this size (16 bits of
+ * depth and the one-byte colour buffer WebGL asks for), over a box this
+ * far round her middle, m.
+ */
+const SHADOW_SIZE = 2048;
+const SHADOW_REACH = 60;
+const SHADOW_BYTES = SHADOW_SIZE * SHADOW_SIZE * 3;
+
 /** The far ships are drawn this many times larger than they are shown, and the texture keeps its smaller copies. */
 const FAR_OVER = 2;
 
@@ -65,6 +85,8 @@ export interface StageOptions {
   far?: boolean;
   /** The frame shifted so that she stands this far right of its middle, in half frames (the lab's comparison). */
   shift?: number;
+  /** The cast shadows of depth 2 (on unless told otherwise). */
+  shadows?: boolean;
 }
 
 /** A set of worker drawings as laid: how many, the worker's time, the texture. */
@@ -128,6 +150,17 @@ export class LookStage {
   private drawnStats: DrawnStats | null = null;
   private farStats: DrawnStats | null = null;
   private disposed = false;
+  private readonly shadow: WebGLRenderTarget | null;
+  private readonly shadowDepth: ShaderMaterial | null;
+  private readonly sunCamera = new OrthographicCamera(
+    -SHADOW_REACH,
+    SHADOW_REACH,
+    SHADOW_REACH,
+    -SHADOW_REACH,
+    1,
+    SHADOW_REACH * 2 + 20,
+  );
+  private readonly sunMatrix = new Matrix4();
   private readonly eye: [number, number, number] = [0, 0, 0];
   private readonly yaw = new Group();
   private readonly motion = new Group();
@@ -176,6 +209,30 @@ export class LookStage {
       this.ship.object.position.set(-spec.hull.waterlineLength / 2, 0, 0);
       this.motion.add(this.ship.object);
     }
+    if (this.ship && options.depth === 2 && options.shadows !== false) {
+      const depth = new DepthTexture(SHADOW_SIZE, SHADOW_SIZE);
+      depth.format = DepthFormat;
+      depth.type = UnsignedShortType;
+      depth.minFilter = NearestFilter;
+      depth.magFilter = NearestFilter;
+      this.shadow = new WebGLRenderTarget(SHADOW_SIZE, SHADOW_SIZE, {
+        format: RedFormat,
+        type: UnsignedByteType,
+        depthTexture: depth,
+        stencilBuffer: false,
+        generateMipmaps: false,
+      });
+      const pass = this.painting.depthPass();
+      pass.polygonOffset = true;
+      pass.polygonOffsetFactor = 1.5;
+      pass.polygonOffsetUnits = 2;
+      this.shadowDepth = pass;
+      this.sunCamera.layers.set(SHADOW_LAYER);
+    } else {
+      this.shadow = null;
+      this.shadowDepth = null;
+    }
+    this.renderer.info.autoReset = false;
     this.board = this.way === "drawn" ? new DrawnBoards(this.painting) : null;
     if (this.board) this.scene.add(this.board.object);
     const far = options.far ?? options.frame === "quarter";
@@ -236,7 +293,39 @@ export class LookStage {
     if (this.farBoards) this.drawFar(view.look);
     this.sky?.update(time, this.camera);
     this.sea?.update(time, this.camera);
+    this.renderer.info.reset();
+    this.castShadows();
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Her surfaces' depth as the sun sees them, for this frame's shadows. */
+  private castShadows(): void {
+    const target = this.shadow;
+    if (!target || !this.shadowDepth) return;
+    const sun = this.painting.sun;
+    const cam = this.sunCamera;
+    const cy = this.truck * 0.45;
+    const far = SHADOW_REACH + 10;
+    cam.position.set(
+      this.at[0] + sun[0] * far,
+      cy + sun[1] * far,
+      this.at[2] + sun[2] * far,
+    );
+    cam.up.set(0, 1, 0);
+    cam.lookAt(this.at[0], cy, this.at[2]);
+    cam.updateMatrixWorld(true);
+    this.sunMatrix.multiplyMatrices(
+      cam.projectionMatrix,
+      cam.matrixWorldInverse,
+    );
+    this.painting.setShadow(null);
+    this.scene.overrideMaterial = this.shadowDepth;
+    this.renderer.setRenderTarget(target);
+    this.renderer.clear();
+    this.renderer.render(this.scene, cam);
+    this.renderer.setRenderTarget(null);
+    this.scene.overrideMaterial = null;
+    this.painting.setShadow(target.depthTexture, this.sunMatrix, SHADOW_SIZE);
   }
 
   private get worker(): DrawnPainter {
@@ -402,9 +491,14 @@ export class LookStage {
         geometry: s.geometryBytes,
         atlas: s.atlasBytes,
         setting,
-        shadow: 0,
+        shadow: this.shadow ? SHADOW_BYTES : 0,
         drawn,
-        total: s.geometryBytes + s.atlasBytes + setting + drawn,
+        total:
+          s.geometryBytes +
+          s.atlasBytes +
+          setting +
+          drawn +
+          (this.shadow ? SHADOW_BYTES : 0),
       },
       pxPerMetre: k,
       rigShare: (this.truck * k) / this.height,
@@ -416,6 +510,9 @@ export class LookStage {
   dispose(): void {
     this.disposed = true;
     this.ship?.dispose();
+    this.shadow?.depthTexture?.dispose();
+    this.shadow?.dispose();
+    this.shadowDepth?.dispose();
     this.board?.dispose();
     this.farBoards?.dispose();
     this.painter?.dispose();

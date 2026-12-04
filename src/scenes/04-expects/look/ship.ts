@@ -34,6 +34,9 @@ export interface BuiltShip {
   dispose(): void;
 }
 
+/** The layer of what casts a shadow: her surfaces, not her lines (`stage.ts` renders it from the sun). */
+export const SHADOW_LAYER = 1;
+
 export function buildVictory(
   painting: Painting,
   state: VictoryState,
@@ -53,6 +56,7 @@ export function buildVictory(
     if (b.triangles === 0) continue;
     const g = b.build();
     const mesh = new Mesh(g, surface);
+    mesh.layers.enable(SHADOW_LAYER);
     object.add(mesh);
     disposers.push(() => g.dispose());
   }
@@ -65,7 +69,9 @@ export function buildVictory(
     tex.anisotropy = anisotropy;
     const mat: ShaderMaterial = painting.surface(tex);
     const g = parts.mapped.build();
-    object.add(new Mesh(g, mat));
+    const mesh = new Mesh(g, mat);
+    mesh.layers.enable(SHADOW_LAYER);
+    object.add(mesh);
     disposers.push(() => {
       g.dispose();
       mat.dispose();

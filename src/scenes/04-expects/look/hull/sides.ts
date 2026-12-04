@@ -319,12 +319,12 @@ function ports(k: Kit, side: Side): void {
         const onDeck = deck.id === "quarterdeck" || deck.id === "forecastle";
         const breech: V3 = [cx, yc, side * (zs - (onDeck ? 2.3 : 0.5))];
         const muzzle: V3 = [cx, yc, side * (zs + 0.42)];
-        parts.solid.tube(breech, muzzle, r * 1.25, r, GUN, 10, true);
+        parts.solid.tube(breech, muzzle, r * 1.3, r * 1.08, GUN, 10, true);
         disc(
           parts.solid,
           [cx, yc, side * (zs + 0.43)],
           [0, 0, side],
-          r * 0.72,
+          r,
           spec.paint.portLining,
         );
         if (onDeck) {
@@ -442,7 +442,7 @@ function mouldings(k: Kit, side: Side): void {
 
 /** Where a mast's shrouds and backstays come down, as scene 3's rig has them. */
 export function shroudFeet(k: Kit, mast: string, side: Side): V3[] {
-  const { h, spec } = k;
+  const { spec } = k;
   const ch = spec.details.channels.find((c) => c.mast === mast);
   const m = spec.rig.masts.find((q) => q.id === mast);
   if (!ch || !m) return [];
@@ -458,7 +458,7 @@ export function shroudFeet(k: Kit, mast: string, side: Side): V3[] {
 }
 
 function channels(k: Kit, side: Side): void {
-  const { h, spec, parts } = k;
+  const { spec, parts } = k;
   const P = k.type.paint;
   const thick = 0.26;
   const iron = "#1f1d1b";
@@ -534,28 +534,25 @@ function entry(k: Kit, side: Side): void {
     const at = (dx: number, y: number, out: number): V3 =>
       k.pt(x + dx, y, side, out);
     const n = k.nrm(x, (y0 + y1) / 2, side);
-    parts.solid.face(
-      [
-        at(-hw, y0, 0.04),
-        at(hw, y0, 0.04),
-        at(hw, y1, 0.04),
-        at(-hw, y1, 0.04),
-      ],
-      PORT_DARK,
-      { normal: n },
-    );
-    const trim = P.sternTrim;
-    for (const s of [-1, 1])
-      parts.solid.face(
-        [
-          at(s * hw, y0, 0.07),
-          at(s * (hw + 0.13), y0, 0.07),
-          at(s * (hw + 0.13), y1, 0.07),
-          at(s * hw, y1, 0.07),
-        ],
-        trim,
-        { normal: n },
+    // A piece of it, following the side's own round.
+    const piece = (
+      d0: number,
+      d1: number,
+      out: number,
+      colour: Colour,
+    ): void => {
+      const rows = Math.ceil((y1 - y0) / 0.22);
+      parts.solid.grid(
+        1,
+        rows,
+        (i, j) => at(i === 0 ? d0 : d1, lerp(y0, y1, j / rows), out),
+        colour,
       );
+    };
+    piece(-hw, hw, 0.04, PORT_DARK);
+    const trim = P.sternTrim;
+    piece(-hw - 0.13, -hw, 0.07, trim);
+    piece(hw, hw + 0.13, 0.07, trim);
     // Its canopy: a low carved arch.
     const arch: V3[] = [at(-hw - 0.2, y1, 0.08)];
     for (let i = 0; i <= 8; i++) {
@@ -566,17 +563,13 @@ function entry(k: Kit, side: Side): void {
     }
     arch.push(at(hw + 0.2, y1, 0.08));
     parts.solid.face(arch, trim, { normal: n });
-    parts.lines.path(
-      [
-        at(-hw, y0, 0.09),
-        at(-hw, y1, 0.09),
-        at(hw, y1, 0.09),
-        at(hw, y0, 0.09),
-      ],
-      0.04,
-      "#000000",
-      0.5,
-    );
+    for (const s of [-1, 1])
+      parts.lines.path(
+        along(y0, y1, 0.25).map((y) => at(s * hw, y, 0.1)),
+        0.04,
+        "#000000",
+        0.5,
+      );
   }
   // The steps up the side, and their two ropes.
   let gun: [number, number] | null = null;

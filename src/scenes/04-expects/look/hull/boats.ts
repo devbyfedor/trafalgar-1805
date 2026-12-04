@@ -103,7 +103,7 @@ function boomBoats(k: Kit): void {
   ];
   for (const bt of lay)
     boat(k, {
-      c: [cx + (len - bt.l) * 0.15, skids + bt.d * 0.72, bt.z],
+      c: [cx + (len - bt.l) * 0.15, skids + 0.1 + bt.d, bt.z],
       length: bt.l,
       beam: bt.w,
       depth: bt.d,

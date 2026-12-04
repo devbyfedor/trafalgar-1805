@@ -6,6 +6,7 @@ import { buildShip } from "@/components/ship/geometry/index";
 import { ShipOfTheLine } from "@/components/ship/ShipOfTheLine";
 import { VICTORY_1805 } from "@/components/ship/specs/victory-1805";
 import { gsap } from "@/lib/gsap";
+import { fleetTime, minuteOf } from "@/scenes/04-expects/look/chrono";
 import {
   type EyeId,
   FRAMES,
@@ -206,6 +207,16 @@ export function ExpectsLab() {
         ? asked
         : "gpu";
     const held = num(q, "time");
+    // Fleet time, "12.55" (11.40 to 12.55): the ships' places, her head, the sun.
+    const at = q.get("at");
+    const minute = at ? minuteOf(at) : undefined;
+    const nearAsked = q.get("near");
+    const near =
+      nearAsked === null
+        ? undefined
+        : nearAsked === "none"
+          ? []
+          : nearAsked.split(",").filter(Boolean);
     const finish = q.get("finish") === "1";
     const orbit = num(q, "orbit");
     if (q.get("panel") === "off") setPanel(false);
@@ -222,6 +233,9 @@ export function ExpectsLab() {
         eye: eye === "high" ? "high" : "low",
         depth,
         way,
+        minute:
+          minute !== undefined && Number.isFinite(minute) ? minute : undefined,
+        near,
         bearing: num(q, "bearing"),
         distance,
         height: num(q, "height"),
@@ -299,13 +313,17 @@ export function ExpectsLab() {
         const lines = [
           comparing
             ? "one scale: scene 1's Victory at dawn (her SVG) and scene 4's at noon"
-            : `${f.label}; eye ${o.eye}; depth ${o.depth}; way ${s.way}`,
+            : `${fleetTime(s.minute)}, her head ${s.heading.toFixed(0)}°; ${f.label}; eye ${o.eye}; depth ${o.depth}; way ${s.way}`,
           `${s.width} × ${s.height} px; ${s.pxPerMetre.toFixed(1)} px a metre; her rig ${(s.rigShare * 100).toFixed(0)} % of the frame's height`,
           `${s.calls} draw calls, ${s.triangles.toLocaleString("en")} triangles a frame`,
         ];
         if (s.way === "gpu")
           lines.push(
             `the ship: ${s.ship.triangles.toLocaleString("en")} triangles (${s.ship.lineSegments.toLocaleString("en")} line segments), built in ${s.ship.buildMs.toFixed(0)} ms`,
+          );
+        if (s.near.ids.length)
+          lines.push(
+            `near, as geometry: ${s.near.ids.join(", ")}; ${s.near.stats.triangles.toLocaleString("en")} triangles, built in ${s.near.stats.buildMs.toFixed(0)} ms`,
           );
         if (s.drawn)
           lines.push(

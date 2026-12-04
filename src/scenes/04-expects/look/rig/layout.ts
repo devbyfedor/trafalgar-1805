@@ -19,7 +19,7 @@ import type {
   SquareState,
 } from "@/scenes/03-fleets/look/types";
 import type { ShipParts } from "../builders";
-import { VICTORY_HEADING, type VictoryState } from "../victory";
+import type { VictoryState } from "../victory";
 
 /**
  * Where the rig's parts stand, ship space (m; x from the aft perpendicular
@@ -113,7 +113,7 @@ export function makeRig(
     }
     masts.push({ id: m.id, spec: m, lay, yards, topBreadth: m.topWidth * 1.3 });
   }
-  const rel = (moment.windTo - VICTORY_HEADING) * RAD;
+  const rel = (moment.windTo - state.heading) * RAD;
   const wind: V3 = [Math.cos(rel), 0, Math.sin(rel)];
   return {
     parts,

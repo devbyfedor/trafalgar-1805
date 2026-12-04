@@ -7,11 +7,12 @@ import {
   NoColorSpace,
   type ShaderMaterial,
 } from "three";
+import type { LookType } from "@/scenes/03-fleets/look/types";
 import { makeParts } from "./builders";
 import { buildHull } from "./hull";
 import type { Painting } from "./paint";
 import { buildRig } from "./rig";
-import { VICTORY_TYPE, type VictoryState } from "./victory";
+import { type ShipState, VICTORY_TYPE, type VictoryState } from "./victory";
 
 /**
  * A ship as the painting's geometry: her hull and her rig built once into
@@ -42,9 +43,23 @@ export function buildVictory(
   state: VictoryState,
   anisotropy = 8,
 ): BuiltShip {
+  return buildShip(painting, VICTORY_TYPE, state, anisotropy);
+}
+
+/**
+ * Any ship of scene 3's types as the painting's geometry, in her state
+ * (A2 part 2a: the near ships, the Victory among them). Her middle on the
+ * waterline is at `-waterlineLength / 2` along x from the group's origin,
+ * as the Victory's is: the caller sets it (`stage.ts`).
+ */
+export function buildShip(
+  painting: Painting,
+  type: LookType,
+  state: ShipState,
+  anisotropy = 8,
+): BuiltShip {
   const t0 = performance.now();
   const parts = makeParts();
-  const type = VICTORY_TYPE;
   buildHull(parts, type, state);
   buildRig(parts, type, state);
 

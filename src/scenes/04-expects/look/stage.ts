@@ -15,11 +15,12 @@ import {
   WebGLRenderer,
   WebGLRenderTarget,
 } from "three";
+import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import { type ShipAt, shipsAt, sunAt, victoryAt } from "./chrono";
 import { DrawnBoards, requestFor } from "./drawn/Boards";
 import { DrawnPainter } from "./drawn/painter";
 import type { DrawnReply } from "./drawn/protocol";
-import { FAR_AT_NOON } from "./far";
 import {
   applyFrame,
   type EyeId,
@@ -31,14 +32,9 @@ import {
 import { type Depth, NOON, type NoonLight, Painting } from "./paint";
 import { NoonSea } from "./sea/NoonSea";
 import { NoonSky } from "./sea/NoonSky";
-import { type BuiltShip, buildVictory, SHADOW_LAYER } from "./ship";
-import { alongBearing, bearingDir, NM, shipYaw } from "./space";
-import {
-  VICTORY_HEADING,
-  VICTORY_SAMPLE,
-  VICTORY_TYPE,
-  type VictoryState,
-} from "./victory";
+import { type BuiltShip, buildShip, buildVictory, SHADOW_LAYER } from "./ship";
+import { alongBearing, bearingDir, shipYaw } from "./space";
+import { VICTORY_SAMPLE, VICTORY_TYPE, type VictoryState } from "./victory";
 
 /**
  * The stage of scene 4's look (A2 part 1): one WebGL canvas with the sky,
@@ -68,12 +64,50 @@ const SHADOW_BYTES = SHADOW_SIZE * SHADOW_SIZE * 3;
 /** The far ships are drawn this many times larger than they are shown, and the texture keeps its smaller copies. */
 const FAR_OVER = 2;
 
+/** The far ships drawn at all: within this range of the eye, m (beyond it the haze has them). */
+const FAR_REACH = 11000;
+
+/** The minute the samples show unless told otherwise: 12.00, Tizard's frame (minutes after 11.40). */
+export const NOON_MINUTE = 20;
+
+/**
+ * The drawings scene 4 builds as geometry (`hull/`, `rig/`): a ship of
+ * another drawing stays a worker's drawing however near she comes.
+ */
+const BUILT_DRAWINGS = new Set([
+  "british-three-decker",
+  "french-74",
+  "french-80",
+]);
+
+/** A ship nearer the Victory than this is built as geometry, if her drawing is built, m. */
+export const NEAR_RANGE = 300;
+
+/** Whether a ship of the roster is built as geometry when near. */
+export function isBuilt(id: string): boolean {
+  const look = shipLook(id);
+  return !!look && BUILT_DRAWINGS.has(look.entry.id);
+}
+
+/** A ship near the Victory, built as geometry: where she is and her idle life. */
+interface NearShip {
+  at: ShipAt;
+  built: BuiltShip;
+  motion: Group;
+  /** Her own phase on the swell, so no two ships roll as one. */
+  phase: number;
+}
+
 export interface StageOptions {
   frame: FrameId;
   eye: EyeId;
   depth: Depth;
+  /** Fleet time as minutes after 11.40 (0 to 75): the ships' places, her head, the sun. 12.00 unless told otherwise. */
+  minute?: number;
   light?: NoonLight;
   state?: VictoryState;
+  /** The other ships built as geometry (roster ids); by default every one within `NEAR_RANGE` whose drawing is built. */
+  near?: readonly string[];
   /** Overrides of the frame, for looking about: the eye's bearing from her bow, its distance and height. */
   bearing?: number;
   distance?: number;
@@ -106,6 +140,11 @@ export interface StageStats {
   way: Way;
   /** The ship's own figures (`ship.ts`); none of them in the drawn and SVG ways. */
   ship: BuiltShip["stats"];
+  /** The other ships built as geometry: their ids and their figures summed. */
+  near: { ids: string[]; stats: BuiltShip["stats"] };
+  /** The minute shown (after 11.40) and her head then. */
+  minute: number;
+  heading: number;
   /** The Victory's drawing (the drawn way) and the far ships' drawings. */
   drawn: DrawnStats | null;
   far: DrawnStats | null;
@@ -173,9 +212,20 @@ export class LookStage {
   private height = 1;
   private readonly at: V3 = [0, 0, 0];
   private readonly truck: number;
+  /** The minute shown and the Victory's head and way then. */
+  readonly minute: number;
+  readonly heading: number;
+  private readonly knots: number;
+  private readonly near: NearShip[] = [];
+  /** Every other ship the chronology carries, not built: the far ships' worker drawings. */
+  private readonly farShips: ShipAt[];
 
   constructor(canvas: HTMLCanvasElement, options: StageOptions) {
     this.options = options;
+    this.minute = options.minute ?? NOON_MINUTE;
+    const her = victoryAt(this.minute);
+    this.heading = her.heading;
+    this.knots = her.knots;
     const renderer = new WebGLRenderer({
       canvas,
       antialias: true,
@@ -187,23 +237,79 @@ export class LookStage {
     renderer.outputColorSpace = LinearSRGBColorSpace;
     renderer.setClearColor(0x93a4b4, 1);
     this.renderer = renderer;
-    this.painting = new Painting(options.light ?? NOON, options.depth);
+    // The sun where it stands at the minute (history-notes: 173° at 11.40,
+    // south at 12.00, 198° at 12.55; 41.4° to 43.2° up).
+    const sun = sunAt(this.minute);
+    this.painting = new Painting(
+      options.light ?? {
+        ...NOON,
+        sunAzimuth: sun.azimuth,
+        sunElevation: sun.elevation,
+      },
+      options.depth,
+    );
 
     const setting = options.setting !== false;
     this.sky = setting ? new NoonSky(this.painting) : null;
     this.sea = setting ? new NoonSea(this.painting) : null;
     if (this.sky) this.scene.add(this.sky.object);
     if (this.sea) this.scene.add(this.sea.object);
+    this.sea?.setShip({
+      x: 0,
+      z: 0,
+      heading: this.heading,
+      knots: this.knots,
+      type: VICTORY_TYPE,
+    });
 
+    const anisotropy = renderer.capabilities.getMaxAnisotropy();
     this.way = options.way ?? "gpu";
     this.ship =
       this.way === "gpu"
         ? buildVictory(
             this.painting,
-            options.state ?? VICTORY_SAMPLE,
-            renderer.capabilities.getMaxAnisotropy(),
+            { ...(options.state ?? VICTORY_SAMPLE), heading: this.heading },
+            anisotropy,
           )
         : null;
+
+    // The other ships: the near ones as geometry, the rest as far drawings.
+    const others = shipsAt(this.minute);
+    const nearIds =
+      options.near ??
+      others
+        .filter((s) => s.range < NEAR_RANGE && isBuilt(s.id))
+        .map((s) => s.id);
+    for (const id of nearIds) {
+      const at = others.find((s) => s.id === id);
+      const look = shipLook(id);
+      if (!at || !look) continue;
+      const built = buildShip(
+        this.painting,
+        look.type,
+        {
+          moment: look.moments.approach,
+          heading: at.heading,
+          hoists: [],
+          seaBoats: "davits",
+        },
+        anisotropy,
+      );
+      built.object.position.set(-look.type.spec.hull.waterlineLength / 2, 0, 0);
+      const motion = new Group();
+      motion.add(built.object);
+      const yaw = new Group();
+      yaw.add(motion);
+      yaw.position.set(at.x, 0, at.z);
+      yaw.rotation.y = shipYaw(at.heading);
+      this.scene.add(yaw);
+      let h = 0;
+      for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 997;
+      this.near.push({ at, built, motion, phase: h / 997 });
+    }
+    this.farShips = others.filter(
+      (s) => !this.near.some((n) => n.at.id === s.id),
+    );
     const spec = VICTORY_TYPE.spec;
     this.truck = Math.max(...spec.rig.masts.map((m) => m.truckY));
     // Her middle on the waterline is the group's origin: she heaves, rolls
@@ -240,11 +346,11 @@ export class LookStage {
     this.renderer.info.autoReset = false;
     this.board = this.way === "drawn" ? new DrawnBoards(this.painting) : null;
     if (this.board) this.scene.add(this.board.object);
-    const far = options.far ?? options.frame === "quarter";
+    const far = options.far ?? true;
     this.farBoards = far && setting ? new DrawnBoards(this.painting) : null;
     if (this.farBoards) this.scene.add(this.farBoards.object);
     this.yaw.add(this.motion);
-    this.yaw.rotation.y = shipYaw(VICTORY_HEADING);
+    this.yaw.rotation.y = shipYaw(this.heading);
     this.scene.add(this.yaw);
   }
 
@@ -268,8 +374,20 @@ export class LookStage {
     this.motion.position.y = heave;
     this.motion.rotation.x = 0.016 * Math.sin(time * 0.52 + 0.4);
     this.motion.rotation.z = 0.006 * Math.sin(time * 0.41 + 1.3);
+    // The near ships' idle life, each on her own phase; the allied ships,
+    // lying to beam-on to the swell, roll more (history-notes, "The other
+    // ships": rolling heavily on the beam swell).
+    for (const n of this.near) {
+      const p = n.phase * 2 * Math.PI;
+      const roll = n.at.side === "allied" ? 0.028 : 0.016;
+      n.motion.position.y = this.sea
+        ? this.sea.heightAt(n.at.x, n.at.z, time) * 0.6
+        : 0;
+      n.motion.rotation.x = roll * Math.sin(time * 0.5 + p);
+      n.motion.rotation.z = 0.006 * Math.sin(time * 0.43 + p * 1.7);
+    }
 
-    const view = frameView(f, o.eye, this.at, VICTORY_HEADING, {
+    const view = frameView(f, o.eye, this.at, this.heading, {
       bearing: o.bearing,
       distance: o.distance,
       eye: o.height,
@@ -380,7 +498,7 @@ export class LookStage {
           "victory",
           "noon",
           this.at,
-          VICTORY_HEADING,
+          this.heading,
           eye,
           k,
           this.painting.light,
@@ -434,14 +552,14 @@ export class LookStage {
     // Only the ships before the eye, within the frame and a little beyond:
     // a ship beside or behind it is not drawn at all.
     const ahead = bearingDir(look);
-    const ships = FAR_AT_NOON.map((s) => ({
-      ship: s,
-      at: alongBearing(this.at, s.bearing, s.range * NM),
-    })).filter(({ at }) => {
-      const dx = at[0] - e[0];
-      const dz = at[2] - e[2];
-      return dx * ahead[0] + dz * ahead[2] > 0.55 * Math.hypot(dx, dz);
-    });
+    const ships = this.farShips
+      .map((s) => ({ ship: s, at: [s.x, 0, s.z] as V3 }))
+      .filter(({ at }) => {
+        const dx = at[0] - e[0];
+        const dz = at[2] - e[2];
+        const d = Math.hypot(dx, dz);
+        return d < FAR_REACH && dx * ahead[0] + dz * ahead[2] > 0.55 * d;
+      });
     Promise.all(
       ships.map(({ ship, at }) =>
         this.worker.paint(
@@ -501,7 +619,7 @@ export class LookStage {
     for (let i = 0; i < n; i++) {
       const eye = alongBearing(
         [this.at[0], this.eye[1], this.at[2]],
-        VICTORY_HEADING + (i * 360) / n + 15,
+        this.heading + (i * 360) / n + 15,
         dist,
       );
       const r = await this.worker.paint(
@@ -509,7 +627,7 @@ export class LookStage {
           "victory",
           "noon",
           this.at,
-          VICTORY_HEADING,
+          this.heading,
           eye,
           k,
           this.painting.light,
@@ -528,25 +646,36 @@ export class LookStage {
     const setting = (this.sea?.bytes ?? 0) + (this.sky?.bytes ?? 0);
     const s = this.ship?.stats ?? NO_SHIP;
     const drawn = (this.board?.bytes ?? 0) + (this.farBoards?.bytes ?? 0);
+    const near = { ...NO_SHIP };
+    for (const n of this.near) {
+      const t = n.built.stats;
+      near.triangles += t.triangles;
+      near.lineSegments += t.lineSegments;
+      near.vertices += t.vertices;
+      near.geometryBytes += t.geometryBytes;
+      near.atlasBytes += t.atlasBytes;
+      near.buildMs += t.buildMs;
+    }
+    const geometry = s.geometryBytes + near.geometryBytes;
+    const atlas = s.atlasBytes + near.atlasBytes;
     return {
       way: this.way,
       calls: info.calls,
       triangles: info.triangles,
       ship: s,
+      near: { ids: this.near.map((n) => n.at.id), stats: near },
+      minute: this.minute,
+      heading: this.heading,
       drawn: this.drawnStats,
       far: this.farStats,
       bytes: {
-        geometry: s.geometryBytes,
-        atlas: s.atlasBytes,
+        geometry,
+        atlas,
         setting,
         shadow: this.shadow ? SHADOW_BYTES : 0,
         drawn,
         total:
-          s.geometryBytes +
-          s.atlasBytes +
-          setting +
-          drawn +
-          (this.shadow ? SHADOW_BYTES : 0),
+          geometry + atlas + setting + drawn + (this.shadow ? SHADOW_BYTES : 0),
       },
       pxPerMetre: k,
       rigShare: (this.truck * k) / this.height,
@@ -558,6 +687,7 @@ export class LookStage {
   dispose(): void {
     this.disposed = true;
     this.ship?.dispose();
+    for (const n of this.near) n.built.dispose();
     this.shadow?.depthTexture?.dispose();
     this.shadow?.dispose();
     this.shadowDepth?.dispose();

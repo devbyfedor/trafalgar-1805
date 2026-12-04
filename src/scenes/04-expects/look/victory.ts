@@ -81,12 +81,21 @@ export const SIGNAL_FLAG = { hoist: 2.5, fly: 3.75 } as const;
 /** Where her two sea boats are: in the quarter davits by the poop (to about 12.05), then towed astern. */
 export type SeaBoats = "davits" | "towed";
 
-/** What the samples show of her, beyond her moment. */
-export interface VictoryState {
+/**
+ * A ship as the painting builds her at one minute: her moment (sails,
+ * yards, flags, wind), her head (the wind's side on her sails is reckoned
+ * from it), her signal hoists and where her sea boats are.
+ */
+export interface ShipState {
   moment: Moment;
+  /** Her head, degrees true. */
+  heading: number;
   hoists: readonly Hoist[];
   seaBoats: SeaBoats;
 }
+
+/** What the samples show of her, beyond her moment. */
+export type VictoryState = ShipState;
 
 /**
  * The samples' state: "England expects" going up, its first hoist, 253
@@ -97,6 +106,7 @@ export interface VictoryState {
  */
 export const VICTORY_SAMPLE: VictoryState = {
   moment: VICTORY_NOON,
+  heading: VICTORY_HEADING,
   hoists: [
     { mast: "main", flags: ["2", "5", "3"] },
     { mast: "mizzen", flags: ["telegraph"] },

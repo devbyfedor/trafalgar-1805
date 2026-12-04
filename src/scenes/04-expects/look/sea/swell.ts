@@ -128,7 +128,7 @@ export function systemGlsl(name: string, waves: readonly Wave[]): string {
     const pull =
       i === 0
         ? 0
-        : 0.7 * Math.min(0.45, (p.amp * Math.hypot(p.kx, p.kz)) / chiefSlope);
+        : 0.4 * Math.min(0.45, (p.amp * Math.hypot(p.kx, p.kz)) / chiefSlope);
     const crest =
       i === 0 ? "  crest = th;" : `  crest -= ${f(pull)} * cos(th);`;
     return `  th = p.x * ${f(p.kx)} + p.y * ${f(p.kz)} - t * ${f(p.omega)} + ${f(p.phase)};

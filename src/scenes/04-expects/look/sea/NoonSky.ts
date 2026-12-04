@@ -40,11 +40,18 @@ void main() {
   gl_Position = vec4(position.xy, 1.0, 1.0);
 }`;
 
-/** The sky's colour by the height above the horizon (the sine of it). */
+/**
+ * The sky's colour along a direction, by its height above the horizon as
+ * the frame shows it (the camera is level, so the gradient lies straight
+ * across the frame, as scene 1's does, however wide the frame).
+ */
 const AIR_GLSL = /* glsl */ `
-vec3 airColour(float up) {
-  // Degrees above the horizon, near enough for these stops.
-  float e = degrees(asin(clamp(up, 0.0, 1.0)));
+float frameHeight(vec3 d) {
+  vec3 ahead = normalize(vec3(-viewMatrix[0][2], 0.0, -viewMatrix[2][2]));
+  return degrees(atan(d.y / max(dot(d, ahead), 0.05)));
+}
+vec3 airColour(vec3 d, float rich) {
+  float e = max(frameHeight(d), 0.0);
   vec3 warm = mix(uHazeCol, toLinear(vec3(0.90, 0.89, 0.86)), 0.55);
   vec3 low = toLinear(vec3(0.73, 0.83, 0.90));
   vec3 mid = toLinear(vec3(0.57, 0.72, 0.86));
@@ -53,6 +60,9 @@ vec3 airColour(float up) {
   c = mix(c, low, smoothstep(1.5, 9.0, e));
   c = mix(c, mid, smoothstep(6.0, 24.0, e));
   c = mix(c, high, smoothstep(20.0, 60.0, e));
+  // Depth 2: the haze on the horizon, two flat bands under the warm air.
+  vec3 band = mix(mix(uHazeCol, warm, 0.42), mix(uHazeCol, warm, 0.8), edge(0.8, e));
+  c = mix(c, band, rich * (1.0 - edge(1.9, e)));
   return c;
 }`;
 
@@ -64,11 +74,7 @@ out vec4 outColour;
 void main() {
   vec3 d = normalize(vDir);
   float rich = step(1.5, uDepth);
-  vec3 c = airColour(d.y);
-  // Depth 2: the haze on the horizon, two flat bands.
-  float e = degrees(asin(clamp(d.y, -1.0, 1.0)));
-  float band = (1.0 - edge(0.75, e)) * 0.55 + (1.0 - edge(1.9, e)) * 0.3;
-  c = mix(c, uHazeCol, rich * band);
+  vec3 c = airColour(d, rich);
   // Lighter round the sun: a patch of bright sky, no disc.
   float toSun = max(dot(d, uSun), 0.0);
   vec3 glow = mix(uSunCol, vec3(1.0), 0.5);
@@ -107,7 +113,7 @@ void main() {
   // Depth 2: the air takes a far cloud toward the sky behind it.
   vec3 from = vWorld - cameraPosition;
   float dist = length(from);
-  vec3 behind = airColour(from.y / dist);
+  vec3 behind = airColour(from / dist, rich);
   c = mix(c, behind, rich * (1.0 - exp(-dist * uAir * 0.3)));
   outColour = vec4(toSrgb(c), 1.0);
 }`;

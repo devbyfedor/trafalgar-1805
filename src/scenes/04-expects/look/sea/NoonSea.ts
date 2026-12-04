@@ -157,7 +157,9 @@ vec2 crestLines(float psi, float h, vec2 run, float amp, float metres,
   float stroke = 0.5 + 0.5 * sin(s + n * 2.399 + 1.3 * sin(s * 0.37 + n * 1.7));
   float body = smoothstep(gate.x, gate.y, stroke);
   float lift = clamp(h / (0.75 * amp), 0.0, 1.0);
-  float hw = clamp(0.5 * metres / foot, 0.5 * px, 2.6 * px) * (0.3 + 0.7 * lift) * body;
+  float swell = 0.5 + 0.5 * sin(s * 2.7 + n * 4.1 + 1.1 * sin(s * 1.3 + n));
+  float hw = clamp(0.5 * metres / foot, 0.5 * px, 2.0 * px) * (0.3 + 0.7 * lift)
+    * (0.4 + 0.6 * swell) * body;
   float on = smoothstep(0.2, 0.6, sin(psi)) * smoothstep(0.0, 0.35 * px, hw);
   float crest = (1.0 - smoothstep(hw - 0.5, hw + 0.5, abs(d))) * on;
   float side = clamp(dot(run, normalize(toCam.xz)) * 4.0, -1.0, 1.0);
@@ -189,7 +191,7 @@ void main() {
   swellB(p, uTime, hB, gB, cB);
   // The crests bend a little along their length, as long backs do.
   float across = dot(p, vec2(-runA.y, runA.x));
-  cA += 0.34 * sin(across * 0.0233 + 0.8 * sin(across * 0.0103 + 2.0) - uTime * 0.05);
+  cA += 0.13 * sin(across * 0.0149 + 0.8 * sin(across * 0.0063 + 2.0) - uTime * 0.04);
 
   // Metres of water a pixel holds along each system's run.
   float footA = length(vec2(dot(dpx, runA), dot(dpy, runA)));

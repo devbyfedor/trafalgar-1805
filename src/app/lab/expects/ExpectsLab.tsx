@@ -40,7 +40,11 @@ import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
  * shadows out; `?maps=` at most this many sun's maps (the Victory's
  * first), to weigh their cost. The fire (A2 part 2b): `?at=` takes seconds
  * too ("12.42.30"); `?smoke=off`, `?splashes=off`, `?damage=off` leave
- * a part of it out (to see it alone, or to weigh its cost).
+ * a part of it out (to see it alone, or to weigh its cost); `?play=`
+ * fleet seconds a second: the fire's minute runs on from `?at=` for
+ * `?span=` fleet seconds (60 unless told) and back again, the ships held
+ * where they stand at `?at=` (the story's scroll is A3's; this shows that
+ * the fire moves smoothly through the minutes, forward and back).
  */
 
 function num(q: URLSearchParams, name: string): number | undefined {
@@ -62,6 +66,8 @@ declare global {
       gpu?: () => string;
       /** The GPU's and the main thread's time for `frames` frames, the lab's own loop held (the chart's bench; rough here: by day, on a busy machine). */
       rough?: (frames: number) => Promise<BenchResult>;
+      /** Sets the fleet minute the fire shows (the ships stay): for checks that one minute is one frame. */
+      fire?: (minute: number) => void;
     };
   }
 }
@@ -176,6 +182,8 @@ const FRAME_KEYS = [
   "near",
   "view",
   "orbit",
+  "play",
+  "span",
 ];
 
 function address(
@@ -225,6 +233,8 @@ export function ExpectsLab() {
           : nearAsked.split(",").filter(Boolean);
     const finish = q.get("finish") === "1";
     const orbit = num(q, "orbit");
+    const play = num(q, "play");
+    const span = num(q, "span") ?? 60;
     if (q.get("panel") === "off") setPanel(false);
     setCompare(comparing);
     window.__expectsLab = { ready: false };
@@ -304,6 +314,13 @@ export function ExpectsLab() {
         const u = 0.5 - 0.5 * Math.cos((time / orbit) * 2 * Math.PI);
         stage.options.bearing = 45 + (150 - 45) * u;
       }
+      if (play && play > 0 && span > 0) {
+        // On from the stage's minute by the span and back, at a steady
+        // rate: the same minutes pass forward and backward.
+        const run = ((time * play) / span) % 2;
+        const u = run < 1 ? run : 2 - run;
+        stage.fireMinute = stage.minute + (u * span) / 60;
+      }
       stage.render(held ?? time);
       if (finish) stage.renderer.getContext().finish();
       const took = performance.now() - t0;
@@ -337,7 +354,10 @@ export function ExpectsLab() {
           lines.push(
             `the far ships: ${s.far.drawings} drawings on ${s.far.width} × ${s.far.height} px, ${s.far.ms.toFixed(0)} ms in the worker (the longest ${s.far.msMax.toFixed(0)})`,
           );
-        if (s.fire.length) lines.push(`the fire: ${s.fire.join("; ")}`);
+        if (s.fire.length)
+          lines.push(
+            `the fire${stage.fireMinute === s.minute ? "" : ` at ${fleetTime(stage.fireMinute)}`}: ${s.fire.join("; ")}`,
+          );
         lines.push(
           `GPU memory: buffers ${mb(s.bytes.geometry)} MB, atlas ${mb(s.bytes.atlas)} MB, drawings ${mb(s.bytes.drawn)} MB, sea and sky ${mb(s.bytes.setting)} MB, shadow ${mb(s.bytes.shadow)} MB`,
         );
@@ -346,6 +366,9 @@ export function ExpectsLab() {
     };
     gsap.ticker.add(tick);
     window.__expectsLab.stats = () => stage.stats();
+    window.__expectsLab.fire = (m) => {
+      stage.fireMinute = m;
+    };
     window.__expectsLab.rough = async (frames) => {
       benching = true;
       try {

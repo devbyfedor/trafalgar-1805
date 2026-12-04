@@ -124,16 +124,18 @@ function galleryShape(k: Kit): Gallery | null {
     gs.endX -
     (y - bottom) * 0.07 +
     0.4 * Math.sin(Math.PI * clamp01((y - bottom) / H));
-  const mid = (h.sternX(bottom) + fore(bottom)) / 2 + 0.2;
-  const xa = (y: number): number => {
-    if (y >= bottom) return h.sternX(y);
-    return lerp(h.sternX(bottom), mid + 0.2, clamp01((bottom - y) / DROP));
-  };
+  // Its after edge is the stern's own, all the way down: the lower
+  // finishing sweeps down and aft to a point against the counter's edge.
+  const xa = (y: number): number => h.sternX(y);
   const xf = (y: number): number => {
     if (y > top)
       return lerp(fore(top), h.sternX(top) + 1.6, clamp01((y - top) / DOME));
     if (y >= bottom) return fore(y);
-    return lerp(fore(bottom), mid + 0.6, clamp01((bottom - y) / DROP));
+    return lerp(
+      fore(bottom),
+      h.sternX(bottom - DROP) + 1.1,
+      clamp01((bottom - y) / DROP),
+    );
   };
   const swell = (y: number): number => {
     if (y > top) return Math.cos((clamp01((y - top) / DOME) * Math.PI) / 2);
@@ -146,11 +148,8 @@ function galleryShape(k: Kit): Gallery | null {
     out,
     xa,
     xf,
-    bulge: (x, y) => {
-      const aft = y < bottom ? round((x - xa(y)) / 0.8) : 1;
-      return out * swell(y) * aft * round((xf(y) - x) / 1.3);
-    },
-    atStern: (y) => (y >= bottom ? swell(y) : 0),
+    bulge: (x, y) => out * swell(y) * round((xf(y) - x) / 1.3),
+    atStern: swell,
   };
 }
 
@@ -180,7 +179,7 @@ function sternFace(k: Kit, g: Gallery | null): void {
   const copperTop = k.spec.hull.copperAbove;
   const ys = [
     ...along(-1, copperTop, 0.7),
-    ...along(copperTop, design.counter[0], 0.55).slice(1),
+    ...along(copperTop, design.counter[0], 0.3).slice(1),
     ...along(design.counter[0], yTop, 0.3).slice(1),
   ];
   const ns = 14;
@@ -503,16 +502,7 @@ function gallery(k: Kit, side: Side, g: Gallery): void {
     }
   }
   piece(0, len(g.top) + 0.1, g.top - 0.1, g.top + 0.12, trim, 0.07);
-  // A pendant finial on the drop, and one on the dome.
-  const tipY = g.bottom - DROP;
-  const tipX = (g.xa(tipY) + g.xf(tipY)) / 2;
-  parts.solid.box(
-    k.pt(tipX, tipY - 0.12, side, 0.12),
-    [0.1, 0, 0],
-    [0, 0.22, 0],
-    [0, 0, 0.1],
-    trim,
-  );
+  // A finial on the dome (the drop ends in a plain point under the counter).
   const domeY = g.top + DOME;
   parts.solid.box(
     k.pt(g.xa(domeY) + 0.8, domeY + 0.12, side, 0.1),

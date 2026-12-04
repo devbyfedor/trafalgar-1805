@@ -94,7 +94,85 @@ const DAWN_SEA = [
   { body: "#344a53", crest: "#7d7464" },
 ];
 
+/**
+ * The panel's ready addresses: each row changes some of the address's
+ * parameters and keeps the rest (null removes one).
+ */
+const LINKS: {
+  row: string;
+  links: { label: string; set: Record<string, string | null> }[];
+}[] = [
+  {
+    row: "frame",
+    links: [
+      { label: "abeam", set: { frame: "beam" } },
+      { label: "28° before her beam", set: { frame: "beam", bearing: "62" } },
+      { label: "28° abaft it", set: { frame: "beam", bearing: "118" } },
+      { label: "on her quarter", set: { frame: "quarter" } },
+      { label: "on her bow", set: { frame: "bow" } },
+      {
+        label: "astern",
+        set: { frame: "quarter", bearing: "178", dist: "120", far: "off" },
+      },
+      {
+        label: "close on her quarter",
+        set: { frame: "quarter", dist: "95", far: "off" },
+      },
+      { label: "close abeam", set: { frame: "beam", dist: "75" } },
+    ],
+  },
+  {
+    row: "eye",
+    links: [
+      { label: "low, 3 m", set: { eye: "low" } },
+      { label: "from a little height, 20 m", set: { eye: "high" } },
+    ],
+  },
+  {
+    row: "depth",
+    links: [
+      { label: "1, as scene 1", set: { depth: "1" } },
+      { label: "2, richer", set: { depth: "2" } },
+    ],
+  },
+  {
+    row: "way",
+    links: [
+      { label: "geometry on the GPU", set: { way: "gpu" } },
+      { label: "a worker's drawing", set: { way: "drawn" } },
+      { label: "scene 1's SVG (abeam)", set: { way: "svg", frame: "beam" } },
+    ],
+  },
+  {
+    row: "more",
+    links: [
+      { label: "beside scene 1's Victory", set: { view: "compare" } },
+      { label: "the eye goes round her", set: { orbit: "90" } },
+      { label: "no figures", set: { panel: "off" } },
+    ],
+  },
+];
+
+/** What a frame's link clears, so one frame's own places do not stay in the next. */
+const FRAME_KEYS = ["bearing", "dist", "height", "far", "view", "orbit"];
+
+function address(
+  search: string,
+  row: string,
+  set: Record<string, string | null>,
+): string {
+  const q = new URLSearchParams(search);
+  if (row === "frame") for (const k of FRAME_KEYS) q.delete(k);
+  if (row !== "more") q.delete("view");
+  for (const [k, v] of Object.entries(set)) {
+    if (v === null) q.delete(k);
+    else q.set(k, v);
+  }
+  return `?${q.toString()}`;
+}
+
 export function ExpectsLab() {
+  const [search, setSearch] = useState("");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const shipRef = useRef<HTMLDivElement>(null);
   const [panel, setPanel] = useState(true);
@@ -106,6 +184,7 @@ export function ExpectsLab() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const q = new URLSearchParams(window.location.search);
+    setSearch(window.location.search);
     const comparing = q.get("view") === "compare";
     const frame = comparing ? "beam" : ((q.get("frame") ?? "beam") as FrameId);
     const eye = (q.get("eye") ?? "low") as EyeId;
@@ -376,12 +455,32 @@ export function ExpectsLab() {
         </>
       ) : null}
       {panel ? (
-        <pre
-          data-el="expects-lab-info"
-          className="absolute top-3 left-3 whitespace-pre-wrap bg-black/45 px-3 py-2 font-text text-[12px] text-white/90 leading-[1.45]"
-        >
-          {info}
-        </pre>
+        <div className="absolute top-3 left-3 max-w-[44rem] bg-black/45 px-3 py-2 font-text text-[12px] text-white/90 leading-[1.45]">
+          <pre
+            data-el="expects-lab-info"
+            className="whitespace-pre-wrap font-text"
+          >
+            {info}
+          </pre>
+          <nav aria-label="The samples' addresses" className="mt-2">
+            {LINKS.map((r) => (
+              <p key={r.row}>
+                {r.row}:{" "}
+                {r.links.map((l, i) => (
+                  <span key={l.label}>
+                    {i ? " · " : ""}
+                    <a
+                      className="underline underline-offset-2 hover:text-white"
+                      href={address(search, r.row, l.set)}
+                    >
+                      {l.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            ))}
+          </nav>
+        </div>
       ) : null}
     </main>
   );

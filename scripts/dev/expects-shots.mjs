@@ -13,7 +13,8 @@
 // the lab to be ready and prints its figures: draw calls, triangles, the
 // GPU's memory, a rough frame time (rough: not a measurement that counts).
 // SET=ways: the ways of painting on one Victory; BENCH=1 with it adds the
-// worker's time for her drawing from twelve bearings.
+// worker's time for her drawing from twelve bearings. FINISH=1 waits for
+// the GPU inside each frame's timed span (a rough whole-frame time).
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
@@ -70,7 +71,9 @@ const set = process.env.QUERY
   : (SETS[process.env.SET ?? "look"] ?? SETS.look);
 const only = process.argv.slice(3);
 const names = only.length ? only.filter((n) => n in set) : Object.keys(set);
-const panel = process.env.PANEL === "on" ? "" : "&panel=off";
+const panel =
+  (process.env.PANEL === "on" ? "" : "&panel=off") +
+  (process.env.FINISH === "1" ? "&finish=1" : "");
 
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({

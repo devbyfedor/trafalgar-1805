@@ -32,7 +32,10 @@ import {
  * `?height=` override the frame's eye (degrees from her bow, metres);
  * `?far=on|off` the far ships at their noon places (on in the quarter
  * frame); `?time=` holds the idle clock at that second (for frames that
- * compare); `?setting=off` draws her alone; `?panel=off` hides the figures.
+ * compare); `?setting=off` draws her alone; `?panel=off` hides the figures;
+ * `?finish=1` waits for the GPU inside each frame's timed span (a rough
+ * whole-frame time for the ways' comparison, never a measurement that
+ * counts); `?shadows=off` leaves the cast shadows out.
  */
 
 function num(q: URLSearchParams, name: string): number | undefined {
@@ -107,6 +110,7 @@ export function ExpectsLab() {
         ? asked
         : "gpu";
     const held = num(q, "time");
+    const finish = q.get("finish") === "1";
     if (q.get("panel") === "off") setPanel(false);
     setCompare(comparing);
     window.__expectsLab = { ready: false };
@@ -132,6 +136,7 @@ export function ExpectsLab() {
               ? false
               : undefined,
         shift,
+        shadows: q.get("shadows") !== "off",
       });
     } catch (e) {
       window.__expectsLab = { ready: true, error: String(e) };
@@ -172,6 +177,7 @@ export function ExpectsLab() {
     const tick = (time: number) => {
       const t0 = performance.now();
       stage.render(held ?? time);
+      if (finish) stage.renderer.getContext().finish();
       times[count++ % times.length] = performance.now() - t0;
       if (settledAt < 0 && count >= 3 && stage.settled) settledAt = count;
       if (settledAt > 0 && count === settledAt + 2 && window.__expectsLab)

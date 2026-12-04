@@ -14,7 +14,7 @@ import { bearingDir } from "./space";
  * the composition wants it.
  */
 
-export type FrameId = "beam" | "quarter" | "bow";
+export type FrameId = "beam" | "quarter" | "bow" | "sovereign";
 export type EyeId = "low" | "high";
 
 export interface Frame {
@@ -82,10 +82,31 @@ const BOW: Frame = {
   horizon: { low: 0.69, high: 0.6 },
 };
 
+/**
+ * Toward the Royal Sovereign (beat 3, 12.10 to 12.20; history-notes, "The
+ * camera's frames"): from just off her starboard side, looking out over
+ * the water to the south-south-east, where the Royal Sovereign goes
+ * through the line astern of the Santa Ana 1.2 to 1.3 nm off (her bearing
+ * 161° to 154°, the Victory's starboard beam 155°). A narrower frame (28°
+ * high, 47° across) than the others, as a painter looks at a distant
+ * thing: the ships are at their true distances.
+ */
+const SOVEREIGN: Frame = {
+  id: "sovereign",
+  label: "toward the Royal Sovereign, from just off her starboard side",
+  bearing: 92,
+  distance: 30,
+  eye: { low: 3, high: 20 },
+  lookRight: 180,
+  vfov: 28,
+  horizon: { low: 0.64, high: 0.58 },
+};
+
 export const FRAMES: Record<FrameId, Frame> = {
   beam: BEAM,
   quarter: QUARTER,
   bow: BOW,
+  sovereign: SOVEREIGN,
 };
 
 export interface FrameView {

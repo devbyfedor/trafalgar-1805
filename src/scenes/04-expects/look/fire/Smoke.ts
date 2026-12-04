@@ -73,10 +73,12 @@ out vec3 vCentre;
 out float vRadius;
 out float vKind;
 out vec3 vBias;
+flat out float vSeed;
 void main() {
   float age = (uMinute - aBirth.w) * 60.0;
   float life = aShape.w;
   vKind = aTimes.w;
+  vSeed = aOffset.w;
   if (age < 0.0 || age >= life) {
     gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
     return;
@@ -128,6 +130,7 @@ in vec3 vCentre;
 in float vRadius;
 in float vKind;
 in vec3 vBias;
+flat in float vSeed;
 uniform mat4 projectionMatrix;
 out vec4 outColour;
 
@@ -153,14 +156,55 @@ void main() {
     gl_FragDepth = depthOf(vCentre.z);
     return;
   }
-  float rho2 = dot(vUv, vUv);
-  float rho = sqrt(rho2);
-  float cover = clamp((1.0 - rho) / max(fwidth(rho), 1e-4), 0.0, 1.0);
+  // A lobe is a billow, never a lone disc: a core and five smaller balls
+  // about it (fewer and smaller beneath, as smoke's underside is flatter),
+  // laid by the lobe's own seed, so its outline is scalloped and each ball
+  // takes its own share of the light from its first second.
+  float dmin = 1e9;
+  float best = -1e9;
+  vec3 nq = vec3(0.0, 0.0, 1.0);
+  vec2 nearQ = vec2(0.0);
+  float nearZ = 0.0;
+  for (int i = 0; i < 6; i++) {
+    vec3 b = vec3(0.0, -0.08, 0.6);
+    float zo = 0.0;
+    if (i > 0) {
+      float k = float(i);
+      float a = vSeed + k * 1.2566 + 0.35 * sin(vSeed * 3.7 + k * 2.3);
+      vec2 at = vec2(cos(a), sin(a) * 0.82) * 0.42;
+      float r = (0.44 + 0.12 * sin(vSeed * 2.9 + k * 1.9)) *
+        mix(0.72, 1.0, smoothstep(-0.35, 0.1, at.y));
+      b = vec3(at, r);
+      zo = 0.18 * sin(vSeed * 1.7 + k * 2.6);
+    }
+    vec2 q = (vUv - b.xy) / b.z;
+    float rr = dot(q, q);
+    float dist = (sqrt(rr) - 1.0) * b.z;
+    if (dist < dmin) {
+      dmin = dist;
+      nearQ = q / max(1.0, sqrt(rr));
+      nearZ = zo;
+    }
+    if (rr < 1.0) {
+      float s = sqrt(1.0 - rr);
+      float z = b.z * s + zo;
+      if (z > best) {
+        best = z;
+        nq = vec3(q, s);
+      }
+    }
+  }
+  float cover = clamp(0.5 - dmin / max(fwidth(dmin), 1e-5), 0.0, 1.0);
   if (cover <= 0.0) discard;
-  float bulge = sqrt(max(0.0, 1.0 - rho2));
+  if (best < -1e8) {
+    // The fringe just outside the balls: the nearest ball's edge.
+    nq = vec3(nearQ, sqrt(max(0.0, 1.0 - dot(nearQ, nearQ))));
+    best = nearZ;
+  }
+  float bulge = best;
   // The ball's own facing, eye space to world, then its cluster's share.
-  vec3 own = vec3(vUv, bulge) * mat3(viewMatrix);
-  vec3 n = normalize(own + vBias * 1.5);
+  vec3 own = nq * mat3(viewMatrix);
+  vec3 n = normalize(own + vBias * 1.3);
   float d = dot(n, uSun);
   // The sun's tone in flat steps: the lit top and sunward side, a half
   // tone, the shaded body (depth 1: in the light or out of it). Smoke is

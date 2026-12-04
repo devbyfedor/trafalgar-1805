@@ -180,7 +180,11 @@ export function buildSmokePlan(): SmokePlan {
     // The life of this shot's cloud, s: its lobes live about as long as one
     // another, so the cloud thins as one and breaks up raggedly at its end.
     const cloudLife =
-      shot.kind === "gun" ? 200 + rng() * 130 : 900 + rng() * 800;
+      shot.kind === "gun"
+        ? 200 + rng() * 130
+        : range < NEAR
+          ? 900 + rng() * 600
+          : 1300 + rng() * 1000;
 
     // Where the air has the shot's minute: the constant part of `carried`.
     victoryPlaceAt(shot.minute, place);
@@ -331,7 +335,7 @@ export function buildSmokePlan(): SmokePlan {
       ? 3
       : Math.max(3, Math.min(30, Math.ceil((b - a) / step) + 1));
     const meanY = guns.reduce((s, g) => s + g.port.y, 0) / guns.length;
-    const big = single ? 0.8 : lod === 0 ? 0.52 : lod === 1 ? 0.9 : 1.2;
+    const big = single ? 0.8 : lod === 0 ? 0.52 : lod === 1 ? 1.05 : 1.35;
     // How a lobe goes on growing after its first minute (by the root of its age).
     const spread = single ? 0.16 : lod === 0 ? 0.15 : lod === 1 ? 0.27 : 0.36;
     const half = Math.max(...ports.map((p) => p.z)) * 0.95;
@@ -339,7 +343,7 @@ export function buildSmokePlan(): SmokePlan {
       const t = count === 1 ? 0.5 : k / (count - 1);
       const x =
         (single ? fx[0] + (k - 1) * step : a + (b - a) * t) +
-        (rng() - 0.5) * step * 0.7;
+        (rng() - 0.5) * step * 1.3;
       // When the ripple reaches this place along the side.
       let delay = 0;
       let best = Number.POSITIVE_INFINITY;
@@ -352,7 +356,8 @@ export function buildSmokePlan(): SmokePlan {
       }
       const [wx, wz] = toWorld(x, side * half);
       const minute = shot.minute + (delay + 0.6 + rng() * 0.8) / 60;
-      const swell = 0.75 + rng() * 0.6;
+      // Unequal: mostly smaller lobes and now and then a big one.
+      const swell = 0.55 + rng() * rng() * 1.3;
       const life = cloudLife * (0.88 + rng() * 0.24);
       // The low row: the gun decks' smoke rolling out over the water.
       push(
@@ -361,13 +366,15 @@ export function buildSmokePlan(): SmokePlan {
         wz,
         minute,
         out,
-        (single ? 3 : 4 + rng() * 6) * swell,
-        (single ? 3.5 : 2.5) + rng() * 2.5,
+        // A broadside's smoke shoots well out toward her target before it
+        // stops and hangs, then the air brings it back over her hull.
+        (single ? 3 : 8 + rng() * 14) * (0.6 + 0.4 * swell),
+        (single ? 3.5 : 2.5) + rng() * 4,
         0.25,
         (4.4 + rng() * 2.4) * big * swell,
         spread,
         life,
-        [(rng() - 0.5) * 2.5, -1.6 - rng() * 1.2, (rng() - 0.5) * 2.5],
+        [(rng() - 0.5) * 3, -0.6 - rng() * 2.6, (rng() - 0.5) * 3],
         2.4,
         5 + rng() * 3,
         110 + rng() * 60,
@@ -378,9 +385,9 @@ export function buildSmokePlan(): SmokePlan {
       // other side it is what is seen of her guns (history-notes, beat 5).
       const crown = single
         ? 1
-        : 1 +
-          (rng() < (lod === 1 ? 0.55 : 0.8) ? 1 : 0) +
-          (lod === 0 && rng() < 0.4 ? 1 : 0);
+        : lod === 0
+          ? 1 + (rng() < 0.8 ? 1 : 0) + (rng() < 0.4 ? 1 : 0)
+          : 2 + (rng() < 0.6 ? 1 : 0);
       for (let c = 0; c < crown; c++) {
         const lift = 1 + c;
         push(
@@ -389,8 +396,8 @@ export function buildSmokePlan(): SmokePlan {
           wz,
           minute + (0.4 + c * 0.5) / 60,
           out,
-          (single ? 2 : 2 + rng() * 4) * swell,
-          (single ? 9 : 5 + 3 * c) + rng() * 5,
+          (single ? 2 : 4 + rng() * 10) * (0.6 + 0.4 * swell),
+          (single ? 9 : lod === 0 ? 5 + 3 * c : 6 + 5 * c) + rng() * 5,
           0.25,
           (3.6 + rng() * 2.2) * big * (1 - 0.12 * c),
           spread * 0.9,

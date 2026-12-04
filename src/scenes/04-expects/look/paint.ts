@@ -146,11 +146,13 @@ out vec4 outColour;
 
 float shadowAt(vec3 world, vec3 n, float facing) {
   if (uShadowOn < 0.5) return 1.0;
-  // The lookup stands a little off the surface on the sun's side of it,
-  // farther where the sun grazes it, so a surface never shades itself
-  // (and a cloth seen from behind is shaded only by what stands before it).
+  // The lookup stands off the surface on the sun's side of it, and toward
+  // the sun by more where the sun grazes it (a texel of the map covers a
+  // longer run of depth there), so a surface never shades itself, and a
+  // cloth seen from behind is shaded only by what stands before it.
   vec3 sunward = facing >= 0.0 ? n : -n;
-  vec4 s = uShadowMat * vec4(world + sunward * (0.07 + 0.2 * (1.0 - abs(facing))) + uSun * 0.22, 1.0);
+  float graze = sqrt(max(0.0, 1.0 - facing * facing)) / max(abs(facing), 0.12);
+  vec4 s = uShadowMat * vec4(world + sunward * 0.06 + uSun * (0.14 + 0.1 * min(graze, 6.0)), 1.0);
   vec3 c = s.xyz * 0.5 + 0.5;
   if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
   float lit = 0.0;

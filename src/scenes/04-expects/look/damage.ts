@@ -105,12 +105,16 @@ const TOPSAIL_LAG = 0.35;
 
 /**
  * Where the topmast's head comes to rest (a liberty: no source says): with
- * the wind on her larboard quarter it goes to leeward and forward, and
- * hangs head down in its rigging on her starboard side, outside the top,
- * where her starboard quarter and side (the camera's) see it. The
- * direction it topples toward, level (ship space: x forward, z starboard).
+ * the wind nearly aft, a little on her larboard quarter, it goes forward
+ * and a little to leeward, and hangs head down in its rigging on her
+ * starboard side, outside the top, where her starboard quarter and side
+ * (the camera's) see it. The direction it topples toward, level (ship
+ * space: x forward, z starboard). Mostly forward, so that the side frame
+ * (28° before her beam) sees it go over forward: toward [0.36, 0, 0.93],
+ * the first draft's, it fell almost straight at that eye and read there
+ * as leaning aft (the lead, session 88).
  */
-const TOPPLE: V3 = [0.36, 0, 0.93];
+const TOPPLE: V3 = [0.9, 0, 0.436];
 /** How far it turns over, rad, as it comes to rest (hanging head down, a little outboard). */
 const TOPPLE_ANGLE = (152 * Math.PI) / 180;
 /** Its heel's slide off the stump as it falls: out to starboard, forward and down, m. */

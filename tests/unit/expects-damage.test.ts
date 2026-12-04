@@ -9,7 +9,7 @@ import { build } from "esbuild";
  * (docs/history-notes.md, "Her damage, in order") and the rule of the
  * scroll (one position, one frame; no jump between two near minutes): no
  * damage before the first hit at 12.23; the hit's hole at 12.23 and the
- * others after 12.25; the six studding sails shot away between 12.30 and
+ * others after 12.25, each large enough to read as a hole; the six studding sails shot away between 12.30 and
  * 12.45, each side's lower first, all gone by 12.45; the mizzen topmast
  * at 12.42, at rest after its fall and staying so to 12.55; every piece's
  * matrix continuous in the minute; the same minute, the same uniforms,
@@ -37,7 +37,14 @@ interface Bundle {
     TOPMAST_PIECE: number;
     TOPSAIL_PIECE: number;
     STUDDING_SHOTS: { which: string; side: number; minute: number }[];
-    HOLE_PLAN: { minute: number; mast: string; yard: string }[];
+    HOLES: number;
+    HOLE_PLAN: {
+      minute: number;
+      mast: string;
+      yard: string;
+      radius: number;
+      aspect: number;
+    }[];
     DamageRecord: new () => {
       moves: unknown[];
       hole(h: unknown): void;
@@ -151,6 +158,20 @@ describe("scene 4's damage to the Victory by the minute", async () => {
     }
     m.damageAt(u, rec, fleet(12, 23, 1));
     assert.equal(u.uHoleCount.value, 1);
+  });
+
+  test("the holes are few and large enough to read as holes: each open 0.6 to 1.1 m across, of more than one size", () => {
+    assert.ok(m.HOLE_PLAN.length <= m.HOLES);
+    // A hole's own round is 0.62 of its radius (`paint.ts`, `holeAt`): at
+    // the side frame (some 10.6 device px a metre at 140 m) at least six
+    // pixels across, never a dot.
+    for (const h of m.HOLE_PLAN) {
+      const open = 2 * 0.62 * h.radius;
+      assert.ok(open >= 0.6 && open <= 1.1, `${h.mast} ${h.yard}: ${open}`);
+      assert.ok(h.aspect > 0.8 && h.aspect < 1.25);
+    }
+    const sizes = new Set(m.HOLE_PLAN.map((h) => h.radius));
+    assert.ok(sizes.size > m.HOLE_PLAN.length / 2, "not one size");
   });
 
   test("the six studding sails: shot between 12.30 and 12.45, each side's lower first, all gone by 12.45", () => {

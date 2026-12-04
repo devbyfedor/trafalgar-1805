@@ -23,6 +23,9 @@ import { DrawnBoards } from "./drawn/Boards";
 import { DrawnPainter } from "./drawn/painter";
 import type { DrawnReply } from "./drawn/protocol";
 import { farRequest } from "./far";
+import { NoonSmoke } from "./fire/Smoke";
+import { NoonSplashes } from "./fire/Splashes";
+import type { FireLayer } from "./fire/types";
 import {
   applyFrame,
   type EyeId,
@@ -201,6 +204,10 @@ export interface StageOptions {
   shadows?: boolean;
   /** At most this many sun's maps, the Victory's among them (four unless told otherwise; for weighing their cost). */
   maps?: number;
+  /** The fire of A2 part 2b, each on unless told otherwise: the smoke, the shot's splashes, her damage. */
+  smoke?: boolean;
+  splashes?: boolean;
+  damage?: boolean;
 }
 
 /** A set of worker drawings as laid: how many, the worker's time, the texture. */
@@ -228,13 +235,16 @@ export interface StageStats {
   heading: number;
   /** The far ships' drawings. */
   far: DrawnStats | null;
-  /** Bytes on the GPU: the ship's buffers and atlas, the sea's and the sky's textures, the shadow's map. */
+  /** The fire's layers at this minute, a line each (the smoke's puffs, the splashes). */
+  fire: string[];
+  /** Bytes on the GPU: the ship's buffers and atlas, the sea's and the sky's textures, the shadow's map, the fire's layers. */
   bytes: {
     geometry: number;
     atlas: number;
     setting: number;
     shadow: number;
     drawn: number;
+    fire: number;
     total: number;
   };
   /** Device px a metre at the ship's middle, and her rig's height as a share of the frame's. */
@@ -286,10 +296,19 @@ export class LookStage {
   private readonly near: NearShip[] = [];
   /** Every other ship the chronology carries, not built: the far ships' worker drawings. */
   private readonly farShips: ShipAt[];
+  /** The fire's layers (A2 part 2b): the smoke, the splashes. */
+  private readonly fire: FireLayer[] = [];
+  /**
+   * The fleet minute the fire shows (the smoke, the splashes, her damage):
+   * the stage's own minute unless set. Everything of the fire is a function
+   * of it alone; the ships stand where the stage was built.
+   */
+  fireMinute: number;
 
   constructor(canvas: HTMLCanvasElement, options: StageOptions) {
     this.options = options;
     this.minute = options.minute ?? NOON_MINUTE;
+    this.fireMinute = this.minute;
     const her = victoryAt(this.minute);
     this.heading = her.heading;
     this.knots = her.knots;
@@ -324,9 +343,12 @@ export class LookStage {
     const anisotropy = renderer.capabilities.getMaxAnisotropy();
     this.ship = buildVictory(
       this.painting,
-      options.state
-        ? { ...options.state, heading: this.heading }
-        : victoryStateAt(this.minute, this.heading),
+      {
+        ...(options.state
+          ? { ...options.state, heading: this.heading }
+          : victoryStateAt(this.minute, this.heading)),
+        damage: options.damage !== false,
+      },
       anisotropy,
     );
 
@@ -564,6 +586,19 @@ export class LookStage {
     this.yaw.add(this.motion);
     this.yaw.rotation.y = shipYaw(this.heading);
     this.scene.add(this.yaw);
+
+    // The fire (A2 part 2b), over the ships and the sea.
+    if (setting) {
+      const sea = this.sea;
+      const context = {
+        painting: this.painting,
+        heightAt: (x: number, z: number, time: number) =>
+          sea ? sea.heightAt(x, z, time) : 0,
+      };
+      if (options.splashes !== false) this.fire.push(new NoonSplashes(context));
+      if (options.smoke !== false) this.fire.push(new NoonSmoke(context));
+      for (const layer of this.fire) this.scene.add(layer.object);
+    }
   }
 
   /** The canvas's size, CSS px, and the device's pixel ratio. */
@@ -624,6 +659,12 @@ export class LookStage {
     if (this.farBoards) this.drawFar(view.look);
     this.sky?.update(time, this.camera);
     this.sea?.update(time, this.camera);
+    // The fire at its minute: her damage, the smoke, the splashes.
+    this.ship.setMinute?.(this.fireMinute);
+    for (const layer of this.fire) {
+      layer.set(this.fireMinute);
+      layer.update(time, this.camera);
+    }
     this.renderer.info.reset();
     this.castShadows();
     this.renderer.render(this.scene, this.camera);
@@ -780,6 +821,7 @@ export class LookStage {
     }
     const geometry = s.geometryBytes + near.geometryBytes;
     const atlas = s.atlasBytes + near.atlasBytes;
+    const fire = this.fire.reduce((a, x) => a + x.bytes, 0);
     return {
       calls: info.calls,
       triangles: info.triangles,
@@ -792,13 +834,15 @@ export class LookStage {
       minute: this.minute,
       heading: this.heading,
       far: this.farStats,
+      fire: this.fire.map((x) => x.figures).filter(Boolean),
       bytes: {
         geometry,
         atlas,
         setting,
         shadow,
         drawn,
-        total: geometry + atlas + setting + drawn + shadow,
+        fire,
+        total: geometry + atlas + setting + drawn + shadow + fire,
       },
       pxPerMetre: k,
       rigShare: (this.truck * k) / this.height,
@@ -817,6 +861,7 @@ export class LookStage {
     }
     this.shadowDepth?.dispose();
     this.farBoards?.dispose();
+    for (const layer of this.fire) layer.dispose();
     this.painter?.dispose();
     this.sea?.dispose();
     this.sky?.dispose();

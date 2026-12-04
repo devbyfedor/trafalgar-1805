@@ -38,7 +38,9 @@ import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
  * `?finish=1` waits for the GPU inside each frame's timed span (rough,
  * never a measurement that counts); `?shadows=off` leaves the cast
  * shadows out; `?maps=` at most this many sun's maps (the Victory's
- * first), to weigh their cost.
+ * first), to weigh their cost. The fire (A2 part 2b): `?at=` takes seconds
+ * too ("12.42.30"); `?smoke=off`, `?splashes=off`, `?damage=off` leave
+ * a part of it out (to see it alone, or to weigh its cost).
  */
 
 function num(q: URLSearchParams, name: string): number | undefined {
@@ -251,6 +253,9 @@ export function ExpectsLab() {
         shift,
         shadows: q.get("shadows") !== "off",
         maps: num(q, "maps"),
+        smoke: q.get("smoke") !== "off",
+        splashes: q.get("splashes") !== "off",
+        damage: q.get("damage") !== "off",
       });
     } catch (e) {
       window.__expectsLab = { ready: true, error: String(e) };
@@ -331,6 +336,7 @@ export function ExpectsLab() {
           lines.push(
             `the far ships: ${s.far.drawings} drawings on ${s.far.width} × ${s.far.height} px, ${s.far.ms.toFixed(0)} ms in the worker (the longest ${s.far.msMax.toFixed(0)})`,
           );
+        if (s.fire.length) lines.push(`the fire: ${s.fire.join("; ")}`);
         lines.push(
           `GPU memory: buffers ${mb(s.bytes.geometry)} MB, atlas ${mb(s.bytes.atlas)} MB, drawings ${mb(s.bytes.drawn)} MB, sea and sky ${mb(s.bytes.setting)} MB, shadow ${mb(s.bytes.shadow)} MB`,
         );

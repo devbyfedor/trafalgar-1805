@@ -16,19 +16,25 @@ import { NM } from "./space";
  * World space is `space.ts`'s: x east, y up, z south, metres.
  */
 
-/** Minutes after 11.40 of a fleet time written as hours and minutes ("12.55" or 12.55). */
+/**
+ * Minutes after 11.40 of a fleet time written as hours and minutes ("12.55"
+ * or 12.55), with seconds if a third part is given ("12.42.30" is 62.5:
+ * the fire's samples of A2 part 2b stand between the minutes).
+ */
 export function minuteOf(fleet: string | number): number {
   const v = typeof fleet === "number" ? fleet.toFixed(2) : fleet;
-  const [h, m] = v.split(/[.:]/).map(Number);
-  return (h - 11) * 60 + (m ?? 0) - 40;
+  const [h, m, sec] = v.split(/[.:]/).map(Number);
+  return (h - 11) * 60 + (m ?? 0) - 40 + (sec ?? 0) / 60;
 }
 
-/** The fleet time of a minute after 11.40, as "12.05". */
+/** The fleet time of a minute after 11.40, as "12.05" (with its seconds, "12.42.30", where it stands between two minutes). */
 export function fleetTime(minute: number): string {
-  const total = 11 * 60 + 40 + Math.round(minute);
-  const h = Math.floor(total / 60);
-  const m = total % 60;
-  return `${h}.${String(m).padStart(2, "0")}`;
+  const seconds = Math.round((11 * 60 + 40 + minute) * 60);
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor(seconds / 60) % 60;
+  const s = seconds % 60;
+  const hm = `${h}.${String(m).padStart(2, "0")}`;
+  return s ? `${hm}.${String(s).padStart(2, "0")}` : hm;
 }
 
 /** The scene's first and last minute: 11.40 and 12.55. */
@@ -82,6 +88,25 @@ export function victoryAt(minute: number): VictoryAt {
   const dt = CHRONO_MINUTES[i + 1] - CHRONO_MINUTES[i];
   const run = Math.hypot(b[0] - a[0], b[1] - a[1]);
   return { heading, knots: (run / NM) * (60 / dt) };
+}
+
+/**
+ * Where her middle is on the model's own ground at a minute: metres east
+ * and north of its origin (`chrono-table.ts`). The world's origin rides
+ * with her, so whatever is left on the water or in the air (a gun's smoke,
+ * a shot's ring of foam) falls astern by the difference of two of these
+ * (`fire/schedule.ts`, `carried`). Written into `out` (east, north).
+ */
+export function victoryPlaceAt(
+  minute: number,
+  out: [number, number] = [0, 0],
+): [number, number] {
+  const [i, u] = rowAt(minute);
+  const a = CHRONO_VICTORY[i];
+  const b = CHRONO_VICTORY[i + 1];
+  out[0] = lerp(a[0], b[0], u);
+  out[1] = lerp(a[1], b[1], u);
+  return out;
 }
 
 /** The sun at a minute: degrees from north, clockwise, and above the horizon. */

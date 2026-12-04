@@ -32,6 +32,13 @@ export interface BuiltShip {
     /** The main thread's time to build her, ms. */
     buildMs: number;
   };
+  /**
+   * Shows her damage as it stands at a fleet minute (minutes after 11.40,
+   * with its fraction), if she was built with it (`ShipState.damage`,
+   * `damage.ts`): a pure function of the minute, with no rebuild and
+   * nothing allocated, so a scroll can call it every frame.
+   */
+  setMinute?(minute: number): void;
   dispose(): void;
 }
 

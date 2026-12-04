@@ -112,6 +112,12 @@ export interface ShipState {
   seaBoats: SeaBoats;
   /** Her colours of the far ships' own designs (the Spanish ensign, flags and pendant: `farMoments.ts`), laid as her moment's flags are. */
   extra?: readonly FarFlag[];
+  /**
+   * Built with her damage of the scene's hour (`damage.ts`; the Victory
+   * alone), shown by the minute through `BuiltShip.setMinute`. Off or
+   * absent: she is whole.
+   */
+  damage?: boolean;
 }
 
 /** What the samples show of her, beyond her moment. */

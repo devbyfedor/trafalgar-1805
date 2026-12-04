@@ -87,7 +87,9 @@ export function buildSides(k: Kit): void {
     skin(k, side);
     bulwarks(k, side);
     ports(k, side);
-    planking(k, side);
+    // The strakes' lines are a texture of the side close to; a ship built
+    // light, far off, goes without them.
+    if (!k.light) planking(k, side);
     mouldings(k, side);
     channels(k, side);
     entry(k, side);
@@ -174,7 +176,7 @@ function skin(k: Kit, side: Side): void {
   const R = colours.length;
 
   // From the stern to the beakhead bulkhead.
-  const nu = 132;
+  const nu = k.light ? 66 : 132;
   const xEnd = h.beakX;
   parts.solid.grid(
     nu,

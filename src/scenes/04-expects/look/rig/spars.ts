@@ -280,9 +280,13 @@ function mast(r: Rig, m: MastPlace): void {
       [0, 0, ctB * (dx > 0.5 ? 0.82 : 1)],
       paint.sparDark,
     );
-  // The yards.
-  for (const y of m.yards)
+  // The yards, and a sail not set furled on its yard (the allied courses
+  // lying to; none of the Victory's at noon).
+  for (const y of m.yards) {
     yardSpar(solid, y.centre, y.s, y.half, y.spec.diameter, paint.sparDark);
+    if (y.spec.sail && !y.state.set)
+      furledRoll(r, y.centre, y.s, y.half * 0.92, y.spec.diameter);
+  }
 }
 
 /** A furled sail: a pale, lumpy roll along the top of its yard, with gaskets. */

@@ -87,6 +87,8 @@ interface ShadowSlot {
   matrix: Matrix4;
   /** Her materials' shadow uniforms (the Victory's are the painting's own). */
   uniforms: ShadowUniforms;
+  /** The ships it draws: hers, and those whose shadows can reach her. */
+  casters: string[];
 }
 
 function shadowSlot(
@@ -118,7 +120,16 @@ function shadowSlot(
     SHADOW_REACH * 2 + 20,
   );
   camera.layers.set(SHADOW_LAYER);
-  return { id, centre, size, target, camera, matrix: new Matrix4(), uniforms };
+  return {
+    id,
+    centre,
+    size,
+    target,
+    camera,
+    matrix: new Matrix4(),
+    uniforms,
+    casters: [id],
+  };
 }
 
 /** The far ships are drawn this many times larger than they are shown, and the texture keeps its smaller copies. */
@@ -435,11 +446,20 @@ export class LookStage {
       // the near ships can shade another, and each map drew three (session
       // 87: the three maps were 3.7 ms of the end frame's 7.4, rough).
       const casters = [
-        { id: "victory", x: 0, z: 0, obj: this.ship.object },
+        {
+          id: "victory",
+          x: 0,
+          z: 0,
+          heading: this.heading,
+          length: VICTORY_TYPE.spec.hull.waterlineLength,
+          obj: this.ship.object,
+        },
         ...this.near.map((n) => ({
           id: n.at.id,
           x: n.at.x,
           z: n.at.z,
+          heading: n.at.heading,
+          length: n.type.spec.hull.waterlineLength,
           obj: n.built.object,
         })),
       ];
@@ -448,21 +468,44 @@ export class LookStage {
           o.layers.enable(CASTER_LAYER + i);
         });
       });
+      // Points along a ship, from her stern to her jib-boom's end (her
+      // bowsprit and headsails reach some 0.9 of her length ahead of her
+      // middle): a long ship's head can shade a ship her middle is far from.
+      const along = (c: (typeof casters)[number]): [number, number][] => {
+        const d = bearingDir(c.heading);
+        return [-0.5, -0.25, 0, 0.25, 0.5, 0.7, 0.9].map((t) => [
+          c.x + d[0] * t * c.length,
+          c.z + d[2] * t * c.length,
+        ]);
+      };
       const sun = this.painting.sun;
       const level = Math.hypot(sun[0], sun[2]) || 1;
       const away: [number, number] = [-sun[0] / level, -sun[2] / level];
-      const reach = (this.truck * level) / Math.max(0.2, sun[1]) + 40;
+      // A shadow runs the rig's height over the sun's tangent; across, a
+      // yardarm's reach to either side.
+      const reach = (this.truck * level) / Math.max(0.2, sun[1]) + 10;
+      const casts = (
+        c: (typeof casters)[number],
+        r: (typeof casters)[number],
+      ) =>
+        along(c).some(([px, pz]) =>
+          along(r).some(([qx, qz]) => {
+            const vx = qx - px;
+            const vz = qz - pz;
+            const run = vx * away[0] + vz * away[1];
+            const side = Math.abs(vx * away[1] - vz * away[0]);
+            return run > -20 && run < reach && side < 26;
+          }),
+        );
       for (const slot of this.shadows) {
         const self = casters.find((c) => c.id === slot.id);
         if (!self) continue;
         slot.camera.layers.disableAll();
         casters.forEach((c, i) => {
-          const vx = self.x - c.x;
-          const vz = self.z - c.z;
-          const along = vx * away[0] + vz * away[1];
-          const across = Math.abs(vx * away[1] - vz * away[0]);
-          if (c === self || (along > -40 && along < reach && across < 40))
+          if (c === self || casts(c, self)) {
             slot.camera.layers.enable(CASTER_LAYER + i);
+            if (c !== self) slot.casters.push(c.id);
+          }
         });
       }
     } else {
@@ -740,7 +783,10 @@ export class LookStage {
       triangles: info.triangles,
       ship: s,
       near: { ids: this.near.map((n) => n.at.id), stats: near },
-      shadowMaps: this.shadows.map((x) => `${x.id} ${x.size}`),
+      shadowMaps: this.shadows.map(
+        (x) =>
+          `${x.id} ${x.size}${x.casters.length > 1 ? ` (with ${x.casters.slice(1).join(" and ")})` : ""}`,
+      ),
       minute: this.minute,
       heading: this.heading,
       far: this.farStats,

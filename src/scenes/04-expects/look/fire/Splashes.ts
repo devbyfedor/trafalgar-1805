@@ -1,22 +1,403 @@
-import { Group, type Object3D, type PerspectiveCamera } from "three";
+import {
+  BufferAttribute,
+  DoubleSide,
+  DynamicDrawUsage,
+  GLSL3,
+  InstancedBufferAttribute,
+  InstancedBufferGeometry,
+  Mesh,
+  NormalBlending,
+  type PerspectiveCamera,
+  ShaderMaterial,
+} from "three";
+import { PAINT_GLSL } from "../paint";
+import { carried } from "./schedule";
+import { SPLASH_LIFE, type SplashEvent, splashPlan } from "./splashPlan";
 import type { FireContext, FireLayer } from "./types";
 
 /**
- * The round shot striking the swell about the Victory: the splashes of `schedule.ts`'s shots at her, as they stand at a fleet minute.
+ * The round shot striking the swell about the Victory (A2 part 2b): every
+ * splash of `splashPlan.ts` alive at a fleet minute, painted as scene 1
+ * paints at noon: flat tones and crisp edges.
  *
- * A stub of the lead's (A2 part 2b), for the seam with the stage: the
- * helper's piece replaces its body and keeps its shape (`types.ts`).
+ * A splash's whole life is a pure function of its age in fleet seconds
+ * (the minute shown less the minute it struck): a narrow column and crown
+ * of white water thrown up some metres in well under a second (its top
+ * slowing as a thrown thing slows), falling back within a second or two
+ * as a widening skirt, sinking into the sea; under it a patch of churned
+ * white, and a ring of foam that widens, breaks into arcs and fades over
+ * some forty seconds, lying on the swell and falling astern as she sails
+ * on. Nothing pops: at its first instant the column is wholly under the
+ * water and at its last it has sunk back into it; the ring fades in from
+ * nothing and out to nothing. Only the swell under it reads the idle clock.
+ *
+ * Painted: the column's sunward side the lit white of noon, its shaded side
+ * and its foot a cool blue-grey, with a crisp edge between (a body of
+ * revolution turned to the eye, its tone by the sun as the painting's
+ * surfaces have it); the ring and the slick inside it in the sea's own
+ * crest white at the weight of the sea's lines (`sea/NoonSea.ts`: the
+ * hull's lapping line, the wake's tongue). No mist, no glints.
+ *
+ * One instanced draw: a quad turned to the eye about the vertical (the
+ * column, leaning a little along the shot's way) and a quad on the water
+ * (the ring), four triangles a splash. The column writes depth and is drawn
+ * after the opaque ships and the sea and before the rigging's lines and
+ * the far ships' boards (`renderOrder` −2; the boards are 5), so a rope or
+ * a far ship before it stays before it, and anything drawn later behind
+ * it is hidden by it.
  */
+
+/** At most this many splashes alive at once (the plan's busiest minute has about twenty). */
+const MAX = 64;
+
+const VERT = /* glsl */ `
+in vec4 iPlace;
+in vec4 iForm;
+in vec2 iTilt;
+out vec2 vLocal;
+out vec3 vWorld;
+flat out float vPart;
+flat out vec4 vForm;
+flat out vec3 vRight;
+void main() {
+  float part = position.z;
+  float H = iForm.x;
+  vec3 c = iPlace.xyz;
+  vec3 w;
+  vec3 right = vec3(1.0, 0.0, 0.0);
+  if (part < 0.5) {
+    // The ring's quad, on the water: its plane laid on the swell's slope
+    // there, a hand's breadth over it.
+    float R = 0.85 * H + 7.5;
+    vec2 o = position.xy * R;
+    w = vec3(c.x + o.x, c.y + dot(iTilt, o) + 0.08, c.z + o.y);
+    vLocal = o;
+  } else {
+    // The column's quad, turned to the eye about the vertical, from under
+    // the water to over its crown; leaning along the shot's way.
+    vec3 back = cameraPosition - c;
+    back.y = 0.0;
+    float b = length(back);
+    back = b > 1e-3 ? back / b : vec3(0.0, 0.0, 1.0);
+    right = vec3(back.z, 0.0, -back.x);
+    float W = 0.62 * H + 1.3;
+    float s = position.x * W;
+    float y = mix(-1.6, 1.2 * H + 0.8, position.y * 0.5 + 0.5);
+    float lean = (0.08 + 0.08 * iForm.y) * dot(iForm.zw, right.xz);
+    w = c + right * (s + lean * (y + 1.6)) + vec3(0.0, y, 0.0);
+    vLocal = vec2(s, y);
+  }
+  vPart = part;
+  vForm = vec4(H, iForm.y, iPlace.w, 0.0);
+  vRight = right;
+  vec4 wp = modelMatrix * vec4(w, 1.0);
+  vWorld = wp.xyz;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}
+`;
+
+const FRAG = /* glsl */ `
+${PAINT_GLSL}
+in vec2 vLocal;
+in vec3 vWorld;
+flat in float vPart;
+flat in vec4 vForm;
+flat in vec3 vRight;
+out vec4 outColour;
+
+const float TAU = 6.2831853;
+
+/** An ellipse's signed distance, about (m): negative inside. */
+float ellipse(vec2 p, vec2 r) {
+  vec2 q = p / max(r, vec2(1e-3));
+  return (length(q) - 1.0) * min(r.x, r.y);
+}
+
+/**
+ * The column at an age: its signed distance at p (across, up; m), the
+ * half breadth of the body there and how far up its rounded top p stands
+ * (for the tone), and whether p is in its foot.
+ */
+float column(vec2 p, float a, float H, float seed, out float hw, out float upness) {
+  float T = 0.42 + 0.05 * H;
+  float tf = 0.95 * sqrt(2.0 * H / 9.8);
+  float u = clamp(a / T, 0.0, 1.0);
+  float k = clamp((a - T) / tf, 0.0, 1.0);
+  // The top: thrown up and slowing, then falling back, then sinking.
+  float top = a < T ? H * (1.0 - (1.0 - u) * (1.0 - u)) : H * (1.0 - k * k);
+  top -= 2.2 * max(0.0, a - T - tf);
+  // The crown: a bulb at the top that opens as it rises and spreads and
+  // flattens as it falls.
+  float rx = H * (0.11 + 0.1 * u + 0.12 * k) * (0.9 + 0.2 * seed);
+  float ry = H * (0.06 + 0.1 * u) * (1.0 - 0.55 * k);
+  vec2 cc = vec2(0.0, top - ry);
+  vec2 q = (p - cc) / max(vec2(rx, ry), vec2(1e-3));
+  float ang = atan(q.x, q.y);
+  // Its top torn into a few tongues of water.
+  float lobes = 1.0 + 0.22 * smoothstep(-0.2, 0.9, cos(ang))
+    * (0.5 + 0.5 * cos(ang * (5.0 + floor(seed * 3.0)) + seed * TAU));
+  float dCrown = (length(q) - lobes) * min(rx, ry);
+  // The stem: narrow, a little wider at the water, widening into a skirt
+  // as the column falls back.
+  float wn = 0.2 + 0.03 * H + 0.2 * H * k;
+  float wb = 0.4 + 0.05 * H + 0.36 * H * k;
+  float stemTop = top - ry;
+  float f = clamp(p.y / max(stemTop, 0.05), 0.0, 1.0);
+  float ws = mix(wb, wn, sqrt(f));
+  float dStem = max(abs(p.x) - ws, p.y - stemTop);
+  // The foot: a low heap of white where the shot went in, rising at once
+  // and sinking back after the column.
+  float rise = smoothstep(0.0, 0.25, a) * (1.0 - smoothstep(T + tf * 0.7, T + tf + 1.1, a));
+  float wf = 0.6 + 0.2 * H * smoothstep(0.0, T, a) + 0.22 * H * k;
+  float hf = (0.3 + 0.07 * H) * rise;
+  float dFoot = ellipse(p - vec2(0.0, -0.35), vec2(wf, 0.35 + hf));
+  float d = min(min(dCrown, dStem), dFoot);
+  // The body's half breadth at this height, and how far up its rounded top.
+  upness = 0.0;
+  hw = ws;
+  if (dCrown <= min(dStem, dFoot)) {
+    float qy = clamp((p.y - cc.y) / max(ry, 1e-3), -1.0, 1.0);
+    hw = rx * lobes * sqrt(max(0.0, 1.0 - qy * qy)) + 1e-3;
+    hw = max(hw, ws);
+    upness = max(0.0, qy);
+  } else if (dFoot < dStem) {
+    float qy = clamp((p.y + 0.35) / (0.35 + hf), -1.0, 1.0);
+    hw = wf * sqrt(max(0.0, 1.0 - qy * qy)) + 1e-3;
+    upness = 0.6 * max(0.0, qy);
+  }
+  return d;
+}
+
+void main() {
+  float H = vForm.x;
+  float seed = vForm.y;
+  float a = vForm.z;
+  float dist = distance(vWorld, cameraPosition);
+  // The noon's light on white water, as the painting lights its surfaces.
+  vec3 white = toLinear(vec3(0.95, 0.965, 0.975));
+  vec3 litL = uSunCol * (uStrength.x * 0.9) + uSkyCol * (uStrength.y * 0.85)
+    + vec3(uStrength.w);
+  vec3 shadeL = uSkyCol * (uStrength.y * 0.8) + uSeaCol * (uStrength.z * 0.6)
+    + uSunCol * (uStrength.x * 0.07) + vec3(uStrength.w);
+
+  if (vPart > 0.5) {
+    float hw;
+    float upness;
+    vec2 p = vLocal;
+    float d = column(p, a, H, seed, hw, upness);
+    float cover = clamp(0.5 - d / max(fwidth(d), 1e-4), 0.0, 1.0);
+    if (cover < 0.004) discard;
+    // A body of revolution turned to the eye: across it the normal turns
+    // from the eye's right to its left; its rounded top looks up.
+    vec3 back = vec3(-vRight.z, 0.0, vRight.x);
+    float t = clamp(p.x / hw, -1.0, 1.0);
+    vec3 n = vRight * t + back * sqrt(1.0 - t * t);
+    n = normalize(n * sqrt(1.0 - upness * upness) + vec3(0.0, upness, 0.0));
+    float lit = edge(0.04, dot(n, uSun));
+    // Its foot, the water thrown up thick and green-grey, a step cooler.
+    float foot = 1.0 - edge(0.32 + 0.06 * H, p.y);
+    vec3 pigment = mix(white, white * toLinear(vec3(0.8, 0.88, 0.92)), foot);
+    vec3 light = mix(shadeL, litL, lit * (1.0 - 0.45 * foot));
+    vec3 c = shoulder(pigment * light * uExposure);
+    c = aerial(c, dist);
+    outColour = vec4(toSrgb(c) * cover, cover);
+    return;
+  }
+
+  // The water about it.
+  vec2 o = vLocal;
+  float rho = length(o);
+  float mpp = max(fwidth(rho), 1e-4);
+  float ang = atan(o.y, o.x);
+  float T = 0.42 + 0.05 * H;
+  float tf = 0.95 * sqrt(2.0 * H / 9.8);
+  float grow = 1.0 - exp(-a / 11.0);
+  // The ring: from the column's foot outward, a little uneven.
+  float rr = 0.9 + (0.72 * H + 2.4) * grow
+    + 0.22 * grow * sin(ang * 4.0 + seed * 17.0);
+  float hwPx = max((0.18 + 0.16 * grow) / mpp, 0.55);
+  float ring = 1.0 - smoothstep(hwPx - 0.5, hwPx + 0.5, abs(rho - rr) / mpp);
+  // It breaks into arcs as it ages, the gaps opening.
+  float wav = 0.6 * sin(ang * 3.0 + seed * TAU + 1.3 * sin(ang * 2.0 + seed * 11.0))
+    + 0.4 * sin(ang * 5.0 + seed * 23.0);
+  ring *= edge(mix(-1.2, 0.5, smoothstep(5.0, 40.0, a)), wav);
+  float ringOn = smoothstep(0.2, 1.4, a) * (1.0 - smoothstep(30.0, ${SPLASH_LIFE.toFixed(1)} - 1.0, a));
+  // Inside it, smoother water (the wake's tongue's tone).
+  float slick = (1.0 - edge(rr, rho)) * ringOn
+    * (1.0 - smoothstep(18.0, 36.0, a));
+  // The churned white where the column fell back: it spreads as the water
+  // comes down and shrinks to nothing within some seconds.
+  float pr = (0.5 + 0.3 * H) * smoothstep(0.05, T + tf, a)
+    * (1.0 - smoothstep(T + tf + 0.5, T + tf + 7.0, a));
+  pr *= 1.0 + 0.16 * sin(ang * 5.0 + seed * 31.0) + 0.08 * sin(ang * 9.0 + seed * 7.0);
+  float patch_ = 1.0 - smoothstep(-0.5, 0.5, (rho - pr) / mpp);
+  patch_ *= step(0.02, pr);
+
+  // The sea's crest white (NoonSea: the lines on the water mix toward it).
+  vec3 crest = toLinear(vec3(0.86, 0.93, 0.96));
+  vec3 foam = shoulder(white * litL * uExposure);
+  float aSlick = 0.07 * slick;
+  float aRing = 0.34 * ring * ringOn;
+  float aPatch = 0.82 * patch_;
+  // Laid one over another: the slick, the ring, the patch.
+  vec3 c = crest * aSlick;
+  float al = aSlick;
+  c = crest * aRing + c * (1.0 - aRing);
+  al = aRing + al * (1.0 - aRing);
+  c = foam * aPatch + c * (1.0 - aPatch);
+  al = aPatch + al * (1.0 - aPatch);
+  if (al < 0.003) discard;
+  vec3 col = aerial(c / al, dist);
+  outColour = vec4(toSrgb(col) * al, al);
+}
+`;
+
 export class NoonSplashes implements FireLayer {
-  readonly object: Object3D = new Group();
-  readonly bytes = 0;
-  figures = "";
+  readonly object: Mesh;
+  readonly bytes: number;
+  private readonly plan: readonly SplashEvent[];
+  /** The minute each of the plan's splashes strikes, in order. */
+  private readonly strikes: Float64Array;
+  private readonly geometry = new InstancedBufferGeometry();
+  private readonly material: ShaderMaterial;
+  private readonly place: InstancedBufferAttribute;
+  private readonly form: InstancedBufferAttribute;
+  private readonly tilt: InstancedBufferAttribute;
+  private count = 0;
+  private columns = 0;
+  private readonly at: [number, number] = [0, 0];
 
-  constructor(readonly context: FireContext) {}
+  constructor(readonly context: FireContext) {
+    this.plan = splashPlan();
+    this.strikes = Float64Array.from(this.plan, (e) => e.minute);
+    // Two quads: the ring's on the water (z 0), the column's turned to the
+    // eye (z 1).
+    const corners = new Float32Array([
+      -1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0, -1, -1, 1, 1, -1, 1, 1, 1, 1, -1,
+      1, 1,
+    ]);
+    this.geometry.setAttribute("position", new BufferAttribute(corners, 3));
+    this.geometry.setIndex(
+      new BufferAttribute(
+        new Uint16Array([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]),
+        1,
+      ),
+    );
+    const attr = (size: number) => {
+      const a = new InstancedBufferAttribute(
+        new Float32Array(MAX * size),
+        size,
+      );
+      a.setUsage(DynamicDrawUsage);
+      return a;
+    };
+    this.place = attr(4);
+    this.form = attr(4);
+    this.tilt = attr(2);
+    this.geometry.setAttribute("iPlace", this.place);
+    this.geometry.setAttribute("iForm", this.form);
+    this.geometry.setAttribute("iTilt", this.tilt);
+    this.geometry.instanceCount = 0;
+    this.material = new ShaderMaterial({
+      glslVersion: GLSL3,
+      uniforms: { ...context.painting.uniforms },
+      vertexShader: VERT,
+      fragmentShader: FRAG,
+      transparent: true,
+      premultipliedAlpha: true,
+      blending: NormalBlending,
+      depthWrite: true,
+      depthTest: true,
+      side: DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -2,
+    });
+    this.object = new Mesh(this.geometry, this.material);
+    this.object.frustumCulled = false;
+    this.object.renderOrder = -2;
+    this.object.visible = false;
+    this.object.name = "splashes";
+    this.bytes =
+      corners.byteLength +
+      12 * 2 +
+      MAX * (4 + 4 + 2) * Float32Array.BYTES_PER_ELEMENT;
+  }
 
-  set(_minute: number): void {}
+  set(minute: number): void {
+    const s = this.strikes;
+    const from = minute - SPLASH_LIFE / 60;
+    // The first splash still alive: the first to strike after `from`.
+    let lo = 0;
+    let hi = s.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (s[mid] <= from) lo = mid + 1;
+      else hi = mid;
+    }
+    const place = this.place.array as Float32Array;
+    const form = this.form.array as Float32Array;
+    let n = 0;
+    let columns = 0;
+    for (let i = lo; i < s.length && s[i] <= minute && n < MAX; i++) {
+      const e = this.plan[i];
+      const age = (minute - e.minute) * 60;
+      carried(e.x, e.z, e.from, minute, this.at, 0);
+      place[n * 4] = this.at[0];
+      place[n * 4 + 2] = this.at[1];
+      place[n * 4 + 3] = age;
+      form[n * 4] = e.height;
+      form[n * 4 + 1] = e.seed;
+      form[n * 4 + 2] = e.dx;
+      form[n * 4 + 3] = e.dz;
+      if (age < 4) columns++;
+      n++;
+    }
+    this.count = n;
+    this.columns = columns;
+    this.geometry.instanceCount = n;
+    this.object.visible = n > 0;
+    if (n > 0) {
+      this.place.clearUpdateRanges();
+      this.place.addUpdateRange(0, n * 4);
+      this.place.needsUpdate = true;
+      this.form.clearUpdateRanges();
+      this.form.addUpdateRange(0, n * 4);
+      this.form.needsUpdate = true;
+    }
+  }
 
-  update(_time: number, _camera: PerspectiveCamera): void {}
+  update(time: number, _camera: PerspectiveCamera): void {
+    const n = this.count;
+    if (n === 0) return;
+    const place = this.place.array as Float32Array;
+    const tilt = this.tilt.array as Float32Array;
+    const h = this.context.heightAt;
+    for (let i = 0; i < n; i++) {
+      const x = place[i * 4];
+      const z = place[i * 4 + 2];
+      // The sea's height there and its slope (over two metres each way).
+      place[i * 4 + 1] = h(x, z, time);
+      tilt[i * 2] = (h(x + 2, z, time) - h(x - 2, z, time)) / 4;
+      tilt[i * 2 + 1] = (h(x, z + 2, time) - h(x, z - 2, time)) / 4;
+    }
+    this.place.clearUpdateRanges();
+    this.place.addUpdateRange(0, n * 4);
+    this.place.needsUpdate = true;
+    this.tilt.clearUpdateRanges();
+    this.tilt.addUpdateRange(0, n * 2);
+    this.tilt.needsUpdate = true;
+  }
 
-  dispose(): void {}
+  /** What is drawn at this minute (made when asked: the lab's panel). */
+  get figures(): string {
+    return this.count
+      ? `splashes ${this.count} (columns ${this.columns}), 1 draw, ${this.count * 4} tris`
+      : "splashes 0";
+  }
+
+  dispose(): void {
+    this.geometry.dispose();
+    this.material.dispose();
+  }
 }

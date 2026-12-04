@@ -33,7 +33,9 @@ import {
  * `?far=on|off` the far ships at their noon places (on in the quarter
  * frame); `?time=` holds the idle clock at that second (for frames that
  * compare); `?setting=off` draws her alone; `?panel=off` hides the figures;
- * `?finish=1` waits for the GPU inside each frame's timed span (a rough
+ * `?orbit=` seconds: the eye goes round her by itself, from her bow (45°)
+ * to her quarter (150°) and back in that time, to judge the way while the
+ * camera moves; `?finish=1` waits for the GPU inside each frame's timed span (a rough
  * whole-frame time for the ways' comparison, never a measurement that
  * counts); `?shadows=off` leaves the cast shadows out.
  */
@@ -111,6 +113,7 @@ export function ExpectsLab() {
         : "gpu";
     const held = num(q, "time");
     const finish = q.get("finish") === "1";
+    const orbit = num(q, "orbit");
     if (q.get("panel") === "off") setPanel(false);
     setCompare(comparing);
     window.__expectsLab = { ready: false };
@@ -176,6 +179,11 @@ export function ExpectsLab() {
     let settledAt = -1;
     const tick = (time: number) => {
       const t0 = performance.now();
+      if (orbit && orbit > 0) {
+        // From her bow to her quarter and back, eased at the ends.
+        const u = 0.5 - 0.5 * Math.cos((time / orbit) * 2 * Math.PI);
+        stage.options.bearing = 45 + (150 - 45) * u;
+      }
       stage.render(held ?? time);
       if (finish) stage.renderer.getContext().finish();
       times[count++ % times.length] = performance.now() - t0;

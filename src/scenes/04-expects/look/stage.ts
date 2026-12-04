@@ -145,8 +145,11 @@ export class LookStage {
   private painter: DrawnPainter | null = null;
   private readonly board: DrawnBoards | null;
   private readonly farBoards: DrawnBoards | null;
-  private boardKey = "";
-  private farKey = "";
+  /** The eye and the scale her drawing was last asked for; the far ships' likewise, in coarse steps. */
+  private readonly boardFor = [Number.NaN, 0, 0, 0];
+  private readonly farFor = [Number.NaN, 0, 0, 0, 0];
+  private drawing = false;
+  private farDrawing = false;
   private drawnStats: DrawnStats | null = null;
   private farStats: DrawnStats | null = null;
   private disposed = false;
@@ -345,11 +348,24 @@ export class LookStage {
   private drawVictory(look: number): void {
     const board = this.board;
     if (!board) return;
+    if (this.drawing) return;
     const k = this.scaleAt(this.at, look);
     const e = this.eye;
-    const key = `${e[0].toFixed(1)} ${e[1].toFixed(1)} ${e[2].toFixed(1)} ${k.toFixed(3)}`;
-    if (key === this.boardKey) return;
-    this.boardKey = key;
+    const was = this.boardFor;
+    if (
+      Math.abs(e[0] - was[0]) < 0.05 &&
+      Math.abs(e[1] - was[1]) < 0.05 &&
+      Math.abs(e[2] - was[2]) < 0.05 &&
+      Math.abs(k - was[3]) < 0.001
+    )
+      return;
+    was[0] = e[0];
+    was[1] = e[1];
+    was[2] = e[2];
+    was[3] = k;
+    // One drawing in the worker at a time: while it is made the board
+    // keeps the last one, drawn for where the eye was.
+    this.drawing = true;
     const eye: V3 = [e[0], e[1], e[2]];
     this.worker
       .paint(
@@ -364,7 +380,8 @@ export class LookStage {
         ),
       )
       .then((reply) => {
-        if (this.disposed || key !== this.boardKey) return;
+        this.drawing = false;
+        if (this.disposed) return;
         board.lay([{ reply, at: this.at }], eye);
         this.drawnStats = {
           drawings: 1,
@@ -375,17 +392,37 @@ export class LookStage {
           bytes: board.bytes,
         };
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        this.drawing = false;
+        console.error(err);
+      });
   }
 
   /** The far ships: one drawing each for this eye, on one texture. */
   private drawFar(look: number): void {
     const boards = this.farBoards;
     if (!boards) return;
+    if (this.farDrawing) return;
     const e = this.eye;
-    const key = `${e[0].toFixed(1)} ${e[1].toFixed(1)} ${e[2].toFixed(1)} ${this.height}`;
-    if (key === this.farKey) return;
-    this.farKey = key;
+    // A far ship's look hardly changes while the eye moves a ship's length:
+    // they are drawn again only when it has moved 25 m, turned 10° or the
+    // frame's size has changed.
+    const was = this.farFor;
+    const turn = Math.round(look / 10);
+    if (
+      Math.abs(e[0] - was[0]) < 25 &&
+      Math.abs(e[1] - was[1]) < 25 &&
+      Math.abs(e[2] - was[2]) < 25 &&
+      turn === was[3] &&
+      this.height === was[4]
+    )
+      return;
+    was[0] = e[0];
+    was[1] = e[1];
+    was[2] = e[2];
+    was[3] = turn;
+    was[4] = this.height;
+    this.farDrawing = true;
     const eye: V3 = [e[0], e[1], e[2]];
     // Only the ships before the eye, within the frame and a little beyond:
     // a ship beside or behind it is not drawn at all.
@@ -414,7 +451,8 @@ export class LookStage {
       ),
     )
       .then((replies: DrawnReply[]) => {
-        if (this.disposed || key !== this.farKey) return;
+        this.farDrawing = false;
+        if (this.disposed) return;
         boards.lay(
           replies.map((reply, i) => ({ reply, at: ships[i].at })),
           eye,
@@ -429,7 +467,10 @@ export class LookStage {
           bytes: boards.bytes,
         };
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        this.farDrawing = false;
+        console.error(err);
+      });
   }
 
   /** Whether every drawing asked of the worker is laid. */

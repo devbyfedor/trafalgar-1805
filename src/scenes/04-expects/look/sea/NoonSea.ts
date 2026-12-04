@@ -84,6 +84,10 @@ const NEAR_MAX = 6;
 const FAR_MAX = 64;
 /** The near ships' own maps from the sun the water can take their shadows from. */
 const MAPS = 4;
+/** The far ships' marks are drawn within this reach of the eye, m (beyond, the haze has them). */
+const FAR_REACH = 12000;
+/** The far ships beyond the frame's own breadth still drawn: a shifted frame's share, radians. */
+const FAR_MARGIN = 0.35;
 
 /** A ship on this water: where she is, how she heads and moves, what she is. */
 export interface SeaShip {
@@ -818,6 +822,16 @@ export class NoonSea {
     () => new Vector4(),
   );
   private readonly mapMats = Array.from({ length: MAPS }, () => new Matrix4());
+  /** Every far ship given, before the frame's culling: her place and heading, her form. */
+  private readonly farAllPos = Array.from(
+    { length: FAR_MAX },
+    () => new Vector4(),
+  );
+  private readonly farAllForm = Array.from(
+    { length: FAR_MAX },
+    () => new Vector4(),
+  );
+  private farAll = 0;
   private readonly uniforms: Record<string, { value: unknown }>;
   /** The Victory's side amidships: the reflection's heights are hers, scaled for another ship. */
   private readonly victoryFreeboard = hullOf(VICTORY_TYPE).freeboard;
@@ -904,13 +918,13 @@ export class NoonSea {
       } else if (s.near === false && far < FAR_MAX) {
         const i = far++;
         // Her waterline's own middle, a little off her hull's.
-        this.farPos[i].set(
+        this.farAllPos[i].set(
           s.x + ahead[0] * hull.mid,
           s.z + ahead[2] * hull.mid,
           ahead[0],
           ahead[2],
         );
-        this.farForm[i].set(
+        this.farAllForm[i].set(
           (hull.x1 - hull.x0) / 2,
           hull.halfBeam,
           wake,
@@ -920,7 +934,8 @@ export class NoonSea {
     }
     for (let i = maps; i < MAPS; i++) u[`uShipMap${i}`].value = null;
     u.uNearCount.value = near;
-    u.uFarCount.value = far;
+    this.farAll = far;
+    u.uFarCount.value = 0;
   }
 
   /** Once a frame, before the render: the idle clock's seconds and the camera. */
@@ -932,6 +947,42 @@ export class NoonSea {
       0,
       Math.round(camera.position.z / STEP) * STEP,
     );
+    this.cullFar(camera);
+  }
+
+  /**
+   * The far ships the frame can hold, for the shader's loop: those before
+   * the eye within the frame's breadth and a margin (the frame may be
+   * shifted sideways), and within reach. Each pixel near the horizon then
+   * looks at a few ships, not every ship of both fleets.
+   */
+  private cullFar(camera: PerspectiveCamera): void {
+    const e = camera.matrixWorld.elements;
+    let fx = -e[8];
+    let fz = -e[10];
+    const fl = Math.hypot(fx, fz) || 1;
+    fx /= fl;
+    fz /= fl;
+    const halfV = (camera.fov * Math.PI) / 360;
+    const halfH = Math.atan(Math.tan(halfV) * camera.aspect) + FAR_MARGIN;
+    const cx = camera.position.x;
+    const cz = camera.position.z;
+    let n = 0;
+    for (let i = 0; i < this.farAll; i++) {
+      const p = this.farAllPos[i];
+      const dx = p.x - cx;
+      const dz = p.y - cz;
+      const d = Math.hypot(dx, dz);
+      if (d > FAR_REACH || d < 1) continue;
+      // Her own breadth in the frame, and her wake's, widen the test.
+      const reach = (this.farAllForm[i].x + 60) / d;
+      const ahead = (dx * fx + dz * fz) / d;
+      if (ahead < Math.cos(Math.min(Math.PI, halfH + reach))) continue;
+      this.farPos[n].copy(p);
+      this.farForm[n].copy(this.farAllForm[i]);
+      n++;
+    }
+    this.uniforms.uFarCount.value = n;
   }
 
   /** The sea's height at a world point, m (for a ship's heave). */

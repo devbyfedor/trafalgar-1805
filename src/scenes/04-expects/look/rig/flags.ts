@@ -1,0 +1,439 @@
+import {
+  add,
+  cross,
+  lerp3,
+  mul,
+  norm,
+  RAD,
+  type V3,
+} from "@/scenes/03-fleets/look/math";
+import type { FlagShow } from "@/scenes/03-fleets/look/types";
+import { type AtlasPlace, Kind } from "../builders";
+import { SIGNAL_FLAG, type SignalFlag } from "../victory";
+import { mastOf, type Rig, v3 } from "./layout";
+import { headsailStay } from "./sails";
+import { spankerPlace } from "./spars";
+
+/**
+ * The flags, as waving cloths with their designs drawn once on the atlas:
+ * the vice-admiral's flag at the fore topgallant masthead, the White
+ * Ensign at the gaff's peak, the Union Jacks on the fore topgallant stay
+ * and the fore topmast stay, and the signal hoists, each flag under the
+ * last on its halyard from the truck down. The air is light: they wave and
+ * droop, never standing out stiff. A flag in free air streams with the
+ * wind; one that hangs beside a set sail (the flag at the fore, the hoist
+ * at the main, with the royals set and the wind nearly aft) is blown along
+ * the sail's after face to leeward, since it cannot pass through the sail.
+ */
+
+const WHITE = "#ECE6D8";
+const RED = "#B3261E";
+const BLUE = "#1F2F5C";
+const YELLOW = "#DDB13C";
+const BLACK = "#262422";
+
+type Ctx = CanvasRenderingContext2D;
+
+function rect(
+  c: Ctx,
+  fill: string,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+) {
+  c.fillStyle = fill;
+  c.fillRect(x, y, w, h);
+}
+
+function poly(
+  c: Ctx,
+  fill: string,
+  pts: readonly (readonly [number, number])[],
+) {
+  c.fillStyle = fill;
+  c.beginPath();
+  pts.forEach(([x, y], i) => {
+    if (i === 0) c.moveTo(x, y);
+    else c.lineTo(x, y);
+  });
+  c.closePath();
+  c.fill();
+}
+
+/** The Union of 1801 in a box: the crosses of St Andrew, St Patrick (counterchanged) and St George. */
+function union(c: Ctx, x: number, y: number, w: number, h: number): void {
+  c.save();
+  c.beginPath();
+  c.rect(x, y, w, h);
+  c.clip();
+  rect(c, BLUE, x, y, w, h);
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  const corners: [number, number][] = [
+    [x, y],
+    [x + w, y],
+    [x + w, y + h],
+    [x, y + h],
+  ];
+  c.strokeStyle = WHITE;
+  c.lineWidth = h * 0.2;
+  for (const [px, py] of corners) {
+    c.beginPath();
+    c.moveTo(cx, cy);
+    c.lineTo(px + (px - cx) * 0.2, py + (py - cy) * 0.2);
+    c.stroke();
+  }
+  // St Patrick's saltire: each arm to one side of its diagonal, as a pinwheel.
+  const wr = h / 15;
+  for (const [px, py] of corners) {
+    const dx = px - cx;
+    const dy = py - cy;
+    const l = Math.hypot(dx, dy);
+    const ox = (dy / l) * wr;
+    const oy = (-dx / l) * wr;
+    const ex = px + dx * 0.2;
+    const ey = py + dy * 0.2;
+    poly(c, RED, [
+      [cx, cy],
+      [ex, ey],
+      [ex + ox, ey + oy],
+      [cx + ox, cy + oy],
+    ]);
+  }
+  rect(c, WHITE, x, cy - h / 6, w, h / 3);
+  rect(c, WHITE, cx - h / 6, y, h / 3, h);
+  rect(c, RED, x, cy - h / 10, w, h / 5);
+  rect(c, RED, cx - h / 10, y, h / 5, h);
+  c.restore();
+}
+
+function drawDesign(d: FlagShow["design"], c: Ctx, w: number, h: number): void {
+  const cw = h * 0.2;
+  switch (d) {
+    case "vice-admiral-white":
+      rect(c, WHITE, 0, 0, w, h);
+      rect(c, RED, 0, h / 2 - cw / 2, w, cw);
+      rect(c, RED, w / 2 - cw / 2, 0, cw, h);
+      break;
+    case "admiral-blue":
+      rect(c, BLUE, 0, 0, w, h);
+      break;
+    case "french-ensign":
+      rect(c, BLUE, 0, 0, w / 3, h);
+      rect(c, WHITE, w / 3, 0, w / 3, h);
+      rect(c, RED, (2 * w) / 3, 0, w / 3 + 1, h);
+      break;
+    case "white-ensign":
+      rect(c, WHITE, 0, 0, w, h);
+      rect(c, RED, 0, h / 2 - cw / 2, w, cw);
+      rect(c, RED, w / 2 - cw / 2, 0, cw, h);
+      union(c, 0, 0, w / 2 - cw / 2, h / 2 - cw / 2);
+      break;
+    case "union-flag":
+      union(c, 0, 0, w, h);
+      break;
+  }
+}
+
+/** The numeral flags of 1804 and Popham's telegraph flag (history-notes, "What the hoists looked like"). */
+function drawSignal(f: SignalFlag, c: Ctx, w: number, h: number): void {
+  const third = h / 3;
+  switch (f) {
+    case "1":
+      rect(c, WHITE, 0, 0, w, h);
+      rect(c, BLUE, 0, h * 0.4, w, h * 0.2);
+      rect(c, BLUE, w / 2 - h * 0.1, 0, h * 0.2, h);
+      break;
+    case "2":
+      rect(c, BLUE, 0, 0, w, h);
+      rect(c, WHITE, w / 3, h / 3, w / 3, h / 3);
+      break;
+    case "3":
+      rect(c, BLUE, 0, 0, w, h);
+      c.strokeStyle = YELLOW;
+      c.lineWidth = h * 0.19;
+      c.beginPath();
+      c.moveTo(-w * 0.1, -h * 0.1);
+      c.lineTo(w * 1.1, h * 1.1);
+      c.moveTo(w * 1.1, -h * 0.1);
+      c.lineTo(-w * 0.1, h * 1.1);
+      c.stroke();
+      break;
+    case "4":
+      rect(c, WHITE, 0, 0, w, h);
+      rect(c, RED, 0, 0, w / 2, h / 2);
+      rect(c, RED, w / 2, h / 2, w / 2, h / 2);
+      break;
+    case "5":
+      rect(c, YELLOW, 0, 0, w, h);
+      rect(c, RED, 0, third, w, third);
+      break;
+    case "6":
+      rect(c, BLUE, 0, 0, w, third);
+      rect(c, WHITE, 0, third, w, third);
+      rect(c, RED, 0, 2 * third, w, third + 1);
+      break;
+    case "7":
+      rect(c, BLUE, 0, 0, w, h);
+      rect(c, WHITE, w / 3, 0, w / 3, h);
+      break;
+    case "8":
+    case "white":
+      rect(c, WHITE, 0, 0, w, h);
+      break;
+    case "9":
+      rect(c, YELLOW, 0, 0, w / 2, h);
+      rect(c, BLUE, w / 2, 0, w / 2, h);
+      break;
+    case "0":
+      rect(c, BLUE, 0, 0, w, h);
+      poly(c, WHITE, [
+        [0, 0],
+        [w, 0],
+        [0, h],
+      ]);
+      break;
+    case "substitute":
+      rect(c, YELLOW, 0, 0, w, h);
+      rect(c, BLACK, 0, 0, w, h / 5);
+      rect(c, BLACK, 0, (4 * h) / 5, w, h / 5);
+      break;
+    case "preparative":
+      for (let k = 0; k < 5; k++)
+        rect(c, k % 2 === 0 ? BLUE : WHITE, 0, (k * h) / 5, w, h / 5 + 1);
+      break;
+    case "telegraph":
+      rect(c, WHITE, 0, 0, w, h);
+      poly(c, RED, [
+        [0, 0],
+        [w, 0],
+        [0, h],
+      ]);
+      break;
+  }
+}
+
+const SIGNALS: readonly SignalFlag[] = [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "substitute",
+  "preparative",
+  "telegraph",
+  "white",
+];
+
+interface Fly {
+  /** The hoist's upper corner, and the way its hoist runs down. */
+  top: V3;
+  down: V3;
+  hoist: number;
+  fly: number;
+  /** The way it streams, level. */
+  dir: V3;
+  /** How much of its fly it reaches (the rest is in its folds). */
+  reach: number;
+  /** How far its fly end hangs, in hoists. */
+  droop: number;
+  seed: number;
+}
+
+/** Lays one flag: a fine grid, folded as it lies, waving by its vertices. */
+function cloth(r: Rig, place: AtlasPlace, f: Fly): void {
+  const nu = 30;
+  const nv = 10;
+  const side = norm(cross(f.dir, [0, 1, 0]));
+  const amp = 0.14 * f.fly;
+  r.parts.mapped.grid(
+    nu,
+    nv,
+    (i, j) => {
+      const u = i / nu;
+      const v = j / nv;
+      // Slack in a light air: deep, slow folds that twist down the hoist,
+      // the fly drooping, its lower corner hanging lowest.
+      const fold =
+        amp * u ** 1.05 * Math.sin(2 * Math.PI * 1.15 * u + f.seed + v * 0.9);
+      const droop = f.droop * f.hoist * u ** 1.7 * (0.85 + 0.3 * v);
+      return add(
+        add(
+          add(f.top, mul(f.down, v * f.hoist)),
+          mul(f.dir, u * f.fly * f.reach),
+        ),
+        add(mul(side, fold), [0, -droop, 0]),
+      );
+    },
+    "#ffffff",
+    {
+      kind: Kind.Flag,
+      rate: 1.5 + (f.seed % 1) * 0.5,
+      uvAt: (i, j) => place(0.01 + (0.98 * i) / nu, 0.01 + (0.98 * j) / nv),
+      motionAt: (i, j) => {
+        const u = i / nu;
+        const v = j / nv;
+        return {
+          wave: add(mul(side, amp * 0.7 * u ** 1.3), [
+            0,
+            0.05 * f.hoist * u * u,
+            0,
+          ]),
+          phase: f.seed * 1.7 - 2 * Math.PI * 1.25 * u + v * 0.8,
+        };
+      },
+    },
+  );
+}
+
+/** A level direction, `deg` to leeward of the bow. */
+function toLee(r: Rig, deg: number): V3 {
+  return [Math.cos(deg * RAD), 0, r.lee * Math.sin(deg * RAD)];
+}
+
+export function buildFlags(r: Rig): void {
+  const { atlas, lines } = r.parts;
+  const paint = r.paint;
+  const designs = new Map<string, AtlasPlace>();
+  const designOf = (d: FlagShow["design"], hoist: number, fly: number) => {
+    let p = designs.get(d);
+    if (!p) {
+      const h = d === "white-ensign" ? 320 : 224;
+      const w = Math.round((h * fly) / hoist);
+      p = atlas.patch(w, h, (c, pw, ph) => drawDesign(d, c, pw, ph));
+      designs.set(d, p);
+    }
+    return p;
+  };
+  // Every signal flag is drawn, so a later hoist needs no new drawing.
+  const signals = new Map<SignalFlag, AtlasPlace>();
+  for (const s of SIGNALS)
+    signals.set(
+      s,
+      atlas.patch(168, 112, (c, pw, ph) => drawSignal(s, c, pw, ph)),
+    );
+  const halyard = (a: V3, b: V3) => lines.seg(a, b, 0.04, paint.running, 0.7);
+  // Beside a set sail a flag lies along its after face; in free air it
+  // streams with the wind.
+  const beside = toLee(r, 70);
+  let stayFlags = 0;
+  let seed = 0.37;
+  for (const f of r.state.moment.flags) {
+    seed += 1.93;
+    const place = designOf(f.design, f.hoist, f.fly);
+    if (f.at.kind === "masthead") {
+      const m = mastOf(r, f.at.mast);
+      if (!m) continue;
+      const truck = v3(m.lay.topgallantAt(m.spec.truckY - 0.2));
+      const royal = m.yards.some((y) => y.spec.id === "royal" && y.state.set);
+      // Its halyard, led aft and to leeward down to the deck.
+      const x = m.spec.x - 14;
+      const deck: V3 = [x, r.hull.rail(x) + 0.2, r.lee * r.hull.hb(x, 9) * 0.9];
+      const top = lerp3(truck, deck, 0.004);
+      const down = norm([deck[0] - top[0], deck[1] - top[1], deck[2] - top[2]]);
+      cloth(r, place, {
+        top: add(top, mul(down, 0.15)),
+        down,
+        hoist: f.hoist,
+        fly: f.fly,
+        dir: royal ? beside : r.wind,
+        reach: royal ? 0.74 : 0.85,
+        droop: royal ? 0.4 : 0.42,
+        seed,
+      });
+      halyard(truck, deck);
+    } else if (f.at.kind === "gaffPeak") {
+      const sp = spankerPlace(r);
+      if (!sp) continue;
+      const top = add(sp.peak, [0, -0.1, r.lee * 0.12]);
+      cloth(r, place, {
+        top,
+        down: [0, -1, 0],
+        hoist: f.hoist,
+        fly: f.fly,
+        dir: toLee(r, 24),
+        reach: 0.84,
+        droop: 0.45,
+        seed,
+      });
+      const x = r.hull.taffrailX + 0.5;
+      halyard(sp.peak, [x, r.hull.taffrailY + 0.3, r.lee * 1.2]);
+    } else {
+      // The first jack on the fore topgallant stay, the next on the fore
+      // topmast stay above its staysail's head.
+      const which = stayFlags++;
+      const stay = headsailStay(
+        r,
+        which === 0 ? "flyingJib" : "foreTopmastStaysail",
+      );
+      if (!stay) continue;
+      const sail = r.spec.rig.headsails.find(
+        (h) => h.id === (which === 0 ? "flyingJib" : "foreTopmastStaysail"),
+      );
+      const set = sail
+        ? (r.state.moment.headsails[sail.id] ?? sail.set)
+        : false;
+      const free = sail && set ? 1 - sail.luffFraction - 0.07 : 1;
+      const along = Math.min(f.at.along, Math.max(0.08, free - 0.02));
+      const top = add(lerp3(stay[0], stay[1], along), [0, -0.05, 0]);
+      cloth(r, place, {
+        top,
+        down: [0, -1, 0],
+        hoist: f.hoist,
+        fly: f.fly,
+        dir: toLee(r, 20),
+        reach: 0.84,
+        droop: 0.4,
+        seed,
+      });
+    }
+  }
+  // The signal hoists: each flag under the last on its halyard.
+  for (const h of r.state.hoists) {
+    const m = mastOf(r, h.mast);
+    if (!m) continue;
+    const truck = v3(m.lay.topgallantAt(m.spec.truckY - 0.1), r.lee * 0.1);
+    const x = m.spec.x - (h.mast === "mizzen" ? 6 : 19.4);
+    const deck: V3 = [
+      Math.max(r.hull.taffrailX + 0.6, x),
+      r.hull.rail(Math.max(0.5, x)) + 0.3,
+      r.lee * Math.max(1.5, r.hull.hb(Math.max(0.5, x), 9) * 0.9),
+    ];
+    const down = norm([
+      deck[0] - truck[0],
+      deck[1] - truck[1],
+      deck[2] - truck[2],
+    ]);
+    halyard(truck, deck);
+    // In free air above the highest set sail, or beside it.
+    const highest = m.yards
+      .filter((y) => y.spec.sail && y.state.set)
+      .reduce((a, y) => Math.max(a, y.spec.y), 0);
+    let at = 0.45;
+    h.flags.forEach((flag, k) => {
+      const place = signals.get(flag);
+      if (!place) return;
+      seed += 2.41;
+      const top = add(truck, mul(down, at));
+      const lowEdge = top[1] - SIGNAL_FLAG.hoist * 1.5;
+      const free = lowEdge > highest + 0.4;
+      cloth(r, place, {
+        top,
+        down,
+        hoist: SIGNAL_FLAG.hoist,
+        fly: SIGNAL_FLAG.fly,
+        dir: free ? toLee(r, 18) : beside,
+        reach: free ? 0.84 : 0.76,
+        droop: free ? 0.4 : 0.34,
+        seed: seed + k,
+      });
+      at += SIGNAL_FLAG.hoist + 0.32;
+    });
+  }
+}

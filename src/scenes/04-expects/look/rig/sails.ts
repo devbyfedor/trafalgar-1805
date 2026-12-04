@@ -49,6 +49,8 @@ interface Dress {
 
 const CLOTH = 0.57;
 const LIFT = 0.045;
+/** The tallest a cell of a sail's grid may be, m. */
+const ROW = 0.6;
 
 const YARDARM: Partial<Record<YardId, number>> = {
   course: 0.065,
@@ -144,8 +146,17 @@ function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
   if (d.middle)
     bands.push({ v: (d.reefs * d.reefStep + 1) / 2, h: bandH, mix: 0.38 });
   const vs: number[] = [];
-  for (let j = 0; j <= d.rows; j++) {
-    const v = j / d.rows;
+  // No cell taller than about 0.6 m, so the tone's steps and the cast
+  // shadows run clean across the cloths.
+  const span = Math.max(
+    len(sub(sheet.at(0, 0), sheet.at(0, 1))),
+    len(sub(sheet.at(0.5, 0), sheet.at(0.5, 1))),
+    len(sub(sheet.at(1, 0), sheet.at(1, 1))),
+  );
+  const rows = Math.max(d.rows, Math.ceil(span / ROW));
+  const along = Math.max(5, Math.ceil(rows / 2));
+  for (let j = 0; j <= rows; j++) {
+    const v = j / rows;
     if (bands.every((b) => Math.abs(v - b.v) > b.h * 1.6)) vs.push(v);
   }
   for (const b of bands) vs.push(b.v - b.h, b.v + b.h);
@@ -184,7 +195,7 @@ function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
   // The seams between the cloths.
   for (let c = 1; c < d.cloths; c++) {
     const u = c / d.cloths;
-    drawn(r, sheet, (t) => [u, t], 5, 0.04, canvas.seam, 0.8, m);
+    drawn(r, sheet, (t) => [u, t], along, 0.04, canvas.seam, 0.8, m);
   }
   // The reef points: a row of short ends hanging under each band.
   const hang = 0.62 / sheet.height;
@@ -207,15 +218,15 @@ function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
   // The buntlines, on the fore face, from the foot up to the yard.
   for (const c of buntAt) {
     const u = (c + 0.5) / d.cloths;
-    drawn(r, sheet, (t) => [u, t], 6, 0.04, r.paint.running, 0.45, m, 1);
+    drawn(r, sheet, (t) => [u, t], along, 0.04, r.paint.running, 0.45, m, 1);
   }
   // The bolt rope round it.
   const edge = (uv: (t: number) => readonly [number, number], steps: number) =>
     drawn(r, sheet, uv, steps, 0.09, canvas.boltRope, 1, m);
   edge((t) => [t, 0], 4);
-  edge((t) => [1, t], 6);
-  edge((t) => [t, 1], 14);
-  edge((t) => [0, t], 6);
+  edge((t) => [1, t], along);
+  edge((t) => [t, 1], Math.max(10, Math.ceil(d.cloths / 2)));
+  edge((t) => [0, t], along);
   return m;
 }
 
@@ -619,8 +630,8 @@ function headsails(r: Rig): void {
       },
     };
     const tone = mixColour(r.paint.canvas, canvas.shade, 0.06 + rng() * 0.16);
-    const nu = 12;
-    const nv = 9;
+    const nu = Math.max(12, Math.ceil(luffLen / ROW));
+    const nv = Math.max(9, Math.ceil((luffLen * hs.footRatio) / ROW));
     const top = 0.985;
     r.parts.cloth.grid(
       nu,
@@ -650,7 +661,7 @@ function headsails(r: Rig): void {
           const b = Math.min(top, q) * t;
           return [b, (q - b) / (1 - b)];
         },
-        5,
+        Math.max(3, Math.ceil((q * nu) / 2)),
         0.04,
         canvas.seam,
         0.8,
@@ -658,8 +669,18 @@ function headsails(r: Rig): void {
       );
     }
     drawn(r, sheet, (t) => [t * top, 0], 4, 0.09, canvas.boltRope, 1, m);
-    drawn(r, sheet, (t) => [t * top, 1], 8, 0.09, canvas.boltRope, 1, m);
-    drawn(r, sheet, (t) => [0, t], 8, 0.09, canvas.boltRope, 1, m);
+    const half = Math.ceil(nu / 2);
+    drawn(r, sheet, (t) => [t * top, 1], half, 0.09, canvas.boltRope, 1, m);
+    drawn(
+      r,
+      sheet,
+      (t) => [0, t],
+      Math.ceil(nv / 2),
+      0.09,
+      canvas.boltRope,
+      1,
+      m,
+    );
     // Its sheet, slack, to the forecastle's lee rail.
     const fx = (mastOf(r, "fore")?.spec.x ?? 50) + 1.5;
     const to2: V3 = [fx, r.hull.rail(fx) + 0.3, r.lee * r.hull.hb(fx, 8) * 0.9];

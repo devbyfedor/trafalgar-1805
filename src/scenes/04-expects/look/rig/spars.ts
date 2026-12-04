@@ -6,7 +6,7 @@ import {
   RAD,
   type V3,
 } from "@/scenes/03-fleets/look/math";
-import { type Colour, Kind, type MeshBuilder } from "../builders";
+import { type Colour, Kind, type MeshBuilder, mixColour } from "../builders";
 import { type MastPlace, mastOf, type Rig, v3 } from "./layout";
 
 /**
@@ -139,7 +139,7 @@ function mast(r: Rig, m: MastPlace): void {
     14,
   );
   const rail = r.hull.rail(spec.x);
-  for (let y = rail + 1.6; y < spec.topY - 1; y += 1.55) {
+  for (let y = rail + 1.6; y < spec.topY - 1; y += 1.9) {
     const t = (y - spec.deckY) / (spec.topY - spec.deckY);
     const rad = (dL * (1 - 0.14 * t)) / 2 + 0.018;
     solid.tube(
@@ -147,7 +147,9 @@ function mast(r: Rig, m: MastPlace): void {
       v3(lay.lowerAt(y + 0.07)),
       rad,
       rad,
-      paint.hoops === paint.lowerMast ? paint.sparDark : paint.hoops,
+      // The British hoops are the mast's own yellow (Nelson's order): a
+      // shade under it, so they read as hoops and not as black bands.
+      mixColour(paint.hoops, paint.sparDark, 0.14),
       14,
     );
   }

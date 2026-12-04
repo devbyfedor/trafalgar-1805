@@ -1,7 +1,9 @@
 import type { LookType } from "@/scenes/03-fleets/look/types";
 import type { ShipParts } from "../builders";
 import type { VictoryState } from "../victory";
+import { buildFlags } from "./flags";
 import { makeRig } from "./layout";
+import { buildRigging } from "./rigging";
 import { buildSails } from "./sails";
 import { buildSpars } from "./spars";
 
@@ -21,4 +23,6 @@ export function buildRig(
   const rig = makeRig(parts, type, state);
   buildSpars(rig);
   buildSails(rig);
+  buildRigging(rig);
+  buildFlags(rig);
 }

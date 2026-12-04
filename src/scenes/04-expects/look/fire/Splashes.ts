@@ -82,6 +82,7 @@ float riseTime(float H) {
 `;
 
 const VERT = /* glsl */ `
+${LIFE_GLSL}
 in vec4 iPlace;
 in vec4 iForm;
 in vec2 iTilt;
@@ -117,9 +118,30 @@ void main() {
     back = b > 1e-3 ? back / b : vec3(0.0, 0.0, 1.0);
     right = vec3(back.z, 0.0, -back.x);
     fwd = dot(iForm.zw, right.xz);
-    float W = 0.36 * H + 1.1;
+    // It holds what can be there at this age and no more (its fragments
+    // are the layer's cost): the sheaf and its foot's heap, the spray as
+    // far out as it can have flown and as high as it can still be (every
+    // drop tops out by 1.2 of the rise; the drops fall as the top does);
+    // nothing once all of it is back in the sea. A pure function of the
+    // age, never smaller than what it holds, so nothing is clipped.
+    float a = iPlace.w;
+    float tp = riseTime(H);
+    float g = 2.0 * H / (tp * tp);
+    float w0 = 0.12 + 0.07 * H;
+    float vyMax = 1.25 * H / tp + 0.8;
+    float vxMax = 1.4 * (0.3 + 0.07 * H) + 0.055 * vyMax
+      + abs(fwd) * (skip ? 1.4 : 0.3) * (0.5 + 0.1 * H);
+    float W = min(0.36 * H + 1.1,
+      2.9 * w0 + 0.06 * H + 0.3 + vxMax * max(0.0, a - 0.3 * tp));
+    float u = clamp(a / tp, 0.0, 1.0);
+    float top = 1.22 * H + 0.8;
+    float rising = a < tp ? mix(-0.3, H, u * (2.0 - u)) + 0.3 * H + 0.6 : top;
+    float sunk = max(0.0, a - 1.2 * tp - 0.1);
+    float falling = top + 0.6 - 0.5 * g * sunk * sunk;
+    float Y = max(min(top, min(rising, falling)), a < 1.8 * tp + 1.2 ? 0.8 : -2.0);
+    if (Y < -1.0) W = 0.0;
     float s = position.x * W;
-    float y = mix(-1.2, 1.22 * H + 0.8, position.y * 0.5 + 0.5);
+    float y = mix(-1.2, Y, position.y * 0.5 + 0.5);
     float lean = (skip ? 0.32 : 0.05 + 0.07 * seed) * fwd;
     w = c + right * (s + lean * (y + 1.2)) + vec3(0.0, y, 0.0);
     vLocal = vec2(s, y);
@@ -178,7 +200,7 @@ float jetMid(float y, float Hj, float x0, float k, float w0, float seed, float f
 /** (drain: 0 to 1 as it falls back, the stream thinning over its foot.) */
 float jetHalf(float y, float Hj, float wide, float w0, float seed, float fj, float drain) {
   float f = clamp(y / Hj, 0.0, 1.0);
-  float w = w0 * wide * (1.0 - 0.55 * f);
+  float w = w0 * wide * (1.0 - 0.62 * f);
   // Flaring into the sea at the water.
   float foot = 1.0 - smoothstep(0.0, 0.06 * Hj + 0.3, y);
   w *= 1.0 + 0.6 * foot * foot;
@@ -216,7 +238,16 @@ float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float l
   float lo = 1e3;
   float hi = -1e3;
   float bUp = 0.0;
+  // (Only where the sheaf can be: under its tallest top, within its
+  // widest reach, while any of it stands above the water.)
+  // Outside it, the distance to that reach and some pixels more (never
+  // less than the true one, so the edge's cover is the same either way).
+  float tallest = jetTop(a, tp, g, H);
+  float reach = max(abs(p.x) - 2.0 * w0 - 0.06 * H - 0.05, y - tallest - 0.3);
+  bool sheaf = tallest > -0.35 && reach < 0.0;
+  if (!sheaf) dBody = max(reach, 0.0) + max(0.1, 4.0 * least);
   for (int j = 0; j < 4; j++) {
+    if (!sheaf) break;
     float fj = float(j);
     float share;
     float x0;
@@ -234,8 +265,9 @@ float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float l
     float ytop = top - capH * xn * xn + kc * 0.4 * capH * sin(xn * 5.0 + seed * 11.0 + fj);
     // Its sides ragged, each its own way.
     float f = clamp(y / Hj, 0.0, 1.0);
-    float rag = 1.0 + 0.13 * sin(f * 29.0 + seed * 3.0 + fj + (p.x > mj ? 2.1 : 0.0))
-      + 0.06 * sin(f * 53.0 + seed * 17.0 + (p.x > mj ? 0.0 : 1.3));
+    float rag = 1.0 + 0.1 * sin(f * 13.0 + seed * 9.0 + fj * 1.7 + (p.x > mj ? 1.1 : 0.0))
+      + 0.12 * sin(f * 29.0 + seed * 3.0 + fj + (p.x > mj ? 2.1 : 0.0))
+      + 0.07 * sin(f * 53.0 + seed * 17.0 + (p.x > mj ? 0.0 : 1.3));
     float dj = max(abs(p.x - mj) - wj * rag, y - ytop);
     if (dj < dBody) {
       dBody = dj;
@@ -300,7 +332,7 @@ float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float l
     float sp = length(v);
     vec2 dir = v / max(sp, 1e-3);
     float r = max((0.028 + 0.03 * h2) * (0.55 + 0.1 * H), least);
-    float L = max(sp * (0.05 + 0.06 * h1), 3.0 * r);
+    float L = max(sp * (0.022 + 0.035 * h1), 2.6 * r);
     // A thin streak from the drop back up its way, thinning to its tail.
     vec2 pa = p - c;
     vec2 ba = -dir * L;
@@ -358,7 +390,11 @@ void main() {
     // (Never under a pixel across: far off, a white tick.)
     float least = 0.6 * fwidth(p.x);
     float d = column(p, a, H, seed, vForm.w, skip, least, hw, cx, upness, heap);
-    float cover = clamp(0.5 - d / max(fwidth(d), 1e-4), 0.0, 1.0);
+    // Its edge a pixel wide: by the pixel's size in metres (its shapes are
+    // distances in metres), not by d's own change, which jumps where one
+    // shape gives way to another.
+    float px = max(0.75 * length(fwidth(p)), 1e-4);
+    float cover = clamp(0.5 - d / px, 0.0, 1.0);
     if (cover < 0.004) discard;
     // A body turned to the eye: across it the normal turns from the eye's
     // right to its left (flattened toward the sides, as a painter models a
@@ -423,20 +459,24 @@ void main() {
   // The foam where it stood and its spray fell back: small and ragged,
   // spreading as the water comes down, then breaking into flecks and
   // opening from the middle out into the ring, and gone.
-  float spread = smoothstep(0.0, 2.2 * tp, a);
   float open = smoothstep(2.0 * tp, 2.0 * tp + 4.0, a);
-  float rag = 1.0 + 0.12 * sin(ang * 3.0 + seed * 31.0) + 0.07 * sin(ang * 7.0 + seed * 7.0);
-  float pr = mix((0.25 + 0.11 * H) * spread, rr, 0.5 * open) * rag;
-  float pin = pr * 0.7 * open * open;
-  float patch_ = (1.0 - smoothstep(-0.5, 0.5, (rho - pr) / mpp))
-    * smoothstep(-0.5, 0.5, (rho - pin) / mpp) * step(0.02, pr);
-  // Broken foam, not a sheet: crisp-edged blotches, nearly whole at first,
-  // thinning to flecks.
-  vec2 fq = o / (0.12 + 0.025 * H);
-  float n = sin(fq.x * 2.3 + seed * 17.0 + sin(fq.y * 1.7 + seed * 5.0))
-    * sin(fq.y * 2.7 + seed * 11.0 + 0.8 * sin(fq.x * 1.3 + seed * 3.0));
-  float thr = mix(-0.75, 0.55, smoothstep(0.6 * tp, 2.0 * tp + 3.0, a));
-  patch_ *= clamp(0.5 + (n - thr) / max(fwidth(n), 1e-4), 0.0, 1.0);
+  float patch_ = 0.0;
+  // (Only while it lasts: one way for the whole quad.)
+  if (a < 2.0 * tp + 4.0) {
+    float spread = smoothstep(0.0, 2.2 * tp, a);
+    float rag = 1.0 + 0.12 * sin(ang * 3.0 + seed * 31.0) + 0.07 * sin(ang * 7.0 + seed * 7.0);
+    float pr = mix((0.25 + 0.11 * H) * spread, rr, 0.5 * open) * rag;
+    float pin = pr * 0.7 * open * open;
+    patch_ = (1.0 - smoothstep(-0.5, 0.5, (rho - pr) / mpp))
+      * smoothstep(-0.5, 0.5, (rho - pin) / mpp) * step(0.02, pr);
+    // Broken foam, not a sheet: crisp-edged blotches, nearly whole at
+    // first, thinning to flecks.
+    vec2 fq = o / (0.12 + 0.025 * H);
+    float n = sin(fq.x * 2.3 + seed * 17.0 + sin(fq.y * 1.7 + seed * 5.0))
+      * sin(fq.y * 2.7 + seed * 11.0 + 0.8 * sin(fq.x * 1.3 + seed * 3.0));
+    float thr = mix(-0.75, 0.55, smoothstep(0.6 * tp, 2.0 * tp + 3.0, a));
+    patch_ *= clamp(0.5 + (n - thr) / max(fwidth(n), 1e-4), 0.0, 1.0);
+  }
 
   // The sea's crest white (NoonSea: the lines on the water mix toward it).
   vec3 crest = toLinear(vec3(0.86, 0.93, 0.96));

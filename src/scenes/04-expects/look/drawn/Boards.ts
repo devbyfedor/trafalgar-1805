@@ -14,6 +14,7 @@ import {
 } from "three";
 import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
 import { PAINT_GLSL, type Painting } from "../paint";
+import { SWELL, systemGlsl } from "../sea/swell";
 import { bearingOf } from "../space";
 import type { DrawnMoment, DrawnReply, DrawnRequest } from "./protocol";
 
@@ -28,16 +29,41 @@ import type { DrawnMoment, DrawnReply, DrawnRequest } from "./protocol";
  * an eye), which is the way's cost with a moving camera.
  */
 
+/**
+ * A board's idle life (a far ship's): her roll and pitch as the eye sees
+ * them, a turn of the board in its own plane about her middle on the
+ * waterline (a roll is seen whole from ahead or astern and not at all from
+ * abeam), and her heave on the swell at her place; on the painting's
+ * clock, as the near ships' (`stage.ts`: roll at 0.5 rad/s, pitch at 0.43,
+ * heave six tenths of the swell's height there).
+ */
 const VERT = /* glsl */ `
+in vec3 aAnchor;
+in vec3 aLife;
+uniform float uTime;
 out vec2 vUv;
 out float vDist;
+${systemGlsl("boardSwell", SWELL)}
 void main() {
   vUv = uv;
-  vec4 w = modelMatrix * vec4(position, 1.0);
+  vec3 o = position - aAnchor;
+  float a = aLife.y * sin(uTime * 0.5 + aLife.x) +
+    aLife.z * sin(uTime * 0.43 + aLife.x * 1.7);
+  vec3 n = normalize(aAnchor - cameraPosition);
+  vec3 p = aAnchor + o * cos(a) + cross(n, o) * sin(a);
+  float h;
+  vec2 grad;
+  float crest;
+  boardSwell(aAnchor.xz, uTime, h, grad, crest);
+  p.y += 0.6 * h * step(1e-6, abs(aLife.y) + abs(aLife.z));
+  vec4 w = modelMatrix * vec4(p, 1.0);
   vDist = distance(w.xyz, cameraPosition);
   gl_Position = projectionMatrix * viewMatrix * w;
 }
 `;
+
+/** A far ship's pitch, radians (as the stage's near ships'). */
+const PITCH = 0.006;
 
 const FRAG = /* glsl */ `
 ${PAINT_GLSL}
@@ -141,10 +167,28 @@ export class DrawnBoards {
     const n = sorted.length;
     const position = new Float32Array(n * 12);
     const uv = new Float32Array(n * 8);
+    const anchor = new Float32Array(n * 12);
+    const life = new Float32Array(n * 12);
     const index = new Uint16Array(n * 6);
     sorted.forEach((d, i) => {
       const r = d.reply;
       const p = places[i];
+      // Her idle life as this eye sees it: a roll about her length shows
+      // as a turn in the board's plane by the cosine of her length's angle
+      // to the eye's line, a pitch by its sine.
+      const l = r.life;
+      const toShip = [d.at[0] - eye[0], d.at[2] - eye[2]];
+      const tl = Math.hypot(toShip[0], toShip[1]) || 1;
+      const h = (l?.heading ?? 0) * RAD;
+      const along = (Math.sin(h) * toShip[0] - Math.cos(h) * toShip[1]) / tl;
+      const across = (Math.cos(h) * toShip[0] + Math.sin(h) * toShip[1]) / tl;
+      for (let k = 0; k < 4; k++) {
+        anchor.set(d.at, i * 12 + k * 3);
+        life.set(
+          l ? [l.phase, l.roll * along, PITCH * across] : [0, 0, 0],
+          i * 12 + k * 3,
+        );
+      }
       if (r.pixels) {
         const src = new Uint8Array(r.pixels);
         for (let j = 0; j < r.h; j++)
@@ -183,13 +227,27 @@ export class DrawnBoards {
       corner(r.w, 0, 1);
       corner(r.w, r.h, 2);
       corner(0, r.h, 3);
+    });
+    // Drawn far to near from the eye, as a painter lays them: the boards
+    // write no depth, so a nearer ship's drawing must come after a farther
+    // one's where they overlap (a ship alongside another, the line seen
+    // along its length). The packing's order (by height) is not the depth's.
+    const order = sorted
+      .map((d, i) => ({
+        i,
+        far: Math.hypot(d.at[0] - eye[0], d.at[1] - eye[1], d.at[2] - eye[2]),
+      }))
+      .sort((a, b) => b.far - a.far);
+    order.forEach(({ i }, k) => {
       index.set(
         [i * 4, i * 4 + 2, i * 4 + 1, i * 4, i * 4 + 3, i * 4 + 2],
-        i * 6,
+        k * 6,
       );
     });
     this.geometry.setAttribute("position", new BufferAttribute(position, 3));
     this.geometry.setAttribute("uv", new BufferAttribute(uv, 2));
+    this.geometry.setAttribute("aAnchor", new BufferAttribute(anchor, 3));
+    this.geometry.setAttribute("aLife", new BufferAttribute(life, 3));
     this.geometry.setIndex(new BufferAttribute(index, 1));
 
     this.texture?.dispose();

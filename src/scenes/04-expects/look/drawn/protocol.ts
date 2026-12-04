@@ -16,6 +16,11 @@ export interface DrawnRequest {
   /** A ship of scene 3's roster (`03-fleets/look/roster.ts`). */
   ship: string;
   moment: DrawnMoment;
+  /**
+   * A far ship at a minute of the scene (after 11.40): her own sails and
+   * colours then (`farMoments.ts`), in place of her fleet's approach.
+   */
+  minute?: number;
   /** Her head, degrees from north. */
   heading: number;
   /** The eye's bearing from her head, degrees (0 ahead, 90 the starboard beam). */
@@ -43,4 +48,16 @@ export interface DrawnReply {
   k: number;
   /** The drawing's time in the worker, ms. */
   ms: number;
+  /**
+   * Her idle life on the swell, for the board (a far ship's; none for the
+   * Victory's own drawing, which the stage moves): her head (degrees
+   * true), her roll's reach (radians) and her own phase.
+   */
+  life?: DrawnLife;
+}
+
+export interface DrawnLife {
+  heading: number;
+  roll: number;
+  phase: number;
 }

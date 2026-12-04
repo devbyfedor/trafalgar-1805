@@ -419,6 +419,13 @@ export class LookStage {
           ),
         );
       }
+      // A near ship without a map of her own takes none: the painting's own
+      // uniforms are the Victory's map, and a ship partly inside its box
+      // would be shaded on that part alone, cut by its edge.
+      const unmapped = this.painting.shadowUniforms();
+      for (const n of this.near)
+        if (!this.shadows.some((x) => x.id === n.at.id))
+          Painting.layShadow(n.built.object, unmapped);
     } else {
       this.shadowDepth = null;
     }

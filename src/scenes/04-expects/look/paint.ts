@@ -522,8 +522,6 @@ in vec3 aFoldA;
 in vec3 aFoldB;
 ${PIECE_GLSL}
 out vec3 vShip;
-/** A device pixel's size at the line's depth, m (a shot hole's cut). */
-out float vMetre;
 #endif
 void main() {
   mat4 vp = projectionMatrix * viewMatrix * modelMatrix;
@@ -556,9 +554,6 @@ void main() {
   vec4 clip = mix(a, b, position.x);
   // Device px a metre at this depth.
   float pxPerM = half_.y * projectionMatrix[1][1] / max(clip.w, 1e-4);
-#ifdef DAMAGE
-  vMetre = 1.0 / max(pxPerM, 1e-4);
-#endif
   float wpx = aStyle.x * pxPerM;
   float drawn = max(wpx, uMinPx);
   vAlpha = aStyle.y * min(1.0, wpx / uMinPx) * keep;
@@ -590,7 +585,10 @@ in vec3 vWorld;
 out vec4 outColour;
 #ifdef DAMAGE
 in vec3 vShip;
-in float vMetre;
+// A device pixel's size at the line's depth (a shot hole's cut): worked
+// here, so the vertex stage is compiled as before to the bit.
+uniform mat4 projectionMatrix;
+uniform vec2 uViewport;
 ${HOLE_GLSL}
 #endif
 
@@ -621,7 +619,8 @@ void main() {
   // A line on a holed sail (a seam, a band) is cut with the cloth.
   if (uHoleCount > 0) {
     vec2 h = holeAt(vShip);
-    alpha *= 1.0 - holeCover(h, fwidth(h.x), vMetre).x;
+    float metre = vDist / (0.5 * uViewport.y * projectionMatrix[1][1]);
+    alpha *= 1.0 - holeCover(h, fwidth(h.x), metre).x;
     if (alpha < 0.004) discard;
   }
 #endif

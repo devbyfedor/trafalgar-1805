@@ -144,15 +144,19 @@ in float vKind;
 in vec2 vUv;
 out vec4 outColour;
 
-float shadowAt(vec3 world, vec3 n, float facing) {
+float shadowAt(vec3 world, vec3 n, float facing, bool cloth) {
   if (uShadowOn < 0.5) return 1.0;
   // The lookup stands off the surface on the sun's side of it, and toward
   // the sun by more where the sun grazes it (a texel of the map covers a
   // longer run of depth there), so a surface never shades itself, and a
   // cloth seen from behind is shaded only by what stands before it.
+  // A cloth's lookup does not go by its normal (each cloth of a sail has
+  // its own, and the shadow's edge would step from cloth to cloth): it
+  // stands half a metre toward the sun.
   vec3 sunward = facing >= 0.0 ? n : -n;
   float graze = sqrt(max(0.0, 1.0 - facing * facing)) / max(abs(facing), 0.12);
-  vec4 s = uShadowMat * vec4(world + sunward * 0.06 + uSun * (0.14 + 0.1 * min(graze, 6.0)), 1.0);
+  vec3 off = cloth ? uSun * 0.55 : sunward * 0.06 + uSun * (0.14 + 0.1 * min(graze, 6.0));
+  vec4 s = uShadowMat * vec4(world + off, 1.0);
   vec3 c = s.xyz * 0.5 + 0.5;
   if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
   float lit = 0.0;
@@ -176,7 +180,7 @@ void main() {
   float many = 0.34 * edge(0.04, d) + 0.26 * edge(0.3, d) +
     0.22 * edge(0.58, d) + 0.18 * edge(0.84, d);
   float sun = mix(two * 0.86, many, rich);
-  float shade = mix(1.0, shadowAt(vWorld, n, d), rich);
+  float shade = mix(1.0, shadowAt(vWorld, n, d, vKind > 0.5), rich);
   // A crisp shadow's edge, whatever the filter gave.
   shade = mix(shade, smoothstep(0.35, 0.65, shade), 0.85);
   sun *= shade;

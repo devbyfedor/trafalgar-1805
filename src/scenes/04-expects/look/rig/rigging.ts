@@ -59,6 +59,13 @@ function shrouds(r: Rig, m: MastPlace): void {
     const head: V3 = [hounds[0] - 0.3 * dL, hounds[1], side * (dL / 2 + 0.1)];
     // The lower shrouds, their sheer pole and their ratlines.
     for (const f of lowers) lines.seg(f, head, SHROUD, rope);
+    // The upper deadeyes, a dab on each shroud and backstay above its
+    // lanyards (the lower ones are the channel's, on the hull).
+    for (const f of feet) {
+      const up = lerp3(f, head, 1.25 / (head[1] - f[1]));
+      const on = lerp3(f, head, 1.5 / (head[1] - f[1]));
+      lines.seg(up, on, 0.27, rope);
+    }
     const at = (f: V3, y: number): V3 =>
       lerp3(f, head, (y - f[1]) / (head[1] - f[1]));
     const poleY = ch.y + 0.36 + 1.75;

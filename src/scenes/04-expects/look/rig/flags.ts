@@ -1,16 +1,18 @@
 import {
   add,
   cross,
+  dot,
   lerp3,
   mul,
   norm,
   RAD,
+  sub,
   type V3,
 } from "@/scenes/03-fleets/look/math";
 import type { FlagShow } from "@/scenes/03-fleets/look/types";
 import { type AtlasPlace, Kind } from "../builders";
 import { SIGNAL_FLAG, type SignalFlag } from "../victory";
-import { mastOf, type Rig, v3 } from "./layout";
+import { type MastPlace, mastOf, type Rig, v3 } from "./layout";
 import { headsailStay } from "./sails";
 import { spankerPlace } from "./spars";
 
@@ -231,6 +233,15 @@ const SIGNALS: readonly SignalFlag[] = [
   "white",
 ];
 
+/** The after face of a set sail that a flag is blown against. */
+interface Wall {
+  /** A point of the face's plane, and its normal, pointing aft. */
+  p: V3;
+  n: V3;
+  /** Along the face, to leeward. */
+  along: V3;
+}
+
 interface Fly {
   /** The hoist's upper corner, and the way its hoist runs down. */
   top: V3;
@@ -244,14 +255,46 @@ interface Fly {
   /** How far its fly end hangs, in hoists. */
   droop: number;
   seed: number;
+  /** The sail it is blown against, if it hangs beside one. */
+  wall?: Wall | null;
 }
 
-/** Lays one flag: a fine grid, folded as it lies, waving by its vertices. */
+/**
+ * Lays one flag: a fine grid, folded as it lies, waving by its vertices.
+ * Beside a set sail (`wall`) it streams as far as the sail's after face
+ * and lies along it to leeward from there, its folds standing off the
+ * canvas: it never passes through the sail.
+ */
 function cloth(r: Rig, place: AtlasPlace, f: Fly): void {
   const nu = 30;
   const nv = 10;
   const side = norm(cross(f.dir, [0, 1, 0]));
   const amp = 0.14 * f.fly;
+  const wall = f.wall ?? null;
+  const closing = wall ? Math.max(0.25, -dot(f.dir, wall.n)) : 1;
+  /** Where the cloth is at (u, v), and how it folds and waves there. */
+  const lie = (u: number, v: number) => {
+    const h = add(f.top, mul(f.down, v * f.hoist));
+    const d = u * f.fly * f.reach;
+    const wave = Math.sin(2 * Math.PI * 1.15 * u + f.seed + v * 0.9);
+    let base = add(h, mul(f.dir, d));
+    let out = side;
+    let fold = amp * u ** 1.05 * wave;
+    let sway = amp * 0.7 * u ** 1.3;
+    if (wall) {
+      const gap = Math.max(0, dot(sub(h, wall.p), wall.n));
+      const run = gap / closing;
+      // Pressed on the sail from where it meets it, over a short turn.
+      const k = Math.min(1, Math.max(0, (d - run) / 0.5 + 0.5));
+      if (d > run)
+        base = add(add(h, mul(f.dir, run)), mul(wall.along, d - run));
+      out = norm(lerp3(side, wall.n, k));
+      const pressed = amp * 0.3 * u * (1.15 + wave);
+      fold = fold * (1 - k) + pressed * k;
+      sway *= 1 - 0.7 * k;
+    }
+    return { base, out, fold, sway };
+  };
   r.parts.mapped.grid(
     nu,
     nv,
@@ -260,16 +303,9 @@ function cloth(r: Rig, place: AtlasPlace, f: Fly): void {
       const v = j / nv;
       // Slack in a light air: deep, slow folds that twist down the hoist,
       // the fly drooping, its lower corner hanging lowest.
-      const fold =
-        amp * u ** 1.05 * Math.sin(2 * Math.PI * 1.15 * u + f.seed + v * 0.9);
+      const at = lie(u, v);
       const droop = f.droop * f.hoist * u ** 1.7 * (0.85 + 0.3 * v);
-      return add(
-        add(
-          add(f.top, mul(f.down, v * f.hoist)),
-          mul(f.dir, u * f.fly * f.reach),
-        ),
-        add(mul(side, fold), [0, -droop, 0]),
-      );
+      return add(add(at.base, mul(at.out, at.fold)), [0, -droop, 0]);
     },
     "#ffffff",
     {
@@ -279,17 +315,26 @@ function cloth(r: Rig, place: AtlasPlace, f: Fly): void {
       motionAt: (i, j) => {
         const u = i / nu;
         const v = j / nv;
+        const at = lie(u, v);
         return {
-          wave: add(mul(side, amp * 0.7 * u ** 1.3), [
-            0,
-            0.05 * f.hoist * u * u,
-            0,
-          ]),
+          wave: add(mul(at.out, at.sway), [0, 0.05 * f.hoist * u * u, 0]),
           phase: f.seed * 1.7 - 2 * Math.PI * 1.25 * u + v * 0.8,
         };
       },
     },
   );
+}
+
+/** The after face of the highest set sail of a mast, for a flag hanging beside it. */
+function wallOf(r: Rig, m: MastPlace): Wall | null {
+  const y = [...m.yards].reverse().find((x) => x.spec.sail && x.state.set);
+  if (!y) return null;
+  const aft = mul(y.n, -1);
+  return {
+    p: add(y.centre, mul(aft, y.spec.diameter / 2 + 0.34)),
+    n: aft,
+    along: mul(y.s, r.lee),
+  };
 }
 
 /** A level direction, `deg` to leeward of the bow. */
@@ -319,9 +364,9 @@ export function buildFlags(r: Rig): void {
       atlas.patch(168, 112, (c, pw, ph) => drawSignal(s, c, pw, ph)),
     );
   const halyard = (a: V3, b: V3) => lines.seg(a, b, 0.04, paint.running, 0.7);
-  // Beside a set sail a flag lies along its after face; in free air it
-  // streams with the wind.
-  const beside = toLee(r, 70);
+  // Beside a set sail a flag streams as far as the sail's after face and
+  // lies along it; in free air it streams with the wind.
+  const beside = toLee(r, 30);
   let stayFlags = 0;
   let seed = 0.37;
   for (const f of r.state.moment.flags) {
@@ -343,9 +388,10 @@ export function buildFlags(r: Rig): void {
         hoist: f.hoist,
         fly: f.fly,
         dir: royal ? beside : r.wind,
-        reach: royal ? 0.74 : 0.85,
-        droop: royal ? 0.4 : 0.42,
+        reach: royal ? 0.78 : 0.85,
+        droop: royal ? 0.34 : 0.42,
         seed,
+        wall: royal ? wallOf(r, m) : null,
       });
       halyard(truck, deck);
     } else if (f.at.kind === "gaffPeak") {
@@ -429,9 +475,10 @@ export function buildFlags(r: Rig): void {
         hoist: SIGNAL_FLAG.hoist,
         fly: SIGNAL_FLAG.fly,
         dir: free ? toLee(r, 18) : beside,
-        reach: free ? 0.84 : 0.76,
-        droop: free ? 0.4 : 0.34,
+        reach: free ? 0.84 : 0.78,
+        droop: free ? 0.4 : 0.32,
         seed: seed + k,
+        wall: free ? null : wallOf(r, m),
       });
       at += SIGNAL_FLAG.hoist + 0.32;
     });

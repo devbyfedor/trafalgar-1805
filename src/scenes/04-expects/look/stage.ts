@@ -505,16 +505,17 @@ export class LookStage {
   /** The surfaces' depth as the sun sees them about each ship with a map, for this frame's shadows. */
   private castShadows(): void {
     if (!this.shadowDepth) return;
-    const sun = this.painting.sun;
+    // The uniform itself: the `sun` getter makes a new array, and nothing is made per frame.
+    const sun = this.painting.uniforms.uSun.value;
     const far = SHADOW_REACH + 10;
     this.scene.overrideMaterial = this.shadowDepth;
     for (const slot of this.shadows) {
       const cam = slot.camera;
       const c = slot.centre;
       cam.position.set(
-        c[0] + sun[0] * far,
-        c[1] + sun[1] * far,
-        c[2] + sun[2] * far,
+        c[0] + sun.x * far,
+        c[1] + sun.y * far,
+        c[2] + sun.z * far,
       );
       cam.up.set(0, 1, 0);
       cam.lookAt(c[0], c[1], c[2]);

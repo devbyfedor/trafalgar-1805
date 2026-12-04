@@ -10,8 +10,11 @@ import { build } from "esbuild";
  * in order" item 1, "Smoke, fire and the sea at noon": the splash): the
  * ranging shots first short, then alongside, then over, each striking the
  * water its shot's flight after its gun; the broadsides' shot about her from
- * 12.25 to the end; every splash clear of every hull; and the layer a pure
- * function of the fleet minute. `npm run test:unit`.
+ * 12.25 to the end; the ricochets (A2 part 2c): a minority of the shot,
+ * more of the short, each a row of low splashes along its line, lower and
+ * closer one after another; never more alive than the layer holds; every
+ * splash clear of every hull; and the layer a pure function of the fleet
+ * minute. `npm run test:unit`.
  *
  * Bundled with esbuild and imported from memory, as the frames' test.
  */
@@ -30,9 +33,13 @@ interface SplashEvent {
   from: number;
   x: number;
   z: number;
+  dx: number;
+  dz: number;
   height: number;
   fall: string;
   skip: boolean;
+  bounce: number;
+  graze: SplashEvent | null;
   far: boolean;
   shot: Shot;
 }
@@ -54,6 +61,7 @@ interface Layer {
 interface Bundle {
   plan: () => readonly SplashEvent[];
   life: number;
+  max: number;
   ranging: readonly Shot[];
   atVictory: readonly Shot[];
   flight: (m: number) => number;
@@ -75,13 +83,13 @@ interface Bundle {
 async function load(): Promise<Bundle> {
   const entry = `
     import { splashPlan, SPLASH_LIFE } from "@/scenes/04-expects/look/fire/splashPlan";
-    import { NoonSplashes } from "@/scenes/04-expects/look/fire/Splashes";
+    import { NoonSplashes, SPLASH_MAX } from "@/scenes/04-expects/look/fire/Splashes";
     import { RANGING, AT_VICTORY, flightMinutes, carried } from "@/scenes/04-expects/look/fire/schedule";
     import { shipsAt, shipAt, victoryAt, minuteOf } from "@/scenes/04-expects/look/chrono";
     import { Painting } from "@/scenes/04-expects/look/paint";
     import { swellHeight } from "@/scenes/04-expects/look/sea/swell";
     export const bundle = {
-      plan: splashPlan, life: SPLASH_LIFE, ranging: RANGING, atVictory: AT_VICTORY,
+      plan: splashPlan, life: SPLASH_LIFE, max: SPLASH_MAX, ranging: RANGING, atVictory: AT_VICTORY,
       flight: flightMinutes, shipsAt, shipAt, victoryAt, carried, minuteOf,
       layer: () => new NoonSplashes({ painting: new Painting(), heightAt: swellHeight }),
     };
@@ -199,6 +207,79 @@ describe("scene 4's splashes", async () => {
       assert.ok(d > 20 && d < 260, `${d.toFixed(0)} m from her`);
     }
     assert.ok(Math.min(...far.map((e) => e.minute)) > b.minuteOf("12.04"));
+  });
+
+  test("ricochets: a minority of the shot, more of the short; rows of low splashes along the line, each lower and closer than the last, a fraction of a second apart", () => {
+    // A row: a shot's first strike and its skips.
+    const rows = new Map<SplashEvent, SplashEvent[]>();
+    for (const e of plan) {
+      if (e.far) continue;
+      const head = e.graze ?? e;
+      const row = rows.get(head) ?? [];
+      row.push(e);
+      rows.set(head, row);
+    }
+    const firsts = plan.filter((e) => !e.far && e.bounce === 0);
+    const skipping = [...rows.values()].filter((r) =>
+      r.some((e) => e.bounce > 0),
+    );
+    assert.ok(skipping.length >= 8, `${skipping.length} rows`);
+    assert.ok(
+      skipping.length < 0.2 * firsts.length,
+      `${skipping.length} of ${firsts.length} shot ricochet: a minority`,
+    );
+    const shareOf = (fall: string) =>
+      skipping.filter((r) => r[0].fall === fall).length /
+      Math.max(1, firsts.filter((e) => e.fall === fall).length);
+    assert.ok(shareOf("short") > shareOf("over"), "more of the short ricochet");
+    assert.equal(shareOf("alongside"), 0, "a plunge alongside never skips");
+    // The scene's one ranging ricochet.
+    assert.equal(
+      skipping.filter((r) => r[0].shot.kind === "gun").length,
+      1,
+      "one ranging shot ricochets",
+    );
+    let three = 0;
+    for (const row of skipping) {
+      row.sort((a, b) => a.bounce - b.bounce);
+      assert.ok(row.length >= 2 && row.length <= 5, `${row.length} in a row`);
+      if (row.length >= 3) three++;
+      row.forEach((e, i) => {
+        assert.equal(e.bounce, i, "its skips in order, none missing");
+        assert.equal(e.skip, i > 0);
+      });
+      const [first] = row;
+      let lastHop = Number.POSITIVE_INFINITY;
+      for (let i = 1; i < row.length; i++) {
+        const a = row[i - 1];
+        const e = row[i];
+        assert.ok(e.height < a.height, "each lower than the last");
+        const hop = Math.hypot(e.x - a.x, e.z - a.z);
+        assert.ok(hop < lastHop, "each hop shorter than the last");
+        lastHop = hop;
+        const dt = (e.minute - a.minute) * 60;
+        assert.ok(dt > 0.05 && dt < 0.6, `${dt.toFixed(2)} s apart`);
+        // On along its line, little to either side.
+        const along = (e.x - first.x) * first.dx + (e.z - first.z) * first.dz;
+        const across = (e.x - first.x) * -first.dz + (e.z - first.z) * first.dx;
+        assert.ok(along > 0 && Math.abs(across) < 0.1 * along);
+      }
+      assert.ok(
+        row.length < 3 || row[row.length - 1].height < 0.5 * first.height,
+        "the last of three or more low",
+      );
+    }
+    assert.ok(three >= 0.7 * skipping.length, "most rows three or more");
+  });
+
+  test("never more splashes alive at once than the layer holds", () => {
+    let most = 0;
+    let lo = 0;
+    for (let i = 0; i < plan.length; i++) {
+      while (plan[lo].minute <= plan[i].minute - b.life / 60) lo++;
+      most = Math.max(most, i - lo + 1);
+    }
+    assert.ok(most <= b.max, `${most} alive at the busiest`);
   });
 
   test("every splash clear of every hull through its ring's life", () => {

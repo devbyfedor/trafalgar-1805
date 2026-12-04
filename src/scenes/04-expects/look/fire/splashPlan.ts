@@ -69,6 +69,8 @@ export interface SplashEvent {
   skip: boolean;
   /** 0: where the shot first struck the water; 1, 2, …: its skips after, in order. */
   bounce: number;
+  /** A skip's row: the shot's first strike on the water (null for that one itself). */
+  graze: SplashEvent | null;
   /** The shot (`schedule.ts`) it belongs to. */
   shot: Shot;
   /** About the Royal Sovereign, 0.8 to 1.3 nm off: a white tick at her waterline, no ring. */
@@ -254,6 +256,29 @@ function heightOf(r: number, fall: SplashEvent["fall"]): number {
  */
 const SKIP = { speed: 400, keep: 0.72, lower: 0.6, firstHop: 55, hopVar: 35 };
 
+const HOP_A: [number, number] = [0, 0];
+const HOP_B: [number, number] = [0, 0];
+
+/** Whether a skip's hop from (ax, az) to (bx, bz) (world of minute `from`) at `minute` passes clear of every hull's waterline. */
+function hopClear(
+  ax: number,
+  az: number,
+  bx: number,
+  bz: number,
+  from: number,
+  minute: number,
+  ships: (m: number) => ShipAt[],
+): boolean {
+  carried(ax, az, from, minute, HOP_A, 0);
+  carried(bx, bz, from, minute, HOP_B, 0);
+  const [x0, z0] = HOP_A;
+  const [x1, z1] = HOP_B;
+  if (behindHull(x0, z0, x1, z1, 0, 0, victoryAt(minute).heading)) return false;
+  return !ships(minute).some((s) =>
+    behindHull(x0, z0, x1, z1, s.x, s.z, s.heading),
+  );
+}
+
 /** The first graze of a shot that ricochets throws its water lower than a plunge: this share of a plunge's height. */
 const GRAZE = 0.62;
 
@@ -281,11 +306,15 @@ function ricochet(
   for (let k = 1; k <= n; k++) {
     speed *= SKIP.keep;
     const aside = (rnd(3 * k) - 0.5) * 0.06 * hop;
+    const px = x;
+    const pz = z;
     x += first.dx * hop - first.dz * aside;
     z += first.dz * hop + first.dx * aside;
     minute += hop / speed / 60;
     height *= SKIP.lower * (0.92 + 0.16 * rnd(3 * k + 1));
     if (!clearThroughLife(x, z, first.from, minute, ships)) break;
+    // (Its hop passes through no hull: it would have struck her.)
+    if (!hopClear(px, pz, x, z, first.from, minute, ships)) break;
     out.push({
       ...first,
       minute,
@@ -295,6 +324,7 @@ function ricochet(
       seed: rnd(3 * k + 2),
       skip: true,
       bounce: k,
+      graze: first,
     });
     hop *= SKIP.keep * (0.85 + 0.15 * rnd(3 * k + 3));
   }
@@ -389,6 +419,7 @@ function rangingSplashes(ships: (m: number) => ShipAt[]): SplashEvent[] {
       fall: shot.fall,
       skip: false,
       bounce: 0,
+      graze: null,
       shot,
       far: false,
     };
@@ -490,6 +521,7 @@ function broadsideSplashes(
         fall,
         skip: false,
         bounce: 0,
+        graze: null,
         shot,
         far: false,
       };
@@ -556,6 +588,7 @@ function sovereignSplashes(
         fall: along > 0 ? "over" : "short",
         skip: false,
         bounce: 0,
+        graze: null,
         shot,
         far: true,
       });

@@ -152,23 +152,45 @@ float ellipse(vec2 p, vec2 r) {
 }
 
 /**
- * The column's half breadth at height y, m: its profile is fixed in the
- * water (the top rises through it and sinks through it, so it never
- * scales): tapering from the foot, flaring into the sea at the water, a
- * little thicker and thinner up its height.
+ * One of the column's jets (j 0 the main one, the tallest), fixed in the
+ * water: its height's share of the column's, its foot's offset from the
+ * middle (m), its lean out from the middle (m across a metre up), its
+ * breadth's share of the column's, and which way it leans.
  */
-float bodyHalf(float y, float H, float w0, float seed) {
-  float f = clamp(y / H, 0.0, 1.0);
-  float w = w0 * (1.0 - 0.42 * f);
-  float foot = 1.0 - smoothstep(0.0, 0.08 * H + 0.3, y);
-  w *= 1.0 + 0.75 * foot * foot;
-  return w * (1.0 + 0.11 * sin(f * 9.0 + seed * 21.0) + 0.06 * sin(f * 19.0 + seed * 7.0));
+void jetForm(int j, float seed, float w0, out float share, out float x0, out float k, out float wide, out float side) {
+  float fj = float(j);
+  float h1 = fract(seed * (2.3 + fj * 3.7) + fj * 0.29);
+  float h2 = fract(seed * (6.1 + fj * 1.9) + fj * 0.53);
+  float h3 = fract(seed * (4.7 + fj * 2.3) + fj * 0.71);
+  side = j == 0 ? sign(h2 - 0.5) : (j == 2 ? 1.0 : -1.0);
+  if (j == 3) side = sign(h3 - 0.5);
+  share = j == 0 ? 1.0 : 0.84 + 0.13 * h1;
+  x0 = j == 0 ? 0.0 : side * w0 * (0.08 + 0.18 * h2);
+  k = side * (j == 0 ? 0.012 * h3 : 0.025 + 0.03 * h3);
+  wide = j == 0 ? 0.62 : 0.3 + 0.12 * h1;
 }
 
-/** Its middle at height y, m across: a little crooked, straight at the water. */
-float bodyMid(float y, float H, float w0, float seed) {
-  float f = clamp(y / H, 0.0, 1.0);
-  return w0 * f * (0.24 * sin(f * 6.0 + seed * 13.0) + 0.1 * sin(f * 13.0 + seed * 5.0));
+/** A jet's middle and half breadth at height y, m (its profile fixed in the water: the top rises and sinks through it, so it never scales). */
+float jetMid(float y, float Hj, float x0, float k, float w0, float seed, float fj) {
+  float f = clamp(y / Hj, 0.0, 1.0);
+  return x0 + k * y + w0 * f * 0.16 * sin(f * 7.0 + seed * 13.0 + fj * 2.1);
+}
+/** (drain: 0 to 1 as it falls back, the stream thinning over its foot.) */
+float jetHalf(float y, float Hj, float wide, float w0, float seed, float fj, float drain) {
+  float f = clamp(y / Hj, 0.0, 1.0);
+  float w = w0 * wide * (1.0 - 0.55 * f);
+  // Flaring into the sea at the water.
+  float foot = 1.0 - smoothstep(0.0, 0.06 * Hj + 0.3, y);
+  w *= 1.0 + 0.6 * foot * foot;
+  w *= 1.0 - 0.5 * drain * (1.0 - foot);
+  return w * (1.0 + 0.12 * sin(f * 11.0 + seed * 21.0 + fj) + 0.07 * sin(f * 23.0 + seed * 7.0 + fj * 3.0));
+}
+
+/** A jet's top at an age: thrown up and slowing to its height, then sinking back faster than its spray falls (it drains as it tears), under the water. */
+float jetTop(float a, float tp, float g, float Hj) {
+  float u = clamp(a / tp, 0.0, 1.0);
+  float s = max(0.0, a - tp);
+  return a < tp ? mix(-0.3, Hj, u * (2.0 - u)) : Hj - 0.8 * g * s * s;
 }
 
 /**
@@ -183,29 +205,49 @@ float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float l
   float g = 2.0 * H / (tp * tp);
   float w0 = 0.12 + 0.07 * H;
   float y = p.y;
-  // The top: thrown up and slowing to its height, then sinking back faster
-  // than its spray falls (the column drains as it tears), under the water.
-  float u = clamp(a / tp, 0.0, 1.0);
   float s = max(0.0, a - tp);
-  float top = a < tp ? mix(-0.3, H, u * (2.0 - u)) : H - 0.8 * g * s * s;
   float kc = clamp(s / (0.79 * tp), 0.0, 1.0);
 
-  float mid = bodyMid(y, H, w0, seed);
-  float w = max(bodyHalf(y, H, w0, seed), least);
-  float xn = clamp((p.x - mid) / w - 0.25 * (seed - 0.5), -1.0, 1.0);
-  // Its head rounded over, a little to one side.
-  float capH = min(1.2 * w, 0.45 * max(top, 0.05));
-  float ytop = top - capH * xn * xn;
-  float dBody = max(abs(p.x - mid) - w, y - ytop);
-  // Sinking back, its upper part tears into slugs of water, the gaps
-  // between them opening as it falls (they fall with it).
-  float slug = 0.15 * H + 0.12;
-  float q = (top - y) / slug - 0.55;
-  float gap = 0.5 * smoothstep(0.0, 0.5, kc);
-  if (q > 0.0 && q < 2.0) {
-    float fr = fract(q);
-    dBody = max(dBody, min(fr - (1.0 - gap), 1.0 - fr) * slug);
+  // A sheaf of four slender jets from one foot, a little apart as they
+  // rise, each its own height: one column whose head splits into a few
+  // tips, thrown water, not a post. It is lit as one body: across the
+  // sheaf's whole breadth at each height.
+  float dBody = 1e3;
+  float lo = 1e3;
+  float hi = -1e3;
+  float bUp = 0.0;
+  for (int j = 0; j < 4; j++) {
+    float fj = float(j);
+    float share;
+    float x0;
+    float k;
+    float wide;
+    float side;
+    jetForm(j, seed, w0, share, x0, k, wide, side);
+    float Hj = H * share;
+    float top = jetTop(a, tp, g, Hj);
+    float mj = jetMid(y, Hj, x0, k, w0, seed, fj);
+    float wj = max(jetHalf(y, Hj, wide, w0, seed, fj, kc), least);
+    float xn = clamp((p.x - mj) / wj, -1.0, 1.0);
+    // Its head rounded over; falling back, flattened and broken.
+    float capH = min(1.1 * wj, 0.45 * max(top, 0.05)) * (1.0 - 0.5 * kc);
+    float ytop = top - capH * xn * xn + kc * 0.4 * capH * sin(xn * 5.0 + seed * 11.0 + fj);
+    // Its sides ragged, each its own way.
+    float f = clamp(y / Hj, 0.0, 1.0);
+    float rag = 1.0 + 0.13 * sin(f * 29.0 + seed * 3.0 + fj + (p.x > mj ? 2.1 : 0.0))
+      + 0.06 * sin(f * 53.0 + seed * 17.0 + (p.x > mj ? 0.0 : 1.3));
+    float dj = max(abs(p.x - mj) - wj * rag, y - ytop);
+    if (dj < dBody) {
+      dBody = dj;
+      bUp = 0.8 * clamp(1.0 - (ytop - y) / (capH + 0.2), 0.0, 1.0);
+    }
+    if (y < top) {
+      lo = min(lo, mj - wj);
+      hi = max(hi, mj + wj);
+    }
   }
+  float mid = hi > lo ? 0.5 * (lo + hi) : p.x;
+  float w = hi > lo ? 0.5 * (hi - lo) : 1.0;
 
   // The foam's heap at its foot: low, ragged on top, rising as the water
   // comes down on it, then sinking into the sea.
@@ -222,34 +264,48 @@ float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float l
   float dDrops = 1e3;
   vec2 dropAt = vec2(0.0);
   float dropR = 1.0;
-  for (int i = 0; i < 7; i++) {
+  for (int i = 0; i < 12; i++) {
     float fi = float(i);
     float h1 = fract(seed * (3.1 + fi * 5.7) + fi * 0.37);
     float h2 = fract(seed * (8.3 + fi * 2.9) + fi * 0.61);
     float h3 = fract(seed * (5.9 + fi * 4.3) + fi * 0.13);
-    float tr = tp * (0.7 + 0.32 * h1);
+    // Torn off the head of one of the jets: the first four as it tops out,
+    // the rest shed on the way up, slower than the head and farther out.
+    int j = i - 4 * (i / 4);
+    float fj = float(j);
+    float share;
+    float jx;
+    float k;
+    float wide;
+    float side;
+    jetForm(j, seed, w0, share, jx, k, wide, side);
+    float Hj = H * share;
+    bool shed = i >= 4;
+    float tr = tp * (shed ? 0.3 + 0.55 * h1 : 0.62 + 0.4 * h1);
     float sr = a - tr;
     if (sr <= 0.0) continue;
     float ur = min(tr / tp, 1.0);
-    float yt = mix(-0.3, H, ur * (2.0 - ur));
-    float vt = 2.0 * H / tp * (1.0 - ur);
-    float y0 = yt - (0.04 + 0.16 * h2) * H;
-    float side = mod(fi, 2.0) < 0.5 ? -1.0 : 1.0;
-    float x0 = bodyMid(y0, H, w0, seed) + side * 0.4 * h3 * bodyHalf(y0, H, w0, seed);
-    float vx = side * (0.25 + 0.95 * h3) * (0.3 + 0.08 * H) + fwd * (skip ? 1.4 : 0.3) * (0.5 + 0.1 * H);
-    float vy = vt * (0.8 + 0.4 * h2) + 0.7 * h1;
+    float yt = mix(-0.3, Hj, ur * (2.0 - ur));
+    float vt = 2.0 * Hj / tp * (1.0 - ur);
+    float y0 = yt - (0.03 + 0.12 * h2) * Hj;
+    float out_ = i < 4 || i >= 8 ? side : -side;
+    float x0 = jetMid(y0, Hj, jx, k, w0, seed, fj)
+      + out_ * 0.4 * h3 * jetHalf(y0, Hj, wide, w0, seed, fj, 0.0);
+    float vy = vt * (shed ? 0.55 + 0.3 * h2 : 0.8 + 0.4 * h2) + 0.8 * h1;
+    float vx = out_ * (shed ? 0.5 + 0.9 * h3 : 0.2 + 0.9 * h3) * (0.3 + 0.07 * H) + k * vy
+      + fwd * (skip ? 1.4 : 0.3) * (0.5 + 0.1 * H);
     vec2 c = vec2(x0 + vx * sr, y0 + vy * sr - 0.5 * g * sr * sr);
     if (c.y < -1.0) continue;
     vec2 v = vec2(vx, vy - g * sr);
     float sp = length(v);
     vec2 dir = v / max(sp, 1e-3);
-    float r = max((0.03 + 0.035 * h2) * (0.6 + 0.12 * H), least);
-    float L = max(sp * (0.025 + 0.035 * h1), 1.4 * r);
-    // A capsule from the drop back up its way, thinning to its tail.
+    float r = max((0.028 + 0.03 * h2) * (0.55 + 0.1 * H), least);
+    float L = max(sp * (0.05 + 0.06 * h1), 3.0 * r);
+    // A thin streak from the drop back up its way, thinning to its tail.
     vec2 pa = p - c;
     vec2 ba = -dir * L;
     float t = clamp(dot(pa, ba) / (L * L), 0.0, 1.0);
-    float di = length(pa - ba * t) - r * (1.0 - 0.5 * t);
+    float di = length(pa - ba * t) - r * (1.0 - 0.6 * t);
     if (di < dDrops) {
       dDrops = di;
       dropAt = c;
@@ -264,10 +320,11 @@ float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float l
     cx = dropAt.x;
     hw = dropR;
     upness = 0.6;
+    heap = 2.0;
   } else if (dBody <= dFoot) {
     cx = mid;
     hw = w;
-    upness = 0.8 * clamp(1.0 - (ytop - y) / (capH + 0.2), 0.0, 1.0);
+    upness = bUp;
   } else {
     float qy = clamp((y + 0.1) / (hf * hump + 0.1), -1.0, 1.0);
     hw = wf * sqrt(max(0.0, 1.0 - qy * qy)) + 1e-3;
@@ -303,19 +360,35 @@ void main() {
     float d = column(p, a, H, seed, vForm.w, skip, least, hw, cx, upness, heap);
     float cover = clamp(0.5 - d / max(fwidth(d), 1e-4), 0.0, 1.0);
     if (cover < 0.004) discard;
-    // A body of revolution turned to the eye: across it the normal turns
-    // from the eye's right to its left; its rounded top looks up.
+    // A body turned to the eye: across it the normal turns from the eye's
+    // right to its left (flattened toward the sides, as a painter models a
+    // column: its side away from the sun shaded even with the sun behind
+    // the eye); its rounded top looks up.
     vec3 back = vec3(-vRight.z, 0.0, vRight.x);
     float t = clamp((p.x - cx) / hw, -1.0, 1.0);
-    vec3 n = vRight * t + back * sqrt(1.0 - t * t);
+    // The column fluted by the streams in it: its turn from the sun wanders
+    // across it as it rises, so the shade runs up it in streaks.
+    float body = 1.0 - step(0.5, heap);
+    t = clamp(t + body * 0.3 * sin(5.0 * t + 5.0 * p.y / H + seed * 9.0), -1.0, 1.0);
+    vec3 n = normalize(vRight * t + back * (0.45 * sqrt(1.0 - t * t)));
     n = normalize(n * sqrt(1.0 - upness * upness) + vec3(0.0, upness, 0.0));
     // In the sun or out of it, and at depth 2 a second, cooler tone where
-    // it turns from the sun (as the painting's many steps).
-    float dn = dot(n, uSun);
-    float lit = edge(0.04, dn);
+    // it turns from the sun (as the painting's many steps). The sun's
+    // reach across the view is drawn out threefold for the splash alone
+    // (a painter's modelling of a narrow white body: its side away from the
+    // sun reads even with the sun near behind the eye; continuous as the
+    // eye goes round).
+    vec3 sunP = normalize(vRight * (3.0 * dot(uSun, vRight)) + vec3(0.0, uSun.y, 0.0)
+      + back * dot(uSun, back));
+    float dn = dot(n, sunP);
+    float lit = edge(0.12, dn);
     float full = mix(1.0, edge(0.42, dn), step(1.5, uDepth));
+    // The spray's drops flat white (too small to model).
+    float drop = step(1.5, heap);
+    lit = max(lit, drop);
+    full = max(full, drop);
     // Its foot, the water thrown up thick, a step cooler.
-    float foot = max(heap, 1.0 - edge(0.06 + 0.012 * H, p.y));
+    float foot = max(step(0.5, heap) - step(1.5, heap), 1.0 - edge(0.06 + 0.012 * H, p.y));
     vec3 pigment = mix(white, white * toLinear(vec3(0.88, 0.93, 0.96)), foot);
     vec3 light = mix(shadeL, litL,
       lit * mix(0.58, 1.0, full) * (1.0 - 0.2 * foot));
@@ -351,18 +424,18 @@ void main() {
   // spreading as the water comes down, then breaking into flecks and
   // opening from the middle out into the ring, and gone.
   float spread = smoothstep(0.0, 2.2 * tp, a);
-  float open = smoothstep(2.0 * tp, 2.0 * tp + 5.0, a);
-  float rag = 1.0 + 0.2 * sin(ang * 5.0 + seed * 31.0) + 0.1 * sin(ang * 9.0 + seed * 7.0);
-  float pr = mix((0.3 + 0.13 * H) * spread, rr, open * open) * rag;
-  float pin = pr * 0.85 * smoothstep(0.0, 1.0, open) * (1.0 - 0.15 * sin(ang * 3.0 + seed * 13.0));
+  float open = smoothstep(2.0 * tp, 2.0 * tp + 4.0, a);
+  float rag = 1.0 + 0.12 * sin(ang * 3.0 + seed * 31.0) + 0.07 * sin(ang * 7.0 + seed * 7.0);
+  float pr = mix((0.25 + 0.11 * H) * spread, rr, 0.5 * open) * rag;
+  float pin = pr * 0.7 * open * open;
   float patch_ = (1.0 - smoothstep(-0.5, 0.5, (rho - pr) / mpp))
     * smoothstep(-0.5, 0.5, (rho - pin) / mpp) * step(0.02, pr);
-  // Broken foam, not a sheet: crisp-edged blotches, solid at first, thinning
-  // to flecks.
-  vec2 fq = o / (0.25 + 0.05 * H);
+  // Broken foam, not a sheet: crisp-edged blotches, nearly whole at first,
+  // thinning to flecks.
+  vec2 fq = o / (0.12 + 0.025 * H);
   float n = sin(fq.x * 2.3 + seed * 17.0 + sin(fq.y * 1.7 + seed * 5.0))
     * sin(fq.y * 2.7 + seed * 11.0 + 0.8 * sin(fq.x * 1.3 + seed * 3.0));
-  float thr = mix(-1.2, 0.45, smoothstep(0.6 * tp, 2.0 * tp + 4.0, a));
+  float thr = mix(-0.75, 0.55, smoothstep(0.6 * tp, 2.0 * tp + 3.0, a));
   patch_ *= clamp(0.5 + (n - thr) / max(fwidth(n), 1e-4), 0.0, 1.0);
 
   // The sea's crest white (NoonSea: the lines on the water mix toward it).
@@ -370,7 +443,7 @@ void main() {
   vec3 foam = shoulder(white * litL * uExposure);
   float aSlick = 0.07 * slick;
   float aRing = 0.34 * ring * ringOn;
-  float aPatch = 0.85 * patch_ * (1.0 - smoothstep(0.4, 1.0, open));
+  float aPatch = 0.8 * patch_ * (1.0 - smoothstep(0.3, 1.0, open));
   // Laid one over another: the slick, the ring, the foam.
   vec3 c = crest * aSlick;
   float al = aSlick;

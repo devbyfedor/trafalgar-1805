@@ -267,6 +267,16 @@ const LINKS: {
     ],
   },
   {
+    // The smoke's two variants of A2 part 2d, for the owner's choice; the
+    // frame stays.
+    row: "smoke",
+    links: [
+      { label: "a, flat opaque masses", set: { smoke: "a" } },
+      { label: "b, its thin places seen through", set: { smoke: "b" } },
+      { label: "none", set: { smoke: "off" } },
+    ],
+  },
+  {
     row: "eye",
     links: [
       { label: "low, 3 m", set: { eye: "low" } },

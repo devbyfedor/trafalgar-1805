@@ -9,11 +9,8 @@ import { RAD } from "@/scenes/03-fleets/look/math";
  * swell of about a metre from trough to crest over 126 to 189 m, 9 to 11 s
  * (the lengths and periods of deep water agree: L = 1.56 T²).
  *
- * Three systems, each a few sines, the first of each its chief:
- * - the swell: it moves the surface itself (and the ships on it);
- * - the undulation: the swell's lesser, shorter backs between its crests,
- *   drawn only (centimetres high);
- * - the ruffle: the light air's wavelets on the near water, drawn only.
+ * A few sines, the first its chief. The sea between the swells is drawn
+ * smooth: no chop and no ruffle in the lines.
  *
  * One list serves the processor (`swellHeight`) and the shaders
  * (`systemGlsl`), so the ship rides the very water that is drawn.
@@ -35,18 +32,6 @@ export const SWELL: readonly Wave[] = [
   { toward: 60, length: 156, period: 10, amp: 0.36, phase: 0.6 },
   { toward: 53, length: 126, period: 9, amp: 0.12, phase: 2.1 },
   { toward: 69, length: 189, period: 11, amp: 0.11, phase: 4.4 },
-];
-
-export const UNDULATION: readonly Wave[] = [
-  { toward: 63, length: 58, period: 6.1, amp: 0.05, phase: 1.3 },
-  { toward: 55, length: 41, period: 5.1, amp: 0.03, phase: 3.9 },
-  { toward: 72, length: 33, period: 4.6, amp: 0.022, phase: 5.2 },
-];
-
-export const RUFFLE: readonly Wave[] = [
-  { toward: 102, length: 15, period: 3.1, amp: 0.012, phase: 0.2 },
-  { toward: 111, length: 10.5, period: 2.6, amp: 0.008, phase: 2.7 },
-  { toward: 94, length: 7.3, period: 2.2, amp: 0.006, phase: 4.9 },
 ];
 
 interface Packed {

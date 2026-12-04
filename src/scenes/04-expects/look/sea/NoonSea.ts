@@ -20,7 +20,6 @@ import {
   swellHeight,
   systemGlsl,
   systemMean,
-  UNDULATION,
 } from "./swell";
 
 /**
@@ -37,18 +36,30 @@ import {
  *   each way), coarser and coarser beyond, and it follows the camera in
  *   steps of its fine cell, so its points never slide over the water;
  * - the colour is worked for every pixel from the world's own point, never
- *   from the grid: flat bands by the angle the eye meets the water at
- *   (the deep blue-green under the eye, the paler, greyer blue far off),
- *   their edges crisp and bent by the swell's backs, since a face turned
- *   to the eye shows the deeper water and a back turned away the sky's
- *   light; the crests as thin lighter lines with a fainter line under
- *   each, of the swell, of its lesser backs and of the light air's ruffle,
- *   each fading before it is too fine for the pixels to hold.
+ *   from the grid: flat bands by how steeply the eye meets the water (the
+ *   deep blue-green under the eye, the paler, greyer blue far off), lying
+ *   straight across the frame as scene 1's strips do, their edges crisp,
+ *   each waving a little along the crests and never closing on itself;
+ *   the swell's crests as long, thin lighter lines with a fainter line
+ *   under each, on the eye's side, laid in strokes that taper, thinning
+ *   toward the horizon and gone before the pixels cannot hold them;
+ * - the ship's marks (`setShip`): the lighter line where her hull meets
+ *   the water, her wake, her shadow; and toward the sun a faint sheen and
+ *   a sparkle on the near water.
  *
  * Depth 1, "as scene 1": a few flat bands and the crest lines, no air.
  * Depth 2, "richer": twice the bands, the swell's sunlit backs and shaded
- * faces a step each way, and the air: everything goes to the haze far off.
+ * faces a step each way in long stripes, her shadow, and the air:
+ * everything goes to the haze far off.
  */
+
+/**
+ * 1: each band's far edge carries a crest line and a fainter line under
+ * it, as each of scene 1's strips does (lines across the frame from every
+ * side, also where the eye looks along the swell's crests); 0: the only
+ * crest lines are the swell's own, as the lead asked (session 86).
+ */
+const BAND_CRESTS: 0 | 1 = 0;
 
 /** Stations along a ship's waterline, sternpost to stem, less one. */
 const STATIONS = 24;
@@ -125,7 +136,6 @@ function grid(): BufferGeometry {
 }
 
 const A = systemMean(SWELL);
-const B = systemMean(UNDULATION);
 const f = glslFloat;
 const dir = (m: SystemMean) => `vec2(${f(m.dx)}, ${f(m.dz)})`;
 
@@ -153,7 +163,6 @@ in vec3 vWorld;
 out vec4 outColour;
 
 ${systemGlsl("swellA", SWELL)}
-${systemGlsl("swellB", UNDULATION)}
 
 // The ship on this water (setShip): her middle (x, z) and her heading's
 // unit vector on (x, z); her waterline's ends from her middle along her
@@ -244,32 +253,21 @@ void main() {
   vec2 dpx = dFdx(p);
   vec2 dpy = dFdy(p);
   vec2 runA = ${dir(A)};
-  vec2 runB = ${dir(B)};
 
   float hA;
-  float hB;
   vec2 gA;
-  vec2 gB;
   float cA;
-  float cB;
   swellA(p, uTime, hA, gA, cA);
-  swellB(p, uTime, hB, gB, cB);
   // The crests bend a little along their length, as long backs do.
   float across = dot(p, vec2(-runA.y, runA.x));
   cA += 0.05 * sin(across * 0.0149 + 0.8 * sin(across * 0.0063 + 2.0) - uTime * 0.04);
 
-  // Metres of water a pixel holds along each system's run.
+  // Metres of water a pixel holds along the swell's run.
   float footA = length(vec2(dot(dpx, runA), dot(dpy, runA)));
-  float footB = length(vec2(dot(dpx, runB), dot(dpy, runB)));
   float seenA = resolved(footA * ${f(A.k)});
-  float seenB = resolved(footB * ${f(B.k)});
 
-  // The bands: the angle the eye meets the water at, in steps (three to a
-  // doubling at depth 2, about half as many at depth 1). The swell bends
-  // their edges: a face turned to the eye shows the deeper water farther
-  // out, a back turned away the paler. Each bend follows the crests'
-  // phase alone, so an edge waves along the backs and never closes on
-  // itself.
+  // The bands: how steeply the eye meets the water, in steps (three to
+  // two doublings at depth 2, about half as many at depth 1).
   float down = max(V.y, 1e-4);
   // Looking toward the sun over the near water, the bands step lighter: a
   // faint sheen, never a path to the horizon (the sun stands 43° up: its
@@ -277,7 +275,6 @@ void main() {
   vec2 sunward = normalize(uSun.xz);
   float lobe = pow(max(dot(normalize(-V.xz), sunward), 0.0), 14.0)
     * smoothstep(0.05, 0.24, down);
-  float turned = -${f(A.slope)} * cos(cA) * dot(runA, V.xz) / down;
   float per = mix(0.8, 1.5, rich);
   // The steps go by the water's depth into the frame (the camera is
   // level), so the bands lie straight across it, as scene 1's strips do.
@@ -291,10 +288,7 @@ void main() {
       * sin(across * 0.0331 + 2.1 * base - uTime * 0.07)
     + min(0.1, 8.0 * per / dist)
       * sin(across * 0.0757 - 1.3 * base + 2.3 + uTime * 0.05);
-  float b = base + waves
-    + seenA * (0.3 * turned / (1.0 + abs(turned)) + 0.08 * sin(cA))
-    + seenB * 0.1 * sin(cB)
-    - 1.3 * lobe;
+  float b = base + waves - 0.87 * per * lobe;
   float w = clamp(fwidth(b), 1e-4, 1.0);
   float q = floor(b) + smoothstep(1.0 - w, 1.0, fract(b));
   float tone = clamp(q / (6.64 * per), 0.0, 1.0);
@@ -303,6 +297,18 @@ void main() {
   vec3 near = toLinear(vec3(0.07, 0.22, 0.29));
   vec3 c = mix(mix(far, mid, clamp(tone * 2.0, 0.0, 1.0)), near,
     clamp(tone * 2.0 - 1.0, 0.0, 1.0));
+
+  // Scene 1's strips: each band's far edge its crest, a lighter line that
+  // is thicker where the edge's own wave stands high and thicker toward
+  // the eye, and a fainter line under it.
+  float bandTurn = max(fwidth(b), 1e-5);
+  float into = fract(b) / bandTurn;
+  float edgeLift = max(0.0, waves / (min(0.2, 18.0 * per / dist) + min(0.1, 8.0 * per / dist)));
+  float edgeWide = (1.0 + 3.0 * tone) * px * (0.35 + 0.65 * edgeLift);
+  float edgeOn = ${f(BAND_CRESTS)} * step(0.0, b) * step(b, 6.64 * per + 1.0)
+    * (1.0 - smoothstep(0.1, 0.3, bandTurn));
+  float edgeCrest = (1.0 - smoothstep(edgeWide - 0.5, edgeWide + 0.5, into)) * edgeOn;
+  float edgeInner = (1.0 - smoothstep(edgeWide * 2.6 - 0.5, edgeWide * 2.6 + 0.5, into)) * edgeOn;
 
   // Depth 2: the swell's sunlit backs and shaded faces, a step each way,
   // in long stripes along the crests.
@@ -319,6 +325,8 @@ void main() {
     * (1.0 - smoothstep(28.0, 70.0,
       abs(dot(vec2(-runA.y, runA.x), normalize(V.xz))) / down));
   vec3 light = toLinear(vec3(0.84, 0.92, 0.95));
+  c = mix(c, mix(c, light, 0.12), edgeInner * 0.55);
+  c = mix(c, mix(c, light, 0.27), edgeCrest * 0.75);
   c = mix(c, mix(c, light, 0.15), lA.y * 0.55);
   c = mix(c, mix(c, light, 0.34), lA.x * 0.75);
 

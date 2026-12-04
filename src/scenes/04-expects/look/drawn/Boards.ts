@@ -183,9 +183,21 @@ export class DrawnBoards {
       corner(r.w, 0, 1);
       corner(r.w, r.h, 2);
       corner(0, r.h, 3);
+    });
+    // Drawn far to near from the eye, as a painter lays them: the boards
+    // write no depth, so a nearer ship's drawing must come after a farther
+    // one's where they overlap (a ship alongside another, the line seen
+    // along its length). The packing's order (by height) is not the depth's.
+    const order = sorted
+      .map((d, i) => ({
+        i,
+        far: Math.hypot(d.at[0] - eye[0], d.at[1] - eye[1], d.at[2] - eye[2]),
+      }))
+      .sort((a, b) => b.far - a.far);
+    order.forEach(({ i }, k) => {
       index.set(
         [i * 4, i * 4 + 2, i * 4 + 1, i * 4, i * 4 + 3, i * 4 + 2],
-        i * 6,
+        k * 6,
       );
     });
     this.geometry.setAttribute("position", new BufferAttribute(position, 3));

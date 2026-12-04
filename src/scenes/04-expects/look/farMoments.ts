@@ -99,14 +99,17 @@ const COMMAND: Readonly<Record<string, MastId>> = {
   "principe-de-asturias": "fore",
 };
 
-/** The ensign: about 2 : 3; a French ship's fly about her beam (Willaumez), a Spanish one's huge (the San Ildefonso's 9.7 by 14.6 m). */
-const FRENCH_ENSIGN = { hoist: 6.4, fly: 9.6 } as const;
-const SPANISH_ENSIGN = { hoist: 7.2, fly: 10.8 } as const;
-/** A flag of command: nearly square, at most 10 by 8 ft for the French (Willaumez); the Spanish a little larger. */
+/**
+ * The great ensign, about 2 : 3: its fly her beam and its hoist two thirds
+ * of it (Willaumez, for the French); the San Ildefonso's at Greenwich, 9.7
+ * by 14.6 m on a 74 of 14.7 m beam, is the same rule for the Spanish.
+ */
+const ensignOf = (beam: number) => ({ hoist: (beam * 2) / 3, fly: beam });
+/** A flag of command: nearly square, at most 10 by 8 ft for the French (Willaumez); the Spanish square, a little larger (a licence). */
 const FRENCH_COMMAND = { hoist: 2.6, fly: 3.1 } as const;
 const SPANISH_COMMAND = { hoist: 3.4, fly: 3.6 } as const;
-/** The pendant: at least twice the beam long, about a metre deep at the hoist (Willaumez). */
-const PENDANT = { hoist: 1.0, fly: 22 } as const;
+/** The pendant: twice her beam long, about a metre deep at the hoist (Willaumez). */
+const pendantOf = (beam: number) => ({ hoist: 1.0, fly: beam * 2 });
 
 /** Whose colours she wears: by her roster's drawing, or her own nation where it is given. */
 function nationOf(id: string): "british" | "french" | "spanish" {
@@ -174,6 +177,7 @@ function coloursAt(
   id: string,
   moment: Moment,
   minute: number,
+  beam: number,
 ): { flags: FlagShow[]; extra: FarFlag[] } {
   const flags = [...moment.flags];
   const extra: FarFlag[] = [];
@@ -182,11 +186,13 @@ function coloursAt(
   const up = coloursUpAt(id);
   if (up === null || minute < up) return { flags, extra };
   const command = COMMAND[id];
+  const ensign = ensignOf(beam);
+  const pendant = pendantOf(beam);
   if (nation === "french") {
     flags.push({
       design: "french-ensign",
       at: { kind: "gaffPeak" },
-      ...FRENCH_ENSIGN,
+      ...ensign,
     });
     // A flag officer's flag, or else the pendant at the main: a flagship
     // wears no pendant (Perrin's rule for the British, taken for all, a
@@ -201,13 +207,13 @@ function coloursAt(
       extra.push({
         design: "french-pendant",
         at: { kind: "masthead", mast: "main" },
-        ...PENDANT,
+        ...pendant,
       });
   } else {
     extra.push({
       design: "spanish-ensign",
       at: { kind: "gaffPeak" },
-      ...SPANISH_ENSIGN,
+      ...ensign,
     });
     if (command)
       extra.push({
@@ -219,7 +225,7 @@ function coloursAt(
       extra.push({
         design: "spanish-pendant",
         at: { kind: "masthead", mast: "main" },
-        ...PENDANT,
+        ...pendant,
       });
   }
   return { flags, extra };
@@ -230,7 +236,7 @@ export function farStateAt(id: string, minute: number): FarState | null {
   const look = shipLook(id);
   if (!look) return null;
   const sails = sailsAt(id, look.moments.approach, minute);
-  const { flags, extra } = coloursAt(id, sails, minute);
+  const { flags, extra } = coloursAt(id, sails, minute, look.type.form.beam);
   return {
     moment: { ...sails, id: `${sails.id}-at-${Math.round(minute)}`, flags },
     extra,

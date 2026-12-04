@@ -394,13 +394,20 @@ void main() {
   c *= 1.0 + rich * 0.085 * lit * seenA * (1.0 - high) * (1.0 - endOn);
 
   // The crests' lines: the swell's long backs only.
+  float alongA = abs(dot(vec2(-runA.y, runA.x), normalize(V.xz)));
+  float steepA = down * alongA / sqrt(max(1.0 - alongA * alongA, 1e-4));
   vec2 lA = crestLines(cA, hA, runA, ${f(A.amp)}, 6.0, ${f(A.k / 3.1)},
     vec2(0.04, 0.4), footA, p, toCam, px, high) * seenA
     * (1.0 - 0.6 * smoothstep(500.0, 3000.0, dist))
     // Seen end on, a far crest's least bend is drawn out into a hook: the
     // line goes before that (sooner from a height, where the strokes bow).
     * (1.0 - smoothstep(mix(28.0, 8.0, high), mix(70.0, 16.0, high),
-      abs(dot(vec2(-runA.y, runA.x), normalize(V.xz))) / down));
+      abs(dot(vec2(-runA.y, runA.x), normalize(V.xz))) / down))
+    // And near the eye a crest that runs at it stands steep in the frame, a
+    // scratch or a rope lying on the water, not a wave: a line is drawn
+    // only while it lies across the frame (its slope there is the eye's
+    // look down times the cotangent of its angle to the eye's line).
+    * (1.0 - smoothstep(mix(0.3, 0.03, high), mix(0.8, 0.1, high), steepA));
   vec3 light = toLinear(vec3(0.84, 0.92, 0.95));
   c = mix(c, mix(c, light, 0.12), edgeInner * 0.55);
   c = mix(c, mix(c, light, 0.27), edgeCrest * 0.75);

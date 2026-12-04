@@ -1,3 +1,4 @@
+import { Movements } from "@/scenes/03-fleets/movements";
 import {
   CHRONO_MINUTES,
   CHRONO_SHIPS,
@@ -114,9 +115,10 @@ export interface ShipAt {
  * Her head where the model gives only a track (`chrono-table.ts`).
  *
  * The allied line lay to with its heads to the northward, rolling on the
- * beam swell (history-notes, "The other ships"): its ships head 355° (the
- * Bucentaure 350°, the model's own hull for her), whatever their slow
- * drift, a licence. The British ships head along their tracks; the Royal
+ * beam swell (history-notes, "The other ships"): its ships keep the heads
+ * scene 3's last frame gives them, whatever their slow drift (the
+ * Bucentaure's 350° is the model's own hull for her). The British ships
+ * keep scene 3's heads to 12.00, then head along their tracks; the Royal
  * Sovereign, once through the line under the Santa Ana's stern at 12.20,
  * comes up alongside her to leeward and lies on her head by 12.28.
  */
@@ -126,12 +128,35 @@ function headOf(
   track: number,
   minute: number,
 ): number {
-  if (side === "allied") return id === "bucentaure" ? 350 : 355;
+  const join = joinHeads().get(id);
+  if (side === "allied") return join ?? 355;
   if (id === "royal-sovereign" && minute > 40) {
     const k = Math.min(1, (minute - 40) / 8);
     return lerpDeg(track, 5, k * k * (3 - 2 * k));
   }
-  return track;
+  if (join === undefined) return track;
+  // To 12.00 her hull as scene 3's last frame has it (the model's track
+  // then carries the join's crab, 15° off her hull); from 12.00 to 12.05
+  // eased onto her track, which from then on is her hull's line.
+  const k = Math.min(1, Math.max(0, (minute - 20) / 5));
+  return lerpDeg(join, track, k * k * (3 - 2 * k));
+}
+
+let JOIN: Map<string, number> | null = null;
+
+/**
+ * Every ship's head in scene 3's last frame, 11.40 (`03-fleets/movements.ts`
+ * at its paths' end): scene 4's first frame is that frame, to the bit. The
+ * allied line lies to and keeps them (its crescent: the van about 332° to
+ * 346°, the centre 350° to 356°, the rear 001° to 010°).
+ */
+function joinHeads(): Map<string, number> {
+  if (JOIN) return JOIN;
+  const m = new Movements();
+  const p = m.places();
+  m.at(11 + 40 / 60, p);
+  JOIN = new Map(m.ids.map((id, i) => [id, p.heading[i]]));
+  return JOIN;
 }
 
 /**

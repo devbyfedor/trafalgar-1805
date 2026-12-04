@@ -9,6 +9,7 @@ import { bearingDir, shipYaw } from "../space";
 import { VICTORY_TYPE } from "../victory";
 import {
   driftBetween,
+  rippleSeconds,
   SHOTS,
   type Shot,
   SMOKE_TOWARD,
@@ -254,7 +255,7 @@ export function buildSmokePlan(): SmokePlan {
       const fromBow = shot.seed % 2 === 0;
       // A British ship's broadside ran along her side in a few seconds; an
       // allied ship's, rolling on the beam swell, more raggedly.
-      const ripple = ship.british ? 3.5 : 6;
+      const ripple = rippleSeconds(ship.british);
       for (const port of ports) {
         if (rng() > share) continue;
         const t = (port.x - x0) / Math.max(1, x1 - x0);

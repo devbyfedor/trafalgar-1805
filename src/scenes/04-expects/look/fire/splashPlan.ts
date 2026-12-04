@@ -6,6 +6,7 @@ import {
   carried,
   flightMinutes,
   RANGING,
+  rippleSeconds,
   SHOTS,
   type Shot,
 } from "./schedule";
@@ -73,11 +74,12 @@ export interface SplashEvent {
 export const SPLASH_LIFE = 48;
 
 /**
- * A full broadside's ripple, seconds, from its first gun to its last (a
- * liberty, to be one with the smoke's): a broadside of a part of the guns
- * takes that part of it.
+ * A full broadside's ripple, seconds, from its first gun to its last, one
+ * with the smoke's (`schedule.ts`, `rippleSeconds`; every broadside at the
+ * Victory is an allied ship's): a broadside of a part of the guns takes
+ * that part of it.
  */
-export const RIPPLE = 4;
+export const RIPPLE = rippleSeconds(false);
 
 /** Half her length at the waterline and half her breadth, m, and the clear water kept about her. */
 const HER = { halfLength: 29, halfBeam: 8, clear: 11 } as const;

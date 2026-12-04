@@ -480,6 +480,17 @@ export const AT_VICTORY: readonly Shot[] = SHOTS.filter(
 );
 
 /**
+ * A full broadside's ripple, seconds, from its first gun to its last: a
+ * British ship's ran along her side in a few seconds; an allied ship's,
+ * rolling on the beam swell, more raggedly (a liberty). The smoke's jets
+ * and the shot's splashes both keep it, so each puff and its splash belong
+ * together.
+ */
+export function rippleSeconds(british: boolean): number {
+  return british ? 3.5 : 6;
+}
+
+/**
  * A round shot's flight, minutes: about 450 m/s over the water at these
  * ranges (a heavy gun's shot leaves at some 480 m/s and slows), so a shot
  * from 0.75 nm falls about three seconds after its smoke.

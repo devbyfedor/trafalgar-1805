@@ -210,14 +210,18 @@ void main() {
   // tone, the shaded body (depth 1: in the light or out of it). Smoke is
   // not a solid: the sun it takes is scattered through it, so its shade
   // keeps a share of the sun's light and is a grey, never a hole.
+  // (The lead, session 88: with the shade at 0.3 of the sun the near
+  // banks' shaded lobes were dark grey balls with pale caps and read as
+  // boulders; powder smoke under a high sun is pale all through, its
+  // shade a light warm grey.)
   float sun = mix(0.3 + 0.7 * edge(0.12, d),
-    0.3 + 0.22 * edge(-0.15, d) + 0.48 * edge(0.34, d), rich);
+    0.52 + 0.2 * edge(-0.15, d) + 0.28 * edge(0.34, d), rich);
   float up = n.y;
   // The sky's light from above; beneath, the underside a step darker, lit
   // a little by the sea.
   float sky = mix(0.7, 0.5 + 0.18 * edge(-0.3, up) + 0.14 * edge(0.4, up), rich);
   float sea = mix(0.2, 0.16 * edge(0.35, -up), rich);
-  float below = mix(1.0, 1.0 - 0.18 * edge(0.5, -up), rich);
+  float below = mix(1.0, 1.0 - 0.12 * edge(0.5, -up), rich);
   vec3 light = (uSunCol * (uStrength.x * sun) + uSkyCol * (uStrength.y * sky) +
     uSeaCol * (uStrength.z * sea) + vec3(uStrength.w)) * below;
   // Black powder's smoke: a white a little warm, never brown, never black.

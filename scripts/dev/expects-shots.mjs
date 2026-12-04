@@ -46,6 +46,21 @@ const SETS = {
     "side-1240-low": "at=12.40&frame=side&eye=low",
     "bow-1250-low": "at=12.50&frame=bow&eye=low",
     "end-1255-low": "at=12.55&frame=end&eye=low",
+    // A2 part 2b: the fire's samples (the smoke, the shot's splashes, her
+    // damage), each at its own minute; the frames above show it too from
+    // 12.05 on.
+    "fire-1220-shot-short": "at=12.20.14&frame=side&eye=low",
+    "fire-1220-sovereign-breaks": "at=12.20.30&frame=sovereign&eye=low",
+    "fire-1221-shot-alongside": "at=12.21.04.2&frame=side&eye=low",
+    "fire-1224-hole-high": "at=12.24&frame=quarter&dist=95&eye=high",
+    "fire-1230-broadsides-high": "at=12.30.06&frame=side&eye=high",
+    "fire-1234-studding-sail": "at=12.34.25&frame=side&eye=low",
+    "fire-1242-topmast-falls": "at=12.42.02&frame=side&dist=110&eye=low",
+    "fire-1243-her-gun-larboard":
+      "at=12.43.00.15&frame=side&bearing=-50&dist=110&eye=low",
+    "fire-1250-line-smoke": "at=12.50&frame=quarter&eye=low",
+    "fire-1251-broadside-near":
+      "at=12.51.34&frame=side&bearing=125&dist=280&eye=low",
     "compare-scene-1": "view=compare&depth=2",
   },
 };

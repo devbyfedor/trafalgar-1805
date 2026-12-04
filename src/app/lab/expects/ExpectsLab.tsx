@@ -150,6 +150,64 @@ const LINKS: {
     ],
   },
   {
+    // The fire's samples (A2 part 2b): each its own minute, frame and eye.
+    row: "fire",
+    links: [
+      {
+        label: "12.20.14, a shot falls short",
+        set: { at: "12.20.14", frame: "side", eye: "low" },
+      },
+      {
+        label: "12.20.30, the Royal Sovereign breaks the line",
+        set: { at: "12.20.30", frame: "sovereign", eye: "low" },
+      },
+      {
+        label: "12.21.04, a shot alongside",
+        set: { at: "12.21.04.2", frame: "side", eye: "low" },
+      },
+      {
+        label: "12.24, the hole in her main topgallant sail",
+        set: { at: "12.24", frame: "quarter", dist: "95", eye: "high" },
+      },
+      {
+        label: "12.30, the broadsides open on her",
+        set: { at: "12.30.06", frame: "side", eye: "high" },
+      },
+      {
+        label: "12.34, a studding sail shot away",
+        set: { at: "12.34.25", frame: "side", eye: "low" },
+      },
+      {
+        label: "12.42, her mizzen topmast falls",
+        set: { at: "12.42.02", frame: "side", dist: "110", eye: "low" },
+      },
+      {
+        label: "12.43, her first gun, from her larboard bow",
+        set: {
+          at: "12.43.00.15",
+          frame: "side",
+          bearing: "-50",
+          dist: "110",
+          eye: "low",
+        },
+      },
+      {
+        label: "12.50, the line's smoke",
+        set: { at: "12.50", frame: "quarter", eye: "low" },
+      },
+      {
+        label: "12.51, a broadside near",
+        set: {
+          at: "12.51.34",
+          frame: "side",
+          bearing: "125",
+          dist: "280",
+          eye: "low",
+        },
+      },
+    ],
+  },
+  {
     row: "eye",
     links: [
       { label: "low, 3 m", set: { eye: "low" } },
@@ -168,6 +226,11 @@ const LINKS: {
     links: [
       { label: "beside scene 1's Victory", set: { view: "compare" } },
       { label: "the eye goes round her", set: { orbit: "90" } },
+      {
+        label: "the fire plays on from here (40 s, forward and back)",
+        set: { play: "4", span: "40" },
+      },
+      { label: "the fire held", set: { play: null, span: null } },
       { label: "no figures", set: { panel: "off" } },
     ],
   },
@@ -192,7 +255,8 @@ function address(
   set: Record<string, string | null>,
 ): string {
   const q = new URLSearchParams(search);
-  if (row === "frame") for (const k of FRAME_KEYS) q.delete(k);
+  if (row === "frame" || row === "fire")
+    for (const k of FRAME_KEYS) q.delete(k);
   if (row !== "more") q.delete("view");
   for (const [k, v] of Object.entries(set)) {
     if (v === null) q.delete(k);

@@ -20,25 +20,28 @@ import type { NoonLight } from "./paint";
 
 /**
  * The worker's request for a far ship of the chronology at a minute, seen
- * from `eye` at `pxPerM` canvas px a metre (A2 part 2a: her own sails and
- * colours at the minute; for now her fleet's approach moment).
+ * from `eye` at `pxPerM` canvas px a metre (A2 part 2a): her own sails and
+ * colours at the minute (`farMoments.ts`), drawn in the minute's light.
  */
 export function farRequest(
   ship: ShipAt,
-  _minute: number,
+  minute: number,
   eye: V3,
   pxPerM: number,
   light: NoonLight,
 ): Omit<DrawnRequest, "job"> {
-  return requestFor(
-    ship.id,
-    "approach",
-    [ship.x, 0, ship.z],
-    ship.heading,
-    eye,
-    pxPerM,
-    light,
-  );
+  return {
+    ...requestFor(
+      ship.id,
+      "approach",
+      [ship.x, 0, ship.z],
+      ship.heading,
+      eye,
+      pxPerM,
+      light,
+    ),
+    minute,
+  };
 }
 
 export interface FarShip {

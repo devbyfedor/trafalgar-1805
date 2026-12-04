@@ -350,7 +350,9 @@ void main() {
   float below = env * (0.2 + 0.8 * min(1.0, under + 0.3 * lump)) -
     0.6 * torn * (1.0 - rag) - 0.1 * env * (1.0 - lump);
   float top = mix(body, 0.5 + 0.5 * body, inAir);
-  float bot = mix(lift * (0.15 + 1.5 * arch * (0.4 + 0.6 * rf)),
+  // (Its tongues end at heights of their own, not in a row of points.)
+  float reach = 0.5 + 0.5 * sin(0.7 * u + seed * 3.3);
+  float bot = mix(lift * (0.12 + 0.7 * reach * reach + 1.5 * arch * (0.4 + 0.6 * rf)),
     0.5 - 0.5 * mix(below, body, jetK), inAir);
   float d = max(yn - top, bot - yn);
   float px = fwidth(yn);
@@ -387,7 +389,7 @@ void main() {
   float toneFar = 1.0 + cut(0.0, litF, 4.5 * px / spanF);
   // The nearer roll: its foot in shade, its flank a half tone, its crest
   // in the sun (against the sun the shade climbs it).
-  float shadeTop = mix(0.85, 0.5, lit) + 0.25 * bs;
+  float shadeTop = mix(0.72, 0.4, lit) + 0.25 * bs;
   float halfTop = mix(1.25, 0.72, lit) + 0.25 * lump;
   float mostNear = 3.0 * px / max(fold - refBot, 1e-3);
   // Its crest's light, as the far roll's, on the sunward flank of its own

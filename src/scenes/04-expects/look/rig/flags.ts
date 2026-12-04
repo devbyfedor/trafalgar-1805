@@ -378,7 +378,7 @@ export function buildFlags(r: Rig): void {
       const truck = v3(m.lay.topgallantAt(m.spec.truckY - 0.2));
       const royal = m.yards.some((y) => y.spec.id === "royal" && y.state.set);
       // Its halyard, led aft and to leeward down to the deck.
-      const x = m.spec.x - 14;
+      const x = m.spec.x - 22;
       const deck: V3 = [x, r.hull.rail(x) + 0.2, r.lee * r.hull.hb(x, 9) * 0.9];
       const top = lerp3(truck, deck, 0.004);
       const down = norm([deck[0] - top[0], deck[1] - top[1], deck[2] - top[2]]);

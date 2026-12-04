@@ -125,25 +125,52 @@ function skin(k: Kit, side: Side): void {
   // Verdigris where the copper meets the sea.
   push(flat(0.08), mixColour(P.copper, spec.paint.copperShade, 0.7), 1);
   push(flat(hull.copperAbove), P.copper, 1);
-  const banded = spec.gunDecks
-    .filter((d) => d.band)
-    .sort((a, b) => a.sill.y - b.sill.y);
-  for (const deck of banded) {
-    const band = deck.band;
-    if (!band) continue;
-    const taper = band.taper ?? 0;
-    const lower: SheerLine = {
-      y: deck.sill.y - band.below,
-      riseAft: deck.sill.riseAft + taper,
-      riseFwd: deck.sill.riseFwd + taper,
-    };
-    const upper = offsetLine(deck.sill, deck.port.height + band.above);
-    push(on(lower), spec.paint.wale, 2);
-    push(on(offsetLine(upper, -0.08)), P.band, 2);
-    // The strake above stands proud: a thin shadow under it.
-    push(on(upper), mixColour(P.band, "#000000", 0.18), 1);
+  // The paint's kinds (scene 3's, `03-fleets/look/paints.ts`): a band
+  // along each tier of ports (the British "a la Nelson", Badcock's "double
+  // yellow sides"); one broad streak over the upper tier, along the lower
+  // deck's sheer and cut off at the rail ("a broad single red or yellow
+  // streak"); or all black.
+  const noBands = P.bands === "none";
+  const broad = noBands ? null : (P.broadBand ?? null);
+  if (broad) {
+    const low = spec.gunDecks[0];
+    const rise = low
+      ? { riseAft: low.sill.riseAft, riseFwd: low.sill.riseFwd }
+      : { riseAft: 1.5, riseFwd: 1.7 };
+    const below: Line = (x) =>
+      Math.min(sheerY({ y: broad.y0, ...rise }, hull.sheer, x), k.base(x));
+    const top: Line = (x) =>
+      Math.min(sheerY({ y: broad.y1, ...rise }, hull.sheer, x), k.base(x));
+    push(below, P.hull, 2);
+    const cut = (x: number) => top(x) >= k.base(x) - 0.01;
+    if (cut(27)) push(top, P.band, 3);
+    else {
+      push((x) => Math.max(below(x), top(x) - 0.08), P.band, 3);
+      // The strake above stands proud: a thin shadow under it.
+      push(top, mixColour(P.band, "#000000", 0.18), 1);
+    }
+  } else if (!noBands) {
+    const banded = spec.gunDecks
+      .filter((d) => d.band)
+      .sort((a, b) => a.sill.y - b.sill.y);
+    for (const deck of banded) {
+      const band = deck.band;
+      if (!band) continue;
+      const taper = band.taper ?? 0;
+      const lower: SheerLine = {
+        y: deck.sill.y - band.below,
+        riseAft: deck.sill.riseAft + taper,
+        riseFwd: deck.sill.riseFwd + taper,
+      };
+      const upper = offsetLine(deck.sill, deck.port.height + band.above);
+      push(on(lower), spec.paint.wale, 2);
+      push(on(offsetLine(upper, -0.08)), P.band, 2);
+      // The strake above stands proud: a thin shadow under it.
+      push(on(upper), mixColour(P.band, "#000000", 0.18), 1);
+    }
   }
-  push(k.base, P.hull, 4);
+  const last = lines[lines.length - 1];
+  if (k.base(27) - last(27) > 0.02) push(k.base, P.hull, 4);
   const R = colours.length;
 
   // From the stern to the beakhead bulkhead.
@@ -270,12 +297,41 @@ function bulwarks(k: Kit, side: Side): void {
 const PORT_DARK = "#120f0e";
 const GUN = "#1b1918";
 
+/**
+ * A closed lid's colour by the paint (scene 3's rules, `03-fleets/look/
+ * hull.ts`): red where the type's red lids are (the Spanish tiers a source
+ * shows so); in a band of the "chequer" style the lid keeps the hull's dark
+ * (the British and Badcock's "double" sides), in a "plain" band (a broad
+ * streak, red bands) the band's own colour; off any band, the dark lid.
+ */
+function lidColour(k: Kit, deck: GunDeckSpec, cx: number, mid: number): Colour {
+  const P = k.type.paint;
+  if (P.redLids?.includes(deck.id)) return P.lidRed ?? "#93533c";
+  if (P.bandStyle !== "plain" || P.bands === "none") return P.portLid;
+  const broad = P.broadBand;
+  if (broad) {
+    const low = k.spec.gunDecks[0];
+    const rise = low
+      ? { riseAft: low.sill.riseAft, riseFwd: low.sill.riseFwd }
+      : { riseAft: 1.5, riseFwd: 1.7 };
+    const sheer = k.spec.hull.sheer;
+    const y0 = sheerY({ y: broad.y0, ...rise }, sheer, cx);
+    const y1 = sheerY({ y: broad.y1, ...rise }, sheer, cx);
+    return mid > y0 && mid < y1 ? P.band : P.portLid;
+  }
+  return deck.band ? P.band : P.portLid;
+}
+
 function ports(k: Kit, side: Side): void {
   const { spec, parts } = k;
   const sheer = spec.hull.sheer;
-  const P = k.type.paint;
   const lining = mixColour(spec.paint.portLining, PORT_DARK, 0.15);
   const hi = "#5d5650";
+  // Her lids open on the side toward the enemy once she fires (the
+  // moment's `portsOpen`, on the side the build names, or both).
+  const allOpen =
+    k.state.moment.portsOpen &&
+    (k.build.openSide === undefined || k.build.openSide === side);
   for (const deck of spec.gunDecks) {
     const open = new Set(deck.openPorts ?? []);
     const w = deck.port.width;
@@ -304,7 +360,7 @@ function ports(k: Kit, side: Side): void {
           colour,
         );
       };
-      if (open.has(i)) {
+      if (open.has(i) || allOpen) {
         piece(-1, 1, 0, 1, 0.04, PORT_DARK);
         // The red lining: a frame inside the opening.
         const q = 0.16;
@@ -340,7 +396,7 @@ function ports(k: Kit, side: Side): void {
         }
         return;
       }
-      piece(-1, 1, 0, 1, 0.06, P.portLid);
+      piece(-1, 1, 0, 1, 0.06, lidColour(k, deck, cx, sill + ph / 2));
       // The lid's highlight along its top, and its two hinge straps.
       const ex = 0.1 / w;
       const ey = 0.05 / ph;
@@ -365,7 +421,12 @@ function ports(k: Kit, side: Side): void {
       const bh = ph * 0.8;
       const at = (u: number, v: number, out: number): V3 =>
         k.pt(cx + (u * bw) / 2, sill + v * bh, side, out);
-      parts.solid.grid(2, 3, (a, b) => at(a - 1, b / 3, 0.06), P.portLid);
+      parts.solid.grid(
+        2,
+        3,
+        (a, b) => at(a - 1, b / 3, 0.06),
+        k.type.paint.portLid,
+      );
       parts.lines.path(
         [0.06, 0.5, 0.94].map((v) => at(0, v, 0.1)),
         0.045,

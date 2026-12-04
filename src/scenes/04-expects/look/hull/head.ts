@@ -259,7 +259,160 @@ function knee(k: Kit): void {
  * ship, so the group reads from abeam as scene 1 drew it and from ahead as
  * a shield between two figures.
  */
+/**
+ * The figurehead by its kind: the Victory's crowned arms held by two
+ * cupids (her type's own: scene 3's british three-decker is hers), or one
+ * draped figure (scene 3's default, the French ships' and the other British
+ * three-deckers'), or none.
+ */
 function figurehead(k: Kit): void {
+  const kind =
+    k.build.figure?.kind ??
+    k.type.figure?.kind ??
+    (k.type.id === "british-three-decker" ? "arms" : "figure");
+  if (kind === "none") return;
+  if (kind === "arms") arms(k);
+  else draped(k);
+}
+
+/** Scene 3's draped figure (`03-fleets/look/figure.ts`, DRAPED), by height share t: forward and aft of its axis, and half its breadth, in half-widths. */
+const DRAPED_FRONT: readonly P2[] = [
+  [0, 0.8],
+  [0.15, 0.95],
+  [0.35, 0.82],
+  [0.5, 0.76],
+  [0.6, 1.08],
+  [0.68, 1.02],
+  [0.75, 0.9],
+  [0.8, 0.66],
+  [0.86, 0.46],
+];
+const DRAPED_BACK: readonly P2[] = [
+  [0, -1.02],
+  [0.12, -1.12],
+  [0.32, -0.95],
+  [0.52, -0.72],
+  [0.66, -0.78],
+  [0.75, -0.82],
+  [0.8, -0.6],
+  [0.86, -0.42],
+];
+const DRAPED_SYM: readonly P2[] = [
+  [0, 0.92],
+  [0.1, 1],
+  [0.32, 0.9],
+  [0.52, 0.74],
+  [0.66, 0.84],
+  [0.75, 0.92],
+  [0.8, 0.64],
+  [0.86, 0.42],
+];
+
+function contour(c: readonly P2[], t: number): number {
+  for (let i = 1; i < c.length; i++) {
+    const [t1, w1] = c[i];
+    if (t <= t1) {
+      const [t0, w0] = c[i - 1];
+      return w0 + ((w1 - w0) * (t - t0)) / Math.max(1e-6, t1 - t0);
+    }
+  }
+  return c[c.length - 1][1];
+}
+
+/**
+ * One draped figure, carved and painted pale: a body of rings about an axis
+ * leaning out about 22° with the head (scene 3's), its outline scene 3's
+ * from abeam and from ahead, a round head, an arm reaching forward, a
+ * small scroll under its foot.
+ */
+function draped(k: Kit): void {
+  const { spec, parts } = k;
+  const head = spec.details.head;
+  const [fx, fy] = figBase(k);
+  const H = Math.max(1.6, head.figureheadTop - head.figureheadBase);
+  const hw = H * 0.17;
+  const colour = k.type.paint.figurehead;
+  const axis = unit3([0.4, 1, 0]);
+  const fwd = unit3([1, -0.4, 0]);
+  const foot: V3 = [fx + 0.2, fy, 0];
+  const ring = (t: number, s: number): V3 => {
+    const f = contour(DRAPED_FRONT, t);
+    const b = contour(DRAPED_BACK, t);
+    const w = contour(DRAPED_SYM, t);
+    const mid = ((f + b) / 2) * hw;
+    const half = ((f - b) / 2) * hw;
+    const a = s * Math.PI * 2;
+    return add(
+      add(foot, mul(axis, t * H)),
+      add(mul(fwd, mid + Math.cos(a) * half), [0, 0, Math.sin(a) * w * hw]),
+    );
+  };
+  const rows = 10;
+  const cols = 10;
+  const top = 0.86;
+  parts.solid.grid(
+    cols,
+    rows,
+    (i, j) => ring((top * j) / rows, i / cols),
+    colour,
+  );
+  // The crown of the body closed, and the head over it.
+  const cap: V3[] = [];
+  for (let i = 0; i < cols; i++) cap.push(ring(top, i / cols));
+  parts.solid.face(cap, colour, { normal: axis });
+  const hc = add(add(foot, mul(axis, 0.91 * H)), mul(fwd, 0.22 * hw));
+  const hr = 0.08 * H;
+  for (let j = 0; j < 4; j++) {
+    const a0 = (j / 4) * Math.PI - Math.PI / 2;
+    const a1 = ((j + 1) / 4) * Math.PI - Math.PI / 2;
+    parts.solid.tube(
+      add(hc, mul(axis, Math.sin(a0) * hr)),
+      add(hc, mul(axis, Math.sin(a1) * hr)),
+      Math.cos(a0) * hr + 0.01,
+      Math.cos(a1) * hr + 0.01,
+      colour,
+      8,
+      j === 3,
+    );
+  }
+  // An arm reaching forward from the shoulder.
+  for (const z of [-1, 1]) {
+    const sh = add(add(foot, mul(axis, 0.76 * H)), [0, 0, z * 0.55 * hw]);
+    const hand = add(
+      add(sh, mul(fwd, 1.5 * hw)),
+      add(mul(axis, 0.05 * H), [0, 0, z * 0.2 * hw]),
+    );
+    parts.solid.tube(sh, hand, 0.06 * H, 0.04 * H, colour, 6, true);
+  }
+  // The scroll under its foot.
+  const [x0, y0] = [fx - 0.5, fy - 0.15];
+  slab(
+    parts.solid,
+    [
+      ...cubicPts(
+        [x0, y0 + 0.1],
+        [x0 + 0.4, y0 - 0.12],
+        [x0 + 0.9, y0 - 0.08],
+        [x0 + 1.15, y0 + 0.12],
+        6,
+      ),
+      ...quadPts(
+        [x0 + 1.15, y0 + 0.12],
+        [x0 + 1.2, y0 + 0.26],
+        [x0 + 1.0, y0 + 0.3],
+        3,
+        true,
+      ),
+      [x0 + 0.1, y0 + 0.32],
+    ],
+    -0.3,
+    0.3,
+    k.type.paint.sternTrim,
+  );
+}
+
+/** The Victory's: the crowned arms held by two cupids (her research's figurehead of 1801–03). */
+function arms(k: Kit): void {
   const { spec, parts } = k;
   const head = spec.details.head;
   const paint = spec.paint;

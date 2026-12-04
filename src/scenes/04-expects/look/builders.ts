@@ -629,14 +629,43 @@ export interface ShipParts {
   mapped: MeshBuilder;
   atlas: AtlasBuilder;
   lines: LineBuilder;
+  /** What this ship's build is asked for beyond her type and state (`ship.ts`). */
+  build: BuildOptions;
 }
 
-export function makeParts(): ShipParts {
+/**
+ * What a ship's build is asked for beyond her type and her state (A2 part
+ * 2a, the near ships): scene 3's types carry their type's name and figure,
+ * and the Victory and the Téméraire share one type.
+ */
+export interface BuildOptions {
+  /** Her own name on her counter; none: her type's spec's (the Victory's own for her type). */
+  name?: string;
+  /**
+   * Her own figurehead; none: her type's, and for the British three-decker,
+   * the Victory's type, her crowned arms held by two cupids.
+   */
+  figure?: { kind?: "figure" | "group" | "lion" | "arms" | "billet" | "none" };
+  /**
+   * With her moment's ports open, the side whose lids are open and guns run
+   * out (1 starboard, -1 larboard): the side toward the enemy. None: both.
+   */
+  openSide?: 1 | -1;
+  /**
+   * "light": a cheaper build for a ship far enough off that her small parts
+   * do not show (beyond about 150 m from the eye): no strakes, ratlines,
+   * reef points or seams' second face, coarser grids. "full" by default.
+   */
+  detail?: "full" | "light";
+}
+
+export function makeParts(build: BuildOptions = {}): ShipParts {
   return {
     solid: new MeshBuilder(),
     cloth: new MeshBuilder(),
     mapped: new MeshBuilder(),
     atlas: new AtlasBuilder(1024),
     lines: new LineBuilder(),
+    build,
   };
 }

@@ -109,7 +109,9 @@ function waist(k: Kit): void {
   const W = lv.find((L) => L.id === "waist");
   const Q = lv.find((L) => L.id === "quarterdeck");
   const F = lv.find((L) => L.id === "forecastle");
-  if (!W || !Q || !F) return;
+  // A ship whose quarterdeck meets her forecastle (scene 3's Rayo) has no
+  // open waist and no gangways.
+  if (!W || !Q || !F || W.b - W.a < 0.5) return;
   const ya = deckOf(k, Q)(W.a);
   const yb = deckOf(k, F)(W.b);
   const y = (x: number): number => lerp(ya, yb, (x - W.a) / (W.b - W.a));

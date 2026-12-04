@@ -158,14 +158,18 @@ function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
     bands.push({ v: (d.reefs * d.reefStep + 1) / 2, h: bandH, mix: 0.38 });
   const vs: number[] = [];
   // No cell taller than about 0.6 m, so the tone's steps and the cast
-  // shadows run clean across the cloths.
+  // shadows run clean across the cloths (a ship built light, far off:
+  // 1.2 m, and her reef points left out).
+  const light = r.parts.build.detail === "light";
   const span = Math.max(
     len(sub(sheet.at(0, 0), sheet.at(0, 1))),
     len(sub(sheet.at(0.5, 0), sheet.at(0.5, 1))),
     len(sub(sheet.at(1, 0), sheet.at(1, 1))),
   );
-  const rows = Math.max(d.rows, Math.ceil(span / ROW));
-  const along = Math.max(5, Math.ceil(rows / 2));
+  const rows = light
+    ? Math.max(Math.ceil(d.rows / 2), Math.ceil(span / (ROW * 2)))
+    : Math.max(d.rows, Math.ceil(span / ROW));
+  const along = Math.max(light ? 3 : 5, Math.ceil(rows / 2));
   for (let j = 0; j <= rows; j++) {
     const v = j / rows;
     if (bands.every((b) => Math.abs(v - b.v) > b.h * 1.6)) vs.push(v);
@@ -211,7 +215,7 @@ function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
   // The reef points: a row of short ends hanging under each band.
   const hang = 0.62 / sheet.height;
   for (const b of bands) {
-    if (b.mix < 0.45) continue;
+    if (b.mix < 0.45 || light) continue;
     for (let c = 0; c < d.cloths; c++) {
       const u = (c + 0.5) / d.cloths;
       drawn(
@@ -340,10 +344,23 @@ export function squarePlace(
         : m.spec.crosstreesY + 0.3 - F0[1];
     roach = Math.max(roach, clear);
   }
-  const nAvg = norm(below && !isCourse ? add(y.n, below.n) : y.n);
-  const belly = BELLY[y.spec.id] ?? 0.055;
+  const fore = norm(below && !isCourse ? add(y.n, below.n) : y.n);
+  // Aback (lying to): the wind on its fore face presses it back against
+  // the mast, a shallower belly aft. Shivering: set but lifting, its belly
+  // lost, the cloth astir.
+  const aback = !!y.state.aback;
+  const shiver = !aback && !!y.state.shiver;
+  const nAvg = aback ? mul(fore, -1) : fore;
+  const belly = (BELLY[y.spec.id] ?? 0.055) * (aback ? 0.5 : shiver ? 0.16 : 1);
   return {
-    sheet: sheetOf([H0, H1], [F0, F1], nAvg, belly, roach, 0.011),
+    sheet: sheetOf(
+      [H0, H1],
+      [F0, F1],
+      nAvg,
+      belly,
+      roach,
+      shiver ? 0.028 : 0.011,
+    ),
     head: [H0, H1],
     foot: [F0, F1],
     cloths: Math.max(4, Math.round((hh * 2) / CLOTH)),

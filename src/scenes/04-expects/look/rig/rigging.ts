@@ -77,12 +77,19 @@ function shrouds(r: Rig, m: MastPlace): void {
       0.08,
       rope,
     );
-    for (let y = poleY + step; y < hounds[1] - 1.1; y += step)
+    // A ship built light, far off, has half her ratlines (a tone at her
+    // size), and none on the topmast shrouds.
+    const light = r.parts.build.detail === "light";
+    for (
+      let y = poleY + step;
+      y < hounds[1] - 1.1;
+      y += light ? step * 2 : step
+    )
       lines.path(
         lowers.map((f) => at(f, y)),
         RATLINE,
         r.paint.running,
-        0.7,
+        light ? 0.8 : 0.7,
       );
     // The futtock shrouds, from the top's rim in to the lower shrouds.
     const tops: V3[] = [];
@@ -106,7 +113,7 @@ function shrouds(r: Rig, m: MastPlace): void {
     const tmHead = m.lay.topmastAt(spec.crosstreesY - 0.35);
     const th: V3 = [tmHead[0] - 0.1, tmHead[1], side * (dT * 0.5 + 0.05)];
     for (const t of tops) lines.seg(t, th, LIGHT + 0.015, rope);
-    for (let y = spec.topY + 1.2; y < th[1] - 1.4; y += step)
+    for (let y = spec.topY + 1.2; !light && y < th[1] - 1.4; y += step)
       lines.path(
         tops.map((t) => lerp3(t, th, (y - t[1]) / (th[1] - t[1]))),
         RATLINE,

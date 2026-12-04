@@ -84,7 +84,10 @@ function boat(k: Kit, b: Boat): void {
 
 export function buildBoats(k: Kit): void {
   boomBoats(k);
-  seaBoats(k);
+  // The quarter davits by the poop are the British ships' (the Victory's
+  // own, and the Téméraire's on her type); an allied ship's boats lie on
+  // her booms in the waist.
+  if (k.type.id.startsWith("british")) seaBoats(k);
 }
 
 /** The boats on the booms: the launch amidships, a boat on either hand. */

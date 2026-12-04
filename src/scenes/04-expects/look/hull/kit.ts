@@ -4,7 +4,7 @@ import { forkRng } from "@/lib/random";
 import { HullModel } from "@/scenes/03-fleets/look/form";
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import type { LookType } from "@/scenes/03-fleets/look/types";
-import type { Colour, MeshBuilder, ShipParts } from "../builders";
+import type { BuildOptions, Colour, MeshBuilder, ShipParts } from "../builders";
 import type { VictoryState } from "../victory";
 
 /**
@@ -68,6 +68,10 @@ export interface Kit {
    */
   channelY: (y: number, x: number) => number;
   rng: (part: string) => () => number;
+  /** What the build is asked for beyond the type and state (`builders.ts`). */
+  build: BuildOptions;
+  /** The cheaper build of a ship far off (`BuildOptions.detail`). */
+  light: boolean;
 }
 
 export function makeKit(
@@ -103,6 +107,8 @@ export function makeKit(
     inner: (x, y) => Math.max(0.4, hb(x, y) - WALL),
     channelY: (y, x) => channelLevel(spec, y, x),
     rng: (part) => forkRng(spec.seed, `expects-hull-${part}`),
+    build: parts.build,
+    light: parts.build.detail === "light",
   };
 }
 

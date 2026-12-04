@@ -283,15 +283,15 @@ void main() {
   float thick = max(top - bot, 1e-3);
   float bs = bil(w1 + 0.16 * vC.y);
   float roll = bil(1.25 * w1 + seed * 4.1 + 0.5);
-  float fold = mix(bot + thick * (0.36 + 0.18 * roll),
+  float fold = mix(bot + thick * (0.42 + 0.18 * roll),
     0.5 + body * (0.3 * roll - 0.2), inAir);
   float inFar = (yn - fold) / max(top - fold, 1e-3);
   float inNear = (yn - bot) / max(fold - bot, 1e-3);
-  float crease = 1.0 - lit * (0.75 + 0.25 * bs);
+  float crease = 1.0 - lit * (0.58 + 0.27 * bs);
   float toneFar = 1.0 + cut(crease, inFar, 3.0 * px / max(top - fold, 1e-3));
   // The nearer roll: its foot in shade, its flank a half tone, its crest
   // in the sun (against the sun the shade climbs it).
-  float shadeTop = mix(0.8, 0.42, lit) + 0.2 * bs;
+  float shadeTop = mix(0.85, 0.56, lit) + 0.2 * bs;
   float halfTop = mix(1.2, 0.62, lit) + 0.2 * lump;
   float mostNear = 3.0 * px / max(fold - bot, 1e-3);
   float toneNear = cut(shadeTop, inNear, mostNear) + cut(halfTop, inNear, mostNear);
@@ -302,9 +302,9 @@ void main() {
   vec3 light = mix(vec3(0.975, 0.935, 0.84), vec3(0.92, 0.865, 0.76), dense);
   vec3 halfTone = mix(vec3(0.82, 0.765, 0.68), vec3(0.67, 0.61, 0.53), dense);
   vec3 shade = mix(vec3(0.64, 0.585, 0.52), vec3(0.44, 0.40, 0.35), dense);
-  // Against the sun the light comes through it: its shade a pale grey,
-  // never the brown of a shore.
-  float through = vD.y * (1.0 - 0.6 * dense);
+  // Far off against the sun the light comes through it: its shade a pale
+  // grey, never the brown of a shore. Near, it keeps its own grey-brown.
+  float through = vD.y * (1.0 - 0.6 * dense) * smoothstep(250.0, 1100.0, vP.z);
   halfTone = mix(halfTone, vec3(0.84, 0.82, 0.78), through);
   shade = mix(shade, vec3(0.73, 0.71, 0.68), through);
   vec3 c = mix(shade, halfTone, clamp(tone, 0.0, 1.0));

@@ -447,7 +447,7 @@ export function buildSmokePlan(): SmokePlan {
       const billows = single ? 2 : lod === 0 && n % 3 === 0 ? 1 : 0;
       for (let k = 0; k < billows; k++) {
         const big =
-          (single ? (lod === 0 ? 1.25 : 1.7) : 0.7 + 1.1 * rng() * rng()) *
+          (single ? (lod === 0 ? 1 : 1.7) : 0.7 + 1.1 * rng() * rng()) *
           far *
           (1 - 0.3 * k);
         const h = (1.9 + rng() * 0.8) * big;
@@ -458,10 +458,12 @@ export function buildSmokePlan(): SmokePlan {
           minute: minute + (0.12 + 0.5 * k) / 60,
           dir,
           jet: reach * (0.9 - 0.3 * k) * (0.85 + rng() * 0.2),
-          rise: 0.6 + rng() * 1.4,
+          // In so light an air it does not rise: it sinks onto the water in
+          // half a minute and lies there.
+          rise: -Math.max(0, p.y - h * (0.8 + rng() * 0.3)),
           len0: 0.3,
-          len: h * (1.25 + rng() * 0.35),
-          stretch: single ? 0.16 : 0.1,
+          len: h * (1.6 + rng() * 0.6),
+          stretch: single ? 0.4 : 0.14,
           life: single ? cloudLife * (0.9 + rng() * 0.2) : 45 + rng() * 45,
           h0: 0.3,
           h,
@@ -470,11 +472,11 @@ export function buildSmokePlan(): SmokePlan {
           off: [(rng() - 0.5) * 1.2, (rng() - 0.3) * 0.8, (rng() - 0.5) * 1.2],
           tJet: 0.45 + 0.25 * k,
           tGrow: 1.5 + rng() * 0.8 + 0.8 * k,
-          tRise: 20,
+          tRise: 14 + rng() * 10,
           kind: MASS,
           axis: windAxis(),
           lean: 0.08 + rng() * 0.15,
-          tail: 0.3 + rng() * 0.4,
+          tail: 0.05 + rng() * 0.2,
         });
       }
     });

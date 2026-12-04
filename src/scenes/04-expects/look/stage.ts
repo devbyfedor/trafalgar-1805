@@ -224,6 +224,8 @@ export class LookStage {
         depthTexture: depth,
         stencilBuffer: false,
         generateMipmaps: false,
+        minFilter: NearestFilter,
+        magFilter: NearestFilter,
       });
       const pass = this.painting.depthPass();
       pass.polygonOffset = true;
@@ -328,7 +330,12 @@ export class LookStage {
     this.renderer.render(this.scene, cam);
     this.renderer.setRenderTarget(null);
     this.scene.overrideMaterial = null;
-    this.painting.setShadow(target.depthTexture, this.sunMatrix, SHADOW_SIZE);
+    this.painting.setShadow(
+      target.depthTexture,
+      target.texture,
+      this.sunMatrix,
+      SHADOW_SIZE,
+    );
   }
 
   private get worker(): DrawnPainter {

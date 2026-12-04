@@ -105,6 +105,7 @@ export class MeshBuilder {
   private uvs: number[] = [];
   private idx: number[] = [];
   private n = 0;
+  private pieces = 0;
 
   get vertices(): number {
     return this.n;
@@ -206,6 +207,13 @@ export class MeshBuilder {
     }
     const colourOf = (i: number, j: number): Colour =>
       typeof colour === "function" ? colour(i, j) : colour;
+    // A cloth without a drawing on it is one piece, numbered in its uv
+    // (1 to 250): the painting keeps a sail from casting its shadow on
+    // itself by it (`paint.ts`, the cast shadows).
+    const piece: readonly [number, number] | undefined =
+      o.kind === Kind.Cloth && !o.uv && !o.uvAt
+        ? [(this.pieces++ % 250) + 1, 0]
+        : undefined;
     const optsAt = (i: number, j: number): VertexOpts => {
       const m = o.motionAt?.(i, j);
       return {
@@ -213,7 +221,7 @@ export class MeshBuilder {
         wave: m ? m.wave : o.wave,
         phase: m ? m.phase : o.phase,
         rate: o.rate,
-        uv: o.uvAt ? o.uvAt(i, j) : o.uv,
+        uv: o.uvAt ? o.uvAt(i, j) : (o.uv ?? piece),
       };
     };
     if (!o.perCell && !o.flat) {

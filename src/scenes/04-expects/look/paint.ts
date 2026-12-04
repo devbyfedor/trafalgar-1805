@@ -134,6 +134,7 @@ ${COMMON}
 uniform sampler2D uMap;
 uniform float uMapOn;
 uniform sampler2D uShadow;
+uniform sampler2D uShadowPiece;
 uniform mat4 uShadowMat;
 uniform float uShadowOn;
 uniform vec2 uShadowTexel;
@@ -144,28 +145,41 @@ in float vKind;
 in vec2 vUv;
 out vec4 outColour;
 
-float shadowAt(vec3 world, vec3 n, float facing, bool cloth) {
+float shadowAt(vec3 world, vec3 n, float facing, float kind, float piece) {
   if (uShadowOn < 0.5) return 1.0;
   // The lookup stands off the surface on the sun's side of it, and toward
   // the sun by more where the sun grazes it (a texel of the map covers a
   // longer run of depth there), so a surface never shades itself, and a
   // cloth seen from behind is shaded only by what stands before it.
-  // A cloth's lookup does not go by its normal (each cloth of a sail has
-  // its own, and the shadow's edge would step from cloth to cloth): it
-  // stands half a metre toward the sun.
+  // A sail never casts on itself (its own belly is the tone's work, by
+  // its normals: a shadow of its own facets is a comb of teeth along its
+  // cloths): what the sun sees first at the lookup is passed over if it is
+  // this same piece of cloth. A flag has no number, so its lookup stands
+  // half a metre toward the sun.
   vec3 sunward = facing >= 0.0 ? n : -n;
   float graze = sqrt(max(0.0, 1.0 - facing * facing)) / max(abs(facing), 0.12);
-  vec3 off = cloth ? uSun * 0.55 : sunward * 0.06 + uSun * (0.14 + 0.1 * min(graze, 6.0));
+  bool sail = kind > 0.5 && kind < 1.5 && piece > 0.5;
+  vec3 off = kind > 0.5
+    ? uSun * (sail ? 0.12 : 0.55)
+    : sunward * 0.06 + uSun * (0.14 + 0.1 * min(graze, 6.0));
   vec4 s = uShadowMat * vec4(world + off, 1.0);
   vec3 c = s.xyz * 0.5 + 0.5;
   if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
+  // Sixteen looks over about half a metre: a faceted sail's shadow has a
+  // comb of teeth a cloth wide along its edge, and the mean over a cloth's
+  // breadth has none; the tone's step then cuts it crisp again.
   float lit = 0.0;
-  for (int i = -1; i <= 1; i++)
-    for (int j = -1; j <= 1; j++) {
-      float d = texture(uShadow, c.xy + vec2(float(i), float(j)) * uShadowTexel).r;
-      lit += step(c.z, d);
+  for (int i = 0; i < 4; i++)
+    for (int j = 0; j < 4; j++) {
+      vec2 at = c.xy + (vec2(float(i), float(j)) - 1.5) * 2.5 * uShadowTexel;
+      float open = step(c.z, texture(uShadow, at).r);
+      if (sail && open < 0.5) {
+        float first = texture(uShadowPiece, at).r * 255.0;
+        if (abs(first - piece) < 0.5) open = 1.0;
+      }
+      lit += open;
     }
-  return lit / 9.0;
+  return lit / 16.0;
 }
 
 void main() {
@@ -180,7 +194,7 @@ void main() {
   float many = 0.34 * edge(0.04, d) + 0.26 * edge(0.3, d) +
     0.22 * edge(0.58, d) + 0.18 * edge(0.84, d);
   float sun = mix(two * 0.86, many, rich);
-  float shade = mix(1.0, shadowAt(vWorld, n, d, vKind > 0.5), rich);
+  float shade = mix(1.0, shadowAt(vWorld, n, d, vKind, vUv.x), rich);
   // A crisp shadow's edge, whatever the filter gave.
   shade = mix(shade, smoothstep(0.35, 0.65, shade), 0.85);
   sun *= shade;
@@ -213,19 +227,24 @@ void main() {
 
 /** The surfaces as the sun sees them: their depth alone, moved as the painting moves them. */
 const DEPTH_VERT = /* glsl */ `
+in vec4 aColour;
 in vec3 aWave;
 in vec2 aMotion;
 uniform float uTime;
+flat out float vPiece;
 void main() {
   vec3 p = position + aWave * sin(uTime * aMotion.y + aMotion.x);
+  // A plain cloth's number (MeshBuilder.grid); nothing else has one.
+  vPiece = aColour.a > 0.5 && aColour.a < 1.5 ? uv.x : 0.0;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 }
 `;
 
 const DEPTH_FRAG = /* glsl */ `
+flat in float vPiece;
 out vec4 outColour;
 void main() {
-  outColour = vec4(1.0);
+  outColour = vec4(vPiece / 255.0, 0.0, 0.0, 1.0);
 }
 `;
 
@@ -245,11 +264,15 @@ out float vAlpha;
 out float vAcross;
 out float vHalf;
 out float vDist;
+out vec3 vWorld;
 void main() {
   mat4 vp = projectionMatrix * viewMatrix * modelMatrix;
   float sway = sin(uTime * aSway.y + aSway.x);
-  vec4 a = vp * vec4(aA + aWaveA * sway, 1.0);
-  vec4 b = vp * vec4(aB + aWaveB * sway, 1.0);
+  vec3 la = aA + aWaveA * sway;
+  vec3 lb = aB + aWaveB * sway;
+  vec4 a = vp * vec4(la, 1.0);
+  vec4 b = vp * vec4(lb, 1.0);
+  vWorld = (modelMatrix * vec4(mix(la, lb, position.x), 1.0)).xyz;
   vec2 half_ = uViewport * 0.5;
   vec2 sa = a.xy / max(a.w, 1e-4) * half_;
   vec2 sb = b.xy / max(b.w, 1e-4) * half_;
@@ -278,17 +301,44 @@ void main() {
 const LINE_FRAG = /* glsl */ `
 ${COMMON}
 uniform float uLineLight;
+uniform sampler2D uShadow;
+uniform mat4 uShadowMat;
+uniform float uShadowOn;
+uniform vec2 uShadowTexel;
 in vec3 vPigment;
 in float vAlpha;
 in float vAcross;
 in float vHalf;
 in float vDist;
+in vec3 vWorld;
 out vec4 outColour;
+
+/**
+ * A line in a cast shadow (depth 2): a seam on a shaded sail, a rope under
+ * a top, darken with what they lie on. A line has no side, so its lookup
+ * stands well toward the sun: the cloth it lies on never shades it.
+ */
+float lineShade() {
+  if (uShadowOn < 0.5 || uDepth < 1.5) return 1.0;
+  vec4 s = uShadowMat * vec4(vWorld + uSun * 0.6, 1.0);
+  vec3 c = s.xyz * 0.5 + 0.5;
+  if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
+  float lit = 0.0;
+  for (int i = 0; i <= 1; i++)
+    for (int j = 0; j <= 1; j++) {
+      float near = texture(uShadow, c.xy + (vec2(float(i), float(j)) - 0.5) * uShadowTexel).r;
+      lit += step(c.z, near);
+    }
+  return smoothstep(0.3, 0.7, lit * 0.25);
+}
+
 void main() {
   float cover = clamp(vHalf + 0.5 - abs(vAcross), 0.0, 1.0);
   float alpha = vAlpha * cover;
   if (alpha < 0.004) discard;
-  vec3 c = shoulder(toLinear(vPigment) * uLineLight * uExposure);
+  // Out of the sun a line keeps the sky's share of its light.
+  float light = uLineLight * mix(0.52, 1.0, lineShade());
+  vec3 c = shoulder(toLinear(vPigment) * light * uExposure);
   c = aerial(c, vDist);
   outColour = vec4(toSrgb(c) * alpha, alpha);
 }
@@ -315,6 +365,7 @@ export class Painting {
     uMinPx: { value: 1 },
     uLineLight: { value: 1 },
     uShadow: { value: null as Texture | null },
+    uShadowPiece: { value: null as Texture | null },
     uShadowMat: { value: new Matrix4() },
     uShadowOn: { value: 0 },
     uShadowTexel: { value: new Vector2(1 / 2048, 1 / 2048) },
@@ -393,14 +444,19 @@ export class Painting {
       vertexShader: DEPTH_VERT,
       fragmentShader: DEPTH_FRAG,
       side: DoubleSide,
-      colorWrite: false,
     });
   }
 
-  /** The sun's depth map and the matrix into it (world to its clip space); none: no cast shadows. */
-  setShadow(map: Texture | null, matrix?: Matrix4, size = 2048): void {
+  /** The sun's depth map, the pieces of cloth it saw first, and the matrix into it (world to its clip space); none: no cast shadows. */
+  setShadow(
+    map: Texture | null,
+    pieces: Texture | null = null,
+    matrix?: Matrix4,
+    size = 2048,
+  ): void {
     const u = this.uniforms;
     u.uShadow.value = map;
+    u.uShadowPiece.value = pieces;
     u.uShadowOn.value = map ? 1 : 0;
     if (matrix) u.uShadowMat.value.copy(matrix);
     u.uShadowTexel.value.set(1 / size, 1 / size);

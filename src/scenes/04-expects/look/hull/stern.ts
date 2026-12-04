@@ -305,7 +305,19 @@ function sternFace(k: Kit, g: Gallery | null): void {
       0.06,
     );
   piece(-1, 1, yTop - 0.75, yTop, trim, 0.06, true);
-  piece(-0.3, 0.3, yTop - 0.55, yTop - 0.12, P.sternGround, 0.09, true);
+  // Its mouldings, drawn (a plain carved band, as scene 3's).
+  for (const [dy, alpha] of [
+    [0.03, 0.6],
+    [0.5, 0.35],
+  ] as const)
+    parts.lines.path(
+      along(-1, 1, 0.1).map((s) =>
+        at(yTop - 0.75 + dy, s, 0.09, (arch(s) * dy) / 0.75),
+      ),
+      0.045,
+      "#000000",
+      alpha,
+    );
 
   // The taffrail's cap and its inner face over the poop.
   const deckY = k.deckY(sx(yTop) + 1);

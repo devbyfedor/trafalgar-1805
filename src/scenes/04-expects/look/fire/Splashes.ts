@@ -130,7 +130,7 @@ float tongue(float x, float at, float w) {
   return t * t;
 }
 
-float column(vec2 p, float a, float H, float seed, out float hw, out float upness) {
+float column(vec2 p, float a, float H, float seed, float least, out float hw, out float cx, out float upness) {
   float T;
   float tf;
   lifeTimes(H, T, tf);
@@ -150,7 +150,8 @@ float column(vec2 p, float a, float H, float seed, out float hw, out float upnes
   // (A little waisted above the water, as a jet is, then flaring.)
   float plume = mix(wBase * (1.0 + 0.5 * (1.0 - smoothstep(0.0, 0.3, f))), wTop, pow(f, 2.4));
   float bell = 0.4 * wTop + (0.7 * wTop + 0.26 * H * k) * pow(1.0 - 0.75 * f, 1.6);
-  float w = mix(plume, bell, k * k * (3.0 - 2.0 * k));
+  // (Never under a pixel across: far off, a white tick.)
+  float w = max(mix(plume, bell, k * k * (3.0 - 2.0 * k)), least);
   // Its crown: rounded down to the sides and torn into a few tongues, which
   // fall away as it falls.
   float xs = p.x / max(wTop, 1e-3);
@@ -169,10 +170,46 @@ float column(vec2 p, float a, float H, float seed, out float hw, out float upnes
   float hf = sheet + heap;
   float wf = 0.4 + 0.3 * H * smoothstep(0.0, 0.45, a) + 0.12 * H * k;
   float dFoot = ellipse(p - vec2(0.0, -0.5), vec2(wf, 0.42 + hf));
-  float d = min(dPlume, dFoot);
-  // The body's half breadth at this height, and how far up its rounded top
-  // p stands (the crown looks up at the noon sun).
-  if (dPlume <= dFoot) {
+  // A few separate drops thrown off the crown: each rides in it until the
+  // crown slows, then flies on its own arc, out and up a little and back
+  // into the sea (under the water at its last, as the column).
+  float t0 = T * 0.55;
+  float vTop = (H + 0.2) * 0.9 / T;
+  float w0 = H * (0.1 + 0.13 * 0.55) * (0.85 + 0.3 * seed);
+  float y0 = (H + 0.2) * 0.7975 - 0.2 - 0.1 * H;
+  float dDrops = 1e3;
+  vec2 dropAt = vec2(0.0);
+  float dropR = 1.0;
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i);
+    float h1 = fract(seed * (3.1 + fi * 5.7) + fi * 0.37);
+    float h2 = fract(seed * (8.3 + fi * 2.9) + fi * 0.61);
+    float side = i == 0 ? -1.0 : (i == 2 ? 1.0 : sign(h1 - 0.5));
+    float x0 = side * w0 * (0.3 + 0.45 * h1);
+    float s = max(0.0, a - t0);
+    vec2 c = vec2(x0 + side * (0.5 + 1.1 * h2) * s,
+      y0 + vTop * (0.6 + 0.25 * h2) * s - 4.9 * s * s);
+    if (a < t0) {
+      float v = a / T;
+      c = vec2(x0 * a / t0, mix(-0.2, H, 1.0 - (1.0 - v) * (1.0 - v)) - 0.1 * H);
+    }
+    float r = H * (0.022 + 0.018 * h1);
+    float di = ellipse(p - c, vec2(r, r * 1.18));
+    if (di < dDrops) {
+      dDrops = di;
+      dropAt = c;
+      dropR = r;
+    }
+  }
+  float d = min(min(dPlume, dFoot), dDrops);
+  // The body's half breadth at this height, its middle, and how far up its
+  // rounded top p stands (the crown looks up at the noon sun).
+  cx = 0.0;
+  if (dDrops < min(dPlume, dFoot)) {
+    cx = dropAt.x;
+    hw = dropR;
+    upness = 0.7 * clamp((y - dropAt.y) / (1.18 * dropR), 0.0, 1.0);
+  } else if (dPlume <= dFoot) {
     hw = max(w, 1e-3);
     upness = 0.8 * clamp(1.0 - (ytop - y) / (0.45 * wTop + 0.25), 0.0, 1.0);
   } else {
@@ -185,7 +222,9 @@ float column(vec2 p, float a, float H, float seed, out float hw, out float upnes
 
 void main() {
   float H = vForm.x;
-  float seed = vForm.y;
+  // A far splash (about the Royal Sovereign) carries 2 on its seed.
+  bool far = vForm.y > 1.5;
+  float seed = fract(vForm.y);
   float a = vForm.z;
   float dist = distance(vWorld, cameraPosition);
   // The noon's light on white water, as the painting lights its surfaces.
@@ -197,29 +236,38 @@ void main() {
 
   if (vPart > 0.5) {
     float hw;
+    float cx;
     float upness;
     vec2 p = vLocal;
-    float d = column(p, a, H, seed, hw, upness);
+    float least = 0.6 * fwidth(p.x);
+    float d = column(p, a, H, seed, least, hw, cx, upness);
     float cover = clamp(0.5 - d / max(fwidth(d), 1e-4), 0.0, 1.0);
     if (cover < 0.004) discard;
     // A body of revolution turned to the eye: across it the normal turns
     // from the eye's right to its left; its rounded top looks up.
     vec3 back = vec3(-vRight.z, 0.0, vRight.x);
-    float t = clamp(p.x / hw, -1.0, 1.0);
+    float t = clamp((p.x - cx) / hw, -1.0, 1.0);
     vec3 n = vRight * t + back * sqrt(1.0 - t * t);
     n = normalize(n * sqrt(1.0 - upness * upness) + vec3(0.0, upness, 0.0));
-    float lit = edge(0.04, dot(n, uSun));
+    // In the sun or out of it, and at depth 2 a second, cooler tone where
+    // it turns from the sun (as the painting's many steps).
+    float dn = dot(n, uSun);
+    float lit = edge(0.04, dn);
+    float full = mix(1.0, edge(0.42, dn), step(1.5, uDepth));
     // Its foot, the water thrown up thick and grey-green, a step cooler.
     float foot = 1.0 - edge(0.1 + 0.02 * H, p.y);
     vec3 pigment = mix(white, white * toLinear(vec3(0.86, 0.92, 0.95)), foot);
-    vec3 light = mix(shadeL, litL, lit * (1.0 - 0.25 * foot));
+    vec3 light = mix(shadeL, litL,
+      lit * mix(0.58, 1.0, full) * (1.0 - 0.25 * foot));
     vec3 c = shoulder(pigment * light * uExposure);
     c = aerial(c, dist);
     outColour = vec4(toSrgb(c) * cover, cover);
     return;
   }
 
-  // The water about it.
+  // The water about it (none drawn far off: under a pixel, it would only
+  // shimmer).
+  if (far) discard;
   vec2 o = vLocal;
   float rho = length(o);
   float mpp = max(fwidth(rho), 1e-4);
@@ -363,7 +411,7 @@ export class NoonSplashes implements FireLayer {
       place[n * 4 + 2] = this.at[1];
       place[n * 4 + 3] = age;
       form[n * 4] = e.height;
-      form[n * 4 + 1] = e.seed;
+      form[n * 4 + 1] = e.seed + (e.far ? 2 : 0);
       form[n * 4 + 2] = e.dx;
       form[n * 4 + 3] = e.dz;
       if (age < 4) columns++;

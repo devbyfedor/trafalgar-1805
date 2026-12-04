@@ -32,6 +32,7 @@ interface SplashEvent {
   height: number;
   fall: string;
   skip: boolean;
+  far: boolean;
   shot: Shot;
 }
 interface ShipAt {
@@ -126,7 +127,9 @@ describe("scene 4's splashes", async () => {
   });
 
   test("the ranging shots: short, nearer, alongside, then over; no splash for the hit", () => {
-    const single = plan.filter((e) => e.shot.kind === "gun" && !e.skip);
+    const single = plan.filter(
+      (e) => e.shot.kind === "gun" && !e.skip && !e.far,
+    );
     const misses = b.ranging.filter((s) => s.fall !== "hit");
     assert.equal(single.length, misses.length, "one splash a miss");
     const falls = single.map((e) => e.fall);
@@ -159,7 +162,9 @@ describe("scene 4's splashes", async () => {
 
   test("the broadsides' shot about her, at every minute from 12.26 to the end", () => {
     const withSplash = new Set(
-      plan.filter((e) => e.shot.kind === "broadside").map((e) => e.shot),
+      plan
+        .filter((e) => e.shot.kind === "broadside" && !e.far)
+        .map((e) => e.shot),
     );
     assert.ok(
       withSplash.size >= 0.9 * b.atVictory.length,
@@ -168,7 +173,7 @@ describe("scene 4's splashes", async () => {
     // Never more than two minutes and a half without a shot striking near
     // her (the allied broadsides come one in three to five minutes a ship).
     const strikes = plan
-      .filter((e) => e.minute >= b.minuteOf("12.25"))
+      .filter((e) => !e.far && e.minute >= b.minuteOf("12.25"))
       .map((e) => e.minute);
     assert.ok(strikes[0] < b.minuteOf("12.26"));
     for (let i = 1; i < strikes.length; i++)
@@ -176,10 +181,23 @@ describe("scene 4's splashes", async () => {
     assert.ok(strikes[strikes.length - 1] > b.minuteOf("12.53"));
     // Most pass over her.
     const fromBroadsides = plan.filter(
-      (e) => e.shot.kind === "broadside" && !e.skip,
+      (e) => e.shot.kind === "broadside" && !e.skip && !e.far,
     );
     const over = fromBroadsides.filter((e) => e.fall === "over").length;
     assert.ok(over > fromBroadsides.length / 2, "most fall beyond her");
+  });
+
+  test("far off, the shot at the Royal Sovereign from 12.04: ticks about her, none of them hers", () => {
+    const far = plan.filter((e) => e.far);
+    assert.ok(far.length > 20);
+    for (const e of far) {
+      assert.equal(e.shot.target, "royal-sovereign");
+      const rs = b.shipAt("royal-sovereign", e.from);
+      assert.ok(rs);
+      const d = Math.hypot(e.x - rs.x, e.z - rs.z);
+      assert.ok(d > 20 && d < 260, `${d.toFixed(0)} m from her`);
+    }
+    assert.ok(Math.min(...far.map((e) => e.minute)) > b.minuteOf("12.04"));
   });
 
   test("every splash clear of every hull through its ring's life", () => {

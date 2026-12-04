@@ -6,6 +6,7 @@ import {
   carried,
   flightMinutes,
   RANGING,
+  SHOTS,
   type Shot,
 } from "./schedule";
 
@@ -64,6 +65,8 @@ export interface SplashEvent {
   skip: boolean;
   /** The shot (`schedule.ts`) it belongs to. */
   shot: Shot;
+  /** About the Royal Sovereign, 0.8 to 1.3 nm off: a white tick at her waterline, no ring. */
+  far: boolean;
 }
 
 /** A splash's whole life, seconds: the column's two or three, its ring's tens. */
@@ -217,7 +220,8 @@ function seenIn(
 function shipsMemo(): (m: number) => ShipAt[] {
   const memo = new Map<number, ShipAt[]>();
   return (m) => {
-    const key = Math.round(m * 600) / 600;
+    // (To the second: a ship moves a metre or so in one.)
+    const key = Math.round(m * 60) / 60;
     let v = memo.get(key);
     if (!v) {
       v = shipsAt(key);
@@ -318,6 +322,7 @@ function rangingSplashes(ships: (m: number) => ShipAt[]): SplashEvent[] {
       fall: shot.fall,
       skip: false,
       shot,
+      far: false,
     });
     // The second short shot skims and skips once on the smooth back of a
     // swell, 70 m on (the scene's one ranging skip).
@@ -337,6 +342,7 @@ function rangingSplashes(ships: (m: number) => ShipAt[]): SplashEvent[] {
         fall: "short",
         skip: true,
         shot,
+        far: false,
       });
     }
   });
@@ -428,6 +434,7 @@ function broadsideSplashes(
         fall,
         skip: false,
         shot,
+        far: false,
       });
       // Now and then a flat shot falling short skips once.
       if (fall === "short" && q(6) < 0.22) {
@@ -448,6 +455,7 @@ function broadsideSplashes(
             fall,
             skip: true,
             shot,
+            far: false,
           });
       }
       break;
@@ -456,14 +464,71 @@ function broadsideSplashes(
   return out;
 }
 
+/** The Royal Sovereign: the shot of the allied rear at her, 0.8 to 1.3 nm off. */
+const SOVEREIGN = "royal-sovereign";
+
+/**
+ * The shot at the Royal Sovereign from 12.04 (the allied rear's guns and
+ * broadsides): far off, at most small white ticks at her waterline. One
+ * to three of a broadside fall near enough her to be seen, over her or
+ * short of her along their line, by its seed.
+ */
+function sovereignSplashes(
+  shot: Shot,
+  ships: (m: number) => ShipAt[],
+): SplashEvent[] {
+  const out: SplashEvent[] = [];
+  const now = ships(shot.minute);
+  const firer = now.find((s) => s.id === shot.ship);
+  const her = now.find((s) => s.id === SOVEREIGN);
+  if (!firer || !her) return out;
+  const r = (k: number) => hash01(shot.seed, k + 500);
+  const range = Math.hypot(her.x - firer.x, her.z - firer.z);
+  const ux = (her.x - firer.x) / range;
+  const uz = (her.z - firer.z) / range;
+  const count =
+    shot.kind === "gun" ? 1 : 1 + Math.floor((shot.share ?? 1) * 2.99 * r(0));
+  for (let k = 0; k < count; k++) {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const q = (j: number) => r(10 + k * 10 + j + attempt * 5);
+      const along = q(0) < 0.65 ? 25 + q(1) * 160 : -(25 + q(1) * 110);
+      const lateral = (q(2) - 0.5) * 2 * (12 + 0.03 * range);
+      const x = her.x + ux * along - uz * lateral;
+      const z = her.z + uz * along + ux * lateral;
+      const run = Math.hypot(x - firer.x, z - firer.z);
+      const gun = shot.minute + (q(3) * RIPPLE * (shot.share ?? 0)) / 60;
+      const strike = gun + flightMinutes(run);
+      if (!clearThroughLife(x, z, shot.minute, strike, ships)) continue;
+      out.push({
+        minute: strike,
+        from: shot.minute,
+        x,
+        z,
+        dx: ux,
+        dz: uz,
+        height: along > 0 ? 6 + 3.5 * q(4) : 4.8 + 3 * q(4),
+        seed: q(5),
+        fall: along > 0 ? "over" : "short",
+        skip: false,
+        shot,
+        far: true,
+      });
+      break;
+    }
+  }
+  return out;
+}
+
 let PLAN: SplashEvent[] | null = null;
 
-/** Every splash of the scene's hour about the Victory, in the order they strike. Made once. */
+/** Every splash of the scene's hour about the Victory and the Royal Sovereign, in the order they strike. Made once. */
 export function splashPlan(): readonly SplashEvent[] {
   if (PLAN) return PLAN;
   const ships = shipsMemo();
   const all = rangingSplashes(ships);
   for (const shot of AT_VICTORY) all.push(...broadsideSplashes(shot, ships));
+  for (const shot of SHOTS)
+    if (shot.target === SOVEREIGN) all.push(...sovereignSplashes(shot, ships));
   all.sort((a, b) => a.minute - b.minute);
   PLAN = all;
   return all;

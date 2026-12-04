@@ -1,3 +1,9 @@
+import type { V3 } from "@/scenes/03-fleets/look/math";
+import type { ShipAt } from "./chrono";
+import { requestFor } from "./drawn/Boards";
+import type { DrawnRequest } from "./drawn/protocol";
+import type { NoonLight } from "./paint";
+
 /**
  * The ships far off at 12.00, as the history's chronology places them from
  * the Victory (docs/history-notes.md, "Scene 4: England expects", "12.00,
@@ -11,6 +17,29 @@
  * Sovereign's is her column's, a little off the wind's line, a licence of
  * the sample.
  */
+
+/**
+ * The worker's request for a far ship of the chronology at a minute, seen
+ * from `eye` at `pxPerM` canvas px a metre (A2 part 2a: her own sails and
+ * colours at the minute; for now her fleet's approach moment).
+ */
+export function farRequest(
+  ship: ShipAt,
+  _minute: number,
+  eye: V3,
+  pxPerM: number,
+  light: NoonLight,
+): Omit<DrawnRequest, "job"> {
+  return requestFor(
+    ship.id,
+    "approach",
+    [ship.x, 0, ship.z],
+    ship.heading,
+    eye,
+    pxPerM,
+    light,
+  );
+}
 
 export interface FarShip {
   id: string;

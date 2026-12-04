@@ -17,10 +17,12 @@ import {
 } from "three";
 import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import type { LookType } from "@/scenes/03-fleets/look/types";
 import { type ShipAt, shipsAt, sunAt, victoryAt } from "./chrono";
 import { DrawnBoards, requestFor } from "./drawn/Boards";
 import { DrawnPainter } from "./drawn/painter";
 import type { DrawnReply } from "./drawn/protocol";
+import { farRequest } from "./far";
 import {
   applyFrame,
   type EyeId,
@@ -29,8 +31,9 @@ import {
   frameView,
   pxPerMetre,
 } from "./frames";
+import { nearStateAt } from "./near";
 import { type Depth, NOON, type NoonLight, Painting } from "./paint";
-import { NoonSea } from "./sea/NoonSea";
+import { NoonSea, type SeaShip } from "./sea/NoonSea";
 import { NoonSky } from "./sea/NoonSky";
 import { type BuiltShip, buildShip, buildVictory, SHADOW_LAYER } from "./ship";
 import { alongBearing, bearingDir, shipYaw } from "./space";
@@ -92,6 +95,7 @@ export function isBuilt(id: string): boolean {
 /** A ship near the Victory, built as geometry: where she is and her idle life. */
 interface NearShip {
   at: ShipAt;
+  type: LookType;
   built: BuiltShip;
   motion: Group;
   /** Her own phase on the swell, so no two ships roll as one. */
@@ -254,14 +258,6 @@ export class LookStage {
     this.sea = setting ? new NoonSea(this.painting) : null;
     if (this.sky) this.scene.add(this.sky.object);
     if (this.sea) this.scene.add(this.sea.object);
-    this.sea?.setShip({
-      x: 0,
-      z: 0,
-      heading: this.heading,
-      knots: this.knots,
-      type: VICTORY_TYPE,
-    });
-
     const anisotropy = renderer.capabilities.getMaxAnisotropy();
     this.way = options.way ?? "gpu";
     this.ship =
@@ -283,18 +279,9 @@ export class LookStage {
     for (const id of nearIds) {
       const at = others.find((s) => s.id === id);
       const look = shipLook(id);
-      if (!at || !look) continue;
-      const built = buildShip(
-        this.painting,
-        look.type,
-        {
-          moment: look.moments.approach,
-          heading: at.heading,
-          hoists: [],
-          seaBoats: "davits",
-        },
-        anisotropy,
-      );
+      const state = at ? nearStateAt(at, this.minute) : null;
+      if (!at || !look || !state) continue;
+      const built = buildShip(this.painting, look.type, state, anisotropy);
       built.object.position.set(-look.type.spec.hull.waterlineLength / 2, 0, 0);
       const motion = new Group();
       motion.add(built.object);
@@ -305,11 +292,43 @@ export class LookStage {
       this.scene.add(yaw);
       let h = 0;
       for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 997;
-      this.near.push({ at, built, motion, phase: h / 997 });
+      this.near.push({ at, built, motion, phase: h / 997, type: look.type });
     }
     this.farShips = others.filter(
       (s) => !this.near.some((n) => n.at.id === s.id),
     );
+    // Every ship's marks on the water: hers, the near ones', the far ones'.
+    const seaShips: SeaShip[] = [
+      {
+        x: 0,
+        z: 0,
+        heading: this.heading,
+        knots: this.knots,
+        type: VICTORY_TYPE,
+        near: true,
+      },
+      ...this.near.map((n) => ({
+        x: n.at.x,
+        z: n.at.z,
+        heading: n.at.heading,
+        knots: n.at.knots,
+        type: n.type,
+        near: true,
+      })),
+    ];
+    for (const s of this.farShips) {
+      const look = s.range < FAR_REACH ? shipLook(s.id) : null;
+      if (look)
+        seaShips.push({
+          x: s.x,
+          z: s.z,
+          heading: s.heading,
+          knots: s.knots,
+          type: look.type,
+          near: false,
+        });
+    }
+    this.sea?.setShips(seaShips);
     const spec = VICTORY_TYPE.spec;
     this.truck = Math.max(...spec.rig.masts.map((m) => m.truckY));
     // Her middle on the waterline is the group's origin: she heaves, rolls
@@ -563,11 +582,9 @@ export class LookStage {
     Promise.all(
       ships.map(({ ship, at }) =>
         this.worker.paint(
-          requestFor(
-            ship.id,
-            "approach",
-            at,
-            ship.heading,
+          farRequest(
+            ship,
+            this.minute,
             eye,
             Math.abs(this.scaleAt(at, look)) * FAR_OVER,
             this.painting.light,

@@ -2,10 +2,12 @@ import {
   BufferAttribute,
   BufferGeometry,
   GLSL3,
+  type Matrix4,
   Mesh,
   type Object3D,
   type PerspectiveCamera,
   ShaderMaterial,
+  type Texture,
   Vector4,
 } from "three";
 import { HullModel } from "@/scenes/03-fleets/look/form";
@@ -80,6 +82,17 @@ export interface SeaShip {
   /** Her speed through the water. */
   knots: number;
   type: LookType;
+  /** Built as geometry near the eye (true), or one of the far ships' drawings. */
+  near?: boolean;
+  /** Her own depth map from the sun, if the stage gives her one (her shadow on the water). */
+  shadow?: SeaShadow | null;
+}
+
+/** A ship's depth map from the sun (`stage.ts`): the map, world to its clip space, one texel's share. */
+export interface SeaShadow {
+  depth: Texture;
+  matrix: Matrix4;
+  texel: number;
 }
 
 /** The fine cell, m: the grid's step and the step it follows the camera in. */
@@ -589,6 +602,15 @@ export class NoonSea {
       Math.min(1, Math.max(0, ship.knots / 1.5)),
       1,
     );
+  }
+
+  /**
+   * Every ship on this water (A2 part 2a), the camera's own first: their
+   * marks, by what each is (near or far). For now the first ship's only,
+   * as `setShip`.
+   */
+  setShips(ships: readonly SeaShip[]): void {
+    this.setShip(ships[0] ?? null);
   }
 
   /** Once a frame, before the render: the idle clock's seconds and the camera. */

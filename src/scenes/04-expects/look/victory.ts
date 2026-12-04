@@ -63,7 +63,16 @@ export type SignalFlag =
   | "substitute"
   | "preparative"
   | "telegraph"
-  | "white";
+  | "white"
+  /**
+   * Pendants (A2 part 2a): a ship's distinguishing pendants in a hoist (No.
+   * 269: the Téméraire's yellow over yellow, the Victory's yellow over red,
+   * from Nelson's pendant board), and a French ship's commission pendant
+   * at her main truck, flown with her colours.
+   */
+  | "pendant-yellow"
+  | "pendant-red"
+  | "pendant-french";
 
 /** One hoist at a topgallant masthead, its flags from the truck down. */
 export interface Hoist {

@@ -57,7 +57,8 @@ const SETS = {
     "fire-1234-studding-sail": "at=12.34.25&frame=side&eye=low",
     "fire-1242-topmast-falls": "at=12.42.02&frame=side&dist=110&eye=low",
     "fire-1243-her-gun-larboard":
-      "at=12.43.00.15&frame=side&bearing=-50&dist=110&eye=low",
+      "at=12.43.00.2&frame=side&bearing=-50&dist=70&eye=low",
+    "fire-1246-her-guns-beyond": "at=12.46.30&frame=side&eye=low",
     "fire-1250-line-smoke": "at=12.50&frame=quarter&eye=low",
     "fire-1251-broadside-near":
       "at=12.51.34&frame=side&bearing=125&dist=280&eye=low",

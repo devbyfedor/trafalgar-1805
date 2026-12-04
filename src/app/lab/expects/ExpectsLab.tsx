@@ -184,12 +184,16 @@ const LINKS: {
       {
         label: "12.43, her first gun, from her larboard bow",
         set: {
-          at: "12.43.00.15",
+          at: "12.43.00.2",
           frame: "side",
           bearing: "-50",
-          dist: "110",
+          dist: "70",
           eye: "low",
         },
+      },
+      {
+        label: "12.46, her guns' smoke beyond her, from our side",
+        set: { at: "12.46.30", frame: "side", eye: "low" },
       },
       {
         label: "12.50, the line's smoke",

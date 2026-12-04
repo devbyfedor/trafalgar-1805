@@ -39,10 +39,9 @@ import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
  * never a measurement that counts); `?shadows=off` leaves the cast
  * shadows out; `?maps=` at most this many sun's maps (the Victory's
  * first), to weigh their cost. The fire (A2 part 2b): `?at=` takes seconds
- * too ("12.42.30"); `?smoke=off`, `?splashes=off`, `?damage=off` leave
- * a part of it out (to see it alone, or to weigh its cost); `?smoke=a`
- * (the default) and `?smoke=b` are the smoke's two variants of part 2d
- * (b: its thin places half seen through); `?play=`
+ * too ("12.42.30"); `?smoke=none` (or `off`), `?splashes=off`,
+ * `?damage=off` leave a part of it out (to see it alone, or to weigh its
+ * cost); `?play=`
  * fleet seconds a second: the fire's minute runs on from `?at=` for
  * `?span=` fleet seconds (60 unless told) and back again, the ships held
  * where they stand at `?at=` (the story's scroll is A3's; this shows that
@@ -267,13 +266,12 @@ const LINKS: {
     ],
   },
   {
-    // The smoke's two variants of A2 part 2d, for the owner's choice; the
-    // frame stays.
+    // The smoke, or none of it to compare (the owner chose part 2d's variant
+    // b on 5 December 2026; variant a left the code); the frame stays.
     row: "smoke",
     links: [
-      { label: "a, flat opaque masses", set: { smoke: "a" } },
-      { label: "b, its thin places seen through", set: { smoke: "b" } },
-      { label: "none", set: { smoke: "off" } },
+      { label: "on", set: { smoke: "on" } },
+      { label: "none", set: { smoke: "none" } },
     ],
   },
   {
@@ -397,8 +395,7 @@ export function ExpectsLab() {
         shift,
         shadows: q.get("shadows") !== "off",
         maps: num(q, "maps"),
-        smoke: q.get("smoke") !== "off",
-        smokeStyle: q.get("smoke") === "b" ? "b" : "a",
+        smoke: q.get("smoke") !== "off" && q.get("smoke") !== "none",
         splashes: q.get("splashes") !== "off",
         damage: q.get("damage") !== "off",
       });

@@ -200,7 +200,7 @@ interface Mass {
    */
   settle?: number;
   tSettle?: number;
-  /** Its share of thin places, 0 to 1 (`?smoke=b` alone draws them thin). */
+  /** Its share of thin places, 0 to 1 (drawn half seen through, `Smoke.ts`). */
   thin?: number;
 }
 

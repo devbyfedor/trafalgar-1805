@@ -16,8 +16,7 @@
 // whole-frame time).
 // ROUGH=1 times 120 frames of each shot on the GPU and on the main thread
 // with the chart's bench (rough: by day, never a measurement that counts).
-// ADD="&smoke=b" is added to every address (the smoke's variants of A2
-// part 2d).
+// ADD="&smoke=none" is added to every address (to weigh a part's cost).
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";

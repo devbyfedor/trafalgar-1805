@@ -43,12 +43,12 @@ import type { FireContext, FireLayer } from "./types";
  * within and below; no cream, no brown); fresh smoke denser and darker.
  * A cloud of the sky has a blue-grey shade; the smoke's is grey.
  *
- * Two variants for the owner's choice (`style`, the lab's `?smoke=`): "a",
- * flat opaque masses; "b", the same with their thin places half seen
- * through, in layers with crisp edges (a band over the torn foot and along
- * the tail at a half, a band over that at three quarters, a dying mass at
- * a half), by the samples' coverage, so the depth stays right in every
- * sample and nothing is blended or sorted.
+ * Its thin places are half seen through, in layers with crisp edges (a
+ * band over the torn foot and along the tail at a half, a band over that
+ * at three quarters, a dying mass at a half), by the samples' coverage, so
+ * the depth stays right in every sample and nothing is blended or sorted:
+ * the owner's choice of 5 December 2026 (part 2d's variant b; variant a,
+ * the same masses opaque, left the code).
  *
  * A lone gun's billow (her own from 12.43) rises over her side toward the
  * lower yards, hangs there, and only then settles and draws out downwind
@@ -210,7 +210,6 @@ flat in vec4 vA;
 flat in vec4 vB;
 flat in vec4 vC;
 flat in vec4 vD;
-uniform float uThin;
 out vec4 outColour;
 
 float hash1(float n) {
@@ -415,14 +414,16 @@ void main() {
   shade = mix(shade, vec3(0.75, 0.75, 0.745), through);
   vec3 c = mix(shade, halfTone, clamp(tone, 0.0, 1.0));
   c = mix(c, light, clamp(tone - 1.0, 0.0, 1.0));
-  // Variant b: its thin places half seen through, in layers with crisp
+  // Its thin places half seen through (the owner's choice of 5 December
+  // 2026, part 2d's variant b: through them the hulls and the sails show,
+  // which is what tells the smoke from the sky's clouds), in layers with crisp
   // edges: a band over its ragged foot and along its torn tail through
   // which what stands behind shows at half, a band over that at three
   // quarters, and the whole of it at half before it tears at its life's
   // end. By the samples' coverage: no blending, nothing to sort, the depth
   // right in every sample (a mast behind a thin place is muted, a mast
   // before it is not).
-  float tb = uThin * vD.w * (1.0 - jetK);
+  float tb = vD.w * (1.0 - jetK);
   float alpha = 1.0;
   // (Its rate across a pixel outside the branch: no derivative in it.)
   float above = (yn - bot) / thick;
@@ -442,9 +443,6 @@ void main() {
 `;
 
 const DRIFT = bearingDir(SMOKE_TOWARD);
-
-/** The smoke's two variants for the owner's choice (A2 part 2d): `?smoke=a`, `?smoke=b`. */
-export type SmokeStyle = "a" | "b";
 
 /** The card: a grid across and up, x −1 to 1, y 0 to 1. */
 function card(): { positions: Float32Array; index: Uint16Array } {
@@ -483,11 +481,7 @@ export class NoonSmoke implements FireLayer {
   private readonly place: [number, number] = [0, 0];
   private minute = 0;
 
-  constructor(
-    readonly context: FireContext,
-    /** "a": flat opaque masses; "b": their thin places half seen through (part 2d). */
-    readonly style: SmokeStyle = "a",
-  ) {
+  constructor(readonly context: FireContext) {
     const plan = buildSmokePlan();
     this.plan = plan;
     const g = new InstancedBufferGeometry();
@@ -516,7 +510,6 @@ export class NoonSmoke implements FireLayer {
         ...context.painting.uniforms,
         uMinute: { value: 0 },
         uCarry: { value: new Vector2() },
-        uThin: { value: style === "b" ? 1 : 0 },
       },
       vertexShader: VERT,
       fragmentShader: FRAG,

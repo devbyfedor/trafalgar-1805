@@ -23,7 +23,7 @@ import { DrawnBoards } from "./drawn/Boards";
 import { DrawnPainter } from "./drawn/painter";
 import type { DrawnReply } from "./drawn/protocol";
 import { farRequest } from "./far";
-import { NoonSmoke, type SmokeStyle } from "./fire/Smoke";
+import { NoonSmoke } from "./fire/Smoke";
 import { NoonSplashes } from "./fire/Splashes";
 import type { FireLayer } from "./fire/types";
 import {
@@ -206,8 +206,6 @@ export interface StageOptions {
   maps?: number;
   /** The fire of A2 part 2b, each on unless told otherwise: the smoke, the shot's splashes, her damage. */
   smoke?: boolean;
-  /** The smoke's variant (A2 part 2d, `?smoke=a` or `?smoke=b`): "a" unless told otherwise. */
-  smokeStyle?: SmokeStyle;
   splashes?: boolean;
   damage?: boolean;
 }
@@ -598,8 +596,7 @@ export class LookStage {
           sea ? sea.heightAt(x, z, time) : 0,
       };
       if (options.splashes !== false) this.fire.push(new NoonSplashes(context));
-      if (options.smoke !== false)
-        this.fire.push(new NoonSmoke(context, options.smokeStyle ?? "a"));
+      if (options.smoke !== false) this.fire.push(new NoonSmoke(context));
       for (const layer of this.fire) this.scene.add(layer.object);
     }
   }

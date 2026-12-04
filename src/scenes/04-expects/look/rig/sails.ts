@@ -1,3 +1,4 @@
+import { Matrix4, Vector3 } from "three";
 import type { HeadsailId, YardId } from "@/components/ship/types";
 import {
   add,
@@ -12,8 +13,26 @@ import {
   type V3,
 } from "@/scenes/03-fleets/look/math";
 import { type Colour, Kind, mixColour } from "../builders";
+import {
+  HOLE_PLAN,
+  PieceCode,
+  STUDDING_SHOTS,
+  type StuddingWhich,
+  studdingPieces,
+  TOPMAST_BREAK,
+  TOPMAST_PIECE,
+  TOPSAIL_PIECE,
+  topmastMatrix,
+} from "../damage";
 import { channelLevel } from "../hull/kit";
-import { type MastPlace, mastOf, type Rig, v3, yardOf } from "./layout";
+import {
+  type MastPlace,
+  mastOf,
+  type Rig,
+  v3,
+  type YardPlace,
+  yardOf,
+} from "./layout";
 import { spankerPlace } from "./spars";
 
 /**
@@ -375,6 +394,12 @@ function squareSails(r: Rig): void {
       const sail = y.spec.sail;
       if (!place || !sail) continue;
       const isCourse = y.spec.id === "course";
+      // Her damage: the shot holes in this sail; the mizzen topsail and
+      // what is set above the topmast's break fall at 12.42.
+      if (r.parts.damage) {
+        holesIn(r, m.id, y.spec.id, place.sheet);
+        tagMizzenSail(r, m, y, place);
+      }
       lay(r, place.sheet, {
         cloths: place.cloths,
         rows: 14,
@@ -385,11 +410,157 @@ function squareSails(r: Rig): void {
         linings: true,
         seed: `${m.id}-${y.spec.id}`,
       });
+      untag(r);
     }
   }
 }
 
+// ---- Her damage (`damage.ts`) ----------------------------------------------------
+
+function untag(r: Rig): void {
+  r.parts.solid.tag = null;
+  r.parts.cloth.tag = null;
+  r.parts.lines.tag = null;
+}
+
+/** The planned shot holes in one sail, placed on its sheet. */
+function holesIn(r: Rig, mast: string, yard: string, sheet: Sheet): void {
+  const rec = r.parts.damage;
+  if (!rec) return;
+  HOLE_PLAN.forEach((h, i) => {
+    if (h.mast !== mast || h.yard !== yard) return;
+    const e = 0.01;
+    const across = norm(sub(sheet.at(h.u + e, h.v), sheet.at(h.u - e, h.v)));
+    const n = normalAt(sheet, h.u, h.v);
+    const down = norm(cross(n, across));
+    const d0 = sub(sheet.at(h.u, h.v + e), sheet.at(h.u, h.v - e));
+    rec.hole({
+      minute: h.minute,
+      centre: sheet.at(h.u, h.v),
+      across,
+      down: dot(down, d0) < 0 ? mul(down, -1) : down,
+      normal: n,
+      radius: h.radius,
+      aspect: h.aspect,
+      seed: 1.7 + i * 2.39,
+    });
+  });
+}
+
+/**
+ * The mizzen's sails at 12.42: its topsail's yard, hoisted above the
+ * break, comes down onto the cap and the top, a little askew (its lee arm
+ * lower), the canvas falling slack and heaped between it and the crossjack
+ * (folded, `TOPSAIL_PIECE`); a sail set above (the topgallant) goes with
+ * the topmast's head, and as it comes to rest hangs down from its yard,
+ * crumpled (`TOPMAST_PIECE`, its fold reckoned from the head's rest).
+ */
+function tagMizzenSail(
+  r: Rig,
+  m: MastPlace,
+  y: YardPlace,
+  place: SquarePlace,
+): void {
+  if (m.id !== "mizzen") return;
+  const brk = topmastBreak(m);
+  if (y.spec.id === "mizzenTopsail") {
+    const fold = topsailFold(m, y, place);
+    r.parts.cloth.tag = { piece: TOPSAIL_PIECE, fold: fold.cloth };
+    r.parts.lines.tag = { piece: TOPSAIL_PIECE, fold: fold.cloth };
+  } else if (y.spec.y > brk.y) {
+    const headY = (place.head[0][1] + place.head[1][1]) / 2;
+    const rest = new Matrix4();
+    topmastMatrix(rest, brk.pivot, 1e3);
+    const back = rest.clone().invert();
+    const v = new Vector3();
+    const fold = (p: V3): V3 => {
+      const d = Math.max(0, headY - p[1]);
+      // The point of the head above it, where it comes to rest...
+      v.set(p[0], headY, p[2]).applyMatrix4(rest);
+      // ...and the cloth hanging down from it, slack and pleated.
+      const pleat = 0.32 * Math.sin(p[2] * 3.9 + 0.8) * Math.min(1, d / 1.5);
+      v.set(
+        v.x + pleat * 0.4,
+        v.y - d * 0.72,
+        v.z + pleat + d * 0.12,
+      ).applyMatrix4(back);
+      return [v.x - p[0], v.y - p[1], v.z - p[2]];
+    };
+    r.parts.cloth.tag = { piece: TOPMAST_PIECE, fold };
+    r.parts.lines.tag = { piece: TOPMAST_PIECE, fold };
+  }
+}
+
+/** The topsail's fold: the yard down onto the cap, askew; the cloth heaped below it. */
+export function topsailFold(m: MastPlace, y: YardPlace, place: SquarePlace) {
+  const rest = m.spec.lowerHeadY + 0.8;
+  const drop = y.centre[1] - rest;
+  const yHead = (place.head[0][1] + place.head[1][1]) / 2;
+  const yFoot = (place.foot[0][1] + place.foot[1][1]) / 2;
+  const n = place.sheet.n;
+  const askew = (p: V3) => 0.55 * (p[2] / y.half);
+  const spar = (p: V3): V3 => [0, -drop - askew(p), 0];
+  const cloth = (p: V3): V3 => {
+    const w = Math.min(1, Math.max(0, (p[1] - yFoot) / (yHead - yFoot)));
+    const slack = Math.sin(Math.PI * w);
+    const out =
+      1.25 * slack + 0.34 * Math.sin(p[2] * 3.3 + 1.1) * slack * (0.4 + w);
+    return [n[0] * out, -(drop + askew(p)) * w - 0.25 * slack, n[2] * out];
+  };
+  return { spar, cloth };
+}
+
+/** Where the mizzen topmast breaks (`TOPMAST_BREAK` up from its heel), and the point it pivots on. */
+export function topmastBreak(m: MastPlace): { y: number; pivot: V3 } {
+  const heel = m.spec.topY - 0.6;
+  const y = heel + (m.spec.topmastHeadY - heel) * TOPMAST_BREAK;
+  return { y, pivot: v3(m.lay.topmastAt(y)) };
+}
+
+/**
+ * A studding sail's cloth as it hangs by its head once its boom is gone:
+ * each point drops below the head above it by its run down the cloth (the
+ * cloth beyond the head's outer end swings in under it), slack and pleated.
+ */
+function hangFold(H: [V3, V3], s: 1 | -1, seed: number) {
+  const z0 = Math.min(H[0][2], H[1][2]);
+  const z1 = Math.max(H[0][2], H[1][2]);
+  const outer = s > 0 ? z1 : z0;
+  const headAt = (z: number) => {
+    const t = Math.min(1, Math.max(0, (z - H[0][2]) / (H[1][2] - H[0][2])));
+    return H[0][1] + (H[1][1] - H[0][1]) * t;
+  };
+  return (p: V3): V3 => {
+    const z = Math.min(z1, Math.max(z0, p[2]));
+    const beyond = Math.max(0, (p[2] - outer) * s);
+    const top = headAt(z);
+    const d = Math.max(0, top - p[1]) + beyond * 0.85;
+    const pleat =
+      0.36 * Math.sin(p[2] * 4.1 + seed) * Math.min(1, d / 1.2) +
+      0.14 * Math.sin(p[1] * 2.3 + seed * 1.7) * Math.min(1, d / 2);
+    const y = top - d * 0.86;
+    return [pleat - 0.08 * d, y - p[1], z - p[2] + s * 0.05 * d];
+  };
+}
+
 // ---- Studding sails ----------------------------------------------------------
+
+/**
+ * Her damage: a studding sail's pieces (`damage.ts`), if she carries it
+ * and this sail is one of the foremast's six.
+ */
+function studdingDamage(r: Rig, mast: string, which: StuddingWhich, s: 1 | -1) {
+  const rec = r.parts.damage;
+  if (!rec || mast !== "fore") return null;
+  const p = studdingPieces(which, s);
+  const shot = STUDDING_SHOTS.find((x) => x.which === which && x.side === s);
+  return p && shot ? { rec, ...p, shot: shot.minute } : null;
+}
+
+/** A boom's outer part shot off close to its iron: it swings down about the break (`damage.ts`, "boom"). */
+function boomMove(hinge: V3, out: V3): { hinge: V3; axis: V3 } {
+  return { hinge, axis: norm(cross(out, [0, -1, 0])) };
+}
 
 function studdingSails(r: Rig): void {
   const { solid, lines } = r.parts;
@@ -403,6 +574,7 @@ function studdingSails(r: Rig): void {
     const tg = yardOf(m, "topgallant");
     const s = st.side;
     for (const which of st.sails) {
+      const dmg = studdingDamage(r, st.mast, which, s);
       let head: [V3, V3] | null = null;
       let foot: [V3, V3] | null = null;
       let n: V3 = [1, 0, 0];
@@ -457,15 +629,26 @@ function studdingSails(r: Rig): void {
           outer[1] + 0.3,
           s * (r.hull.hb(outer[0], outer[1]) + 0.2),
         ];
-        solid.tube(
-          root,
-          add(outer, [0, -0.05, 0]),
-          0.12,
-          0.09,
-          paint.spar,
-          6,
-          true,
-        );
+        const end = add(outer, [0, -0.05, 0]);
+        if (dmg) {
+          // Shot through near its heel: the stub stays at the side, the
+          // rest swings down and its guys and lift part.
+          // Whole until the shot, so she is drawn as before to the bit.
+          const brk = lerp3(root, end, 0.14);
+          solid.tag = { piece: PieceCode.WHOLE + dmg.boom };
+          solid.tube(root, end, 0.12, 0.09, paint.spar, 6, true);
+          solid.tag = { piece: PieceCode.STUB + dmg.boom };
+          solid.tube(root, brk, 0.12, 0.12 - 0.03 * 0.14, paint.spar, 6, true);
+          solid.tag = { piece: PieceCode.AFTER + dmg.boom };
+          lines.tag = { piece: dmg.boom, cut: true };
+          solid.tube(brk, end, 0.12 - 0.03 * 0.14, 0.09, paint.spar, 6, true);
+          dmg.rec.moves[dmg.boom] = {
+            kind: "boom",
+            shot: dmg.shot,
+            ...boomMove(brk, norm(sub(end, root))),
+            height: brk[1],
+          };
+        } else solid.tube(root, end, 0.12, 0.09, paint.spar, 6, true);
         // Its guys: forward to the bow, aft to the side, and the topping lift.
         lines.seg(
           outer,
@@ -488,6 +671,7 @@ function studdingSails(r: Rig): void {
           paint.running,
           0.6,
         );
+        untag(r);
       }
       if (!head || !foot || !boomOn) continue;
       // A little before the square sails, clear of the yards and booms.
@@ -504,6 +688,17 @@ function studdingSails(r: Rig): void {
         0.014,
       );
       const width = (len(sub(H[1], H[0])) + len(sub(F[1], F[0]))) / 2;
+      if (dmg) {
+        // Its boom gone, it falls slack and hangs by its head, then is cut away.
+        const fold = hangFold(H, s, dmg.cloth * 1.37);
+        r.parts.cloth.tag = { piece: dmg.cloth, fold };
+        lines.tag = { piece: dmg.cloth, fold };
+        dmg.rec.moves[dmg.cloth] = {
+          kind: "hang",
+          shot: dmg.shot,
+          height: Math.max(H[0][1], H[1][1]),
+        };
+      }
       lay(r, sheet, {
         cloths: Math.max(4, Math.round(width / CLOTH)),
         rows: 10,
@@ -516,6 +711,9 @@ function studdingSails(r: Rig): void {
       });
       // Its yard along the head, slung from the boom's end or the yardarm above.
       const along = norm(sub(H[1], H[0]));
+      r.parts.cloth.tag = null;
+      lines.tag = null;
+      if (dmg) solid.tag = { piece: dmg.cloth };
       solid.tube(
         add(H[0], mul(along, -0.35)),
         add(H[1], mul(along, 0.35)),
@@ -525,26 +723,58 @@ function studdingSails(r: Rig): void {
         6,
         true,
       );
+      solid.tag = null;
       // Its boom, run out along the yard below it.
       const key = `${boomOn.mast}-${boomOn.spec.id}-${s}`;
       if (!boomsDone.has(key)) {
         boomsDone.add(key);
         const d = boomOn.spec.diameter;
         const off = add(mul(boomOn.n, d * 0.5 + 0.1), [0, d * 0.42, 0]);
-        solid.tube(
-          add(add(boomOn.centre, mul(boomOn.s, s * boomOn.half * 0.62)), off),
-          add(add(boomOn.centre, mul(boomOn.s, s * boomOn.half * reach)), off),
-          d * 0.24,
-          d * 0.18,
-          paint.spar,
-          6,
-          true,
+        const at = (t: number) =>
+          add(add(boomOn.centre, mul(boomOn.s, s * boomOn.half * t)), off);
+        // The boom on the fore yard holds the topmast studding sail's
+        // foot, the one on the topsail yard the topgallant's: each is shot
+        // off close to the yardarm with its sail (its iron and heel stay).
+        const owner = studdingDamage(
+          r,
+          st.mast,
+          boomOn.spec.id === "course" ? "topmast" : "topgallant",
+          s,
         );
+        if (owner) {
+          const brk = 1.04;
+          const rb = d * (0.24 - (0.06 * (brk - 0.62)) / (reach - 0.62));
+          const sp = paint.spar;
+          solid.tag = { piece: PieceCode.WHOLE + owner.boom };
+          solid.tube(at(0.62), at(reach), d * 0.24, d * 0.18, sp, 6, true);
+          solid.tag = { piece: PieceCode.STUB + owner.boom };
+          solid.tube(at(0.62), at(brk), d * 0.24, rb, sp, 6, true);
+          solid.tag = { piece: PieceCode.AFTER + owner.boom };
+          solid.tube(at(brk), at(reach), rb, d * 0.18, sp, 6, true);
+          solid.tag = null;
+          owner.rec.moves[owner.boom] = {
+            kind: "boom",
+            shot: owner.shot,
+            ...boomMove(at(brk), mul(boomOn.s, s)),
+            height: at(brk)[1],
+          };
+        } else
+          solid.tube(
+            at(0.62),
+            at(reach),
+            d * 0.24,
+            d * 0.18,
+            paint.spar,
+            6,
+            true,
+          );
       }
       // Halyard and sheets that read: the outer head to the yardarm above,
       // the outer clew along its boom.
       if (which !== "lower") {
         const above = which === "topmast" ? topsail : tg;
+        // Its halyard parts when the wreck is cut away.
+        if (dmg) lines.tag = { piece: dmg.cloth, cut: true };
         if (above)
           lines.seg(
             lerp3(H[0], H[1], 0.4),
@@ -554,6 +784,7 @@ function studdingSails(r: Rig): void {
             0.7,
           );
       }
+      untag(r);
     }
   }
 }

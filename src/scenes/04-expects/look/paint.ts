@@ -13,6 +13,7 @@ import {
   Vector4,
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import { type DamageUniforms, damageUniforms, HOLES, PIECES } from "./damage";
 import { skyDir } from "./space";
 
 /**
@@ -118,6 +119,71 @@ vec3 aerial(vec3 c, float dist) {
 }
 `;
 
+/**
+ * The Victory's damage (A2 part 2b, `damage.ts`), in her own materials
+ * alone (`DAMAGE` defined): each vertex names its piece (0: she stands) and
+ * its fold, and a piece is moved by its matrix and folded by its state's x
+ * (the uniforms are written by the minute, `damageAt`). A shot hole is a
+ * true hole: the cloth and the lines on it are not drawn inside its ragged
+ * edge (ship space, so it moves with the cloth).
+ */
+const PIECE_GLSL = /* glsl */ `
+uniform mat4 uPieceMat[${PIECES}];
+uniform vec4 uPieceState[${PIECES}];
+/**
+ * A vertex's damage code (\`damage.ts\`, \`PieceCode\`): its piece k, and
+ * what it is to it: 0 moved by it; 1 the whole spar as she stands, until
+ * k's shot; 2 the stub left standing, from it; 3 the part shot off, moved
+ * by it, from it. Sets \`at\` to its place; false: as she stands (\`at\`
+ * untouched, so she is drawn as before to the bit).
+ */
+bool damaged(float code, vec3 rest, vec3 fold, vec3 wave, inout vec3 at, out int k, out float f) {
+  int c = int(code + 0.5);
+  k = c & 31;
+  f = 0.0;
+  if (c <= 0) return false;
+  int kind = c >> 5;
+  vec4 st = uPieceState[k];
+  bool shot = st.w > 0.5;
+  if ((kind == 1 && shot) || (kind >= 2 && !shot)) {
+    at = vec3(0.0, -60.0, 0.0);
+    return true;
+  }
+  if (kind == 1 || kind == 2) return false;
+  mat4 m = uPieceMat[k];
+  f = st.x;
+  at = (m * vec4(rest + fold * f, 1.0)).xyz + mat3(m) * wave;
+  return true;
+}
+`;
+
+const HOLE_GLSL = /* glsl */ `
+uniform mat4 uHoles[${HOLES}];
+uniform int uHoleCount;
+/** Inside a shot hole: its centre, radius; across, aspect; down, seed; normal, thickness (columns). */
+bool inHole(vec3 p) {
+  for (int i = 0; i < ${HOLES}; i++) {
+    if (i >= uHoleCount) break;
+    mat4 h = uHoles[i];
+    vec3 d = p - h[0].xyz;
+    if (abs(dot(d, h[3].xyz)) > h[3].w) continue;
+    vec2 q = vec2(dot(d, h[1].xyz) * h[1].w, dot(d, h[2].xyz));
+    float r = h[0].w;
+    float l = length(q);
+    if (l > r * 1.6) continue;
+    float a = atan(q.y, q.x);
+    float s = h[2].w;
+    // A ragged rent: a lumpy round, torn out in a few sharp tongues.
+    float rr = r * (0.78 + 0.11 * sin(3.0 * a + s) + 0.08 * sin(5.0 * a + s * 1.7) +
+      0.05 * sin(11.0 * a + s * 2.9) + 0.035 * sin(19.0 * a + s * 4.1) +
+      0.6 * pow(max(0.0, sin(4.0 * a + s * 0.7)), 24.0) +
+      0.35 * pow(max(0.0, sin(7.0 * a + s * 2.3)), 30.0));
+    if (l < rr) return true;
+  }
+  return false;
+}
+`;
+
 const PAINT_VERT = /* glsl */ `
 in vec4 aColour;
 in vec3 aWave;
@@ -128,11 +194,30 @@ out vec3 vNormal;
 out vec3 vPigment;
 out float vKind;
 out vec2 vUv;
+#ifdef DAMAGE
+in vec4 aDamage;
+${PIECE_GLSL}
+out vec3 vShip;
+out float vFacet;
+#endif
 void main() {
   vec3 p = position + aWave * sin(uTime * aMotion.y + aMotion.x);
+  vec3 nrm = normal;
+#ifdef DAMAGE
+  vShip = position;
+  vFacet = 0.0;
+  int k;
+  float f;
+  if (damaged(aDamage.x, position, aDamage.yzw,
+      aWave * sin(uTime * aMotion.y + aMotion.x), p, k, f)) {
+    nrm = mat3(uPieceMat[k]) * normal;
+    // Folded cloth is lit by its own facets (the fragment's).
+    vFacet = dot(aDamage.yzw, aDamage.yzw) > 1e-6 ? f : 0.0;
+  }
+#endif
   vec4 w = modelMatrix * vec4(p, 1.0);
   vWorld = w.xyz;
-  vNormal = normalize(mat3(modelMatrix) * normal);
+  vNormal = normalize(mat3(modelMatrix) * nrm);
   vPigment = aColour.rgb / 255.0;
   vKind = aColour.a;
   vUv = uv;
@@ -155,6 +240,11 @@ in vec3 vPigment;
 in float vKind;
 in vec2 vUv;
 out vec4 outColour;
+#ifdef DAMAGE
+in vec3 vShip;
+in float vFacet;
+${HOLE_GLSL}
+#endif
 
 /** One look into the sun's map: 1 if nothing stands before the point (its own piece of cloth is nothing). */
 float shadowLook(vec2 at, float z, bool sail, float piece) {
@@ -218,8 +308,18 @@ float shadowAt(vec3 world, vec3 n, float facing, float kind, float piece) {
 }
 
 void main() {
+#ifdef DAMAGE
+  if (uHoleCount > 0 && vKind > 0.5 && vKind < 1.5 && inHole(vShip)) discard;
+#endif
   vec3 n = normalize(vNormal);
   if (!gl_FrontFacing) n = -n;
+#ifdef DAMAGE
+  if (vFacet > 0.001) {
+    vec3 facet = normalize(cross(dFdx(vWorld), dFdy(vWorld)));
+    if (dot(facet, n) < 0.0) facet = -facet;
+    n = normalize(mix(n, facet, clamp(vFacet, 0.0, 1.0)));
+  }
+#endif
   float d = dot(n, uSun);
   bool cloth = vKind > 0.5;
   bool sail = vKind > 0.5 && vKind < 1.5;
@@ -303,8 +403,19 @@ in vec3 aWave;
 in vec2 aMotion;
 uniform float uTime;
 flat out float vPiece;
+// The Victory's damage: her own meshes set uDamageOn while the sun's map
+// draws them (\`ship.ts\`); nothing else carries aDamage.
+in vec4 aDamage;
+uniform float uDamageOn;
+${PIECE_GLSL}
 void main() {
   vec3 p = position + aWave * sin(uTime * aMotion.y + aMotion.x);
+  if (uDamageOn > 0.5) {
+    int k;
+    float f;
+    damaged(aDamage.x, position, aDamage.yzw,
+      aWave * sin(uTime * aMotion.y + aMotion.x), p, k, f);
+  }
   // A plain cloth's number (MeshBuilder.grid); nothing else has one.
   vPiece = aColour.a > 0.5 && aColour.a < 1.5 ? uv.x : 0.0;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
@@ -336,11 +447,31 @@ out float vAcross;
 out float vHalf;
 out float vDist;
 out vec3 vWorld;
+#ifdef DAMAGE
+in vec2 aDmg;
+in vec3 aFoldA;
+in vec3 aFoldB;
+${PIECE_GLSL}
+out vec3 vShip;
+#endif
 void main() {
   mat4 vp = projectionMatrix * viewMatrix * modelMatrix;
   float sway = sin(uTime * aSway.y + aSway.x);
   vec3 la = aA + aWaveA * sway;
   vec3 lb = aB + aWaveB * sway;
+  float keep = 1.0;
+#ifdef DAMAGE
+  vShip = mix(aA, aB, position.x);
+  int k = int(aDmg.x + 0.5);
+  if (k > 0) {
+    mat4 m = uPieceMat[k];
+    vec4 st = uPieceState[k];
+    la = (m * vec4(aA + aFoldA * st.x, 1.0)).xyz + mat3(m) * aWaveA * sway;
+    lb = (m * vec4(aB + aFoldB * st.x, 1.0)).xyz + mat3(m) * aWaveB * sway;
+    // A rope that parts with its piece fades out; a piece gone, all of it.
+    keep = st.z * (aDmg.y > 0.5 ? st.y : 1.0);
+  }
+#endif
   vec4 a = vp * vec4(la, 1.0);
   vec4 b = vp * vec4(lb, 1.0);
   vWorld = (modelMatrix * vec4(mix(la, lb, position.x), 1.0)).xyz;
@@ -356,7 +487,7 @@ void main() {
   float pxPerM = half_.y * projectionMatrix[1][1] / max(clip.w, 1e-4);
   float wpx = aStyle.x * pxPerM;
   float drawn = max(wpx, uMinPx);
-  vAlpha = aStyle.y * min(1.0, wpx / uMinPx);
+  vAlpha = aStyle.y * min(1.0, wpx / uMinPx) * keep;
   vHalf = drawn * 0.5;
   float reach = vHalf + 1.0;
   vAcross = position.y * reach;
@@ -383,6 +514,10 @@ in float vHalf;
 in float vDist;
 in vec3 vWorld;
 out vec4 outColour;
+#ifdef DAMAGE
+in vec3 vShip;
+${HOLE_GLSL}
+#endif
 
 /**
  * A line in a cast shadow (depth 2): a seam on a shaded sail, a rope under
@@ -407,6 +542,9 @@ void main() {
   float cover = clamp(vHalf + 0.5 - abs(vAcross), 0.0, 1.0);
   float alpha = vAlpha * cover;
   if (alpha < 0.004) discard;
+#ifdef DAMAGE
+  if (uHoleCount > 0 && inHole(vShip)) discard;
+#endif
   // Out of the sun a line keeps the sky's share of its light.
   float light = uLineLight * mix(0.52, 1.0, lineShade());
   vec3 c = shoulder(toLinear(vPigment) * light * uExposure);
@@ -441,6 +579,11 @@ export class Painting {
     uShadowOn: { value: 0 },
     uShadowTexel: { value: new Vector2(1 / 2048, 1 / 2048) },
   };
+  /**
+   * The Victory's damage at the minute (`damage.ts`, written by her
+   * `setMinute`): read by her own materials and by the sun's map.
+   */
+  readonly damage: DamageUniforms = damageUniforms();
   light: NoonLight = NOON;
   depth: Depth = 2;
 
@@ -493,14 +636,16 @@ export class Painting {
   }
 
   /** Paint and cloth: flat pigments toned by the light. `map`: the pigment from an atlas (a texel under half alpha is cut). */
-  surface(map: Texture | null = null): ShaderMaterial {
+  surface(map: Texture | null = null, damage = false): ShaderMaterial {
     return new ShaderMaterial({
       glslVersion: GLSL3,
       uniforms: {
         ...this.uniforms,
+        ...(damage ? this.damage : {}),
         uMap: { value: map },
         uMapOn: { value: map ? 1 : 0 },
       },
+      ...(damage ? { defines: { DAMAGE: "" } } : {}),
       vertexShader: PAINT_VERT,
       fragmentShader: PAINT_FRAG,
       side: DoubleSide,
@@ -511,7 +656,11 @@ export class Painting {
   depthPass(): ShaderMaterial {
     return new ShaderMaterial({
       glslVersion: GLSL3,
-      uniforms: { uTime: this.uniforms.uTime },
+      uniforms: {
+        uTime: this.uniforms.uTime,
+        ...this.damage,
+        uDamageOn: { value: 0 },
+      },
       vertexShader: DEPTH_VERT,
       fragmentShader: DEPTH_FRAG,
       side: DoubleSide,
@@ -563,12 +712,13 @@ export class Painting {
   }
 
   /** The lines' material (`LineBuilder`): drawn after the surfaces, tested against them. */
-  lines(): ShaderMaterial {
+  lines(damage = false): ShaderMaterial {
     return new ShaderMaterial({
       glslVersion: GLSL3,
       // Its own table of the shared uniforms, so a ship's own shadow map
       // can be laid over it (`layShadow`).
-      uniforms: { ...this.uniforms },
+      uniforms: { ...this.uniforms, ...(damage ? this.damage : {}) },
+      ...(damage ? { defines: { DAMAGE: "" } } : {}),
       vertexShader: LINE_VERT,
       fragmentShader: LINE_FRAG,
       transparent: true,

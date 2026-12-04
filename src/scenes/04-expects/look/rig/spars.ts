@@ -7,7 +7,9 @@ import {
   type V3,
 } from "@/scenes/03-fleets/look/math";
 import { type Colour, Kind, type MeshBuilder, mixColour } from "../builders";
+import { PieceCode, TOPMAST_PIECE, TOPSAIL_PIECE } from "../damage";
 import { type MastPlace, mastOf, type Rig, v3 } from "./layout";
+import { squarePlace, topmastBreak, topsailFold } from "./sails";
 
 /**
  * The spars, as round painted solids: the lower masts in Nelson's yellow
@@ -164,15 +166,57 @@ function mast(r: Rig, m: MastPlace): void {
     true,
   );
   // The topmast: its heel on the trestle trees, its head black.
-  solid.tube(
-    v3(lay.topmastAt(spec.topY - 0.6)),
-    v3(lay.topmastAt(spec.crosstreesY)),
-    dT / 2,
-    (dT * 0.76) / 2,
-    paint.spar,
-    10,
-    true,
-  );
+  const brk = r.parts.damage && m.id === "mizzen" ? topmastBreak(m) : null;
+  if (brk) {
+    // Her damage: the mizzen topmast in two, shot through two thirds up
+    // at 12.42 (`damage.ts`): the lower part stands, the upper falls with
+    // all above it (`index.ts` gives it to its piece).
+    const heel = spec.topY - 0.6;
+    const t = (brk.y - heel) / (spec.crosstreesY - heel);
+    const rb = (dT / 2) * (1 - 0.24 * t);
+    // Whole until the shot (she is drawn as before to the bit), then the
+    // stub and the part shot off.
+    solid.tag = { piece: PieceCode.WHOLE + TOPMAST_PIECE };
+    solid.tube(
+      v3(lay.topmastAt(heel)),
+      v3(lay.topmastAt(spec.crosstreesY)),
+      dT / 2,
+      (dT * 0.76) / 2,
+      paint.spar,
+      10,
+      true,
+    );
+    solid.tag = { piece: PieceCode.STUB + TOPMAST_PIECE };
+    solid.tube(
+      v3(lay.topmastAt(heel)),
+      v3(lay.topmastAt(brk.y)),
+      dT / 2,
+      rb,
+      paint.spar,
+      10,
+      true,
+    );
+    solid.tag = { piece: PieceCode.AFTER + TOPMAST_PIECE };
+    solid.tube(
+      v3(lay.topmastAt(brk.y + 0.04)),
+      v3(lay.topmastAt(spec.crosstreesY)),
+      rb,
+      (dT * 0.76) / 2,
+      paint.spar,
+      10,
+      true,
+    );
+    solid.tag = null;
+  } else
+    solid.tube(
+      v3(lay.topmastAt(spec.topY - 0.6)),
+      v3(lay.topmastAt(spec.crosstreesY)),
+      dT / 2,
+      (dT * 0.76) / 2,
+      paint.spar,
+      10,
+      true,
+    );
   solid.tube(
     v3(lay.topmastAt(spec.crosstreesY)),
     v3(lay.topmastAt(spec.topmastHeadY)),
@@ -282,11 +326,21 @@ function mast(r: Rig, m: MastPlace): void {
     );
   // The yards, and a sail not set furled on its yard (the allied courses
   // lying to; none of the Victory's at noon).
-  for (const y of m.yards) {
+  m.yards.forEach((y, i) => {
+    // Her damage: the mizzen topsail's yard comes down onto the cap at
+    // 12.42 (`sails.ts`, `topsailFold`).
+    const place =
+      brk && y.spec.id === "mizzenTopsail" ? squarePlace(r, m, i) : null;
+    if (place)
+      solid.tag = {
+        piece: TOPSAIL_PIECE,
+        fold: topsailFold(m, y, place).spar,
+      };
     yardSpar(solid, y.centre, y.s, y.half, y.spec.diameter, paint.sparDark);
+    solid.tag = null;
     if (y.spec.sail && !y.state.set)
       furledRoll(r, y.centre, y.s, y.half * 0.92, y.spec.diameter);
-  }
+  });
 }
 
 /** A furled sail: a pale, lumpy roll along the top of its yard, with gaskets. */

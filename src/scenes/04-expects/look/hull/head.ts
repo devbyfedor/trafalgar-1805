@@ -174,10 +174,14 @@ function knee(k: Kit): void {
       [fig[0], fig[1] - 0.4],
       14,
     );
-    parts.lines.path(
+    // (Solid, like the cheeks below: a bright line would not take the
+    // side's shade.)
+    bar(
+      parts.solid,
       trail.map(([x, y]): V3 => [x, y, side * (thick + 0.03)]),
-      0.17,
+      0.085,
       P.band,
+      5,
     );
     // Head rails: from the bow under the cathead, sweeping down in a deep
     // curve and in to the back of the figure.
@@ -221,8 +225,10 @@ function knee(k: Kit): void {
     for (const cy of [3.0, 4.6]) {
       const sx = h.stemX(cy);
       const pts = quadPts(
-        [sx + 1.4, cy + 0.35],
-        [sx - 0.6, cy + 0.1],
+        // (From the stem's own side: scene 1's elevation runs them 1.4 m
+        // on along the knee, which here would stand clear of it.)
+        [sx + 0.3, cy + 0.2],
+        [sx - 0.8, cy + 0.1],
         [sx - 3.6, cy + 0.55],
         12,
       ).map(([x, y]): V3 => {
@@ -232,7 +238,7 @@ function knee(k: Kit): void {
           : thick + 0.04;
         return [x, y, side * z];
       });
-      parts.lines.path(pts, 0.2, P.band);
+      bar(parts.solid, pts, 0.1, P.band, 6);
     }
     for (const hh of spec.details.hawse ?? [])
       disc(

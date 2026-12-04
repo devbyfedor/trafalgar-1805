@@ -39,6 +39,19 @@ const SETS = {
     "bow-low-rich": "frame=bow&eye=low&depth=2",
     "compare-scene-1": "view=compare&depth=2",
   },
+  // Beside the chronology's frames: a little before and abaft her beam (her
+  // square sails stand edge-on from exactly abeam), and close, nearer than
+  // scene 1 ever went.
+  more: {
+    "before-beam-low-rich": "frame=beam&eye=low&depth=2&bearing=62",
+    "abaft-beam-low-rich": "frame=beam&eye=low&depth=2&bearing=118",
+    "close-quarter-rich": "frame=quarter&eye=high&depth=2&dist=95&far=off",
+    "close-quarter-flat": "frame=quarter&eye=high&depth=1&dist=95&far=off",
+    "close-bow-rich": "frame=bow&eye=low&depth=2&dist=90",
+    "close-beam-rich": "frame=beam&eye=low&depth=2&dist=75",
+    "astern-low-rich":
+      "frame=quarter&eye=low&depth=2&bearing=178&dist=120&far=off",
+  },
   // The ways of painting on one Victory (A2 part 1): her geometry painted
   // on the GPU, one drawing by scene 3's painter in a worker, scene 1's SVG
   // (from abeam only). BENCH=1 adds the worker's time for her drawing from

@@ -331,6 +331,56 @@ function lidColour(k: Kit, deck: GunDeckSpec, cx: number, mid: number): Colour {
   return deck.band ? P.band : P.portLid;
 }
 
+/**
+ * A port's lid hauled up for action: hinged along the port's head, swung
+ * up and out a little above the level (115° from hanging shut), its outer
+ * face painted as the side about it, its inner face the port's red lining
+ * (scene 1's `portLining`: the linings of open ports and the inner faces
+ * of lids).
+ */
+function raisedLid(
+  k: Kit,
+  side: Side,
+  at: (u: number, v: number, out: number) => V3,
+  ph: number,
+  outer: Colour,
+): void {
+  const { parts } = k;
+  const swing = (115 * Math.PI) / 180;
+  const h0 = at(-1, 1, 0.06);
+  const h1 = at(1, 1, 0.06);
+  const mid = at(0, 1, 0.06);
+  const n = k.nrm(mid[0], mid[1], side);
+  // Closed, the lid hangs down the side from its hinge; opened, its free
+  // edge is swung up and out.
+  const free = (h: V3): V3 => [
+    h[0] + n[0] * ph * Math.sin(swing),
+    h[1] - ph * Math.cos(swing) + n[1] * ph * Math.sin(swing),
+    h[2] + n[2] * ph * Math.sin(swing),
+  ];
+  const f0 = free(h0);
+  const f1 = free(h1);
+  // Its two faces, a lid's thickness apart: the outer face, square to the
+  // side when shut, turned up with the swing.
+  const up: V3 = [
+    n[0] * Math.cos(swing),
+    Math.sin(swing) + n[1] * Math.cos(swing),
+    n[2] * Math.cos(swing),
+  ];
+  const t = 0.05;
+  const lift = (p: V3): V3 => [
+    p[0] + up[0] * t,
+    p[1] + up[1] * t,
+    p[2] + up[2] * t,
+  ];
+  parts.solid.face([lift(h0), lift(h1), lift(f1), lift(f0)], outer, {
+    normal: up,
+  });
+  parts.solid.face([h0, f0, f1, h1], k.spec.paint.portLining, {
+    normal: [-up[0], -up[1], -up[2]],
+  });
+}
+
 function ports(k: Kit, side: Side): void {
   const { spec, parts } = k;
   const sheer = spec.hull.sheer;
@@ -377,17 +427,24 @@ function ports(k: Kit, side: Side): void {
         piece(-1, 1, 1 - q, 1, 0.055, lining);
         piece(-1, -1 + 2 * q, q, 1 - q, 0.055, lining);
         piece(1 - 2 * q, 1, q, 1 - q, 0.055, lining);
-        // The gun, run out a little, its muzzle's face painted red.
+        // A lidded port opened for action: its lid hauled up and out on its
+        // hinges over the port, its red inner face under it.
+        const lidded = !open.has(i);
+        if (lidded)
+          raisedLid(k, side, at, ph, lidColour(k, deck, cx, sill + ph / 2));
+        // The gun, run out a little (in action, its muzzle well out of the
+        // port), its muzzle's face painted red.
         const yc = sill + ph * 0.42;
         const r = Math.min(w, ph) * 0.19;
         const zs = k.hb(cx, yc);
         const onDeck = deck.id === "quarterdeck" || deck.id === "forecastle";
+        const out = allOpen ? 0.85 : 0.42;
         const breech: V3 = [cx, yc, side * (zs - (onDeck ? 2.3 : 0.5))];
-        const muzzle: V3 = [cx, yc, side * (zs + 0.42)];
+        const muzzle: V3 = [cx, yc, side * (zs + out)];
         parts.solid.tube(breech, muzzle, r * 1.3, r * 1.08, GUN, 10, true);
         disc(
           parts.solid,
-          [cx, yc, side * (zs + 0.43)],
+          [cx, yc, side * (zs + out + 0.01)],
           [0, 0, side],
           r,
           spec.paint.portLining,

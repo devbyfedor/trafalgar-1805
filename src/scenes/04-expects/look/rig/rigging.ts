@@ -1,5 +1,6 @@
 import type { MastId } from "@/components/ship/types";
 import { add, lerp3, mul, type V3 } from "@/scenes/03-fleets/look/math";
+import { channelLevel } from "../hull/kit";
 import { type MastPlace, mastOf, type Rig, v3 } from "./layout";
 import { headsailStay, squarePlace } from "./sails";
 import { spankerPlace } from "./spars";
@@ -52,7 +53,8 @@ function shrouds(r: Rig, m: MastPlace): void {
         ch.startX +
         0.4 +
         ((ch.endX - ch.startX - 0.8) * i) / Math.max(1, n + nb - 1);
-      feet.push([x, ch.y + 0.36, side * (h.hb(x, ch.y) + 0.8)]);
+      const y = channelLevel(r.spec, ch.y, x);
+      feet.push([x, y + 0.36, side * (h.hb(x, y) + 0.8)]);
     }
     const lowers = feet.slice(nb);
     const backs = feet.slice(0, nb);
@@ -68,9 +70,10 @@ function shrouds(r: Rig, m: MastPlace): void {
     }
     const at = (f: V3, y: number): V3 =>
       lerp3(f, head, (y - f[1]) / (head[1] - f[1]));
-    const poleY = ch.y + 0.36 + 1.75;
+    // The sheer pole lies along the channel, 1.75 m above the feet.
+    const poleY = Math.max(...lowers.map((f) => f[1])) + 1.75;
     lines.path(
-      lowers.map((f) => at(f, poleY)),
+      lowers.map((f) => at(f, f[1] + 1.75)),
       0.08,
       rope,
     );

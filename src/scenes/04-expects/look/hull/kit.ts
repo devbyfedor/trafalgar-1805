@@ -22,14 +22,24 @@ export const WALL = 0.35;
 /** How far the channels stand out from the side, m (scene 3's). */
 export const CHANNEL_OUT = 0.85;
 /**
- * The channels lie flat at their spec's height, as scene 3's hull and rig
- * have them (the shrouds' feet are the rig's). Scene 1's elevation lets
- * them follow the sheer along the top of the upper band, which is where
- * the Victory's own were; turning this on moves the boards, the deadeyes
- * and the chains there (the rig's feet must then follow: `shroudFeet`
- * in sides.ts gives them).
+ * The channels follow the sheer along the top of the upper band, as scene
+ * 1's elevation has them and as the Victory's own lay (flat at their
+ * spec's height, as scene 3's small hull has them, a board crosses the
+ * tops of the upper deck's ports toward the bow). The boards, the deadeyes,
+ * the chains and the rig's feet all take their level from `channelLevel`.
  */
-export const CHANNELS_ON_SHEER = false;
+export const CHANNELS_ON_SHEER = true;
+
+/** A channel's level at x, for a channel whose spec's height is y. */
+export function channelLevel(spec: ShipSpec, y: number, x: number): number {
+  if (!CHANNELS_ON_SHEER) return y;
+  const line = spec.wales[0]?.line ?? spec.hull.rail;
+  return sheerY(
+    { y, riseAft: line.riseAft, riseFwd: line.riseFwd },
+    spec.hull.sheer,
+    x,
+  );
+}
 
 export interface Kit {
   parts: ShipParts;
@@ -53,8 +63,8 @@ export interface Kit {
   /** The bulwark's inner face at (x, y): its distance from the middle line. */
   inner: (x: number, y: number) => number;
   /**
-   * The channels' level at x. Flat, as scene 3's rig sets the shrouds'
-   * feet (`ch.y`); scene 1's elevation lets them follow the sheer.
+   * The channels' level at x (`channelLevel`): on the sheer, as scene
+   * 1's elevation has them.
    */
   channelY: (y: number, x: number) => number;
   rng: (part: string) => () => number;
@@ -91,18 +101,7 @@ export function makeKit(
     nrm,
     deckY: (x) => h.rail(x) - type.form.bulwark,
     inner: (x, y) => Math.max(0.4, hb(x, y) - WALL),
-    channelY: (y, x) =>
-      CHANNELS_ON_SHEER
-        ? sheerY(
-            {
-              y,
-              riseAft: (spec.wales[0]?.line ?? hull.rail).riseAft,
-              riseFwd: (spec.wales[0]?.line ?? hull.rail).riseFwd,
-            },
-            hull.sheer,
-            x,
-          )
-        : y,
+    channelY: (y, x) => channelLevel(spec, y, x),
     rng: (part) => forkRng(spec.seed, `expects-hull-${part}`),
   };
 }

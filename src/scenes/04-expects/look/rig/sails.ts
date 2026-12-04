@@ -12,6 +12,7 @@ import {
   type V3,
 } from "@/scenes/03-fleets/look/math";
 import { type Colour, Kind, mixColour } from "../builders";
+import { channelLevel } from "../hull/kit";
 import { type MastPlace, mastOf, type Rig, v3, yardOf } from "./layout";
 import { spankerPlace } from "./spars";
 
@@ -421,8 +422,11 @@ function studdingSails(r: Rig): void {
         const hiOut = add(arm, mul(course.s, s * course.half * 0.9));
         head = [add(arm, mul(course.s, s * 0.6)), add(hiOut, [0, -0.6, 0])];
         // Its foot on the swinging boom, out from the fore channel.
-        const footY =
-          r.spec.details.channels.find((c) => c.mast === st.mast)?.y ?? 7;
+        const footY = channelLevel(
+          r.spec,
+          r.spec.details.channels.find((c) => c.mast === st.mast)?.y ?? 7,
+          arm[0],
+        );
         const side = r.hull.hb(arm[0], footY) + 0.4;
         foot = [
           [arm[0] - 0.8, footY + 1.0, s * side],

@@ -46,14 +46,13 @@ import {
  *   each band's far edge carries scene 1's crest line, thin and light, a
  *   fainter line under it, paler toward the horizon and gone where the
  *   bands crowd (the owner's decision of session 87);
- *   the swell's crests as long, thin lighter lines with a fainter line
- *   under each, on the eye's side, laid in strokes that taper, thinning
- *   toward the horizon and gone before the pixels cannot hold them. That
- *   is the eye by the water. From a height (the eye 6 m up and more, in
- *   full from 14 m) long lines would lie as rules on a chart, so there
- *   they are a brush's short strokes: some 40 to 150 m with as much bare
- *   crest between, pointed at both ends, bowed, in the water's own tone a
- *   few bands lighter, and fewer near the eye;
+ *   by the water those are the sea's only lines (session 88, the owner's
+ *   fix 1: the swell's own crests, straight on the water, lay as ruled
+ *   slanted lines across them where one passed under the eye). From a
+ *   height (the eye 6 m up and more, in full from 14 m) the swell's crests
+ *   are a brush's short strokes: some 40 to 150 m with as much bare crest
+ *   between, pointed at both ends, bowed, in the water's own tone a few
+ *   bands lighter, and fewer near the eye;
  * - every ship's marks (`setShips`): for a ship built near the eye, the
  *   lighter line where her hull meets the water, her wake by her way, her
  *   shadow (from her own map from the sun, the stage's shared map, or her
@@ -516,9 +515,16 @@ void main() {
     abs(dot(vec2(-runA.y, runA.x), normalize(V.xz))));
   c *= 1.0 + rich * 0.085 * lit * seenA * (1.0 - high) * (1.0 - endOn);
 
-  // The crests' lines: the swell's long backs only.
+  // The crests' lines: the swell's long backs only, and only from a
+  // height, where they are short quiet strokes. By the water they are left
+  // out (A2 part 2b, the owner's fix 1): there a crest is one line straight
+  // on the water for hundreds of metres, and one that passes close under
+  // the eye a little off the frame's level lay as a ruled slanted line
+  // from edge to edge, across the bands' waving crests (the frame quarter-1207-low).
+  // By the water every band's edge has scene 1's crest line (his decision
+  // 3 of part 2a), and those are the sea's lines.
   vec2 lA = crestLines(cA, hA, runA, ${f(A.amp)}, 6.0, ${f(A.k / 3.1)},
-    vec2(0.04, 0.4), footA, p, toCam, px, high) * seenA
+    vec2(0.04, 0.4), footA, p, toCam, px, high) * seenA * high
     * (1.0 - 0.6 * smoothstep(500.0, 3000.0, dist))
     // Seen end on, a far crest's least bend is drawn out into a hook: the
     // line goes before that (sooner from a height, where the strokes bow).

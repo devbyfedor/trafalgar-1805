@@ -43,6 +43,7 @@ in vec3 aLife;
 uniform float uTime;
 out vec2 vUv;
 out float vDist;
+out vec3 vFrom;
 ${systemGlsl("boardSwell", SWELL)}
 void main() {
   vUv = uv;
@@ -57,7 +58,8 @@ void main() {
   boardSwell(aAnchor.xz, uTime, h, grad, crest);
   p.y += 0.6 * h * step(1e-6, abs(aLife.y) + abs(aLife.z));
   vec4 w = modelMatrix * vec4(p, 1.0);
-  vDist = distance(w.xyz, cameraPosition);
+  vFrom = w.xyz - cameraPosition;
+  vDist = length(vFrom);
   gl_Position = projectionMatrix * viewMatrix * w;
 }
 `;
@@ -70,12 +72,32 @@ ${PAINT_GLSL}
 uniform sampler2D uMap;
 in vec2 vUv;
 in float vDist;
+in vec3 vFrom;
 out vec4 outColour;
 void main() {
   vec4 t = texture(uMap, vUv);
   if (t.a < 0.004) discard;
   // The drawing is premultiplied sRGB; the air is laid in linear light.
-  vec3 c = aerial(toLinear(t.rgb / t.a), vDist);
+  vec3 c = toLinear(t.rgb / t.a);
+  // A far ship seen toward the sun stands dark against the bright haze
+  // there (A1's ruling on the Royal Sovereign's group; the owner's fix 3 of
+  // session 88: lit by the rule alone they were mid-grey shapes on it). A
+  // painter's against-the-light: her side toward the eye is in shade and
+  // the eye is set by the haze's glare, so her tones fall to a deep, cool
+  // dark, her canvas a step above her hull. A little wider than the
+  // sky's own measure of "toward the sun" (NoonSky.ts), so a whole group
+  // falls together and none stands lit at its edge, and only far off, where the haze
+  // stands behind her. The air between lifts a dark toward the haze's own
+  // tone, which is what made them mid-grey: against the light it is laid
+  // at under half its weight, so the shape keeps its dark and still sits
+  // a step lighter than a ship as near would.
+  vec2 way = vFrom.xz / max(length(vFrom.xz), 1e-5);
+  float against = smoothstep(0.3, 0.95, dot(way, normalize(uSun.xz)))
+    * smoothstep(500.0, 1400.0, vDist) * step(1.5, uDepth);
+  float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  vec3 dark = mix(c, lum * vec3(0.82, 0.92, 1.08), 0.6) * 0.24;
+  float air = (1.0 - exp(-vDist * uAir)) * step(1.5, uDepth);
+  c = mix(mix(c, dark, against), uHazeCol, air * (1.0 - 0.55 * against));
   outColour = vec4(toSrgb(c) * t.a, t.a);
 }
 `;

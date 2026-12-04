@@ -60,21 +60,32 @@ vec3 airColour(vec3 d, float rich) {
   c = mix(c, low, smoothstep(1.5, 9.0, e));
   c = mix(c, mid, smoothstep(6.0, 24.0, e));
   c = mix(c, high, smoothstep(20.0, 60.0, e));
-  // Depth 2: the haze on the horizon, two flat bands under the warm air.
-  vec3 band = mix(mix(uHazeCol, warm, 0.42), mix(uHazeCol, warm, 0.8), edge(0.8, e));
-  c = mix(c, band, rich * (1.0 - edge(1.9, e)));
-  // Toward the sun the haze on the horizon is brighter: the bright haze of
-  // the south the Royal Sovereign stood dark against (A1's ruling). Two
-  // flat tones under crisp level tops (2.1° and 0.95° above the horizon),
-  // as a painter lays a lighter band of haze, brightening toward the sun's
-  // azimuth and gone some 60° to either side of it, smoothly along the
-  // horizon as scene 1's sky changes, not in steps; no path, no glow. (Tops
-  // that rose toward the sun lay as one slanted line across a frame turned
-  // some 30° from it, a tilted horizon: session 87, the lead.)
+  // Toward the sun's azimuth, and gone some 60° to either side of it.
   vec2 flat_ = d.xz / max(length(d.xz), 1e-5);
-  float toward = smoothstep(0.5, 0.985, dot(flat_, normalize(uSun.xz)));
-  float under = 1.0 - edge(2.1, e);
-  float core = 1.0 - edge(0.95, e);
+  float sunward = dot(flat_, normalize(uSun.xz));
+  float toward = smoothstep(0.5, 0.985, sunward);
+  // Depth 2: the haze on the horizon, two flat bands under the warm air,
+  // their upper edges crisp; on the sun's half of the horizon, where the
+  // haze is bright, they melt upward into the air instead (below). They
+  // melt over a wider arc than the haze brightens, so that a frame turned
+  // to the sun holds no band at all: one that stopped in mid-frame left
+  // half a stripe beside the ships.
+  float melt = smoothstep(-0.2, 0.5, sunward);
+  vec3 band = mix(mix(uHazeCol, warm, 0.42), mix(uHazeCol, warm, 0.8),
+    mix(edge(0.8, e), smoothstep(0.2, 1.8, e), melt));
+  c = mix(c, band, rich * mix(1.0 - edge(1.9, e), 1.0 - smoothstep(0.7, 3.4, e), melt));
+  // Toward the sun the haze on the horizon is brighter: the bright haze of
+  // the south the Royal Sovereign stood dark against (A1's ruling):
+  // brightest on the horizon and melting upward into the air over some
+  // four degrees, with no edge (the owner's fix 3 of session 88: under two
+  // crisp level tops, 2.1° and 0.95° up, it read as a stripe behind the
+  // ships), brightening toward the sun's azimuth and gone some 60° to
+  // either side of it, smoothly along the horizon as scene 1's sky changes;
+  // no path, no glow. (Tops that rose toward the sun lay as one slanted
+  // line across a frame turned some 30° from it, a tilted horizon: session
+  // 87, the lead.)
+  float under = 1.0 - smoothstep(0.5, 4.2, e);
+  float core = 1.0 - smoothstep(0.0, 2.2, e);
   vec3 glare = toLinear(vec3(0.955, 0.95, 0.925));
   vec3 bright = mix(mix(uHazeCol, warm, 0.6), glare, 0.4);
   c = mix(c, bright, under * toward);

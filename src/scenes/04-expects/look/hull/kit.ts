@@ -122,11 +122,6 @@ export const sub = (a: V3, b: V3): V3 => [
   a[2] - b[2],
 ];
 export const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
-export const mix3 = (a: V3, b: V3, t: number): V3 => [
-  a[0] + (b[0] - a[0]) * t,
-  a[1] + (b[1] - a[1]) * t,
-  a[2] + (b[2] - a[2]) * t,
-];
 export const cross3 = (a: V3, b: V3): V3 => [
   a[1] * b[2] - a[2] * b[1],
   a[2] * b[0] - a[0] * b[2],
@@ -297,17 +292,6 @@ export function slab(
       { normal: n },
     );
   }
-}
-
-/** A band of faces between two runs of points of one length, lit as a smooth surface. */
-export function ribbon(
-  mesh: MeshBuilder,
-  a: readonly V3[],
-  b: readonly V3[],
-  colour: Colour,
-): void {
-  if (a.length < 2 || a.length !== b.length) return;
-  mesh.grid(a.length - 1, 1, (i, j) => (j === 0 ? a[i] : b[i]), colour);
 }
 
 /** A flat disc about `c`, facing `normal`. */

@@ -367,7 +367,9 @@ void main() {
   if (uHoleCount > 0) {
     vec3 fx = dFdx(vShip);
     vec3 fy = dFdy(vShip);
-    vec2 h = vKind > 0.5 && vKind < 1.5 ? holeAt(vShip) : vec2(1e3, 1.0);
+    // A branch, not a choice of two (both sides of which a compiler may work).
+    vec2 h = vec2(1e3, 1.0);
+    if (vKind > 0.5 && vKind < 1.5) h = holeAt(vShip);
     hole = holeCover(h, fwidth(h.x), max(length(fx), length(fy)));
     if (hole.x > 0.998) discard;
   }

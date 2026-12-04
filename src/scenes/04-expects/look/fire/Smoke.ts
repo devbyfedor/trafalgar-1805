@@ -230,25 +230,22 @@ float warp(float u, float s) {
 // remark of part 2c: rows of the same half-round arcs read as the sky's
 // clouds): each head its own height, the place of its crown and its form,
 // from round to peaked; a cusp between two. The head's height, 0 at the
-// cusps, at most 1; r, the cell's own draw.
-float heads(float w, float salt, out float r) {
-  float id = floor(w);
-  float f = w - id;
-  r = hash1(id * 7.13 + salt);
-  float a = 0.28 + 0.46 * hash1(id * 3.71 + salt + 19.1);
-  float e = mix(0.45, 0.7, hash1(id * 5.37 + salt + 41.3));
-  float x = f < a ? f / a : (1.0 - f) / (1.0 - a);
-  return pow(max(x * (2.0 - x), 0.0), e) * (0.25 + 0.75 * r);
-}
-
-// The same row, and where in its head a point stands: −1 at its left cusp,
-// 0 at its crown, 1 at its right cusp.
+// cusps, at most 1; r, the cell's own draw; side, where in its head the
+// point stands (−1 at its left cusp, 0 at its crown, 1 at its right cusp).
+// One draw a cell, its crown's place and its form taken from it.
 float headsS(float w, float salt, out float r, out float side) {
   float id = floor(w);
   float f = w - id;
-  float a = 0.28 + 0.46 * hash1(id * 3.71 + salt + 19.1);
+  r = hash1(id * 7.13 + salt);
+  float a = 0.28 + 0.46 * fract(r * 7.37);
+  float e = mix(0.45, 0.7, fract(r * 13.71));
   side = f < a ? f / a - 1.0 : (f - a) / (1.0 - a);
-  return heads(w, salt, r);
+  float x = f < a ? f / a : (1.0 - f) / (1.0 - a);
+  return pow(max(x * (2.0 - x), 0.0), e) * (0.25 + 0.75 * r);
+}
+float heads(float w, float salt, out float r) {
+  float side;
+  return headsS(w, salt, r, side);
 }
 
 // A crisp step at t, a pixel wide, its width held to most: where a
@@ -337,17 +334,21 @@ void main() {
   // of the water, it is ragged beneath all round; a jet is round about the
   // gun's line.
   float inAir = max(jetK, vC.w);
-  float rf;
-  float arch = heads(warp(0.95 * u + 2.0, seed * 2.3), seed * 37.0, rf);
+  // (Each row worked out only for the masses that use it: the branches go
+  // by the mass, so they are the same over every pixel of it.)
+  float rf = 0.0;
+  float arch = 0.0;
+  if (inAir < 1.0) arch = heads(warp(0.95 * u + 2.0, seed * 2.3), seed * 37.0, rf);
   float lift = 0.1 + 0.22 * fract(seed * 3.71);
   float r4;
   float lump = heads(warp(1.8 * u + 7.0, seed * 3.3), seed * 53.0, r4);
   // Beneath, a risen mass has a ragged line of its own, not its top's
   // mirror (a level or a mirrored underside reads as a cloud).
   float rb;
-  float under = heads(warp(1.5 * u + 13.0, seed * 3.9), seed * 83.0, rb);
-  float below = env * (0.3 + 0.7 * min(1.0, under + 0.3 * lump)) -
-    0.6 * torn * (1.0 - rag);
+  float under = 0.0;
+  if (inAir > 0.0) under = heads(warp(1.5 * u + 13.0, seed * 3.9), seed * 83.0, rb);
+  float below = env * (0.2 + 0.8 * min(1.0, under + 0.3 * lump)) -
+    0.6 * torn * (1.0 - rag) - 0.1 * env * (1.0 - lump);
   float top = mix(body, 0.5 + 0.5 * body, inAir);
   float bot = mix(lift * (0.15 + 1.5 * arch * (0.4 + 0.6 * rf)),
     0.5 - 0.5 * mix(below, body, jetK), inAir);
@@ -382,7 +383,7 @@ void main() {
   // white along the whole top read as snow on grey hills.)
   float spanF = max(top - fold, 1e-3);
   float depthF = (top - yn) / spanF;
-  float litF = sideB * vC.y * 0.8 + lit * 0.95 - depthF * 1.5 + 0.2 * (bs - 0.4);
+  float litF = sideB * vC.y * 0.7 + lit * 0.72 - depthF * 1.6 + 0.2 * (bs - 0.4);
   float toneFar = 1.0 + cut(0.0, litF, 4.5 * px / spanF);
   // The nearer roll: its foot in shade, its flank a half tone, its crest
   // in the sun (against the sun the shade climbs it).
@@ -420,16 +421,20 @@ void main() {
   // right in every sample (a mast behind a thin place is muted, a mast
   // before it is not).
   float tb = uThin * vD.w * (1.0 - jetK);
+  float alpha = 1.0;
+  // (Its rate across a pixel outside the branch: no derivative in it.)
   float above = (yn - bot) / thick;
-  float r6;
-  float veil = heads(warp(1.6 * u + 9.0, seed * 5.1), seed * 71.0, r6);
-  float tail = 1.0 - smoothstep(-1.0, peak, xl);
-  float band1 = 0.14 + 0.24 * veil + 0.35 * tail * (1.0 - inAir);
-  float band2 = band1 + 0.14 + 0.12 * r6;
-  float most = 3.0 * px / thick;
-  float alpha = 1.0 - tb * (0.25 * (1.0 - cut(band2, above, most)) +
-    0.25 * (1.0 - cut(band1, above, most)));
-  alpha = min(alpha, 1.0 - tb * 0.5 * step(0.3, vD.x));
+  float wA = clamp(fwidth(above), 1e-5, 3.0 * px / thick);
+  if (tb > 0.0) {
+    float r6;
+    float veil = heads(warp(1.6 * u + 9.0, seed * 5.1), seed * 71.0, r6);
+    float tail = 1.0 - smoothstep(-1.0, peak, xl);
+    float band1 = 0.14 + 0.24 * veil + 0.35 * tail * (1.0 - inAir);
+    float band2 = band1 + 0.14 + 0.12 * r6;
+    alpha = 1.0 - tb * (0.25 * (1.0 - smoothstep(band2 - wA, band2 + wA, above)) +
+      0.25 * (1.0 - smoothstep(band1 - wA, band1 + wA, above)));
+    alpha = min(alpha, 1.0 - tb * 0.5 * step(0.3, vD.x));
+  }
   outColour = vec4(toSrgb(aerial(toLinear(c), vP.z)), cover * alpha);
 }
 `;

@@ -107,10 +107,19 @@ const ALLIED_DEFAULT: AlliedPlan = {
   ensign: { hoist: 5.6, fly: 8.4 },
 };
 
-/** Lying to: scene 3's French forenoon in the noon wind. */
+/**
+ * Lying to: scene 3's French forenoon in the noon wind (the courses furled,
+ * the main topsail and topgallant aback), the fore topsail and topgallant
+ * shivering, "topsails shivering or aback" (O8 to O13).
+ */
 const LYING_TO: Moment = {
   ...FRENCH_FORENOON,
   id: "allied-noon-lying-to",
+  square: {
+    ...FRENCH_FORENOON.square,
+    "fore.topsail": { set: true, shiver: true },
+    "fore.topgallant": { set: true, shiver: true },
+  },
   windTo: WIND_TO,
 };
 

@@ -23,7 +23,7 @@ import { type FarFlag, farStateAt } from "../farMoments";
 import type { NoonLight } from "../paint";
 import { VICTORY_NOON } from "../victory";
 import { addFarFlags, reachStandIn } from "./flags";
-import type { DrawnRequest } from "./protocol";
+import type { DrawnLife, DrawnRequest } from "./protocol";
 
 /**
  * A ship drawn by scene 3's painter (`03-fleets/look/draw.ts`) in the noon
@@ -74,6 +74,26 @@ export interface Drawn {
   ox: number;
   oy: number;
   k: number;
+  life?: DrawnLife;
+}
+
+/**
+ * A far ship's idle life on the swell, as the stage gives the near ones
+ * (`stage.ts`): the allied ships, lying to beam-on to the swell, roll more
+ * (history-notes, "The other ships": rolling heavily on the beam swell);
+ * each on her own phase, from her name. The Victory's own drawing has
+ * none: the stage moves her board.
+ */
+function lifeOf(r: Omit<DrawnRequest, "job">): DrawnLife | undefined {
+  if (r.moment === "noon") return undefined;
+  const look = shipLook(r.ship);
+  let h = 0;
+  for (const c of r.ship) h = (h * 31 + c.charCodeAt(0)) % 997;
+  return {
+    heading: r.heading,
+    roll: look?.side === "allied" ? 0.028 : 0.016,
+    phase: (h / 997) * 2 * Math.PI,
+  };
 }
 
 /** The drawing's view and the colours scene 4 lays into it. */
@@ -202,5 +222,6 @@ export function paintDrawn(r: Omit<DrawnRequest, "job">): Drawn {
     ox: f.ox - f.x,
     oy: f.oy - f.y,
     k: r.pxPerM,
+    life: lifeOf(r),
   };
 }

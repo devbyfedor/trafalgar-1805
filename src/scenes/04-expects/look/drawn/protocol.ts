@@ -48,4 +48,16 @@ export interface DrawnReply {
   k: number;
   /** The drawing's time in the worker, ms. */
   ms: number;
+  /**
+   * Her idle life on the swell, for the board (a far ship's; none for the
+   * Victory's own drawing, which the stage moves): her head (degrees
+   * true), her roll's reach (radians) and her own phase.
+   */
+  life?: DrawnLife;
+}
+
+export interface DrawnLife {
+  heading: number;
+  roll: number;
+  phase: number;
 }

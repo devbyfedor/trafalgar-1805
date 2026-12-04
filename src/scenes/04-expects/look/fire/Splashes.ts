@@ -149,7 +149,7 @@ float column(vec2 p, float a, float H, float seed, out float hw, out float upnes
   float wTop = H * (0.1 + 0.13 * u + 0.07 * k) * (0.85 + 0.3 * seed);
   // (A little waisted above the water, as a jet is, then flaring.)
   float plume = mix(wBase * (1.0 + 0.5 * (1.0 - smoothstep(0.0, 0.3, f))), wTop, pow(f, 2.4));
-  float bell = 0.3 * wTop + (0.75 * wTop + 0.24 * H * k) * (1.0 - 0.6 * f);
+  float bell = 0.4 * wTop + (0.7 * wTop + 0.26 * H * k) * pow(1.0 - 0.75 * f, 1.6);
   float w = mix(plume, bell, k * k * (3.0 - 2.0 * k));
   // Its crown: rounded down to the sides and torn into a few tongues, which
   // fall away as it falls.

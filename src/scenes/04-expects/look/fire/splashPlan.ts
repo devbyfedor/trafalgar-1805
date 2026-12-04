@@ -1,6 +1,6 @@
 import { type ShipAt, shipsAt, victoryAt } from "../chrono";
-import { FRAMES } from "../frames";
-import { bearingDir } from "../space";
+import { FRAMES, type FrameId, frameView } from "../frames";
+import { bearingDir, bearingOf } from "../space";
 import {
   AT_VICTORY,
   carried,
@@ -149,6 +149,70 @@ function clearThroughLife(
   return true;
 }
 
+/** Whether the line from (ex, ez) to (px, pz) passes through a hull's waterline (an ellipse about her). */
+function behindHull(
+  ex: number,
+  ez: number,
+  px: number,
+  pz: number,
+  sx: number,
+  sz: number,
+  heading: number,
+): boolean {
+  const a = bearingDir(heading);
+  const own = (x: number, z: number): [number, number] => {
+    const rx = x - sx;
+    const rz = z - sz;
+    return [
+      (rx * a[0] + rz * a[2]) / (HER.halfLength + 2),
+      (rx * -a[2] + rz * a[0]) / (HER.halfBeam + 2),
+    ];
+  };
+  const [x0, y0] = own(ex, ez);
+  const [x1, y1] = own(px, pz);
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const t = Math.min(
+    1,
+    Math.max(0, -(x0 * dx + y0 * dy) / Math.max(dx * dx + dy * dy, 1e-9)),
+  );
+  return Math.hypot(x0 + dx * t, y0 + dy * t) < 1;
+}
+
+/**
+ * In how many of the named frames (at 16:9, the low eye) a point on the
+ * water at a minute stands within the frame and not behind any hull.
+ */
+function seenIn(
+  px: number,
+  pz: number,
+  minute: number,
+  ships: (m: number) => ShipAt[],
+  frames: readonly FrameId[],
+): number {
+  const her = victoryAt(minute).heading;
+  let n = 0;
+  for (const id of frames) {
+    const f = FRAMES[id];
+    const v = frameView(f, "low", [0, 0, 0], her);
+    const [ex, , ez] = v.eye;
+    const off = Math.abs(
+      ((bearingOf(v.eye, [px, 0, pz]) - v.look + 540) % 360) - 180,
+    );
+    const half =
+      Math.atan(Math.tan((f.vfov * Math.PI) / 360) * (16 / 9)) *
+      (180 / Math.PI);
+    if (off > half - 10) continue;
+    if (behindHull(ex, ez, px, pz, 0, 0, her)) continue;
+    if (
+      ships(minute).some((s) => behindHull(ex, ez, px, pz, s.x, s.z, s.heading))
+    )
+      continue;
+    n++;
+  }
+  return n;
+}
+
 /** The ships at a minute, kept by the minute (the plan asks for the same minutes many times). */
 function shipsMemo(): (m: number) => ShipAt[] {
   const memo = new Map<number, ShipAt[]>();
@@ -221,17 +285,23 @@ function rangingSplashes(ships: (m: number) => ShipAt[]): SplashEvent[] {
       const miss = shot.miss ?? 100;
       const along = shot.fall === "short" ? -miss : miss;
       const lateral = (r(1) - 0.5) * 2 * (5 + 0.012 * range);
-      // Where `miss` puts it, a little to one side by its seed; if that
-      // water is not clear of a hull through the ring's life (she would sail
-      // over it), a little farther to one side or the other.
+      // Where `miss` puts it, a little to one side by its seed; then, of the
+      // places a little farther to one side or the other whose water stays
+      // clear of every hull through the ring's life (she would sail over
+      // some), the nearest that the side and quarter frames both see (not
+      // behind a hull, within the frame), or else one of them.
       place = fallAt(firer.x, firer.z, along, lateral);
-      for (const off of [0, 12, -12, 24, -24, 36, -36, 48, -48]) {
+      let best = -1;
+      for (const off of [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60]) {
         const p = fallAt(firer.x, firer.z, along, lateral + off);
         const strike = shot.minute + flightMinutes(p.run);
-        if (clearThroughLife(p.x, p.z, shot.minute, strike, ships)) {
+        if (!clearThroughLife(p.x, p.z, shot.minute, strike, ships)) continue;
+        const seen = seenIn(p.x, p.z, strike, ships, ["side", "quarter"]);
+        if (seen > best) {
+          best = seen;
           place = p;
-          break;
         }
+        if (seen === 2) break;
       }
     }
     const height = heightOf(r(2), shot.fall);

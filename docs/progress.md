@@ -19,9 +19,11 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 - **For his eye** (`decisions.md`, "Said plainly"): a billow risen over her deck a minute on can still be taken for a small cloud; the end's wall is mostly white with the sun behind the eye; a small far mass with its lifted foot can look as if it floated; in b two thin places one over another read as one layer; the coverage's smoothness was seen on this Intel Arc, not on his laptop.
 - **One position, one frame, checked by strips** after the steps (`f59da72`'s labs build): her gun's billow for two minutes in a and b, the end's wall in b; smooth, and back at the first minute the same frame, pixel for pixel.
 
-**Left in place:** `out/` holds the branch's public build (`Vp6G3ezb3Bw4IZQKEMuFT` of `f59da72`, the same against `main`'s but for the id). No server running (3000 and 4180 free). Git-ignored aids in `.claude/s90/` (`try.sh` shoots names of the look set by variant, `rough-end.sh` the end's rough timing, `shoot.sh`, `rough.sh`, `crop.mjs`, `sheet.mjs`, `names.txt` the 27 names with smoke, the logs, the figures, the sheets; part 2c's smoke kept as `Smoke.s89.ts`, `smokePlan.s89.ts`). A labs server gives out after some 400 pages (`EMFILE`): start it again between long runs of shots.
+**Left in place:** `out/` holds the branch's public build (`RaCe3T8S3P39ORhgSQM5_` of `4a1b9f6`, the same against `main`'s but for the id). No server running (3000 and 4180 free). Git-ignored aids in `.claude/s90/` (`try.sh` shoots names of the look set by variant, `rough-end.sh` the end's rough timing, `shoot.sh`, `rough.sh`, `crop.mjs`, `sheet.mjs`, `names.txt` the 27 names with smoke, the logs, the figures, the sheets; part 2c's smoke kept as `Smoke.s89.ts`, `smokePlan.s89.ts`). A labs server gives out after some 400 pages (`EMFILE`): start it again between long runs of shots.
 
 **Next, in order:** (1) the owner looks at the sheet, the frames and the lab in both variants, chooses a or b and answers the report's questions; (2) the variant he does not choose leaves the code (or stays as a setting, by his word); (3) **A2 part 3 by his order: the quarterdeck** (and the wheel shot away); (4) then the stop for his look at the whole of A2.
+
+**Ended 00:11:31** (`Get-Date`, 5 December); **1 h 3 min 15 s in all** (from 23:08:16).
 
 ## Session 89 (4 December 2026, late evening): scene 4, stage A, A2 part 2c: the fire's finish by the owner's remarks (the smoke remade, the splashes as water, the holes as openings, the gun close)
 

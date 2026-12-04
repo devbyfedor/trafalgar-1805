@@ -436,6 +436,9 @@ export class LineBuilder {
   private b: number[] = [];
   private style: number[] = [];
   private col: number[] = [];
+  private wa: number[] = [];
+  private wb: number[] = [];
+  private sway: number[] = [];
   private n = 0;
 
   get segments(): number {
@@ -445,7 +448,7 @@ export class LineBuilder {
     return this.n * 2;
   }
   get bytes(): number {
-    return this.n * (12 + 12 + 8 + 4);
+    return this.n * (12 + 12 + 8 + 4 + 12 + 12 + 8);
   }
 
   seg(a: V3, b: V3, width: number, colour: Colour, alpha = 1): void {
@@ -454,7 +457,32 @@ export class LineBuilder {
     this.b.push(b[0], b[1], b[2]);
     this.style.push(width, alpha);
     this.col.push(c[0], c[1], c[2], 255);
+    this.wa.push(0, 0, 0);
+    this.wb.push(0, 0, 0);
+    this.sway.push(0, 0);
     this.n++;
+  }
+
+  /**
+   * A segment that moves with a waving surface (a sail's seam): each end
+   * its own `wave`, one `phase` and `rate`, as the surfaces' vertices have.
+   */
+  waving(
+    a: V3,
+    b: V3,
+    width: number,
+    colour: Colour,
+    alpha: number,
+    waveA: V3,
+    waveB: V3,
+    phase: number,
+    rate: number,
+  ): void {
+    this.seg(a, b, width, colour, alpha);
+    const i = this.n - 1;
+    this.wa.splice(i * 3, 3, waveA[0], waveA[1], waveA[2]);
+    this.wb.splice(i * 3, 3, waveB[0], waveB[1], waveB[2]);
+    this.sway.splice(i * 2, 2, phase, rate);
   }
 
   /** A run of segments through points. */
@@ -489,6 +517,18 @@ export class LineBuilder {
     g.setAttribute(
       "aColour",
       new InstancedBufferAttribute(new Uint8Array(this.col), 4, true),
+    );
+    g.setAttribute(
+      "aWaveA",
+      new InstancedBufferAttribute(new Float32Array(this.wa), 3),
+    );
+    g.setAttribute(
+      "aWaveB",
+      new InstancedBufferAttribute(new Float32Array(this.wb), 3),
+    );
+    g.setAttribute(
+      "aSway",
+      new InstancedBufferAttribute(new Float32Array(this.sway), 2),
     );
     g.instanceCount = this.n;
     return g;

@@ -636,7 +636,7 @@ export function makeParts(): ShipParts {
     solid: new MeshBuilder(),
     cloth: new MeshBuilder(),
     mapped: new MeshBuilder(),
-    atlas: new AtlasBuilder(),
+    atlas: new AtlasBuilder(1024),
     lines: new LineBuilder(),
   };
 }

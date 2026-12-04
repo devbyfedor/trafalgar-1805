@@ -8,6 +8,7 @@ import {
   type PerspectiveCamera,
   ShaderMaterial,
   type Texture,
+  Vector2,
   Vector4,
 } from "three";
 import { HullModel } from "@/scenes/03-fleets/look/form";
@@ -216,6 +217,9 @@ uniform float uNearWater[${NEAR_MAX * W}];
 // The far ships: each one's middle and heading as above; her waterline's
 // half length and half breadth, her wake's strength, her freeboard.
 uniform int uFarCount;
+// The nearest and the farthest of them from the eye, m (only water that
+// far off can bear their marks).
+uniform vec2 uFarSpan;
 uniform vec4 uFarPos[${FAR_MAX}];
 uniform vec4 uFarForm[${FAR_MAX}];
 // The stage's shared map from the sun (the Victory's round), and the near
@@ -707,8 +711,8 @@ void main() {
   // device pixel deep; and a short wake if she is under way.
   float footLight = 0.0;
   float footDark = 0.0;
-  if (dist > 150.0) {
-    float pixFoot = length(dpx) + length(dpy);
+  float pixFoot = length(dpx) + length(dpy);
+  if (flatDist > uFarSpan.x - 3.0 * pixFoot && flatDist < uFarSpan.y + 3.0 * pixFoot) {
     for (int s = 0; s < ${FAR_MAX}; s++) {
       if (s >= uFarCount) break;
       vec4 P = uFarPos[s];
@@ -844,6 +848,7 @@ export class NoonSea {
     () => new Vector4(),
   );
   private farAll = 0;
+  private readonly farSpan = new Vector2(0, -1);
   private readonly uniforms: Record<string, { value: unknown }>;
   /** The Victory's side amidships: the reflection's heights are hers, scaled for another ship. */
   private readonly victoryFreeboard = hullOf(VICTORY_TYPE).freeboard;
@@ -859,6 +864,7 @@ export class NoonSea {
       uNearMore: { value: this.nearMore },
       uNearWater: { value: this.nearWater },
       uFarCount: { value: 0 },
+      uFarSpan: { value: this.farSpan },
       uFarPos: { value: this.farPos },
       uFarForm: { value: this.farForm },
       uShipMapMat: { value: this.mapMats },
@@ -980,6 +986,8 @@ export class NoonSea {
     const cx = camera.position.x;
     const cz = camera.position.z;
     let n = 0;
+    let near = Number.POSITIVE_INFINITY;
+    let far = 0;
     for (let i = 0; i < this.farAll; i++) {
       const p = this.farAllPos[i];
       const dx = p.x - cx;
@@ -993,8 +1001,13 @@ export class NoonSea {
       this.farPos[n].copy(p);
       this.farForm[n].copy(this.farAllForm[i]);
       n++;
+      near = Math.min(near, d);
+      far = Math.max(far, d);
     }
     this.uniforms.uFarCount.value = n;
+    // Her marks reach some 100 m from her middle (her half length, her wake).
+    if (n > 0) this.farSpan.set(near - 100, far + 100);
+    else this.farSpan.set(0, -1);
   }
 
   /** The sea's height at a world point, m (for a ship's heave). */

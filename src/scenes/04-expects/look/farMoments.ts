@@ -238,7 +238,24 @@ export function farStateAt(id: string, minute: number): FarState | null {
   const sails = sailsAt(id, look.moments.approach, minute);
   const { flags, extra } = coloursAt(id, sails, minute, look.type.form.beam);
   return {
-    moment: { ...sails, id: `${sails.id}-at-${Math.round(minute)}`, flags },
+    moment: { ...sails, id: `${sails.id}-${farStateKey(id, minute)}`, flags },
     extra,
   };
+}
+
+/**
+ * What of her state at a minute changes her drawing: her colours up or
+ * not, and her sails' phase (`sailsAt`). Two minutes with the same key
+ * draw her alike from the same eye.
+ */
+export function farStateKey(id: string, minute: number): string {
+  const up = coloursUpAt(id);
+  const colours = up !== null && minute >= up ? "colours" : "bare";
+  const phase =
+    id === "fougueux"
+      ? minute >= FIRST_GUN
+      : id === "redoutable" || id === "royal-sovereign"
+        ? minute >= RS_THROUGH
+        : false;
+  return `${colours}-${phase ? 1 : 0}`;
 }

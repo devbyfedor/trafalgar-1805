@@ -1,21 +1,17 @@
-import type { V3 } from "@/scenes/03-fleets/look/math";
+import { shipLook } from "@/scenes/03-fleets/look/catalog";
+import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
 import type { ShipAt } from "./chrono";
 import { requestFor } from "./drawn/Boards";
 import type { DrawnRequest } from "./drawn/protocol";
+import { farStateKey } from "./farMoments";
 import type { NoonLight } from "./paint";
+import { bearingOf } from "./space";
 
 /**
- * The ships far off at 12.00, as the history's chronology places them from
- * the Victory (docs/history-notes.md, "Scene 4: England expects", "12.00,
- * Tizard's frame"): the range in sea miles and the true bearing. For the
- * samples' quarter frame, which has the enemy's line on the right; part 2
- * draws them in full, the Téméraire and the British Neptune close astern
- * among them (they are not far ships and are left out here).
- *
- * Ids are scene 3's roster's. The allied line's heads are scene 3's hour
- * table's (about north, the line hove to in a crescent); the Royal
- * Sovereign's is her column's, a little off the wind's line, a licence of
- * the sample.
+ * The far ships (A2 part 2a): every ship of the chronology that is not
+ * built as geometry is a drawing of scene 3's painter, made in the worker
+ * for the eye (`drawn/`), in her own sails and colours at the minute
+ * (`farMoments.ts`) and the minute's light.
  */
 
 /**
@@ -44,6 +40,56 @@ export function farRequest(
   };
 }
 
+/**
+ * When a far ship's drawing must be made again (a proposal for the
+ * scene's camera, A3): a key that changes only when her own drawing would
+ * change by about a pixel. Her drawing is an orthographic view for one
+ * bearing of the eye from her head, one look down and one scale; it holds
+ * while the eye's bearing from her turns her ends by less than a pixel
+ * (`ANGLE_PX`: her half-length times the angle times her px a metre), its
+ * look down moves her trucks by less than one, and her scale stays within a
+ * factor of √2 (the drawings are made at twice their size and the texture
+ * keeps its smaller copies, so the GPU's filtering covers the rest); and
+ * while her sails and colours stay as they are (`farStateKey`). A ship a
+ * mile off is drawn again every 2° to 3° of the eye's turn about her, one
+ * a few cables off every half degree: the far line hardly ever, the near
+ * end of it often, which a fixed step of the eye's travel (25 m) and turn
+ * (10°) does not tell apart.
+ *
+ * `pxPerM`: device px a metre at her place as shown (not as drawn).
+ */
+export function farViewKey(
+  ship: ShipAt,
+  minute: number,
+  eye: V3,
+  pxPerM: number,
+): string {
+  const look = shipLook(ship.id);
+  const half = (look?.type.spec.hull.waterlineLength ?? 55) / 2 + 8;
+  const truck = look
+    ? Math.max(...look.type.spec.rig.masts.map((m) => m.truckY))
+    : 60;
+  const at: V3 = [ship.x, 0, ship.z];
+  const rel = (bearingOf(at, eye) - ship.heading + 360) % 360;
+  const flat = Math.hypot(eye[0] - at[0], eye[2] - at[2]) || 1;
+  const down = Math.atan2(eye[1], flat) / RAD;
+  const k = Math.max(1e-3, Math.abs(pxPerM));
+  // Her scale in steps of √2; within a step, the angle that moves her ends
+  // by ANGLE_PX at the step's largest scale, taken down to a power of two
+  // of a degree, never finer than a quarter: a step that varied with the
+  // scale itself would move every bucket's edge as the eye turns.
+  const scale = Math.floor(Math.log2(k) * 2);
+  const kTop = 2 ** ((scale + 1) / 2);
+  const step = (reach: number) =>
+    2 ** Math.max(-2, Math.floor(Math.log2(ANGLE_PX / (reach * kTop) / RAD)));
+  const turnStep = step(half);
+  const downStep = step(truck);
+  return `${Math.round(rel / turnStep)}:${Math.round(down / downStep)}:${scale}:${farStateKey(ship.id, minute)}`;
+}
+
+/** How far a ship's drawing may be out before it is made again, device px. */
+export const ANGLE_PX = 1;
+
 export interface FarShip {
   id: string;
   /** From the Victory: sea miles and degrees true. */
@@ -53,6 +99,13 @@ export interface FarShip {
   heading: number;
 }
 
+/**
+ * The ships far off at 12.00, as the history's chronology places them from
+ * the Victory (docs/history-notes.md, "Scene 4: England expects", "12.00,
+ * Tizard's frame"): the range in sea miles and the true bearing; part 1's
+ * samples' quarter frame, kept for the frames' unit test. The scene's far
+ * ships come from the chronology's table at every minute (`chrono.ts`).
+ */
 export const FAR_AT_NOON: readonly FarShip[] = [
   { id: "neptuno", range: 1.4, bearing: 38, heading: 0 },
   { id: "formidable", range: 1.29, bearing: 48, heading: 0 },

@@ -27,16 +27,19 @@ import {
  *   rigging, from ships rolling beam-on to the swell: most of their shot
  *   passes over her and falls beyond, some short, a few close alongside;
  *   the scatter wide at long range and tighter as she closes;
- * - a shot that falls short plunges with a single splash; a flat one may
- *   skip once on the smooth back of the swell (a first splash, a second
- *   smaller one farther along its line); firing to windward, as the allies
- *   did, ricochets badly, so a skip is the exception.
+ * - a shot that falls short plunges with a single splash, or, coming in
+ *   flat, ricochets: it skips on across the smooth backs of the swell, a
+ *   row of low splashes along its line, each lower and nearer the last
+ *   than that one was to the one before, as it slows (`ricochet`); firing
+ *   to windward, as the allies did, ricochets badly, so a ricochet is a
+ *   minority: about two in five of the shot falling short, one in ten of
+ *   the flatter shot passing over her at the closer ranges.
  *
- * The scene's liberties (`decisions.md`, A2 part 2b): how many of a
+ * The scene's liberties (`decisions.md`, A2 part 2b and 2c): how many of a
  * broadside's shot fall near enough to be seen (two to six, by its seed),
  * where each falls (its seed), a broadside's ripple from its first gun to
  * its last (`RIPPLE` seconds at a full broadside), the splash's height
- * (no period source gives one), which shots skip.
+ * (no period source gives one), which shots ricochet and how they skip.
  *
  * Every place is world space (`../space.ts`) at the minute its shot is
  * fired (`from`): the Victory's middle at the origin then. A splash and its
@@ -62,8 +65,10 @@ export interface SplashEvent {
   seed: number;
   /** Where it fell against her. */
   fall: "short" | "alongside" | "over";
-  /** The second, smaller splash of a shot that skipped once. */
+  /** A later splash of a shot that ricocheted (`bounce` above 0). */
   skip: boolean;
+  /** 0: where the shot first struck the water; 1, 2, …: its skips after, in order. */
+  bounce: number;
   /** The shot (`schedule.ts`) it belongs to. */
   shot: Shot;
   /** About the Royal Sovereign, 0.8 to 1.3 nm off: a white tick at her waterline, no ring. */
@@ -241,6 +246,62 @@ function heightOf(r: number, fall: SplashEvent["fall"]): number {
 }
 
 /**
+ * A ricochet's row of skips: the ball's speed over the water at its first
+ * graze, m/s (it left at some 480 and slowed; `flightMinutes`), what it
+ * keeps of its speed and of its splash's height at each graze, and its
+ * first hop, m. Each hop is shorter than the last by about the share it
+ * keeps of its speed (a hop's length goes with the speed it leaves at).
+ */
+const SKIP = { speed: 400, keep: 0.72, lower: 0.6, firstHop: 55, hopVar: 35 };
+
+/** The first graze of a shot that ricochets throws its water lower than a plunge: this share of a plunge's height. */
+const GRAZE = 0.62;
+
+/**
+ * The skips after `first` (its first graze) of a shot that ricochets: `n`
+ * low splashes on along its line, each lower than the last, each hop
+ * shorter and a little to one side or the other (the swell's slopes turn
+ * it), a fraction of a second apart by its slowing speed. A skip whose
+ * water would not stay clear of a hull or an eye ends the row there (the
+ * ball sank, or struck where nothing shows).
+ */
+function ricochet(
+  first: SplashEvent,
+  n: number,
+  rnd: (k: number) => number,
+  ships: (m: number) => ShipAt[],
+): SplashEvent[] {
+  const out: SplashEvent[] = [];
+  let x = first.x;
+  let z = first.z;
+  let minute = first.minute;
+  let speed = SKIP.speed;
+  let height = first.height;
+  let hop = SKIP.firstHop + SKIP.hopVar * rnd(0);
+  for (let k = 1; k <= n; k++) {
+    speed *= SKIP.keep;
+    const aside = (rnd(3 * k) - 0.5) * 0.06 * hop;
+    x += first.dx * hop - first.dz * aside;
+    z += first.dz * hop + first.dx * aside;
+    minute += hop / speed / 60;
+    height *= SKIP.lower * (0.92 + 0.16 * rnd(3 * k + 1));
+    if (!clearThroughLife(x, z, first.from, minute, ships)) break;
+    out.push({
+      ...first,
+      minute,
+      x,
+      z,
+      height,
+      seed: rnd(3 * k + 2),
+      skip: true,
+      bounce: k,
+    });
+    hop *= SKIP.keep * (0.85 + 0.15 * rnd(3 * k + 3));
+  }
+  return out;
+}
+
+/**
  * Where one shot from `firer` falls: `along` metres from her middle along
  * the shot's line (negative: short of her, toward the firer), `lateral`
  * metres across it (to the right of the shot's way).
@@ -310,9 +371,13 @@ function rangingSplashes(ships: (m: number) => ShipAt[]): SplashEvent[] {
         if (seen === 2) break;
       }
     }
-    const height = heightOf(r(2), shot.fall);
+    // The second short shot comes in flat and ricochets (the scene's one
+    // ranging ricochet): its first graze lower than a plunge, then three
+    // skips on toward her.
+    const skips = shot.fall === "short" && i === 1;
+    const height = heightOf(r(2), shot.fall) * (skips ? GRAZE : 1);
     const strike = shot.minute + flightMinutes(place.run);
-    out.push({
+    const first: SplashEvent = {
       minute: strike,
       from: shot.minute,
       x: place.x,
@@ -323,30 +388,12 @@ function rangingSplashes(ships: (m: number) => ShipAt[]): SplashEvent[] {
       seed: r(3),
       fall: shot.fall,
       skip: false,
+      bounce: 0,
       shot,
       far: false,
-    });
-    // The second short shot skims and skips once on the smooth back of a
-    // swell, 70 m on (the scene's one ranging skip).
-    if (shot.fall === "short" && i === 1) {
-      const on = 70;
-      const x = place.x + place.dx * on;
-      const z = place.z + place.dz * on;
-      out.push({
-        minute: strike + on / 330 / 60,
-        from: shot.minute,
-        x,
-        z,
-        dx: place.dx,
-        dz: place.dz,
-        height: height * 0.55,
-        seed: r(4),
-        fall: "short",
-        skip: true,
-        shot,
-        far: false,
-      });
-    }
+    };
+    out.push(first);
+    if (skips) out.push(...ricochet(first, 3, (k) => r(40 + k), ships));
   });
   return out;
 }
@@ -423,8 +470,15 @@ function broadsideSplashes(
       const strike = gun + flightMinutes(place.run);
       if (!clearThroughLife(place.x, place.z, shot.minute, strike, ships))
         continue;
-      const height = heightOf(q(4), fall);
-      out.push({
+      // A minority ricochet: about two in five of the shot falling short
+      // (flat, at the end of a short flight), one in ten of the shot passing
+      // over her from the closer ships (flatter there); a plunge alongside
+      // never. Two to four skips after the first graze, by its seed.
+      const skipShare =
+        fall === "short" ? 0.42 : fall === "over" && range < 900 ? 0.1 : 0;
+      const skips = q(6) < skipShare;
+      const height = heightOf(q(4), fall) * (skips ? GRAZE : 1);
+      const first: SplashEvent = {
         minute: strike,
         from: shot.minute,
         x: place.x,
@@ -435,31 +489,20 @@ function broadsideSplashes(
         seed: q(5),
         fall,
         skip: false,
+        bounce: 0,
         shot,
         far: false,
-      });
-      // Now and then a flat shot falling short skips once.
-      if (fall === "short" && q(6) < 0.22) {
-        const on = 35 + 50 * q(1);
-        const x = place.x + place.dx * on;
-        const z = place.z + place.dz * on;
-        const second = strike + on / 330 / 60;
-        if (clearThroughLife(x, z, shot.minute, second, ships))
-          out.push({
-            minute: second,
-            from: shot.minute,
-            x,
-            z,
-            dx: place.dx,
-            dz: place.dz,
-            height: height * 0.5,
-            seed: hash01(shot.seed, base + 99),
-            fall,
-            skip: true,
-            shot,
-            far: false,
-          });
-      }
+      };
+      out.push(first);
+      if (skips)
+        out.push(
+          ...ricochet(
+            first,
+            2 + Math.floor(2.99 * hash01(shot.seed, base + 98)),
+            (j) => hash01(shot.seed, base + 100 + j),
+            ships,
+          ),
+        );
       break;
     }
   }
@@ -512,6 +555,7 @@ function sovereignSplashes(
         seed: q(5),
         fall: along > 0 ? "over" : "short",
         skip: false,
+        bounce: 0,
         shot,
         far: true,
       });

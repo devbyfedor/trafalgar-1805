@@ -16,39 +16,70 @@ import { SPLASH_LIFE, type SplashEvent, splashPlan } from "./splashPlan";
 import type { FireContext, FireLayer } from "./types";
 
 /**
- * The round shot striking the swell about the Victory (A2 part 2b): every
- * splash of `splashPlan.ts` alive at a fleet minute, painted as scene 1
- * paints at noon: flat tones and crisp edges.
+ * The round shot striking the swell about the Victory (A2 part 2b, remade
+ * in 2c by the owner's remarks): every splash of `splashPlan.ts` alive at a
+ * fleet minute, painted as scene 1 paints at noon: flat tones and crisp
+ * edges.
  *
  * A splash's whole life is a pure function of its age in fleet seconds
- * (the minute shown less the minute it struck): a narrow column and crown
- * of white water thrown up some metres in well under a second (its top
- * slowing as a thrown thing slows), falling back within a second or two
- * as a widening skirt, sinking into the sea; under it a patch of churned
- * white, and a ring of foam that widens, breaks into arcs and fades over
- * some forty seconds, lying on the swell and falling astern as she sails
- * on. Nothing pops: at its first instant the column is wholly under the
- * water and at its last it has sunk back into it; the ring fades in from
- * nothing and out to nothing. Only the swell under it reads the idle clock.
+ * (the minute shown less the minute it struck):
+ *
+ * - **the column:** a tall narrow column of white water, several times
+ *   taller than wide, tapering from its foot to a rounded head, a little
+ *   irregular up its height, leaning a little along the shot's way. Its
+ *   top is thrown up and slows as a thrown thing slows; its profile is
+ *   fixed in the water and the top rises through it, so it never scales.
+ *   At its height its top sinks back faster than its spray falls, its upper
+ *   part torn into slugs of water with gaps opening between them;
+ * - **the spray:** seven drops and short streaks torn off its head as it
+ *   tops out, each on its own arc (up, slowing, down, a little out to the
+ *   side), drawn along its way, longer the faster it falls, gone into the
+ *   sea;
+ * - **the foam:** a low ragged heap of white at its foot while the water
+ *   comes down on it, and on the water a small ragged patch where it stood
+ *   and the spray fell back, which breaks into flecks and opens out from
+ *   the middle into the ring;
+ * - **the ring** (session 88's, unchanged): a ring of foam that widens,
+ *   breaks into arcs and fades over some forty seconds, lying on the swell
+ *   and falling astern as she sails on.
+ *
+ * A skip of a ricocheting shot (`bounce` above 0) is the same splash, low,
+ * thrown forward along its way. Nothing pops: at its first instant the
+ * column is wholly under the water, its spray rides inside it until torn
+ * off, and everything ends under the water or faded to nothing. Only the
+ * swell under it reads the idle clock. Nothing round hangs in the air: the
+ * drops are streaks along their way, a drop at the top of its arc no more
+ * than a fleck.
  *
  * Painted: the column's sunward side the lit white of noon, its shaded side
- * and its foot a cool blue-grey, with a crisp edge between (a body of
- * revolution turned to the eye, its tone by the sun as the painting's
- * surfaces have it); the ring and the slick inside it in the sea's own
- * crest white at the weight of the sea's lines (`sea/NoonSea.ts`: the
- * hull's lapping line, the wake's tongue). No mist, no glints.
+ * a cool blue-grey, with a crisp edge between (a body of revolution turned
+ * to the eye, its tone by the sun as the painting's surfaces have it); the
+ * ring and the slick inside it in the sea's own crest white at the weight
+ * of the sea's lines (`sea/NoonSea.ts`). No mist, no glints.
  *
  * One instanced draw: a quad turned to the eye about the vertical (the
- * column, leaning a little along the shot's way) and a quad on the water
- * (the ring), four triangles a splash. The column writes depth and is drawn
+ * column, its spray and its foot) and a quad on the water (the foam and the
+ * ring), four triangles a splash. The column writes depth and is drawn
  * after the opaque ships and the sea and before the rigging's lines and
  * the far ships' boards (`renderOrder` −2; the boards are 5), so a rope or
  * a far ship before it stays before it, and anything drawn later behind
  * it is hidden by it.
  */
 
-/** At most this many splashes alive at once (the plan's busiest minute has about twenty). */
-const MAX = 64;
+/** At most this many splashes alive at once (the plan's busiest minute has about thirty). */
+export const SPLASH_MAX = 64;
+const MAX = SPLASH_MAX;
+
+/** A splash's instance flags, carried on its seed's whole part: far off (2), a ricochet's skip (4). */
+const FAR = 2;
+const SKIP = 4;
+
+const LIFE_GLSL = /* glsl */ `
+/** The column's rise, s: a ball's plunge throws its water up, the top slowing as a thrown thing slows. */
+float riseTime(float H) {
+  return 0.85 * sqrt(2.0 * H / 9.8);
+}
+`;
 
 const VERT = /* glsl */ `
 in vec4 iPlace;
@@ -62,11 +93,15 @@ flat out vec3 vRight;
 void main() {
   float part = position.z;
   float H = iForm.x;
+  float flags = floor(iForm.y);
+  float seed = fract(iForm.y);
+  bool skip = flags > ${(SKIP - 0.5).toFixed(1)};
   vec3 c = iPlace.xyz;
   vec3 w;
   vec3 right = vec3(1.0, 0.0, 0.0);
+  float fwd = 0.0;
   if (part < 0.5) {
-    // The ring's quad, on the water: its plane laid on the swell's slope
+    // The water's quad, on the water: its plane laid on the swell's slope
     // there, a hand's breadth over it.
     float R = 0.85 * H + 7.5;
     vec2 o = position.xy * R;
@@ -74,21 +109,23 @@ void main() {
     vLocal = o;
   } else {
     // The column's quad, turned to the eye about the vertical, from under
-    // the water to over its crown; leaning along the shot's way.
+    // the water to over its spray's highest; leaning along the shot's way
+    // (a skip, thrown forward, more).
     vec3 back = cameraPosition - c;
     back.y = 0.0;
     float b = length(back);
     back = b > 1e-3 ? back / b : vec3(0.0, 0.0, 1.0);
     right = vec3(back.z, 0.0, -back.x);
-    float W = 0.62 * H + 1.3;
+    fwd = dot(iForm.zw, right.xz);
+    float W = 0.36 * H + 1.1;
     float s = position.x * W;
-    float y = mix(-1.6, 1.2 * H + 0.8, position.y * 0.5 + 0.5);
-    float lean = (0.08 + 0.08 * iForm.y) * dot(iForm.zw, right.xz);
-    w = c + right * (s + lean * (y + 1.6)) + vec3(0.0, y, 0.0);
+    float y = mix(-1.2, 1.22 * H + 0.8, position.y * 0.5 + 0.5);
+    float lean = (skip ? 0.32 : 0.05 + 0.07 * seed) * fwd;
+    w = c + right * (s + lean * (y + 1.2)) + vec3(0.0, y, 0.0);
     vLocal = vec2(s, y);
   }
   vPart = part;
-  vForm = vec4(H, iForm.y, iPlace.w, 0.0);
+  vForm = vec4(H, iForm.y, iPlace.w, fwd);
   vRight = right;
   vec4 wp = modelMatrix * vec4(w, 1.0);
   vWorld = wp.xyz;
@@ -98,6 +135,7 @@ void main() {
 
 const FRAG = /* glsl */ `
 ${PAINT_GLSL}
+${LIFE_GLSL}
 in vec2 vLocal;
 in vec3 vWorld;
 flat in float vPart;
@@ -114,116 +152,136 @@ float ellipse(vec2 p, vec2 r) {
 }
 
 /**
- * The column at an age: its signed distance at p (across, up; m), the
- * half breadth of the body there and how far up its rounded top p stands
- * (for the tone), and whether p is in its foot.
+ * The column's half breadth at height y, m: its profile is fixed in the
+ * water (the top rises through it and sinks through it, so it never
+ * scales): tapering from the foot, flaring into the sea at the water, a
+ * little thicker and thinner up its height.
  */
-/** A column's rise and fall, seconds: up in well under a second, down in about one. */
-void lifeTimes(float H, out float T, out float tf) {
-  T = 0.4 + 0.05 * H;
-  tf = 1.15 * sqrt(2.0 * H / 9.8);
+float bodyHalf(float y, float H, float w0, float seed) {
+  float f = clamp(y / H, 0.0, 1.0);
+  float w = w0 * (1.0 - 0.42 * f);
+  float foot = 1.0 - smoothstep(0.0, 0.08 * H + 0.3, y);
+  w *= 1.0 + 0.75 * foot * foot;
+  return w * (1.0 + 0.11 * sin(f * 9.0 + seed * 21.0) + 0.06 * sin(f * 19.0 + seed * 7.0));
 }
 
-/** A pointed tongue of water at x = at, w wide each way: 1 at its tip. */
-float tongue(float x, float at, float w) {
-  float t = clamp(1.0 - abs(x - at) / w, 0.0, 1.0);
-  return t * t;
+/** Its middle at height y, m across: a little crooked, straight at the water. */
+float bodyMid(float y, float H, float w0, float seed) {
+  float f = clamp(y / H, 0.0, 1.0);
+  return w0 * f * (0.24 * sin(f * 6.0 + seed * 13.0) + 0.1 * sin(f * 13.0 + seed * 5.0));
 }
 
-float column(vec2 p, float a, float H, float seed, float least, out float hw, out float cx, out float upness) {
-  float T;
-  float tf;
-  lifeTimes(H, T, tf);
-  float u = clamp(a / T, 0.0, 1.0);
-  float k = clamp((a - T) / tf, 0.0, 1.0);
-  // The top: thrown up and slowing as a thrown thing slows, then falling
-  // back, then sunk (from under the water at its first instant to under it
-  // again at its last).
-  float top = a < T ? mix(-0.2, H, 1.0 - (1.0 - u) * (1.0 - u)) : H * (1.0 - k * k);
-  top -= 2.5 * max(0.0, a - T - tf);
+/**
+ * The splash above the water at an age: its signed distance at p (across,
+ * up; m); the half breadth of the shape there, its middle, how far up its
+ * rounded top p stands (for the tone); whether p is its foot's heap.
+ */
+float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float least,
+    out float hw, out float cx, out float upness, out float heap) {
+  float tp = riseTime(H);
+  // (One fall for all its water: the top's own.)
+  float g = 2.0 * H / (tp * tp);
+  float w0 = 0.12 + 0.07 * H;
   float y = p.y;
-  float f = clamp(y / max(top, 0.05), 0.0, 1.0);
-  // The plume: narrow at the water, flaring toward its crown; falling back,
-  // its water comes down as a bell, wide at the water.
-  float wBase = 0.2 + 0.028 * H;
-  float wTop = H * (0.1 + 0.13 * u + 0.07 * k) * (0.85 + 0.3 * seed);
-  // (A little waisted above the water, as a jet is, then flaring.)
-  float plume = mix(wBase * (1.0 + 0.5 * (1.0 - smoothstep(0.0, 0.3, f))), wTop, pow(f, 2.4));
-  float bell = 0.4 * wTop + (0.7 * wTop + 0.26 * H * k) * pow(1.0 - 0.75 * f, 1.6);
-  // (Never under a pixel across: far off, a white tick.)
-  float w = max(mix(plume, bell, k * k * (3.0 - 2.0 * k)), least);
-  // Its crown: rounded down to the sides and torn into a few tongues, which
-  // fall away as it falls.
-  float xs = p.x / max(wTop, 1e-3);
-  float s1 = fract(seed * 7.13);
-  float s2 = fract(seed * 13.7);
-  float tongues = 0.6 * tongue(xs, -0.6 + 0.25 * s1, 0.42)
-    + 1.0 * tongue(xs, -0.08 + 0.25 * s2, 0.45)
-    + 0.7 * tongue(xs, 0.52 - 0.2 * s1 * s2, 0.4);
-  float torn = 0.16 * H * u * (1.0 - 0.75 * k);
-  float ytop = top - torn - 0.35 * wTop * xs * xs + torn * tongues;
-  float dPlume = max(abs(p.x) - w, y - ytop);
-  // The foot: a low heap of white where the shot went in, thrown up at
-  // once, then the water falling back on it, then sunk.
-  float sheet = (0.2 + 0.07 * H) * smoothstep(0.0, 0.12, a) * (1.0 - smoothstep(0.35, 1.3, a));
-  float heap = 0.1 * H * k * (1.0 - smoothstep(T + tf, T + tf + 1.4, a));
-  float hf = sheet + heap;
-  float wf = 0.4 + 0.3 * H * smoothstep(0.0, 0.45, a) + 0.12 * H * k;
-  float dFoot = ellipse(p - vec2(0.0, -0.5), vec2(wf, 0.42 + hf));
-  // A few separate drops thrown off the crown: each rides in it until the
-  // crown slows, then flies on its own arc, out and up a little and back
-  // into the sea (under the water at its last, as the column).
-  float t0 = T * 0.55;
-  float vTop = (H + 0.2) * 0.9 / T;
-  float w0 = H * (0.1 + 0.13 * 0.55) * (0.85 + 0.3 * seed);
-  float y0 = (H + 0.2) * 0.7975 - 0.2 - 0.1 * H;
+  // The top: thrown up and slowing to its height, then sinking back faster
+  // than its spray falls (the column drains as it tears), under the water.
+  float u = clamp(a / tp, 0.0, 1.0);
+  float s = max(0.0, a - tp);
+  float top = a < tp ? mix(-0.3, H, u * (2.0 - u)) : H - 0.8 * g * s * s;
+  float kc = clamp(s / (0.79 * tp), 0.0, 1.0);
+
+  float mid = bodyMid(y, H, w0, seed);
+  float w = max(bodyHalf(y, H, w0, seed), least);
+  float xn = clamp((p.x - mid) / w - 0.25 * (seed - 0.5), -1.0, 1.0);
+  // Its head rounded over, a little to one side.
+  float capH = min(1.2 * w, 0.45 * max(top, 0.05));
+  float ytop = top - capH * xn * xn;
+  float dBody = max(abs(p.x - mid) - w, y - ytop);
+  // Sinking back, its upper part tears into slugs of water, the gaps
+  // between them opening as it falls (they fall with it).
+  float slug = 0.15 * H + 0.12;
+  float q = (top - y) / slug - 0.55;
+  float gap = 0.5 * smoothstep(0.0, 0.5, kc);
+  if (q > 0.0 && q < 2.0) {
+    float fr = fract(q);
+    dBody = max(dBody, min(fr - (1.0 - gap), 1.0 - fr) * slug);
+  }
+
+  // The foam's heap at its foot: low, ragged on top, rising as the water
+  // comes down on it, then sinking into the sea.
+  float heapOn = smoothstep(0.0, 0.3 * tp, a) * (1.0 - smoothstep(1.8 * tp, 1.8 * tp + 1.1, a));
+  float hf = (0.08 + 0.03 * H) * (0.5 + 0.9 * kc) * heapOn;
+  float wf = w0 * (1.5 + 1.3 * kc) * (0.5 + 0.5 * heapOn);
+  float xr = p.x / max(wf, 1e-3);
+  float hump = 0.62 + 0.38 * sin(xr * 4.2 + seed * 17.0) * sin(xr * 2.3 + seed * 5.0 + 1.0);
+  float dFoot = ellipse(p - vec2(0.0, -0.1), vec2(wf, max(hf * hump + 0.1, 0.02)));
+
+  // The spray: drops and short streaks torn off its head as it tops out,
+  // each riding inside it until torn off, then on its own arc, out and
+  // down, drawn along its way (longer the faster it goes), into the sea.
   float dDrops = 1e3;
   vec2 dropAt = vec2(0.0);
   float dropR = 1.0;
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < 7; i++) {
     float fi = float(i);
     float h1 = fract(seed * (3.1 + fi * 5.7) + fi * 0.37);
     float h2 = fract(seed * (8.3 + fi * 2.9) + fi * 0.61);
-    float side = i == 0 ? -1.0 : (i == 2 ? 1.0 : sign(h1 - 0.5));
-    float x0 = side * w0 * (0.3 + 0.45 * h1);
-    float s = max(0.0, a - t0);
-    vec2 c = vec2(x0 + side * (0.5 + 1.1 * h2) * s,
-      y0 + vTop * (0.6 + 0.25 * h2) * s - 4.9 * s * s);
-    if (a < t0) {
-      float v = a / T;
-      c = vec2(x0 * a / t0, mix(-0.2, H, 1.0 - (1.0 - v) * (1.0 - v)) - 0.1 * H);
-    }
-    float r = H * (0.022 + 0.018 * h1);
-    float di = ellipse(p - c, vec2(r, r * 1.18));
+    float h3 = fract(seed * (5.9 + fi * 4.3) + fi * 0.13);
+    float tr = tp * (0.7 + 0.32 * h1);
+    float sr = a - tr;
+    if (sr <= 0.0) continue;
+    float ur = min(tr / tp, 1.0);
+    float yt = mix(-0.3, H, ur * (2.0 - ur));
+    float vt = 2.0 * H / tp * (1.0 - ur);
+    float y0 = yt - (0.04 + 0.16 * h2) * H;
+    float side = mod(fi, 2.0) < 0.5 ? -1.0 : 1.0;
+    float x0 = bodyMid(y0, H, w0, seed) + side * 0.4 * h3 * bodyHalf(y0, H, w0, seed);
+    float vx = side * (0.25 + 0.95 * h3) * (0.3 + 0.08 * H) + fwd * (skip ? 1.4 : 0.3) * (0.5 + 0.1 * H);
+    float vy = vt * (0.8 + 0.4 * h2) + 0.7 * h1;
+    vec2 c = vec2(x0 + vx * sr, y0 + vy * sr - 0.5 * g * sr * sr);
+    if (c.y < -1.0) continue;
+    vec2 v = vec2(vx, vy - g * sr);
+    float sp = length(v);
+    vec2 dir = v / max(sp, 1e-3);
+    float r = max((0.03 + 0.035 * h2) * (0.6 + 0.12 * H), least);
+    float L = max(sp * (0.025 + 0.035 * h1), 1.4 * r);
+    // A capsule from the drop back up its way, thinning to its tail.
+    vec2 pa = p - c;
+    vec2 ba = -dir * L;
+    float t = clamp(dot(pa, ba) / (L * L), 0.0, 1.0);
+    float di = length(pa - ba * t) - r * (1.0 - 0.5 * t);
     if (di < dDrops) {
       dDrops = di;
       dropAt = c;
       dropR = r;
     }
   }
-  float d = min(min(dPlume, dFoot), dDrops);
-  // The body's half breadth at this height, its middle, and how far up its
-  // rounded top p stands (the crown looks up at the noon sun).
+
+  float d = min(min(dBody, dFoot), dDrops);
   cx = 0.0;
-  if (dDrops < min(dPlume, dFoot)) {
+  heap = 0.0;
+  if (dDrops < min(dBody, dFoot)) {
     cx = dropAt.x;
     hw = dropR;
-    upness = 0.7 * clamp((y - dropAt.y) / (1.18 * dropR), 0.0, 1.0);
-  } else if (dPlume <= dFoot) {
-    hw = max(w, 1e-3);
-    upness = 0.8 * clamp(1.0 - (ytop - y) / (0.45 * wTop + 0.25), 0.0, 1.0);
+    upness = 0.6;
+  } else if (dBody <= dFoot) {
+    cx = mid;
+    hw = w;
+    upness = 0.8 * clamp(1.0 - (ytop - y) / (capH + 0.2), 0.0, 1.0);
   } else {
-    float qy = clamp((y + 0.5) / (0.42 + hf), -1.0, 1.0);
+    float qy = clamp((y + 0.1) / (hf * hump + 0.1), -1.0, 1.0);
     hw = wf * sqrt(max(0.0, 1.0 - qy * qy)) + 1e-3;
     upness = 0.6 * max(0.0, qy);
+    heap = 1.0;
   }
   return d;
 }
 
 void main() {
   float H = vForm.x;
-  // A far splash (about the Royal Sovereign) carries 2 on its seed.
-  bool far = vForm.y > 1.5;
+  float flags = floor(vForm.y);
+  bool far = mod(flags, 4.0) > 1.5;
+  bool skip = flags > 3.5;
   float seed = fract(vForm.y);
   float a = vForm.z;
   float dist = distance(vWorld, cameraPosition);
@@ -238,9 +296,11 @@ void main() {
     float hw;
     float cx;
     float upness;
+    float heap;
     vec2 p = vLocal;
+    // (Never under a pixel across: far off, a white tick.)
     float least = 0.6 * fwidth(p.x);
-    float d = column(p, a, H, seed, least, hw, cx, upness);
+    float d = column(p, a, H, seed, vForm.w, skip, least, hw, cx, upness, heap);
     float cover = clamp(0.5 - d / max(fwidth(d), 1e-4), 0.0, 1.0);
     if (cover < 0.004) discard;
     // A body of revolution turned to the eye: across it the normal turns
@@ -254,11 +314,11 @@ void main() {
     float dn = dot(n, uSun);
     float lit = edge(0.04, dn);
     float full = mix(1.0, edge(0.42, dn), step(1.5, uDepth));
-    // Its foot, the water thrown up thick and grey-green, a step cooler.
-    float foot = 1.0 - edge(0.1 + 0.02 * H, p.y);
-    vec3 pigment = mix(white, white * toLinear(vec3(0.86, 0.92, 0.95)), foot);
+    // Its foot, the water thrown up thick, a step cooler.
+    float foot = max(heap, 1.0 - edge(0.06 + 0.012 * H, p.y));
+    vec3 pigment = mix(white, white * toLinear(vec3(0.88, 0.93, 0.96)), foot);
     vec3 light = mix(shadeL, litL,
-      lit * mix(0.58, 1.0, full) * (1.0 - 0.25 * foot));
+      lit * mix(0.58, 1.0, full) * (1.0 - 0.2 * foot));
     vec3 c = shoulder(pigment * light * uExposure);
     c = aerial(c, dist);
     outColour = vec4(toSrgb(c) * cover, cover);
@@ -272,9 +332,7 @@ void main() {
   float rho = length(o);
   float mpp = max(fwidth(rho), 1e-4);
   float ang = atan(o.y, o.x);
-  float T;
-  float tf;
-  lifeTimes(H, T, tf);
+  float tp = riseTime(H);
   float grow = 1.0 - exp(-a / 11.0);
   // The ring: from the column's foot outward, a little uneven.
   float rr = 0.9 + (0.72 * H + 2.4) * grow
@@ -289,21 +347,31 @@ void main() {
   // Inside it, smoother water (the wake's tongue's tone).
   float slick = (1.0 - edge(rr, rho)) * ringOn
     * (1.0 - smoothstep(18.0, 36.0, a));
-  // The churned white where the column fell back: it spreads as the water
-  // comes down and shrinks to nothing within some seconds.
-  float pr = (0.5 + 0.3 * H) * smoothstep(0.05, T + tf, a)
-    * (1.0 - smoothstep(T + tf + 0.5, T + tf + 7.0, a));
-  pr *= 1.0 + 0.16 * sin(ang * 5.0 + seed * 31.0) + 0.08 * sin(ang * 9.0 + seed * 7.0);
-  float patch_ = 1.0 - smoothstep(-0.5, 0.5, (rho - pr) / mpp);
-  patch_ *= step(0.02, pr);
+  // The foam where it stood and its spray fell back: small and ragged,
+  // spreading as the water comes down, then breaking into flecks and
+  // opening from the middle out into the ring, and gone.
+  float spread = smoothstep(0.0, 2.2 * tp, a);
+  float open = smoothstep(2.0 * tp, 2.0 * tp + 5.0, a);
+  float rag = 1.0 + 0.2 * sin(ang * 5.0 + seed * 31.0) + 0.1 * sin(ang * 9.0 + seed * 7.0);
+  float pr = mix((0.3 + 0.13 * H) * spread, rr, open * open) * rag;
+  float pin = pr * 0.85 * smoothstep(0.0, 1.0, open) * (1.0 - 0.15 * sin(ang * 3.0 + seed * 13.0));
+  float patch_ = (1.0 - smoothstep(-0.5, 0.5, (rho - pr) / mpp))
+    * smoothstep(-0.5, 0.5, (rho - pin) / mpp) * step(0.02, pr);
+  // Broken foam, not a sheet: crisp-edged blotches, solid at first, thinning
+  // to flecks.
+  vec2 fq = o / (0.25 + 0.05 * H);
+  float n = sin(fq.x * 2.3 + seed * 17.0 + sin(fq.y * 1.7 + seed * 5.0))
+    * sin(fq.y * 2.7 + seed * 11.0 + 0.8 * sin(fq.x * 1.3 + seed * 3.0));
+  float thr = mix(-1.2, 0.45, smoothstep(0.6 * tp, 2.0 * tp + 4.0, a));
+  patch_ *= clamp(0.5 + (n - thr) / max(fwidth(n), 1e-4), 0.0, 1.0);
 
   // The sea's crest white (NoonSea: the lines on the water mix toward it).
   vec3 crest = toLinear(vec3(0.86, 0.93, 0.96));
   vec3 foam = shoulder(white * litL * uExposure);
   float aSlick = 0.07 * slick;
   float aRing = 0.34 * ring * ringOn;
-  float aPatch = 0.82 * patch_;
-  // Laid one over another: the slick, the ring, the patch.
+  float aPatch = 0.85 * patch_ * (1.0 - smoothstep(0.4, 1.0, open));
+  // Laid one over another: the slick, the ring, the foam.
   vec3 c = crest * aSlick;
   float al = aSlick;
   c = crest * aRing + c * (1.0 - aRing);
@@ -334,7 +402,7 @@ export class NoonSplashes implements FireLayer {
   constructor(readonly context: FireContext) {
     this.plan = splashPlan();
     this.strikes = Float64Array.from(this.plan, (e) => e.minute);
-    // Two quads: the ring's on the water (z 0), the column's turned to the
+    // Two quads: the water's on the water (z 0), the column's turned to the
     // eye (z 1).
     const corners = new Float32Array([
       -1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0, -1, -1, 1, 1, -1, 1, 1, 1, 1, -1,
@@ -411,7 +479,7 @@ export class NoonSplashes implements FireLayer {
       place[n * 4 + 2] = this.at[1];
       place[n * 4 + 3] = age;
       form[n * 4] = e.height;
-      form[n * 4 + 1] = e.seed + (e.far ? 2 : 0);
+      form[n * 4 + 1] = e.seed + (e.far ? FAR : 0) + (e.skip ? SKIP : 0);
       form[n * 4 + 2] = e.dx;
       form[n * 4 + 3] = e.dz;
       if (age < 4) columns++;

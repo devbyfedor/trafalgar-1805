@@ -6,6 +6,10 @@ import {
   WebGLRenderer,
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import { DrawnBoards, requestFor } from "./drawn/Boards";
+import { DrawnPainter } from "./drawn/painter";
+import type { DrawnReply } from "./drawn/protocol";
+import { FAR_AT_NOON } from "./far";
 import {
   applyFrame,
   type EyeId,
@@ -18,7 +22,7 @@ import { type Depth, NOON, type NoonLight, Painting } from "./paint";
 import { NoonSea } from "./sea/NoonSea";
 import { NoonSky } from "./sea/NoonSky";
 import { type BuiltShip, buildVictory } from "./ship";
-import { shipYaw } from "./space";
+import { alongBearing, bearingDir, NM, shipYaw } from "./space";
 import {
   VICTORY_HEADING,
   VICTORY_SAMPLE,
@@ -31,7 +35,18 @@ import {
  * the sea and the Victory at noon as painted geometry, seen through one of
  * the chronology's frames. The lab page drives it on the shared ticker; it
  * owns no clock and allocates nothing per frame.
+ *
+ * The ways of painting compared in A2 part 1 (`way`): "gpu", her armature
+ * as geometry painted on the GPU; "drawn", one drawing of her by scene 3's
+ * painter in a worker, on a board, drawn again when the eye moves; "svg",
+ * no ship here at all: the lab lays scene 1's SVG over the frame. The far
+ * ships of the quarter frame are worker drawings on boards in every way.
  */
+
+export type Way = "gpu" | "drawn" | "svg";
+
+/** The far ships are drawn this many times larger than they are shown, and the texture keeps its smaller copies. */
+const FAR_OVER = 2;
 
 export interface StageOptions {
   frame: FrameId;
@@ -45,19 +60,40 @@ export interface StageOptions {
   height?: number;
   /** The sea and the sky drawn (off: the ship alone on a flat ground, for counting her own cost). */
   setting?: boolean;
+  way?: Way;
+  /** The far ships at their noon places (the quarter frame has them unless told otherwise). */
+  far?: boolean;
+  /** The frame shifted so that she stands this far right of its middle, in half frames (the lab's comparison). */
+  shift?: number;
+}
+
+/** A set of worker drawings as laid: how many, the worker's time, the texture. */
+export interface DrawnStats {
+  drawings: number;
+  /** The worker's time a drawing, ms: all of them, and the longest. */
+  ms: number;
+  msMax: number;
+  width: number;
+  height: number;
+  bytes: number;
 }
 
 export interface StageStats {
   calls: number;
   triangles: number;
-  /** The ship's own figures (`ship.ts`). */
+  way: Way;
+  /** The ship's own figures (`ship.ts`); none of them in the drawn and SVG ways. */
   ship: BuiltShip["stats"];
+  /** The Victory's drawing (the drawn way) and the far ships' drawings. */
+  drawn: DrawnStats | null;
+  far: DrawnStats | null;
   /** Bytes on the GPU: the ship's buffers and atlas, the sea's and the sky's textures, the shadow's map. */
   bytes: {
     geometry: number;
     atlas: number;
     setting: number;
     shadow: number;
+    drawn: number;
     total: number;
   };
   /** Device px a metre at the ship's middle, and her rig's height as a share of the frame's. */
@@ -67,13 +103,32 @@ export interface StageStats {
   height: number;
 }
 
+const NO_SHIP: BuiltShip["stats"] = {
+  triangles: 0,
+  lineSegments: 0,
+  vertices: 0,
+  geometryBytes: 0,
+  atlasBytes: 0,
+  buildMs: 0,
+};
+
 export class LookStage {
   readonly renderer: WebGLRenderer;
   readonly scene = new Scene();
   readonly camera = new PerspectiveCamera(40, 16 / 9, 2, 60000);
   readonly painting: Painting;
   readonly options: StageOptions;
-  private readonly ship: BuiltShip;
+  private readonly way: Way;
+  private readonly ship: BuiltShip | null;
+  private painter: DrawnPainter | null = null;
+  private readonly board: DrawnBoards | null;
+  private readonly farBoards: DrawnBoards | null;
+  private boardKey = "";
+  private farKey = "";
+  private drawnStats: DrawnStats | null = null;
+  private farStats: DrawnStats | null = null;
+  private disposed = false;
+  private readonly eye: [number, number, number] = [0, 0, 0];
   private readonly yaw = new Group();
   private readonly motion = new Group();
   private readonly sea: NoonSea | null;
@@ -104,17 +159,28 @@ export class LookStage {
     if (this.sky) this.scene.add(this.sky.object);
     if (this.sea) this.scene.add(this.sea.object);
 
-    this.ship = buildVictory(
-      this.painting,
-      options.state ?? VICTORY_SAMPLE,
-      renderer.capabilities.getMaxAnisotropy(),
-    );
+    this.way = options.way ?? "gpu";
+    this.ship =
+      this.way === "gpu"
+        ? buildVictory(
+            this.painting,
+            options.state ?? VICTORY_SAMPLE,
+            renderer.capabilities.getMaxAnisotropy(),
+          )
+        : null;
     const spec = VICTORY_TYPE.spec;
     this.truck = Math.max(...spec.rig.masts.map((m) => m.truckY));
     // Her middle on the waterline is the group's origin: she heaves, rolls
     // and pitches about it.
-    this.ship.object.position.set(-spec.hull.waterlineLength / 2, 0, 0);
-    this.motion.add(this.ship.object);
+    if (this.ship) {
+      this.ship.object.position.set(-spec.hull.waterlineLength / 2, 0, 0);
+      this.motion.add(this.ship.object);
+    }
+    this.board = this.way === "drawn" ? new DrawnBoards(this.painting) : null;
+    if (this.board) this.scene.add(this.board.object);
+    const far = options.far ?? options.frame === "quarter";
+    this.farBoards = far && setting ? new DrawnBoards(this.painting) : null;
+    if (this.farBoards) this.scene.add(this.farBoards.object);
     this.yaw.add(this.motion);
     this.yaw.rotation.y = shipYaw(VICTORY_HEADING);
     this.scene.add(this.yaw);
@@ -153,9 +219,168 @@ export class LookStage {
       f.horizon[o.eye],
       this.width / this.height,
     );
+    if (o.shift) {
+      // The same shift sideways: she stands off the frame's middle.
+      this.camera.projectionMatrix.elements[8] -= o.shift;
+      this.camera.projectionMatrixInverse
+        .copy(this.camera.projectionMatrix)
+        .invert();
+    }
+    this.eye[0] = view.eye[0];
+    this.eye[1] = view.eye[1];
+    this.eye[2] = view.eye[2];
+    if (this.board) {
+      this.board.object.position.y = heave;
+      this.drawVictory(view.look);
+    }
+    if (this.farBoards) this.drawFar(view.look);
     this.sky?.update(time, this.camera);
     this.sea?.update(time, this.camera);
     this.renderer.render(this.scene, this.camera);
+  }
+
+  private get worker(): DrawnPainter {
+    if (!this.painter) this.painter = new DrawnPainter();
+    return this.painter;
+  }
+
+  /** Device px a metre at world point `p`, by its depth along the eye's line `look`. */
+  private scaleAt(p: V3, look: number): number {
+    const d = bearingDir(look);
+    const depth =
+      (p[0] - this.eye[0]) * d[0] + (p[2] - this.eye[2]) * d[2] || 1;
+    return pxPerMetre(FRAMES[this.options.frame].vfov, this.height, depth);
+  }
+
+  /** The drawn way: her drawing asked of the worker again whenever the eye or the size has changed. */
+  private drawVictory(look: number): void {
+    const board = this.board;
+    if (!board) return;
+    const k = this.scaleAt(this.at, look);
+    const e = this.eye;
+    const key = `${e[0].toFixed(1)} ${e[1].toFixed(1)} ${e[2].toFixed(1)} ${k.toFixed(3)}`;
+    if (key === this.boardKey) return;
+    this.boardKey = key;
+    const eye: V3 = [e[0], e[1], e[2]];
+    this.worker
+      .paint(
+        requestFor(
+          "victory",
+          "noon",
+          this.at,
+          VICTORY_HEADING,
+          eye,
+          k,
+          this.painting.light,
+        ),
+      )
+      .then((reply) => {
+        if (this.disposed || key !== this.boardKey) return;
+        board.lay([{ reply, at: this.at }], eye);
+        this.drawnStats = {
+          drawings: 1,
+          ms: reply.ms,
+          msMax: reply.ms,
+          width: reply.w,
+          height: reply.h,
+          bytes: board.bytes,
+        };
+      })
+      .catch((err) => console.error(err));
+  }
+
+  /** The far ships: one drawing each for this eye, on one texture. */
+  private drawFar(look: number): void {
+    const boards = this.farBoards;
+    if (!boards) return;
+    const e = this.eye;
+    const key = `${e[0].toFixed(1)} ${e[1].toFixed(1)} ${e[2].toFixed(1)} ${this.height}`;
+    if (key === this.farKey) return;
+    this.farKey = key;
+    const eye: V3 = [e[0], e[1], e[2]];
+    // Only the ships before the eye, within the frame and a little beyond:
+    // a ship beside or behind it is not drawn at all.
+    const ahead = bearingDir(look);
+    const ships = FAR_AT_NOON.map((s) => ({
+      ship: s,
+      at: alongBearing(this.at, s.bearing, s.range * NM),
+    })).filter(({ at }) => {
+      const dx = at[0] - e[0];
+      const dz = at[2] - e[2];
+      return dx * ahead[0] + dz * ahead[2] > 0.55 * Math.hypot(dx, dz);
+    });
+    Promise.all(
+      ships.map(({ ship, at }) =>
+        this.worker.paint(
+          requestFor(
+            ship.id,
+            "approach",
+            at,
+            ship.heading,
+            eye,
+            Math.abs(this.scaleAt(at, look)) * FAR_OVER,
+            this.painting.light,
+          ),
+        ),
+      ),
+    )
+      .then((replies: DrawnReply[]) => {
+        if (this.disposed || key !== this.farKey) return;
+        boards.lay(
+          replies.map((reply, i) => ({ reply, at: ships[i].at })),
+          eye,
+          true,
+        );
+        this.farStats = {
+          drawings: replies.length,
+          ms: replies.reduce((s, r) => s + r.ms, 0),
+          msMax: Math.max(...replies.map((r) => r.ms)),
+          width: boards.width,
+          height: boards.height,
+          bytes: boards.bytes,
+        };
+      })
+      .catch((err) => console.error(err));
+  }
+
+  /** Whether every drawing asked of the worker is laid. */
+  get settled(): boolean {
+    return (
+      (!this.board || this.drawnStats !== null) &&
+      (!this.farBoards || this.farStats !== null)
+    );
+  }
+
+  /**
+   * The worker's time for her drawing at this frame's scale from `n` bearings
+   * round her (the drawn way's cost of a moving camera), ms each. Rough: the
+   * machine's state is in it.
+   */
+  async bench(n = 12): Promise<number[]> {
+    const f = FRAMES[this.options.frame];
+    const dist = this.options.distance ?? f.distance;
+    const k = pxPerMetre(f.vfov, this.height, dist);
+    const out: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const eye = alongBearing(
+        [this.at[0], this.eye[1], this.at[2]],
+        VICTORY_HEADING + (i * 360) / n + 15,
+        dist,
+      );
+      const r = await this.worker.paint(
+        requestFor(
+          "victory",
+          "noon",
+          this.at,
+          VICTORY_HEADING,
+          eye,
+          k,
+          this.painting.light,
+        ),
+      );
+      out.push(r.ms);
+    }
+    return out;
   }
 
   stats(): StageStats {
@@ -164,17 +389,22 @@ export class LookStage {
     const info = this.renderer.info.render;
     const k = pxPerMetre(f.vfov, this.height, o.distance ?? f.distance);
     const setting = (this.sea?.bytes ?? 0) + (this.sky?.bytes ?? 0);
-    const s = this.ship.stats;
+    const s = this.ship?.stats ?? NO_SHIP;
+    const drawn = (this.board?.bytes ?? 0) + (this.farBoards?.bytes ?? 0);
     return {
+      way: this.way,
       calls: info.calls,
       triangles: info.triangles,
       ship: s,
+      drawn: this.drawnStats,
+      far: this.farStats,
       bytes: {
         geometry: s.geometryBytes,
         atlas: s.atlasBytes,
         setting,
         shadow: 0,
-        total: s.geometryBytes + s.atlasBytes + setting,
+        drawn,
+        total: s.geometryBytes + s.atlasBytes + setting + drawn,
       },
       pxPerMetre: k,
       rigShare: (this.truck * k) / this.height,
@@ -184,7 +414,11 @@ export class LookStage {
   }
 
   dispose(): void {
-    this.ship.dispose();
+    this.disposed = true;
+    this.ship?.dispose();
+    this.board?.dispose();
+    this.farBoards?.dispose();
+    this.painter?.dispose();
     this.sea?.dispose();
     this.sky?.dispose();
     this.renderer.dispose();

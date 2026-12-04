@@ -1,14 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { buildShip } from "@/components/ship/geometry/index";
+import { ShipOfTheLine } from "@/components/ship/ShipOfTheLine";
+import { VICTORY_1805 } from "@/components/ship/specs/victory-1805";
 import { gsap } from "@/lib/gsap";
 import {
   type EyeId,
   FRAMES,
   type FrameId,
+  pxPerMetre,
 } from "@/scenes/04-expects/look/frames";
 import type { Depth } from "@/scenes/04-expects/look/paint";
-import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
+import {
+  LookStage,
+  type StageStats,
+  type Way,
+} from "@/scenes/04-expects/look/stage";
 
 /**
  * Development page for scene 4's look (A2 part 1): the Victory at noon as
@@ -16,10 +24,15 @@ import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
  *
  * Query: `?frame=` beam | quarter | bow (the eye's place, `look/frames.ts`);
  * `?eye=` low | high (by the water, or from a little height); `?depth=` 1 |
- * 2 (the painting's depth: as scene 1, or richer); `?bearing=`, `?dist=`,
+ * 2 (the painting's depth: as scene 1, or richer); `?way=` gpu | drawn |
+ * svg (the ways of painting compared: her geometry painted on the GPU; one
+ * drawing of her by scene 3's painter in a worker; scene 1's SVG, which has
+ * the one view from abeam); `?view=compare` (scene 1's Victory at dawn and
+ * this one at noon, side by side at one scale); `?bearing=`, `?dist=`,
  * `?height=` override the frame's eye (degrees from her bow, metres);
- * `?time=` holds the idle clock at that second (for frames that compare);
- * `?setting=off` draws her alone; `?panel=off` hides the figures.
+ * `?far=on|off` the far ships at their noon places (on in the quarter
+ * frame); `?time=` holds the idle clock at that second (for frames that
+ * compare); `?setting=off` draws her alone; `?panel=off` hides the figures.
  */
 
 function num(q: URLSearchParams, name: string): number | undefined {
@@ -37,77 +50,181 @@ declare global {
       stats?: () => StageStats;
       /** Mean and worst of the last frames' main-thread time, ms (rough). */
       frames?: () => { n: number; mean: number; max: number };
+      /** The worker's time for her drawing from twelve bearings, ms each (rough). */
+      bench?: () => Promise<number[]>;
+      /** Scene 1's SVG as laid over the frame: its elements and its box, device px. */
+      svg?: () => { elements: number; width: number; height: number } | null;
     };
   }
 }
 
+/** Scene 1's Victory laid over the frame: her box, CSS px (cut at her waterline). */
+interface Overlay {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  /** The frame's waterline and the half's edges, CSS px (the comparison's dawn ground). */
+  waterline: number;
+  horizon: number;
+  half: number;
+}
+
+/** The comparison's distance, m: both ships whole in half a frame each. */
+const COMPARE_DISTANCE = 178;
+
+/** Scene 1's dawn (`01-dawn/layers/Sky.tsx`, `composition.ts`): the sky's colours down to the horizon, the sea's bands below it. */
+const DAWN_SKY =
+  "linear-gradient(to bottom, #2f4459 0%, #3b5068 8%, #55687e 34%, #7a8494 58%, #ab9a8f 76%, #d0a283 88%, #e2a878 95%, #ecbd88 100%)";
+const DAWN_SEA = [
+  { body: "#6f7473", crest: "#bfa47f" },
+  { body: "#566469", crest: "#a99677" },
+  { body: "#45585f", crest: "#958771" },
+  { body: "#3b4f57", crest: "#867b68" },
+  { body: "#344a53", crest: "#7d7464" },
+];
+
 export function ExpectsLab() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const shipRef = useRef<HTMLDivElement>(null);
   const [panel, setPanel] = useState(true);
   const [info, setInfo] = useState("");
+  const [overlay, setOverlay] = useState<Overlay | null>(null);
+  const [compare, setCompare] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const q = new URLSearchParams(window.location.search);
-    const frame = (q.get("frame") ?? "beam") as FrameId;
+    const comparing = q.get("view") === "compare";
+    const frame = comparing ? "beam" : ((q.get("frame") ?? "beam") as FrameId);
     const eye = (q.get("eye") ?? "low") as EyeId;
     const depth = (q.get("depth") === "1" ? 1 : 2) as Depth;
+    const asked = q.get("way");
+    const way: Way = comparing
+      ? "gpu"
+      : asked === "drawn" || asked === "svg"
+        ? asked
+        : "gpu";
     const held = num(q, "time");
     if (q.get("panel") === "off") setPanel(false);
+    setCompare(comparing);
     window.__expectsLab = { ready: false };
 
+    const distance =
+      num(q, "dist") ?? (comparing ? COMPARE_DISTANCE : undefined);
+    const shift = comparing ? 0.5 : 0;
     let stage: LookStage;
     try {
       stage = new LookStage(canvas, {
         frame: frame in FRAMES ? frame : "beam",
         eye: eye === "high" ? "high" : "low",
         depth,
+        way,
         bearing: num(q, "bearing"),
-        distance: num(q, "dist"),
+        distance,
         height: num(q, "height"),
         setting: q.get("setting") !== "off",
+        far:
+          q.get("far") === "on"
+            ? true
+            : q.get("far") === "off"
+              ? false
+              : undefined,
+        shift,
       });
     } catch (e) {
       window.__expectsLab = { ready: true, error: String(e) };
       setInfo(String(e));
       return;
     }
-    const size = () =>
-      stage.resize(
-        window.innerWidth,
-        window.innerHeight,
-        window.devicePixelRatio,
-      );
+    const o = stage.options;
+    const f = FRAMES[o.frame];
+    const size = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      stage.resize(w, h, window.devicePixelRatio);
+      if (way !== "svg" && !comparing) return;
+      // Scene 1's elevation at the frame's scale, her waterline amidships
+      // where the frame has it: under the horizon by the eye's height.
+      const k = pxPerMetre(f.vfov, h, o.distance ?? f.distance);
+      const box = buildShip(VICTORY_1805).viewBox;
+      const horizon = f.horizon[o.eye] * h;
+      const waterline = horizon + (o.height ?? f.eye[o.eye]) * k;
+      const cx = comparing ? w / 4 : w / 2;
+      setOverlay({
+        left: cx - (VICTORY_1805.hull.waterlineLength / 2 - box.x) * k,
+        top: waterline + box.y * k,
+        width: box.width * k,
+        height: -box.y * k,
+        waterline,
+        horizon,
+        half: w / 2,
+      });
+    };
     size();
     window.addEventListener("resize", size);
 
     const times = new Float32Array(240);
     let count = 0;
     let shown = 0;
+    let settledAt = -1;
     const tick = (time: number) => {
       const t0 = performance.now();
       stage.render(held ?? time);
       times[count++ % times.length] = performance.now() - t0;
-      if (count === 3 && window.__expectsLab) window.__expectsLab.ready = true;
-      if (count - shown >= 30 || count === 3) {
+      if (settledAt < 0 && count >= 3 && stage.settled) settledAt = count;
+      if (settledAt > 0 && count === settledAt + 2 && window.__expectsLab)
+        window.__expectsLab.ready = true;
+      if (count - shown >= 30 || count === 3 || count === settledAt + 2) {
         shown = count;
         const s = stage.stats();
-        const f = FRAMES[stage.options.frame];
         const mb = (b: number) => (b / 1048576).toFixed(1);
-        setInfo(
-          [
-            `${f.label}; eye ${stage.options.eye}; depth ${stage.options.depth}`,
-            `${s.width} × ${s.height} px; ${s.pxPerMetre.toFixed(1)} px a metre; her rig ${(s.rigShare * 100).toFixed(0)} % of the frame's height`,
-            `${s.calls} draw calls, ${s.triangles.toLocaleString("en")} triangles a frame`,
+        const lines = [
+          comparing
+            ? "one scale: scene 1's Victory at dawn (her SVG) and scene 4's at noon"
+            : `${f.label}; eye ${o.eye}; depth ${o.depth}; way ${s.way}`,
+          `${s.width} × ${s.height} px; ${s.pxPerMetre.toFixed(1)} px a metre; her rig ${(s.rigShare * 100).toFixed(0)} % of the frame's height`,
+          `${s.calls} draw calls, ${s.triangles.toLocaleString("en")} triangles a frame`,
+        ];
+        if (s.way === "gpu")
+          lines.push(
             `the ship: ${s.ship.triangles.toLocaleString("en")} triangles (${s.ship.lineSegments.toLocaleString("en")} line segments), built in ${s.ship.buildMs.toFixed(0)} ms`,
-            `GPU memory: buffers ${mb(s.bytes.geometry)} MB, atlas ${mb(s.bytes.atlas)} MB, sea and sky ${mb(s.bytes.setting)} MB, shadow ${mb(s.bytes.shadow)} MB`,
-          ].join("\n"),
+          );
+        if (s.drawn)
+          lines.push(
+            `her drawing: ${s.drawn.width} × ${s.drawn.height} px, ${s.drawn.ms.toFixed(0)} ms in the worker, again for every view`,
+          );
+        if (s.way === "svg")
+          lines.push(
+            o.frame === "beam"
+              ? "scene 1's SVG: her starboard elevation, the one view it has"
+              : "scene 1's SVG has one view, from abeam: nothing to show here",
+          );
+        if (s.far)
+          lines.push(
+            `the far ships: ${s.far.drawings} drawings on ${s.far.width} × ${s.far.height} px, ${s.far.ms.toFixed(0)} ms in the worker (the longest ${s.far.msMax.toFixed(0)})`,
+          );
+        lines.push(
+          `GPU memory: buffers ${mb(s.bytes.geometry)} MB, atlas ${mb(s.bytes.atlas)} MB, drawings ${mb(s.bytes.drawn)} MB, sea and sky ${mb(s.bytes.setting)} MB, shadow ${mb(s.bytes.shadow)} MB`,
         );
+        setInfo(lines.join("\n"));
       }
     };
     gsap.ticker.add(tick);
     window.__expectsLab.stats = () => stage.stats();
+    window.__expectsLab.bench = () => stage.bench();
+    window.__expectsLab.svg = () => {
+      const el = shipRef.current;
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      const dpr = window.devicePixelRatio;
+      return {
+        elements: el.querySelectorAll("*").length,
+        width: Math.round(r.width * dpr),
+        height: Math.round(r.height * dpr),
+      };
+    };
     window.__expectsLab.frames = () => {
       const n = Math.min(count, times.length);
       let sum = 0;
@@ -134,6 +251,82 @@ export function ExpectsLab() {
         ref={canvasRef}
         className="absolute inset-0 block h-full w-full"
       />
+      {overlay && compare ? (
+        // Scene 1's dawn under her: its sky down to the horizon, its sea below.
+        <div
+          className="absolute top-0 left-0 h-full overflow-hidden"
+          style={{ width: overlay.half }}
+        >
+          <div
+            className="absolute inset-x-0 top-0"
+            style={{ height: overlay.horizon, background: DAWN_SKY }}
+          />
+          <div
+            className="absolute inset-x-0 bottom-0"
+            style={{ top: overlay.horizon, background: DAWN_SEA[0].body }}
+          />
+        </div>
+      ) : null}
+      {overlay ? (
+        <div
+          ref={shipRef}
+          className="absolute overflow-hidden"
+          style={{
+            left: overlay.left,
+            top: overlay.top,
+            width: overlay.width,
+            height: overlay.height,
+          }}
+        >
+          <div style={{ width: overlay.width }}>
+            <ShipOfTheLine
+              spec={VICTORY_1805}
+              lighting={compare ? "dawn" : "neutral"}
+              warmth={compare ? 1 : 0}
+              showBowWave={false}
+            />
+          </div>
+        </div>
+      ) : null}
+      {overlay && compare ? (
+        <>
+          {/* Scene 1's sea before her: flat bands, each with its crest's line. */}
+          <div
+            className="absolute left-0 overflow-hidden"
+            style={{
+              top: overlay.waterline,
+              width: overlay.half,
+              bottom: 0,
+            }}
+          >
+            {DAWN_SEA.slice(1).map((b, i, all) => (
+              <div
+                key={b.body}
+                className="absolute inset-x-0"
+                style={{
+                  top: `${(i / all.length) ** 1.6 * 100}%`,
+                  bottom: 0,
+                  background: b.body,
+                  borderTop: `2px solid ${b.crest}`,
+                }}
+              />
+            ))}
+          </div>
+          <div
+            className="absolute top-0 h-full w-px bg-white/40"
+            style={{ left: overlay.half }}
+          />
+          <p className="absolute bottom-3 left-4 font-text text-[13px] text-white/90">
+            Scene 1: the Victory at dawn, her SVG
+          </p>
+          <p
+            className="absolute bottom-3 font-text text-[13px] text-white/90"
+            style={{ left: overlay.half + 16 }}
+          >
+            Scene 4: the Victory at noon, at the same scale
+          </p>
+        </>
+      ) : null}
       {panel ? (
         <pre
           data-el="expects-lab-info"

@@ -12,6 +12,8 @@
 // holds the idle clock (time=12 unless the query has its own), waits for
 // the lab to be ready and prints its figures: draw calls, triangles, the
 // GPU's memory, a rough frame time (rough: not a measurement that counts).
+// SET=ways: the ways of painting on one Victory; BENCH=1 with it adds the
+// worker's time for her drawing from twelve bearings.
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
@@ -36,11 +38,26 @@ const SETS = {
     "bow-low-rich": "frame=bow&eye=low&depth=2",
     "compare-scene-1": "view=compare&depth=2",
   },
+  // The ways of painting on one Victory (A2 part 1): her geometry painted
+  // on the GPU, one drawing by scene 3's painter in a worker, scene 1's SVG
+  // (from abeam only). BENCH=1 adds the worker's time for her drawing from
+  // twelve bearings (rough).
+  ways: {
+    "way-gpu-beam": "frame=beam&eye=low&depth=2&way=gpu",
+    "way-drawn-beam": "frame=beam&eye=low&depth=2&way=drawn",
+    "way-svg-beam": "frame=beam&eye=low&depth=2&way=svg",
+    "way-gpu-quarter": "frame=quarter&eye=high&depth=2&way=gpu&far=off",
+    "way-drawn-quarter": "frame=quarter&eye=high&depth=2&way=drawn&far=off",
+    "way-gpu-alone": "frame=beam&eye=low&depth=2&way=gpu&setting=off",
+    "way-drawn-alone": "frame=beam&eye=low&depth=2&way=drawn&setting=off",
+  },
 };
 
 const out = process.argv[2];
 if (!out) {
-  console.error("usage: node scripts/dev/expects-shots.mjs <out-dir> [name ...]");
+  console.error(
+    "usage: node scripts/dev/expects-shots.mjs <out-dir> [name ...]",
+  );
   process.exit(2);
 }
 const base = process.env.BASE ?? "http://127.0.0.1:3000";
@@ -89,8 +106,10 @@ try {
         error: window.__expectsLab?.error ?? null,
         stats: window.__expectsLab?.stats?.() ?? null,
         frames: window.__expectsLab?.frames?.() ?? null,
-        extra: window.__expectsLab?.extra?.() ?? null,
+        svg: window.__expectsLab?.svg?.() ?? null,
       }));
+      if (process.env.BENCH === "1" && /way=drawn/.test(query))
+        got.bench = await page.evaluate(() => window.__expectsLab.bench());
       const file = path.join(out, `${name}-${size.tag}.png`);
       await page.screenshot({ path: file });
       const s = got.stats;
@@ -98,9 +117,27 @@ try {
         ? `${s.calls} calls, ${s.triangles} triangles, GPU ${(s.bytes.total / 1048576).toFixed(1)} MB, frame ${got.frames ? got.frames.mean.toFixed(2) : "?"} ms mean / ${got.frames ? got.frames.max.toFixed(1) : "?"} ms worst (rough)`
         : "no figures";
       console.log(`${name} ${size.tag}: ${line}`);
+      if (s?.drawn)
+        console.log(
+          `  her drawing: ${s.drawn.width} x ${s.drawn.height} px, ${s.drawn.ms.toFixed(1)} ms in the worker (rough), ${(s.drawn.bytes / 1048576).toFixed(1)} MB`,
+        );
+      if (s?.far)
+        console.log(
+          `  the far ships: ${s.far.drawings} drawings, ${s.far.width} x ${s.far.height} px, ${s.far.ms.toFixed(1)} ms in the worker in all, the longest ${s.far.msMax.toFixed(1)} (rough)`,
+        );
+      if (got.svg)
+        console.log(
+          `  scene 1's SVG: ${got.svg.elements} elements, ${got.svg.width} x ${got.svg.height} px`,
+        );
+      if (got.bench)
+        console.log(
+          `  the worker, twelve bearings, ms (rough): ${got.bench.map((m) => m.toFixed(0)).join(" ")}`,
+        );
       if (got.error || errors.length) {
         failed++;
-        console.log(`  ERRORS: ${[got.error, ...errors].filter(Boolean).join(" | ")}`);
+        console.log(
+          `  ERRORS: ${[got.error, ...errors].filter(Boolean).join(" | ")}`,
+        );
       }
       figures.push({ name, size: size.tag, url, ...got, errors: [...errors] });
     }

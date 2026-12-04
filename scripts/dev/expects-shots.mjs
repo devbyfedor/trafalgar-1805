@@ -46,7 +46,6 @@ const SETS = {
     "side-1240-low": "at=12.40&frame=side&eye=low",
     "bow-1250-low": "at=12.50&frame=bow&eye=low",
     "end-1255-low": "at=12.55&frame=end&eye=low",
-    "end-1255-high": "at=12.55&frame=end&eye=high",
     "compare-scene-1": "view=compare&depth=2",
   },
 };

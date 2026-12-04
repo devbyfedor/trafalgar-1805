@@ -133,7 +133,8 @@ const LINKS: {
         label: "toward the Royal Sovereign",
         set: { frame: "sovereign", at: "12.15" },
       },
-      { label: "the end", set: { frame: "end", at: "12.55" } },
+      // The end is seen low (the owner's answer of 4 December 2026).
+      { label: "the end", set: { frame: "end", at: "12.55", eye: "low" } },
       {
         label: "astern",
         set: { frame: "quarter", bearing: "178", dist: "120" },

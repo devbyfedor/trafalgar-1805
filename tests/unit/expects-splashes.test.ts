@@ -21,6 +21,7 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 interface Shot {
   minute: number;
   ship: string;
+  target: string;
   kind: string;
   fall?: string;
 }

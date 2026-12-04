@@ -159,20 +159,24 @@ void main() {
   float bulge = sqrt(max(0.0, 1.0 - rho2));
   // The ball's own facing, eye space to world, then its cluster's share.
   vec3 own = vec3(vUv, bulge) * mat3(viewMatrix);
-  vec3 n = normalize(own + vBias * 1.7);
+  vec3 n = normalize(own + vBias * 2.3);
   float d = dot(n, uSun);
   // The sun's tone in flat steps: the lit top and sunward side, a half
-  // tone, the shaded body (depth 1: in the light or out of it).
-  float sun = mix(edge(0.12, d), 0.42 * edge(-0.12, d) + 0.58 * edge(0.36, d), rich);
+  // tone, the shaded body (depth 1: in the light or out of it). Smoke is
+  // not a solid: the sun it takes is scattered through it, so its shade
+  // keeps a share of the sun's light and is a grey, never a hole.
+  float sun = mix(0.3 + 0.7 * edge(0.12, d),
+    0.3 + 0.22 * edge(-0.15, d) + 0.48 * edge(0.34, d), rich);
   float up = n.y;
-  // The sky's light from above; beneath, the darker underside, lit a
-  // little by the sea.
-  float sky = mix(0.7, 0.42 + 0.22 * edge(-0.3, up) + 0.18 * edge(0.4, up), rich);
+  // The sky's light from above; beneath, the underside a step darker, lit
+  // a little by the sea.
+  float sky = mix(0.7, 0.5 + 0.18 * edge(-0.3, up) + 0.14 * edge(0.4, up), rich);
   float sea = mix(0.2, 0.16 * edge(0.35, -up), rich);
-  vec3 light = uSunCol * (uStrength.x * sun) + uSkyCol * (uStrength.y * sky) +
-    uSeaCol * (uStrength.z * sea) + vec3(uStrength.w);
+  float below = mix(1.0, 1.0 - 0.18 * edge(0.5, -up), rich);
+  vec3 light = (uSunCol * (uStrength.x * sun) + uSkyCol * (uStrength.y * sky) +
+    uSeaCol * (uStrength.z * sea) + vec3(uStrength.w)) * below;
   // Black powder's smoke: a white a little warm, never brown, never black.
-  vec3 pigment = toLinear(vec3(0.83, 0.845, 0.86));
+  vec3 pigment = toLinear(vec3(0.88, 0.89, 0.9));
   vec3 c = shoulder(pigment * light * uExposure);
   c = aerial(c, length(vCentre));
   outColour = vec4(toSrgb(c), cover);

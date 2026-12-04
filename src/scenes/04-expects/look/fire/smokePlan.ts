@@ -322,12 +322,14 @@ export function buildSmokePlan(): SmokePlan {
     const a = Math.min(...fx) - 1.5;
     const b = Math.max(...fx) + 1.5;
     const single = shot.kind === "gun";
-    const step = single ? 2.2 : lod === 0 ? 4.2 : lod === 1 ? 5 : 6;
+    const step = single ? 2.2 : lod === 0 ? 2.4 : lod === 1 ? 4.4 : 6;
     const count = single
       ? 3
-      : Math.max(3, Math.min(18, Math.ceil((b - a) / step) + 1));
+      : Math.max(3, Math.min(30, Math.ceil((b - a) / step) + 1));
     const meanY = guns.reduce((s, g) => s + g.port.y, 0) / guns.length;
-    const big = single ? 0.55 : lod === 2 ? 1.2 : 1;
+    const big = single ? 0.8 : lod === 0 ? 0.52 : lod === 1 ? 0.9 : 1.2;
+    // How a lobe goes on growing after its first minute (by the root of its age).
+    const spread = single ? 0.16 : lod === 0 ? 0.15 : lod === 1 ? 0.27 : 0.36;
     const half = Math.max(...ports.map((p) => p.z)) * 0.95;
     for (let k = 0; k < count; k++) {
       const t = count === 1 ? 0.5 : k / (count - 1);
@@ -347,7 +349,7 @@ export function buildSmokePlan(): SmokePlan {
       const [wx, wz] = toWorld(x, side * half);
       const minute = shot.minute + (delay + 0.6 + rng() * 0.8) / 60;
       const swell = 0.75 + rng() * 0.6;
-      const life = single ? 170 + rng() * 170 : 900 + rng() * 800;
+      const life = single ? 240 + rng() * 180 : 900 + rng() * 800;
       // The low row: the gun decks' smoke rolling out over the water.
       push(
         wx,
@@ -356,10 +358,10 @@ export function buildSmokePlan(): SmokePlan {
         minute,
         out,
         (single ? 3 : 4 + rng() * 6) * swell,
-        (single ? 2.5 : 4) + rng() * 3,
+        (single ? 2 : 2.5) + rng() * 2.5,
         0.25,
         (4.4 + rng() * 2.4) * big * swell,
-        0.34 * big,
+        spread,
         life,
         [(rng() - 0.5) * 2.5, -1.6 - rng() * 1.2, (rng() - 0.5) * 2.5],
         2.4,
@@ -368,22 +370,28 @@ export function buildSmokePlan(): SmokePlan {
         SMOKE,
       );
       // The crown: rising lobes over the low row.
-      const crown = single ? (k === 1 ? 1 : 0) : 1 + (rng() < 0.45 ? 1 : 0);
+      const crown = single
+        ? k === 1
+          ? 1
+          : 0
+        : 1 +
+          (rng() < (lod === 1 ? 0.55 : 0.8) ? 1 : 0) +
+          (lod === 0 && rng() < 0.4 ? 1 : 0);
       for (let c = 0; c < crown; c++) {
         const lift = 1 + c;
         push(
           wx,
-          meanY + 2 * lift,
+          meanY + 1.5 * lift,
           wz,
           minute + (0.4 + c * 0.5) / 60,
           out,
           (single ? 2 : 2 + rng() * 4) * swell,
-          (single ? 5 : 7 + 4 * c) + rng() * 7,
+          (single ? 4 : 5 + 3 * c) + rng() * 5,
           0.25,
           (3.6 + rng() * 2.2) * big * (1 - 0.12 * c),
-          0.3 * big,
+          spread * 0.9,
           life * (0.85 + rng() * 0.3),
-          [(rng() - 0.5) * 3, (1.8 + rng() * 1.8) * lift, (rng() - 0.5) * 3],
+          [(rng() - 0.5) * 3, (1.2 + rng() * 1.2) * lift, (rng() - 0.5) * 3],
           3.2,
           7 + rng() * 4,
           150 + rng() * 80,

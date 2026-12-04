@@ -118,7 +118,7 @@ void main() {
     vP = vec3(corner, length(mid));
     gl_Position = projectionMatrix * vec4(p, 1.0);
     // Before its own jet's root: the flame is seen at the muzzle.
-    float zf = min(mid.z + 2.5, -0.6);
+    float zf = min(mid.z + 7.0, -0.6);
     gl_Position.z = (projectionMatrix[2][2] * zf + projectionMatrix[3][2]) / -zf * gl_Position.w;
     return;
   }
@@ -219,7 +219,7 @@ void main() {
     float cover = clamp((1.0 - q) / max(fwidth(q), 1e-4), 0.0, 1.0);
     if (cover <= 0.0) discard;
     float core = 1.0 - edge(0.55, q + 0.35 * u);
-    vec3 flame = mix(vec3(1.0, 0.80, 0.48), vec3(1.0, 0.95, 0.80), core);
+    vec3 flame = mix(vec3(0.97, 0.56, 0.2), vec3(1.0, 0.88, 0.56), core);
     outColour = vec4(toSrgb(aerial(toLinear(flame), vP.z)), cover);
     return;
   }

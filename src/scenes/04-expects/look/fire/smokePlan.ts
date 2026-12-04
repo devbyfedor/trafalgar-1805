@@ -447,7 +447,9 @@ export function buildSmokePlan(): SmokePlan {
       const billows = single ? 2 : lod === 0 && n % 3 === 0 ? 1 : 0;
       for (let k = 0; k < billows; k++) {
         const big =
-          (single ? (lod === 0 ? 1.25 : 1.7) : 1) * far * (1 - 0.3 * k);
+          (single ? (lod === 0 ? 1.25 : 1.7) : 0.7 + 1.1 * rng() * rng()) *
+          far *
+          (1 - 0.3 * k);
         const h = (1.9 + rng() * 0.8) * big;
         push({
           x: mx,

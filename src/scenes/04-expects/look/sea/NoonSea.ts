@@ -10,7 +10,6 @@ import {
 import { PAINT_GLSL, type Painting } from "../paint";
 import {
   glslFloat,
-  RUFFLE,
   SWELL,
   type SystemMean,
   swellHeight,
@@ -107,7 +106,6 @@ function grid(): BufferGeometry {
 
 const A = systemMean(SWELL);
 const B = systemMean(UNDULATION);
-const C = systemMean(RUFFLE);
 const f = glslFloat;
 const dir = (m: SystemMean) => `vec2(${f(m.dx)}, ${f(m.dz)})`;
 
@@ -118,8 +116,9 @@ ${systemGlsl("swellA", SWELL)}
 void main() {
   vec4 w = modelMatrix * vec4(position, 1.0);
   float h;
+  float crest;
   vec2 grad;
-  swellA(w.xz, uTime, h, grad);
+  swellA(w.xz, uTime, h, grad, crest);
   float keep = 1.0 - smoothstep(${f(MOVED[0])}, ${f(MOVED[1])}, distance(w.xz, cameraPosition.xz));
   w.y = h * keep;
   vWorld = w.xyz;
@@ -135,7 +134,6 @@ out vec4 outColour;
 
 ${systemGlsl("swellA", SWELL)}
 ${systemGlsl("swellB", UNDULATION)}
-${systemGlsl("swellC", RUFFLE)}
 
 // How much of a system is still drawn where a pixel holds this much of
 // its phase, radians: it goes before the pixels cannot hold its lines.
@@ -143,24 +141,29 @@ float resolved(float turn) {
   return 1.0 - smoothstep(0.5, 1.8, turn);
 }
 
-// A system's crest line and the fainter line under it, on the eye's side
-// (x, y: how much of the pixel each covers). The crest is where the height
-// stops rising along the system's run; a line is as wide as "metres" of
-// water, within a brush's limits, and thinner where the crest stands low,
-// as scene 1 draws it.
-vec2 crestLines(float h, vec2 grad, vec2 run, float amp, float metres,
-    float foot, vec3 toCam, float px) {
-  float g = dot(grad, run);
-  float gw = max(length(vec2(dFdx(g), dFdy(g))), 1e-9);
+// The swell's crest line and the fainter line under it, on the eye's side
+// (x, y: how much of the pixel each covers). "psi" is the crests' phase; a
+// line is as wide as "metres" of water, within a brush's limits, thinner
+// where the crest stands low, as scene 1 draws it, and laid in long
+// strokes along the crest that taper to nothing ("along": the strokes'
+// rate, rad/m; "gate": how much of a crest is left bare), each crest's in
+// its own places.
+vec2 crestLines(float psi, float h, vec2 run, float amp, float metres,
+    float along, vec2 gate, float foot, vec2 p, vec3 toCam, float px) {
+  float turn = max(length(vec2(dFdx(psi), dFdy(psi))), 1e-9);
+  float d = cos(psi) / turn;
+  float n = floor(psi / 6.2831853 + 0.25);
+  float s = dot(p, vec2(-run.y, run.x)) * along;
+  float stroke = 0.5 + 0.5 * sin(s + n * 2.399 + 1.3 * sin(s * 0.37 + n * 1.7));
+  float body = smoothstep(gate.x, gate.y, stroke);
   float lift = clamp(h / (0.75 * amp), 0.0, 1.0);
-  float up = smoothstep(0.03, 0.22, h / amp);
-  float hw = clamp(0.5 * metres / foot, 0.55 * px, 2.4 * px) * (0.35 + 0.65 * lift);
-  float d = g / gw;
-  float crest = (1.0 - smoothstep(hw - 0.5, hw + 0.5, abs(d))) * up;
+  float hw = clamp(0.5 * metres / foot, 0.5 * px, 2.6 * px) * (0.3 + 0.7 * lift) * body;
+  float on = smoothstep(0.2, 0.6, sin(psi)) * smoothstep(0.0, 0.35 * px, hw);
+  float crest = (1.0 - smoothstep(hw - 0.5, hw + 0.5, abs(d))) * on;
   float side = clamp(dot(run, normalize(toCam.xz)) * 4.0, -1.0, 1.0);
   float hwi = hw * 1.5;
-  float off = hw + hwi + 1.2 * px;
-  float inner = (1.0 - smoothstep(hwi - 0.5, hwi + 0.5, abs(d + side * off))) * up;
+  float off = hw + hwi;
+  float inner = (1.0 - smoothstep(hwi - 0.5, hwi + 0.5, abs(d + side * off))) * on;
   return vec2(crest, inner);
 }
 
@@ -173,33 +176,39 @@ void main() {
   float px = uViewport.y / 1080.0;
   vec2 dpx = dFdx(p);
   vec2 dpy = dFdy(p);
+  vec2 runA = ${dir(A)};
+  vec2 runB = ${dir(B)};
 
   float hA;
   float hB;
-  float hC;
   vec2 gA;
   vec2 gB;
-  vec2 gC;
-  swellA(p, uTime, hA, gA);
-  swellB(p, uTime, hB, gB);
-  swellC(p, uTime, hC, gC);
+  float cA;
+  float cB;
+  swellA(p, uTime, hA, gA, cA);
+  swellB(p, uTime, hB, gB, cB);
+  // The crests bend a little along their length, as long backs do.
+  float across = dot(p, vec2(-runA.y, runA.x));
+  cA += 0.34 * sin(across * 0.0233 + 0.8 * sin(across * 0.0103 + 2.0) - uTime * 0.05);
 
   // Metres of water a pixel holds along each system's run.
-  float footA = length(vec2(dot(dpx, ${dir(A)}), dot(dpy, ${dir(A)})));
-  float footB = length(vec2(dot(dpx, ${dir(B)}), dot(dpy, ${dir(B)})));
-  float footC = length(vec2(dot(dpx, ${dir(C)}), dot(dpy, ${dir(C)})));
-  float keep = 1.0 - smoothstep(${f(MOVED[0])}, ${f(MOVED[1])}, distance(p, cameraPosition.xz));
+  float footA = length(vec2(dot(dpx, runA), dot(dpy, runA)));
+  float footB = length(vec2(dot(dpx, runB), dot(dpy, runB)));
   float seenA = resolved(footA * ${f(A.k)});
   float seenB = resolved(footB * ${f(B.k)});
-  float seenC = resolved(footC * ${f(C.k)}) * (1.0 - smoothstep(110.0, 300.0, dist));
 
-  // The bands: the angle the eye meets the water at, in steps of a
-  // doubling (depth 2) or of two doublings (depth 1).
-  vec2 slope = gA * (keep * seenA) + gB * seenB + gC * (seenC * 0.6);
-  vec3 N = normalize(vec3(-slope.x, 1.0, -slope.y));
-  float mu = max(dot(N, V), 1e-4);
-  float per = mix(0.5, 1.0, rich);
-  float b = log2(mu / 0.004) * per;
+  // The bands: the angle the eye meets the water at, in steps (three to a
+  // doubling at depth 2, about half as many at depth 1). The swell bends
+  // their edges: a face turned to the eye shows the deeper water farther
+  // out, a back turned away the paler. Each bend follows the crests'
+  // phase alone, so an edge waves along the backs and never closes on
+  // itself.
+  float down = max(V.y, 1e-4);
+  float turned = -${f(A.slope)} * cos(cA) * dot(runA, V.xz) / down;
+  float per = mix(0.8, 1.5, rich);
+  float b = log2(down / 0.004) * per
+    + seenA * (0.42 * turned / (1.0 + abs(turned)) + 0.12 * sin(cA))
+    + seenB * 0.1 * sin(cB);
   float w = clamp(fwidth(b), 1e-4, 1.0);
   float q = floor(b) + smoothstep(1.0 - w, 1.0, fract(b));
   float tone = clamp(q / (6.64 * per), 0.0, 1.0);
@@ -209,21 +218,20 @@ void main() {
   vec3 c = mix(mix(far, mid, clamp(tone * 2.0, 0.0, 1.0)), near,
     clamp(tone * 2.0 - 1.0, 0.0, 1.0));
 
-  // Depth 2: the swell's sunlit backs and shaded faces, a step each way.
+  // Depth 2: the swell's sunlit backs and shaded faces, a step each way,
+  // in long stripes along the crests.
   vec2 sunward = normalize(uSun.xz);
-  float tilt = -dot(gA * (keep * seenA) + gB * seenB, sunward) / ${f(A.slope)};
-  float lit = edge(0.3, tilt) + edge(-0.3, tilt) - 1.0;
-  c *= 1.0 + rich * 0.1 * lit;
+  float tilt = -cos(cA) * clamp(dot(runA, sunward) * 4.0, -1.0, 1.0);
+  float lit = edge(0.4, tilt) + edge(-0.4, tilt) - 1.0;
+  c *= 1.0 + rich * 0.085 * lit * seenA;
 
-  // The crests' lines.
-  vec2 lA = crestLines(hA, gA, ${dir(A)}, ${f(A.amp)}, 0.9, footA, toCam, px) * seenA;
-  vec2 lB = crestLines(hB, gB, ${dir(B)}, ${f(B.amp)}, 0.4, footB, toCam, px * 0.8) * seenB * 0.7;
-  vec2 lC = crestLines(hC, gC, ${dir(C)}, ${f(C.amp)}, 0.14, footC, toCam, px * 0.6) * seenC * 0.5;
-  float crest = max(lA.x, max(lB.x, lC.x));
-  float inner = max(lA.y, max(lB.y, lC.y));
+  // The crests' lines: the swell's long backs only.
+  vec2 lA = crestLines(cA, hA, runA, ${f(A.amp)}, 6.0, ${f(A.k / 3.1)},
+    vec2(0.04, 0.4), footA, p, toCam, px) * seenA
+    * (1.0 - 0.6 * smoothstep(500.0, 3000.0, dist));
   vec3 light = toLinear(vec3(0.84, 0.92, 0.95));
-  c = mix(c, mix(c, light, 0.2), inner * 0.55);
-  c = mix(c, mix(c, light, 0.42), crest * 0.75);
+  c = mix(c, mix(c, light, 0.15), lA.y * 0.55);
+  c = mix(c, mix(c, light, 0.34), lA.x * 0.75);
 
   c = aerial(c, dist);
   outColour = vec4(toSrgb(c), 1.0);

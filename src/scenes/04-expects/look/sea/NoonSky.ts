@@ -1,22 +1,122 @@
 import {
   BufferAttribute,
   BufferGeometry,
+  DoubleSide,
   GLSL3,
+  Group,
   Mesh,
   type Object3D,
   type PerspectiveCamera,
   ShaderMaterial,
 } from "three";
-import { PAINT_GLSL, type Painting } from "../paint";
+import { NOON, PAINT_GLSL, type Painting } from "../paint";
+import { buildClouds } from "./clouds";
 
 /**
- * The sky at noon: a stand-in until the sky's own layer lands (A2 part 1):
- * the haze's colour at the horizon rising to a pale blue, drawn behind
- * everything.
+ * The sky at noon, 21 October 1805 (docs/history-notes.md, "Smoke, fire and
+ * the sea at noon": a misty, sunny noon, broken cloud, a hazy horizon all
+ * round), as scene 1 paints a sky: flat gradients and flat-shaded cloud
+ * shapes.
+ *
+ * - The air: one triangle over the whole frame, behind everything: a pale,
+ *   slightly milky blue, lighter and warmer toward the horizon, where it is
+ *   the haze's own colour (what the far sea goes to, so the two meet
+ *   without a seam). At depth 2 the haze lies on the horizon as two flat
+ *   bands with crisp upper edges, and the sky is lighter round the sun (no
+ *   disc, no rays: in the samples' frames the sun stands behind the
+ *   camera and above the frame).
+ * - The clouds (`clouds.ts`): geometry standing in the world, drawn before
+ *   the sea and the ships; they drift round very slowly on the idle clock.
  */
+
+/** The clouds' drift, radians a second about the scene's middle. */
+const DRIFT = 0.00022;
+
+const SKY_VERTEX = /* glsl */ `
+out vec3 vDir;
+void main() {
+  vec4 far = inverse(projectionMatrix) * vec4(position.xy, 1.0, 1.0);
+  vDir = mat3(inverse(viewMatrix)) * (far.xyz / far.w);
+  gl_Position = vec4(position.xy, 1.0, 1.0);
+}`;
+
+/** The sky's colour by the height above the horizon (the sine of it). */
+const AIR_GLSL = /* glsl */ `
+vec3 airColour(float up) {
+  // Degrees above the horizon, near enough for these stops.
+  float e = degrees(asin(clamp(up, 0.0, 1.0)));
+  vec3 warm = mix(uHazeCol, toLinear(vec3(0.90, 0.89, 0.86)), 0.55);
+  vec3 low = toLinear(vec3(0.73, 0.83, 0.90));
+  vec3 mid = toLinear(vec3(0.57, 0.72, 0.86));
+  vec3 high = toLinear(vec3(0.42, 0.62, 0.83));
+  vec3 c = mix(uHazeCol, warm, smoothstep(0.0, 2.2, e));
+  c = mix(c, low, smoothstep(1.5, 9.0, e));
+  c = mix(c, mid, smoothstep(6.0, 24.0, e));
+  c = mix(c, high, smoothstep(20.0, 60.0, e));
+  return c;
+}`;
+
+const SKY_FRAGMENT = /* glsl */ `
+${PAINT_GLSL}
+${AIR_GLSL}
+in vec3 vDir;
+out vec4 outColour;
+void main() {
+  vec3 d = normalize(vDir);
+  float rich = step(1.5, uDepth);
+  vec3 c = airColour(d.y);
+  // Depth 2: the haze on the horizon, two flat bands.
+  float e = degrees(asin(clamp(d.y, -1.0, 1.0)));
+  float band = (1.0 - edge(0.75, e)) * 0.55 + (1.0 - edge(1.9, e)) * 0.3;
+  c = mix(c, uHazeCol, rich * band);
+  // Lighter round the sun: a patch of bright sky, no disc.
+  float toSun = max(dot(d, uSun), 0.0);
+  vec3 glow = mix(uSunCol, vec3(1.0), 0.5);
+  c = mix(c, glow, 0.5 * pow(toSun, 5.0) + 0.25 * pow(toSun, 40.0));
+  outColour = vec4(toSrgb(c), 1.0);
+}`;
+
+const CLOUD_VERTEX = /* glsl */ `
+uniform float uDepth;
+in vec2 aTone;
+out vec3 vWorld;
+out vec2 vTone;
+void main() {
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vWorld = w.xyz;
+  vTone = aTone;
+  gl_Position = projectionMatrix * viewMatrix * w;
+  // The half tone is depth 2's alone.
+  if (aTone.x > 0.5 && aTone.x < 1.5 && uDepth < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+}`;
+
+const CLOUD_FRAGMENT = /* glsl */ `
+${PAINT_GLSL}
+${AIR_GLSL}
+in vec3 vWorld;
+in vec2 vTone;
+out vec4 outColour;
+void main() {
+  float rich = step(1.5, uDepth);
+  // A cloud standing toward the sun shows its shaded side.
+  float back = max(vTone.y, 0.0);
+  vec3 lit = mix(toLinear(vec3(0.965, 0.955, 0.925)), toLinear(vec3(0.90, 0.92, 0.94)), back);
+  vec3 halfTone = mix(toLinear(vec3(0.86, 0.89, 0.92)), toLinear(vec3(0.80, 0.84, 0.89)), back);
+  vec3 shade = mix(toLinear(vec3(0.70, 0.76, 0.84)), toLinear(vec3(0.63, 0.70, 0.79)), back);
+  vec3 c = vTone.x < 0.5 ? lit : (vTone.x < 1.5 ? halfTone : shade);
+  // Depth 2: the air takes a far cloud toward the sky behind it.
+  vec3 from = vWorld - cameraPosition;
+  float dist = length(from);
+  vec3 behind = airColour(from.y / dist);
+  c = mix(c, behind, rich * (1.0 - exp(-dist * uAir * 0.3)));
+  outColour = vec4(toSrgb(c), 1.0);
+}`;
+
 export class NoonSky {
   readonly object: Object3D;
-  private readonly mesh: Mesh;
+  private readonly air: Mesh;
+  private readonly clouds: Mesh;
+  private readonly size: number;
 
   constructor(painting: Painting) {
     const g = new BufferGeometry();
@@ -24,45 +124,73 @@ export class NoonSky {
       "position",
       new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3),
     );
-    const m = new ShaderMaterial({
-      glslVersion: GLSL3,
-      uniforms: painting.uniforms,
-      vertexShader: /* glsl */ `
-        out vec3 vDir;
-        void main() {
-          vec4 far = inverse(projectionMatrix) * vec4(position.xy, 1.0, 1.0);
-          vDir = mat3(inverse(viewMatrix)) * (far.xyz / far.w);
-          gl_Position = vec4(position.xy, 1.0, 1.0);
-        }`,
-      fragmentShader: /* glsl */ `
-        ${PAINT_GLSL}
-        in vec3 vDir;
-        out vec4 outColour;
-        void main() {
-          vec3 d = normalize(vDir);
-          float up = clamp(d.y, 0.0, 1.0);
-          vec3 zenith = toLinear(vec3(0.36, 0.55, 0.78));
-          vec3 c = mix(uHazeCol, zenith, pow(up, 0.55));
-          outColour = vec4(toSrgb(c), 1.0);
-        }`,
-      depthTest: false,
-      depthWrite: false,
+    this.air = new Mesh(
+      g,
+      new ShaderMaterial({
+        glslVersion: GLSL3,
+        uniforms: painting.uniforms,
+        vertexShader: SKY_VERTEX,
+        fragmentShader: SKY_FRAGMENT,
+        depthTest: false,
+        depthWrite: false,
+      }),
+    );
+    this.air.frustumCulled = false;
+    this.air.renderOrder = -10;
+
+    const field = buildClouds({
+      seed: 1805,
+      count: 30,
+      sunAzimuth: NOON.sunAzimuth,
     });
-    this.mesh = new Mesh(g, m);
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = -10;
-    this.object = this.mesh;
+    const cg = new BufferGeometry();
+    cg.setAttribute("position", new BufferAttribute(field.positions, 3));
+    cg.setAttribute("aTone", new BufferAttribute(field.tones, 2));
+    cg.setIndex(new BufferAttribute(field.index, 1));
+    this.clouds = new Mesh(
+      cg,
+      new ShaderMaterial({
+        glslVersion: GLSL3,
+        uniforms: painting.uniforms,
+        vertexShader: CLOUD_VERTEX,
+        fragmentShader: CLOUD_FRAGMENT,
+        depthTest: false,
+        depthWrite: false,
+        side: DoubleSide,
+      }),
+    );
+    this.clouds.frustumCulled = false;
+    this.clouds.renderOrder = -9;
+    this.size =
+      field.positions.byteLength +
+      field.tones.byteLength +
+      field.index.byteLength +
+      36;
+
+    const group = new Group();
+    group.add(this.air, this.clouds);
+    this.object = group;
   }
 
   /** Once a frame, before the render. */
-  update(_time: number, _camera: PerspectiveCamera): void {}
+  update(time: number, _camera: PerspectiveCamera): void {
+    this.clouds.rotation.y = -time * DRIFT;
+  }
 
+  /** Bytes it holds on the GPU (the clouds' geometry; it has no texture). */
   get bytes(): number {
-    return 0;
+    return this.size;
+  }
+
+  /** Triangles it draws. */
+  get triangles(): number {
+    return (this.clouds.geometry.getIndex()?.count ?? 0) / 3 + 1;
   }
 
   dispose(): void {
-    this.mesh.geometry.dispose();
-    (this.mesh.material as ShaderMaterial).dispose();
+    for (const m of [this.air, this.clouds]) {
+      m.geometry.dispose();
+      (m.material as ShaderMaterial).dispose();
+    }
   }
 }

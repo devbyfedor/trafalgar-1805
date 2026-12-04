@@ -42,15 +42,21 @@ import {
  *   each waving a little along the crests and never closing on itself;
  *   the swell's crests as long, thin lighter lines with a fainter line
  *   under each, on the eye's side, laid in strokes that taper, thinning
- *   toward the horizon and gone before the pixels cannot hold them;
+ *   toward the horizon and gone before the pixels cannot hold them. That
+ *   is the eye by the water. From a height (the eye 6 m up and more, in
+ *   full from 14 m) long lines would lie as rules on a chart, so there
+ *   they are a brush's short strokes: some 40 to 150 m with as much bare
+ *   crest between, pointed at both ends, bowed, in the water's own tone a
+ *   few bands lighter, and fewer near the eye;
  * - the ship's marks (`setShip`): the lighter line where her hull meets
- *   the water, her wake, her shadow; and toward the sun a faint sheen and
- *   a sparkle on the near water.
+ *   the water, her wake, her shadow, her side's reflection; and toward
+ *   the sun a faint sheen and a sparkle on the near water.
  *
  * Depth 1, "as scene 1": a few flat bands and the crest lines, no air.
  * Depth 2, "richer": twice the bands, the swell's sunlit backs and shaded
- * faces a step each way in long stripes, her shadow, and the air:
- * everything goes to the haze far off.
+ * faces a step each way in long stripes (the eye by the water only), her
+ * shadow, her side mirrored close under her and breaking into strokes,
+ * and the air: everything goes to the haze far off.
  */
 
 /**
@@ -194,6 +200,55 @@ float hullDistance(vec2 q) {
   return d;
 }
 
+// A level ray from a point of her own frame (o) along a unit vector (r),
+// against her waterline's outline: metres along it to her near side (x; to
+// the nearest of her outline when it passes her by), how far inside her
+// outline's two ends it passes, m, less than nothing when it misses her
+// (y), and 1 when she lies ahead of it (z).
+vec3 hullAhead(vec2 o, vec2 r) {
+  float x0 = uShipForm.x;
+  float span = uShipForm.y - uShipForm.x;
+  vec2 n = vec2(-r.y, r.x);
+  vec2 v = vec2(x0, 0.0) - o;
+  float la = dot(n, v);
+  float da = dot(r, v);
+  float lc = la;
+  float dc = da;
+  float lo = la;
+  float hi = la;
+  float t = 1e4;
+  float nearest = abs(la);
+  float nearestAt = da;
+  for (int i = 0; i <= ${STATIONS + 1}; i++) {
+    float bx = i > ${STATIONS} ? uShipForm.y : x0 + span * float(i) / ${f(STATIONS)};
+    float by = i > ${STATIONS} ? 0.0 : uWater[min(i, ${STATIONS})];
+    vec2 vs = vec2(bx, by) - o;
+    vec2 vp = vec2(bx, -by) - o;
+    float lb = dot(n, vs);
+    float db = dot(r, vs);
+    float ld = dot(n, vp);
+    float dd = dot(r, vp);
+    if (la * lb < 0.0) {
+      float at = mix(da, db, la / (la - lb));
+      if (at > 0.0) t = min(t, at);
+    }
+    if (lc * ld < 0.0) {
+      float at = mix(dc, dd, lc / (lc - ld));
+      if (at > 0.0) t = min(t, at);
+    }
+    if (abs(lb) < nearest) { nearest = abs(lb); nearestAt = db; }
+    if (abs(ld) < nearest) { nearest = abs(ld); nearestAt = dd; }
+    lo = min(lo, min(lb, ld));
+    hi = max(hi, max(lb, ld));
+    la = lb;
+    da = db;
+    lc = ld;
+    dc = dd;
+  }
+  if (t > 9e3) t = nearestAt;
+  return vec3(t, min(-lo, hi), step(0.0, t));
+}
+
 // How much of the sun her hull, masts and sails keep off a point of the
 // water (the stage's map of her from the sun, depth 2), taken at four
 // places down the pixel so a yard's thin shadow does not flicker.
@@ -216,24 +271,39 @@ float resolved(float turn) {
 }
 
 // The swell's crest line and the fainter line under it, on the eye's side
-// (x, y: how much of the pixel each covers). "psi" is the crests' phase; a
+// (x, y: how much of the pixel each covers). "psi0" is the crests' phase; a
 // line is as wide as "metres" of water, within a brush's limits, thinner
 // where the crest stands low, as scene 1 draws it, and laid in long
 // strokes along the crest that taper to nothing ("along": the strokes'
 // rate, rad/m; "gate": how much of a crest is left bare), each crest's in
 // its own places.
-vec2 crestLines(float psi, float h, vec2 run, float amp, float metres,
-    float along, vec2 gate, float foot, vec2 p, vec3 toCam, float px) {
+//
+// From a height ("high": 0 by the water, 1 from a mast's height) the long
+// strokes would be rules laid on a chart, so there the brush is shorter:
+// strokes of some 40 to 150 m with as much bare crest between them, each
+// pointed at both ends and bowed over its length, and fewer of them near
+// the eye.
+vec2 crestLines(float psi0, float h, vec2 run, float amp, float metres,
+    float along, vec2 gate, float foot, vec2 p, vec3 toCam, float px, float high) {
+  float n = floor(psi0 / 6.2831853 + 0.25);
+  float m = dot(p, vec2(-run.y, run.x));
+  float sb = m * 0.0262 + n * 2.1 + 1.2 * sin(m * 0.0081 + n * 1.3);
+  float arc = sin(sb);
+  float psi = psi0 + high * 0.34 * sign(sin(n * 1.9 + 0.4)) * arc;
   float turn = max(length(vec2(dFdx(psi), dFdy(psi))), 1e-9);
   float d = cos(psi) / turn;
-  float n = floor(psi / 6.2831853 + 0.25);
-  float s = dot(p, vec2(-run.y, run.x)) * along;
+  float s = m * along;
   float stroke = 0.5 + 0.5 * sin(s + n * 2.399 + 1.3 * sin(s * 0.37 + n * 1.7));
-  float body = smoothstep(gate.x, gate.y, stroke);
+  float chance = fract(sin(floor(sb / 6.2831853) * 12.9898 + n * 78.233) * 43758.5453);
+  float kept = mix(0.55, 1.0, smoothstep(60.0, 350.0, length(toCam.xz)));
+  float brush = smoothstep(0.12, 0.85, arc) * smoothstep(chance - 0.15, chance + 0.15, kept);
+  float body = smoothstep(gate.x, gate.y, stroke) * mix(1.0, brush, high);
   float lift = clamp(h / (0.75 * amp), 0.0, 1.0);
   float swell = 0.5 + 0.5 * sin(s * 2.7 + n * 4.1 + 1.1 * sin(s * 1.3 + n));
-  float hw = clamp(0.5 * metres / foot, 0.5 * px, 2.0 * px) * (0.3 + 0.7 * lift)
-    * (0.4 + 0.6 * swell) * body;
+  // (A quiet stroke needs more breadth than a white line to be seen.)
+  float hw = clamp(0.5 * metres * mix(1.0, 1.8, high) / foot,
+      mix(0.5, 1.0, high) * px, mix(2.0, 2.6, high) * px)
+    * (0.3 + 0.7 * lift) * (0.4 + 0.6 * swell) * body;
   float on = smoothstep(0.2, 0.6, sin(psi)) * smoothstep(0.0, 0.35 * px, hw);
   float crest = (1.0 - smoothstep(hw - 0.5, hw + 0.5, abs(d))) * on;
   float side = clamp(dot(run, normalize(toCam.xz)) * 4.0, -1.0, 1.0);
@@ -249,6 +319,8 @@ void main() {
   float dist = length(toCam);
   vec3 V = toCam / dist;
   float rich = step(1.5, uDepth);
+  // How high the eye stands: 0 by the water, 1 from a mast's height.
+  float high = smoothstep(6.0, 14.0, cameraPosition.y);
   float px = uViewport.y / 1080.0;
   vec2 dpx = dFdx(p);
   vec2 dpy = dFdy(p);
@@ -311,24 +383,30 @@ void main() {
   float edgeInner = (1.0 - smoothstep(edgeWide * 2.6 - 0.5, edgeWide * 2.6 + 0.5, into)) * edgeOn;
 
   // Depth 2: the swell's sunlit backs and shaded faces, a step each way,
-  // in long stripes along the crests.
+  // in long stripes along the crests. They are the low eye's: from a
+  // height they would lie as straight-edged wedges, and are left out.
   float tilt = -cos(cA) * clamp(dot(runA, sunward) * 4.0, -1.0, 1.0);
   float lit = edge(0.4, tilt) + edge(-0.4, tilt) - 1.0;
-  c *= 1.0 + rich * 0.085 * lit * seenA;
+  c *= 1.0 + rich * 0.085 * lit * seenA * (1.0 - high);
 
   // The crests' lines: the swell's long backs only.
   vec2 lA = crestLines(cA, hA, runA, ${f(A.amp)}, 6.0, ${f(A.k / 3.1)},
-    vec2(0.04, 0.4), footA, p, toCam, px) * seenA
+    vec2(0.04, 0.4), footA, p, toCam, px, high) * seenA
     * (1.0 - 0.6 * smoothstep(500.0, 3000.0, dist))
     // Seen end on, a far crest's least bend is drawn out into a hook: the
-    // line goes before that.
-    * (1.0 - smoothstep(28.0, 70.0,
+    // line goes before that (sooner from a height, where the strokes bow).
+    * (1.0 - smoothstep(mix(28.0, 8.0, high), mix(70.0, 16.0, high),
       abs(dot(vec2(-runA.y, runA.x), normalize(V.xz))) / down));
   vec3 light = toLinear(vec3(0.84, 0.92, 0.95));
   c = mix(c, mix(c, light, 0.12), edgeInner * 0.55);
   c = mix(c, mix(c, light, 0.27), edgeCrest * 0.75);
-  c = mix(c, mix(c, light, 0.15), lA.y * 0.55);
-  c = mix(c, mix(c, light, 0.34), lA.x * 0.75);
+  // From a height the strokes are quiet: the water's own tone two or
+  // three bands lighter, not a white line.
+  float toneUp = clamp((q - 1.7 * per) / (6.64 * per), 0.0, 1.0);
+  vec3 lighter = mix(mix(far, mid, clamp(toneUp * 2.0, 0.0, 1.0)), near,
+    clamp(toneUp * 2.0 - 1.0, 0.0, 1.0));
+  c = mix(c, mix(mix(c, light, 0.15), mix(c, lighter, 0.5), high), lA.y * 0.55);
+  c = mix(c, mix(mix(c, light, 0.34), lighter, high), lA.x * mix(0.75, 0.9, high));
 
   // The sparkle under the sun: short glints on the near water, each
   // flickering on its own beat.
@@ -357,6 +435,41 @@ void main() {
     c *= 1.0 - 0.3 * castOn(vWorld, vec3(dpy.x, 0.0, dpy.y));
   }
 
+  // Depth 2: her side mirrored in the smooth water between the swells: a
+  // darker tone close under her, breaking into strokes further from her,
+  // gone where the water no longer holds a mirror. The water is taken as
+  // level: what a point shows is her side as high as the eye's ray, turned
+  // up off the water, meets it.
+  vec2 rayOwn = normalize(vec2(dot(-V.xz, uShip.zw), dot(-V.xz, vec2(-uShip.w, uShip.z))));
+  vec2 sideways = vec2(-rayOwn.y, rayOwn.x);
+  float lateral = max(length(vec2(dot(sideways, dFdx(own)), dot(sideways, dFdy(own)))), 1e-4);
+  float flatDist = max(length(toCam.xz), 1.0);
+  float rise = down / max(length(V.xz), 1e-4);
+  float reach = 1e3;
+  float inside = -1.0;
+  if (rich * shipOn > 0.5 && abs(own.x) < halfLength + 70.0 && abs(own.y) < 75.0) {
+    vec3 hit = hullAhead(own, rayOwn);
+    reach = hit.z > 0.5 ? hit.x : 1e3;
+    inside = hit.y;
+  }
+  float seenUp = reach * rise;
+  float seenAt = (own.x + rayOwn.x * reach) / halfLength;
+  float sideTop = 9.3 + 3.7 * smoothstep(0.1, -0.9, seenAt) + 1.5 * smoothstep(0.5, 1.0, seenAt);
+  // The mirror ends about six tenths of the way up her side: 1 there.
+  float up = seenUp / (0.62 * sideTop);
+  // Its ends draw in as it goes from her, and waver with the strokes.
+  float margin = inside - 5.0 * up * up + 0.5 * sin(seenUp * 7.0 + uTime * 0.6);
+  float covered = clamp(margin / (lateral * (1.0 + reach / flatDist)) + 0.5, 0.0, 1.0);
+  // The strokes: uneven in their spacing, each broken along its length.
+  float beat = seenUp * 6.0 + 1.6 * sin(seenUp * 1.7 + 0.7)
+    + 1.3 * sin(seenAt * 9.0 + uTime * 0.8) + uTime * 0.6;
+  float broken = 0.45 * smoothstep(0.15, 0.5, up)
+    * sin(seenAt * 21.0 + floor(beat / 6.2831853 + 0.25) * 2.4 + uTime * 0.3);
+  float bars = edge(mix(-0.5, 1.0, clamp((up - 0.15) / 0.85, 0.0, 1.0)) + broken, sin(beat));
+  float mirror = max(1.0 - edge(0.15, up), bars * (1.0 - edge(1.0, up)))
+    * covered * (1.0 - smoothstep(25.0, 60.0, reach));
+  c = mix(c, toLinear(vec3(0.06, 0.12, 0.16)), 0.42 * mirror);
+
   // Where her hull meets the water: a quiet line of lighter water along
   // her side, lapping a little, and a fainter one outside it.
   float hullD = 1e3;
@@ -377,7 +490,10 @@ void main() {
   float wake = uShipForm.z * shipOn * step(0.0, astern);
   float tongueHalf = (1.9 + 0.1 * astern) * (1.0 - smoothstep(24.0, 46.0, astern))
     * (0.8 + 0.22 * sin(astern * 0.42 - uTime * 0.7));
-  float tongue = (1.0 - edge(0.0, abs(own.y) - tongueHalf)) * wake;
+  // (Gone before its breadth is: an edge of no breadth would leave a
+  // hairline down her keel's line astern.)
+  float tongue = (1.0 - edge(0.0, abs(own.y) - tongueHalf)) * wake
+    * (1.0 - smoothstep(36.0, 45.0, astern));
   float arm = abs(abs(own.y) - (1.4 + 0.27 * astern));
   float armTurn = max(length(vec2(dFdx(arm), dFdy(arm))), 1e-6);
   float armPx = max(0.2 / armTurn, 0.55 * px);

@@ -134,22 +134,64 @@ function headOf(
   return track;
 }
 
+/**
+ * The end, 12.55, placed by the history's words where the model cannot
+ * (history-notes, beat 6: the model's Redoutable, 0.02 nm off, overlaps
+ * her hull, and its bow offset makes the close bearings good to 10° to 30°
+ * only): metres east and north of her middle, and the head.
+ *
+ * - The Bucentaure on her port bow, 0.04 nm between their centres, at 46°
+ *   true (−49° from her head of 095° after the last swing), heading 350°:
+ *   her taffrail some 35 m from the Victory's stem, under her bowsprit.
+ * - The Redoutable astern of the Bucentaure in her wake, her bowsprit at the
+ *   Bucentaure's taffrail (Lucas; P20, P27): her middle 0.04 nm off the
+ *   Victory's starboard bow, a few tens of metres, the gap between the two
+ *   French ships right before the Victory's stem.
+ * - The Santísima Trinidad closed up on the Bucentaure's bow, almost
+ *   touching her and sagging to leeward (P21; the model keeps her 0.09 nm
+ *   off): her stern a few metres off the Bucentaure's bow, a little east.
+ * The others stay where the model has them (the Héros, the French Neptune,
+ * the San Justo, the Téméraire sheering out on her starboard quarter).
+ * Between 12.50 and 12.55 these three are eased from the model's places
+ * to these.
+ */
+export const END_PLACES: Readonly<
+  Record<string, { east: number; north: number; heading: number }>
+> = {
+  bucentaure: { east: 53, north: 51, heading: 350 },
+  redoutable: { east: 66, north: -22, heading: 350 },
+  "santisima-trinidad": { east: 52, north: 118, heading: 352 },
+};
+const END_FROM = 70;
+
 /** Every ship the chronology carries but the Victory, at a minute. */
 export function shipsAt(minute: number): ShipAt[] {
   const [i, u] = rowAt(minute);
   const out: ShipAt[] = [];
+  const toEnd = Math.min(
+    1,
+    Math.max(0, (minute - END_FROM) / (LAST_MINUTE - END_FROM)),
+  );
+  const k = toEnd * toEnd * (3 - 2 * toEnd);
   for (const [id, row] of Object.entries(CHRONO_SHIPS)) {
     const a = row.at[i];
     const b = row.at[i + 1];
-    const east = lerp(a[0], b[0], u);
-    const north = lerp(a[1], b[1], u);
+    let east = lerp(a[0], b[0], u);
+    let north = lerp(a[1], b[1], u);
     const track = lerpDeg(a[2], b[2], u);
+    let heading = headOf(id, row.side, track, minute);
+    const end = END_PLACES[id];
+    if (end && k > 0) {
+      east = lerp(east, end.east, k);
+      north = lerp(north, end.north, k);
+      heading = lerpDeg(heading, end.heading, k);
+    }
     out.push({
       id,
       side: row.side,
       x: east,
       z: -north,
-      heading: headOf(id, row.side, track, minute),
+      heading,
       knots: lerp(a[3], b[3], u),
       range: Math.hypot(east, north),
       bearing: (Math.atan2(east, north) * (180 / Math.PI) + 360) % 360,

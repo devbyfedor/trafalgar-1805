@@ -108,21 +108,25 @@ const SOVEREIGN: Frame = {
 };
 
 /**
- * The end, 12.55 (beat 6; history-notes, "The camera's frames": "from her
- * starboard bow, the Redoutable stands in front of her bow and the
- * Bucentaure, the Trinidad and the Héros beyond her"): on her starboard
- * bow after the last swing, low, her bow under the Bucentaure's stern and
- * the Redoutable at her starboard bow, between the eye and the gap. The
- * places of the three are the end's own (`chrono.ts`, `END_PLACES`).
+ * The end, 12.55 (beat 6; the owner's step 4: "нос «Victory» под кормой
+ * «Bucentaure», «Redoutable» у её правой скулы"): her starboard side after
+ * the last swing, 65° from her bow, 180 m off, looking a little ahead of
+ * her. Left to right: her hull and rig, her bow and bowsprit pointing at
+ * the gap, the Bucentaure's stern beyond it (190 m from the eye), the
+ * Redoutable nearer, at her starboard bow (120 to 170 m), her bowsprit at
+ * the Bucentaure's taffrail. The chronology's own suggestion, from 45° on
+ * her bow, puts the Redoutable between the eye and the gap and hides it;
+ * from here the three stand apart. The places of the three are the end's
+ * own (`chrono.ts`, `END_PLACES`).
  */
 const END: Frame = {
   id: "end",
-  label: "the end, 12.55: on her starboard bow, under the Bucentaure's stern",
-  bearing: 38,
-  distance: 190,
+  label: "the end, 12.55: her bow under the Bucentaure's stern",
+  bearing: 65,
+  distance: 180,
   eye: { low: 3, high: 20 },
-  lookRight: 4,
-  vfov: 46,
+  lookRight: 8,
+  vfov: 42,
   horizon: { low: 0.68, high: 0.58 },
 };
 

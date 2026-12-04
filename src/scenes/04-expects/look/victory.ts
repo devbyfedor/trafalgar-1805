@@ -3,7 +3,7 @@ import {
   BRITISH_APPROACH,
   BRITISH_THREE_DECKER,
 } from "@/scenes/03-fleets/look/fleet";
-import type { LookType, Moment } from "@/scenes/03-fleets/look/types";
+import type { FlagShow, LookType, Moment } from "@/scenes/03-fleets/look/types";
 
 /**
  * The Victory at noon, for scene 4's samples (docs/history-notes.md, "Scene
@@ -25,21 +25,28 @@ export const VICTORY_TYPE: LookType = BRITISH_THREE_DECKER;
 /** Her head at 12.00, degrees true (scene 3's last frame; her track runs on it to 12.30). */
 export const VICTORY_HEADING = 64.7;
 
+/** The second Union Jack, on the fore topmast stay, from about 12.00 to 12.05 (Beatty; history-notes, beat 2; the minute a liberty). */
+const SECOND_JACK: FlagShow = {
+  design: "union-flag",
+  at: { kind: "stay", mast: "fore", along: 0.5 },
+  hoist: 2.3,
+  fly: 3.3,
+};
+
 export const VICTORY_NOON: Moment = {
   ...BRITISH_APPROACH,
   id: "victory-noon",
   brace: { fore: 8, main: 8, mizzen: 12 },
   windTo: 78,
-  flags: [
-    ...BRITISH_APPROACH.flags,
-    {
-      design: "union-flag",
-      at: { kind: "stay", mast: "fore", along: 0.5 },
-      hoist: 2.3,
-      fly: 3.3,
-    },
-  ],
+  flags: [...BRITISH_APPROACH.flags, SECOND_JACK],
   portsOpen: false,
+};
+
+/** Her moment before the second jack: scene 3's last frame's colours. */
+const VICTORY_ONE_JACK: Moment = {
+  ...VICTORY_NOON,
+  id: "victory-1140",
+  flags: BRITISH_APPROACH.flags,
 };
 
 /**
@@ -107,18 +114,84 @@ export interface ShipState {
 export type VictoryState = ShipState;
 
 /**
- * The samples' state: "England expects" going up, its first hoist, 253
- * ("England"), at the main topgallant masthead under Popham's telegraph
- * flag at the mizzen (11.42 to 11.48 in the chronology), shown with both
- * jacks (the second is noon's): a sampler of what she wears through the
- * hour, not one minute of it (decisions.md).
+ * "England expects", the twelve hoists after Popham's telegraph flag (the
+ * vocabulary's numbers; history-notes, beat 1): 253 England, 269 expects,
+ * 863 that, 261 every, 471 man, 958 will, 220 do (the second 2 the
+ * substitute), 370 his, 4 D, 21 U, 19 T, 24 Y. Each flag from the truck
+ * down, the first digit uppermost.
  */
-export const VICTORY_SAMPLE: VictoryState = {
-  moment: VICTORY_NOON,
-  heading: VICTORY_HEADING,
-  hoists: [
-    { mast: "main", flags: ["2", "5", "3"] },
-    { mast: "mizzen", flags: ["telegraph"] },
-  ],
-  seaBoats: "davits",
-};
+export const ENGLAND_EXPECTS: readonly (readonly SignalFlag[])[] = [
+  ["2", "5", "3"],
+  ["2", "6", "9"],
+  ["8", "6", "3"],
+  ["2", "6", "1"],
+  ["4", "7", "1"],
+  ["9", "5", "8"],
+  ["2", "substitute", "0"],
+  ["3", "7", "0"],
+  ["4"],
+  ["2", "1"],
+  ["1", "9"],
+  ["2", "4"],
+];
+
+/**
+ * Her signals by the chronology's minutes (minutes after 11.40; history-
+ * notes, "The chronology", beats 1 and 2; the minutes inside each source's
+ * range are the scene's liberties, `decisions.md`):
+ * - 11.42 Popham's telegraph flag at the mizzen topgallant masthead, kept
+ *   up to 11.50; the twelve hoists at the main topgallant masthead, one
+ *   after another, about thirty seconds each, 11.42 to 11.48, the last
+ *   kept until the message is repeated, 11.50;
+ * - 11.56 to 12.00 No. 63, the preparative, 6, 3 and the white flag;
+ * - 12.00½ to 12.05½ No. 269 to the Téméraire, her pendants (yellow over
+ *   yellow) over 2, 6, 9; from 12.03, once she answers, the Victory's own
+ *   pendants (yellow over red) as the second hoist, at the mizzen;
+ * - 12.07 No. 16, 1 over 6, at the main topgallant masthead, flying to the
+ *   end of the scene.
+ */
+export function hoistsAt(minute: number): Hoist[] {
+  const out: Hoist[] = [];
+  if (minute >= 2 && minute < 10) {
+    out.push({ mast: "mizzen", flags: ["telegraph"] });
+    const k = Math.min(
+      ENGLAND_EXPECTS.length - 1,
+      Math.floor((minute - 2) / 0.5),
+    );
+    out.push({ mast: "main", flags: ENGLAND_EXPECTS[k] });
+  } else if (minute >= 16 && minute < 20) {
+    out.push({ mast: "main", flags: ["preparative", "6", "3", "white"] });
+  } else if (minute >= 20.5 && minute < 25.5) {
+    out.push({
+      mast: "main",
+      flags: ["pendant-yellow", "pendant-yellow", "2", "6", "9"],
+    });
+    if (minute >= 23)
+      out.push({ mast: "mizzen", flags: ["pendant-yellow", "pendant-red"] });
+  } else if (minute >= 27) {
+    out.push({ mast: "main", flags: ["1", "6"] });
+  }
+  return out;
+}
+
+/**
+ * Her state at a minute of the chronology (minutes after 11.40; A2 part
+ * 2a, in place of part 1's sampler): her signals (`hoistsAt`), the second
+ * jack from 12.02, her sea boats lowered and towed astern from 12.05
+ * (Beatty, V9 and V35), her head (`chrono.ts`). Her starboard lids stay
+ * shut to the end (the owner's answers of 3 and 4 December 2026); her
+ * larboard lids open at 12.43, on the side the camera never sees, with the
+ * fire of part 2b. Her sails and studding sails as at noon: the damage is
+ * part 2b's.
+ */
+export function victoryStateAt(minute: number, heading: number): VictoryState {
+  return {
+    moment: minute >= 22 ? VICTORY_NOON : VICTORY_ONE_JACK,
+    heading,
+    hoists: hoistsAt(minute),
+    seaBoats: minute >= 25 ? "towed" : "davits",
+  };
+}
+
+/** Her state at 12.00, Tizard's frame (the stage takes `victoryStateAt` at its own minute). */
+export const VICTORY_SAMPLE: VictoryState = victoryStateAt(20, VICTORY_HEADING);

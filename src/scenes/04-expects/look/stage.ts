@@ -43,7 +43,7 @@ import { NoonSea, type SeaShip } from "./sea/NoonSea";
 import { NoonSky } from "./sea/NoonSky";
 import { type BuiltShip, buildShip, buildVictory, SHADOW_LAYER } from "./ship";
 import { bearingDir, shipYaw } from "./space";
-import { VICTORY_SAMPLE, VICTORY_TYPE, type VictoryState } from "./victory";
+import { VICTORY_TYPE, type VictoryState, victoryStateAt } from "./victory";
 
 /**
  * The stage of scene 4's look (A2 part 1): one WebGL canvas with the sky,
@@ -302,7 +302,9 @@ export class LookStage {
     const anisotropy = renderer.capabilities.getMaxAnisotropy();
     this.ship = buildVictory(
       this.painting,
-      { ...(options.state ?? VICTORY_SAMPLE), heading: this.heading },
+      options.state
+        ? { ...options.state, heading: this.heading }
+        : victoryStateAt(this.minute, this.heading),
       anisotropy,
     );
 

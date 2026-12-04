@@ -216,6 +216,48 @@ function drawSignal(f: SignalFlag, c: Ctx, w: number, h: number): void {
   }
 }
 
+/**
+ * Pendants (A2 part 2a): long tapering streamers on a clear ground (the
+ * atlas's clear texels are cut). A ship's distinguishing pendants in a
+ * hoist are plain, yellow or red (No. 269: the Téméraire's yellow over
+ * yellow, the Victory's yellow over red, from Nelson's pendant board;
+ * history-notes, "The signals"); a French ship's commission pendant at
+ * her main truck is one fifth blue, one fifth white and three fifths red
+ * (history-notes, "The French fleet's look", after Willaumez 1831).
+ */
+function drawPendant(f: SignalFlag, c: Ctx, w: number, h: number): void {
+  const taper: [number, number][] = [
+    [0, 0],
+    [w, h * 0.42],
+    [w, h * 0.58],
+    [0, h],
+  ];
+  c.save();
+  c.beginPath();
+  taper.forEach(([x, y], i) => {
+    if (i === 0) c.moveTo(x, y);
+    else c.lineTo(x, y);
+  });
+  c.closePath();
+  c.clip();
+  if (f === "pendant-french") {
+    rect(c, BLUE, 0, 0, w / 5, h);
+    rect(c, WHITE, w / 5, 0, w / 5, h);
+    rect(c, RED, (2 * w) / 5, 0, (3 * w) / 5 + 1, h);
+  } else rect(c, f === "pendant-red" ? RED : YELLOW, 0, 0, w, h);
+  c.restore();
+}
+
+const PENDANTS: readonly SignalFlag[] = [
+  "pendant-yellow",
+  "pendant-red",
+  "pendant-french",
+];
+
+/** A pendant's size, m: a signal pendant, and the French commission pendant (about a metre at the hoist; twice her beam long by the rule, less in the scene, its fly lost in its folds). */
+const PENDANT = { hoist: 1.1, fly: 6 } as const;
+const COMMISSION = { hoist: 1, fly: 15 } as const;
+
 const SIGNALS: readonly SignalFlag[] = [
   "0",
   "1",
@@ -363,6 +405,13 @@ export function buildFlags(r: Rig): void {
       s,
       atlas.patch(168, 112, (c, pw, ph) => drawSignal(s, c, pw, ph)),
     );
+  // The pendants only where a hoist of this ship flies one.
+  for (const s of PENDANTS)
+    if (r.state.hoists.some((h) => h.flags.includes(s)))
+      signals.set(
+        s,
+        atlas.patch(384, 40, (c, pw, ph) => drawPendant(s, c, pw, ph)),
+      );
   const halyard = (a: V3, b: V3) => lines.seg(a, b, 0.04, paint.running, 0.7);
   // Beside a set sail a flag streams as far as the sail's after face and
   // lies along it; in free air it streams with the wind.
@@ -466,21 +515,30 @@ export function buildFlags(r: Rig): void {
       const place = signals.get(flag);
       if (!place) return;
       seed += 2.41;
+      const size =
+        flag === "pendant-french"
+          ? COMMISSION
+          : PENDANTS.includes(flag)
+            ? PENDANT
+            : SIGNAL_FLAG;
       const top = add(truck, mul(down, at));
-      const lowEdge = top[1] - SIGNAL_FLAG.hoist * 1.5;
+      const lowEdge = top[1] - size.hoist * 1.5;
       const free = lowEdge > highest + 0.4;
+      // A long pendant in a light air: it hangs in long folds, most of its
+      // fly lost to them, its tail low.
+      const long = size.fly > 10;
       cloth(r, place, {
         top,
         down,
-        hoist: SIGNAL_FLAG.hoist,
-        fly: SIGNAL_FLAG.fly,
+        hoist: size.hoist,
+        fly: size.fly,
         dir: free ? toLee(r, 18) : beside,
-        reach: free ? 0.84 : 0.78,
-        droop: free ? 0.4 : 0.32,
+        reach: long ? 0.5 : free ? 0.84 : 0.78,
+        droop: long ? 2.6 : free ? 0.4 : 0.32,
         seed: seed + k,
         wall: free ? null : wallOf(r, m),
       });
-      at += SIGNAL_FLAG.hoist + 0.32;
+      at += size.hoist + 0.32;
     });
   }
 }

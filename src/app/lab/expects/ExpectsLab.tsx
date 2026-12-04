@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { type BenchResult, benchFrames } from "@/components/chart/engine/bench";
 import { buildShip } from "@/components/ship/geometry/index";
 import { ShipOfTheLine } from "@/components/ship/ShipOfTheLine";
 import { VICTORY_1805 } from "@/components/ship/specs/victory-1805";
@@ -53,8 +54,12 @@ declare global {
       ready: boolean;
       error?: string;
       stats?: () => StageStats;
-      /** Mean and worst of the last frames' main-thread time, ms (rough). */
+      /** Mean and worst of the frames' main-thread time since the lab was ready, the last 240 at most, ms (rough). */
       frames?: () => { n: number; mean: number; max: number };
+      /** The graphics card as the browser names it (what a rough time was taken on). */
+      gpu?: () => string;
+      /** The GPU's and the main thread's time for `frames` frames, the lab's own loop held (the chart's bench; rough here: by day, on a busy machine). */
+      rough?: (frames: number) => Promise<BenchResult>;
       /** The worker's time for her drawing from twelve bearings, ms each (rough). */
       bench?: () => Promise<number[]>;
       /** Scene 1's SVG as laid over the frame: its elements and its box, device px. */
@@ -175,9 +180,12 @@ export function ExpectsLab() {
 
     const times = new Float32Array(240);
     let count = 0;
+    let timed = 0;
     let shown = 0;
     let settledAt = -1;
+    let benching = false;
     const tick = (time: number) => {
+      if (benching) return;
       const t0 = performance.now();
       if (orbit && orbit > 0) {
         // From her bow to her quarter and back, eased at the ends.
@@ -186,7 +194,12 @@ export function ExpectsLab() {
       }
       stage.render(held ?? time);
       if (finish) stage.renderer.getContext().finish();
-      times[count++ % times.length] = performance.now() - t0;
+      const took = performance.now() - t0;
+      count++;
+      // The first frames compile the shaders and wait for the worker: the
+      // rough time is of the frames after them.
+      if (settledAt > 0 && count > settledAt + 12)
+        times[timed++ % times.length] = took;
       if (settledAt < 0 && count >= 3 && stage.settled) settledAt = count;
       if (settledAt > 0 && count === settledAt + 2 && window.__expectsLab)
         window.__expectsLab.ready = true;
@@ -227,6 +240,27 @@ export function ExpectsLab() {
     };
     gsap.ticker.add(tick);
     window.__expectsLab.stats = () => stage.stats();
+    window.__expectsLab.rough = async (frames) => {
+      benching = true;
+      try {
+        return await benchFrames(
+          stage.renderer.getContext() as WebGL2RenderingContext,
+          (t) => stage.render(held ?? t),
+          frames,
+        );
+      } finally {
+        benching = false;
+      }
+    };
+    window.__expectsLab.gpu = () => {
+      const gl = stage.renderer.getContext();
+      const ext = gl.getExtension("WEBGL_debug_renderer_info");
+      return String(
+        ext
+          ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
+          : gl.getParameter(gl.RENDERER),
+      );
+    };
     window.__expectsLab.bench = () => stage.bench();
     window.__expectsLab.svg = () => {
       const el = shipRef.current;
@@ -240,7 +274,7 @@ export function ExpectsLab() {
       };
     };
     window.__expectsLab.frames = () => {
-      const n = Math.min(count, times.length);
+      const n = Math.min(timed, times.length);
       let sum = 0;
       let max = 0;
       for (let i = 0; i < n; i++) {

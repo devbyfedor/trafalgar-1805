@@ -15,6 +15,8 @@
 // SET=ways: the ways of painting on one Victory; BENCH=1 with it adds the
 // worker's time for her drawing from twelve bearings. FINISH=1 waits for
 // the GPU inside each frame's timed span (a rough whole-frame time).
+// ROUGH=1 times 120 frames of each shot on the GPU and on the main thread
+// with the chart's bench (rough: by day, never a measurement that counts).
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
@@ -89,9 +91,10 @@ const panel =
   (process.env.FINISH === "1" ? "&finish=1" : "");
 
 await mkdir(out, { recursive: true });
-const browser = await chromium.launch({
-  args: ["--ignore-gpu-blocklist", "--enable-gpu-rasterization"],
-});
+// The whole Chromium in its new headless mode, as the project's measuring
+// scripts launch it (pass-measure.mjs): it draws on the machine's own
+// graphics card, where the headless shell draws in software.
+const browser = await chromium.launch({ channel: "chromium" });
 const figures = [];
 let failed = 0;
 try {
@@ -123,7 +126,25 @@ try {
         stats: window.__expectsLab?.stats?.() ?? null,
         frames: window.__expectsLab?.frames?.() ?? null,
         svg: window.__expectsLab?.svg?.() ?? null,
+        gpu: window.__expectsLab?.gpu?.() ?? null,
       }));
+      if (process.env.ROUGH === "1") {
+        const r = await page.evaluate(() => window.__expectsLab.rough(120));
+        const q = (a, p) => {
+          const s = [...a].sort((x, y) => x - y);
+          return s.length
+            ? s[Math.min(s.length - 1, Math.floor(p * s.length))]
+            : Number.NaN;
+        };
+        got.rough = {
+          gpuMedian: q(r.gpu, 0.5),
+          gpuP95: q(r.gpu, 0.95),
+          cpuMedian: q(r.cpu, 0.5),
+          cpuP95: q(r.cpu, 0.95),
+          frames: r.cpu.length,
+          gpuFrames: r.gpu.length,
+        };
+      }
       if (process.env.BENCH === "1" && /way=drawn/.test(query))
         got.bench = await page.evaluate(() => window.__expectsLab.bench());
       const file = path.join(out, `${name}-${size.tag}.png`);
@@ -133,6 +154,7 @@ try {
         ? `${s.calls} calls, ${s.triangles} triangles, GPU ${(s.bytes.total / 1048576).toFixed(1)} MB, frame ${got.frames ? got.frames.mean.toFixed(2) : "?"} ms mean / ${got.frames ? got.frames.max.toFixed(1) : "?"} ms worst (rough)`
         : "no figures";
       console.log(`${name} ${size.tag}: ${line}`);
+      if (figures.length === 0) console.log(`  drawn by: ${got.gpu}`);
       if (s?.drawn)
         console.log(
           `  her drawing: ${s.drawn.width} x ${s.drawn.height} px, ${s.drawn.ms.toFixed(1)} ms in the worker (rough), ${(s.drawn.bytes / 1048576).toFixed(1)} MB`,
@@ -144,6 +166,10 @@ try {
       if (got.svg)
         console.log(
           `  scene 1's SVG: ${got.svg.elements} elements, ${got.svg.width} x ${got.svg.height} px`,
+        );
+      if (got.rough)
+        console.log(
+          `  rough, ${got.rough.frames} frames: GPU ${got.rough.gpuMedian.toFixed(2)} ms median, ${got.rough.gpuP95.toFixed(2)} p95 (${got.rough.gpuFrames} timed); main thread ${got.rough.cpuMedian.toFixed(2)} ms median, ${got.rough.cpuP95.toFixed(2)} p95`,
         );
       if (got.bench)
         console.log(

@@ -145,6 +145,16 @@ in float vKind;
 in vec2 vUv;
 out vec4 outColour;
 
+/** One look into the sun's map: 1 if nothing stands before the point (its own piece of cloth is nothing). */
+float shadowLook(vec2 at, float z, bool sail, float piece) {
+  float open = step(z, texture(uShadow, at).r);
+  if (sail && open < 0.5) {
+    float first = texture(uShadowPiece, at).r * 255.0;
+    if (abs(first - piece) < 0.5) open = 1.0;
+  }
+  return open;
+}
+
 float shadowAt(vec3 world, vec3 n, float facing, float kind, float piece) {
   if (uShadowOn < 0.5) return 1.0;
   // The lookup stands off the surface on the sun's side of it, and toward
@@ -167,18 +177,21 @@ float shadowAt(vec3 world, vec3 n, float facing, float kind, float piece) {
   if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
   // Sixteen looks over about half a metre: a faceted sail's shadow has a
   // comb of teeth a cloth wide along its edge, and the mean over a cloth's
-  // breadth has none; the tone's step then cuts it crisp again.
+  // breadth has none; the tone's step then cuts it crisp again. Most of a
+  // ship is wholly in the sun or wholly out of it: five looks (the middle
+  // and the corners) that agree settle it without the rest.
+  float step_ = 2.5 * uShadowTexel.x;
+  float first5 = 0.0;
+  for (int k = 0; k < 5; k++) {
+    vec2 o = k == 4 ? vec2(0.0) : vec2(k == 0 || k == 2 ? -1.5 : 1.5, k < 2 ? -1.5 : 1.5);
+    first5 += shadowLook(c.xy + o * step_, c.z, sail, piece);
+  }
+  if (first5 < 0.5) return 0.0;
+  if (first5 > 4.5) return 1.0;
   float lit = 0.0;
   for (int i = 0; i < 4; i++)
-    for (int j = 0; j < 4; j++) {
-      vec2 at = c.xy + (vec2(float(i), float(j)) - 1.5) * 2.5 * uShadowTexel;
-      float open = step(c.z, texture(uShadow, at).r);
-      if (sail && open < 0.5) {
-        float first = texture(uShadowPiece, at).r * 255.0;
-        if (abs(first - piece) < 0.5) open = 1.0;
-      }
-      lit += open;
-    }
+    for (int j = 0; j < 4; j++)
+      lit += shadowLook(c.xy + (vec2(float(i), float(j)) - 1.5) * step_, c.z, sail, piece);
   return lit / 16.0;
 }
 

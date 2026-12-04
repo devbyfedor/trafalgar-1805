@@ -95,6 +95,16 @@ const DAWN_SEA = [
 ];
 
 /**
+ * The lab's own tints, as inline styles: a utility class that only a lab
+ * page uses would still be written into the public site's stylesheet (the
+ * stylesheet is made from every source file's class names), and the public
+ * build must stay as it is on main.
+ */
+const WHITE_90 = "rgba(255, 255, 255, 0.9)";
+const WHITE_40 = "rgba(255, 255, 255, 0.4)";
+const BLACK_45 = "rgba(0, 0, 0, 0.45)";
+
+/**
  * The panel's ready addresses: each row changes some of the address's
  * parameters and keeps the rest (null removes one).
  */
@@ -440,25 +450,32 @@ export function ExpectsLab() {
             ))}
           </div>
           <div
-            className="absolute top-0 h-full w-px bg-white/40"
-            style={{ left: overlay.half }}
+            className="absolute top-0 h-full w-px"
+            style={{ left: overlay.half, background: WHITE_40 }}
           />
-          <p className="absolute bottom-3 left-4 font-text text-[13px] text-white/90">
+          <p
+            className="absolute bottom-3 left-4 font-text text-[13px]"
+            style={{ color: WHITE_90 }}
+          >
             Scene 1: the Victory at dawn, her SVG
           </p>
           <p
-            className="absolute bottom-3 font-text text-[13px] text-white/90"
-            style={{ left: overlay.half + 16 }}
+            className="absolute bottom-3 font-text text-[13px]"
+            style={{ left: overlay.half + 16, color: WHITE_90 }}
           >
             Scene 4: the Victory at noon, at the same scale
           </p>
         </>
       ) : null}
       {panel ? (
-        <div className="absolute top-3 left-3 max-w-[44rem] bg-black/45 px-3 py-2 font-text text-[12px] text-white/90 leading-[1.45]">
+        <div
+          className="absolute top-3 left-3 px-3 py-2 font-text text-[12px] leading-[1.45]"
+          style={{ maxWidth: "44rem", background: BLACK_45, color: WHITE_90 }}
+        >
           <pre
             data-el="expects-lab-info"
-            className="whitespace-pre-wrap font-text"
+            className="font-text"
+            style={{ whiteSpace: "pre-wrap" }}
           >
             {info}
           </pre>
@@ -470,8 +487,9 @@ export function ExpectsLab() {
                   <span key={l.label}>
                     {i ? " · " : ""}
                     <a
-                      className="underline underline-offset-2 hover:text-white"
+                      className="underline"
                       href={address(search, r.row, l.set)}
+                      style={{ textUnderlineOffset: 2 }}
                     >
                       {l.label}
                     </a>

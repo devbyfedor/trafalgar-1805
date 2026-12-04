@@ -8,13 +8,12 @@
 // http://127.0.0.1:3000) or a labs build served on another port with
 // BASE=http://127.0.0.1:<port>. SIZES=laptop,1080,1440,wide (default: all
 // four) chooses the sizes; SET=look (default) the named set below, or
-// QUERY="frame=beam&depth=2" one address under the name "shot". Each shot
+// QUERY="at=12.55&frame=end" one address under the name "shot". Each shot
 // holds the idle clock (time=12 unless the query has its own), waits for
 // the lab to be ready and prints its figures: draw calls, triangles, the
 // GPU's memory, a rough frame time (rough: not a measurement that counts).
-// SET=ways: the ways of painting on one Victory; BENCH=1 with it adds the
-// worker's time for her drawing from twelve bearings. FINISH=1 waits for
-// the GPU inside each frame's timed span (a rough whole-frame time).
+// FINISH=1 waits for the GPU inside each frame's timed span (a rough
+// whole-frame time).
 // ROUGH=1 times 120 frames of each shot on the GPU and on the main thread
 // with the chart's bench (rough: by day, never a measurement that counts).
 import { mkdir, writeFile } from "node:fs/promises";
@@ -29,43 +28,26 @@ const SIZES = {
 };
 
 const SETS = {
+  // A2 part 2a: the scene's frames at the chronology's minutes, depth 2 (the
+  // owner's), the side view 28° before her beam (his decision 1).
   look: {
-    "beam-low-rich": "frame=beam&eye=low&depth=2",
-    "beam-low-flat": "frame=beam&eye=low&depth=1",
-    "beam-high-rich": "frame=beam&eye=high&depth=2",
-    "beam-high-flat": "frame=beam&eye=high&depth=1",
-    "quarter-low-rich": "frame=quarter&eye=low&depth=2",
-    "quarter-low-flat": "frame=quarter&eye=low&depth=1",
-    "quarter-high-rich": "frame=quarter&eye=high&depth=2",
-    "quarter-high-flat": "frame=quarter&eye=high&depth=1",
-    "bow-low-rich": "frame=bow&eye=low&depth=2",
+    "side-1200-low": "at=12.00&frame=side&eye=low",
+    "side-1200-high": "at=12.00&frame=side&eye=high",
+    "close-side-1200": "at=12.00&frame=side&eye=low&dist=75",
+    "quarter-1145-low": "at=11.45&frame=quarter&eye=low&dist=150",
+    "quarter-1202-high": "at=12.02&frame=quarter&eye=high",
+    "quarter-1207-low": "at=12.07&frame=quarter&eye=low",
+    "quarter-1220-low": "at=12.20&frame=quarter&eye=low",
+    "close-quarter-1220-high": "at=12.20&frame=quarter&eye=high&dist=95",
+    "quarter-1230-high": "at=12.30&frame=quarter&eye=high",
+    "quarter-1245-low": "at=12.45&frame=quarter&eye=low",
+    "sovereign-1215-low": "at=12.15&frame=sovereign&eye=low",
+    "sovereign-1220-high": "at=12.20&frame=sovereign&eye=high",
+    "side-1240-low": "at=12.40&frame=side&eye=low",
+    "bow-1250-low": "at=12.50&frame=bow&eye=low",
+    "end-1255-low": "at=12.55&frame=end&eye=low",
+    "end-1255-high": "at=12.55&frame=end&eye=high",
     "compare-scene-1": "view=compare&depth=2",
-  },
-  // Beside the chronology's frames: a little before and abaft her beam (her
-  // square sails stand edge-on from exactly abeam), and close, nearer than
-  // scene 1 ever went.
-  more: {
-    "before-beam-low-rich": "frame=beam&eye=low&depth=2&bearing=62",
-    "abaft-beam-low-rich": "frame=beam&eye=low&depth=2&bearing=118",
-    "close-quarter-rich": "frame=quarter&eye=high&depth=2&dist=95&far=off",
-    "close-quarter-flat": "frame=quarter&eye=high&depth=1&dist=95&far=off",
-    "close-bow-rich": "frame=bow&eye=low&depth=2&dist=90",
-    "close-beam-rich": "frame=beam&eye=low&depth=2&dist=75",
-    "astern-low-rich":
-      "frame=quarter&eye=low&depth=2&bearing=178&dist=120&far=off",
-  },
-  // The ways of painting on one Victory (A2 part 1): her geometry painted
-  // on the GPU, one drawing by scene 3's painter in a worker, scene 1's SVG
-  // (from abeam only). BENCH=1 adds the worker's time for her drawing from
-  // twelve bearings (rough).
-  ways: {
-    "way-gpu-beam": "frame=beam&eye=low&depth=2&way=gpu",
-    "way-drawn-beam": "frame=beam&eye=low&depth=2&way=drawn",
-    "way-svg-beam": "frame=beam&eye=low&depth=2&way=svg",
-    "way-gpu-quarter": "frame=quarter&eye=high&depth=2&way=gpu&far=off",
-    "way-drawn-quarter": "frame=quarter&eye=high&depth=2&way=drawn&far=off",
-    "way-gpu-alone": "frame=beam&eye=low&depth=2&way=gpu&setting=off",
-    "way-drawn-alone": "frame=beam&eye=low&depth=2&way=drawn&setting=off",
   },
 };
 
@@ -125,7 +107,6 @@ try {
         error: window.__expectsLab?.error ?? null,
         stats: window.__expectsLab?.stats?.() ?? null,
         frames: window.__expectsLab?.frames?.() ?? null,
-        svg: window.__expectsLab?.svg?.() ?? null,
         gpu: window.__expectsLab?.gpu?.() ?? null,
       }));
       if (process.env.ROUGH === "1") {
@@ -145,8 +126,6 @@ try {
           gpuFrames: r.gpu.length,
         };
       }
-      if (process.env.BENCH === "1" && /way=drawn/.test(query))
-        got.bench = await page.evaluate(() => window.__expectsLab.bench());
       const file = path.join(out, `${name}-${size.tag}.png`);
       await page.screenshot({ path: file });
       const s = got.stats;
@@ -155,25 +134,17 @@ try {
         : "no figures";
       console.log(`${name} ${size.tag}: ${line}`);
       if (figures.length === 0) console.log(`  drawn by: ${got.gpu}`);
-      if (s?.drawn)
+      if (s?.near?.ids?.length)
         console.log(
-          `  her drawing: ${s.drawn.width} x ${s.drawn.height} px, ${s.drawn.ms.toFixed(1)} ms in the worker (rough), ${(s.drawn.bytes / 1048576).toFixed(1)} MB`,
+          `  near, as geometry: ${s.near.ids.join(", ")}, ${s.near.stats.triangles} triangles; the sun's maps: ${s.shadowMaps.join(", ")}`,
         );
       if (s?.far)
         console.log(
           `  the far ships: ${s.far.drawings} drawings, ${s.far.width} x ${s.far.height} px, ${s.far.ms.toFixed(1)} ms in the worker in all, the longest ${s.far.msMax.toFixed(1)} (rough)`,
         );
-      if (got.svg)
-        console.log(
-          `  scene 1's SVG: ${got.svg.elements} elements, ${got.svg.width} x ${got.svg.height} px`,
-        );
       if (got.rough)
         console.log(
           `  rough, ${got.rough.frames} frames: GPU ${got.rough.gpuMedian.toFixed(2)} ms median, ${got.rough.gpuP95.toFixed(2)} p95 (${got.rough.gpuFrames} timed); main thread ${got.rough.cpuMedian.toFixed(2)} ms median, ${got.rough.cpuP95.toFixed(2)} p95`,
-        );
-      if (got.bench)
-        console.log(
-          `  the worker, twelve bearings, ms (rough): ${got.bench.map((m) => m.toFixed(0)).join(" ")}`,
         );
       if (got.error || errors.length) {
         failed++;

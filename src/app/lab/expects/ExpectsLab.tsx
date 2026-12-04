@@ -323,6 +323,8 @@ export function ExpectsLab() {
           lines.push(
             `near, as geometry: ${s.near.ids.join(", ")}; ${s.near.stats.triangles.toLocaleString("en")} triangles, built in ${s.near.stats.buildMs.toFixed(0)} ms`,
           );
+        if (s.shadowMaps.length)
+          lines.push(`the sun's maps: ${s.shadowMaps.join(", ")}`);
         if (s.far)
           lines.push(
             `the far ships: ${s.far.drawings} drawings on ${s.far.width} × ${s.far.height} px, ${s.far.ms.toFixed(0)} ms in the worker (the longest ${s.far.msMax.toFixed(0)})`,

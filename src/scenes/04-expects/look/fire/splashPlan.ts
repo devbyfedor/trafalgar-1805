@@ -167,7 +167,7 @@ function shipsMemo(): (m: number) => ShipAt[] {
 function heightOf(r: number, fall: SplashEvent["fall"]): number {
   // A shot coming down at the end of a long flight plunges more steeply and
   // throws its water higher than one skimming in short.
-  return fall === "over" ? 4.6 + 3.2 * r : 3.6 + 2.8 * r;
+  return fall === "over" ? 6 + 3.5 * r : 4.8 + 3 * r;
 }
 
 /**
@@ -307,14 +307,39 @@ function broadsideSplashes(
         fall = "short";
         along = -(22 + q(1) * Math.min(shortReach, range - 67));
       } else {
-        // Close alongside her, on the firer's side or just past her.
+        // Close alongside her.
         fall = "alongside";
         along = (q(1) - 0.35) * 40;
       }
       // Aimed at her rigging along her whole length, from a ship's whole
       // side: the shot falls along her length as much as across her line.
-      const lateral = (q(2) - 0.5) * 2 * across;
-      const place = fallAt(firer.x, firer.z, along, lateral);
+      // Two of three on her starboard side, the camera's (a liberty, so the
+      // frames hold them: the scatter itself is even about the line).
+      const spread = q(2) * across;
+      const head = bearingDir(victoryAt(shot.minute).heading);
+      const toStarboard = (p: { x: number; z: number }) =>
+        p.x * -head[2] + p.z * head[0];
+      const a = fallAt(firer.x, firer.z, along, spread);
+      const b = fallAt(firer.x, firer.z, along, -spread);
+      const starboard = toStarboard(a) >= toStarboard(b) ? a : b;
+      const larboard = starboard === a ? b : a;
+      let place = q(7) < 0.67 ? starboard : larboard;
+      if (fall === "alongside") {
+        // Alongside: 18 to 50 m off her starboard side, along her length.
+        const sx = -head[2];
+        const sz = head[0];
+        const off = HER.halfBeam + 18 + 32 * q(2);
+        const x = head[0] * along + sx * off;
+        const z = head[2] * along + sz * off;
+        const run = Math.hypot(x - firer.x, z - firer.z);
+        place = {
+          x,
+          z,
+          dx: (x - firer.x) / run,
+          dz: (z - firer.z) / run,
+          run,
+        };
+      }
       // The guns fire from one end of her side to the other in a ripple.
       const gun = shot.minute + (q(3) * RIPPLE * share) / 60;
       const strike = gun + flightMinutes(place.run);

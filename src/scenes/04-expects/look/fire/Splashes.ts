@@ -118,50 +118,65 @@ float ellipse(vec2 p, vec2 r) {
  * half breadth of the body there and how far up its rounded top p stands
  * (for the tone), and whether p is in its foot.
  */
+/** A column's rise and fall, seconds: up in well under a second, down in about one. */
+void lifeTimes(float H, out float T, out float tf) {
+  T = 0.4 + 0.05 * H;
+  tf = 1.15 * sqrt(2.0 * H / 9.8);
+}
+
+/** A pointed tongue of water at x = at, w wide each way: 1 at its tip. */
+float tongue(float x, float at, float w) {
+  float t = clamp(1.0 - abs(x - at) / w, 0.0, 1.0);
+  return t * t;
+}
+
 float column(vec2 p, float a, float H, float seed, out float hw, out float upness) {
-  float T = 0.42 + 0.05 * H;
-  float tf = 0.95 * sqrt(2.0 * H / 9.8);
+  float T;
+  float tf;
+  lifeTimes(H, T, tf);
   float u = clamp(a / T, 0.0, 1.0);
   float k = clamp((a - T) / tf, 0.0, 1.0);
-  // The top: thrown up and slowing, then falling back, then sinking.
-  float top = a < T ? H * (1.0 - (1.0 - u) * (1.0 - u)) : H * (1.0 - k * k);
-  top -= 2.2 * max(0.0, a - T - tf);
-  // The crown: a bulb at the top that opens as it rises and spreads and
-  // flattens as it falls.
-  float rx = H * (0.11 + 0.1 * u + 0.12 * k) * (0.9 + 0.2 * seed);
-  float ry = H * (0.06 + 0.1 * u) * (1.0 - 0.55 * k);
-  vec2 cc = vec2(0.0, top - ry);
-  vec2 q = (p - cc) / max(vec2(rx, ry), vec2(1e-3));
-  float ang = atan(q.x, q.y);
-  // Its top torn into a few tongues of water.
-  float lobes = 1.0 + 0.22 * smoothstep(-0.2, 0.9, cos(ang))
-    * (0.5 + 0.5 * cos(ang * (5.0 + floor(seed * 3.0)) + seed * TAU));
-  float dCrown = (length(q) - lobes) * min(rx, ry);
-  // The stem: narrow, a little wider at the water, widening into a skirt
-  // as the column falls back.
-  float wn = 0.2 + 0.03 * H + 0.2 * H * k;
-  float wb = 0.4 + 0.05 * H + 0.36 * H * k;
-  float stemTop = top - ry;
-  float f = clamp(p.y / max(stemTop, 0.05), 0.0, 1.0);
-  float ws = mix(wb, wn, sqrt(f));
-  float dStem = max(abs(p.x) - ws, p.y - stemTop);
-  // The foot: a low heap of white where the shot went in, rising at once
-  // and sinking back after the column.
-  float rise = smoothstep(0.0, 0.25, a) * (1.0 - smoothstep(T + tf * 0.7, T + tf + 1.1, a));
-  float wf = 0.6 + 0.2 * H * smoothstep(0.0, T, a) + 0.22 * H * k;
-  float hf = (0.3 + 0.07 * H) * rise;
-  float dFoot = ellipse(p - vec2(0.0, -0.35), vec2(wf, 0.35 + hf));
-  float d = min(min(dCrown, dStem), dFoot);
-  // The body's half breadth at this height, and how far up its rounded top.
-  upness = 0.0;
-  hw = ws;
-  if (dCrown <= min(dStem, dFoot)) {
-    float qy = clamp((p.y - cc.y) / max(ry, 1e-3), -1.0, 1.0);
-    hw = rx * lobes * sqrt(max(0.0, 1.0 - qy * qy)) + 1e-3;
-    hw = max(hw, ws);
-    upness = max(0.0, qy);
-  } else if (dFoot < dStem) {
-    float qy = clamp((p.y + 0.35) / (0.35 + hf), -1.0, 1.0);
+  // The top: thrown up and slowing as a thrown thing slows, then falling
+  // back, then sunk (from under the water at its first instant to under it
+  // again at its last).
+  float top = a < T ? mix(-0.2, H, 1.0 - (1.0 - u) * (1.0 - u)) : H * (1.0 - k * k);
+  top -= 2.5 * max(0.0, a - T - tf);
+  float y = p.y;
+  float f = clamp(y / max(top, 0.05), 0.0, 1.0);
+  // The plume: narrow at the water, flaring toward its crown; falling back,
+  // its water comes down as a bell, wide at the water.
+  float wBase = 0.2 + 0.028 * H;
+  float wTop = H * (0.1 + 0.13 * u + 0.07 * k) * (0.85 + 0.3 * seed);
+  // (A little waisted above the water, as a jet is, then flaring.)
+  float plume = mix(wBase * (1.0 + 0.5 * (1.0 - smoothstep(0.0, 0.3, f))), wTop, pow(f, 2.4));
+  float bell = 0.3 * wTop + (0.75 * wTop + 0.24 * H * k) * (1.0 - 0.6 * f);
+  float w = mix(plume, bell, k * k * (3.0 - 2.0 * k));
+  // Its crown: rounded down to the sides and torn into a few tongues, which
+  // fall away as it falls.
+  float xs = p.x / max(wTop, 1e-3);
+  float s1 = fract(seed * 7.13);
+  float s2 = fract(seed * 13.7);
+  float tongues = 0.6 * tongue(xs, -0.6 + 0.25 * s1, 0.42)
+    + 1.0 * tongue(xs, -0.08 + 0.25 * s2, 0.45)
+    + 0.7 * tongue(xs, 0.52 - 0.2 * s1 * s2, 0.4);
+  float torn = 0.16 * H * u * (1.0 - 0.75 * k);
+  float ytop = top - torn - 0.35 * wTop * xs * xs + torn * tongues;
+  float dPlume = max(abs(p.x) - w, y - ytop);
+  // The foot: a low heap of white where the shot went in, thrown up at
+  // once, then the water falling back on it, then sunk.
+  float sheet = (0.2 + 0.07 * H) * smoothstep(0.0, 0.12, a) * (1.0 - smoothstep(0.35, 1.3, a));
+  float heap = 0.1 * H * k * (1.0 - smoothstep(T + tf, T + tf + 1.4, a));
+  float hf = sheet + heap;
+  float wf = 0.4 + 0.3 * H * smoothstep(0.0, 0.45, a) + 0.12 * H * k;
+  float dFoot = ellipse(p - vec2(0.0, -0.5), vec2(wf, 0.42 + hf));
+  float d = min(dPlume, dFoot);
+  // The body's half breadth at this height, and how far up its rounded top
+  // p stands (the crown looks up at the noon sun).
+  if (dPlume <= dFoot) {
+    hw = max(w, 1e-3);
+    upness = 0.8 * clamp(1.0 - (ytop - y) / (0.45 * wTop + 0.25), 0.0, 1.0);
+  } else {
+    float qy = clamp((y + 0.5) / (0.42 + hf), -1.0, 1.0);
     hw = wf * sqrt(max(0.0, 1.0 - qy * qy)) + 1e-3;
     upness = 0.6 * max(0.0, qy);
   }
@@ -174,8 +189,8 @@ void main() {
   float a = vForm.z;
   float dist = distance(vWorld, cameraPosition);
   // The noon's light on white water, as the painting lights its surfaces.
-  vec3 white = toLinear(vec3(0.95, 0.965, 0.975));
-  vec3 litL = uSunCol * (uStrength.x * 0.9) + uSkyCol * (uStrength.y * 0.85)
+  vec3 white = toLinear(vec3(0.93, 0.965, 1.0));
+  vec3 litL = uSunCol * (uStrength.x * 0.8) + uSkyCol * (uStrength.y * 1.0)
     + vec3(uStrength.w);
   vec3 shadeL = uSkyCol * (uStrength.y * 0.8) + uSeaCol * (uStrength.z * 0.6)
     + uSunCol * (uStrength.x * 0.07) + vec3(uStrength.w);
@@ -194,10 +209,10 @@ void main() {
     vec3 n = vRight * t + back * sqrt(1.0 - t * t);
     n = normalize(n * sqrt(1.0 - upness * upness) + vec3(0.0, upness, 0.0));
     float lit = edge(0.04, dot(n, uSun));
-    // Its foot, the water thrown up thick and green-grey, a step cooler.
-    float foot = 1.0 - edge(0.32 + 0.06 * H, p.y);
-    vec3 pigment = mix(white, white * toLinear(vec3(0.8, 0.88, 0.92)), foot);
-    vec3 light = mix(shadeL, litL, lit * (1.0 - 0.45 * foot));
+    // Its foot, the water thrown up thick and grey-green, a step cooler.
+    float foot = 1.0 - edge(0.1 + 0.02 * H, p.y);
+    vec3 pigment = mix(white, white * toLinear(vec3(0.86, 0.92, 0.95)), foot);
+    vec3 light = mix(shadeL, litL, lit * (1.0 - 0.25 * foot));
     vec3 c = shoulder(pigment * light * uExposure);
     c = aerial(c, dist);
     outColour = vec4(toSrgb(c) * cover, cover);
@@ -209,8 +224,9 @@ void main() {
   float rho = length(o);
   float mpp = max(fwidth(rho), 1e-4);
   float ang = atan(o.y, o.x);
-  float T = 0.42 + 0.05 * H;
-  float tf = 0.95 * sqrt(2.0 * H / 9.8);
+  float T;
+  float tf;
+  lifeTimes(H, T, tf);
   float grow = 1.0 - exp(-a / 11.0);
   // The ring: from the column's foot outward, a little uneven.
   float rr = 0.9 + (0.72 * H + 2.4) * grow

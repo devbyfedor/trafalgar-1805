@@ -175,12 +175,16 @@ float shadowAt(vec3 world, vec3 n, float facing, float kind, float piece) {
   vec4 s = uShadowMat * vec4(world + off, 1.0);
   vec3 c = s.xyz * 0.5 + 0.5;
   if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
-  // Sixteen looks over about half a metre: a faceted sail's shadow has a
-  // comb of teeth a cloth wide along its edge, and the mean over a cloth's
-  // breadth has none; the tone's step then cuts it crisp again. Most of a
-  // ship is wholly in the sun or wholly out of it: five looks (the middle
-  // and the corners) that agree settle it without the rest.
-  float step_ = 2.5 * uShadowTexel.x;
+  // Sixteen looks at the map's own texels, weighed as the point lies
+  // among them (three texels across, about 18 cm): the mean then changes
+  // evenly as the point moves, so the tone's step cuts a shadow's edge
+  // crisp and straight where the texels alone would cut it in stairs (a
+  // texel is a hand's breadth of the map and a foot of a sail the sun
+  // grazes). No wider: a yard's or a topgallant mast's shadow is four or
+  // five texels across, and a wider mean leaves of it a scatter of dots.
+  // Most of a ship is wholly in the sun or wholly out of it: five looks
+  // (the middle and the corners) that agree settle it without the rest.
+  float step_ = uShadowTexel.x;
   float first5 = 0.0;
   for (int k = 0; k < 5; k++) {
     vec2 o = k == 4 ? vec2(0.0) : vec2(k == 0 || k == 2 ? -1.5 : 1.5, k < 2 ? -1.5 : 1.5);
@@ -188,11 +192,18 @@ float shadowAt(vec3 world, vec3 n, float facing, float kind, float piece) {
   }
   if (first5 < 0.5) return 0.0;
   if (first5 > 4.5) return 1.0;
+  vec2 t = c.xy / uShadowTexel - 0.5;
+  vec2 base = floor(t);
+  vec2 fr = t - base;
   float lit = 0.0;
   for (int i = 0; i < 4; i++)
-    for (int j = 0; j < 4; j++)
-      lit += shadowLook(c.xy + (vec2(float(i), float(j)) - 1.5) * step_, c.z, sail, piece);
-  return lit / 16.0;
+    for (int j = 0; j < 4; j++) {
+      float w = (i == 0 ? 1.0 - fr.x : i == 3 ? fr.x : 1.0) *
+        (j == 0 ? 1.0 - fr.y : j == 3 ? fr.y : 1.0);
+      lit += w * shadowLook((base + vec2(float(i), float(j)) - 0.5) * uShadowTexel,
+        c.z, sail, piece);
+    }
+  return lit / 9.0;
 }
 
 void main() {

@@ -19,12 +19,16 @@ import { NM } from "./space";
 /**
  * Minutes after 11.40 of a fleet time written as hours and minutes ("12.55"
  * or 12.55), with seconds if a third part is given ("12.42.30" is 62.5:
- * the fire's samples of A2 part 2b stand between the minutes).
+ * the fire's samples of A2 part 2b stand between the minutes), and the
+ * second's decimals if a fourth ("12.21.03.4" is 3.4 s past 12.21: a
+ * splash rises in under a second).
  */
 export function minuteOf(fleet: string | number): number {
   const v = typeof fleet === "number" ? fleet.toFixed(2) : fleet;
-  const [h, m, sec] = v.split(/[.:]/).map(Number);
-  return (h - 11) * 60 + (m ?? 0) - 40 + (sec ?? 0) / 60;
+  const parts = v.split(/[.:]/);
+  const [h, m, sec] = parts.map(Number);
+  const part = parts[3] ? Number(`0.${parts[3]}`) : 0;
+  return (h - 11) * 60 + (m ?? 0) - 40 + ((sec ?? 0) + part) / 60;
 }
 
 /** The fleet time of a minute after 11.40, as "12.05" (with its seconds, "12.42.30", where it stands between two minutes). */

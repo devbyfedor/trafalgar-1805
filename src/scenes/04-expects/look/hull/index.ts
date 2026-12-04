@@ -1,34 +1,29 @@
-import { HullModel } from "@/scenes/03-fleets/look/form";
 import type { LookType } from "@/scenes/03-fleets/look/types";
 import type { ShipParts } from "../builders";
 import type { VictoryState } from "../victory";
+import { buildBoats } from "./boats";
+import { buildDecks } from "./decks";
+import { buildHead } from "./head";
+import { makeKit } from "./kit";
+import { buildSides } from "./sides";
+import { buildStern } from "./stern";
 
 /**
- * The hull as painted geometry: a stand-in until the hull's own builder
- * lands (A2 part 1): the two sides over scene 3's hull form, in the black
- * of her paint.
+ * The Victory's hull as painted geometry (docs/decisions.md, "Scene 4,
+ * stage A: A2 part 1"): scene 1's elevation laid on scene 3's form, built
+ * once, in ship space, into the ship's few meshes: her sides (`sides.ts`),
+ * her stern and quarter galleries (`stern.ts`), her head (`head.ts`), her
+ * decks and hammocks (`decks.ts`) and her boats (`boats.ts`).
  */
 export function buildHull(
   parts: ShipParts,
   type: LookType,
-  _state: VictoryState,
+  state: VictoryState,
 ): void {
-  const h = new HullModel(type.spec, type.form);
-  const nu = 96;
-  const nv = 24;
-  for (const side of [1, -1] as const) {
-    parts.solid.grid(
-      nu,
-      nv,
-      (i, j) => {
-        const y = -1 + ((h.top + 1) * j) / nv;
-        const xs = h.sternX(Math.max(0, y));
-        const xe = h.bowX(Math.max(0, y));
-        const x = xs + ((xe - xs) * i) / nu;
-        const top = Math.min(y, h.rail(x));
-        return h.point(x, top, side);
-      },
-      type.paint.hull,
-    );
-  }
+  const k = makeKit(parts, type, state);
+  buildSides(k);
+  buildStern(k);
+  buildHead(k);
+  buildDecks(k);
+  buildBoats(k);
 }

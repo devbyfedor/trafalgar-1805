@@ -30,6 +30,15 @@ export interface Kit {
   h: HullModel;
   /** The sheer rail: the top of the side without the raised decks' bulwarks. */
   base: (x: number) => number;
+  /**
+   * The side's half-breadth with the section's corners eased, so what is
+   * laid on the side (lids, lines) never dips under the surface's facets.
+   */
+  hb: (x: number, y: number) => number;
+  /** A point of the side, `out` metres proud of it. */
+  pt: (x: number, y: number, side: Side, out?: number) => V3;
+  /** The side's outward normal. */
+  nrm: (x: number, y: number, side: Side) => V3;
   /** The deck's level at x (scene 3's: the rail less the bulwark). */
   deckY: (x: number) => number;
   /** The bulwark's inner face at (x, y): its distance from the middle line. */
@@ -51,6 +60,16 @@ export function makeKit(
   const h = new HullModel(spec, type.form);
   const { hull } = spec;
   const base = (x: number): number => sheerY(hull.rail, hull.sheer, x);
+  const eased = (y: number): number =>
+    (h.tumble(y - 0.3) + 2 * h.tumble(y) + h.tumble(y + 0.3)) /
+    (4 * h.tumble(y));
+  const hb = (x: number, y: number): number => h.hb(x, y) * eased(y);
+  const nrm = (x: number, y: number, side: Side): V3 => {
+    const e = 0.08;
+    const dx = (hb(x + e, y) - hb(x - e, y)) / (2 * e);
+    const dy = (hb(x, y + e) - hb(x, y - e)) / (2 * e);
+    return unit3([-dx, -dy, side]);
+  };
   return {
     parts,
     type,
@@ -58,8 +77,11 @@ export function makeKit(
     spec,
     h,
     base,
+    hb,
+    pt: (x, y, side, out = 0) => [x, y, side * (hb(x, y) + out)],
+    nrm,
     deckY: (x) => h.rail(x) - type.form.bulwark,
-    inner: (x, y) => Math.max(0.4, h.hb(x, y) - WALL),
+    inner: (x, y) => Math.max(0.4, hb(x, y) - WALL),
     channelY: (y) => y,
     rng: (part) => forkRng(spec.seed, `expects-hull-${part}`),
   };

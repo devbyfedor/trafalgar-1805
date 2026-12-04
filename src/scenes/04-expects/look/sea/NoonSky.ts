@@ -65,17 +65,20 @@ vec3 airColour(vec3 d, float rich) {
   c = mix(c, band, rich * (1.0 - edge(1.9, e)));
   // Toward the sun the haze on the horizon is brighter: the bright haze of
   // the south the Royal Sovereign stood dark against (A1's ruling). Two
-  // flat tones under crisp tops that stand highest under the sun and sink
-  // into the horizon some 60° to either side of it, as a painter lays a
-  // lighter band of haze; no path, no glow, no edge standing upright.
+  // flat tones under crisp level tops (2.1° and 0.95° above the horizon),
+  // as a painter lays a lighter band of haze, brightening toward the sun's
+  // azimuth and gone some 60° to either side of it, smoothly along the
+  // horizon as scene 1's sky changes, not in steps; no path, no glow. (Tops
+  // that rose toward the sun lay as one slanted line across a frame turned
+  // some 30° from it, a tilted horizon: session 87, the lead.)
   vec2 flat_ = d.xz / max(length(d.xz), 1e-5);
   float toward = smoothstep(0.5, 0.985, dot(flat_, normalize(uSun.xz)));
-  float under = 1.0 - edge(2.1 * toward, e);
-  float core = 1.0 - edge(0.95 * toward * toward, e);
+  float under = 1.0 - edge(2.1, e);
+  float core = 1.0 - edge(0.95, e);
   vec3 glare = toLinear(vec3(0.955, 0.95, 0.925));
   vec3 bright = mix(mix(uHazeCol, warm, 0.6), glare, 0.4);
-  c = mix(c, bright, under * step(0.02, toward));
-  c = mix(c, glare, core * step(0.02, toward) * 0.55);
+  c = mix(c, bright, under * toward);
+  c = mix(c, glare, core * toward * toward * 0.55);
   return c;
 }`;
 

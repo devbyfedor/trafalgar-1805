@@ -83,6 +83,16 @@ function normalAt(sheet: Sheet, u: number, v: number): V3 {
   return dot(n, sheet.n) < 0 ? mul(n, -1) : n;
 }
 
+/**
+ * A seam's line. The lines take the day's light whole (they have no
+ * side), so scene 1's seam colour would read lighter than the canvas on
+ * a shaded face: a tone nearer the bolt rope's, laid thinner, reads as
+ * scene 1's seam does, a shade under the cloth, on both faces.
+ */
+const SEAM_ALPHA = 0.6;
+const seamOf = (r: Rig): Colour =>
+  mixColour(r.spec.paint.canvas.seam, r.spec.paint.canvas.boltRope, 0.8);
+
 interface Motion {
   phase: number;
   rate: number;
@@ -195,7 +205,7 @@ function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
   // The seams between the cloths.
   for (let c = 1; c < d.cloths; c++) {
     const u = c / d.cloths;
-    drawn(r, sheet, (t) => [u, t], along, 0.04, canvas.seam, 0.8, m);
+    drawn(r, sheet, (t) => [u, t], along, 0.04, seamOf(r), SEAM_ALPHA, m);
   }
   // The reef points: a row of short ends hanging under each band.
   const hang = 0.62 / sheet.height;
@@ -618,11 +628,11 @@ function headsails(r: Rig): void {
         const onLeech = lerp3(clew, head, u);
         const p = lerp3(onLuff, onLeech, v);
         const b =
-          0.06 *
+          0.072 *
           luffLen *
           Math.sin(Math.PI * v) *
           Math.sin(Math.PI * (u * 0.85 + 0.1));
-        const sag = 0.035 * luffLen * Math.sin(Math.PI * v ** 0.7) * (1 - u);
+        const sag = 0.052 * luffLen * Math.sin(Math.PI * v ** 0.7) * (1 - u);
         return [p[0] + n[0] * b, p[1] + n[1] * b - sag, p[2] + n[2] * b];
       },
       breath(u, v) {
@@ -663,8 +673,8 @@ function headsails(r: Rig): void {
         },
         Math.max(3, Math.ceil((q * nu) / 2)),
         0.04,
-        canvas.seam,
-        0.8,
+        seamOf(r),
+        SEAM_ALPHA,
         m,
       );
     }

@@ -106,8 +106,9 @@ void main() {
   float jet = aMotion.z * (1.0 - exp(-age / aTimes.x));
   float grow = 1.0 - exp(-age / aTimes.y);
   float rise = aMotion.w * (1.0 - exp(-age / aTimes.z));
-  // Its end: it shrinks away over the last eighth of its life.
-  float end = 1.0 - smoothstep(life * 0.875, life, age);
+  // Its end: it shrinks away over the last third of its life, as its
+  // cloud's other lobes do, so the cloud breaks up into ragged pieces.
+  float end = 1.0 - smoothstep(life * 0.66, life, age);
   float r = (aShape.x + (aShape.y - aShape.x) * grow + aShape.z * sqrt(age)) * end;
   // Idle life: a slow swell of a few hundredths.
   r *= 1.0 + 0.03 * sin(uTime * 0.37 + aOffset.w);
@@ -159,7 +160,7 @@ void main() {
   float bulge = sqrt(max(0.0, 1.0 - rho2));
   // The ball's own facing, eye space to world, then its cluster's share.
   vec3 own = vec3(vUv, bulge) * mat3(viewMatrix);
-  vec3 n = normalize(own + vBias * 2.3);
+  vec3 n = normalize(own + vBias * 1.5);
   float d = dot(n, uSun);
   // The sun's tone in flat steps: the lit top and sunward side, a half
   // tone, the shaded body (depth 1: in the light or out of it). Smoke is

@@ -177,6 +177,10 @@ export function buildSmokePlan(): SmokePlan {
     const range = Math.hypot(ship.x, ship.z);
     const lod = range < NEAR ? 0 : range < MID ? 1 : 2;
     const rng = rngOf(shot.seed + 7919);
+    // The life of this shot's cloud, s: its lobes live about as long as one
+    // another, so the cloud thins as one and breaks up raggedly at its end.
+    const cloudLife =
+      shot.kind === "gun" ? 200 + rng() * 130 : 900 + rng() * 800;
 
     // Where the air has the shot's minute: the constant part of `carried`.
     victoryPlaceAt(shot.minute, place);
@@ -349,7 +353,7 @@ export function buildSmokePlan(): SmokePlan {
       const [wx, wz] = toWorld(x, side * half);
       const minute = shot.minute + (delay + 0.6 + rng() * 0.8) / 60;
       const swell = 0.75 + rng() * 0.6;
-      const life = single ? 240 + rng() * 180 : 900 + rng() * 800;
+      const life = cloudLife * (0.88 + rng() * 0.24);
       // The low row: the gun decks' smoke rolling out over the water.
       push(
         wx,
@@ -358,7 +362,7 @@ export function buildSmokePlan(): SmokePlan {
         minute,
         out,
         (single ? 3 : 4 + rng() * 6) * swell,
-        (single ? 2 : 2.5) + rng() * 2.5,
+        (single ? 3.5 : 2.5) + rng() * 2.5,
         0.25,
         (4.4 + rng() * 2.4) * big * swell,
         spread,
@@ -370,10 +374,10 @@ export function buildSmokePlan(): SmokePlan {
         SMOKE,
       );
       // The crown: rising lobes over the low row.
+      // A single gun's cloud rises clear of her rail as it hangs: from her
+      // other side it is what is seen of her guns (history-notes, beat 5).
       const crown = single
-        ? k === 1
-          ? 1
-          : 0
+        ? 1
         : 1 +
           (rng() < (lod === 1 ? 0.55 : 0.8) ? 1 : 0) +
           (lod === 0 && rng() < 0.4 ? 1 : 0);
@@ -386,15 +390,15 @@ export function buildSmokePlan(): SmokePlan {
           minute + (0.4 + c * 0.5) / 60,
           out,
           (single ? 2 : 2 + rng() * 4) * swell,
-          (single ? 4 : 5 + 3 * c) + rng() * 5,
+          (single ? 9 : 5 + 3 * c) + rng() * 5,
           0.25,
           (3.6 + rng() * 2.2) * big * (1 - 0.12 * c),
           spread * 0.9,
-          life * (0.85 + rng() * 0.3),
+          life * (0.92 + rng() * 0.16),
           [(rng() - 0.5) * 3, (1.2 + rng() * 1.2) * lift, (rng() - 0.5) * 3],
           3.2,
           7 + rng() * 4,
-          150 + rng() * 80,
+          single ? 45 + rng() * 30 : 150 + rng() * 80,
           SMOKE,
         );
       }

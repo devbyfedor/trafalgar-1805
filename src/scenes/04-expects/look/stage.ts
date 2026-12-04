@@ -199,6 +199,8 @@ export interface StageOptions {
   shift?: number;
   /** The cast shadows of depth 2 (on unless told otherwise). */
   shadows?: boolean;
+  /** At most this many sun's maps, the Victory's among them (four unless told otherwise; for weighing their cost). */
+  maps?: number;
 }
 
 /** A set of worker drawings as laid: how many, the worker's time, the texture. */
@@ -418,7 +420,7 @@ export class LookStage {
         .map((n) => ({ n, d: fromEye(n.at) }))
         .filter((x) => x.d < SHADOW_NEAR && inFrame(x.n.at))
         .sort((a, b) => a.d - b.d)
-        .slice(0, SHADOW_MAPS - 1);
+        .slice(0, Math.max(1, options.maps ?? SHADOW_MAPS) - 1);
       for (const { n, d } of byEye) {
         const truck = Math.max(...n.type.spec.rig.masts.map((m) => m.truckY));
         const u = this.painting.shadowUniforms();

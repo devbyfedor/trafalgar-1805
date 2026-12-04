@@ -37,7 +37,8 @@ import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
  * from her bow (45°) to her quarter (150°) and back in that time;
  * `?finish=1` waits for the GPU inside each frame's timed span (rough,
  * never a measurement that counts); `?shadows=off` leaves the cast
- * shadows out.
+ * shadows out; `?maps=` at most this many sun's maps (the Victory's
+ * first), to weigh their cost.
  */
 
 function num(q: URLSearchParams, name: string): number | undefined {
@@ -249,6 +250,7 @@ export function ExpectsLab() {
               : undefined,
         shift,
         shadows: q.get("shadows") !== "off",
+        maps: num(q, "maps"),
       });
     } catch (e) {
       window.__expectsLab = { ready: true, error: String(e) };

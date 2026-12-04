@@ -4,6 +4,7 @@ import {
   BRITISH_THREE_DECKER,
 } from "@/scenes/03-fleets/look/fleet";
 import type { FlagShow, LookType, Moment } from "@/scenes/03-fleets/look/types";
+import type { BuildOptions } from "./builders";
 
 /**
  * The Victory at noon, for scene 4's samples (docs/history-notes.md, "Scene
@@ -184,14 +185,30 @@ export function hoistsAt(minute: number): Hoist[] {
  * fire of part 2b. Her sails and studding sails as at noon: the damage is
  * part 2b's.
  */
-export function victoryStateAt(minute: number, heading: number): VictoryState {
-  return {
-    moment: minute >= 22 ? VICTORY_NOON : VICTORY_ONE_JACK,
+export function victoryStateAt(
+  minute: number,
+  heading: number,
+): VictoryState & { build?: BuildOptions } {
+  const moment = minute >= 22 ? VICTORY_NOON : VICTORY_ONE_JACK;
+  const state: VictoryState = {
+    moment,
     heading,
     hoists: hoistsAt(minute),
     seaBoats: minute >= 25 ? "towed" : "davits",
   };
+  // Her larboard lids from 12.43, her log's minute (4a.6), her starboard
+  // ones shut: `buildShip` opens the one side.
+  return minute >= LARBOARD_OPEN
+    ? {
+        ...state,
+        moment: { ...moment, portsOpen: true },
+        build: { openSide: -1 },
+      }
+    : state;
 }
+
+/** Her larboard lids open, minutes after 11.40: 12.43. */
+export const LARBOARD_OPEN = 63;
 
 /** Her state at 12.00, Tizard's frame (the stage takes `victoryStateAt` at its own minute). */
 export const VICTORY_SAMPLE: VictoryState = victoryStateAt(20, VICTORY_HEADING);

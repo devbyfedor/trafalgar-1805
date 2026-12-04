@@ -657,6 +657,12 @@ export interface BuildOptions {
    * reef points or seams' second face, coarser grids. "full" by default.
    */
   detail?: "full" | "light";
+  /**
+   * Her flags' atlas, texels a side (1024 by default): a ship with few and
+   * small flags (an allied ship's ensign, flag and pendant) fits in 512, a
+   * quarter of the memory (A2 part 2a).
+   */
+  atlas?: number;
 }
 
 export function makeParts(build: BuildOptions = {}): ShipParts {
@@ -664,7 +670,7 @@ export function makeParts(build: BuildOptions = {}): ShipParts {
     solid: new MeshBuilder(),
     cloth: new MeshBuilder(),
     mapped: new MeshBuilder(),
-    atlas: new AtlasBuilder(1024),
+    atlas: new AtlasBuilder(build.atlas ?? 1024),
     lines: new LineBuilder(),
     build,
   };

@@ -398,13 +398,15 @@ export function buildFlags(r: Rig): void {
     }
     return p;
   };
-  // Every signal flag is drawn, so a later hoist needs no new drawing.
   const signals = new Map<SignalFlag, AtlasPlace>();
+  // The signal flags this ship hoists (a later state is a new build).
+  const hoisted = new Set(r.state.hoists.flatMap((h) => h.flags));
   for (const s of SIGNALS)
-    signals.set(
-      s,
-      atlas.patch(168, 112, (c, pw, ph) => drawSignal(s, c, pw, ph)),
-    );
+    if (hoisted.has(s))
+      signals.set(
+        s,
+        atlas.patch(168, 112, (c, pw, ph) => drawSignal(s, c, pw, ph)),
+      );
   // The pendants only where a hoist of this ship flies one.
   for (const s of PENDANTS)
     if (r.state.hoists.some((h) => h.flags.includes(s)))
@@ -421,6 +423,11 @@ export function buildFlags(r: Rig): void {
   for (const f of r.state.moment.flags) {
     seed += 1.93;
     const place = designOf(f.design, f.hoist, f.fly);
+    // The allied colours in the light air: "waving", never standing out
+    // stiff, the Bucentaure's large ensign hanging slack at the break and
+    // Villeneuve's flag small and limp (history-notes, "The other ships",
+    // O12, O20, O21, S19; 4a.15): less of the fly reached, more of it hung.
+    const slack = f.design === "french-ensign";
     if (f.at.kind === "masthead") {
       const m = mastOf(r, f.at.mast);
       if (!m) continue;
@@ -437,8 +444,8 @@ export function buildFlags(r: Rig): void {
         hoist: f.hoist,
         fly: f.fly,
         dir: royal ? beside : r.wind,
-        reach: royal ? 0.78 : 0.85,
-        droop: royal ? 0.34 : 0.42,
+        reach: slack ? 0.62 : royal ? 0.78 : 0.85,
+        droop: slack ? 0.8 : royal ? 0.34 : 0.42,
         seed,
         wall: royal ? wallOf(r, m) : null,
       });
@@ -453,8 +460,8 @@ export function buildFlags(r: Rig): void {
         hoist: f.hoist,
         fly: f.fly,
         dir: toLee(r, 24),
-        reach: 0.84,
-        droop: 0.45,
+        reach: slack ? 0.62 : 0.84,
+        droop: slack ? 0.8 : 0.45,
         seed,
       });
       const x = r.hull.taffrailX + 0.5;

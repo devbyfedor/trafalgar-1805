@@ -4,6 +4,7 @@ import { ROSTER } from "@/scenes/03-fleets/look/roster";
 import type { FlagShow, Moment } from "@/scenes/03-fleets/look/types";
 import type { BuildOptions } from "./builders";
 import type { ShipAt } from "./chrono";
+import { farStateAt } from "./farMoments";
 import type { Hoist, ShipState } from "./victory";
 
 /**
@@ -21,9 +22,10 @@ import type { Hoist, ShipState } from "./victory";
  *   filled, her foresail set.
  * - **Their colours** go up with their fire, each ship as she opens, the
  *   rear and the centre first, from about 12.05 to 12.25 (T16, O12): the
- *   ensign at the peak and the commission pendant at the main; the
- *   Bucentaure hers with Villeneuve's flag at the fore at about 12.00 to
- *   12.05, the flag small and limp (4a.15), the French national flag.
+ *   ensign at the peak and the commission pendant at the main, no
+ *   pendant in a flagship; the Bucentaure hers with Villeneuve's flag at
+ *   the fore at about 12.00 to 12.05, the flag small and limp (4a.15), the
+ *   French national flag (the far ships' schedule, `farMoments.ts`).
  * - **Their ports:** shut in the approach; on the side toward the Victory
  *   open, the guns run out, from the minute each fires on her: the head of
  *   the centre from about 12.15 to 12.20 (the first ranging shots), the
@@ -59,53 +61,27 @@ const at = (hhmm: number): number => {
 const WIND_TO = 78;
 
 interface AlliedPlan {
-  /** The minute her colours go up, and the minute her guns open on the Victory. */
-  colours: number;
+  /** The minute her guns open on the Victory: her ports toward her open, her guns run out. */
   fire: number;
-  /** Her ensign, m. */
-  ensign: { hoist: number; fly: number };
-  /** An admiral's flag: Villeneuve's at the Bucentaure's fore. */
-  admiral?: FlagShow;
   /** From this minute she fills and crowds sail (the Redoutable into the gap). */
   crowds?: number;
 }
 
+/**
+ * Each near allied ship's fire (her colours are the far ships' schedule,
+ * `farMoments.ts`): the Bucentaure's own guns from 12.30 (the Hortense), the
+ * Redoutable from 12.25 as she crowds into the gap (from 12.20), the Héros
+ * from 12.15 with the head of the centre, the French Neptune from 12.30.
+ */
 const ALLIED: Record<string, AlliedPlan> = {
-  bucentaure: {
-    colours: at(12.02),
-    fire: at(12.3),
-    ensign: { hoist: 6.4, fly: 9.6 },
-    admiral: {
-      design: "french-ensign",
-      at: { kind: "masthead", mast: "fore" },
-      hoist: 2.3,
-      fly: 3.45,
-    },
-  },
-  redoutable: {
-    colours: at(12.25),
-    fire: at(12.25),
-    ensign: { hoist: 5.6, fly: 8.4 },
-    crowds: at(12.2),
-  },
-  heros: {
-    colours: at(12.15),
-    fire: at(12.15),
-    ensign: { hoist: 5.6, fly: 8.4 },
-  },
-  "neptune-fr": {
-    colours: at(12.15),
-    fire: at(12.3),
-    ensign: { hoist: 6.0, fly: 9.0 },
-  },
+  bucentaure: { fire: at(12.3) },
+  redoutable: { fire: at(12.25), crowds: at(12.2) },
+  heros: { fire: at(12.15) },
+  "neptune-fr": { fire: at(12.3) },
 };
 
-/** Any other allied ship built near: her colours at 12.10, her guns at 12.25. */
-const ALLIED_DEFAULT: AlliedPlan = {
-  colours: at(12.1),
-  fire: at(12.25),
-  ensign: { hoist: 5.6, fly: 8.4 },
-};
+/** Any other allied ship built near: her guns from 12.25. */
+const ALLIED_DEFAULT: AlliedPlan = { fire: at(12.25) };
 
 /**
  * Lying to: scene 3's French forenoon in the noon wind (the courses furled,
@@ -140,22 +116,19 @@ function alliedState(s: ShipAt, minute: number, base: Moment): ShipState {
   const plan = ALLIED[s.id] ?? ALLIED_DEFAULT;
   const sails =
     plan.crowds !== undefined && minute >= plan.crowds ? CROWDING : LYING_TO;
-  const coloursUp = minute >= plan.colours;
-  const flags: FlagShow[] = [];
+  // Her colours as the far ships' schedule and rules have them
+  // (`farMoments.ts`: the minute each ship's go up, the ensign about 2:3
+  // with its fly her beam, an admiral's flag where one flew and no pendant
+  // in a flagship), so a ship flies the same colours at the same minute
+  // whether she is drawn far off or built near (session 87, the lead). A
+  // Spanish ship's colours have no design on the geometry's atlas: the
+  // Spanish types are drawn, not built, however near (`stage.ts`).
+  const far = farStateAt(s.id, minute);
+  const flags: FlagShow[] =
+    nationOf(s.id) === "french" ? [...(far?.moment.flags ?? [])] : [];
   const hoists: Hoist[] = [];
-  // A Spanish ship's colours (the red-yellow-red war ensign, the flag
-  // officers' square flags of the ordinance of 1802) have no design among
-  // scene 3's flags yet: she flies none until `rig/flags.ts` has them.
-  const french = nationOf(s.id) === "french";
-  if (coloursUp && french) {
-    flags.push({
-      design: "french-ensign",
-      at: { kind: "gaffPeak" },
-      ...plan.ensign,
-    });
-    if (plan.admiral) flags.push(plan.admiral);
+  if (far?.extra.some((e) => e.design === "french-pendant"))
     hoists.push({ mast: "main", flags: ["pendant-french"] });
-  }
   // A French ship's sails by the hour; a Spanish one keeps her fleet's
   // own lying to (scene 3's: the main topsail aback).
   const moment = base.id.startsWith("french")

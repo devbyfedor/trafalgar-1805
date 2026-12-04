@@ -31,7 +31,7 @@ import {
   frameView,
   pxPerMetre,
 } from "./frames";
-import { nearStateAt } from "./near";
+import { LIGHT_BEYOND, nearStateAt } from "./near";
 import {
   type Depth,
   NOON,
@@ -308,6 +308,36 @@ export class LookStage {
       anisotropy,
     );
 
+    // Where the frame's eye stands (the orbit of the lab moves it later; the
+    // ships' builds and maps are chosen from here).
+    const view0 = frameView(
+      FRAMES[options.frame],
+      options.eye,
+      this.at,
+      this.heading,
+      {
+        bearing: options.bearing,
+        distance: options.distance,
+        eye: options.height,
+      },
+    );
+    const eyeAt = view0.eye;
+    const fromEye = (s: ShipAt) => Math.hypot(s.x - eyeAt[0], s.z - eyeAt[2]);
+    // Whether a ship can stand in the frame at all: within half the widest
+    // frame's breadth (3440×1440, 2.39 to 1) of the eye's line, give or take
+    // her own half length (35 m with her bowsprit) as the eye sees it.
+    const halfWide =
+      Math.atan(
+        Math.tan(((FRAMES[options.frame].vfov / 2) * Math.PI) / 180) * 2.39,
+      ) *
+      (180 / Math.PI);
+    const inFrame = (s: ShipAt) => {
+      const d = Math.max(1, fromEye(s));
+      const b = (Math.atan2(s.x - eyeAt[0], -(s.z - eyeAt[2])) * 180) / Math.PI;
+      const off = Math.abs(((b - view0.look + 540) % 360) - 180);
+      return off - (Math.atan(35 / d) * 180) / Math.PI < halfWide;
+    };
+
     // The other ships: the near ones as geometry, the rest as far drawings.
     const others = shipsAt(this.minute);
     const nearIds =
@@ -320,7 +350,12 @@ export class LookStage {
       const look = shipLook(id);
       const state = at ? nearStateAt(at, this.minute) : null;
       if (!at || !look || !state) continue;
-      const built = buildShip(this.painting, look.type, state, anisotropy);
+      // Light beyond `LIGHT_BEYOND` of the eye (`near.ts`); an allied ship's
+      // few flags on a quarter of the atlas.
+      const built = buildShip(this.painting, look.type, state, anisotropy, {
+        detail: fromEye(at) > LIGHT_BEYOND ? "light" : "full",
+        atlas: look.side === "allied" ? 512 : 1024,
+      });
       built.object.position.set(-look.type.spec.hull.waterlineLength / 2, 0, 0);
       const motion = new Group();
       motion.add(built.object);
@@ -359,15 +394,9 @@ export class LookStage {
           this.painting.uniforms,
         ),
       );
-      const f = FRAMES[options.frame];
-      const eye = frameView(f, options.eye, this.at, this.heading, {
-        bearing: options.bearing,
-        distance: options.distance,
-        eye: options.height,
-      }).eye;
       const byEye = this.near
-        .map((n) => ({ n, d: Math.hypot(n.at.x - eye[0], n.at.z - eye[2]) }))
-        .filter((x) => x.d < SHADOW_NEAR)
+        .map((n) => ({ n, d: fromEye(n.at) }))
+        .filter((x) => x.d < SHADOW_NEAR && inFrame(x.n.at))
         .sort((a, b) => a.d - b.d)
         .slice(0, SHADOW_MAPS - 1);
       for (const { n, d } of byEye) {

@@ -596,15 +596,21 @@ void main() {
     if (rich > 0.5) {
       if (M.x > -0.5) {
         shade = max(shade, shipMapDark(int(M.x + 0.5), vWorld, pixDown));
-      } else if (sharedIn < 0.5 && abs(own.x) < halfLength + 20.0 && abs(own.y) < 40.0) {
+      } else if (sharedIn < 0.5) {
         // Her hull's shadow, by her outline: a point is in it where a ray
         // from it toward the sun meets her side within her freeboard's
-        // throw.
+        // throw (tried only where that ray can pass her at all).
         vec2 ts = vec2(dot(sunXZ, ax), dot(sunXZ, sx));
-        vec3 hit = hullAhead(s, own, ts);
-        float within = min(hit.y, M.y * run - hit.x);
-        float foot = max(0.5 * (length(ox) + length(oy)), 1e-3);
-        shade = max(shade, hit.z * clamp(within / foot + 0.5, 0.0, 1.0));
+        float lat = abs(ts.x * own.y - ts.y * own.x);
+        float along = -dot(own, ts);
+        float throw_ = M.y * run;
+        if (lat < halfLength * abs(ts.y) + 9.0 * abs(ts.x) + 1.0
+            && along > -halfLength && along < halfLength + throw_ + 2.0) {
+          vec3 hit = hullAhead(s, own, ts);
+          float within = min(hit.y, throw_ - hit.x);
+          float foot = max(0.5 * (length(ox) + length(oy)), 1e-3);
+          shade = max(shade, hit.z * clamp(within / foot + 0.5, 0.0, 1.0));
+        }
       }
     }
 
@@ -613,8 +619,13 @@ void main() {
     // gone where the water no longer holds a mirror. The water is taken as
     // level: what a point shows is her side as high as the eye's ray, turned
     // up off the water, meets it.
-    if (rich > 0.5 && abs(own.x) < halfLength + 70.0 && abs(own.y) < 75.0) {
-      vec2 rayOwn = normalize(vec2(dot(view, ax), dot(view, sx)));
+    vec2 rayOwn = normalize(vec2(dot(view, ax), dot(view, sx)));
+    // (Tried only where the eye's ray, past the point, can meet her side
+    // within the mirror's reach.)
+    float rayLat = abs(rayOwn.x * own.y - rayOwn.y * own.x);
+    float rayAlong = -dot(own, rayOwn);
+    if (rich > 0.5 && rayLat < halfLength * abs(rayOwn.y) + 9.0 * abs(rayOwn.x) + 1.0
+        && rayAlong > -halfLength && rayAlong < halfLength + 62.0) {
       vec2 sideways = vec2(-rayOwn.y, rayOwn.x);
       float lateral = max(length(vec2(dot(sideways, ox), dot(sideways, oy))), 1e-4);
       vec3 hit = hullAhead(s, own, rayOwn);
@@ -652,7 +663,8 @@ void main() {
 
     // Where her hull meets the water: a quiet line of lighter water along
     // her side, lapping a little, and a fainter one outside it.
-    if (abs(own.x) < halfLength + 12.0 && abs(own.y) < 22.0) {
+    vec2 nearHer = own / vec2(halfLength + 7.0, 16.0);
+    if (dot(nearHer, nearHer) < 1.0) {
       vec2 nrm;
       float hullD = hullDistance(s, vec2(own.x, abs(own.y)), nrm);
       nrm.y *= side;

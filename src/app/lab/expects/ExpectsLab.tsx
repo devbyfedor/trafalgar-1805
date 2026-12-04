@@ -150,7 +150,8 @@ const LINKS: {
     ],
   },
   {
-    // The fire's samples (A2 part 2b): each its own minute, frame and eye.
+    // The fire's samples (A2 parts 2b and 2c): each its own minute, frame
+    // and eye.
     row: "fire",
     links: [
       {
@@ -163,11 +164,25 @@ const LINKS: {
       },
       {
         label: "12.21.04, a shot alongside",
-        set: { at: "12.21.04.2", frame: "side", eye: "low" },
+        set: { at: "12.21.04.0", frame: "side", eye: "low" },
+      },
+      {
+        label: "12.21.04, its splash near, falling",
+        set: { at: "12.21.04.4", frame: "side", dist: "75", eye: "low" },
       },
       {
         label: "12.24, the hole in her main topgallant sail",
         set: { at: "12.24", frame: "quarter", dist: "95", eye: "high" },
+      },
+      {
+        label: "12.26.10, a ricochet's row",
+        set: {
+          at: "12.26.10.9",
+          frame: "side",
+          bearing: "-90",
+          dist: "180",
+          eye: "high",
+        },
       },
       {
         label: "12.30, the broadsides open on her",
@@ -178,6 +193,14 @@ const LINKS: {
         set: { at: "12.34.25", frame: "side", eye: "low" },
       },
       {
+        label: "12.41, the holes in her sails, from her bow",
+        set: { at: "12.41", frame: "bow", dist: "90", eye: "low" },
+      },
+      {
+        label: "12.41, the holes, from above her side",
+        set: { at: "12.41", frame: "side", dist: "60", eye: "high" },
+      },
+      {
         label: "12.42, her mizzen topmast falls",
         set: { at: "12.42.02", frame: "side", dist: "110", eye: "low" },
       },
@@ -185,6 +208,26 @@ const LINKS: {
         label: "12.43, her first gun, from her larboard bow",
         set: {
           at: "12.43.00.2",
+          frame: "side",
+          bearing: "-50",
+          dist: "70",
+          eye: "low",
+        },
+      },
+      {
+        label: "12.43.03, its billow three seconds on",
+        set: {
+          at: "12.43.03",
+          frame: "side",
+          bearing: "-50",
+          dist: "70",
+          eye: "low",
+        },
+      },
+      {
+        label: "12.44, its smoke lies on the water",
+        set: {
+          at: "12.44",
           frame: "side",
           bearing: "-50",
           dist: "70",
@@ -206,6 +249,16 @@ const LINKS: {
           frame: "side",
           bearing: "125",
           dist: "280",
+          eye: "low",
+        },
+      },
+      {
+        label: "12.52, the smoke beside the sky's clouds",
+        set: {
+          at: "12.52",
+          frame: "side",
+          bearing: "-140",
+          dist: "180",
           eye: "low",
         },
       },

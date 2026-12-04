@@ -51,7 +51,7 @@ const SETS = {
     // 12.05 on.
     "fire-1220-shot-short": "at=12.20.14&frame=side&eye=low",
     "fire-1220-sovereign-breaks": "at=12.20.30&frame=sovereign&eye=low",
-    "fire-1221-shot-alongside": "at=12.21.04.2&frame=side&eye=low",
+    "fire-1221-shot-alongside": "at=12.21.04.0&frame=side&eye=low",
     "fire-1224-hole-high": "at=12.24&frame=quarter&dist=95&eye=high",
     "fire-1230-broadsides-high": "at=12.30.06&frame=side&eye=high",
     "fire-1234-studding-sail": "at=12.34.25&frame=side&eye=low",
@@ -62,6 +62,21 @@ const SETS = {
     "fire-1250-line-smoke": "at=12.50&frame=quarter&eye=low",
     "fire-1251-broadside-near":
       "at=12.51.34&frame=side&bearing=125&dist=280&eye=low",
+    // A2 part 2c: the owner's remarks on the fire, each with a frame of its
+    // own (the smoke beside the sky's clouds; a splash near as it falls; a
+    // ricochet's row; the holes in her sails; her gun's billow three seconds
+    // on, and lying on the water a minute on).
+    "fire-1221-splash-near": "at=12.21.04.4&frame=side&eye=low&dist=75",
+    "fire-1226-ricochet":
+      "at=12.26.10.9&frame=side&bearing=-90&dist=180&eye=high",
+    "fire-1241-holes-bow": "at=12.41&frame=bow&eye=low&dist=90",
+    "fire-1241-holes-high": "at=12.41&frame=side&eye=high&dist=60",
+    "fire-1243-her-gun-billow":
+      "at=12.43.03&frame=side&bearing=-50&dist=70&eye=low",
+    "fire-1244-her-gun-smoke-lies":
+      "at=12.44&frame=side&bearing=-50&dist=70&eye=low",
+    "fire-1252-smoke-and-clouds":
+      "at=12.52&frame=side&bearing=-140&dist=180&eye=low",
     "compare-scene-1": "view=compare&depth=2",
   },
 };

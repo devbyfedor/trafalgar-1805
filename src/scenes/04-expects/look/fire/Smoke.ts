@@ -26,18 +26,33 @@ import type { FireContext, FireLayer } from "./types";
  * The powder smoke of the scene's hour, painted: every gun's and every
  * broadside's of `schedule.ts`, as it stands at a fleet minute.
  *
- * Painted, not simulated, and not the sky's cloud (the owner's remark 1 of
- * part 2c: session 88's smoke was clusters of equal round balls in the
- * clouds' own cream and read as cotton wool, and as cloud). A bank is a
- * few large, unequal masses. Each mass is one flat painted shape standing
- * on the water: long along the air's way and low; its base lying on the
- * sea; its top a row of unequal billows that lean downwind, the air
- * carrying its top on before its foot; its upwind end a thin tail torn
- * into wisps. Inside it are the painting's flat tones with crisp edges and
- * no blur: the top in the sun a warm light, a half tone in the folds, the
- * underside and the shade a grey-brown; fresh smoke at the ports denser
- * and darker, paling as it ages. A cloud of the sky is a white heap with
- * a blue-grey base, high and far; the smoke is warm, low, long and torn.
+ * Painted, not simulated, and not the sky's cloud. Session 88's smoke was
+ * clusters of equal round balls (cotton wool); part 2c's masses read as
+ * snowdrifts and ice floes, their edges rows of the same half-round arcs,
+ * their feet level on the water, solid, in a cream (the owner's remarks).
+ * Part 2d: a bank is a few large, unequal masses standing about the hulls
+ * up to the lower yards. Each mass is one flat painted shape: its top
+ * billows of very different breadth, height and form, no two alike and no
+ * row of equals, the cusps between them now shallow, now deep, now down
+ * to its foot where it parts; its ends billowed too; its foot lifted off
+ * the water and torn into arches and tongues, the water and the hulls seen
+ * through its breaks; its upwind end a tail torn into wisps. Inside it the
+ * painting's flat tones with crisp edges and no blur: each head white on
+ * its crown and down its flank turned to the sun, grey on the flank turned
+ * away and beneath (the research: white only where the sun strikes, grey
+ * within and below; no cream, no brown); fresh smoke denser and darker.
+ * A cloud of the sky has a blue-grey shade; the smoke's is grey.
+ *
+ * Two variants for the owner's choice (`style`, the lab's `?smoke=`): "a",
+ * flat opaque masses; "b", the same with their thin places half seen
+ * through, in layers with crisp edges (a band over the torn foot and along
+ * the tail at a half, a band over that at three quarters, a dying mass at
+ * a half), by the samples' coverage, so the depth stays right in every
+ * sample and nothing is blended or sorted.
+ *
+ * A lone gun's billow (her own from 12.43) rises over her side toward the
+ * lower yards, hangs there, and only then settles and draws out downwind
+ * (the owner's answer 1 of part 2c).
  *
  * A mass has a place and a size in the world (its length along its own
  * axis, its breadth across it, its height), so it is long from abeam of
@@ -82,6 +97,7 @@ in vec4 aSize;
 in vec4 aOffset;
 in vec4 aTimes;
 in vec4 aAxis;
+in vec4 aLift;
 uniform float uMinute;
 uniform vec2 uCarry;
 uniform float uTime;
@@ -90,7 +106,7 @@ out vec3 vP;
 flat out vec4 vA;
 flat out vec4 vB;
 flat out vec4 vC;
-flat out vec3 vD;
+flat out vec4 vD;
 void main() {
   float age = (uMinute - aBirth.w) * 60.0;
   float life = aShape.w;
@@ -124,13 +140,16 @@ void main() {
   }
   float jet = aMotion.z * (1.0 - exp(-age / aTimes.x));
   float grow = 1.0 - exp(-age / aTimes.y);
-  float rise = aMotion.w * (1.0 - exp(-age / aTimes.z));
-  // Its end: over the last third of its life it sinks and tears.
+  // It rises (a lone gun's billow over her side), hangs there, and only
+  // then settles, about the time aLift.y.
+  float rise = aMotion.w * (1.0 - exp(-age / aTimes.z)) -
+    aLift.x * smoothstep(0.3 * aLift.y, 1.7 * aLift.y, age);
+  // Its end: over the last third of its life it sinks a little and tears.
   float end = 1.0 - smoothstep(life * 0.66, life, age);
   float root = sqrt(age);
   float halfLen = aShape.x + (aShape.y - aShape.x) * grow + aShape.z * root;
   float halfH = (aSize.x + (aSize.y - aSize.x) * grow + 0.1 * aShape.z * root) *
-    mix(0.4, 1.0, end);
+    mix(0.7, 1.0, end);
   // Idle life: a slow swell of a few hundredths.
   halfH *= 1.0 + 0.02 * sin(uTime * 0.37 + aOffset.w);
   float halfC = max(halfLen * aSize.z, 0.05);
@@ -154,7 +173,7 @@ void main() {
   float cf = halfC * dot(F, X);
   float deep = sqrt(af * af + cf * cf);
   // The air carries its top on before its foot: the lean grows with age.
-  float lean = aAxis.z * (1.0 - exp(-age / 90.0)) * q;
+  float lean = 0.4 * aAxis.z * (1.0 - exp(-age / 90.0)) * q;
   float wide = seen * (1.0 + abs(lean));
   float s = position.x * wide;
   float y = position.y * 2.0 * halfH;
@@ -175,11 +194,12 @@ void main() {
   vec2 sunH = normalize(uSun.xz + vec2(1e-5, 0.0));
   float front = dot(F.xz, sunH);
   float toward = smoothstep(-0.7, 0.5, front);
-  // Clear of the water it is round beneath; lying on it, level.
-  float air = smoothstep(0.3, 1.6, c.y - halfH - 0.2);
-  vC = vec4(mix(0.16, 0.8, toward), dot(R.xz, sunH),
+  // Well clear of the water (a billow risen over her side) it is ragged
+  // beneath all round; low over it, its foot is lifted and torn.
+  float air = smoothstep(3.0, 6.0, c.y - halfH);
+  vC = vec4(mix(0.28, 0.85, toward), dot(R.xz, sunH),
     0.08 + 0.42 * fract(aOffset.w * 7.31), air);
-  vD = vec3(1.0 - end, 1.0 - toward, seen / (2.2 * halfH));
+  vD = vec4(1.0 - end, 1.0 - toward, seen / (2.2 * halfH), aLift.z);
 }
 `;
 
@@ -189,15 +209,46 @@ in vec3 vP;
 flat in vec4 vA;
 flat in vec4 vB;
 flat in vec4 vC;
-flat in vec3 vD;
+flat in vec4 vD;
+uniform float uThin;
 out vec4 outColour;
 
-// A row of billows along t: each a rounded head leaning on (its rise long,
-// its fall short), a crisp cusp between two.
-float bil(float t) {
-  float f = fract(t);
-  float u = f < 0.57 ? f / 0.57 : (1.0 - f) / 0.43;
-  return sqrt(u * (2.0 - u));
+float hash1(float n) {
+  n = fract(n * 0.1031);
+  n *= n + 33.33;
+  n *= n + n;
+  return fract(n);
+}
+
+// A coordinate along the mass whose unit cells differ in width some three
+// times over, from mass to mass by its seed.
+float warp(float u, float s) {
+  return u + 0.42 * sin(0.6 * u + s) + 0.18 * sin(1.43 * u + 2.7 * s);
+}
+
+// A row of billows along w, one a unit cell, none like the next (the owner's
+// remark of part 2c: rows of the same half-round arcs read as the sky's
+// clouds): each head its own height, the place of its crown and its form,
+// from round to peaked; a cusp between two. The head's height, 0 at the
+// cusps, at most 1; r, the cell's own draw.
+float heads(float w, float salt, out float r) {
+  float id = floor(w);
+  float f = w - id;
+  r = hash1(id * 7.13 + salt);
+  float a = 0.28 + 0.46 * hash1(id * 3.71 + salt + 19.1);
+  float e = mix(0.45, 0.7, hash1(id * 5.37 + salt + 41.3));
+  float x = f < a ? f / a : (1.0 - f) / (1.0 - a);
+  return pow(max(x * (2.0 - x), 0.0), e) * (0.25 + 0.75 * r);
+}
+
+// The same row, and where in its head a point stands: −1 at its left cusp,
+// 0 at its crown, 1 at its right cusp.
+float headsS(float w, float salt, out float r, out float side) {
+  float id = floor(w);
+  float f = w - id;
+  float a = 0.28 + 0.46 * hash1(id * 3.71 + salt + 19.1);
+  side = f < a ? f / a - 1.0 : (f - a) / (1.0 - a);
+  return heads(w, salt, r);
 }
 
 // A crisp step at t, a pixel wide, its width held to most: where a
@@ -224,24 +275,24 @@ void main() {
     return;
   }
   float jetK = step(1.5, kind) * step(kind, 2.5);
-  float highK = step(2.5, kind);
   float seed = vA.w;
   // Up the mass (0 its foot, 1 its top), along it (−1 its upwind end, 1
   // its downwind end; the top carried on by the lean) and across it.
   float yn = vP.y * vA.z;
   float ts = vP.x * vA.x - vB.x * yn;
-  float inside = 1.0 - ts * ts;
+  // Its two ends billow too, a few unequal lobes one over another (a plain
+  // rounded end reads as a pillow).
+  float re;
+  float lobe = heads(warp(2.6 * yn + 17.0, seed * 6.1), seed * 97.0, re);
+  float te = ts * (1.0 + 0.2 * (0.4 - lobe) * (1.0 - jetK));
+  float inside = 1.0 - te * te;
   if (inside <= 0.0) discard;
   float q = vA.y;
-  float xl = q < 0.0 ? -ts : ts;
+  float xl = q < 0.0 ? -te : te;
   // A billow is about as broad as the mass is high, from wherever it is
-  // seen: a long bank is a row of many.
-  float u = ts * vD.z;
-  // Its billows: unequal heads (the row is bent so no two are a size),
-  // and a smaller row on them.
-  float w1 = u + seed + 0.27 * sin(1.9 * u + seed * 1.7);
-  float b1 = bil(w1);
-  float heads = 0.78 * b1 + 0.22 * bil(2.3 * w1 + seed * 2.1);
+  // seen; but a mass that draws out downwind draws its billows out with
+  // it (a long one is not a row of many).
+  float u = ts * min(vD.z, 1.2 + 1.3 * fract(seed * 5.13)) * (1.0 + 0.35 * vC.w);
   // Its height along it: a low tail upwind rising to its head, which
   // falls steeply at the downwind end. A jet is a cone widening from the
   // muzzle to a round head.
@@ -249,71 +300,144 @@ void main() {
   float up = clamp((xl + 1.0) / (peak + 1.0), 0.0, 1.0);
   float down = (xl - peak) / (1.0 - peak);
   float along = xl < peak
-    ? pow(up, mix(0.42, 0.9, vB.y))
+    ? pow(up, mix(0.28, 0.6, vB.y))
     : sqrt(max(0.0, 1.0 - down * down));
   float nose = max(0.0, (xl - 0.45) / 0.55);
   float cone = mix(0.1, 1.0, pow(smoothstep(-1.0, 0.45, xl), 1.25)) *
     sqrt(max(0.0, 1.0 - nose * nose)) * smoothstep(-1.0, -0.96, xl);
   // Seen from its end it is a plain mound; from its side, its own form.
-  float body = mix(sqrt(inside), mix(along, cone, jetK), abs(q)) *
-    (0.52 + 0.48 * heads);
+  float env = mix(sqrt(inside), mix(along, cone, jetK), abs(q));
+  // Its billows: large heads of unequal breadth, height and form; on some
+  // stretches a row of small ones on them; the cusps between them now
+  // shallow, now deep, and here and there down nearly to the foot, where
+  // the mass parts.
+  float r1;
+  float w1 = warp(1.35 * u, seed) + seed * 3.1;
+  float sideB;
+  float big = headsS(w1, seed * 13.0, r1, sideB);
+  float r2;
+  float small = heads(warp(2.4 * u + 5.0, seed * 1.9), seed * 29.0, r2);
+  float some = smoothstep(0.45, 0.8, 0.5 + 0.5 * sin(0.9 * u + seed * 4.3));
+  float parts = smoothstep(0.74, 0.96, 0.5 + 0.5 * sin(0.41 * u + 5.7 * seed));
+  float notch = mix(0.55 + 0.17 * sin(0.33 * u + 2.1 * seed), 0.74, vC.w) *
+    (1.0 - 0.85 * parts * (1.0 - jetK));
+  float crown = min(1.0, big + 0.26 * small * some * min(1.0, 3.0 * big));
+  float body = env * (notch + (1.0 - notch) * crown);
   // Torn: the tail, and the whole of it at its life's end, parts into
-  // wisps at the cusps of a third row.
-  float rag = bil(1.7 * u + seed * 3.3);
-  float torn = vB.y * 0.3 * (1.0 - smoothstep(-1.0, peak, xl)) * (1.0 - jetK) + vD.x * 0.85;
+  // wisps at the cusps of a row of narrow teeth.
+  float r3;
+  float rag = heads(warp(3.2 * u + 11.0, seed * 2.7), seed * 47.0, r3);
+  float torn = vB.y * 0.35 * (1.0 - smoothstep(-1.0, peak, xl)) * (1.0 - jetK) + vD.x * 0.85;
   // (And nothing thinner than a few hundredths of its height: a tail ends
   // in a point, never in a hair.)
   body -= torn * (1.0 - rag) + 0.04 * (1.0 - jetK);
-  float lump = bil(2.1 * w1 + seed * 5.3 + 0.37);
-  // A mass on the water has a level foot; one that hangs higher a lumpy
-  // underside; a jet is round about the gun's line.
+  // Its foot: never a level line on the water (the owner's remark: ice lies
+  // so). Low over the water it is lifted and ragged: arches through which
+  // the water and the hulls show, tongues hanging between them. Risen clear
+  // of the water, it is ragged beneath all round; a jet is round about the
+  // gun's line.
   float inAir = max(jetK, vC.w);
+  float rf;
+  float arch = heads(warp(0.95 * u + 2.0, seed * 2.3), seed * 37.0, rf);
+  float lift = 0.1 + 0.22 * fract(seed * 3.71);
+  float r4;
+  float lump = heads(warp(1.8 * u + 7.0, seed * 3.3), seed * 53.0, r4);
+  // Beneath, a risen mass has a ragged line of its own, not its top's
+  // mirror (a level or a mirrored underside reads as a cloud).
+  float rb;
+  float under = heads(warp(1.5 * u + 13.0, seed * 3.9), seed * 83.0, rb);
+  float below = env * (0.3 + 0.7 * min(1.0, under + 0.3 * lump)) -
+    0.6 * torn * (1.0 - rag);
   float top = mix(body, 0.5 + 0.5 * body, inAir);
-  float bot = mix(highK * body * (0.14 + 0.2 * lump),
-    0.5 - 0.5 * body * mix(0.72 + 0.28 * lump, 1.0, jetK), inAir);
+  float bot = mix(lift * (0.15 + 1.5 * arch * (0.4 + 0.6 * rf)),
+    0.5 - 0.5 * mix(below, body, jetK), inAir);
   float d = max(yn - top, bot - yn);
   float px = fwidth(yn);
   float cover = clamp(0.5 - d / clamp(fwidth(d), 1e-5, 4.0 * px), 0.0, 1.0);
   if (cover <= 0.0) discard;
   // The tones, flat, their edges crisp. Two rolls of smoke, one before the
   // other: the nearer one lower, its own crest catching the sun; over the
-  // crest a crease of half tone under the far roll's heads; the foot in
-  // shade. The lit caps are deeper on each billow's sunward flank.
+  // crest a half tone under the far roll's heads; the foot in shade. The
+  // lit caps are deeper on each billow's sunward flank.
   float lit = vC.x;
   float thick = max(top - bot, 1e-3);
-  float bs = bil(w1 + 0.16 * vC.y);
-  float roll = bil(1.25 * w1 + seed * 4.1 + 0.5);
-  float fold = mix(bot + thick * (0.42 + 0.18 * roll),
-    0.5 + body * (0.3 * roll - 0.2), inAir);
-  float inFar = (yn - fold) / max(top - fold, 1e-3);
-  float inNear = (yn - bot) / max(fold - bot, 1e-3);
-  float crease = 1.0 - lit * (0.58 + 0.27 * bs);
-  float toneFar = 1.0 + cut(crease, inFar, 3.0 * px / max(top - fold, 1e-3));
+  // The tones' lines are drawn on the mass's smooth levels, each broken by
+  // a row of its own, not laid parallel to its outline (crescents under
+  // every head read as petals and as the crests of waves).
+  float refTop = mix(env, 0.5 + 0.5 * env, inAir);
+  // (Risen clear of the water, its shade follows its own ragged underside:
+  // a level grey base is a cloud's.)
+  float refBot = mix(lift * 0.6, bot, inAir);
+  float refH = max(refTop - refBot, 1e-3);
+  float rs;
+  float bs = heads(warp(1.1 * u + 21.0, seed * 7.7) + 0.12 * vC.y, seed * 89.0, rs);
+  float r5;
+  float sideR;
+  float roll = headsS(warp(1.2 * u + 3.3, seed * 4.1), seed * 61.0, r5, sideR);
+  float fold = refBot + mix(refH * (0.3 + 0.32 * roll), thick * (0.16 + 0.2 * roll), inAir);
+  float inNear = (yn - refBot) / max(fold - refBot, 1e-3);
+  // The sun's white on each head: on its crown, and down the flank that
+  // is turned to the sun, deeper the more the eye has the sun behind it;
+  // the flank turned away, and what lies under the heads, grey. (A band of
+  // white along the whole top read as snow on grey hills.)
+  float spanF = max(top - fold, 1e-3);
+  float depthF = (top - yn) / spanF;
+  float litF = sideB * vC.y * 0.8 + lit * 0.95 - depthF * 1.5 + 0.2 * (bs - 0.4);
+  float toneFar = 1.0 + cut(0.0, litF, 4.5 * px / spanF);
   // The nearer roll: its foot in shade, its flank a half tone, its crest
   // in the sun (against the sun the shade climbs it).
-  float shadeTop = mix(0.85, 0.56, lit) + 0.2 * bs;
-  float halfTop = mix(1.2, 0.62, lit) + 0.2 * lump;
-  float mostNear = 3.0 * px / max(fold - bot, 1e-3);
-  float toneNear = cut(shadeTop, inNear, mostNear) + cut(halfTop, inNear, mostNear);
+  float shadeTop = mix(0.85, 0.5, lit) + 0.25 * bs;
+  float halfTop = mix(1.25, 0.72, lit) + 0.25 * lump;
+  float mostNear = 3.0 * px / max(fold - refBot, 1e-3);
+  // Its crest's light, as the far roll's, on the sunward flank of its own
+  // heads.
+  float depthN = (fold - yn) / max(fold - refBot, 1e-3);
+  float litN = sideR * vC.y * 0.7 + lit * 0.7 - depthN * 2.2 + 0.25 * (lump - 0.5);
+  float toneNear = cut(shadeTop, inNear, mostNear) +
+    max(cut(halfTop, inNear, mostNear), cut(0.0, litN, 4.5 * px / max(fold - refBot, 1e-3)));
   float tone = mix(toneNear, toneFar, cut(fold, yn, 3.0 * px));
   // Depth 1: in the light or out of it.
   tone = mix(2.0 * step(1.0, tone), tone, rich);
+  // Its colours (the owner's remark of part 2c, by the research): the top
+  // in the sun white, within it and beneath a grey; no cream and no brown.
+  // A cloud of the sky has a blue-grey shade; the smoke's is grey.
   float dense = vB.z;
-  vec3 light = mix(vec3(0.975, 0.935, 0.84), vec3(0.92, 0.865, 0.76), dense);
-  vec3 halfTone = mix(vec3(0.82, 0.765, 0.68), vec3(0.67, 0.61, 0.53), dense);
-  vec3 shade = mix(vec3(0.64, 0.585, 0.52), vec3(0.44, 0.40, 0.35), dense);
+  vec3 light = mix(vec3(0.975, 0.972, 0.962), vec3(0.945, 0.94, 0.93), dense);
+  vec3 halfTone = mix(vec3(0.835, 0.835, 0.828), vec3(0.72, 0.72, 0.713), dense);
+  vec3 shade = mix(vec3(0.68, 0.68, 0.674), vec3(0.53, 0.53, 0.526), dense);
   // Far off against the sun the light comes through it: its shade a pale
-  // grey, never the brown of a shore. Near, it keeps its own grey-brown.
+  // grey.
   float through = vD.y * (1.0 - 0.6 * dense) * smoothstep(250.0, 1100.0, vP.z);
-  halfTone = mix(halfTone, vec3(0.84, 0.82, 0.78), through);
-  shade = mix(shade, vec3(0.73, 0.71, 0.68), through);
+  halfTone = mix(halfTone, vec3(0.85, 0.85, 0.845), through);
+  shade = mix(shade, vec3(0.75, 0.75, 0.745), through);
   vec3 c = mix(shade, halfTone, clamp(tone, 0.0, 1.0));
   c = mix(c, light, clamp(tone - 1.0, 0.0, 1.0));
-  outColour = vec4(toSrgb(aerial(toLinear(c), vP.z)), cover);
+  // Variant b: its thin places half seen through, in layers with crisp
+  // edges: a band over its ragged foot and along its torn tail through
+  // which what stands behind shows at half, a band over that at three
+  // quarters, and the whole of it at half before it tears at its life's
+  // end. By the samples' coverage: no blending, nothing to sort, the depth
+  // right in every sample (a mast behind a thin place is muted, a mast
+  // before it is not).
+  float tb = uThin * vD.w * (1.0 - jetK);
+  float above = (yn - bot) / thick;
+  float r6;
+  float veil = heads(warp(1.6 * u + 9.0, seed * 5.1), seed * 71.0, r6);
+  float tail = 1.0 - smoothstep(-1.0, peak, xl);
+  float band1 = 0.14 + 0.24 * veil + 0.35 * tail * (1.0 - inAir);
+  float band2 = band1 + 0.14 + 0.12 * r6;
+  float most = 3.0 * px / thick;
+  float alpha = 1.0 - tb * (0.25 * (1.0 - cut(band2, above, most)) +
+    0.25 * (1.0 - cut(band1, above, most)));
+  alpha = min(alpha, 1.0 - tb * 0.5 * step(0.3, vD.x));
+  outColour = vec4(toSrgb(aerial(toLinear(c), vP.z)), cover * alpha);
 }
 `;
 
 const DRIFT = bearingDir(SMOKE_TOWARD);
+
+/** The smoke's two variants for the owner's choice (A2 part 2d): `?smoke=a`, `?smoke=b`. */
+export type SmokeStyle = "a" | "b";
 
 /** The card: a grid across and up, x −1 to 1, y 0 to 1. */
 function card(): { positions: Float32Array; index: Uint16Array } {
@@ -352,7 +476,11 @@ export class NoonSmoke implements FireLayer {
   private readonly place: [number, number] = [0, 0];
   private minute = 0;
 
-  constructor(readonly context: FireContext) {
+  constructor(
+    readonly context: FireContext,
+    /** "a": flat opaque masses; "b": their thin places half seen through (part 2d). */
+    readonly style: SmokeStyle = "a",
+  ) {
     const plan = buildSmokePlan();
     this.plan = plan;
     const g = new InstancedBufferGeometry();
@@ -368,6 +496,7 @@ export class NoonSmoke implements FireLayer {
       "aOffset",
       "aTimes",
       "aAxis",
+      "aLift",
     ];
     names.forEach((name, i) => {
       g.setAttribute(name, new InterleavedBufferAttribute(buffer, 4, i * 4));
@@ -380,6 +509,7 @@ export class NoonSmoke implements FireLayer {
         ...context.painting.uniforms,
         uMinute: { value: 0 },
         uCarry: { value: new Vector2() },
+        uThin: { value: style === "b" ? 1 : 0 },
       },
       vertexShader: VERT,
       fragmentShader: FRAG,

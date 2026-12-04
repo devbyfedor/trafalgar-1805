@@ -16,6 +16,8 @@
 // whole-frame time).
 // ROUGH=1 times 120 frames of each shot on the GPU and on the main thread
 // with the chart's bench (rough: by day, never a measurement that counts).
+// ADD="&smoke=b" is added to every address (the smoke's variants of A2
+// part 2d).
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
@@ -123,7 +125,7 @@ try {
       if (m.type() === "error") errors.push(m.text());
     });
     for (const name of names) {
-      const query = set[name];
+      const query = set[name] + (process.env.ADD ?? "");
       const held = /(^|&)time=/.test(query) ? "" : "&time=12";
       const url = `${base}/lab/expects/?${query}${held}${panel}`;
       errors.length = 0;

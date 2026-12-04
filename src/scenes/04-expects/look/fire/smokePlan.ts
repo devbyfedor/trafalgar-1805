@@ -27,20 +27,24 @@ import {
  * which the shader adds as one shift a frame.
  *
  * What a shot leaves (history-notes, "Smoke, fire and the sea at noon";
- * smoke-light S7 to S22; the owner's remarks 1 and 4 of part 2c):
+ * smoke-light S7 to S22; the owner's remarks 1 and 4 of part 2c, his
+ * answers 1 and 2 and his remark on the smoke of part 2d):
  *
  * - a gun: a jet, a cone along the gun's line that is at its length (some
  *   seven to eleven metres) in half a second and is gone in a few; the
  *   flash at its root, a short tongue of flame a metre or two long, a
  *   quarter of a second; and the billow the jet leaves at its end, larger
- *   than the port within two or three seconds, which hangs and drifts;
+ *   than the port within two or three seconds; a lone gun's rises over her
+ *   side toward the lower yards, hangs, and only then settles and draws
+ *   out downwind;
  * - a broadside: the guns' jets in a ripple along the side from one end,
- *   and the bank they merge into: a few large, unequal masses along the
- *   side that roll out from it over the water and lie low on it (in airs
- *   so light the smoke does not rise: its top stays about the height of
- *   the hull), lengthening along the air's way into long banks, with a
- *   mass or two hanging higher, toward the lower yards. The bank of a line
- *   is the sum of its ships' banks: it builds by itself.
+ *   and the bank they merge into: a few large masses of sizes drawn at
+ *   random along the side, which roll out from it and stand about the hull
+ *   up to the lower yards or the gaffs, the upper masts and the flags clear
+ *   above them, their feet lifted off the water by one to five metres,
+ *   lengthening along the air's way, east, over the allied hulls and on,
+ *   and coming down a little over the minutes. The bank of a line is the
+ *   sum of its ships' banks: it builds by itself.
  *
  * The detail is chosen by the firing ship's distance from the Victory (the
  * frames' eyes stand within some 200 m of her): near, every gun's jet,
@@ -51,12 +55,14 @@ import {
  *
  * The end's frame (the owner's answer 2 of part 2c): the smoke that will
  * lie about the Victory's bow and the gap astern of the Bucentaure at
- * 12.55 is kept low and thin, so that her bow under the Bucentaure's stern
- * and the gap read (`lowAtTheEnd`).
+ * 12.55 is kept low and thin, as in part 2c, so that her bow under the
+ * Bucentaure's stern and the gap read (`lowAtTheEnd`); what will stand
+ * beyond the gap, behind the Bucentaure and on along the line, is taller
+ * and has fewer thin places (`wallAtTheEnd`).
  */
 
-/** Floats a mass: seven vec4s (`Smoke.ts` reads them in this order). */
-export const MASS_FLOATS = 28;
+/** Floats a mass: eight vec4s (`Smoke.ts` reads them in this order). */
+export const MASS_FLOATS = 32;
 
 /** A mass's kind (the fourth float of its sixth vec4). */
 export const MASS = 0;
@@ -70,8 +76,14 @@ const NEAR = 500;
 /** Below this, every other gun's; beyond, the bank alone, m. */
 const MID = 1400;
 
-/** The sizes along a bank, by turns: a few large masses among smaller ones, never a row of equals. */
-const SIZES = [1.7, 0.6, 1.15, 0.45, 1.45, 0.8, 0.5, 1.0];
+/**
+ * A bank mass's size by a draw: most middling, a few small, one in four or
+ * so large (part 2d: a fixed turn of sizes gave the far banks rows of the
+ * same ridges).
+ */
+function sizeOf(r: number): number {
+  return 0.45 + 1.35 * r ** 1.6;
+}
 
 /** A gun port of one side (starboard), ship space: x from the aft perpendicular, y up, z out. */
 interface Port {
@@ -181,6 +193,15 @@ interface Mass {
   axis: readonly [number, number];
   lean: number;
   tail: number;
+  /**
+   * How far it settles after it has risen (m), and the middle of its
+   * settling (s): her guns' billows rise over her side, hang, and only then
+   * come down (the owner's answer 1 of part 2c). 0 for none.
+   */
+  settle?: number;
+  tSettle?: number;
+  /** Its share of thin places, 0 to 1 (`?smoke=b` alone draws them thin). */
+  thin?: number;
 }
 
 /** The plan: the masses, sorted by their birth, and their births alone for a quick search. */
@@ -231,6 +252,22 @@ export function buildSmokePlan(): SmokePlan {
     const u = Math.min(1, out / END_BOX.edge);
     return 1 - u * u * (3 - 2 * u);
   };
+  /**
+   * How far a mass that rests at (x, z) of the plan's own ground stands, at
+   * 12.55, beyond the gap: ahead of her bow past the box, behind the
+   * Bucentaure and on along the line (the owner's answer 2 of part 2c: the
+   * wall there denser and taller). 0 short of it, 1 well beyond.
+   */
+  const wallAtTheEnd = (x: number, z: number): number => {
+    const wx = x + endX;
+    const wz = z + endZ;
+    const fore = wx * endAhead[0] + wz * endAhead[2];
+    const u = Math.min(
+      1,
+      Math.max(0, (fore - END_BOX.fore - END_BOX.edge) / 50),
+    );
+    return u * u * (3 - 2 * u);
+  };
 
   for (const shot of SHOTS) {
     const ship = placed(shot.ship, shot.minute);
@@ -267,8 +304,8 @@ export function buildSmokePlan(): SmokePlan {
     const cloudLife = single
       ? 200 + rng() * 130
       : range < NEAR
-        ? 900 + rng() * 600
-        : 1300 + rng() * 1000;
+        ? 1200 + rng() * 600
+        : 1800 + rng() * 1000;
 
     // Where the air has the shot's minute: the constant part of `carried`.
     victoryPlaceAt(shot.minute, place);
@@ -284,25 +321,38 @@ export function buildSmokePlan(): SmokePlan {
       return [DRIFT[0] * c - DRIFT[2] * s, DRIFT[0] * s + DRIFT[2] * c];
     };
 
-    const push = (m: Mass) => {
+    const push = (m: Mass, box?: { h: number; offY: number }) => {
       let { h0, h, len, rise, y } = m;
+      let offY = m.off[1];
+      let thin = m.thin ?? 1;
       const bank = m.kind === MASS || m.kind === HIGH;
       if (bank && m.life > 120 && m.minute + m.life / 60 > END - 2) {
+        const atX = m.x + baseX + m.dir[0] * m.jet + m.off[0];
+        const atZ = m.z + baseZ + m.dir[1] * m.jet + m.off[2];
         // The end's frame: what will lie about her bow and the gap is kept
-        // low and thin (about half of it left out, the rest some four
-        // tenths as high and on the water).
-        const low = lowAtTheEnd(
-          m.x + baseX + m.dir[0] * m.jet + m.off[0],
-          m.z + baseZ + m.dir[1] * m.jet + m.off[2],
-        );
+        // low and thin as in part 2c (about half of it left out, the rest
+        // some three tenths of part 2c's height and on the water).
+        const low = lowAtTheEnd(atX, atZ);
         if (low > 0) {
           if (rng() < (m.kind === HIGH ? 1 : 0.6) * low) return;
-          const k = 1 - 0.72 * low;
-          h *= k;
-          h0 *= k;
+          const k = 0.28;
+          const hb = box?.h ?? h;
+          h += (hb * k - h) * low;
+          h0 *= 1 - 0.72 * low;
+          offY += ((box?.offY ?? offY) - offY) * low;
           len *= 1 - 0.2 * low;
           rise *= 1 - low;
           y = y + (Math.min(y, 2.5) - y) * low;
+        }
+        // Beyond the gap, behind the Bucentaure and on along the line: the
+        // wall taller and denser.
+        const wall = low > 0 ? 0 : wallAtTheEnd(atX, atZ);
+        if (wall > 0) {
+          const k = 1 + 0.3 * wall;
+          offY += h * (k - 1);
+          h *= k;
+          len *= 1 + 0.15 * wall;
+          thin *= 1 - 0.7 * wall;
         }
       }
       rows.push([
@@ -323,7 +373,7 @@ export function buildSmokePlan(): SmokePlan {
         m.cross,
         m.floor,
         m.off[0],
-        m.off[1],
+        offY,
         m.off[2],
         rng() * 6.283,
         m.tJet,
@@ -334,6 +384,10 @@ export function buildSmokePlan(): SmokePlan {
         m.axis[1],
         m.lean,
         m.tail,
+        m.settle ?? 0,
+        m.tSettle ?? 1e4,
+        thin,
+        rng(),
       ]);
     };
 
@@ -442,17 +496,30 @@ export function buildSmokePlan(): SmokePlan {
         });
       }
       // The billow at the jet's end: larger than the port in two or three
-      // seconds; a lone gun's hangs for minutes, a broadside's goes into
+      // seconds. A lone gun's rises over her side, past the hammock
+      // nettings, toward the lower yards, and only then settles and draws
+      // out downwind (the owner's answer 1 of part 2c: from our side her
+      // larboard guns' smoke is seen over her deck); a broadside's goes into
       // the bank. A far lone gun's is larger, to be seen at all.
       const billows = single ? 2 : lod === 0 && n % 3 === 0 ? 1 : 0;
       for (let k = 0; k < billows; k++) {
         const big =
           (single ? (lod === 0 ? 1 : 1.7) : 0.7 + 1.1 * rng() * rng()) *
           far *
-          (1 - 0.3 * k);
-        // A higher deck's gun leaves a taller mass: its smoke has farther
-        // to settle.
-        const h = (1.9 + rng() * 0.8) * big * (0.8 + 0.12 * p.y);
+          (1 - 0.3 * k) *
+          (0.75 + 0.5 * rng());
+        const h = single
+          ? (3.6 + rng() * 1.8) * big
+          : (1.9 + rng() * 0.8) * big * (0.8 + 0.12 * p.y);
+        // Where its middle stands once it has risen: a lone gun's some 13
+        // to 18 m up (her lower yards stand some 20 m over the water), the
+        // second billow lower; a broadside's a little over its port.
+        const up = single
+          ? 14 + rng() * 5 - 4 * k
+          : p.y + h * (0.5 + 0.6 * rng());
+        const rise = Math.max(0, up - p.y);
+        // And where it comes down to, lifted off the water by a few metres.
+        const rest = h + 1.2 + rng() * 2.5;
         push({
           x: mx,
           y: p.y,
@@ -460,12 +527,10 @@ export function buildSmokePlan(): SmokePlan {
           minute: minute + (0.12 + 0.5 * k) / 60,
           dir,
           jet: reach * (0.9 - 0.3 * k) * (0.85 + rng() * 0.2),
-          // In so light an air it does not rise: it sinks onto the water in
-          // half a minute and lies there.
-          rise: -Math.max(0, p.y - h * (0.8 + rng() * 0.3)),
+          rise,
           len0: 0.3,
-          len: h * (1.6 + rng() * 0.6),
-          stretch: single ? 0.4 : 0.14,
+          len: h * (1.3 + rng() * 0.9),
+          stretch: single ? 0.45 : 0.14,
           life: single ? cloudLife * (0.9 + rng() * 0.2) : 45 + rng() * 45,
           h0: 0.3,
           h,
@@ -474,20 +539,23 @@ export function buildSmokePlan(): SmokePlan {
           off: [(rng() - 0.5) * 1.2, (rng() - 0.3) * 0.8, (rng() - 0.5) * 1.2],
           tJet: 0.45 + 0.25 * k,
           tGrow: 1.5 + rng() * 0.8 + 0.8 * k,
-          tRise: 14 + rng() * 10,
+          tRise: single ? 3.5 + rng() * 2.5 : 6 + rng() * 4,
           kind: MASS,
           axis: windAxis(),
           lean: 0.08 + rng() * 0.15,
           tail: 0.05 + rng() * 0.2,
+          settle: single ? Math.max(0, up - rest) : 0,
+          // (Its settling's middle, s: it starts some half a minute on.)
+          tSettle: 70 + rng() * 50,
         });
       }
     });
     if (single) continue;
 
     // The bank the guns' smoke merges into: a few unequal masses along the
-    // fired span that roll out over the water and lie low on it, and a
-    // mass or two hanging higher. Beyond 500 m fewer and larger; beyond
-    // 1400 m two or three great ones.
+    // fired span that roll out over the water and stand up to the lower
+    // yards. Beyond 500 m fewer and larger; beyond 1400 m two or three great
+    // ones.
     const fx = guns.map((g) => g.port.x);
     const a = Math.min(...fx) - 1.5;
     const b = Math.max(...fx) + 1.5;
@@ -502,7 +570,8 @@ export function buildSmokePlan(): SmokePlan {
             : 2;
     const meanY = guns.reduce((s, g) => s + g.port.y, 0) / guns.length;
     const half = Math.max(...ports.map((p) => p.z)) * 0.95;
-    const turn = Math.floor(rng() * SIZES.length);
+    // One of a bank's masses at least is a large one.
+    const largest = Math.floor(rng() * count);
     const scale = lod === 0 ? 1 : lod === 1 ? 2.4 : 3.8;
     const stretch = lod === 0 ? 0.2 : lod === 1 ? 0.3 : 0.45;
     for (let k = 0; k < count; k++) {
@@ -520,38 +589,55 @@ export function buildSmokePlan(): SmokePlan {
       }
       const [wx, wz] = toWorld(x, side * half);
       const minute = shot.minute + (delay + 0.6 + rng() * 0.8) / 60;
-      const f = SIZES[(k + turn) % SIZES.length] * (0.85 + rng() * 0.3);
+      const f = Math.max(sizeOf(rng()), k === largest ? 1.35 : 0);
       const life = cloudLife * (0.85 + rng() * 0.3);
       // A broadside's smoke shoots well out toward her target before it
       // stops and hangs, then the air brings it back over her hull.
       const thrown = (8 + rng() * 14) * (0.6 + 0.4 * f);
-      const h = 4.5 * f ** 0.6 * scale ** 0.75;
-      push({
-        x: wx,
-        y: meanY,
-        z: wz,
-        minute,
-        dir: out,
-        jet: thrown,
-        rise: 0,
-        len0: 0.4,
-        len: 8 * f * scale ** 0.8,
-        stretch,
-        life,
-        h0: 0.3,
-        h,
-        cross: 0.5,
-        floor: Math.max(0.1, 0.4 - 0.014 * thrown),
-        // It settles onto the water as it rolls out.
-        off: [(rng() - 0.5) * 3, h - meanY, (rng() - 0.5) * 3],
-        tJet: 2.4,
-        tGrow: 5 + rng() * 3,
-        tRise: 100,
-        kind: MASS,
-        axis: windAxis(),
-        lean: 0.08 + rng() * 0.2,
-        tail: 0.35 + rng() * 0.55,
-      });
+      // It stands about the hull up to the lower yards or the gaffs, the
+      // upper masts and the flags clear above it (history-notes, "Smoke,
+      // fire and the sea at noon"; the owner's remark of part 2c: it stood
+      // as a strip at the water), its foot lifted off the water by one to five
+      // metres, ragged, the water and the hulls seen in its breaks.
+      const h =
+        (lod === 0 ? 5.5 + 3 * rng() : 6.5 + 3.5 * rng()) *
+        f ** 0.45 *
+        scale ** 0.55;
+      const lift = 1.2 + rng() * 4.3;
+      // Part 2c's height, for the end's gap, which stays as it was.
+      const hBox = 4.5 * f ** 0.6 * scale ** 0.75;
+      push(
+        {
+          x: wx,
+          y: meanY,
+          z: wz,
+          minute,
+          dir: out,
+          jet: thrown,
+          rise: 0,
+          len0: 0.4,
+          len: (6 + 4 * rng()) * f * scale ** 0.8,
+          stretch,
+          life,
+          h0: 0.3,
+          h,
+          cross: 0.5,
+          floor: Math.max(0.1, 0.4 - 0.014 * thrown),
+          // It rolls out and up as it grows.
+          off: [(rng() - 0.5) * 3, h + lift - meanY, (rng() - 0.5) * 3],
+          tJet: 2.4,
+          tGrow: 5 + rng() * 3,
+          tRise: 100,
+          kind: MASS,
+          axis: windAxis(),
+          lean: 0.08 + rng() * 0.2,
+          tail: 0.35 + rng() * 0.55,
+          // Over the minutes it comes down a little as it draws out east.
+          settle: h * (0.12 + 0.12 * rng()),
+          tSettle: 300 + rng() * 200,
+        },
+        { h: hBox, offY: hBox - meanY },
+      );
     }
   }
 

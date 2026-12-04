@@ -40,7 +40,9 @@ import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
  * shadows out; `?maps=` at most this many sun's maps (the Victory's
  * first), to weigh their cost. The fire (A2 part 2b): `?at=` takes seconds
  * too ("12.42.30"); `?smoke=off`, `?splashes=off`, `?damage=off` leave
- * a part of it out (to see it alone, or to weigh its cost); `?play=`
+ * a part of it out (to see it alone, or to weigh its cost); `?smoke=a`
+ * (the default) and `?smoke=b` are the smoke's two variants of part 2d
+ * (b: its thin places half seen through); `?play=`
  * fleet seconds a second: the fire's minute runs on from `?at=` for
  * `?span=` fleet seconds (60 unless told) and back again, the ships held
  * where they stand at `?at=` (the story's scroll is A3's; this shows that
@@ -386,6 +388,7 @@ export function ExpectsLab() {
         shadows: q.get("shadows") !== "off",
         maps: num(q, "maps"),
         smoke: q.get("smoke") !== "off",
+        smokeStyle: q.get("smoke") === "b" ? "b" : "a",
         splashes: q.get("splashes") !== "off",
         damage: q.get("damage") !== "off",
       });

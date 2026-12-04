@@ -385,9 +385,13 @@ void main() {
   // Depth 2: the swell's sunlit backs and shaded faces, a step each way,
   // in long stripes along the crests. They are the low eye's: from a
   // height they would lie as straight-edged wedges, and are left out.
+  // Nor where the eye looks along the crests (from abeam of her at noon):
+  // a stripe's edge then runs straight at the eye, a seam across the bands.
   float tilt = -cos(cA) * clamp(dot(runA, sunward) * 4.0, -1.0, 1.0);
   float lit = edge(0.4, tilt) + edge(-0.4, tilt) - 1.0;
-  c *= 1.0 + rich * 0.085 * lit * seenA * (1.0 - high);
+  float endOn = smoothstep(0.6, 0.85,
+    abs(dot(vec2(-runA.y, runA.x), normalize(V.xz))));
+  c *= 1.0 + rich * 0.085 * lit * seenA * (1.0 - high) * (1.0 - endOn);
 
   // The crests' lines: the swell's long backs only.
   vec2 lA = crestLines(cA, hA, runA, ${f(A.amp)}, 6.0, ${f(A.k / 3.1)},

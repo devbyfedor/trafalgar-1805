@@ -1,5 +1,6 @@
 import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import { FRENCH_FORENOON } from "@/scenes/03-fleets/look/french";
+import { ROSTER } from "@/scenes/03-fleets/look/roster";
 import type { FlagShow, Moment } from "@/scenes/03-fleets/look/types";
 import type { BuildOptions } from "./builders";
 import type { ShipAt } from "./chrono";
@@ -37,6 +38,16 @@ import type { Hoist, ShipState } from "./victory";
  *   colours as scene 3's last frame (the White Ensign at the peak, a jack
  *   on the fore topgallant stay); her lids shut to the end of the scene.
  */
+
+/** Her nation by the roster (a hull taken from another nation sails as her captors' ships do). */
+function nationOf(id: string): "british" | "french" | "spanish" {
+  const r = ROSTER[id];
+  if (r?.nation) return r.nation;
+  const drawing = r?.drawing ?? "";
+  if (drawing.startsWith("british")) return "british";
+  if (drawing.startsWith("french")) return "french";
+  return "spanish";
+}
 
 /** Minutes after 11.40 of a fleet time "h.mm". */
 const at = (hhmm: number): number => {
@@ -123,7 +134,11 @@ function alliedState(s: ShipAt, minute: number, base: Moment): ShipState {
   const coloursUp = minute >= plan.colours;
   const flags: FlagShow[] = [];
   const hoists: Hoist[] = [];
-  if (coloursUp) {
+  // A Spanish ship's colours (the red-yellow-red war ensign, the flag
+  // officers' square flags of the ordinance of 1802) have no design among
+  // scene 3's flags yet: she flies none until `rig/flags.ts` has them.
+  const french = nationOf(s.id) === "french";
+  if (coloursUp && french) {
     flags.push({
       design: "french-ensign",
       at: { kind: "gaffPeak" },
@@ -132,8 +147,8 @@ function alliedState(s: ShipAt, minute: number, base: Moment): ShipState {
     if (plan.admiral) flags.push(plan.admiral);
     hoists.push({ mast: "main", flags: ["pendant-french"] });
   }
-  // A French hull's sails by the hour; a Spanish one keeps her fleet's
-  // (none is built near in scene 4: their drawings are not built).
+  // A French ship's sails by the hour; a Spanish one keeps her fleet's
+  // own lying to (scene 3's: the main topsail aback).
   const moment = base.id.startsWith("french")
     ? sails
     : { ...base, windTo: WIND_TO };
@@ -231,7 +246,11 @@ export function nearBuildOptions(
   // The Victory from her: her bearing from the Victory turned about.
   const rel = ((s.bearing + 180 - s.heading) * Math.PI) / 180;
   return {
-    name: NAMES[s.id] ?? s.id.replace(/-/g, " ").toUpperCase(),
+    // The Spanish ships carried no name on the counter: the band is plain.
+    name:
+      nationOf(s.id) === "spanish"
+        ? ""
+        : (NAMES[s.id] ?? s.id.replace(/-/g, " ").toUpperCase()),
     figure: british ? { kind: "figure" } : undefined,
     openSide: british ? undefined : Math.sin(rel) >= 0 ? 1 : -1,
     detail:

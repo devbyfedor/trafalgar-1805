@@ -261,9 +261,10 @@ function knee(k: Kit): void {
  */
 /**
  * The figurehead by its kind: the Victory's crowned arms held by two
- * cupids (her type's own: scene 3's british three-decker is hers), or one
- * draped figure (scene 3's default, the French ships' and the other British
- * three-deckers'), or none.
+ * cupids (her type's own: scene 3's british three-decker is hers); one
+ * draped figure (scene 3's default: the French ships' and the other British
+ * three-deckers'); a crowned rampant lion, gilt (the Spanish ships'); a
+ * group of three draped figures (the Trinidad's Holy Trinity); or none.
  */
 function figurehead(k: Kit): void {
   const kind =
@@ -271,42 +272,116 @@ function figurehead(k: Kit): void {
     k.type.figure?.kind ??
     (k.type.id === "british-three-decker" ? "arms" : "figure");
   if (kind === "none") return;
-  if (kind === "arms") arms(k);
-  else draped(k);
+  if (kind === "arms") {
+    arms(k);
+    return;
+  }
+  const head = k.spec.details.head;
+  const [fx, fy] = figBase(k);
+  const H =
+    Math.max(1.6, head.figureheadTop - head.figureheadBase) *
+    (k.type.figure?.scale ?? 1);
+  const foot: V3 = [fx + 0.2, fy, 0];
+  const colour = k.type.paint.figurehead;
+  if (kind === "lion") carved(k, LION, foot, H, H * 0.2, colour, false);
+  else if (kind === "group") {
+    // The two at the sides a little lower and behind, the middle one taller.
+    for (const z of [-1, 1])
+      carved(
+        k,
+        DRAPED,
+        add(foot, [-0.25, 0, z * H * 0.17]),
+        H * 0.84,
+        H * 0.13,
+        colour,
+        false,
+      );
+    carved(k, DRAPED, foot, H, H * 0.15, colour, true);
+  } else carved(k, DRAPED, foot, H, H * 0.17, colour, true);
+  scroll(k, fx, fy);
 }
 
-/** Scene 3's draped figure (`03-fleets/look/figure.ts`, DRAPED), by height share t: forward and aft of its axis, and half its breadth, in half-widths. */
-const DRAPED_FRONT: readonly P2[] = [
-  [0, 0.8],
-  [0.15, 0.95],
-  [0.35, 0.82],
-  [0.5, 0.76],
-  [0.6, 1.08],
-  [0.68, 1.02],
-  [0.75, 0.9],
-  [0.8, 0.66],
-  [0.86, 0.46],
-];
-const DRAPED_BACK: readonly P2[] = [
-  [0, -1.02],
-  [0.12, -1.12],
-  [0.32, -0.95],
-  [0.52, -0.72],
-  [0.66, -0.78],
-  [0.75, -0.82],
-  [0.8, -0.6],
-  [0.86, -0.42],
-];
-const DRAPED_SYM: readonly P2[] = [
-  [0, 0.92],
-  [0.1, 1],
-  [0.32, 0.9],
-  [0.52, 0.74],
-  [0.66, 0.84],
-  [0.75, 0.92],
-  [0.8, 0.64],
-  [0.86, 0.42],
-];
+/**
+ * A carved figure's outline (scene 3's, `03-fleets/look/figure.ts`), by
+ * height share t: forward and aft of its axis and half its breadth, in
+ * half-widths; its head's height, reach forward and radius.
+ */
+interface Carving {
+  front: readonly P2[];
+  back: readonly P2[];
+  sym: readonly P2[];
+  head: { t: number; fwd: number; r: number };
+}
+
+const DRAPED: Carving = {
+  front: [
+    [0, 0.8],
+    [0.15, 0.95],
+    [0.35, 0.82],
+    [0.5, 0.76],
+    [0.6, 1.08],
+    [0.68, 1.02],
+    [0.75, 0.9],
+    [0.8, 0.66],
+    [0.86, 0.46],
+  ],
+  back: [
+    [0, -1.02],
+    [0.12, -1.12],
+    [0.32, -0.95],
+    [0.52, -0.72],
+    [0.66, -0.78],
+    [0.75, -0.82],
+    [0.8, -0.6],
+    [0.86, -0.42],
+  ],
+  sym: [
+    [0, 0.92],
+    [0.1, 1],
+    [0.32, 0.9],
+    [0.52, 0.74],
+    [0.66, 0.84],
+    [0.75, 0.92],
+    [0.8, 0.64],
+    [0.86, 0.42],
+  ],
+  head: { t: 0.91, fwd: 0.22, r: 0.08 },
+};
+
+/** A rampant lion: haunches on the knee, the forelegs raised ahead, the maned head over them. */
+const LION: Carving = {
+  front: [
+    [0, 0.7],
+    [0.2, 0.55],
+    [0.4, 0.6],
+    [0.5, 0.95],
+    [0.56, 1.35],
+    [0.6, 1.4],
+    [0.63, 1.05],
+    [0.66, 0.7],
+    [0.7, 0.62],
+  ],
+  back: [
+    [0, -1.0],
+    [0.08, -1.5],
+    [0.14, -1.62],
+    [0.2, -1.3],
+    [0.28, -1.0],
+    [0.45, -0.8],
+    [0.6, -0.7],
+    [0.7, -0.62],
+  ],
+  sym: [
+    [0, 1],
+    [0.18, 0.96],
+    [0.36, 0.78],
+    [0.52, 0.66],
+    [0.6, 0.7],
+    [0.66, 0.55],
+    [0.7, 0.4],
+  ],
+  head: { t: 0.8, fwd: 0.45, r: 0.135 },
+};
 
 function contour(c: readonly P2[], t: number): number {
   for (let i = 1; i < c.length; i++) {
@@ -320,25 +395,27 @@ function contour(c: readonly P2[], t: number): number {
 }
 
 /**
- * One draped figure, carved and painted pale: a body of rings about an axis
- * leaning out about 22° with the head (scene 3's), its outline scene 3's
- * from abeam and from ahead, a round head, an arm reaching forward, a
- * small scroll under its foot.
+ * One carved body, painted: rings about an axis leaning out about 22° with
+ * the head (scene 3's), its outline scene 3's from abeam and from ahead,
+ * a round head, and (a draped figure's) an arm reaching forward.
  */
-function draped(k: Kit): void {
-  const { spec, parts } = k;
-  const head = spec.details.head;
-  const [fx, fy] = figBase(k);
-  const H = Math.max(1.6, head.figureheadTop - head.figureheadBase);
-  const hw = H * 0.17;
-  const colour = k.type.paint.figurehead;
+function carved(
+  k: Kit,
+  shape: Carving,
+  foot: V3,
+  H: number,
+  hw: number,
+  colour: string,
+  arm: boolean,
+): void {
+  const { parts } = k;
   const axis = unit3([0.4, 1, 0]);
   const fwd = unit3([1, -0.4, 0]);
-  const foot: V3 = [fx + 0.2, fy, 0];
+  const top = shape.sym[shape.sym.length - 1][0];
   const ring = (t: number, s: number): V3 => {
-    const f = contour(DRAPED_FRONT, t);
-    const b = contour(DRAPED_BACK, t);
-    const w = contour(DRAPED_SYM, t);
+    const f = contour(shape.front, t);
+    const b = contour(shape.back, t);
+    const w = contour(shape.sym, t);
     const mid = ((f + b) / 2) * hw;
     const half = ((f - b) / 2) * hw;
     const a = s * Math.PI * 2;
@@ -347,9 +424,8 @@ function draped(k: Kit): void {
       add(mul(fwd, mid + Math.cos(a) * half), [0, 0, Math.sin(a) * w * hw]),
     );
   };
-  const rows = 10;
-  const cols = 10;
-  const top = 0.86;
+  const rows = k.light ? 6 : 10;
+  const cols = k.light ? 8 : 10;
   parts.solid.grid(
     cols,
     rows,
@@ -360,8 +436,11 @@ function draped(k: Kit): void {
   const cap: V3[] = [];
   for (let i = 0; i < cols; i++) cap.push(ring(top, i / cols));
   parts.solid.face(cap, colour, { normal: axis });
-  const hc = add(add(foot, mul(axis, 0.91 * H)), mul(fwd, 0.22 * hw));
-  const hr = 0.08 * H;
+  const hc = add(
+    add(foot, mul(axis, shape.head.t * H)),
+    mul(fwd, shape.head.fwd * hw),
+  );
+  const hr = shape.head.r * H;
   for (let j = 0; j < 4; j++) {
     const a0 = (j / 4) * Math.PI - Math.PI / 2;
     const a1 = ((j + 1) / 4) * Math.PI - Math.PI / 2;
@@ -375,7 +454,8 @@ function draped(k: Kit): void {
       j === 3,
     );
   }
-  // An arm reaching forward from the shoulder.
+  if (!arm) return;
+  // An arm reaching forward from each shoulder.
   for (const z of [-1, 1]) {
     const sh = add(add(foot, mul(axis, 0.76 * H)), [0, 0, z * 0.55 * hw]);
     const hand = add(
@@ -384,10 +464,13 @@ function draped(k: Kit): void {
     );
     parts.solid.tube(sh, hand, 0.06 * H, 0.04 * H, colour, 6, true);
   }
-  // The scroll under its foot.
+}
+
+/** The carved scroll under a figure's foot, in the trim's colour. */
+function scroll(k: Kit, fx: number, fy: number): void {
   const [x0, y0] = [fx - 0.5, fy - 0.15];
   slab(
-    parts.solid,
+    k.parts.solid,
     [
       ...cubicPts(
         [x0, y0 + 0.1],

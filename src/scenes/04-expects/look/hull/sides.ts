@@ -166,7 +166,14 @@ function skin(k: Kit, side: Side): void {
       };
       const upper = offsetLine(deck.sill, deck.port.height + band.above);
       push(on(lower), spec.paint.wale, 2);
-      push(on(offsetLine(upper, -0.08)), P.band, 2);
+      // The white ribbons edging each band (the Trinidad as Badcock saw
+      // her: scene 3's `bandEdge`), a line of paint at its foot and head.
+      const edge = P.bandEdge;
+      if (edge) {
+        push(on(offsetLine(lower, 0.1)), edge, 1);
+        push(on(offsetLine(upper, -0.2)), P.band, 2);
+        push(on(offsetLine(upper, -0.08)), edge, 1);
+      } else push(on(offsetLine(upper, -0.08)), P.band, 2);
       // The strake above stands proud: a thin shadow under it.
       push(on(upper), mixColour(P.band, "#000000", 0.18), 1);
     }

@@ -21,6 +21,15 @@ export type P2 = readonly [number, number];
 export const WALL = 0.35;
 /** How far the channels stand out from the side, m (scene 3's). */
 export const CHANNEL_OUT = 0.85;
+/**
+ * The channels lie flat at their spec's height, as scene 3's hull and rig
+ * have them (the shrouds' feet are the rig's). Scene 1's elevation lets
+ * them follow the sheer along the top of the upper band, which is where
+ * the Victory's own were; turning this on moves the boards, the deadeyes
+ * and the chains there (the rig's feet must then follow: `shroudFeet`
+ * in sides.ts gives them).
+ */
+export const CHANNELS_ON_SHEER = false;
 
 export interface Kit {
   parts: ShipParts;
@@ -82,7 +91,18 @@ export function makeKit(
     nrm,
     deckY: (x) => h.rail(x) - type.form.bulwark,
     inner: (x, y) => Math.max(0.4, hb(x, y) - WALL),
-    channelY: (y) => y,
+    channelY: (y, x) =>
+      CHANNELS_ON_SHEER
+        ? sheerY(
+            {
+              y,
+              riseAft: (spec.wales[0]?.line ?? hull.rail).riseAft,
+              riseFwd: (spec.wales[0]?.line ?? hull.rail).riseFwd,
+            },
+            hull.sheer,
+            x,
+          )
+        : y,
     rng: (part) => forkRng(spec.seed, `expects-hull-${part}`),
   };
 }

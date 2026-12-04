@@ -10,6 +10,87 @@ import { along, type Kit, lerp, type P2, SIDES, type Side, slab } from "./kit";
  */
 
 const DROP = 2.1;
+
+/** The counter's letters as strokes in a unit box (u across, v up). */
+const LETTERS: Record<
+  string,
+  readonly (readonly (readonly [number, number])[])[]
+> = {
+  V: [
+    [
+      [0, 1],
+      [0.5, 0],
+      [1, 1],
+    ],
+  ],
+  I: [
+    [
+      [0.5, 0],
+      [0.5, 1],
+    ],
+  ],
+  C: [
+    [
+      [0.95, 0.8],
+      [0.7, 1],
+      [0.3, 1],
+      [0.05, 0.75],
+      [0.05, 0.25],
+      [0.3, 0],
+      [0.7, 0],
+      [0.95, 0.2],
+    ],
+  ],
+  T: [
+    [
+      [0, 1],
+      [1, 1],
+    ],
+    [
+      [0.5, 1],
+      [0.5, 0],
+    ],
+  ],
+  O: [
+    [
+      [0.3, 0],
+      [0.05, 0.25],
+      [0.05, 0.75],
+      [0.3, 1],
+      [0.7, 1],
+      [0.95, 0.75],
+      [0.95, 0.25],
+      [0.7, 0],
+      [0.3, 0],
+    ],
+  ],
+  R: [
+    [
+      [0.05, 0],
+      [0.05, 1],
+      [0.65, 1],
+      [0.9, 0.85],
+      [0.9, 0.62],
+      [0.65, 0.5],
+      [0.05, 0.5],
+    ],
+    [
+      [0.5, 0.5],
+      [0.95, 0],
+    ],
+  ],
+  Y: [
+    [
+      [0, 1],
+      [0.5, 0.5],
+      [1, 1],
+    ],
+    [
+      [0.5, 0.5],
+      [0.5, 0],
+    ],
+  ],
+};
 const DOME = 1.05;
 
 interface Gallery {
@@ -149,16 +230,27 @@ function sternFace(k: Kit, g: Gallery | null): void {
   const trim = P.sternTrim;
   const bar = mixColour(trim, P.glass, 0.25);
 
-  // The counter's name: a band of carved letters.
+  // The counter's name: her letters, drawn, on a carved band.
   if (design.name) {
     const yn = (design.counter[0] + design.counter[1]) / 2;
-    piece(-0.62, 0.62, yn - 0.2, yn + 0.2, trim, 0.05);
-    parts.lines.path(
-      along(-0.56, 0.56, 0.08).map((s) => at(yn, s, 0.08)),
-      0.16,
-      P.sternGround,
-      0.55,
-    );
+    piece(-0.62, 0.62, yn - 0.24, yn + 0.24, trim, 0.05);
+    const w = half(yn);
+    const tall = 0.28;
+    const wide = 0.2;
+    const gap = 0.11;
+    const word = k.spec.name.replace(/^HMS\s+/i, "").toUpperCase();
+    let z = -(word.length * (wide + gap) - gap) / 2;
+    for (const ch of word) {
+      for (const stroke of LETTERS[ch] ?? [])
+        parts.lines.path(
+          stroke.map(([u, v]) =>
+            at(yn - tall / 2 + v * tall, (z + u * wide) / w, 0.08),
+          ),
+          0.045,
+          P.sternGround,
+        );
+      z += wide + gap;
+    }
   }
   // The knuckle under the lights.
   piece(-1, 1, design.counter[1] - 0.14, design.counter[1], trim, 0.05);
@@ -166,6 +258,15 @@ function sternFace(k: Kit, g: Gallery | null): void {
   for (const tier of design.tiers) {
     // The carved rail under the lights, the lights, the cornice over them.
     piece(-1, 1, tier.y0 - 0.38, tier.y0, trim, 0.07);
+    // Its balusters, drawn.
+    for (const sb of along(-0.97, 0.97, 0.26 / half(tier.y0)))
+      parts.lines.seg(
+        at(tier.y0 - 0.32, sb, 0.09),
+        at(tier.y0 - 0.06, sb, 0.09),
+        0.05,
+        P.sternGround,
+        0.5,
+      );
     const n = tier.lights;
     const spread = 0.92;
     const pitch = (2 * spread) / n;

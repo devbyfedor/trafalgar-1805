@@ -72,6 +72,8 @@ const SHADOW_REACH = 60;
 const SHADOW_NEAR = 260;
 const SHADOW_FINE = 160;
 const SHADOW_MAPS = 4;
+/** The first of the ships' own layers (the Victory's, then the near ones'), which the sun's maps draw. */
+const CASTER_LAYER = 2;
 
 /** A map of the sun's view about one ship, for her cast shadows (her surfaces and whatever else stands in its box). */
 interface ShadowSlot {
@@ -426,6 +428,43 @@ export class LookStage {
       for (const n of this.near)
         if (!this.shadows.some((x) => x.id === n.at.id))
           Painting.layShadow(n.built.object, unmapped);
+      // Each map draws only the ships whose shadows can reach the ship it is
+      // for: her own, and any other within the sun's throw of her (a
+      // shadow runs away from the sun about the rig's height over the
+      // tangent of the sun's height, some 70 m at noon). At 12.55 none of
+      // the near ships can shade another, and each map drew three (session
+      // 87: the three maps were 3.7 ms of the end frame's 7.4, rough).
+      const casters = [
+        { id: "victory", x: 0, z: 0, obj: this.ship.object },
+        ...this.near.map((n) => ({
+          id: n.at.id,
+          x: n.at.x,
+          z: n.at.z,
+          obj: n.built.object,
+        })),
+      ];
+      casters.forEach((c, i) => {
+        c.obj.traverse((o) => {
+          o.layers.enable(CASTER_LAYER + i);
+        });
+      });
+      const sun = this.painting.sun;
+      const level = Math.hypot(sun[0], sun[2]) || 1;
+      const away: [number, number] = [-sun[0] / level, -sun[2] / level];
+      const reach = (this.truck * level) / Math.max(0.2, sun[1]) + 40;
+      for (const slot of this.shadows) {
+        const self = casters.find((c) => c.id === slot.id);
+        if (!self) continue;
+        slot.camera.layers.disableAll();
+        casters.forEach((c, i) => {
+          const vx = self.x - c.x;
+          const vz = self.z - c.z;
+          const along = vx * away[0] + vz * away[1];
+          const across = Math.abs(vx * away[1] - vz * away[0]);
+          if (c === self || (along > -40 && along < reach && across < 40))
+            slot.camera.layers.enable(CASTER_LAYER + i);
+        });
+      }
     } else {
       this.shadowDepth = null;
     }

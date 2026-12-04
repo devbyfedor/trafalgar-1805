@@ -377,3 +377,11 @@ The owner ruled on 3440×1440 by the numbers (`decisions.md`, "Scene 3, stage B:
 ## Every scene: the animation's clock runs by the time a tick begins (the owner's answer 2 of 1 December 2026, session 82)
 
 - **The animation's clock is the time a tick begins, not the frame's own timestamp, so any late tick makes a step of all the motion.** Everything that moves by the clock moves by the late tick's whole interval in one frame and by the short rest in the next (session 81's kept pairs: 26.5 and 9.4 ms, 28.2 and 5.3, 31.1 and 3.3). Found in session 81 as the mechanism of the jerks of size at 3440×1440 (the item above), but **common to every scene** and to `main` before stage B: not a mend for one stage. It shows wherever the GPU is at its limit; on the owner's laptop and at 1920×1080 there are no late frames (session 80). A mend would touch the one clock, `gsap.ticker`, that drives Lenis, ScrollTrigger and every render loop, so it would need every scene's checks again.
+
+## Scene 4, stage B, B1: the fire's finish left from A2 part 2c (the owner's answer 3 of 4 December 2026, session 90)
+
+He accepted the holes in her sails up to 0.9 m. Three things he named for B1, not for stage A:
+
+- **A splash's column seen from 75 m is somewhat smooth** between its head and its foot (`fire-1221-splash-near`): it wants more of the water's own breaks and streaks down it at that distance.
+- **A ricochet's row reads only from her beam** (`fire-1226-ricochet`): from the scene's side frame the row runs along the line of sight and closes up into one splash. B1 should show it from the frames the scene really uses.
+- **The sun's spot through a hole:** the holes are not cut in the sun's map, so no spot of light through a hole falls on what lies behind it (`look/damage.ts`, `look/paint.ts`).

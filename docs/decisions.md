@@ -4353,3 +4353,28 @@ The labs build of `4f78728` (build `aqqZ7JKAsZOjk48WsoxI9`, `served.mjs` OK on 4
 - **The public build is `main`'s but for the build's random id** (`.claude/s86/outdiff.mjs`, `main`'s public build `YfR7tIk4LBabplTLKvWRc` of `0ecdcac`, kept from session 87, `main` not moved since, beside the branch's `DIEq0_7AfCzOjj7PeAf0L` of `1675b96`): 95 files in each, the same names; 83 the same byte for byte; 12 the same but for the id; none different. No `lab` folder in `out/`. Nothing outside `src/scenes/04-expects/`, `src/app/lab/expects/`, `docs/`, `scripts/dev/expects-shots.mjs` and `tests/unit/expects-*.test.ts` changed against `main`; no new package.
 - **Helpers:** two, fresh agents on Opus (the owner's rule; the lead is Fable 5.2, so forks of it would not be Opus), each in a hand-made working copy (`.claude/worktrees/s89-splash`, `s89-holes`: a `node_modules` junction and a local `turbopack.root` line hidden from git), each in its own files; the lead remade the smoke meanwhile in his. Merged by true merges (`eb7b390b` the holes, `0269e4f6` the splashes, no conflict); each copy removed by its `node_modules` link first (`(Get-Item).Delete()` on the junction) and then `git worktree remove --force`; no process of theirs left, ports 3102 and 3103 free, one working tree; the branches `s89-splash` and `s89-holes` kept, merged. After the merges the lead shot the owner's frames again on the merged code and looked at them enlarged.
 - **Not done:** the quarterdeck (part 3) and the wheel, by his order; no counted measurement (every figure above is rough); 60 fps on his laptop is not verified; the holes are not cut in the sun's map; no strip of a whole bank's life was shot (the gun's first minute and the helpers' pieces were).
+
+## Scene 4, stage A: A2 part 2d, the smoke once more, in two variants for the owner's choice (session 90, 4 to 5 December 2026, night)
+
+Branch `scene4-stage-a`, not merged. The owner looked at part 2c: the splashes became water, the holes openings, the end frame reads, the frame's cost is good. This part is the smoke alone, in two variants by `?smoke=a` and `?smoke=b`; the quarterdeck is part 3's and is not made; the splashes and the holes are not touched.
+
+### His answers on part 2c (4 December 2026)
+
+1. **Her guns' fresh smoke rises above her side.** Out of the port it strikes as a jet, grows into a billow, rises over the hammock nettings to the lower yards, and only then settles and draws out downwind. From our side it is seen above her deck. (Session 89 had it sink onto the water within half a minute and hide behind her hull: `fire-1246-her-guns-beyond` showed almost none.)
+2. **The end frame: the wall of smoke beyond the line denser and taller,** behind the Bucentaure and on along the line. Before the Victory's bow and in the gap it stays as it is. The Bucentaure's stern and the gap must read no worse than now.
+3. **The holes up to 0.9 m are accepted.** The smooth column of a splash from 75 m, the ricochet seen only from her beam and the sun's spot through a hole go to `backlog.md`, for B1 (done: "Scene 4, stage B, B1: the fire's finish left from A2 part 2c").
+
+### His remark on the smoke
+
+It is better (masses instead of balls, the end frame reads) but now looks like snowdrifts and ice floes on the water, and one gun's smoke like cream-coloured bushes. By the frames:
+- every mass's edge is built of the same half-round arcs as the sky's clouds; there are rows of equal bumps (beyond her stern in `fire-1246-her-guns-beyond`; four equal ridges on the horizon in `fire-1226-ricochet`);
+- a hard level foot on the water: ice lies so, not smoke (`end-1255-low` at 3440×1440, `fire-1244-her-gun-smoke-lies`);
+- the smoke is solid everywhere; real smoke has thin places through which hulls and sails are seen, a cloud has none;
+- the line's smoke stands as a strip at the water. By `history-notes.md`, "Smoke, fire and the sea at noon", it stands about the hulls up to the lower yards or the gaffs, the upper masts and the flags above it, and draws slowly east, over the allied hulls and beyond (`fire-1250-line-smoke`);
+- **the colour.** His "grey-brown foot" of part 2b's remark disagrees with the research, and the research is right: the top in the sun white, inside and below grey. No cream and no brown. What tells the smoke from the clouds is its grey shade where theirs is blue.
+
+**The two variants he asked for:**
+- **a:** flat opaque masses with an uneven edge: billows of very different sizes, ragged edges, no two masses alike and no rows of equal bumps; the foot ragged and lifted, the water and the hulls seen in its breaks; the line's smoke up to the lower yards;
+- **b:** all of a, and the thin places half transparent: flat tones with crisp edges, in layers; through a thin layer a hull and sails are seen muted.
+
+Both in flat tones with crisp edges, with no blur and no filter.

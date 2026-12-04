@@ -76,7 +76,19 @@ function mizzenTopmast(r: Rig): void {
     );
     return off < 0.9;
   };
+  // The topmast shrouds' ratlines below the break: short rungs between
+  // the shrouds over the top, which part with them.
+  const rung = (a: V3, b: V3) =>
+    a[1] > m.spec.topY + 0.4 &&
+    b[1] > m.spec.topY + 0.4 &&
+    a[1] < brk.y + 0.1 &&
+    b[1] < brk.y + 0.1 &&
+    Math.abs(a[1] - b[1]) < 0.4 &&
+    Math.hypot(a[0] - b[0], a[2] - b[2]) < 2.6 &&
+    Math.abs(a[0] - axisAt(a[1])) < 3.5 &&
+    Math.min(Math.abs(a[2]), Math.abs(b[2])) > 0.2;
   r.parts.lines.classify((a, b) => {
+    if (rung(a, b)) return { piece: TOPMAST_PIECE, cut: true };
     const ia = above(a);
     const ib = above(b);
     if (!ia && !ib) return null;

@@ -473,16 +473,30 @@ function tagMizzenSail(
     topmastMatrix(rest, brk.pivot, 1e3);
     const back = rest.clone().invert();
     const v = new Vector3();
+    // The yard's way at rest, and across it, level: the hanging cloth's
+    // gathers run along the one and its folds stand out along the other.
+    const along = new Vector3(y.s[0], y.s[1], y.s[2]).transformDirection(rest);
+    along.y = 0;
+    along.normalize();
+    const out = new Vector3(-along.z, 0, along.x);
+    const mid = y.centre[2];
     const fold = (p: V3): V3 => {
       const d = Math.max(0, headY - p[1]);
+      const k = Math.min(1, d / 2.5);
+      const across = p[2] - mid;
       // The point of the head above it, where it comes to rest...
       v.set(p[0], headY, p[2]).applyMatrix4(rest);
-      // ...and the cloth hanging down from it, slack and pleated.
-      const pleat = 0.32 * Math.sin(p[2] * 3.9 + 0.8) * Math.min(1, d / 1.5);
+      // ...and the cloth hanging down from it, gathered in toward its
+      // middle and folded deep, its foot swinging a little out.
+      const gather = -across * 0.42 * k;
+      const pleat =
+        0.55 * Math.sin(p[2] * 2.7 + 0.8 + d * 0.35) * k +
+        0.22 * Math.sin(p[2] * 6.1 + d * 0.9) * k;
+      const swing = 0.1 * d;
       v.set(
-        v.x + pleat * 0.4,
-        v.y - d * 0.72,
-        v.z + pleat + d * 0.12,
+        v.x + along.x * gather + out.x * (pleat + swing),
+        v.y - d * 0.8,
+        v.z + along.z * gather + out.z * (pleat + swing),
       ).applyMatrix4(back);
       return [v.x - p[0], v.y - p[1], v.z - p[2]];
     };

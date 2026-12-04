@@ -155,8 +155,8 @@ export const HOLE_PLAN: readonly {
     yard: "topgallant",
     u: 0.62,
     v: 0.4,
-    radius: 0.95,
-    aspect: 0.8,
+    radius: 0.85,
+    aspect: 1,
     minute: FIRST_HIT,
   },
   ...(
@@ -180,7 +180,9 @@ export const HOLE_PLAN: readonly {
     yard,
     u,
     v,
-    radius,
+    // The hole's own round is 0.62 of this (`paint.ts`, `inHole`): a ball's
+    // hole with its frayed edge, some 0.4 m across, and its rents.
+    radius: radius * 1.15,
     aspect: 1,
     minute: ARRIVALS[Math.min(i, ARRIVALS.length - 1)],
   })),

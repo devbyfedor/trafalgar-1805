@@ -167,18 +167,32 @@ bool inHole(vec3 p) {
     mat4 h = uHoles[i];
     vec3 d = p - h[0].xyz;
     if (abs(dot(d, h[3].xyz)) > h[3].w) continue;
-    vec2 q = vec2(dot(d, h[1].xyz) * h[1].w, dot(d, h[2].xyz));
-    float r = h[0].w;
-    float l = length(q);
-    if (l > r * 1.6) continue;
-    float a = atan(q.y, q.x);
+    // In the hole's own measure (its radius 1): x across the cloths, y
+    // down them (the seams' way).
+    vec2 q = vec2(dot(d, h[1].xyz) * h[1].w, dot(d, h[2].xyz)) / h[0].w;
+    if (dot(q, q) > 4.0) continue;
     float s = h[2].w;
-    // A ragged rent: a lumpy round, torn out in a few sharp tongues.
-    float rr = r * (0.78 + 0.11 * sin(3.0 * a + s) + 0.08 * sin(5.0 * a + s * 1.7) +
-      0.05 * sin(11.0 * a + s * 2.9) + 0.035 * sin(19.0 * a + s * 4.1) +
-      0.6 * pow(max(0.0, sin(4.0 * a + s * 0.7)), 24.0) +
-      0.35 * pow(max(0.0, sin(7.0 * a + s * 2.3)), 30.0));
-    if (l < rr) return true;
+    float a = atan(q.y, q.x);
+    // A round shot's hole in canvas: a lumpy round, its edge frayed...
+    float core = 0.62 + 0.06 * sin(3.0 * a + s) + 0.04 * sin(7.0 * a + s * 1.7) +
+      0.025 * sin(17.0 * a + s * 2.9) + 0.015 * sin(31.0 * a + s * 4.1);
+    bool open = length(q) < core;
+    // ...a rent running from it along the cloths, up or down, narrowing...
+    float t = q.y * (sin(s * 1.3) > 0.0 ? 1.0 : -1.0);
+    float w = 0.16 * (1.0 - t / 1.75) + 0.025 * sin(q.y * 23.0 + s);
+    if (t > 0.0 && t < 1.75 && abs(q.x - 0.06 * sin(t * 5.0 + s)) < w) open = true;
+    // ...and in some a shorter one across the weave...
+    if (fract(s * 0.37) > 0.45) {
+      float u = q.x * (cos(s) > 0.0 ? 1.0 : -1.0);
+      float w2 = 0.09 * (1.0 - u / 1.2) + 0.015 * sin(q.x * 29.0 + s);
+      if (u > 0.0 && u < 1.2 && abs(q.y - 0.05 * sin(u * 6.0 + s)) < w2) open = true;
+    }
+    // ...with a flap of the cloth torn from its upper edge, hanging into it.
+    vec2 f = q - vec2(0.12 * sin(s * 2.1), -0.62);
+    float fl = f.y / 0.74;
+    if (fl > 0.0 && fl < 1.0 && abs(f.x) < 0.24 * (1.0 - fl) + 0.025 * sin(f.y * 19.0 + s))
+      open = false;
+    if (open) return true;
   }
   return false;
 }

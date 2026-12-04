@@ -110,8 +110,9 @@ const SOVEREIGN: Frame = {
 /**
  * The end, 12.55 (beat 6; the owner's step 4: "нос «Victory» под кормой
  * «Bucentaure», «Redoutable» у её правой скулы"): her starboard side after
- * the last swing, 65° from her bow, 180 m off, looking a little ahead of
- * her. Left to right: her hull and rig, her bow and bowsprit pointing at
+ * the last swing, 65° from her bow, 180 m off, looking 18° ahead of her
+ * (the Téméraire, close on her starboard quarter, stays wholly out of the
+ * frame at every size, 3440×1440 too). Left to right: her hull and rig, her bow and bowsprit pointing at
  * the gap, the Bucentaure's stern beyond it (190 m from the eye), the
  * Redoutable nearer, at her starboard bow (120 to 170 m), her bowsprit at
  * the Bucentaure's taffrail. The chronology's own suggestion, from 45° on
@@ -125,7 +126,7 @@ const END: Frame = {
   bearing: 65,
   distance: 180,
   eye: { low: 3, high: 20 },
-  lookRight: 8,
+  lookRight: 18,
   vfov: 42,
   horizon: { low: 0.68, high: 0.58 },
 };

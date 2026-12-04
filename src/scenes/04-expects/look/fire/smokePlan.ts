@@ -450,7 +450,9 @@ export function buildSmokePlan(): SmokePlan {
           (single ? (lod === 0 ? 1 : 1.7) : 0.7 + 1.1 * rng() * rng()) *
           far *
           (1 - 0.3 * k);
-        const h = (1.9 + rng() * 0.8) * big;
+        // A higher deck's gun leaves a taller mass: its smoke has farther
+        // to settle.
+        const h = (1.9 + rng() * 0.8) * big * (0.8 + 0.12 * p.y);
         push({
           x: mx,
           y: p.y,
@@ -523,7 +525,7 @@ export function buildSmokePlan(): SmokePlan {
       // A broadside's smoke shoots well out toward her target before it
       // stops and hangs, then the air brings it back over her hull.
       const thrown = (8 + rng() * 14) * (0.6 + 0.4 * f);
-      const h = 3.6 * f ** 0.6 * scale ** 0.75;
+      const h = 4.5 * f ** 0.6 * scale ** 0.75;
       push({
         x: wx,
         y: meanY,

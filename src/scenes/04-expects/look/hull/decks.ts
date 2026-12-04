@@ -191,6 +191,34 @@ function fittings(k: Kit): void {
   flatBox(Q, 15.2, 17.4, 1.0, 0.16, grating);
   flatBox(Pp, 4.6, 6.4, 0.9, 0.5, "#8a7658");
   flatBox(F, 44.4, 46.8, 1.2, 0.16, grating);
+  // The flag lockers against the taffrail.
+  if (Pp) {
+    const a0 = aftEnd(k, Pp) + 0.12;
+    flatBox(Pp, a0, a0 + 0.7, 2.4, 0.7, "#8a7658");
+  }
+  // The bitts abaft each mast that stands on an open deck.
+  const post = "#2a2826";
+  for (const mast of k.spec.rig.masts) {
+    const x = mast.x - 1.05;
+    const L = lv.find((l) => l.id !== "waist" && x - 0.3 > l.a && mast.x < l.b);
+    if (!L) continue;
+    const y = deckOf(k, L)(x) + 0.14;
+    for (const z of [-0.62, 0.62])
+      parts.solid.box(
+        [x, y + 0.55, z],
+        [0.1, 0, 0],
+        [0, 0.55, 0],
+        [0, 0, 0.1],
+        post,
+      );
+    parts.solid.box(
+      [x, y + 0.78, 0],
+      [0.08, 0, 0],
+      [0, 0.09, 0],
+      [0, 0, 0.85],
+      post,
+    );
+  }
   // The belfry at the forecastle's break, and the galley's funnel.
   if (F) {
     const x = F.a + 0.5;

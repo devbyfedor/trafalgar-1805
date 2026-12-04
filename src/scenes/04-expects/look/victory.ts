@@ -5,6 +5,7 @@ import {
 } from "@/scenes/03-fleets/look/fleet";
 import type { FlagShow, LookType, Moment } from "@/scenes/03-fleets/look/types";
 import type { BuildOptions } from "./builders";
+import type { FarFlag } from "./farMoments";
 
 /**
  * The Victory at noon, for scene 4's samples (docs/history-notes.md, "Scene
@@ -109,6 +110,8 @@ export interface ShipState {
   heading: number;
   hoists: readonly Hoist[];
   seaBoats: SeaBoats;
+  /** Her colours of the far ships' own designs (the Spanish ensign, flags and pendant: `farMoments.ts`), laid as her moment's flags are. */
+  extra?: readonly FarFlag[];
 }
 
 /** What the samples show of her, beyond her moment. */

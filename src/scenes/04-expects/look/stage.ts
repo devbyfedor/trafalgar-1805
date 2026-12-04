@@ -136,6 +136,13 @@ const BUILT_DRAWINGS = new Set([
   "british-three-decker",
   "french-74",
   "french-80",
+  // The Spanish types (session 87: their hulls and figures by the near
+  // ships' helper, their colours on the atlas from the far ships' designs).
+  "four-decker",
+  "spanish-three-decker",
+  "spanish-80",
+  "spanish-74",
+  "rayo",
 ]);
 
 /** A ship nearer the Victory than this is built as geometry, if her drawing is built, m. */

@@ -46,8 +46,12 @@ function arms(x: number, y: number, r: number): string | null {
   return null;
 }
 
-/** A design's colour at (u along the fly, v down the hoist, both 0..1); `aspect` fly over hoist. */
-function colourOf(
+/**
+ * A design's colour at (u along the fly, v down the hoist, both 0..1);
+ * `aspect` fly over hoist. Also the geometry's atlas (`rig/flags.ts`), so a
+ * ship's colours are one design whether she is drawn or built.
+ */
+export function colourOf(
   d: FarFlagDesign,
   u: number,
   v: number,

@@ -11,6 +11,8 @@ import {
 } from "@/scenes/03-fleets/look/math";
 import type { FlagShow } from "@/scenes/03-fleets/look/types";
 import { type AtlasPlace, Kind } from "../builders";
+import { colourOf } from "../drawn/flags";
+import type { FarFlag, FarFlagDesign } from "../farMoments";
 import { SIGNAL_FLAG, type SignalFlag } from "../victory";
 import { type MastPlace, mastOf, type Rig, v3 } from "./layout";
 import { headsailStay } from "./sails";
@@ -384,17 +386,72 @@ function toLee(r: Rig, deg: number): V3 {
   return [Math.cos(deg * RAD), 0, r.lee * Math.sin(deg * RAD)];
 }
 
+/** The far ships' designs scene 3 has none for (`farMoments.ts`), on the geometry too. */
+type AnyDesign = FlagShow["design"] | FarFlagDesign;
+
+const FAR_DESIGNS: readonly string[] = [
+  "spanish-ensign",
+  "spanish-command",
+  "spanish-pendant",
+  "french-pendant",
+];
+
+const isFarDesign = (d: AnyDesign): d is FarFlagDesign =>
+  FAR_DESIGNS.includes(d);
+
+/**
+ * A far design painted cell by cell from its colours (`drawn/flags.ts`,
+ * `colourOf`: the arms of Castile and León, the stripes), two texels a
+ * cell; a pendant tapers to its fly on a clear ground.
+ */
+function drawFarDesign(
+  d: FarFlagDesign,
+  c: Ctx,
+  w: number,
+  h: number,
+  aspect: number,
+): void {
+  c.save();
+  if (d.endsWith("pendant")) {
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(w, h * 0.42);
+    c.lineTo(w, h * 0.58);
+    c.lineTo(0, h);
+    c.closePath();
+    c.clip();
+  }
+  const cell = 2;
+  for (let y = 0; y < h; y += cell)
+    for (let x = 0; x < w; x += cell) {
+      c.fillStyle = colourOf(d, (x + cell / 2) / w, (y + cell / 2) / h, aspect);
+      c.fillRect(x, y, cell, cell);
+    }
+  c.restore();
+}
+
 export function buildFlags(r: Rig): void {
   const { atlas, lines } = r.parts;
   const paint = r.paint;
   const designs = new Map<string, AtlasPlace>();
-  const designOf = (d: FlagShow["design"], hoist: number, fly: number) => {
-    let p = designs.get(d);
+  const designOf = (d: AnyDesign, hoist: number, fly: number) => {
+    const far = isFarDesign(d);
+    const key = far ? `${d}:${(fly / hoist).toFixed(2)}` : d;
+    let p = designs.get(key);
     if (!p) {
-      const h = d === "white-ensign" ? 320 : 224;
-      const w = Math.round((h * fly) / hoist);
-      p = atlas.patch(w, h, (c, pw, ph) => drawDesign(d, c, pw, ph));
-      designs.set(d, p);
+      if (far) {
+        const long = d.endsWith("pendant");
+        const h = long ? 40 : 224;
+        const w = long ? 384 : Math.round((h * fly) / hoist);
+        p = atlas.patch(w, h, (c, pw, ph) =>
+          drawFarDesign(d, c, pw, ph, fly / hoist),
+        );
+      } else {
+        const h = d === "white-ensign" ? 320 : 224;
+        const w = Math.round((h * fly) / hoist);
+        p = atlas.patch(w, h, (c, pw, ph) => drawDesign(d, c, pw, ph));
+      }
+      designs.set(key, p);
     }
     return p;
   };
@@ -420,14 +477,21 @@ export function buildFlags(r: Rig): void {
   const beside = toLee(r, 30);
   let stayFlags = 0;
   let seed = 0.37;
-  for (const f of r.state.moment.flags) {
+  const colours: readonly (FlagShow | FarFlag)[] = [
+    ...r.state.moment.flags,
+    ...(r.state.extra ?? []),
+  ];
+  for (const f of colours) {
     seed += 1.93;
     const place = designOf(f.design, f.hoist, f.fly);
+    // A pendant twice her beam long hangs in long folds in the light air.
+    const streamer = f.fly / f.hoist > 8;
     // The allied colours in the light air: "waving", never standing out
     // stiff, the Bucentaure's large ensign hanging slack at the break and
     // Villeneuve's flag small and limp (history-notes, "The other ships",
     // O12, O20, O21, S19; 4a.15): less of the fly reached, more of it hung.
-    const slack = f.design === "french-ensign";
+    const slack =
+      f.design === "french-ensign" || f.design.startsWith("spanish");
     if (f.at.kind === "masthead") {
       const m = mastOf(r, f.at.mast);
       if (!m) continue;
@@ -444,8 +508,8 @@ export function buildFlags(r: Rig): void {
         hoist: f.hoist,
         fly: f.fly,
         dir: royal ? beside : r.wind,
-        reach: slack ? 0.62 : royal ? 0.78 : 0.85,
-        droop: slack ? 0.8 : royal ? 0.34 : 0.42,
+        reach: streamer ? 0.5 : slack ? 0.62 : royal ? 0.78 : 0.85,
+        droop: streamer ? 2.6 : slack ? 0.8 : royal ? 0.34 : 0.42,
         seed,
         wall: royal ? wallOf(r, m) : null,
       });

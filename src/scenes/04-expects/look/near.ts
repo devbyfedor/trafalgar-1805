@@ -121,8 +121,8 @@ function alliedState(s: ShipAt, minute: number, base: Moment): ShipState {
   // with its fly her beam, an admiral's flag where one flew and no pendant
   // in a flagship), so a ship flies the same colours at the same minute
   // whether she is drawn far off or built near (session 87, the lead). A
-  // Spanish ship's colours have no design on the geometry's atlas: the
-  // Spanish types are drawn, not built, however near (`stage.ts`).
+  // Spanish ship's colours are the far ships' own designs (the ensign of
+  // 1785, the flags of command of 1802, the pendant), laid from `extra`.
   const far = farStateAt(s.id, minute);
   const flags: FlagShow[] =
     nationOf(s.id) === "french" ? [...(far?.moment.flags ?? [])] : [];
@@ -144,6 +144,7 @@ function alliedState(s: ShipAt, minute: number, base: Moment): ShipState {
     heading: s.heading,
     hoists,
     seaBoats: "davits",
+    extra: nationOf(s.id) === "spanish" ? far?.extra : undefined,
   };
 }
 

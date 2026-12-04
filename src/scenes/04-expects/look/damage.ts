@@ -1,15 +1,433 @@
+import { Matrix4, Vector4 } from "three";
+import type { V3 } from "@/scenes/03-fleets/look/math";
+import {
+  AT_VICTORY,
+  BROADSIDES_OPEN,
+  FIRST_HIT,
+  TOPMAST_SHOT,
+} from "./fire/schedule";
+
 /**
  * The Victory's damage by the minute (A2 part 2b; docs/history-notes.md,
  * "Her damage, in order"): the shot through her main topgallant sail at
- * 12.23, her sails riddled from 12.25, the foremast's worst, every
- * studding-sail boom on the foremast shot off close to the yardarm between
- * 12.30 and 12.45, her mizzen topmast shot away two thirds up at 12.42.
+ * 12.23; her sails holed from 12.25 with the broadsides, the foremast's
+ * most; every studding-sail boom on the foremast shot off close to the
+ * yardarm between 12.30 and 12.45, the sails hanging and then cut away;
+ * her mizzen topmast shot away two thirds up at 12.42.
  *
- * A stub of the lead's, for the seam: a ship built with `damage` in her
- * state (`victory.ts`, `ShipState`) carries her whole hour's damage in
- * her geometry, and `BuiltShip.setMinute` (`ship.ts`) shows it as it
- * stands at a fleet minute, with no rebuild. The helper's piece fills it.
+ * A ship built with `damage` in her state (`victory.ts`, `ShipState`)
+ * carries her whole hour's damage in her geometry: each vertex and line
+ * names the piece that moves it (`builders.ts`, `DamageTag`) and how far
+ * its cloth folds; a piece is moved by a matrix and folded by a share, and
+ * a shot hole is cut by the shader (`paint.ts`). `damageAt` writes those
+ * uniforms at a fleet minute: a pure function of the minute, with no
+ * rebuild and nothing allocated, so a scroll can call it every frame
+ * (`BuiltShip.setMinute`, `ship.ts`). Every motion is continuous in the
+ * minute, true to the fleet's second: a hole appears at its shot's instant
+ * and stays; a boom swings down in a second, its sail falls slack in two,
+ * hangs a minute and is cut away into the sea; the topmast leans, parts
+ * and comes down in some three seconds and swings to rest. Going back in
+ * minutes puts all of it up again.
  */
 
 /** The first minute any damage shows (12.23, minutes after 11.40). */
-export const DAMAGE_FROM = 43;
+export const DAMAGE_FROM = FIRST_HIT;
+
+/** The pieces' slots (`uPieceMat`, `uPieceState`); 0 stands. */
+export const PIECES = 16;
+
+/**
+ * A vertex's damage code is its piece k plus what it is to it (`paint.ts`,
+ * `damaged`): k alone, moved by it; `WHOLE + k`, a spar whole as she
+ * stands until k's shot (so she is drawn as before to the bit), then gone;
+ * `STUB + k`, the stub of it left standing from the shot; `AFTER + k`, the
+ * part shot off, moved by k from the shot.
+ */
+export const PieceCode = { WHOLE: 32, STUB: 64, AFTER: 96 } as const;
+/** The shot holes' slots (`uHoles`). */
+export const HOLES = 16;
+
+/** The studding sails, in the order they are shot away (the order and the minutes a liberty). */
+export type StuddingWhich = "lower" | "topmast" | "topgallant";
+
+/** A ball's flight to her from the broadsides' range (`schedule.ts`: some three seconds), minutes. */
+const FLIGHT = 0.05;
+
+/** The broadsides' balls arriving at her from 12.25, minutes (`AT_VICTORY`). */
+const ARRIVALS: readonly number[] = AT_VICTORY.filter(
+  (s) => s.minute >= BROADSIDES_OPEN,
+).map((s) => s.minute + FLIGHT);
+
+/** The first arrival at or after a minute. */
+const arrivalFrom = (m: number): number => ARRIVALS.find((a) => a >= m) ?? m;
+
+/**
+ * The six studding sails' booms shot away, each with a broadside's balls
+ * (the history: "about 12.30 to 12.45, one after another, both sides"):
+ * on each side the lower first, then the topmast, then the topgallant (a
+ * sail cannot hang from a boom already gone), the sides by turns.
+ */
+export const STUDDING_SHOTS: readonly {
+  which: StuddingWhich;
+  side: 1 | -1;
+  minute: number;
+}[] = [
+  { which: "lower", side: 1, minute: arrivalFrom(50.6) },
+  { which: "lower", side: -1, minute: arrivalFrom(52.3) },
+  { which: "topmast", side: 1, minute: arrivalFrom(54.3) },
+  { which: "topmast", side: -1, minute: arrivalFrom(56.2) },
+  { which: "topgallant", side: 1, minute: arrivalFrom(58.2) },
+  { which: "topgallant", side: -1, minute: arrivalFrom(59.7) },
+];
+
+/** How long a studding sail hangs by its gear before it is cut away, seconds of fleet time. */
+export const HANG_SECONDS = 70;
+
+/** A studding sail's cloth (and its yard) and its boom's outer part: their pieces. */
+export const studdingPieces = (
+  which: StuddingWhich,
+  side: 1 | -1,
+): { cloth: number; boom: number } | null => {
+  const k = STUDDING_SHOTS.findIndex(
+    (s) => s.which === which && s.side === side,
+  );
+  return k < 0 ? null : { cloth: 1 + 2 * k, boom: 2 + 2 * k };
+};
+
+/** The mizzen topmast's head and all above the break: one piece. */
+export const TOPMAST_PIECE = 13;
+/** The mizzen topsail and its yard, fallen onto the top: one piece (folded, not moved). */
+export const TOPSAIL_PIECE = 14;
+/** The mizzen topmast's break, from its heel to its head (the history: about two thirds up). */
+export const TOPMAST_BREAK = 2 / 3;
+/** The topsail's lifts part as the head goes: its fall begins this much after the shot, seconds. */
+const TOPSAIL_LAG = 0.35;
+
+/**
+ * Where the topmast's head comes to rest (a liberty: no source says): with
+ * the wind on her larboard quarter it goes to leeward and forward, and
+ * hangs head down in its rigging on her starboard side, outside the top,
+ * where her starboard quarter and side (the camera's) see it. The
+ * direction it topples toward, level (ship space: x forward, z starboard).
+ */
+const TOPPLE: V3 = [0.36, 0, 0.93];
+/** How far it turns over, rad, as it comes to rest (hanging head down, a little outboard). */
+const TOPPLE_ANGLE = (152 * Math.PI) / 180;
+/** Its heel's slide off the stump as it falls: out to starboard, forward and down, m. */
+const TOPPLE_SLIDE: V3 = [0.7, -2.4, 2.9];
+/** The time it takes to come down, seconds. */
+const TOPPLE_SECONDS = 3.2;
+
+/** A shot hole as placed on her (`DamageRecord.hole`). */
+export interface HolePlace {
+  minute: number;
+  centre: V3;
+  /** Across the sail and down it, unit, and its normal. */
+  across: V3;
+  down: V3;
+  normal: V3;
+  radius: number;
+  /** Its stretch across (1 round). */
+  aspect: number;
+  seed: number;
+}
+
+/**
+ * The holes: where on which sail (u across from the starboard arm... as the
+ * sail's sheet runs, v from the head down), how big (m), and with which
+ * shot. The first is the history's (the main topgallant at 12.23, seen at a
+ * mile and a quarter: a rent of some size, its size and form a liberty);
+ * the rest a modest share of the riddling from 12.25, one with each of the
+ * first broadsides, most in the foremast's sails (the full riddling is
+ * stage B's).
+ */
+export const HOLE_PLAN: readonly {
+  mast: "fore" | "main";
+  yard: "course" | "topsail" | "topgallant" | "royal";
+  u: number;
+  v: number;
+  radius: number;
+  aspect: number;
+  minute: number;
+}[] = [
+  {
+    mast: "main",
+    yard: "topgallant",
+    u: 0.62,
+    v: 0.4,
+    radius: 0.85,
+    aspect: 1,
+    minute: FIRST_HIT,
+  },
+  ...(
+    [
+      ["fore", "topsail", 0.3, 0.32, 0.34],
+      ["fore", "course", 0.68, 0.42, 0.36],
+      ["fore", "topsail", 0.64, 0.6, 0.3],
+      ["fore", "topgallant", 0.42, 0.55, 0.3],
+      ["main", "topsail", 0.72, 0.36, 0.32],
+      ["fore", "topsail", 0.46, 0.8, 0.38],
+      ["fore", "course", 0.26, 0.62, 0.34],
+      ["fore", "topsail", 0.82, 0.24, 0.27],
+      ["fore", "royal", 0.56, 0.5, 0.26],
+      ["main", "course", 0.36, 0.3, 0.36],
+      ["fore", "topgallant", 0.72, 0.3, 0.28],
+      ["fore", "course", 0.48, 0.24, 0.32],
+      ["main", "topsail", 0.3, 0.66, 0.3],
+    ] as const
+  ).map(([mast, yard, u, v, radius], i) => ({
+    mast,
+    yard,
+    u,
+    v,
+    // The hole's own round is 0.62 of this (`paint.ts`, `inHole`): a ball's
+    // hole with its frayed edge, some 0.4 m across, and its rents.
+    radius: radius * 1.15,
+    aspect: 1,
+    minute: ARRIVALS[Math.min(i, ARRIVALS.length - 1)],
+  })),
+];
+
+/** How a piece moves (as built: its hinge, its axis, its height). */
+export type PieceMove =
+  | { kind: "hang"; shot: number; height: number }
+  | { kind: "boom"; shot: number; hinge: V3; axis: V3; height: number }
+  | { kind: "topmast"; shot: number; pivot: V3 }
+  | { kind: "topsail"; shot: number };
+
+/**
+ * What the build records of her damage (`ShipParts.damage`): each piece's
+ * motion and the holes' places. Filled by the rig as it builds her.
+ */
+export class DamageRecord {
+  readonly moves: (PieceMove | null)[] = new Array(PIECES).fill(null);
+  readonly holes: HolePlace[] = [];
+
+  hole(h: HolePlace): void {
+    if (this.holes.length < HOLES) this.holes.push(h);
+    this.holes.sort((a, b) => a.minute - b.minute);
+  }
+}
+
+/** The uniforms of her damage (`Painting.damage`, `paint.ts`). */
+export interface DamageUniforms {
+  /** Each piece's matrix, ship space (0: identity, she stands). */
+  uPieceMat: { value: Matrix4[] };
+  /** Each piece's state: x its fold (0 to 1), y its parting ropes' share, z its whole share (0: gone), w 1 once shot. */
+  uPieceState: { value: Vector4[] };
+  /** Each hole: columns (centre, radius), (across, aspect), (down, seed), (normal, thickness). */
+  uHoles: { value: Matrix4[] };
+  /** How many holes stand at the minute (they are in order of their shots). */
+  uHoleCount: { value: number };
+}
+
+export function damageUniforms(): DamageUniforms {
+  return {
+    uPieceMat: {
+      value: Array.from({ length: PIECES }, () => new Matrix4()),
+    },
+    uPieceState: {
+      value: Array.from({ length: PIECES }, () => new Vector4(0, 1, 1, 0)),
+    },
+    uHoles: { value: Array.from({ length: HOLES }, () => new Matrix4()) },
+    uHoleCount: { value: 0 },
+  };
+}
+
+/** Lays the holes' places into the uniforms (once, after the build). */
+export function layHoles(u: DamageUniforms, rec: DamageRecord): void {
+  rec.holes.forEach((h, i) => {
+    const e = u.uHoles.value[i].elements;
+    e[0] = h.centre[0];
+    e[1] = h.centre[1];
+    e[2] = h.centre[2];
+    e[3] = h.radius;
+    e[4] = h.across[0];
+    e[5] = h.across[1];
+    e[6] = h.across[2];
+    e[7] = h.aspect;
+    e[8] = h.down[0];
+    e[9] = h.down[1];
+    e[10] = h.down[2];
+    e[11] = h.seed;
+    e[12] = h.normal[0];
+    e[13] = h.normal[1];
+    e[14] = h.normal[2];
+    e[15] = 0.5;
+  });
+}
+
+// ---- The motions, functions of the seconds since a shot ---------------------
+
+const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const smooth = (a: number, b: number, x: number) => {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * A fall: 0 before, rising as a body falls (from rest, faster and faster)
+ * to 1 at `dur` seconds, then a small swing about its rest that dies away.
+ * Continuous in t.
+ */
+export function fall(t: number, dur: number, swing = 0.05): number {
+  if (t <= 0) return 0;
+  if (t < dur) return (t / dur) ** 2;
+  const u = t - dur;
+  return 1 + swing * Math.exp(-2.2 * u) * Math.sin(4.5 * u);
+}
+
+/** The cut-away: how far the wreck has dropped toward the sea, m, `t` seconds after the cut. */
+const dropAfterCut = (t: number) => (t <= 0 ? 0 : 0.5 * 9.8 * t * t);
+
+/** Sets `m` to a turn by `angle` about the unit `axis` through `o`, then moved by `shift` (no allocation). */
+function hingeTo(m: Matrix4, o: V3, axis: V3, angle: number, shift: V3): void {
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  const t = 1 - c;
+  const [x, y, z] = axis;
+  // Rodrigues's rotation, then the translation that keeps o fixed.
+  const r00 = t * x * x + c;
+  const r01 = t * x * y - s * z;
+  const r02 = t * x * z + s * y;
+  const r10 = t * x * y + s * z;
+  const r11 = t * y * y + c;
+  const r12 = t * y * z - s * x;
+  const r20 = t * x * z - s * y;
+  const r21 = t * y * z + s * x;
+  const r22 = t * z * z + c;
+  const tx = o[0] - (r00 * o[0] + r01 * o[1] + r02 * o[2]) + shift[0];
+  const ty = o[1] - (r10 * o[0] + r11 * o[1] + r12 * o[2]) + shift[1];
+  const tz = o[2] - (r20 * o[0] + r21 * o[1] + r22 * o[2]) + shift[2];
+  m.set(r00, r01, r02, tx, r10, r11, r12, ty, r20, r21, r22, tz, 0, 0, 0, 1);
+}
+
+/** Everything of a gone piece drawn to one point under the sea. */
+function gone(m: Matrix4): void {
+  m.set(0, 0, 0, 0, 0, 0, 0, -60, 0, 0, 0, 0, 0, 0, 0, 1);
+}
+
+/** The level axis a topple toward `TOPPLE` turns about. */
+export const TOPPLE_AXIS: V3 = (() => {
+  const l = Math.hypot(TOPPLE[0], TOPPLE[2]);
+  return [TOPPLE[2] / l, 0, -TOPPLE[0] / l];
+})();
+
+/** A shift reused by every call (nothing is allocated by the minute). */
+const scratch: [number, number, number] = [0, 0, 0];
+
+/** The topmast's matrix `t` seconds after the shot (rest: t large). */
+export function topmastMatrix(m: Matrix4, pivot: V3, t: number): void {
+  if (t <= 0) {
+    m.identity();
+    return;
+  }
+  // It leans, parts and comes down faster and faster, then swings to rest
+  // in its rigging.
+  const k =
+    t < TOPPLE_SECONDS
+      ? (t / TOPPLE_SECONDS) ** 2.4
+      : 1 +
+        0.07 *
+          Math.exp(-1.4 * (t - TOPPLE_SECONDS)) *
+          Math.sin(3.2 * (t - TOPPLE_SECONDS));
+  const slide = smooth(0.3, TOPPLE_SECONDS * 0.95, t);
+  scratch[0] = TOPPLE_SLIDE[0] * slide;
+  scratch[1] = TOPPLE_SLIDE[1] * slide;
+  scratch[2] = TOPPLE_SLIDE[2] * slide;
+  hingeTo(m, pivot, TOPPLE_AXIS, TOPPLE_ANGLE * k, scratch);
+}
+
+/**
+ * Her damage at a fleet minute (minutes after 11.40, with its fraction),
+ * into the uniforms: each piece's matrix and state, and how many holes
+ * stand. A pure function of the minute.
+ */
+export function damageAt(
+  u: DamageUniforms,
+  rec: DamageRecord,
+  minute: number,
+): void {
+  let holes = 0;
+  while (holes < rec.holes.length && rec.holes[holes].minute <= minute) holes++;
+  u.uHoleCount.value = holes;
+  for (let i = 1; i < PIECES; i++) {
+    const mv = rec.moves[i];
+    const m = u.uPieceMat.value[i];
+    const st = u.uPieceState.value[i];
+    st.set(0, 1, 1, 0);
+    if (!mv) {
+      m.identity();
+      continue;
+    }
+    const t = (minute - mv.shot) * 60;
+    if (t <= 0) {
+      m.identity();
+      continue;
+    }
+    switch (mv.kind) {
+      case "hang":
+      case "boom": {
+        // Cut away after a while: the wreck drops into the sea alongside.
+        const cut = t - HANG_SECONDS;
+        const drop = dropAfterCut(cut);
+        if (drop > mv.height + 6) {
+          gone(m);
+          st.set(1, 0, 0, 0);
+          break;
+        }
+        scratch[0] = cut > 0 ? -0.7 * cut : 0;
+        scratch[1] = -drop;
+        scratch[2] = 0;
+        if (mv.kind === "hang") {
+          m.makeTranslation(scratch[0], scratch[1], scratch[2]);
+          // The cloth falls slack in about two seconds; its halyard parts at the cut.
+          st.set(fall(t, 1.8), 1 - smooth(0, 0.3, cut), 1, 0);
+        } else {
+          // The boom's outer part swings down on its last fibres in a second.
+          hingeTo(
+            m,
+            mv.hinge,
+            mv.axis,
+            (80 * Math.PI * fall(t, 1.0, 0.08)) / 180,
+            scratch,
+          );
+          // Its guys and lift part with it.
+          st.set(0, 1 - smooth(0, 0.3, t), 1, 0);
+        }
+        break;
+      }
+      case "topmast": {
+        topmastMatrix(m, mv.pivot, t);
+        // Its sails crumple as it comes down; the ropes to it part at the shot.
+        st.set(
+          smooth(0.6, TOPPLE_SECONDS + 0.6, t),
+          1 - smooth(0, 0.35, t),
+          1,
+          0,
+        );
+        break;
+      }
+      case "topsail": {
+        m.identity();
+        const f = fall(t - TOPSAIL_LAG, 1.35, 0.04);
+        st.set(f, 1 - smooth(0, 0.3, t), 1, 0);
+        break;
+      }
+    }
+    // Shot: its whole spar gives way to the stub and the part shot off.
+    st.w = 1;
+  }
+}
+
+/** The minutes of her damage, for the lead's samples and the tests. */
+export const DAMAGE_MINUTES = {
+  hit: FIRST_HIT,
+  holes: HOLE_PLAN.map((h) => h.minute),
+  studding: STUDDING_SHOTS.map((s) => ({
+    ...s,
+    cut: s.minute + HANG_SECONDS / 60,
+  })),
+  topmast: TOPMAST_SHOT,
+  topsail: TOPMAST_SHOT + TOPSAIL_LAG / 60,
+};

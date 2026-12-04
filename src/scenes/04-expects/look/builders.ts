@@ -5,6 +5,7 @@ import {
   InstancedBufferGeometry,
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import type { DamageRecord } from "./damage";
 
 /**
  * Builders of scene 4's painted geometry (docs/decisions.md, "Scene 4,
@@ -79,6 +80,19 @@ const unit = (a: V3): V3 => {
   return [a[0] / l, a[1] / l, a[2] / l];
 };
 
+/**
+ * What a part built while it is set belongs to, for the Victory's damage
+ * (`damage.ts`): the piece that moves it (0: she stands), and how far its
+ * cloth folds as it falls (an offset at full fold, ship space, from the
+ * point's own place). `cut`: a line that parts when its piece goes (it
+ * fades out, `damage.ts`).
+ */
+export interface DamageTag {
+  piece: number;
+  fold?: (p: V3) => V3;
+  cut?: boolean;
+}
+
 export interface GridOpts extends VertexOpts {
   /**
    * The colour is asked per cell, (i, j) the cell's lower corner, and each
@@ -106,6 +120,10 @@ export class MeshBuilder {
   private idx: number[] = [];
   private n = 0;
   private pieces = 0;
+  /** The damage's stream (piece, fold x, y, z a vertex), once `withDamage` is called. */
+  private dmg: number[] | null = null;
+  /** What the vertices added now belong to (`DamageTag`); none: she stands. */
+  tag: DamageTag | null = null;
 
   get vertices(): number {
     return this.n;
@@ -114,9 +132,37 @@ export class MeshBuilder {
     return this.idx.length / 3;
   }
 
+  /** Carries the damage's stream (`aDamage`): the Victory built with her damage. */
+  withDamage(): void {
+    if (!this.dmg) this.dmg = new Array(this.n * 4).fill(0);
+  }
+
+  /**
+   * Gives the vertices not yet tagged to a piece where `pieceOf` names one
+   * (rigid: no fold): what stands above her mizzen topmast's break.
+   */
+  classify(pieceOf: (p: V3) => number): void {
+    const d = this.dmg;
+    if (!d) return;
+    for (let i = 0; i < this.n; i++) {
+      if (d[i * 4] !== 0) continue;
+      const k = pieceOf([
+        this.pos[i * 3],
+        this.pos[i * 3 + 1],
+        this.pos[i * 3 + 2],
+      ]);
+      if (k > 0) d[i * 4] = k;
+    }
+  }
+
   /** Adds a vertex; returns its index. */
   v(p: V3, normal: V3, colour: Colour, o: VertexOpts = {}): number {
     const c = rgbOf(colour);
+    if (this.dmg) {
+      const t = this.tag;
+      const f = t?.fold ? t.fold(p) : null;
+      this.dmg.push(t ? t.piece : 0, f ? f[0] : 0, f ? f[1] : 0, f ? f[2] : 0);
+    }
     this.pos.push(p[0], p[1], p[2]);
     this.nor.push(normal[0], normal[1], normal[2]);
     this.col.push(c[0], c[1], c[2], o.kind ?? Kind.Solid);
@@ -413,6 +459,11 @@ export class MeshBuilder {
       new BufferAttribute(new Float32Array(this.mot), 2),
     );
     g.setAttribute("uv", new BufferAttribute(new Float32Array(this.uvs), 2));
+    if (this.dmg)
+      g.setAttribute(
+        "aDamage",
+        new BufferAttribute(new Float32Array(this.dmg), 4),
+      );
     g.setIndex(
       new BufferAttribute(
         this.n > 65535 ? new Uint32Array(this.idx) : new Uint16Array(this.idx),
@@ -427,7 +478,7 @@ export class MeshBuilder {
   /** Bytes the built geometry holds on the GPU. */
   get bytes(): number {
     return (
-      this.n * (12 + 12 + 4 + 12 + 8 + 8) +
+      this.n * (12 + 12 + 4 + 12 + 8 + 8 + (this.dmg ? 16 : 0)) +
       this.idx.length * (this.n > 65535 ? 4 : 2)
     );
   }
@@ -448,6 +499,12 @@ export class LineBuilder {
   private wb: number[] = [];
   private sway: number[] = [];
   private n = 0;
+  /** The damage's streams (piece and cut; each end's fold), once `withDamage` is called. */
+  private dmg: number[] | null = null;
+  private foldA: number[] = [];
+  private foldB: number[] = [];
+  /** What the segments added now belong to (`DamageTag`); none: she stands. */
+  tag: DamageTag | null = null;
 
   get segments(): number {
     return this.n;
@@ -456,10 +513,48 @@ export class LineBuilder {
     return this.n * 2;
   }
   get bytes(): number {
-    return this.n * (12 + 12 + 8 + 4 + 12 + 12 + 8);
+    return this.n * (12 + 12 + 8 + 4 + 12 + 12 + 8 + (this.dmg ? 32 : 0));
+  }
+
+  /** Carries the damage's streams: the Victory built with her damage. */
+  withDamage(): void {
+    if (this.dmg) return;
+    this.dmg = new Array(this.n * 2).fill(0);
+    this.foldA = new Array(this.n * 3).fill(0);
+    this.foldB = new Array(this.n * 3).fill(0);
+  }
+
+  /**
+   * Gives the segments not yet tagged to a piece where `pieceOf` names one
+   * for either end (rigid): `cut` if it says so, as a rope from what stands
+   * to what falls.
+   */
+  classify(
+    pieceOf: (a: V3, b: V3) => { piece: number; cut: boolean } | null,
+  ): void {
+    const d = this.dmg;
+    if (!d) return;
+    for (let i = 0; i < this.n; i++) {
+      if (d[i * 2] !== 0) continue;
+      const k = pieceOf(
+        [this.a[i * 3], this.a[i * 3 + 1], this.a[i * 3 + 2]],
+        [this.b[i * 3], this.b[i * 3 + 1], this.b[i * 3 + 2]],
+      );
+      if (!k) continue;
+      d[i * 2] = k.piece;
+      d[i * 2 + 1] = k.cut ? 1 : 0;
+    }
   }
 
   seg(a: V3, b: V3, width: number, colour: Colour, alpha = 1): void {
+    if (this.dmg) {
+      const t = this.tag;
+      const fa = t?.fold ? t.fold(a) : null;
+      const fb = t?.fold ? t.fold(b) : null;
+      this.dmg.push(t ? t.piece : 0, t?.cut ? 1 : 0);
+      this.foldA.push(fa ? fa[0] : 0, fa ? fa[1] : 0, fa ? fa[2] : 0);
+      this.foldB.push(fb ? fb[0] : 0, fb ? fb[1] : 0, fb ? fb[2] : 0);
+    }
     const c = rgbOf(colour);
     this.a.push(a[0], a[1], a[2]);
     this.b.push(b[0], b[1], b[2]);
@@ -538,6 +633,20 @@ export class LineBuilder {
       "aSway",
       new InstancedBufferAttribute(new Float32Array(this.sway), 2),
     );
+    if (this.dmg) {
+      g.setAttribute(
+        "aDmg",
+        new InstancedBufferAttribute(new Float32Array(this.dmg), 2),
+      );
+      g.setAttribute(
+        "aFoldA",
+        new InstancedBufferAttribute(new Float32Array(this.foldA), 3),
+      );
+      g.setAttribute(
+        "aFoldB",
+        new InstancedBufferAttribute(new Float32Array(this.foldB), 3),
+      );
+    }
     g.instanceCount = this.n;
     return g;
   }
@@ -631,6 +740,8 @@ export interface ShipParts {
   lines: LineBuilder;
   /** What this ship's build is asked for beyond her type and state (`ship.ts`). */
   build: BuildOptions;
+  /** Her damage as built (`damage.ts`): the Victory's with `ShipState.damage`, else none. */
+  damage: DamageRecord | null;
 }
 
 /**
@@ -673,5 +784,6 @@ export function makeParts(build: BuildOptions = {}): ShipParts {
     atlas: new AtlasBuilder(build.atlas ?? 1024),
     lines: new LineBuilder(),
     build,
+    damage: null,
   };
 }

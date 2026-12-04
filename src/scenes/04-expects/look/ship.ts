@@ -3,12 +3,14 @@ import {
   Group,
   LinearFilter,
   LinearMipmapLinearFilter,
+  type Material,
   Mesh,
   NoColorSpace,
   type ShaderMaterial,
 } from "three";
 import type { LookType } from "@/scenes/03-fleets/look/types";
 import { type BuildOptions, makeParts } from "./builders";
+import { DamageRecord, damageAt, layHoles } from "./damage";
 import { buildHull } from "./hull";
 import type { Painting } from "./paint";
 import { buildRig } from "./rig";
@@ -72,19 +74,31 @@ export function buildShip(
   // A near ship's state carries her build (`near.ts`); `options` win.
   const carried = (state as { build?: BuildOptions }).build;
   const parts = makeParts({ ...carried, ...options });
+  // Her damage (the Victory's, `damage.ts`): every builder carries the
+  // damage's stream, and the rig tags what moves as it builds it.
+  const damage = state.damage ? new DamageRecord() : null;
+  if (damage) {
+    parts.damage = damage;
+    parts.solid.withDamage();
+    parts.cloth.withDamage();
+    parts.mapped.withDamage();
+    parts.lines.withDamage();
+  }
   buildHull(parts, type, state);
   buildRig(parts, type, state);
 
   const object = new Group();
   const disposers: (() => void)[] = [];
-  const surface = painting.surface();
+  const surface = painting.surface(null, !!damage);
   disposers.push(() => surface.dispose());
+  const damaged: Mesh[] = [];
   for (const b of [parts.solid, parts.cloth]) {
     if (b.triangles === 0) continue;
     const g = b.build();
     const mesh = new Mesh(g, surface);
     mesh.layers.enable(SHADOW_LAYER);
     object.add(mesh);
+    damaged.push(mesh);
     disposers.push(() => g.dispose());
   }
   if (parts.mapped.triangles > 0 && parts.atlas.image) {
@@ -94,11 +108,12 @@ export function buildShip(
     tex.minFilter = LinearMipmapLinearFilter;
     tex.magFilter = LinearFilter;
     tex.anisotropy = anisotropy;
-    const mat: ShaderMaterial = painting.surface(tex);
+    const mat: ShaderMaterial = painting.surface(tex, !!damage);
     const g = parts.mapped.build();
     const mesh = new Mesh(g, mat);
     mesh.layers.enable(SHADOW_LAYER);
     object.add(mesh);
+    damaged.push(mesh);
     disposers.push(() => {
       g.dispose();
       mat.dispose();
@@ -107,7 +122,7 @@ export function buildShip(
   }
   if (parts.lines.segments > 0) {
     const g = parts.lines.build();
-    const mat = painting.lines();
+    const mat = painting.lines(!!damage);
     const mesh = new Mesh(g, mat);
     mesh.frustumCulled = false;
     mesh.renderOrder = 10;
@@ -117,8 +132,30 @@ export function buildShip(
       mat.dispose();
     });
   }
+  let setMinute: ((minute: number) => void) | undefined;
+  if (damage) {
+    const u = painting.damage;
+    layHoles(u, damage);
+    // The sun's map draws every ship with one material (`stage.ts`): her
+    // own meshes turn its damage on while it draws them, and off after.
+    const on = (material: Material, value: number) => {
+      const m = material as ShaderMaterial;
+      const flag = m.uniforms?.uDamageOn;
+      if (!flag) return;
+      flag.value = value;
+      m.uniformsNeedUpdate = true;
+    };
+    for (const mesh of damaged) {
+      mesh.onBeforeRender = (_r, _s, _c, _g, material) => on(material, 1);
+      mesh.onAfterRender = (_r, _s, _c, _g, material) => on(material, 0);
+    }
+    setMinute = (minute) => damageAt(u, damage, minute);
+    // Whole until a minute is set.
+    damageAt(u, damage, 0);
+  }
   return {
     object,
+    setMinute,
     stats: {
       triangles:
         parts.solid.triangles +

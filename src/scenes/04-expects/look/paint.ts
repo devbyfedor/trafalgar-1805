@@ -125,7 +125,9 @@ vec3 aerial(vec3 c, float dist) {
  * its fold, and a piece is moved by its matrix and folded by its state's x
  * (the uniforms are written by the minute, `damageAt`). A shot hole is a
  * true hole: the cloth and the lines on it are not drawn inside its ragged
- * edge (ship space, so it moves with the cloth).
+ * edge (ship space, so it moves with the cloth), and what stands behind the
+ * sail is seen through it; its edge is laid by the samples' coverage and
+ * ringed by the torn lip's dark tone (`holeCover`).
  */
 const PIECE_GLSL = /* glsl */ `
 uniform mat4 uPieceMat[${PIECES}];
@@ -160,8 +162,15 @@ bool damaged(float code, vec3 rest, vec3 fold, vec3 wave, inout vec3 at, out int
 const HOLE_GLSL = /* glsl */ `
 uniform mat4 uHoles[${HOLES}];
 uniform int uHoleCount;
-/** Inside a shot hole: its centre, radius; across, aspect; down, seed; normal, thickness (columns). */
-bool inHole(vec3 p) {
+/**
+ * The nearest shot hole to a point of her cloth: how far the point stands
+ * from its open edge, m (below 0 inside the opening, where the cloth is
+ * gone), and the hole's own round's radius, m (\`holeCover\`). A hole's
+ * columns: its centre, radius; across, aspect; down, seed; normal,
+ * thickness.
+ */
+vec2 holeAt(vec3 p) {
+  vec2 near = vec2(1e3, 1.0);
   for (int i = 0; i < ${HOLES}; i++) {
     if (i >= uHoleCount) break;
     mat4 h = uHoles[i];
@@ -176,25 +185,53 @@ bool inHole(vec3 p) {
     // A round shot's hole in canvas: a lumpy round, its edge frayed...
     float core = 0.62 + 0.06 * sin(3.0 * a + s) + 0.04 * sin(7.0 * a + s * 1.7) +
       0.025 * sin(17.0 * a + s * 2.9) + 0.015 * sin(31.0 * a + s * 4.1);
-    bool open = length(q) < core;
-    // ...a rent running from it along the cloths, up or down, narrowing...
-    float t = q.y * (sin(s * 1.3) > 0.0 ? 1.0 : -1.0);
-    float w = 0.16 * (1.0 - t / 1.75) + 0.025 * sin(q.y * 23.0 + s);
-    if (t > 0.0 && t < 1.75 && abs(q.x - 0.06 * sin(t * 5.0 + s)) < w) open = true;
-    // ...and in some a shorter one across the weave...
+    float e = length(q) - core;
+    // ...a rent running from it along the cloths, up or down, narrowing,
+    // long or short (the canvas parts along its threads)...
+    float dir = sin(s * 1.3) > 0.0 ? 1.0 : -1.0;
+    float len = mix(0.75, 1.75, 0.5 + 0.5 * sin(s * 0.924));
+    float t = q.y * dir;
+    float w = 0.16 * (1.0 - t / len) + 0.025 * sin(q.y * 23.0 + s);
+    e = min(e, max(abs(q.x - 0.06 * sin(t * 5.0 + s)) - w, max(-t, t - len)));
+    // ...in some a shorter one the other way, a cross of tears...
+    if (fract(s * 0.53 + 0.1) > 0.58) {
+      float w3 = 0.12 * (1.0 + t / 0.95) + 0.02 * sin(q.y * 27.0 + s);
+      e = min(e, max(abs(q.x + 0.05 * sin(t * 6.0 + s)) - w3, max(t, -t - 0.95)));
+    }
+    // ...and in some a short one across the weave...
     if (fract(s * 0.37) > 0.45) {
       float u = q.x * (cos(s) > 0.0 ? 1.0 : -1.0);
       float w2 = 0.09 * (1.0 - u / 1.2) + 0.015 * sin(q.x * 29.0 + s);
-      if (u > 0.0 && u < 1.2 && abs(q.y - 0.05 * sin(u * 6.0 + s)) < w2) open = true;
+      e = min(e, max(abs(q.y - 0.05 * sin(u * 6.0 + s)) - w2, max(-u, u - 1.2)));
     }
-    // ...with a flap of the cloth torn from its upper edge, hanging into it.
-    vec2 f = q - vec2(0.12 * sin(s * 2.1), -0.62);
+    // ...with a flap of the cloth torn from its upper edge, hanging into it,
+    // here or there along it, broad or narrow.
+    vec2 f = q - vec2(0.12 * sin(s * 2.1) + 0.14 * sin(s * 3.7), -0.62);
     float fl = f.y / 0.74;
-    if (fl > 0.0 && fl < 1.0 && abs(f.x) < 0.24 * (1.0 - fl) + 0.025 * sin(f.y * 19.0 + s))
-      open = false;
-    if (open) return true;
+    float fw = 0.24 * (0.7 + 0.45 * fract(s * 0.71 + 0.15));
+    float flap = max(abs(f.x) - fw * (1.0 - fl) - 0.025 * sin(f.y * 19.0 + s),
+      0.74 * max(-fl, fl - 1.0));
+    e = max(e, -flap) * h[0].w;
+    if (e < near.x) near = vec2(e, 0.62 * h[0].w);
   }
-  return false;
+  return near;
+}
+/**
+ * A hole's cut, worked to the pixel (\`holeAt\`'s distance and its change
+ * across the pixel, \`fw\`; the pixel's own size on the cloth, \`px\`, m):
+ * x the share of the pixel the opening takes (0 to 1), its edge smooth
+ * across one pixel, so it is laid by the samples' coverage and neither
+ * crawls nor sparkles as the eye moves; y the torn lip's share, a dark band
+ * a pixel or some five centimetres wide round the opening (the canvas's
+ * cut edge and its frayed threads in shade). A hole under some two pixels
+ * across closes smoothly, its lip with it.
+ */
+vec2 holeCover(vec2 h, float fw, float px) {
+  fw = clamp(fw, 0.25 * px, 1.5 * px);
+  float keep = smoothstep(0.6, 1.4, h.y / px);
+  float open = clamp(0.5 - h.x / fw, 0.0, 1.0) * keep;
+  float lip = clamp(0.5 - (h.x - max(0.05, 1.15 * px)) / fw, 0.0, 1.0) * keep;
+  return vec2(open, lip);
 }
 `;
 
@@ -323,7 +360,19 @@ float shadowAt(vec3 world, vec3 n, float facing, float kind, float piece) {
 
 void main() {
 #ifdef DAMAGE
-  if (uHoleCount > 0 && vKind > 0.5 && vKind < 1.5 && inHole(vShip)) discard;
+  // A shot hole is a true cut in her sail: what stands behind it is seen
+  // through it. Its edge is laid by the samples' coverage (the material's
+  // alpha to coverage): the cloth's share of the pixel is its alpha.
+  vec2 hole = vec2(0.0);
+  if (uHoleCount > 0) {
+    vec3 fx = dFdx(vShip);
+    vec3 fy = dFdy(vShip);
+    // A branch, not a choice of two (both sides of which a compiler may work).
+    vec2 h = vec2(1e3, 1.0);
+    if (vKind > 0.5 && vKind < 1.5) h = holeAt(vShip);
+    hole = holeCover(h, fwidth(h.x), max(length(fx), length(fy)));
+    if (hole.x > 0.998) discard;
+  }
 #endif
   vec3 n = normalize(vNormal);
   if (!gl_FrontFacing) n = -n;
@@ -405,8 +454,16 @@ void main() {
   }
 
   vec3 c = shoulder(pigment * light * uExposure);
+#ifdef DAMAGE
+  // The torn lip: the canvas's cut edge in shade, a flat tone darker.
+  c *= 1.0 - 0.72 * hole.y;
+#endif
   c = aerial(c, distance(vWorld, cameraPosition));
+#ifdef DAMAGE
+  outColour = vec4(toSrgb(c), 1.0 - hole.x);
+#else
   outColour = vec4(toSrgb(c), 1.0);
+#endif
 }
 `;
 
@@ -530,6 +587,10 @@ in vec3 vWorld;
 out vec4 outColour;
 #ifdef DAMAGE
 in vec3 vShip;
+// A device pixel's size at the line's depth (a shot hole's cut): worked
+// here, so the vertex stage is compiled as before to the bit.
+uniform mat4 projectionMatrix;
+uniform vec2 uViewport;
 ${HOLE_GLSL}
 #endif
 
@@ -557,7 +618,13 @@ void main() {
   float alpha = vAlpha * cover;
   if (alpha < 0.004) discard;
 #ifdef DAMAGE
-  if (uHoleCount > 0 && inHole(vShip)) discard;
+  // A line on a holed sail (a seam, a band) is cut with the cloth.
+  if (uHoleCount > 0) {
+    vec2 h = holeAt(vShip);
+    float metre = vDist / (0.5 * uViewport.y * projectionMatrix[1][1]);
+    alpha *= 1.0 - holeCover(h, fwidth(h.x), metre).x;
+    if (alpha < 0.004) discard;
+  }
 #endif
   // Out of the sun a line keeps the sky's share of its light.
   float light = uLineLight * mix(0.52, 1.0, lineShade());
@@ -663,6 +730,9 @@ export class Painting {
       vertexShader: PAINT_VERT,
       fragmentShader: PAINT_FRAG,
       side: DoubleSide,
+      // Her shot holes' edges by the samples' coverage (alpha 1 elsewhere:
+      // every sample, as before).
+      alphaToCoverage: damage,
     });
   }
 

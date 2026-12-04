@@ -163,31 +163,34 @@ export const HOLE_PLAN: readonly {
     aspect: 1,
     minute: FIRST_HIT,
   },
+  // Fewer and larger than session 88's thirteen (the owner's remark of
+  // session 89: they read as white specks): torn canvas opens, so a ball's
+  // hole with its rents and its hanging flap reads larger than the ball,
+  // and each of these is seen as a shape from the side frame (some 10.6
+  // device px a metre at 140 m at 1280×720 at 1.5), not as a dot.
   ...(
     [
-      ["fore", "topsail", 0.3, 0.32, 0.34],
-      ["fore", "course", 0.68, 0.42, 0.36],
-      ["fore", "topsail", 0.64, 0.6, 0.3],
-      ["fore", "topgallant", 0.42, 0.55, 0.3],
-      ["main", "topsail", 0.72, 0.36, 0.32],
-      ["fore", "topsail", 0.46, 0.8, 0.38],
-      ["fore", "course", 0.26, 0.62, 0.34],
-      ["fore", "topsail", 0.82, 0.24, 0.27],
-      ["fore", "royal", 0.56, 0.5, 0.26],
-      ["main", "course", 0.36, 0.3, 0.36],
-      ["fore", "topgallant", 0.72, 0.3, 0.28],
-      ["fore", "course", 0.48, 0.24, 0.32],
-      ["main", "topsail", 0.3, 0.66, 0.3],
+      ["fore", "topsail", 0.3, 0.32, 0.62, 1],
+      ["fore", "course", 0.68, 0.42, 0.7, 0.9],
+      ["fore", "topsail", 0.64, 0.6, 0.52, 1.1],
+      ["fore", "topgallant", 0.42, 0.55, 0.5, 1],
+      ["main", "topsail", 0.72, 0.36, 0.6, 0.92],
+      ["fore", "topsail", 0.46, 0.8, 0.72, 1.05],
+      ["fore", "course", 0.26, 0.62, 0.56, 1],
+      ["main", "course", 0.36, 0.3, 0.7, 0.9],
+      ["fore", "course", 0.48, 0.24, 0.58, 1.1],
+      ["main", "topsail", 0.3, 0.66, 0.55, 1],
     ] as const
-  ).map(([mast, yard, u, v, radius], i) => ({
+  ).map(([mast, yard, u, v, radius, aspect], i) => ({
     mast,
     yard,
     u,
     v,
-    // The hole's own round is 0.62 of this (`paint.ts`, `inHole`): a ball's
-    // hole with its frayed edge, some 0.4 m across, and its rents.
-    radius: radius * 1.15,
-    aspect: 1,
+    // The hole's own round is 0.62 of this (`paint.ts`, `holeAt`): a
+    // ball's hole torn open, its frayed edge some 0.6 to 0.9 m across, and
+    // its rents along the cloths, so a metre or more in all.
+    radius,
+    aspect,
     minute: ARRIVALS[Math.min(i, ARRIVALS.length - 1)],
   })),
 ];

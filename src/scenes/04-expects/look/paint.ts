@@ -1,0 +1,374 @@
+import {
+  Color,
+  DoubleSide,
+  GLSL3,
+  Matrix4,
+  NormalBlending,
+  ShaderMaterial,
+  type Texture,
+  Vector2,
+  Vector3,
+  Vector4,
+} from "three";
+import type { V3 } from "@/scenes/03-fleets/look/math";
+import { skyDir } from "./space";
+
+/**
+ * Scene 4's painting on the GPU (docs/decisions.md, "Scene 4, stage A: A2
+ * part 1", "The way of painting"): scene 1's flat-shaded illustration, kept
+ * while the camera moves round the ships. A surface has a pigment (a flat
+ * colour, as scene 1's fills) and the light sets its tone in steps, with a
+ * crisp edge between two tones, never a soft gradient:
+ *
+ * - depth 1, "as scene 1": two tones a pigment, in the light and out of it;
+ *   no air between the eye and the ship;
+ * - depth 2, "richer": more steps of the sun's tone, the sky's light from
+ *   above and the sea's from below, canvas glowing where the sun stands
+ *   behind it, cast shadows, and aerial perspective (a far thing goes
+ *   toward the haze's colour and loses contrast).
+ *
+ * The light is worked in linear light, as scene 3's print is
+ * (`03-fleets/look/light.ts`): pigment × (sun + sky + sea + fill) ×
+ * exposure, a soft shoulder, then sRGB. One set of uniforms is shared by
+ * every material of the scene, so a change of light, depth or time is one
+ * write.
+ */
+
+export type Depth = 1 | 2;
+
+export interface NoonLight {
+  /** The sun: degrees from north, clockwise, and above the horizon. */
+  sunAzimuth: number;
+  sunElevation: number;
+  sun: string;
+  sky: string;
+  sea: string;
+  /** The haze at the horizon: what far things turn toward. */
+  haze: string;
+  strength: { sun: number; sky: number; sea: number; fill: number };
+  exposure: number;
+  /** The distance at which the air has taken 63 % of a thing's own colour, m. */
+  airReach: number;
+}
+
+/**
+ * Noon, 21 October 1805 (docs/history-notes.md, "Smoke, fire and the sea at
+ * noon"): the sun 43° up, due south at 12.00; a misty, sunny noon, broken
+ * cloud, a hazy horizon all round. A white sun, a little warm; a pale blue
+ * sky; the sea's blue thrown up under the tops and the counter.
+ */
+export const NOON: NoonLight = {
+  sunAzimuth: 180,
+  sunElevation: 43.2,
+  sun: "#fff3df",
+  sky: "#bfd3ec",
+  sea: "#5e8aa8",
+  haze: "#cfd9e2",
+  strength: { sun: 1.5, sky: 0.62, sea: 0.3, fill: 0.1 },
+  exposure: 0.66,
+  airReach: 9000,
+};
+
+const lin = (hex: string): Vector3 => {
+  const c = new Color(hex).convertSRGBToLinear();
+  return new Vector3(c.r, c.g, c.b);
+};
+
+const COMMON = /* glsl */ `
+uniform vec3 uSun;
+uniform vec3 uSunCol;
+uniform vec3 uSkyCol;
+uniform vec3 uSeaCol;
+uniform vec3 uHazeCol;
+uniform vec4 uStrength;
+uniform float uExposure;
+uniform float uDepth;
+uniform float uAir;
+
+vec3 toLinear(vec3 c) {
+  return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
+}
+vec3 toSrgb(vec3 c) {
+  c = clamp(c, 0.0, 1.0);
+  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+vec3 shoulder(vec3 v) {
+  return mix(v, 0.8 + 0.2 * tanh((v - 0.8) / 0.2), step(0.8, v));
+}
+/** A crisp step at t, as wide as a pixel. */
+float edge(float t, float v) {
+  float w = max(fwidth(v), 1e-5);
+  return smoothstep(t - w, t + w, v);
+}
+/** The air between the eye and a thing dist metres off (depth 2 only). */
+vec3 aerial(vec3 c, float dist) {
+  float a = (1.0 - exp(-dist * uAir)) * step(1.5, uDepth);
+  return mix(c, uHazeCol, a);
+}
+`;
+
+const PAINT_VERT = /* glsl */ `
+in vec4 aColour;
+in vec3 aWave;
+in vec2 aMotion;
+uniform float uTime;
+out vec3 vWorld;
+out vec3 vNormal;
+out vec3 vPigment;
+out float vKind;
+out vec2 vUv;
+void main() {
+  vec3 p = position + aWave * sin(uTime * aMotion.y + aMotion.x);
+  vec4 w = modelMatrix * vec4(p, 1.0);
+  vWorld = w.xyz;
+  vNormal = normalize(mat3(modelMatrix) * normal);
+  vPigment = aColour.rgb / 255.0;
+  vKind = aColour.a;
+  vUv = uv;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}
+`;
+
+const PAINT_FRAG = /* glsl */ `
+${COMMON}
+uniform sampler2D uMap;
+uniform float uMapOn;
+uniform sampler2D uShadow;
+uniform mat4 uShadowMat;
+uniform float uShadowOn;
+uniform vec2 uShadowTexel;
+in vec3 vWorld;
+in vec3 vNormal;
+in vec3 vPigment;
+in float vKind;
+in vec2 vUv;
+out vec4 outColour;
+
+float shadowAt(vec3 world, vec3 n) {
+  if (uShadowOn < 0.5) return 1.0;
+  // The lookup stands a little off the surface toward the light, so a
+  // surface never shades itself.
+  vec4 s = uShadowMat * vec4(world + n * 0.10 + uSun * 0.22, 1.0);
+  vec3 c = s.xyz * 0.5 + 0.5;
+  if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
+  float lit = 0.0;
+  for (int i = -1; i <= 1; i++)
+    for (int j = -1; j <= 1; j++) {
+      float d = texture(uShadow, c.xy + vec2(float(i), float(j)) * uShadowTexel).r;
+      lit += step(c.z, d);
+    }
+  return lit / 9.0;
+}
+
+void main() {
+  vec3 n = normalize(vNormal);
+  if (!gl_FrontFacing) n = -n;
+  float d = dot(n, uSun);
+  bool cloth = vKind > 0.5;
+  float rich = step(1.5, uDepth);
+
+  // The sun's tone, in steps.
+  float two = edge(0.06, d);
+  float many = 0.34 * edge(0.04, d) + 0.26 * edge(0.3, d) +
+    0.22 * edge(0.58, d) + 0.18 * edge(0.84, d);
+  float sun = mix(two * 0.86, many, rich);
+  float shade = mix(1.0, shadowAt(vWorld, n), rich);
+  // A crisp shadow's edge, whatever the filter gave.
+  shade = mix(shade, smoothstep(0.35, 0.65, shade), 0.85);
+  sun *= shade;
+
+  // The sky from above and the sea from below.
+  float up = n.y;
+  float sky = mix(0.78, 0.5 + 0.2 * edge(-0.25, up) + 0.3 * edge(0.45, up), rich);
+  float sea = mix(0.3, max(0.0, 0.2 - up * 0.8), rich);
+
+  vec3 light = uSunCol * (uStrength.x * sun) + uSkyCol * (uStrength.y * sky) +
+    uSeaCol * (uStrength.z * sea) + vec3(uStrength.w);
+
+  // Canvas against the sun: the light coming through it, warm.
+  if (cloth) {
+    float through = (vKind > 1.5 ? 0.5 : 0.3) * edge(0.1, -d) * (0.55 + 0.45 * shade);
+    light += uSunCol * vec3(1.0, 0.9, 0.72) * (uStrength.x * through);
+  }
+
+  vec3 pigment = toLinear(vPigment);
+  if (uMapOn > 0.5) {
+    vec4 t = texture(uMap, vUv);
+    if (t.a < 0.5) discard;
+    pigment = toLinear(t.rgb);
+  }
+  vec3 c = shoulder(pigment * light * uExposure);
+  c = aerial(c, distance(vWorld, cameraPosition));
+  outColour = vec4(toSrgb(c), 1.0);
+}
+`;
+
+const LINE_VERT = /* glsl */ `
+in vec3 aA;
+in vec3 aB;
+in vec2 aStyle;
+in vec4 aColour;
+uniform vec2 uViewport;
+uniform float uMinPx;
+out vec3 vPigment;
+out float vAlpha;
+out float vAcross;
+out float vHalf;
+out float vDist;
+void main() {
+  mat4 vp = projectionMatrix * viewMatrix * modelMatrix;
+  vec4 a = vp * vec4(aA, 1.0);
+  vec4 b = vp * vec4(aB, 1.0);
+  vec2 half_ = uViewport * 0.5;
+  vec2 sa = a.xy / max(a.w, 1e-4) * half_;
+  vec2 sb = b.xy / max(b.w, 1e-4) * half_;
+  vec2 dir = sb - sa;
+  float len = length(dir);
+  dir = len > 1e-5 ? dir / len : vec2(1.0, 0.0);
+  vec2 nrm = vec2(-dir.y, dir.x);
+  vec4 clip = mix(a, b, position.x);
+  // Device px a metre at this depth.
+  float pxPerM = half_.y * projectionMatrix[1][1] / max(clip.w, 1e-4);
+  float wpx = aStyle.x * pxPerM;
+  float drawn = max(wpx, uMinPx);
+  vAlpha = aStyle.y * min(1.0, wpx / uMinPx);
+  vHalf = drawn * 0.5;
+  float reach = vHalf + 1.0;
+  vAcross = position.y * reach;
+  // A little past each end, so two segments of a run meet without a gap.
+  vec2 off = nrm * position.y * reach + dir * (position.x * 2.0 - 1.0) * min(vHalf, 1.5);
+  clip.xy += off / half_ * clip.w;
+  vPigment = aColour.rgb;
+  vDist = clip.w;
+  gl_Position = clip;
+}
+`;
+
+const LINE_FRAG = /* glsl */ `
+${COMMON}
+uniform float uLineLight;
+in vec3 vPigment;
+in float vAlpha;
+in float vAcross;
+in float vHalf;
+in float vDist;
+out vec4 outColour;
+void main() {
+  float cover = clamp(vHalf + 0.5 - abs(vAcross), 0.0, 1.0);
+  float alpha = vAlpha * cover;
+  if (alpha < 0.004) discard;
+  vec3 c = shoulder(toLinear(vPigment) * uLineLight * uExposure);
+  c = aerial(c, vDist);
+  outColour = vec4(toSrgb(c) * alpha, alpha);
+}
+`;
+
+/**
+ * The scene's light and its materials. One of it a page; `setLight`,
+ * `setDepth`, `setTime` and `setViewport` write the shared uniforms.
+ */
+export class Painting {
+  readonly uniforms = {
+    uSun: { value: new Vector3(0, 1, 0) },
+    uSunCol: { value: new Vector3(1, 1, 1) },
+    uSkyCol: { value: new Vector3(1, 1, 1) },
+    uSeaCol: { value: new Vector3(1, 1, 1) },
+    uHazeCol: { value: new Vector3(1, 1, 1) },
+    /** sun, sky, sea, fill. */
+    uStrength: { value: new Vector4(1, 1, 1, 0) },
+    uExposure: { value: 0.6 },
+    uDepth: { value: 2 },
+    uAir: { value: 0 },
+    uTime: { value: 0 },
+    uViewport: { value: new Vector2(1, 1) },
+    uMinPx: { value: 1 },
+    uLineLight: { value: 1 },
+    uShadow: { value: null as Texture | null },
+    uShadowMat: { value: new Matrix4() },
+    uShadowOn: { value: 0 },
+    uShadowTexel: { value: new Vector2(1 / 2048, 1 / 2048) },
+  };
+  light: NoonLight = NOON;
+  depth: Depth = 2;
+
+  constructor(light: NoonLight = NOON, depth: Depth = 2) {
+    this.setLight(light);
+    this.setDepth(depth);
+  }
+
+  setLight(l: NoonLight): void {
+    this.light = l;
+    const u = this.uniforms;
+    const s = skyDir(l.sunAzimuth, l.sunElevation);
+    u.uSun.value.set(s[0], s[1], s[2]);
+    u.uSunCol.value.copy(lin(l.sun));
+    u.uSkyCol.value.copy(lin(l.sky));
+    u.uSeaCol.value.copy(lin(l.sea));
+    u.uHazeCol.value.copy(lin(l.haze));
+    u.uStrength.value.set(
+      l.strength.sun,
+      l.strength.sky,
+      l.strength.sea,
+      l.strength.fill,
+    );
+    u.uExposure.value = l.exposure;
+    u.uAir.value = 1 / l.airReach;
+    // Rope and drawn lines take the day's light whole: they have no side.
+    u.uLineLight.value =
+      l.strength.sun * 0.55 + l.strength.sky * 0.7 + l.strength.fill;
+  }
+
+  setDepth(d: Depth): void {
+    this.depth = d;
+    this.uniforms.uDepth.value = d;
+  }
+
+  setTime(seconds: number): void {
+    this.uniforms.uTime.value = seconds;
+  }
+
+  /** The drawing buffer's size, device px; a line's least width, device px. */
+  setViewport(w: number, h: number, minPx = 1): void {
+    this.uniforms.uViewport.value.set(w, h);
+    this.uniforms.uMinPx.value = minPx;
+  }
+
+  /** Toward the sun, world space. */
+  get sun(): V3 {
+    const s = this.uniforms.uSun.value;
+    return [s.x, s.y, s.z];
+  }
+
+  /** Paint and cloth: flat pigments toned by the light. `map`: the pigment from an atlas (a texel under half alpha is cut). */
+  surface(map: Texture | null = null): ShaderMaterial {
+    return new ShaderMaterial({
+      glslVersion: GLSL3,
+      uniforms: {
+        ...this.uniforms,
+        uMap: { value: map },
+        uMapOn: { value: map ? 1 : 0 },
+      },
+      vertexShader: PAINT_VERT,
+      fragmentShader: PAINT_FRAG,
+      side: DoubleSide,
+    });
+  }
+
+  /** The lines' material (`LineBuilder`): drawn after the surfaces, tested against them. */
+  lines(): ShaderMaterial {
+    return new ShaderMaterial({
+      glslVersion: GLSL3,
+      uniforms: this.uniforms,
+      vertexShader: LINE_VERT,
+      fragmentShader: LINE_FRAG,
+      transparent: true,
+      premultipliedAlpha: true,
+      blending: NormalBlending,
+      depthWrite: false,
+      side: DoubleSide,
+    });
+  }
+}
+
+/** The shared GLSL of the painting, for the sea's and the sky's own shaders. */
+export const PAINT_GLSL = COMMON;

@@ -1,0 +1,110 @@
+import {
+  CanvasTexture,
+  Group,
+  LinearFilter,
+  LinearMipmapLinearFilter,
+  Mesh,
+  NoColorSpace,
+  type ShaderMaterial,
+} from "three";
+import { makeParts } from "./builders";
+import { buildHull } from "./hull";
+import type { Painting } from "./paint";
+import { buildRig } from "./rig";
+import { VICTORY_TYPE, type VictoryState } from "./victory";
+
+/**
+ * A ship as the painting's geometry: her hull and her rig built once into
+ * four meshes (paint, cloth, what is drawn on her atlas, lines), so she is
+ * four draw calls from any side.
+ */
+export interface BuiltShip {
+  object: Group;
+  stats: {
+    /** Triangles of her surfaces and of her lines. */
+    triangles: number;
+    lineSegments: number;
+    vertices: number;
+    /** Bytes on the GPU: her buffers, and her atlas with its mip levels. */
+    geometryBytes: number;
+    atlasBytes: number;
+    /** The main thread's time to build her, ms. */
+    buildMs: number;
+  };
+  dispose(): void;
+}
+
+export function buildVictory(
+  painting: Painting,
+  state: VictoryState,
+  anisotropy = 8,
+): BuiltShip {
+  const t0 = performance.now();
+  const parts = makeParts();
+  const type = VICTORY_TYPE;
+  buildHull(parts, type, state);
+  buildRig(parts, type, state);
+
+  const object = new Group();
+  const disposers: (() => void)[] = [];
+  const surface = painting.surface();
+  disposers.push(() => surface.dispose());
+  for (const b of [parts.solid, parts.cloth]) {
+    if (b.triangles === 0) continue;
+    const g = b.build();
+    const mesh = new Mesh(g, surface);
+    object.add(mesh);
+    disposers.push(() => g.dispose());
+  }
+  if (parts.mapped.triangles > 0 && parts.atlas.image) {
+    const tex = new CanvasTexture(parts.atlas.image);
+    tex.colorSpace = NoColorSpace;
+    tex.generateMipmaps = true;
+    tex.minFilter = LinearMipmapLinearFilter;
+    tex.magFilter = LinearFilter;
+    tex.anisotropy = anisotropy;
+    const mat: ShaderMaterial = painting.surface(tex);
+    const g = parts.mapped.build();
+    object.add(new Mesh(g, mat));
+    disposers.push(() => {
+      g.dispose();
+      mat.dispose();
+      tex.dispose();
+    });
+  }
+  if (parts.lines.segments > 0) {
+    const g = parts.lines.build();
+    const mat = painting.lines();
+    const mesh = new Mesh(g, mat);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 10;
+    object.add(mesh);
+    disposers.push(() => {
+      g.dispose();
+      mat.dispose();
+    });
+  }
+  return {
+    object,
+    stats: {
+      triangles:
+        parts.solid.triangles +
+        parts.cloth.triangles +
+        parts.mapped.triangles +
+        parts.lines.triangles,
+      lineSegments: parts.lines.segments,
+      vertices:
+        parts.solid.vertices + parts.cloth.vertices + parts.mapped.vertices,
+      geometryBytes:
+        parts.solid.bytes +
+        parts.cloth.bytes +
+        parts.mapped.bytes +
+        parts.lines.bytes,
+      atlasBytes: parts.mapped.triangles > 0 ? parts.atlas.bytes : 0,
+      buildMs: performance.now() - t0,
+    },
+    dispose() {
+      for (const d of disposers) d();
+    },
+  };
+}

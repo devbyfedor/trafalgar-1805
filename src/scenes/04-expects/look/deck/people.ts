@@ -9,7 +9,12 @@ import {
   flatSink,
   type Pose,
 } from "./figure";
-import { BITTS_SHOT, type DeckPlan, type DeckState } from "./plan";
+import {
+  BITTS_SHOT,
+  type DeckPlan,
+  type DeckState,
+  MARINES_DISPERSED,
+} from "./plan";
 
 /**
  * The people of the Victory's quarterdeck and poop at the close-up's
@@ -438,49 +443,61 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
     }
   }
 
-  // ---- The marines, dispersed --------------------------------------------------------
-  // Along the quarterdeck's bulwarks, at the hammocks, their muskets shouldered.
-  const bulwark: readonly (readonly [number, 1 | -1])[] = [
-    [plan.walk.aft + 2.6, -1],
-    [plan.walk.aft + 5.9, -1],
-    [plan.walk.aft + 0.9, 1],
-    [plan.walk.aft + 5.2, 1],
-  ];
-  for (const [x, side] of bulwark) {
-    const at = on(x, side * (plan.half(x) - 0.55));
+  // ---- The marines ------------------------------------------------------------------
+  const marineAt = (foot: V3, face: number): void =>
     put({
-      foot: at,
-      face: side * 90 + (rnd() - 0.5) * 24,
+      foot,
+      face,
       height: 1.62 + rnd() * 0.1,
       dress: marine(HAIR[Math.floor(rnd() * HAIR.length)]),
       pose: { ...SHOULDER_ARMS, head: [(rnd() - 0.5) * 30, 0] },
+    });
+  if (deck.minute < MARINES_DISPERSED) {
+    // Drawn up on the poop in two ranks, their captain before them.
+    for (const dx of [-3.3, -4.2])
+      for (let i = 0; i < 7; i++)
+        marineAt(onPoop(plan.breakX + dx, -2.7 + i * 0.9), (rnd() - 0.5) * 6);
+    put({
+      foot: onPoop(plan.breakX - 2.0, -0.6),
+      face: 170,
+      height: 1.78,
+      build: 1.12,
+      dress: marineOfficer(HAIR[2]),
+      pose: EASY,
+    });
+  } else {
+    // Dispersed (12.44): along the quarterdeck's bulwarks, at the hammocks,
+    // their muskets shouldered.
+    const bulwark: readonly (readonly [number, 1 | -1])[] = [
+      [plan.walk.aft + 2.6, -1],
+      [plan.walk.aft + 5.9, -1],
+      [plan.walk.aft + 0.9, 1],
+      [plan.walk.aft + 5.2, 1],
+    ];
+    for (const [x, side] of bulwark)
+      marineAt(
+        on(x, side * (plan.half(x) - 0.55)),
+        side * 90 + (rnd() - 0.5) * 24,
+      );
+    // On the poop: a few left of the ranks, spread along its sides; their captain.
+    const poopMen: readonly (readonly [number, number, number])[] = [
+      [plan.breakX - 1.6, -3.3, -80],
+      [plan.breakX - 4.4, -3.5, -96],
+      [plan.breakX - 2.8, 3.4, 84],
+      [plan.breakX - 6.2, 3.2, 100],
+      [plan.breakX - 7.6, -3.0, -70],
+    ];
+    for (const [x, z, face] of poopMen)
+      marineAt(onPoop(x, z), face + (rnd() - 0.5) * 20);
+    put({
+      foot: onPoop(plan.breakX - 3.4, -0.9),
+      face: -150,
+      height: 1.78,
+      build: 1.12,
+      dress: marineOfficer(HAIR[2]),
+      pose: { ...EASY, armR: [30, 30, 50], head: [20, 0] },
     });
   }
-  // On the poop: a few left of the ranks, spread along its sides; their captain.
-  const poopMen: readonly (readonly [number, number, number])[] = [
-    [plan.breakX - 1.6, -3.3, -80],
-    [plan.breakX - 4.4, -3.5, -96],
-    [plan.breakX - 2.8, 3.4, 84],
-    [plan.breakX - 6.2, 3.2, 100],
-    [plan.breakX - 7.6, -3.0, -70],
-  ];
-  for (const [x, z, face] of poopMen)
-    put({
-      foot: onPoop(x, z),
-      face: face + (rnd() - 0.5) * 20,
-      height: 1.62 + rnd() * 0.1,
-      dress: marine(HAIR[Math.floor(rnd() * HAIR.length)]),
-      pose: { ...SHOULDER_ARMS, head: [(rnd() - 0.5) * 30, 0] },
-    });
-  const adair = onPoop(plan.breakX - 3.4, -0.9);
-  put({
-    foot: adair,
-    face: -150,
-    height: 1.78,
-    build: 1.12,
-    dress: marineOfficer(HAIR[2]),
-    pose: { ...EASY, armR: [30, 30, 50], head: [20, 0] },
-  });
 
   // ---- The signal lieutenant and his people, on the poop ---------------------------
   const pasco = onPoop(plan.overhangX - 0.45, 1.5);

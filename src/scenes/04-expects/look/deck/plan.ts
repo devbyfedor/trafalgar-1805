@@ -37,6 +37,10 @@ export interface DeckState {
 
 /** The wheel is hit, minutes after 11.40: 12.42 (four spokes carried away; it still steers). */
 export const WHEEL_HIT = 62;
+/** The marines leave their ranks on the poop and stand dispersed about the ship: 12.44. */
+export const MARINES_DISPERSED = 64;
+/** Hammocks knocked from the larboard nettings lie on the deck from here (untimed in the sources: a licence). */
+export const HAMMOCKS_SPILT = 60;
 /**
  * The shot through the fore-brace bitts that passes between Nelson and
  * Hardy: 12.47 (two and a half seconds past it, so the frame held at

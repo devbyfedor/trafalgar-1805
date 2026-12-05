@@ -78,6 +78,17 @@ const SETS = {
       "at=12.44&frame=side&bearing=-50&dist=70&eye=low",
     "fire-1252-smoke-and-clouds":
       "at=12.52&frame=side&bearing=-140&dist=180&eye=low",
+    // A2 part 3: the quarterdeck's close-up at 12.47 (the shot through the
+    // bitts, half a second on), in its two treatments: close with the people
+    // built and lit, and wider with the people drawn flat; the two crossed;
+    // the walk two seconds before; the wheel whole and the marines in their
+    // ranks at 12.41.
+    "deck-1247-close-built": "at=12.47.03&frame=deck&people=built",
+    "deck-1247-wide-flat": "at=12.47.03&frame=deck-wide&people=flat",
+    "deck-1247-close-flat": "at=12.47.03&frame=deck&people=flat",
+    "deck-1247-wide-built": "at=12.47.03&frame=deck-wide&people=built",
+    "deck-1246-walking-close-built": "at=12.46.58&frame=deck&people=built",
+    "deck-1241-wheel-whole-wide-flat": "at=12.41&frame=deck-wide&people=flat",
     "compare-scene-1": "view=compare&depth=2",
   },
 };

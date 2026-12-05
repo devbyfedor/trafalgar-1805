@@ -157,7 +157,7 @@ export function flatSink(
 // ---- Forms ------------------------------------------------------------------------
 
 /** A round limb from a to b. */
-function limb(
+export function limb(
   s: FigureSink,
   a: V3,
   b: V3,
@@ -647,6 +647,16 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     },
     10,
     7,
+  );
+  // His eyes, one stroke in the shade of his brow: a face is not drawn.
+  const brow = add(headC, add(mul(headF, 0.046 * H), mul(headU, 0.014 * H)));
+  s.line(
+    add(brow, mul(headL, 0.027 * H)),
+    add(brow, mul(headL, -0.027 * H)),
+    0.011 * H,
+    mixColour(skin, "#33261f", 0.5),
+    1,
+    headF,
   );
   // The nose alone of his face: it gives the head its profile.
   const bridge = add(headC, add(mul(headF, 0.047 * H), mul(headU, 0.008 * H)));

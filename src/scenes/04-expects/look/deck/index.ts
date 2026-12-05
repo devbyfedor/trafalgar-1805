@@ -2,7 +2,7 @@ import type { Kit } from "../hull/kit";
 import { buildFurniture } from "./furniture";
 import { buildPeople } from "./people";
 import { deckPlan } from "./plan";
-import { buildSplinters } from "./splinters";
+import { buildSpiltHammocks, buildSplinters } from "./splinters";
 
 /**
  * Her quarterdeck for the close-up (A2 part 3): the deck's furniture, the
@@ -16,5 +16,6 @@ export function buildQuarterdeck(k: Kit): void {
   const plan = deckPlan(k);
   buildFurniture(k, plan, deck);
   buildSplinters(k, plan, deck);
+  buildSpiltHammocks(k, plan, deck);
   if (deck.people !== "none") buildPeople(k, plan, deck);
 }

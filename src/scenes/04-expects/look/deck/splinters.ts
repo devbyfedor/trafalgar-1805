@@ -1,7 +1,13 @@
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import type { Colour } from "../builders";
 import type { Kit } from "../hull/kit";
-import { BITTS_SHOT, type DeckPlan, type DeckState } from "./plan";
+import { builtSink, limb } from "./figure";
+import {
+  BITTS_SHOT,
+  type DeckPlan,
+  type DeckState,
+  HAMMOCKS_SPILT,
+} from "./plan";
 
 /**
  * The splinters of the larboard fore-brace bitts at 12.47 (A2 part 3): the
@@ -94,4 +100,73 @@ export function buildSplinters(k: Kit, plan: DeckPlan, deck: DeckState): void {
       tone < 0.55 ? FRESH : tone < 0.82 ? FRESH_DARK : PAINTED,
     );
   }
+}
+
+const HAMMOCK: Colour = "#d3c9b2";
+const LASHING: Colour = "#8f8168";
+
+/**
+ * Hammocks knocked out of the larboard nettings by a shot, lying under
+ * them between two guns: each a lashed roll, a man's length, its seven
+ * turns of lashing. The fire shown by what it breaks; when it happened is
+ * not in the sources (a licence: from 12.40).
+ */
+export function buildSpiltHammocks(
+  k: Kit,
+  plan: DeckPlan,
+  deck: DeckState,
+): void {
+  if (deck.minute < HAMMOCKS_SPILT) return;
+  const { solid, lines } = k.parts;
+  const s = builtSink(solid, lines);
+  const xs = plan.guns.xs;
+  // Between the two forward guns in the frame.
+  const x0 = xs.length > 2 ? (xs[1] + xs[2]) / 2 : plan.walk.fore - 1;
+  const r = 0.135;
+  const roll = (a: V3, b: V3): void => {
+    limb(s, a, b, r, r, HAMMOCK, 8, true);
+    limb(s, b, a, r, r, HAMMOCK, 8, true);
+    for (let i = 0; i < 7; i++) {
+      const t = 0.07 + (0.86 * i) / 6;
+      const c: V3 = [
+        a[0] + (b[0] - a[0]) * t,
+        a[1] + (b[1] - a[1]) * t,
+        a[2] + (b[2] - a[2]) * t,
+      ];
+      const d: V3 = [
+        (b[0] - a[0]) * 0.012,
+        (b[1] - a[1]) * 0.012,
+        (b[2] - a[2]) * 0.012,
+      ];
+      limb(
+        s,
+        [c[0] - d[0], c[1] - d[1], c[2] - d[2]],
+        [c[0] + d[0], c[1] + d[1], c[2] + d[2]],
+        r + 0.006,
+        r + 0.006,
+        LASHING,
+        8,
+      );
+    }
+  };
+  const h = (x: number): number => plan.half(x);
+  const lie = (x: number, inb: number, yaw: number, up = 0): void => {
+    const z = -(h(x) - inb);
+    const dx = Math.cos(yaw) * 0.82;
+    const dz = Math.sin(yaw) * 0.82;
+    roll(
+      [x - dx, plan.y(x - dx, z - dz) + r + up, z - dz],
+      [x + dx, plan.y(x + dx, z + dz) + r + up, z + dz],
+    );
+  };
+  lie(x0 - 0.6, 0.62, 0.12);
+  lie(x0 + 0.3, 1.2, -0.42);
+  lie(x0 - 0.15, 0.8, 0.6, 2 * r - 0.03);
+  // One on its end, fallen against the bulwark.
+  const xe = x0 - 1.55;
+  const ze = -(h(xe) - 0.95);
+  roll(
+    [xe, plan.y(xe, ze) + 0.08, ze],
+    [xe + 0.2, plan.y(xe, ze) + 1.2, ze - 0.78],
+  );
 }

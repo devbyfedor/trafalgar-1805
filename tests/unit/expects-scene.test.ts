@@ -60,6 +60,12 @@ interface Bundle {
   hoistUp: (up: number, down: number, minute: number) => number;
   flagShown: (length: number, at: number, hoist: number, off: number) => number;
   hoistTravel: (length: number, firstAt: number) => number;
+  moments: readonly (readonly [number, number, number, number, string])[];
+  damage: {
+    studding: readonly { side: number; minute: number; cut: number }[];
+    topmast: number;
+  };
+  splashes: readonly { minute: number; far: boolean; fall: string }[];
 }
 
 async function load(): Promise<Bundle> {
@@ -73,6 +79,8 @@ async function load(): Promise<Bundle> {
     import { chartView, ExpectsCamera } from "@/scenes/04-expects/camera";
     import { ENGLAND_EXPECTS, SIGNAL_PLAN, hoistsAt } from "@/scenes/04-expects/look/victory";
     import { flagShown, hoistTravel, hoistUp } from "@/scenes/04-expects/signals";
+    import { DAMAGE_MINUTES } from "@/scenes/04-expects/look/damage";
+    import { splashPlan } from "@/scenes/04-expects/look/fire/splashPlan";
     const form = (id) => {
       const t = id === "victory" ? VICTORY_TYPE : shipLook(id)?.type;
       return t ? { length: t.spec.hull.waterlineLength, beam: t.form.beam } : null;
@@ -84,6 +92,8 @@ async function load(): Promise<Bundle> {
       chart: chartView, camera: (v) => new ExpectsCamera(v),
       plan: SIGNAL_PLAN, hoistsAt, expects: ENGLAND_EXPECTS,
       hoistUp, flagShown, hoistTravel,
+      moments: b.FIRE_MOMENTS, damage: DAMAGE_MINUTES,
+      splashes: splashPlan().map((e) => ({ minute: e.minute, far: e.far, fall: e.fall })),
     };
   `;
   const out = await build({
@@ -165,6 +175,77 @@ describe("scene 4 on the site", async () => {
     }
     // It stands at 11.40 through the join: the chart's frame is 11.40's.
     for (let s = 0; s <= b.join; s += 0.05) assert.equal(b.clock(s), 0);
+  });
+
+  test("the clock slows for the fire's moments at A2's own minutes, under their captions", () => {
+    // Each moment a second or three after its event in A2's schedule (the
+    // splash's strike, a starboard studding sail's shot or cut, the
+    // topmast's shot): no minute of the fire moves.
+    const events: [string, number][] = [
+      ...b.splashes
+        .filter((e) => !e.far && e.minute > 40 && e.minute < 43)
+        .map((e) => [e.fall, e.minute] as [string, number]),
+      ...b.damage.studding
+        .filter((s) => s.side === 1)
+        .flatMap((s) => [
+          ["shot away", s.minute] as [string, number],
+          ["cut away", s.cut] as [string, number],
+        ]),
+      ["mizzen topmast", b.damage.topmast],
+    ];
+    const caption = (what: string) =>
+      what === "short"
+        ? "sovereign"
+        : ["alongside", "over"].includes(what)
+          ? "underFire"
+          : "rigging";
+    // The screen at which the clock reaches a minute.
+    const screenOf = (minute: number) => {
+      let lo = 0;
+      let hi = b.length;
+      for (let i = 0; i < 60; i++) {
+        const mid = (lo + hi) / 2;
+        if (b.clock(mid) < minute) lo = mid;
+        else hi = mid;
+      }
+      return hi;
+    };
+    for (const [s, minute, around, over, what] of b.moments) {
+      const lead = events
+        .filter(([kind]) => what.includes(kind) || kind.includes(what))
+        .map(([, m]) => m)
+        .filter((m) => minute - m >= 0 && minute - m <= 3 / 60);
+      assert.equal(
+        lead.length,
+        1,
+        `${what} at ${minute}: not one event of A2's a second or three before it`,
+      );
+      // The event's first three seconds within the slow stretch, the clock
+      // at least 10 px of scroll a fleet second there (720 px a screen).
+      for (let t = 0; t <= 3; t += 0.5) {
+        const m = lead[0] + t / 60;
+        assert.ok(
+          Math.abs(m - minute) <= around,
+          `${what}: ${t} s after it outside its stretch`,
+        );
+        const at = screenOf(m);
+        assert.ok(
+          Math.abs(at - s) <= over + 1e-6,
+          `${what}: ${t} s after it at ${at}, off ${s}`,
+        );
+        const perScreen = (b.clock(at + 0.002) - b.clock(at - 0.002)) / 0.004;
+        const px = 720 / (perScreen * 60);
+        assert.ok(
+          px >= 10,
+          `${what}, ${t} s after it, at ${at.toFixed(3)}: ${px.toFixed(1)} px a fleet second`,
+        );
+        const [, whole, out] = b.captions[caption(what)];
+        assert.ok(
+          at >= whole && at <= out,
+          `${what} at ${at}: its caption ${caption(what)} is not whole there`,
+        );
+      }
+    }
   });
 
   test("the captions come one at a time, inside the scene and the card", () => {

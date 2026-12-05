@@ -150,7 +150,9 @@ function clearThroughLife(
       if (!clearOf(px, pz, o.x, o.z, o.heading, OTHER)) return false;
     if (s === 0)
       for (const f of Object.values(FRAMES)) {
-        if (f.id === "sovereign") continue;
+        // (A frame whose eye stands aboard her, the quarterdeck's close-up,
+        // has no eye on the water: the plan stays as it was before it.)
+        if (f.id === "sovereign" || f.ship) continue;
         const d = bearingDir(her + f.bearing);
         if (
           Math.hypot(px - d[0] * f.distance, pz - d[2] * f.distance) < EYE_CLEAR

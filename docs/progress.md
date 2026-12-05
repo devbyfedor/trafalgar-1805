@@ -47,7 +47,7 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 
 **Next, in order (his plan of 5 December 2026):** (1) he looks at beats 1 and 2 on the preview (11.42 to 12.10) and answers the report's questions and session 94's; (2) **a day:** his remarks (beat 4, the card's words, only what looks broken); the night's chain with a trial run (`expects-flags.mjs` at the four sizes a step of it; scene 3's `index` and `contrast` steps and scene 2's budget test at Boulogne in it); (3) **a night:** the chain and the merge into `main` by the brief's merge condition.
 
-PEND
+**Ended 00:40:03** (`Get-Date`, 6 December); **2 h 8 min 6 s in all** (from 22:31:56 on 5 December).
 
 ## Session 94 (5 December 2026, evening): scene 4, stage A, A3 part 3: the fire, the end, the step at 300 m, the closing card's words, the stills
 

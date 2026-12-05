@@ -1327,7 +1327,7 @@ function buckets(k: Kit, plan: DeckPlan): void {
   const w = Math.min(plan.half(plan.breakX), plan.half(plan.overhangX));
   const outer = w - LADDER.off - LADDER.wide - 0.35;
   for (const s of [-1, 1])
-    for (const z of along(s * 1.15, s * outer, 0.4)) {
+    for (const z of along(s * 1.15, s * outer, 0.5)) {
       m.tube([x, top - 0.3, z], [x, top, z], 0.085, 0.105, "#3a281c", 8, true);
       m.tube([x, top - 0.005, z], [x, top + 0.02, z], 0.11, 0.11, "#3b2a1d", 8);
       // Its handle.

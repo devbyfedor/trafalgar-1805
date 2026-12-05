@@ -94,13 +94,22 @@ for (const s of screens) {
   await scrollTo(await page.evaluate((x) => window.__expects.scrollFor(x), s));
   await settle();
   const png = await page.screenshot();
+  // (A3 part 3: only what stands in the frame; a far drawing wholly beyond
+  // its edge, the British Neptune's at -587 to -377 px in beat 4, was
+  // counted before.)
   const seen = await page.evaluate(() => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const inFrame = ({ box: [l, t, r, b] }) => r > 0 && l < w && b > 0 && t < h;
     const far = window.__expects.farBoxes();
     const ids = new Set(far.map((f) => f.id));
+    // The ships shown as geometry (from A3 part 3 at any range, from the
+    // change the stage sets out of the frame: nearSwap.ts).
+    const shown = window.__expects.stats()?.near ?? [];
     const near = window.__expects
       .boxes()
-      .filter((b) => !ids.has(b.id) && b.range < 320);
-    return [...far, ...near];
+      .filter((b) => !ids.has(b.id) && (b.range < 320 || shown.includes(b.id)));
+    return [...far, ...near].filter(inFrame);
   });
   for (const { id, box } of seen) {
     let t = tracks.get(id);

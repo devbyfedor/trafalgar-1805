@@ -65,9 +65,16 @@ import {
  * 1280x720.
  */
 export const RUN = 0.17;
-/** The twelve hoists of the message begin a run up this many screens apart, the first at FIRST_HOIST (11.42): the last begins at 11.48. */
+/**
+ * The twelve hoists of the message begin a run up this many screens apart,
+ * the first at FIRST_HOIST (a little after 11.42), the last a little after
+ * 11.48. FIRST_HOIST is set so that beat 1's still (the middle of the
+ * `expects` caption's stretch, screen 4.25: `layers/stills.ts`) falls
+ * where a hoist stands at the masthead, between its run up and its haul
+ * down (the unit test holds it).
+ */
 const HOIST_EVERY = 0.19;
-const FIRST_HOIST = 3.25;
+const FIRST_HOIST = 3.31;
 /**
  * Each mast's two signal halyards: how far forward of A2's place (19.4 m
  * abaft the main, 6 m abaft the mizzen) each comes down to the rail, m.

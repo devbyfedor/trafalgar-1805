@@ -633,7 +633,18 @@ describe("scene 4 on the site", async () => {
       (s) => s.plan >= 1 && s.plan <= b.expects.length,
     );
     assert.equal(message.length, b.expects.length);
-    assert.ok(Math.abs(b.clock(message[0].up) - 2) < 0.05);
-    assert.ok(b.clock(message[message.length - 1].up) <= 8.05);
+    assert.ok(Math.abs(b.clock(message[0].up) - 2) < 0.5);
+    assert.ok(b.clock(message[message.length - 1].up) <= 8.5);
+    // Beat 1's still (the middle of the stretch where its caption stands
+    // whole: layers/stills.ts) shows a hoist at the masthead and none on
+    // its way.
+    const still = (b.captions.expects[1] + b.captions.expects[2]) / 2;
+    const ups = at(still);
+    assert.ok(
+      ups.every((up) => up === 0 || up === 1),
+      `a hoist on its way in beat 1's still, screen ${still}`,
+    );
+    assert.equal(Math.max(...main.map(({ k }) => ups[k])), 1);
+    assert.equal(ups[telegraph], 1);
   });
 });

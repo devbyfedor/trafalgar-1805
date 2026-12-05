@@ -488,6 +488,12 @@ export function Scene04Expects() {
             load: () => {
               if (!loading && !stills) void load();
             },
+            flags: () => director?.stage.flags() ?? [],
+            hideFlags: (which: "all" | readonly string[] | null) =>
+              director?.stage.hideFlags(which),
+            land: () => {
+              driver.scrollTrigger?.getTween()?.progress(1);
+            },
           };
 
           return () => {
@@ -642,6 +648,12 @@ declare global {
       stats: () => ReturnType<ExpectsDirector["stage"]["stats"]> | null;
       view: (screens: number) => ReturnType<ExpectsDirector["viewAt"]> | null;
       load: () => void;
+      /** Each of her signal flags as last drawn: how far up its hoist stands, its part over the rail, whether it is drawn, its box in CSS px (scripts/dev/expects-flags.mjs). */
+      flags: () => ReturnType<ExpectsDirector["stage"]["flags"]>;
+      /** Draw the frames without her signal flags ("all"), without some (their ids), or with all (null). */
+      hideFlags: (which: "all" | readonly string[] | null) => void;
+      /** The scrub brought to the scroll's place at once (the checks step the scroll and need not wait for it to catch up). */
+      land: () => void;
     };
   }
 }

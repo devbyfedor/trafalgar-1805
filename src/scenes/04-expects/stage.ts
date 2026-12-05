@@ -498,8 +498,11 @@ export class ExpectsStage {
     // marks by the list).
     this.layShips();
     sea.update(time, this.camera);
+    // For the checks: the frame without her signal flags, or without one.
+    this.signals?.veil(true);
     if (!this.hideShips) {
       this.renderer.render(this.scene, this.camera);
+      this.signals?.veil(false);
       return;
     }
     // For the checks: the same frame without the ships (their shadows, cast
@@ -514,10 +517,27 @@ export class ExpectsStage {
     if (this.victory) this.victory.object.visible = true;
     for (const n of this.near) n.yaw.visible = !!n.at;
     if (boards) boards.visible = shown;
+    this.signals?.veil(false);
   }
 
   /** For the checks (`expects-check.mjs text`): draw the frames without the ships. */
   hideShips = false;
+
+  /** For the checks (`scripts/dev/expects-flags.mjs`): draw the frames without her signal flags ("all"), without some (their ids), or with all (null); their shadows stay. */
+  hideFlags(which: "all" | readonly string[] | null): void {
+    if (this.signals) this.signals.hidden = which;
+  }
+
+  /** For the checks: each of her signal flags as last drawn (`VictorySignals.probe`), its box in CSS px. */
+  flags(): ReturnType<VictorySignals["probe"]> {
+    return (
+      this.signals?.probe(
+        this.camera,
+        this.width / this.dpr,
+        this.height / this.dpr,
+      ) ?? []
+    );
+  }
 
   /**
    * The near maps to the near ships shown as geometry that ask for one

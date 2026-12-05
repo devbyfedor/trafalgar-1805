@@ -35,6 +35,12 @@ interface View {
   vfov: number;
   horizon: number;
 }
+interface HoistRun {
+  up: number;
+  upBy: number;
+  down: number;
+  downBy: number;
+}
 interface Bundle {
   length: number;
   join: number;
@@ -57,7 +63,15 @@ interface Bundle {
   }[];
   hoistsAt: (minute: number) => { mast: string; flags: readonly string[] }[];
   expects: readonly (readonly string[])[];
-  hoistUp: (up: number, down: number, minute: number) => number;
+  show: readonly { plan: number; line: number; up: number; down: number }[];
+  run: number;
+  hoistRun: (s: {
+    plan: number;
+    line: number;
+    up: number;
+    down: number;
+  }) => HoistRun;
+  hoistUp: (r: HoistRun, minute: number) => number;
   flagShown: (length: number, at: number, hoist: number, off: number) => number;
   hoistTravel: (length: number, firstAt: number) => number;
   moments: readonly (readonly [number, number, number, number, string])[];
@@ -78,7 +92,7 @@ async function load(): Promise<Bundle> {
     import { VICTORY_TYPE } from "@/scenes/04-expects/look/victory";
     import { chartView, ExpectsCamera } from "@/scenes/04-expects/camera";
     import { ENGLAND_EXPECTS, SIGNAL_PLAN, hoistsAt } from "@/scenes/04-expects/look/victory";
-    import { flagShown, hoistTravel, hoistUp } from "@/scenes/04-expects/signals";
+    import { flagShown, hoistRun, hoistTravel, hoistUp, RUN, SIGNAL_SHOW } from "@/scenes/04-expects/signals";
     import { DAMAGE_MINUTES } from "@/scenes/04-expects/look/damage";
     import { splashPlan } from "@/scenes/04-expects/look/fire/splashPlan";
     const form = (id) => {
@@ -91,7 +105,7 @@ async function load(): Promise<Bundle> {
       hourText, shipsAt, heading: (m) => victoryAt(m).heading, form,
       chart: chartView, camera: (v) => new ExpectsCamera(v),
       plan: SIGNAL_PLAN, hoistsAt, expects: ENGLAND_EXPECTS,
-      hoistUp, flagShown, hoistTravel,
+      hoistUp, flagShown, hoistTravel, hoistRun, show: SIGNAL_SHOW, run: RUN,
       moments: b.FIRE_MOMENTS, damage: DAMAGE_MINUTES,
       splashes: splashPlan().map((e) => ({ minute: e.minute, far: e.far, fall: e.fall })),
     };
@@ -482,14 +496,16 @@ describe("scene 4 on the site", async () => {
     const hoist = 2.5;
     const travel = b.hoistTravel(length, ats[0]);
     const step = 1e-4;
-    for (const s of b.plan) {
-      const to = Math.min(75, Number.isFinite(s.down) ? s.down + 0.2 : 75);
-      let prevUp = b.hoistUp(s.up, s.down, s.up - 0.2);
+    for (const s of b.show) {
+      const r = b.hoistRun(s);
+      const name = b.plan[s.plan].hoist.flags.join(" ");
+      const to = Math.min(75, Number.isFinite(r.downBy) ? r.downBy + 0.2 : 75);
+      let prevUp = b.hoistUp(r, r.up - 0.2);
       let prevShown = ats.map(() => 0);
       let mostUp = 0;
       let mostShown = 0;
-      for (let m = s.up - 0.2; m <= to; m += step) {
-        const up = b.hoistUp(s.up, s.down, m);
+      for (let m = r.up - 0.2; m <= to; m += step) {
+        const up = b.hoistUp(r, m);
         const off = (1 - up) * travel;
         const shown = ats.map((at) =>
           up > 0 ? b.flagShown(length, at, hoist, off) : 0,
@@ -500,15 +516,124 @@ describe("scene 4 on the site", async () => {
         prevUp = up;
         prevShown = shown;
       }
-      // A ten-thousandth of a minute: the hoist runs at most 1.5 / 0.1 of
-      // its way a minute (the smoothstep's steepest, the haul down), so a
-      // step moves it under a five-hundredth of its way and a flag's part
-      // drawn over the rail by less than a twentieth.
-      assert.ok(mostUp < 0.002, `${s.hoist.flags.join(" ")}: ${mostUp}`);
-      assert.ok(mostShown < 0.05, `${s.hoist.flags.join(" ")}: ${mostShown}`);
-      const mid = Number.isFinite(s.down) ? (s.up + s.down) / 2 : s.up + 1;
-      assert.equal(b.hoistUp(s.up, s.down, mid), 1, "at the masthead");
-      assert.equal(b.hoistUp(s.up, s.down, s.up), 0, "at the rail");
+      // A ten-thousandth of a minute: the quickest run (RUN screens where
+      // the clock runs slowest, about a quarter of a minute) moves a hoist
+      // at most 1.5 / 0.25 of its way a minute, so a step moves it under a
+      // five-hundredth of its way and a flag's part drawn over the rail by
+      // less than a twentieth.
+      assert.ok(mostUp < 0.002, `${name}: ${mostUp}`);
+      assert.ok(mostShown < 0.05, `${name}: ${mostShown}`);
+      const mid = Number.isFinite(r.down) ? (r.upBy + r.down) / 2 : r.upBy + 1;
+      assert.equal(b.hoistUp(r, mid), 1, `${name}: at the masthead`);
+      assert.equal(b.hoistUp(r, r.up), 0, `${name}: at the rail`);
+      assert.ok(r.upBy <= r.down, `${name}: up before it is hauled down`);
     }
+  });
+
+  test("her signals by the scroll: each run long enough for the eye, no masthead bare between two signals, the plan's minutes kept", () => {
+    // (Session 95, the owner's order of 5 December 2026: no flag comes or
+    // goes in a frame; a change of hoists reads over no less scroll than
+    // one of beat 4's events; the telegraph flag and each hoist fly until
+    // the next goes up.)
+    const step = 0.001;
+    const at = (screens: number) => {
+      const m = b.clock(screens);
+      return b.show.map((s) => b.hoistUp(b.hoistRun(s), m));
+    };
+    // Each run, by the screens where the hoist is between the rail and the
+    // masthead: RUN, no shorter than the window of one of beat 4's events.
+    const event = Math.min(...b.moments.map(([, , , over]) => 2 * over));
+    assert.ok(b.run >= event - 1e-9, `a run ${b.run}, an event ${event}`);
+    const first = Math.min(...b.show.map((s) => s.up));
+    const moving = b.show.map(() => [0, 0]);
+    const before = b.show.map(() => 0);
+    for (let s = first - 0.1; s <= b.length + 1e-9; s += step) {
+      const ups = at(s);
+      ups.forEach((up, k) => {
+        if (up > 0 && up < 1)
+          moving[k][
+            before[k] < 1 && up > before[k] - 1e-12 && s < b.show[k].down
+              ? 0
+              : 1
+          ] += step;
+        before[k] = up;
+      });
+    }
+    b.show.forEach((s, k) => {
+      const name = b.plan[s.plan].hoist.flags.join(" ");
+      assert.ok(
+        Math.abs(moving[k][0] - b.run) < 3 * step,
+        `${name}: its run up takes ${moving[k][0].toFixed(3)} screens`,
+      );
+      if (Number.isFinite(s.down))
+        assert.ok(
+          Math.abs(moving[k][1] - b.run) < 3 * step,
+          `${name}: its haul down takes ${moving[k][1].toFixed(3)} screens`,
+        );
+      // The chronology's minute within a minute of the run's beginning or
+      // its middle.
+      const r = b.hoistRun(s);
+      const planned = b.plan[s.plan].up;
+      assert.ok(
+        Math.min(
+          Math.abs(r.up - planned),
+          Math.abs((r.up + r.upBy) / 2 - planned),
+        ) <= 1,
+        `${name}: up at ${r.up.toFixed(2)} to ${r.upBy.toFixed(2)}, the plan's ${planned}`,
+      );
+    });
+    // The main masthead from the message's first hoist to the end, and the
+    // telegraph flag at the mizzen through the whole message: at a change
+    // one hoist comes down as the next goes up, the two halfway at once.
+    const main = b.show
+      .map((s, k) => ({ s, k }))
+      .filter(({ s }) => b.plan[s.plan].hoist.mast === "main");
+    const mainUp = Math.min(...main.map(({ s }) => s.up));
+    const telegraph = b.show.findIndex(
+      (s) => b.plan[s.plan].hoist.flags[0] === "telegraph",
+    );
+    const no63 = b.show.find(
+      (s) => b.plan[s.plan].hoist.flags[0] === "preparative",
+    );
+    assert.ok(telegraph >= 0 && no63);
+    assert.ok(
+      b.show[telegraph].up + b.run <= mainUp + 1e-9,
+      "the telegraph flag is at the masthead before the first hoist leaves the rail",
+    );
+    for (let s = mainUp + b.run; s <= b.length + 1e-9; s += step) {
+      const ups = at(s);
+      const most = Math.max(...main.map(({ k }) => ups[k]));
+      assert.ok(
+        most >= 0.5 - 1e-6,
+        `the main bare at screen ${s.toFixed(3)}: ${most}`,
+      );
+      if (s <= no63.up)
+        assert.equal(
+          ups[telegraph],
+          1,
+          `the telegraph flag at screen ${s.toFixed(3)}`,
+        );
+    }
+    // Two hoists that change places are on the mast's two halyards; no two
+    // hoists are on one halyard at once.
+    for (let i = 0; i < b.show.length; i++)
+      for (let j = i + 1; j < b.show.length; j++) {
+        const [p, q] = [b.show[i], b.show[j]];
+        if (
+          b.plan[p.plan].hoist.mast !== b.plan[q.plan].hoist.mast ||
+          p.line !== q.line
+        )
+          continue;
+        const apart =
+          p.down + b.run <= q.up + 1e-9 || q.down + b.run <= p.up + 1e-9;
+        assert.ok(apart, `two hoists on one halyard: ${p.plan} and ${q.plan}`);
+      }
+    // The message's twelve hoists leave the rail from 11.42 to 11.48.
+    const message = b.show.filter(
+      (s) => s.plan >= 1 && s.plan <= b.expects.length,
+    );
+    assert.equal(message.length, b.expects.length);
+    assert.ok(Math.abs(b.clock(message[0].up) - 2) < 0.05);
+    assert.ok(b.clock(message[message.length - 1].up) <= 8.05);
   });
 });

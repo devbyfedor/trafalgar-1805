@@ -615,7 +615,10 @@ export interface LaidFlag {
  * 4's signals by the minute, `signals.ts`). Its halyard runs from the truck
  * aft and to leeward down to the rail. `seed` is the flags' last seed; the
  * one after this hoist's flags comes back with the rest. Null where the
- * ship has no such mast.
+ * ship has no such mast. `forward`: another signal halyard of the mast,
+ * from the same truck to the rail that many metres further forward (scene
+ * 4's signals change on two: one hoist comes down its halyard as the next
+ * goes up the other, `signals.ts`).
  */
 export function layHoist(
   r: Rig,
@@ -623,12 +626,13 @@ export function layHoist(
   signals: ReadonlyMap<SignalFlag, AtlasPlace>,
   seedIn: number,
   into: (k: number) => MeshBuilder,
+  forward = 0,
 ): { truck: V3; deck: V3; down: V3; flags: LaidFlag[]; seed: number } | null {
   const m = mastOf(r, h.mast);
   if (!m) return null;
   let seed = seedIn;
   const truck = v3(m.lay.topgallantAt(m.spec.truckY - 0.1), r.lee * 0.1);
-  const x = m.spec.x - (h.mast === "mizzen" ? 6 : 19.4);
+  const x = m.spec.x - (h.mast === "mizzen" ? 6 : 19.4) + forward;
   const deck: V3 = [
     Math.max(r.hull.taffrailX + 0.6, x),
     r.hull.rail(Math.max(0.5, x)) + 0.3,

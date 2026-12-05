@@ -159,11 +159,18 @@ export function Scene04Expects() {
               { opacity: 1, ease: "sine.inOut", duration: third },
               c0,
             );
+          // (Not set at once: scene 3's own timeline lays its marker until
+          // this one's playhead first reaches it.)
           if (theirs)
             tl.fromTo(
               theirs,
               { opacity: 1 },
-              { opacity: 0, ease: "sine.inOut", duration: third },
+              {
+                opacity: 0,
+                ease: "sine.inOut",
+                duration: third,
+                immediateRender: false,
+              },
               c0 + third,
             );
           const words = own?.querySelector<HTMLElement>("[data-el=chapter]");
@@ -282,12 +289,20 @@ export function Scene04Expects() {
           const st = () => driver.scrollTrigger;
           const tick = (time: number) => {
             // Where scene 3 can't start, scene 2's pin ends with its own
-            // story: this scene's wrapper takes no room then.
-            if (roadHandoff.tail === 0 && outer.style.display === "block") {
+            // story; where the chart can't run (scene 2 at its stills) or
+            // this scene's stage failed to start: this scene's wrapper takes
+            // no room then, and the closing card follows scene 3 as it did
+            // (its stills are stage B's).
+            if (
+              (roadHandoff.tail === 0 || roadHandoff.stills || failed) &&
+              outer.style.display === "block"
+            ) {
               lay(false);
+              canvas.style.opacity = "0";
               ScrollTrigger.refresh();
               return;
             }
+            if (outer.style.display !== "block") return;
             const trigger = st();
             if (!trigger) return;
             const y = window.scrollY;

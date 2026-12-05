@@ -198,20 +198,23 @@ export function Scene04Expects() {
               { opacity: 1, ease: "sine.inOut", duration: third },
               c0,
             );
-          // (Not set at once: scene 3's own timeline lays its marker until
-          // this one's playhead first reaches it.)
-          if (theirs)
-            tl.fromTo(
-              theirs,
-              { opacity: 1 },
-              {
-                opacity: 0,
-                ease: "sine.inOut",
-                duration: third,
-                immediateRender: false,
-              },
-              c0 + third,
-            );
+          // Scene 3's marker goes out by `theirShare`, written in the tick
+          // (below) while this scene's scroll has begun: a pure function of
+          // the screen. (As a tween of this timeline it was wrong where the
+          // timeline was first rendered past it: a reader landing at the
+          // page's end, a reload there, and scrolling back to the join found
+          // scene 3's marker at 0 through the join's first 0.28 screens, A3
+          // part 3; scene 3's own timeline lays the same box, at its own
+          // join, and the two did not hand over.)
+          const [fade0, fade1] = [c0 + third, c0 + 2 * third];
+          const theirShare = (s: number) => {
+            if (s <= fade0) return 1;
+            if (s >= fade1) return 0;
+            // GSAP's "sine.inOut", from 1 down to 0.
+            const u = (s - fade0) / (fade1 - fade0);
+            return 1 + (Math.cos(Math.PI * u) - 1) / 2;
+          };
+          let theirsAt = 0;
           const words = own?.querySelector<HTMLElement>("[data-el=chapter]");
           if (words)
             tl.fromTo(
@@ -401,6 +404,13 @@ export function Scene04Expects() {
             if (!loading && !stills && near && roadHandoff.tail > 0)
               void load();
             tl.time(screens);
+            // Scene 3's marker while this scene's scroll has begun, and once
+            // more as it comes back to its start (1, as scene 3 left it);
+            // before that scene 3's own timeline lays it.
+            if (theirs && screens !== theirsAt) {
+              theirs.style.opacity = String(theirShare(screens));
+              theirsAt = screens;
+            }
             const minute = expectsClock(screens);
             const step = Math.round((11 * 60 + 40 + minute) / 5);
             if (hour && step !== shownHour) {

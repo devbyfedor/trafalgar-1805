@@ -123,6 +123,7 @@ export function flatSink(
   // shadows of what stands over it.
   const view = unit([eye[0] - foot[0], eye[1] - foot[1] - 1, eye[2] - foot[2]]);
   const lit = unit(add(sun, mul(view, 0.6)));
+  const flatSun = unit([sun[0], sun[1] * 0.35, sun[2]]);
   const press = (p: V3): V3 => {
     const d = dot(sub(p, foot), toEye);
     return add(p, mul(toEye, -d * (1 - 1 / 30)));
@@ -136,7 +137,12 @@ export function flatSink(
       ]);
       // What faces away from the eye lies behind and is never seen.
       if (dot(mean, toEye) < -0.25) return;
-      const tone = dot(mean, sun) > 0.12 ? c : mixColour(c, SHADE, 0.42);
+      // The tone is laid by the way a form faces round the figure more than
+      // by its slope, so the shade's edge runs down a limb in one line.
+      const tone =
+        dot(unit([mean[0], mean[1] * 0.35, mean[2]]), flatSun) > 0.12
+          ? c
+          : mixColour(c, SHADE, 0.42);
       const ids = p.map((q) => mesh.v(press(q), lit, tone));
       mesh.tri(ids[0], ids[1], ids[2]);
       mesh.tri(ids[0], ids[2], ids[3]);

@@ -43,11 +43,11 @@ export function buildSplinters(k: Kit, plan: DeckPlan, deck: DeckState): void {
     // Thrown in a cone about the shot's way; the small ones fly the farthest.
     const spread = (rnd() - 0.5) * (rnd() < 0.2 ? 1.9 : 0.8);
     const speed = 3.5 + rnd() * 10.5;
-    const vy = 0.6 + rnd() * rnd() * 7.2;
+    const vy = 0.5 + rnd() * rnd() * 3.8;
     const dir = aim + spread;
     const o: V3 = [
       bx - 0.1 + (rnd() - 0.5) * 0.3,
-      by + 0.25 + rnd() * 0.75,
+      by + 0.2 + rnd() * 0.6,
       bz + (rnd() - 0.5) * 0.9,
     ];
     const vx = Math.cos(dir) * speed;
@@ -102,7 +102,7 @@ export function buildSplinters(k: Kit, plan: DeckPlan, deck: DeckState): void {
   }
 }
 
-const HAMMOCK: Colour = "#d3c9b2";
+const HAMMOCK: Colour = "#c8bea7";
 const LASHING: Colour = "#8f8168";
 
 /**
@@ -166,7 +166,7 @@ export function buildSpiltHammocks(
   const xe = x0 - 1.55;
   const ze = -(h(xe) - 0.95);
   roll(
-    [xe, plan.y(xe, ze) + 0.08, ze],
-    [xe + 0.2, plan.y(xe, ze) + 1.2, ze - 0.78],
+    [xe, plan.y(xe, ze) + 0.1, ze + 0.3],
+    [xe + 0.25, plan.y(xe, ze) + 0.92, ze - 0.82],
   );
 }

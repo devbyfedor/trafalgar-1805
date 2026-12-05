@@ -30,10 +30,10 @@ export function buildSplinters(k: Kit, plan: DeckPlan, deck: DeckState): void {
   const by = plan.y(bx, bz);
   // The shot's way: aft and a hand toward the middle line, between the two men.
   const aim = Math.atan2(plan.walk.z - bz, plan.walk.fore - 2.0 - bx);
-  for (let i = 0; i < 54; i++) {
-    const long = 0.1 + rnd() * rnd() * 0.62;
-    const wide = 0.012 + rnd() * 0.035;
-    const thick = 0.008 + rnd() * 0.018;
+  for (let i = 0; i < 84; i++) {
+    const long = 0.07 + rnd() * rnd() * rnd() * 0.75;
+    const wide = 0.007 + rnd() * rnd() * 0.03;
+    const thick = 0.005 + rnd() * 0.011;
     // Thrown in a cone about the shot's way; the small ones fly the farthest.
     const spread = (rnd() - 0.5) * (rnd() < 0.2 ? 1.9 : 0.8);
     const speed = 3.5 + rnd() * 10.5;

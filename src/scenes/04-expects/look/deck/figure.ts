@@ -527,6 +527,26 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
       };
       // Cut away in front: the skirts hang from the hips round the back.
       loft(s, [hem, mid, top], () => coat.colour, 48, 312, 12);
+      // Its back: the vent down the skirts, a darker seam, and the two
+      // buttons at the waist over it.
+      const back = (q: Section, o: number): V3 =>
+        add(q.c, mul(q.az, -(1 + o / (0.09 * H * b))));
+      s.line(
+        back(top, 0.004 * H),
+        back(mid, 0.004 * H),
+        0.012 * H,
+        mixColour(coat.colour, "#0c0d14", 0.5),
+      );
+      s.line(
+        back(mid, 0.004 * H),
+        back(hem, 0.004 * H),
+        0.012 * H,
+        mixColour(coat.colour, "#0c0d14", 0.5),
+      );
+      for (const sgn of [1, -1] as const) {
+        const c = add(back(top, 0.006 * H), mul(left0, sgn * 0.022 * H));
+        s.line(c, add(c, [0, 0.009 * H, 0]), 0.012 * H, GOLD);
+      }
     } else {
       const hem: Section = {
         c: add(pelvis, [0, -0.07 * H, 0]),
@@ -559,6 +579,24 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     );
   }
 
+  // The coat's standing collar; a neckcloth under the chin.
+  if (coat) {
+    limb(s, along(0.312), along(0.343), 0.04 * H, 0.036 * H, coat.colour, 8);
+    if (coat.front && coat.skirts === "long") {
+      const a = blend(0.33);
+      const throat = add(along(0.33), mul(a.fr, 0.03 * H));
+      ball(
+        s,
+        throat,
+        mul(a.l, 0.022 * H),
+        mul(spine, 0.02 * H),
+        mul(a.fr, 0.016 * H),
+        () => "#ece8dc",
+        6,
+        4,
+      );
+    }
+  }
   // The neck and the head.
   const neck = along(0.325);
   const [hy, hp] = p.head ?? [0, 0];
@@ -797,7 +835,7 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     let dir = turn(mul(spine, -1), leftS, -sw);
     dir = turn(dir, frontS, sgn * out);
     const elbow = add(sh, mul(dir, upper));
-    limb(s, sh, elbow, 0.041 * H * b, 0.035 * H, sleeve);
+    limb(s, sh, elbow, (coat ? 0.04 : 0.036) * H * b, 0.033 * H, sleeve);
     // The round of the shoulder.
     ball(
       s,
@@ -842,7 +880,7 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     );
     const wrist = add(elbow, mul(fdir, fore));
     const cuffAt = add(elbow, mul(fdir, fore * 0.7));
-    limb(s, elbow, cuffAt, 0.035 * H, 0.03 * H, sleeve);
+    limb(s, elbow, cuffAt, 0.033 * H, 0.029 * H, sleeve);
     limb(
       s,
       cuffAt,

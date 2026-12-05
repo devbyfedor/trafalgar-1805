@@ -206,6 +206,15 @@ const CROUCH: Pose = {
   armR: [30, 10, 40],
   head: [0, -12],
 };
+/** Ducked from the splinters: bent low, the arms thrown up over the head. */
+const FLINCH: Pose = {
+  lean: 34,
+  head: [0, 28],
+  legL: [40, 66],
+  legR: [18, 60],
+  armL: [150, 26, 104],
+  armR: [138, 18, 112],
+};
 /** A musket at the shoulder: the left hand under its butt. */
 const SHOULDER_ARMS: Pose = {
   legL: [0, 0],
@@ -333,7 +342,7 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
     },
     pose: { ...EASY, head: [struck ? -18 : 0, -4], armR: [10, 10, 60, 30] },
   });
-  const ms = on(plan.binnacle.x + 0.5, -2.35);
+  const ms = on(plan.walk.aft + 0.45, -1.75);
   put({
     foot: ms,
     face: struck ? toward(ms, pair[0], pair[2]) : 8,
@@ -394,17 +403,25 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
       for (const [dx, inb, how] of men) {
         const at = on(gx + dx + (rnd() - 0.5) * 0.2, side * (h - inb));
         const look = struck && rnd() < 0.6;
-        const face = look
-          ? toward(at, pair[0], pair[2])
-          : side * 90 + (dx > 0 ? -1 : 1) * side * (25 + rnd() * 30);
+        // Those nearest the bitts duck from the splinters, turned from them.
+        const flinch =
+          struck &&
+          Math.hypot(at[0] - plan.bitts.x, at[2] + plan.bitts.z) < 4.2;
+        const turned = (rnd() - 0.5) * 70;
+        const face = flinch
+          ? toward(at, plan.bitts.x, -plan.bitts.z) + 180 + turned
+          : look
+            ? toward(at, pair[0], pair[2])
+            : side * 90 + (dx > 0 ? -1 : 1) * side * (25 + rnd() * 30);
         put({
           foot: at,
           face,
           height: 1.6 + rnd() * 0.12,
           build: 0.96 + rnd() * 0.16,
           dress: seaman(rnd, how === "staff" ? "staff" : undefined),
-          pose:
-            how === "crouch"
+          pose: flinch
+            ? { ...FLINCH, twist: turned * 0.2 }
+            : how === "crouch"
               ? { ...CROUCH, head: [look ? 0 : (rnd() - 0.5) * 40, -14] }
               : how === "staff"
                 ? { ...EASY, armR: [26, 10, 58], head: [(rnd() - 0.5) * 50, 0] }

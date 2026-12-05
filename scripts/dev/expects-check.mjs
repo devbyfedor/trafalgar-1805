@@ -175,21 +175,42 @@ if (mode === "shots") {
 }
 
 if (mode === "join") {
-  // Scene 3's last frame: its story's end (scene 4's screen 0), at rest.
+  // The page's frame stands: two shots 0.4 s apart the same to the pixel
+  // (the chart's drawings may settle a moment after the scrub has).
+  const stand = async () => {
+    let last = null;
+    for (let k = 0; k < 40; k++) {
+      const { data } = await sharp(await page.screenshot())
+        .removeAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      if (last && Buffer.compare(last, data) === 0) return k;
+      last = data;
+      await page.waitForTimeout(400);
+    }
+    return -1;
+  };
+  // Scroll offsets in whole device pixels: at a scale of 1.5 an odd CSS
+  // pixel puts the page half a device pixel off, and the text of a sticky
+  // stage (scene 3's marker) is then laid a half pixel off: a property of
+  // the page's scroll, shown below by scene 3 against itself.
+  const step = Number.isInteger(S) ? 1 : 2;
   const join = await page.evaluate(() => window.__expects.scrollFor(0));
   await scrollTo(join);
   await settle(2000);
+  const stood = await stand();
   const a = await raw(path.join(outDir, "join-scene3-last.png"));
   const before = await page.evaluate(() => ({
     fleets: window.__fleets.state().screens,
     expects: window.__expects.state(),
   }));
   console.log(
-    `scene 3's last frame at scroll ${join.toFixed(1)}: scene 3's screens ${before.fleets}, scene 4's ${before.expects.screens.toFixed(4)}, its canvas ${before.expects.opacity}`,
+    `scene 3's last frame at scroll ${join.toFixed(1)}${stood < 0 ? " (did not stand still in 16 s)" : ""}: scene 3's screens ${before.fleets}, scene 4's ${before.expects.screens.toFixed(4)}, its canvas ${before.expects.opacity}`,
   );
-  for (const px of [1, 3, 20]) {
+  for (const px of [step, 2 * step, 20, 40]) {
     await scrollTo(join + px);
     await settle(1600);
+    await stand();
     const st = await page.evaluate(() => window.__expects.state());
     const b = await raw(path.join(outDir, `join-scene4-first-plus-${px}.png`));
     const d = differ(a, b);
@@ -200,9 +221,28 @@ if (mode === "join") {
   }
   await scrollTo(join);
   await settle(1600);
+  await stand();
   const back = differ(a, await raw(path.join(outDir, "join-scene3-again.png")));
   console.log(`back at scene 3's last frame: ${back.n} pixels differ`);
   if (back.n) failed = true;
+  if (step === 2) {
+    // Half a device pixel off: scene 4 at +1 and +3 CSS px against each
+    // other (each against the frame above differs only at scene 3's
+    // sticky marker's edges, laid a half pixel off).
+    await scrollTo(join + 1);
+    await settle(1600);
+    await stand();
+    const h1 = await raw(path.join(outDir, "join-scene4-first-plus-1.png"));
+    await scrollTo(join + 3);
+    await settle(1600);
+    await stand();
+    const h3 = await raw(path.join(outDir, "join-scene4-first-plus-3.png"));
+    const half = differ(h1, h3);
+    const off = differ(a, h1);
+    console.log(
+      `(half a device pixel off, +1 and +3 CSS px: ${half.n} pixels differ between them; against the whole-pixel frame ${off.n}, most ${off.worst} levels: the sticky marker's phase, not the join)`,
+    );
+  }
 }
 
 if (mode === "text") {

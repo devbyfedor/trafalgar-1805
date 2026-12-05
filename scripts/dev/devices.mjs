@@ -79,7 +79,7 @@ async function frameStats(buffer) {
 
 /**
  * Strings found only in what a phone must not load: three.js, the chart
- * engine, scene 3's director, the ships' data module (as
+ * engine, scene 3's director, the ships' data module, scene 4's stage (as
  * scripts/dev/phones-weight.mjs and tests/e2e/fallback.spec.ts).
  */
 const CHART_MARKERS = [
@@ -87,6 +87,8 @@ const CHART_MARKERS = [
   ["the chart engine", "half-float render targets are not supported"],
   ["scene 3's director", "scene 3: no ship"],
   ["the ships' data module", "Dictionnaire des capitaines de vaisseau"],
+  // Scene 4's director chunk (A3 part 1): the far ships' boards' shader.
+  ["scene 4's stage", "boardSwell"],
 ];
 
 const origin = new URL(base).origin;

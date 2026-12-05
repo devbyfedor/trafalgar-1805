@@ -451,7 +451,18 @@ export function Scene04Expects() {
             }),
             // The stills and the screens they are rendered at
             // (tests/e2e/stills.spec.ts, "one still per beat of scene 4").
-            stills: () => EXPECTS_STILLS.map(({ id, at }) => ({ id, at })),
+            stills: () =>
+              EXPECTS_STILLS.map(({ id, at, captions }) => ({
+                id,
+                at,
+                captions: captions.map((c) => ({
+                  id: c,
+                  whole: [EXPECTS_CAPTIONS[c][1], EXPECTS_CAPTIONS[c][2]] as [
+                    number,
+                    number,
+                  ],
+                })),
+              })),
             scrollFor: (s: number) =>
               (st()?.start ?? 0) + s * window.innerHeight,
             hold: (t: number | null) => {
@@ -601,8 +612,12 @@ declare global {
         /** "stills": the scene over its stills (no WebGL, its stage failed or its context lost). */
         mode: "stage" | "stills";
       };
-      /** The stills and the screens they are rendered at. */
-      stills: () => { id: string; at: number }[];
+      /** The stills, the screens they are rendered at, and their captions with the screens where each stands whole. */
+      stills: () => {
+        id: string;
+        at: number;
+        captions: { id: string; whole: [number, number] }[];
+      }[];
       scrollFor: (screens: number) => number;
       hold: (time: number | null) => void;
       boxes: () => {

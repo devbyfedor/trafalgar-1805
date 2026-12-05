@@ -132,77 +132,30 @@ function sceneKeys(): Key[] {
   const quarterLow = (s: number, o: Partial<Omit<Key, "s">> = {}) =>
     frameKey(s, "quarter", "low", o);
   return [
-    quarterLow(3.0, { d: 260, h: 6, hz: 0.64 }),
-    quarterLow(3.6),
-    quarterLow(5.4, { d: 210 }),
-    // Beat 2: up and round to the right, the line ahead and the south-east.
-    quarterLow(6.3, {
-      b: 138,
-      d: 330,
-      h: 34,
-      look: 345 + 22,
-      vfov: 54,
-      hz: 0.5,
-    }),
-    quarterLow(7.25, {
-      b: 128,
-      d: 360,
-      h: 38,
-      look: 345 + 30,
-      vfov: 54,
-      hz: 0.5,
-    }),
+    // Beat 1: on her starboard quarter, low, where her hoists stand clear
+    // against the sky; a little forward of A2's frame, so the Téméraire,
+    // right astern of her, stays out of it.
+    quarterLow(3.0, { b: 142, d: 270, h: 6, look: 347, hz: 0.64 }),
+    quarterLow(3.6, { b: 142, d: 250, look: 347 }),
+    quarterLow(5.4, { b: 142, d: 220, look: 347 }),
+    // Beat 2: up on her quarter, the line ahead in the frame's middle.
+    { s: 6.3, b: 145, d: 320, h: 30, look: -2, pitch: 0, vfov: 54, hz: 0.5 },
+    { s: 7.2, b: 140, d: 340, h: 32, look: 0, pitch: 0, vfov: 54, hz: 0.5 },
     // Beat 3: round her bow (ahead of her, looking back at her) to her
-    // larboard bow, low; the narrow frame toward the Royal Sovereign over
-    // her head and head sails.
-    {
-      s: 7.9,
-      b: 20,
-      d: 260,
-      h: 22,
-      look: 200,
-      pitch: 0,
-      vfov: 44,
-      hz: 0.56,
-    },
-    {
-      s: 8.4,
-      b: -48,
-      d: 135,
-      h: 9,
-      look: 90,
-      pitch: 0,
-      vfov: 16,
-      hz: 0.6,
-    },
-    {
-      s: 9.45,
-      b: -48,
-      d: 135,
-      h: 9,
-      look: 91,
-      pitch: 0,
-      vfov: 16,
-      hz: 0.6,
-    },
+    // larboard bow; the narrow frame toward the Royal Sovereign, her own
+    // bowsprit and head sails across its right side.
+    { s: 7.95, b: 20, d: 260, h: 22, look: 200, pitch: 0, vfov: 44, hz: 0.56 },
+    { s: 8.6, b: -56, d: 138, h: 20, look: 93, pitch: 0, vfov: 16, hz: 0.6 },
+    { s: 9.5, b: -56, d: 138, h: 20, look: 93.5, pitch: 0, vfov: 16, hz: 0.6 },
     // Beat 4: back round her bow to her starboard side.
-    {
-      s: 9.95,
-      b: 15,
-      d: 230,
-      h: 18,
-      look: 195,
-      pitch: 0,
-      vfov: 44,
-      hz: 0.58,
-    },
-    frameKey(10.45, "side", "low", { d: 160 }),
+    { s: 10.1, b: 15, d: 230, h: 18, look: 195, pitch: 0, vfov: 44, hz: 0.58 },
+    frameKey(10.6, "side", "low", { d: 160 }),
     frameKey(11.3, "side", "low", { d: 150 }),
     // Up a little for the topmast's fall and the shot sails.
     frameKey(12.0, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
-    frameKey(12.6, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
+    frameKey(12.7, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
     // Beat 6: the end frame, held.
-    frameKey(13.5, "end", "low"),
+    frameKey(13.6, "end", "low"),
     frameKey(EXPECTS_LENGTH, "end", "low"),
   ].map((k, i) => (i === 0 ? { ...k, s: Math.max(k.s, alive + 1.2) } : k));
 }

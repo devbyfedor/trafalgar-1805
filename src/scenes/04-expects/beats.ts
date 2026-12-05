@@ -34,10 +34,10 @@ export const EXPECTS_BEATS = {
   join: [0, EXPECTS_JOIN],
   down: [EXPECTS_JOIN, 3.0],
   expects: [3.0, 5.8],
-  firstGun: [5.8, 7.4],
-  sovereign: [7.4, 9.6],
-  underFire: [9.6, 12.8],
-  stern: [12.8, EXPECTS_LENGTH],
+  firstGun: [5.8, 7.3],
+  sovereign: [7.3, 9.7],
+  underFire: [9.7, 12.9],
+  stern: [12.9, EXPECTS_LENGTH],
 } as const;
 
 export type ExpectsBeat = keyof typeof EXPECTS_BEATS;
@@ -68,13 +68,13 @@ const CLOCK_KEYS: readonly (readonly [number, number])[] = [
   [3.25, 2],
   [4.45, 10],
   [5.8, 20],
-  [7.4, 30],
-  [8.3, 34],
+  [7.3, 30],
+  [8.6, 36],
   [9.3, 41],
-  [9.7, 43],
-  [10.3, 46],
+  [9.75, 43],
+  [10.4, 46],
   [12.1, 66],
-  [12.8, 70],
+  [12.9, 70.5],
   [14.0, 75],
   [EXPECTS_LENGTH, 75],
 ];
@@ -96,11 +96,11 @@ export const EXPECTS_CAPTIONS: Record<
 > = {
   expects: [3.1, 3.3, 4.35, 4.55],
   confides: [4.6, 4.8, 5.6, 5.8],
-  firstGun: [6.05, 6.25, 7.15, 7.35],
-  sovereign: [8.35, 8.55, 9.35, 9.55],
-  underFire: [10.15, 10.35, 10.95, 11.15],
-  rigging: [11.2, 11.4, 11.85, 12.05],
-  quarterdeck: [12.1, 12.3, 12.75, 12.95],
+  firstGun: [6.0, 6.2, 7.05, 7.25],
+  sovereign: [8.65, 8.85, 9.45, 9.65],
+  underFire: [10.5, 10.7, 11.1, 11.3],
+  rigging: [11.35, 11.55, 11.9, 12.1],
+  quarterdeck: [12.15, 12.35, 12.8, 13.0],
   stern: [13.4, 13.6, 14.35, 14.55],
 };
 

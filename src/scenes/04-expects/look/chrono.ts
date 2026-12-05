@@ -219,7 +219,110 @@ export const END_PLACES: Readonly<
 const END_FROM = 70;
 
 /** Every ship the chronology carries but the Victory, at a minute. */
+/**
+ * The lee column's ships after the Royal Sovereign do not sail through the
+ * allied line (A3 part 1; docs/decisions.md, "Scene 4, stage A: A3 part
+ * 1", "The lee column stops at the line"). The positions' model carries
+ * them on along their course past their break (its check: a model fitted
+ * to the sources' order of things), so the scene's check of hulls found
+ * the Belleisle through the Monarca at 12.20 and the ships astern of her
+ * through the line after. A liberty: each British ship (the Royal
+ * Sovereign aside, whom `headOf` brings alongside the Santa Ana), from the
+ * first minute her middle would come within `LEE_CLEAR` of an allied ship's
+ * or of a ship already stopped so, keeps her place by that ship, moving
+ * with her, and turns onto her head over `LEE_TURN` minutes: alongside, as
+ * the column's ships ended, each engaged with an enemy. Found once by a
+ * scan of the scene's minutes.
+ */
+const LEE_CLEAR = 95;
+const LEE_TURN = 8;
+const LEE_STEP = 0.25;
+
+interface LeeStop {
+  from: number;
+  partner: string;
+  /** Her place from her partner's at `from`, m east and north. */
+  east: number;
+  north: number;
+  heading: number;
+}
+
+let LEE: Map<string, LeeStop> | null = null;
+
+function leeStops(): Map<string, LeeStop> {
+  if (LEE) return LEE;
+  const stops = new Map<string, LeeStop>();
+  LEE = stops;
+  for (let m = FIRST_MINUTE; m <= LAST_MINUTE + 1e-9; m += LEE_STEP) {
+    const ships = placesAt(m);
+    const at = (id: string) => ships.find((s) => s.id === id);
+    for (const s of ships) {
+      if (s.side !== "british" || s.id === "royal-sovereign" || stops.has(s.id))
+        continue;
+      for (const o of ships) {
+        if (o === s) continue;
+        const stopped = stops.get(o.id);
+        if (o.side !== "allied" && !stopped) continue;
+        const ox = stopped ? stoppedPlace(o.id, stopped, m, at)[0] : o.x;
+        const oz = stopped ? stoppedPlace(o.id, stopped, m, at)[1] : o.z;
+        if (Math.hypot(s.x - ox, s.z - oz) >= LEE_CLEAR) continue;
+        // Stopped a step before she comes so near.
+        const back = placesAt(Math.max(FIRST_MINUTE, m - LEE_STEP));
+        const was = back.find((x) => x.id === s.id);
+        const partner = stopped ? (stops.get(o.id) as LeeStop).partner : o.id;
+        const p = back.find((x) => x.id === partner);
+        if (!was || !p) continue;
+        stops.set(s.id, {
+          from: Math.max(FIRST_MINUTE, m - LEE_STEP),
+          partner,
+          east: was.x - p.x,
+          north: -(was.z - p.z),
+          heading: p.heading,
+        });
+        break;
+      }
+    }
+  }
+  return stops;
+}
+
+/** Where a stopped ship stands at a minute: by her partner, as she was placed. */
+function stoppedPlace(
+  _id: string,
+  stop: LeeStop,
+  _minute: number,
+  at: (id: string) => ShipAt | undefined,
+): [number, number] {
+  const p = at(stop.partner);
+  if (!p) return [0, 0];
+  return [p.x + stop.east, p.z - stop.north];
+}
+
 export function shipsAt(minute: number): ShipAt[] {
+  const out = placesAt(minute);
+  const stops = leeStops();
+  if (!stops.size) return out;
+  const at = (id: string) => out.find((s) => s.id === id);
+  for (const s of out) {
+    const stop = stops.get(s.id);
+    if (!stop || minute < stop.from) continue;
+    const p = at(stop.partner);
+    if (!p) continue;
+    const east = p.x + stop.east;
+    const north = -p.z + stop.north;
+    const k = Math.min(1, (minute - stop.from) / LEE_TURN);
+    s.x = east;
+    s.z = -north;
+    s.heading = lerpDeg(s.heading, p.heading, k * k * (3 - 2 * k));
+    s.knots = p.knots;
+    s.range = Math.hypot(east, north);
+    s.bearing = (Math.atan2(east, north) * (180 / Math.PI) + 360) % 360;
+  }
+  return out;
+}
+
+/** The chronology's places at a minute, as the table has them (the lee column not yet stopped). */
+function placesAt(minute: number): ShipAt[] {
   const [i, u] = rowAt(minute);
   const out: ShipAt[] = [];
   const toEnd = Math.min(

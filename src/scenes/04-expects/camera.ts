@@ -156,16 +156,22 @@ function sceneKeys(): Key[] {
     // Beat 3: the narrow frame toward the Royal Sovereign, her own bowsprit
     // and head sails across its right side.
     { s: 8.75, b: -56, d: 138, h: 20, look: 93, pitch: 0, vfov: 16, hz: 0.6 },
-    { s: 9.7, b: -56, d: 138, h: 20, look: 93.5, pitch: 0, vfov: 16, hz: 0.6 },
-    // Beat 4: back round her bow to her starboard side.
-    { s: 10.3, b: 15, d: 230, h: 18, look: 195, pitch: 0, vfov: 44, hz: 0.58 },
-    frameKey(10.8, "side", "low", { d: 160 }),
-    frameKey(11.5, "side", "low", { d: 150 }),
-    // Up a little for the topmast's fall and the shot sails.
-    frameKey(12.2, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
-    frameKey(12.9, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
-    // Beat 6: the end frame, held.
-    frameKey(13.8, "end", "low"),
+    // (Held until the last shot short has fallen by her head, 12.20.13.)
+    { s: 9.62, b: -56, d: 138, h: 20, look: 93.5, pitch: 0, vfov: 16, hz: 0.6 },
+    // Beat 4: back round her bow to her starboard side (A3 part 3: there by
+    // the time the shot falls alongside, 12.21), A2's side frame, where the
+    // splashes of the shots short and alongside stand between the eye and
+    // her and her sails are seen whole.
+    { s: 10.0, b: 15, d: 230, h: 18, look: 195, pitch: 0, vfov: 44, hz: 0.58 },
+    frameKey(10.32, "side", "low", { d: 160 }),
+    frameKey(11.4, "side", "low", { d: 150 }),
+    // Up a little for the shot sails, her studding sails and the topmast's
+    // fall, held through them (12.25 to 12.42).
+    frameKey(12.15, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
+    frameKey(14.45, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
+    frameKey(14.95, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
+    // Beat 6: A2's end frame, held before the broadside.
+    frameKey(15.85, "end", "low"),
     frameKey(EXPECTS_LENGTH, "end", "low"),
   ].map((k, i) => (i === 0 ? { ...k, s: Math.max(k.s, alive + 1.2) } : k));
 }

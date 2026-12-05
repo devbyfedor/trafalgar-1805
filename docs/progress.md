@@ -25,6 +25,8 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 
 **Next, in order:** (1) the owner looks at the branch on the preview (scroll through scene 3's end into scene 4) and at the sheets, and answers the report's questions; (2) **A3 part 2 by his order:** the signals (her hoists by the minute, seen from her quarter), the first gun and the colours (beat 2's frame), the Royal Sovereign's beat (the narrow frame finished); (3) A3 part 3: under fire, the end, the near ships' step at 300 m, the closing card's words, frames of every beat at 1280×720 in `docs/screenshots/scene-04/stage-a/`.
 
+**Ended 06:25:08** (`Get-Date`, 5 December); **2 h 18 min 23 s in all** (from 04:06:45).
+
 ## Session 91 (5 December 2026, night): scene 4, stage A, A2 part 3: the quarterdeck close, in two treatments; the look complete, awaiting the owner's review
 
 **Started 00:49:15** (`Get-Date`, 5 December). **The owner's order** (complete; it ends "Конец сообщения"; `decisions.md`, "Scene 4, stage A: A2 part 3", has it with his answers): he looked at part 2d. His answers to session 90's questions: (1) the smoke's variant b stays, a leaves the code; (2) risen billows still read as small clouds: for B1, in `backlog.md`; (3) if the end frame goes over 11 ms in the stage's night, the small billows of the far masses are simplified first. **This session is A2 part 3 alone:** the quarterdeck close by the brief, in at least two genuinely different treatments switched by a lab parameter; its rough cost; frames at the four sizes and one sheet; the checks; the brief's status. A limit of four and a half hours, no stop and no answers within it.

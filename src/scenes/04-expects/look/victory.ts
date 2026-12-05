@@ -97,8 +97,15 @@ export interface Hoist {
  */
 export const SIGNAL_FLAG = { hoist: 2.5, fly: 3.75 } as const;
 
-/** Where her two sea boats are: in the quarter davits by the poop (to about 12.05), then towed astern. */
-export type SeaBoats = "davits" | "towed";
+/**
+ * Where her two sea boats are: in the quarter davits by the poop (to about
+ * 12.05), then towed astern; "apart": not in her build (scene 4's stage
+ * lays them by the minute, `boats.ts`).
+ */
+export type SeaBoats = "davits" | "towed" | "apart";
+
+/** Her sea boats lowered and towed astern, minutes after 11.40: 12.05 (Beatty; V9, V35). */
+export const BOATS_TOWED = 25;
 
 /**
  * A ship as the painting builds her at one minute: her moment (sails,
@@ -169,27 +176,54 @@ export const ENGLAND_EXPECTS: readonly (readonly SignalFlag[])[] = [
  */
 export function hoistsAt(minute: number): Hoist[] {
   const out: Hoist[] = [];
-  if (minute >= 2 && minute < 10) {
-    out.push({ mast: "mizzen", flags: ["telegraph"] });
-    const k = Math.min(
-      ENGLAND_EXPECTS.length - 1,
-      Math.floor((minute - 2) / 0.5),
-    );
-    out.push({ mast: "main", flags: ENGLAND_EXPECTS[k] });
-  } else if (minute >= 16 && minute < 20) {
-    out.push({ mast: "main", flags: ["preparative", "6", "3", "white"] });
-  } else if (minute >= 20.5 && minute < 25.5) {
-    out.push({
-      mast: "main",
-      flags: ["pendant-yellow", "pendant-yellow", "2", "6", "9"],
-    });
-    if (minute >= 23)
-      out.push({ mast: "mizzen", flags: ["pendant-yellow", "pendant-red"] });
-  } else if (minute >= 27) {
-    out.push({ mast: "main", flags: ["1", "6"] });
-  }
+  for (const s of SIGNAL_PLAN)
+    if (minute >= s.up && minute < s.down) out.push(s.hoist);
   return out;
 }
+
+/** A hoist of her signals and its minutes (after 11.40): at the masthead from `up` to `down`. */
+export interface HoistTime {
+  hoist: Hoist;
+  up: number;
+  down: number;
+}
+
+/**
+ * Her signals as a plan (`hoistsAt` above; scene 4's stage hoists and
+ * hauls down each one by its minutes, `signals.ts`), in the order a minute
+ * lists them: the telegraph flag before the hoist at the main.
+ */
+export const SIGNAL_PLAN: readonly HoistTime[] = [
+  { hoist: { mast: "mizzen", flags: ["telegraph"] }, up: 2, down: 10 },
+  ...ENGLAND_EXPECTS.map((flags, k) => ({
+    hoist: { mast: "main" as const, flags },
+    up: 2 + 0.5 * k,
+    down: k === ENGLAND_EXPECTS.length - 1 ? 10 : 2.5 + 0.5 * k,
+  })),
+  {
+    hoist: { mast: "main", flags: ["preparative", "6", "3", "white"] },
+    up: 16,
+    down: 20,
+  },
+  {
+    hoist: {
+      mast: "main",
+      flags: ["pendant-yellow", "pendant-yellow", "2", "6", "9"],
+    },
+    up: 20.5,
+    down: 25.5,
+  },
+  {
+    hoist: { mast: "mizzen", flags: ["pendant-yellow", "pendant-red"] },
+    up: 23,
+    down: 25.5,
+  },
+  {
+    hoist: { mast: "main", flags: ["1", "6"] },
+    up: 27,
+    down: Number.POSITIVE_INFINITY,
+  },
+];
 
 /**
  * Her state at a minute of the chronology (minutes after 11.40; A2 part
@@ -210,7 +244,7 @@ export function victoryStateAt(
     moment,
     heading,
     hoists: hoistsAt(minute),
-    seaBoats: minute >= 25 ? "towed" : "davits",
+    seaBoats: minute >= BOATS_TOWED ? "towed" : "davits",
   };
   // Her larboard lids from 12.43, her log's minute (4a.6), her starboard
   // ones shut: `buildShip` opens the one side.

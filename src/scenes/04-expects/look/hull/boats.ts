@@ -87,7 +87,13 @@ export function buildBoats(k: Kit): void {
   // The quarter davits by the poop are the British ships' (the Victory's
   // own, and the Téméraire's on her type); an allied ship's boats lie on
   // her booms in the waist.
-  if (k.type.id.startsWith("british")) seaBoats(k);
+  if (k.type.id.startsWith("british") && k.state.seaBoats !== "apart")
+    seaBoats(k);
+}
+
+/** Her two sea boats alone, where her state has them (scene 4's stage lays them by the minute, `boats.ts`). */
+export function buildSeaBoats(k: Kit): void {
+  seaBoats(k);
 }
 
 /** The boats on the booms: the launch amidships, a boat on either hand. */

@@ -11,6 +11,7 @@ import {
 import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
 import type { LookType } from "@/scenes/03-fleets/look/types";
+import { VictoryBoats } from "./boats";
 import {
   LAST_MINUTE,
   type ShipAt,
@@ -34,6 +35,7 @@ import { type BuiltShip, buildShip, buildVictory } from "./look/ship";
 import { bearingDir, shipYaw } from "./look/space";
 import { isBuilt, NEAR_RANGE, type ShadowSlot, shadowSlot } from "./look/stage";
 import { VICTORY_TYPE, victoryStateAt } from "./look/victory";
+import { VictorySignals } from "./signals";
 
 /**
  * Scene 4's stage on the site (A3 part 1; docs/decisions.md, "Scene 4,
@@ -51,8 +53,10 @@ import { VICTORY_TYPE, victoryStateAt } from "./look/victory";
  * the camera, the idle life (the swell, the ships' heave) of the idle clock.
  *
  * Roughed in (A3 part 1, the owner's order): the Victory is built once in
- * one state (her signals, the second jack's and the boats' minutes and her
- * larboard lids are A3 part 2's); a near ship is built once, in her state
+ * one state, her signals and her sea boats riding on her by the minute
+ * (`signals.ts`, `boats.ts`, A3 part 2; the second jack's minute and her
+ * larboard lids wait for the second version, `backlog.md`); a near ship is
+ * built once, in her state
  * at the middle of her time near; she changes from a drawing to geometry
  * in one frame where she crosses `NEAR_RANGE`; the far drawings follow the
  * eye a second or so behind on a moving camera. Nothing here is timed.
@@ -70,7 +74,7 @@ const FAR_MOVE = 25;
 const FAR_TURN = 10;
 const FAR_MINUTE = 1;
 
-/** The minute at which the Victory is built (12.10: the second jack up, the boats towed); her signals are left off (A3 part 2's). */
+/** The minute at which the Victory is built (12.10: the second jack up, the boats towed); her signals and her boats ride on her by the minute (`signals.ts`, `boats.ts`). */
 const VICTORY_BUILD_MINUTE = 30;
 
 /** A view of the scene: the eye in the world, the bearing it looks along, its pitch, the frame's height as an angle and where the horizon's level lies in it. */
@@ -122,6 +126,8 @@ export class ExpectsStage {
   private sky: NoonSky | null = null;
   private sea: NoonSea | null = null;
   private victory: BuiltShip | null = null;
+  private signals: VictorySignals | null = null;
+  private boats: VictoryBoats | null = null;
   private readonly yaw = new Group();
   private readonly motion = new Group();
   private truck = 60;
@@ -206,15 +212,18 @@ export class ExpectsStage {
     await step();
     const anisotropy = this.renderer.capabilities.getMaxAnisotropy();
     const her = victoryAt(VICTORY_BUILD_MINUTE);
+    const built = victoryStateAt(VICTORY_BUILD_MINUTE, her.heading);
     this.victory = buildVictory(
       painting,
-      {
-        ...victoryStateAt(VICTORY_BUILD_MINUTE, her.heading),
-        hoists: [],
-        damage: true,
-      },
+      { ...built, hoists: [], seaBoats: "apart", damage: true },
       anisotropy,
     );
+    // Her signals by the minute, in her ship space (A3 part 2).
+    this.signals = new VictorySignals(painting, built, anisotropy);
+    this.victory.object.add(this.signals.object);
+    // Her sea boats by the minute: in the davits, then towed (A3 part 2).
+    this.boats = new VictoryBoats(painting, built);
+    this.victory.object.add(this.boats.object);
     const spec = VICTORY_TYPE.spec;
     this.truck = Math.max(...spec.rig.masts.map((m) => m.truckY));
     this.victory.object.position.set(-spec.hull.waterlineLength / 2, 0, 0);
@@ -355,6 +364,8 @@ export class ExpectsStage {
       }
     }
     this.victory?.setMinute?.(minute);
+    this.signals?.setMinute(minute);
+    this.boats?.setMinute(minute);
     for (const layer of this.fire) layer.set(minute);
     this.marksDirty = true;
   }
@@ -788,6 +799,8 @@ export class ExpectsStage {
   dispose(): void {
     this.disposed = true;
     this.victory?.dispose();
+    this.signals?.dispose();
+    this.boats?.dispose();
     for (const n of this.near) n.built.dispose();
     for (const slot of this.slots) {
       slot.target.depthTexture?.dispose();

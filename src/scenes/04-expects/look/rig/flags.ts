@@ -10,10 +10,15 @@ import {
   type V3,
 } from "@/scenes/03-fleets/look/math";
 import type { FlagShow } from "@/scenes/03-fleets/look/types";
-import { type AtlasPlace, Kind } from "../builders";
+import {
+  type AtlasBuilder,
+  type AtlasPlace,
+  Kind,
+  type MeshBuilder,
+} from "../builders";
 import { colourOf } from "../drawn/flags";
 import type { FarFlag, FarFlagDesign } from "../farMoments";
-import { SIGNAL_FLAG, type SignalFlag } from "../victory";
+import { type Hoist, SIGNAL_FLAG, type SignalFlag } from "../victory";
 import { type MastPlace, mastOf, type Rig, v3 } from "./layout";
 import { headsailStay } from "./sails";
 import { spankerPlace } from "./spars";
@@ -307,9 +312,15 @@ interface Fly {
  * Lays one flag: a fine grid, folded as it lies, waving by its vertices.
  * Beside a set sail (`wall`) it streams as far as the sail's after face
  * and lies along it to leeward from there, its folds standing off the
- * canvas: it never passes through the sail.
+ * canvas: it never passes through the sail. Into the ship's own mapped
+ * part, or `into` (a flag of its own: scene 4's signals by the minute).
  */
-function cloth(r: Rig, place: AtlasPlace, f: Fly): void {
+function cloth(
+  r: Rig,
+  place: AtlasPlace,
+  f: Fly,
+  into: MeshBuilder = r.parts.mapped,
+): void {
   const nu = 30;
   const nv = 10;
   const side = norm(cross(f.dir, [0, 1, 0]));
@@ -339,7 +350,7 @@ function cloth(r: Rig, place: AtlasPlace, f: Fly): void {
     }
     return { base, out, fold, sway };
   };
-  r.parts.mapped.grid(
+  into.grid(
     nu,
     nv,
     (i, j) => {
@@ -455,22 +466,12 @@ export function buildFlags(r: Rig): void {
     }
     return p;
   };
-  const signals = new Map<SignalFlag, AtlasPlace>();
-  // The signal flags this ship hoists (a later state is a new build).
-  const hoisted = new Set(r.state.hoists.flatMap((h) => h.flags));
-  for (const s of SIGNALS)
-    if (hoisted.has(s))
-      signals.set(
-        s,
-        atlas.patch(168, 112, (c, pw, ph) => drawSignal(s, c, pw, ph)),
-      );
-  // The pendants only where a hoist of this ship flies one.
-  for (const s of PENDANTS)
-    if (r.state.hoists.some((h) => h.flags.includes(s)))
-      signals.set(
-        s,
-        atlas.patch(384, 40, (c, pw, ph) => drawPendant(s, c, pw, ph)),
-      );
+  // The signal flags this ship hoists (a later state is a new build; scene
+  // 4 lays its hoists by the minute apart from her: `signals.ts`).
+  const signals = signalPatches(
+    atlas,
+    r.state.hoists.flatMap((h) => h.flags),
+  );
   const halyard = (a: V3, b: V3) => lines.seg(a, b, 0.04, paint.running, 0.7);
   // Beside a set sail a flag streams as far as the sail's after face and
   // lies along it; in free air it streams with the wind.
@@ -562,43 +563,111 @@ export function buildFlags(r: Rig): void {
   }
   // The signal hoists: each flag under the last on its halyard.
   for (const h of r.state.hoists) {
-    const m = mastOf(r, h.mast);
-    if (!m) continue;
-    const truck = v3(m.lay.topgallantAt(m.spec.truckY - 0.1), r.lee * 0.1);
-    const x = m.spec.x - (h.mast === "mizzen" ? 6 : 19.4);
-    const deck: V3 = [
-      Math.max(r.hull.taffrailX + 0.6, x),
-      r.hull.rail(Math.max(0.5, x)) + 0.3,
-      r.lee * Math.max(1.5, r.hull.hb(Math.max(0.5, x), 9) * 0.9),
-    ];
-    const down = norm([
-      deck[0] - truck[0],
-      deck[1] - truck[1],
-      deck[2] - truck[2],
-    ]);
-    halyard(truck, deck);
-    // In free air above the highest set sail, or beside it.
-    const highest = m.yards
-      .filter((y) => y.spec.sail && y.state.set)
-      .reduce((a, y) => Math.max(a, y.spec.y), 0);
-    let at = 0.45;
-    h.flags.forEach((flag, k) => {
-      const place = signals.get(flag);
-      if (!place) return;
-      seed += 2.41;
-      const size =
-        flag === "pendant-french"
-          ? COMMISSION
-          : PENDANTS.includes(flag)
-            ? PENDANT
-            : SIGNAL_FLAG;
-      const top = add(truck, mul(down, at));
-      const lowEdge = top[1] - size.hoist * 1.5;
-      const free = lowEdge > highest + 0.4;
-      // A long pendant in a light air: it hangs in long folds, most of its
-      // fly lost to them, its tail low.
-      const long = size.fly > 10;
-      cloth(r, place, {
+    const laid = layHoist(r, h, signals, seed, () => r.parts.mapped);
+    if (!laid) continue;
+    seed = laid.seed;
+    halyard(laid.truck, laid.deck);
+  }
+}
+
+/**
+ * The signal flags' designs on an atlas, each drawn once (the numerals,
+ * the substitute, the preparative, the telegraph and white flags, then the
+ * pendants), for the flags named in `flags`.
+ */
+export function signalPatches(
+  atlas: AtlasBuilder,
+  flags: readonly SignalFlag[],
+): Map<SignalFlag, AtlasPlace> {
+  const signals = new Map<SignalFlag, AtlasPlace>();
+  const hoisted = new Set(flags);
+  for (const s of SIGNALS)
+    if (hoisted.has(s))
+      signals.set(
+        s,
+        atlas.patch(168, 112, (c, pw, ph) => drawSignal(s, c, pw, ph)),
+      );
+  // The pendants only where a hoist flies one.
+  for (const s of PENDANTS)
+    if (hoisted.has(s))
+      signals.set(
+        s,
+        atlas.patch(384, 40, (c, pw, ph) => drawPendant(s, c, pw, ph)),
+      );
+  return signals;
+}
+
+/** A flag of a hoist as `layHoist` laid it at the masthead. */
+export interface LaidFlag {
+  /** Its place in the hoist (0 the uppermost). */
+  k: number;
+  /** Its hoist's upper corner on the halyard, ship space. */
+  top: V3;
+  /** That corner's distance down the halyard from the truck, and the flag's hoist, m. */
+  at: number;
+  hoist: number;
+}
+
+/**
+ * One signal hoist laid at its topgallant masthead, each flag under the
+ * last on its halyard, each flag's cloth into the builder `into(k)` gives
+ * it (the ship's own mapped part in `buildFlags`; a builder a flag in scene
+ * 4's signals by the minute, `signals.ts`). Its halyard runs from the truck
+ * aft and to leeward down to the rail. `seed` is the flags' last seed; the
+ * one after this hoist's flags comes back with the rest. Null where the
+ * ship has no such mast.
+ */
+export function layHoist(
+  r: Rig,
+  h: Hoist,
+  signals: ReadonlyMap<SignalFlag, AtlasPlace>,
+  seedIn: number,
+  into: (k: number) => MeshBuilder,
+): { truck: V3; deck: V3; down: V3; flags: LaidFlag[]; seed: number } | null {
+  const m = mastOf(r, h.mast);
+  if (!m) return null;
+  let seed = seedIn;
+  const truck = v3(m.lay.topgallantAt(m.spec.truckY - 0.1), r.lee * 0.1);
+  const x = m.spec.x - (h.mast === "mizzen" ? 6 : 19.4);
+  const deck: V3 = [
+    Math.max(r.hull.taffrailX + 0.6, x),
+    r.hull.rail(Math.max(0.5, x)) + 0.3,
+    r.lee * Math.max(1.5, r.hull.hb(Math.max(0.5, x), 9) * 0.9),
+  ];
+  const down = norm([
+    deck[0] - truck[0],
+    deck[1] - truck[1],
+    deck[2] - truck[2],
+  ]);
+  // Beside a set sail a flag streams as far as the sail's after face and
+  // lies along it; in free air it streams with the wind.
+  const beside = toLee(r, 30);
+  // In free air above the highest set sail, or beside it.
+  const highest = m.yards
+    .filter((y) => y.spec.sail && y.state.set)
+    .reduce((a, y) => Math.max(a, y.spec.y), 0);
+  const flags: LaidFlag[] = [];
+  let at = 0.45;
+  h.flags.forEach((flag, k) => {
+    const place = signals.get(flag);
+    if (!place) return;
+    seed += 2.41;
+    const size =
+      flag === "pendant-french"
+        ? COMMISSION
+        : PENDANTS.includes(flag)
+          ? PENDANT
+          : SIGNAL_FLAG;
+    const top = add(truck, mul(down, at));
+    const lowEdge = top[1] - size.hoist * 1.5;
+    const free = lowEdge > highest + 0.4;
+    // A long pendant in a light air: it hangs in long folds, most of its
+    // fly lost to them, its tail low.
+    const long = size.fly > 10;
+    cloth(
+      r,
+      place,
+      {
         top,
         down,
         hoist: size.hoist,
@@ -608,8 +677,11 @@ export function buildFlags(r: Rig): void {
         droop: long ? 2.6 : free ? 0.4 : 0.32,
         seed: seed + k,
         wall: free ? null : wallOf(r, m),
-      });
-      at += size.hoist + 0.32;
-    });
-  }
+      },
+      into(k),
+    );
+    flags.push({ k, top, at, hoist: size.hoist });
+    at += size.hoist + 0.32;
+  });
+  return { truck, deck, down, flags, seed };
 }

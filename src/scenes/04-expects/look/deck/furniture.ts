@@ -210,6 +210,18 @@ function poopFront(k: Kit, plan: DeckPlan): void {
     (i, j) => [x1, i === 0 ? bot : plan.poopY(x1, zs[j]), zs[j]],
     "#5b3d2c",
   );
+  // A moulding drawn along the deck's edge, and the beam's lower arris.
+  L.path(
+    zs.map((z): V3 => [x1 + 0.012, plan.poopY(x1, z) - 0.035, z]),
+    0.035,
+    RAIL,
+  );
+  L.seg(
+    [x1 + 0.012, bot + 0.015, -w],
+    [x1 + 0.012, bot + 0.015, w],
+    0.025,
+    "#3a281c",
+  );
   m.face(
     [
       [x1 - BEAM.wide, bot, -w],
@@ -549,7 +561,7 @@ function wheelOf(
     });
     m.face(
       [at(a0, r1, -t), at(a1, r1, -t), at(a1, r1, t), at(a0, r1, t)],
-      WOOD,
+      WOOD_LIGHT,
       {
         normal: out,
       },
@@ -928,7 +940,7 @@ function bitts(k: Kit, plan: DeckPlan, deck: DeckState): void {
       for (let i = 0; i < 6; i++) {
         const len = 0.35 + rng() * 0.6;
         const px = x - 0.7 - rng() * 1.5;
-        const pz = z + (rng() - 0.5) * 0.9;
+        const pz = z + side * 0.1 + (rng() - 0.5) * 0.6;
         const a = (rng() - 0.5) * 0.9;
         const yy = plan.y(px, pz) + 0.015;
         const d: V3 = [Math.cos(a) * len * 0.5, 0, Math.sin(a) * len * 0.5];
@@ -1315,7 +1327,7 @@ function buckets(k: Kit, plan: DeckPlan): void {
   const w = Math.min(plan.half(plan.breakX), plan.half(plan.overhangX));
   const outer = w - LADDER.off - LADDER.wide - 0.35;
   for (const s of [-1, 1])
-    for (const z of along(s * 1.15, s * outer, 0.4)) {
+    for (const z of along(s * 1.15, s * outer, 0.5)) {
       m.tube([x, top - 0.3, z], [x, top, z], 0.085, 0.105, "#3a281c", 8, true);
       m.tube([x, top - 0.005, z], [x, top + 0.02, z], 0.11, 0.11, "#3b2a1d", 8);
       // Its handle.

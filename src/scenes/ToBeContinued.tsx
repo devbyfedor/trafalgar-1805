@@ -7,25 +7,28 @@ import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
 import { restoreKerning } from "./01-dawn/choreography";
 
 /**
- * The card's copy. The published story is scenes 1 and 2, "part one"
- * (the owner, session 43); the scenes' own markers are I and II, so the
- * card says "part", never "chapter".
+ * The card's copy. Part one, published, was scenes 1 and 2 (the owner,
+ * session 43); scenes 3 and 4 go out together after it, so the small line
+ * is "part two" (a draft, for the owner's word); the scenes' own markers
+ * are I to IV, so the card says "part", never "chapter". The two lines
+ * lead to scene 5, which opens with the Victory's raking broadside into
+ * the Bucentaure's stern (scene 4's brief; A3 part 3's draft, for the
+ * owner's word).
  */
 export const continuedContent = {
-  end: "The end of part one",
+  end: "The end of part two",
   title: "To be continued",
   /** Two sentences, a line each. */
   next: [
-    "The fleets are in sight of each other off Cape Trafalgar.",
-    "The battle itself comes next.",
+    "Her bow is under the Bucentaure's stern.",
+    "Her first broadside comes next.",
   ],
 } as const;
 
 /**
  * The close of the story so far, after the last scene's last frame (scene
- * 3's since A4 part 1: the fleets a mile and a half apart, minutes before
- * the first gun; its words are still part one's, to be adapted with the
- * owner before scenes 3 and 4 go out): a title card in the
+ * 4's since A3 part 1: the Victory's bow under the Bucentaure's stern,
+ * 12.55, held before her broadside): a title card in the
  * place and the type of scene 1's opening one (a small line, the title in
  * Bodoni Moda, a caption in Baskervville, lower left), so the story ends
  * as it began. The chart's sea runs into the page's deep sea above it.

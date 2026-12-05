@@ -35,7 +35,7 @@ import type { ExpectsCaption } from "./content";
  * - stern (12.50 to 12.55, beat 6): to A2's end frame and held before the
  *   broadside; the closing card after it.
  */
-export const EXPECTS_LENGTH = 16.6;
+export const EXPECTS_LENGTH = 16.3;
 
 export const EXPECTS_BEATS = {
   join: [0, EXPECTS_JOIN],
@@ -43,8 +43,8 @@ export const EXPECTS_BEATS = {
   expects: [3.0, 6.4],
   firstGun: [6.4, 8.2],
   sovereign: [8.2, 9.75],
-  underFire: [9.75, 15.5],
-  stern: [15.5, EXPECTS_LENGTH],
+  underFire: [9.75, 15.2],
+  stern: [15.2, EXPECTS_LENGTH],
 } as const;
 
 export type ExpectsBeat = keyof typeof EXPECTS_BEATS;
@@ -95,26 +95,24 @@ export const FIRE_MOMENTS: readonly (readonly [
   over: number,
   what: string,
 ])[] = [
-  // Beat 3's narrow frame: the last shot short, 55 m off her starboard bow
-  // (12.20.13), seen beside her head sails as the Royal Sovereign goes
-  // through.
-  [9.52, 40.245, 0.075, 0.085, "short"],
-  // Back on her starboard side: alongside (12.21.03), over (12.21.53 and
-  // 12.22.33); the hit through her main topgallant sail at 12.23 is a hole
-  // that is there or not.
+  // Back on her starboard side: the shot alongside (12.21.03), its column
+  // between the eye and her fore part. (The shots short before it fall
+  // ahead of her while the camera looks to the south-east, the last of
+  // them below beat 3's narrow frame; the two over, 12.21.53 and 12.22.33,
+  // fall beyond her, hidden by her hull and sails from this side; the hit
+  // through her main topgallant sail at 12.23 is a hole that is there or
+  // not: none of them is slowed for.)
   [10.44, 41.075, 0.075, 0.085, "alongside"],
-  [10.8, 41.915, 0.075, 0.085, "over"],
-  [11.12, 42.575, 0.075, 0.085, "over"],
   // Her starboard studding sails: each boom shot away (12.30.40, 12.34.23,
   // 12.38.18) and its sail cut away seventy seconds after.
-  [12.41, 50.695, 0.075, 0.085, "lower studding sail shot away"],
-  [12.658, 51.855, 0.075, 0.085, "lower studding sail cut away"],
-  [13.013, 54.405, 0.075, 0.085, "topmast studding sail shot away"],
-  [13.261, 55.565, 0.075, 0.085, "topmast studding sail cut away"],
-  [13.633, 58.335, 0.075, 0.085, "topgallant studding sail shot away"],
-  [13.881, 59.495, 0.075, 0.085, "topgallant studding sail cut away"],
+  [12.11, 50.695, 0.075, 0.085, "lower studding sail shot away"],
+  [12.358, 51.855, 0.075, 0.085, "lower studding sail cut away"],
+  [12.713, 54.405, 0.075, 0.085, "topmast studding sail shot away"],
+  [12.961, 55.565, 0.075, 0.085, "topmast studding sail cut away"],
+  [13.333, 58.335, 0.075, 0.085, "topgallant studding sail shot away"],
+  [13.581, 59.495, 0.075, 0.085, "topgallant studding sail cut away"],
   // The mizzen topmast (12.42), three seconds coming down.
-  [14.278, 62.03, 0.1, 0.13, "mizzen topmast"],
+  [13.978, 62.03, 0.1, 0.13, "mizzen topmast"],
 ];
 
 const moment = (i: number): Key[] => {
@@ -142,30 +140,28 @@ const CLOCK_KEYS: readonly Key[] = [
   [8.65, 34],
   // The Royal Sovereign through the line, 12.20.
   [9.3, 40],
-  ...moment(0),
   // The narrow frame's end and the way round her bow.
   [9.75, 40.42],
   [10.25, 40.85],
+  ...moment(0),
+  // Over twice (hidden beyond her), the hit (12.23), the broadsides of
+  // seven or eight ships from 12.25, holes opening in her sails.
+  [10.9, 42.6],
+  [11.1, 43.3],
+  [11.65, 47],
+  [12.0, 50.3],
   ...moment(1),
   ...moment(2),
   ...moment(3),
-  // The hit (12.23); the broadsides of seven or eight ships from 12.25,
-  // holes opening in her sails.
-  [11.4, 43.3],
-  [11.95, 47],
-  [12.3, 50.3],
   ...moment(4),
   ...moment(5),
   ...moment(6),
   ...moment(7),
-  ...moment(8),
-  ...moment(9),
-  ...moment(10),
   // The quarterdeck's minute (12.47), her bow nearing the gap.
-  [14.6, 63],
-  [15.25, 68],
-  [15.55, 70.5],
-  [16.1, 75],
+  [14.3, 63],
+  [14.95, 68],
+  [15.25, 70.5],
+  [15.8, 75],
   [EXPECTS_LENGTH, 75],
 ];
 
@@ -192,11 +188,11 @@ export const EXPECTS_CAPTIONS: Record<
   // owner's order): the shots short, alongside, over and through her main
   // topgallant sail, and the broadsides from 12.25; her studding sails and
   // the mizzen topmast; the quarterdeck's minute, 12.47.
-  underFire: [10.1, 10.28, 11.95, 12.13],
-  rigging: [12.17, 12.3, 14.45, 14.6],
-  quarterdeck: [14.64, 14.8, 15.3, 15.48],
-  stern: [15.65, 15.82, 16.35, 16.55],
+  underFire: [10.1, 10.28, 11.65, 11.83],
+  rigging: [11.87, 12.0, 14.15, 14.3],
+  quarterdeck: [14.34, 14.5, 15.0, 15.18],
+  stern: [15.35, 15.52, 16.05, 16.25],
 };
 
 /** The card (the date line with the hour, and the captions): in after the way down, out with the last caption. */
-export const EXPECTS_CARD = { in: [2.75, 3.0], out: [16.35, 16.55] } as const;
+export const EXPECTS_CARD = { in: [2.75, 3.0], out: [16.05, 16.25] } as const;

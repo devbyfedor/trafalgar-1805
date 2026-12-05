@@ -164,14 +164,14 @@ function sceneKeys(): Key[] {
     // her and her sails are seen whole.
     { s: 10.0, b: 15, d: 230, h: 18, look: 195, pitch: 0, vfov: 44, hz: 0.58 },
     frameKey(10.32, "side", "low", { d: 160 }),
-    frameKey(11.4, "side", "low", { d: 150 }),
+    frameKey(11.1, "side", "low", { d: 150 }),
     // Up a little for the shot sails, her studding sails and the topmast's
     // fall, held through them (12.25 to 12.42).
-    frameKey(12.15, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
-    frameKey(14.45, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
-    frameKey(14.95, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
+    frameKey(11.85, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
+    frameKey(14.15, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
+    frameKey(14.65, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
     // Beat 6: A2's end frame, held before the broadside.
-    frameKey(15.85, "end", "low"),
+    frameKey(15.55, "end", "low"),
     frameKey(EXPECTS_LENGTH, "end", "low"),
   ].map((k, i) => (i === 0 ? { ...k, s: Math.max(k.s, alive + 1.2) } : k));
 }

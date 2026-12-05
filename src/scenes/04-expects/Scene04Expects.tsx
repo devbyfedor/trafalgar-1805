@@ -55,8 +55,17 @@ const CHAPTER_FALLS: Falls = [
 const CHAPTER_INSET = CHAPTER_FALLS.map(
   (fall, i) => `calc(-${i % 2 ? CHAPTER_PAD_X : CHAPTER_PAD_Y}em - ${fall})`,
 ).join(" ");
-/** Its strength: scene 3's last (to be measured over the noon sky: A3's contrast check). */
-const CHAPTER_SCRIM = 0.68;
+/**
+ * Its strength over the noon sky (A3 part 1's contrast check: scene 3's
+ * 0.68 left the marker at 4.49:1 over the sky of beat 2's high view), and
+ * through beat 3's narrow frame toward the south, where the haze under the
+ * marker is the brightest of the scene (3.53:1 at 0.68), as scene 3's
+ * close-ups have it: from the first screen to the second, and back over
+ * the third to the fourth.
+ */
+const CHAPTER_SCRIM = 0.78;
+const CHAPTER_SCRIM_SOUTH = 1;
+const CHAPTER_SOUTH = [8.15, 8.45, 9.75, 10.0] as const;
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */
 function idle(timeout: number): Promise<void> {
@@ -134,30 +143,62 @@ export function Scene04Expects() {
               .querySelector<HTMLElement>(FLEETS_HANDOFF.section)
               ?.querySelector<HTMLElement>(FLEETS_HANDOFF.chapter) ?? null;
           const own = el.querySelector<HTMLElement>("[data-el=chapter-box]");
+          // The markers change over the join's `chapter` screens in three
+          // steps, so the scrim under a marker's words is never less than
+          // it was: this scene's box (its scrim) comes in under scene 3's
+          // marker, then scene 3's marker (its words and its scrim) goes
+          // out, then this scene's words come in on its scrim. (Crossed
+          // together, the two scrims summed to less than one at the cross:
+          // scene 3's words read 4.32:1 there.)
           const [c0, c1] = JOIN.chapter;
-          const half = (c1 - c0) / 2;
+          const third = (c1 - c0) / 3;
+          if (own)
+            tl.fromTo(
+              own,
+              { opacity: 0 },
+              { opacity: 1, ease: "sine.inOut", duration: third },
+              c0,
+            );
           if (theirs)
             tl.fromTo(
               theirs,
               { opacity: 1 },
-              { opacity: 0, ease: "sine.in", duration: half },
-              c0,
+              { opacity: 0, ease: "sine.inOut", duration: third },
+              c0 + third,
             );
-          if (own) {
+          const words = own?.querySelector<HTMLElement>("[data-el=chapter]");
+          if (words)
             tl.fromTo(
-              own,
+              words,
               { opacity: 0 },
-              { opacity: 1, ease: "sine.in", duration: half },
-              c0,
+              { opacity: 1, ease: "sine.out", duration: third },
+              c0 + 2 * third,
             );
-            const words = own.querySelector<HTMLElement>("[data-el=chapter]");
-            if (words)
-              tl.fromTo(
-                words,
-                { opacity: 0 },
-                { opacity: 1, ease: "sine.out", duration: half },
-                c0 + half,
-              );
+          const chapterScrim = own?.querySelector<HTMLElement>(
+            "[data-el=scrim-chapter]",
+          );
+          if (chapterScrim) {
+            const [up0, up1, down0, down1] = CHAPTER_SOUTH;
+            tl.fromTo(
+              chapterScrim,
+              { opacity: CHAPTER_SCRIM },
+              {
+                opacity: CHAPTER_SCRIM_SOUTH,
+                ease: "sine.inOut",
+                duration: up1 - up0,
+                immediateRender: false,
+              },
+              up0,
+            );
+            tl.to(
+              chapterScrim,
+              {
+                opacity: CHAPTER_SCRIM,
+                ease: "sine.inOut",
+                duration: down1 - down0,
+              },
+              down0,
+            );
           }
           const card = el.querySelector<HTMLElement>("[data-el=card]");
           const cardScrim = el.querySelector<HTMLElement>("[data-el=scrim]");

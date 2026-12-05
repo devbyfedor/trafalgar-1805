@@ -12,13 +12,18 @@
 //     twenty pixels of scroll on), pixel by pixel, and back. Exit 1 if any
 //     pixel differs.
 //   node scripts/dev/expects-check.mjs text <out-dir> [screen ...]
-//     At each screen: every readable text's line boxes (the chapter marker,
-//     the date line, the caption, each at its own opacity, 0.05 and more)
-//     against every ship's box as the stage lays it (hull and rig; a box
-//     is larger than the ship, so a clear text is surely clear); a text on
-//     a ship is a failure. And no ship on another: two ships' boxes of
-//     which one holds the other's middle at nearly the same range (within
-//     a ship's length) are one ship on another. Exit 1 on either.
+//     At each screen (every 0.1 of the scene by default): every readable
+//     text's line boxes (scene 4's chapter marker, date line and caption,
+//     and scene 3's marker while it shows in the join; each at its own
+//     opacity, 0.05 and more) against every ship's box as the stage lays it
+//     (hull and rig, longer and wider than the ship, so a clear text is
+//     surely clear): a text on a ship is a failure. And each text's
+//     contrast as contrast.mjs measures scene 2's and scene 3's: the frame
+//     shot with the text made transparent, the background's relative
+//     luminance under each line box at its 95th percentile, WCAG's ratio of
+//     the text's colour at full strength against it; under 4.5:1 is a
+//     failure. (No ship on another is the unit test's, in the world:
+//     tests/unit/expects-scene.test.ts.) Exit 1 on either.
 // BASE (http://127.0.0.1:3000), W, H, S (1280, 720, 1.5), HOLD (2).
 
 import { mkdir } from "node:fs/promises";
@@ -203,12 +208,21 @@ if (mode === "join") {
 if (mode === "text") {
   const screens = rest.length
     ? rest.map(Number)
-    : [
-        3.4, 4.0, 4.9, 5.5, 6.3, 7.0, 8.6, 9.2, 10.4, 10.9, 11.5, 12.0, 12.4,
-        12.8, 13.8, 14.3,
-      ];
+    : Array.from({ length: 147 }, (_, i) => Math.round(i) / 10);
+  const linOf = (c) => {
+    const v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const LIN = Float64Array.from({ length: 256 }, (_, c) => linOf(c));
+  const luminance = (r, g, b) =>
+    0.2126 * LIN[r] + 0.7152 * LIN[g] + 0.0722 * LIN[b];
+  const lumOf = (r, g, b) =>
+    0.2126 * linOf(r) + 0.7152 * linOf(g) + 0.0722 * linOf(b);
+  const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   let onShip = 0;
-  let stacked = 0;
+  let low = 0;
+  let rows = 0;
+  let worst = { ratio: Number.POSITIVE_INFINITY, at: "" };
   for (const s of screens) {
     await scrollTo(
       await page.evaluate((x) => window.__expects.scrollFor(x), s),
@@ -222,62 +236,104 @@ if (mode === "text") {
         return o;
       };
       const texts = [];
-      const root = document.querySelector("[data-scene=expects]");
-      for (const el of root.querySelectorAll(
-        "[data-el=chapter], [data-el=dateline], [data-caption]",
-      )) {
-        const o = shown(el);
-        if (o < 0.05) continue;
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        for (const r of range.getClientRects())
+      for (const scene of ["fleets", "expects"]) {
+        const root = document.querySelector(
+          `[data-scene=${scene}] [data-layer=text]`,
+        );
+        if (!root) continue;
+        for (const el of root.querySelectorAll(
+          "[data-el=chapter], [data-el=dateline], [data-caption]",
+        )) {
+          const o = shown(el);
+          const style = getComputedStyle(el);
+          if (o < 0.05 || style.visibility !== "visible") continue;
+          if (!el.textContent?.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const boxes = [...range.getClientRects()]
+            .filter((b) => b.width > 2 && b.height > 2)
+            .map((b) => [b.left, b.top, b.right, b.bottom]);
           texts.push({
-            id: el.dataset.caption ?? el.dataset.el,
+            id: `${scene === "fleets" ? "III:" : ""}${el.dataset.caption ?? el.dataset.el}`,
             o,
-            box: [r.left, r.top, r.right, r.bottom],
+            color: style.color
+              .match(/[\d.]+/g)
+              .map(Number)
+              .slice(0, 3),
+            boxes,
+            scene,
           });
+        }
       }
       return { texts, ships: window.__expects.boxes() };
     });
+    // Text on a ship: scene 4's own text against its ships (scene 3's
+    // marker stands over the chart, where scene 4 draws nothing yet).
     const hits = [];
-    for (const t of r.texts)
-      for (const sh of r.ships) {
-        const [l, tp, rt, b] = t.box;
-        const [sl, st2, sr, sb] = sh.box;
-        if (l < sr && rt > sl && tp < sb && b > st2)
-          hits.push(`${t.id} on ${sh.id}`);
-      }
-    const stack = [];
-    for (let i = 0; i < r.ships.length; i++)
-      for (let j = i + 1; j < r.ships.length; j++) {
-        const a = r.ships[i];
-        const b = r.ships[j];
-        const mid = (x) => [
-          (x.box[0] + x.box[2]) / 2,
-          (x.box[1] + x.box[3]) / 2,
-        ];
-        const inside = (x, p) =>
-          p[0] > x.box[0] &&
-          p[0] < x.box[2] &&
-          p[1] > x.box[1] &&
-          p[1] < x.box[3];
-        if (
-          Math.abs(a.range - b.range) < 60 &&
-          (inside(a, mid(b)) || inside(b, mid(a)))
-        )
-          stack.push(`${a.id}/${b.id}`);
-      }
-    onShip += hits.length;
-    stacked += stack.length;
-    console.log(
-      `s ${s.toFixed(2)}: ${r.texts.length} text lines, ${r.ships.length} ships in the frame; text on a ship: ${hits.length ? [...new Set(hits)].join(", ") : "none"}; ship on ship: ${stack.length ? stack.join(", ") : "none"}`,
-    );
-    await page.screenshot({
-      path: path.join(outDir, `text-${W}x${H}-s${s.toFixed(2)}.png`),
+    const opacity = await page.evaluate(() => window.__expects.state().opacity);
+    for (const t of r.texts) {
+      if (t.scene !== "expects" || opacity <= 0) continue;
+      for (const [l, tp, rt, b] of t.boxes)
+        for (const sh of r.ships) {
+          const [sl, st2, sr, sb] = sh.box;
+          if (l < sr && rt > sl && tp < sb && b > st2)
+            hits.push(`${t.id} on ${sh.id}`);
+        }
+    }
+    // The contrast: the frame with the text made transparent.
+    await page.addStyleTag({
+      content:
+        "[data-scene=fleets] [data-layer=text] h2, [data-scene=fleets] [data-layer=text] p, [data-scene=expects] [data-layer=text] h2, [data-scene=expects] [data-layer=text] p { color: transparent !important; }",
     });
+    await page.waitForTimeout(150);
+    const shot = await page.screenshot();
+    await page.evaluate(() => {
+      const tags = document.querySelectorAll("style");
+      tags[tags.length - 1].remove();
+    });
+    if (process.env.SHOTS)
+      await page.screenshot({
+        path: path.join(outDir, `text-${W}x${H}-s${s.toFixed(2)}.png`),
+      });
+    const { data, info } = await sharp(shot)
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const ratios = [];
+    for (const t of r.texts) {
+      const lums = [];
+      for (const [l, tp, rt, b] of t.boxes) {
+        const x0 = Math.max(0, Math.floor(l * S));
+        const y0 = Math.max(0, Math.floor(tp * S));
+        const x1 = Math.min(info.width, Math.ceil(rt * S));
+        const y1 = Math.min(info.height, Math.ceil(b * S));
+        for (let yy = y0; yy < y1; yy++)
+          for (let xx = x0; xx < x1; xx++) {
+            const o = (yy * info.width + xx) * 3;
+            lums.push(luminance(data[o], data[o + 1], data[o + 2]));
+          }
+      }
+      if (!lums.length) continue;
+      lums.sort((a, b) => a - b);
+      const bright = lums[Math.floor(0.95 * (lums.length - 1))];
+      const ratio = contrast(lumOf(...t.color), bright);
+      rows++;
+      if (ratio < 4.5) low++;
+      if (ratio < worst.ratio)
+        worst = { ratio, at: `${t.id} at ${s.toFixed(2)}` };
+      ratios.push(
+        `${t.id} ${ratio.toFixed(2)}${t.o < 0.995 ? `@${t.o.toFixed(2)}` : ""}`,
+      );
+    }
+    onShip += hits.length;
+    console.log(
+      `s ${s.toFixed(2)}: ${ratios.join("  ") || "(no text)"}${hits.length ? `; ON A SHIP: ${[...new Set(hits)].join(", ")}` : ""}`,
+    );
   }
-  console.log(`text on a ship: ${onShip}; ship on another: ${stacked}`);
-  if (onShip || stacked) failed = true;
+  console.log(
+    `${W}x${H}: ${screens.length} points; text on a ship: ${onShip}; ${rows} rows of text, ${low} under 4.5:1; the lowest ${worst.ratio.toFixed(2)} (${worst.at})`,
+  );
+  if (onShip || low) failed = true;
 }
 
 if (errors.length) {

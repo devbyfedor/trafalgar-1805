@@ -31,12 +31,18 @@ export interface DeckState {
   eye: V3;
   /** The fleet minute the deck is built for (minutes after 11.40). */
   minute: number;
+  /** Toward the sun, ship space (unit): the flat figures' two tones are laid by it. */
+  sun: V3;
 }
 
 /** The wheel is hit, minutes after 11.40: 12.42 (four spokes carried away; it still steers). */
 export const WHEEL_HIT = 62;
-/** The shot through the fore-brace bitts that passes between Nelson and Hardy: 12.47. */
-export const BITTS_SHOT = 67;
+/**
+ * The shot through the fore-brace bitts that passes between Nelson and
+ * Hardy: 12.47 (two and a half seconds past it, so the frame held at
+ * 12.47.03 has the splinters in the air, half a second on).
+ */
+export const BITTS_SHOT = 67 + 2.5 / 60;
 
 export interface DeckPlan {
   /** The quarterdeck's surface at (x, z), with the round of its beam, m. */

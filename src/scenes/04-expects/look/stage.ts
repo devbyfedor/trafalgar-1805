@@ -84,6 +84,13 @@ const SHADOW_MAPS = 4;
  * its eye far enough toward the sun to hold the sails that shade the deck.
  */
 const DECK_SHADOW = { at: [17, 9, 0] as V3, reach: 22, back: 95, size: 4096 };
+
+/** Toward the sun in the Victory's own space (x to her bow, z to starboard), unit. */
+function shipSun(azimuth: number, elevation: number, heading: number): V3 {
+  const r = ((azimuth - heading) * Math.PI) / 180;
+  const e = (elevation * Math.PI) / 180;
+  return [Math.cos(r) * Math.cos(e), Math.sin(e), Math.sin(r) * Math.cos(e)];
+}
 /** The first of the ships' own layers (the Victory's, then the near ones'), which the sun's maps draw. */
 const CASTER_LAYER = 2;
 
@@ -376,6 +383,7 @@ export class LookStage {
               people: options.people ?? "built",
               eye: options.deckEye ?? close.eye,
               minute: this.minute,
+              sun: shipSun(sun.azimuth, sun.elevation, this.heading),
             }
           : undefined,
       },

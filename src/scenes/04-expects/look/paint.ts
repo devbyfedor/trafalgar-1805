@@ -545,6 +545,11 @@ void main() {
 #endif
   vec4 a = vp * vec4(la, 1.0);
   vec4 b = vp * vec4(lb, 1.0);
+  // A line that passes behind the eye is cut where it meets the eye's own
+  // plane (the quarterdeck's close-up stands among the shrouds: an end
+  // behind the eye threw its width across the whole frame).
+  if (a.w < 0.05 && b.w > 0.05) a = mix(a, b, (0.05 - a.w) / (b.w - a.w));
+  else if (b.w < 0.05 && a.w > 0.05) b = mix(b, a, (0.05 - b.w) / (a.w - b.w));
   vWorld = (modelMatrix * vec4(mix(la, lb, position.x), 1.0)).xyz;
   vec2 half_ = uViewport * 0.5;
   vec2 sa = a.xy / max(a.w, 1e-4) * half_;

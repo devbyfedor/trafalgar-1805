@@ -115,7 +115,33 @@ const differ = async (a, b) => {
 const size = `${W}x${H}`;
 let failed = false;
 
-if (mode === "base") {
+if (mode === "at") {
+  // The probe at given screens (`id:screen,...` in AT): what a change there
+  // would show (e.g. the old rule's, at her crossing of 300 m).
+  for (const pair of (process.env.AT ?? "").split(",").filter(Boolean)) {
+    const [id, at] = pair.split(":");
+    await scrollTo(await yFor(Number(at)));
+    await settle();
+    const s = await page.evaluate(() => window.__expects.state().screens);
+    const shot = async (g) => {
+      await page.evaluate(
+        ([x, geo]) => window.__expectsStage?.probeNear(x, geo),
+        [id, g],
+      );
+      await page.waitForTimeout(400);
+      return page.screenshot();
+    };
+    const a = await shot(false);
+    const b = await shot(true);
+    await page.evaluate(() => window.__expectsStage?.probeNear(null));
+    const d = await differ(a, b);
+    await sharp(a).toFile(path.join(outDir, `at-${id}-${size}-drawing.png`));
+    await sharp(b).toFile(path.join(outDir, `at-${id}-${size}-geometry.png`));
+    console.log(
+      `${id} at ${Number(at).toFixed(3)} (at rest ${s.toFixed(4)}): drawing against geometry ${d.n} px differ${d.box ? ` (box ${d.box.join(",")})` : ""}`,
+    );
+  }
+} else if (mode === "base") {
   // Every ship the stage builds near: her crossing by the near list.
   await scrollTo(await yFor(12.0));
   await settle();
@@ -215,7 +241,6 @@ if (mode === "base") {
       let seen = null;
       for (let k = 1; k <= 60 && !seen; k++) {
         const s2 = at + 0.02 * k;
-        if (s2 > 15) break;
         await scrollTo(await yFor(s2));
         await settle(700);
         const box = (await page.evaluate(() => window.__expects.boxes())).find(

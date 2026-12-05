@@ -437,9 +437,20 @@ function ports(k: Kit, side: Side): void {
         const yc = sill + ph * 0.42;
         const r = Math.min(w, ph) * 0.19;
         const zs = k.hb(cx, yc);
-        const onDeck = deck.id === "quarterdeck" || deck.id === "forecastle";
+        // The quarterdeck's close-up builds its guns forward of the break
+        // inboard (`deck/furniture.ts`): here only the muzzle's stub.
+        const built =
+          !!k.state.deck &&
+          deck.id === "quarterdeck" &&
+          cx > (spec.hull.poop?.startX ?? 0);
+        const onDeck =
+          !built && (deck.id === "quarterdeck" || deck.id === "forecastle");
         const out = allOpen ? 0.85 : 0.42;
-        const breech: V3 = [cx, yc, side * (zs - (onDeck ? 2.3 : 0.5))];
+        const breech: V3 = [
+          cx,
+          yc,
+          side * (zs - (onDeck ? 2.3 : built ? 0.3 : 0.5)),
+        ];
         const muzzle: V3 = [cx, yc, side * (zs + out)];
         parts.solid.tube(breech, muzzle, r * 1.3, r * 1.08, GUN, 10, true);
         disc(

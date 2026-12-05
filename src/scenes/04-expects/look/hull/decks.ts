@@ -92,7 +92,9 @@ function breaks(k: Kit, lv: readonly Level[]): void {
       P.inboard,
       { normal: [ya > yb ? 1 : -1, 0, 0] },
     );
-    // The rail across the break.
+    // The rail across the break (the poop's, in the quarterdeck's close-up:
+    // its breast rail on the overhang, `deck/furniture.ts`).
+    if (k.state.deck && a.id === "poop") continue;
     const post = "#2a2826";
     parts.lines.seg([x, hi + 0.95, -w], [x, hi + 0.95, w], 0.08, post);
     parts.lines.seg([x, hi + 0.5, -w], [x, hi + 0.5, w], 0.05, post, 0.8);
@@ -189,8 +191,11 @@ function fittings(k: Kit): void {
   const Q = lv.find((L) => L.id === "quarterdeck");
   const F = lv.find((L) => L.id === "forecastle");
   const Pp = lv.find((L) => L.id === "poop");
-  flatBox(Q, 20.6, 23.4, 1.3, 0.16, grating);
-  flatBox(Q, 15.2, 17.4, 1.0, 0.16, grating);
+  // The quarterdeck's close-up: the skylight planked over, the walk clear.
+  if (!k.state.deck) {
+    flatBox(Q, 20.6, 23.4, 1.3, 0.16, grating);
+    flatBox(Q, 15.2, 17.4, 1.0, 0.16, grating);
+  }
   flatBox(Pp, 4.6, 6.4, 0.9, 0.5, "#8a7658");
   flatBox(F, 44.4, 46.8, 1.2, 0.16, grating);
   // The flag lockers against the taffrail.

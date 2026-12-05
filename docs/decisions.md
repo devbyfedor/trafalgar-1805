@@ -4576,3 +4576,19 @@ The scene's check of hulls (the unit test: every two ships' hulls, her waterline
 ### The closing card: where it stands now
 
 `ToBeContinued` follows the registry's last scene, now scene 4: its section stands after scene 4's wrapper and over its last 10vh (`Experience.tsx`, unchanged), so the reader reaches it after 12.55, the end frame held. **Its words are still part one's** ("The fleets are in sight of each other off Cape Trafalgar. The battle itself comes next."): they move with new words in A3 part 3, a draft for the owner. Scene 3's last frame no longer has the card's dark edge rising under it (the card is after scene 4): scene 3's last stretch changes there, as the brief allows.
+
+### One position, one frame (the brief's `<concept>`, "Idle life and the scroll")
+
+A check that came to one screen of the scroll twice, the second time from another screen, found the frame **different by some 21,000 pixels** with the same screen, the same minute and the idle clock held: the frame depended on the way the scroll came to it. Two causes, both mended:
+- **the sun** was set again only when it had moved a tenth of a degree, but at the minute's own value: the light within a tenth was the first minute of it that the scroll came to, and the shadows' edges on the sails moved with it. It is now set at the tenths themselves;
+- **the far drawings** were made for the eye as it passed. They are now made for a view on a grid (the eye's place by 25 m, its height by a fifth of itself, its bearing by 10°, the lens by a twelfth of itself, the minute whole), at the grid's minute and the grid's light, and asked again when the view leaves its cell; between two sets each drawing is moved on the water by her way since the grid's minute, and a ship drawn so that has come within 300 m (built as geometry now) is put out of sight.
+
+After the mends, at 3.6, 9.1, 11.8 and 14.6 screens (1280×720 at 1.5, the production build `sccBjMs6v6Y2UyDS3sLtt` of `5ea2ab8`): the frame 2 s later, after the scroll had gone 0.6 screens back and returned, and after the idle clock had moved and come back: **0 pixels differ** each time (`.claude/s92/determ.mjs`).
+
+### The making waits for the scroll to rest (`Scene04Expects.tsx`, `calm`)
+
+The stage's making is a few tasks of the main thread of some tens of milliseconds each (the WebGL context, each ship's build, the shaders' first draw; not sliced yet: A4). Made as they came, they would have fallen into scene 3's review while the reader scrolls it (from its screen 10, `LOAD_AT`): a stutter in an approved scene. **Each heavy step now waits until the scroll has rested a quarter of a second** (15 frames), and goes on regardless within three screens of the join, so the stage is made before the reader reaches it. Not timed (the owner's order): whether a reader who never rests in scene 3's last eight screens meets a stutter in its last three is the stage's night's question.
+
+### The chapter marker's scrim over the noon sky
+
+Measured as `contrast.mjs` measures scenes 2 and 3 (`scripts/dev/expects-check.mjs text`), scene 3's strength of 0.68 left the marker at 4.49:1 over beat 2's high sky and at 3.53:1 over beat 3's narrow frame toward the south. **The marker's scrim stands at 0.78 through the scene and at 1 (scene 3's close-ups' strength) over the two brightest stretches:** the chart's hazy horizon as the painting comes in and on the way down (0.75 to 2.95 screens), and the way into beat 3 and its narrow frame (7.5 to 10.0); at 0.78 the first read 4.36:1 at 1280×720. The markers change in three steps through the join (above).

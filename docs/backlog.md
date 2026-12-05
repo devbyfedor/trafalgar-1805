@@ -385,3 +385,10 @@ He accepted the holes in her sails up to 0.9 m. Three things he named for B1, no
 - **A splash's column seen from 75 m is somewhat smooth** between its head and its foot (`fire-1221-splash-near`): it wants more of the water's own breaks and streaks down it at that distance.
 - **A ricochet's row reads only from her beam** (`fire-1226-ricochet`): from the scene's side frame the row runs along the line of sight and closes up into one splash. B1 should show it from the frames the scene really uses.
 - **The sun's spot through a hole:** the holes are not cut in the sun's map, so no spot of light through a hole falls on what lies behind it (`look/damage.ts`, `look/paint.ts`).
+
+## Scene 4, stage B, B1: the smoke's finish and the end frame's cost (the owner's answers 2 and 3 of 5 December 2026, session 91)
+
+He kept the smoke's variant b (its thin places show the hulls and the sails through it: that is what tells smoke from cloud). Two things for B1, not for stage A:
+
+- **Risen billows still read as small clouds.** The chief sign is the flat bottom of the hanging masses, and tiers torn away from the ship's side. For B1: a billow stays tied to its port while its gun fires; a risen mass has no flat bottom; old smoke spreads out into a thin veil (`look/fire/Smoke.ts`, `look/fire/smokePlan.ts`).
+- **The end frame's cost.** If in the stage's counted night the end frame (12.55) goes over 11 ms, the first step is to simplify the small billows of the far masses, before anything else is cut.

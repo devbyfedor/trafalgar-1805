@@ -163,9 +163,29 @@ if (mode === "crossfade") {
     state: "attached",
     timeout: 120_000,
   });
-  const screens = rest.length
-    ? rest.map(Number)
-    : Array.from({ length: 151 }, (_, i) => i / 10);
+  // Every tenth of a screen to the scene's end, read off the page: scrolled
+  // past it, its scrub rests at its last screen (A3 part 3: the default was
+  // part 2's 15.0 screens).
+  let length = 0;
+  if (!rest.length) {
+    await page.evaluate(() => {
+      const y = Math.round(window.__expects.scrollFor(60));
+      if (window.__lenis)
+        window.__lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    });
+    await page.waitForTimeout(2500);
+    length =
+      Math.round(
+        (await page.evaluate(() => window.__expects.state().screens)) * 100,
+      ) / 100;
+  }
+  const tenths = Array.from(
+    { length: Math.floor(length * 10 + 1e-6) + 1 },
+    (_, i) => i / 10,
+  );
+  if (tenths[tenths.length - 1] < length - 1e-6) tenths.push(length);
+  const screens = rest.length ? rest.map(Number) : tenths;
   for (const s of screens) {
     await page.evaluate((x) => {
       const y = Math.round(window.__expects.scrollFor(x));

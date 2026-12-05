@@ -162,6 +162,27 @@ const differ = (a, b) => {
 await page.evaluate((t) => window.__expects.hold(t), HOLD);
 await made();
 
+/**
+ * The scene's length in screens, read off the page: scrolled past its end,
+ * its scrub comes to rest at its last screen (A3 part 3: the defaults below
+ * were the 15.0 screens of part 2).
+ */
+const sceneLength = async () => {
+  await scrollTo(await page.evaluate(() => window.__expects.scrollFor(60)));
+  await settle();
+  const s = await page.evaluate(() => window.__expects.state().screens);
+  return Math.round(s * 100) / 100;
+};
+/** Every tenth of a screen from 0 to the scene's end, its end too. */
+const everyTenth = (length) => {
+  const out = Array.from(
+    { length: Math.floor(length * 10 + 1e-6) + 1 },
+    (_, i) => i / 10,
+  );
+  if (out[out.length - 1] < length - 1e-6) out.push(length);
+  return out;
+};
+
 if (mode === "shots") {
   const screens = rest.length
     ? rest.map(Number)
@@ -258,7 +279,7 @@ if (mode === "join") {
 if (mode === "text") {
   const screens = rest.length
     ? rest.map(Number)
-    : Array.from({ length: 151 }, (_, i) => Math.round(i) / 10);
+    : everyTenth(await sceneLength());
   const linOf = (c) => {
     const v = c / 255;
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;

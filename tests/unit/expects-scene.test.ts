@@ -571,14 +571,17 @@ describe("scene 4 on the site", async () => {
           `${name}: its haul down takes ${moving[k][1].toFixed(3)} screens`,
         );
       // The chronology's minute within a minute of the run's beginning or
-      // its middle.
+      // its middle (the Victory's pendants at the mizzen, the second hoist
+      // of No. 269, go up with it, up to three and a half minutes before
+      // the chronology's: where they are still seen clear).
       const r = b.hoistRun(s);
       const planned = b.plan[s.plan].up;
+      const second = b.plan[s.plan].hoist.flags[1] === "pendant-red";
       assert.ok(
         Math.min(
           Math.abs(r.up - planned),
           Math.abs((r.up + r.upBy) / 2 - planned),
-        ) <= 1,
+        ) <= (second ? 3.5 : 1),
         `${name}: up at ${r.up.toFixed(2)} to ${r.upBy.toFixed(2)}, the plan's ${planned}`,
       );
     });

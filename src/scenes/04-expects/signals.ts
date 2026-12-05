@@ -118,14 +118,17 @@ export interface HoistShow {
  *   main's two halyards in turn, each hauled down as the next goes up;
  * - No. 63 up through 11.56, the message's last hoist and the telegraph
  *   flag coming down with it;
- * - No. 269 to the Téméraire up as No. 63 comes down, just after noon;
- *   the Victory's own pendants at the mizzen from about 12.03;
+ * - No. 269 to the Téméraire up as No. 63 comes down, through noon, and
+ *   the Victory's own pendants at the mizzen with it (the chronology:
+ *   once it is answered, about 12.03; by then the camera is forward of
+ *   her beam, her own sails before the mizzen's flags: run up then, the
+ *   pendants showed through her rig for a frame at a time);
  * - No. 16 up through 12.07, No. 269 and the pendants coming down with it.
  * The mizzen's hoists run on its forward halyard (`HALYARDS`).
  */
 export const SIGNAL_SHOW: readonly HoistShow[] = (() => {
   const no63 = 6.02;
-  const no269 = 6.42;
+  const no269 = 6.33;
   const no16 = 7.83;
   const message = ENGLAND_EXPECTS.map(
     (_, k): HoistShow => ({
@@ -144,7 +147,7 @@ export const SIGNAL_SHOW: readonly HoistShow[] = (() => {
     ...message,
     { plan: n + 1, line: 0, up: no63, down: no269 },
     { plan: n + 2, line: 1, up: no269, down: no16 },
-    { plan: n + 3, line: 1, up: 7.09, down: no16 },
+    { plan: n + 3, line: 1, up: no269, down: no16 },
     { plan: n + 4, line: 0, up: no16, down: Number.POSITIVE_INFINITY },
   ];
 })();

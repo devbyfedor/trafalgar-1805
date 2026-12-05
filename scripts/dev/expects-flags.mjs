@@ -64,8 +64,13 @@ const BLINK = 0.5;
 const HIDDEN = 0.05;
 /** The passes may differ by this many device px of a flag's area. */
 const PATH = 4;
-/** A hoist's run up or haul down takes at least this many screens (signals.ts: RUN is 0.17; two steps' grace for the ends). */
-const RUN_MIN = 0.17 - 2 * step - 1e-9;
+/**
+ * A hoist's run up or haul down takes at least this many screens
+ * (signals.ts: RUN is 0.17). A run is measured from the last position with
+ * the hoist at rest before it to the first at rest after it, so never short
+ * of its true length but by the scroll's rounding to whole device px.
+ */
+const RUN_MIN = 0.168;
 /** A box this near the frame's edge, CSS px, is at the edge. */
 const EDGE = 3;
 /** Each flag's box is shot with this margin, CSS px. */

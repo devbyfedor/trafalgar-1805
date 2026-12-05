@@ -403,6 +403,7 @@ export function Scene04Expects() {
               held = t;
             },
             boxes: () => director?.stage.shipBoxes() ?? [],
+            farBoxes: () => director?.stage.farBoxes() ?? [],
             hideShips: (on: boolean) => {
               if (director) director.stage.hideShips = on;
             },
@@ -542,6 +543,8 @@ declare global {
         box: [number, number, number, number];
         range: number;
       }[];
+      /** Each far ship's drawing's opaque box on the screen, CSS px. */
+      farBoxes: () => { id: string; box: [number, number, number, number] }[];
       /** Draw the frames without the ships (the checks find their silhouettes by difference). */
       hideShips: (on: boolean) => void;
       stats: () => ReturnType<ExpectsDirector["stage"]["stats"]> | null;

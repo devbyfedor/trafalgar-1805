@@ -1,6 +1,7 @@
 import {
   BufferAttribute,
   BufferGeometry,
+  type Camera,
   DataTexture,
   DoubleSide,
   GLSL3,
@@ -11,6 +12,7 @@ import {
   RGBAFormat,
   ShaderMaterial,
   UnsignedByteType,
+  Vector3,
 } from "three";
 import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
 import { PAINT_GLSL, type Painting } from "../paint";
@@ -130,6 +132,14 @@ export interface BoardDrawing {
   at: V3;
 }
 
+/** A set of drawings as laid, for the checks (DrawnBoards.opaqueBoxes). */
+interface Kept {
+  W: number;
+  data: Uint8Array;
+  items: { r: DrawnReply; x: number; y: number; at: V3; basis: number[] }[];
+  boxes: ([number, number, number, number] | null)[] | null;
+}
+
 export class DrawnBoards {
   readonly object: Mesh;
   /** Bytes of the texture on the GPU, with its smaller copies if it has them. */
@@ -140,6 +150,8 @@ export class DrawnBoards {
   private readonly geometry = new BufferGeometry();
   private readonly material: ShaderMaterial;
   private texture: DataTexture | null = null;
+  /** What the checks need of the last set laid (opaqueBoxes), kept as laid; nothing is worked out until they ask. */
+  private kept: Kept | null = null;
 
   constructor(painting: Painting) {
     this.material = new ShaderMaterial({
@@ -192,6 +204,7 @@ export class DrawnBoards {
     const anchor = new Float32Array(n * 12);
     const life = new Float32Array(n * 12);
     const index = new Uint16Array(n * 6);
+    const items: Kept["items"] = [];
     sorted.forEach((d, i) => {
       const r = d.reply;
       const p = places[i];
@@ -249,7 +262,9 @@ export class DrawnBoards {
       corner(r.w, 0, 1);
       corner(r.w, r.h, 2);
       corner(0, r.h, 3);
+      items.push({ r, x: p.x, y: p.y, at: d.at, basis: [rx, rz, ux, uy, uz] });
     });
+    this.kept = { W, data, items, boxes: null };
     // Drawn far to near from the eye, as a painter lays them: the boards
     // write no depth, so a nearer ship's drawing must come after a farther
     // one's where they overlap (a ship alongside another, the line seen
@@ -324,6 +339,78 @@ export class DrawnBoards {
     }
     position.needsUpdate = true;
     anchor.needsUpdate = true;
+  }
+
+  /**
+   * For the checks (`expects-steps.mjs`): each drawing's opaque part as the
+   * camera lays it now, CSS px (left, top, right, bottom), in the order of
+   * the list given to `lay` (null where nothing of it is drawn). Its pixels'
+   * box is found once a set, when first asked; the site never asks.
+   */
+  opaqueBoxes(
+    camera: Camera,
+    width: number,
+    height: number,
+  ): ([number, number, number, number] | null)[] {
+    const kept = this.kept;
+    const slots = this.slots;
+    const laid = this.laid;
+    if (!kept || !slots || !laid) return [];
+    if (!kept.boxes)
+      kept.boxes = kept.items.map(({ r, x, y }) => {
+        let l = r.w;
+        let t = r.h;
+        let rt = -1;
+        let b = -1;
+        for (let j = 0; j < r.h; j++)
+          for (let i = 0; i < r.w; i++)
+            if (kept.data[((y + j) * kept.W + x + i) * 4 + 3] > 24) {
+              if (i < l) l = i;
+              if (i > rt) rt = i;
+              if (j < t) t = j;
+              if (j > b) b = j;
+            }
+        return rt < 0 ? null : [l, t, rt + 1, b + 1];
+      });
+    const position = this.geometry.getAttribute("position") as BufferAttribute;
+    const now = position.array as Float32Array;
+    const v = new Vector3();
+    return Array.from(slots, (s) => {
+      const box = kept.boxes?.[s];
+      const item = kept.items[s];
+      if (!box || !item) return null;
+      const { r, at, basis } = item;
+      const [rx, rz, ux, uy, uz] = basis;
+      // Her shift on the water since she was laid.
+      const dx = now[s * 12] - laid[s * 12];
+      const dz = now[s * 12 + 2] - laid[s * 12 + 2];
+      let l = Number.POSITIVE_INFINITY;
+      let t = Number.POSITIVE_INFINITY;
+      let rt = Number.NEGATIVE_INFINITY;
+      let b = Number.NEGATIVE_INFINITY;
+      for (const [px, py] of [
+        [box[0], box[1]],
+        [box[2], box[1]],
+        [box[2], box[3]],
+        [box[0], box[3]],
+      ]) {
+        const a = (px - r.ox) / r.k;
+        const c = (r.oy - py) / r.k;
+        v.set(
+          at[0] + dx + rx * a + ux * c,
+          at[1] + uy * c,
+          at[2] + dz + rz * a + uz * c,
+        );
+        v.project(camera);
+        const sx = (v.x * 0.5 + 0.5) * width;
+        const sy = (0.5 - v.y * 0.5) * height;
+        l = Math.min(l, sx);
+        rt = Math.max(rt, sx);
+        t = Math.min(t, sy);
+        b = Math.max(b, sy);
+      }
+      return [l, t, rt, b];
+    });
   }
 
   dispose(): void {

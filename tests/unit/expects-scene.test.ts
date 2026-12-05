@@ -50,6 +50,16 @@ interface Bundle {
   camera: (chart: View) => {
     viewAt: (s: number, heading: number, out: View) => View;
   };
+  plan: readonly {
+    hoist: { mast: string; flags: readonly string[] };
+    up: number;
+    down: number;
+  }[];
+  hoistsAt: (minute: number) => { mast: string; flags: readonly string[] }[];
+  expects: readonly (readonly string[])[];
+  hoistUp: (up: number, down: number, minute: number) => number;
+  flagShown: (length: number, at: number, hoist: number, off: number) => number;
+  hoistTravel: (length: number, firstAt: number) => number;
 }
 
 async function load(): Promise<Bundle> {
@@ -61,6 +71,8 @@ async function load(): Promise<Bundle> {
     import { shipLook } from "@/scenes/03-fleets/look/catalog";
     import { VICTORY_TYPE } from "@/scenes/04-expects/look/victory";
     import { chartView, ExpectsCamera } from "@/scenes/04-expects/camera";
+    import { ENGLAND_EXPECTS, SIGNAL_PLAN, hoistsAt } from "@/scenes/04-expects/look/victory";
+    import { flagShown, hoistTravel, hoistUp } from "@/scenes/04-expects/signals";
     const form = (id) => {
       const t = id === "victory" ? VICTORY_TYPE : shipLook(id)?.type;
       return t ? { length: t.spec.hull.waterlineLength, beam: t.form.beam } : null;
@@ -70,6 +82,8 @@ async function load(): Promise<Bundle> {
       clock: b.expectsClock, captions: b.EXPECTS_CAPTIONS, card: b.EXPECTS_CARD,
       hourText, shipsAt, heading: (m) => victoryAt(m).heading, form,
       chart: chartView, camera: (v) => new ExpectsCamera(v),
+      plan: SIGNAL_PLAN, hoistsAt, expects: ENGLAND_EXPECTS,
+      hoistUp, flagShown, hoistTravel,
     };
   `;
   const out = await build({
@@ -263,5 +277,157 @@ describe("scene 4 on the site", async () => {
       }
     }
     assert.ok(nearest < Number.POSITIVE_INFINITY);
+  });
+
+  test("the camera has no step: its eye, line of sight and lens run on smoothly", () => {
+    const camera = b.camera(b.chart());
+    const step = 0.001;
+    const views: View[] = [];
+    for (let s = 0; s <= b.length + 1e-9; s += step)
+      views.push(
+        camera.viewAt(s, b.heading(b.clock(s)), {
+          eye: [0, 0, 0],
+          look: 0,
+          pitch: 0,
+          vfov: 40,
+          horizon: 0.5,
+        }),
+      );
+    const channels: [string, (p: View, q: View) => number, number][] = [
+      [
+        "eye",
+        (p, q) =>
+          Math.hypot(
+            q.eye[0] - p.eye[0],
+            q.eye[1] - p.eye[1],
+            q.eye[2] - p.eye[2],
+          ),
+        0.01,
+      ],
+      [
+        "look",
+        (p, q) => Math.abs(((q.look - p.look + 540) % 360) - 180),
+        0.005,
+      ],
+      ["pitch", (p, q) => Math.abs(q.pitch - p.pitch), 0.005],
+      ["vfov", (p, q) => Math.abs(q.vfov - p.vfov), 0.005],
+      ["level", (p, q) => Math.abs(q.horizon - p.horizon), 1e-5],
+    ];
+    // A step is a change from one thousandth of a screen to the next (under
+    // a CSS pixel of scroll) far larger than its neighbours': none, on any
+    // channel, however fast the camera moves (the way down from the chart).
+    for (const [name, delta, floor] of channels) {
+      const d = views.slice(1).map((v, i) => delta(views[i], v));
+      for (let k = 1; k < d.length - 1; k++)
+        assert.ok(
+          d[k] <= 1.5 * Math.max(d[k - 1], d[k + 1]) + floor,
+          `the camera's ${name} steps at screen ${(k * step).toFixed(3)}: ${d[k - 1]} ${d[k]} ${d[k + 1]}`,
+        );
+    }
+  });
+  test("no ship jumps: every ship's place and head run on smoothly, minute by minute", () => {
+    const step = 0.01;
+    const track = new Map<string, { x: number; z: number; h: number }[]>();
+    for (let m = 0; m <= 75 + 1e-9; m += step) {
+      const list = [
+        { id: "victory", x: 0, z: 0, heading: b.heading(m) },
+        ...b.shipsAt(m),
+      ];
+      for (const s of list) {
+        let t = track.get(s.id);
+        if (!t) {
+          t = [];
+          track.set(s.id, t);
+        }
+        t.push({ x: s.x, z: s.z, h: s.heading });
+      }
+    }
+    let ships = 0;
+    for (const [id, t] of track) {
+      if (t.length < 3) continue;
+      ships++;
+      const dp = t
+        .slice(1)
+        .map((q, i) => Math.hypot(q.x - t[i].x, q.z - t[i].z));
+      const dh = t
+        .slice(1)
+        .map((q, i) => Math.abs(((q.h - t[i].h + 540) % 360) - 180));
+      for (let k = 1; k < dp.length - 1; k++) {
+        assert.ok(
+          dp[k] <= 1.5 * Math.max(dp[k - 1], dp[k + 1]) + 0.05,
+          `${id} jumps at minute ${(k * step).toFixed(2)}: ${dp[k - 1]} ${dp[k]} ${dp[k + 1]}`,
+        );
+        assert.ok(
+          dh[k] <= 1.5 * Math.max(dh[k - 1], dh[k + 1]) + 0.01,
+          `${id} turns in a step at minute ${(k * step).toFixed(2)}: ${dh[k]}`,
+        );
+      }
+    }
+    assert.ok(ships > 20, `${ships} ships`);
+  });
+  test("her signals: the plan gives the hoists A2 gave, minute by minute", () => {
+    // A2's rule (look/victory.ts before A3 part 2), written out again.
+    const a2 = (m: number) => {
+      const out: { mast: string; flags: readonly string[] }[] = [];
+      if (m >= 2 && m < 10) {
+        out.push({ mast: "mizzen", flags: ["telegraph"] });
+        const k = Math.min(b.expects.length - 1, Math.floor((m - 2) / 0.5));
+        out.push({ mast: "main", flags: b.expects[k] });
+      } else if (m >= 16 && m < 20) {
+        out.push({ mast: "main", flags: ["preparative", "6", "3", "white"] });
+      } else if (m >= 20.5 && m < 25.5) {
+        out.push({
+          mast: "main",
+          flags: ["pendant-yellow", "pendant-yellow", "2", "6", "9"],
+        });
+        if (m >= 23)
+          out.push({
+            mast: "mizzen",
+            flags: ["pendant-yellow", "pendant-red"],
+          });
+      } else if (m >= 27) {
+        out.push({ mast: "main", flags: ["1", "6"] });
+      }
+      return out;
+    };
+    for (let m = 0; m <= 75; m += 0.01)
+      assert.deepEqual(b.hoistsAt(m), a2(m), `minute ${m.toFixed(2)}`);
+  });
+
+  test("no hoist jumps: each runs up from the rail and back down, a flag at a time", () => {
+    // A halyard of about her main's (55 m), a three-flag hoist.
+    const length = 55;
+    const ats = [0.45, 0.45 + 2.82, 0.45 + 5.64];
+    const hoist = 2.5;
+    const travel = b.hoistTravel(length, ats[0]);
+    const step = 1e-4;
+    for (const s of b.plan) {
+      const to = Math.min(75, Number.isFinite(s.down) ? s.down + 0.2 : 75);
+      let prevUp = b.hoistUp(s.up, s.down, s.up - 0.2);
+      let prevShown = ats.map(() => 0);
+      let mostUp = 0;
+      let mostShown = 0;
+      for (let m = s.up - 0.2; m <= to; m += step) {
+        const up = b.hoistUp(s.up, s.down, m);
+        const off = (1 - up) * travel;
+        const shown = ats.map((at) =>
+          up > 0 ? b.flagShown(length, at, hoist, off) : 0,
+        );
+        mostUp = Math.max(mostUp, Math.abs(up - prevUp));
+        for (let k = 0; k < ats.length; k++)
+          mostShown = Math.max(mostShown, Math.abs(shown[k] - prevShown[k]));
+        prevUp = up;
+        prevShown = shown;
+      }
+      // A ten-thousandth of a minute: the hoist runs at most 1.5 / 0.08 of
+      // its way a minute (the smoothstep's steepest, the haul down), so a
+      // step moves it under a five-hundredth of its way and a flag's part
+      // drawn over the rail by less than half of its hoist's fraction.
+      assert.ok(mostUp < 0.002, `${s.hoist.flags.join(" ")}: ${mostUp}`);
+      assert.ok(mostShown < 0.05, `${s.hoist.flags.join(" ")}: ${mostShown}`);
+      const mid = Number.isFinite(s.down) ? (s.up + s.down) / 2 : s.up + 1;
+      assert.equal(b.hoistUp(s.up, s.down, mid), 1, "at the masthead");
+      assert.equal(b.hoistUp(s.up, s.down, s.up), 0, "at the rail");
+    }
   });
 });

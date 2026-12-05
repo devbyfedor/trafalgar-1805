@@ -69,6 +69,40 @@ const smooth = (x: number) => {
   return t * t * (3 - 2 * t);
 };
 
+/**
+ * How far up its halyard a hoist stands at a fleet minute, `up` and `down`
+ * its minutes at the masthead: 1 there, 0 with its uppermost flag at the
+ * rail; it runs up over RISE from `up` and is hauled down over FALL before
+ * `down` (none for a hoist that flies to the end). Continuous in the
+ * minute: no hoist jumps (tests/unit/expects-scene.test.ts).
+ */
+export function hoistUp(up: number, down: number, minute: number): number {
+  if (!(minute >= up && minute < down)) return 0;
+  const rise = smooth((minute - up) / RISE);
+  const fall = Number.isFinite(down) ? smooth((down - minute) / FALL) : 1;
+  return Math.min(rise, fall);
+}
+
+/**
+ * The part of a flag the halyard has drawn up over the rail, 0 to 1: its
+ * upper corner `at` m down the halyard from the truck at the masthead, the
+ * hoist run down by `off` m, the halyard `length` m from the truck to the
+ * rail, the flag's hoist `hoist` m.
+ */
+export function flagShown(
+  length: number,
+  at: number,
+  hoist: number,
+  off: number,
+): number {
+  return Math.min(1, Math.max(0, (length - CLEAR - (at + off)) / hoist));
+}
+
+/** How far a hoist runs: its uppermost flag from the rail to its place at the masthead, m. */
+export function hoistTravel(length: number, firstAt: number): number {
+  return Math.max(0, length - CLEAR - firstAt);
+}
+
 export class VictorySignals {
   readonly object = new Group();
   private readonly hoists: HoistPiece[] = [];
@@ -137,7 +171,7 @@ export class VictorySignals {
         down: s.down,
         dir: laid.down,
         length,
-        travel: Math.max(0, length - CLEAR - flags[0].at),
+        travel: hoistTravel(length, flags[0].at),
         flags,
       });
     }
@@ -158,22 +192,10 @@ export class VictorySignals {
   /** The hoists at a fleet minute (after 11.40, with its fraction). */
   setMinute(minute: number): void {
     for (const h of this.hoists) {
-      // 1 at the masthead, 0 with its uppermost flag at the rail.
-      let up = 0;
-      if (minute >= h.up && minute < h.down) {
-        const rise = smooth((minute - h.up) / RISE);
-        const fall = Number.isFinite(h.down)
-          ? smooth((h.down - minute) / FALL)
-          : 1;
-        up = Math.min(rise, fall);
-      }
+      const up = hoistUp(h.up, h.down, minute);
       const off = (1 - up) * h.travel;
       for (const f of h.flags) {
-        // The part of the flag the halyard has drawn up over the rail.
-        const shown = Math.min(
-          1,
-          Math.max(0, (h.length - CLEAR - (f.at + off)) / f.hoist),
-        );
+        const shown = flagShown(h.length, f.at, f.hoist, off);
         f.mesh.visible = up > 0 && shown > 0.002;
         if (!f.mesh.visible) continue;
         f.mesh.position.set(

@@ -796,6 +796,28 @@ export class ExpectsStage {
     return out;
   }
 
+  /**
+   * For the checks (`expects-steps.mjs`): each far ship's drawing as the
+   * camera lays it now, its opaque part's box, CSS px (left, top, right,
+   * bottom); a ship near now (built as geometry) is left out.
+   */
+  farBoxes(): { id: string; box: [number, number, number, number] }[] {
+    const boards = this.boards;
+    if (!boards?.object.visible) return [];
+    const boxes = boards.opaqueBoxes(
+      this.camera,
+      this.width / this.dpr,
+      this.height / this.dpr,
+    );
+    const out: { id: string; box: [number, number, number, number] }[] = [];
+    this.farLaid.forEach((f, i) => {
+      const box = boxes[i];
+      const near = this.near.some((n) => n.at && n.id === f.id);
+      if (box && !near) out.push({ id: f.id, box });
+    });
+    return out;
+  }
+
   /** Draw calls and triangles of the last frame, and the near ships shown. */
   stats(): {
     calls: number;

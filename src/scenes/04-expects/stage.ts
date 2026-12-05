@@ -53,7 +53,9 @@ import { VictorySignals } from "./signals";
  * is made for one frame at one minute, this one is made once and set every
  * frame: the Victory at the world's origin, turned to her head at the
  * minute; the ships that come within `NEAR_RANGE` of her at any minute of
- * the scene built once as geometry and shown while they are within it;
+ * the scene built once as geometry and shown from a screen where they are
+ * out of the frame, at or before they come within it (`nearSwap.ts`, A3
+ * part 3), a drawing before it;
  * every other ship a worker's drawing for the eye, moved on the water by
  * her way between two drawings; the sea's marks, the sun, the smoke, the
  * shot's splashes and her damage at the minute. One position of the scroll,
@@ -65,8 +67,9 @@ import { VictorySignals } from "./signals";
  * (`signals.ts`, `boats.ts`, A3 part 2; the second jack's minute and her
  * larboard lids wait for the second version, `backlog.md`); a near ship is
  * built once, in her state
- * at the middle of her time near; she changes from a drawing to geometry
- * in one frame where she crosses `NEAR_RANGE`; the far drawings follow the
+ * at the middle of her time near (until A3 part 3 she changed from a
+ * drawing to geometry in one frame where she crossed `NEAR_RANGE`, in the
+ * frame for the Héros); the far drawings follow the
  * eye a second or so behind on a moving camera. Nothing here is timed.
  */
 
@@ -394,6 +397,9 @@ export class ExpectsStage {
   setSwaps(swaps: readonly NearSwap[]): void {
     for (const n of this.near)
       n.swap = swaps.find((s) => s.id === n.id) ?? null;
+    // The far drawings asked anew: which near ships a set must hold follows
+    // the swaps (a window's width changed alone keeps the grid's cell).
+    this.farFor[0] = Number.NaN;
     this.layNear();
   }
 

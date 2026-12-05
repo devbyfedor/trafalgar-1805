@@ -374,6 +374,13 @@ export class LookStage {
     if (this.sea) this.scene.add(this.sea.object);
     const anisotropy = renderer.capabilities.getMaxAnisotropy();
     const close = FRAMES[options.frame].ship;
+    if (close) {
+      // The close-up's frame is nearly all ship: the sea and the sky are
+      // drawn after her (before the smoke), where she leaves them seen, not
+      // painted whole under her (rough: about a quarter of the frame's cost).
+      if (this.sea) this.sea.object.renderOrder = 15;
+      this.sky?.behind(16);
+    }
     this.ship = buildVictory(
       this.painting,
       {

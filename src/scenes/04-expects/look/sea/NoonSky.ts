@@ -220,6 +220,19 @@ export class NoonSky {
     return (this.clouds.geometry.getIndex()?.count ?? 0) / 3 + 1;
   }
 
+  /**
+   * The sky drawn after the ships and the sea, only where nothing nearer
+   * stands (the quarterdeck's close-up, where the frame is nearly all ship
+   * and the sky under her was painted for nothing): its air lies on the far
+   * plane and its clouds beyond every ship, so the picture is the same.
+   */
+  behind(order: number): void {
+    this.air.renderOrder = order;
+    this.clouds.renderOrder = order + 1;
+    (this.air.material as ShaderMaterial).depthTest = true;
+    (this.clouds.material as ShaderMaterial).depthTest = true;
+  }
+
   dispose(): void {
     for (const m of [this.air, this.clouds]) {
       m.geometry.dispose();

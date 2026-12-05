@@ -465,9 +465,13 @@ test("without WebGL scene 4 is its stills under its own text, and the closing ca
       ).toEqual([]);
     }
 
-  // The end: the closing card after scene 4, the end's still the last seen.
-  await toExpects(page, 15);
+  // The end: the closing card after scene 4, the end's still the last seen
+  // (at its own screen, read off the page: A3 part 3 retimed beat 4, and
+  // screen 15 is beat 4's last caption now).
+  const last = stills[stills.length - 1];
+  await toExpects(page, last.at);
   r = await expectsReadout(page);
+  expect(last.id).toBe("stern");
   expect(r.stills.stern).toBe(1);
   await toPageEnd(page);
   await expect(

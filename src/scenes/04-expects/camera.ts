@@ -27,6 +27,11 @@ import type { StageView } from "./stage";
  * exactly where the chart's camera stands.
  */
 
+/** The widest frame the keys are laid for (16:9); a wider window adds its width on the right. */
+const WIDE_FROM = 16 / 9;
+/** Screens over which that comes in after the join's painting is whole. */
+const WIDE_IN = 1.2;
+
 /** A key: the screen, and the eye about her. */
 interface Key {
   s: number;
@@ -196,7 +201,12 @@ export class ExpectsCamera {
   }
 
   /** The view at a screen of the scroll, the Victory's head `heading` then; written into `out`. */
-  viewAt(screens: number, heading: number, out: StageView): StageView {
+  viewAt(
+    screens: number,
+    heading: number,
+    out: StageView,
+    aspect = WIDE_FROM,
+  ): StageView {
     const s = Math.min(EXPECTS_LENGTH, Math.max(0, screens));
     const [b, d, h, look, pitch, vfov, hz] = this.curves;
     const bearing = heading + b(s);
@@ -205,10 +215,24 @@ export class ExpectsCamera {
     out.eye[0] = dir[0] * dist;
     out.eye[1] = Math.exp(h(s));
     out.eye[2] = dir[2] * dist;
-    out.look = (((heading + look(s)) % 360) + 360) % 360;
     out.pitch = pitch(s);
     out.vfov = vfov(s);
     out.horizon = hz(s);
+    // A window wider than 16:9 keeps the frame's left edge where 16:9 has
+    // it and adds its width on the right: under the text (the marker, the
+    // card, at the left) stands what the keys were laid for at every size
+    // (at 3440x1440 a centred frame took the Téméraire in under the text).
+    // From the way down on: through the join the frame is the chart's own.
+    let wide = 0;
+    if (aspect > WIDE_FROM) {
+      const t = Math.tan((out.vfov * Math.PI) / 360);
+      const more =
+        (Math.atan(t * aspect) - Math.atan(t * WIDE_FROM)) * (180 / Math.PI);
+      const [, alive] = JOIN.alive;
+      const k = Math.min(1, Math.max(0, (s - alive) / WIDE_IN));
+      wide = more * k * k * (3 - 2 * k);
+    }
+    out.look = (((heading + look(s) + wide) % 360) + 360) % 360;
     return out;
   }
 }

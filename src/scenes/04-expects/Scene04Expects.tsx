@@ -68,7 +68,8 @@ const CHAPTER_INSET = CHAPTER_FALLS.map(
  * stronger, as scene 3's close-ups have it, over the brightest skies under
  * it: the hazy horizon of the chart's view as the painting comes in and on
  * the way down (4.36:1 at 0.78), and beat 3's narrow frame toward the south
- * with the way into it (3.53:1 at 0.68; 4.36:1 at 0.78 as it begins): up
+ * with the ways into it and out of it (3.53:1 at 0.68; 4.36:1 at 0.78 as
+ * it begins; 4.50:1 at 3440x1440 as the scrim came back at 10.0): up
  * from the first screen to the second, and back over the third to the
  * fourth.
  */
@@ -76,7 +77,7 @@ const CHAPTER_SCRIM = 0.78;
 const CHAPTER_SCRIM_BRIGHT = 1;
 const CHAPTER_BRIGHT: readonly (readonly [number, number, number, number])[] = [
   [0.75, 1.05, 2.6, 2.95],
-  [7.5, 7.8, 9.75, 10.0],
+  [7.5, 7.8, 10.1, 10.4],
 ];
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */

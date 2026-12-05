@@ -305,6 +305,11 @@ export class ExpectsStage {
     this.ready = true;
   }
 
+  /** The canvas's width over its height. */
+  get aspect(): number {
+    return this.width / this.height;
+  }
+
   /** The canvas's size, CSS px, and the device's pixel ratio. */
   resize(cssWidth: number, cssHeight: number, dpr: number): void {
     this.renderer.setPixelRatio(dpr);

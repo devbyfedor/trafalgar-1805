@@ -51,13 +51,12 @@ export class ExpectsDirector {
   /** The view at a screen (for the checks: the camera's path without drawing). */
   viewAt(screens: number): StageView {
     const minute = expectsClock(screens);
-    return this.camera.viewAt(screens, victoryAt(minute).heading, {
-      eye: [0, 0, 0],
-      look: 0,
-      pitch: 0,
-      vfov: 40,
-      horizon: 0.5,
-    });
+    return this.camera.viewAt(
+      screens,
+      victoryAt(minute).heading,
+      { eye: [0, 0, 0], look: 0, pitch: 0, vfov: 40, horizon: 0.5 },
+      this.stage.aspect,
+    );
   }
 
   /** Scene 4's frame at a screen of its scroll, at the idle clock's `time`. */
@@ -67,7 +66,12 @@ export class ExpectsDirector {
     const minute = expectsClock(screens);
     this.minute = minute;
     this.stage.setMinute(minute);
-    this.camera.viewAt(screens, victoryAt(minute).heading, this.view);
+    this.camera.viewAt(
+      screens,
+      victoryAt(minute).heading,
+      this.view,
+      this.stage.aspect,
+    );
     this.stage.setView(this.view);
     this.stage.render(time);
   }

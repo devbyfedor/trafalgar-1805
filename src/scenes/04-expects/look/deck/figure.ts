@@ -79,6 +79,8 @@ export interface FigureSink {
     p: readonly [V3, V3, V3, V3],
     n: readonly [V3, V3, V3, V3],
     c: Colour,
+    /** The way the form faces round at this cell, the same down its whole length (a flat figure's tone is laid by it). */
+    face?: V3,
   ): void;
   /** A stroke laid on a form; `n`: the way the form faces there (a flat figure leaves out what faces from the eye). */
   line(a: V3, b: V3, width: number, c: Colour, alpha?: number, n?: V3): void;
@@ -129,7 +131,7 @@ export function flatSink(
     return add(p, mul(toEye, -d * (1 - 1 / 30)));
   };
   return {
-    quad(p, n, c) {
+    quad(p, n, c, face) {
       const mean = unit([
         n[0][0] + n[1][0] + n[2][0] + n[3][0],
         n[0][1] + n[1][1] + n[2][1] + n[3][1],
@@ -139,8 +141,9 @@ export function flatSink(
       if (dot(mean, toEye) < -0.25) return;
       // The tone is laid by the way a form faces round the figure more than
       // by its slope, so the shade's edge runs down a limb in one line.
+      const f = face ?? mean;
       const tone =
-        dot(unit([mean[0], mean[1] * 0.35, mean[2]]), flatSun) > 0.12
+        dot(unit([f[0], f[1] * 0.35, f[2]]), flatSun) > 0.12
           ? c
           : mixColour(c, SHADE, 0.42);
       const ids = p.map((q) => mesh.v(press(q), lit, tone));
@@ -223,13 +226,28 @@ function loft(
     // Outward: away from the section's middle.
     return dot(n, sub(at(i, k), sections[i].c)) < 0 ? mul(n, -1) : n;
   };
+  // The way each column faces, by the middle section's round alone: a flat
+  // figure's shade keeps one edge down the whole form.
+  const qm = sections[Math.floor(m / 2)];
+  const lx = dot(qm.ax, qm.ax) || 1;
+  const lz = dot(qm.az, qm.az) || 1;
   for (let i = 0; i < m; i++)
     for (let k = 0; k < sides; k++) {
       const mid = from + ((to - from) * (k + 0.5)) / sides;
+      const face = unit(
+        span(
+          [0, 0, 0],
+          qm.ax,
+          Math.sin(mid * RAD) / lx,
+          qm.az,
+          Math.cos(mid * RAD) / lz,
+        ),
+      );
       s.quad(
         [at(i, k), at(i, k + 1), at(i + 1, k + 1), at(i + 1, k)],
         [nrm(i, k), nrm(i, k + 1), nrm(i + 1, k + 1), nrm(i + 1, k)],
         colour(i, mid),
+        face,
       );
     }
 }
@@ -424,8 +442,8 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     ringAt(0.04, 0.094, 0.066),
     ringAt(0.1, 0.086, 0.062),
     ringAt(0.17, 0.098, 0.068),
-    ringAt(0.235, 0.108, 0.072),
-    ringAt(0.29, 0.112, 0.06),
+    ringAt(0.235, 0.104, 0.072),
+    ringAt(0.29, 0.102, 0.06),
     ringAt(0.325, 0.05, 0.042),
   ];
   const legsC = d.legs.colour;
@@ -448,6 +466,18 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     ];
     const ank = add(knee, mul(sdir, shin));
     const trousers = d.legs.kind === "trousers";
+    // The round of the knee: the two limbs meet without a cut.
+    const kr = (trousers ? 0.05 : 0.041) * H;
+    ball(
+      s,
+      knee,
+      mul(left0, kr),
+      mul(up, kr),
+      mul(front0, kr),
+      () => legsC,
+      6,
+      4,
+    );
     limb(
       s,
       hip,
@@ -866,27 +896,38 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     q: readonly [number, number, number, number?] | undefined,
     empty: boolean,
   ): { hand: V3; dir: V3 } => {
-    const sh = add(along(0.288), mul(leftS, sgn * 0.106 * H * b));
+    const sh = add(along(0.28), mul(leftS, sgn * 0.097 * H * b));
     const [sw, out, el, across] = q ?? [0, 6, 8, 0];
     let dir = turn(mul(spine, -1), leftS, -sw);
     dir = turn(dir, frontS, sgn * out);
     const elbow = add(sh, mul(dir, upper));
-    limb(s, sh, elbow, (coat ? 0.04 : 0.036) * H * b, 0.033 * H, sleeve);
-    // The round of the shoulder.
+    limb(s, sh, elbow, (coat ? 0.037 : 0.033) * H * b, 0.033 * H, sleeve);
+    // The round of the shoulder, and of the elbow.
     ball(
       s,
       sh,
-      mul(leftS, 0.04 * H * b),
-      mul(spine, 0.036 * H),
-      mul(frontS, 0.04 * H),
+      mul(leftS, 0.037 * H * b),
+      mul(spine, 0.033 * H),
+      mul(frontS, 0.038 * H),
       () => sleeve,
       6,
       4,
     );
+    if (!empty)
+      ball(
+        s,
+        elbow,
+        mul(leftS, 0.033 * H),
+        mul(spine, 0.033 * H),
+        mul(frontS, 0.033 * H),
+        () => sleeve,
+        6,
+        4,
+      );
     if (coat?.epaulettes && (sgn === 1 || coat.epaulettes > 1)) {
       const e = add(
         sh,
-        add(mul(spine, 0.034 * H), mul(leftS, sgn * -0.012 * H)),
+        add(mul(spine, 0.031 * H), mul(leftS, sgn * -0.01 * H)),
       );
       ball(
         s,

@@ -80,7 +80,7 @@ const hardy: Dress = {
   legs: { kind: "breeches", colour: WHITE, lower: BLACK },
   feet: BLACK,
   hat: { kind: "cocked", colour: BLACK },
-  hair: "#9c8558",
+  hair: "#6b5540",
   queue: true,
 };
 
@@ -177,14 +177,41 @@ function seaman(rnd: () => number, carry?: Dress["carry"]): Dress {
   };
 }
 
+/** A helmsman: a seaman as he comes, in a blue jacket or a checked shirt and grey canvas (four men all in white read as one pale patch under the poop). */
+function helmsman(d: Dress, jacket: boolean): Dress {
+  return {
+    ...d,
+    coat: jacket
+      ? { colour: JACKET, front: SHIRT_CHECK, skirts: "short" }
+      : undefined,
+    shirt: jacket ? undefined : SHIRT_CHECK,
+    legs: { kind: "trousers", colour: jacket ? CANVAS : CANVAS_GREY },
+  };
+}
+
 // ---- How they stand ------------------------------------------------------------
 
 /** At ease, the weight on one leg. */
 const EASY: Pose = {
   legL: [4, 6],
   legR: [-3, 0],
-  armL: [4, 7, 14],
-  armR: [-4, 8, 10],
+  armL: [5, 3, 16],
+  armR: [-3, 3, 12],
+};
+/** The hands clasped behind the back, as an officer walks his deck. */
+const BEHIND: Pose = {
+  legL: [3, 4],
+  legR: [-2, 0],
+  armL: [-16, 3, 54, 150],
+  armR: [-16, 3, 54, 150],
+};
+/** The arms folded on the chest. */
+const FOLDED: Pose = {
+  lean: -2,
+  legL: [5, 6],
+  legR: [-4, 0],
+  armL: [16, 3, 96, 82],
+  armR: [20, 3, 100, 80],
 };
 /** Mid-stride. */
 const WALK: Pose = {
@@ -238,6 +265,15 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
   const rnd = k.rng("deck-people");
   const built = builtSink(solid, lines);
   const put = (f: FigureSpec): void => {
+    // A man under the eye is left out, and so are those along the bulwark
+    // she looks down from: only the crown of a hat or an arm of theirs would
+    // cross the frame's lower edge or its side, a blot on a wide screen.
+    const away = Math.hypot(f.foot[0] - deck.eye[0], f.foot[2] - deck.eye[2]);
+    if (
+      f.foot[1] < deck.eye[1] - 2 &&
+      (away < 2.6 || (away < 9 && Math.abs(f.foot[2] - deck.eye[2]) < 1.6))
+    )
+      return;
     buildFigure(
       way === "flat"
         ? flatSink(solid, lines, f.foot, deck.eye, deck.sun)
@@ -275,7 +311,7 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
         head: [-16, -6],
         legL: [14, 4],
         legR: [-8, 2],
-        armL: [10, 16, 34, 20],
+        armL: [8, 5, 30, 30],
       },
     });
     put({
@@ -290,8 +326,8 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
         head: [20, 14],
         legL: [-6, 2],
         legR: [16, 22],
-        armL: [-10, 12, 22],
-        armR: [16, 14, 40],
+        armL: [-8, 5, 20],
+        armR: [8, 5, 28],
       },
     });
   } else {
@@ -323,7 +359,8 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
         face: side * -24,
         height: 1.66 + rnd() * 0.08,
         build: 1.02 + rnd() * 0.1,
-        dress: seaman(rnd),
+        // The starboard pair in their blue jackets, the larboard in their shirts.
+        dress: helmsman(seaman(rnd), side === 1),
         pose: {
           ...STEER,
           head: [side * 10 + (i === 1 && struck ? side * 14 : 0), -6],
@@ -354,7 +391,7 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
     height: 1.8,
     build: 1.2,
     dress: master("#b9a274"),
-    pose: { ...EASY, armL: [-22, 4, 30, 60], armR: [-22, 4, 30, 60] },
+    pose: { ...BEHIND, head: [struck ? -8 : 0, 0] },
   });
 
   // ---- The officers of the deck ---------------------------------------------------
@@ -433,10 +470,9 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
               : how === "staff"
                 ? { ...EASY, armR: [26, 10, 58], head: [(rnd() - 0.5) * 50, 0] }
                 : {
-                    ...EASY,
+                    ...[BEHIND, FOLDED, EASY][Math.floor(rnd() * 3)],
                     twist: (rnd() - 0.5) * 20,
                     head: [(rnd() - 0.5) * 40, 0],
-                    armL: rnd() < 0.5 ? [-20, 4, 30, 60] : EASY.armL,
                   },
         });
       }

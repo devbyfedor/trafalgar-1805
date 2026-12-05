@@ -43,7 +43,9 @@ export function buildSplinters(k: Kit, plan: DeckPlan, deck: DeckState): void {
     // Thrown in a cone about the shot's way; the small ones fly the farthest.
     const spread = (rnd() - 0.5) * (rnd() < 0.2 ? 1.9 : 0.8);
     const speed = 3.5 + rnd() * 10.5;
-    const vy = 0.5 + rnd() * rnd() * 3.8;
+    // (The long pieces are thrown low and are down within half a second: a
+    // long one level in the air, end on to the eye, reads as a staff stood up.)
+    const vy = (long > 0.22 ? 0.12 : 1) * (0.5 + rnd() * rnd() * 3.8);
     const dir = aim + spread;
     const o: V3 = [
       bx - 0.1 + (rnd() - 0.5) * 0.3,
@@ -70,7 +72,12 @@ export function buildSplinters(k: Kit, plan: DeckPlan, deck: DeckState): void {
     // (Every splinter draws the same numbers at every minute: its flight is one flight.)
     const r = [rnd(), rnd(), rnd(), rnd(), rnd()];
     const yaw = r[0] * Math.PI * 2 + (flying ? t * (r[1] - 0.5) * 9 : 0);
-    const pitch = flying ? (r[2] - 0.5) * Math.PI + t * (r[3] - 0.5) * 22 : 0;
+    // (A long one turns slowly and near level: on its end in the air it would read as a staff stood on the deck.)
+    const pitch = !flying
+      ? 0
+      : long > 0.22
+        ? (r[2] - 0.5) * 0.7 + Math.sin(t * (r[3] - 0.5) * 22) * 0.25
+        : (r[2] - 0.5) * Math.PI + t * (r[3] - 0.5) * 22;
     const roll = flying ? r[4] * Math.PI : 0;
     const cy = Math.cos(yaw);
     const sy = Math.sin(yaw);

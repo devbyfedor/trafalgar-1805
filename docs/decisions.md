@@ -4619,3 +4619,35 @@ The keys are laid for 16:9 (1280×720, 1920×1080 and 2560×1440 are all 16:9). 
 - **Nothing of the scene was looked at in motion,** only as frames.
 - **No stills, no reduced motion, no lost context** for scene 4 (B3): with reduced motion the page is scene 3's stills and then the card, as before; without WebGL scene 4 takes no room.
 - **The closing card's words** are still part one's; they move in A3 part 3.
+
+## Scene 4, stage A: A3 part 2, the signals, the first gun and the colours, the captions (session 93, 5 December 2026, afternoon)
+
+**The owner's order** (one complete message; it ends "Конец сообщения"): he looked at A3 part 1. This session is A3 part 2 alone: the signals, the first gun and the allied colours, the captions' new words. The order of work: (1) the plan, his answers and the captions; (2) the signals of beats 1 and 2 by their minutes; (3) the first gun and the allied colours in beat 2; (4) the checks without timing on the production build, each build confirmed by `served.mjs`: the frames of beats 0 to 3 at the four sizes, looked at, 3440×1440 too; no text on a ship, by the ship's silhouette; no jerk of a flag or a ship; the join 0 px and scene 3 unchanged outside its last stretch; if `fx/Hoists.ts` or other shared code is touched, scene 2's label engine against `main` frame by frame on held clocks, 0 differences; contrast at the four sizes, 0 rows of readable text under 4.5:1, the captions at most four lines; types, linter, unit tests, the end-to-end projects `road`, `laptop` and `phone`; (5) commit, `progress.md`, the report with the commands to see the branch on the preview; stop; no merge into `main`. A check may run again once, only where its failure looks like the machine's noise; a real failure is committed and reported, not mended in circles. Not allowed: scenes 1 and 2, and in scene 3 anything but its last stretch for the join; sparks, fireballs, glow, glints, blurred smoke, blood, camera shake, labels on flags; a new program or package without his word; any timing; a push, `npm run deploy`, `npm run screenshots`. Three and a half hours: no new step after 180 minutes, all committed and reported by 210. Helpers: up to three at once on independent pieces in different files, on Opus only, each in a hand-made working copy; none during the checks.
+
+### The plan changed: four sessions to publication (the owner's order of 5 December 2026)
+
+To publish scenes 3 and 4 sooner, **four sessions are left before the publication's merge:**
+1. **This session, A3 part 2:** the signals, the first gun and the allied colours, the captions' new words.
+2. **A3 part 3:** the fire; the end; the step where a near ship changes from a drawing to geometry at 300 m; the closing card's words ("To be continued"); scene 4's stills for reduced motion and for no WebGL.
+3. **A day:** the owner's remarks (only what looks broken) and the night's chain with a trial run; in it scene 3's `index` and `contrast` steps (before publication: `progress.md`, session 83) and scene 2's budget test at Boulogne.
+4. **A night:** the chain and the merge into `main` by the brief's merge condition (`<stage_b>`, "The merge condition").
+
+**Stage B is not done.** All of it (B1 the fire in full, B2, B3's polish beyond the stills, B4, B5) and all polish go to `backlog.md`, for the second version ("Scene 4, the second version"). The brief's stages A4 and A5 are the day and the night above.
+
+**The rule from now on: only what the viewer will notice, or what looks broken.** Variants for his choice only where the work cannot go on without his choice.
+
+### His answers to session 92's questions
+
+1. **The larboard side in beat 3 stays** (the narrow frame toward the Royal Sovereign from her larboard bow, her head sails at its right edge).
+2. **The first gun by the brief:** the camera turns to the south-east, and the Victory's bow or rig stays at the frame's edge, as in beat 3.
+3. **The chart's coming alive stays as it is** (a dissolve of the whole frame from the chart's own view).
+
+**The lee column's liberty stays** (each British ship but the Royal Sovereign stops alongside at the allied line: "The lee column stops at the line" above); for the second version in `backlog.md`: by the research the Belleisle goes through the line at 12.25 to 12.35 (history-notes, the chronology at 12.25 to 12.35).
+
+### The captions: his words
+
+He checked the English and the facts against `history-notes.md` and gave the words of captions 1, 2, 3, 5, 6, 7 and 8 (`content.ts`: `expects`, `confides`, `firstGun`, `underFire`, `rigging`, `quarterdeck`, `stern`); caption 4 (`sovereign`) stays as it was. **A caption longer than four lines at any of the four sizes is shortened here, its facts unchanged,** and its final words are given in the report (below, "The checks").
+
+### Text on a ship: checked by the ship's silhouette (a finer check, not a lower bar)
+
+Session 92 checked each text's line boxes against every ship's box (her waterline's length by her trucks' height, wider and longer than she is): at 3440×1440 the marker met the Téméraire's box on clear sky, some 150 px above her main truck. **From this session the check is made against the ship's silhouette as the frame draws her:** a text's line box on any pixel of a ship (her hull, her rig, her flags, a far ship's drawing) is a failure, as before; a line box on the sky inside her box is not. The threshold is the same (none); only what counts as "the ship" is drawn more exactly. The owner's word of 5 December 2026.

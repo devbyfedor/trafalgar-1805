@@ -2,11 +2,12 @@
  * Scene 4's words. Edit the strings here; the scene reads nothing else.
  *
  * The chapter marker is the brief's own ("IV. England expects"; the owner
- * may rename it at stage A's review). The captions are **drafts for the
- * owner's approval** (A3 part 1), written from docs/history-notes.md,
- * "Scene 4: England expects", alone (the claim numbers in brackets point
- * there): each at most four lines at every size; the owner has their
- * English checked before a merge.
+ * may rename it at stage A's review). The captions were drafted in A3
+ * part 1 from docs/history-notes.md, "Scene 4: England expects", alone (the
+ * claim numbers in brackets point there); **the owner checked their English
+ * and facts and gave the words of all but `sovereign`** (A3 part 2, 5
+ * December 2026; `sovereign` is the draft he kept). Each at most four lines
+ * at every size.
  *
  * - `expects` (beat 1): the signal by its logged form, with "that" (W1, W2),
  *   Pasco, who made it (W3), Popham's code, twelve hoists (T5, T6).
@@ -42,21 +43,21 @@ export const expectsContent = {
   date: "21 October 1805",
   captions: {
     expects:
-      "Nelson has one more signal for the fleet. His signal officer, Lieutenant John Pasco, sends it up in Popham's code, a word or a letter to a hoist, twelve hoists one after another: “England expects that every man will do his duty.”",
+      "Nelson sends a message to the fleet. His signal officer, Lieutenant John Pasco, makes it in Popham's code, a word or a letter to each hoist, twelve hoists one after another: “England expects that every man will do his duty.”",
     confides:
-      "Nelson had asked for “confides”. Pasco offered “expects”, a word in the code book, where “confides” would have had to be spelt out. The fleet answers and repeats it. Then No. 63 goes up: prepare to anchor at the close of day.",
+      "Nelson had asked for “confides”; Pasco suggested “expects”, which was in the code book, while “confides” would have had to be spelt. The fleet answers; in some ships the men cheer. Then No. 63: prepare to anchor after the close of day.",
     firstGun:
-      "Five past twelve. Far off to the south-east, the Fougueux hoists her colours and fires the first broadside of the day, at the Royal Sovereign. Along the allied line the colours go up. In the Victory, No. 16: “Engage the enemy more closely.”",
+      "Five past twelve. Far off to the south-east, the Fougueux opens fire on the Royal Sovereign: the first shots of the battle. Along the allied line the colours go up. In the Victory, No. 16: “Engage the enemy more closely.”",
     sovereign:
       "Collingwood's Royal Sovereign, far ahead of her column, goes through the allied line alone, under the stern of the Santa Ana, and rakes her with a double-shotted broadside. The Belleisle, next astern of her, is still half a mile behind.",
     underFire:
-      "Now the centre of the allied line opens on the Victory. The first shots fall short, then over; one goes through her main topgallant sail. For half an hour she comes on under the fire of seven or eight ships without firing a broadside.",
+      "The centre of the allied line opens on the Victory. The first shots fall short, then go over; one passes through her main topgallant sail. For more than half an hour she comes on under the fire of seven or eight ships without firing a broadside.",
     rigging:
-      "The fire is aimed high, at her masts and sails. One after another her studding sails come down, their booms shot away at the yardarms. At about twenty to one her mizzen topmast is shot away.",
+      "The fire is aimed high, at her masts and sails. One after another her studding sails come down, their booms shot away close to the yardarms. At about twenty to one a shot brings down her mizzen topmast.",
     quarterdeck:
-      "Her wheel has lost four spokes and still steers. A shot passes between Nelson and Hardy as they walk the quarterdeck; a splinter tears the buckle from Hardy's shoe. Nelson: “This is too warm work, Hardy, to last long.”",
+      "Four spokes are shot from her wheel; she still answers the helm. A shot passes between Nelson and Hardy on the quarterdeck, and a splinter tears the buckle from Hardy's shoe. Nelson smiles: “This is too warm work, Hardy, to last long.”",
     stern:
-      "Five to one. Hardy warns that they cannot break through without running on board one of the enemy; Nelson tells him to take his choice. Her bow swings under the stern of the Bucentaure, Villeneuve's flagship, the Redoutable closing up astern of her.",
+      "Hardy warns that they cannot break through without running on board one of the enemy; Nelson tells him to take his choice. Five to one: her bow swings under the stern of the Bucentaure, Villeneuve's flagship, as the Redoutable presses up to close the gap.",
   },
 } as const;
 

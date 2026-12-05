@@ -30,12 +30,14 @@ export function buildFurniture(k: Kit, plan: DeckPlan, deck: DeckState): void {
   ladderway(k, plan);
   bitts(k, plan, deck);
   for (const side of SIDES) for (const x of plan.guns.xs) gun(k, plan, x, side);
+  for (const side of SIDES) alongside(k, plan, side);
+  buckets(k, plan);
 }
 
 // ---- Pigments -------------------------------------------------------------
 
 /** The wheel and the binnacle: plain varnished wood (their paint in 1805 is not known). */
-const WOOD = "#7a5838";
+const WOOD = "#8c6842";
 const WOOD_LIGHT = "#94714a";
 const WOOD_DARK = "#4b3726";
 /** The breast rail's posts and cap. */
@@ -43,7 +45,9 @@ const RAIL = "#8b6b47";
 const IRON = "#1b1918";
 const HEMP = "#cdb88e";
 /** Fresh-split oak. */
-const SPLINTER = "#e2cfa6";
+const SPLINTER = "#ecc98c";
+/** The guns' breechings and tackles: hemp, tarred a little. */
+const ROPE = "#b49c72";
 /** The hall under the poop and the ladderway's opening: a painter's flat dark. */
 const HALL = "#141110";
 const UNDER = "#2a211b";
@@ -590,25 +594,34 @@ function wheelOf(
       );
       const tang: V3 = [0, Math.cos(a) * s, -Math.sin(a) * s];
       for (const [r, dx, len] of [
-        [rim + 0.012, -0.02, 0.11],
-        [rim - 0.02, 0.022, 0.07],
+        [rim + 0.018, -0.025, 0.13],
+        [rim - 0.005, 0.02, 0.08],
+        [rim - 0.03, -0.01, 0.1],
       ] as const)
-        shard(m, at(a, r, dx), add(at(a, r, dx), mul(tang, len)), 0.018);
+        shard(m, at(a, r, dx), add(at(a, r, dx), mul(tang, len)), 0.014);
     }
   }
   // The nave, round the barrel.
   m.tube([x - 0.11, cy, 0], [x + 0.11, cy, 0], 0.13, 0.13, WOOD_DARK, 12, true);
+  const rng = k.rng("deck-wheel");
+  // A spoke's splintered end at r, pointing on along its own line (sign 1) or back (-1).
+  const splinters = (a: number, r: number, sign: number) => {
+    for (const dx of [-0.012, 0, 0.012]) {
+      const len = 0.04 + rng() * 0.07;
+      const da = (rng() - 0.5) * 0.12;
+      shard(m, at(a, r, dx), at(a + da, r + sign * len, dx), 0.011);
+    }
+  };
   for (let i = 0; i < 10; i++) {
     const a = i * 36 * deg;
     if (gone(i)) {
       // Broken off short at the nave, a pale splintered stub.
-      m.tube(at(a, 0.12), at(a, 0.19), 0.024, 0.024, WOOD, 6);
-      shard(m, at(a, 0.19, 0.008), at(a + 0.06, 0.27, 0.006), 0.021);
-      shard(m, at(a, 0.19, -0.01), at(a - 0.05, 0.24, -0.01), 0.016);
+      m.tube(at(a, 0.12), at(a, 0.2), 0.024, 0.024, WOOD, 6);
+      splinters(a, 0.2, 1);
       // Where the rim still stands, the spoke's stub in it.
       if (i === 2 || i === 5) {
-        m.tube(at(a, r0 + 0.005), at(a, rim - 0.1), 0.024, 0.024, WOOD, 6);
-        shard(m, at(a, rim - 0.1), at(a + 0.04, rim - 0.17), 0.02);
+        m.tube(at(a, r0 + 0.005), at(a, rim - 0.11), 0.024, 0.024, WOOD, 6);
+        splinters(a, rim - 0.11, -1);
       }
       continue;
     }
@@ -724,19 +737,25 @@ function binnacle(k: Kit, plan: DeckPlan): void {
     );
     L.seg([xf - 0.004, yb, c], [xf - 0.004, yt, c], 0.018, "#2c2017");
   }
-  // A panel drawn on the lower case.
-  L.path(
-    [
-      [xf - 0.004, y + 0.24, z - hz + 0.08],
-      [xf - 0.004, y + 0.24, z + hz - 0.08],
-      [xf - 0.004, y + 0.52, z + hz - 0.08],
-      [xf - 0.004, y + 0.52, z - hz + 0.08],
-      [xf - 0.004, y + 0.24, z - hz + 0.08],
-    ],
-    0.02,
-    "#3a2a1c",
-    0.8,
-  );
+  // Panels drawn on the lower case, after and forward, and on the forward
+  // face's upper part (its door to the compass and the lamp).
+  for (const [px, y0, y1] of [
+    [xf - 0.004, 0.24, 0.52],
+    [x + hx + 0.01, 0.24, 0.52],
+    [x + hx + 0.01, 0.6, 0.94],
+  ] as const)
+    L.path(
+      [
+        [px, y + y0, z - hz + 0.08],
+        [px, y + y0, z + hz - 0.08],
+        [px, y + y1, z + hz - 0.08],
+        [px, y + y1, z - hz + 0.08],
+        [px, y + y0, z - hz + 0.08],
+      ],
+      0.022,
+      "#3a2a1c",
+      0.8,
+    );
   // The lamp's chimney, its cap.
   m.tube([x, y + 1.13, z], [x, y + 1.36, z], 0.045, 0.04, IRON, 6, true);
   m.tube([x, y + 1.36, z], [x, y + 1.4, z], 0.07, 0.03, IRON, 6, true);
@@ -751,53 +770,43 @@ function ladderway(k: Kit, plan: DeckPlan): void {
   const y = plan.y((a + b) / 2, 0);
   const h = 0.22;
   const t = 0.09;
-  const yb = y - 0.02;
+  const yb = y - 0.1;
   // The coaming.
   bx(m, a, a + t, yb, y + h, -half, half, WOOD);
   bx(m, b - t, b, yb, y + h, -half, half, WOOD);
   bx(m, a + t, b - t, yb, y + h, -half, -half + t, WOOD);
   bx(m, a + t, b - t, yb, y + h, half - t, half, WOOD);
-  // The opening's dark, and the ladder's head going down aft: its stringers'
-  // tops and its first treads, lit, then lost in the dark.
-  const yo = y + 0.012;
-  m.face(
-    [
-      [a + t, yo, -half + t],
-      [b - t, yo, -half + t],
-      [b - t, yo, half - t],
-      [a + t, yo, half - t],
-    ],
-    HALL,
-    { normal: [0, 1, 0] },
-  );
+  // The opening's dark, laid on the deck with its sheer and round, and the
+  // ladder's head going down aft: its stringers' tops and its first treads,
+  // lit, then lost in the dark.
+  const flat = (
+    x0: number,
+    x1: number,
+    z0: number,
+    z1: number,
+    up: number,
+    c: Colour,
+  ) =>
+    m.grid(
+      1,
+      1,
+      (i, j) => {
+        const x = i === 0 ? x0 : x1;
+        const z = j === 0 ? z0 : z1;
+        return [x, plan.y(x, z) + up, z];
+      },
+      c,
+    );
+  flat(a + t, b - t, -half + t, half - t, 0.012, HALL);
   const lw = 0.36;
   for (const s of [-1, 1])
-    m.face(
-      [
-        [b - t - 0.9, yo + 0.003, s * lw],
-        [b - t, yo + 0.003, s * lw],
-        [b - t, yo + 0.003, s * (lw + 0.05)],
-        [b - t - 0.9, yo + 0.003, s * (lw + 0.05)],
-      ],
-      WOOD_DARK,
-      { normal: [0, 1, 0] },
-    );
+    flat(b - t - 0.9, b - t, s * lw, s * (lw + 0.05), 0.015, WOOD_DARK);
   const treads = [
     { x: b - t - 0.06, c: WOOD_LIGHT },
     { x: b - t - 0.32, c: WOOD },
     { x: b - t - 0.58, c: WOOD_DARK },
   ];
-  for (const { x, c } of treads)
-    m.face(
-      [
-        [x - 0.1, yo + 0.004, -lw],
-        [x, yo + 0.004, -lw],
-        [x, yo + 0.004, lw],
-        [x - 0.1, yo + 0.004, lw],
-      ],
-      c,
-      { normal: [0, 1, 0] },
-    );
+  for (const { x, c } of treads) flat(x - 0.1, x, -lw, lw, 0.016, c);
   // Two iron stanchions at its head, a hand-rope between them.
   const ys = y + h;
   const sa: V3 = [b - t / 2, ys + 0.72, -lw - 0.1];
@@ -852,7 +861,7 @@ function bitts(k: Kit, plan: DeckPlan, deck: DeckState): void {
       );
       bx(
         m,
-        ax - hp - 0.12,
+        ax - hp - 0.05,
         fx + hp + 0.12,
         cy0,
         cy1,
@@ -892,7 +901,7 @@ function bitts(k: Kit, plan: DeckPlan, deck: DeckState): void {
         );
       // The cross-piece, its forward end gone, split and pale.
       const ce = fx - 0.05;
-      bx(m, ax - hp - 0.12, ce, cy0, cy1, z - 0.075, z + 0.075, WOOD);
+      bx(m, ax - hp - 0.05, ce, cy0, cy1, z - 0.075, z + 0.075, WOOD);
       prismX(
         m,
         [
@@ -1152,30 +1161,157 @@ function gun(k: Kit, plan: DeckPlan, x: number, side: Side): void {
     x + 0.12,
     WOOD_LIGHT,
   );
-  // The breeching: from a ring each side of the port round the cascabel.
-  const casc: V3 = [x, ya, zAt(dB + 0.12)];
-  const ringA: V3 = face(x - pw - 0.2, ya - 0.05, 0.03);
-  const ringB: V3 = face(x + pw + 0.2, ya - 0.05, 0.03);
+  // The breeching: from a ring each side of the port round the cascabel,
+  // slack with the gun run out, hanging in a bight along each cheek.
+  const casc = zAt(dB + 0.12);
+  const half = (s: number): V3[] => [
+    face(x + s * (pw + 0.15), ya - 0.08, 0.03),
+    [x + s * (pw + 0.02), yd + 0.44, zAt(0.3)],
+    [x + s * (cw + 0.09), yd + 0.36, zAt(dT + 0.3)],
+    [x + s * (cw + 0.07), ya - 0.1, zAt(dB - 0.15)],
+    [x + s * 0.1, ya, casc],
+  ];
   L.path(
-    [
-      ringA,
-      [x - cw - 0.05, ya - 0.03, zAt(dT)],
-      [x - 0.08, ya + 0.01, casc[2]],
-      [x, ya + 0.01, zAt(dB + 0.17)],
-      [x + 0.08, ya + 0.01, casc[2]],
-      [x + cw + 0.05, ya - 0.03, zAt(dT)],
-      ringB,
-    ],
-    0.06,
-    HEMP,
+    [...half(-1), [x, ya + 0.02, zAt(dB + 0.17)], ...half(1).reverse()],
+    0.042,
+    ROPE,
   );
   // The side tackles, hooked to the carriage's sides: two parts each, a block at each end.
   for (const s of [-1, 1]) {
-    const bw = face(x + s * (pw + 0.45), yd + 0.55, 0.06);
-    const bc: V3 = [x + s * (cw + 0.12), yd + 0.42, zAt(rear - 0.15)];
-    for (const o of [-0.025, 0.025])
-      L.seg([bw[0], bw[1] + o, bw[2]], [bc[0], bc[1] + o, bc[2]], 0.022, HEMP);
+    const bw = face(x + s * (pw + 0.4), yd + 0.5, 0.05);
+    const bc: V3 = [x + s * (cw + 0.1), yd + 0.4, zAt(rear - 0.15)];
+    for (const o of [-0.02, 0.02])
+      L.seg([bw[0], bw[1] + o, bw[2]], [bc[0], bc[1] + o, bc[2]], 0.018, ROPE);
     for (const p of [bw, bc])
-      m.box(p, [0.05, 0, 0], [0, 0.08, 0], [0, 0, 0.04], WOOD_DARK);
+      m.box(p, [0.035, 0, 0], [0, 0.06, 0], [0, 0, 0.03], WOOD_DARK);
   }
+}
+
+// ---- Along the bulwarks and the break --------------------------------------
+
+/** A ball of shot, a few flat facets. */
+function ball(m: MeshBuilder, c: V3, r: number): void {
+  m.grid(
+    6,
+    4,
+    (i, j) => {
+      const lon = (i / 6) * Math.PI * 2;
+      const lat = (j / 4) * Math.PI;
+      return [
+        c[0] + Math.cos(lon) * Math.sin(lat) * r,
+        c[1] + Math.cos(lat) * r,
+        c[2] + Math.sin(lon) * Math.sin(lat) * r,
+      ];
+    },
+    IRON,
+  );
+}
+
+/**
+ * Between the guns, by period practice: a rail of belaying pins on the
+ * bulwark's inner face, coils of the running rigging hung from its pins,
+ * and a shot garland at its foot, the 12-pound shot in it.
+ */
+function alongside(k: Kit, plan: DeckPlan, side: Side): void {
+  const m = k.parts.solid;
+  const L = k.parts.lines;
+  const rng = k.rng(`deck-alongside-${side}`);
+  const xs = plan.guns.xs;
+  for (let g = 1; g < xs.length; g++) {
+    const xc = (xs[g - 1] + xs[g]) / 2;
+    const x0 = xc - 0.62;
+    const x1 = xc + 0.62;
+    const yd = plan.y(xc, side * plan.half(xc));
+    // The pin rail, a board standing out from the inner face.
+    const yr = yd + 1.12;
+    const zi = (x: number, y: number, off: number): number =>
+      side * (k.inner(x, y) - off);
+    m.grid(
+      1,
+      1,
+      (i, j) => {
+        const x = j === 0 ? x0 : x1;
+        return [x, yr, zi(x, yr, i === 0 ? -0.02 : 0.13)];
+      },
+      WOOD,
+    );
+    m.grid(
+      1,
+      1,
+      (i, j) => {
+        const x = j === 0 ? x0 : x1;
+        const y = i === 0 ? yr - 0.07 : yr;
+        return [x, y, zi(x, y, 0.13)];
+      },
+      WOOD,
+    );
+    const pins = along(x0 + 0.12, x1 - 0.12, 0.2);
+    pins.forEach((x, i) => {
+      const z = zi(x, yr, 0.07);
+      m.tube([x, yr - 0.12, z], [x, yr + 0.15, z], 0.016, 0.02, WOOD_DARK, 5);
+      if (i % 2 === 1) return;
+      // A coil hung from the pin: a few loops falling against the bulwark.
+      const drop = 0.45 + rng() * 0.2;
+      const wide = 0.12 + rng() * 0.05;
+      for (let n = 0; n < 3; n++) {
+        const d = drop - n * 0.04;
+        const w = wide - n * 0.015;
+        const pts: V3[] = [];
+        for (let q = 0; q <= 12; q++) {
+          const t = (q / 12) * Math.PI * 2;
+          const y = yr + 0.1 - (d / 2) * (1 - Math.cos(t));
+          const xx = x + Math.sin(t) * w * Math.sin(t / 2) + (n - 1) * 0.015;
+          pts.push([xx, y, zi(xx, y, 0.1 + n * 0.012)]);
+        }
+        L.path(pts, 0.026, HEMP);
+      }
+    });
+    // The shot garland at the bulwark's foot.
+    const yg = yd + 0.1;
+    m.grid(
+      1,
+      1,
+      (i, j) => {
+        const x = j === 0 ? x0 : x1;
+        return [x, i === 0 ? yd - 0.02 : yg, zi(x, yg, 0.2)];
+      },
+      WOOD_DARK,
+    );
+    m.grid(
+      1,
+      1,
+      (i, j) => {
+        const x = j === 0 ? x0 : x1;
+        return [x, yg, zi(x, yg, i === 0 ? 0.0 : 0.2)];
+      },
+      WOOD_DARK,
+    );
+    for (const x of along(x0 + 0.08, x1 - 0.08, 0.135))
+      ball(m, [x, yg + 0.04, zi(x, yg, 0.1)], 0.058);
+  }
+}
+
+/** A row of leather fire buckets hung on the poop's beam, clear of the wheel and the ladders. */
+function buckets(k: Kit, plan: DeckPlan): void {
+  const m = k.parts.solid;
+  const x = plan.overhangX + 0.11;
+  const under = poopFlat(plan, plan.overhangX) - POOP_DECK;
+  const top = under - BEAM.deep + 0.12;
+  const w = Math.min(plan.half(plan.breakX), plan.half(plan.overhangX));
+  const outer = w - LADDER.off - LADDER.wide - 0.35;
+  for (const s of [-1, 1])
+    for (const z of along(s * 1.15, s * outer, 0.34)) {
+      m.tube([x, top - 0.3, z], [x, top, z], 0.085, 0.105, "#2a1c14", 8, true);
+      m.tube([x, top - 0.005, z], [x, top + 0.02, z], 0.11, 0.11, "#3b2a1d", 8);
+      // Its handle.
+      k.parts.lines.path(
+        [
+          [x, top, z - 0.1],
+          [x, top + 0.08, z],
+          [x, top, z + 0.1],
+        ],
+        0.015,
+        "#1d1712",
+      );
+    }
 }

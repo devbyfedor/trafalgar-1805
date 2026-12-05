@@ -15,9 +15,12 @@
 //     At each screen (every 0.1 of the scene by default): every readable
 //     text's line boxes (scene 4's chapter marker, date line and caption,
 //     and scene 3's marker while it shows in the join; each at its own
-//     opacity, 0.05 and more) against every ship's box as the stage lays it
-//     (hull and rig, longer and wider than the ship, so a clear text is
-//     surely clear): a text on a ship is a failure. And each text's
+//     opacity, 0.05 and more) against every ship's silhouette as the frame
+//     draws her (A3 part 2: the frame drawn once more without the ships,
+//     their shadows and marks on the water kept; a pixel that differs is a
+//     ship's): a line box on any of her pixels is a failure. Each line box
+//     against every ship's box as the stage lays it (hull and rig, longer
+//     and wider than the ship) is still counted, for the record. And each text's
 //     contrast as contrast.mjs measures scene 2's and scene 3's: the frame
 //     shot with the text made transparent, the background's relative
 //     luminance under each line box at its 95th percentile, WCAG's ratio of
@@ -48,6 +51,8 @@ const W = Number(process.env.W ?? 1280);
 const H = Number(process.env.H ?? 720);
 const S = Number(process.env.S ?? 1.5);
 const HOLD = Number(process.env.HOLD ?? 2);
+/** A pixel that differs by more than this many levels with the ships left out is a ship's (the text check). */
+const SHIP_LEVELS = 4;
 await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch({ channel: "chromium" });
 const page = await (
@@ -162,7 +167,7 @@ if (mode === "shots") {
     ? rest.map(Number)
     : [
         0, 0.6, 0.9, 1.2, 1.6, 2.2, 3.0, 4.0, 5.2, 6.5, 7.9, 8.8, 9.9, 10.8,
-        11.6, 12.3, 13.6, 14.6,
+        11.6, 12.3, 13.6, 15.0,
       ];
   for (const s of screens) {
     await scrollTo(
@@ -253,7 +258,7 @@ if (mode === "join") {
 if (mode === "text") {
   const screens = rest.length
     ? rest.map(Number)
-    : Array.from({ length: 147 }, (_, i) => Math.round(i) / 10);
+    : Array.from({ length: 151 }, (_, i) => Math.round(i) / 10);
   const linOf = (c) => {
     const v = c / 255;
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
@@ -265,6 +270,7 @@ if (mode === "text") {
     0.2126 * linOf(r) + 0.7152 * linOf(g) + 0.0722 * linOf(b);
   const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   let onShip = 0;
+  let boxOnly = 0;
   let low = 0;
   let rows = 0;
   let worst = { ratio: Number.POSITIVE_INFINITY, at: "" };
@@ -312,9 +318,10 @@ if (mode === "text") {
       }
       return { texts, ships: window.__expects.boxes() };
     });
-    // Text on a ship: scene 4's own text against its ships (scene 3's
-    // marker stands over the chart, where scene 4 draws nothing yet).
-    const hits = [];
+    // Text against a ship's box (session 92's check, kept for the record):
+    // scene 4's own text against its ships (scene 3's marker stands over
+    // the chart, where scene 4 draws nothing yet).
+    const boxHits = [];
     const opacity = await page.evaluate(() => window.__expects.state().opacity);
     for (const t of r.texts) {
       if (t.scene !== "expects" || opacity <= 0) continue;
@@ -322,7 +329,7 @@ if (mode === "text") {
         for (const sh of r.ships) {
           const [sl, st2, sr, sb] = sh.box;
           if (l < sr && rt > sl && tp < sb && b > st2)
-            hits.push(`${t.id} on ${sh.id}`);
+            boxHits.push(`${t.id} on ${sh.id}`);
         }
     }
     // The contrast: the frame with the text made transparent.
@@ -332,6 +339,61 @@ if (mode === "text") {
     });
     await page.waitForTimeout(150);
     const shot = await page.screenshot();
+    // Text on a ship, by her silhouette (A3 part 2; the owner's word of 5
+    // December 2026: a finer check, not a lower bar): the same frame drawn
+    // without the ships (their shadows and marks on the water kept), the
+    // text still transparent; a pixel that differs is a ship's (her hull,
+    // rig, flags, a far ship's drawing). A text's line box on any such
+    // pixel is a failure.
+    const hits = [];
+    let shipPx = 0;
+    if (opacity > 0) {
+      await page.evaluate(() => window.__expects.hideShips(true));
+      await page.waitForTimeout(200);
+      const bare = await page.screenshot();
+      await page.evaluate(() => window.__expects.hideShips(false));
+      await page.waitForTimeout(100);
+      const a = await sharp(shot).removeAlpha().raw().toBuffer();
+      const b = await sharp(bare).removeAlpha().raw().toBuffer();
+      const ship = new Uint8Array(a.length / 3);
+      for (let i = 0, o = 0; o < a.length; i++, o += 3) {
+        const d = Math.max(
+          Math.abs(a[o] - b[o]),
+          Math.abs(a[o + 1] - b[o + 1]),
+          Math.abs(a[o + 2] - b[o + 2]),
+        );
+        if (d > SHIP_LEVELS) {
+          ship[i] = 1;
+          shipPx++;
+        }
+      }
+      const wpx = Math.round(W * S);
+      const hpx = Math.round(H * S);
+      for (const t of r.texts) {
+        if (t.scene !== "expects") continue;
+        let n = 0;
+        for (const [l, tp, rt, bt] of t.boxes) {
+          const x0 = Math.max(0, Math.floor(l * S));
+          const y0 = Math.max(0, Math.floor(tp * S));
+          const x1 = Math.min(wpx, Math.ceil(rt * S));
+          const y1 = Math.min(hpx, Math.ceil(bt * S));
+          for (let yy = y0; yy < y1; yy++)
+            for (let xx = x0; xx < x1; xx++) n += ship[yy * wpx + xx];
+        }
+        if (n) hits.push(`${t.id} (${n} px)`);
+      }
+      if (hits.length || process.env.SHOTS) {
+        const mask = Buffer.alloc(ship.length * 3);
+        for (let i = 0; i < ship.length; i++)
+          if (ship[i]) mask[i * 3] = mask[i * 3 + 1] = mask[i * 3 + 2] = 255;
+        await sharp(mask, { raw: { width: wpx, height: hpx, channels: 3 } })
+          .png()
+          .toFile(path.join(outDir, `ships-${W}x${H}-s${s.toFixed(2)}.png`));
+        await sharp(shot).toFile(
+          path.join(outDir, `frame-${W}x${H}-s${s.toFixed(2)}.png`),
+        );
+      }
+    }
     await page.evaluate(() => {
       const tags = document.querySelectorAll("style");
       tags[tags.length - 1].remove();
@@ -371,12 +433,13 @@ if (mode === "text") {
       );
     }
     onShip += hits.length;
+    boxOnly += boxHits.length;
     console.log(
-      `s ${s.toFixed(2)}: ${ratios.join("  ") || "(no text)"}${hits.length ? `; ON A SHIP: ${[...new Set(hits)].join(", ")}` : ""}`,
+      `s ${s.toFixed(2)}: ${ratios.join("  ") || "(no text)"}; ships ${shipPx} px${hits.length ? `; ON A SHIP: ${hits.join(", ")}` : ""}${boxHits.length ? `; (a box only: ${[...new Set(boxHits)].join(", ")})` : ""}`,
     );
   }
   console.log(
-    `${W}x${H}: ${screens.length} points; text on a ship: ${onShip}; ${rows} rows of text, ${low} under 4.5:1; the lowest ${worst.ratio.toFixed(2)} (${worst.at})`,
+    `${W}x${H}: ${screens.length} points; text on a ship (her silhouette): ${onShip}; against a ship's box: ${boxOnly}; ${rows} rows of text, ${low} under 4.5:1; the lowest ${worst.ratio.toFixed(2)} (${worst.at})`,
   );
   if (onShip || low) failed = true;
 }

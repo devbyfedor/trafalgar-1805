@@ -421,8 +421,26 @@ export class ExpectsStage {
     // marks by the list).
     this.layShips();
     sea.update(time, this.camera);
+    if (!this.hideShips) {
+      this.renderer.render(this.scene, this.camera);
+      return;
+    }
+    // For the checks: the same frame without the ships (their shadows, cast
+    // above, and their marks on the water kept), so that the difference of
+    // two frames is their silhouettes as drawn.
+    const boards = this.boards?.object;
+    const shown = boards?.visible ?? false;
+    if (this.victory) this.victory.object.visible = false;
+    for (const n of this.near) n.yaw.visible = false;
+    if (boards) boards.visible = false;
     this.renderer.render(this.scene, this.camera);
+    if (this.victory) this.victory.object.visible = true;
+    for (const n of this.near) n.yaw.visible = !!n.at;
+    if (boards) boards.visible = shown;
   }
+
+  /** For the checks (`expects-check.mjs text`): draw the frames without the ships. */
+  hideShips = false;
 
   /**
    * The near maps to the near ships nearest the eye (a function of the

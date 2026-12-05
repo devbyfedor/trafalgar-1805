@@ -403,6 +403,9 @@ export function Scene04Expects() {
               held = t;
             },
             boxes: () => director?.stage.shipBoxes() ?? [],
+            hideShips: (on: boolean) => {
+              if (director) director.stage.hideShips = on;
+            },
             stats: () => director?.stage.stats() ?? null,
             view: (s: number) => director?.viewAt(s) ?? null,
             load: () => {
@@ -539,6 +542,8 @@ declare global {
         box: [number, number, number, number];
         range: number;
       }[];
+      /** Draw the frames without the ships (the checks find their silhouettes by difference). */
+      hideShips: (on: boolean) => void;
       stats: () => ReturnType<ExpectsDirector["stage"]["stats"]> | null;
       view: (screens: number) => ReturnType<ExpectsDirector["viewAt"]> | null;
       load: () => void;

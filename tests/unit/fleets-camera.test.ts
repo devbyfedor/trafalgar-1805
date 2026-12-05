@@ -50,7 +50,7 @@ async function load(): Promise<Bundle> {
     import { CameraRig } from "@/components/chart/camera/rig";
     import { worldX, worldY } from "@/components/chart/geo/mercator";
     import { ROAD_FLIGHT } from "@/scenes/02-road/camera";
-    import { FLEETS_JOIN, FLEETS_LENGTH } from "@/scenes/handoff";
+    import { FLEETS_JOIN, FLEETS_STORY } from "@/scenes/handoff";
     import { fleetsClock } from "@/scenes/03-fleets/beats";
     import { fleetsFlight } from "@/scenes/03-fleets/camera";
     import { CLOSE_UPS, closeShare, closeView } from "@/scenes/03-fleets/closeups";
@@ -64,7 +64,7 @@ async function load(): Promise<Bundle> {
     const metres = 1000 * Math.cos((36.15 * Math.PI) / 180);
     road.evaluate(1, eye, target);
     export const bundle = {
-      length: FLEETS_LENGTH,
+      length: FLEETS_STORY,
       join: FLEETS_JOIN,
       ids: [...moves.ids],
       clock: fleetsClock,
@@ -75,7 +75,7 @@ async function load(): Promise<Bundle> {
       // The flight with the close-ups laid over it, as the scene's director
       // has it (director.ts, viewAt); the lens last.
       camera: (screens) => {
-        let fov = rig.evaluate(screens / FLEETS_LENGTH, eye, target);
+        let fov = rig.evaluate(screens / FLEETS_STORY, eye, target);
         for (const c of CLOSE_UPS) {
           const e = closeShare(c, screens);
           if (e <= 0) continue;

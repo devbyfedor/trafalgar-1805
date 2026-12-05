@@ -50,7 +50,7 @@ async function load(): Promise<Bundle> {
     import { Vector3 } from "three";
     import { CameraRig } from "@/components/chart/camera/rig";
     import { worldX, worldY } from "@/components/chart/geo/mercator";
-    import { FLEETS_LENGTH } from "@/scenes/handoff";
+    import { FLEETS_STORY } from "@/scenes/handoff";
     import { FLEETS_BEATS, PLAN_INK, fleetsClock } from "@/scenes/03-fleets/beats";
     import { fleetsFlight } from "@/scenes/03-fleets/camera";
     import { MORNING, Movements } from "@/scenes/03-fleets/movements";
@@ -61,7 +61,7 @@ async function load(): Promise<Bundle> {
     const rig = new CameraRig(fleetsFlight(moves));
     const eye = new Vector3();
     const [from, to] = FLEETS_BEATS.plan;
-    rig.evaluate((from + to) / 2 / FLEETS_LENGTH, eye, new Vector3());
+    rig.evaluate((from + to) / 2 / FLEETS_STORY, eye, new Vector3());
     const plan = planGeometry(moves, eye.toArray());
     const plain = (s) => ({ points: Array.from(s.points), length: s.length });
     export const bundle = {

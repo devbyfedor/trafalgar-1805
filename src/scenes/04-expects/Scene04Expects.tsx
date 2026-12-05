@@ -58,14 +58,19 @@ const CHAPTER_INSET = CHAPTER_FALLS.map(
 /**
  * Its strength over the noon sky (A3 part 1's contrast check: scene 3's
  * 0.68 left the marker at 4.49:1 over the sky of beat 2's high view), and
- * through beat 3's narrow frame toward the south, where the haze under the
- * marker is the brightest of the scene (3.53:1 at 0.68), as scene 3's
- * close-ups have it: from the first screen to the second, and back over
- * the third to the fourth.
+ * stronger, as scene 3's close-ups have it, over the brightest skies under
+ * it: the hazy horizon of the chart's view as the painting comes in and on
+ * the way down (4.36:1 at 0.78), and beat 3's narrow frame toward the south
+ * with the way into it (3.53:1 at 0.68; 4.36:1 at 0.78 as it begins): up
+ * from the first screen to the second, and back over the third to the
+ * fourth.
  */
 const CHAPTER_SCRIM = 0.78;
-const CHAPTER_SCRIM_SOUTH = 1;
-const CHAPTER_SOUTH = [8.15, 8.45, 9.75, 10.0] as const;
+const CHAPTER_SCRIM_BRIGHT = 1;
+const CHAPTER_BRIGHT: readonly (readonly [number, number, number, number])[] = [
+  [0.75, 1.05, 2.6, 2.95],
+  [7.5, 7.8, 9.75, 10.0],
+];
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */
 function idle(timeout: number): Promise<void> {
@@ -184,29 +189,29 @@ export function Scene04Expects() {
           const chapterScrim = own?.querySelector<HTMLElement>(
             "[data-el=scrim-chapter]",
           );
-          if (chapterScrim) {
-            const [up0, up1, down0, down1] = CHAPTER_SOUTH;
-            tl.fromTo(
-              chapterScrim,
-              { opacity: CHAPTER_SCRIM },
-              {
-                opacity: CHAPTER_SCRIM_SOUTH,
-                ease: "sine.inOut",
-                duration: up1 - up0,
-                immediateRender: false,
-              },
-              up0,
-            );
-            tl.to(
-              chapterScrim,
-              {
-                opacity: CHAPTER_SCRIM,
-                ease: "sine.inOut",
-                duration: down1 - down0,
-              },
-              down0,
-            );
-          }
+          if (chapterScrim)
+            for (const [up0, up1, down0, down1] of CHAPTER_BRIGHT) {
+              tl.fromTo(
+                chapterScrim,
+                { opacity: CHAPTER_SCRIM },
+                {
+                  opacity: CHAPTER_SCRIM_BRIGHT,
+                  ease: "sine.inOut",
+                  duration: up1 - up0,
+                  immediateRender: false,
+                },
+                up0,
+              );
+              tl.to(
+                chapterScrim,
+                {
+                  opacity: CHAPTER_SCRIM,
+                  ease: "sine.inOut",
+                  duration: down1 - down0,
+                },
+                down0,
+              );
+            }
           const card = el.querySelector<HTMLElement>("[data-el=card]");
           const cardScrim = el.querySelector<HTMLElement>("[data-el=scrim]");
           const hour = el.querySelector<HTMLElement>("[data-el=hour]");

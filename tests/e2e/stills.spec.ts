@@ -88,7 +88,7 @@ test("renders one still per beat", async ({ page }) => {
  * admirals' names, the ships' names, the fleets' labels). Each frame by its
  * beat's substance, as scene 2's (the owner's rule: a still is for a reader
  * who sees nothing else), at a screen of the scene's scroll
- * (`roadHandoff.screens`, 0 to FLEETS_LENGTH; beats.ts) chosen by looking
+ * (`roadHandoff.screens`, 0 to FLEETS_STORY; beats.ts) chosen by looking
  * (B3 part 1; the hours by `fleetsClock`). Not part of `npm run check`.
  */
 const FLEETS_OUT = path.join(process.cwd(), "public", "stills", "scene-03");
@@ -140,7 +140,7 @@ const FLEETS_FRAMES: readonly [still: string, screens: number][] = [
   // The columns coming down on the allied line at the scene's end, 11.40.
   ["approach", 17.95],
 ];
-/** Must match FLEETS_LENGTH in src/scenes/handoff.ts. */
+/** Must match FLEETS_STORY in src/scenes/handoff.ts: scene 3's own screens. */
 const FLEETS_SCREENS = 18;
 /**
  * The way to each frame, as a reader scrolls it: forward in steps of this

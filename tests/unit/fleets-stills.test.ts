@@ -36,7 +36,7 @@ interface Bundle {
 
 async function load(): Promise<Bundle> {
   const entry = `
-    import { FLEETS_LENGTH } from "@/scenes/handoff";
+    import { FLEETS_STORY } from "@/scenes/handoff";
     import { FLEETS_BEATS, FLEETS_CAPTIONS } from "@/scenes/03-fleets/beats";
     import { fleetsContent } from "@/scenes/03-fleets/content";
     import {
@@ -54,7 +54,7 @@ async function load(): Promise<Bundle> {
       stills: FLEETS_STILLS.map((s) => ({ id: s.id, beat: s.beat, captions: [...s.captions] })),
       beats: FLEETS_BEATS,
       captionAt: FLEETS_CAPTIONS,
-      length: FLEETS_LENGTH,
+      length: FLEETS_STORY,
       fade: STILLS_FADE,
       stillCaption,
       shares: (screens) => stillShares(screens, new Array(FLEETS_STILLS.length).fill(0)),

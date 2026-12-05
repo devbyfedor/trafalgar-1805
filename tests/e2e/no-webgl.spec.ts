@@ -117,8 +117,13 @@ test("without WebGL the scene is its stills, with Boulogne's view from the sea t
   expect(errors).toEqual([]);
 });
 
-/** Must match FLEETS_LENGTH in src/scenes/handoff.ts. */
-const FLEETS_SCREENS = 18;
+/**
+ * Must match FLEETS_LENGTH in src/scenes/handoff.ts: scene 2's pin's tail,
+ * scene 3's screens and scene 4's join after them (A3 part 1). Without
+ * WebGL scene 4 takes no room, and scene 3's last still stands through the
+ * join.
+ */
+const FLEETS_TAIL = 19.6;
 
 /** What scene 3 shows now over its stills: each still's opacity, its text's. */
 function fleetsReadout(page: Page) {
@@ -194,8 +199,8 @@ test("without WebGL scene 3 is its stills under its own text, and the closing ca
     max: document.documentElement.scrollHeight - window.innerHeight,
   }));
   expect(Number.isFinite(end)).toBe(true);
-  expect((max - end) / vh).toBeGreaterThan(FLEETS_SCREENS);
-  expect((max - end) / vh).toBeLessThan(FLEETS_SCREENS + 1.5);
+  expect((max - end) / vh).toBeGreaterThan(FLEETS_TAIL);
+  expect((max - end) / vh).toBeLessThan(FLEETS_TAIL + 1.5);
   const toScreens = async (screens: number) => {
     await scrollToY(page, end + screens * vh);
     // The scrub takes 0.6 s.
@@ -276,9 +281,10 @@ test("without WebGL scene 3 is its stills under its own text, and the closing ca
   await expect(page.locator("#fleets [data-caption=british]")).toBeVisible();
   await expect(page.locator("#fleets [data-el=index-word]")).toBeVisible();
 
-  // A screen and a bit past scene 3's end: the stage scrolls away into the
-  // card, the approach's still the last seen.
-  await toScreens(FLEETS_SCREENS + 1.2);
+  // A screen and a bit past the tail's end (scene 3's, and scene 4's join,
+  // where scene 4 takes no room without WebGL): the stage scrolls away into
+  // the card, the approach's still the last seen.
+  await toScreens(FLEETS_TAIL + 1.2);
   expect((await road.boundingBox())?.y ?? 0).toBeLessThan(-10);
   await expect(card).toBeInViewport();
   r = await fleetsReadout(page);
@@ -529,7 +535,7 @@ for (const point of [
       ).toBe(1);
       await indexAndCard(page, { id: "neptune-fr", name: "Neptune" });
       // On to the closing card.
-      await toFleets(page, FLEETS_SCREENS + 1.2);
+      await toFleets(page, FLEETS_TAIL + 1.2);
       await expect(
         page.getByRole("heading", { name: "To be continued" }),
       ).toBeInViewport();

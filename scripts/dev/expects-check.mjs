@@ -24,6 +24,11 @@
 //     the text's colour at full strength against it; under 4.5:1 is a
 //     failure. (No ship on another is the unit test's, in the world:
 //     tests/unit/expects-scene.test.ts.) Exit 1 on either.
+//   node scripts/dev/expects-check.mjs fit <out-dir>
+//     Each caption's lines as the browser breaks them at this size: at most
+//     four, none below the captions' field of the card (four lines of the
+//     caption's type), none beyond the card's right edge; the card within
+//     the frame. Exit 1 if any fails.
 // BASE (http://127.0.0.1:3000), W, H, S (1280, 720, 1.5), HOLD (2).
 
 import { mkdir } from "node:fs/promises";
@@ -374,6 +379,56 @@ if (mode === "text") {
     `${W}x${H}: ${screens.length} points; text on a ship: ${onShip}; ${rows} rows of text, ${low} under 4.5:1; the lowest ${worst.ratio.toFixed(2)} (${worst.at})`,
   );
   if (onShip || low) failed = true;
+}
+
+if (mode === "fit") {
+  // In the scene, its stage stuck at the window's top.
+  await scrollTo(await page.evaluate(() => window.__expects.scrollFor(5)));
+  await settle(1200);
+  const rows = await page.evaluate(() => {
+    const root = document.querySelector("[data-scene=expects]");
+    const card = root.querySelector("[data-el=card]").getBoundingClientRect();
+    const out = [];
+    for (const el of root.querySelectorAll("[data-caption]")) {
+      const field = el.parentElement.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const tops = new Set();
+      let bottom = 0;
+      let right = 0;
+      for (const r of range.getClientRects()) {
+        if (r.width < 1) continue;
+        tops.add(Math.round(r.top));
+        bottom = Math.max(bottom, r.bottom);
+        right = Math.max(right, r.right);
+      }
+      out.push({
+        id: el.dataset.caption,
+        lines: tops.size,
+        below: bottom - field.bottom,
+        beyond: right - card.right,
+      });
+    }
+    return {
+      out,
+      card: [card.left, card.top, card.right, card.bottom],
+      w: window.innerWidth,
+      h: window.innerHeight,
+    };
+  });
+  for (const r of rows.out) {
+    const bad = r.lines > 4 || r.below > 0.5 || r.beyond > 0.5;
+    if (bad) failed = true;
+    console.log(
+      `${r.id}: ${r.lines} lines, ${(-r.below).toFixed(1)} px of the field left under the last${r.beyond > 0.5 ? `, ${r.beyond.toFixed(1)} px BEYOND the card` : ""}${bad ? "  FAILED" : ""}`,
+    );
+  }
+  const [l, t, rt, b] = rows.card;
+  const inside = l >= 0 && t >= 0 && rt <= rows.w && b <= rows.h;
+  if (!inside) failed = true;
+  console.log(
+    `the card at ${l.toFixed(0)},${t.toFixed(0)} to ${rt.toFixed(0)},${b.toFixed(0)} in ${rows.w}x${rows.h}: ${inside ? "within the frame" : "OUTSIDE THE FRAME"}`,
+  );
 }
 
 if (errors.length) {

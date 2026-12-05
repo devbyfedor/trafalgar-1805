@@ -388,6 +388,15 @@ export class ExpectsStage {
     this.layNear();
   }
 
+  /** For the checks (`scripts/dev/expects-swap.mjs`): one near ship shown as geometry or as her drawing whatever the screen, to see what her change would look like here; null: none. */
+  private probe: { id: string; geometry: boolean } | null = null;
+
+  /** For the checks: sets the probe (above) and lays the near ships anew. */
+  probeNear(id: string | null, geometry = true): void {
+    this.probe = id ? { id, geometry } : null;
+    this.layNear();
+  }
+
   /** The near ships' spans of time near her, as built (for the director's `nearSwaps`). */
   get spans(): readonly NearSpan[] {
     return this.built;
@@ -400,13 +409,16 @@ export class ExpectsStage {
    */
   private layNear(): void {
     const s = this.screens;
+    const probe = this.probe;
     for (const n of this.near) {
       const now = n.now;
       const geometry =
         !!now &&
-        (n.swap
-          ? s >= n.swap.fromScreen && s <= n.swap.toScreen
-          : now.range < NEAR_RANGE);
+        (probe?.id === n.id
+          ? probe.geometry
+          : n.swap
+            ? s >= n.swap.fromScreen && s <= n.swap.toScreen
+            : now.range < NEAR_RANGE);
       const at = geometry ? now : null;
       if (at !== n.at) this.marksDirty = true;
       n.at = at;
@@ -878,6 +890,8 @@ export class ExpectsStage {
     minute: number;
     /** Each near ship's screens as geometry (`nearSwap.ts`; Infinity written as null by JSON). */
     swaps: { id: string; from: number; to: number; seenThrough: boolean }[];
+    /** The near ships holding the near shadow maps, in the slots' order. */
+    maps: (string | null)[];
   } {
     const info = this.renderer.info.render;
     return {
@@ -892,6 +906,7 @@ export class ExpectsStage {
         to: n.swap?.toScreen ?? Number.NaN,
         seenThrough: n.swap?.seenThrough ?? false,
       })),
+      maps: this.slotOf.slice(1).map((n) => n?.id ?? null),
     };
   }
 

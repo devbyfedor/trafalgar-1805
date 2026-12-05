@@ -32,6 +32,9 @@ export class ExpectsDirector {
   constructor(canvas: HTMLCanvasElement) {
     this.stage = new ExpectsStage(canvas);
     this.camera = new ExpectsCamera(chartView());
+    // For the checks (scripts/dev/expects-swap.mjs): the stage's probe of a
+    // near ship's change, reached without the scene's hooks.
+    if (typeof window !== "undefined") window.__expectsStage = this.stage;
   }
 
   /**
@@ -95,6 +98,15 @@ export class ExpectsDirector {
 
   dispose(): void {
     this.abort.abort();
+    if (typeof window !== "undefined" && window.__expectsStage === this.stage)
+      delete window.__expectsStage;
     this.stage.dispose();
+  }
+}
+
+declare global {
+  interface Window {
+    /** Scene 4's stage, for the checks of the near ships' change (scripts/dev/expects-swap.mjs). */
+    __expectsStage?: ExpectsStage;
   }
 }

@@ -156,7 +156,7 @@ export class ExpectsStage {
   private farLaid: FarLaid[] = [];
   private readonly farOffsets = new Float32Array(256);
   private farBusy = false;
-  private readonly farFor = [Number.NaN, 0, 0, 0, 0, 0];
+  private readonly farFor = [Number.NaN, 0, 0, 0, 0, 0, 0];
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -323,16 +323,20 @@ export class ExpectsStage {
     this.heading = her.heading;
     this.knots = her.knots;
     this.yaw.rotation.y = shipYaw(her.heading);
-    // The sun, by tenths of a degree (each setting makes the light anew).
+    // The sun, by tenths of a degree, set at the tenths themselves (each
+    // setting makes the light anew; set at the minute's own value, the
+    // light within a tenth was the first minute's of it that the scroll
+    // came to, and a frame depended on the way it was come to).
     const sun = sunAt(minute);
-    const key =
-      Math.round(sun.azimuth * 10) * 1000 + Math.round(sun.elevation * 10);
+    const az = Math.round(sun.azimuth * 10);
+    const el = Math.round(sun.elevation * 10);
+    const key = az * 1000 + el;
     if (key !== this.sunKey) {
       this.sunKey = key;
       this.painting.setLight({
         ...NOON,
-        sunAzimuth: sun.azimuth,
-        sunElevation: sun.elevation,
+        sunAzimuth: az / 10,
+        sunElevation: el / 10,
       });
     }
     this.ships = shipsAt(minute);
@@ -577,53 +581,76 @@ export class ExpectsStage {
   }
 
   /**
-   * The far ships: one drawing each for the eye, on one texture, asked of
-   * the worker again when the eye has moved or turned enough or the minute
-   * has run on; between two sets each drawing is moved on the water by her
-   * way since it was asked for.
+   * The far ships: one drawing each, on one texture, asked of the worker for
+   * a view on a grid (the eye's place by 25 m and its height by a fifth of
+   * itself, its bearing by 10 degrees, the lens by a twelfth of itself, the
+   * minute whole), and asked again when the view leaves its cell; so one
+   * position of the scroll gives the same drawings whichever way it is come
+   * to (A3 part 1: drawings made for the eye as it passed differed from
+   * take to take). Between two sets each drawing is moved on the water by
+   * her way since the minute it was made for, and a ship drawn so that has
+   * come near (built as geometry now) is put out of sight.
    */
   private drawFar(): void {
     const boards = this.boards;
     if (!boards) return;
-    // Her way since each drawing was asked for.
     const laid = this.farLaid;
     if (laid.length) {
       const off = this.farOffsets;
       for (let i = 0; i < laid.length && i < 128; i++) {
-        const now = this.ships.find((s) => s.id === laid[i].id);
-        off[i * 2] = now ? now.x - laid[i].x : 0;
-        off[i * 2 + 1] = now ? now.z - laid[i].z : 0;
+        const id = laid[i].id;
+        let now: ShipAt | undefined;
+        for (const s of this.ships) if (s.id === id) now = s;
+        let near = false;
+        for (const n of this.near) if (n.at && n.id === id) near = true;
+        off[i * 2] = !now || near ? 1e7 : now.x - laid[i].x;
+        off[i * 2 + 1] = !now || near ? 1e7 : now.z - laid[i].z;
       }
       boards.shift(off);
     }
     if (this.farBusy) return;
     const e = this.eye;
-    const was = this.farFor;
+    const key = this.farFor;
+    const kx = Math.round(e.x / FAR_MOVE);
+    const kz = Math.round(e.z / FAR_MOVE);
+    const ky = Math.round(Math.log2(Math.max(1, e.y)) * 4);
     const turn = Math.round(this.lookNow / FAR_TURN);
+    const kv = Math.round(Math.log2(this.camera.fov) * 8);
+    const km = Math.round(this.minute / FAR_MINUTE);
     if (
-      Math.abs(e.x - was[0]) < FAR_MOVE &&
-      Math.abs(e.y - was[1]) < FAR_MOVE &&
-      Math.abs(e.z - was[2]) < FAR_MOVE &&
-      turn === was[3] &&
-      this.height === was[4] &&
-      Math.abs(this.minute - was[5]) < FAR_MINUTE
+      kx === key[0] &&
+      ky === key[1] &&
+      kz === key[2] &&
+      turn === key[3] &&
+      this.height === key[4] &&
+      km === key[5] &&
+      kv === key[6]
     )
       return;
-    was[0] = e.x;
-    was[1] = e.y;
-    was[2] = e.z;
-    was[3] = turn;
-    was[4] = this.height;
-    was[5] = this.minute;
-    const eye: V3 = [e.x, e.y, e.z];
-    const minute = this.minute;
-    const ahead = bearingDir(this.lookNow);
-    const vfov = this.camera.fov;
-    const ships = this.ships.filter((s) => {
-      if (this.near.some((n) => n.at && n.id === s.id)) return false;
+    key[0] = kx;
+    key[1] = ky;
+    key[2] = kz;
+    key[3] = turn;
+    key[4] = this.height;
+    key[5] = km;
+    key[6] = kv;
+    // The cell's own view.
+    const eye: V3 = [kx * FAR_MOVE, 2 ** (ky / 4), kz * FAR_MOVE];
+    const minute = Math.min(LAST_MINUTE, Math.max(0, km * FAR_MINUTE));
+    const ahead = bearingDir(turn * FAR_TURN);
+    const vfov = 2 ** (kv / 8);
+    const sun = sunAt(minute);
+    const light = {
+      ...NOON,
+      sunAzimuth: Math.round(sun.azimuth * 10) / 10,
+      sunElevation: Math.round(sun.elevation * 10) / 10,
+    };
+    const ships = shipsAt(minute).filter((s) => {
+      if (s.range < NEAR_RANGE && this.near.some((n) => n.id === s.id))
+        return false;
       if (!shipLook(s.id)) return false;
-      const dx = s.x - e.x;
-      const dz = s.z - e.z;
+      const dx = s.x - eye[0];
+      const dz = s.z - eye[2];
       const d = Math.hypot(dx, dz);
       return d < FAR_REACH && dx * ahead[0] + dz * ahead[2] > 0.3 * d;
     });
@@ -636,14 +663,14 @@ export class ExpectsStage {
     const scale = (s: ShipAt) => {
       const depth = Math.max(
         1,
-        (s.x - e.x) * ahead[0] + (s.z - e.z) * ahead[2],
+        (s.x - eye[0]) * ahead[0] + (s.z - eye[2]) * ahead[2],
       );
       return pxPerMetre(vfov, this.height, depth);
     };
     Promise.all(
       ships.map((s) =>
         this.worker.paint(
-          farRequest(s, minute, eye, scale(s) * FAR_OVER, this.painting.light),
+          farRequest(s, minute, eye, scale(s) * FAR_OVER, light),
         ),
       ),
     )

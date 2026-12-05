@@ -13,8 +13,38 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 - [x] 4. The step at 300 m (helper B, `s94-step`, merged as `1c5e4242`; its copy and branch removed): each near ship changes where she is out of the frame, at the window's aspect (`decisions.md`, "A near ship's change at 300 m"); 0 px at each change at the four sizes.
 - [x] 5. The closing card's words, a draft (`3e757e1a`): "The end of part two"; "Her bow is under the Bucentaure's stern." "Her first broadside comes next."
 - [x] 6. Scene 4's stills (helper A, `s94-stills`, merged as `b1944fc4`; its copy and branch removed; `decisions.md`, "Scene 4's stills"); a fix of the crossfade's window on the retimed beats (`1cf7e541`); the final stills rendered by the lead (step 7).
-- [ ] 7. The checks.
-- [ ] 8. Commit, this file, the report.
+- [x] 7. The checks (below, "The checks"): all pass.
+- [x] 8. Commit, this file, the report.
+
+**Found and mended on the way:** scene 3's chapter marker gone through the join's first 0.28 screens for a reader who lands at the page's end and scrolls back (`2b374a9c`; `decisions.md`, "Found by the checks"); the text and stills checks stopped at part 2's 15.0 screens (`8e4d4570`: the length read off the page); `expects-steps.mjs` counted ships beyond the frame (`40b7861e`); the stills' crossfade window a rounding past a caption on the retimed beats (`1cf7e541`); a no-WebGL test still at part 2's screen 15 (`9cf40710`).
+
+**The checks** (no timing; the production build `zIzWiTf6Ypav2DH2Xonek` of `2b374a9`, served on 4180, `served.mjs` OK before; records in `.claude/s94/final2/` and `.claude/s94/par/`):
+- **The stills,** by the owner's command `npx playwright test --project=stills -g "one still per beat"` on the merged tree (build of `dbef0e3`): 3 passed; scene 4's five stills (expects 4.25, firstGun 8.03, sovereign 9.38, underFire 14.75, stern 15.79) each two takes from two ways 0 px apart; scene 3's nine 0 px; scenes 2's and 3's files restored (`8897312a`).
+- **The frames of every beat at the four sizes, looked at** (16 screens: the join, the chart come alive, the way down, the hoists, noon, the first gun, the Royal Sovereign, the shot alongside, the broadsides, a studding sail hanging, the topmast's fall, the quarterdeck's minute, the way to the end, the end): sheets `docs/screenshots/scene-04/stage-a/part-3/beats-<size>.png`; at 3440×1440 the added width on the right, the text over the sea at the left.
+- **The join: 0 px at the four sizes** (`expects-check.mjs join`, and back).
+- **Text on a ship by silhouette: 0 at the four sizes** (164 points a size, every 0.1 of the 16.3 screens; against the ships' boxes, for the record, 30, 30, 27, 26: the marker over the sky inside her tall box, as in part 2).
+- **Contrast in the scene: 409 rows a size, 0 under 4.5:1** at the four sizes (the lowest scene 3's own marker in its last frame, 4.58, 4.58, 4.58, 4.51, as before; scene 4's own lowest the marker 4.87 at 7.0). **Over the stills** (`expects-stills-check.mjs`, without WebGL, 164 points): 409 rows a size, 0 under 4.5:1 (lowest 5.83, 5.88, 6.05, 4.88); **stacked** (reduced motion): 8 rows a size, 0 under (13.08).
+- **The captions: each of the eight four lines at most** at the four sizes (`fit`).
+- **The step at 300 m** (`expects-swap.mjs` on the final camera): each of the four ships changes out of the frame, **0 px differ at the four sizes** (the Redoutable 14.95, the Bucentaure 15.07, the Trinidad 15.19, the Héros 15.15; at 3440×1440 the Trinidad 15.01, the Héros 14.93); where she is in the frame the probe sees 318 to 44,557 px.
+- **No jerk:** `expects-steps.mjs` 14.8 to 16.3 by 0.02 at 1920, 2560 and 3440: 15 ships, 884 to 980 steps of a ship, **0 jerks in place or size, 0 steps that stand out.**
+- **No jerk over the whole scene at 1280×720** (`expects-steps.mjs` 2.6 to 16.3 by 0.01, 1,370 steps): 58 ships, 11,184 steps of a ship, **0 jerks in place or size, 0 steps that stand out.**
+- **Scene 3 unchanged outside its last stretch, within the shots' noise:** no file of scenes 1 to 3, of the handoff, the components or the libraries changed this session (`git diff --stat c6e61e24 HEAD`); `review-shots.mjs` at 1280×720 at 1.5 and 1920×1080 against session 92's two takes of `main` (`look-sets.mjs`): 26 points, 13 then 12 (one more take, as allowed: a second browser ran beside the first) outside `main`'s own spread, all at one level but one patch (364 to 392 px, at most 7 to 9 levels, at 1920×1080 screen 1.0, where `main`'s own takes differ in the same box); **the two takes of this build differ from each other at 9 points, by up to 43,906 px at one level:** the shots' noise.
+- **Scene 2's label engine** (shared code touched: the registry, `globals.css`): its decisions over the whole of scene 2 on a held clock against `main` (`labels-trace.mjs`): **5,098 frames, 0 differ.**
+- `served.mjs` OK after the checks (the same build, the source unchanged).
+- **End to end** (on the build of `2b374a9`): `road`, `laptop`, `regression`, `phone`: **39 of 40** the first run; the one failure a test of helper A's still at part 2's screen 15 (beat 4's last caption now): the test mended (`9cf40710`) and its spec run again, **9 of 9.** Also `check:lettering` 0, `check:notices` 0; `typecheck` 0; `lint` 0 (the two old infos); `test:unit` 177 of 177.
+
+**State at the session's end: all eight steps of his order done; nothing merged into `main`, nothing pushed.** Two helpers on Opus (forks), each in a hand-made working copy: both merged by true merges (`1c5e4242`, `b1944fc4`), both copies removed (the `node_modules` junction first, then `git worktree remove --force`), both branches deleted; no helper's process left. Each wrote one file into the main tree by a relative path once (an empty `nearSwap.ts`, removed; a `registry.ts` edit, undone by the helper at once): no trace left.
+
+**Not done, not verified:**
+- **Nothing timed** (his order). Beat 4 now holds the camera on her side longer and the near shadow maps stay with the Téméraire in the frame (one depth pass more on the way down and in stretches of beats 2 to 4): for the night's numbers.
+- **The broadsides' splashes between the moments** pass at the beat's pace (a column for a frame or two while scrolling); the shots short and over are not seen from her starboard side (`backlog.md`).
+- **The stills at 3440×1440** are cropped top and bottom (16:9); the `expects` still's masthead hoist is cut there (`backlog.md`).
+- **The closing card's words are a draft** ("The end of part two" and its two lines): his word.
+- The scene was looked at as frames and frames at fine steps, not in motion.
+
+**Left in place:** `out/` holds the branch's public build `zIzWiTf6Ypav2DH2Xonek` of `2b374a9`; the server on 4180 is stopped at the end. Git-ignored aids in `.claude/s94/` (`checks.ps1` the final chain and its records in `final2/` and `par/`; `clock.ts`, `pace.ts`, `events.ts`, `bearings.ts`, `screens-for.ts` the clock's and the fire's arithmetic; `back.mjs`, `ec-probe.mjs` the join's probe; `boxes.mjs`; the helpers' briefs `common.md`, `a-stills.md`, `b-step.md`).
+
+**Next, in order (his plan of 5 December 2026):** (1) he looks at the branch on the preview (the whole scene, beat 4 and the end, the card's words; the stills with reduced motion and without WebGL) and answers the report's questions; (2) **a day:** his remarks (only what looks broken); the night's chain with a trial run (scene 3's `index` and `contrast` steps and scene 2's budget test at Boulogne in it); (3) **a night:** the chain and the merge into `main` by the brief's merge condition.
 
 ## Session 93 (5 December 2026, afternoon): scene 4, stage A, A3 part 2: the signals, the first gun and the colours, the captions
 

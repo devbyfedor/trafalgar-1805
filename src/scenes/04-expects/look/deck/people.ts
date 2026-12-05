@@ -345,7 +345,14 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
       height: 1.83,
       build: 1.14,
       dress: hardy,
-      pose: { ...WALK, legL: [-18, 14], legR: [22, 8], head: [14, 4] },
+      // (His far arm swings little: a sliver of it past his skirts reads as a hair line.)
+      pose: {
+        ...WALK,
+        legL: [-18, 14],
+        legR: [22, 8],
+        armL: [-5, 3, 12],
+        head: [14, 4],
+      },
     });
   }
   const pair: V3 = [wx, 0, wz];

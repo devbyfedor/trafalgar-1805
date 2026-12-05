@@ -137,8 +137,12 @@ export function flatSink(
         n[0][1] + n[1][1] + n[2][1] + n[3][1],
         n[0][2] + n[1][2] + n[2][2] + n[3][2],
       ]);
-      // What faces away from the eye lies behind and is never seen.
-      if (dot(mean, toEye) < -0.25) return;
+      // What faces away from the eye lies behind and is never seen. An
+      // upright facet seen edge on is left out too: the open edge of a
+      // coat's skirts, kept, hung beside a man as a hair line (of a round
+      // limb it is a few millimetres of the outline). A facet that looks up
+      // or down is kept a little past the turn.
+      if (dot(mean, toEye) < (Math.abs(mean[1]) < 0.6 ? 0.2 : -0.25)) return;
       // The tone is laid by the way a form faces round the figure more than
       // by its slope, so the shade's edge runs down a limb in one line.
       const f = face ?? mean;
@@ -679,6 +683,9 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
       if (hat?.kind === "kerchief" && dir[1] > 0.25) return hat.colour;
       // The hair: the crown and the back of the head.
       if (dir[2] < -0.1 || dir[1] > 0.62) return d.hair;
+      // Under a hat's brim the brow lies in its shade: the eyes are a band of shadow, not drawn.
+      if (hat && hat.kind !== "kerchief" && dir[1] > 0.2)
+        return mixColour(skin, "#33261f", 0.3);
       return skin;
     },
     10,

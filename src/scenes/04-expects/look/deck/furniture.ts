@@ -738,11 +738,10 @@ function binnacle(k: Kit, plan: DeckPlan): void {
     L.seg([xf - 0.004, yb, c], [xf - 0.004, yt, c], 0.018, "#2c2017");
   }
   // Panels drawn on the lower case, after and forward, and on the forward
-  // face's upper part (its door to the compass and the lamp).
+  // face's door to the compasses and the lamp.
   for (const [px, y0, y1] of [
     [xf - 0.004, 0.24, 0.52],
-    [x + hx + 0.01, 0.24, 0.52],
-    [x + hx + 0.01, 0.6, 0.94],
+    [x + hx + 0.01, 0.26, 0.94],
   ] as const)
     L.path(
       [
@@ -942,31 +941,35 @@ function bitts(k: Kit, plan: DeckPlan, deck: DeckState): void {
         );
       }
     }
-    // The fore brace belayed round the cross-piece, its fall coiled on the deck.
-    const bxp = ax - hp - 0.08;
+    // The fore brace belayed in turns round the after post under the
+    // cross-piece, its fall coiled on the deck.
+    const h = hp + 0.014;
+    let last: V3 = [ax - h, cy0, z];
+    for (let n = 0; n < 3; n++) {
+      const y0 = cy0 - 0.05 - n * 0.055;
+      const turn: V3[] = [
+        [ax - h, y0, z - h],
+        [ax + h, y0 + 0.025, z - h],
+        [ax + h, y0 + 0.035, z + h],
+        [ax - h, y0 + 0.01, z + h],
+        [ax - h, y0 - 0.005, z - h],
+      ];
+      L.path(turn, 0.032, HEMP);
+      last = turn[4];
+    }
     L.path(
       [
-        [bxp, cy1 + 0.02, z - 0.09],
-        [bxp + 0.05, cy0 - 0.02, z + 0.09],
-        [bxp + 0.1, cy1 + 0.02, z - 0.09],
-        [bxp + 0.15, cy0 - 0.02, z + 0.09],
+        last,
+        [ax - h - 0.12, y + 0.22, z - side * 0.05],
+        [x - 0.62, y + 0.03, z + side * 0.12],
       ],
-      0.035,
-      HEMP,
-    );
-    L.path(
-      [
-        [bxp, cy1 + 0.02, z - 0.09],
-        [bxp - 0.06, y + 0.4, z - side * 0.2],
-        [x - 0.75, y + 0.04, z + side * 0.05],
-      ],
-      0.035,
+      0.032,
       HEMP,
     );
     coil(L, [x - 0.75, y, z + side * 0.3], 0.22);
     // The brace itself, rising forward to its lead.
     L.seg(
-      [ax + 0.05, cy1 + 0.02, z],
+      [ax + h, cy0 - 0.03, z - side * 0.05],
       [x + 2.6, y + 4.2, z - side * 0.4],
       0.035,
       HEMP,
@@ -1251,19 +1254,31 @@ function alongside(k: Kit, plan: DeckPlan, side: Side): void {
       m.tube([x, yr - 0.12, z], [x, yr + 0.15, z], 0.016, 0.02, WOOD_DARK, 5);
       if (i % 2 === 1) return;
       // A coil hung from the pin: a few loops falling against the bulwark.
-      const drop = 0.45 + rng() * 0.2;
-      const wide = 0.12 + rng() * 0.05;
-      for (let n = 0; n < 3; n++) {
-        const d = drop - n * 0.04;
-        const w = wide - n * 0.015;
+      // A hank: loops of near one size laid together, a turn round its neck.
+      const drop = 0.4 + rng() * 0.1;
+      const wide = 0.16 + rng() * 0.03;
+      for (let n = 0; n < 6; n++) {
+        const d = drop + (rng() - 0.5) * 0.07;
+        const w = wide * (0.8 + rng() * 0.3);
+        const dx = (rng() - 0.5) * 0.035;
         const pts: V3[] = [];
-        for (let q = 0; q <= 12; q++) {
-          const t = (q / 12) * Math.PI * 2;
+        for (let q = 0; q <= 14; q++) {
+          const t = (q / 14) * Math.PI * 2;
           const y = yr + 0.1 - (d / 2) * (1 - Math.cos(t));
-          const xx = x + Math.sin(t) * w * Math.sin(t / 2) + (n - 1) * 0.015;
-          pts.push([xx, y, zi(xx, y, 0.1 + n * 0.012)]);
+          const xx = x + dx + Math.sin(t) * w * (0.3 + 0.7 * Math.sin(t / 2));
+          pts.push([xx, y, zi(xx, y, 0.1 + n * 0.008)]);
         }
-        L.path(pts, 0.026, HEMP);
+        L.path(pts, 0.02, n % 2 ? HEMP : ROPE);
+      }
+      for (const f of [0.17, 0.22]) {
+        const y = yr + 0.1 - drop * f;
+        const a = wide * 0.42;
+        L.seg(
+          [x - a, y, zi(x, y, 0.16)],
+          [x + a, y - 0.02, zi(x, y, 0.16)],
+          0.026,
+          HEMP,
+        );
       }
     });
     // The shot garland at the bulwark's foot.
@@ -1300,8 +1315,8 @@ function buckets(k: Kit, plan: DeckPlan): void {
   const w = Math.min(plan.half(plan.breakX), plan.half(plan.overhangX));
   const outer = w - LADDER.off - LADDER.wide - 0.35;
   for (const s of [-1, 1])
-    for (const z of along(s * 1.15, s * outer, 0.34)) {
-      m.tube([x, top - 0.3, z], [x, top, z], 0.085, 0.105, "#2a1c14", 8, true);
+    for (const z of along(s * 1.15, s * outer, 0.4)) {
+      m.tube([x, top - 0.3, z], [x, top, z], 0.085, 0.105, "#3a281c", 8, true);
       m.tube([x, top - 0.005, z], [x, top + 0.02, z], 0.11, 0.11, "#3b2a1d", 8);
       // Its handle.
       k.parts.lines.path(

@@ -1,6 +1,7 @@
 import { expectsClock } from "./beats";
 import { chartView, ExpectsCamera } from "./camera";
 import { victoryAt } from "./look/chrono";
+import { nearSwaps } from "./nearSwap";
 import { ExpectsStage, type StageView } from "./stage";
 
 /**
@@ -24,6 +25,8 @@ export class ExpectsDirector {
   /** The screen and the minute last drawn. */
   screens = 0;
   minute = 0;
+  /** The aspect the near ships' changes were found for. */
+  private swapsFor = Number.NaN;
   private readonly abort = new AbortController();
 
   constructor(canvas: HTMLCanvasElement) {
@@ -59,13 +62,27 @@ export class ExpectsDirector {
     );
   }
 
+  /**
+   * The near ships' changes from a drawing to geometry, for the frame's
+   * aspect (`nearSwap.ts`): found when the stage is first drawn and again
+   * when the window's aspect changes, never per frame.
+   */
+  private layNearSwaps(): void {
+    const aspect = this.stage.aspect;
+    if (aspect === this.swapsFor) return;
+    this.swapsFor = aspect;
+    this.stage.setSwaps(nearSwaps(this.stage.spans, this.camera, aspect));
+  }
+
   /** Scene 4's frame at a screen of its scroll, at the idle clock's `time`. */
   draw(screens: number, time: number): void {
     if (!this.stage.ready) return;
+    this.layNearSwaps();
     this.screens = screens;
     const minute = expectsClock(screens);
     this.minute = minute;
     this.stage.setMinute(minute);
+    this.stage.setScreen(screens);
     this.camera.viewAt(
       screens,
       victoryAt(minute).heading,

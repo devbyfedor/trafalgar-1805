@@ -7,7 +7,12 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
 import { type Falls, softPatch } from "../02-road/ink";
 import type { RoadStage } from "../02-road/stage";
-import { FLEETS_LENGTH, ROAD_HANDOFF, roadHandoff } from "../handoff";
+import {
+  FLEETS_LENGTH,
+  FLEETS_STORY,
+  ROAD_HANDOFF,
+  roadHandoff,
+} from "../handoff";
 import {
   CARD_CLICKS,
   FLEETS_BEATS,
@@ -188,8 +193,9 @@ export function Scene03Fleets() {
           const { desktop, reduceMotion } = context.conditions ?? {};
           if (!desktop || reduceMotion) return;
 
-          // Over the tail of scene 2's pin: this scene's screens and the
-          // stage's own height.
+          // Over the tail of scene 2's pin: this scene's screens, scene 4's
+          // join after them (its marker stands there until scene 4 takes
+          // it over, handoff.ts, EXPECTS_JOIN) and the stage's own height.
           outer.style.marginTop = `${-(FLEETS_LENGTH + 1) * 100}vh`;
           outer.style.height = `${(FLEETS_LENGTH + 1) * 100}vh`;
 
@@ -416,7 +422,7 @@ export function Scene03Fleets() {
               to - 0.15,
             );
           }
-          tl.set({}, {}, FLEETS_LENGTH);
+          tl.set({}, {}, FLEETS_STORY);
           // The scene on the page only while its director draws: hidden, it
           // leaves scene 2's own text as scene 2 has it.
           let shown = false;
@@ -1276,7 +1282,7 @@ export function Scene03Fleets() {
               shownHour = step;
             }
             if (screens > 0 || reported > 0) {
-              reportProgress("fleets", screens / FLEETS_LENGTH);
+              reportProgress("fleets", Math.min(1, screens / FLEETS_STORY));
               reported = screens;
             }
             if (stills) {

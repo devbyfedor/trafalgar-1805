@@ -266,6 +266,11 @@ export class DrawnBoards {
         k * 6,
       );
     });
+    // For `shift`: the laid corners and anchors, and each drawing's slot by
+    // its place in the list given.
+    this.laid = position.slice();
+    this.laidAnchor = anchor.slice();
+    this.slots = Int32Array.from(list, (d) => sorted.indexOf(d));
     this.geometry.setAttribute("position", new BufferAttribute(position, 3));
     this.geometry.setAttribute("uv", new BufferAttribute(uv, 2));
     this.geometry.setAttribute("aAnchor", new BufferAttribute(anchor, 3));
@@ -284,6 +289,41 @@ export class DrawnBoards {
     this.height = H;
     this.bytes = Math.round(W * H * 4 * (mip ? 4 / 3 : 1));
     this.object.visible = n > 0;
+  }
+
+  private laid: Float32Array | null = null;
+  private laidAnchor: Float32Array | null = null;
+  private slots: Int32Array | null = null;
+
+  /**
+   * Moves each laid drawing on the water from the place it was laid at (the
+   * scene's stage, A3: the far ships keep their way between two drawings
+   * made for them): `offsets` holds an x and a z, world m, for each drawing
+   * in the order of the list given to `lay`. Nothing is allocated.
+   */
+  shift(offsets: Float32Array): void {
+    const laid = this.laid;
+    const anchors = this.laidAnchor;
+    const slots = this.slots;
+    if (!laid || !anchors || !slots) return;
+    const position = this.geometry.getAttribute("position") as BufferAttribute;
+    const anchor = this.geometry.getAttribute("aAnchor") as BufferAttribute;
+    const p = position.array as Float32Array;
+    const a = anchor.array as Float32Array;
+    for (let i = 0; i < slots.length; i++) {
+      const s = slots[i];
+      const dx = offsets[i * 2];
+      const dz = offsets[i * 2 + 1];
+      for (let k = 0; k < 4; k++) {
+        const o = s * 12 + k * 3;
+        p[o] = laid[o] + dx;
+        p[o + 2] = laid[o + 2] + dz;
+        a[o] = anchors[o] + dx;
+        a[o + 2] = anchors[o + 2] + dz;
+      }
+    }
+    position.needsUpdate = true;
+    anchor.needsUpdate = true;
   }
 
   dispose(): void {

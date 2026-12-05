@@ -1,0 +1,451 @@
+"use client";
+
+import { useRef } from "react";
+import { reportProgress } from "@/lib/debug";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
+import { type Falls, softPatch } from "../02-road/ink";
+import { EXPECTS_JOIN, FLEETS_HANDOFF, roadHandoff } from "../handoff";
+import {
+  EXPECTS_CAPTIONS,
+  EXPECTS_CARD,
+  EXPECTS_LENGTH,
+  expectsClock,
+  JOIN,
+} from "./beats";
+import { type ExpectsCaption, expectsContent, hourText } from "./content";
+import type { ExpectsDirector } from "./director";
+
+/**
+ * Scene 4, "England expects" (docs/scene-04-brief.md; docs/decisions.md,
+ * "Scene 4, stage A: A3 part 1"): the last hour before the Victory fires,
+ * 11.40 to 12.55, from the water by her side.
+ *
+ * Its wrapper is pulled up over the last EXPECTS_JOIN screens of scene 2's
+ * pin (handoff.ts): its stage, a canvas and the scene's text, sticks at the
+ * window's top from scene 3's last frame to the scene's end, over the chart
+ * through the join and over nothing after it, when the pin has let the
+ * chart go. Through the join the chart stands at scene 3's last frame
+ * (scene 3's director holds it); scene 4's chapter marker takes the place
+ * of scene 3's, and its painting comes in over the chart from the chart's
+ * own view (`camera.ts`, `chartView`): the chart comes alive. Its scroll is
+ * its own (a scrubbed trigger over its wrapper, as scene 2's pin is).
+ *
+ * The director and all it draws load as a chunk of their own as the reader
+ * nears scene 3's end (`LOAD_AT`), and the stage is made a piece at a time
+ * (`stage.ts`, `prepare`). With reduced motion, on the fallback and where
+ * the chart can't run, the scene shows nothing yet (its stills are stage
+ * B's, B3); where scene 3 can't start and scene 2's pin ends with its own
+ * story, the wrapper takes no room.
+ */
+
+/** Scene 3's screen from which this scene's chunk is loaded and its stage made. */
+const LOAD_AT = 10;
+
+/** The chapter marker's scrim, as scene 3's (`03-fleets/Scene03Fleets.tsx`). */
+const CHAPTER_PEAK = 0.65;
+const CHAPTER_PAD_X = 0.4;
+const CHAPTER_PAD_Y = 0.25;
+const CHAPTER_FALLS: Falls = [
+  `min(3em, 4.6vh - ${CHAPTER_PAD_Y}em)`,
+  "11em",
+  "6em",
+  `min(5em, 4.6vw - ${CHAPTER_PAD_X}em)`,
+];
+const CHAPTER_INSET = CHAPTER_FALLS.map(
+  (fall, i) => `calc(-${i % 2 ? CHAPTER_PAD_X : CHAPTER_PAD_Y}em - ${fall})`,
+).join(" ");
+/** Its strength: scene 3's last (to be measured over the noon sky: A3's contrast check). */
+const CHAPTER_SCRIM = 0.68;
+
+/** Waits for the browser to be idle, or `timeout` ms at most. */
+function idle(timeout: number): Promise<void> {
+  return new Promise((resolve) => {
+    if ("requestIdleCallback" in window)
+      window.requestIdleCallback(() => resolve(), { timeout });
+    else setTimeout(resolve, Math.min(timeout, 300));
+  });
+}
+
+export function Scene04Expects() {
+  const wrapper = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useGSAP(
+    () => {
+      const el = root.current;
+      const outer = wrapper.current;
+      const canvas = canvasRef.current;
+      if (!el || !outer || !canvas) return;
+      const mm = gsap.matchMedia();
+      mm.add(
+        { desktop: DESKTOP_QUERY, reduceMotion: REDUCED_MOTION_QUERY },
+        (context) => {
+          const { desktop, reduceMotion } = context.conditions ?? {};
+          if (!desktop || reduceMotion) return;
+
+          // Over the last screens of scene 2's pin (the join), then the
+          // scene's own screens, and the stage's own height.
+          const lay = (on: boolean) => {
+            outer.style.display = on ? "block" : "";
+            outer.style.marginTop = on ? `${-(EXPECTS_JOIN + 1) * 100}vh` : "";
+            outer.style.height = on ? `${(EXPECTS_LENGTH + 1) * 100}vh` : "";
+          };
+          lay(roadHandoff.tail > 0);
+
+          // The scroll: a scrubbed trigger over the wrapper, as scene 2's
+          // pin's (its scrub and its exact share once settled).
+          let screens = 0;
+          const drive = { q: 0 };
+          const follow = () => {
+            const st = driver.scrollTrigger;
+            let q = drive.q;
+            if (st && Math.abs(q - st.progress) < 2e-6) q = st.progress;
+            screens = q * EXPECTS_LENGTH;
+          };
+          const driver = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              id: "expects",
+              trigger: outer,
+              start: "top top",
+              end: () => `+=${window.innerHeight * EXPECTS_LENGTH}`,
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+              // After scene 2's pin (-1), whose spacer moves this wrapper.
+              refreshPriority: -2,
+            },
+          });
+          driver.fromTo(
+            drive,
+            { q: 0 },
+            { q: 1, duration: 1, onUpdate: follow },
+            0,
+          );
+
+          // The text by the scroll: a timeline whose time is the screen.
+          const tl = gsap.timeline({
+            paused: true,
+            defaults: { ease: "none" },
+          });
+          const theirs =
+            document
+              .querySelector<HTMLElement>(FLEETS_HANDOFF.section)
+              ?.querySelector<HTMLElement>(FLEETS_HANDOFF.chapter) ?? null;
+          const own = el.querySelector<HTMLElement>("[data-el=chapter-box]");
+          const [c0, c1] = JOIN.chapter;
+          const half = (c1 - c0) / 2;
+          if (theirs)
+            tl.fromTo(
+              theirs,
+              { opacity: 1 },
+              { opacity: 0, ease: "sine.in", duration: half },
+              c0,
+            );
+          if (own) {
+            tl.fromTo(
+              own,
+              { opacity: 0 },
+              { opacity: 1, ease: "sine.in", duration: half },
+              c0,
+            );
+            const words = own.querySelector<HTMLElement>("[data-el=chapter]");
+            if (words)
+              tl.fromTo(
+                words,
+                { opacity: 0 },
+                { opacity: 1, ease: "sine.out", duration: half },
+                c0 + half,
+              );
+          }
+          const card = el.querySelector<HTMLElement>("[data-el=card]");
+          const cardScrim = el.querySelector<HTMLElement>("[data-el=scrim]");
+          const hour = el.querySelector<HTMLElement>("[data-el=hour]");
+          for (const target of [card, cardScrim]) {
+            if (!target) continue;
+            tl.fromTo(
+              target,
+              { opacity: 0 },
+              {
+                opacity: 1,
+                ease: "sine.out",
+                duration: EXPECTS_CARD.in[1] - EXPECTS_CARD.in[0],
+              },
+              EXPECTS_CARD.in[0],
+            );
+            tl.to(
+              target,
+              {
+                opacity: 0,
+                ease: "sine.in",
+                duration: EXPECTS_CARD.out[1] - EXPECTS_CARD.out[0],
+              },
+              EXPECTS_CARD.out[0],
+            );
+          }
+          for (const [id, [a, b, c, d]] of Object.entries(EXPECTS_CAPTIONS) as [
+            ExpectsCaption,
+            readonly [number, number, number, number],
+          ][]) {
+            const caption = el.querySelector<HTMLElement>(
+              `[data-caption=${id}]`,
+            );
+            if (!caption) continue;
+            tl.fromTo(
+              caption,
+              { opacity: 0 },
+              { opacity: 1, ease: "sine.out", duration: b - a },
+              a,
+            );
+            tl.to(caption, { opacity: 0, ease: "sine.in", duration: d - c }, c);
+          }
+          tl.set({}, {}, EXPECTS_LENGTH);
+
+          // The director: loaded and made as the reader nears scene 3's end
+          // (or lands past it), then drawn every frame its stage shows.
+          let director: ExpectsDirector | null = null;
+          let loading = false;
+          let failed = false;
+          let disposed = false;
+          let held: number | null = null;
+          let shownHour = -1;
+          let reported = -1;
+          let warm = false;
+          const size = () => {
+            director?.resize(
+              window.innerWidth,
+              window.innerHeight,
+              window.devicePixelRatio,
+            );
+          };
+          const load = async () => {
+            loading = true;
+            try {
+              await idle(400);
+              const { ExpectsDirector } = await import("./director");
+              if (disposed) return;
+              const d = new ExpectsDirector(canvas);
+              director = d;
+              size();
+              await d.prepare();
+            } catch (err) {
+              if (!disposed) {
+                failed = true;
+                console.error(err);
+              }
+            }
+          };
+          window.addEventListener("resize", size);
+
+          const st = () => driver.scrollTrigger;
+          const tick = (time: number) => {
+            // Where scene 3 can't start, scene 2's pin ends with its own
+            // story: this scene's wrapper takes no room then.
+            if (roadHandoff.tail === 0 && outer.style.display === "block") {
+              lay(false);
+              ScrollTrigger.refresh();
+              return;
+            }
+            const trigger = st();
+            if (!trigger) return;
+            const y = window.scrollY;
+            const vh = window.innerHeight;
+            const near =
+              roadHandoff.screens > LOAD_AT || y > trigger.start - 2 * vh;
+            if (!loading && near && roadHandoff.tail > 0) void load();
+            tl.time(screens);
+            const minute = expectsClock(screens);
+            const step = Math.round((11 * 60 + 40 + minute) / 5);
+            if (hour && step !== shownHour) {
+              hour.textContent = hourText(minute);
+              shownHour = step;
+            }
+            if (screens > 0 || reported > 0) {
+              reportProgress("expects", screens / EXPECTS_LENGTH);
+              reported = screens;
+            }
+            const d = director;
+            if (!d?.ready || failed) {
+              canvas.style.opacity = "0";
+              return;
+            }
+            // Once made, one frame drawn unseen: the shaders compiled and the
+            // far ships' drawings asked for before the reader comes.
+            if (!warm) {
+              warm = true;
+              d.draw(0, held ?? time);
+            }
+            const [a0, a1] = JOIN.alive;
+            const shown = y >= trigger.start - vh && y <= trigger.end + vh;
+            const alive = Math.min(1, Math.max(0, (screens - a0) / (a1 - a0)));
+            const k = alive * alive * (3 - 2 * alive);
+            canvas.style.opacity = shown ? String(k) : "0";
+            if (!shown || k <= 0) return;
+            d.draw(screens, held ?? time);
+          };
+          gsap.ticker.add(tick);
+
+          // The hooks for the checks (scripts/dev/expects-check.mjs).
+          window.__expects = {
+            get ready() {
+              return !!director?.ready && !director.stage.drawing;
+            },
+            get failed() {
+              return failed;
+            },
+            state: () => ({
+              screens,
+              minute: expectsClock(screens),
+              loaded: !!director,
+              drawing: director?.stage.drawing ?? false,
+              opacity: Number(canvas.style.opacity || 0),
+            }),
+            scrollFor: (s: number) =>
+              (st()?.start ?? 0) + s * window.innerHeight,
+            hold: (t: number | null) => {
+              held = t;
+            },
+            boxes: () => director?.stage.shipBoxes() ?? [],
+            stats: () => director?.stage.stats() ?? null,
+            view: (s: number) => director?.viewAt(s) ?? null,
+            load: () => {
+              if (!loading) void load();
+            },
+          };
+
+          return () => {
+            disposed = true;
+            gsap.ticker.remove(tick);
+            window.removeEventListener("resize", size);
+            director?.dispose();
+            director = null;
+            tl.kill();
+            if (theirs) theirs.style.opacity = "";
+            lay(false);
+            delete window.__expects;
+          };
+        },
+      );
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
+  return (
+    <div
+      ref={wrapper}
+      data-scene-wrapper="expects"
+      // Laid over the tail of scene 2's pin by the effect above; with
+      // reduced motion and on the fallback it never shows.
+      className="pointer-events-none relative z-1 hidden"
+    >
+      <section
+        ref={root}
+        id="expects"
+        data-scene="expects"
+        aria-labelledby="expects-title"
+        className="sticky top-0 h-screen w-full overflow-hidden"
+      >
+        <div aria-hidden="true" className="absolute inset-0">
+          <canvas
+            ref={canvasRef}
+            className="absolute inset-0 block h-full w-full opacity-0"
+          />
+        </div>
+        <div data-layer="text" className="pointer-events-none absolute inset-0">
+          {/* Under the card, as scene 2's (layers/RoadText.tsx). */}
+          <div
+            data-el="scrim"
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 h-[46vh] w-[min(82vw,150vh)] opacity-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 72% 88% at 16% 100%, rgba(11,17,23,0.56) 0%, rgba(11,17,23,0.36) 44%, rgba(11,17,23,0) 80%)",
+            }}
+          />
+          <div
+            data-el="chapter-box"
+            className="absolute top-[4.6vh] left-[4.6vw] text-[clamp(14px,2vh,21px)] leading-none opacity-0"
+          >
+            <div
+              data-el="scrim-chapter"
+              aria-hidden="true"
+              className="absolute"
+              style={{
+                inset: CHAPTER_INSET,
+                opacity: CHAPTER_SCRIM,
+                ...softPatch(CHAPTER_PEAK, CHAPTER_FALLS),
+              }}
+            />
+            <h2
+              id="expects-title"
+              data-el="chapter"
+              className="relative font-normal text-ink"
+            >
+              {expectsContent.chapter}
+            </h2>
+          </div>
+          {/* The card, as scene 3's: the date line with the hour, and the
+              captions under it, one at a time. */}
+          <div
+            data-el="card"
+            className="absolute bottom-[6.2vh] left-[4.6vw] w-[min(80vh,58vw)] opacity-0"
+          >
+            <p
+              data-el="dateline"
+              aria-hidden="true"
+              className="mb-[1vh] text-[clamp(14px,2vh,21px)] leading-snug text-ink [font-variant-numeric:lining-nums_tabular-nums]"
+            >
+              {expectsContent.date}
+              <span data-el="hour">{hourText(0)}</span>
+            </p>
+            <div className="relative h-[5.8em] text-[clamp(16px,2.35vh,27px)] leading-[1.45]">
+              {(
+                Object.entries(expectsContent.captions) as [
+                  ExpectsCaption,
+                  string,
+                ][]
+              ).map(([id, text]) => (
+                <p
+                  key={id}
+                  data-caption={id}
+                  className="absolute top-0 left-0 max-w-[30em] text-ink opacity-0"
+                >
+                  {text}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+declare global {
+  interface Window {
+    /** Scene 4's hooks for the checks (scripts/dev/expects-check.mjs). */
+    __expects?: {
+      readonly ready: boolean;
+      readonly failed: boolean;
+      state: () => {
+        screens: number;
+        minute: number;
+        loaded: boolean;
+        drawing: boolean;
+        opacity: number;
+      };
+      scrollFor: (screens: number) => number;
+      hold: (time: number | null) => void;
+      boxes: () => {
+        id: string;
+        box: [number, number, number, number];
+        range: number;
+      }[];
+      stats: () => ReturnType<ExpectsDirector["stage"]["stats"]> | null;
+      view: (screens: number) => ReturnType<ExpectsDirector["viewAt"]> | null;
+      load: () => void;
+    };
+  }
+}

@@ -1,5 +1,5 @@
 import { monotoneCurve } from "@/lib/curve";
-import { FLEETS_JOIN, FLEETS_LENGTH } from "../handoff";
+import { FLEETS_JOIN, FLEETS_STORY } from "../handoff";
 import { MORNING } from "./movements";
 
 /**
@@ -7,7 +7,7 @@ import { MORNING } from "./movements";
  * screen (docs/decisions.md, "Scene 3, A4 part 1", "The beats and their
  * lengths"). The scene's scroll is the tail of scene 2's pin
  * (scenes/handoff.ts): `screens` runs from 0, scene 2's last frame, to
- * FLEETS_LENGTH.
+ * FLEETS_STORY.
  *
  * - join: scene 2's last frame, held by scene 2's own loop (handoff.ts,
  *   FLEETS_JOIN); the chapter marker changes.
@@ -33,7 +33,7 @@ export const FLEETS_BEATS = {
   wear: [5.4, 8],
   plan: [8, 9.4],
   review: [9.4, 16.4],
-  approach: [16.4, FLEETS_LENGTH],
+  approach: [16.4, FLEETS_STORY],
 } as const;
 
 export type FleetsBeat = keyof typeof FLEETS_BEATS;
@@ -100,7 +100,7 @@ export const FLEETS_CAPTIONS = {
   victory: [12.2, 12.4, 12.95, 13.15],
   allied: [13.5, 13.8, 14.5, 14.8],
   trinidad: [15.35, 15.55, 16.0, 16.2],
-  approach: [16.6, 16.9, FLEETS_LENGTH, FLEETS_LENGTH],
+  approach: [16.6, 16.9, FLEETS_STORY, FLEETS_STORY],
 } as const;
 
 /**
@@ -204,7 +204,7 @@ const clock = monotoneCurve(CLOCK_KEYS, ["rest", "secant"]);
  * passes), so no ship's speed steps where a beat begins.
  */
 export function fleetsClock(screens: number): number {
-  return clock(Math.min(FLEETS_LENGTH, Math.max(0, screens)));
+  return clock(Math.min(FLEETS_STORY, Math.max(0, screens)));
 }
 
 /** The beat at a screen of the scroll. */

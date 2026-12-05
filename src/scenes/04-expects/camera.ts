@@ -1,0 +1,269 @@
+import { Vector3 } from "three";
+import { CameraRig } from "@/components/chart/camera/rig";
+import { worldX, worldY } from "@/components/chart/geo/mercator";
+import { monotoneCurve } from "@/lib/curve";
+import { fleetsFlight } from "@/scenes/03-fleets/camera";
+import { Movements } from "@/scenes/03-fleets/movements";
+import { FLEETS_STORY } from "../handoff";
+import { EXPECTS_LENGTH, JOIN } from "./beats";
+import { victoryAt } from "./look/chrono";
+import { FRAMES } from "./look/frames";
+import { bearingDir, bearingOf } from "./look/space";
+import type { StageView } from "./stage";
+
+/**
+ * Scene 4's camera (docs/decisions.md, "Scene 4, stage A: A3 part 1", "The
+ * camera's path"): keys by the scroll's screen, each a place of the eye
+ * about the Victory (its bearing from her bow, its distance from her
+ * middle and its height), the way it looks (a bearing from her head and a
+ * pitch), the frame's height as an angle and where its level lies; each
+ * channel a monotone curve through the keys (two equal keys hold it), the
+ * distance and the height in their logarithms. Because the keys are about
+ * her, the camera keeps with her as she sails and turns (her bear-up at
+ * 12.30, her last swing at 12.53).
+ *
+ * The first key is the chart's own last view (scene 3's, `chartView`),
+ * laid in this scene's world: the painting comes in over the chart from
+ * exactly where the chart's camera stands.
+ */
+
+/** A key: the screen, and the eye about her. */
+interface Key {
+  s: number;
+  /** The eye's bearing from her bow, degrees (+ to starboard; the way round is the way the numbers run). */
+  b: number;
+  /** Its distance from her middle, and its height over the sea, m. */
+  d: number;
+  h: number;
+  /** The line of sight's bearing from her head, degrees, and its pitch. */
+  look: number;
+  pitch: number;
+  vfov: number;
+  /** Where the eye's level lies in the frame (0 the top). */
+  hz: number;
+}
+
+/** A frame of A2's samples as a key (`look/frames.ts`), its eye low or high. */
+function frameKey(
+  s: number,
+  id: keyof typeof FRAMES,
+  eye: "low" | "high",
+  o: Partial<Omit<Key, "s">> = {},
+): Key {
+  const f = FRAMES[id];
+  return {
+    s,
+    b: f.bearing,
+    d: f.distance,
+    h: f.eye[eye],
+    look: f.bearing + 180 + f.lookRight,
+    pitch: 0,
+    vfov: f.vfov,
+    hz: f.horizon[eye],
+    ...o,
+  };
+}
+
+/** Real metres a world km of the chart at the fleets' latitude (scene 3's `M_PER_KM`). */
+const M_PER_KM = 1000 * Math.cos((36.15 * Math.PI) / 180);
+
+/**
+ * Scene 3's last view, the chart's camera at the end of its flight
+ * (`03-fleets/camera.ts`, its last key, which the rig holds at p 1), laid
+ * in this scene's world (metres; the Victory's middle at 11.40 at the
+ * origin; x east, y up, z south): the eye, the bearing it looks along, its
+ * pitch and the lens. The chart's world is Mercator's, in world km, its
+ * height in the same units: a world km here is M_PER_KM real metres every
+ * way, so the view is the chart's to scale.
+ */
+export function chartView(): StageView {
+  const moves = new Movements();
+  const keys = fleetsFlight(moves);
+  const rig = new CameraRig(keys);
+  const eye = new Vector3();
+  const target = new Vector3();
+  const fov = rig.evaluate(FLEETS_STORY / FLEETS_STORY, eye, target);
+  const places = moves.places();
+  moves.at(11 + 40 / 60, places);
+  const i = moves.ids.indexOf("victory");
+  const vx = worldX(places.lon[i]);
+  const vy = worldY(places.lat[i]);
+  const at = (p: Vector3): [number, number, number] => [
+    (p.x - vx) * M_PER_KM,
+    p.z * M_PER_KM,
+    -(p.y - vy) * M_PER_KM,
+  ];
+  const e = at(eye);
+  const t = at(target);
+  const level = Math.hypot(t[0] - e[0], t[2] - e[2]);
+  return {
+    eye: e,
+    look: bearingOf(e, t),
+    pitch: (Math.atan2(t[1] - e[1], level) * 180) / Math.PI,
+    vfov: fov,
+    horizon: 0.5,
+  };
+}
+
+/** The chart's view as a key about her at 11.40. */
+function chartKey(s: number, v: StageView): Key {
+  const heading = victoryAt(0).heading;
+  const b = bearingOf([0, 0, 0], v.eye) - heading;
+  return {
+    s,
+    b: ((b % 360) + 360) % 360,
+    d: Math.hypot(v.eye[0], v.eye[2]),
+    h: v.eye[1],
+    look: v.look - heading,
+    pitch: v.pitch,
+    vfov: v.vfov,
+    hz: 0.5,
+  };
+}
+
+/**
+ * The keys after the chart's (A3 part 1, rough): down to her quarter, low;
+ * beat 1 there; beat 2 up and round to the right; beat 3 round her bow to
+ * her larboard bow, the narrow frame toward the Royal Sovereign; beat 4
+ * back round her bow to her starboard side; the end frame.
+ */
+function sceneKeys(): Key[] {
+  const [, alive] = JOIN.alive;
+  const quarterLow = (s: number, o: Partial<Omit<Key, "s">> = {}) =>
+    frameKey(s, "quarter", "low", o);
+  return [
+    quarterLow(3.0, { d: 260, h: 6, hz: 0.64 }),
+    quarterLow(3.6),
+    quarterLow(5.4, { d: 210 }),
+    // Beat 2: up and round to the right, the line ahead and the south-east.
+    quarterLow(6.3, {
+      b: 138,
+      d: 330,
+      h: 34,
+      look: 345 + 22,
+      vfov: 54,
+      hz: 0.5,
+    }),
+    quarterLow(7.25, {
+      b: 128,
+      d: 360,
+      h: 38,
+      look: 345 + 30,
+      vfov: 54,
+      hz: 0.5,
+    }),
+    // Beat 3: round her bow (ahead of her, looking back at her) to her
+    // larboard bow, low; the narrow frame toward the Royal Sovereign over
+    // her head and head sails.
+    {
+      s: 7.9,
+      b: 20,
+      d: 260,
+      h: 22,
+      look: 200,
+      pitch: 0,
+      vfov: 44,
+      hz: 0.56,
+    },
+    {
+      s: 8.4,
+      b: -48,
+      d: 135,
+      h: 9,
+      look: 90,
+      pitch: 0,
+      vfov: 16,
+      hz: 0.6,
+    },
+    {
+      s: 9.45,
+      b: -48,
+      d: 135,
+      h: 9,
+      look: 91,
+      pitch: 0,
+      vfov: 16,
+      hz: 0.6,
+    },
+    // Beat 4: back round her bow to her starboard side.
+    {
+      s: 9.95,
+      b: 15,
+      d: 230,
+      h: 18,
+      look: 195,
+      pitch: 0,
+      vfov: 44,
+      hz: 0.58,
+    },
+    frameKey(10.45, "side", "low", { d: 160 }),
+    frameKey(11.3, "side", "low", { d: 150 }),
+    // Up a little for the topmast's fall and the shot sails.
+    frameKey(12.0, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
+    frameKey(12.6, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
+    // Beat 6: the end frame, held.
+    frameKey(13.5, "end", "low"),
+    frameKey(EXPECTS_LENGTH, "end", "low"),
+  ].map((k, i) => (i === 0 ? { ...k, s: Math.max(k.s, alive + 1.2) } : k));
+}
+
+/** The camera's channels as curves over the scroll. */
+export class ExpectsCamera {
+  readonly keys: Key[];
+  private readonly curves: ((s: number) => number)[];
+
+  constructor(readonly chart: StageView) {
+    const [, alive] = JOIN.alive;
+    const first = chartKey(0, chart);
+    const keys = [first, { ...first, s: alive }, ...sceneKeys()];
+    // The bearings and the looks run on from the key before (the way round
+    // is the shorter turn unless a key says otherwise by its numbers).
+    for (let i = 1; i < keys.length; i++) {
+      keys[i] = {
+        ...keys[i],
+        b: unwrap(keys[i - 1].b, keys[i].b),
+        look: unwrap(keys[i - 1].look, keys[i].look),
+      };
+    }
+    this.keys = keys;
+    const channel = (f: (k: Key) => number) =>
+      monotoneCurve(
+        keys.map((k) => [k.s, f(k)] as const),
+        ["rest", "rest"],
+      );
+    this.curves = [
+      channel((k) => k.b),
+      channel((k) => Math.log(k.d)),
+      channel((k) => Math.log(k.h)),
+      channel((k) => k.look),
+      channel((k) => k.pitch),
+      channel((k) => k.vfov),
+      channel((k) => k.hz),
+    ];
+  }
+
+  /** The view at a screen of the scroll, the Victory's head `heading` then; written into `out`. */
+  viewAt(screens: number, heading: number, out: StageView): StageView {
+    const s = Math.min(EXPECTS_LENGTH, Math.max(0, screens));
+    const [b, d, h, look, pitch, vfov, hz] = this.curves;
+    const bearing = heading + b(s);
+    const dir = bearingDir(bearing);
+    const dist = Math.exp(d(s));
+    out.eye[0] = dir[0] * dist;
+    out.eye[1] = Math.exp(h(s));
+    out.eye[2] = dir[2] * dist;
+    out.look = (((heading + look(s)) % 360) + 360) % 360;
+    out.pitch = pitch(s);
+    out.vfov = vfov(s);
+    out.horizon = hz(s);
+    return out;
+  }
+}
+
+/** `b` as near `a` as a turn allows, but for a key whose number is meant (both written as given if they differ by under 180°). */
+function unwrap(a: number, b: number): number {
+  let x = b;
+  while (x - a > 180) x -= 360;
+  while (a - x > 180) x += 360;
+  return x;
+}

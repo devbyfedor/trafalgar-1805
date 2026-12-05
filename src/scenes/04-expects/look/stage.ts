@@ -99,7 +99,7 @@ function shipSun(azimuth: number, elevation: number, heading: number): V3 {
 const CASTER_LAYER = 2;
 
 /** A map of the sun's view about one ship, for her cast shadows (her surfaces and whatever else stands in its box). */
-interface ShadowSlot {
+export interface ShadowSlot {
   id: string;
   /** The box's middle: her middle on the water, raised to about half her rig. */
   centre: V3;
@@ -116,7 +116,7 @@ interface ShadowSlot {
   casters: string[];
 }
 
-function shadowSlot(
+export function shadowSlot(
   id: string,
   centre: V3,
   size: number,

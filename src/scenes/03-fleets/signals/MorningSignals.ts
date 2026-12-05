@@ -12,7 +12,7 @@ import {
   Vector3,
 } from "three";
 import type { ChartLayer, FrameInfo, Glyphs } from "@/components/chart";
-import { FLEETS_LENGTH } from "../../handoff";
+import { FLEETS_STORY } from "../../handoff";
 import { fleetsClock } from "../beats";
 import { keptRanges, sendRange } from "../ranges";
 import type { ShipSprites } from "../sprites/ShipSprites";
@@ -225,7 +225,7 @@ const smooth = (e0: number, e1: number, x: number): number => {
 /** The first screen of the scroll at which the clock reads an hour. */
 function screenOf(hour: number): number {
   let lo = 0;
-  let hi = FLEETS_LENGTH;
+  let hi = FLEETS_STORY;
   for (let k = 0; k < 40; k++) {
     const mid = (lo + hi) / 2;
     if (fleetsClock(mid) < hour) lo = mid;

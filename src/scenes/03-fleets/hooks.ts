@@ -6,7 +6,7 @@ import { worldX, worldY } from "@/components/chart/geo/mercator";
 import type { HeadLabelState } from "@/components/chart/lettering/HeadLabels";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import type { RoadStage } from "../02-road/stage";
-import { FLEETS_JOIN, FLEETS_LENGTH, roadHandoff } from "../handoff";
+import { FLEETS_JOIN, FLEETS_STORY, roadHandoff } from "../handoff";
 import { FLEETS_BEATS, fleetsClock, REVIEW } from "./beats";
 import { closeShare } from "./closeups";
 import { APPROACH_P, type FleetsDirector } from "./director";
@@ -324,7 +324,7 @@ export function fleetsHooks(
 
   const base = () => window.__road?.scrollFor(1) ?? 0;
   const scrollFor = (p: number) =>
-    base() + Math.min(1, p) * FLEETS_LENGTH * window.innerHeight;
+    base() + Math.min(1, p) * FLEETS_STORY * window.innerHeight;
   const jump = (p: number) => {
     const y = scrollFor(p);
     if (window.__lenis)
@@ -477,13 +477,13 @@ export function fleetsHooks(
       return chart.renderer.getPixelRatio();
     },
     madeMs: () => director.makeSteps.map(([name, ms, at]) => [name, ms, at]),
-    pin: { base: 0, length: FLEETS_LENGTH, interludes: [] },
+    pin: { base: 0, length: FLEETS_STORY, interludes: [] },
     beats: FLEETS_BEATS,
     review: REVIEW,
     scrollFor,
-    progress: () => director.screens / FLEETS_LENGTH,
+    progress: () => director.screens / FLEETS_STORY,
     clock: () => director.clock,
-    clockAt: (p) => fleetsClock(p * FLEETS_LENGTH),
+    clockAt: (p) => fleetsClock(p * FLEETS_STORY),
     state: () => ({
       made: director.ready,
       active: director.active,
@@ -508,7 +508,7 @@ export function fleetsHooks(
         };
       }),
     cameraAt: (p) => {
-      director.cameraAt(p * FLEETS_LENGTH, eye, target);
+      director.cameraAt(p * FLEETS_STORY, eye, target);
       return {
         eye: [eye.x, eye.y, eye.z],
         target: [target.x, target.y, target.z],
@@ -820,7 +820,7 @@ export function fleetsHooks(
           }
         out.push({
           id: ids[i],
-          p: director.screens / FLEETS_LENGTH,
+          p: director.screens / FLEETS_STORY,
           drawAlpha: sprites.drawAlpha[i],
           drawn: sprites.drawnAlpha[i],
           haze: sprites.hazeAlpha[i],

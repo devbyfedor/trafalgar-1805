@@ -41,6 +41,13 @@ import type { ExpectsDirector } from "./director";
 
 /** Scene 3's screen from which this scene's chunk is loaded and its stage made. */
 const LOAD_AT = 10;
+/**
+ * The making's heavy steps wait for the scroll to have rested this many
+ * frames (a quarter of a second at 60 a second), except within this many
+ * screens of the join.
+ */
+const CALM_FRAMES = 15;
+const CALM_NEAR = 3;
 
 /** The chapter marker's scrim, as scene 3's (`03-fleets/Scene03Fleets.tsx`). */
 const CHAPTER_PEAK = 0.65;
@@ -272,16 +279,40 @@ export function Scene04Expects() {
               window.devicePixelRatio,
             );
           };
+          // Each heavy step of the making (the WebGL context, a ship's
+          // build, the shaders' first draw: tasks of some tens of
+          // milliseconds of the main thread, not yet sliced: A4) waits for
+          // the scroll to rest a moment, so none falls into scene 3 while the
+          // reader scrolls it; within CALM_NEAR screens of the join it goes
+          // on regardless, so the stage is made before the reader is there.
+          let still = 0;
+          let lastY = Number.NaN;
+          const calm = () => {
+            const trigger = st();
+            const near =
+              !!trigger &&
+              window.scrollY > trigger.start - CALM_NEAR * window.innerHeight;
+            return near || still >= CALM_FRAMES;
+          };
+          const settled = () =>
+            new Promise<void>((resolve) => {
+              const check = () => {
+                if (disposed || calm()) resolve();
+                else window.setTimeout(check, 100);
+              };
+              check();
+            });
           const load = async () => {
             loading = true;
             try {
               await idle(400);
               const { ExpectsDirector } = await import("./director");
               if (disposed) return;
+              await settled();
               const d = new ExpectsDirector(canvas);
               director = d;
               size();
-              await d.prepare();
+              await d.prepare(settled);
             } catch (err) {
               if (!disposed) {
                 failed = true;
@@ -312,6 +343,8 @@ export function Scene04Expects() {
             if (!trigger) return;
             const y = window.scrollY;
             const vh = window.innerHeight;
+            still = Math.abs(y - lastY) < 0.5 ? still + 1 : 0;
+            lastY = y;
             const near =
               roadHandoff.screens > LOAD_AT || y > trigger.start - 2 * vh;
             if (!loading && near && roadHandoff.tail > 0) void load();
@@ -334,6 +367,7 @@ export function Scene04Expects() {
             // Once made, one frame drawn unseen: the shaders compiled and the
             // far ships' drawings asked for before the reader comes.
             if (!warm) {
+              if (!calm()) return;
               warm = true;
               d.draw(0, held ?? time);
             }

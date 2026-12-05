@@ -31,9 +31,13 @@ export class ExpectsDirector {
     this.camera = new ExpectsCamera(chartView());
   }
 
-  /** Makes the stage; resolves when it can draw (rejects if disposed first). */
-  prepare(): Promise<void> {
-    return this.stage.prepare(this.abort.signal);
+  /**
+   * Makes the stage; resolves when it can draw (rejects if disposed first).
+   * `settled` is awaited before each heavy step (the component's: the
+   * scroll at rest, or the reader near the join).
+   */
+  prepare(settled?: () => Promise<void>): Promise<void> {
+    return this.stage.prepare(this.abort.signal, settled);
   }
 
   get ready(): boolean {

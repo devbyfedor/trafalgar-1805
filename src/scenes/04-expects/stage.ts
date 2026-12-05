@@ -186,9 +186,13 @@ export class ExpectsStage {
    * thread (a ship's build some tens of milliseconds: A4 slices them or
    * moves them off it; not timed here).
    */
-  async prepare(signal?: AbortSignal): Promise<void> {
+  async prepare(
+    signal?: AbortSignal,
+    settled?: () => Promise<void>,
+  ): Promise<void> {
     const step = async () => {
       await idle();
+      await settled?.();
       if (signal?.aborted || this.disposed) throw new Error("aborted");
     };
     const painting = this.painting;

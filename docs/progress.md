@@ -8,11 +8,46 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 
 **Steps:**
 - [x] 1. The causes (`decisions.md`, "The causes"): one under all three, the signals laid out in fleet minutes while the scene's clock runs unevenly over the scroll (a run up 12 to 82 px, a haul down 6 to 41 px; the mastheads bare by the plan 11.50 to 11.56). The line on his screenshot is not ours (a row of the same picture shown again 25 rows lower, 308 px aside).
-- [x] 2. The fix (`a8569299`): the signals by the scroll (`signals.ts`, `SIGNAL_SHOW`), each run 0.17 screens, a change on the mast's two halyards, the telegraph flag and each hoist kept up until the next.
-- [ ] 3. The check of blinks by real frames (`scripts/dev/expects-flags.mjs`, written; its runs at the four sizes: in hand).
-- [ ] 4. The strip 11.40 to 12.10 at 1280×720, looked at; the frames of beats 1 and 2 at the four sizes.
-- [ ] 5. The checks without timing (the join, scene 3, text and contrast, types, linter, unit tests, end to end `road`, `laptop`, `regression`, `phone`, `stills`).
-- [ ] 6. Commit, this file, the report.
+- [x] 2. The fix (`a8569299`, `57aaed55`, `99b47970`): the signals by the scroll (`signals.ts`, `SIGNAL_SHOW`), each run 0.17 screens (122 px at 1280×720), a change on the mast's two halyards (the old hoist down as the new goes up), the telegraph flag and each hoist kept up until the next; the mizzen's hoists on a halyard 12 m forward (clear of the White Ensign); the Victory's pendants up with No. 269.
+- [x] 3. The check of blinks by real frames, standing (`scripts/dev/expects-flags.mjs`): run at the four sizes, 0 blinks (below).
+- [x] 4. The strip 11.40 to 12.10 at 1280×720 (276 frames, every 0.02 screens), looked at; the frames of beats 1 and 2 at the four sizes, looked at (`docs/screenshots/scene-04/stage-a/flags/`).
+- [x] 5. The checks without timing (below).
+- [x] 6. Commit, this file, the report.
+
+**What the new check found on the way** (each mended, then the check run again): the telegraph flag hidden behind the White Ensign on its way up on A2's halyard (0 px at screen 3.14 of the first layout; the halyard led 12 m forward); the Victory's pendants at the mizzen seen through her rig from ahead for a frame at a time when run up at 12.03 (0 to 225 px of 373 in one step of 7 px at 7.22; now up with No. 269, 11.59 to 12.01, in sight from her beam).
+
+**The checks** (no timing; the production build `kGeU_Sp4_vVQbzL-RE7-Y` of `be18bbc`, served on 4180, `served.mjs` OK before; records in `.claude/s95/final/`):
+- **Blinks by real frames** (`expects-flags.mjs`, screens 3.0 to 8.2, forward, back and in leaps; a flag's visible area from the frame with it against the frame without it): **0 blinks at the four sizes.** At 1280×720 at 1.5 by 0.005 screens (3.6 px): 1,041 positions, 43 of 45 flags seen, 33 runs (17 up, 16 down), the shortest 0.170 screens (122 px of scroll), 0 flags hidden while flying in beat 1 (the least share of its box 13.3%), 0 areas differing between the passes (the most 0 px), 19 minutes. At 1920×1080 by 0.01: 521 positions, 0 blinks, 0 hidden, 0 differing, the shortest run 184 px. At 2560×1440 and 3440×1440 by 0.01: 521 positions each, 0 blinks, 0 hidden (the least share 12.7% and 13.2%), 0 differing, the shortest run 245 px; 11 to 12 minutes a size. The two flags never seen are No. 16's: it goes up with her masts out of the frame (beat 2's camera, A3 part 2).
+- **The strip** (`.claude/s95/strip.mjs`; sheets `docs/screenshots/scene-04/stage-a/flags/strip-1280x720-01.jpg` to `07`): 276 frames about her rig, each with its screen and fleet time. Looked at, every sheet: the telegraph flag goes up from the rail before the first hoist and stays; each change reads as one hoist coming down and the next going up, passing each other; the last hoist and the telegraph flag fly from 11.48 to 11.55; No. 63 goes up as they come down; No. 269 and the pendants as No. 63 comes down; no frame of beat 1 with a bare masthead. **Displaced rows** (a row unlike both its neighbours over 70% of the frame's width): 2 called out, both row 648 at screens 7.36 and 7.44: the horizon's own blended row between the sky and the sea (half-way between its neighbours; no other row of the frame like it, the closest 19 levels off): **none like the row on the owner's screenshot.**
+- **The frames of beats 1 and 2 at the four sizes, looked at** (16 screens a size, 3.2 to 8.15): sheets `docs/screenshots/scene-04/stage-a/flags/beats-1-2-<size>.png`.
+- **The join: 0 px at the four sizes** (`expects-check.mjs join`, and back).
+- **Text on a ship by silhouette: 0 at the four sizes** (164 points a size; against the ships' boxes, for the record, 30, 30, 27, 26).
+- **Contrast: 409 rows a size, 0 under 4.5:1** at the four sizes (the lowest scene 3's own marker in its last frame, 4.58, 4.58, 4.58, 4.51, as before).
+- **Scene 3 unchanged:** no file of scenes 1 to 3, of the handoff, the components, the libraries or `fx/` changed this session (`git diff --stat e0c66855 HEAD`: `src/scenes/04-expects/` (`signals.ts`, `stage.ts`, `Scene04Expects.tsx`, `look/rig/flags.ts`), the unit test, the new script, three of scene 4's stills, the docs). `review-shots.mjs` at 1280×720 at 1.5 and 1920×1080 (34 points), on a quiet machine: against session 94's two takes of this branch every point within 418 px, all at one level but one patch (7 levels at 1920×1080 screen 1.0, inside those takes' own box); against session 92's two takes of `main`, outside scene 3's last frame (screen 18.0, the join, where the branch differs by its design), 5 points of 32 differ, by 1 to 40 px at one level: the shots' noise, as in session 94.
+- **Scene 2's label engine:** not run: no shared code touched (`fx/Hoists.ts` and the rest of `fx/` untouched; the fix is in scene 4's own files).
+- **The stills** (`npx playwright test --project=stills -g "one still per beat"`, on the build of `99b4797`): 3 passed; scene 4's five each two takes 0 px apart; three of them changed and committed (`be18bbc8`: `expects`, a hoist at the masthead and the telegraph flag; `underFire`, `stern`: the pendants and the halyards); scenes 2's and 3's files restored.
+- **End to end** (`road`, `laptop`, `regression`, `phone`): **40 of 40 passed**, the first run (9.4 minutes; on the build of `be18bbc`).
+- `typecheck` 0; `lint` 0 (the two old infos); `test:unit` 178 of 178; `check:lettering` 0; `check:notices` 0.
+- `served.mjs` after the checks: OK (the same build `kGeU_Sp4_vVQbzL-RE7-Y` of `be18bbc`, the source unchanged; the folder at a later commit of docs alone); OK also between the chains and scene 3's shots.
+
+**State at the session's end: all six steps of his order done; nothing merged into `main`, nothing pushed.** No helpers.
+
+**Not done, not verified:**
+- **Nothing timed** (his order). The signals add four thin halyard lines and no pass.
+- **Not seen in motion:** the flags were proven by frames at fine steps and looked at as a strip, not on a live scroll on his GPU.
+- **Twelve hoists in 2.3 screens leave almost no rest:** a hoist is run up over 122 px, stands 14 px and comes down over 122 px as the next goes up. A longer stand needs beat 1 about a screen longer (the beats' and captions' retiming): his decision.
+- **The telegraph flag passes the mizzen topgallant sail part hidden** on its way up (screens 3.24 to 3.27, 178 px seen of some 600) and down (6.05 to 6.09, 669 of 1,319), over 20 to 30 px of scroll, never out of sight; three places of the halyard's foot tried, the clearest kept (`decisions.md`, "Not changed, said plainly"). Clearing it is another lead for the halyard: his word.
+- **From ahead of her beam** (after 12.01) her own sails stand before the flags: No. 269 less and less from screen 6.5, the pendants past the sails for 0.04 screens at 7.20 to 7.24, No. 16 with her masts out of the frame. The camera's way (A3 part 2), not judged by the check, not changed.
+- A flag comes over the rail by growing from its upper corner (A3 part 2's way, kept): 7 to 15 px of scroll, low at the rail.
+- The check's leaps are every fifth position in a scattered order on a held clock; a fast scroll by hand was not driven.
+
+**For the night's chain (the next session makes it):** a step a size, `node scripts/dev/expects-flags.mjs <out> 3.0 8.2 0.005` with `BASE`, `W`, `H`, `S` (0.01 at the three larger sizes: 11 to 12 minutes a size; 0.005 at 1280×720: 19 minutes); it exits 1 on a blink, a hidden flag, a frame that depends on the way, a short run or a page error.
+
+**Left in place:** `out/` holds the branch's public build `kGeU_Sp4_vVQbzL-RE7-Y` of `be18bbc` (the later commits are docs and sheets alone); the server on 4180 is stopped at the end. Git-ignored aids in `.claude/s95/` (`diag.mjs` and its records of the old build, `line2.mjs` and `rowtest.mjs` the screenshot's row, `clock2.mjs` the schedule, `strip.mjs`, `zoom.mjs`, `tel.mjs` the halyard's trial, `sheet.mjs`, `chain-a.ps1` the final chain and its records in `final/`).
+
+**Next, in order (his plan of 5 December 2026):** (1) he looks at beats 1 and 2 on the preview (11.42 to 12.10) and answers the report's questions and session 94's; (2) **a day:** his remarks (beat 4, the card's words, only what looks broken); the night's chain with a trial run (`expects-flags.mjs` at the four sizes a step of it; scene 3's `index` and `contrast` steps and scene 2's budget test at Boulogne in it); (3) **a night:** the chain and the merge into `main` by the brief's merge condition.
+
+PEND
 
 ## Session 94 (5 December 2026, evening): scene 4, stage A, A3 part 3: the fire, the end, the step at 300 m, the closing card's words, the stills
 

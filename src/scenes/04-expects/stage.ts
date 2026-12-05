@@ -146,6 +146,10 @@ export class ExpectsStage {
   private ships: ShipAt[] = [];
   private sunKey = Number.NaN;
   private readonly seaShips: SeaShip[] = [];
+  private readonly seaPool: SeaShip[] = [];
+  private readonly seaShadows: SeaShip["shadow"][] = [];
+  /** The sea's marks to be laid anew (the minute or the near maps changed). */
+  private marksDirty = true;
   private readonly eye = new Vector3();
   private lookNow = 0;
   // The far drawings: the set laid, the set asked for, and when.
@@ -343,6 +347,7 @@ export class ExpectsStage {
     }
     this.victory?.setMinute?.(minute);
     for (const layer of this.fire) layer.set(minute);
+    this.marksDirty = true;
   }
 
   /** Lays the camera on a view. */
@@ -386,34 +391,46 @@ export class ExpectsStage {
       n.motion.rotation.z = 0.006 * Math.sin(time * 0.43 + p * 1.7);
     }
     this.assignMaps();
-    this.layShips();
     this.drawFar();
     this.sky.update(time, this.camera);
-    sea.update(time, this.camera);
     for (const layer of this.fire) layer.update(time, this.camera);
     this.renderer.info.reset();
     this.castShadows();
+    // After the maps (the sea takes a copy of each one's matrix as they
+    // are laid), and before the sea's own frame (it culls the far ships'
+    // marks by the list).
+    this.layShips();
+    sea.update(time, this.camera);
     this.renderer.render(this.scene, this.camera);
   }
 
-  /** The near maps to the near ships nearest the eye (a function of the minute and the view). */
+  /**
+   * The near maps to the near ships nearest the eye (a function of the
+   * minute and the view); the sea's marks laid anew if they changed.
+   * Nothing is allocated.
+   */
   private assignMaps(): void {
     if (this.slots.length < 2) return;
     const e = this.eye;
-    const shown = this.near
-      .filter((n) => n.at)
-      .map((n) => ({
-        n,
-        d: Math.hypot((n.at as ShipAt).x - e.x, (n.at as ShipAt).z - e.z),
-      }))
-      .filter((x) => x.d < SHADOW_NEAR)
-      .sort((a, b) => a.d - b.d);
     for (let i = 1; i < this.slots.length; i++) {
-      const pick = shown[i - 1]?.n ?? null;
+      // The i-th nearest ship shown within SHADOW_NEAR of the eye.
+      let pick: NearShip | null = null;
+      let best = SHADOW_NEAR;
+      for (const n of this.near) {
+        if (!n.at) continue;
+        let taken = false;
+        for (let k = 1; k < i; k++) if (this.slotOf[k] === n) taken = true;
+        if (taken) continue;
+        const d = Math.hypot(n.at.x - e.x, n.at.z - e.z);
+        if (d < best) {
+          best = d;
+          pick = n;
+        }
+      }
+      if (this.slotOf[i] !== pick) this.marksDirty = true;
       this.slotOf[i] = pick;
-      const slot = this.slots[i];
       if (pick?.at) {
-        const c = slot.centre as [number, number, number];
+        const c = this.slots[i].centre as [number, number, number];
         c[0] = pick.at.x;
         c[1] = pick.truck * 0.45;
         c[2] = pick.at.z;
@@ -424,63 +441,82 @@ export class ExpectsStage {
         this.painting.setShadow(null, null, undefined, 2048, n.shadow);
   }
 
-  /** Every ship's marks on the water at the minute: hers, the near ones', the far ones'. */
+  /** A ship's marks on the water from the pool, the `k`-th of the frame. */
+  private seaShip(k: number): SeaShip {
+    let s = this.seaPool[k];
+    if (!s) {
+      s = { x: 0, z: 0, heading: 0, knots: 0, type: VICTORY_TYPE };
+      this.seaPool[k] = s;
+    }
+    return s;
+  }
+
+  /** A slot's map as the sea reads it (made once a slot). */
+  private seaShadow(i: number): SeaShip["shadow"] {
+    if (i < 0 || i >= this.slots.length) return null;
+    let m = this.seaShadows[i];
+    if (!m) {
+      const slot = this.slots[i];
+      m = {
+        depth: slot.target.depthTexture as DepthTexture,
+        matrix: slot.matrix,
+        texel: 1 / slot.size,
+      };
+      this.seaShadows[i] = m;
+    }
+    return m;
+  }
+
+  /**
+   * Every ship's marks on the water at the minute: hers, the near ones', the
+   * far ones'; laid when the minute or the near maps have changed, from a
+   * pool (nothing allocated once the pool is full).
+   */
   private layShips(): void {
     const sea = this.sea;
-    if (!sea) return;
+    if (!sea || !this.marksDirty) return;
+    this.marksDirty = false;
     const list = this.seaShips;
-    list.length = 0;
-    const mapOf = (n: NearShip | null): SeaShip["shadow"] => {
-      const i = this.slotOf.indexOf(n);
-      const slot = i >= 0 ? this.slots[i] : null;
-      return slot
-        ? {
-            depth: slot.target.depthTexture as DepthTexture,
-            matrix: slot.matrix,
-            texel: 1 / slot.size,
-          }
-        : null;
-    };
-    list.push({
-      x: 0,
-      z: 0,
-      heading: this.heading,
-      knots: this.knots,
-      type: VICTORY_TYPE,
-      near: true,
-      shadow: this.slots.length
-        ? {
-            depth: this.slots[0].target.depthTexture as DepthTexture,
-            matrix: this.slots[0].matrix,
-            texel: 1 / this.slots[0].size,
-          }
-        : null,
-    });
-    for (const n of this.near)
-      if (n.at)
-        list.push({
-          x: n.at.x,
-          z: n.at.z,
-          heading: n.at.heading,
-          knots: n.at.knots,
-          type: n.type,
-          near: true,
-          shadow: this.slots.length ? mapOf(n) : null,
-        });
-    for (const s of this.ships) {
-      if (this.near.some((n) => n.at && n.id === s.id)) continue;
-      if (s.range > FAR_REACH) continue;
-      const look = shipLook(s.id);
-      if (look)
-        list.push({
-          x: s.x,
-          z: s.z,
-          heading: s.heading,
-          knots: s.knots,
-          type: look.type,
-          near: false,
-        });
+    let k = 0;
+    const her = this.seaShip(k);
+    her.x = 0;
+    her.z = 0;
+    her.heading = this.heading;
+    her.knots = this.knots;
+    her.type = VICTORY_TYPE;
+    her.near = true;
+    her.shadow = this.seaShadow(0);
+    list[k++] = her;
+    for (const n of this.near) {
+      if (!n.at) continue;
+      const s = this.seaShip(k);
+      s.x = n.at.x;
+      s.z = n.at.z;
+      s.heading = n.at.heading;
+      s.knots = n.at.knots;
+      s.type = n.type;
+      s.near = true;
+      s.shadow = this.seaShadow(this.slotOf.indexOf(n));
+      list[k++] = s;
     }
+    for (const at of this.ships) {
+      if (at.range > FAR_REACH) continue;
+      let near = false;
+      for (const n of this.near) if (n.at && n.id === at.id) near = true;
+      if (near) continue;
+      const look = shipLook(at.id);
+      if (!look) continue;
+      const s = this.seaShip(k);
+      s.x = at.x;
+      s.z = at.z;
+      s.heading = at.heading;
+      s.knots = at.knots;
+      s.type = look.type;
+      s.near = false;
+      s.shadow = null;
+      list[k++] = s;
+    }
+    list.length = k;
     sea.setShips(list);
   }
 

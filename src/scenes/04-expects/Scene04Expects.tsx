@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { reportProgress } from "@/lib/debug";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
@@ -15,6 +15,8 @@ import {
 } from "./beats";
 import { type ExpectsCaption, expectsContent, hourText } from "./content";
 import type { ExpectsDirector } from "./director";
+import { ExpectsStills } from "./layers/ExpectsStills";
+import { EXPECTS_STILLS } from "./layers/stills";
 
 /**
  * Scene 4, "England expects" (docs/scene-04-brief.md; docs/decisions.md,
@@ -33,10 +35,27 @@ import type { ExpectsDirector } from "./director";
  *
  * The director and all it draws load as a chunk of their own as the reader
  * nears scene 3's end (`LOAD_AT`), and the stage is made a piece at a time
- * (`stage.ts`, `prepare`). With reduced motion, on the fallback and where
- * the chart can't run, the scene shows nothing yet (its stills are stage
- * B's, B3); where scene 3 can't start and scene 2's pin ends with its own
- * story, the wrapper takes no room.
+ * (`stage.ts`, `prepare`).
+ *
+ * Where the painting can't run, the scene is its stills (A3 part 3;
+ * `layers/ExpectsStills.tsx`): its stills' mode (`data-mode` "stills" on
+ * the section) keeps the wrapper's room and runs the scene's own text by
+ * the scroll exactly as over the painting, over the stills crossfading by
+ * the same scroll, the chapter marker's scrim at full strength
+ * (globals.css). It comes on
+ * - without WebGL, or wherever scene 2 has gone to its stills before this
+ *   scene's stage was begun (`roadHandoff.stills`): nothing of the director
+ *   is loaded;
+ * - where the stage fails to start;
+ * - where this scene's own context is lost, at once and for good (no
+ *   frozen frame while a restore is awaited; the stage's render targets
+ *   and its drawings are not made again).
+ * A stage already begun keeps its own context when scene 2's chart loses
+ * its own (it draws over nothing of the chart after the join). With
+ * reduced motion and on the fallback the effect does nothing: the scene is
+ * its stills stacked with their captions (`Scene04.tsx`). Where scene 3
+ * can't start and scene 2's pin ends with its own story, the wrapper takes
+ * no room.
  */
 
 /** Scene 3's screen from which this scene's chunk is loaded and its stage made. */
@@ -94,6 +113,11 @@ export function Scene04Expects() {
   const wrapper = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // The stills' mode: the crossfade mounted (its images loaded) only then.
+  const [stillsShown, setStillsShown] = useState(false);
+  // The scene's screens as scrubbed, for the stills' crossfade.
+  const screensNow = useRef(0);
+  const readScreens = useRef(() => screensNow.current).current;
 
   useGSAP(
     () => {
@@ -126,6 +150,7 @@ export function Scene04Expects() {
             let q = drive.q;
             if (st && Math.abs(q - st.progress) < 2e-6) q = st.progress;
             screens = q * EXPECTS_LENGTH;
+            screensNow.current = screens;
           };
           const driver = gsap.timeline({
             defaults: { ease: "none" },
@@ -304,19 +329,44 @@ export function Scene04Expects() {
               };
               check();
             });
+          // The stills' mode (see the head of this file): the stage let go,
+          // the crossfade mounted under the scene's own text, which runs on.
+          let stills = false;
+          const toStills = () => {
+            if (stills) return;
+            stills = true;
+            el.dataset.mode = "stills";
+            canvas.style.opacity = "0";
+            const d = director;
+            director = null;
+            try {
+              d?.dispose();
+            } catch {
+              // A lost context's renderer may throw on the way out: let it go.
+            }
+            setStillsShown(true);
+          };
+          // This scene's own context lost (a GPU reset, the browser's
+          // limit): its stills at once, for good.
+          const onLost = (event: Event) => {
+            event.preventDefault();
+            toStills();
+          };
+          canvas.addEventListener("webglcontextlost", onLost);
           const load = async () => {
             loading = true;
             try {
               await idle(400);
               const { ExpectsDirector } = await import("./director");
-              if (disposed) return;
+              if (disposed || stills) return;
               await settled();
+              if (disposed || stills) return;
               const d = new ExpectsDirector(canvas);
               director = d;
               size();
               await d.prepare(settled);
             } catch (err) {
-              if (!disposed) {
+              if (!disposed && !stills) {
                 failed = true;
                 console.error(err);
               }
@@ -327,20 +377,19 @@ export function Scene04Expects() {
           const st = () => driver.scrollTrigger;
           const tick = (time: number) => {
             // Where scene 3 can't start, scene 2's pin ends with its own
-            // story; where the chart can't run (scene 2 at its stills) or
-            // this scene's stage failed to start: this scene's wrapper takes
-            // no room then, and the closing card follows scene 3 as it did
-            // (its stills are stage B's).
-            if (
-              (roadHandoff.tail === 0 || roadHandoff.stills || failed) &&
-              outer.style.display === "block"
-            ) {
+            // story: this scene's wrapper takes no room then, and the closing
+            // card follows scene 2 as it did.
+            if (roadHandoff.tail === 0 && outer.style.display === "block") {
               lay(false);
               canvas.style.opacity = "0";
               ScrollTrigger.refresh();
               return;
             }
             if (outer.style.display !== "block") return;
+            // Its stills where its stage failed, or where scene 2 went to its
+            // stills before this scene's stage was begun (no WebGL).
+            if (!stills && (failed || (roadHandoff.stills && !loading)))
+              toStills();
             const trigger = st();
             if (!trigger) return;
             const y = window.scrollY;
@@ -349,7 +398,8 @@ export function Scene04Expects() {
             lastY = y;
             const near =
               roadHandoff.screens > LOAD_AT || y > trigger.start - 2 * vh;
-            if (!loading && near && roadHandoff.tail > 0) void load();
+            if (!loading && !stills && near && roadHandoff.tail > 0)
+              void load();
             tl.time(screens);
             const minute = expectsClock(screens);
             const step = Math.round((11 * 60 + 40 + minute) / 5);
@@ -397,7 +447,22 @@ export function Scene04Expects() {
               loaded: !!director,
               drawing: director?.stage.drawing ?? false,
               opacity: Number(canvas.style.opacity || 0),
+              mode: stills ? "stills" : "stage",
             }),
+            // The stills and the screens they are rendered at
+            // (tests/e2e/stills.spec.ts, "one still per beat of scene 4").
+            stills: () =>
+              EXPECTS_STILLS.map(({ id, at, captions }) => ({
+                id,
+                at,
+                captions: captions.map((c) => ({
+                  id: c,
+                  whole: [EXPECTS_CAPTIONS[c][1], EXPECTS_CAPTIONS[c][2]] as [
+                    number,
+                    number,
+                  ],
+                })),
+              })),
             scrollFor: (s: number) =>
               (st()?.start ?? 0) + s * window.innerHeight,
             hold: (t: number | null) => {
@@ -411,7 +476,7 @@ export function Scene04Expects() {
             stats: () => director?.stage.stats() ?? null,
             view: (s: number) => director?.viewAt(s) ?? null,
             load: () => {
-              if (!loading) void load();
+              if (!loading && !stills) void load();
             },
           };
 
@@ -419,10 +484,14 @@ export function Scene04Expects() {
             disposed = true;
             gsap.ticker.remove(tick);
             window.removeEventListener("resize", size);
+            canvas.removeEventListener("webglcontextlost", onLost);
             director?.dispose();
             director = null;
             tl.kill();
             if (theirs) theirs.style.opacity = "";
+            delete el.dataset.mode;
+            stills = false;
+            setStillsShown(false);
             lay(false);
             delete window.__expects;
           };
@@ -453,6 +522,10 @@ export function Scene04Expects() {
             ref={canvasRef}
             className="absolute inset-0 block h-full w-full opacity-0"
           />
+          {/* Its stills where the painting can't run (layers/ExpectsStills.tsx). */}
+          {stillsShown ? (
+            <ExpectsStills variant="crossfade" screens={readScreens} />
+          ) : null}
         </div>
         <div data-layer="text" className="pointer-events-none absolute inset-0">
           {/* Under the card, as scene 2's (layers/RoadText.tsx). */}
@@ -536,7 +609,15 @@ declare global {
         loaded: boolean;
         drawing: boolean;
         opacity: number;
+        /** "stills": the scene over its stills (no WebGL, its stage failed or its context lost). */
+        mode: "stage" | "stills";
       };
+      /** The stills, the screens they are rendered at, and their captions with the screens where each stands whole. */
+      stills: () => {
+        id: string;
+        at: number;
+        captions: { id: string; whole: [number, number] }[];
+      }[];
       scrollFor: (screens: number) => number;
       hold: (time: number | null) => void;
       boxes: () => {

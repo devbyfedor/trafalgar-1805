@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { type BrowserType, expect, type Page, test } from "@playwright/test";
 import { open, scrollToY } from "./helpers";
 
 /**
@@ -120,10 +120,89 @@ test("without WebGL the scene is its stills, with Boulogne's view from the sea t
 /**
  * Must match FLEETS_LENGTH in src/scenes/handoff.ts: scene 2's pin's tail,
  * scene 3's screens and scene 4's join after them (A3 part 1). Without
- * WebGL scene 4 takes no room, and scene 3's last still stands through the
- * join.
+ * WebGL scene 3's last still stands through the join, under scene 4's
+ * stage, which shows its own stills after it (A3 part 3).
  */
 const FLEETS_TAIL = 19.6;
+
+/**
+ * Scene 4's room past the tail, screens: its wrapper's height (EXPECTS_LENGTH
+ * and one, Scene04Expects.tsx) less what is pulled up over the tail (its
+ * join, EXPECTS_JOIN in src/scenes/handoff.ts, and one).
+ */
+const expectsRoom = async (page: Page) =>
+  (await page
+    .locator("[data-scene-wrapper=expects]")
+    .evaluate((el) => el.getBoundingClientRect().height / innerHeight)) -
+  (1.6 + 1);
+
+/** Scene 4's screens: to `screens` by its own map, the scrub settled. */
+async function toExpects(page: Page, screens: number): Promise<void> {
+  const y = await page.evaluate(
+    (s) => Math.round(window.__expects?.scrollFor(s) ?? Number.NaN),
+    screens,
+  );
+  expect(Number.isFinite(y)).toBe(true);
+  await scrollToY(page, y);
+  // The scrub takes 0.6 s.
+  await page.waitForTimeout(1400);
+}
+
+/** To the page's end, where the closing card stands. */
+async function toPageEnd(page: Page): Promise<void> {
+  await scrollToY(
+    page,
+    await page.evaluate(
+      () => document.documentElement.scrollHeight - window.innerHeight,
+    ),
+  );
+  await page.waitForTimeout(1400);
+}
+
+/** What scene 4 shows now over its stills: each still's opacity, each caption's, its text's. */
+function expectsReadout(page: Page) {
+  return page.evaluate(() => {
+    const op = (el: Element | null) =>
+      el ? Number(getComputedStyle(el).opacity) : Number.NaN;
+    const stills: Record<string, number> = {};
+    for (const img of document.querySelectorAll(
+      "#expects [data-expects-stills=crossfade] [data-still]",
+    ))
+      stills[img.getAttribute("data-still") ?? ""] = op(img);
+    const captions: Record<string, number> = {};
+    for (const p of document.querySelectorAll("#expects [data-caption]"))
+      captions[p.getAttribute("data-caption") ?? ""] = op(p);
+    const section = document.querySelector("#expects");
+    return {
+      mode: section?.getAttribute("data-mode") ?? null,
+      top: section?.getBoundingClientRect().top ?? Number.NaN,
+      wrapper:
+        document.querySelector<HTMLElement>("[data-scene-wrapper=expects]")
+          ?.style.display ?? "",
+      canvas: op(section?.querySelector("canvas") ?? null),
+      state: window.__expects?.state() ?? null,
+      stills,
+      captions,
+      card: op(document.querySelector("#expects [data-el=card]")),
+      chapter: op(document.querySelector("#expects [data-el=chapter-box]")),
+      chapterScrim: op(
+        document.querySelector("#expects [data-el=scrim-chapter]"),
+      ),
+      approach: op(
+        document.querySelector(
+          "#road [data-fleets-stills=crossfade] [data-still=approach]",
+        ),
+      ),
+      date: document
+        .querySelector("#expects [data-el=dateline]")
+        ?.textContent?.trim(),
+    };
+  });
+}
+
+/** The still shown whole under the others' crossfade: the lowest shown (the one under any coming in). */
+const under = (stills: Record<string, number>) =>
+  Object.entries(stills).find(([, v]) => v > 0) ?? null;
 
 /** What scene 3 shows now over its stills: each still's opacity, its text's. */
 function fleetsReadout(page: Page) {
@@ -169,7 +248,7 @@ function fleetsReadout(page: Page) {
   });
 }
 
-test("without WebGL scene 3 is its stills under its own text, and the closing card follows its end", async ({
+test("without WebGL scene 3 is its stills under its own text, and scene 4 follows its end", async ({
   page,
 }) => {
   // Stage A's review, 2.1, had the pin end with scene 2's story where the
@@ -193,14 +272,17 @@ test("without WebGL scene 3 is its stills under its own text, and the closing ca
   const fleets = page.locator("#fleets");
   const card = page.getByRole("heading", { name: "To be continued" });
   // The page runs on through scene 3's screens after scene 2's story, then
-  // the card and the credits.
+  // scene 4's (its stage over its own stills, A3 part 3), then the card and
+  // the credits.
   const { end, max } = await page.evaluate(() => ({
     end: window.__roadScroll?.scrollFor(1) ?? Number.NaN,
     max: document.documentElement.scrollHeight - window.innerHeight,
   }));
   expect(Number.isFinite(end)).toBe(true);
-  expect((max - end) / vh).toBeGreaterThan(FLEETS_TAIL);
-  expect((max - end) / vh).toBeLessThan(FLEETS_TAIL + 1.5);
+  const room = await expectsRoom(page);
+  expect(room).toBeGreaterThan(12);
+  expect((max - end) / vh).toBeGreaterThan(FLEETS_TAIL + room);
+  expect((max - end) / vh).toBeLessThan(FLEETS_TAIL + room + 1.5);
   const toScreens = async (screens: number) => {
     await scrollToY(page, end + screens * vh);
     // The scrub takes 0.6 s.
@@ -281,14 +363,116 @@ test("without WebGL scene 3 is its stills under its own text, and the closing ca
   await expect(page.locator("#fleets [data-caption=british]")).toBeVisible();
   await expect(page.locator("#fleets [data-el=index-word]")).toBeVisible();
 
-  // A screen and a bit past the tail's end (scene 3's, and scene 4's join,
-  // where scene 4 takes no room without WebGL): the stage scrolls away into
-  // the card, the approach's still the last seen.
+  // A screen and a bit past the tail's end (scene 3's, and scene 4's join):
+  // scene 2's stage scrolls away under scene 4's, which shows its own
+  // stills (A3 part 3; the next test); the card comes after scene 4.
   await toScreens(FLEETS_TAIL + 1.2);
   expect((await road.boundingBox())?.y ?? 0).toBeLessThan(-10);
-  await expect(card).toBeInViewport();
+  await expect(page.locator("#expects")).toBeInViewport();
+  await expect(card).not.toBeInViewport();
   r = await fleetsReadout(page);
   expect(r.stills.approach).toBe(1);
+  await toPageEnd(page);
+  await expect(card).toBeInViewport();
+  expect(errors).toEqual([]);
+});
+
+test("without WebGL scene 4 is its stills under its own text, and the closing card follows its end", async ({
+  page,
+}) => {
+  // The owner's order of 5 December 2026 (A3 part 3), item 6: one still a
+  // beat with its caption; without WebGL the scene shows them. Scene 4's
+  // stage keeps its room, its text runs by its scroll as over the
+  // painting, its stills crossfade under it (layers/ExpectsStills.tsx), and
+  // nothing of its director is loaded.
+  test.setTimeout(180_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await open(page, "/");
+  await expect(page.locator("#expects[data-mode=stills]")).toBeAttached({
+    timeout: 30_000,
+  });
+  const stills = await page.evaluate(() => window.__expects?.stills() ?? []);
+  expect(stills.map((s) => s.id)).toEqual([
+    "expects",
+    "firstGun",
+    "sovereign",
+    "underFire",
+    "stern",
+  ]);
+  // Its captions, by still (the stills' module: one still a beat).
+  const captionsOf: Record<string, string[]> = {
+    expects: ["expects", "confides"],
+    firstGun: ["firstGun"],
+    sovereign: ["sovereign"],
+    underFire: ["underFire", "rigging", "quarterdeck"],
+    stern: ["stern"],
+  };
+
+  // Scene 3's last frame, held: its still alone, nothing of scene 4's yet.
+  await toExpects(page, 0.2);
+  let r = await expectsReadout(page);
+  expect(r.mode).toBe("stills");
+  expect(r.approach).toBe(1);
+  expect(Object.values(r.stills).every((v) => v === 0)).toBe(true);
+
+  // Each still at its screen: whole, alone, under one of its captions, the
+  // date line with the hour, the chapter marker on its scrim at full
+  // strength; the stage stuck at the window's top; no director.
+  for (const { id, at } of stills) {
+    await toExpects(page, at);
+    r = await expectsReadout(page);
+    const where = `${id} at screen ${at.toFixed(2)}`;
+    expect(r.wrapper, where).toBe("block");
+    expect(r.top, where).toBeCloseTo(0, 0);
+    expect(r.stills[id], where).toBe(1);
+    expect(
+      Object.entries(r.stills).filter(([s, v]) => s !== id && v > 0),
+      where,
+    ).toEqual([]);
+    const shown = Object.entries(r.captions).filter(([, v]) => v > 0);
+    expect(shown.length, where).toBe(1);
+    expect(captionsOf[id], where).toContain(shown[0][0]);
+    expect(shown[0][1], where).toBe(1);
+    expect(r.card, where).toBe(1);
+    expect(r.chapter, where).toBe(1);
+    expect(r.chapterScrim, where).toBe(1);
+    expect(r.canvas, where).toBe(0);
+    expect(r.state?.loaded, where).toBe(false);
+    expect(r.date, where).toMatch(
+      /^21 October 1805, (\d{1,2}\.\d\d [ap]\.m\.|noon)$/,
+    );
+    const loaded = await page
+      .locator(`#expects [data-expects-stills=crossfade] [data-still=${id}]`)
+      .evaluate((el) => (el as HTMLImageElement).naturalWidth);
+    expect(loaded, where).toBeGreaterThan(0);
+  }
+
+  // Every caption, where it stands whole, over its own still, whole and
+  // alone (a still's later captions too: beat 1's and beat 4's).
+  for (const { id, captions } of stills)
+    for (const caption of captions) {
+      const at = (caption.whole[0] + caption.whole[1]) / 2;
+      await toExpects(page, at);
+      r = await expectsReadout(page);
+      const where = `${caption.id} at screen ${at.toFixed(2)}`;
+      expect(captionsOf[id], where).toContain(caption.id);
+      expect(r.captions[caption.id], where).toBe(1);
+      expect(r.stills[id], where).toBe(1);
+      expect(
+        Object.entries(r.stills).filter(([s, v]) => s !== id && v > 0),
+        where,
+      ).toEqual([]);
+    }
+
+  // The end: the closing card after scene 4, the end's still the last seen.
+  await toExpects(page, 15);
+  r = await expectsReadout(page);
+  expect(r.stills.stern).toBe(1);
+  await toPageEnd(page);
+  await expect(
+    page.getByRole("heading", { name: "To be continued" }),
+  ).toBeInViewport();
   expect(errors).toEqual([]);
 });
 
@@ -534,8 +718,11 @@ for (const point of [
           .evaluate((el) => Number(getComputedStyle(el).opacity)),
       ).toBe(1);
       await indexAndCard(page, { id: "neptune-fr", name: "Neptune" });
-      // On to the closing card.
+      // On through scene 4 (its stage begun before the loss keeps its own
+      // context: the test below) to the closing card.
       await toFleets(page, FLEETS_TAIL + 1.2);
+      await expect(page.locator("#expects")).toBeInViewport();
+      await toPageEnd(page);
       await expect(
         page.getByRole("heading", { name: "To be continued" }),
       ).toBeInViewport();
@@ -544,6 +731,165 @@ for (const point of [
       await browser.close();
     }
   });
+
+/** A browser with WebGL of its own (this file's runs without it), the home page with scene 4's stage made. */
+async function withScene4(
+  playwright: { chromium: BrowserType },
+  baseURL: string | undefined,
+  run: (page: Page, errors: string[]) => Promise<void>,
+): Promise<void> {
+  const browser = await playwright.chromium.launch({
+    channel: "chromium",
+    args: [],
+  });
+  try {
+    const context = await browser.newContext({
+      baseURL,
+      viewport: { width: 1280, height: 720 },
+      deviceScaleFactor: 1.5,
+    });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await open(page, "/?quality=0");
+    await page.waitForFunction(
+      () =>
+        window.__road?.ready === true &&
+        window.__fleets?.ready === true &&
+        !!window.__expects,
+      null,
+      { timeout: 120_000 },
+    );
+    await page.evaluate(() => window.__expects?.load());
+    await expect
+      .poll(() => page.evaluate(() => !!window.__expects?.stats()), {
+        timeout: 120_000,
+      })
+      .toBe(true);
+    await run(page, errors);
+  } finally {
+    await browser.close();
+  }
+}
+
+test("scene 4's own context lost in the middle of the scene: its stills take over, the page goes on", async ({
+  playwright,
+  baseURL,
+}) => {
+  // The owner's order of 5 December 2026 (A3 part 3), item 6: a lost WebGL
+  // context in the middle of scene 4, the page does not break, the stills
+  // take over, as in scene 3. Lost through scene 4's own canvas in beat 2
+  // and not given back: its stills at once, the scroll where it was, the
+  // wrapper's room kept, the captions running on by the scroll.
+  test.setTimeout(240_000);
+  await withScene4(playwright, baseURL, async (page, errors) => {
+    await toExpects(page, 7.0);
+    await expect
+      .poll(() => page.evaluate(() => window.__expects?.state().opacity))
+      .toBe(1);
+    const y = await page.evaluate(() => window.scrollY);
+    const lost = await page.evaluate(() => {
+      const lose = document
+        .querySelector<HTMLCanvasElement>("#expects canvas")
+        ?.getContext("webgl2")
+        ?.getExtension("WEBGL_lose_context");
+      if (!lose) return false;
+      lose.loseContext();
+      return true;
+    });
+    expect(lost).toBe(true);
+    await expect(page.locator("#expects[data-mode=stills]")).toBeAttached({
+      timeout: 5_000,
+    });
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(y, 0);
+    let r = await expectsReadout(page);
+    expect(r.wrapper).toBe("block");
+    expect(r.top).toBeCloseTo(0, 0);
+    expect(r.canvas).toBe(0);
+    expect(r.state?.loaded).toBe(false);
+    expect(r.state?.mode).toBe("stills");
+    // The still under the crossfade whole: no ground shows through.
+    expect(under(r.stills)?.[1]).toBe(1);
+    expect(r.card).toBe(1);
+    expect(r.chapterScrim).toBe(1);
+    // On by the scroll: beat 4's still under its caption.
+    const stills = await page.evaluate(() => window.__expects?.stills() ?? []);
+    const fire = stills.find((s) => s.id === "underFire");
+    expect(fire).toBeTruthy();
+    await toExpects(page, fire?.at ?? 12);
+    r = await expectsReadout(page);
+    expect(r.stills.underFire).toBe(1);
+    expect(Object.entries(r.captions).filter(([, v]) => v === 1).length).toBe(
+      1,
+    );
+    await expect
+      .poll(() =>
+        page
+          .locator(
+            "#expects [data-expects-stills=crossfade] [data-still=underFire]",
+          )
+          .evaluate((el) => (el as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    await toPageEnd(page);
+    await expect(
+      page.getByRole("heading", { name: "To be continued" }),
+    ).toBeInViewport();
+    expect(errors).toEqual([]);
+  });
+});
+
+test("the chart's context lost while the reader is in scene 4: scene 4 keeps its room and its painting", async ({
+  playwright,
+  baseURL,
+}) => {
+  // Scene 2's chart, lost for good (its own wait of 4 s), sends scene 2 and
+  // scene 3 to their stills; scene 4's stage, begun before, has a context
+  // of its own and draws over nothing of the chart after the join: it goes
+  // on, and its wrapper keeps its room (it collapsed, A3 part 2).
+  test.setTimeout(240_000);
+  await withScene4(playwright, baseURL, async (page, errors) => {
+    await toExpects(page, 4.2);
+    await expect
+      .poll(() => page.evaluate(() => window.__expects?.state().opacity))
+      .toBe(1);
+    const y = await page.evaluate(() => window.scrollY);
+    const lost = await page.evaluate(() => {
+      const lose = document
+        .querySelector<HTMLCanvasElement>("#road [data-layer=chart] canvas")
+        ?.getContext("webgl2")
+        ?.getExtension("WEBGL_lose_context");
+      if (!lose) return false;
+      lose.loseContext();
+      return true;
+    });
+    expect(lost).toBe(true);
+    await expect(page.locator("#fleets[data-mode=stills]")).toBeAttached({
+      timeout: 20_000,
+    });
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(y, 0);
+    let r = await expectsReadout(page);
+    expect(r.wrapper).toBe("block");
+    expect(r.mode).toBeNull();
+    expect(r.state?.mode).toBe("stage");
+    expect(r.canvas).toBe(1);
+    expect(r.top).toBeCloseTo(0, 0);
+    await toExpects(page, 8.0);
+    r = await expectsReadout(page);
+    expect(r.state?.mode).toBe("stage");
+    expect(r.canvas).toBe(1);
+    expect(
+      await page.evaluate(() => window.__expects?.stats()?.calls),
+    ).toBeGreaterThan(3);
+    await toPageEnd(page);
+    await expect(
+      page.getByRole("heading", { name: "To be continued" }),
+    ).toBeInViewport();
+    expect(errors).toEqual([]);
+  });
+});
 
 test.describe("on a wide screen", () => {
   test.use({ viewport: { width: 1720, height: 720 }, deviceScaleFactor: 2 });

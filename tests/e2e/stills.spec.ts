@@ -316,6 +316,137 @@ test("renders one still per beat of scene 3", async ({ page }) => {
 });
 
 /**
+ * Scene 4's stills (04-expects/layers/ExpectsStills.tsx), one a beat with a
+ * caption (04-expects/layers/stills.ts, EXPECTS_STILLS: each one's screen of
+ * the scene's scroll is read from the page, `__expects.stills()`, so a
+ * retiming of the beats carries them), from the scene itself on the home
+ * page at 1920×1080, written as WebP to public/stills/scene-04/. As scene
+ * 3's: every HTML text hidden (scenes 2, 3 and 4's text layers and all in
+ * them), the scene's painting alone; the idle clock held (`__expects.hold`)
+ * so the swell, the ships' heave and the flags stand; each frame come to
+ * twice, as a reader scrolls it, from two places, and the two takes equal
+ * to the pixel (one position of the scroll, one frame: A3 part 1). Not part
+ * of `npm run check`.
+ */
+const EXPECTS_OUT = path.join(process.cwd(), "public", "stills", "scene-04");
+/** The idle clock's seconds the stills are drawn at. */
+const EXPECTS_HELD = 2;
+
+/** Scene 4 scrolled to `screens` at once (the page's own smooth scroll told to jump). */
+async function expectsTo(page: Page, screens: number): Promise<void> {
+  await page.evaluate((s) => {
+    const e = window.__expects;
+    if (!e) return;
+    const y = Math.round(e.scrollFor(s));
+    if (window.__lenis)
+      window.__lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
+  }, screens);
+}
+
+/** Scene 4 brought to `to` screens from `from`, forward as a reader scrolls. */
+async function expectsWalk(
+  page: Page,
+  from: number,
+  to: number,
+): Promise<void> {
+  const steps = Math.max(1, Math.ceil(Math.abs(to - from) / WALK_STEP));
+  for (let k = 1; k <= steps; k++) {
+    await expectsTo(page, from + ((to - from) * k) / steps);
+    await page.waitForTimeout(WALK_MS);
+  }
+}
+
+/** The scrub come to rest at `screens` and no far drawing in the making, for ten checks running. */
+async function expectsSettled(page: Page, screens: number): Promise<void> {
+  // The scrub takes 0.6 s.
+  await page.waitForTimeout(1400);
+  let calm = 0;
+  for (let k = 0; k < 600 && calm < 10; k++) {
+    await page.waitForTimeout(60);
+    const s = await page.evaluate(() => {
+      const st = window.__expects?.state();
+      return st
+        ? { drawing: st.drawing, screens: st.screens }
+        : { drawing: true, screens: Number.NaN };
+    });
+    calm = !s.drawing && Math.abs(s.screens - screens) < 1e-3 ? calm + 1 : 0;
+  }
+  expect(calm, `scene 4 at rest at ${screens}`).toBe(10);
+  await page.waitForTimeout(400);
+}
+
+test("renders one still per beat of scene 4", async ({ page }) => {
+  test.setTimeout(900_000);
+  mkdirSync(EXPECTS_OUT, { recursive: true });
+  await open(page, "/?quality=0");
+  await page.waitForFunction(
+    () =>
+      window.__road?.ready &&
+      window.__road.baked &&
+      window.__fleets?.ready &&
+      !!window.__expects,
+    null,
+    { timeout: 240_000 },
+  );
+  // (An element with a visibility of its own stands through a hidden
+  // layer: the layers and all in them.)
+  await page.addStyleTag({
+    content: [
+      "#road [data-layer=text]",
+      "#road [data-layer=sea]",
+      "#fleets [data-layer=text]",
+      "#fleets [data-layer=text] *",
+      "#expects [data-layer=text]",
+      "#expects [data-layer=text] *",
+    ]
+      .join(", ")
+      .concat(" { visibility: hidden !important; }"),
+  });
+  // Scene 4's stage made (its director loaded and prepared), the idle clock
+  // held.
+  await page.evaluate((t) => {
+    window.__expects?.hold(t);
+    window.__expects?.load();
+  }, EXPECTS_HELD);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => ({
+          made: !!window.__expects?.stats(),
+          failed: window.__expects?.failed ?? true,
+        })),
+      { timeout: 180_000 },
+    )
+    .toEqual({ made: true, failed: false });
+  const stills = await page.evaluate(() => window.__expects?.stills() ?? []);
+  expect(stills.length).toBe(5);
+  let at = 0;
+  await expectsTo(page, 0);
+  for (const { id, at: screens } of stills) {
+    await expectsWalk(page, at, screens);
+    await expectsSettled(page, screens);
+    const first = await page.locator("#expects").screenshot({ type: "png" });
+    await expectsWalk(page, screens - RETAKE_BACK, screens);
+    await expectsSettled(page, screens);
+    const second = await page.locator("#expects").screenshot({ type: "png" });
+    const changed = await differ(first, second);
+    const st = await page.evaluate(() => window.__expects?.state());
+    console.log(
+      `scene 4, ${id} at ${screens.toFixed(3)} (minute ${st?.minute.toFixed(2)}, mode ${st?.mode}): the two takes differ in ${changed} pixels`,
+    );
+    expect(st?.mode).toBe("stage");
+    expect(changed).toBe(0);
+    await sharp(first).toFile(test.info().outputPath(`${id}.png`));
+    await sharp(first)
+      .webp({ quality: 80, effort: 6, smartSubsample: true })
+      .toFile(path.join(EXPECTS_OUT, `${id}.webp`));
+    at = screens;
+  }
+  await page.evaluate(() => window.__expects?.hold(null));
+});
+
+/**
  * Boulogne's view from the sea (RoadStills.tsx, SEA_STILL): the painting
  * of "Boulogne from the sea" alone on its lab page (/lab/sea/), the camera
  * where the interlude's hold has it at SEA_T and the idle motion (the

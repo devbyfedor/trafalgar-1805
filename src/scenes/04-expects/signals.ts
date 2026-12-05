@@ -37,9 +37,9 @@ import {
  * (`stage.ts`); this layer rides on her, in her ship space.
  */
 
-/** A hoist runs up in this many minutes (some seven seconds) and is hauled down in this many. */
-const RISE = 0.12;
-const FALL = 0.08;
+/** A hoist runs up in this many minutes (twelve seconds) and is hauled down in this many (six): some 50 and 25 px of scroll at 1280x720, so the run up reads as one. */
+const RISE = 0.2;
+const FALL = 0.1;
 /** A flag is drawn only above this far short of the halyard's end at the rail, m (behind the hammock nettings below it). */
 const CLEAR = 1.6;
 

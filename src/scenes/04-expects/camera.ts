@@ -145,7 +145,7 @@ function sceneKeys(): Key[] {
     quarterLow(3.6, { b: 138, d: 150, h: 5, look: 338, vfov: 44, hz: 0.67 }),
     quarterLow(4.2, { b: 136, d: 112, h: 4.5, look: 329, vfov: 48, hz: 0.68 }),
     quarterLow(5.3, { b: 136, d: 108, h: 4.5, look: 329, vfov: 48, hz: 0.68 }),
-    quarterLow(6.1, { b: 136, d: 135, h: 5, look: 340, vfov: 44, hz: 0.66 }),
+    quarterLow(6.15, { b: 136, d: 120, h: 4.5, look: 330, vfov: 48, hz: 0.68 }),
     // Beat 2: forward along her starboard side and round her bow (ahead of
     // her, looking back at her: No. 269 at her main), to her larboard bow,
     // turned to the south-east for the first gun, her head sails at the

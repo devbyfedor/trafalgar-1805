@@ -419,10 +419,10 @@ describe("scene 4 on the site", async () => {
         prevUp = up;
         prevShown = shown;
       }
-      // A ten-thousandth of a minute: the hoist runs at most 1.5 / 0.08 of
+      // A ten-thousandth of a minute: the hoist runs at most 1.5 / 0.1 of
       // its way a minute (the smoothstep's steepest, the haul down), so a
       // step moves it under a five-hundredth of its way and a flag's part
-      // drawn over the rail by less than half of its hoist's fraction.
+      // drawn over the rail by less than a twentieth.
       assert.ok(mostUp < 0.002, `${s.hoist.flags.join(" ")}: ${mostUp}`);
       assert.ok(mostShown < 0.05, `${s.hoist.flags.join(" ")}: ${mostShown}`);
       const mid = Number.isFinite(s.down) ? (s.up + s.down) / 2 : s.up + 1;

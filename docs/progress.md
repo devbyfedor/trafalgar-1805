@@ -14,10 +14,10 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 **Stage B is not done:** all of it and all polish in `backlog.md`, "Scene 4, the second version". **The rule:** only what the viewer will notice or what looks broken; variants for his choice only where the work cannot go on without it.
 
 **Steps:**
-- [ ] 1. The plan, his answers, the captions (docs; `content.ts`).
-- [ ] 2. The signals of beats 1 and 2 by their minutes.
-- [ ] 3. The first gun and the allied colours in beat 2.
-- [ ] 4. The checks.
+- [x] 1. The plan, his answers, the captions (`4bc558dc`: `decisions.md`, "Scene 4, stage A: A3 part 2"; the brief's log; `backlog.md`, "Scene 4, the second version"; `content.ts`, his words for captions 1, 2, 3, 5 to 8). **All eight fit four lines at the four sizes: none shortened** (`expects-check.mjs fit`).
+- [x] 2. The signals by their minutes (`14aec227`): `signals.ts` (each hoist of `SIGNAL_PLAN` laid once at its masthead by A2's code, a mesh a flag, run up from the rail at its minute, hauled down at its end; No. 16 from 12.07 to the end); her sea boats by the minute (`boats.ts`: in the davits to 12.05, then towed); beat 1 close on her quarter (110 m, a 48° lens: a flag some 18 by 27 px at 1280×720), the hoists over 2.1 screens; 15.0 screens in all.
+- [x] 3. The first gun and the colours (`14aec227`): beat 2 round her bow to her larboard bow, a 13° lens to the south-east on the Santa Ana and the Fougueux, her head sails at the right edge; the first broadside at 7.7 (12.05).
+- [ ] 4. The checks. Tools added: the text against the ships' silhouettes (`6876d67a`); no jerk, by unit tests and `scripts/dev/expects-steps.mjs` (`6d042596`).
 - [ ] 5. Commit, this file, the report; stop.
 
 ## Session 92 (5 December 2026, early morning): scene 4, stage A, A3 part 1: scene 4 on the site, roughed in

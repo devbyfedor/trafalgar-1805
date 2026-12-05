@@ -125,6 +125,17 @@ test("without WebGL the scene is its stills, with Boulogne's view from the sea t
  */
 const FLEETS_TAIL = 19.6;
 
+/**
+ * Scene 4's room past the tail, screens: its wrapper's height (EXPECTS_LENGTH
+ * and one, Scene04Expects.tsx) less what is pulled up over the tail (its
+ * join, EXPECTS_JOIN in src/scenes/handoff.ts, and one).
+ */
+const expectsRoom = async (page: Page) =>
+  (await page
+    .locator("[data-scene-wrapper=expects]")
+    .evaluate((el) => el.getBoundingClientRect().height / innerHeight)) -
+  (1.6 + 1);
+
 /** Scene 4's screens: to `screens` by its own map, the scrub settled. */
 async function toExpects(page: Page, screens: number): Promise<void> {
   const y = await page.evaluate(
@@ -261,14 +272,17 @@ test("without WebGL scene 3 is its stills under its own text, and scene 4 follow
   const fleets = page.locator("#fleets");
   const card = page.getByRole("heading", { name: "To be continued" });
   // The page runs on through scene 3's screens after scene 2's story, then
-  // the card and the credits.
+  // scene 4's (its stage over its own stills, A3 part 3), then the card and
+  // the credits.
   const { end, max } = await page.evaluate(() => ({
     end: window.__roadScroll?.scrollFor(1) ?? Number.NaN,
     max: document.documentElement.scrollHeight - window.innerHeight,
   }));
   expect(Number.isFinite(end)).toBe(true);
-  expect((max - end) / vh).toBeGreaterThan(FLEETS_TAIL);
-  expect((max - end) / vh).toBeLessThan(FLEETS_TAIL + 1.5);
+  const room = await expectsRoom(page);
+  expect(room).toBeGreaterThan(12);
+  expect((max - end) / vh).toBeGreaterThan(FLEETS_TAIL + room);
+  expect((max - end) / vh).toBeLessThan(FLEETS_TAIL + room + 1.5);
   const toScreens = async (screens: number) => {
     await scrollToY(page, end + screens * vh);
     // The scrub takes 0.6 s.

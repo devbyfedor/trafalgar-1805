@@ -12,7 +12,7 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 - [x] 3. Beat 6: A2's end frame from 15.55, held; 12.55 at 15.8; the card after it (looked at).
 - [x] 4. The step at 300 m (helper B, `s94-step`, merged as `1c5e4242`; its copy and branch removed): each near ship changes where she is out of the frame, at the window's aspect (`decisions.md`, "A near ship's change at 300 m"); 0 px at each change at the four sizes.
 - [x] 5. The closing card's words, a draft (`3e757e1a`): "The end of part two"; "Her bow is under the Bucentaure's stern." "Her first broadside comes next."
-- [ ] 6. Scene 4's stills (helper A, `s94-stills`, in `.claude/worktrees/s94-stills`; brief `.claude/s94/a-stills.md`); the final stills rendered by the lead after the merge.
+- [x] 6. Scene 4's stills (helper A, `s94-stills`, merged as `b1944fc4`; its copy and branch removed; `decisions.md`, "Scene 4's stills"); a fix of the crossfade's window on the retimed beats (`1cf7e541`); the final stills rendered by the lead (step 7).
 - [ ] 7. The checks.
 - [ ] 8. Commit, this file, the report.
 

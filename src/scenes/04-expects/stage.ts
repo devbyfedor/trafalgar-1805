@@ -9,7 +9,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { shipLook } from "@/scenes/03-fleets/look/catalog";
-import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
+import type { V3 } from "@/scenes/03-fleets/look/math";
 import type { LookType } from "@/scenes/03-fleets/look/types";
 import { VictoryBoats } from "./boats";
 import {
@@ -33,8 +33,16 @@ import { NoonSea, type SeaShip } from "./look/sea/NoonSea";
 import { NoonSky } from "./look/sea/NoonSky";
 import { type BuiltShip, buildShip, buildVictory } from "./look/ship";
 import { bearingDir, shipYaw } from "./look/space";
-import { isBuilt, NEAR_RANGE, type ShadowSlot, shadowSlot } from "./look/stage";
+import { NEAR_RANGE, type ShadowSlot, shadowSlot } from "./look/stage";
 import { VICTORY_TYPE, victoryStateAt } from "./look/victory";
+import {
+  formOf,
+  layView,
+  type NearSpan,
+  type NearSwap,
+  nearSpans,
+  wantsMap,
+} from "./nearSwap";
 import { VictorySignals } from "./signals";
 
 /**
@@ -45,7 +53,9 @@ import { VictorySignals } from "./signals";
  * is made for one frame at one minute, this one is made once and set every
  * frame: the Victory at the world's origin, turned to her head at the
  * minute; the ships that come within `NEAR_RANGE` of her at any minute of
- * the scene built once as geometry and shown while they are within it;
+ * the scene built once as geometry and shown from a screen where they are
+ * out of the frame, at or before they come within it (`nearSwap.ts`, A3
+ * part 3), a drawing before it;
  * every other ship a worker's drawing for the eye, moved on the water by
  * her way between two drawings; the sea's marks, the sun, the smoke, the
  * shot's splashes and her damage at the minute. One position of the scroll,
@@ -57,14 +67,14 @@ import { VictorySignals } from "./signals";
  * (`signals.ts`, `boats.ts`, A3 part 2; the second jack's minute and her
  * larboard lids wait for the second version, `backlog.md`); a near ship is
  * built once, in her state
- * at the middle of her time near; she changes from a drawing to geometry
- * in one frame where she crosses `NEAR_RANGE`; the far drawings follow the
+ * at the middle of her time near (until A3 part 3 she changed from a
+ * drawing to geometry in one frame where she crossed `NEAR_RANGE`, in the
+ * frame for the Héros); the far drawings follow the
  * eye a second or so behind on a moving camera. Nothing here is timed.
  */
 
-/** The cast shadows' near maps: at most this many ships besides the Victory, within this range of the eye, m. */
+/** The cast shadows' near maps: at most this many ships besides the Victory (`nearSwap.ts`, `wantsMap`: within its SHADOW_NEAR of the eye, or in the frame). */
 const NEAR_MAPS = 2;
-const SHADOW_NEAR = 260;
 /** The far ships drawn at all: within this range of the eye, m. */
 const FAR_REACH = 11000;
 /** The far drawings are made this many times larger than shown. */
@@ -98,8 +108,14 @@ interface NearShip {
   phase: number;
   shadow: ShadowUniforms;
   truck: number;
-  /** Where she is at the minute shown (null: not near then). */
+  /** Her waterline's length and her trucks' height (`nearSwap.ts`, `inFrame`). */
+  form: { length: number; truck: number };
+  /** Where she is at the minute shown. */
+  now: ShipAt | null;
+  /** Where she is at the minute shown if she is geometry at the screen shown (null: a drawing, or not in the chronology). */
   at: ShipAt | null;
+  /** The screens where she is geometry (`nearSwap.ts`); null until the director sets them: by her range then. */
+  swap: NearSwap | null;
 }
 
 interface FarLaid {
@@ -132,6 +148,8 @@ export class ExpectsStage {
   private readonly motion = new Group();
   private truck = 60;
   private readonly near: NearShip[] = [];
+  /** Their spans of time near her (`nearSwap.ts`). */
+  private readonly built: NearSpan[] = [];
   private readonly fire: FireLayer[] = [];
   private boards: DrawnBoards | null = null;
   private painter: DrawnPainter | null = null;
@@ -145,8 +163,9 @@ export class ExpectsStage {
   /** Made whole by `prepare`. */
   ready = false;
 
-  // The minute shown and what was set for it.
+  // The minute and the screen shown and what was set for them.
   private minute = Number.NaN;
+  private screens = Number.NaN;
   private heading = 0;
   private knots = 1.5;
   private ships: ShipAt[] = [];
@@ -232,20 +251,14 @@ export class ExpectsStage {
 
     // The ships that come within NEAR_RANGE of her at any minute, each
     // built once in her state at the middle of her time near.
-    const window = new Map<string, [number, number]>();
-    for (let m = 0; m <= LAST_MINUTE; m += 0.5)
-      for (const s of shipsAt(m))
-        if (s.range < NEAR_RANGE && isBuilt(s.id)) {
-          const w = window.get(s.id);
-          if (w) w[1] = m;
-          else window.set(s.id, [m, m]);
-        }
-    for (const [id, [from, to]] of window) {
+    for (const span of nearSpans()) {
+      const { id, from, to } = span;
       const m = (from + to) / 2;
       const at = shipsAt(m).find((s) => s.id === id);
       const look = shipLook(id);
       const state = at ? nearStateAt(at, m) : null;
       if (!at || !look || !state) continue;
+      this.built.push(span);
       const built = buildShip(painting, look.type, state, anisotropy, {
         detail: "full",
         atlas: look.side === "allied" ? 512 : 1024,
@@ -270,13 +283,16 @@ export class ExpectsStage {
         phase: h / 997,
         shadow,
         truck: Math.max(...look.type.spec.rig.masts.map((x) => x.truckY)),
+        form: formOf(look.type),
+        now: null,
         at: null,
+        swap: null,
       });
       await step();
     }
 
     // The sun's maps: the Victory's (the painting's own uniforms, which the
-    // sea reads too) and NEAR_MAPS for the near ships nearest the eye.
+    // sea reads too) and NEAR_MAPS for the near ships that ask for one.
     if (this.depth === 2) {
       const pass = painting.depthPass();
       pass.polygonOffset = true;
@@ -354,15 +370,9 @@ export class ExpectsStage {
       });
     }
     this.ships = shipsAt(minute);
-    for (const n of this.near) {
-      const at = this.ships.find((s) => s.id === n.id) ?? null;
-      n.at = at && at.range < NEAR_RANGE ? at : null;
-      n.yaw.visible = !!n.at;
-      if (n.at) {
-        n.yaw.position.set(n.at.x, 0, n.at.z);
-        n.yaw.rotation.y = shipYaw(n.at.heading);
-      }
-    }
+    for (const n of this.near)
+      n.now = this.ships.find((s) => s.id === n.id) ?? null;
+    this.layNear();
     this.victory?.setMinute?.(minute);
     this.signals?.setMinute(minute);
     this.boats?.setMinute(minute);
@@ -370,25 +380,92 @@ export class ExpectsStage {
     this.marksDirty = true;
   }
 
+  /**
+   * The screen of the scroll shown (after `setMinute`): which near ships
+   * are geometry now (`nearSwap.ts`).
+   */
+  setScreen(screens: number): void {
+    if (screens === this.screens) return;
+    this.screens = screens;
+    this.layNear();
+  }
+
+  /**
+   * The screens where each near ship is geometry, for the window's aspect
+   * (the director's, from the scene's camera and clock: `nearSwap.ts`).
+   */
+  setSwaps(swaps: readonly NearSwap[]): void {
+    for (const n of this.near)
+      n.swap = swaps.find((s) => s.id === n.id) ?? null;
+    // The far drawings asked anew: which near ships a set must hold follows
+    // the swaps (a window's width changed alone keeps the grid's cell).
+    this.farFor[0] = Number.NaN;
+    this.layNear();
+  }
+
+  /** For the checks (`scripts/dev/expects-swap.mjs`): one near ship shown as geometry or as her drawing whatever the screen, to see what her change would look like here; null: none. */
+  private probe: { id: string; geometry: boolean } | null = null;
+
+  /** For the checks: sets the probe (above) and lays the near ships anew. */
+  probeNear(id: string | null, geometry = true): void {
+    this.probe = id ? { id, geometry } : null;
+    this.layNear();
+  }
+
+  /** The near ships' spans of time near her, as built (for the director's `nearSwaps`). */
+  get spans(): readonly NearSpan[] {
+    return this.built;
+  }
+
+  /**
+   * Each near ship shown as geometry, or left to her drawing, at the minute
+   * and the screen shown: geometry within her swap's screens (by her range
+   * until the director has set them). The sea's marks laid anew on a change.
+   */
+  private layNear(): void {
+    const s = this.screens;
+    const probe = this.probe;
+    for (const n of this.near) {
+      const now = n.now;
+      const geometry =
+        !!now &&
+        (probe?.id === n.id
+          ? probe.geometry
+          : n.swap
+            ? s >= n.swap.fromScreen && s <= n.swap.toScreen
+            : now.range < NEAR_RANGE);
+      const at = geometry ? now : null;
+      if (at !== n.at) this.marksDirty = true;
+      n.at = at;
+      n.yaw.visible = !!at;
+      if (at) {
+        n.yaw.position.set(at.x, 0, at.z);
+        n.yaw.rotation.y = shipYaw(at.heading);
+      }
+    }
+  }
+
+  /**
+   * Whether a near ship is a drawing at some frame whose minute rounds to
+   * `minute` (a far drawings' set is asked for the grid's whole minute: a
+   * set without her where she is still a drawing would leave her out of
+   * sight). By her range at that minute until the swaps are set.
+   */
+  private drawnNear(id: string, at: ShipAt, minute: number): boolean {
+    const n = this.near.find((x) => x.id === id);
+    if (!n) return true;
+    const w = n.swap;
+    if (!w) return at.range >= NEAR_RANGE;
+    const half = FAR_MINUTE / 2 + 1e-9;
+    return (
+      (w.fromScreen > 0 && minute <= w.fromMinute + half) ||
+      (Number.isFinite(w.toScreen) && minute >= w.toMinute - half)
+    );
+  }
+
   /** Lays the camera on a view. */
   setView(v: StageView): void {
-    const c = this.camera;
-    c.fov = v.vfov;
-    c.aspect = this.width / this.height;
-    c.position.set(v.eye[0], v.eye[1], v.eye[2]);
-    const d = bearingDir(v.look);
-    const p = v.pitch * RAD;
-    c.up.set(0, 1, 0);
-    c.lookAt(
-      v.eye[0] + d[0] * Math.cos(p),
-      v.eye[1] + Math.sin(p),
-      v.eye[2] + d[2] * Math.cos(p),
-    );
-    c.updateProjectionMatrix();
-    // The rising front: the frame shifted, the camera kept as it is.
-    c.projectionMatrix.elements[9] += (v.horizon - 0.5) * 2;
-    c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
-    c.updateMatrixWorld(true);
+    layView(this.camera, v, this.width / this.height);
     this.eye.set(v.eye[0], v.eye[1], v.eye[2]);
     this.lookNow = v.look;
   }
@@ -443,36 +520,32 @@ export class ExpectsStage {
   hideShips = false;
 
   /**
-   * The near maps to the near ships nearest the eye (a function of the
-   * minute and the view); the sea's marks laid anew if they changed.
-   * Nothing is allocated.
+   * The near maps to the near ships shown as geometry that ask for one
+   * (`nearSwap.ts`, `wantsMap`: within SHADOW_NEAR of the eye, or in the
+   * frame), in the order of their time near (`this.near`'s: the Téméraire,
+   * then the allied ships as they come within 300 m), so that no ship gains
+   * or loses her shadows while she shows (A3 part 3; till then the maps
+   * went to the nearest the eye, and changed hands between two ships in the
+   * frame). A function of the minute, the screen and the view; the sea's
+   * marks laid anew if they changed. Nothing is allocated.
    */
   private assignMaps(): void {
     if (this.slots.length < 2) return;
-    const e = this.eye;
-    for (let i = 1; i < this.slots.length; i++) {
-      // The i-th nearest ship shown within SHADOW_NEAR of the eye.
-      let pick: NearShip | null = null;
-      let best = SHADOW_NEAR;
-      for (const n of this.near) {
-        if (!n.at) continue;
-        let taken = false;
-        for (let k = 1; k < i; k++) if (this.slotOf[k] === n) taken = true;
-        if (taken) continue;
-        const d = Math.hypot(n.at.x - e.x, n.at.z - e.z);
-        if (d < best) {
-          best = d;
-          pick = n;
-        }
-      }
-      if (this.slotOf[i] !== pick) this.marksDirty = true;
-      this.slotOf[i] = pick;
-      if (pick?.at) {
-        const c = this.slots[i].centre as [number, number, number];
-        c[0] = pick.at.x;
-        c[1] = pick.truck * 0.45;
-        c[2] = pick.at.z;
-      }
+    let k = 1;
+    for (const n of this.near) {
+      if (k >= this.slots.length) break;
+      if (!n.at || !wantsMap(this.camera, this.eye, n.at, n.form)) continue;
+      if (this.slotOf[k] !== n) this.marksDirty = true;
+      this.slotOf[k] = n;
+      const c = this.slots[k].centre as [number, number, number];
+      c[0] = n.at.x;
+      c[1] = n.truck * 0.45;
+      c[2] = n.at.z;
+      k++;
+    }
+    for (; k < this.slots.length; k++) {
+      if (this.slotOf[k] !== null) this.marksDirty = true;
+      this.slotOf[k] = null;
     }
     for (const n of this.near)
       if (!this.slotOf.includes(n))
@@ -680,8 +753,9 @@ export class ExpectsStage {
       sunElevation: Math.round(sun.elevation * 10) / 10,
     };
     const ships = shipsAt(minute).filter((s) => {
-      if (s.range < NEAR_RANGE && this.near.some((n) => n.id === s.id))
-        return false;
+      // A near ship that is geometry at every frame of the grid's minute
+      // needs no drawing (one that is a drawing at any frame of it does).
+      if (!this.drawnNear(s.id, s, minute)) return false;
       if (!shipLook(s.id)) return false;
       const dx = s.x - eye[0];
       const dz = s.z - eye[2];
@@ -825,6 +899,10 @@ export class ExpectsStage {
     near: string[];
     far: number;
     minute: number;
+    /** Each near ship's screens as geometry (`nearSwap.ts`; Infinity written as null by JSON). */
+    swaps: { id: string; from: number; to: number; seenThrough: boolean }[];
+    /** The near ships holding the near shadow maps, in the slots' order. */
+    maps: (string | null)[];
   } {
     const info = this.renderer.info.render;
     return {
@@ -833,6 +911,13 @@ export class ExpectsStage {
       near: this.near.filter((n) => n.at).map((n) => n.id),
       far: this.farLaid.length,
       minute: this.minute,
+      swaps: this.near.map((n) => ({
+        id: n.id,
+        from: n.swap?.fromScreen ?? Number.NaN,
+        to: n.swap?.toScreen ?? Number.NaN,
+        seenThrough: n.swap?.seenThrough ?? false,
+      })),
+      maps: this.slotOf.slice(1).map((n) => n?.id ?? null),
     };
   }
 

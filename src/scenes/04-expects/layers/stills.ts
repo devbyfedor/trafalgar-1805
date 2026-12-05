@@ -104,9 +104,12 @@ export function stillWindow(i: number): readonly [number, number] {
   const still = EXPECTS_STILLS[i];
   const out = EXPECTS_CAPTIONS[before.captions[before.captions.length - 1]][3];
   const into = EXPECTS_CAPTIONS[still.captions[0]][0];
+  // A gap no wider than the crossfade is the crossfade itself, its ends
+  // the captions' own screens (not their middle plus and minus half the
+  // gap, which may land a rounding past the caption's first screen).
+  if (into - out <= 2 * STILLS_FADE) return [out, Math.max(out, into)];
   const centre = (out + into) / 2;
-  const half = Math.max(0, Math.min(STILLS_FADE, (into - out) / 2));
-  return [centre - half, centre + half];
+  return [centre - STILLS_FADE, centre + STILLS_FADE];
 }
 
 /**

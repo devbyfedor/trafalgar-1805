@@ -4421,3 +4421,92 @@ From the labs build `n33e_Mzr0BwY09imXIrAO` of `fcaa30d`, at the four sizes, the
 - **One position, one frame** (after the report's steps, with the time left; the labs build `3MtS3kGEyaLbeNh-EKwxn` of `f59da72`, `served.mjs` OK; `.claude/s88/fire-strip.mjs`, the lab's hook moving the fire's minute, the ships held): her gun's billow from 12.43.00 in steps of 10 s for two minutes, in a and in b, and the end's wall in b from 12.53 in steps of 15 s; each strip smooth (the billow up over her deck within ten seconds, hanging, drawing out; a fresh broadside's bank by the gap grows in seconds), and each ends back at its first minute with the same frame, pixel for pixel. In that hook the ships stand at the strip's first minute while the smoke goes on, so the wall's place in the end strip is not the end frame's; the end frame itself is `end-1255-low`.
 - **Tried and not taken:** a wider grey band under a risen billow (its nearer roll from 0.3 of its depth instead of 0.16), to make it read less as a small cloud: the change was hardly seen and, if anything, brought it nearer a cloud's base; reverted, nothing committed.
 - **The public build again** after the strips and the trial, of `4a1b9f6` (`RaCe3T8S3P39ORhgSQM5_`, the same source as `f59da72`): the same against `main`'s, 83 byte for byte, 12 but for the id, none different; no `lab` folder.
+
+## Scene 4, stage A: A2 part 3, the quarterdeck close, in two treatments (session 91, 5 December 2026, night)
+
+**The owner's order** (one complete message; it ends "Конец сообщения"): he looked at part 2d. This session is A2 part 3 alone: the quarterdeck close-up by the brief, in at least two treatments that differ genuinely (by the way the people are drawn or by the frame, not by a shade), switched by a lab parameter; its rough cost; frames at the four sizes and one sheet; the checks; the brief's status set to "Stage A — the look complete, awaiting owner review". Nothing merged, nothing pushed. A limit of four and a half hours; no stop and no answers within it.
+
+### The owner's answers to session 90's questions
+
+1. **Variant b of the smoke stays.** Through its thin places the hulls and the sails show, and that is what tells smoke from cloud. Variant a is out of the code (`look/fire/Smoke.ts`, `smokePlan.ts`, the lab's `?smoke=a`); `?smoke=none` stays for comparison. The a frames and the a-b sheet are out of `docs/screenshots/scene-04/`; the b frames are the main ones in `look/` (the history keeps a: `622d3fa6`). Proof that b did not change: the 34 saved frames at 1280×720 against new takes from the final labs build, pixel for pixel: compared 34, differing 0.
+2. **Risen billows still read as small clouds:** yes. The chief sign is the flat bottom of hanging masses and tiers torn from the side. Not now: `backlog.md`, "Scene 4, stage B, B1: the smoke's finish and the end frame's cost".
+3. **If the end frame goes over 11 ms in the stage's night,** the first step is to simplify the small billows of the far masses. In the same backlog section.
+
+### The minute: 12.47, held at 12.47.03
+
+His leaning and the chronology's best minute for a deck seen close. Beatty has a shot strike the fore-brace bitts on the quarterdeck and pass between Nelson and Hardy, a splinter bruising Hardy's foot and tearing the buckle from his shoe; they stop and look at each other. Everything the order asks for is true at once at that minute: the wheel lost four spokes at 12.42 and still steers; the marines were dispersed from the poop after the shot of 12.44; she cannot fire back yet, so the guns' crews wait. The frame is held two and a half seconds past 12.47 and the shot is set half a second before that (`BITTS_SHOT` in `look/deck/plan.ts`), so the splinters are in the air and the two men have just stopped.
+
+Everything on the deck is a pure function of the fleet minute: the same address gives the same frame, and going back restores it. `at=12.46.58` shows them walking, the bitts whole; `at=12.41` the wheel whole and the marines still in two ranks on the poop.
+
+### The two treatments
+
+- **Treatment 1: `frame=deck&people=built`.** Close: the eye a little above the starboard hammock nettings, among the main shrouds, looking aft and across (ship space: the eye at 21.5, 12.0, 4.8; a vertical field of 40°). Nelson and Hardy stand about a third of the frame high, right of the middle; the wheel, the binnacle and the poop's rail on the left. **The people are built forms** lit by the scene's own painting: the stepped sun tone and the crisp shadows fall on them as on the ship, and they throw true shadows on the planks.
+- **Treatment 2: `frame=deck-wide&people=flat`.** The whole quarterdeck from the wheel to the struck bitts and the ladderway (the eye at 23.17, 12.6, 4.0; 52°): the men are smaller, a scene of a deck more than of two men. **The people are flat painted shapes**, cut-outs turned to the eye, each form in two flat tones laid by hand (the shade's edge runs down a limb in one line), as a figure in a painted illustration.
+
+They differ by both things the order names, the way of drawing people and the frame. `people` and `frame` are independent, so the two crosses can be seen too (`frame=deck&people=flat`, `frame=deck-wide&people=built`), and `people=none` shows the deck alone.
+
+### The eye
+
+Outside the ship's side, a little above the starboard hammock nettings, never down on the deck. It stands just within the plane of the main shrouds, whose lanyards and ratlines cross the upper right of the frame as a foreground. Two things followed:
+- **A stroke that passed behind the eye was drawn as a dark bar across the frame** (the line shader divided by a depth near zero). The stroke is now cut at the eye's plane (`look/paint.ts`, `LINE_VERT`). No earlier frame has an eye among rigging: the 34 saved frames are unchanged.
+- **The men along the bulwark the eye looks down from are left out** (the starboard guns' crews and marines within a few metres of it): only the crown of a hat or an arm crossed the frame's edge on a wide screen. The guns themselves stay.
+
+### The deck (the research's places; Turner's drawing for places alone, nothing drawn from it)
+
+`look/deck/plan.ts` holds the plan from her hull's own levels; `furniture.ts` builds it (a helper's piece): a clear walk amidships; the double wheel under the poop's forward edge; a binnacle before it; the poop's breast rail and a ladder at each side; the cabin ladderway's coaming; the fore-brace bitts; 12-pounders on their carriages at the open ports, with breechings and tackles; pin rails, coils, shot garlands and fire buckets by the period's practice. All of it stands only in the deck's frames (`ShipState.deck`), so every other frame is as it was.
+
+Liberties and doubts:
+- The wheel is plain varnished wood. Its after wheel's top is tucked inside the poop's overhang: the hull's levels give the poop only 1.68 m over the quarterdeck, and the wheel stands 1.82 m. The forward stanchion is capped over the barrel and does not reach the beam.
+- The ladders' feet stand 0.8 m forward of the overhang, not the research's 1.3 m: the aftmost gun is there. The binnacle's centre is 1.15 m off the middle line, not 0.95 m: the walk keeps its clear 1.6 m.
+- The hull's outer ports are a little lower than these guns stand. The ladderway's ladder is drawn as lit treads on a dark face (the deck's mesh is not cut). The mast's bitts stand 0.26 m from the fore-brace bitts.
+- No guns on the poop. The sails are above both frames: the fire on the sails is in the other frames (`fire-1241-holes-bow` and its neighbours), not here.
+
+### The fire, shown by what it breaks
+
+- **The wheel:** four spokes carried away and a quarter of the rim gone from 12.42; the rest whole; the helmsmen still at it.
+- **The bitts:** the larboard fore-brace bitts struck at 12.47: the forward post broken off half a metre up, the cross-piece split.
+- **The splinters** (`look/deck/splinters.ts`): 84 thin pieces of fresh oak thrown aft along the shot's way, low over the walk, between the two men; each one's place a function of the seconds since the shot (its own speed, the fall, tumbling; lying where it lands). The long pieces are thrown low and are down within half a second: a long one level in the air and end on to the eye read as a staff stood on the deck.
+- **The hammocks:** four lashed rolls knocked from the larboard nettings, under them between two guns. **A licence:** the sources do not time it; here from 12.40.
+- **No blood, no dead, no wounded.** The seamen nearest the bitts duck, turned from them.
+- **The buckle itself is not drawn:** at this distance it is a pixel, and a glint is forbidden.
+
+### The people (`look/deck/figure.ts`, `people.ts`)
+
+Our own figures: one jointed figure with a dress and a pose, built in code; no model, photo or picture stands behind it. People in a scene, not portraits: **no face is drawn** (a nose for the profile, the brow in the shade of the hat's brim); a man is known by his height, his dress and his place.
+
+- **Nelson:** a worn undress coat with the four stars on the left breast as a lozenge, two epaulettes, a white waistcoat and breeches, a cocked hat with the green shade, grey hair in a queue, the right sleeve empty and looped to the coat's front.
+- **Hardy:** a captain's coat with two epaulettes, white breeches, black gaiters; taller and broader.
+- **The heights, checked against the sources and recorded** (`history-notes.md`, "The quarterdeck", "The men's heights"): Nelson about 5 ft 5½ in (the estimates run from 5 ft 4 in to 5 ft 7 in), drawn 1.67 m. Hardy was tall, and no source gives a figure; the "6 ft 4 in" one meets has no source and is not used; drawn 1.83 m, an estimate of about six feet. The master 1.80 m; seamen and marines 1.60 to 1.74 m; the midshipman 1.56 m.
+- **Where they stand: a choice.** They walk forward side by side, Nelson on the larboard hand, and the shot comes aft through the larboard bitts between them. The sources give the walk and the shot, not who was on which side nor which bitts.
+- **Others:** four helmsmen at the double wheel; a quartermaster by the binnacle; the master (Atkinson) with his hands behind his back; the officer of the watch at the poop's breast rail; a midshipman; the larboard guns' crews (three a gun: standing, crouched, one with a staff); the marines dispersed, four along the bulwarks and five on the poop with their captain (before 12.44, two ranks of seven on the poop); the signal lieutenant (Pasco) and two of his people on the poop.
+
+### The frame's cost, rough, not counted
+
+On this machine's Intel Arc, 1280×720 at 1.5, 120 frames, the labs build `awWlOU_9j1fbnOl397aC-` of `078e386` (`served.mjs` OK on 4180), GPU median and 95th percentile against 11 ms:
+- treatment 1 (close, built): **9.61 and 11.30 ms**, the median under, the 95th percentile a third of a millisecond over;
+- treatment 2 (wide, flat): **8.66 and 9.29 ms**, under;
+- the crosses: close flat 9.12 and 9.93; wide built 9.22 and 10.28;
+- the same quarter of an hour: the end frame 8.81 and 10.53; the side frame at 12.40, 5.72 and 6.69. The main thread 0.5 to 0.9 ms.
+
+The first rough take stood at 13.6 and 16.0 ms (close, built) and 12.3 and 13.5 (wide, flat). Found by elimination runs, two mends, both only in the deck's frames:
+- **The sun's map:** one map of 2048 laid about the quarterdeck and the poop alone (28 m, 1.4 cm a texel) in place of 4096 over the whole ship and a second map.
+- **The order of drawing:** the sea and the sky are drawn after the ship, where she leaves them seen; they were painted whole under her, and she fills these frames.
+
+The same order might save time in every frame a ship fills (the end frame). It is not done outside the deck's frames, so the earlier frames stay equal to the pixel: `backlog.md`.
+
+### One thing mended outside the deck
+
+`look/fire/splashPlan.ts` keeps every splash clear of each frame's eye on the water. The two new frames' eyes stand aboard her, and they moved two splashes at 12.42 and 12.50 (found by the saved frames: two of them changed). The plan now passes over a frame whose eye is aboard a ship; the 34 frames are equal again. The smoke, the splashes and the holes are otherwise untouched.
+
+### The helper
+
+One fresh agent on Opus, in a hand-made working copy (`.claude/worktrees/s91-deck`), in its own file (`look/deck/furniture.ts`) behind seams committed first; merged twice by true merges (`6f708bf8`, `00cd3b2c`) without conflict; the copy removed (the `node_modules` junction first), the branch deleted, no process or port of it left; one working tree. The figures, the people, the splinters, the frames, the cost and the checks are the lead's.
+
+### Said plainly
+
+- **Neither treatment reaches scene 1's level in its people.** The deck and its furniture stand near it: the planks, the wheel, the guns, the rail and the shadows are of one hand with the ship. The people are simpler than the ship they stand on.
+- **Treatment 1 (close, built)** shows the men large, and that is where they are weakest: round limbs, a blank face, the stance of a lay figure. Nelson and Hardy are known by their dress, not by their bearing. Of the two it is the further from scene 1.
+- **Treatment 2 (wide, flat)** is the nearer: the men are small, the flat two-tone shapes sit in the painting as drawn figures, and the deck carries the frame. Seen large (the cross `frame=deck&people=flat`) the flat figures show their angular patches too.
+- The moment itself is quiet to the eye: two men stopped, splinters low over the planks, the nearest seamen ducking. Without a caption a viewer may not read a shot in it.
+- If the owner judges that neither will do, the quarterdeck goes to scene 6 or to the second version, as his order says; the deck's furniture and plan would serve there as they are.
+- **Not verified:** 60 fps on the owner's laptop (every figure here is rough, by his order); the frames in motion (they are stills of one minute; the camera does not move in the lab); the figures at 3440×1440 on a real wide screen (looked at as files).

@@ -49,7 +49,7 @@ const SPLINTER = "#ecc98c";
 /** The guns' breechings and tackles: hemp, tarred a little. */
 const ROPE = "#b49c72";
 /** The hall under the poop and the ladderway's opening: a painter's flat dark. */
-const HALL = "#141110";
+const HALL = "#261e1a";
 const UNDER = "#2a211b";
 const CARRIAGE = "#6b4532";
 const TRUCK = "#55372a";

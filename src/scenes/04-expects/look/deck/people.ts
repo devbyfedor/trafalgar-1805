@@ -199,8 +199,8 @@ const STEER: Pose = {
   lean: 6,
   legL: [14, 10],
   legR: [-12, 4],
-  armL: [52, 16, 38],
-  armR: [58, 14, 34],
+  armL: [44, 8, 64, 22],
+  armR: [50, 8, 58, 18],
 };
 /** Crouched by a gun, a hand on a knee. */
 const CROUCH: Pose = {

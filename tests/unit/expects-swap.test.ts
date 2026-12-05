@@ -34,8 +34,10 @@ interface Bundle {
   spans: () => Span[];
   swaps: (spans: Span[], aspect: number) => Swap[];
   screenOf: (minute: number) => number;
-  /** Whether she shows in the frame at screen `s` for `aspect` (the search's own test). */
-  seen: (id: string, s: number, aspect: number) => boolean;
+  /** Whether she shows in the frame at screen `s` for `aspect` (the search's own test, its margin unless given). */
+  seen: (id: string, s: number, aspect: number, margin?: number) => boolean;
+  /** The near shadow maps' changes of holder with a ship in the frame itself, by the stage's rule, every `step` screens. */
+  mapChanges: (aspect: number, step: number) => string[];
   run: number;
 }
 
@@ -45,23 +47,57 @@ async function load(): Promise<Bundle> {
     import { expectsClock } from "@/scenes/04-expects/beats";
     import { chartView, ExpectsCamera } from "@/scenes/04-expects/camera";
     import { shipsAt, victoryAt } from "@/scenes/04-expects/look/chrono";
-    import { inFrame, layView, nearSpans, nearSwaps, RUN, screenOf } from "@/scenes/04-expects/nearSwap";
+    import { formOf, inFrame, layView, nearSpans, nearSwaps, RUN, screenOf, wantsMap } from "@/scenes/04-expects/nearSwap";
+    import { EXPECTS_LENGTH } from "@/scenes/04-expects/beats";
     const camera = new ExpectsCamera(chartView());
     const lens = new PerspectiveCamera(40, 16 / 9, 2, 60000);
     const view = { eye: [0, 0, 0], look: 0, pitch: 0, vfov: 40, horizon: 0.5 };
     const spans = nearSpans();
-    const seen = (id, s, aspect) => {
+    const lay = (s, aspect) => {
       const m = expectsClock(s);
       camera.viewAt(s, victoryAt(m).heading, view, aspect);
       layView(lens, view, aspect);
-      const at = shipsAt(m).find((x) => x.id === id);
+      return shipsAt(m);
+    };
+    const seen = (id, s, aspect, margin) => {
+      const at = lay(s, aspect).find((x) => x.id === id);
       const span = spans.find((x) => x.id === id);
-      return !!at && !!span && inFrame(lens, at, span.type);
+      return !!at && !!span && inFrame(lens, at, formOf(span.type), margin);
+    };
+    // The near maps' holders by the stage's rule (stage.ts, assignMaps): the
+    // geometry ships that ask, in the order of their time near, two at most;
+    // each change of a holder with the ships in it that stand in the frame
+    // itself (no margin).
+    const mapChanges = (aspect, step) => {
+      const swaps = nearSwaps(spans, camera, aspect);
+      const out = [];
+      let last = null;
+      for (let s = 0; s <= EXPECTS_LENGTH + 1e-9; s += step) {
+        const ships = lay(s, aspect);
+        const eye = { x: view.eye[0], z: view.eye[2] };
+        const picks = [];
+        for (const span of spans) {
+          if (picks.length === 2) break;
+          const w = swaps.find((x) => x.id === span.id);
+          if (!w || s < w.fromScreen || s > w.toScreen) continue;
+          const at = ships.find((x) => x.id === span.id);
+          if (at && wantsMap(lens, eye, at, formOf(span.type))) picks.push(span.id);
+        }
+        const before = last ?? picks;
+        const changed = [...new Set([...picks, ...before])].filter((id) => picks.includes(id) !== before.includes(id));
+        for (const id of changed) {
+          const at = ships.find((x) => x.id === id);
+          const span = spans.find((x) => x.id === id);
+          if (at && span && inFrame(lens, at, formOf(span.type), 0)) out.push(id + " at " + s.toFixed(3));
+        }
+        last = picks;
+      }
+      return out;
     };
     export const bundle = {
       spans: () => spans,
       swaps: (list, aspect) => nearSwaps(list, camera, aspect),
-      screenOf, seen, run: RUN,
+      screenOf, seen, mapChanges, run: RUN,
     };
   `;
   const out = await build({
@@ -124,6 +160,11 @@ describe("scene 4: the near ships' change from a drawing to geometry", async () 
             `${w.id} in the frame at ${s.toFixed(3)} (her change at ${w.fromScreen.toFixed(3)})`,
           );
       }
+    });
+
+  for (const [name, aspect] of ASPECTS)
+    test(`no ship gains or loses a near shadow map in the frame at ${name}`, () => {
+      assert.deepEqual(b.mapChanges(aspect, 0.005), []);
     });
 
   test("the same changes every time (one position, one frame)", () => {

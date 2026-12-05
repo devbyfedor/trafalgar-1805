@@ -35,7 +35,14 @@ import { type BuiltShip, buildShip, buildVictory } from "./look/ship";
 import { bearingDir, shipYaw } from "./look/space";
 import { NEAR_RANGE, type ShadowSlot, shadowSlot } from "./look/stage";
 import { VICTORY_TYPE, victoryStateAt } from "./look/victory";
-import { layView, type NearSpan, type NearSwap, nearSpans } from "./nearSwap";
+import {
+  formOf,
+  layView,
+  type NearSpan,
+  type NearSwap,
+  nearSpans,
+  wantsMap,
+} from "./nearSwap";
 import { VictorySignals } from "./signals";
 
 /**
@@ -63,9 +70,8 @@ import { VictorySignals } from "./signals";
  * eye a second or so behind on a moving camera. Nothing here is timed.
  */
 
-/** The cast shadows' near maps: at most this many ships besides the Victory, within this range of the eye, m. */
+/** The cast shadows' near maps: at most this many ships besides the Victory (`nearSwap.ts`, `wantsMap`: within its SHADOW_NEAR of the eye, or in the frame). */
 const NEAR_MAPS = 2;
-const SHADOW_NEAR = 260;
 /** The far ships drawn at all: within this range of the eye, m. */
 const FAR_REACH = 11000;
 /** The far drawings are made this many times larger than shown. */
@@ -99,6 +105,8 @@ interface NearShip {
   phase: number;
   shadow: ShadowUniforms;
   truck: number;
+  /** Her waterline's length and her trucks' height (`nearSwap.ts`, `inFrame`). */
+  form: { length: number; truck: number };
   /** Where she is at the minute shown. */
   now: ShipAt | null;
   /** Where she is at the minute shown if she is geometry at the screen shown (null: a drawing, or not in the chronology). */
@@ -272,6 +280,7 @@ export class ExpectsStage {
         phase: h / 997,
         shadow,
         truck: Math.max(...look.type.spec.rig.masts.map((x) => x.truckY)),
+        form: formOf(look.type),
         now: null,
         at: null,
         swap: null,
@@ -280,7 +289,7 @@ export class ExpectsStage {
     }
 
     // The sun's maps: the Victory's (the painting's own uniforms, which the
-    // sea reads too) and NEAR_MAPS for the near ships nearest the eye.
+    // sea reads too) and NEAR_MAPS for the near ships that ask for one.
     if (this.depth === 2) {
       const pass = painting.depthPass();
       pass.polygonOffset = true;
@@ -505,36 +514,32 @@ export class ExpectsStage {
   hideShips = false;
 
   /**
-   * The near maps to the near ships nearest the eye (a function of the
-   * minute and the view); the sea's marks laid anew if they changed.
-   * Nothing is allocated.
+   * The near maps to the near ships shown as geometry that ask for one
+   * (`nearSwap.ts`, `wantsMap`: within SHADOW_NEAR of the eye, or in the
+   * frame), in the order of their time near (`this.near`'s: the Téméraire,
+   * then the allied ships as they come within 300 m), so that no ship gains
+   * or loses her shadows while she shows (A3 part 3; till then the maps
+   * went to the nearest the eye, and changed hands between two ships in the
+   * frame). A function of the minute, the screen and the view; the sea's
+   * marks laid anew if they changed. Nothing is allocated.
    */
   private assignMaps(): void {
     if (this.slots.length < 2) return;
-    const e = this.eye;
-    for (let i = 1; i < this.slots.length; i++) {
-      // The i-th nearest ship shown within SHADOW_NEAR of the eye.
-      let pick: NearShip | null = null;
-      let best = SHADOW_NEAR;
-      for (const n of this.near) {
-        if (!n.at) continue;
-        let taken = false;
-        for (let k = 1; k < i; k++) if (this.slotOf[k] === n) taken = true;
-        if (taken) continue;
-        const d = Math.hypot(n.at.x - e.x, n.at.z - e.z);
-        if (d < best) {
-          best = d;
-          pick = n;
-        }
-      }
-      if (this.slotOf[i] !== pick) this.marksDirty = true;
-      this.slotOf[i] = pick;
-      if (pick?.at) {
-        const c = this.slots[i].centre as [number, number, number];
-        c[0] = pick.at.x;
-        c[1] = pick.truck * 0.45;
-        c[2] = pick.at.z;
-      }
+    let k = 1;
+    for (const n of this.near) {
+      if (k >= this.slots.length) break;
+      if (!n.at || !wantsMap(this.camera, this.eye, n.at, n.form)) continue;
+      if (this.slotOf[k] !== n) this.marksDirty = true;
+      this.slotOf[k] = n;
+      const c = this.slots[k].centre as [number, number, number];
+      c[0] = n.at.x;
+      c[1] = n.truck * 0.45;
+      c[2] = n.at.z;
+      k++;
+    }
+    for (; k < this.slots.length; k++) {
+      if (this.slotOf[k] !== null) this.marksDirty = true;
+      this.slotOf[k] = null;
     }
     for (const n of this.near)
       if (!this.slotOf.includes(n))

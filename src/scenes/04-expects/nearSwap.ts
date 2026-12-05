@@ -127,24 +127,37 @@ const ACROSS = [-8, 8];
 const UP = [0, 0.5, 1];
 const P = new Vector3();
 
-/** Whether any of her hull's and rig's points (a lattice over her waterline's length, a little more, her breadth and her height to the trucks) shows in the frame, within MARGIN of it. */
+/** Her waterline's length and her trucks' height, m (what `inFrame` reads). */
+export function formOf(type: LookType): { length: number; truck: number } {
+  return {
+    length: type.spec.hull.waterlineLength,
+    truck: Math.max(...type.spec.rig.masts.map((m) => m.truckY)),
+  };
+}
+
+/**
+ * Whether any of her hull's and rig's points (a lattice over her
+ * waterline's length, a little more, her breadth and her height to the
+ * trucks) shows in the frame, within `margin` of its half-size of it.
+ * Nothing is allocated: the stage asks it every frame.
+ */
 export function inFrame(
   camera: PerspectiveCamera,
   at: Pick<ShipAt, "x" | "z" | "heading">,
-  type: LookType,
+  form: { length: number; truck: number },
+  margin = MARGIN,
 ): boolean {
-  const spec = type.spec;
-  const length = spec.hull.waterlineLength;
-  const truck = Math.max(...spec.rig.masts.map((m) => m.truckY));
-  const d = bearingDir(at.heading);
-  const lim = 1 + MARGIN;
+  const h = at.heading * RAD;
+  const dx = Math.sin(h);
+  const dz = -Math.cos(h);
+  const lim = 1 + margin;
   for (const a of ALONG)
     for (const s of ACROSS)
       for (const y of UP) {
         P.set(
-          at.x + d[0] * a * length - d[2] * s,
-          y * truck,
-          at.z + d[2] * a * length + d[0] * s,
+          at.x + dx * a * form.length - dz * s,
+          y * form.truck,
+          at.z + dz * a * form.length + dx * s,
         );
         P.applyMatrix4(camera.matrixWorldInverse);
         if (P.z > -1) continue;
@@ -152,6 +165,31 @@ export function inFrame(
         if (Math.abs(P.x) <= lim && Math.abs(P.y) <= lim) return true;
       }
   return false;
+}
+
+/** The near shadow maps' reach from the eye, m (the stage's, since A3 part 1). */
+export const SHADOW_NEAR = 260;
+
+/**
+ * Whether a near ship shown as geometry asks for one of the near shadow
+ * maps (A3 part 3): within SHADOW_NEAR of the eye, as before, **or in the
+ * frame** (within the margin), so that she never gains or loses her
+ * shadows while she shows; the maps go to the ships that ask, in the order
+ * of their time near (the Téméraire first, then the allied ships as they
+ * come within 300 m), not by their nearness to the eye, which changed
+ * hands between two ships in the frame (the Bucentaure took the Téméraire's
+ * map in the way to the end frame, and lost it again). Nothing allocated.
+ */
+export function wantsMap(
+  camera: PerspectiveCamera,
+  eye: { x: number; z: number },
+  at: Pick<ShipAt, "x" | "z" | "heading">,
+  form: { length: number; truck: number },
+): boolean {
+  return (
+    Math.hypot(at.x - eye.x, at.z - eye.z) < SHADOW_NEAR ||
+    inFrame(camera, at, form)
+  );
 }
 
 /** The first screen at which the clock reaches `minute` (the clock never runs back). */
@@ -195,7 +233,7 @@ export function nearSwaps(
     const ships = shipsAt(minute);
     return ids.map((span) => {
       const at = ships.find((q) => q.id === span.id);
-      return !at || !inFrame(lens, at, span.type);
+      return !at || !inFrame(lens, at, formOf(span.type));
     });
   };
   /**

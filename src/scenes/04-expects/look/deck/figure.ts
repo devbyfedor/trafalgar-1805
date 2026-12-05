@@ -80,7 +80,8 @@ export interface FigureSink {
     n: readonly [V3, V3, V3, V3],
     c: Colour,
   ): void;
-  line(a: V3, b: V3, width: number, c: Colour, alpha?: number): void;
+  /** A stroke laid on a form; `n`: the way the form faces there (a flat figure leaves out what faces from the eye). */
+  line(a: V3, b: V3, width: number, c: Colour, alpha?: number, n?: V3): void;
 }
 
 /** The forms as they stand, lit by the painting. */
@@ -140,7 +141,8 @@ export function flatSink(
       mesh.tri(ids[0], ids[1], ids[2]);
       mesh.tri(ids[0], ids[2], ids[3]);
     },
-    line(a, b, width, c, alpha = 1) {
+    line(a, b, width, c, alpha = 1, n) {
+      if (n && dot(n, toEye) < 0.08) return;
       lines.seg(
         add(press(a), mul(toEye, 0.012)),
         add(press(b), mul(toEye, 0.012)),
@@ -506,6 +508,11 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     return add(pt, mul(n, o * H));
   };
 
+  /** The way the trunk faces at a point of its surface. */
+  const outOf = (pt: V3): V3 => {
+    const q = sub(pt, along(0.16));
+    return unit(sub(q, mul(spine, dot(q, spine))));
+  };
   // The coat's skirts.
   if (coat) {
     const waist = trunk[2];
@@ -536,16 +543,27 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
         back(mid, 0.004 * H),
         0.012 * H,
         mixColour(coat.colour, "#0c0d14", 0.5),
+        1,
+        mul(frontP, -1),
       );
       s.line(
         back(mid, 0.004 * H),
         back(hem, 0.004 * H),
         0.012 * H,
         mixColour(coat.colour, "#0c0d14", 0.5),
+        1,
+        mul(frontP, -1),
       );
       for (const sgn of [1, -1] as const) {
         const c = add(back(top, 0.006 * H), mul(left0, sgn * 0.022 * H));
-        s.line(c, add(c, [0, 0.009 * H, 0]), 0.012 * H, GOLD);
+        s.line(
+          c,
+          add(c, [0, 0.009 * H, 0]),
+          0.012 * H,
+          GOLD,
+          1,
+          mul(frontP, -1),
+        );
       }
     } else {
       const hem: Section = {
@@ -647,7 +665,7 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     limb(
       s,
       root,
-      add(root, add(mul(headU, -0.075 * H), mul(headF, -0.012 * H))),
+      add(root, add(mul(headU, -0.058 * H), mul(headF, -0.006 * H))),
       0.01 * H,
       0.005 * H,
       d.hair,
@@ -777,6 +795,8 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
       ),
       0.012 * H,
       GOLD,
+      1,
+      headF,
     );
     if (hat.shade) {
       // The green shade under the front of its brim.
@@ -972,7 +992,7 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
         pts.push(onTrunk(0.035 + 0.25 * t, sgn * (-62 - 118 * t), 0.006));
       }
       for (let k = 1; k < pts.length; k++)
-        s.line(pts[k - 1], pts[k], 0.036 * H, "#efe9da");
+        s.line(pts[k - 1], pts[k], 0.036 * H, "#efe9da", 1, outOf(pts[k]));
     };
     belt(1);
     belt(-1);
@@ -982,7 +1002,7 @@ export function buildFigure(s: FigureSink, f: FigureSpec): void {
     for (const sgn of [1, -1] as const)
       for (let k = 0; k < 5; k++) {
         const c = onTrunk(0.27 - k * 0.04, sgn * 27, 0.006);
-        s.line(c, add(c, mul(spine, 0.009 * H)), 0.011 * H, GOLD);
+        s.line(c, add(c, mul(spine, 0.009 * H)), 0.011 * H, GOLD, 1, outOf(c));
       }
   }
 

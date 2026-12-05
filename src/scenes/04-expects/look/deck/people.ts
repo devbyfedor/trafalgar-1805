@@ -314,8 +314,8 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
   for (const [i, wxs] of plan.wheel.xs.entries())
     for (const side of [1, -1] as const) {
       put({
-        foot: on(wxs - 0.42, side * 0.86),
-        face: side * -16,
+        foot: on(wxs - 0.16, side * 0.94),
+        face: side * -24,
         height: 1.66 + rnd() * 0.08,
         build: 1.02 + rnd() * 0.1,
         dress: seaman(rnd),
@@ -353,7 +353,8 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
   });
 
   // ---- The officers of the deck ---------------------------------------------------
-  const lt = on(plan.walk.aft + 1.1, 2.3);
+  // The officer of the watch at the poop's breast rail, over the wheel.
+  const lt = onPoop(plan.overhangX - 0.42, -1.9);
   put({
     foot: lt,
     face: toward(lt, pair[0], pair[2]),
@@ -361,15 +362,16 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
     dress: lieutenant(HAIR[0]),
     pose: struck
       ? {
-          lean: 4,
-          legL: [16, 6],
-          legR: [-10, 2],
-          armL: [14, 10, 30],
-          armR: [-6, 8, 16],
+          lean: 14,
+          legL: [8, 4],
+          legR: [-6, 0],
+          armL: [34, 12, 36],
+          armR: [34, 12, 36],
+          head: [0, 14],
         }
       : EASY,
   });
-  const mid = on(plan.walk.aft + 2.5, 3.5);
+  const mid = on(plan.ladderFootX + 0.55, -3.3);
   put({
     foot: mid,
     face: toward(mid, pair[0], pair[2]) + 10,
@@ -397,8 +399,8 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
               [-1.05, 1.9, "stand"],
             ]
           : [
-              [-0.9, 1.1, "crouch"],
-              [0.92, 1.9, "stand"],
+              [-0.9, 1.0, "crouch"],
+              [0.92, 1.05, "crouch"],
             ];
       for (const [dx, inb, how] of men) {
         const at = on(gx + dx + (rnd() - 0.5) * 0.2, side * (h - inb));
@@ -481,7 +483,7 @@ export function buildPeople(k: Kit, plan: DeckPlan, deck: DeckState): void {
   });
 
   // ---- The signal lieutenant and his people, on the poop ---------------------------
-  const pasco = onPoop(plan.breakX - 0.75, 1.5);
+  const pasco = onPoop(plan.overhangX - 0.45, 1.5);
   put({
     foot: pasco,
     face: struck ? toward(pasco, pair[0], pair[2]) : 0,

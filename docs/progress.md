@@ -8,10 +8,10 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 
 **Steps:**
 - [x] 1. His answer: the allied colours stay as they are, for the second version (`backlog.md`, `decisions.md`).
-- [ ] 2. Beat 4: the fire by A2's minutes, captions 5 to 7 in their places (the lead).
-- [ ] 3. Beat 6: the end frame held, then the card (the lead).
+- [x] 2. Beat 4: the fire by A2's minutes, captions 5 to 7 in their places (`805b98f9`, `3e757e1a`; `decisions.md`, "Beat 4's clock"): the camera back on her side by 12.21; the clock slowed about the shot alongside, her three starboard studding sails (shot away, cut away) and the mizzen topmast, at A2's minutes; 16.3 screens.
+- [x] 3. Beat 6: A2's end frame from 15.55, held; 12.55 at 15.8; the card after it (looked at).
 - [ ] 4. The step at 300 m (helper B, `s94-step`, in `.claude/worktrees/s94-step`; brief `.claude/s94/b-step.md`).
-- [ ] 5. The closing card's words (the lead).
+- [x] 5. The closing card's words, a draft (`3e757e1a`): "The end of part two"; "Her bow is under the Bucentaure's stern." "Her first broadside comes next."
 - [ ] 6. Scene 4's stills (helper A, `s94-stills`, in `.claude/worktrees/s94-stills`; brief `.claude/s94/a-stills.md`); the final stills rendered by the lead after the merge.
 - [ ] 7. The checks.
 - [ ] 8. Commit, this file, the report.

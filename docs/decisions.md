@@ -4709,3 +4709,25 @@ In beat 1's close frame her two sea boats, towed astern on their painters in par
 ### His answer to session 93's question
 
 **The allied colours stay as they are** (small dark flags against the sun at a mile and a half in beat 2); for the second version, in `backlog.md` ("Scene 4, the second version", the allied colours against the sun).
+
+### Beat 4's clock: the fire at A2's minutes, slowed where the eye can follow it (`beats.ts`, `FIRE_MOMENTS`)
+
+Part 1 laid beat 4 at about 12 fleet minutes a screen. The fire's own motions last seconds (a shot's column rises and falls in two or three; a studding-sail boom swings down in one and its sail falls slack in two; the wreck, cut away seventy seconds later, drops into the sea in some three; the mizzen topmast comes down in 3.2): at that pace a second is a pixel or two of scroll, and each of them was a step, not a motion (frames at the minutes before and after, `.claude/s94/rig-sheet.png`). And the ranging shots (12.15 to 12.23) fell while the camera looked to the south-east in beat 3, the side frame coming back only at 12.27.
+
+**What changed** (no minute of A2's schedule moved; the owner's order: "огонь по минутам из расписания A2"):
+- **The camera is back on her starboard side by 12.21** (A2's side frame, low, from 10.32), so the shot alongside (12.21.03) rises between the eye and her fore part; up a little (A2's side frame, high) from 11.85 and held through her studding sails and the mizzen topmast (to 14.15); low again by 14.65; A2's end frame from 15.55, held.
+- **The clock slows about each moment the eye can follow from the camera's side,** at A2's minutes a second or so after each event: the shot alongside; her three starboard studding sails, each shot away and cut away; the mizzen topmast. Each moment is four keys of the monotone clock (its middle third at an even slow pace), 0.17 screens a moment (0.26 for the topmast); through each event's first three seconds the clock runs at 11 to 34 px of scroll a fleet second at 1280×720 (the topmast 13 to 25), so a boom swings over some 15 to 30 px, a sail falls slack over some 20, the topmast comes down over some 50. Between the moments it runs on at up to some 13 minutes a screen.
+- **Not slowed for, by looking** (fine frames, `.claude/s94/b4f.png`): the shots short (they fall ahead of her while the camera looks to the south-east; the last, 55 m off her starboard bow at 12.20.13, falls below beat 3's narrow frame); the two over (12.21.53, 12.22.33), which fall beyond her, hidden by her hull and sails from her starboard side; the hit at 12.23 (a hole that is there or not); her larboard studding sails, on her far side, not seen from the camera's (their shots and cuts change no pixel of her: the frames before and after). The broadsides' splashes from 12.25 come at the beat's pace: a column of a broadside is seen for a frame or two while scrolling, whole when the scroll rests.
+- **Captions 5 to 7 where the frame shows what they say:** `underFire` from 10.1 to 11.83 (the shot alongside, the hit, the broadsides opening at 12.25, holes opening in her sails); `rigging` from 11.87 to 14.3 (whole from 12.0, before the first studding sail at 12.11, to after the topmast at 13.98); `quarterdeck` from 14.34 to 15.18 (12.43 to 12.49; 12.47 at about 14.8). The unit test holds each moment to its event in A2's schedule, the pace through it and its caption standing whole.
+- **16.3 screens in all** (15.0 before): beat 4 runs 9.75 to 15.2 (5.45 screens for 12.20 to 12.50), beat 6 15.2 to 16.3. Over the brief's "about 13 to 15" by 1.3: the moments cost 1.4 screens, and they are the beat.
+
+### Beat 6: A2's end frame, held before the broadside, then the card
+
+The camera reaches A2's end frame at 15.55 (12.53.30) and holds it to the scene's end; the clock reaches 12.55 at 15.8 and stands; the caption `stern` stands whole from 15.52 to 16.05 and goes with the card's date line by 16.25; the frame stands alone for the last 0.05 screens and the closing card comes up over it (looked at, `.claude/s94/endcard-sheet.png`).
+
+### The closing card's words: a draft for the owner (`ToBeContinued.tsx`)
+
+The two lines after "To be continued" (his order: at most two short lines, leading to scene 5, the Victory's broadside into the Bucentaure's stern), in the voice of part one's ("The battle itself comes next."):
+- "Her bow is under the Bucentaure's stern."
+- "Her first broadside comes next."
+**The small line above the title** said "The end of part one" (part one, published, was scenes 1 and 2: the owner, session 43). Scenes 3 and 4 go out together after it, so the draft says **"The end of part two"**; a question for the owner in the report.

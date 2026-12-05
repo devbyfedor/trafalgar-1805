@@ -79,11 +79,15 @@ const SHADOW_FINE = 160;
 const SHADOW_MAPS = 4;
 /**
  * The quarterdeck's close-up (A2 part 3): the Victory's map is laid about
- * her quarterdeck alone, finer (4096 texels over 44 m, a centimetre a
+ * her quarterdeck and poop alone, finer (2048 texels over 28 m, 1.4 cm a
  * texel: a man's arm casts a shadow a hand's breadth wide on the planks),
  * its eye far enough toward the sun to hold the sails that shade the deck.
+ * It is the frame's one map: no other ship stands in it near enough to
+ * want her own, and every map is a pass over the whole of the geometry
+ * (4096 texels over 44 m and the Téméraire's own map beside it cost the
+ * frame about a fifth more, rough).
  */
-const DECK_SHADOW = { at: [17, 9, 0] as V3, reach: 22, back: 95, size: 4096 };
+const DECK_SHADOW = { at: [15.5, 9, 0] as V3, reach: 14, back: 95, size: 2048 };
 
 /** Toward the sun in the Victory's own space (x to her bow, z to starboard), unit. */
 function shipSun(azimuth: number, elevation: number, heading: number): V3 {
@@ -485,7 +489,7 @@ export class LookStage {
         .map((n) => ({ n, d: fromEye(n.at) }))
         .filter((x) => x.d < SHADOW_NEAR && inFrame(x.n.at))
         .sort((a, b) => a.d - b.d)
-        .slice(0, Math.max(1, options.maps ?? SHADOW_MAPS) - 1);
+        .slice(0, Math.max(1, close ? 1 : (options.maps ?? SHADOW_MAPS)) - 1);
       for (const { n, d } of byEye) {
         const truck = Math.max(...n.type.spec.rig.masts.map((m) => m.truckY));
         const u = this.painting.shadowUniforms();

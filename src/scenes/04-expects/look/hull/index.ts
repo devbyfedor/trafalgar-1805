@@ -1,5 +1,6 @@
 import type { LookType } from "@/scenes/03-fleets/look/types";
 import type { ShipParts } from "../builders";
+import { buildQuarterdeck } from "../deck";
 import type { VictoryState } from "../victory";
 import { buildBoats } from "./boats";
 import { buildDecks } from "./decks";
@@ -26,4 +27,6 @@ export function buildHull(
   buildHead(k);
   buildDecks(k);
   buildBoats(k);
+  // The quarterdeck's furniture and people, for the close-up's frames alone.
+  buildQuarterdeck(k);
 }

@@ -5,6 +5,7 @@ import {
 } from "@/scenes/03-fleets/look/fleet";
 import type { FlagShow, LookType, Moment } from "@/scenes/03-fleets/look/types";
 import type { BuildOptions } from "./builders";
+import type { DeckState } from "./deck/plan";
 import type { FarFlag } from "./farMoments";
 
 /**
@@ -118,6 +119,12 @@ export interface ShipState {
    * absent: she is whole.
    */
   damage?: boolean;
+  /**
+   * Her quarterdeck's furniture and people (A2 part 3, `deck/`): the
+   * close-up's frames alone. Absent: her decks as every other frame has
+   * them.
+   */
+  deck?: DeckState;
 }
 
 /** What the samples show of her, beyond her moment. */

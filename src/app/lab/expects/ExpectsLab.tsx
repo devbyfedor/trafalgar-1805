@@ -41,7 +41,12 @@ import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
  * first), to weigh their cost. The fire (A2 part 2b): `?at=` takes seconds
  * too ("12.42.30"); `?smoke=none` (or `off`), `?splashes=off`,
  * `?damage=off` leave a part of it out (to see it alone, or to weigh its
- * cost); `?play=`
+ * cost). The quarterdeck's close-up (A2 part 3): `?frame=deck` (close) and
+ * `?frame=deck-wide`; `?people=` built | flat | none (how its people are
+ * drawn); `?eyex=&eyey=&eyez=` and `?atx=&aty=&atz=` move its eye and its
+ * aim (ship space, metres: x from her aft perpendicular, y up from the
+ * water, z to starboard), `?vfov=` its height as an angle, `?aim=` where
+ * the aim lies down the frame. `?play=`
  * fleet seconds a second: the fire's minute runs on from `?at=` for
  * `?span=` fleet seconds (60 unless told) and back again, the ships held
  * where they stand at `?at=` (the story's scroll is A3's; this shows that
@@ -148,6 +153,28 @@ const LINKS: {
       },
       { label: "close on her quarter", set: { frame: "quarter", dist: "95" } },
       { label: "close on her side", set: { frame: "side", dist: "75" } },
+    ],
+  },
+  {
+    // The quarterdeck's close-up (A2 part 3): 12.47, the shot through the
+    // fore-brace bitts; two treatments, and the two ways of drawing its
+    // people in either frame.
+    row: "quarterdeck",
+    links: [
+      {
+        label: "1: close, the people built and lit",
+        set: { at: "12.47.03", frame: "deck", people: "built", eye: null },
+      },
+      {
+        label: "2: from farther off, the people drawn flat",
+        set: { at: "12.47.03", frame: "deck-wide", people: "flat", eye: null },
+      },
+      { label: "the people built", set: { people: "built" } },
+      { label: "the people flat", set: { people: "flat" } },
+      { label: "no people", set: { people: "none" } },
+      { label: "12.41, the wheel whole", set: { at: "12.41" } },
+      { label: "12.46.58, walking", set: { at: "12.46.58" } },
+      { label: "12.47.03, the shot", set: { at: "12.47.03" } },
     ],
   },
   {
@@ -398,6 +425,30 @@ export function ExpectsLab() {
         smoke: q.get("smoke") !== "off" && q.get("smoke") !== "none",
         splashes: q.get("splashes") !== "off",
         damage: q.get("damage") !== "off",
+        people:
+          q.get("people") === "flat"
+            ? "flat"
+            : q.get("people") === "none"
+              ? "none"
+              : "built",
+        deckEye: (() => {
+          const x = num(q, "eyex");
+          const y = num(q, "eyey");
+          const z = num(q, "eyez");
+          return x !== undefined && y !== undefined && z !== undefined
+            ? ([x, y, z] as [number, number, number])
+            : undefined;
+        })(),
+        deckAt: (() => {
+          const x = num(q, "atx");
+          const y = num(q, "aty");
+          const z = num(q, "atz");
+          return x !== undefined && y !== undefined && z !== undefined
+            ? ([x, y, z] as [number, number, number])
+            : undefined;
+        })(),
+        vfov: num(q, "vfov"),
+        aim: num(q, "aim"),
       });
     } catch (e) {
       window.__expectsLab = { ready: true, error: String(e) };

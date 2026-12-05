@@ -1,6 +1,7 @@
 import type { PerspectiveCamera } from "three";
 import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
-import { bearingDir } from "./space";
+import { bearingDir, bearingOf } from "./space";
+import { VICTORY_TYPE } from "./victory";
 
 /**
  * The camera's frames for A2's samples, as the history's chronology
@@ -14,7 +15,14 @@ import { bearingDir } from "./space";
  * the composition wants it.
  */
 
-export type FrameId = "side" | "quarter" | "bow" | "sovereign" | "end";
+export type FrameId =
+  | "side"
+  | "quarter"
+  | "bow"
+  | "sovereign"
+  | "end"
+  | "deck"
+  | "deck-wide";
 export type EyeId = "low" | "high";
 
 export interface Frame {
@@ -31,6 +39,16 @@ export interface Frame {
   vfov: number;
   /** Where the horizon lies in the frame, 0 at the top, by the eye. */
   horizon: Record<EyeId, number>;
+  /**
+   * A close frame on the ship herself (the quarterdeck, A2 part 3): the
+   * eye and the point it looks at in ship space (x from her aft
+   * perpendicular, y up from the water, z to starboard), and where in the
+   * frame's height that point lies (0 at the top). The camera stays level
+   * and the frame is shifted down to it, so her masts stay upright; the
+   * horizon falls where that leaves it. `bearing`, `distance` and `eye`
+   * then only say roughly where the eye is.
+   */
+  ship?: { eye: V3; at: V3; aim: number };
 }
 
 /**
@@ -131,12 +149,57 @@ const END: Frame = {
   horizon: { low: 0.68, high: 0.58 },
 };
 
+/**
+ * The quarterdeck, close (A2 part 3; the brief: "one close-up from just
+ * over the starboard hammock nettings"; the owner: a little above the
+ * starboard nettings, the camera does not come down onto the deck): the
+ * eye a little over a metre above the starboard nettings' top, among the
+ * main shrouds, looking aft and across the deck at the walk, the wheel
+ * under the poop's edge beyond it. Her main shrouds and backstays come
+ * down all along the quarterdeck's side: from farther out they stand
+ * across the frame as bars. They lean inboard, and at this height they
+ * pass over the nettings; the eye stands just within their plane, so
+ * every one of them is behind it. The people stand about a quarter of the
+ * frame high: people in a scene, not portraits.
+ */
+const DECK: Frame = {
+  id: "deck",
+  label: "the quarterdeck, from just over the starboard nettings",
+  bearing: 145,
+  distance: 8,
+  eye: { low: 12, high: 12 },
+  lookRight: 0,
+  vfov: 40,
+  horizon: { low: 0.1, high: 0.1 },
+  ship: { eye: [21.5, 12.0, 4.8], at: [15.3, 9.6, -0.6], aim: 0.58 },
+};
+
+/**
+ * The quarterdeck from higher in the same shrouds, through a wider frame:
+ * the whole of it from the ladderway to the poop, the poop and the mizzen
+ * over it, her larboard guns' smoke beyond; the people smaller, a part of
+ * the ship.
+ */
+const DECK_WIDE: Frame = {
+  id: "deck-wide",
+  label: "the quarterdeck and the poop, from higher in the main shrouds",
+  bearing: 150,
+  distance: 7,
+  eye: { low: 14, high: 14 },
+  lookRight: 0,
+  vfov: 52,
+  horizon: { low: 0.2, high: 0.2 },
+  ship: { eye: [22.9, 14.0, 3.9], at: [16.5, 9.2, -0.8], aim: 0.6 },
+};
+
 export const FRAMES: Record<FrameId, Frame> = {
   side: SIDE,
   quarter: QUARTER,
   bow: BOW,
   sovereign: SOVEREIGN,
   end: END,
+  deck: DECK,
+  "deck-wide": DECK_WIDE,
 };
 
 export interface FrameView {
@@ -144,6 +207,20 @@ export interface FrameView {
   eye: V3;
   /** The true bearing it looks along. */
   look: number;
+  /** A close frame's own horizon (0 at the top; it may lie above the frame), in place of the frame's. */
+  horizon?: number;
+}
+
+/** A point of the Victory's ship space in the world, for her middle at `at` and her head `heading` (her idle motion left out). */
+export function shipToWorld(p: V3, at: V3, heading: number): V3 {
+  const ahead = bearingDir(heading);
+  const stbd = bearingDir(heading + 90);
+  const along = p[0] - VICTORY_TYPE.spec.hull.waterlineLength / 2;
+  return [
+    at[0] + ahead[0] * along + stbd[0] * p[2],
+    at[1] + p[1],
+    at[2] + ahead[2] * along + stbd[2] * p[2],
+  ];
 }
 
 /**
@@ -155,8 +232,29 @@ export function frameView(
   eyeId: EyeId,
   at: V3,
   heading: number,
-  o: { bearing?: number; distance?: number; eye?: number } = {},
+  o: {
+    bearing?: number;
+    distance?: number;
+    eye?: number;
+    /** A close frame's eye and aim, ship space, and its height as an angle, in place of the frame's own. */
+    shipEye?: V3;
+    shipAt?: V3;
+    vfov?: number;
+    aim?: number;
+  } = {},
 ): FrameView {
+  if (f.ship) {
+    const eye = shipToWorld(o.shipEye ?? f.ship.eye, at, heading);
+    const aim = shipToWorld(o.shipAt ?? f.ship.at, at, heading);
+    const level = Math.hypot(aim[0] - eye[0], aim[2] - eye[2]) || 1;
+    const half = Math.tan((((o.vfov ?? f.vfov) / 2) * Math.PI) / 180);
+    return {
+      eye,
+      look: bearingOf(eye, aim),
+      // The aim lies `aim` down the frame: the horizon above it by its dip.
+      horizon: (o.aim ?? f.ship.aim) + (aim[1] - eye[1]) / level / (2 * half),
+    };
+  }
   const bearing = heading + (o.bearing ?? f.bearing);
   const d = bearingDir(bearing);
   const dist = o.distance ?? f.distance;

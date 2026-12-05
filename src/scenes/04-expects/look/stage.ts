@@ -19,6 +19,7 @@ import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import type { LookType } from "@/scenes/03-fleets/look/types";
 import { type ShipAt, shipsAt, sunAt, victoryAt } from "./chrono";
+import type { PeopleWay } from "./deck/plan";
 import { DrawnBoards } from "./drawn/Boards";
 import { DrawnPainter } from "./drawn/painter";
 import type { DrawnReply } from "./drawn/protocol";
@@ -33,6 +34,7 @@ import {
   type FrameId,
   frameView,
   pxPerMetre,
+  shipToWorld,
 } from "./frames";
 import { LIGHT_BEYOND, nearStateAt } from "./near";
 import {
@@ -75,6 +77,13 @@ const SHADOW_REACH = 60;
 const SHADOW_NEAR = 260;
 const SHADOW_FINE = 160;
 const SHADOW_MAPS = 4;
+/**
+ * The quarterdeck's close-up (A2 part 3): the Victory's map is laid about
+ * her quarterdeck alone, finer (4096 texels over 44 m, a centimetre a
+ * texel: a man's arm casts a shadow a hand's breadth wide on the planks),
+ * its eye far enough toward the sun to hold the sails that shade the deck.
+ */
+const DECK_SHADOW = { at: [17, 9, 0] as V3, reach: 22, back: 95, size: 4096 };
 /** The first of the ships' own layers (the Victory's, then the near ones'), which the sun's maps draw. */
 const CASTER_LAYER = 2;
 
@@ -84,6 +93,8 @@ interface ShadowSlot {
   /** The box's middle: her middle on the water, raised to about half her rig. */
   centre: V3;
   size: number;
+  /** How far the sun's eye stands from the middle, m (its box is twice as deep). */
+  back: number;
   target: WebGLRenderTarget;
   camera: OrthographicCamera;
   /** World to the map's clip space, written every frame. */
@@ -99,6 +110,8 @@ function shadowSlot(
   centre: V3,
   size: number,
   uniforms: ShadowUniforms,
+  reach = SHADOW_REACH,
+  back = SHADOW_REACH + 10,
 ): ShadowSlot {
   const depth = new DepthTexture(size, size);
   depth.format = DepthFormat;
@@ -115,18 +128,19 @@ function shadowSlot(
     magFilter: NearestFilter,
   });
   const camera = new OrthographicCamera(
-    -SHADOW_REACH,
-    SHADOW_REACH,
-    SHADOW_REACH,
-    -SHADOW_REACH,
+    -reach,
+    reach,
+    reach,
+    -reach,
     1,
-    SHADOW_REACH * 2 + 20,
+    back * 2,
   );
   camera.layers.set(SHADOW_LAYER);
   return {
     id,
     centre,
     size,
+    back,
     target,
     camera,
     matrix: new Matrix4(),
@@ -208,6 +222,13 @@ export interface StageOptions {
   smoke?: boolean;
   splashes?: boolean;
   damage?: boolean;
+  /** The quarterdeck's close-up (A2 part 3, the frames `deck` and `deck-wide`): how its people are drawn ("built" unless told). */
+  people?: PeopleWay;
+  /** Overrides of a close frame, for looking about: its eye and its aim in ship space, its height as an angle, where its aim lies in the frame. */
+  deckEye?: V3;
+  deckAt?: V3;
+  vfov?: number;
+  aim?: number;
 }
 
 /** A set of worker drawings as laid: how many, the worker's time, the texture. */
@@ -341,6 +362,7 @@ export class LookStage {
     if (this.sky) this.scene.add(this.sky.object);
     if (this.sea) this.scene.add(this.sea.object);
     const anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const close = FRAMES[options.frame].ship;
     this.ship = buildVictory(
       this.painting,
       {
@@ -348,6 +370,14 @@ export class LookStage {
           ? { ...options.state, heading: this.heading }
           : victoryStateAt(this.minute, this.heading)),
         damage: options.damage !== false,
+        // The quarterdeck's furniture and people, in the close-up's frames.
+        deck: close
+          ? {
+              people: options.people ?? "built",
+              eye: options.deckEye ?? close.eye,
+              minute: this.minute,
+            }
+          : undefined,
       },
       anisotropy,
     );
@@ -359,11 +389,7 @@ export class LookStage {
       options.eye,
       this.at,
       this.heading,
-      {
-        bearing: options.bearing,
-        distance: options.distance,
-        eye: options.height,
-      },
+      this.over(),
     );
     const eyeAt = view0.eye;
     const fromEye = (s: ShipAt) => Math.hypot(s.x - eyeAt[0], s.z - eyeAt[2]);
@@ -431,12 +457,21 @@ export class LookStage {
       pass.polygonOffsetUnits = 2;
       this.shadowDepth = pass;
       this.shadows.push(
-        shadowSlot(
-          "victory",
-          [0, this.truck * 0.45, 0],
-          2048,
-          this.painting.uniforms,
-        ),
+        close
+          ? shadowSlot(
+              "victory",
+              shipToWorld(DECK_SHADOW.at, this.at, this.heading),
+              DECK_SHADOW.size,
+              this.painting.uniforms,
+              DECK_SHADOW.reach,
+              DECK_SHADOW.back,
+            )
+          : shadowSlot(
+              "victory",
+              [0, this.truck * 0.45, 0],
+              2048,
+              this.painting.uniforms,
+            ),
       );
       const byEye = this.near
         .map((n) => ({ n, d: fromEye(n.at) }))
@@ -634,16 +669,12 @@ export class LookStage {
       n.motion.rotation.z = 0.006 * Math.sin(time * 0.43 + p * 1.7);
     }
 
-    const view = frameView(f, o.eye, this.at, this.heading, {
-      bearing: o.bearing,
-      distance: o.distance,
-      eye: o.height,
-    });
+    const view = frameView(f, o.eye, this.at, this.heading, this.overrides);
     applyFrame(
       this.camera,
       view,
-      f.vfov,
-      f.horizon[o.eye],
+      o.vfov ?? f.vfov,
+      view.horizon ?? f.horizon[o.eye],
       this.width / this.height,
     );
     if (o.shift) {
@@ -670,16 +701,32 @@ export class LookStage {
     this.renderer.render(this.scene, this.camera);
   }
 
+  /** The lab's overrides of the frame's eye, made once (nothing is made per frame). */
+  private overrides: Parameters<typeof frameView>[4] = {};
+  private over(): Parameters<typeof frameView>[4] {
+    const o = this.options;
+    this.overrides = {
+      bearing: o.bearing,
+      distance: o.distance,
+      eye: o.height,
+      shipEye: o.deckEye,
+      shipAt: o.deckAt,
+      vfov: o.vfov,
+      aim: o.aim,
+    };
+    return this.overrides;
+  }
+
   /** The surfaces' depth as the sun sees them about each ship with a map, for this frame's shadows. */
   private castShadows(): void {
     if (!this.shadowDepth) return;
     // The uniform itself: the `sun` getter makes a new array, and nothing is made per frame.
     const sun = this.painting.uniforms.uSun.value;
-    const far = SHADOW_REACH + 10;
     this.scene.overrideMaterial = this.shadowDepth;
     for (const slot of this.shadows) {
       const cam = slot.camera;
       const c = slot.centre;
+      const far = slot.back;
       cam.position.set(
         c[0] + sun.x * far,
         c[1] + sun.y * far,
@@ -719,7 +766,11 @@ export class LookStage {
     const d = bearingDir(look);
     const depth =
       (p[0] - this.eye[0]) * d[0] + (p[2] - this.eye[2]) * d[2] || 1;
-    return pxPerMetre(FRAMES[this.options.frame].vfov, this.height, depth);
+    return pxPerMetre(
+      this.options.vfov ?? FRAMES[this.options.frame].vfov,
+      this.height,
+      depth,
+    );
   }
 
   /** The far ships: one drawing each for this eye, on one texture. */

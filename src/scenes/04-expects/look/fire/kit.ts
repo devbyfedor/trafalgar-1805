@@ -7,21 +7,23 @@ import {
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import { victoryPlaceAt } from "../chrono";
-import { driftBetween, SMOKE_TOWARD } from "../fire/schedule";
-import {
-  FLASH,
-  JET,
-  MASS,
-  MASS_FLOATS,
-  type SmokePlan,
-} from "../fire/smokePlan";
 import { bearingDir } from "../space";
-import type { SamplePlace, SampleShip } from "./types";
+import { driftBetween, SMOKE_TOWARD } from "./schedule";
+import { FLASH, JET, MASS, MASS_FLOATS, type SmokePlan } from "./smokePlan";
+import type { FireShip } from "./types";
+
+/** A ship's middle on the water and her head, world space. */
+export interface Place {
+  x: number;
+  z: number;
+  heading: number;
+}
 
 /**
- * The samples' common tools (session 97): seeded numbers, a ship's own
- * space laid in the world, the smoke's rows for a gun of the samples' own,
- * and a ray cast at a built ship to find a place on her surface.
+ * The common tools of the half hour under fire and of the first broadside
+ * (session 97's samples, built into the scene in session 98): seeded
+ * numbers, a ship's own space laid in the world, the smoke's rows for a
+ * gun, and a ray cast at a built ship to find a place on her surface.
  */
 
 /** A small seeded generator (mulberry32): the same numbers for the same seed, every time. */
@@ -38,7 +40,7 @@ export function rngOf(seed: number): () => number {
 
 /** A point of a ship's own space (x from her aft perpendicular, z to starboard) on the water of the world, for her place. */
 export function shipPoint(
-  place: SamplePlace,
+  place: Place,
   length: number,
   x: number,
   z: number,
@@ -55,8 +57,8 @@ export function shipPoint(
 const DRIFT = bearingDir(SMOKE_TOWARD);
 const PLACE: [number, number] = [0, 0];
 
-/** A mass of the samples' smoke, as `smokePlan.ts` lays its own (the same numbers, in the world of its minute). */
-export interface SampleMass {
+/** A mass added to the plan's own, as `smokePlan.ts` lays its own (the same numbers, in the world of its minute). */
+export interface PlanMass {
   x: number;
   y: number;
   z: number;
@@ -86,13 +88,13 @@ export interface SampleMass {
 }
 
 /**
- * The plan with a sample's masses added, in order of their births. A mass's
+ * The plan with masses added, in order of their births. A mass's
  * place is the world's at its own minute; the plan's ground is the air's
  * (`smokePlan.ts`: the Victory's track and the air's drift taken out).
  */
 export function withMasses(
   plan: SmokePlan,
-  masses: readonly SampleMass[],
+  masses: readonly PlanMass[],
   seed: number,
 ): SmokePlan {
   const rng = rngOf(seed);
@@ -172,10 +174,10 @@ export function gunMasses(
   minute: number,
   rng: () => number,
   big = 1,
-): SampleMass[] {
+): PlanMass[] {
   const reach = (9 + rng() * 5) * big ** 0.6;
   const tJet = 0.15 + rng() * 0.06;
-  const out: SampleMass[] = [
+  const out: PlanMass[] = [
     {
       x: at[0],
       y: at[1],
@@ -274,7 +276,7 @@ export function bankMass(
   life = 1500,
   /** The seconds it takes to swell (a bank that fills a gap grows over half a minute). */
   grow = 5,
-): SampleMass {
+): PlanMass {
   const thrown = (8 + rng() * 10) * (0.6 + 0.4 * size);
   const h = (5.5 + 3 * rng()) * size ** 0.6;
   const lift = 1.2 + rng() * 3.5;
@@ -318,10 +320,10 @@ const HITS: Intersection[] = [];
  * The first surface of a built ship along a ray of her own space (her
  * paint and her cloth, not her lines): the point and the surface's normal
  * turned back toward the ray's start, both her own space; null where the
- * ray misses her. Used once, as a sample is built.
+ * ray misses her. Used once, as the layers are built.
  */
 export function castAt(
-  ship: SampleShip,
+  ship: FireShip,
   from: V3,
   dir: V3,
   far = 80,

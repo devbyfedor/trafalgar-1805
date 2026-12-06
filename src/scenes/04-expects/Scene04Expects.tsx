@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { type BenchResult, benchFrames } from "@/components/chart/engine/bench";
 import { reportProgress } from "@/lib/debug";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
@@ -300,6 +301,7 @@ export function Scene04Expects() {
           let failed = false;
           let disposed = false;
           let held: number | null = null;
+          let benching = false;
           let shownHour = -1;
           let reported = -1;
           let warm = false;
@@ -413,7 +415,8 @@ export function Scene04Expects() {
               theirsAt = screens;
             }
             const minute = expectsClock(screens);
-            const step = Math.round((11 * 60 + 40 + minute) / 5);
+            // (`hourText`'s own five minutes.)
+            const step = Math.ceil((11 * 60 + 40 + minute) / 5 - 0.5);
             if (hour && step !== shownHour) {
               hour.textContent = hourText(minute);
               shownHour = step;
@@ -439,7 +442,7 @@ export function Scene04Expects() {
             const alive = Math.min(1, Math.max(0, (screens - a0) / (a1 - a0)));
             const k = alive * alive * (3 - 2 * alive);
             canvas.style.opacity = shown ? String(k) : "0";
-            if (!shown || k <= 0) return;
+            if (!shown || k <= 0 || benching) return;
             d.draw(screens, held ?? time);
           };
           gsap.ticker.add(tick);
@@ -494,6 +497,20 @@ export function Scene04Expects() {
               director?.stage.hideFlags(which),
             land: () => {
               driver.scrollTrigger?.getTween()?.progress(1);
+            },
+            rough: async (frames: number) => {
+              const d = director;
+              if (!d?.ready) return null;
+              benching = true;
+              try {
+                return await benchFrames(
+                  d.stage.renderer.getContext() as WebGL2RenderingContext,
+                  (t) => d.draw(screens, held ?? t),
+                  frames,
+                );
+              } finally {
+                benching = false;
+              }
             },
           };
 
@@ -655,6 +672,8 @@ declare global {
       hideFlags: (which: "all" | readonly string[] | null) => void;
       /** The scrub brought to the scroll's place at once (the checks step the scroll and need not wait for it to catch up). */
       land: () => void;
+      /** The frame at the scroll's place drawn `frames` times and timed on the GPU and the main thread (rough, by day: `scripts/dev/expects-frames.mjs`; never a measurement that counts). */
+      rough: (frames: number) => Promise<BenchResult | null>;
     };
   }
 }

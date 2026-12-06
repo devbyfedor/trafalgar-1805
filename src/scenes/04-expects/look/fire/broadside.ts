@@ -1,0 +1,538 @@
+import { shipLook } from "@/scenes/03-fleets/look/catalog";
+import type { V3 } from "@/scenes/03-fleets/look/math";
+import { END_MINUTE, LAST_MINUTE, PASS, shipAt, victoryAt } from "../chrono";
+import { bearingDir, bearingOf } from "../space";
+import { VICTORY_TYPE } from "../victory";
+import { type Chip, type Opening, ShipChips } from "./Chips";
+import {
+  castAt,
+  gunMasses,
+  type Place,
+  type PlanMass,
+  rngOf,
+  shipPoint,
+  windAxis,
+} from "./kit";
+import { MASS, type Port, portsOf } from "./smokePlan";
+import type { FireAccess, ShipLayer } from "./types";
+
+/**
+ * Beat 7, the first broadside (the owner's decision of 6 December 2026;
+ * history-notes, "Beat 7: the first broadside", rulings 7.1 to 7.10;
+ * session 97's samples, built into the scene in session 98 with his
+ * corrections: docs/decisions.md, "Scene 4: beat 4 under fire and beat 7,
+ * the first broadside, built into the scene"). From 12.55, her bow under
+ * the Bucentaure's stern, to 12.57.30, the smoke over both ships:
+ *
+ * - the Victory goes on at her last way, 1.4 knots, and passes close under
+ *   the Bucentaure's stern (7.1; `../chrono.ts`, `PASS`);
+ * - the larboard 68-pounder carronade on her forecastle fires first, into
+ *   the cabin windows (7.2), trained forward before her long guns bear;
+ * - her larboard guns fire one after another from forward aft, each as it
+ *   comes abreast of the stern (7.3: about fifty guns, "scarcely two
+ *   minutes"); each gun's second is worked from where it stands along her
+ *   side and her way;
+ * - the stern's woodwork is broken in, shot by shot (7.4; a
+ *   reconstruction): the carronade's round shot and its keg of musket
+ *   balls break out the upper tier of the cabin windows across the stern
+ *   (frames, glass, lengths of the gallery, splinters); then the guns, a
+ *   window or a plank at each;
+ * - the guns' smoke gathers in the gap between the two ships, billow on
+ *   billow, and swells out of it until it closes over both (7.9); from
+ *   about 12.56 the Redoutable, close on her starboard bow, fires on her
+ *   (7.7).
+ *
+ * The smoke (the owner's correction 1 of session 98: session 97's bank
+ * stood as transparent arcs and huge grey sheets before the eye): no mass
+ * of the pass is a large one and none is seen through. Each gun leaves a
+ * few lasting billows a few metres high, dense, white to grey, which
+ * stand where they were thrown and rise to their own heights, so the gap
+ * fills as a heap of them; from the heap more of the same roll out toward
+ * the lee, where the eye stands, each born small and swelling, the
+ * nearest never nearer the eye's last place than `ROLL_NEAR`, until they
+ * close the frame at the beat's end.
+ *
+ * Every place here is the world's that rides with the Victory (her middle
+ * at the origin) at the minute of the thing placed; the plan's ground
+ * takes her run and the air's drift out (`kit.ts`, `withMasses`).
+ *
+ * Liberties: the order among her decks, each gun's second within the
+ * eighteen it bears, where each shot strikes the stern, how the stern
+ * breaks, and how the smoke swells out to the eye.
+ */
+
+/** 12.55, minutes after 11.40: the pass begins. */
+const T0 = LAST_MINUTE;
+
+const BUCENTAURE = "bucentaure";
+const REDOUTABLE = "redoutable";
+
+/** The Victory through the pass: the world's origin, her head 095°. */
+const HER: Place = { x: 0, z: 0, heading: victoryAt(T0).heading };
+const WAY = bearingDir(PASS.course);
+
+/** A point of the water as 12.55 has it (x east, z south of her middle then), in the world that rides with her at a minute. */
+function atMinute(x: number, z: number, minute: number): [number, number] {
+  const run = PASS.speed * 60 * Math.max(0, minute - T0);
+  return [x - WAY[0] * run, z - WAY[2] * run];
+}
+
+/**
+ * The eye of beat 7 (session 97's eye C, the owner's choice): where it
+ * stands on the water of 12.55 (east and north of her middle then, m),
+ * what it looks at there, and the seconds after 12.55. It stands off her
+ * starboard bow at the stern's face until the carronade has fired, then
+ * glides across her bows, well ahead of them, to leeward, where it looks
+ * back into the gap between the two ships; from there it draws slowly
+ * off to leeward as she comes on, so her bow never stands close before it.
+ * `camera.ts` lays the scene's camera through these.
+ */
+export const PASS_EYE = {
+  height: 3,
+  vfov: 34,
+  horizon: 0.755,
+  /** On its way from the end frame to her bow: round the Redoutable, to the east of her. */
+  round: [138, -106],
+  keys: [
+    { seconds: 26, east: 112, north: -24, at: [60, 12] },
+    { seconds: 92, east: 124, north: 30, at: [58, 12] },
+    { seconds: 150, east: 146, north: 56, at: [62, 12] },
+  ],
+} as const;
+
+/** A gun of her larboard side: its port, the second it fires after 12.55, where its shot strikes the stern (the Bucentaure's own space: z across her, y up). */
+interface Gun {
+  port: Port;
+  seconds: number;
+  across: number;
+  height: number;
+  carronade: boolean;
+}
+
+/** The stern's half breadth the guns are laid on, m. */
+const HALF_STERN = 5.4;
+
+interface Pass {
+  guns: Gun[];
+  /** The Bucentaure's aft perpendicular on the water of 12.55, and her starboard hand. */
+  stern: [number, number];
+  across: V3;
+}
+
+let PASS_PLAN: Pass | null | undefined;
+
+/** Her larboard guns' seconds, each as it comes abreast of the Bucentaure's stern. */
+function pass(): Pass | null {
+  if (PASS_PLAN !== undefined) return PASS_PLAN;
+  PASS_PLAN = null;
+  const b = shipAt(BUCENTAURE, T0);
+  const look = shipLook(BUCENTAURE);
+  if (!b || !look) return null;
+  const bPlace = { x: b.x, z: b.z, heading: b.heading };
+  const stern = shipPoint(bPlace, look.type.spec.hull.waterlineLength, 0, 0);
+  const across = bearingDir(b.heading + 90);
+  const rate = PASS.speed * (WAY[0] * across[0] + WAY[2] * across[2]);
+  const L = VICTORY_TYPE.spec.hull.waterlineLength;
+  const rng = rngOf(1805);
+  const decks = VICTORY_TYPE.spec.gunDecks;
+  const forecastle = decks.findIndex((d) => d.id === "forecastle");
+  const ports = portsOf(VICTORY_TYPE);
+  const foremost = ports
+    .filter((p) => p.deck === forecastle)
+    .reduce<Port | null>((a, p) => (!a || p.x > a.x ? p : a), null);
+  const out: Gun[] = [];
+  for (const port of ports) {
+    const [gx, gz] = shipPoint(HER, L, port.x, -(port.z + 0.4));
+    const a0 = (gx - stern[0]) * across[0] + (gz - stern[1]) * across[2];
+    const carronade = port === foremost;
+    // The carronade is trained forward and fires before a long gun bears;
+    // a long gun fires somewhere in the eighteen seconds it bears.
+    const aim = carronade
+      ? -HALF_STERN - 6
+      : -HALF_STERN * 0.8 + rng() * HALF_STERN * 1.5;
+    out.push({
+      port,
+      seconds: (aim - a0) / rate,
+      across: carronade ? -1.2 : aim + (rng() - 0.5) * 1.2,
+      height: carronade
+        ? 7.6
+        : Math.min(10.4, Math.max(2.2, port.y + (rng() - 0.45) * 1.5)),
+      carronade,
+    });
+  }
+  out.sort((p, q) => p.seconds - q.seconds);
+  PASS_PLAN = { guns: out, stern, across };
+  return PASS_PLAN;
+}
+
+/** The seconds after 12.55 her larboard guns fire, in their order (the carronade first). */
+export function broadsideSeconds(): number[] {
+  return pass()?.guns.map((g) => g.seconds) ?? [];
+}
+
+const clock = (seconds: number): string => {
+  const s = Math.round(seconds);
+  return `12.${55 + Math.floor(s / 60)}.${String(s % 60).padStart(2, "0")}`;
+};
+
+/** The nearest a billow that rolls out of the gap comes to the eye's last place, m, and the farthest of them. */
+const ROLL_NEAR = 30;
+const ROLL_FAR = 58;
+
+/**
+ * A lasting billow of the pass: a few metres high, dense, never seen
+ * through; thrown `thrown` m along `dir` from `at`, it comes to rest
+ * `off` from there and stands `up` m over the water.
+ */
+function billow(
+  at: readonly [number, number, number],
+  dir: readonly [number, number],
+  minute: number,
+  rng: () => number,
+  o: {
+    half: number;
+    thrown: number;
+    up: number;
+    off: readonly [number, number];
+    swell: number;
+  },
+): PlanMass {
+  const h = o.half;
+  return {
+    x: at[0],
+    y: at[1],
+    z: at[2],
+    minute,
+    dir,
+    jet: o.thrown,
+    rise: 0,
+    len0: 0.3,
+    len: h * (1.15 + 0.75 * rng()),
+    stretch: 0.08 + 0.1 * rng(),
+    life: 900,
+    h0: 0.3,
+    h,
+    cross: 0.85,
+    floor: 0.5 + 0.3 * rng(),
+    off: [o.off[0], o.up - at[1], o.off[1]],
+    tJet: 0.5 + 0.5 * rng(),
+    tGrow: o.swell * (0.8 + 0.5 * rng()),
+    tRise: 100,
+    kind: MASS,
+    axis: windAxis(rng()),
+    lean: 0.05 + 0.12 * rng(),
+    tail: 0.04 + 0.14 * rng(),
+    thin: 0,
+  };
+}
+
+/** The smoke of the pass: her guns', the heap in the gap, the Redoutable's fire, and what rolls out of the gap to leeward until it closes the frame. */
+export function broadsideMasses(): PlanMass[] {
+  const plan = pass();
+  if (!plan) return [];
+  const rng = rngOf(55);
+  const L = VICTORY_TYPE.spec.hull.waterlineLength;
+  const masses: PlanMass[] = [];
+  plan.guns.forEach((g) => {
+    const minute = T0 + g.seconds / 60;
+    const at = shipPoint(HER, L, g.port.x, -(g.port.z + 0.4));
+    // Toward where its shot strikes.
+    const hit = atMinute(
+      plan.stern[0] + plan.across[0] * g.across,
+      plan.stern[1] + plan.across[2] * g.across,
+      minute,
+    );
+    const tx = hit[0] - at[0];
+    const tz = hit[1] - at[1];
+    const tl = Math.hypot(tx, tz) || 1;
+    const dir: [number, number] = [tx / tl, tz / tl];
+    const origin: [number, number, number] = [at[0], g.port.y, at[1]];
+    masses.push(...gunMasses(origin, dir, minute, rng, g.carronade ? 2.6 : 1));
+    // What each gun leaves in the gap: billows that stand, each at its own
+    // height from the water to over the lower yards, a little to either
+    // hand of the gun's line, so the gap fills gun by gun.
+    const count = g.carronade ? 5 : 3;
+    for (let k = 0; k < count; k++) {
+      const up = 2 + 23 * rng() ** 1.5;
+      masses.push(
+        billow(origin, dir, minute + (0.15 + 0.5 * k * rng()) / 60, rng, {
+          half: 1.7 + 1.5 * rng() + 0.03 * up,
+          thrown: 4 + 11 * rng(),
+          up,
+          off: [(rng() - 0.5) * 16, (rng() - 0.5) * 10],
+          swell: 2.5 + 0.25 * up,
+        }),
+      );
+    }
+  });
+  // The Redoutable's larboard guns at the Victory as she passes (7.7): her
+  // forward guns, one by one, from about 12.56.
+  const redLook = shipLook(REDOUTABLE);
+  if (redLook) {
+    const Lr = redLook.type.spec.hull.waterlineLength;
+    const ports = portsOf(redLook.type).filter((p) => p.x > Lr * 0.4);
+    ports.forEach((p) => {
+      const minute = T0 + (62 + ports.indexOf(p) * 2.6 + rng() * 2.2) / 60;
+      const red = shipAt(REDOUTABLE, minute);
+      if (!red) return;
+      const out = bearingDir(red.heading - 90);
+      const ahead = bearingDir(red.heading);
+      const at = shipPoint(red, Lr, p.x, -(p.z + 0.4));
+      const dx = out[0] + ahead[0] * 0.45;
+      const dz = out[2] + ahead[2] * 0.45;
+      const dl = Math.hypot(dx, dz);
+      const dir: [number, number] = [dx / dl, dz / dl];
+      const origin: [number, number, number] = [at[0], p.y, at[1]];
+      masses.push(...gunMasses(origin, dir, minute, rng));
+      masses.push(
+        billow(origin, dir, minute + 0.2 / 60, rng, {
+          half: 1.6 + 1.2 * rng(),
+          thrown: 6 + 8 * rng(),
+          up: 3 + 9 * rng(),
+          off: [(rng() - 0.5) * 8, (rng() - 0.5) * 8],
+          swell: 4,
+        }),
+      );
+    });
+  }
+  // Out of the gap to leeward: from about 12.56 the heap swells toward the
+  // eye's last place, billow by billow, each born small where the heap's
+  // edge then stands and swelling as it rolls out to its own place; those
+  // about the eye's line to the gap first, then to either hand and
+  // upward, until at the beat's end they close the frame. Laid on the
+  // eye's last frame (a wider window adds its width on the right:
+  // `camera.ts`): none nearer it than ROLL_NEAR, each about a fifth of
+  // the frame high where it stands.
+  const last = PASS_EYE.keys[PASS_EYE.keys.length - 1];
+  const eye: V3 = [last.east, PASS_EYE.height, -last.north];
+  const look = bearingOf(eye, [last.at[0], 0, -last.at[1]]);
+  const tan = Math.tan((PASS_EYE.vfov * Math.PI) / 360);
+  const upMost = Math.atan(2 * tan * PASS_EYE.horizon);
+  const leftMost = Math.atan(tan * (16 / 9));
+  const rightMost = 2 * Math.atan(tan * 2.39) - leftMost;
+  const cells: { a: number; e: number; rho: number }[] = [];
+  const STEP = 0.105;
+  for (let e = -0.02; e < upMost + STEP * 0.6; e += STEP * 0.8)
+    for (let a = -leftMost - STEP * 0.4; a < rightMost + STEP * 0.6; a += STEP)
+      for (let layer = 0; layer < 2; layer++) {
+        const aj = a + (rng() - 0.5) * STEP * 0.9;
+        const ej = e + (rng() - 0.5) * STEP * 0.7;
+        // How far off the eye's line to the gap, the frame's width one.
+        const rho = Math.hypot(aj / rightMost, (ej - 0.06) / (upMost * 1.25));
+        cells.push({ a: aj, e: ej, rho });
+      }
+  const FROM = 58;
+  const UNTIL = 139;
+  for (const c of cells) {
+    const far = ROLL_NEAR + (ROLL_FAR - ROLL_NEAR) * rng() ** 0.8;
+    const b = bearingDir(look + (c.a * 180) / Math.PI);
+    const seconds = FROM + (UNTIL - FROM) * Math.min(1, c.rho) ** 0.85;
+    const minute = T0 + (seconds + rng() * 5) / 60;
+    // Its place on the water of 12.55, the air's drift from its birth to
+    // the end left out (the air brings it there).
+    const half =
+      Math.min(3.3, Math.max(1.5, 0.056 * far)) * (0.8 + 0.4 * rng());
+    const up = Math.max(half * 0.9, eye[1] + far * Math.tan(c.e));
+    const rest = atMinute(eye[0] + b[0] * far, eye[2] + b[2] * far, minute);
+    // It rolls out of the heap: born some way back toward the gap, low.
+    const gap = atMinute(last.at[0], -last.at[1], minute);
+    const gx = gap[0] - rest[0];
+    const gz = gap[1] - rest[1];
+    const gl = Math.hypot(gx, gz) || 1;
+    const back = Math.min(gl * 0.7, 9 + 9 * rng());
+    const from: [number, number, number] = [
+      rest[0] + (gx / gl) * back,
+      Math.max(1.5, up * (0.45 + 0.3 * rng())),
+      rest[1] + (gz / gl) * back,
+    ];
+    masses.push(
+      billow(from, [-gx / gl, -gz / gl], minute, rng, {
+        half,
+        thrown: back,
+        up,
+        off: [0, 0],
+        swell: 4.5 + 3 * rng(),
+      }),
+    );
+    // (Its throw's time: it rolls out over some seconds, not at a gun's pace.)
+    masses[masses.length - 1].tJet = 3 + 3 * rng();
+  }
+  return masses.filter((m) => m.minute < END_MINUTE);
+}
+
+const WOOD: readonly V3[] = [
+  [0.8, 0.68, 0.47],
+  [0.86, 0.75, 0.55],
+  [0.74, 0.6, 0.34],
+  [0.74, 0.6, 0.34],
+  [0.14, 0.12, 0.1],
+  [0.2, 0.17, 0.14],
+];
+/** Window glass in the noon's light, and the frames' pale paint. */
+const GLASS: readonly V3[] = [
+  [0.74, 0.82, 0.86],
+  [0.86, 0.91, 0.93],
+  [0.62, 0.72, 0.78],
+];
+const FRAME: readonly V3[] = [
+  [0.88, 0.8, 0.6],
+  [0.8, 0.7, 0.48],
+  [0.92, 0.88, 0.76],
+];
+
+/** The stern's breaking: an opening where each shot strikes and the pieces it throws out into the gap. */
+function sternWreck(access: FireAccess): ShipLayer[] {
+  const plan = pass();
+  const ship = access.ships.get(BUCENTAURE);
+  if (!plan || !ship) return [];
+  const rng = rngOf(21101805);
+  const openings: Opening[] = [];
+  const chips: Chip[] = [];
+  const pick = (tones: readonly V3[]) =>
+    tones[Math.floor(rng() * tones.length)];
+  /** Pieces thrown out of the stern at a place: aft into the gap, up and to either hand, clear of the smoke before they fall. */
+  const thrown = (
+    minute: number,
+    at: V3,
+    spread: number,
+    count: number,
+    kind: "wood" | "glass" | "frame",
+  ) => {
+    for (let k = 0; k < count; k++) {
+      const long = kind === "frame" || (kind === "wood" && rng() < 0.6);
+      chips.push({
+        minute: minute + (rng() * 0.12) / 60,
+        at: [
+          at[0] - 0.2,
+          at[1] + (rng() - 0.5) * spread,
+          at[2] + (rng() - 0.5) * spread,
+        ],
+        throw: [-(2 + rng() * 10), 1 + rng() * 10, (rng() - 0.5) * 17],
+        life: 2 + rng() * 1.8,
+        half:
+          kind === "glass"
+            ? [0.1 + rng() * 0.2, 0.08 + rng() * 0.16]
+            : long
+              ? [0.45 + rng() * 0.95, 0.05 + rng() * 0.07]
+              : [0.22 + rng() * 0.4, 0.13 + rng() * 0.18],
+        spin: (rng() < 0.5 ? -1 : 1) * (3 + rng() * 12),
+        seed: rng(),
+        tone: pick(kind === "glass" ? GLASS : kind === "frame" ? FRAME : WOOD),
+      });
+    }
+  };
+  const strike = (
+    minute: number,
+    across: number,
+    height: number,
+    half: readonly [number, number],
+    pieces: number,
+    glass = 0,
+  ): boolean => {
+    const hit = castAt(ship, [-16, height, across], [1, 0, 0], 26);
+    // The stern alone: a ray that passes it and finds her side forward is no strike.
+    if (!hit || hit.point[0] > 5) return false;
+    openings.push({
+      minute,
+      at: hit.point,
+      normal: hit.normal,
+      half: [half[0] * (0.85 + 0.3 * rng()), half[1] * (0.85 + 0.3 * rng())],
+      seed: rng(),
+    });
+    const spread = Math.max(half[0], half[1]) * 1.6;
+    thrown(minute, hit.point, spread, pieces, "wood");
+    if (glass > 0) {
+      thrown(minute, hit.point, spread, glass, "glass");
+      thrown(minute, hit.point, spread, Math.ceil(glass * 0.5), "frame");
+    }
+    return true;
+  };
+  // A length of the gallery's rail or a window's frame, let go whole: it
+  // turns slowly and falls to the water.
+  const timber = (
+    minute: number,
+    across: number,
+    height: number,
+    count = 3,
+  ) => {
+    for (let k = 0; k < count; k++)
+      chips.push({
+        minute: minute + (0.1 + rng() * 0.6) / 60,
+        at: [
+          -1.2 - rng(),
+          height + (rng() - 0.5) * 2,
+          across + (rng() - 0.5) * 3,
+        ],
+        throw: [-(0.5 + rng() * 2.8), rng() * 2.8, (rng() - 0.5) * 4.5],
+        life: 3.2,
+        half: [0.9 + rng() * 1.3, 0.08 + rng() * 0.08],
+        spin: (rng() < 0.5 ? -1 : 1) * (1 + rng() * 3),
+        seed: rng(),
+        tone: pick(rng() < 0.5 ? FRAME : WOOD),
+      });
+  };
+  // The stern's tiers of lights: the upper one is the great cabin's.
+  const tiers = [...ship.type.stern.tiers].sort((a, b) => a.y0 - b.y0);
+  const upper = tiers[tiers.length - 1];
+  const tierAt = (y: number) =>
+    tiers.find((t) => y > t.y0 - 0.5 && y < t.y1 + 0.5);
+  let first = Number.POSITIVE_INFINITY;
+  let last = 0;
+  let n = 0;
+  for (const g of plan.guns) {
+    // A ball's flight across the gap: a twentieth of a second.
+    const minute = T0 + (g.seconds + 0.05) / 60;
+    first = Math.min(first, g.seconds);
+    last = Math.max(last, g.seconds);
+    if (g.carronade) {
+      // The round shot and the keg of five hundred musket balls into the
+      // cabin windows (7.2): the upper tier's lights go out all across the
+      // stern at once, window by window from her larboard quarter, their
+      // frames, their glass and lengths of the gallery flung out.
+      const mid = upper ? (upper.y0 + upper.y1) / 2 : g.height;
+      const tall = upper ? (upper.y1 - upper.y0) / 2 + 0.2 : 0.9;
+      const lights = Math.max(5, upper?.lights ?? 7);
+      const pitch = (2 * (HALF_STERN - 0.9)) / lights;
+      for (let k = 0; k < lights; k++) {
+        const across = -(HALF_STERN - 0.9) + pitch * (k + 0.5);
+        // The balls sweep across in a few hundredths of a second.
+        const at = minute + (0.02 * k) / 60;
+        if (strike(at, across, mid, [pitch * 0.56, tall], 9, 16))
+          timber(at, across, mid, 2);
+      }
+      // The round shot itself, lower, through the counter.
+      strike(minute, g.across, mid - 1.5, [0.8, 0.7], 30);
+      timber(minute, g.across, mid + 1, 6);
+      continue;
+    }
+    // Double-shotted, some treble: a window and its frame go in whole, or
+    // a plank's breadth of the counter.
+    const tier = tierAt(g.height);
+    const struck = tier
+      ? strike(
+          minute,
+          g.across,
+          (tier.y0 + tier.y1) / 2,
+          [0.75, (tier.y1 - tier.y0) / 2 + 0.15],
+          14,
+          tier === upper ? 6 : 10,
+        )
+      : strike(minute, g.across, g.height, [0.62, 0.55], 20);
+    if (struck && n++ % 3 === 0)
+      timber(minute, g.across, Math.max(5.5, g.height));
+  }
+  return [
+    new ShipChips(
+      access,
+      BUCENTAURE,
+      `the stern's wreck (${plan.guns.length} guns, ${clock(first)} to ${clock(last)})`,
+      chips,
+      openings,
+    ),
+  ];
+}
+
+/** The layers of the broadside laid on the ships: the Bucentaure's stern breaking. */
+export function broadsideLayers(access: FireAccess): ShipLayer[] {
+  return sternWreck(access);
+}

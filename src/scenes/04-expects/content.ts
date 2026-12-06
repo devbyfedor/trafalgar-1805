@@ -36,6 +36,11 @@
  * - `stern` (beat 6): Hardy's warning and Nelson's "take your choice", in
  *   reported speech (W8, Q17); the bow under the Bucentaure's stern, the
  *   Redoutable closing up astern of her (P27, P20).
+ * - `broadside` (beat 7; the owner's words of 6 December 2026, session
+ *   98): the pass close under the stern (7.1), the forecastle's carronade
+ *   into the cabin windows first (7.2), then her guns as each comes to
+ *   bear, some fifty in barely two minutes (7.3), the smoke over both
+ *   ships (7.9) (docs/history-notes.md, "Beat 7: the first broadside").
  */
 export const expectsContent = {
   chapter: "IV. England expects",
@@ -58,6 +63,8 @@ export const expectsContent = {
       "Four spokes are shot from her wheel; she still answers the helm. A shot passes between Nelson and Hardy on the quarterdeck, and a splinter tears the buckle from Hardy's shoe. Nelson smiles: “This is too warm work, Hardy, to last long.”",
     stern:
       "Hardy warns that they cannot break through without running on board one of the enemy; Nelson tells him to take his choice. Five to one: her bow swings under the stern of the Bucentaure, Villeneuve's flagship, as the Redoutable presses up to close the gap.",
+    broadside:
+      "The Victory passes so close under the Bucentaure’s stern that her yards cross above the French flagship’s poop. First the carronade on her forecastle fires into the cabin windows; then her guns, one after another as each comes to bear: some fifty in barely two minutes. The smoke closes over both ships.",
   },
 } as const;
 
@@ -67,12 +74,18 @@ export type ExpectsCaption = keyof typeof expectsContent.captions;
  * The hour after the date on the date line (`clock`: minutes after 11.40),
  * fleet time to the nearest five minutes, as the logs wrote it: "11.40
  * a.m.", "noon", "12.05 p.m." (docs/history-notes.md, "Clocks and the
- * hour": 11.40 at the join, "noon" at 12.00, 12.55 at the end).
+ * hour": 11.40 at the join, "noon" at 12.00, 12.55 at the end frame).
+ * Through the first broadside (12.55 to 12.57.30, session 98) the line
+ * stays at 12.55 p.m.: the nearest five minutes, the half between two
+ * going to the earlier (the scene's last instant, 12.57.30, is not "1.00
+ * p.m."), and an hour after twelve is written by the twelve-hour clock.
  */
 export function hourText(minute: number): string {
-  const m = Math.round((11 * 60 + 40 + minute) / 5) * 5;
+  const m = Math.ceil((11 * 60 + 40 + minute) / 5 - 0.5) * 5;
   if (m === 12 * 60) return ", noon";
   const hour = Math.floor(m / 60);
   const mm = String(m % 60).padStart(2, "0");
-  return hour < 12 ? `, ${hour}.${mm} a.m.` : `, ${hour}.${mm} p.m.`;
+  return hour < 12
+    ? `, ${hour}.${mm} a.m.`
+    : `, ${hour > 12 ? hour - 12 : hour}.${mm} p.m.`;
 }

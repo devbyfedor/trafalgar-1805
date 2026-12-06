@@ -37,10 +37,19 @@ import type { ExpectsCaption } from "./content";
  *   about each thing the eye can follow (A3 part 3, below); the
  *   quarterdeck's moment told by the caption (the owner's decision 3 of
  *   5 December 2026).
- * - stern (12.50 to 12.55, beat 6): to A2's end frame and held before the
- *   broadside; the closing card after it.
+ * - stern (12.50 to 12.55, beat 6): to A2's end frame, held a moment.
+ * - broadside (12.55 to 12.57.30, beat 7; session 98, the owner's decision
+ *   of 6 December 2026): the eye goes from the end frame to her starboard
+ *   bow, at the Bucentaure's stern's face, for the carronade (12.55.32),
+ *   then glides across her bows to leeward and looks back into the gap as
+ *   her guns fire one after another (`look/fire/broadside.ts`); the smoke
+ *   closes the frame as the scene ends, and the closing card comes up over
+ *   it. The clock runs through the broadside at some 37 to 48 fleet
+ *   seconds a screen (15 to 20 px of scroll a second at 720 px a screen),
+ *   so a gun's flash and jet pass in a few pixels and its smoke is seen to
+ *   swell.
  */
-export const EXPECTS_LENGTH = 19.7;
+export const EXPECTS_LENGTH = 23.6;
 
 export const EXPECTS_BEATS = {
   join: [0, EXPECTS_JOIN],
@@ -49,8 +58,17 @@ export const EXPECTS_BEATS = {
   firstGun: [9.8, 11.6],
   sovereign: [11.6, 13.15],
   underFire: [13.15, 18.6],
-  stern: [18.6, EXPECTS_LENGTH],
+  stern: [18.6, 19.7],
+  broadside: [19.7, EXPECTS_LENGTH],
 } as const;
+
+/**
+ * Beat 7's screens: the end frame is held to `from`; the eye stands off
+ * her starboard bow at `bow` (26 s after 12.55), has glided to leeward by
+ * `lee` (92 s), and the scene ends 150 s after 12.55 (`camera.ts` lays
+ * the eye of `look/fire/broadside.ts`, `PASS_EYE`, by these).
+ */
+export const PASS_SCREENS = { from: 19.5, bow: 20.6, lee: 22.4 } as const;
 
 export type ExpectsBeat = keyof typeof EXPECTS_BEATS;
 
@@ -73,7 +91,8 @@ export const JOIN = {
  * at the end of beat 1, the first gun (12.05) in beat 2, the Royal
  * Sovereign through the line (12.20) while the narrow frame holds, the
  * fire on her in beat 4 (12.20 to 12.50; `FIRE_MOMENTS`), the
- * quarterdeck's minute (12.47), 12.55 at the end, held.
+ * quarterdeck's minute (12.47), 12.55 at the end frame, held a moment, then
+ * through the first broadside to 12.57.30 at the scene's end.
  */
 type Key = readonly [screen: number, minute: number];
 
@@ -176,7 +195,11 @@ const CLOCK_KEYS: readonly Key[] = [
   [18.35, 68],
   [18.65, 70.5],
   [19.2, 75],
-  [EXPECTS_LENGTH, 75],
+  [PASS_SCREENS.from, 75],
+  // Beat 7: the first broadside (`PASS_SCREENS`).
+  [PASS_SCREENS.bow, 75 + 26 / 60],
+  [PASS_SCREENS.lee, 75 + 92 / 60],
+  [EXPECTS_LENGTH, 77.5],
 ];
 
 const clock = monotoneCurve(CLOCK_KEYS, ["rest", "rest"]);
@@ -208,7 +231,10 @@ export const EXPECTS_CAPTIONS: Record<
   rigging: [15.27, 15.4, 17.55, 17.7],
   quarterdeck: [17.74, 17.9, 18.4, 18.58],
   stern: [18.75, 18.92, 19.45, 19.65],
+  // Beat 7: in as the eye comes to the stern's face, before the carronade
+  // (20.75); out before the smoke closes the frame.
+  broadside: [20.2, 20.4, 22.75, 22.95],
 };
 
 /** The card (the date line with the hour, and the captions): in after the way down, out with the last caption. */
-export const EXPECTS_CARD = { in: [2.75, 3.0], out: [19.45, 19.65] } as const;
+export const EXPECTS_CARD = { in: [2.75, 3.0], out: [22.75, 22.95] } as const;

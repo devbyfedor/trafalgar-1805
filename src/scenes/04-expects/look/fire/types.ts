@@ -1,4 +1,5 @@
-import type { Object3D, PerspectiveCamera } from "three";
+import type { Group, Object3D, PerspectiveCamera } from "three";
+import type { LookType } from "@/scenes/03-fleets/look/types";
 import type { Painting } from "../paint";
 
 /**
@@ -40,4 +41,23 @@ export interface FireContext {
   painting: Painting;
   /** The sea's surface at a world point and an idle second, m (0 where the stage has no sea). */
   heightAt(x: number, z: number, time: number): number;
+}
+
+/** A ship built as geometry, as a layer laid on her finds her. */
+export interface FireShip {
+  id: string;
+  /** Her geometry's group: its own space is ship space (x from her aft perpendicular, y up, z to starboard). */
+  object: Group;
+  type: LookType;
+}
+
+/** What the stage gives the layers laid on its ships: the Victory ("victory") and the ships near her built as geometry, by roster id. */
+export interface FireAccess extends FireContext {
+  ships: ReadonlyMap<string, FireShip>;
+}
+
+/** A layer laid in a ship's own space (splinters, parted ropes, a stern's wreck). */
+export interface ShipLayer extends FireLayer {
+  /** The ship whose space it is laid in (roster id, "victory"). */
+  readonly on: string;
 }

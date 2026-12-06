@@ -5,8 +5,9 @@ import { monotoneCurve } from "@/lib/curve";
 import { fleetsFlight } from "@/scenes/03-fleets/camera";
 import { Movements } from "@/scenes/03-fleets/movements";
 import { FLEETS_STORY } from "../handoff";
-import { EXPECTS_LENGTH, JOIN } from "./beats";
-import { victoryAt } from "./look/chrono";
+import { EXPECTS_LENGTH, expectsClock, JOIN, PASS_SCREENS } from "./beats";
+import { LAST_MINUTE, victoryAt, victoryPlaceAt } from "./look/chrono";
+import { PASS_EYE } from "./look/fire/broadside";
 import { FRAMES } from "./look/frames";
 import { bearingDir, bearingOf } from "./look/space";
 import type { StageView } from "./stage";
@@ -25,6 +26,15 @@ import type { StageView } from "./stage";
  * The first key is the chart's own last view (scene 3's, `chartView`),
  * laid in this scene's world: the painting comes in over the chart from
  * exactly where the chart's camera stands.
+ *
+ * Beat 7 (session 98) is laid another way: after the end frame's hold
+ * (`PASS_SCREENS.from`) the eye's place and the place it looks at are
+ * curves on the water of 12.55 (east and north of her middle then), not
+ * about her: she sails on under the Bucentaure's stern while the eye
+ * stands off her bow, then glides across her bows to leeward
+ * (`look/fire/broadside.ts`, `PASS_EYE`). The first key of those curves
+ * is the end frame itself, and both ways of laying it are at rest there,
+ * so the camera goes from the one to the other without a step.
  */
 
 /** The widest frame the keys are laid for (16:9); a wider window adds its width on the right. */
@@ -180,20 +190,23 @@ function sceneKeys(): Key[] {
     // hers before the others show, `nearSwap.ts`), then the eye aft to her
     // starboard quarter, where she stands at the left, seen from her
     // quarter, and the line ahead of her at the right; there by the shot
-    // alongside (12.21), held a little higher through her studding sails
-    // and the mizzen topmast (12.25 to 12.42), then forward and out as the
-    // Téméraire comes up on her quarter (from 12.43), the centre still at
-    // the right, into A2's end frame. The Téméraire, close astern of her,
-    // stays out of the frame but for her jib by the left edge.
+    // alongside (12.21) and held through the half hour under fire, low and
+    // close: 124° from her bow, 82 m from her middle, the eye 3 m up
+    // (session 97's variant B, the owner's choice of 6 December 2026: the
+    // shot on the water about her, the holes in her sails, her parted
+    // ropes and the splinters over her bulwarks are seen from here); then
+    // forward and out as the Téméraire comes up on her quarter (from
+    // 12.43), the centre still at the right, into A2's end frame. The
+    // Téméraire, close astern of her, stays out of the frame but for her
+    // head rig by the left edge.
     { s: 13.3, b: 15, d: 170, h: 14, look: 30, pitch: 0, vfov: 36, hz: 0.62 },
     { s: 13.55, b: 80, d: 150, h: 8, look: 0, pitch: 0, vfov: 48, hz: 0.65 },
-    quarterLow(13.75, { b: 130, d: 145, h: 6, look: 340, vfov: 54, hz: 0.66 }),
-    quarterLow(15.25, { b: 132, d: 148, h: 9, look: 341, vfov: 54, hz: 0.64 }),
-    quarterLow(17.52, { b: 132, d: 148, h: 9, look: 341, vfov: 54, hz: 0.64 }),
+    quarterLow(13.78, { b: 124, d: 82, look: 317 }),
+    quarterLow(17.52, { b: 124, d: 82, look: 317 }),
     { s: 18.2, b: 106, d: 168, h: 6, look: 312, pitch: 0, vfov: 50, hz: 0.66 },
-    // Beat 6: A2's end frame, held before the broadside.
+    // Beat 6: A2's end frame, held a moment before the broadside.
     frameKey(18.95, "end", "low"),
-    frameKey(EXPECTS_LENGTH, "end", "low"),
+    frameKey(PASS_SCREENS.from, "end", "low"),
   ].map((k, i) => (i === 0 ? { ...k, s: Math.max(k.s, alive + 1.2) } : k));
 }
 
@@ -201,6 +214,10 @@ function sceneKeys(): Key[] {
 export class ExpectsCamera {
   readonly keys: Key[];
   private readonly curves: ((s: number) => number)[];
+  /** Beat 7: the eye's east and north on the water of 12.55, those of the place it looks at, its height (in its logarithm), the lens and the level. */
+  private readonly pass: ((s: number) => number)[];
+  private readonly place: [number, number] = [0, 0];
+  private readonly place0: [number, number] = [0, 0];
 
   constructor(readonly chart: StageView) {
     const [, alive] = JOIN.alive;
@@ -230,6 +247,52 @@ export class ExpectsCamera {
       channel((k) => k.vfov),
       channel((k) => k.hz),
     ];
+
+    // Beat 7. Its first key: the end frame, as the curves above have it at
+    // the hold's end, laid on the water of 12.55 (her middle the origin
+    // then); the place it looks at, as far along its line of sight as the
+    // Bucentaure's stern stands.
+    const from = PASS_SCREENS.from;
+    const heading = victoryAt(LAST_MINUTE).heading;
+    const [cb, cd, ch, cl, , cv, chz] = this.curves;
+    const dir0 = bearingDir(heading + cb(from));
+    const dist0 = Math.exp(cd(from));
+    const eye0: [number, number] = [dir0[0] * dist0, -dir0[2] * dist0];
+    const sight = bearingDir(heading + cl(from));
+    const bow = PASS_EYE.keys[0];
+    const reach =
+      (bow.at[0] - eye0[0]) * sight[0] + (bow.at[1] - eye0[1]) * -sight[2];
+    const at0: [number, number] = [
+      eye0[0] + sight[0] * reach,
+      eye0[1] - sight[2] * reach,
+    ];
+    const screens = [PASS_SCREENS.bow, PASS_SCREENS.lee, EXPECTS_LENGTH];
+    const curve = (
+      start: number,
+      f: (k: (typeof PASS_EYE.keys)[number]) => number,
+      via: readonly (readonly [number, number])[] = [],
+    ) =>
+      monotoneCurve(
+        [
+          [from, start] as const,
+          ...via,
+          ...PASS_EYE.keys.map((k, i) => [screens[i], f(k)] as const),
+        ],
+        ["rest", "rest"],
+      );
+    // (On its way from the end frame to her bow the eye keeps to the east of
+    // the Redoutable, which lies between them.)
+    const mid = (from + PASS_SCREENS.bow) / 2;
+    this.pass = [
+      curve(eye0[0], (k) => k.east, [[mid, PASS_EYE.round[0]]]),
+      curve(eye0[1], (k) => k.north, [[mid, PASS_EYE.round[1]]]),
+      curve(at0[0], (k) => k.at[0]),
+      curve(at0[1], (k) => k.at[1]),
+      curve(ch(from), () => Math.log(PASS_EYE.height)),
+      curve(cv(from), () => PASS_EYE.vfov),
+      curve(chz(from), () => PASS_EYE.horizon),
+    ];
+    victoryPlaceAt(LAST_MINUTE, this.place0);
   }
 
   /** The view at a screen of the scroll, the Victory's head `heading` then; written into `out`. */
@@ -241,15 +304,35 @@ export class ExpectsCamera {
   ): StageView {
     const s = Math.min(EXPECTS_LENGTH, Math.max(0, screens));
     const [b, d, h, look, pitch, vfov, hz] = this.curves;
-    const bearing = heading + b(s);
-    const dir = bearingDir(bearing);
-    const dist = Math.exp(d(s));
-    out.eye[0] = dir[0] * dist;
-    out.eye[1] = Math.exp(h(s));
-    out.eye[2] = dir[2] * dist;
-    out.pitch = pitch(s);
-    out.vfov = vfov(s);
-    out.horizon = hz(s);
+    const inPass = s > PASS_SCREENS.from;
+    let sight: number;
+    if (inPass) {
+      // Beat 7: on the water of 12.55, laid in the world that rides with
+      // her at the screen's minute (she has run on since).
+      const [px, pn, ax, an, ph, pv, phz] = this.pass;
+      victoryPlaceAt(expectsClock(s), this.place);
+      const east = px(s);
+      const north = pn(s);
+      out.eye[0] = east - (this.place[0] - this.place0[0]);
+      out.eye[1] = Math.exp(ph(s));
+      out.eye[2] = -(north - (this.place[1] - this.place0[1]));
+      out.pitch = 0;
+      out.vfov = pv(s);
+      out.horizon = phz(s);
+      sight =
+        (Math.atan2(ax(s) - east, an(s) - north) * 180) / Math.PI - heading;
+    } else {
+      const bearing = heading + b(s);
+      const dir = bearingDir(bearing);
+      const dist = Math.exp(d(s));
+      out.eye[0] = dir[0] * dist;
+      out.eye[1] = Math.exp(h(s));
+      out.eye[2] = dir[2] * dist;
+      out.pitch = pitch(s);
+      out.vfov = vfov(s);
+      out.horizon = hz(s);
+      sight = look(s);
+    }
     // A window wider than 16:9 keeps the frame's left edge where 16:9 has
     // it and adds its width on the right: under the text (the marker, the
     // card, at the left) stands what the keys were laid for at every size
@@ -264,7 +347,7 @@ export class ExpectsCamera {
       const k = Math.min(1, Math.max(0, (s - alive) / WIDE_IN));
       wide = more * k * k * (3 - 2 * k);
     }
-    out.look = (((heading + look(s) + wide) % 360) + 360) % 360;
+    out.look = (((heading + sight + wide) % 360) + 360) % 360;
     return out;
   }
 }

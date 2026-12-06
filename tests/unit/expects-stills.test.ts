@@ -65,7 +65,7 @@ describe("scene 4's stills", async () => {
   test("one still for each beat with a caption, every caption once, in the story's order, each under its own beat's", () => {
     assert.deepEqual(
       b.stills.map((s) => s.id),
-      ["expects", "firstGun", "sovereign", "underFire", "stern"],
+      ["expects", "firstGun", "sovereign", "underFire", "stern", "broadside"],
     );
     // Every beat but the join and the way down (no caption of their own).
     const beats = Object.keys(b.beats).filter(

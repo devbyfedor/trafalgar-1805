@@ -13,7 +13,7 @@ import type { V3 } from "@/scenes/03-fleets/look/math";
 import type { LookType } from "@/scenes/03-fleets/look/types";
 import { VictoryBoats } from "./boats";
 import {
-  LAST_MINUTE,
+  END_MINUTE,
   type ShipAt,
   shipsAt,
   sunAt,
@@ -23,6 +23,12 @@ import { DrawnBoards } from "./look/drawn/Boards";
 import { DrawnPainter } from "./look/drawn/painter";
 import type { DrawnReply } from "./look/drawn/protocol";
 import { farRequest } from "./look/far";
+import {
+  fireShipLayers,
+  fireShips,
+  fireSmoke,
+  fireSplashes,
+} from "./look/fire/plan";
 import { NoonSmoke } from "./look/fire/Smoke";
 import { NoonSplashes } from "./look/fire/Splashes";
 import type { FireLayer } from "./look/fire/types";
@@ -323,10 +329,28 @@ export class ExpectsStage {
       heightAt: (x: number, z: number, time: number) =>
         sea.heightAt(x, z, time),
     };
-    this.fire.push(new NoonSplashes(context));
+    this.fire.push(new NoonSplashes(context, fireSplashes()));
     await step();
-    this.fire.push(new NoonSmoke(context));
+    this.fire.push(new NoonSmoke(context, fireSmoke()));
     for (const layer of this.fire) this.scene.add(layer.object);
+    await step();
+    // The layers laid on the ships themselves, each in its ship's own space
+    // (`look/fire/plan.ts`): her parted ropes, the splinters over her
+    // bulwarks, the Bucentaure's stern breaking.
+    this.scene.updateMatrixWorld(true);
+    this.fire.push(
+      ...fireShipLayers(
+        context,
+        fireShips(
+          { object: this.victory.object, type: VICTORY_TYPE },
+          this.near.map((n) => ({
+            id: n.id,
+            object: n.built.object,
+            type: n.type,
+          })),
+        ),
+      ),
+    );
     this.ready = true;
   }
 
@@ -763,7 +787,7 @@ export class ExpectsStage {
     key[6] = kv;
     // The cell's own view.
     const eye: V3 = [kx * FAR_MOVE, 2 ** (ky / 4), kz * FAR_MOVE];
-    const minute = Math.min(LAST_MINUTE, Math.max(0, km * FAR_MINUTE));
+    const minute = Math.min(END_MINUTE, Math.max(0, km * FAR_MINUTE));
     const ahead = bearingDir(turn * FAR_TURN);
     const vfov = 2 ** (kv / 8);
     const sun = sunAt(minute);

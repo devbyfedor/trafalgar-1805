@@ -14,7 +14,6 @@ import {
   pxPerMetre,
 } from "@/scenes/04-expects/look/frames";
 import type { Depth } from "@/scenes/04-expects/look/paint";
-import { sampleOf } from "@/scenes/04-expects/look/samples";
 import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
 
 /**
@@ -53,16 +52,11 @@ import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
  * where they stand at `?at=` (the story's scroll is A3's; this shows that
  * the fire moves smoothly through the minutes, forward and back).
  *
- * Session 97's samples, for the owner's eye, none of them in the scene:
- * `?sample=` b4-light | b4-dense (beat 4 under fire: more shot holes, her
- * foresail in strips by the end, parted ropes hanging, more of the shot on
- * the water, splinters over her quarterdeck's and poop's bulwarks; the
- * camera is the address's own) and b7-lee | b7-bow | b7-glide (beat 7,
- * the first broadside, 12.55 to 12.57.30, each from its own eye: `?at=`
- * runs past 12.55 here, the Victory going on under the Bucentaure's stern);
- * `?sample=b7-spot&spot=` east, north, height, the place looked at (east,
- * north), the frame's angle, the horizon's place: the broadside from an
- * eye tried.
+ * The half hour under fire and the first broadside (session 97's samples,
+ * built into the scene in session 98) are part of the fire here as in the
+ * scene: `?at=` runs to 12.57.30, the Victory going on under the
+ * Bucentaure's stern; the scene's own eye for the broadside is the
+ * scene's (`camera.ts`), not one of these frames.
  */
 
 function num(q: URLSearchParams, name: string): number | undefined {
@@ -305,44 +299,17 @@ const LINKS: {
     ],
   },
   {
-    // The smoke, or none of it to compare (the owner chose part 2d's variant
-    // b on 5 December 2026; variant a left the code); the frame stays.
-    // Session 97's samples (none of them in the scene): beat 4 under fire
-    // in three variants (the camera and how dense the hits are), and the
-    // first broadside from three eyes.
-    row: "samples, beat 4 under fire",
+    // The half hour under fire and the first broadside (session 98).
+    row: "beat 4 under fire",
     links: [
       {
-        label: "A: off her quarter, the hits lighter (12.46)",
+        label: "the scene's eye: off her quarter, 82 m (12.46)",
         set: {
-          sample: "b4-light",
-          at: "12.46",
-          frame: "quarter",
-          eye: "low",
-          bearing: "118",
-          dist: "95",
-        },
-      },
-      {
-        label: "B: nearer her, the hits denser (12.46)",
-        set: {
-          sample: "b4-dense",
           at: "12.46",
           frame: "quarter",
           eye: "low",
           bearing: "124",
           dist: "82",
-        },
-      },
-      {
-        label: "C: close under her side, denser (12.46)",
-        set: {
-          sample: "b4-dense",
-          at: "12.46",
-          frame: "quarter",
-          eye: "low",
-          bearing: "115",
-          dist: "68",
         },
       },
       { label: "12.30", set: { at: "12.30" } },
@@ -354,46 +321,23 @@ const LINKS: {
         label: "plays 12.51.50 to 12.52.20 at life's pace",
         set: { at: "12.51.50", play: "1", span: "30" },
       },
-      {
-        label: "plays 40 s, four times as fast",
-        set: { play: "4", span: "40" },
-      },
-      { label: "no sample", set: { sample: null } },
     ],
   },
   {
-    row: "samples, beat 7, the first broadside",
+    row: "beat 7, the first broadside",
     links: [
-      {
-        label: "A: from leeward, into the gap",
-        set: { sample: "b7-lee", at: "12.55.40", frame: "end", eye: "low" },
-      },
-      {
-        label: "B: from off her starboard bow, the stern's face",
-        set: { sample: "b7-bow", at: "12.55.40", frame: "end", eye: "low" },
-      },
-      {
-        label: "C: the eye glides from B to A",
-        set: { sample: "b7-glide", at: "12.55.40", frame: "end", eye: "low" },
-      },
-      { label: "12.55", set: { at: "12.55" } },
+      { label: "12.55", set: { at: "12.55", frame: "end", eye: "low" } },
       { label: "12.55.32.1, the carronade", set: { at: "12.55.32.1" } },
       { label: "12.55.40", set: { at: "12.55.40" } },
       { label: "12.56", set: { at: "12.56" } },
       { label: "12.56.30", set: { at: "12.56.30" } },
       { label: "12.57", set: { at: "12.57" } },
       { label: "12.57.30, in the smoke", set: { at: "12.57.30" } },
-      {
-        label: "plays the 150 s from 12.55 at life's pace",
-        set: { at: "12.55", play: "1", span: "150" },
-      },
-      {
-        label: "plays them five times as fast",
-        set: { at: "12.55", play: "5", span: "150" },
-      },
     ],
   },
   {
+    // The smoke, or none of it to compare (the owner chose part 2d's variant
+    // b on 5 December 2026; variant a left the code); the frame stays.
     row: "smoke",
     links: [
       { label: "on", set: { smoke: "on" } },
@@ -450,8 +394,6 @@ function address(
   const q = new URLSearchParams(search);
   if (row === "frame" || row === "fire") {
     for (const k of FRAME_KEYS) q.delete(k);
-    // A frame's or a fire sample's own address shows the scene's fire.
-    q.delete("sample");
   }
   if (row !== "more") q.delete("view");
   for (const [k, v] of Object.entries(set)) {
@@ -551,7 +493,6 @@ export function ExpectsLab() {
         })(),
         vfov: num(q, "vfov"),
         aim: num(q, "aim"),
-        sample: sampleOf(q.get("sample"), q.get("spot")),
       });
     } catch (e) {
       window.__expectsLab = { ready: true, error: String(e) };
@@ -624,7 +565,7 @@ export function ExpectsLab() {
         const lines = [
           comparing
             ? "one scale: scene 1's Victory at dawn (her SVG) and scene 4's at noon"
-            : `${fleetTime(s.minute)}, her head ${s.heading.toFixed(0)}°; ${o.sample ? `sample: ${o.sample.label}` : f.label}; eye ${o.eye}; depth ${o.depth}`,
+            : `${fleetTime(s.minute)}, her head ${s.heading.toFixed(0)}°; ${f.label}; eye ${o.eye}; depth ${o.depth}`,
           `${s.width} × ${s.height} px; ${s.pxPerMetre.toFixed(1)} px a metre; her rig ${(s.rigShare * 100).toFixed(0)} % of the frame's height`,
           `${s.calls} draw calls, ${s.triangles.toLocaleString("en")} triangles a frame`,
           `the Victory: ${s.ship.triangles.toLocaleString("en")} triangles (${s.ship.lineSegments.toLocaleString("en")} line segments), built in ${s.ship.buildMs.toFixed(0)} ms`,

@@ -178,9 +178,9 @@ function toHull(px: number, pz: number, quad: number[][]): number {
 describe("scene 4 on the site", async () => {
   const b = await load();
 
-  test("the clock runs from 11.40 to 12.55 and never back", () => {
+  test("the clock runs from 11.40 to 12.57.30 and never back", () => {
     assert.equal(b.clock(0), 0);
-    assert.equal(b.clock(b.length), 75);
+    assert.equal(b.clock(b.length), 77.5);
     let last = -1;
     for (let s = 0; s <= b.length + 1e-9; s += 0.005) {
       const m = b.clock(s);
@@ -280,6 +280,9 @@ describe("scene 4 on the site", async () => {
     assert.equal(b.hourText(20), ", noon");
     assert.equal(b.hourText(25.2), ", 12.05 p.m.");
     assert.equal(b.hourText(75), ", 12.55 p.m.");
+    // Through the first broadside it stays at 12.55 (session 98).
+    assert.equal(b.hourText(77.5), ", 12.55 p.m.");
+    assert.equal(b.hourText(80), ", 1.00 p.m.");
   });
 
   test("no ship on another: every two hulls apart at every quarter minute", () => {

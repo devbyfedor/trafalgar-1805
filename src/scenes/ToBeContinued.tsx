@@ -10,23 +10,24 @@ import { restoreKerning } from "./01-dawn/choreography";
  * The card's copy, the owner's words (his answers of 6 December 2026). Part
  * one was scenes 1 and 2, part two is scenes 3 and 4, so the small line is
  * "The end of part two"; the scenes' own markers are I to IV, so the card
- * says "part", never "chapter". The two lines lead to scene 5, which opens
- * with the Victory's raking broadside into the Bucentaure's stern.
+ * says "part", never "chapter". The two lines under the title are his of
+ * session 98 (6 December 2026): scene 4 now ends with the Victory's first
+ * broadside, and scene 5 opens with the Redoutable.
  */
 export const continuedContent = {
   end: "The end of part two",
   title: "To be continued",
   /** Two sentences, a line each. */
   next: [
-    "The Victory's bow is under the Bucentaure's stern.",
-    "Her first broadside comes next.",
+    "The Victory’s broadside has gone through the Bucentaure’s stern.",
+    "Next comes the Redoutable, with marksmen in her tops.",
   ],
 } as const;
 
 /**
  * The close of the story so far, after the last scene's last frame (scene
- * 4's since A3 part 1: the Victory's bow under the Bucentaure's stern,
- * 12.55, held before her broadside): a title card in the
+ * 4's since A3 part 1; since session 98 the smoke of the Victory's first
+ * broadside closing over both ships, 12.57.30): a title card in the
  * place and the type of scene 1's opening one (a small line, the title in
  * Bodoni Moda, a caption in Baskervville, lower left), so the story ends
  * as it began. The chart's sea runs into the page's deep sea above it.

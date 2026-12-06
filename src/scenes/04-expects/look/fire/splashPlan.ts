@@ -75,6 +75,14 @@ export interface SplashEvent {
   shot: Shot;
   /** About the Royal Sovereign, 0.8 to 1.3 nm off: a white tick at her waterline, no ring. */
   far: boolean;
+  /**
+   * One of the shot of the half hour under fire (`underFire.ts`): its life
+   * is the scene's idle life. While the scroll stands within half of
+   * `SPLASH_LIFE` of its minute it plays on the idle clock, over and over
+   * (`Splashes.ts`): the water flies up, scatters and falls while the
+   * reader rests, as the sea moves and the flags fly.
+   */
+  idle?: boolean;
 }
 
 /** A splash's whole life, seconds: the column's two or three, its ring's tens. */

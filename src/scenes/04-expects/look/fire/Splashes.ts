@@ -22,7 +22,17 @@ import type { FireContext, FireLayer } from "./types";
  * edges.
  *
  * A splash's whole life is a pure function of its age in fleet seconds
- * (the minute shown less the minute it struck):
+ * (the minute shown less the minute it struck). The shot of the half hour
+ * under fire (`idle` in the plan; the owner's correction 4 of session 98:
+ * the splashes stood as white posts, and the water must fly up, scatter as
+ * spray and fall) has its age from the idle clock instead: at the scroll's
+ * pace a column's two seconds are a few pixels of scroll, so by the scroll
+ * alone a splash is either not there or stands still. Each of them within
+ * half of `SPLASH_LIFE` of the minute shown plays its whole life over and
+ * over, each on its own phase (its own second of the hour): the shot keeps
+ * falling about her at its true rate while the reader rests. With the idle
+ * clock held the frame is the same to the bit, as the rule has it for all
+ * idle life. A liberty (docs/decisions.md, session 98). Its age:
  *
  * - **the column:** a tall narrow column of white water, several times
  *   taller than wide, tapering from its foot to a rounded head, a little
@@ -31,10 +41,12 @@ import type { FireContext, FireLayer } from "./types";
  *   fixed in the water and the top rises through it, so it never scales.
  *   At its height its top sinks back faster than its spray falls, its upper
  *   part torn into slugs of water with gaps opening between them;
- * - **the spray:** seven drops and short streaks torn off its head as it
- *   tops out, each on its own arc (up, slowing, down, a little out to the
- *   side), drawn along its way, longer the faster it falls, gone into the
- *   sea;
+ * - **the spray:** twenty drops and streaks torn off its jets' heads on the
+ *   way up and as it tops out, each on its own arc (up, slowing, down, out
+ *   to the side as far as the column is high), drawn along its way, longer
+ *   the faster it falls, gone into the sea. The column's jets open as a fan
+ *   and taper to points, so at its height it is a burst of water with its
+ *   spray about it, not a post (session 98);
  * - **the foam:** a low ragged heap of white at its foot while the water
  *   comes down on it, and on the water a small ragged patch where it stood
  *   and the spray fell back, which breaks into flecks and opens out from
@@ -66,8 +78,10 @@ import type { FireContext, FireLayer } from "./types";
  * it is hidden by it.
  */
 
-/** At most this many splashes alive at once (the plan's busiest minute has about thirty). */
+/** At most this many splashes alive at once (the plan's busiest minute has about thirty, and a dozen of the idle ones). */
 export const SPLASH_MAX = 64;
+/** The idle strikes' turn, s: each plays its whole life once in it. */
+const IDLE_PERIOD = SPLASH_LIFE;
 const MAX = SPLASH_MAX;
 
 /** A splash's instance flags, carried on its seed's whole part: far off (2), a ricochet's skip (4). */
@@ -129,10 +143,10 @@ void main() {
     float g = 2.0 * H / (tp * tp);
     float w0 = 0.12 + 0.07 * H;
     float vyMax = 1.25 * H / tp + 0.8;
-    float vxMax = 1.4 * (0.3 + 0.07 * H) + 0.055 * vyMax
+    float vxMax = 1.4 * (0.95 + 0.22 * H) + 0.2 * vyMax
       + abs(fwd) * (skip ? 1.4 : 0.3) * (0.5 + 0.1 * H);
-    float W = min(0.36 * H + 1.1,
-      2.9 * w0 + 0.06 * H + 0.3 + vxMax * max(0.0, a - 0.3 * tp));
+    float W = min(1.15 * H + 2.8,
+      2.9 * w0 + 0.2 * H + 0.5 + vxMax * max(0.0, a - 0.3 * tp));
     float u = clamp(a / tp, 0.0, 1.0);
     float top = 1.22 * H + 0.8;
     float rising = a < tp ? mix(-0.3, H, u * (2.0 - u)) + 0.3 * H + 0.6 : top;
@@ -188,8 +202,8 @@ void jetForm(int j, float seed, float w0, out float share, out float x0, out flo
   if (j == 3) side = sign(h3 - 0.5);
   share = j == 0 ? 1.0 : 0.84 + 0.13 * h1;
   x0 = j == 0 ? 0.0 : side * w0 * (0.08 + 0.18 * h2);
-  k = side * (j == 0 ? 0.012 * h3 : 0.025 + 0.03 * h3);
-  wide = j == 0 ? 0.62 : 0.3 + 0.12 * h1;
+  k = side * (j == 0 ? 0.035 * h3 : 0.07 + 0.11 * h3);
+  wide = j == 0 ? 0.52 : 0.3 + 0.12 * h1;
 }
 
 /** A jet's middle and half breadth at height y, m (its profile fixed in the water: the top rises and sinks through it, so it never scales). */
@@ -200,7 +214,7 @@ float jetMid(float y, float Hj, float x0, float k, float w0, float seed, float f
 /** (drain: 0 to 1 as it falls back, the stream thinning over its foot.) */
 float jetHalf(float y, float Hj, float wide, float w0, float seed, float fj, float drain) {
   float f = clamp(y / Hj, 0.0, 1.0);
-  float w = w0 * wide * (1.0 - 0.62 * f);
+  float w = w0 * wide * (1.0 - 0.82 * f);
   // Flaring into the sea at the water.
   float foot = 1.0 - smoothstep(0.0, 0.06 * Hj + 0.3, y);
   w *= 1.0 + 0.6 * foot * foot;
@@ -243,7 +257,7 @@ float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float l
   // Outside it, the distance to that reach and some pixels more (never
   // less than the true one, so the edge's cover is the same either way).
   float tallest = jetTop(a, tp, g, H);
-  float reach = max(abs(p.x) - 2.0 * w0 - 0.06 * H - 0.05, y - tallest - 0.3);
+  float reach = max(abs(p.x) - 2.0 * w0 - 0.2 * H - 0.05, y - tallest - 0.3);
   bool sheaf = tallest > -0.35 && reach < 0.0;
   if (!sheaf) dBody = max(reach, 0.0) + max(0.1, 4.0 * least);
   for (int j = 0; j < 4; j++) {
@@ -296,7 +310,7 @@ float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float l
   float dDrops = 1e3;
   vec2 dropAt = vec2(0.0);
   float dropR = 1.0;
-  for (int i = 0; i < 12; i++) {
+  for (int i = 0; i < 20; i++) {
     float fi = float(i);
     float h1 = fract(seed * (3.1 + fi * 5.7) + fi * 0.37);
     float h2 = fract(seed * (8.3 + fi * 2.9) + fi * 0.61);
@@ -320,19 +334,19 @@ float column(vec2 p, float a, float H, float seed, float fwd, bool skip, float l
     float yt = mix(-0.3, Hj, ur * (2.0 - ur));
     float vt = 2.0 * Hj / tp * (1.0 - ur);
     float y0 = yt - (0.03 + 0.12 * h2) * Hj;
-    float out_ = i < 4 || i >= 8 ? side : -side;
+    float out_ = (i / 4) - 2 * (i / 8) == 1 ? -side : side;
     float x0 = jetMid(y0, Hj, jx, k, w0, seed, fj)
       + out_ * 0.4 * h3 * jetHalf(y0, Hj, wide, w0, seed, fj, 0.0);
     float vy = vt * (shed ? 0.55 + 0.3 * h2 : 0.8 + 0.4 * h2) + 0.8 * h1;
-    float vx = out_ * (shed ? 0.5 + 0.9 * h3 : 0.2 + 0.9 * h3) * (0.3 + 0.07 * H) + k * vy
+    float vx = out_ * (shed ? 0.5 + 0.9 * h3 : 0.2 + 0.9 * h3) * (0.95 + 0.22 * H) + k * vy
       + fwd * (skip ? 1.4 : 0.3) * (0.5 + 0.1 * H);
     vec2 c = vec2(x0 + vx * sr, y0 + vy * sr - 0.5 * g * sr * sr);
     if (c.y < -1.0) continue;
     vec2 v = vec2(vx, vy - g * sr);
     float sp = length(v);
     vec2 dir = v / max(sp, 1e-3);
-    float r = max((0.028 + 0.03 * h2) * (0.55 + 0.1 * H), least);
-    float L = max(sp * (0.022 + 0.035 * h1), 2.6 * r);
+    float r = max((0.05 + 0.13 * h2 * h2) * (0.55 + 0.1 * H), least);
+    float L = max(sp * (0.05 + 0.06 * h1), 2.6 * r);
     // A thin streak from the drop back up its way, thinning to its tail.
     vec2 pa = p - c;
     vec2 ba = -dir * L;
@@ -511,6 +525,10 @@ export class NoonSplashes implements FireLayer {
   private count = 0;
   private columns = 0;
   private readonly at: [number, number] = [0, 0];
+  /** The plan's rows shown, in the instances' order. */
+  private readonly shown = new Int32Array(MAX);
+  private minute = 0;
+  private idle = false;
 
   /** `plan`: the schedule's own unless a lab's sample gives one with its strikes added (session 97), in order of their minutes. */
   constructor(
@@ -586,22 +604,34 @@ export class NoonSplashes implements FireLayer {
     }
     const place = this.place.array as Float32Array;
     const form = this.form.array as Float32Array;
+    const half = IDLE_PERIOD / 120;
     let n = 0;
     let columns = 0;
-    for (let i = lo; i < s.length && s[i] <= minute && n < MAX; i++) {
+    let idle = false;
+    for (let i = lo; i < s.length && s[i] < minute + half && n < MAX; i++) {
       const e = this.plan[i];
-      const age = (minute - e.minute) * 60;
-      carried(e.x, e.z, e.from, minute, this.at, 0);
-      place[n * 4] = this.at[0];
-      place[n * 4 + 2] = this.at[1];
-      place[n * 4 + 3] = age;
+      if (e.idle) {
+        // Its age is the idle clock's (`update`).
+        if (s[i] <= minute - half) continue;
+        idle = true;
+      } else {
+        if (s[i] > minute) continue;
+        const age = (minute - e.minute) * 60;
+        carried(e.x, e.z, e.from, minute, this.at, 0);
+        place[n * 4] = this.at[0];
+        place[n * 4 + 2] = this.at[1];
+        place[n * 4 + 3] = age;
+        if (age < 4) columns++;
+      }
+      this.shown[n] = i;
       form[n * 4] = e.height;
       form[n * 4 + 1] = e.seed + (e.far ? FAR : 0) + (e.skip ? SKIP : 0);
       form[n * 4 + 2] = e.dx;
       form[n * 4 + 3] = e.dz;
-      if (age < 4) columns++;
       n++;
     }
+    this.minute = minute;
+    this.idle = idle;
     this.count = n;
     this.columns = columns;
     this.geometry.instanceCount = n;
@@ -622,6 +652,20 @@ export class NoonSplashes implements FireLayer {
     const place = this.place.array as Float32Array;
     const tilt = this.tilt.array as Float32Array;
     const h = this.context.heightAt;
+    if (this.idle) {
+      // The idle strikes: each at its own age of the idle clock, where it
+      // stands on the water at that age (falling astern as she sails on).
+      for (let i = 0; i < n; i++) {
+        const e = this.plan[this.shown[i]];
+        if (!e.idle) continue;
+        const turn = (time - e.minute * 60) % IDLE_PERIOD;
+        const age = turn < 0 ? turn + IDLE_PERIOD : turn;
+        carried(e.x, e.z, e.from, e.from + age / 60, this.at, 0);
+        place[i * 4] = this.at[0];
+        place[i * 4 + 2] = this.at[1];
+        place[i * 4 + 3] = age;
+      }
+    }
     for (let i = 0; i < n; i++) {
       const x = place[i * 4];
       const z = place[i * 4 + 2];

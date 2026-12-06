@@ -9,12 +9,11 @@ import {
   ShaderMaterial,
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
-import type { FireContext } from "../fire/types";
 import { PAINT_GLSL } from "../paint";
-import type { SampleLayer } from "./types";
+import type { FireContext, ShipLayer } from "./types";
 
 /**
- * Splinters and broken openings, painted (session 97's samples): flat
+ * Splinters and broken openings, painted (session 97's samples, in the scene since session 98): flat
  * chips of wood and cloth thrown from a shot's strike, and the ragged dark
  * openings a raking shot leaves in a stern's windows and woodwork.
  *
@@ -152,7 +151,7 @@ void main() {
 }
 `;
 
-export class SampleChips implements SampleLayer {
+export class ShipChips implements ShipLayer {
   readonly object: Mesh;
   readonly bytes: number;
   private readonly geometry = new InstancedBufferGeometry();

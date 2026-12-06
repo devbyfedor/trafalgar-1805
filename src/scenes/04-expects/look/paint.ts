@@ -826,9 +826,9 @@ export class Painting {
 }
 
 /**
- * A fragment shader with as many shot holes' slots as the ship being built
- * wants (`damage.ts`, `holeSlots`): the scene's own source, the very
- * string, unless a lab's sample has set more holes than `HOLES`.
+ * A fragment shader with as many shot holes' slots as her holes' plan has
+ * (`damage.ts`, `holeSlots`: the plan's own and the half hour's under
+ * fire, session 98).
  */
 function holeSized(source: string): string {
   const n = holeSlots();

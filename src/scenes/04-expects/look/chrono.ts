@@ -41,9 +41,34 @@ export function fleetTime(minute: number): string {
   return s ? `${hm}.${String(s).padStart(2, "0")}` : hm;
 }
 
-/** The scene's first and last minute: 11.40 and 12.55. */
+/** The scene's first minute, 11.40, and the last minute of the chronology's table, 12.55. */
 export const FIRST_MINUTE = 0;
 export const LAST_MINUTE = 75;
+
+/**
+ * The pass under the Bucentaure's stern (beat 7, the first broadside;
+ * history-notes, "Beat 7: the first broadside"; docs/decisions.md, session
+ * 98): the table ends at 12.55, and from there the Victory is carried on
+ * along 086° at 0.72 m/s (1.4 knots) with her head still 095°, her
+ * larboard side some 9 m from the Bucentaure's taffrail, to the scene's
+ * last minute. The others lie on the water where 12.55 has them: in the
+ * world that rides with her they fall astern by her run.
+ */
+export const PASS = { course: 86, speed: 0.72 } as const;
+/** The scene's last minute: 12.57.30, the broadside's smoke over both ships. */
+export const END_MINUTE = 77.5;
+
+const PASS_EAST = Math.sin((PASS.course * Math.PI) / 180);
+const PASS_NORTH = Math.cos((PASS.course * Math.PI) / 180);
+
+/** Metres she has run since 12.55 at a minute (0 before it). */
+function passRun(minute: number): number {
+  return (
+    PASS.speed *
+    60 *
+    (Math.min(END_MINUTE, Math.max(LAST_MINUTE, minute)) - LAST_MINUTE)
+  );
+}
 
 /** Row index and share between it and the next, for a minute. */
 function rowAt(minute: number): [number, number] {
@@ -89,6 +114,9 @@ export function victoryAt(minute: number): VictoryAt {
     const k = Math.min(1, (minute - SWING.from) / (SWING.to - SWING.from));
     heading = lerpDeg(heading, SWING.heading, k * k * (3 - 2 * k));
   }
+  // Through the pass, her own steady way (`PASS`).
+  if (minute > LAST_MINUTE)
+    return { heading: SWING.heading, knots: (PASS.speed * 3600) / NM };
   const dt = CHRONO_MINUTES[i + 1] - CHRONO_MINUTES[i];
   const run = Math.hypot(b[0] - a[0], b[1] - a[1]);
   return { heading, knots: (run / NM) * (60 / dt) };
@@ -108,8 +136,9 @@ export function victoryPlaceAt(
   const [i, u] = rowAt(minute);
   const a = CHRONO_VICTORY[i];
   const b = CHRONO_VICTORY[i + 1];
-  out[0] = lerp(a[0], b[0], u);
-  out[1] = lerp(a[1], b[1], u);
+  const run = passRun(minute);
+  out[0] = lerp(a[0], b[0], u) + PASS_EAST * run;
+  out[1] = lerp(a[1], b[1], u) + PASS_NORTH * run;
   return out;
 }
 
@@ -213,7 +242,12 @@ export const END_PLACES: Readonly<
   Record<string, { east: number; north: number; heading: number }>
 > = {
   bucentaure: { east: 53, north: 51, heading: 350 },
-  redoutable: { east: 66, north: -22, heading: 350 },
+  // (The Redoutable 14 m east and 40 m south of the history's words'
+  // place, 66 east and 22 south: there she lay across the Victory's stem,
+  // and nothing could follow 12.55. Session 97's samples moved her clear of
+  // the Victory's way, close on her starboard bow; the owner's answer 3 of
+  // 6 December 2026 keeps her so.)
+  redoutable: { east: 80, north: -62, heading: 350 },
   "santisima-trinidad": { east: 52, north: 118, heading: 352 },
 };
 const END_FROM = 70;
@@ -330,6 +364,8 @@ function placesAt(minute: number): ShipAt[] {
     Math.max(0, (minute - END_FROM) / (LAST_MINUTE - END_FROM)),
   );
   const k = toEnd * toEnd * (3 - 2 * toEnd);
+  // Through the pass the world rides on with her: the others fall astern.
+  const run = passRun(minute);
   for (const [id, row] of Object.entries(CHRONO_SHIPS)) {
     const a = row.at[i];
     const b = row.at[i + 1];
@@ -343,6 +379,8 @@ function placesAt(minute: number): ShipAt[] {
       north = lerp(north, end.north, k);
       heading = lerpDeg(heading, end.heading, k);
     }
+    east -= PASS_EAST * run;
+    north -= PASS_NORTH * run;
     out.push({
       id,
       side: row.side,

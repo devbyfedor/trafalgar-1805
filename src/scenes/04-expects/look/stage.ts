@@ -19,12 +19,17 @@ import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import type { LookType } from "@/scenes/03-fleets/look/types";
 import { type ShipAt, shipsAt, sunAt, victoryAt } from "./chrono";
-import { setSampleHoles } from "./damage";
 import type { PeopleWay } from "./deck/plan";
 import { DrawnBoards } from "./drawn/Boards";
 import { DrawnPainter } from "./drawn/painter";
 import type { DrawnReply } from "./drawn/protocol";
 import { farRequest } from "./far";
+import {
+  fireShipLayers,
+  fireShips,
+  fireSmoke,
+  fireSplashes,
+} from "./fire/plan";
 import { NoonSmoke } from "./fire/Smoke";
 import { NoonSplashes } from "./fire/Splashes";
 import type { FireLayer } from "./fire/types";
@@ -45,7 +50,6 @@ import {
   Painting,
   type ShadowUniforms,
 } from "./paint";
-import type { SampleLayer, SampleShip, StageSample } from "./samples/types";
 import { NoonSea, type SeaShip } from "./sea/NoonSea";
 import { NoonSky } from "./sea/NoonSky";
 import { type BuiltShip, buildShip, buildVictory, SHADOW_LAYER } from "./ship";
@@ -244,8 +248,6 @@ export interface StageOptions {
   deckAt?: V3;
   vfov?: number;
   aim?: number;
-  /** One of the lab's samples (session 97, `samples/`): its holes, smoke, splashes, layers, places and eye. None: the stage as it was. */
-  sample?: StageSample;
 }
 
 /** A set of worker drawings as laid: how many, the worker's time, the texture. */
@@ -342,15 +344,9 @@ export class LookStage {
    * of it alone; the ships stand where the stage was built.
    */
   fireMinute: number;
-  /** A sample's own (session 97): every ship's marks on the water, kept to move them; the frame's height as an angle now. */
-  private seaShips: SeaShip[] = [];
-  private vfovNow = 0;
 
   constructor(canvas: HTMLCanvasElement, options: StageOptions) {
     this.options = options;
-    const sample = options.sample;
-    // A sample's holes are laid while the Victory is built, and no longer.
-    setSampleHoles(sample?.holes ?? null);
     this.minute = options.minute ?? NOON_MINUTE;
     this.fireMinute = this.minute;
     const her = victoryAt(this.minute);
@@ -422,7 +418,7 @@ export class LookStage {
       this.heading,
       this.over(),
     );
-    const view0 = sample?.view?.(this.minute) ?? frame0;
+    const view0 = frame0;
     const eyeAt = view0.eye;
     const fromEye = (s: ShipAt) => Math.hypot(s.x - eyeAt[0], s.z - eyeAt[2]);
     // Whether a ship can stand in the frame at all: within half the widest
@@ -442,15 +438,6 @@ export class LookStage {
 
     // The other ships: the near ones as geometry, the rest as far drawings.
     const others = shipsAt(this.minute);
-    // A sample's own places (the ships are built and their maps chosen there).
-    if (sample?.place)
-      for (const s of others) {
-        const p = sample.place(s.id, this.minute);
-        if (!p) continue;
-        s.x = p.x;
-        s.z = p.z;
-        s.heading = p.heading;
-      }
     const nearIds =
       options.near ??
       others
@@ -661,7 +648,6 @@ export class LookStage {
           near: false,
         });
     }
-    this.seaShips = seaShips;
     this.sea?.setShips(seaShips);
     this.renderer.info.autoReset = false;
     const far = options.far ?? true;
@@ -680,81 +666,28 @@ export class LookStage {
           sea ? sea.heightAt(x, z, time) : 0,
       };
       if (options.splashes !== false)
-        this.fire.push(new NoonSplashes(context, sample?.splashes?.()));
+        this.fire.push(new NoonSplashes(context, fireSplashes()));
       if (options.smoke !== false)
-        this.fire.push(new NoonSmoke(context, sample?.smoke?.()));
+        this.fire.push(new NoonSmoke(context, fireSmoke()));
       for (const layer of this.fire) this.scene.add(layer.object);
-      // A sample's own layers, each in the world or in a ship's own space
-      // (after the sun's maps are laid out: they cast nothing).
-      if (sample?.layers) {
-        this.scene.updateMatrixWorld(true);
-        const ships = new Map<string, SampleShip>();
-        ships.set("victory", {
-          id: "victory",
-          object: this.ship.object,
-          type: VICTORY_TYPE,
-          place: { x: 0, z: 0, heading: this.heading },
-        });
-        for (const n of this.near)
-          ships.set(n.at.id, {
-            id: n.at.id,
-            object: n.built.object,
-            type: n.type,
-            place: { x: n.at.x, z: n.at.z, heading: n.at.heading },
-          });
-        const layers: SampleLayer[] = sample.layers({
-          ...context,
-          ships,
-          minute: this.minute,
-        });
-        for (const layer of layers) {
-          const on = layer.on ? ships.get(layer.on) : null;
-          (on ? on.object : this.scene).add(layer.object);
-          this.fire.push(layer);
-        }
-      }
+      // The layers laid on the ships themselves (her parted ropes, the
+      // splinters, the Bucentaure's stern breaking), each in its ship's own
+      // space (after the sun's maps are laid out: they cast nothing).
+      this.scene.updateMatrixWorld(true);
+      this.fire.push(
+        ...fireShipLayers(
+          context,
+          fireShips(
+            { object: this.ship.object, type: VICTORY_TYPE },
+            this.near.map((n) => ({
+              id: n.at.id,
+              object: n.built.object,
+              type: n.type,
+            })),
+          ),
+        ),
+      );
     }
-    setSampleHoles(null);
-  }
-
-  /** A sample's places at the fire's minute: the Victory's and the near ships', their maps and their marks on the water. */
-  private placeShips(sample: StageSample): void {
-    if (!sample.place) return;
-    const m = this.fireMinute;
-    const her = sample.place("victory", m);
-    if (her) {
-      this.yaw.position.set(her.x, 0, her.z);
-      this.yaw.rotation.y = shipYaw(her.heading);
-      this.at[0] = her.x;
-      this.at[2] = her.z;
-      const slot = this.shadows.find((x) => x.id === "victory");
-      if (slot && !FRAMES[this.options.frame].ship)
-        slot.centre = [her.x, slot.centre[1], her.z];
-      const mark = this.seaShips[0];
-      if (mark) {
-        mark.x = her.x;
-        mark.z = her.z;
-        mark.heading = her.heading;
-      }
-    }
-    this.near.forEach((n, i) => {
-      const p = sample.place?.(n.at.id, m);
-      if (!p) return;
-      n.at.x = p.x;
-      n.at.z = p.z;
-      n.at.heading = p.heading;
-      n.yaw.position.set(p.x, 0, p.z);
-      n.yaw.rotation.y = shipYaw(p.heading);
-      const slot = this.shadows.find((x) => x.id === n.at.id);
-      if (slot) slot.centre = [p.x, slot.centre[1], p.z];
-      const mark = this.seaShips[i + 1];
-      if (mark) {
-        mark.x = p.x;
-        mark.z = p.z;
-        mark.heading = p.heading;
-      }
-    });
-    this.sea?.setShips(this.seaShips);
   }
 
   /** The canvas's size, CSS px, and the device's pixel ratio. */
@@ -771,9 +704,6 @@ export class LookStage {
     const o = this.options;
     const f = FRAMES[o.frame];
     this.painting.setTime(time);
-
-    const sample = o.sample;
-    if (sample) this.placeShips(sample);
 
     // Her idle life on the swell: a slow heave, a little roll and pitch.
     const heave = this.sea
@@ -795,14 +725,11 @@ export class LookStage {
       n.motion.rotation.z = 0.006 * Math.sin(time * 0.43 + p * 1.7);
     }
 
-    const own = sample?.view?.(this.fireMinute) ?? null;
-    const view =
-      own ?? frameView(f, o.eye, this.at, this.heading, this.overrides);
-    this.vfovNow = own?.vfov ?? o.vfov ?? f.vfov;
+    const view = frameView(f, o.eye, this.at, this.heading, this.overrides);
     applyFrame(
       this.camera,
       view,
-      this.vfovNow,
+      o.vfov ?? f.vfov,
       view.horizon ?? f.horizon[o.eye],
       this.width / this.height,
     );
@@ -896,7 +823,7 @@ export class LookStage {
     const depth =
       (p[0] - this.eye[0]) * d[0] + (p[2] - this.eye[2]) * d[2] || 1;
     return pxPerMetre(
-      this.vfovNow || (this.options.vfov ?? FRAMES[this.options.frame].vfov),
+      this.options.vfov ?? FRAMES[this.options.frame].vfov,
       this.height,
       depth,
     );

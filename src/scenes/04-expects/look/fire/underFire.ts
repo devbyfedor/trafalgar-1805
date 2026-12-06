@@ -2,111 +2,43 @@ import { buildRig as buildLayout } from "@/components/ship/geometry/rig";
 import { HullModel } from "@/scenes/03-fleets/look/form";
 import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
 import { shipsAt, victoryAt } from "../chrono";
-import type { HoleRow } from "../damage";
-import { AT_VICTORY, fleet } from "../fire/schedule";
-import { buildSmokePlan, MASS } from "../fire/smokePlan";
-import { type SplashEvent, splashPlan } from "../fire/splashPlan";
 import { bearingDir } from "../space";
 import { VICTORY_NOON, VICTORY_TYPE } from "../victory";
-import { type Chip, SampleChips } from "./Chips";
-import {
-  castAt,
-  rngOf,
-  type SampleMass,
-  shipPoint,
-  windAxis,
-  withMasses,
-} from "./kit";
-import { type LooseRope, SampleLoose } from "./Loose";
-import type { SampleAccess, SampleLayer, StageSample } from "./types";
+import { type Chip, ShipChips } from "./Chips";
+import { castAt, type PlanMass, rngOf, shipPoint, windAxis } from "./kit";
+import { type LooseRope, LooseRopes } from "./Loose";
+import { AT_VICTORY, fleet } from "./schedule";
+import { MASS } from "./smokePlan";
+import type { SplashEvent } from "./splashPlan";
+import type { FireAccess, ShipLayer } from "./types";
 
 /**
- * Beat 4 under fire, the lab's samples (session 97; the owner's order of 6
- * December 2026: the caption tells of half an hour under the fire of seven
- * or eight ships, the frame showed a ship sailing on quietly). What is
- * added to A2's fire, all of it by history-notes, "Her damage, in order",
- * and the chronology:
+ * Beat 4 under fire (session 97's samples; built into the scene in session
+ * 98 by the owner's choice of 6 December 2026: the denser, variant B). The
+ * caption tells of half an hour under the fire of seven or eight ships;
+ * the frame showed a ship sailing on quietly. What is added to A2's fire,
+ * all of it by history-notes, "Her damage, in order", and the chronology:
  *
  * - more shot holes in her sails, each from its own minute, most in the
- *   foremast's; her foresail, by the end, torn in strips (item 3: riddled
- *   from 12.25, the foremast's worst, 80 to 100 yards of the foresail
- *   stripped from the yard by the end);
+ *   foremast's; her foresail, by the end, torn in strips (`../damage.ts`,
+ *   `UNDER_FIRE_HOLES`);
  * - rigging shot through, hanging and swinging (`Loose.ts`);
  * - more of the shot seen on the water about her: short of her at first,
  *   then over her (item 1 and the broadsides' fall, `splashPlan.ts`);
  * - splinters over the bulwarks of her quarterdeck and poop at the hits
  *   there (`Chips.ts`; items 6 and 7, and the round shot that swept her
- *   poop and quarterdeck in the last minutes).
+ *   poop and quarterdeck in the last minutes), a small pale puff of dust
+ *   with each.
  *
  * Her studding sails and her mizzen topmast go as A2 has them; the allied
- * broadsides' smoke drifts east as A2 has it. The samples differ in how
- * dense the hits are; the camera is the address's (`?frame=quarter` with
- * its bearing and distance).
+ * broadsides' smoke drifts east as A2 has it.
  *
- * Liberties (docs/decisions.md, session 97): where and when each added
- * hole, rope, splash and burst of splinters falls; the splinters' size
- * (larger than life, to be seen at a hundred metres).
+ * Liberties (docs/decisions.md, sessions 97 and 98): where and when each
+ * added hole, rope, splash and burst of splinters falls; the splinters'
+ * size (larger than life, to be seen at eighty metres).
  */
 
 const M = (h: number, m: number, s = 0) => fleet(h, m, s);
-
-/** The foresail torn in strips by the end: long rents down its cloths, from 12.44 on. */
-const STRIPS: HoleRow[] = [
-  [0.5, 0.5, 4.6, 2.3, M(12, 44, 20)],
-  [0.22, 0.56, 4.2, 2.8, M(12, 46, 40)],
-  [0.78, 0.5, 4.6, 2.5, M(12, 48, 30)],
-  [0.36, 0.46, 4.0, 3.0, M(12, 50, 10)],
-  [0.64, 0.56, 4.4, 2.7, M(12, 51, 40)],
-  [0.09, 0.5, 3.8, 3.0, M(12, 53, 5)],
-  [0.91, 0.54, 3.9, 2.8, M(12, 54, 10)],
-].map(([u, v, radius, aspect, minute]) => ({
-  mast: "fore" as const,
-  yard: "course" as const,
-  u,
-  v,
-  radius,
-  aspect,
-  minute,
-  thickness: 3,
-}));
-
-/** More holes, in the order of their minutes (the plan's own eleven stand before them). */
-const MORE_HOLES: HoleRow[] = (
-  [
-    ["fore", "topsail", 0.78, 0.3, 0.6, 1, M(12, 27, 10)],
-    ["fore", "topgallant", 0.66, 0.36, 0.48, 1.1, M(12, 28, 30)],
-    ["main", "topsail", 0.5, 0.5, 0.62, 0.95, M(12, 29, 40)],
-    ["fore", "topsail", 0.16, 0.62, 0.66, 1, M(12, 31, 20)],
-    ["fore", "course", 0.84, 0.28, 0.72, 0.9, M(12, 32, 30)],
-    ["main", "topgallant", 0.3, 0.6, 0.5, 1, M(12, 33, 50)],
-    ["fore", "topsail", 0.56, 0.2, 0.58, 1.05, M(12, 35, 10)],
-    ["fore", "royal", 0.5, 0.5, 0.4, 1, M(12, 36, 20)],
-    ["main", "course", 0.66, 0.56, 0.75, 0.9, M(12, 37, 30)],
-    ["fore", "topsail", 0.86, 0.72, 0.7, 1, M(12, 38, 40)],
-    ["fore", "topgallant", 0.2, 0.3, 0.46, 1, M(12, 39, 50)],
-    ["fore", "course", 0.14, 0.26, 0.68, 1.1, M(12, 40, 40)],
-    ["main", "topsail", 0.84, 0.74, 0.66, 1, M(12, 41, 30)],
-    ["fore", "topsail", 0.38, 0.52, 0.8, 0.9, M(12, 42, 40)],
-    ["main", "topsail", 0.14, 0.3, 0.56, 1, M(12, 43, 30)],
-    ["fore", "topgallant", 0.8, 0.7, 0.5, 1, M(12, 45, 20)],
-    ["fore", "topsail", 0.7, 0.44, 0.74, 0.95, M(12, 47, 30)],
-    ["main", "course", 0.16, 0.6, 0.7, 1, M(12, 49, 10)],
-    ["fore", "topsail", 0.24, 0.16, 0.6, 1.1, M(12, 50, 50)],
-    ["main", "topgallant", 0.7, 0.3, 0.5, 1, M(12, 52, 20)],
-    ["fore", "topsail", 0.5, 0.64, 0.86, 0.9, M(12, 53, 30)],
-  ] as const
-).map(([mast, yard, u, v, radius, aspect, minute]) => ({
-  mast,
-  yard,
-  u,
-  v,
-  // Torn canvas opens: each a rent a metre and a half or two across, to
-  // read as riddled from a hundred metres.
-  radius: radius * 1.45,
-  aspect,
-  minute,
-  thickness: 1,
-}));
 
 /** The minutes a burst of splinters flies at her quarterdeck or her poop, and the side struck (1 starboard, the camera's). */
 const BURSTS: readonly (readonly [minute: number, side: 1 | -1])[] = [
@@ -154,15 +86,11 @@ const ROPES: readonly (readonly [
   ["fore", "top", -1, 11, M(12, 53, 50)],
 ];
 
-/** Every `step`th of a list, from its first. */
-const thin = <T>(list: readonly T[], step: number): T[] =>
-  list.filter((_, i) => i % step === 0);
-
-function ropes(step: number): LooseRope[] {
+function ropes(): LooseRope[] {
   const spec = VICTORY_TYPE.spec;
   const layout = buildLayout(spec);
   const out: LooseRope[] = [];
-  thin(ROPES, step).forEach(([mastId, yardId, side, length, minute], i) => {
+  ROPES.forEach(([mastId, yardId, side, length, minute], i) => {
     const mast = spec.rig.masts.find((m) => m.id === mastId);
     const lay = layout.masts.get(mastId);
     if (!mast || !lay) return;
@@ -216,7 +144,7 @@ const TONES: readonly V3[] = [
 ];
 
 /** Where each burst strikes: somewhere along her poop or her quarterdeck, on the rail's line (ship space; its height found on her as built). */
-function bursts(step: number): {
+function bursts(): {
   minute: number;
   side: 1 | -1;
   x: number;
@@ -224,7 +152,7 @@ function bursts(step: number): {
   rng: () => number;
 }[] {
   const hull = new HullModel(VICTORY_TYPE.spec, VICTORY_TYPE.form);
-  return thin(BURSTS, step).map(([minute, side], n) => {
+  return BURSTS.map(([minute, side], n) => {
     const rng = rngOf(977 + n * 131);
     const x = 2.5 + rng() * 22;
     return { minute, side, x, z: side * (hull.hb(x, 8.5) - 0.3), rng };
@@ -232,9 +160,9 @@ function bursts(step: number): {
 }
 
 /** A puff of dust at each burst: small, pale, gone in a few seconds. */
-function dust(step: number): SampleMass[] {
+function dust(): PlanMass[] {
   const L = VICTORY_TYPE.spec.hull.waterlineLength;
-  return bursts(step).map(({ minute, side, x, z, rng }) => {
+  return bursts().map(({ minute, side, x, z, rng }) => {
     const heading = victoryAt(minute).heading;
     const at = shipPoint({ x: 0, z: 0, heading }, L, x, z);
     const inboard = bearingDir(heading + (side > 0 ? -90 : 90));
@@ -267,11 +195,11 @@ function dust(step: number): SampleMass[] {
   });
 }
 
-function splinters(access: SampleAccess, step: number): Chip[] {
+function splinters(access: FireAccess): Chip[] {
   const her = access.ships.get("victory");
   if (!her) return [];
   const chips: Chip[] = [];
-  bursts(step).forEach(({ minute, side, x, z, rng }) => {
+  bursts().forEach(({ minute, side, x, z, rng }) => {
     const hit = castAt(her, [x, 14, z], [0, -1, 0], 14);
     const at: V3 = hit ? hit.point : [x, 9.5, z];
     const count = 34 + Math.floor(rng() * 14);
@@ -299,8 +227,11 @@ function splinters(access: SampleAccess, step: number): Chip[] {
 }
 
 /** The shot seen on the water about her, added to A2's: `rate` strikes a minute at the height of the fire. */
-function strikes(rate: number, seed: number): readonly SplashEvent[] {
-  const base = splashPlan();
+function strikes(
+  base: readonly SplashEvent[],
+  rate: number,
+  seed: number,
+): readonly SplashEvent[] {
   const shot = AT_VICTORY[0];
   if (!shot) return base;
   const rng = rngOf(seed);
@@ -366,62 +297,29 @@ function strikes(rate: number, seed: number): readonly SplashEvent[] {
       graze: null,
       shot,
       far: false,
+      idle: true,
     });
   }
   out.sort((p, q) => p.minute - q.minute);
   return out;
 }
 
-function underFire(
-  id: string,
-  label: string,
-  o: {
-    holes: readonly HoleRow[];
-    rate: number;
-    bursts: number;
-    ropes: number;
-  },
-): StageSample {
-  return {
-    id,
-    label,
-    holes: [...o.holes].sort((a, b) => a.minute - b.minute),
-    splashes: () => strikes(o.rate, 4107),
-    smoke: () => withMasses(buildSmokePlan(), dust(o.bursts), 4108),
-    layers(access): SampleLayer[] {
-      return [
-        new SampleLoose(ropes(o.ropes), access.painting),
-        new SampleChips(
-          access,
-          "victory",
-          "splinters",
-          splinters(access, o.bursts),
-        ),
-      ];
-    },
-  };
+/** Fourteen more strikes a minute on the water at the height of the fire, added to the plan's own. */
+export function underFireStrikes(
+  base: readonly SplashEvent[],
+): readonly SplashEvent[] {
+  return strikes(base, 14, 4107);
 }
 
-/** The lighter sample: about half as many hits again as A2 shows. */
-export const UNDER_FIRE_LIGHT = underFire(
-  "b4-light",
-  "beat 4 under fire, the lighter",
-  {
-    holes: [...thin(MORE_HOLES, 3), ...thin(STRIPS, 3)],
-    rate: 5,
-    bursts: 3,
-    ropes: 3,
-  },
-);
+/** The dust of the bursts of splinters, for the smoke's plan. */
+export function underFireDust(): PlanMass[] {
+  return dust();
+}
 
-/** The denser sample: her sails riddled, her foresail in strips by the end. */
-export const UNDER_FIRE_DENSE = underFire(
-  "b4-dense",
-  "beat 4 under fire, the denser",
-  {
-    holes: [...MORE_HOLES, ...STRIPS],
-    rate: 14,
-    bursts: 1,
-    ropes: 1,
-  },
-);
+/** Her parted ropes and the splinters over her bulwarks, laid in her own space. */
+export function underFireLayers(access: FireAccess): ShipLayer[] {
+  return [
+    new LooseRopes(ropes(), access.painting),
+    new ShipChips(access, "victory", "splinters", splinters(access)),
+  ];
+}

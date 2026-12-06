@@ -9,8 +9,8 @@ import type { ExpectsCaption } from "../content";
  *
  * One still a beat with a caption (the owner's order of 5 December 2026,
  * A3 part 3: "по одному на такт, с подписью"): beat 1 under its two
- * captions, beats 2 and 3 under one each, beat 4 under its three, beat 6
- * under its one. Beat 0 (the join and the way down) has none: the join is
+ * captions, beats 2 and 3 under one each, beat 4 under its three, beats 6
+ * and 7 under one each (beat 7's since session 98). Beat 0 (the join and the way down) has none: the join is
  * scene 3's last frame, whose still is scene 3's `approach` (as scene 3's
  * join is held by scene 2's night); beat 5, the quarterdeck, is gone (the
  * owner's decision of 5 December 2026).
@@ -50,7 +50,10 @@ const whole = (id: ExpectsCaption): number =>
  *   sails gone (the middle of the quarterdeck's caption, the beat's last:
  *   all three captions' damage is in the frame);
  * - `stern`: the end frame, her bow under the Bucentaure's stern, held
- *   before the broadside (the middle of its caption).
+ *   before the broadside (the middle of its caption);
+ * - `broadside`: the middle of the first broadside, about 12.56, her guns'
+ *   smoke heaped in the gap under the Bucentaure's broken stern (the
+ *   middle of its caption).
  */
 export const EXPECTS_STILLS: readonly ExpectsStill[] = [
   {
@@ -78,6 +81,12 @@ export const EXPECTS_STILLS: readonly ExpectsStill[] = [
     at: whole("quarterdeck"),
   },
   { id: "stern", beat: "stern", captions: ["stern"], at: whole("stern") },
+  {
+    id: "broadside",
+    beat: "broadside",
+    captions: ["broadside"],
+    at: whole("broadside"),
+  },
 ];
 
 export const expectsStillUrl = (id: string) => `/stills/scene-04/${id}.webp`;

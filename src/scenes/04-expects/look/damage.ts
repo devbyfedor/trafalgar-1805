@@ -197,32 +197,91 @@ export const HOLE_PLAN: readonly {
   })),
 ];
 
-/** A row of the holes' plan, with a sample's own depth for a long rent. */
+/** A row of the holes' plan, with its own depth for a long rent. */
 export type HoleRow = (typeof HOLE_PLAN)[number] & { thickness?: number };
 
+/** Minutes after 11.40 of a fleet time. */
+const at = (h: number, m: number, s = 0) => (h - 11) * 60 + m - 40 + s / 60;
+
 /**
- * A sample's holes (session 97, the lab's samples of beat 4 under fire):
- * rows laid after the plan's own, in the plan's own order, for a ship built
- * while they are set. None unless the lab sets them: the scene never does,
- * and with none set the plan, the slots and the shaders are the scene's own
- * to the letter.
+ * Half an hour under fire (session 97's sample, the owner's choice of 6
+ * December 2026: the denser, variant B; docs/decisions.md, session 98;
+ * history-notes, "Her damage, in order", item 3: her sails riddled from
+ * 12.25, the foremast's worst, 80 to 100 yards of the foresail stripped
+ * from the yard by the end): more shot holes, each from its own minute,
+ * most in the foremast's sails, and her foresail torn in strips from 12.44.
+ * Laid after the plan's own eleven, in the order of their minutes. Where
+ * and when each falls is a liberty; they are drawn half as large again as
+ * the plan's (a rent a metre and a half or two across), to read as riddled
+ * from eighty metres.
  */
-let SAMPLE_HOLES: readonly HoleRow[] | null = null;
+export const UNDER_FIRE_HOLES: readonly HoleRow[] = [
+  ...(
+    [
+      ["fore", "topsail", 0.78, 0.3, 0.6, 1, at(12, 27, 10)],
+      ["fore", "topgallant", 0.66, 0.36, 0.48, 1.1, at(12, 28, 30)],
+      ["main", "topsail", 0.5, 0.5, 0.62, 0.95, at(12, 29, 40)],
+      ["fore", "topsail", 0.16, 0.62, 0.66, 1, at(12, 31, 20)],
+      ["fore", "course", 0.84, 0.28, 0.72, 0.9, at(12, 32, 30)],
+      ["main", "topgallant", 0.3, 0.6, 0.5, 1, at(12, 33, 50)],
+      ["fore", "topsail", 0.56, 0.2, 0.58, 1.05, at(12, 35, 10)],
+      ["fore", "royal", 0.5, 0.5, 0.4, 1, at(12, 36, 20)],
+      ["main", "course", 0.66, 0.56, 0.75, 0.9, at(12, 37, 30)],
+      ["fore", "topsail", 0.86, 0.72, 0.7, 1, at(12, 38, 40)],
+      ["fore", "topgallant", 0.2, 0.3, 0.46, 1, at(12, 39, 50)],
+      ["fore", "course", 0.14, 0.26, 0.68, 1.1, at(12, 40, 40)],
+      ["main", "topsail", 0.84, 0.74, 0.66, 1, at(12, 41, 30)],
+      ["fore", "topsail", 0.38, 0.52, 0.8, 0.9, at(12, 42, 40)],
+      ["main", "topsail", 0.14, 0.3, 0.56, 1, at(12, 43, 30)],
+      ["fore", "topgallant", 0.8, 0.7, 0.5, 1, at(12, 45, 20)],
+      ["fore", "topsail", 0.7, 0.44, 0.74, 0.95, at(12, 47, 30)],
+      ["main", "course", 0.16, 0.6, 0.7, 1, at(12, 49, 10)],
+      ["fore", "topsail", 0.24, 0.16, 0.6, 1.1, at(12, 50, 50)],
+      ["main", "topgallant", 0.7, 0.3, 0.5, 1, at(12, 52, 20)],
+      ["fore", "topsail", 0.5, 0.64, 0.86, 0.9, at(12, 53, 30)],
+    ] as const
+  ).map(([mast, yard, u, v, radius, aspect, minute]) => ({
+    mast,
+    yard,
+    u,
+    v,
+    radius: radius * 1.45,
+    aspect,
+    minute,
+    thickness: 1,
+  })),
+  // The foresail torn in strips by the end: long rents down its cloths.
+  ...(
+    [
+      [0.5, 0.5, 4.6, 2.3, at(12, 44, 20)],
+      [0.22, 0.56, 4.2, 2.8, at(12, 46, 40)],
+      [0.78, 0.5, 4.6, 2.5, at(12, 48, 30)],
+      [0.36, 0.46, 4.0, 3.0, at(12, 50, 10)],
+      [0.64, 0.56, 4.4, 2.7, at(12, 51, 40)],
+      [0.09, 0.5, 3.8, 3.0, at(12, 53, 5)],
+      [0.91, 0.54, 3.9, 2.8, at(12, 54, 10)],
+    ] as const
+  ).map(([u, v, radius, aspect, minute]) => ({
+    mast: "fore" as const,
+    yard: "course" as const,
+    u,
+    v,
+    radius,
+    aspect,
+    minute,
+    thickness: 3,
+  })),
+].sort((a, b) => a.minute - b.minute);
 
-export function setSampleHoles(rows: readonly HoleRow[] | null): void {
-  SAMPLE_HOLES = rows?.length ? rows : null;
-}
-
-/** The holes a ship is built with: the plan's, and a sample's after them. */
+/** The holes she is built with: the plan's, and the half hour's after them. */
 export function holePlan(): readonly HoleRow[] {
-  return SAMPLE_HOLES ? [...HOLE_PLAN, ...SAMPLE_HOLES] : HOLE_PLAN;
+  return HOLE_SET;
 }
+const HOLE_SET: readonly HoleRow[] = [...HOLE_PLAN, ...UNDER_FIRE_HOLES];
 
-/** The shot holes' slots: `HOLES`, or as many as a sample's plan wants. */
+/** The shot holes' slots of her shaders: one a hole of `holePlan`. */
 export function holeSlots(): number {
-  return SAMPLE_HOLES
-    ? Math.max(HOLES, HOLE_PLAN.length + SAMPLE_HOLES.length)
-    : HOLES;
+  return Math.max(HOLES, HOLE_SET.length);
 }
 
 /** How a piece moves (as built: its hinge, its axis, its height). */

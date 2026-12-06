@@ -11,12 +11,12 @@ import {
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import type { Painting } from "../paint";
-import type { SampleLayer } from "./types";
+import type { ShipLayer } from "./types";
 
 /**
- * Rigging shot through, hanging and swinging (session 97's samples of beat
- * 4 under fire; history-notes, "Her damage, in order": her running rigging
- * cut to pieces as she came on). A rope parted by a shot hangs from the end
+ * Rigging shot through, hanging and swinging (beat 4 under fire: session
+ * 97's samples, in the scene since session 98; history-notes, "Her damage,
+ * in order": her running rigging cut to pieces as she came on). A rope parted by a shot hangs from the end
  * that still holds, a yardarm or a top, with its block at its free end: it
  * drops from where it was stretched, swings wide, and its swing dies away
  * to the ship's own slow roll.
@@ -49,7 +49,7 @@ const BREADTH = 0.09;
 
 const EYE = new Vector3();
 
-export class SampleLoose implements SampleLayer {
+export class LooseRopes implements ShipLayer {
   readonly object: Mesh;
   readonly bytes: number;
   readonly on = "victory";

@@ -266,7 +266,12 @@ export class ExpectsCamera {
       eye0[0] + sight[0] * reach,
       eye0[1] - sight[2] * reach,
     ];
-    const screens = [PASS_SCREENS.bow, PASS_SCREENS.lee, EXPECTS_LENGTH];
+    const screens = [
+      PASS_SCREENS.bow,
+      PASS_SCREENS.fired,
+      PASS_SCREENS.lee,
+      EXPECTS_LENGTH,
+    ];
     const curve = (
       start: number,
       f: (k: (typeof PASS_EYE.keys)[number]) => number,

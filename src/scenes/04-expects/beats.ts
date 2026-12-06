@@ -49,7 +49,7 @@ import type { ExpectsCaption } from "./content";
  *   so a gun's flash and jet pass in a few pixels and its smoke is seen to
  *   swell.
  */
-export const EXPECTS_LENGTH = 23.6;
+export const EXPECTS_LENGTH = 24;
 
 export const EXPECTS_BEATS = {
   join: [0, EXPECTS_JOIN],
@@ -68,7 +68,13 @@ export const EXPECTS_BEATS = {
  * `lee` (92 s), and the scene ends 150 s after 12.55 (`camera.ts` lays
  * the eye of `look/fire/broadside.ts`, `PASS_EYE`, by these).
  */
-export const PASS_SCREENS = { from: 19.5, bow: 20.6, lee: 22.4 } as const;
+export const PASS_SCREENS = {
+  from: 19.5,
+  bow: 20.6,
+  carronade: 20.85,
+  fired: 21.45,
+  lee: 22.8,
+} as const;
 
 export type ExpectsBeat = keyof typeof EXPECTS_BEATS;
 
@@ -198,6 +204,11 @@ const CLOCK_KEYS: readonly Key[] = [
   [PASS_SCREENS.from, 75],
   // Beat 7: the first broadside (`PASS_SCREENS`).
   [PASS_SCREENS.bow, 75 + 26 / 60],
+  // The carronade (32.4 s) and the twelve seconds after it, the upper
+  // tier of the cabin windows flying apart, at half the pass's pace: a
+  // piece's flight of three seconds is a sixth of a screen.
+  [PASS_SCREENS.carronade, 75 + 32 / 60],
+  [PASS_SCREENS.fired, 75 + 42.5 / 60],
   [PASS_SCREENS.lee, 75 + 92 / 60],
   [EXPECTS_LENGTH, 77.5],
 ];
@@ -233,8 +244,8 @@ export const EXPECTS_CAPTIONS: Record<
   stern: [18.75, 18.92, 19.45, 19.65],
   // Beat 7: in as the eye comes to the stern's face, before the carronade
   // (20.75); out before the smoke closes the frame.
-  broadside: [20.2, 20.4, 22.75, 22.95],
+  broadside: [20.2, 20.4, 23.15, 23.35],
 };
 
 /** The card (the date line with the hour, and the captions): in after the way down, out with the last caption. */
-export const EXPECTS_CARD = { in: [2.75, 3.0], out: [22.75, 22.95] } as const;
+export const EXPECTS_CARD = { in: [2.75, 3.0], out: [23.15, 23.35] } as const;

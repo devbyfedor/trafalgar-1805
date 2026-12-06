@@ -1,7 +1,8 @@
 import type { Group } from "three";
 import type { LookType } from "@/scenes/03-fleets/look/types";
-import { broadsideLayers, broadsideMasses } from "./broadside";
-import { withMasses } from "./kit";
+import { LAST_MINUTE } from "../chrono";
+import { broadsideLayers, broadsideMasses, PASS_EYE } from "./broadside";
+import { clearNear, withMasses } from "./kit";
 import { buildSmokePlan, type SmokePlan } from "./smokePlan";
 import { type SplashEvent, splashPlan } from "./splashPlan";
 import type { FireAccess, FireContext, FireShip, ShipLayer } from "./types";
@@ -18,16 +19,29 @@ import { underFireDust, underFireLayers, underFireStrikes } from "./underFire";
  * same.
  */
 
+/** How far from the eye's places and from what it looks at the old smoke clears away at 12.55, m. */
+const PASS_CLEAR = 150;
+
 let SMOKE: SmokePlan | undefined;
 let SPLASHES: readonly SplashEvent[] | undefined;
 
 /** The smoke's plan: the schedule's, the dust of the splinters, the first broadside. */
 export function fireSmoke(): SmokePlan {
-  SMOKE ??= withMasses(
-    buildSmokePlan(),
-    [...underFireDust(), ...broadsideMasses()],
-    9805,
+  if (SMOKE) return SMOKE;
+  // What hangs about the gap at 12.55 clears away as the pass begins: the
+  // eye of beat 7 stands within sixty metres of it (`kit.ts`,
+  // `clearNear`); the first broadside's own smoke is laid after.
+  const before = withMasses(buildSmokePlan(), underFireDust(), 9805);
+  clearNear(
+    before,
+    LAST_MINUTE,
+    [
+      ...PASS_EYE.keys.map((k) => [k.east, -k.north] as const),
+      ...PASS_EYE.keys.map((k) => [k.at[0], -k.at[1]] as const),
+    ],
+    PASS_CLEAR,
   );
+  SMOKE = withMasses(before, broadsideMasses(), 9806);
   return SMOKE;
 }
 

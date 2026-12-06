@@ -243,6 +243,14 @@ export class ExpectsStage {
     const painting = this.painting;
     this.sky = new NoonSky(painting);
     this.sea = new NoonSea(painting);
+    // The frame's order (session 98, for its cost; the picture is the same
+    // to the sample, each layer opaque and tested by depth): the smoke
+    // first, then the ships, then the sea and the sky where nothing nearer
+    // stands. What the smoke hides is not painted under it (at the first
+    // broadside's end, the whole frame), nor the sea and the sky under the
+    // ships.
+    this.sea.object.renderOrder = 15;
+    this.sky.behind(16);
     this.scene.add(this.sky.object, this.sea.object);
     await step();
     const anisotropy = this.renderer.capabilities.getMaxAnisotropy();
@@ -346,7 +354,9 @@ export class ExpectsStage {
     };
     this.fire.push(new NoonSplashes(context, fireSplashes()));
     await step();
-    this.fire.push(new NoonSmoke(context, fireSmoke()));
+    const smoke = new NoonSmoke(context, fireSmoke());
+    smoke.object.renderOrder = 5;
+    this.fire.push(smoke);
     for (const layer of this.fire) this.scene.add(layer.object);
     await step();
     // The layers laid on the ships themselves, each in its ship's own space
@@ -531,7 +541,16 @@ export class ExpectsStage {
     this.sky.update(time, this.camera);
     for (const layer of this.fire) layer.update(time, this.camera);
     this.renderer.info.reset();
+    // Every near ship stands in the sun's maps; in the frame itself one
+    // that stands neither near the eye nor in or about the frame is not
+    // drawn (session 98; the maps' own rule, `wantsMap`: the frame and
+    // half as much again; her hull's and her rigging's vertices were
+    // worked every frame wherever she stood).
+    for (const n of this.near) n.yaw.visible = !!n.at;
     this.castShadows();
+    for (const n of this.near)
+      if (n.at && !wantsMap(this.camera, this.eye, n.at, n.form))
+        n.yaw.visible = false;
     // After the maps (the sea takes a copy of each one's matrix as they
     // are laid), and before the sea's own frame (it culls the far ships'
     // marks by the list).

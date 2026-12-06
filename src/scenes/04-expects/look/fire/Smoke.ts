@@ -10,7 +10,7 @@ import {
   ShaderMaterial,
   Vector2,
 } from "three";
-import { victoryPlaceAt } from "../chrono";
+import { LAST_MINUTE, victoryPlaceAt } from "../chrono";
 import { PAINT_GLSL } from "../paint";
 import { bearingDir } from "../space";
 import { driftBetween, SMOKE_TOWARD } from "./schedule";
@@ -100,6 +100,7 @@ in vec4 aAxis;
 in vec4 aLift;
 uniform float uMinute;
 uniform vec2 uCarry;
+uniform float uPass;
 uniform float uTime;
 uniform vec3 uSun;
 out vec3 vP;
@@ -146,6 +147,15 @@ void main() {
     aLift.x * smoothstep(0.3 * aLift.y, 1.7 * aLift.y, age);
   // Its end: over the last third of its life it sinks a little and tears.
   float end = 1.0 - smoothstep(life * 0.66, life, age);
+  // A mass marked to clear away as the first broadside begins (kit.ts,
+  // clearNear: its thin is 2 more) tears and is gone by uPass, as at its
+  // life's end.
+  float clears = step(1.5, aLift.z);
+  end = min(end, 1.0 - clears * uPass);
+  if (end <= 0.0) {
+    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+    return;
+  }
   float root = sqrt(age);
   float halfLen = aShape.x + (aShape.y - aShape.x) * grow + aShape.z * root;
   float halfH = (aSize.x + (aSize.y - aSize.x) * grow + 0.1 * aShape.z * root) *
@@ -199,7 +209,7 @@ void main() {
   float air = smoothstep(3.0, 6.0, c.y - halfH);
   vC = vec4(mix(0.28, 0.85, toward), dot(R.xz, sunH),
     0.08 + 0.42 * fract(aOffset.w * 7.31), air);
-  vD = vec4(1.0 - end, 1.0 - toward, seen / (2.2 * halfH), aLift.z);
+  vD = vec4(1.0 - end, 1.0 - toward, seen / (2.2 * halfH), aLift.z - 2.0 * clears);
 }
 `;
 
@@ -271,6 +281,9 @@ void main() {
     return;
   }
   float jetK = step(1.5, kind) * step(kind, 2.5);
+  // A billow of the first broadside (smokePlan.ts, BILLOW): a mass drawn
+  // with fewer rows of heads. (By the mass: the same over all its pixels.)
+  bool plain = kind > 2.5;
   float seed = vA.w;
   // Up the mass (0 its foot, 1 its top), along it (−1 its upwind end, 1
   // its downwind end; the top carried on by the lean) and across it.
@@ -312,7 +325,8 @@ void main() {
   float sideB;
   float big = headsS(w1, seed * 13.0, r1, sideB);
   float r2;
-  float small = heads(warp(2.4 * u + 5.0, seed * 1.9), seed * 29.0, r2);
+  float small = 0.0;
+  if (!plain) small = heads(warp(2.4 * u + 5.0, seed * 1.9), seed * 29.0, r2);
   float some = smoothstep(0.45, 0.8, 0.5 + 0.5 * sin(0.9 * u + seed * 4.3));
   float parts = smoothstep(0.74, 0.96, 0.5 + 0.5 * sin(0.41 * u + 5.7 * seed));
   float notch = mix(0.55 + 0.17 * sin(0.33 * u + 2.1 * seed), 0.74, vC.w) *
@@ -322,7 +336,8 @@ void main() {
   // Torn: the tail, and the whole of it at its life's end, parts into
   // wisps at the cusps of a row of narrow teeth.
   float r3;
-  float rag = heads(warp(3.2 * u + 11.0, seed * 2.7), seed * 47.0, r3);
+  float rag = 0.5;
+  if (!plain) rag = heads(warp(3.2 * u + 11.0, seed * 2.7), seed * 47.0, r3);
   float torn = vB.y * 0.35 * (1.0 - smoothstep(-1.0, peak, xl)) * (1.0 - jetK) + vD.x * 0.85;
   // (And nothing thinner than a few hundredths of its height: a tail ends
   // in a point, never in a hair.)
@@ -340,7 +355,8 @@ void main() {
   if (inAir < 1.0) arch = heads(warp(0.95 * u + 2.0, seed * 2.3), seed * 37.0, rf);
   float lift = 0.1 + 0.22 * fract(seed * 3.71);
   float r4;
-  float lump = heads(warp(1.8 * u + 7.0, seed * 3.3), seed * 53.0, r4);
+  float lump = 0.5;
+  if (!plain) lump = heads(warp(1.8 * u + 7.0, seed * 3.3), seed * 53.0, r4);
   // Beneath, a risen mass has a ragged line of its own, not its top's
   // mirror (a level or a mirrored underside reads as a cloud).
   float rb;
@@ -372,7 +388,8 @@ void main() {
   float refBot = mix(lift * 0.6, bot, inAir);
   float refH = max(refTop - refBot, 1e-3);
   float rs;
-  float bs = heads(warp(1.1 * u + 21.0, seed * 7.7) + 0.12 * vC.y, seed * 89.0, rs);
+  float bs = 0.4;
+  if (!plain) bs = heads(warp(1.1 * u + 21.0, seed * 7.7) + 0.12 * vC.y, seed * 89.0, rs);
   float r5;
   float sideR;
   float roll = headsS(warp(1.2 * u + 3.3, seed * 4.1), seed * 61.0, r5, sideR);
@@ -513,6 +530,7 @@ export class NoonSmoke implements FireLayer {
         ...context.painting.uniforms,
         uMinute: { value: 0 },
         uCarry: { value: new Vector2() },
+        uPass: { value: 0 },
       },
       vertexShader: VERT,
       fragmentShader: FRAG,
@@ -542,6 +560,9 @@ export class NoonSmoke implements FireLayer {
     this.minute = minute;
     const u = this.material.uniforms;
     u.uMinute.value = minute;
+    // The pass's first seconds: what hung about the gap clears away.
+    const pass = Math.min(1, Math.max(0, ((minute - LAST_MINUTE) * 60) / 14));
+    u.uPass.value = pass * pass * (3 - 2 * pass);
     // `carried`'s part that belongs to the minute shown: her place then and
     // how far the air has gone (the mass's own part is in its birth).
     victoryPlaceAt(minute, this.place);

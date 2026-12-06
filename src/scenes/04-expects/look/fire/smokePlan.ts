@@ -68,6 +68,15 @@ export const MASS_FLOATS = 32;
 export const MASS = 0;
 export const FLASH = 1;
 export const JET = 2;
+/**
+ * A billow of the first broadside (session 98): a mass in everything but
+ * the fineness of its drawing. Hundreds of them stand one before another
+ * over the whole frame at the beat's end, each small in it, so the shader
+ * leaves out four of a mass's eight rows of heads for them (the small
+ * heads on the large, the torn edge, the lumps of the underside and of
+ * the tones): about a third of the smoke's cost there.
+ */
+export const BILLOW = 3;
 /** A mass that hangs clear of the water: its underside lumpy. */
 export const HIGH = 3;
 

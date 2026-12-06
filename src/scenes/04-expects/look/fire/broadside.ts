@@ -13,7 +13,7 @@ import {
   shipPoint,
   windAxis,
 } from "./kit";
-import { MASS, type Port, portsOf } from "./smokePlan";
+import { BILLOW, MASS, type Port, portsOf } from "./smokePlan";
 import type { FireAccess, ShipLayer } from "./types";
 
 /**
@@ -81,7 +81,9 @@ function atMinute(x: number, z: number, minute: number): [number, number] {
  * The eye of beat 7 (session 97's eye C, the owner's choice): where it
  * stands on the water of 12.55 (east and north of her middle then, m),
  * what it looks at there, and the seconds after 12.55. It stands off her
- * starboard bow at the stern's face until the carronade has fired, then
+ * starboard bow at the stern's face until the carronade has fired and the
+ * upper tier of the cabin windows has flown apart (its second key: it has
+ * hardly moved), then
  * glides across her bows, well ahead of them, to leeward, where it looks
  * back into the gap between the two ships; from there it draws slowly
  * off to leeward as she comes on, so her bow never stands close before it.
@@ -95,8 +97,9 @@ export const PASS_EYE = {
   round: [138, -106],
   keys: [
     { seconds: 26, east: 112, north: -24, at: [60, 12] },
-    { seconds: 92, east: 124, north: 30, at: [58, 12] },
-    { seconds: 150, east: 146, north: 56, at: [62, 12] },
+    { seconds: 42.5, east: 117, north: -19, at: [60, 12] },
+    { seconds: 92, east: 136, north: 46, at: [58, 12] },
+    { seconds: 150, east: 152, north: 64, at: [62, 12] },
   ],
 } as const;
 
@@ -176,8 +179,8 @@ const clock = (seconds: number): string => {
 };
 
 /** The nearest a billow that rolls out of the gap comes to the eye's last place, m, and the farthest of them. */
-const ROLL_NEAR = 30;
-const ROLL_FAR = 58;
+const ROLL_NEAR = 38;
+const ROLL_FAR = 66;
 
 /**
  * A lasting billow of the pass: a few metres high, dense, never seen
@@ -218,13 +221,32 @@ function billow(
     tJet: 0.5 + 0.5 * rng(),
     tGrow: o.swell * (0.8 + 0.5 * rng()),
     tRise: 100,
-    kind: MASS,
+    kind: BILLOW,
     axis: windAxis(rng()),
     lean: 0.05 + 0.12 * rng(),
     tail: 0.04 + 0.14 * rng(),
     thin: 0,
   };
 }
+
+/**
+ * A gun's own smoke as the pass has it: nothing of it seen through, and
+ * the billow its jet leaves no larger than the heap's own (the schedule's
+ * lone guns are seen from hundreds of metres, the pass from sixty).
+ */
+const dense = (masses: PlanMass[]): PlanMass[] =>
+  masses.map((m) => {
+    if (m.kind !== MASS) return { ...m, thin: 0 };
+    const k = Math.min(1, 2.1 / m.h);
+    return {
+      ...m,
+      kind: BILLOW,
+      thin: 0,
+      h: m.h * k,
+      len: m.len * k,
+      rise: m.rise * k,
+    };
+  });
 
 /** The smoke of the pass: her guns', the heap in the gap, the Redoutable's fire, and what rolls out of the gap to leeward until it closes the frame. */
 export function broadsideMasses(): PlanMass[] {
@@ -247,17 +269,21 @@ export function broadsideMasses(): PlanMass[] {
     const tl = Math.hypot(tx, tz) || 1;
     const dir: [number, number] = [tx / tl, tz / tl];
     const origin: [number, number, number] = [at[0], g.port.y, at[1]];
-    masses.push(...gunMasses(origin, dir, minute, rng, g.carronade ? 2.6 : 1));
+    masses.push(
+      ...dense(gunMasses(origin, dir, minute, rng, g.carronade ? 1.5 : 1)),
+    );
     // What each gun leaves in the gap: billows that stand, each at its own
     // height from the water to over the lower yards, a little to either
     // hand of the gun's line, so the gap fills gun by gun.
-    const count = g.carronade ? 5 : 3;
+    // (The carronade's stay low and short of the stern, which is seen
+    // breaking for the twelve seconds before the next gun.)
+    const count = g.carronade ? 5 : 4;
     for (let k = 0; k < count; k++) {
-      const up = 2 + 23 * rng() ** 1.5;
+      const up = g.carronade ? 2 + 7 * rng() : 1.5 + 24 * rng() ** 1.5;
       masses.push(
         billow(origin, dir, minute + (0.15 + 0.5 * k * rng()) / 60, rng, {
-          half: 1.7 + 1.5 * rng() + 0.03 * up,
-          thrown: 4 + 11 * rng(),
+          half: 1.15 + 1.0 * rng() + 0.025 * up,
+          thrown: g.carronade ? 2 + 5 * rng() : 4 + 11 * rng(),
           up,
           off: [(rng() - 0.5) * 16, (rng() - 0.5) * 10],
           swell: 2.5 + 0.25 * up,
@@ -283,10 +309,10 @@ export function broadsideMasses(): PlanMass[] {
       const dl = Math.hypot(dx, dz);
       const dir: [number, number] = [dx / dl, dz / dl];
       const origin: [number, number, number] = [at[0], p.y, at[1]];
-      masses.push(...gunMasses(origin, dir, minute, rng));
+      masses.push(...dense(gunMasses(origin, dir, minute, rng)));
       masses.push(
         billow(origin, dir, minute + 0.2 / 60, rng, {
-          half: 1.6 + 1.2 * rng(),
+          half: 1.2 + 0.9 * rng(),
           thrown: 6 + 8 * rng(),
           up: 3 + 9 * rng(),
           off: [(rng() - 0.5) * 8, (rng() - 0.5) * 8],
@@ -301,8 +327,11 @@ export function broadsideMasses(): PlanMass[] {
   // about the eye's line to the gap first, then to either hand and
   // upward, until at the beat's end they close the frame. Laid on the
   // eye's last frame (a wider window adds its width on the right:
-  // `camera.ts`): none nearer it than ROLL_NEAR, each about a fifth of
-  // the frame high where it stands.
+  // `camera.ts`): none nearer it than ROLL_NEAR, each about a ninth of
+  // the frame high where it stands (the owner's correction 1: no large
+  // smoke before the eye), some six hundred of them; they are drawn
+  // nearest the eye first (`order`), so the farther are not painted
+  // where the nearer hide them.
   const last = PASS_EYE.keys[PASS_EYE.keys.length - 1];
   const eye: V3 = [last.east, PASS_EYE.height, -last.north];
   const look = bearingOf(eye, [last.at[0], 0, -last.at[1]]);
@@ -311,8 +340,8 @@ export function broadsideMasses(): PlanMass[] {
   const leftMost = Math.atan(tan * (16 / 9));
   const rightMost = 2 * Math.atan(tan * 2.39) - leftMost;
   const cells: { a: number; e: number; rho: number }[] = [];
-  const STEP = 0.105;
-  for (let e = -0.02; e < upMost + STEP * 0.6; e += STEP * 0.8)
+  const STEP = 0.064;
+  for (let e = -0.03; e < upMost + STEP * 0.6; e += STEP * 0.72)
     for (let a = -leftMost - STEP * 0.4; a < rightMost + STEP * 0.6; a += STEP)
       for (let layer = 0; layer < 2; layer++) {
         const aj = a + (rng() - 0.5) * STEP * 0.9;
@@ -326,12 +355,17 @@ export function broadsideMasses(): PlanMass[] {
   for (const c of cells) {
     const far = ROLL_NEAR + (ROLL_FAR - ROLL_NEAR) * rng() ** 0.8;
     const b = bearingDir(look + (c.a * 180) / Math.PI);
-    const seconds = FROM + (UNTIL - FROM) * Math.min(1, c.rho) ** 0.85;
+    // (The farther first: the bank's front comes on toward the eye, which
+    // draws off before it, so no billow is born close before the eye.)
+    const near = 1 - (far - ROLL_NEAR) / (ROLL_FAR - ROLL_NEAR);
+    const seconds =
+      FROM +
+      (UNTIL - FROM) *
+        Math.min(1, 0.55 * Math.min(1, c.rho) ** 0.85 + 0.45 * near);
     const minute = T0 + (seconds + rng() * 5) / 60;
     // Its place on the water of 12.55, the air's drift from its birth to
     // the end left out (the air brings it there).
-    const half =
-      Math.min(3.3, Math.max(1.5, 0.056 * far)) * (0.8 + 0.4 * rng());
+    const half = far * (0.03 + 0.014 * rng());
     const up = Math.max(half * 0.9, eye[1] + far * Math.tan(c.e));
     const rest = atMinute(eye[0] + b[0] * far, eye[2] + b[2] * far, minute);
     // It rolls out of the heap: born some way back toward the gap, low.
@@ -355,7 +389,21 @@ export function broadsideMasses(): PlanMass[] {
       }),
     );
     // (Its throw's time: it rolls out over some seconds, not at a gun's pace.)
-    masses[masses.length - 1].tJet = 3 + 3 * rng();
+    const rolled = masses[masses.length - 1];
+    rolled.tJet = 3 + 3 * rng();
+  }
+  // The pass's masses are drawn before the schedule's and nearest the
+  // eye's last place first (`kit.ts`, `order`): at the beat's end,
+  // where they stand one before another over the whole frame, a billow
+  // hidden by a nearer one is not painted (rough, on the owner's GPU: the
+  // last frame 17 ms drawn the farthest first, 10 this way).
+  for (const m of masses) {
+    const x = m.x + m.dir[0] * m.jet + m.off[0];
+    const z = m.z + m.dir[1] * m.jet + m.off[2];
+    const run = PASS.speed * 60 * Math.max(0, m.minute - T0);
+    m.order =
+      -10 +
+      Math.hypot(x + WAY[0] * run - eye[0], z + WAY[2] * run - eye[2]) / 1e4;
   }
   return masses.filter((m) => m.minute < END_MINUTE);
 }
@@ -373,6 +421,12 @@ const GLASS: readonly V3[] = [
   [0.74, 0.82, 0.86],
   [0.86, 0.91, 0.93],
   [0.62, 0.72, 0.78],
+];
+/** A window's sash let go whole: its glass in its pale frame, seen as one flat piece. */
+const SASH: readonly V3[] = [
+  [0.7, 0.78, 0.82],
+  [0.84, 0.8, 0.66],
+  [0.6, 0.7, 0.76],
 ];
 const FRAME: readonly V3[] = [
   [0.88, 0.8, 0.6],
@@ -396,7 +450,7 @@ function sternWreck(access: FireAccess): ShipLayer[] {
     at: V3,
     spread: number,
     count: number,
-    kind: "wood" | "glass" | "frame",
+    kind: "wood" | "glass" | "frame" | "sash",
   ) => {
     for (let k = 0; k < count; k++) {
       const long = kind === "frame" || (kind === "wood" && rng() < 0.6);
@@ -407,17 +461,32 @@ function sternWreck(access: FireAccess): ShipLayer[] {
           at[1] + (rng() - 0.5) * spread,
           at[2] + (rng() - 0.5) * spread,
         ],
-        throw: [-(2 + rng() * 10), 1 + rng() * 10, (rng() - 0.5) * 17],
-        life: 2 + rng() * 1.8,
+        throw:
+          kind === "sash"
+            ? [-(3 + rng() * 7), 2 + rng() * 6, (rng() - 0.5) * 9]
+            : [-(2 + rng() * 13), 1 + rng() * 11, (rng() - 0.5) * 18],
+        life: 2.4 + rng() * 2,
         half:
           kind === "glass"
-            ? [0.1 + rng() * 0.2, 0.08 + rng() * 0.16]
-            : long
-              ? [0.45 + rng() * 0.95, 0.05 + rng() * 0.07]
-              : [0.22 + rng() * 0.4, 0.13 + rng() * 0.18],
-        spin: (rng() < 0.5 ? -1 : 1) * (3 + rng() * 12),
+            ? [0.12 + rng() * 0.26, 0.1 + rng() * 0.2]
+            : kind === "sash"
+              ? [0.4 + rng() * 0.3, 0.28 + rng() * 0.22]
+              : long
+                ? [0.5 + rng() * 1.1, 0.06 + rng() * 0.08]
+                : [0.24 + rng() * 0.45, 0.14 + rng() * 0.2],
+        spin:
+          (rng() < 0.5 ? -1 : 1) *
+          (kind === "sash" ? 2 + rng() * 5 : 3 + rng() * 12),
         seed: rng(),
-        tone: pick(kind === "glass" ? GLASS : kind === "frame" ? FRAME : WOOD),
+        tone: pick(
+          kind === "glass"
+            ? GLASS
+            : kind === "frame"
+              ? FRAME
+              : kind === "sash"
+                ? SASH
+                : WOOD,
+        ),
       });
     }
   };
@@ -463,9 +532,9 @@ function sternWreck(access: FireAccess): ShipLayer[] {
           height + (rng() - 0.5) * 2,
           across + (rng() - 0.5) * 3,
         ],
-        throw: [-(0.5 + rng() * 2.8), rng() * 2.8, (rng() - 0.5) * 4.5],
-        life: 3.2,
-        half: [0.9 + rng() * 1.3, 0.08 + rng() * 0.08],
+        throw: [-(1 + rng() * 5), 1 + rng() * 5, (rng() - 0.5) * 6],
+        life: 3.6,
+        half: [1.0 + rng() * 1.5, 0.09 + rng() * 0.09],
         spin: (rng() < 0.5 ? -1 : 1) * (1 + rng() * 3),
         seed: rng(),
         tone: pick(rng() < 0.5 ? FRAME : WOOD),
@@ -497,8 +566,11 @@ function sternWreck(access: FireAccess): ShipLayer[] {
         const across = -(HALF_STERN - 0.9) + pitch * (k + 0.5);
         // The balls sweep across in a few hundredths of a second.
         const at = minute + (0.02 * k) / 60;
-        if (strike(at, across, mid, [pitch * 0.56, tall], 9, 16))
-          timber(at, across, mid, 2);
+        if (strike(at, across, mid, [pitch * 0.56, tall], 14, 22)) {
+          const place: V3 = [-0.6, mid, across];
+          thrown(at, place, pitch, 3, "sash");
+          timber(at, across, mid + 0.6, 3);
+        }
       }
       // The round shot itself, lower, through the counter.
       strike(minute, g.across, mid - 1.5, [0.8, 0.7], 30);

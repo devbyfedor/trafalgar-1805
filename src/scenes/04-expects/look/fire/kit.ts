@@ -85,6 +85,14 @@ export interface PlanMass {
   settle?: number;
   tSettle?: number;
   thin?: number;
+  /**
+   * Its place in the order the masses are drawn in, as a minute, where
+   * that is not its birth's: masses that stand one before another are laid
+   * nearest the eye first under one such minute, no later than the first
+   * of them is born (a mass not yet born is not drawn: the shader's own
+   * test), so the nearer hides the farther before the farther is painted.
+   */
+  order?: number;
 }
 
 /**
@@ -99,6 +107,7 @@ export function withMasses(
 ): SmokePlan {
   const rng = rngOf(seed);
   const rows: number[][] = [];
+  const keys = new Map<number[], number>();
   for (let i = 0; i < plan.count; i++)
     rows.push(
       Array.from(plan.data.subarray(i * MASS_FLOATS, (i + 1) * MASS_FLOATS)),
@@ -142,16 +151,62 @@ export function withMasses(
       m.thin ?? 1,
       rng(),
     ]);
+    if (m.order !== undefined)
+      keys.set(rows[rows.length - 1], Math.min(m.order, m.minute));
   }
-  rows.sort((p, q) => p[3] - q[3]);
+  const key = (row: number[]) => keys.get(row) ?? row[3];
+  rows.sort((p, q) => key(p) - key(q));
   const count = rows.length;
   const data = new Float32Array(count * MASS_FLOATS);
   const births = new Float32Array(count);
   rows.forEach((l, i) => {
     data.set(l, i * MASS_FLOATS);
-    births[i] = l[3];
+    births[i] = key(l);
   });
   return { data, births, count, ref: plan.ref };
+}
+
+/** Added to a mass's `thin` (its row's 30th number): it clears away as the pass begins (`Smoke.ts`, `uPass`). */
+export const CLEARS = 2;
+
+/**
+ * Marks the plan's masses that stand within `radius` m of any of
+ * `points` (the water of `minute`: x east, z south of the Victory's
+ * middle then) at that minute, born before it: the smoke that hung about
+ * the Bucentaure's stern and the Redoutable at 12.55, which the eye of
+ * beat 7 comes close to. A marked mass tears and is gone over the pass's
+ * first seconds (the owner's correction 1 of session 98: seen from sixty
+ * metres, the bank's thin places stood over the stern as arcs of glass).
+ * Before 12.55 it is drawn as ever, to the bit.
+ */
+export function clearNear(
+  plan: SmokePlan,
+  minute: number,
+  points: readonly (readonly [number, number])[],
+  radius: number,
+): number {
+  victoryPlaceAt(minute, PLACE);
+  const run = driftBetween(0, minute);
+  const carryX = -(PLACE[0] - plan.ref[0]) + DRIFT[0] * run;
+  const carryZ = PLACE[1] - plan.ref[1] + DRIFT[2] * run;
+  let marked = 0;
+  for (let i = 0; i < plan.count; i++) {
+    const o = i * MASS_FLOATS;
+    const d = plan.data;
+    const age = (minute - d[o + 3]) * 60;
+    if (age < 0 || age >= d[o + 11] || d[o + 30] >= CLEARS) continue;
+    const jet = d[o + 6] * (1 - Math.exp(-age / d[o + 20]));
+    const grow = 1 - Math.exp(-age / d[o + 21]);
+    const x = d[o] + carryX + d[o + 4] * jet + d[o + 16] * grow;
+    const z = d[o + 2] + carryZ + d[o + 5] * jet + d[o + 18] * grow;
+    // (Its own half length is part of how near it stands.)
+    const reach = radius + d[o + 9];
+    if (points.some((p) => Math.hypot(p[0] - x, p[1] - z) < reach)) {
+      d[o + 30] += CLEARS;
+      marked++;
+    }
+  }
+  return marked;
 }
 
 /** The air's way, a little off it by a draw. */

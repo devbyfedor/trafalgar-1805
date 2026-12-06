@@ -92,7 +92,11 @@ function atMinute(x: number, z: number, minute: number): [number, number] {
 export const PASS_EYE = {
   height: 3,
   vfov: 34,
-  horizon: 0.755,
+  // (0.755 as the samples had it stood her hull's foot, and the
+  // Bucentaure's, in the card's date line and the caption's first line at
+  // 1280x720 and 1920x1080: the text check of session 98. With the horizon
+  // here her waterline stands above the card.)
+  horizon: 0.665,
   /** On its way from the end frame to her bow: round the Redoutable, to the east of her. */
   round: [138, -106],
   keys: [

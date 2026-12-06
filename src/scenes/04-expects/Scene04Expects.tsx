@@ -10,6 +10,7 @@ import { EXPECTS_JOIN, FLEETS_HANDOFF, roadHandoff } from "../handoff";
 import {
   EXPECTS_CAPTIONS,
   EXPECTS_CARD,
+  EXPECTS_CARD_GAP,
   EXPECTS_LENGTH,
   expectsClock,
   JOIN,
@@ -93,13 +94,18 @@ const CHAPTER_INSET = CHAPTER_FALLS.map(
  * session 96 moved every screen after beat 1 by 3.4), from A3
  * part 2 with beat 2's long lens to the south-east before it: up
  * from the first screen to the second, and back over the third to the
- * fourth.
+ * fourth. Session 98's text check: at full strength too wherever a ship
+ * stands under the marker, her sails and rigging in beat 4's close view
+ * (3.57:1 at 3440x1440 at 0.78) and through beat 7 to the scene's end,
+ * sails and then the white bank of smoke (3.37:1 at 0.78); a window whose
+ * way back begins at the scene's length has none.
  */
 const CHAPTER_SCRIM = 0.78;
 const CHAPTER_SCRIM_BRIGHT = 1;
 const CHAPTER_BRIGHT: readonly (readonly [number, number, number, number])[] = [
   [0.75, 1.05, 2.6, 2.95],
-  [10.4, 10.7, 13.7, 14.0],
+  [10.4, 10.7, 17.75, 18.05],
+  [19.7, 19.95, EXPECTS_LENGTH, EXPECTS_LENGTH],
 ];
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */
@@ -241,15 +247,16 @@ export function Scene04Expects() {
                 },
                 up0,
               );
-              tl.to(
-                chapterScrim,
-                {
-                  opacity: CHAPTER_SCRIM,
-                  ease: "sine.inOut",
-                  duration: down1 - down0,
-                },
-                down0,
-              );
+              if (down0 < EXPECTS_LENGTH)
+                tl.to(
+                  chapterScrim,
+                  {
+                    opacity: CHAPTER_SCRIM,
+                    ease: "sine.inOut",
+                    duration: down1 - down0,
+                  },
+                  down0,
+                );
             }
           const card = el.querySelector<HTMLElement>("[data-el=card]");
           const cardScrim = el.querySelector<HTMLElement>("[data-el=scrim]");
@@ -265,6 +272,30 @@ export function Scene04Expects() {
                 duration: EXPECTS_CARD.in[1] - EXPECTS_CARD.in[0],
               },
               EXPECTS_CARD.in[0],
+            );
+            // Away round the Redoutable's quarter, and back (`EXPECTS_CARD_GAP`).
+            const [g0, g1, g2, g3] = EXPECTS_CARD_GAP;
+            tl.fromTo(
+              target,
+              { opacity: 1 },
+              {
+                opacity: 0,
+                ease: "sine.in",
+                duration: g1 - g0,
+                immediateRender: false,
+              },
+              g0,
+            );
+            tl.fromTo(
+              target,
+              { opacity: 0 },
+              {
+                opacity: 1,
+                ease: "sine.out",
+                duration: g3 - g2,
+                immediateRender: false,
+              },
+              g2,
             );
             tl.to(
               target,

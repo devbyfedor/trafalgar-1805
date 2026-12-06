@@ -247,9 +247,18 @@ export const EXPECTS_CAPTIONS: Record<
   quarterdeck: [17.74, 17.9, 18.4, 18.58],
   stern: [18.75, 18.92, 19.45, 19.65],
   // Beat 7: in as the eye comes to the stern's face, before the carronade
-  // (20.75); out before the smoke closes the frame.
-  broadside: [20.2, 20.4, 22.7, 22.9],
+  // (20.85), once the card is back (`EXPECTS_CARD_GAP`); out before the
+  // smoke closes the frame.
+  broadside: [20.6, 20.78, 22.7, 22.9],
 };
 
 /** The card (the date line with the hour, and the captions): in after the way down, out with the last caption. */
 export const EXPECTS_CARD = { in: [2.75, 3.0], out: [22.7, 22.9] } as const;
+/**
+ * The card away while the eye goes round the Redoutable's quarter into the
+ * pass (session 98's text check: her hull, a few dozen metres from the eye,
+ * stands across the card's place there, and beat 6's caption is out by
+ * 19.65): out over the first two screens' share, back over the last two,
+ * before beat 7's caption.
+ */
+export const EXPECTS_CARD_GAP = [19.75, 19.92, 20.55, 20.72] as const;

@@ -13,7 +13,13 @@ import {
   Vector4,
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
-import { type DamageUniforms, damageUniforms, HOLES, PIECES } from "./damage";
+import {
+  type DamageUniforms,
+  damageUniforms,
+  HOLES,
+  holeSlots,
+  PIECES,
+} from "./damage";
 import { skyDir } from "./space";
 
 /**
@@ -733,7 +739,7 @@ export class Painting {
       },
       ...(damage ? { defines: { DAMAGE: "" } } : {}),
       vertexShader: PAINT_VERT,
-      fragmentShader: PAINT_FRAG,
+      fragmentShader: damage ? holeSized(PAINT_FRAG) : PAINT_FRAG,
       side: DoubleSide,
       // Her shot holes' edges by the samples' coverage (alpha 1 elsewhere:
       // every sample, as before).
@@ -809,7 +815,7 @@ export class Painting {
       uniforms: { ...this.uniforms, ...(damage ? this.damage : {}) },
       ...(damage ? { defines: { DAMAGE: "" } } : {}),
       vertexShader: LINE_VERT,
-      fragmentShader: LINE_FRAG,
+      fragmentShader: damage ? holeSized(LINE_FRAG) : LINE_FRAG,
       transparent: true,
       premultipliedAlpha: true,
       blending: NormalBlending,
@@ -817,6 +823,24 @@ export class Painting {
       side: DoubleSide,
     });
   }
+}
+
+/**
+ * A fragment shader with as many shot holes' slots as the ship being built
+ * wants (`damage.ts`, `holeSlots`): the scene's own source, the very
+ * string, unless a lab's sample has set more holes than `HOLES`.
+ */
+function holeSized(source: string): string {
+  const n = holeSlots();
+  if (n === HOLES) return source;
+  return source
+    .replaceAll(`uniform mat4 uHoles[${HOLES}];`, `uniform mat4 uHoles[${n}];`)
+    .replaceAll(
+      `for (int i = 0; i < ${HOLES}; i++) {
+    if (i >= uHoleCount) break;`,
+      `for (int i = 0; i < ${n}; i++) {
+    if (i >= uHoleCount) break;`,
+    );
 }
 
 /** The shared GLSL of the painting, for the sea's and the sky's own shaders. */

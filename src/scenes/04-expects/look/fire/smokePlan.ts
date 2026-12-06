@@ -86,7 +86,7 @@ function sizeOf(r: number): number {
 }
 
 /** A gun port of one side (starboard), ship space: x from the aft perpendicular, y up, z out. */
-interface Port {
+export interface Port {
   x: number;
   y: number;
   z: number;
@@ -96,7 +96,7 @@ interface Port {
 const PORTS = new Map<ShipSpec, Port[]>();
 
 /** Her ports on the starboard side, aft to fore within each deck. */
-function portsOf(type: LookType): Port[] {
+export function portsOf(type: LookType): Port[] {
   const spec = type.spec;
   const known = PORTS.get(spec);
   if (known) return known;

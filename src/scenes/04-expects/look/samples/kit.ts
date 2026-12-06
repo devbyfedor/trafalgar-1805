@@ -1,0 +1,357 @@
+import {
+  type Intersection,
+  Matrix4,
+  type Mesh,
+  Raycaster,
+  Vector3,
+} from "three";
+import type { V3 } from "@/scenes/03-fleets/look/math";
+import { victoryPlaceAt } from "../chrono";
+import { driftBetween, SMOKE_TOWARD } from "../fire/schedule";
+import {
+  FLASH,
+  JET,
+  MASS,
+  MASS_FLOATS,
+  type SmokePlan,
+} from "../fire/smokePlan";
+import { bearingDir } from "../space";
+import type { SamplePlace, SampleShip } from "./types";
+
+/**
+ * The samples' common tools (session 97): seeded numbers, a ship's own
+ * space laid in the world, the smoke's rows for a gun of the samples' own,
+ * and a ray cast at a built ship to find a place on her surface.
+ */
+
+/** A small seeded generator (mulberry32): the same numbers for the same seed, every time. */
+export function rngOf(seed: number): () => number {
+  let a = (seed * 2654435761) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** A point of a ship's own space (x from her aft perpendicular, z to starboard) on the water of the world, for her place. */
+export function shipPoint(
+  place: SamplePlace,
+  length: number,
+  x: number,
+  z: number,
+): [number, number] {
+  const ahead = bearingDir(place.heading);
+  const stbd = bearingDir(place.heading + 90);
+  const along = x - length / 2;
+  return [
+    place.x + ahead[0] * along + stbd[0] * z,
+    place.z + ahead[2] * along + stbd[2] * z,
+  ];
+}
+
+const DRIFT = bearingDir(SMOKE_TOWARD);
+const PLACE: [number, number] = [0, 0];
+
+/** A mass of the samples' smoke, as `smokePlan.ts` lays its own (the same numbers, in the world of its minute). */
+export interface SampleMass {
+  x: number;
+  y: number;
+  z: number;
+  minute: number;
+  dir: readonly [number, number];
+  jet: number;
+  rise: number;
+  len0: number;
+  len: number;
+  stretch: number;
+  life: number;
+  h0: number;
+  h: number;
+  cross: number;
+  floor: number;
+  off: readonly [number, number, number];
+  tJet: number;
+  tGrow: number;
+  tRise: number;
+  kind: number;
+  axis: readonly [number, number];
+  lean: number;
+  tail: number;
+  settle?: number;
+  tSettle?: number;
+  thin?: number;
+}
+
+/**
+ * The plan with a sample's masses added, in order of their births. A mass's
+ * place is the world's at its own minute; the plan's ground is the air's
+ * (`smokePlan.ts`: the Victory's track and the air's drift taken out).
+ */
+export function withMasses(
+  plan: SmokePlan,
+  masses: readonly SampleMass[],
+  seed: number,
+): SmokePlan {
+  const rng = rngOf(seed);
+  const rows: number[][] = [];
+  for (let i = 0; i < plan.count; i++)
+    rows.push(
+      Array.from(plan.data.subarray(i * MASS_FLOATS, (i + 1) * MASS_FLOATS)),
+    );
+  for (const m of masses) {
+    victoryPlaceAt(m.minute, PLACE);
+    const from = driftBetween(0, m.minute);
+    const baseX = PLACE[0] - plan.ref[0] - DRIFT[0] * from;
+    const baseZ = -(PLACE[1] - plan.ref[1]) - DRIFT[2] * from;
+    rows.push([
+      m.x + baseX,
+      m.y,
+      m.z + baseZ,
+      m.minute,
+      m.dir[0],
+      m.dir[1],
+      m.jet,
+      m.rise,
+      m.len0,
+      m.len,
+      m.stretch,
+      m.life,
+      m.h0,
+      m.h,
+      m.cross,
+      m.floor,
+      m.off[0],
+      m.off[1],
+      m.off[2],
+      rng() * 6.283,
+      m.tJet,
+      m.tGrow,
+      m.tRise,
+      m.kind,
+      m.axis[0],
+      m.axis[1],
+      m.lean,
+      m.tail,
+      m.settle ?? 0,
+      m.tSettle ?? 1e4,
+      m.thin ?? 1,
+      rng(),
+    ]);
+  }
+  rows.sort((p, q) => p[3] - q[3]);
+  const count = rows.length;
+  const data = new Float32Array(count * MASS_FLOATS);
+  const births = new Float32Array(count);
+  rows.forEach((l, i) => {
+    data.set(l, i * MASS_FLOATS);
+    births[i] = l[3];
+  });
+  return { data, births, count, ref: plan.ref };
+}
+
+/** The air's way, a little off it by a draw. */
+export function windAxis(r: number): [number, number] {
+  const a = (r - 0.5) * 0.42;
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return [DRIFT[0] * c - DRIFT[2] * s, DRIFT[0] * s + DRIFT[2] * c];
+}
+
+/**
+ * A gun's smoke as the schedule's lone guns have it (`smokePlan.ts`): the
+ * jet, the flash at its root ("as now in beat 4": the very forms), and the
+ * billow the jet leaves, which here goes into the bank between the two
+ * ships. `big`: 1 a long gun, more for the forecastle's carronade.
+ */
+export function gunMasses(
+  at: readonly [number, number, number],
+  dir: readonly [number, number],
+  minute: number,
+  rng: () => number,
+  big = 1,
+): SampleMass[] {
+  const reach = (9 + rng() * 5) * big ** 0.6;
+  const tJet = 0.15 + rng() * 0.06;
+  const out: SampleMass[] = [
+    {
+      x: at[0],
+      y: at[1],
+      z: at[2],
+      minute,
+      dir,
+      jet: reach / 2,
+      rise: 0.3,
+      len0: 0.25,
+      len: reach / 2,
+      stretch: 0,
+      life: 4.5 + rng() * 3.5,
+      h0: 0.2,
+      h: (1.3 + rng() * 0.5) * big ** 0.5,
+      cross: 0.28,
+      floor: 1,
+      off: [0, 0, 0],
+      tJet,
+      tGrow: tJet,
+      tRise: 6,
+      kind: JET,
+      axis: dir,
+      lean: 0,
+      tail: 0,
+    },
+    {
+      x: at[0],
+      y: at[1],
+      z: at[2],
+      minute,
+      dir,
+      jet: 0,
+      rise: 0,
+      len0: 0.45 * big ** 0.5,
+      len: (1.4 + rng() * 0.6) * big ** 0.5,
+      stretch: 0,
+      life: 0.22 + rng() * 0.08,
+      h0: 0,
+      h: 0,
+      cross: 1,
+      floor: 0,
+      off: [0, 0, 0],
+      tJet: 1,
+      tGrow: 1,
+      tRise: 1,
+      kind: FLASH,
+      axis: dir,
+      lean: 0,
+      tail: 0,
+    },
+  ];
+  // The billow at the jet's end: larger than the port in two or three
+  // seconds, a little over its port, and long-lived: gun after gun they
+  // stand in the gap and merge.
+  const h = (2.2 + rng() * 1.2) * big ** 0.5 * (0.8 + 0.1 * at[1]);
+  out.push({
+    x: at[0],
+    y: at[1],
+    z: at[2],
+    minute: minute + 0.12 / 60,
+    dir,
+    jet: reach * (0.85 + rng() * 0.2),
+    rise: h * (0.5 + 0.6 * rng()),
+    len0: 0.3,
+    len: h * (1.3 + rng() * 0.9),
+    stretch: 0.16,
+    life: 40 + rng() * 45,
+    h0: 0.3,
+    h,
+    cross: 0.8,
+    floor: 0.35,
+    off: [(rng() - 0.5) * 1.2, (rng() - 0.3) * 0.8, (rng() - 0.5) * 1.2],
+    tJet: 0.45,
+    tGrow: 1.5 + rng() * 0.8,
+    tRise: 6 + rng() * 4,
+    kind: MASS,
+    axis: windAxis(rng()),
+    lean: 0.08 + rng() * 0.15,
+    tail: 0.05 + rng() * 0.2,
+    thin: 1,
+  });
+  return out;
+}
+
+/**
+ * A mass of a bank: large, standing about the hulls up to the lower yards,
+ * its foot lifted off the water (`smokePlan.ts`, the bank's own form).
+ */
+export function bankMass(
+  at: readonly [number, number, number],
+  dir: readonly [number, number],
+  minute: number,
+  rng: () => number,
+  size = 1,
+  life = 1500,
+  /** The seconds it takes to swell (a bank that fills a gap grows over half a minute). */
+  grow = 5,
+): SampleMass {
+  const thrown = (8 + rng() * 10) * (0.6 + 0.4 * size);
+  const h = (5.5 + 3 * rng()) * size ** 0.6;
+  const lift = 1.2 + rng() * 3.5;
+  return {
+    x: at[0],
+    y: at[1],
+    z: at[2],
+    minute,
+    dir,
+    jet: thrown,
+    rise: 0,
+    len0: 0.4,
+    len: (6 + 4 * rng()) * size,
+    stretch: 0.2,
+    life: life * (0.85 + rng() * 0.3),
+    h0: 0.3,
+    h,
+    cross: 0.5,
+    floor: Math.max(0.15, 0.45 - 0.014 * thrown),
+    off: [(rng() - 0.5) * 3, h + lift - at[1], (rng() - 0.5) * 3],
+    tJet: 2.4,
+    tGrow: grow * (1 + 0.6 * rng()),
+    tRise: 100,
+    kind: MASS,
+    axis: windAxis(rng()),
+    lean: 0.08 + rng() * 0.2,
+    tail: 0.35 + rng() * 0.55,
+    settle: h * (0.12 + 0.12 * rng()),
+    tSettle: 300 + rng() * 200,
+    thin: 0.25,
+  };
+}
+
+const RAY = new Raycaster();
+const ORIGIN = new Vector3();
+const DIR = new Vector3();
+const INVERSE = new Matrix4();
+const HITS: Intersection[] = [];
+
+/**
+ * The first surface of a built ship along a ray of her own space (her
+ * paint and her cloth, not her lines): the point and the surface's normal
+ * turned back toward the ray's start, both her own space; null where the
+ * ray misses her. Used once, as a sample is built.
+ */
+export function castAt(
+  ship: SampleShip,
+  from: V3,
+  dir: V3,
+  far = 80,
+): { point: V3; normal: V3 } | null {
+  const root = ship.object;
+  root.updateWorldMatrix(true, false);
+  ORIGIN.set(from[0], from[1], from[2]).applyMatrix4(root.matrixWorld);
+  DIR.set(dir[0], dir[1], dir[2]).transformDirection(root.matrixWorld);
+  RAY.set(ORIGIN, DIR);
+  RAY.near = 0;
+  RAY.far = far;
+  let best: Intersection | null = null;
+  for (const child of root.children) {
+    const mesh = child as Mesh;
+    // The lines' mesh is drawn after the surfaces (`ship.ts`): not a surface.
+    if (!mesh.isMesh || mesh.renderOrder !== 0) continue;
+    mesh.updateWorldMatrix(false, false);
+    HITS.length = 0;
+    mesh.raycast(RAY, HITS);
+    for (const h of HITS) if (!best || h.distance < best.distance) best = h;
+  }
+  if (!best) return null;
+  INVERSE.copy(root.matrixWorld).invert();
+  const p = best.point.clone().applyMatrix4(INVERSE);
+  let n: V3 = [-dir[0], -dir[1], -dir[2]];
+  if (best.face) {
+    const f = best.face.normal;
+    // The ships' meshes stand in her own space unturned: the face's normal is hers.
+    n = [f.x, f.y, f.z];
+    if (n[0] * dir[0] + n[1] * dir[1] + n[2] * dir[2] > 0)
+      n = [-n[0], -n[1], -n[2]];
+  }
+  return { point: [p.x, p.y, p.z], normal: n };
+}

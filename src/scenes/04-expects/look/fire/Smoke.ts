@@ -481,8 +481,11 @@ export class NoonSmoke implements FireLayer {
   private readonly place: [number, number] = [0, 0];
   private minute = 0;
 
-  constructor(readonly context: FireContext) {
-    const plan = buildSmokePlan();
+  /** `plan`: the schedule's own unless a lab's sample gives one with its masses added (session 97). */
+  constructor(
+    readonly context: FireContext,
+    plan: SmokePlan = buildSmokePlan(),
+  ) {
     this.plan = plan;
     const g = new InstancedBufferGeometry();
     const { positions, index } = card();

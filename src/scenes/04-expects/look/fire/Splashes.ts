@@ -512,8 +512,12 @@ export class NoonSplashes implements FireLayer {
   private columns = 0;
   private readonly at: [number, number] = [0, 0];
 
-  constructor(readonly context: FireContext) {
-    this.plan = splashPlan();
+  /** `plan`: the schedule's own unless a lab's sample gives one with its strikes added (session 97), in order of their minutes. */
+  constructor(
+    readonly context: FireContext,
+    plan: readonly SplashEvent[] = splashPlan(),
+  ) {
+    this.plan = plan;
     this.strikes = Float64Array.from(this.plan, (e) => e.minute);
     // Two quads: the water's on the water (z 0), the column's turned to the
     // eye (z 1).

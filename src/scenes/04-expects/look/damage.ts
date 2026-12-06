@@ -134,6 +134,8 @@ export interface HolePlace {
   /** Its stretch across (1 round). */
   aspect: number;
   seed: number;
+  /** How far from its plane a point of the cloth still belongs to it, m (half a metre unless told: a long rent on a bellied sail wants more). */
+  thickness?: number;
 }
 
 /**
@@ -195,6 +197,34 @@ export const HOLE_PLAN: readonly {
   })),
 ];
 
+/** A row of the holes' plan, with a sample's own depth for a long rent. */
+export type HoleRow = (typeof HOLE_PLAN)[number] & { thickness?: number };
+
+/**
+ * A sample's holes (session 97, the lab's samples of beat 4 under fire):
+ * rows laid after the plan's own, in the plan's own order, for a ship built
+ * while they are set. None unless the lab sets them: the scene never does,
+ * and with none set the plan, the slots and the shaders are the scene's own
+ * to the letter.
+ */
+let SAMPLE_HOLES: readonly HoleRow[] | null = null;
+
+export function setSampleHoles(rows: readonly HoleRow[] | null): void {
+  SAMPLE_HOLES = rows?.length ? rows : null;
+}
+
+/** The holes a ship is built with: the plan's, and a sample's after them. */
+export function holePlan(): readonly HoleRow[] {
+  return SAMPLE_HOLES ? [...HOLE_PLAN, ...SAMPLE_HOLES] : HOLE_PLAN;
+}
+
+/** The shot holes' slots: `HOLES`, or as many as a sample's plan wants. */
+export function holeSlots(): number {
+  return SAMPLE_HOLES
+    ? Math.max(HOLES, HOLE_PLAN.length + SAMPLE_HOLES.length)
+    : HOLES;
+}
+
 /** How a piece moves (as built: its hinge, its axis, its height). */
 export type PieceMove =
   | { kind: "hang"; shot: number; height: number }
@@ -211,7 +241,7 @@ export class DamageRecord {
   readonly holes: HolePlace[] = [];
 
   hole(h: HolePlace): void {
-    if (this.holes.length < HOLES) this.holes.push(h);
+    if (this.holes.length < holeSlots()) this.holes.push(h);
     this.holes.sort((a, b) => a.minute - b.minute);
   }
 }
@@ -236,7 +266,9 @@ export function damageUniforms(): DamageUniforms {
     uPieceState: {
       value: Array.from({ length: PIECES }, () => new Vector4(0, 1, 1, 0)),
     },
-    uHoles: { value: Array.from({ length: HOLES }, () => new Matrix4()) },
+    uHoles: {
+      value: Array.from({ length: holeSlots() }, () => new Matrix4()),
+    },
     uHoleCount: { value: 0 },
   };
 }
@@ -260,7 +292,7 @@ export function layHoles(u: DamageUniforms, rec: DamageRecord): void {
     e[12] = h.normal[0];
     e[13] = h.normal[1];
     e[14] = h.normal[2];
-    e[15] = 0.5;
+    e[15] = h.thickness ?? 0.5;
   });
 }
 

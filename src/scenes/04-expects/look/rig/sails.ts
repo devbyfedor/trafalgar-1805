@@ -14,7 +14,7 @@ import {
 } from "@/scenes/03-fleets/look/math";
 import { type Colour, Kind, mixColour } from "../builders";
 import {
-  HOLE_PLAN,
+  holePlan,
   PieceCode,
   STUDDING_SHOTS,
   type StuddingWhich,
@@ -427,7 +427,7 @@ function untag(r: Rig): void {
 function holesIn(r: Rig, mast: string, yard: string, sheet: Sheet): void {
   const rec = r.parts.damage;
   if (!rec) return;
-  HOLE_PLAN.forEach((h, i) => {
+  holePlan().forEach((h, i) => {
     if (h.mast !== mast || h.yard !== yard) return;
     const e = 0.01;
     const across = norm(sub(sheet.at(h.u + e, h.v), sheet.at(h.u - e, h.v)));
@@ -443,6 +443,7 @@ function holesIn(r: Rig, mast: string, yard: string, sheet: Sheet): void {
       radius: h.radius,
       aspect: h.aspect,
       seed: 1.7 + i * 2.39,
+      thickness: h.thickness,
     });
   });
 }

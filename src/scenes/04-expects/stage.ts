@@ -25,6 +25,7 @@ import { DrawnBoards } from "./look/drawn/Boards";
 import { DrawnPainter } from "./look/drawn/painter";
 import type { DrawnReply } from "./look/drawn/protocol";
 import { farRequest } from "./look/far";
+import { BANK_CLOSED_MINUTE } from "./look/fire/broadside";
 import {
   fireShipLayers,
   fireShips,
@@ -562,7 +563,12 @@ export class ExpectsStage {
     sea.update(time, this.camera);
     // For the checks: the frame without her signal flags, or without one.
     this.signals?.veil(true);
-    if (!this.hideShips) {
+    // Behind the bank of smoke that closes the frame at the scene's end
+    // the ships are not drawn either (session 98: hidden whole, their
+    // vertices still cost some 4 ms of the frame on the owner's GPU);
+    // their shadows on the water and their marks stay, as below.
+    const closed = this.bankHides && this.minute >= this.bankClosed;
+    if (!this.hideShips && !closed) {
       this.renderer.render(this.scene, this.camera);
       this.signals?.veil(false);
       return;
@@ -584,6 +590,9 @@ export class ExpectsStage {
 
   /** For the checks (`expects-check.mjs text`): draw the frames without the ships. */
   hideShips = false;
+  /** For the checks: false draws the ships behind the closed bank too; and the minute it is closed from. */
+  bankHides = true;
+  bankClosed = BANK_CLOSED_MINUTE;
 
   /** For the checks (`scripts/dev/expects-flags.mjs`): draw the frames without her signal flags ("all"), without some (their ids), or with all (null); their shadows stay. */
   hideFlags(which: "all" | readonly string[] | null): void {

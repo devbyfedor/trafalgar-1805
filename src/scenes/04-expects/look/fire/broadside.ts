@@ -180,7 +180,22 @@ const clock = (seconds: number): string => {
 
 /** The nearest a billow that rolls out of the gap comes to the eye's last place, m, and the farthest of them. */
 const ROLL_NEAR = 38;
-const ROLL_FAR = 66;
+// (No farther: her fore yard's lee studding sail boom reaches to some 54 m
+// of that place at the beat's end, and the bank stands before it.)
+const ROLL_FAR = 50;
+
+/**
+ * From this minute (12.57.17, screen 23.6) the bank is closed over the
+ * frame at every window the site draws for, and the stage leaves the ships
+ * out of the frame (`stage.ts`; their shadows on the water stay). Checked
+ * frame against frame, with the ships and without, at the four sizes
+ * (session 98): all that then shows of a ship between the billows is the
+ * pale edges of the Victory's lee studding sails, some 800 pixels of a
+ * 1920 by 1080 frame, within 13 levels of 255 of the smoke's own tone;
+ * they go out with her. Before it the wide window still shows the
+ * Redoutable's side low at its right edge.
+ */
+export const BANK_CLOSED_MINUTE = T0 + 137.5 / 60;
 
 /**
  * A lasting billow of the pass: a few metres high, dense, never seen
@@ -366,9 +381,9 @@ export function broadsideMasses(): PlanMass[] {
       const rho = Math.hypot(aj / rightMost, (ej - 0.06) / (upMost * 1.25));
       cells.push({ a: aj, e: ej, rho, body: true });
     }
-  // (The last of them born by 12.57.20 and whole before the beat's end.)
+  // (The last of them born by 12.57.12 and whole before the beat's end.)
   const FROM = 66;
-  const UNTIL = 134;
+  const UNTIL = 126;
   for (const c of cells) {
     const far = c.body
       ? ROLL_FAR - 4 * rng()

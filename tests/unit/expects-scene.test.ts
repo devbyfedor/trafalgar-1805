@@ -285,11 +285,17 @@ describe("scene 4 on the site", async () => {
     assert.equal(b.hourText(80), ", 1.00 p.m.");
   });
 
-  test("no ship on another: every two hulls apart at every quarter minute", () => {
+  test("no ship on another: every two hulls apart at every quarter minute, and every second of the pass", () => {
     const victory = b.form("victory");
     assert.ok(victory);
     let pairs = 0;
-    for (let m = 0; m <= 75; m += 0.25) {
+    // To 12.55 by quarter minutes; through the first broadside (session
+    // 98: she runs on under the Bucentaure's stern, the Redoutable on her
+    // starboard side, to 12.57.30) second by second.
+    const minutes: number[] = [];
+    for (let m = 0; m <= 75; m += 0.25) minutes.push(m);
+    for (let sec = 1; sec <= 150; sec++) minutes.push(75 + sec / 60);
+    for (const m of minutes) {
       const hulls: { id: string; quad: number[][] }[] = [
         {
           id: "victory",

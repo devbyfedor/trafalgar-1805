@@ -228,8 +228,9 @@ export function gunMasses(
     },
   ];
   // The billow at the jet's end: larger than the port in two or three
-  // seconds, a little over its port, and long-lived: gun after gun they
-  // stand in the gap and merge.
+  // seconds, a little over its port. It lives half a minute and thins
+  // away into the bank (the bank's own masses carry the standing smoke:
+  // fewer, larger cards, which is what the frame's time can afford).
   const h = (2.2 + rng() * 1.2) * big ** 0.5 * (0.8 + 0.1 * at[1]);
   out.push({
     x: at[0],
@@ -242,7 +243,7 @@ export function gunMasses(
     len0: 0.3,
     len: h * (1.3 + rng() * 0.9),
     stretch: 0.16,
-    life: 40 + rng() * 45,
+    life: 22 + rng() * 26,
     h0: 0.3,
     h,
     cross: 0.8,

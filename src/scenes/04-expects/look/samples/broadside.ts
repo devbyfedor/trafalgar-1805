@@ -227,8 +227,11 @@ function smokeMasses(eye: V3, look: number): SampleMass[] {
   // The end: the smoke rolls over the eye. Over the last three quarters
   // of a minute a wall of it builds before the eye, row before row and
   // two tiers high, each mass swelling in a few seconds, until nothing
-  // else is seen. The rows stand some way off (30 to 56 m), where a mass
-  // reads at the size of the rest of the scene's smoke.
+  // else is seen. The rows stand some way off (29 and 38 m), where a mass
+  // reads at the size of the rest of the scene's smoke. (Four rows, 46
+  // masses, cost 19 to 21 ms of the GPU in the last frame, rough, where
+  // the end frame costs 9 to 10: every mass is a frame-wide card of the
+  // smoke's shader. Two rows are the sample; decisions.md has the figures.)
   const fwd = bearingDir(look);
   const right = bearingDir(look + 90);
   const ROWS: readonly (readonly [
@@ -239,14 +242,10 @@ function smokeMasses(eye: V3, look: number): SampleMass[] {
     from: number,
     lift: number,
   ])[] = [
-    [56, 8, 84, 11, 100, 0],
-    [56, 6, 70, 10, 107, 15],
-    [46, 7, 66, 11, 110, 0],
-    [46, 5, 54, 10, 116, 14],
-    [37, 6, 50, 10, 120, 0],
-    [37, 5, 42, 9, 126, 12],
-    [30, 5, 40, 9, 129, 0],
-    [30, 4, 32, 8, 133, 10],
+    [38, 6, 58, 12, 102, 0],
+    [38, 5, 48, 11, 110, 15],
+    [29, 6, 46, 11, 116, 0],
+    [29, 5, 38, 10, 124, 13],
   ];
   for (const [a, count, span, half, from, lift] of ROWS) {
     for (let i = 0; i < count; i++) {
@@ -266,10 +265,10 @@ function smokeMasses(eye: V3, look: number): SampleMass[] {
       masses.push({
         ...m,
         jet: 2 + 3 * rng(),
-        len: (0.75 + 0.35 * rng()) * (span / count) * 1.5,
+        len: (0.75 + 0.35 * rng()) * (span / count) * 2.2,
         h,
         // Its foot on the water, its head over the lower yards.
-        off: [(rng() - 0.5) * 2, h - 2.2 + rng() + lift, (rng() - 0.5) * 2],
+        off: [(rng() - 0.5) * 2, h - 3.5 + rng() + lift, (rng() - 0.5) * 2],
         floor: 0.55,
         thin: 0,
         settle: 0,

@@ -98,7 +98,8 @@ export const PASS_EYE = {
   keys: [
     { seconds: 26, east: 112, north: -24, at: [60, 12] },
     { seconds: 42.5, east: 117, north: -19, at: [60, 12] },
-    { seconds: 92, east: 146, north: 58, at: [58, 12] },
+    // (Near its last place already: the bank is laid on the last frame.)
+    { seconds: 92, east: 156, north: 70, at: [58, 12] },
     { seconds: 150, east: 160, north: 74, at: [62, 12] },
   ],
 } as const;
@@ -183,19 +184,6 @@ const ROLL_NEAR = 38;
 // (No farther: her fore yard's lee studding sail boom reaches to some 54 m
 // of that place at the beat's end, and the bank stands before it.)
 const ROLL_FAR = 50;
-
-/**
- * From this minute (12.57.17, screen 23.6) the bank is closed over the
- * frame at every window the site draws for, and the stage leaves the ships
- * out of the frame (`stage.ts`; their shadows on the water stay). Checked
- * frame against frame, with the ships and without, at the four sizes
- * (session 98): all that then shows of a ship between the billows is the
- * pale edges of the Victory's lee studding sails, some 800 pixels of a
- * 1920 by 1080 frame, within 13 levels of 255 of the smoke's own tone;
- * they go out with her. Before it the wide window still shows the
- * Redoutable's side low at its right edge.
- */
-export const BANK_CLOSED_MINUTE = T0 + 137.5 / 60;
 
 /**
  * A lasting billow of the pass: a few metres high, dense, never seen
@@ -336,7 +324,11 @@ export function broadsideMasses(): PlanMass[] {
       );
     });
   }
-  // Out of the gap to leeward: from about 12.56 the heap swells toward the
+  // (From 12.56.32, FROM: the eye is then within six metres of its last
+  // place, the third of PASS_EYE's keys; a billow born while it was still
+  // on its way out stood far nearer it than it is laid for, large before
+  // the eye, and behind the caption.)
+  // Out of the gap to leeward: from 12.56.32 the heap swells toward the
   // eye's last place, billow by billow, each born small where the heap's
   // edge then stands and swelling as it rolls out to its own place; those
   // about the eye's line to the gap first, then to either hand and
@@ -381,9 +373,9 @@ export function broadsideMasses(): PlanMass[] {
       const rho = Math.hypot(aj / rightMost, (ej - 0.06) / (upMost * 1.25));
       cells.push({ a: aj, e: ej, rho, body: true });
     }
-  // (The last of them born by 12.57.12 and whole before the beat's end.)
-  const FROM = 66;
-  const UNTIL = 126;
+  // (The last of them born by 12.57.14 and whole before the beat's end.)
+  const FROM = 92;
+  const UNTIL = 128;
   for (const c of cells) {
     const far = c.body
       ? ROLL_FAR - 4 * rng()

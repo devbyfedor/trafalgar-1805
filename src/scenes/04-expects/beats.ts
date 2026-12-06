@@ -210,6 +210,10 @@ const CLOCK_KEYS: readonly Key[] = [
   [PASS_SCREENS.carronade, 75 + 32 / 60],
   [PASS_SCREENS.fired, 75 + 42.5 / 60],
   [PASS_SCREENS.lee, 75 + 92 / 60],
+  // The bank of smoke grows over these eight tenths of a screen and is
+  // closed about their end; the closed frame is held for the last four
+  // tenths only (the owner: no long stretch in the smoke).
+  [23.6, 75 + 130 / 60],
   [EXPECTS_LENGTH, 77.5],
 ];
 
@@ -244,8 +248,8 @@ export const EXPECTS_CAPTIONS: Record<
   stern: [18.75, 18.92, 19.45, 19.65],
   // Beat 7: in as the eye comes to the stern's face, before the carronade
   // (20.75); out before the smoke closes the frame.
-  broadside: [20.2, 20.4, 22.8, 23.0],
+  broadside: [20.2, 20.4, 22.7, 22.9],
 };
 
 /** The card (the date line with the hour, and the captions): in after the way down, out with the last caption. */
-export const EXPECTS_CARD = { in: [2.75, 3.0], out: [22.8, 23.0] } as const;
+export const EXPECTS_CARD = { in: [2.75, 3.0], out: [22.7, 22.9] } as const;

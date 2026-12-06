@@ -88,6 +88,8 @@ import type { FireContext, FireLayer } from "./types";
 /** The card's grid: columns across, rows up (its depth swells between them). */
 const COLS = 6;
 const ROWS = 3;
+/** How long the old smoke about the gap takes to clear as the pass begins, s (`set`). */
+const PASS_CLEARS = 2.5;
 
 const VERT = /* glsl */ `
 in vec4 aBirth;
@@ -560,8 +562,15 @@ export class NoonSmoke implements FireLayer {
     this.minute = minute;
     const u = this.material.uniforms;
     u.uMinute.value = minute;
-    // The pass's first seconds: what hung about the gap clears away.
-    const pass = Math.min(1, Math.max(0, ((minute - LAST_MINUTE) * 60) / 14));
+    // The pass's first two and a half seconds: what hung about the gap
+    // clears away while the eye still stands off, where the end frame
+    // has it (the eye is close under the Redoutable's stern three seconds
+    // in, and a mass tearing there read as panes of glass: the owner's
+    // correction 1).
+    const pass = Math.min(
+      1,
+      Math.max(0, ((minute - LAST_MINUTE) * 60) / PASS_CLEARS),
+    );
     u.uPass.value = pass * pass * (3 - 2 * pass);
     // `carried`'s part that belongs to the minute shown: her place then and
     // how far the air has gone (the mass's own part is in its birth).

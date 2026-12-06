@@ -1,6 +1,7 @@
 import type { Group } from "three";
 import type { LookType } from "@/scenes/03-fleets/look/types";
-import { LAST_MINUTE } from "../chrono";
+import { LAST_MINUTE, victoryAt } from "../chrono";
+import { bearingDir } from "../space";
 import { broadsideLayers, broadsideMasses, PASS_EYE } from "./broadside";
 import { clearNear, withMasses } from "./kit";
 import { buildSmokePlan, type SmokePlan } from "./smokePlan";
@@ -45,9 +46,56 @@ export function fireSmoke(): SmokePlan {
   return SMOKE;
 }
 
+/** From this minute (12.20) to 12.55 the eye stands on her starboard quarter. */
+const QUARTER_FROM = 40;
+/** The eye of the half hour under fire in her own frame, m ahead and to starboard (`camera.ts`: 124° from her bow, 82 m off), and the nearest a splash stands to it. */
+const QUARTER_EYE = [
+  82 * Math.cos((124 * Math.PI) / 180),
+  82 * Math.sin((124 * Math.PI) / 180),
+] as const;
+const QUARTER_CLEAR = 40;
+
+/** A splash's place in her own frame: m ahead of her middle and to starboard. */
+function fromHer(s: SplashEvent): readonly [number, number] {
+  const heading = victoryAt(s.from).heading;
+  const ahead = bearingDir(heading);
+  const stbd = bearingDir(heading + 90);
+  return [s.x * ahead[0] + s.z * ahead[2], s.x * stbd[0] + s.z * stbd[2]];
+}
+
+/**
+ * The splashes clear of the eye of the half hour under fire (session 98).
+ * The schedule's own leave out those on her starboard quarter, 20 m and
+ * more abaft her middle and off her side, within 150 m of her: the water
+ * `underFire.ts` keeps clear for its own strikes (`quarter`). And none of
+ * either stands within `QUARTER_CLEAR` of the eye's place: a column of six
+ * or eight metres a dozen metres from the eye was a white post across the
+ * frame (38 of the schedule's splashes fell within 45 m of it).
+ */
+function clearOfEye(
+  events: readonly SplashEvent[],
+  quarter: boolean,
+): readonly SplashEvent[] {
+  return events.filter((s) => {
+    if (s.minute < QUARTER_FROM || s.minute > LAST_MINUTE) return true;
+    const [along, across] = fromHer(s);
+    if (
+      Math.hypot(along - QUARTER_EYE[0], across - QUARTER_EYE[1]) <
+      QUARTER_CLEAR
+    )
+      return false;
+    return (
+      !quarter || along > -20 || across < 20 || Math.hypot(along, across) > 150
+    );
+  });
+}
+
 /** The splashes' plan: the schedule's and the shot of the half hour under fire. */
 export function fireSplashes(): readonly SplashEvent[] {
-  SPLASHES ??= underFireStrikes(splashPlan());
+  SPLASHES ??= clearOfEye(
+    underFireStrikes(clearOfEye(splashPlan(), true)),
+    false,
+  );
   return SPLASHES;
 }
 

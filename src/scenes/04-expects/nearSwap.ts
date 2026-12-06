@@ -179,6 +179,12 @@ export const SHADOW_NEAR = 260;
  * come within 300 m), not by their nearness to the eye, which changed
  * hands between two ships in the frame (the Bucentaure took the Téméraire's
  * map in the way to the end frame, and lost it again). Nothing allocated.
+ *
+ * Session 96: "in the frame" here reaches MAP_MARGIN beyond it, so a ship
+ * that comes into the frame on a quick turn of the camera (beat 4's way
+ * from the Royal Sovereign onto the allied centre sweeps them in at some
+ * 25 half-frames a screen, the frame's own margin passed within one step
+ * of 0.005 screens) asks for her map some steps before she shows.
  */
 export function wantsMap(
   camera: PerspectiveCamera,
@@ -188,9 +194,12 @@ export function wantsMap(
 ): boolean {
   return (
     Math.hypot(at.x - eye.x, at.z - eye.z) < SHADOW_NEAR ||
-    inFrame(camera, at, form)
+    inFrame(camera, at, form, MAP_MARGIN)
   );
 }
+
+/** How far beyond the frame a ship asks for a near map, as a share of its half-size (session 96). */
+const MAP_MARGIN = 0.5;
 
 /** The first screen at which the clock reaches `minute` (the clock never runs back). */
 export function screenOf(minute: number): number {

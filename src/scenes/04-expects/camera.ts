@@ -170,18 +170,27 @@ function sceneKeys(): Key[] {
       vfov: 16,
       hz: 0.6,
     },
-    // Beat 4: back round her bow to her starboard side (A3 part 3: there by
-    // the time the shot falls alongside, 12.21), A2's side frame, where the
-    // splashes of the shots short and alongside stand between the eye and
-    // her and her sails are seen whole.
-    { s: 13.4, b: 15, d: 230, h: 18, look: 195, pitch: 0, vfov: 44, hz: 0.58 },
-    frameKey(13.72, "side", "low", { d: 160 }),
-    frameKey(14.5, "side", "low", { d: 150 }),
-    // Up a little for the shot sails, her studding sails and the topmast's
-    // fall, held through them (12.25 to 12.42).
-    frameKey(15.25, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
-    frameKey(17.55, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
-    frameKey(18.05, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
+    // Beat 4 (session 96, the owner's remark 1 of 6 December 2026: from
+    // 12.20 to 12.50 the allied centre and its smoke at the frame's right,
+    // as in the end frame, the Victory still the frame's main subject): the
+    // eye round her bow to her starboard side as in A3 part 3, but the line
+    // of sight turned left from the Royal Sovereign along the allied line
+    // (so the centre comes in from the frame's left edge, the Redoutable
+    // first: she, first of the four in the order of the near maps, takes
+    // hers before the others show, `nearSwap.ts`), then the eye aft to her
+    // starboard quarter, where she stands at the left, seen from her
+    // quarter, and the line ahead of her at the right; there by the shot
+    // alongside (12.21), held a little higher through her studding sails
+    // and the mizzen topmast (12.25 to 12.42), then forward and out as the
+    // Téméraire comes up on her quarter (from 12.43), the centre still at
+    // the right, into A2's end frame. The Téméraire, close astern of her,
+    // stays out of the frame but for her jib by the left edge.
+    { s: 13.3, b: 15, d: 170, h: 14, look: 30, pitch: 0, vfov: 36, hz: 0.62 },
+    { s: 13.55, b: 80, d: 150, h: 8, look: 0, pitch: 0, vfov: 48, hz: 0.65 },
+    quarterLow(13.75, { b: 130, d: 145, h: 6, look: 340, vfov: 54, hz: 0.66 }),
+    quarterLow(15.25, { b: 132, d: 148, h: 9, look: 341, vfov: 54, hz: 0.64 }),
+    quarterLow(17.52, { b: 132, d: 148, h: 9, look: 341, vfov: 54, hz: 0.64 }),
+    { s: 18.2, b: 106, d: 168, h: 6, look: 312, pitch: 0, vfov: 50, hz: 0.66 },
     // Beat 6: A2's end frame, held before the broadside.
     frameKey(18.95, "end", "low"),
     frameKey(EXPECTS_LENGTH, "end", "low"),

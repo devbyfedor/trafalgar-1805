@@ -30,8 +30,10 @@ import type { ExpectsCaption } from "./content";
  *   right, the narrow frame toward the Royal Sovereign with her own bow
  *   and head sails at its edge (the owner's note for A3: a long lens, the
  *   Victory's edge in the frame).
- * - underFire (12.20 to 12.50, beat 4): back round her bow to her
- *   starboard side, close; the fire by A2's schedule, the clock slowed
+ * - underFire (12.20 to 12.50, beat 4): round her bow, the line of sight
+ *   turned along the allied line, to her starboard quarter, close, the
+ *   allied centre and its smoke at the frame's right (session 96, the
+ *   owner's remark 1; `camera.ts`); the fire by A2's schedule, the clock slowed
  *   about each thing the eye can follow (A3 part 3, below); the
  *   quarterdeck's moment told by the caption (the owner's decision 3 of
  *   5 December 2026).

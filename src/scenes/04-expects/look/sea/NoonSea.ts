@@ -844,6 +844,7 @@ export class NoonSea {
     () => new Vector4(),
   );
   private readonly mapMats = Array.from({ length: MAPS }, () => new Matrix4());
+  private readonly mapFrom: (SeaShadow | null)[] = new Array(MAPS).fill(null);
   /** Every far ship given, before the frame's culling: her place and heading, her form. */
   private readonly farAllPos = Array.from(
     { length: FAR_MAX },
@@ -899,6 +900,18 @@ export class NoonSea {
     });
   }
 
+  /**
+   * The ships' maps' matrices taken anew, as the stage has them this frame
+   * (`setShips` takes them when the ships are laid; a stage that carries a
+   * map with its ship between its makings moves the matrix every frame).
+   */
+  syncMaps(): void {
+    for (let i = 0; i < MAPS; i++) {
+      const from = this.mapFrom[i];
+      if (from) this.mapMats[i].copy(from.matrix);
+    }
+  }
+
   /** One ship's marks only (the camera's own); null: none. */
   setShip(ship: SeaShip | null): void {
     this.setShips(ship ? [{ ...ship, near: true }] : []);
@@ -936,6 +949,7 @@ export class NoonSea {
           map = maps++;
           u[`uShipMap${map}`].value = s.shadow.depth;
           this.mapMats[map].copy(s.shadow.matrix);
+          this.mapFrom[map] = s.shadow;
         }
         this.nearMore[i].set(map, hull.freeboard, 0, 0);
         this.nearWater.set(hull.water, i * W);
@@ -956,7 +970,10 @@ export class NoonSea {
         );
       }
     }
-    for (let i = maps; i < MAPS; i++) u[`uShipMap${i}`].value = null;
+    for (let i = maps; i < MAPS; i++) {
+      u[`uShipMap${i}`].value = null;
+      this.mapFrom[i] = null;
+    }
     u.uNearCount.value = near;
     this.farAll = far;
     u.uFarCount.value = 0;

@@ -2,6 +2,8 @@ import {
   type DepthTexture,
   Group,
   LinearSRGBColorSpace,
+  Matrix4,
+  type Object3D,
   PerspectiveCamera,
   Scene,
   type ShaderMaterial,
@@ -83,6 +85,9 @@ import { VictorySignals } from "./signals";
 const NEAR_MAPS = 2;
 /** The far ships drawn at all: within this range of the eye, m. */
 const FAR_REACH = 11000;
+/** The slot whose map is made in each frame of a round: the Victory's every other frame, each near ship's every fourth. */
+const SHADOW_TURNS = [0, 1, 0, 2] as const;
+
 /** The far drawings are made this many times larger than shown. */
 const FAR_OVER = 2;
 /** A far drawing is made again when the eye has moved this far (m) or turned this much (°), the frame's size changed, or the minute moved this much. */
@@ -157,6 +162,11 @@ export class ExpectsStage {
   /** Their spans of time near her (`nearSwap.ts`). */
   private readonly built: NearSpan[] = [];
   private readonly fire: FireLayer[] = [];
+  /** Each slot's map as it was made: world to its clip space then, its ship's own frame then, and the ship it was made about (`castShadows`). */
+  private readonly slotMade: Matrix4[] = [];
+  private readonly slotFrame: Matrix4[] = [];
+  private readonly slotHeld: (Object3D | null)[] = [];
+  private shadowTurn = 0;
   private boards: DrawnBoards | null = null;
   private painter: DrawnPainter | null = null;
   private readonly slots: ShadowSlot[] = [];
@@ -318,6 +328,11 @@ export class ExpectsStage {
           shadowSlot(`near-${i}`, [0, 0, 0], 2048, painting.shadowUniforms()),
         );
       this.slotOf = this.slots.map(() => null);
+      for (let i = 0; i < this.slots.length; i++) {
+        this.slotMade.push(new Matrix4());
+        this.slotFrame.push(new Matrix4());
+        this.slotHeld.push(null);
+      }
     }
 
     // The far ships' drawings, and the fire over everything.
@@ -521,6 +536,7 @@ export class ExpectsStage {
     // are laid), and before the sea's own frame (it culls the far ships'
     // marks by the list).
     this.layShips();
+    sea.syncMaps();
     sea.update(time, this.camera);
     // For the checks: the frame without her signal flags, or without one.
     this.signals?.veil(true);
@@ -675,36 +691,84 @@ export class ExpectsStage {
     sea.setShips(list);
   }
 
-  /** The surfaces' depth as the sun sees them about each ship with a map. */
+  /**
+   * The surfaces' depth as the sun sees them about each ship with a map.
+   *
+   * One map a frame at most (session 98; the maps were the frame's dearest
+   * part, some 5 to 7 ms of it on the owner's GPU with three made every
+   * frame): the Victory's every other frame, each near ship's every fourth
+   * (`SHADOW_TURNS`). A map is made about its ship as she stands in that
+   * frame, and between its makings it rides with her: the matrix into it
+   * is carried by her own motion since (her place and head by the minute,
+   * her heave and roll by the idle clock), so her shadows stay on her and
+   * under her to the bit of that motion. What a map can be late by is what
+   * changes within it in a frame or three: the flutter of her cloth, the
+   * sun's bearing from her as she turns. At rest on a held idle clock every
+   * map is of the frame's own state within four frames, and the frame is
+   * then the same to the bit as with every map made every frame. A map
+   * whose ship has changed, or that was never made, is made at once.
+   */
   private castShadows(): void {
     const pass = this.depthPass;
     if (!pass) return;
     const sun = this.painting.uniforms.uSun.value;
-    this.scene.overrideMaterial = pass;
+    this.scene.updateMatrixWorld();
+    const turn = SHADOW_TURNS[this.shadowTurn++ % SHADOW_TURNS.length];
+    let made = false;
     for (let i = 0; i < this.slots.length; i++) {
       const slot = this.slots[i];
-      if (i > 0 && !this.slotOf[i]) continue;
-      const cam = slot.camera;
-      const c = slot.centre;
-      cam.position.set(
-        c[0] + sun.x * slot.back,
-        c[1] + sun.y * slot.back,
-        c[2] + sun.z * slot.back,
-      );
-      cam.up.set(0, 1, 0);
-      cam.lookAt(c[0], c[1], c[2]);
-      cam.updateMatrixWorld(true);
-      slot.matrix.multiplyMatrices(
-        cam.projectionMatrix,
-        cam.matrixWorldInverse,
-      );
-      this.painting.setShadow(null, null, undefined, slot.size, slot.uniforms);
-      this.renderer.setRenderTarget(slot.target);
-      this.renderer.clear();
-      this.renderer.render(this.scene, cam);
+      const holder = i === 0 ? this.victory : this.slotOf[i]?.built;
+      if (!holder) {
+        this.slotHeld[i] = null;
+        continue;
+      }
+      const root = holder.object;
+      if (i === turn || this.slotHeld[i] !== root) {
+        this.slotHeld[i] = root;
+        const cam = slot.camera;
+        const c = slot.centre;
+        cam.position.set(
+          c[0] + sun.x * slot.back,
+          c[1] + sun.y * slot.back,
+          c[2] + sun.z * slot.back,
+        );
+        cam.up.set(0, 1, 0);
+        cam.lookAt(c[0], c[1], c[2]);
+        cam.updateMatrixWorld(true);
+        this.slotMade[i].multiplyMatrices(
+          cam.projectionMatrix,
+          cam.matrixWorldInverse,
+        );
+        this.slotFrame[i].copy(root.matrixWorld);
+        this.painting.setShadow(
+          null,
+          null,
+          undefined,
+          slot.size,
+          slot.uniforms,
+        );
+        if (!made) this.scene.overrideMaterial = pass;
+        made = true;
+        this.renderer.setRenderTarget(slot.target);
+        this.renderer.clear();
+        this.renderer.render(this.scene, cam);
+      }
+      // World to the map now: back to where she stood when it was made
+      // (the map's own matrix where she has not moved since: the product
+      // of a matrix and its inverse is not the identity to the bit).
+      if (root.matrixWorld.equals(this.slotFrame[i]))
+        slot.matrix.copy(this.slotMade[i]);
+      else
+        slot.matrix
+          .copy(root.matrixWorld)
+          .invert()
+          .premultiply(this.slotFrame[i])
+          .premultiply(this.slotMade[i]);
     }
-    this.renderer.setRenderTarget(null);
-    this.scene.overrideMaterial = null;
+    if (made) {
+      this.renderer.setRenderTarget(null);
+      this.scene.overrideMaterial = null;
+    }
     this.painting.setShadow(
       this.slots[0].target.depthTexture,
       this.slots[0].target.texture,

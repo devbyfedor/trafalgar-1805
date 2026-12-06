@@ -16,6 +16,7 @@ import type { V3 } from "@/scenes/03-fleets/look/math";
 import {
   type DamageUniforms,
   damageUniforms,
+  HOLE_GROUPS,
   HOLES,
   holeSlots,
   PIECES,
@@ -168,6 +169,8 @@ bool damaged(float code, vec3 rest, vec3 fold, vec3 wave, inout vec3 at, out int
 const HOLE_GLSL = /* glsl */ `
 uniform mat4 uHoles[${HOLES}];
 uniform int uHoleCount;
+uniform vec4 uHoleGroup[${HOLE_GROUPS}];
+uniform vec2 uHoleRange[${HOLE_GROUPS}];
 /**
  * The nearest shot hole to a point of her cloth: how far the point stands
  * from its open edge, m (below 0 inside the opening, where the cloth is
@@ -177,8 +180,15 @@ uniform int uHoleCount;
  */
 vec2 holeAt(vec3 p) {
   vec2 near = vec2(1e3, 1.0);
-  for (int i = 0; i < ${HOLES}; i++) {
-    if (i >= uHoleCount) break;
+  // By groups of neighbours (layHoles, damage.ts): outside a group's ball none of
+  // its holes reaches the point.
+  for (int g = 0; g < ${HOLE_GROUPS}; g++) {
+    vec2 range = uHoleRange[g];
+    vec4 ball = uHoleGroup[g];
+    vec3 dg = p - ball.xyz;
+    if (range.y <= range.x || dot(dg, dg) > ball.w) continue;
+    int end = int(range.y + 0.5);
+    for (int i = int(range.x + 0.5); i < end; i++) {
     mat4 h = uHoles[i];
     vec3 d = p - h[0].xyz;
     if (abs(dot(d, h[3].xyz)) > h[3].w) continue;
@@ -219,6 +229,7 @@ vec2 holeAt(vec3 p) {
       0.74 * max(-fl, fl - 1.0));
     e = max(e, -flap) * h[0].w;
     if (e < near.x) near = vec2(e, 0.62 * h[0].w);
+    }
   }
   return near;
 }
@@ -833,14 +844,10 @@ export class Painting {
 function holeSized(source: string): string {
   const n = holeSlots();
   if (n === HOLES) return source;
-  return source
-    .replaceAll(`uniform mat4 uHoles[${HOLES}];`, `uniform mat4 uHoles[${n}];`)
-    .replaceAll(
-      `for (int i = 0; i < ${HOLES}; i++) {
-    if (i >= uHoleCount) break;`,
-      `for (int i = 0; i < ${n}; i++) {
-    if (i >= uHoleCount) break;`,
-    );
+  return source.replaceAll(
+    `uniform mat4 uHoles[${HOLES}];`,
+    `uniform mat4 uHoles[${n}];`,
+  );
 }
 
 /** The shared GLSL of the painting, for the sea's and the sky's own shaders. */

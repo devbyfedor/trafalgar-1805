@@ -1,4 +1,4 @@
-import { Matrix4, Vector4 } from "three";
+import { Matrix4, Vector2, Vector4 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import {
   AT_VICTORY,
@@ -46,6 +46,8 @@ export const PIECES = 16;
 export const PieceCode = { WHOLE: 32, STUB: 64, AFTER: 96 } as const;
 /** The shot holes' slots (`uHoles`). */
 export const HOLES = 16;
+/** The holes' groups (`uHoleGroup`): a fragment looks at a group's holes only inside the group's ball. */
+export const HOLE_GROUPS = 8;
 
 /** The studding sails, in the order they are shot away (the order and the minutes a liberty). */
 export type StuddingWhich = "lower" | "topmast" | "topgallant";
@@ -298,6 +300,8 @@ export type PieceMove =
 export class DamageRecord {
   readonly moves: (PieceMove | null)[] = new Array(PIECES).fill(null);
   readonly holes: HolePlace[] = [];
+  /** The holes as laid into the uniforms (`layHoles`): each group's first slot and its holes' minutes, in order. */
+  groups: { start: number; minutes: number[] }[] = [];
 
   hole(h: HolePlace): void {
     if (this.holes.length < holeSlots()) this.holes.push(h);
@@ -313,8 +317,12 @@ export interface DamageUniforms {
   uPieceState: { value: Vector4[] };
   /** Each hole: columns (centre, radius), (across, aspect), (down, seed), (normal, thickness). */
   uHoles: { value: Matrix4[] };
-  /** How many holes stand at the minute (they are in order of their shots). */
+  /** How many holes stand at the minute. */
   uHoleCount: { value: number };
+  /** Each group's ball, ship space: its centre and its radius squared. */
+  uHoleGroup: { value: Vector4[] };
+  /** Each group's slots that stand at the minute: from, to (not included). */
+  uHoleRange: { value: Vector2[] };
 }
 
 export function damageUniforms(): DamageUniforms {
@@ -329,12 +337,80 @@ export function damageUniforms(): DamageUniforms {
       value: Array.from({ length: holeSlots() }, () => new Matrix4()),
     },
     uHoleCount: { value: 0 },
+    uHoleGroup: {
+      value: Array.from({ length: HOLE_GROUPS }, () => new Vector4()),
+    },
+    uHoleRange: {
+      value: Array.from({ length: HOLE_GROUPS }, () => new Vector2()),
+    },
   };
 }
 
-/** Lays the holes' places into the uniforms (once, after the build). */
+/**
+ * Lays the holes' places into the uniforms (once, after the build).
+ *
+ * In groups of neighbours (session 98): a fragment of her cloth or of a
+ * line looked at every hole, 39 of them since the half hour under fire,
+ * and that loop was two or three milliseconds of her frame. The holes are
+ * gathered into `HOLE_GROUPS` groups by their places (farthest-first
+ * centres, each hole to its nearest), a group's slots stand together in
+ * the uniforms in order of their shots, and each group has a ball that
+ * holds everything its holes can reach (a hole is passed over beyond twice
+ * its radius in its own measure and beyond its thickness: `holeAt`). A
+ * fragment outside a ball skips the group; inside, it looks at the same
+ * holes by the same sums as before, so the cut is the same to the bit.
+ */
 export function layHoles(u: DamageUniforms, rec: DamageRecord): void {
-  rec.holes.forEach((h, i) => {
+  const holes = rec.holes;
+  const dist = (a: V3, b: V3) =>
+    Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const seeds: V3[] = [];
+  if (holes.length) seeds.push(holes[0].centre);
+  while (seeds.length < Math.min(HOLE_GROUPS, holes.length)) {
+    let best = holes[0].centre;
+    let far = -1;
+    for (const h of holes) {
+      const d = Math.min(...seeds.map((c) => dist(c, h.centre)));
+      if (d > far) {
+        far = d;
+        best = h.centre;
+      }
+    }
+    seeds.push(best);
+  }
+  const members: HolePlace[][] = seeds.map(() => []);
+  for (const h of holes) {
+    let g = 0;
+    for (let k = 1; k < seeds.length; k++)
+      if (dist(seeds[k], h.centre) < dist(seeds[g], h.centre)) g = k;
+    members[g].push(h);
+  }
+  const order: HolePlace[] = [];
+  rec.groups = [];
+  for (let g = 0; g < HOLE_GROUPS; g++) {
+    const set = members[g] ?? [];
+    const ball = u.uHoleGroup.value[g];
+    rec.groups.push({ start: order.length, minutes: set.map((h) => h.minute) });
+    if (!set.length) {
+      ball.set(0, 0, 0, -1);
+      continue;
+    }
+    const c: [number, number, number] = [0, 0, 0];
+    for (const h of set)
+      for (let k = 0; k < 3; k++) c[k] += h.centre[k] / set.length;
+    let r = 0;
+    for (const h of set) {
+      // Its reach in its own plane (twice its radius down the cloths, that
+      // over its aspect across them), and its thickness off it; half as
+      // much again for an across and a down that are not quite square.
+      const flat = 2 * h.radius * Math.max(1, 1 / h.aspect);
+      const reach = 1.5 * Math.hypot(flat, h.thickness ?? 0.5);
+      r = Math.max(r, dist(c, h.centre) + reach);
+    }
+    ball.set(c[0], c[1], c[2], r * r);
+    order.push(...set);
+  }
+  order.forEach((h, i) => {
     const e = u.uHoles.value[i].elements;
     e[0] = h.centre[0];
     e[1] = h.centre[1];
@@ -449,6 +525,12 @@ export function damageAt(
   let holes = 0;
   while (holes < rec.holes.length && rec.holes[holes].minute <= minute) holes++;
   u.uHoleCount.value = holes;
+  for (let g = 0; g < rec.groups.length; g++) {
+    const group = rec.groups[g];
+    let n = 0;
+    while (n < group.minutes.length && group.minutes[n] <= minute) n++;
+    u.uHoleRange.value[g].set(group.start, group.start + n);
+  }
   for (let i = 1; i < PIECES; i++) {
     const mv = rec.moves[i];
     const m = u.uPieceMat.value[i];

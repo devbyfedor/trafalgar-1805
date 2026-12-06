@@ -350,7 +350,14 @@ const LINKS: {
       { label: "12.42.05.6, splinters", set: { at: "12.42.05.6" } },
       { label: "12.52.00.6, splinters", set: { at: "12.52.00.6" } },
       { label: "12.54.30, her foresail in strips", set: { at: "12.54.30" } },
-      { label: "plays 40 s", set: { play: "4", span: "40" } },
+      {
+        label: "plays 12.51.50 to 12.52.20 at life's pace",
+        set: { at: "12.51.50", play: "1", span: "30" },
+      },
+      {
+        label: "plays 40 s, four times as fast",
+        set: { play: "4", span: "40" },
+      },
       { label: "no sample", set: { sample: null } },
     ],
   },
@@ -377,7 +384,11 @@ const LINKS: {
       { label: "12.57", set: { at: "12.57" } },
       { label: "12.57.30, in the smoke", set: { at: "12.57.30" } },
       {
-        label: "plays 150 s from 12.55",
+        label: "plays the 150 s from 12.55 at life's pace",
+        set: { at: "12.55", play: "1", span: "150" },
+      },
+      {
+        label: "plays them five times as fast",
         set: { at: "12.55", play: "5", span: "150" },
       },
     ],

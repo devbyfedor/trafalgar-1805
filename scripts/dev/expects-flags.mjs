@@ -26,12 +26,16 @@
 //   4. a run too short for the eye: a hoist's run up or haul down, by the
 //      steps where the page has it between the rail and the masthead, under
 //      RUN_MIN screens of the scroll;
-//   5. a page error.
+//   5. a stand too short for the eye (session 96, the owner's answer 4 of 6
+//      December 2026): a hoist at the masthead between its run up and its
+//      haul down, by the steps where the page has it at rest there, under
+//      STAND_MIN screens;
+//   6. a page error.
 // Development only; no timing. The night's chain runs it at the four sizes.
 //   node scripts/dev/expects-flags.mjs <out-dir> [from] [to] [step]
-// from, to, step: 3.0, 8.2, 0.005 screens. BASE (http://127.0.0.1:3000),
-// W, H, S (1280, 720, 1.5), HOLD (2), LEAPS (a leap pass over every n-th
-// position, 5; 0: none).
+// from, to, step: 3.0, 11.6, 0.005 screens (beats 1 and 2). BASE
+// (http://127.0.0.1:3000), W, H, S (1280, 720, 1.5), HOLD (2), LEAPS (a
+// leap pass over every n-th position, 5; 0: none).
 
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -52,10 +56,10 @@ const S = Number(process.env.S ?? 1.5);
 const HOLD = Number(process.env.HOLD ?? 2);
 const LEAPS = Number(process.env.LEAPS ?? 5);
 const from = Number(fromArg ?? 3.0);
-const to = Number(toArg ?? 8.2);
+const to = Number(toArg ?? 11.6);
 const step = Number(stepArg ?? 0.005);
 /** Beat 1's end, screens (src/scenes/04-expects/beats.ts, EXPECTS_BEATS.expects). */
-const BEAT_1_END = 6.4;
+const BEAT_1_END = 9.8;
 /** A pixel that differs by more than this many levels with the flag left out is the flag's. */
 const LEVELS = 8;
 /** A change of more than this share of a flag's full area in one step is a blink. */
@@ -65,12 +69,21 @@ const HIDDEN = 0.05;
 /** The passes may differ by this many device px of a flag's area. */
 const PATH = 4;
 /**
- * A hoist's run up or haul down takes at least this many screens
- * (signals.ts: RUN is 0.17). A run is measured from the last position with
+ * A hoist's run up or haul down takes at least this many screens (the
+ * owner's answer 4 of 6 December 2026: about a quarter of a screen;
+ * signals.ts: RUN is 0.255). A run is measured from the last position with
  * the hoist at rest before it to the first at rest after it, so never short
  * of its true length but by the scroll's rounding to whole device px.
  */
-const RUN_MIN = 0.168;
+const RUN_MIN = 0.25;
+/**
+ * A hoist stands at the masthead at least this many screens before it is
+ * hauled down (the owner's answer 4; signals.ts: STAND is 0.225). A stand
+ * is measured from the first position with the hoist at rest at the
+ * masthead to the last, so never longer than its true length: up to two
+ * steps short of it.
+ */
+const STAND_MIN = 0.2;
 /** A box this near the frame's edge, CSS px, is at the edge. */
 const EDGE = 3;
 /** Each flag's box is shot with this margin, CSS px. */
@@ -373,14 +386,32 @@ for (let k = 0; k < n; k++)
 // is not judged.
 const runs = [];
 const shortRuns = [];
+// Each stand at the masthead, by the positions at rest there between a run
+// up and a haul down, both seen inside the stretch (a stand cut by the
+// stretch's ends, or one that lasts to the scene's end, is not judged).
+const stands = [];
+const shortStands = [];
 const hoists = [...new Set(ids.map((id) => id.replace(/-\d+$/, "")))];
 for (const hoist of hoists) {
   const id = ids.find((x) => x.startsWith(`${hoist}-`));
   let begin = -1;
+  let restFrom = -1;
   for (let k = 0; k < n; k++) {
     const up = passes.forward[k].get(id).up;
     const moving = up > 0 && up < 1;
-    if (moving && begin < 0) begin = k;
+    if (moving && begin < 0) {
+      begin = k;
+      // A haul down begins: the stand before it, if a run up was seen.
+      if (restFrom >= 0 && k > restFrom) {
+        const length = screens[k - 1] - screens[restFrom];
+        stands.push({ hoist, from: screens[restFrom], length });
+        if (length < STAND_MIN)
+          shortStands.push(
+            `${hoist} at the masthead from ${screens[restFrom].toFixed(3)}: ${length.toFixed(3)} screens`,
+          );
+      }
+      restFrom = -1;
+    }
     if (!moving && begin >= 0) {
       if (begin > 0) {
         const kind = up >= 1 ? "up" : "down";
@@ -390,6 +421,7 @@ for (const hoist of hoists) {
           shortRuns.push(
             `${hoist} ${kind} from ${screens[begin - 1].toFixed(3)}: ${length.toFixed(3)} screens`,
           );
+        if (kind === "up") restFrom = k;
       }
       begin = -1;
     }
@@ -407,6 +439,9 @@ await writeFile(
 );
 const seen = ids.filter((id) => full.get(id) >= 20);
 const shortest = runs.length ? Math.min(...runs.map((r) => r.length)) : 0;
+const shortestStand = stands.length
+  ? Math.min(...stands.map((r) => r.length))
+  : 0;
 const list = (title, items) =>
   items.length ? `${title}:\n  ${items.slice(0, 40).join("\n  ")}\n` : "";
 const summary =
@@ -416,11 +451,13 @@ const summary =
   `flags hidden while flying in beat 1 (under ${HIDDEN * 100}% of the box): ${hidden.length}; the least share of its box a flying flag shows in beat 1: ${(leastShare * 100).toFixed(1)}% (${leastShareAt}); hidden after beat 1 (not judged): ${hiddenLater.length}\n` +
   `one position, one frame: ${pathDiffs.length} areas differ between the passes by more than ${PATH} px (the most ${mostPath} px)\n` +
   `hoists' runs: ${runs.length} (${runs.filter((r) => r.kind === "up").length} up, ${runs.filter((r) => r.kind === "down").length} down), the shortest ${shortest.toFixed(3)} screens (${Math.round(shortest * H)} px of scroll); shorter than ${RUN_MIN.toFixed(3)}: ${shortRuns.length}\n` +
+  `stands at the masthead: ${stands.length}, the shortest ${shortestStand.toFixed(3)} screens (${Math.round(shortestStand * H)} px of scroll); shorter than ${STAND_MIN.toFixed(3)}: ${shortStands.length}\n` +
   list("blinks", blinks) +
   list("hidden in beat 1", hidden) +
   list("hidden after beat 1", hiddenLater) +
   list("the passes differ", pathDiffs) +
   list("short runs", shortRuns) +
+  list("short stands", shortStands) +
   (errors.length ? `page errors:\n  ${errors.join("\n  ")}\n` : "");
 await writeFile(path.join(outDir, `summary-${W}x${H}.txt`), summary);
 console.log(summary);
@@ -429,6 +466,8 @@ process.exit(
     hidden.length ||
     pathDiffs.length ||
     shortRuns.length ||
+    shortStands.length ||
+    stands.length === 0 ||
     errors.length ||
     seen.length === 0
     ? 1

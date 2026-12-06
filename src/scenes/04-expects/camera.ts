@@ -140,38 +140,50 @@ function sceneKeys(): Key[] {
     // Beat 1: on her starboard quarter, low and close, where her hoists
     // stand clear against the sky and read as flags (the owner's order of
     // 5 December 2026: close enough to see them); forward of A2's frame,
-    // so the Téméraire, right astern of her, stays out of it.
+    // so the Téméraire, right astern of her, stays out of it. (Session 96:
+    // the hold through the hoists 3.4 screens longer, the owner's answer 4;
+    // the keys as they were, the middle one moved in proportion, the rest
+    // of the scene moved by 3.4.)
     quarterLow(3.0, { b: 142, d: 240, h: 6, look: 347, hz: 0.64 }),
     quarterLow(3.6, { b: 138, d: 150, h: 5, look: 338, vfov: 44, hz: 0.67 }),
     quarterLow(4.2, { b: 136, d: 112, h: 4.5, look: 329, vfov: 48, hz: 0.68 }),
-    quarterLow(5.3, { b: 136, d: 108, h: 4.5, look: 329, vfov: 48, hz: 0.68 }),
-    quarterLow(6.15, { b: 136, d: 120, h: 4.5, look: 330, vfov: 48, hz: 0.68 }),
+    quarterLow(7.2, { b: 136, d: 108, h: 4.5, look: 329, vfov: 48, hz: 0.68 }),
+    quarterLow(9.55, { b: 136, d: 120, h: 4.5, look: 330, vfov: 48, hz: 0.68 }),
     // Beat 2: forward along her starboard side and round her bow (ahead of
     // her, looking back at her: No. 269 at her main), to her larboard bow,
     // turned to the south-east for the first gun, her head sails at the
     // frame's right edge (the owner's answer 2 of 5 December 2026).
-    { s: 6.95, b: 20, d: 185, h: 14, look: 200, pitch: 0, vfov: 46, hz: 0.6 },
-    { s: 7.5, b: -66, d: 130, h: 16, look: 82, pitch: 0, vfov: 13, hz: 0.6 },
-    { s: 8.2, b: -65, d: 131, h: 16, look: 83, pitch: 0, vfov: 13.5, hz: 0.6 },
+    { s: 10.35, b: 20, d: 185, h: 14, look: 200, pitch: 0, vfov: 46, hz: 0.6 },
+    { s: 10.9, b: -66, d: 130, h: 16, look: 82, pitch: 0, vfov: 13, hz: 0.6 },
+    { s: 11.6, b: -65, d: 131, h: 16, look: 83, pitch: 0, vfov: 13.5, hz: 0.6 },
     // Beat 3: the narrow frame toward the Royal Sovereign, her own bowsprit
     // and head sails across its right side.
-    { s: 8.75, b: -56, d: 138, h: 20, look: 93, pitch: 0, vfov: 16, hz: 0.6 },
+    { s: 12.15, b: -56, d: 138, h: 20, look: 93, pitch: 0, vfov: 16, hz: 0.6 },
     // (Held until the last shot short has fallen by her head, 12.20.13.)
-    { s: 9.62, b: -56, d: 138, h: 20, look: 93.5, pitch: 0, vfov: 16, hz: 0.6 },
+    {
+      s: 13.02,
+      b: -56,
+      d: 138,
+      h: 20,
+      look: 93.5,
+      pitch: 0,
+      vfov: 16,
+      hz: 0.6,
+    },
     // Beat 4: back round her bow to her starboard side (A3 part 3: there by
     // the time the shot falls alongside, 12.21), A2's side frame, where the
     // splashes of the shots short and alongside stand between the eye and
     // her and her sails are seen whole.
-    { s: 10.0, b: 15, d: 230, h: 18, look: 195, pitch: 0, vfov: 44, hz: 0.58 },
-    frameKey(10.32, "side", "low", { d: 160 }),
-    frameKey(11.1, "side", "low", { d: 150 }),
+    { s: 13.4, b: 15, d: 230, h: 18, look: 195, pitch: 0, vfov: 44, hz: 0.58 },
+    frameKey(13.72, "side", "low", { d: 160 }),
+    frameKey(14.5, "side", "low", { d: 150 }),
     // Up a little for the shot sails, her studding sails and the topmast's
     // fall, held through them (12.25 to 12.42).
-    frameKey(11.85, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
-    frameKey(14.15, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
-    frameKey(14.65, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
+    frameKey(15.25, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
+    frameKey(17.55, "side", "high", { b: 70, d: 175, h: 12, hz: 0.62 }),
+    frameKey(18.05, "side", "low", { b: 66, d: 170, h: 6, hz: 0.66 }),
     // Beat 6: A2's end frame, held before the broadside.
-    frameKey(15.55, "end", "low"),
+    frameKey(18.95, "end", "low"),
     frameKey(EXPECTS_LENGTH, "end", "low"),
   ].map((k, i) => (i === 0 ? { ...k, s: Math.max(k.s, alive + 1.2) } : k));
 }

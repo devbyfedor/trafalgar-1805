@@ -787,7 +787,7 @@ test("scene 4's own context lost in the middle of the scene: its stills take ove
   // wrapper's room kept, the captions running on by the scroll.
   test.setTimeout(240_000);
   await withScene4(playwright, baseURL, async (page, errors) => {
-    await toExpects(page, 7.0);
+    await toExpects(page, 10.4);
     await expect
       .poll(() => page.evaluate(() => window.__expects?.state().opacity))
       .toBe(1);
@@ -821,7 +821,7 @@ test("scene 4's own context lost in the middle of the scene: its stills take ove
     const stills = await page.evaluate(() => window.__expects?.stills() ?? []);
     const fire = stills.find((s) => s.id === "underFire");
     expect(fire).toBeTruthy();
-    await toExpects(page, fire?.at ?? 12);
+    await toExpects(page, fire?.at ?? 15.4);
     r = await expectsReadout(page);
     expect(r.stills.underFire).toBe(1);
     expect(Object.entries(r.captions).filter(([, v]) => v === 1).length).toBe(
@@ -880,7 +880,7 @@ test("the chart's context lost while the reader is in scene 4: scene 4 keeps its
     expect(r.state?.mode).toBe("stage");
     expect(r.canvas).toBe(1);
     expect(r.top).toBeCloseTo(0, 0);
-    await toExpects(page, 8.0);
+    await toExpects(page, 11.4);
     r = await expectsReadout(page);
     expect(r.state?.mode).toBe("stage");
     expect(r.canvas).toBe(1);

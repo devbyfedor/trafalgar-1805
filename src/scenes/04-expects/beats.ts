@@ -18,7 +18,10 @@ import type { ExpectsCaption } from "./content";
  *   water by the Victory's starboard quarter.
  * - expects (11.40 to 12.00, beat 1): close on her quarter, low, where her
  *   hoists stand clear against the sky and read as flags (the owner's note
- *   for A3, and his order of 5 December 2026).
+ *   for A3, and his order of 5 December 2026); 3.4 screens longer since
+ *   session 96 (his answers 3 and 4 of 6 December 2026: the hoists run
+ *   slower and stand longer at the masthead, `signals.ts`; the scene grows
+ *   by this beat alone, every screen after it moved by 3.4).
  * - firstGun (12.00 to 12.10, beat 2): forward along her starboard side and
  *   round her bow to her larboard bow, turned to the south-east: a long
  *   lens on the Santa Ana and the Fougueux, her head sails at the frame's
@@ -35,16 +38,16 @@ import type { ExpectsCaption } from "./content";
  * - stern (12.50 to 12.55, beat 6): to A2's end frame and held before the
  *   broadside; the closing card after it.
  */
-export const EXPECTS_LENGTH = 16.3;
+export const EXPECTS_LENGTH = 19.7;
 
 export const EXPECTS_BEATS = {
   join: [0, EXPECTS_JOIN],
   down: [EXPECTS_JOIN, 3.0],
-  expects: [3.0, 6.4],
-  firstGun: [6.4, 8.2],
-  sovereign: [8.2, 9.75],
-  underFire: [9.75, 15.2],
-  stern: [15.2, EXPECTS_LENGTH],
+  expects: [3.0, 9.8],
+  firstGun: [9.8, 11.6],
+  sovereign: [11.6, 13.15],
+  underFire: [13.15, 18.6],
+  stern: [18.6, EXPECTS_LENGTH],
 } as const;
 
 export type ExpectsBeat = keyof typeof EXPECTS_BEATS;
@@ -63,7 +66,8 @@ export const JOIN = {
 /**
  * The clock: the fleet minute (minutes after 11.40) at each screen. It
  * stands at 11.40 through the join and the way down, then runs: the twelve
- * hoists of "England expects" (11.42 to 11.48) over two screens, No. 63 at 11.56, noon
+ * hoists of "England expects" (11.42 to 11.48) over five and a half
+ * screens, slowly (`signals.ts`), No. 63 at 11.56, noon
  * at the end of beat 1, the first gun (12.05) in beat 2, the Royal
  * Sovereign through the line (12.20) while the narrow frame holds, the
  * fire on her in beat 4 (12.20 to 12.50; `FIRE_MOMENTS`), the
@@ -102,17 +106,17 @@ export const FIRE_MOMENTS: readonly (readonly [
   // fall beyond her, hidden by her hull and sails from this side; the hit
   // through her main topgallant sail at 12.23 is a hole that is there or
   // not: none of them is slowed for.)
-  [10.44, 41.075, 0.075, 0.085, "alongside"],
+  [13.84, 41.075, 0.075, 0.085, "alongside"],
   // Her starboard studding sails: each boom shot away (12.30.40, 12.34.23,
   // 12.38.18) and its sail cut away seventy seconds after.
-  [12.11, 50.695, 0.075, 0.085, "lower studding sail shot away"],
-  [12.358, 51.855, 0.075, 0.085, "lower studding sail cut away"],
-  [12.713, 54.405, 0.075, 0.085, "topmast studding sail shot away"],
-  [12.961, 55.565, 0.075, 0.085, "topmast studding sail cut away"],
-  [13.333, 58.335, 0.075, 0.085, "topgallant studding sail shot away"],
-  [13.581, 59.495, 0.075, 0.085, "topgallant studding sail cut away"],
+  [15.51, 50.695, 0.075, 0.085, "lower studding sail shot away"],
+  [15.758, 51.855, 0.075, 0.085, "lower studding sail cut away"],
+  [16.113, 54.405, 0.075, 0.085, "topmast studding sail shot away"],
+  [16.361, 55.565, 0.075, 0.085, "topmast studding sail cut away"],
+  [16.733, 58.335, 0.075, 0.085, "topgallant studding sail shot away"],
+  [16.981, 59.495, 0.075, 0.085, "topgallant studding sail cut away"],
   // The mizzen topmast (12.42), three seconds coming down.
-  [13.978, 62.03, 0.1, 0.13, "mizzen topmast"],
+  [17.378, 62.03, 0.1, 0.13, "mizzen topmast"],
 ];
 
 const moment = (i: number): Key[] => {
@@ -130,26 +134,34 @@ const moment = (i: number): Key[] => {
 const CLOCK_KEYS: readonly Key[] = [
   [0, 0],
   [2.7, 0],
+  // The twelve hoists of the message, 11.42 to 11.48 (`signals.ts`: the
+  // first leaves the rail at 3.31, the last at 8.59), at an even pace (the
+  // keys between on one line), so each leaves within a minute of the
+  // chronology's half minutes.
   [3.25, 2],
-  [5.35, 8],
-  [5.55, 10],
-  [6.1, 16],
-  [6.4, 20],
-  [7.7, 25],
-  [8.2, 30],
-  [8.65, 34],
+  [4.6, 3.531],
+  [5.9, 5.006],
+  [7.2, 6.48],
+  [8.54, 8],
+  [8.74, 10],
+  // No. 63 (11.56) and No. 269 through noon (`signals.ts`).
+  [9.38, 16],
+  [9.8, 20],
+  [11.1, 25],
+  [11.6, 30],
+  [12.05, 34],
   // The Royal Sovereign through the line, 12.20.
-  [9.3, 40],
+  [12.7, 40],
   // The narrow frame's end and the way round her bow.
-  [9.75, 40.42],
-  [10.25, 40.85],
+  [13.15, 40.42],
+  [13.65, 40.85],
   ...moment(0),
   // Over twice (hidden beyond her), the hit (12.23), the broadsides of
   // seven or eight ships from 12.25, holes opening in her sails.
-  [10.9, 42.6],
-  [11.1, 43.3],
-  [11.65, 47],
-  [12.0, 50.3],
+  [14.3, 42.6],
+  [14.5, 43.3],
+  [15.05, 47],
+  [15.4, 50.3],
   ...moment(1),
   ...moment(2),
   ...moment(3),
@@ -158,10 +170,10 @@ const CLOCK_KEYS: readonly Key[] = [
   ...moment(6),
   ...moment(7),
   // The quarterdeck's minute (12.47), her bow nearing the gap.
-  [14.3, 63],
-  [14.95, 68],
-  [15.25, 70.5],
-  [15.8, 75],
+  [17.7, 63],
+  [18.35, 68],
+  [18.65, 70.5],
+  [19.2, 75],
   [EXPECTS_LENGTH, 75],
 ];
 
@@ -180,19 +192,21 @@ export const EXPECTS_CAPTIONS: Record<
   ExpectsCaption,
   readonly [number, number, number, number]
 > = {
-  expects: [3.1, 3.3, 5.2, 5.4],
-  confides: [5.45, 5.65, 6.25, 6.45],
-  firstGun: [7.45, 7.65, 8.4, 8.6],
-  sovereign: [8.9, 9.1, 9.65, 9.85],
+  // The message's words whole until its last hoist is at the masthead
+  // (8.845), the fleet's answer and No. 63 after (`signals.ts`).
+  expects: [3.1, 3.3, 8.85, 9.05],
+  confides: [9.05, 9.25, 9.85, 10.05],
+  firstGun: [10.85, 11.05, 11.8, 12.0],
+  sovereign: [12.3, 12.5, 13.05, 13.25],
   // Captions 5 to 7 where the frame shows what they say (A3 part 3, the
   // owner's order): the shots short, alongside, over and through her main
   // topgallant sail, and the broadsides from 12.25; her studding sails and
   // the mizzen topmast; the quarterdeck's minute, 12.47.
-  underFire: [10.1, 10.28, 11.65, 11.83],
-  rigging: [11.87, 12.0, 14.15, 14.3],
-  quarterdeck: [14.34, 14.5, 15.0, 15.18],
-  stern: [15.35, 15.52, 16.05, 16.25],
+  underFire: [13.5, 13.68, 15.05, 15.23],
+  rigging: [15.27, 15.4, 17.55, 17.7],
+  quarterdeck: [17.74, 17.9, 18.4, 18.58],
+  stern: [18.75, 18.92, 19.45, 19.65],
 };
 
 /** The card (the date line with the hour, and the captions): in after the way down, out with the last caption. */
-export const EXPECTS_CARD = { in: [2.75, 3.0], out: [16.05, 16.25] } as const;
+export const EXPECTS_CARD = { in: [2.75, 3.0], out: [19.45, 19.65] } as const;

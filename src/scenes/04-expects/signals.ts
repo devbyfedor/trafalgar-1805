@@ -53,27 +53,40 @@ import {
  * size (the scene's clock runs unevenly through beat 1: by the plan's own
  * half minutes the last four hoists of the message came 60 to 70 px of
  * scroll apart at 1280x720, and a hoist ran up in twelve seconds, some 20
- * to 50 px). Its minutes are read off the scene's clock at those screens,
- * and the layer stays a pure function of the minute, nothing allocated
- * when it is set. Her own build carries no hoist (`stage.ts`); this
- * layer rides on her, in her ship space.
+ * to 50 px), and each hoist stands at the masthead at least STAND screens
+ * before the next is run up. Its minutes are read off the scene's clock at
+ * those screens, and the layer stays a pure function of the minute,
+ * nothing allocated when it is set. Her own build carries no hoist
+ * (`stage.ts`); this layer rides on her, in her ship space.
+ *
+ * **Slower than life, by the owner's choice** (his answer 4 of 6 December
+ * 2026): a hoist ran up its halyard in some seconds; here each run takes a
+ * quarter of a screen and each hoist stands a fifth of one or more, so the
+ * eye follows every hoist (`decisions.md`, session 96).
  */
 
 /**
- * A run up or a haul down, in screens of the scroll: as long as the window
- * of one of beat 4's events (`FIRE_MOMENTS`: twice 0.085), some 122 px at
- * 1280x720.
+ * A run up or a haul down, in screens of the scroll: half as long again as
+ * session 95's 0.17 (the owner's answer 4: about a quarter of a screen),
+ * some 184 px at 1280x720.
  */
-export const RUN = 0.17;
+export const RUN = 0.255;
 /**
- * The twelve hoists of the message begin a run up this many screens apart,
- * the first at FIRST_HOIST (a little after 11.42), the last a little after
- * 11.48. FIRST_HOIST is set so that beat 1's still (the middle of the
- * `expects` caption's stretch, screen 4.25: `layers/stills.ts`) falls
- * where a hoist stands at the masthead, between its run up and its haul
- * down (the unit test holds it).
+ * The least stand of a hoist at the masthead, screens (the owner's answer
+ * 4: at least 0.2; `scripts/dev/expects-flags.mjs` measures it from the
+ * first position at rest to the last, so up to two of its steps short of
+ * the true stand: 0.225 passes it at steps of 0.01).
  */
-const HOIST_EVERY = 0.19;
+export const STAND = 0.225;
+/**
+ * The twelve hoists of the message begin a run up this many screens apart
+ * (a run up and a stand), the first at FIRST_HOIST (a little after 11.42),
+ * the last a little after 11.48. FIRST_HOIST is set so that beat 1's still
+ * (the middle of the `expects` caption's stretch, screen 6.075:
+ * `layers/stills.ts`) falls where a hoist (the sixth) stands at the
+ * masthead, between its run up and its haul down (the unit test holds it).
+ */
+const HOIST_EVERY = RUN + STAND;
 const FIRST_HOIST = 3.31;
 /**
  * Each mast's two signal halyards: how far forward of A2's place (19.4 m
@@ -127,9 +140,13 @@ export interface HoistShow {
  * The mizzen's hoists run on its forward halyard (`HALYARDS`).
  */
 export const SIGNAL_SHOW: readonly HoistShow[] = (() => {
-  const no63 = 6.02;
-  const no269 = 6.33;
-  const no16 = 7.83;
+  // The message's last hoist at the masthead by 8.845, standing 0.405
+  // screens under the `confides` caption's coming in; No. 63 standing
+  // STAND before No. 269 goes up; No. 16 in beat 2 (session 95's screen
+  // moved with the beat, 7.83 + 3.4).
+  const no63 = 9.25;
+  const no269 = no63 + RUN + STAND;
+  const no16 = 11.23;
   const message = ENGLAND_EXPECTS.map(
     (_, k): HoistShow => ({
       plan: 1 + k,

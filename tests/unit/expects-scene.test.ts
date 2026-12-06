@@ -541,9 +541,16 @@ describe("scene 4 on the site", async () => {
       return b.show.map((s) => b.hoistUp(b.hoistRun(s), m));
     };
     // Each run, by the screens where the hoist is between the rail and the
-    // masthead: RUN, no shorter than the window of one of beat 4's events.
+    // masthead: RUN, no shorter than the window of one of beat 4's events,
+    // and (session 96, the owner's answer 4 of 6 December 2026) a quarter
+    // of a screen at least.
     const event = Math.min(...b.moments.map(([, , , over]) => 2 * over));
     assert.ok(b.run >= event - 1e-9, `a run ${b.run}, an event ${event}`);
+    assert.ok(b.run >= 0.25, `a run ${b.run}`);
+    // Each hoist stands at the masthead at least 0.2 screens before it is
+    // hauled down (the same answer), by the screens where it is at rest
+    // there (below, at every thousandth).
+    const standing = b.show.map(() => 0);
     const first = Math.min(...b.show.map((s) => s.up));
     const moving = b.show.map(() => [0, 0]);
     const before = b.show.map(() => 0);
@@ -556,11 +563,17 @@ describe("scene 4 on the site", async () => {
               ? 0
               : 1
           ] += step;
+        if (up === 1) standing[k] += step;
         before[k] = up;
       });
     }
     b.show.forEach((s, k) => {
       const name = b.plan[s.plan].hoist.flags.join(" ");
+      if (Number.isFinite(s.down))
+        assert.ok(
+          standing[k] >= 0.2,
+          `${name}: stands at the masthead ${standing[k].toFixed(3)} screens`,
+        );
       assert.ok(
         Math.abs(moving[k][0] - b.run) < 3 * step,
         `${name}: its run up takes ${moving[k][0].toFixed(3)} screens`,

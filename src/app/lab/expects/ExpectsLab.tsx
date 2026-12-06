@@ -14,7 +14,7 @@ import {
   pxPerMetre,
 } from "@/scenes/04-expects/look/frames";
 import type { Depth } from "@/scenes/04-expects/look/paint";
-import { SAMPLES } from "@/scenes/04-expects/look/samples";
+import { sampleOf } from "@/scenes/04-expects/look/samples";
 import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
 
 /**
@@ -57,9 +57,12 @@ import { LookStage, type StageStats } from "@/scenes/04-expects/look/stage";
  * `?sample=` b4-light | b4-dense (beat 4 under fire: more shot holes, her
  * foresail in strips by the end, parted ropes hanging, more of the shot on
  * the water, splinters over her quarterdeck's and poop's bulwarks; the
- * camera is the address's own) and b7-ahead | b7-astern | b7-bow (beat 7,
+ * camera is the address's own) and b7-lee | b7-bow | b7-glide (beat 7,
  * the first broadside, 12.55 to 12.57.30, each from its own eye: `?at=`
- * runs past 12.55 here, the Victory going on under the Bucentaure's stern).
+ * runs past 12.55 here, the Victory going on under the Bucentaure's stern);
+ * `?sample=b7-spot&spot=` east, north, height, the place looked at (east,
+ * north), the frame's angle, the horizon's place: the broadside from an
+ * eye tried.
  */
 
 function num(q: URLSearchParams, name: string): number | undefined {
@@ -310,29 +313,18 @@ const LINKS: {
     row: "samples, beat 4 under fire",
     links: [
       {
-        label: "A: as now, the hits lighter (12.46)",
+        label: "A: off her quarter, the hits lighter (12.46)",
         set: {
           sample: "b4-light",
           at: "12.46",
           frame: "quarter",
           eye: "low",
-          bearing: "145",
-          dist: "120",
+          bearing: "118",
+          dist: "95",
         },
       },
       {
-        label: "B: nearer, the hits denser (12.46)",
-        set: {
-          sample: "b4-dense",
-          at: "12.46",
-          frame: "quarter",
-          eye: "low",
-          bearing: "135",
-          dist: "100",
-        },
-      },
-      {
-        label: "C: close under her quarter, denser (12.46)",
+        label: "B: nearer her, the hits denser (12.46)",
         set: {
           sample: "b4-dense",
           at: "12.46",
@@ -342,10 +334,21 @@ const LINKS: {
           dist: "82",
         },
       },
+      {
+        label: "C: close under her side, denser (12.46)",
+        set: {
+          sample: "b4-dense",
+          at: "12.46",
+          frame: "quarter",
+          eye: "low",
+          bearing: "115",
+          dist: "68",
+        },
+      },
       { label: "12.30", set: { at: "12.30" } },
       { label: "12.38", set: { at: "12.38" } },
-      { label: "12.47.03.6, splinters", set: { at: "12.47.03.6" } },
-      { label: "12.52.00.5, splinters", set: { at: "12.52.00.5" } },
+      { label: "12.42.05.6, splinters", set: { at: "12.42.05.6" } },
+      { label: "12.52.00.6, splinters", set: { at: "12.52.00.6" } },
       { label: "12.54.30, her foresail in strips", set: { at: "12.54.30" } },
       { label: "plays 40 s", set: { play: "4", span: "40" } },
       { label: "no sample", set: { sample: null } },
@@ -355,19 +358,19 @@ const LINKS: {
     row: "samples, beat 7, the first broadside",
     links: [
       {
-        label: "A: from ahead of her, to leeward",
-        set: { sample: "b7-ahead", at: "12.55.40", frame: "end", eye: "low" },
+        label: "A: from leeward, into the gap",
+        set: { sample: "b7-lee", at: "12.55.40", frame: "end", eye: "low" },
       },
       {
-        label: "B: from astern of her, a long lens",
-        set: { sample: "b7-astern", at: "12.55.40", frame: "end", eye: "low" },
-      },
-      {
-        label: "C: from off her starboard bow",
+        label: "B: from off her starboard bow, the stern's face",
         set: { sample: "b7-bow", at: "12.55.40", frame: "end", eye: "low" },
       },
+      {
+        label: "C: the eye glides from B to A",
+        set: { sample: "b7-glide", at: "12.55.40", frame: "end", eye: "low" },
+      },
       { label: "12.55", set: { at: "12.55" } },
-      { label: "12.55.21, the carronade", set: { at: "12.55.21" } },
+      { label: "12.55.32.1, the carronade", set: { at: "12.55.32.1" } },
       { label: "12.55.40", set: { at: "12.55.40" } },
       { label: "12.56", set: { at: "12.56" } },
       { label: "12.56.30", set: { at: "12.56.30" } },
@@ -537,7 +540,7 @@ export function ExpectsLab() {
         })(),
         vfov: num(q, "vfov"),
         aim: num(q, "aim"),
-        sample: SAMPLES[q.get("sample") ?? ""],
+        sample: sampleOf(q.get("sample"), q.get("spot")),
       });
     } catch (e) {
       window.__expectsLab = { ready: true, error: String(e) };

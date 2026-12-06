@@ -55,10 +55,19 @@ import type {
  * The order among her decks, each gun's second within its eighteen, where
  * each shot strikes the stern, and how the stern breaks are liberties.
  *
- * Three eyes, each outside her, low by the water, held still: A, ahead of
- * her to leeward, looking back west along the gap; B, astern of her to
- * windward through a long lens, looking east along her larboard side; C,
- * off her starboard bow, looking north-west at the stern's face.
+ * Three eyes, each outside her and low by the water. A, to leeward off
+ * the Bucentaure's starboard quarter, held still, looking back south-west
+ * into the gap between the two ships: her larboard guns and the stern's
+ * quarter. B, off her own starboard bow, held still, looking north-west at
+ * the stern's face (its windows and its name); her hull crosses before the
+ * stern after half a minute. C glides from B's place to A's, across her
+ * bows and well ahead of them: the stern's face first, then her guns.
+ *
+ * (An eye astern of her to windward was tried and left: the smoke of the
+ * allied broadsides, which the scene's own plan lays there, covers her,
+ * and from astern her firing side is not seen. An eye to windward on the
+ * Bucentaure's larboard quarter was tried too: the Bucentaure's own hull
+ * hides the guns that fire.)
  */
 
 /** 12.55, minutes after 11.40: the pass begins. */
@@ -158,6 +167,11 @@ function guns(): { guns: Gun[]; stern: [number, number]; across: V3 } | null {
   return { guns: out, stern, across };
 }
 
+/** The seconds after 12.55 her larboard guns fire, in their order (the carronade first). */
+export function broadsideSeconds(): number[] {
+  return guns()?.guns.map((g) => g.seconds) ?? [];
+}
+
 const clock = (seconds: number): string => {
   const s = Math.round(seconds);
   return `12.${55 + Math.floor(s / 60)}.${String(s % 60).padStart(2, "0")}`;
@@ -211,8 +225,10 @@ function smokeMasses(eye: V3, look: number): SampleMass[] {
     });
   }
   // The end: the smoke rolls over the eye. Over the last three quarters
-  // of a minute a wall of it builds before the eye, row behind row, each
-  // mass swelling in a few seconds, until nothing else is seen.
+  // of a minute a wall of it builds before the eye, row before row and
+  // two tiers high, each mass swelling in a few seconds, until nothing
+  // else is seen. The rows stand some way off (30 to 56 m), where a mass
+  // reads at the size of the rest of the scene's smoke.
   const fwd = bearingDir(look);
   const right = bearingDir(look + 90);
   const ROWS: readonly (readonly [
@@ -221,13 +237,18 @@ function smokeMasses(eye: V3, look: number): SampleMass[] {
     span: number,
     half: number,
     from: number,
+    lift: number,
   ])[] = [
-    [52, 6, 60, 12, 96],
-    [40, 5, 46, 10.5, 110],
-    [30, 5, 36, 9, 122],
-    [22, 4, 26, 8, 133],
+    [56, 8, 84, 11, 100, 0],
+    [56, 6, 70, 10, 107, 15],
+    [46, 7, 66, 11, 110, 0],
+    [46, 5, 54, 10, 116, 14],
+    [37, 6, 50, 10, 120, 0],
+    [37, 5, 42, 9, 126, 12],
+    [30, 5, 40, 9, 129, 0],
+    [30, 4, 32, 8, 133, 10],
   ];
-  for (const [a, count, span, half, from] of ROWS) {
+  for (const [a, count, span, half, from, lift] of ROWS) {
     for (let i = 0; i < count; i++) {
       const side = (i / (count - 1) - 0.5) * span + (rng() - 0.5) * 5;
       const x = eye[0] + fwd[0] * a + right[0] * side;
@@ -248,7 +269,7 @@ function smokeMasses(eye: V3, look: number): SampleMass[] {
         len: (0.75 + 0.35 * rng()) * (span / count) * 1.5,
         h,
         // Its foot on the water, its head over the lower yards.
-        off: [(rng() - 0.5) * 2, h - 2.2 + rng(), (rng() - 0.5) * 2],
+        off: [(rng() - 0.5) * 2, h - 2.2 + rng() + lift, (rng() - 0.5) * 2],
         floor: 0.55,
         thin: 0,
         settle: 0,
@@ -302,20 +323,41 @@ function sternWreck(access: SampleAccess): SampleLayer[] {
           hit.point[1] + (rng() - 0.5) * size,
           hit.point[2] + (rng() - 0.5) * size,
         ],
-        // Out of the stern, aft into the gap, and to either hand.
-        throw: [-(1.5 + rng() * 8), -1 + rng() * 7, (rng() - 0.5) * 9],
-        life: 1.6 + rng() * 1.4,
+        // Out of the stern, aft into the gap, up and to either hand: over
+        // the smoke and clear of it before they fall.
+        throw: [-(2 + rng() * 9), 1 + rng() * 10, (rng() - 0.5) * 16],
+        life: 2 + rng() * 1.6,
         half: long
-          ? [0.3 + rng() * 0.6, 0.04 + rng() * 0.05]
-          : [0.18 + rng() * 0.3, 0.09 + rng() * 0.12],
+          ? [0.45 + rng() * 0.9, 0.06 + rng() * 0.07]
+          : [0.22 + rng() * 0.4, 0.13 + rng() * 0.18],
         spin: (rng() < 0.5 ? -1 : 1) * (3 + rng() * 12),
         seed: rng(),
         tone: WOOD[Math.floor(rng() * WOOD.length)],
       });
     }
   };
+  // A length of the gallery's rail or a window's frame, let go whole: it
+  // turns slowly and falls to the water.
+  const timber = (minute: number, across: number, height: number) => {
+    for (let k = 0; k < 3; k++)
+      chips.push({
+        minute: minute + (0.1 + rng() * 0.5) / 60,
+        at: [
+          -1.2 - rng(),
+          height + (rng() - 0.5) * 2,
+          across + (rng() - 0.5) * 3,
+        ],
+        throw: [-(0.5 + rng() * 2.5), rng() * 2.5, (rng() - 0.5) * 4],
+        life: 3,
+        half: [0.9 + rng() * 1.1, 0.08 + rng() * 0.07],
+        spin: (rng() < 0.5 ? -1 : 1) * (1 + rng() * 3),
+        seed: rng(),
+        tone: WOOD[Math.floor(rng() * 4)],
+      });
+  };
   let first = Number.POSITIVE_INFINITY;
   let last = 0;
+  let n = 0;
   for (const g of plan.guns) {
     // A ball's flight across the gap: a twentieth of a second.
     const minute = T0 + (g.seconds + 0.05) / 60;
@@ -324,19 +366,21 @@ function sternWreck(access: SampleAccess): SampleLayer[] {
     if (g.carronade) {
       // The round shot through the cabin windows, and the keg of musket
       // balls about it.
-      strike(minute, g.across, g.height, 0.85, 22);
-      for (let k = 0; k < 7; k++)
+      strike(minute, g.across, g.height, 1.25, 34);
+      timber(minute, g.across, g.height);
+      for (let k = 0; k < 9; k++)
         strike(
           minute + 0.0005,
-          g.across + (rng() - 0.5) * 6.5,
-          g.height + (rng() - 0.5) * 2.6,
-          0.24,
-          3,
+          g.across + (rng() - 0.5) * 8,
+          g.height + (rng() - 0.5) * 3,
+          0.3,
+          4,
         );
       continue;
     }
     // Double-shotted, some treble: a window and its frame go in whole.
-    strike(minute, g.across, g.height, g.height > 4.6 ? 0.72 : 0.5, 13);
+    strike(minute, g.across, g.height, g.height > 4.6 ? 1.0 : 0.65, 20);
+    if (n++ % 3 === 0) timber(minute, g.across, Math.max(5.5, g.height));
   }
   return [
     new SampleChips(
@@ -358,39 +402,106 @@ interface Eye {
   at: readonly [number, number];
   vfov: number;
   horizon: number;
+  /**
+   * A glide: the eye's second place and what it looks at there, and the
+   * seconds after 12.55 it leaves the first and reaches the second (eased
+   * at both ends: no jerk, a metre a second at its quickest).
+   */
+  to?: {
+    east: number;
+    north: number;
+    at: readonly [number, number];
+    from: number;
+    until: number;
+  };
 }
 
 function broadside(id: string, label: string, e: Eye): StageSample {
   const eye: V3 = [e.east, e.height, -e.north];
   const look = bearingOf(eye, [e.at[0], 0, -e.at[1]]);
-  const view: SampleView = { eye, look, vfov: e.vfov, horizon: e.horizon };
+  const first: SampleView = { eye, look, vfov: e.vfov, horizon: e.horizon };
+  const to = e.to;
+  const endEye: V3 = to ? [to.east, e.height, -to.north] : eye;
+  const endLook = to ? bearingOf(endEye, [to.at[0], 0, -to.at[1]]) : look;
+  const view = (minute: number): SampleView | null => {
+    if (minute < T0 - 1e-6) return null;
+    if (!to) return first;
+    const u = Math.min(
+      1,
+      Math.max(0, ((minute - T0) * 60 - to.from) / (to.until - to.from)),
+    );
+    // Smootherstep: its speed and its acceleration both start and end at nothing.
+    const s = u * u * u * (u * (u * 6 - 15) + 10);
+    const at: V3 = [
+      e.at[0] + (to.at[0] - e.at[0]) * s,
+      0,
+      -(e.at[1] + (to.at[1] - e.at[1]) * s),
+    ];
+    const here: V3 = [
+      eye[0] + (endEye[0] - eye[0]) * s,
+      e.height,
+      eye[2] + (endEye[2] - eye[2]) * s,
+    ];
+    return {
+      eye: here,
+      look: bearingOf(here, at),
+      vfov: e.vfov,
+      horizon: e.horizon,
+    };
+  };
   return {
     id,
     label,
     place,
-    view: (minute) => (minute < T0 - 1e-6 ? null : view),
-    smoke: () => withMasses(buildSmokePlan(), smokeMasses(eye, look), 97),
+    view,
+    smoke: () => withMasses(buildSmokePlan(), smokeMasses(endEye, endLook), 97),
     layers: sternWreck,
   };
 }
 
-/** A: ahead of her to leeward, looking back west along the gap between the two ships. */
-export const BROADSIDE_AHEAD = broadside(
-  "b7-ahead",
-  "the first broadside, from ahead of her to leeward",
-  { east: 150, north: 22, height: 3, at: [58, 14], vfov: 30, horizon: 0.74 },
+/**
+ * An eye tried from the address (`?sample=b7-spot&spot=` east, north,
+ * height, the place looked at (east, north), the frame's angle, the
+ * horizon's place): the lab's aid for choosing an eye.
+ */
+export function broadsideAt(spot: string): StageSample | undefined {
+  const n = spot.split(",").map(Number);
+  if (n.length < 7 || n.some((v) => !Number.isFinite(v))) return undefined;
+  return broadside("b7-spot", `the first broadside, an eye tried: ${spot}`, {
+    east: n[0],
+    north: n[1],
+    height: n[2],
+    at: [n[3], n[4]],
+    vfov: n[5],
+    horizon: n[6],
+  });
+}
+
+/** A: to leeward, off the Bucentaure's starboard quarter, looking back into the gap between the two ships. */
+export const BROADSIDE_LEE = broadside(
+  "b7-lee",
+  "the first broadside, from leeward, into the gap between the two ships",
+  { east: 124, north: 30, height: 3, at: [58, 12], vfov: 34, horizon: 0.755 },
 );
 
-/** B: astern of her to windward, a long lens east along her larboard side. */
-export const BROADSIDE_ASTERN = broadside(
-  "b7-astern",
-  "the first broadside, from astern of her to windward, a long lens",
-  { east: -80, north: 23, height: 3, at: [58, 17], vfov: 17, horizon: 0.8 },
-);
-
-/** C: off her starboard bow, looking north-west at the stern's face, the Redoutable's head at the frame's left. */
+/** B: off her starboard bow, looking north-west at the stern's face. */
 export const BROADSIDE_BOW = broadside(
   "b7-bow",
-  "the first broadside, from off her starboard bow",
+  "the first broadside, from off her starboard bow, the stern's face",
   { east: 108, north: -24, height: 2.6, at: [60, 12], vfov: 36, horizon: 0.76 },
+);
+
+/** C: from B's place to A's, across her bows, in the 66 seconds from 12.55.26. */
+export const BROADSIDE_GLIDE = broadside(
+  "b7-glide",
+  "the first broadside, the eye gliding from her starboard bow to leeward",
+  {
+    east: 108,
+    north: -24,
+    height: 3,
+    at: [60, 12],
+    vfov: 34,
+    horizon: 0.755,
+    to: { east: 124, north: 30, at: [58, 12], from: 26, until: 92 },
+  },
 );

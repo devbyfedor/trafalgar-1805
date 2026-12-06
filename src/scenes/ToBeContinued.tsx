@@ -7,20 +7,18 @@ import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
 import { restoreKerning } from "./01-dawn/choreography";
 
 /**
- * The card's copy. Part one, published, was scenes 1 and 2 (the owner,
- * session 43); scenes 3 and 4 go out together after it, so the small line
- * is "part two" (a draft, for the owner's word); the scenes' own markers
- * are I to IV, so the card says "part", never "chapter". The two lines
- * lead to scene 5, which opens with the Victory's raking broadside into
- * the Bucentaure's stern (scene 4's brief; A3 part 3's draft, for the
- * owner's word).
+ * The card's copy, the owner's words (his answers of 6 December 2026). Part
+ * one was scenes 1 and 2, part two is scenes 3 and 4, so the small line is
+ * "The end of part two"; the scenes' own markers are I to IV, so the card
+ * says "part", never "chapter". The two lines lead to scene 5, which opens
+ * with the Victory's raking broadside into the Bucentaure's stern.
  */
 export const continuedContent = {
   end: "The end of part two",
   title: "To be continued",
   /** Two sentences, a line each. */
   next: [
-    "Her bow is under the Bucentaure's stern.",
+    "The Victory's bow is under the Bucentaure's stern.",
     "Her first broadside comes next.",
   ],
 } as const;

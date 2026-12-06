@@ -4938,3 +4938,30 @@ One pass of under an hour by the session itself (no helpers, by the order), on A
 **By how much the scene grows.** Beat 7 runs 150 fleet seconds (12.55.00 to 12.57.30). At the pace the scene already gives its fire moments (11 to 34 px of scroll a fleet second at 1280×720) and at 17 px on average it is **about 3.5 screens** (2.5 at 12 px, 4.2 at 20). Beat 4 with slow moments at six or eight of its hits grows by **about half a screen** (up to one). **The scene: from 19.7 screens to about 23.5 to 24.5.**
 
 **The avoid-list, checked on the frames:** no sparks, fireballs, glow or glints (a flash is the plan's own flat flash of a fifth of a second; chips and openings are flat pigments with crisp edges, drawn by coverage, nothing blended); no blurred smoke (the scene's own flat masses); no blood, bodies or people close (the samples draw none); the camera level and still or on one eased glide, no shake; the fleet clock runs evenly through each sample, no slow motion.
+
+## Scene 4: beat 4 under fire and beat 7, the first broadside, built into the scene (session 98, 6 to 7 December 2026, night)
+
+**The owner's order** (complete; it ends "Конец сообщения"). He looked at session 97's samples. A building session: beat 4 under fire and beat 7 with the broadside go into the scene with his corrections, with beat 7's caption and the new closing card. The camera's move in on her in beat 1, the typographic apostrophes of the older captions and the night's chain are the next session's and are not done here. The order of work: (1) his answers here; (2) beat 4, variant B, in the scene, the splashes corrected; (3) beat 7, eye C, in the scene, the smoke, the stern and the end corrected, the camera from beat 6's end frame without a jerk, beat 7's caption and the card; (4) the speed: by day, rough, on the production build confirmed by `served.mjs`, at 1280×720, the GPU at most 10 ms in every frame of beats 4 and 7, the figures before and after here; (5) scene 4's stills, with a still of beat 7 in the middle of the broadside; (6) strips of beats 4 and 7 at a fine step at 1280×720 and their frames at the four sizes, looked at; (7) the checks without counted timing on the production build; (8) commit, `progress.md`, the report, stop; no merge into `main`. Not allowed: scenes 1 and 2, scene 3 beyond its last stretch; sparks, fireballs, glow, glints, blurred smoke, blood, people close, camera shake, slow motion; a new program or package; counted measurements; subagents; `npm run screenshots`; a push or `npm run deploy`. Five and a half hours: no new step after 300 minutes, all committed and reported by 330. No stop in the middle and no answers from him.
+
+### His answers to session 97's questions (6 December 2026)
+
+1. **Beat 4 is variant B:** the eye 124° from her bow, 82 m off, the hits dense.
+2. **The broadside is seen from eye C, the glide:** off her starboard bow at the stern's face first, then across her bows to leeward, into the gap between the two ships.
+3. **The Redoutable stays moved, as in the samples** (14 m east and 40 m south of the table's 12.55 place). **The closing card rises while the smoke closes the frame:** the last, dear half minute in the smoke is not wanted.
+
+### His corrections to the samples
+
+1. **The smoke.** At the broadside's start transparent arcs with hard edges hang over the Bucentaure's stern, like glass (the frame at 12.55.00); by its end huge grey sheets stand before the camera (12.56.50, 12.57.30). The smoke reads as broken. It must be as the allied line's smoke in beat 4: dense billows from white to grey, not transparent sheets. No large smoke right before the camera.
+2. **The Bucentaure's stern breaks too little:** a few dark holes. The carronade fires into the cabin windows: while the stern's face is seen, the upper tier of windows must plainly fly apart: frames, glass, pieces of the gallery, splinters. No fire and no sparks.
+3. **The end.** The broadside goes on, the smoke gathers in the gap between the ships, and as it closes the frame the card rises.
+4. **The splashes in beat 4 stand as white posts.** The water must fly up, break into spray and fall back.
+
+### The speed's target for this session
+
+By session 97's rough figures beat 4 took 11.3 to 11.8 ms of the GPU and the middle of the broadside 12 to 15.5, against the night's 11. **The target: rough, by day, on the production build, at 1280×720, the GPU at most 10 ms in every frame of beats 4 and 7.** How is the session's to choose; he agrees to drawings for the far allied ships (the fallback), smaller and denser billows in place of large transparent ones, and no smoke at the camera. The figures before and after are below ("The speed").
+
+### The words (verbatim, typographic apostrophes)
+
+- Beat 7's caption: "The Victory passes so close under the Bucentaure’s stern that her yards cross above the French flagship’s poop. First the carronade on her forecastle fires into the cabin windows; then her guns, one after another as each comes to bear: some fifty in barely two minutes. The smoke closes over both ships."
+- The closing card: "The end of part two" and "To be continued" stay; the two lines under them are "The Victory’s broadside has gone through the Bucentaure’s stern." and "Next comes the Redoutable, with marksmen in her tops." Each line on one line at 1280 and at 3440; if one does not fit, the type is not made smaller and he is told.
+- The date line of beat 7 by the scene's own rule.

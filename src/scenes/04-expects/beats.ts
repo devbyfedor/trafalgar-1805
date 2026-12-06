@@ -244,8 +244,8 @@ export const EXPECTS_CAPTIONS: Record<
   stern: [18.75, 18.92, 19.45, 19.65],
   // Beat 7: in as the eye comes to the stern's face, before the carronade
   // (20.75); out before the smoke closes the frame.
-  broadside: [20.2, 20.4, 23.15, 23.35],
+  broadside: [20.2, 20.4, 22.8, 23.0],
 };
 
 /** The card (the date line with the hour, and the captions): in after the way down, out with the last caption. */
-export const EXPECTS_CARD = { in: [2.75, 3.0], out: [23.15, 23.35] } as const;
+export const EXPECTS_CARD = { in: [2.75, 3.0], out: [22.8, 23.0] } as const;

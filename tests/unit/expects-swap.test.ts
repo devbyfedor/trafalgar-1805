@@ -47,7 +47,7 @@ async function load(): Promise<Bundle> {
     import { expectsClock } from "@/scenes/04-expects/beats";
     import { chartView, ExpectsCamera } from "@/scenes/04-expects/camera";
     import { shipsAt, victoryAt } from "@/scenes/04-expects/look/chrono";
-    import { formOf, inFrame, layView, nearSpans, nearSwaps, RUN, screenOf, wantsMap } from "@/scenes/04-expects/nearSwap";
+    import { formOf, inFrame, layView, mayHoldMap, nearSpans, nearSwaps, RUN, screenOf, wantsMap } from "@/scenes/04-expects/nearSwap";
     import { EXPECTS_LENGTH } from "@/scenes/04-expects/beats";
     const camera = new ExpectsCamera(chartView());
     const lens = new PerspectiveCamera(40, 16 / 9, 2, 60000);
@@ -65,7 +65,7 @@ async function load(): Promise<Bundle> {
       return !!at && !!span && inFrame(lens, at, formOf(span.type), margin);
     };
     // The near maps' holders by the stage's rule (stage.ts, assignMaps): the
-    // geometry ships that ask, in the order of their time near, two at most;
+    // geometry ships that may hold one and ask, in the order of their time near, two at most;
     // each change of a holder with the ships in it that stand in the frame
     // itself (no margin).
     const mapChanges = (aspect, step) => {
@@ -81,7 +81,7 @@ async function load(): Promise<Bundle> {
           const w = swaps.find((x) => x.id === span.id);
           if (!w || s < w.fromScreen || s > w.toScreen) continue;
           const at = ships.find((x) => x.id === span.id);
-          if (at && wantsMap(lens, eye, at, formOf(span.type))) picks.push(span.id);
+          if (at && mayHoldMap(span.id) && wantsMap(lens, eye, at, formOf(span.type))) picks.push(span.id);
         }
         const before = last ?? picks;
         const changed = [...new Set([...picks, ...before])].filter((id) => picks.includes(id) !== before.includes(id));

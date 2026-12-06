@@ -46,6 +46,7 @@ import { VICTORY_TYPE, victoryStateAt } from "./look/victory";
 import {
   formOf,
   layView,
+  mayHoldMap,
   type NearSpan,
   type NearSwap,
   nearSpans,
@@ -613,7 +614,12 @@ export class ExpectsStage {
     let k = 1;
     for (const n of this.near) {
       if (k >= this.slots.length) break;
-      if (!n.at || !wantsMap(this.camera, this.eye, n.at, n.form)) continue;
+      if (
+        !n.at ||
+        !mayHoldMap(n.id) ||
+        !wantsMap(this.camera, this.eye, n.at, n.form)
+      )
+        continue;
       if (this.slotOf[k] !== n) this.marksDirty = true;
       this.slotOf[k] = n;
       const c = this.slots[k].centre as [number, number, number];

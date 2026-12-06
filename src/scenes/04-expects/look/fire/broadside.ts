@@ -98,8 +98,8 @@ export const PASS_EYE = {
   keys: [
     { seconds: 26, east: 112, north: -24, at: [60, 12] },
     { seconds: 42.5, east: 117, north: -19, at: [60, 12] },
-    { seconds: 92, east: 136, north: 46, at: [58, 12] },
-    { seconds: 150, east: 152, north: 64, at: [62, 12] },
+    { seconds: 92, east: 146, north: 58, at: [58, 12] },
+    { seconds: 150, east: 160, north: 74, at: [62, 12] },
   ],
 } as const;
 
@@ -350,18 +350,24 @@ export function broadsideMasses(): PlanMass[] {
         const rho = Math.hypot(aj / rightMost, (ej - 0.06) / (upMost * 1.25));
         cells.push({ a: aj, e: ej, rho });
       }
-  const FROM = 58;
-  const UNTIL = 139;
+  const FROM = 66;
+  const UNTIL = 146;
   for (const c of cells) {
     const far = ROLL_NEAR + (ROLL_FAR - ROLL_NEAR) * rng() ** 0.8;
     const b = bearingDir(look + (c.a * 180) / Math.PI);
-    // (The farther first: the bank's front comes on toward the eye, which
-    // draws off before it, so no billow is born close before the eye.)
+    // (The farther and the lower first: the bank grows up from the water
+    // about the gap and its front comes on toward the eye, which draws off
+    // before it; no billow is born close before the eye, and none hangs
+    // alone in the air before the bank has risen to it.)
     const near = 1 - (far - ROLL_NEAR) / (ROLL_FAR - ROLL_NEAR);
+    const high = Math.min(1, Math.max(0, c.e / upMost));
     const seconds =
       FROM +
       (UNTIL - FROM) *
-        Math.min(1, 0.55 * Math.min(1, c.rho) ** 0.85 + 0.45 * near);
+        Math.min(
+          1,
+          0.3 * Math.min(1, c.rho) ** 0.85 + 0.3 * near + 0.4 * high ** 0.8,
+        );
     const minute = T0 + (seconds + rng() * 5) / 60;
     // Its place on the water of 12.55, the air's drift from its birth to
     // the end left out (the air brings it there).
@@ -566,7 +572,7 @@ function sternWreck(access: FireAccess): ShipLayer[] {
         const across = -(HALF_STERN - 0.9) + pitch * (k + 0.5);
         // The balls sweep across in a few hundredths of a second.
         const at = minute + (0.02 * k) / 60;
-        if (strike(at, across, mid, [pitch * 0.56, tall], 14, 22)) {
+        if (strike(at, across, mid, [pitch * 0.74, tall * 1.12], 14, 22)) {
           const place: V3 = [-0.6, mid, across];
           thrown(at, place, pitch, 3, "sash");
           timber(at, across, mid + 0.6, 3);

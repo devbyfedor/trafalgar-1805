@@ -198,6 +198,27 @@ export function wantsMap(
   );
 }
 
+/**
+ * The near ships that may hold one of the two near shadow maps (session
+ * 98): the two that hold them in the end frame, the Téméraire astern of
+ * her and the Redoutable. With beat 4's camera of session 98 (82 m off her
+ * quarter, looking along the allied centre) the Héros, the Santísima
+ * Trinidad and the Bucentaure stand in the frame from about screen 15.4 to
+ * the scene's end, 500 to 1000 m off, each geometry from the last screen
+ * she was out of it; two maps cannot go round four ships there without
+ * changing hands in the frame (each took the map from the one before her
+ * as she became geometry: three ships lost their shadows while they
+ * showed). So those three are toned by their own surfaces alone, all the
+ * way, as the Bucentaure was in the end frame before; at their range in
+ * beat 4 a cast shadow is a pixel or two of a sail.
+ */
+const MAP_HOLDERS: ReadonlySet<string> = new Set(["temeraire", "redoutable"]);
+
+/** Whether a near ship may hold a near shadow map at all (`MAP_HOLDERS`). */
+export function mayHoldMap(id: string): boolean {
+  return MAP_HOLDERS.has(id);
+}
+
 /** How far beyond the frame a ship asks for a near map, as a share of its half-size (session 96). */
 const MAP_MARGIN = 0.5;
 

@@ -88,6 +88,8 @@ const NEAR_MAPS = 2;
 const FAR_REACH = 11000;
 /** The slot whose map is made in each frame of a round: the Victory's every other frame, each near ship's every fourth. */
 const SHADOW_TURNS = [0, 1, 0, 2] as const;
+/** In the scene's last minute, the bank of smoke closing over the ships, a map is made every other frame only. */
+const SHADOW_SPARE_FROM = END_MINUTE - 1;
 
 /** The far drawings are made this many times larger than shown. */
 const FAR_OVER = 2;
@@ -729,7 +731,8 @@ export class ExpectsStage {
    * under her to the bit of that motion. What a map can be late by is what
    * changes within it in a frame or three: the flutter of her cloth, the
    * sun's bearing from her as she turns. At rest on a held idle clock every
-   * map is of the frame's own state within four frames, and the frame is
+   * map is of the frame's own state within four frames (eight in the
+   * scene's last minute, `SHADOW_SPARE_FROM`), and the frame is
    * then the same to the bit as with every map made every frame. A map
    * whose ship has changed, or that was never made, is made at once.
    */
@@ -738,7 +741,12 @@ export class ExpectsStage {
     if (!pass) return;
     const sun = this.painting.uniforms.uSun.value;
     this.scene.updateMatrixWorld();
-    const turn = SHADOW_TURNS[this.shadowTurn++ % SHADOW_TURNS.length];
+    const n = this.shadowTurn++;
+    const spare = this.minute > SHADOW_SPARE_FROM;
+    const turn =
+      spare && n % 2 === 1
+        ? -1
+        : SHADOW_TURNS[(spare ? n >> 1 : n) % SHADOW_TURNS.length];
     let made = false;
     for (let i = 0; i < this.slots.length; i++) {
       const slot = this.slots[i];

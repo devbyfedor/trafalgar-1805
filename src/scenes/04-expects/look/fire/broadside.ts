@@ -339,7 +339,7 @@ export function broadsideMasses(): PlanMass[] {
   const upMost = Math.atan(2 * tan * PASS_EYE.horizon);
   const leftMost = Math.atan(tan * (16 / 9));
   const rightMost = 2 * Math.atan(tan * 2.39) - leftMost;
-  const cells: { a: number; e: number; rho: number }[] = [];
+  const cells: { a: number; e: number; rho: number; body: boolean }[] = [];
   const STEP = 0.064;
   for (let e = -0.03; e < upMost + STEP * 0.6; e += STEP * 0.72)
     for (let a = -leftMost - STEP * 0.4; a < rightMost + STEP * 0.6; a += STEP)
@@ -348,18 +348,37 @@ export function broadsideMasses(): PlanMass[] {
         const ej = e + (rng() - 0.5) * STEP * 0.7;
         // How far off the eye's line to the gap, the frame's width one.
         const rho = Math.hypot(aj / rightMost, (ej - 0.06) / (upMost * 1.25));
-        cells.push({ a: aj, e: ej, rho });
+        cells.push({ a: aj, e: ej, rho, body: false });
       }
+  // The bank's body: at its far side, larger billows, each born after the
+  // nearer ones before it, so they are seen only between those: at the
+  // beat's end nothing of the ships or of the sky shows through the bank
+  // (the owner's correction 3: the smoke closes the frame).
+  const BODY = 0.075;
+  for (let e = 0; e < upMost + BODY * 0.6; e += BODY * 0.7)
+    for (
+      let a = -leftMost - BODY * 0.5;
+      a < rightMost + BODY * 0.6;
+      a += BODY
+    ) {
+      const aj = a + (rng() - 0.5) * BODY * 0.6;
+      const ej = e + (rng() - 0.5) * BODY * 0.5;
+      const rho = Math.hypot(aj / rightMost, (ej - 0.06) / (upMost * 1.25));
+      cells.push({ a: aj, e: ej, rho, body: true });
+    }
+  // (The last of them born by 12.57.20 and whole before the beat's end.)
   const FROM = 66;
-  const UNTIL = 146;
+  const UNTIL = 134;
   for (const c of cells) {
-    const far = ROLL_NEAR + (ROLL_FAR - ROLL_NEAR) * rng() ** 0.8;
+    const far = c.body
+      ? ROLL_FAR - 4 * rng()
+      : ROLL_NEAR + (ROLL_FAR - ROLL_NEAR) * rng() ** 0.8;
     const b = bearingDir(look + (c.a * 180) / Math.PI);
     // (The farther and the lower first: the bank grows up from the water
     // about the gap and its front comes on toward the eye, which draws off
     // before it; no billow is born close before the eye, and none hangs
     // alone in the air before the bank has risen to it.)
-    const near = 1 - (far - ROLL_NEAR) / (ROLL_FAR - ROLL_NEAR);
+    const near = c.body ? 1 : 1 - (far - ROLL_NEAR) / (ROLL_FAR - ROLL_NEAR);
     const high = Math.min(1, Math.max(0, c.e / upMost));
     const seconds =
       FROM +
@@ -368,10 +387,10 @@ export function broadsideMasses(): PlanMass[] {
           1,
           0.3 * Math.min(1, c.rho) ** 0.85 + 0.3 * near + 0.4 * high ** 0.8,
         );
-    const minute = T0 + (seconds + rng() * 5) / 60;
+    const minute = T0 + (seconds + (c.body ? 3 + rng() * 3 : rng() * 5)) / 60;
     // Its place on the water of 12.55, the air's drift from its birth to
     // the end left out (the air brings it there).
-    const half = far * (0.03 + 0.014 * rng());
+    const half = far * (c.body ? 0.07 + 0.015 * rng() : 0.03 + 0.014 * rng());
     const up = Math.max(half * 0.9, eye[1] + far * Math.tan(c.e));
     const rest = atMinute(eye[0] + b[0] * far, eye[2] + b[2] * far, minute);
     // It rolls out of the heap: born some way back toward the gap, low.
@@ -391,12 +410,12 @@ export function broadsideMasses(): PlanMass[] {
         thrown: back,
         up,
         off: [0, 0],
-        swell: 4.5 + 3 * rng(),
+        swell: c.body ? 3.5 : 4.5 + 3 * rng(),
       }),
     );
     // (Its throw's time: it rolls out over some seconds, not at a gun's pace.)
     const rolled = masses[masses.length - 1];
-    rolled.tJet = 3 + 3 * rng();
+    rolled.tJet = c.body ? 2.5 : 3 + 3 * rng();
   }
   // The pass's masses are drawn before the schedule's and nearest the
   // eye's last place first (`kit.ts`, `order`): at the beat's end,

@@ -404,7 +404,7 @@ interface Eye {
   /**
    * A glide: the eye's second place and what it looks at there, and the
    * seconds after 12.55 it leaves the first and reaches the second (eased
-   * at both ends: no jerk, a metre a second at its quickest).
+   * at both ends: no jerk, 1.6 m/s at its quickest).
    */
   to?: {
     east: number;

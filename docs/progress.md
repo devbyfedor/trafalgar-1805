@@ -8,11 +8,35 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 
 **Steps:**
 - [x] 0. His decision and his answers to session 96's three questions (`decisions.md`); the brief (beat 7 "The first broadside", his requirements for beat 4, the broadside as scene 4's end in `<context>`, `<goal>`, musts 6 and 9, `<beats>`, the log); this file.
-- [ ] 1. The research of the broadside (an hour at most): `history-notes.md`, a new part after beat 6; liberties in `decisions.md`.
-- [ ] 2. Samples of beat 4 under fire in `/lab/expects/`: two or three variants (camera, density of hits).
-- [ ] 3. Samples of the broadside, beat 7: two or three camera variants; how the camera reaches each from the end frame.
-- [ ] 4. Frames at 1280×720 and 3440×1440, strips at 1280×720, the rough counts beside the end frame's; by how many screens the scene grows.
-- [ ] 5. Frames in `docs/screenshots/scene-04/stage-a/session-97/`; commit, this file, the report; stop.
+- [x] 1. The research of the broadside (`80c3ae12`; under an hour, one reader): `history-notes.md`, "Beat 7: the first broadside", rulings 7.1 to 7.10; the liberties in `decisions.md`.
+- [x] 2. Samples of beat 4 under fire in `/lab/expects/` (`790018a0`, `bca8796d`): three variants, A (118° from her bow, 95 m off, the hits lighter), B (124°, 82 m, denser; recommended), C (115°, 68 m, denser).
+- [x] 3. Samples of the broadside, beat 7 (`790018a0`, `bca8796d`, `196758a5`): three eyes, A from leeward into the gap (`b7-lee`), B off her starboard bow at the stern's face (`b7-bow`), C gliding from B to A (`b7-glide`; recommended); how the camera reaches each from the end frame (`decisions.md`, "The samples as made").
+- [x] 4. Frames at 1280×720 and 3440×1440, strips at 1280×720, the rough figures beside the end frame's, the scene's growth (`e2842e4c`, `196758a5`; the figures in `decisions.md`).
+- [x] 5. Frames in `docs/screenshots/scene-04/stage-a/session-97/` (57 frames and 5 strips, 25 MB); `decisions.md`, this file, the report; stopped for his eye.
+
+**State at the session's end: the five steps of his order done; nothing built into the scene, nothing merged into `main`, nothing pushed, no helpers, no new package, `npm run screenshots` not run.** The samples live in `src/scenes/04-expects/look/samples/` and are reached only by the lab's address; the look modules the scene shares got hooks that default to today's behaviour (`decisions.md` lists them).
+
+**To see the samples:** `npm run dev`, then (the idle clock runs; the row "samples, beat 4 under fire" and "samples, beat 7, the first broadside" of the lab's panel has every link):
+- Beat 4: `http://127.0.0.1:3000/lab/expects/?sample=b4-light&frame=quarter&eye=low&bearing=118&dist=95&at=12.46` (A); `?sample=b4-dense&frame=quarter&eye=low&bearing=124&dist=82&at=12.46` (B); `?sample=b4-dense&frame=quarter&eye=low&bearing=115&dist=68&at=12.46` (C). `&at=12.52.00.6` a burst of splinters; `&at=12.54.30` her foresail in strips; `&play=4&span=40` plays forty fleet seconds.
+- Beat 7: `?sample=b7-lee&frame=end&eye=low&at=12.55&play=5&span=150` (A), `b7-bow` (B), `b7-glide` (C): each plays the 150 seconds from 12.55 and back.
+
+**The rough figures in short** (by day, not counted; the lab on the dev server, 1280×720 at 1.5, this machine's Arc; `decisions.md` has them whole): the present end frame 63 calls, 1.39 million triangles, GPU 9 to 10 ms; beat 4's samples at their heaviest 76 to 78 calls, 1.7 million, 11.3 to 11.8 ms (the nearer camera's allied ships, not the samples' two calls); beat 7's samples 55 to 59 calls, 1.30 to 1.47 million, 12 to 15.5 ms in the middle of the broadside, **the last frame in the smoke 20 ms from leeward and on the glide, 16 ms off her bow: over the frame's 16.7 ms as drawn.** The scene grows from 19.7 screens to about 23.5 to 24.5 (beat 7 about 3.5, beat 4 about half a screen).
+
+**Not done, not verified:**
+- **Nothing counted and nothing on his GPU in motion.** The samples were looked at as frames and strips from the dev server, not on a live scroll; the lab's own play link is the nearest thing.
+- **Beat 7's last half minute costs too much as drawn** (above). Three walls of smoke were tried; the sample keeps the one that closes the frame. For the building session: the closing card rising as the wall closes; the wall drawn opaque, nearest first, with a plain shader; fewer old masses alive.
+- **The broadside's research had one reader** (A1's had two): its confidences are one reader's.
+- **The Redoutable's place at 12.55 is not ruled.** The table lays her across the Victory's stem; the samples move her 14 m east and 40 m south. The end frame and the chronology's last minutes need a ruling before beat 7 is built.
+- **The geometry's limit:** no low eye sees the stern's face and her firing side at once; B shows the face for the first half minute and then her hull crosses it; A never shows the face; C shows the one, then the other.
+- **In the smoke, not wholly:** in the last frame the water's band and the foot of her hull show under the smoke's foot (the scene's bank form stands off the water).
+- **Sizes larger than life** in beat 4 (shot holes half as large again, chips up to a metre and a half, ropes two pixels thick): for his eye.
+- **Not shown:** the Bucentaure's answering guns, the French Neptune's raking fire, her starboard lids, people; the Redoutable is in the frame only at its edge (A at the start, B at 3440×1440).
+- **The camera's way from the end frame to each eye is described, not built** (the lab's samples start at their eyes).
+- The closing card's second line needs his new words (step 0).
+
+**Left in place:** the dev server stopped (port 3000 free). Git-ignored aids in `.claude/s97/` (the shot lists `final-keys.json`, `final-b4-strips.json`, `b7-strips.json`, `rough*.json`; `pack.mjs` the frames into the session's folder; `probe.mjs` a TypeScript snippet against the repo's modules; `crop.mjs`; the tries' frames in `try1/` to `try4/`, `cam4/`, `spots/`, `wall/`, the figures in each folder's `figures-*.txt`). `scripts/dev/samples-shots.mjs` and `samples-sheet.mjs` are tracked.
+
+**Next, in order (his word decides):** (1) he looks at the samples in the lab and at the frames, and answers the report's questions (beat 4's variant, beat 7's eye, the Redoutable's place and the last frame's cost); (2) a building session: beat 4 under fire and beat 7 into the scene by his choices (the table's last minutes ruled and carried to 12.58, the camera's move from the end frame, the smoke's economy at the end, the scene's new length, the closing card's line, the stills and captions); (3) the night's chain made ready and run, the merge by the brief's condition.
 
 **The broadside is the end of scene 4** (corrected here by his order): wherever an earlier entry below says the scene ends "before the broadside", that the broadside "belongs to scene 5" or that her ports open "in scene 5, with the first broadside", read: the first broadside is scene 4's beat 7 (6 December 2026). The closing card's second line ("Her first broadside comes next.") needs his new words when the beat is built in.
 

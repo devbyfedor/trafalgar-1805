@@ -399,6 +399,7 @@ test("without WebGL scene 4 is its stills under its own text, and the closing ca
     "sovereign",
     "underFire",
     "stern",
+    "broadside",
   ]);
   // Its captions, by still (the stills' module: one still a beat).
   const captionsOf: Record<string, string[]> = {
@@ -407,6 +408,7 @@ test("without WebGL scene 4 is its stills under its own text, and the closing ca
     sovereign: ["sovereign"],
     underFire: ["underFire", "rigging", "quarterdeck"],
     stern: ["stern"],
+    broadside: ["broadside"],
   };
 
   // Scene 3's last frame, held: its still alone, nothing of scene 4's yet.
@@ -471,8 +473,8 @@ test("without WebGL scene 4 is its stills under its own text, and the closing ca
   const last = stills[stills.length - 1];
   await toExpects(page, last.at);
   r = await expectsReadout(page);
-  expect(last.id).toBe("stern");
-  expect(r.stills.stern).toBe(1);
+  expect(last.id).toBe("broadside");
+  expect(r.stills.broadside).toBe(1);
   await toPageEnd(page);
   await expect(
     page.getByRole("heading", { name: "To be continued" }),

@@ -420,7 +420,7 @@ test("renders one still per beat of scene 4", async ({ page }) => {
     )
     .toEqual({ made: true, failed: false });
   const stills = await page.evaluate(() => window.__expects?.stills() ?? []);
-  expect(stills.length).toBe(5);
+  expect(stills.length).toBe(6);
   let at = 0;
   await expectsTo(page, 0);
   for (const { id, at: screens } of stills) {

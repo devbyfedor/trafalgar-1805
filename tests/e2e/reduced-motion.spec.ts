@@ -169,7 +169,14 @@ test("reduced motion shows scene 4's stills with their captions after scene 3's"
 
   // One still a beat with a caption, each loaded from this site, its
   // captions as real text, in the story's order.
-  const beats = ["expects", "firstGun", "sovereign", "underFire", "stern"];
+  const beats = [
+    "expects",
+    "firstGun",
+    "sovereign",
+    "underFire",
+    "stern",
+    "broadside",
+  ];
   const figures = expects.locator("figure");
   await expect(figures).toHaveCount(beats.length);
   for (const [i, beat] of beats.entries()) {
@@ -198,6 +205,7 @@ test("reduced motion shows scene 4's stills with their captions after scene 3's"
     "rigging",
     "quarterdeck",
     "stern",
+    "broadside",
   ]);
   const text = await expects.innerText();
   expect(text).toContain("England expects that every man will do his duty.");

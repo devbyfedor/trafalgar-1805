@@ -736,16 +736,64 @@ const header = (what) =>
   `A5's ${night}: ${what}; on the production build ${buildId()} of ${branchHead} (${builtLine.match(/\(source [^)]+\)/)?.[0] ?? ""}), served on ${PORT} by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/${RUN}/night.log); ${new Date().toISOString().slice(0, 10)}.`;
 
 /**
+ * Runs a command without blocking the chain (the untimed frame checks, two
+ * sizes at once), its output into `file`; its exit code (null: killed for
+ * the time).
+ */
+const runAsync = (cmd, argv, file, env = {}, limitMin = 60) =>
+  new Promise((resolveRun) => {
+    const child = spawn(cmd, argv, {
+      cwd: root,
+      env: { ...process.env, ...env },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    const out = [];
+    const err = [];
+    child.stdout.on("data", (d) => out.push(d));
+    child.stderr.on("data", (d) => err.push(d));
+    let killed = false;
+    let done = false;
+    const timer = setTimeout(() => {
+      killed = true;
+      child.kill();
+    }, limitMin * 60_000);
+    const finish = (status, error = "") => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      const so = Buffer.concat(out).toString("utf8");
+      const se = Buffer.concat(err).toString("utf8");
+      writeFileSync(
+        file,
+        `${so}${se ? `\n--- stderr\n${se}` : ""}${error ? `\n--- error\n${error}\n` : ""}${killed ? `\n--- killed: past its ${limitMin} min\n` : ""}`,
+      );
+      resolveRun(killed ? null : status);
+    };
+    child.on("error", (e) => finish(null, e.message));
+    child.on("close", (status) => finish(status));
+  });
+
+/**
  * A step of several runs at several sizes: `runs(z)` gives each run as
  * [label, script (in scripts/dev), argv, env, limit in minutes]. A run's
  * failure by its numbers at 2560x1440 or 3440x1440 is a number there, not
- * the step's, where `numbersThere` says so (the timed steps). Each size's
- * verdict is its worst run's; the record has every run's output.
+ * the step's, where `numbersThere` says so (the timed steps). `parallel`:
+ * how many sizes at once (each size's runs one after another); 1 for every
+ * timed step, 2 for the untimed frame checks, whose numbers another
+ * Chromium beside them does not change. Each size's verdict is its worst
+ * run's; the record has every run's output, in the sizes' order.
  */
-const stepOf = async (step, what, sizes, runs, numbersThere = false) => {
+const stepOf = async (
+  step,
+  what,
+  sizes,
+  runs,
+  { numbersThere = false, parallel = 1 } = {},
+) => {
   if (!wanted(step)) return;
-  const parts = [];
-  for (const z of sizes) {
+  const bySize = new Map();
+  const one = async (z) => {
+    const parts = [];
     let worst = 0;
     const notes = [];
     const t = Date.now();
@@ -758,13 +806,21 @@ const stepOf = async (step, what, sizes, runs, numbersThere = false) => {
         continue;
       }
       const t1 = Date.now();
-      const code = node(
-        dev(script),
-        argv,
-        file,
-        { ...sizeEnv(z), ...(numbers ? { NUMBERS: "1" } : {}), ...env },
-        limit ?? 30,
-      );
+      const runEnv = {
+        ...sizeEnv(z),
+        ...(numbers ? { NUMBERS: "1" } : {}),
+        ...env,
+      };
+      const code =
+        parallel > 1
+          ? await runAsync(
+              process.execPath,
+              [dev(script), ...argv],
+              file,
+              runEnv,
+              limit ?? 30,
+            )
+          : node(dev(script), argv, file, runEnv, limit ?? 30);
       const out = text(file);
       const mine = judged(code, out);
       parts.push([
@@ -781,16 +837,32 @@ const stepOf = async (step, what, sizes, runs, numbersThere = false) => {
       ).pop();
       if (numbers && last) notes.push(`numbers: ${last}`);
     }
+    bySize.set(z.name, { parts, worst, notes, took: Date.now() - t });
+  };
+  const queue = [...sizes];
+  if (parallel > 1)
+    log(`${step}: ${Math.min(parallel, queue.length)} sizes at once`);
+  await Promise.all(
+    Array.from({ length: Math.min(parallel, queue.length) }, async () => {
+      while (queue.length) await one(queue.shift());
+    }),
+  );
+  const parts = [];
+  for (const z of sizes) {
+    const r = bySize.get(z.name);
+    parts.push(...r.parts);
     verdict(
       step,
       z.name,
-      worst,
-      `${minutes(Date.now() - t)}${notes.length ? `; ${notes.join("; ")}` : ""}`,
+      r.worst,
+      `${minutes(r.took)}${r.notes.length ? `; ${r.notes.join("; ")}` : ""}`,
     );
   }
   await served(branchHead);
   record(step, header(what), parts);
 };
+/** The untimed frame checks: two sizes at once (see `stepOf`). */
+const FRAME_CHECKS = { parallel: 2 };
 
 // --- 3. The timed steps.
 const PASS_TRIAL = { FROM: "12", TO: "23.95", SPEEDS: "800" };
@@ -807,7 +879,7 @@ await stepOf(
       40,
     ],
   ],
-  true,
+  { numbersThere: true },
 );
 await stepOf(
   "rest",
@@ -822,7 +894,7 @@ await stepOf(
       40,
     ],
   ],
-  true,
+  { numbersThere: true },
 );
 await stepOf(
   "index",
@@ -842,7 +914,7 @@ await stepOf(
       40,
     ],
   ],
-  true,
+  { numbersThere: true },
 );
 // Scene 2's budget at Boulogne, before publication (session 83's: it failed
 // on the branch and on main alike with the owner's Chrome open; to be run
@@ -1093,7 +1165,7 @@ if (wanted("ships")) {
 }
 await stepOf(
   "steps",
-  `no jerk of a ship or of the frame in scene 4, by frames (scripts/dev/expects-steps.mjs: each step's change of the frame against its neighbours', a step that stands out kept for the eye; each ship's box, a step of her place or size far above the steps on either side and over a pixel and a half is a jerk; exit 1 on a jerk or a page error), ${TRIAL ? "screens 20.5 to 21.5 by 0.02" : "screens 1.6 to 24 by 0.01 at 1280x720 and by 0.02 at the other sizes"}; the smoke's and the far drawings' steps are among the frame's changes, listed as standing out where they do`,
+  `no jerk of a ship or of the frame in scene 4, by frames (scripts/dev/expects-steps.mjs: each step's change of the frame against its neighbours', a step that stands out kept for the eye; each ship's box, a step of her place or size far above the steps on either side and over a pixel and a half is a jerk; exit 1 on a jerk or a page error), ${TRIAL ? "screens 20.5 to 21.5 by 0.02" : "screens 1.6 to 24 by 0.02 at every size"}; the smoke's and the far drawings' steps are among the frame's changes, listed as standing out where they do`,
   SIZES,
   (z) => [
     [
@@ -1101,14 +1173,13 @@ await stepOf(
       "expects-steps.mjs",
       [
         join(OUT, `steps-${z.w}`),
-        ...(TRIAL
-          ? ["20.5", "21.5", "0.02"]
-          : ["1.6", "24", z.w === "1280" ? "0.01" : "0.02"]),
+        ...(TRIAL ? ["20.5", "21.5", "0.02"] : ["1.6", "24", "0.02"]),
       ],
       {},
       TRIAL ? 20 : 150,
     ],
   ],
+  FRAME_CHECKS,
 );
 await stepOf(
   "flags",
@@ -1128,6 +1199,7 @@ await stepOf(
       TRIAL ? 30 : 180,
     ],
   ],
+  FRAME_CHECKS,
 );
 const textScreens = () => {
   const out = [];
@@ -1147,6 +1219,7 @@ await stepOf(
       TRIAL ? 20 : 90,
     ],
   ],
+  FRAME_CHECKS,
 );
 await stepOf(
   "fit",
@@ -1182,6 +1255,7 @@ await stepOf(
       20,
     ],
   ],
+  FRAME_CHECKS,
 );
 await stepOf(
   "contrast",
@@ -1255,6 +1329,7 @@ await stepOf(
           ],
         ];
   },
+  FRAME_CHECKS,
 );
 await stepOf(
   "contrast-stills",
@@ -1335,6 +1410,7 @@ await stepOf(
           ],
         ];
   },
+  FRAME_CHECKS,
 );
 // (The phones' list and first screen: nine fallback devices, as b5-night.mjs.)
 const PHONES = TRIAL

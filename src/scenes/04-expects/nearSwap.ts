@@ -222,6 +222,20 @@ export function mayHoldMap(id: string): boolean {
 /** How far beyond the frame a ship asks for a near map, as a share of its half-size (session 96). */
 const MAP_MARGIN = 0.5;
 
+/**
+ * Whether a near ship stands in or about the frame (within MAP_MARGIN of
+ * it): where one that can hold no near map is drawn in the frame itself
+ * (session 99: near the eye but out of the frame, the Santísima Trinidad
+ * some 130 to 160 m off through beat 7, she was drawn to no end).
+ */
+export function aboutFrame(
+  camera: PerspectiveCamera,
+  at: Pick<ShipAt, "x" | "z" | "heading">,
+  form: { length: number; truck: number },
+): boolean {
+  return inFrame(camera, at, form, MAP_MARGIN);
+}
+
 /** The first screen at which the clock reaches `minute` (the clock never runs back). */
 export function screenOf(minute: number): number {
   if (expectsClock(0) >= minute) return 0;

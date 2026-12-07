@@ -23,6 +23,13 @@ import { type ShipState, VICTORY_TYPE, type VictoryState } from "./victory";
  */
 export interface BuiltShip {
   object: Group;
+  /**
+   * Her cloth's mesh (her sails), if she has one: drawn on where the bank
+   * at the scene's end has covered the rest of her (session 99,
+   * `stage.ts`, `covered`: her sails' shot holes leave faint traces through
+   * the bank's depth, so leaving them out would change the frame).
+   */
+  cloth: Mesh | null;
   stats: {
     /** Triangles of her surfaces and of her lines. */
     triangles: number;
@@ -92,6 +99,7 @@ export function buildShip(
   const surface = painting.surface(null, !!damage);
   disposers.push(() => surface.dispose());
   const damaged: Mesh[] = [];
+  let cloth: Mesh | null = null;
   for (const b of [parts.solid, parts.cloth]) {
     if (b.triangles === 0) continue;
     const g = b.build();
@@ -99,6 +107,7 @@ export function buildShip(
     mesh.layers.enable(SHADOW_LAYER);
     object.add(mesh);
     damaged.push(mesh);
+    if (b === parts.cloth) cloth = mesh;
     disposers.push(() => g.dispose());
   }
   if (parts.mapped.triangles > 0 && parts.atlas.image) {
@@ -155,6 +164,7 @@ export function buildShip(
   }
   return {
     object,
+    cloth,
     setMinute,
     stats: {
       triangles:

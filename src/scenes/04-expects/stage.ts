@@ -45,6 +45,7 @@ import { bearingDir, shipYaw } from "./look/space";
 import { NEAR_RANGE, type ShadowSlot, shadowSlot } from "./look/stage";
 import { VICTORY_TYPE, victoryStateAt } from "./look/victory";
 import {
+  aboutFrame,
   formOf,
   layView,
   mayHoldMap,
@@ -549,11 +550,17 @@ export class ExpectsStage {
     // that stands neither near the eye nor in or about the frame is not
     // drawn (session 98; the maps' own rule, `wantsMap`: the frame and
     // half as much again; her hull's and her rigging's vertices were
-    // worked every frame wherever she stood).
+    // worked every frame wherever she stood). One that can hold no map is
+    // drawn only in or about the frame, however near the eye (session 99).
     for (const n of this.near) n.yaw.visible = !!n.at;
     this.castShadows();
     for (const n of this.near)
-      if (n.at && !wantsMap(this.camera, this.eye, n.at, n.form))
+      if (
+        n.at &&
+        !(mayHoldMap(n.id)
+          ? wantsMap(this.camera, this.eye, n.at, n.form)
+          : aboutFrame(this.camera, n.at, n.form))
+      )
         n.yaw.visible = false;
     // After the maps (the sea takes a copy of each one's matrix as they
     // are laid), and before the sea's own frame (it culls the far ships'
@@ -571,9 +578,20 @@ export class ExpectsStage {
     // are not drawn in the frame itself (`BANK_COVERS`); her shadow maps,
     // cast above, and her marks on the water stay, so the frame is the
     // same to the pixel (hidden, her hull's and rig's vertices still cost
-    // some 4 ms of it on the owner's GPU).
-    if (this.victory && this.covered("victory"))
-      this.victory.object.visible = false;
+    // some 4 ms of it on the owner's GPU). Of the Victory her sails stay:
+    // their shot holes' rims leave faint traces through the bank's depth
+    // (13 levels of 255 at most), which would go with them.
+    const her = this.victory;
+    const herKids = this.herKids;
+    const herOut = !!her && !this.hideShips && this.covered("victory");
+    if (her && herOut) {
+      const kids = her.object.children;
+      herKids.length = kids.length;
+      for (let i = 0; i < kids.length; i++) {
+        herKids[i] = kids[i].visible;
+        if (kids[i] !== her.cloth) kids[i].visible = false;
+      }
+    }
     for (const n of this.near)
       if (n.yaw.visible && this.covered(n.id)) n.yaw.visible = false;
     if (boards && this.covered("far")) boards.visible = false;
@@ -581,15 +599,22 @@ export class ExpectsStage {
     // above, and their marks on the water kept), so that the difference of
     // two frames is their silhouettes as drawn.
     if (this.hideShips) {
-      if (this.victory) this.victory.object.visible = false;
+      if (her) her.object.visible = false;
       for (const n of this.near) n.yaw.visible = false;
       if (boards) boards.visible = false;
     }
     this.renderer.render(this.scene, this.camera);
-    if (this.victory) this.victory.object.visible = true;
+    if (her) her.object.visible = true;
+    if (her && herOut) {
+      const kids = her.object.children;
+      for (let i = 0; i < kids.length; i++) kids[i].visible = herKids[i];
+    }
     if (boards) boards.visible = shown;
     this.signals?.veil(false);
   }
+
+  /** Her children's own visibility while the bank covers her (`render`; kept, not made a frame). */
+  private readonly herKids: boolean[] = [];
 
   /**
    * Whether a ship ("victory", a near ship's id, or "far" for the far

@@ -188,11 +188,28 @@ const clock = (seconds: number): string => {
  * wholly covered each ship ("victory", a near ship's id, "far" for the far
  * drawings) at every size of window, so the stage leaves her out of the
  * frame itself (`stage.ts`, `covered`; session 99, the owner's order of 7
- * December 2026). Found by frames at the four sizes: the frame with her
- * and without her the same to the pixel from a little before each minute
- * to the scene's end (`.claude/s99/covers.mjs`).
+ * December 2026). Found by frames at the four sizes, by 0.05 screens from
+ * 22.8 to 24 (`.claude/s99/covers.mjs`): each minute is one step (0.05
+ * screens) after the first from which the frame with her and the frame
+ * without her are the same to the pixel to the scene's end. The far
+ * drawings and the Téméraire are covered from screen 23.35, the Redoutable
+ * from 23.65, the Bucentaure from 23.70, the Santísima Trinidad (seen at
+ * 3440x1440 alone) from 23.80; the Héros is not seen from 22.8. The
+ * Victory: from 23.70 her frame differs only by faint traces of the shot
+ * holes' rims in her sails within the bank, 13 levels of 255 at most on
+ * some 650 to 950 pixels of a frame (her sails' holes drawn through the
+ * smoke's depth): so of her the stage leaves out all but her sails, and
+ * the frame is the same to the pixel.
  */
-export const BANK_COVERS: Readonly<Record<string, number>> = {};
+export const BANK_COVERS: Readonly<Record<string, number>> = {
+  far: T0 + 120 / 60,
+  temeraire: T0 + 120 / 60,
+  heros: T0 + 120 / 60,
+  redoutable: T0 + 135.5 / 60,
+  bucentaure: T0 + 139 / 60,
+  victory: T0 + 139 / 60,
+  "santisima-trinidad": T0 + 145 / 60,
+};
 
 /** The nearest a billow that rolls out of the gap comes to the eye's last place, m, and the farthest of them. */
 const ROLL_NEAR = 38;

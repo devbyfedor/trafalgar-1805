@@ -13,8 +13,16 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 - [x] 4. The move in on her in beat 1 (`f3941af6`; `camera.ts`, `PUSH_IN`): 165 m at 3.8 to 110 m at 9.55, her silhouette 1.54 times as high; the flags check fails now on a flag not whole in the frame in beat 1; a strip at 1280x720 by tenths looked at (`.claude/s99/b1-sheet-*.jpg`). The flags check at the four sizes on the final build: step 7.
 - [x] 5. The apostrophes: scenes 1 to 3 have straight ones; nothing changed (`decisions.md`).
 - [x] 6. The stills (`0c0aae3b`; `npx playwright test --project=stills -g "one still per beat"`, 3 passed, each still's two takes 0 px apart): `underFire` (now at 17.4), `expects` (the move in) and `broadside` (the carronade's billows) changed; `firstGun`, `sovereign`, `stern` came out the same; scenes 2's and 3's rewritten files restored. Frames for his eye: `docs/screenshots/scene-04/stage-a/session-99/` (beat 1's strip by tenths in three sheets, the marker's ways out and back, the carronade and the bank).
-- [ ] 7. The checks.
+- [ ] 7. The checks (below).
 - [ ] 8. Commit, this file, the report.
+
+**The checks (step 7; no timing; the final build `ABhXdDP2wohPz9XD6p_9i` of `0c0aae3`, served on 4173, `served.mjs` OK; records in `.claude/s99/checks/`):**
+- **The join of scenes 3 and 4: 0 px at the four sizes**, and back (`expects-check.mjs join`).
+- **Scene 3 and the shared code:** no file outside scene 4's folder, scene 4's stills and `scripts/dev/expects-flags.mjs` changed in the session (`git diff --stat b840c5a HEAD -- src public scripts tests`); scene 2's label engine not touched, so its comparison against `main` was not due.
+- **The flags** (`expects-flags.mjs`, 3.0 to 11.6; 1280x720 by 0.005, the others by 0.01; forward, back, leaps): **0 blinks, 0 flags hidden while flying in beat 1, 0 flags not whole in the frame in beat 1, one position one frame (0 areas differ between the passes) at the four sizes**; 43 of 45 flags seen (No. 16's two never, as before); the shortest run 0.255 screens at 1280x720 (184 px), 0.260 at the others; the shortest stand 0.220 at 1280x720, 0.210 at the others; the thresholds as before (runs 0.25, stands 0.2).
+- **The text over the whole scene** (`expects-check.mjs text`, every 0.1 screen, 241 points a size): **no text on a ship by silhouette and 0 rows under 4.5:1** at 1280x720, 1920x1080 and 2560x1440 (519 rows a size; the lowest 4.58, scene 3's own marker in its last frame, as before), exit 0: the check passes whole now.
+- **The captions' fit** (`expects-check.mjs fit`): beat 7's caption, his words of session 98 unchanged this session, runs to **five lines** at 1280x720 and 3440x1440, 23 and 37 px under the card's field of four (the card within the frame); every other caption four lines. Found now; it has been so since session 98 (its record did not run this check). A question for the owner.
+- Types 0 errors; Biome clean (the two old infos); **unit tests 178 of 178**.
 
 ## Session 98 (6 to 7 December 2026, night): scene 4, the samples built into the scene: beat 4 under fire (variant B), beat 7, the first broadside (eye C), the speed
 

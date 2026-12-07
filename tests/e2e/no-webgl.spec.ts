@@ -1,4 +1,5 @@
 import { type BrowserType, expect, type Page, test } from "@playwright/test";
+import { EXPECTS_CHAPTER_AWAY } from "../../src/scenes/04-expects/beats";
 import { open, scrollToY } from "./helpers";
 
 /**
@@ -437,7 +438,14 @@ test("without WebGL scene 4 is its stills under its own text, and the closing ca
     expect(captionsOf[id], where).toContain(shown[0][0]);
     expect(shown[0][1], where).toBe(1);
     expect(r.card, where).toBe(1);
-    expect(r.chapter, where).toBe(1);
+    // The marker shows on its scrim, but where it is away over the ships
+    // (session 99, the owner's answer 1 of 7 December 2026: beat 4's close
+    // view and beat 7; `EXPECTS_CHAPTER_AWAY`): there neither its words nor
+    // its scrim show (beat 4's still and beat 7's stand in those screens).
+    const away = EXPECTS_CHAPTER_AWAY.some(
+      ([, o1, b0]) => at >= o1 && at <= b0,
+    );
+    expect(r.chapter, where).toBe(away ? 0 : 1);
     expect(r.chapterScrim, where).toBe(1);
     expect(r.canvas, where).toBe(0);
     expect(r.state?.loaded, where).toBe(false);

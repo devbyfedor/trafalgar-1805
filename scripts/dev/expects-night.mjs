@@ -203,10 +203,10 @@ const BASE = `http://127.0.0.1:${PORT}`;
 // The tools, copied first: main checked out has none of this branch's, and
 // pass-measure.mjs reads the movements from ../../src (so two folders deep).
 const TOOLS = join(root, ".claude", "night");
-const RUN = TRIAL ? "a5-trial" : TAG ? `a5-out-${TAG}` : "a5-out";
+const RUN = `a5-${TRIAL ? "trial" : "out"}${TAG ? `-${TAG}` : ""}`;
 const OUT = join(TOOLS, RUN);
 // What the steps need of main, kept for a step done again (--no-control).
-const KEPT = TRIAL ? join(OUT, "main") : join(TOOLS, "a5-out", "main");
+const KEPT = join(TOOLS, TRIAL ? "a5-trial" : "a5-out", "main");
 const RECORDS = TRIAL
   ? join(OUT, "records")
   : join(root, "docs", "research", "scene-04", "measurements");

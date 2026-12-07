@@ -1183,7 +1183,7 @@ await stepOf(
 );
 await stepOf(
   "flags",
-  `no blink of a signal flag (scripts/dev/expects-flags.mjs as it is: its thresholds, runs 0.25 and stands 0.2 screens, and its check "every flag whole in the frame in beat 1"; ${TRIAL ? "screens 3.0 to 5.0 by 0.02" : "screens 3.0 to 11.6, by 0.005 at 1280x720 and 0.01 at the others"}, forward, back and in leaps: 0 blinks, no flag hidden while it flies in beat 1, none not whole in the frame in beat 1, one position one frame, no run or stand shorter than its threshold, no page error)`,
+  `no blink of a signal flag (scripts/dev/expects-flags.mjs as it is: its thresholds, runs 0.25 and stands 0.2 screens, and its check "every flag whole in the frame in beat 1"; ${TRIAL ? "screens 3.0 to 5.0 by 0.01" : "screens 3.0 to 11.6, by 0.005 at 1280x720 and 0.01 at the others"}, forward, back and in leaps: 0 blinks, no flag hidden while it flies in beat 1, none not whole in the frame in beat 1, one position one frame, no run or stand shorter than its threshold, no page error)`,
   SIZES,
   (z) => [
     [
@@ -1192,7 +1192,7 @@ await stepOf(
       [
         join(OUT, `flags-${z.w}`),
         ...(TRIAL
-          ? ["3.0", "5.0", "0.02"]
+          ? ["3.0", "5.0", "0.01"]
           : ["3.0", "11.6", z.w === "1280" ? "0.005" : "0.01"]),
       ],
       {},

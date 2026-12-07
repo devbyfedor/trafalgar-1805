@@ -294,14 +294,19 @@ const unserve = async () => {
     await new Promise((r) => setTimeout(r, 250));
   }
 };
-/** served.mjs must say OK, of the commit expected; its line (or null). */
+/**
+ * served.mjs must say OK, of the commit expected (`commit`, its full hash:
+ * the build's stamp names it by an abbreviation of its own length, which
+ * need not be git's --short); its line (or null).
+ */
 const served = async (commit) => {
   for (let k = 0; k < 20; k++) {
     const file = join(OUT, "served.txt");
     const code = node(tool("served.mjs"), [String(PORT), "."], file, {}, 2);
     const line = text(file).trim().split("\n")[0];
     if (code === 0) {
-      if (!line.includes(`made from ${commit}`)) {
+      const from = line.match(/made from ([0-9a-f]{4,40})\b/)?.[1] ?? "";
+      if (!from || !commit.startsWith(from)) {
         log(`served.mjs: not the commit expected (${commit}): ${line}`);
         return null;
       }
@@ -421,7 +426,8 @@ const commitRecords = (message) => {
   );
   return r.status === 0;
 };
-let branchHead = git("rev-parse", "--short", "HEAD");
+// (Full hashes: served.mjs is held to them by their abbreviation in the stamp.)
+let branchHead = git("rev-parse", "HEAD");
 const end = async (code) => {
   await unserve();
   if (!onBranch()) git("switch", "-q", BRANCH);
@@ -628,7 +634,7 @@ const onMain = async (name, jobs) => {
     log(`checkout ${MAIN} failed: ${sw.stderr}`);
     await end(2);
   }
-  const mainHead = git("rev-parse", "--short", "HEAD");
+  const mainHead = git("rev-parse", "HEAD");
   let stop = 0;
   try {
     if (build(`main-${name}`)) {
@@ -1567,7 +1573,7 @@ if (
   log("the records and the status could not be committed: no merge");
   await end(2);
 }
-branchHead = git("rev-parse", "--short", "HEAD");
+branchHead = git("rev-parse", "HEAD");
 const sw = spawnSync("git", ["checkout", "-q", MAIN], {
   cwd: root,
   encoding: "utf8",

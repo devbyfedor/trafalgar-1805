@@ -28,6 +28,14 @@ export interface ExpectsStill {
   at: number;
 }
 
+/**
+ * Beat 4's still: in the close view, where she is large (the owner's
+ * answer 3 of 7 December 2026: "about screen 17.4"), within the rigging
+ * caption's whole stretch, as her mizzen topmast comes down
+ * (`FIRE_MOMENTS`, 17.378).
+ */
+const UNDER_FIRE_AT = 17.4;
+
 /** The middle of the stretch where a caption stands whole. */
 const whole = (id: ExpectsCaption): number =>
   (EXPECTS_CAPTIONS[id][1] + EXPECTS_CAPTIONS[id][2]) / 2;
@@ -45,10 +53,11 @@ const whole = (id: ExpectsCaption): number =>
  * - `sovereign`: the narrow frame toward the Royal Sovereign going through
  *   under the Santa Ana's stern, her smoke over the gap (the middle of its
  *   caption, about 12.20);
- * - `underFire`: her starboard side under the allied centre's fire after
- *   the mizzen topmast has come down, her sails holed and her studding
- *   sails gone (the middle of the quarterdeck's caption, the beat's last:
- *   all three captions' damage is in the frame);
+ * - `underFire`: her starboard quarter close, under the allied centre's
+ *   fire, her sails holed and her studding sails gone, the mizzen topmast
+ *   coming down (`UNDER_FIRE_AT`; it stood at the middle of the
+ *   quarterdeck's caption, in the camera's way out, where she is small,
+ *   until the owner's answer 3 of 7 December 2026);
  * - `stern`: the end frame, her bow under the Bucentaure's stern, held
  *   before the broadside (the middle of its caption);
  * - `broadside`: the middle of the first broadside, about 12.56, her guns'
@@ -78,7 +87,7 @@ export const EXPECTS_STILLS: readonly ExpectsStill[] = [
     id: "underFire",
     beat: "underFire",
     captions: ["underFire", "rigging", "quarterdeck"],
-    at: whole("quarterdeck"),
+    at: UNDER_FIRE_AT,
   },
   { id: "stern", beat: "stern", captions: ["stern"], at: whole("stern") },
   {

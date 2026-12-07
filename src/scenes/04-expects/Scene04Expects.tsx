@@ -11,6 +11,7 @@ import {
   EXPECTS_CAPTIONS,
   EXPECTS_CARD,
   EXPECTS_CARD_GAP,
+  EXPECTS_CHAPTER_AWAY,
   EXPECTS_LENGTH,
   expectsClock,
   JOIN,
@@ -95,17 +96,19 @@ const CHAPTER_INSET = CHAPTER_FALLS.map(
  * part 2 with beat 2's long lens to the south-east before it: up
  * from the first screen to the second, and back over the third to the
  * fourth. Session 98's text check: at full strength too wherever a ship
- * stands under the marker, her sails and rigging in beat 4's close view
- * (3.57:1 at 3440x1440 at 0.78) and through beat 7 to the scene's end,
- * sails and then the white bank of smoke (3.37:1 at 0.78); a window whose
- * way back begins at the scene's length has none.
+ * stood under the marker, her sails and rigging in beat 4's close view
+ * (3.57:1 at 3440x1440 at 0.78) and through beat 7 to the scene's end;
+ * since session 99 the marker is away over those screens
+ * (`EXPECTS_CHAPTER_AWAY`, the owner's answer 1 of 7 December 2026), and
+ * the scrim comes back to its strength after beat 4's close view as the
+ * marker returns. A window whose way back begins at the scene's length has
+ * none.
  */
 const CHAPTER_SCRIM = 0.78;
 const CHAPTER_SCRIM_BRIGHT = 1;
 const CHAPTER_BRIGHT: readonly (readonly [number, number, number, number])[] = [
   [0.75, 1.05, 2.6, 2.95],
   [10.4, 10.7, 17.75, 18.05],
-  [19.7, 19.95, EXPECTS_LENGTH, EXPECTS_LENGTH],
 ];
 
 /** Waits for the browser to be idle, or `timeout` ms at most. */
@@ -231,6 +234,58 @@ export function Scene04Expects() {
               { opacity: 1, ease: "sine.out", duration: third },
               c0 + 2 * third,
             );
+          // Away over the ships (`EXPECTS_CHAPTER_AWAY`): the words, then
+          // the box with its scrim; back, the box, then the words.
+          if (own && words)
+            for (const [o0, o1, b0, b1] of EXPECTS_CHAPTER_AWAY) {
+              const om = (o0 + o1) / 2;
+              tl.fromTo(
+                words,
+                { opacity: 1 },
+                {
+                  opacity: 0,
+                  ease: "sine.in",
+                  duration: om - o0,
+                  immediateRender: false,
+                },
+                o0,
+              );
+              tl.fromTo(
+                own,
+                { opacity: 1 },
+                {
+                  opacity: 0,
+                  ease: "sine.inOut",
+                  duration: o1 - om,
+                  immediateRender: false,
+                },
+                om,
+              );
+              if (b0 >= EXPECTS_LENGTH) continue;
+              const bm = (b0 + b1) / 2;
+              tl.fromTo(
+                own,
+                { opacity: 0 },
+                {
+                  opacity: 1,
+                  ease: "sine.inOut",
+                  duration: bm - b0,
+                  immediateRender: false,
+                },
+                b0,
+              );
+              tl.fromTo(
+                words,
+                { opacity: 0 },
+                {
+                  opacity: 1,
+                  ease: "sine.out",
+                  duration: b1 - bm,
+                  immediateRender: false,
+                },
+                bm,
+              );
+            }
           const chapterScrim = own?.querySelector<HTMLElement>(
             "[data-el=scrim-chapter]",
           );

@@ -137,6 +137,35 @@ function chartKey(s: number, v: StageView): Key {
 }
 
 /**
+ * Beat 1's move in on her (session 99, the owner's order of 7 December
+ * 2026): from `from`, the eye come down and her first hoists on their way
+ * up, to `to`, the beat's last key before beat 2's way round her bow, the
+ * eye comes in along its own line to her middle (her bearing, the line of
+ * sight, the height and the lens held), her distance falling from `far` to
+ * `near` m at an even pace in its logarithm: she grows half as large again
+ * (`far` / `near`), by some seven hundredths a screen. Keys on that line at
+ * `at`: the curve runs on it from the second to the last but one (a key
+ * whose secants either side are equal is passed at their slope); after the
+ * first it slows from the way down's pace onto it, and after the last but
+ * one it comes to rest at the last, where beat 2's way begins. Her flags
+ * stand whole under the frame's top at `near` (the hold's frame before,
+ * 108 to 120 m).
+ */
+export const PUSH_IN = {
+  from: 3.8,
+  to: 9.55,
+  far: 165,
+  near: 110,
+  at: [3.8, 4.3, 6.0, 7.7, 9.3, 9.55],
+} as const;
+
+/** Her distance on the move in at a screen, m. */
+export function pushInDistance(s: number): number {
+  const u = (s - PUSH_IN.from) / (PUSH_IN.to - PUSH_IN.from);
+  return PUSH_IN.far * (PUSH_IN.near / PUSH_IN.far) ** u;
+}
+
+/**
  * The keys after the chart's (A3 part 1, rough): down to her quarter, low;
  * beat 1 there; beat 2 up and round to the right; beat 3 round her bow to
  * her larboard bow, the narrow frame toward the Royal Sovereign; beat 4
@@ -153,12 +182,24 @@ function sceneKeys(): Key[] {
     // so the Téméraire, right astern of her, stays out of it. (Session 96:
     // the hold through the hoists 3.4 screens longer, the owner's answer 4;
     // the keys as they were, the middle one moved in proportion, the rest
-    // of the scene moved by 3.4.)
+    // of the scene moved by 3.4.) Session 99 (the owner's order of 7
+    // December 2026): while the hoists go up the eye comes in on her slowly
+    // and evenly, along its own line to her middle, so that by the beat's
+    // end she is about half as large again as when the eye has come down
+    // (`PUSH_IN`: her distance at an even pace in its logarithm, the keys
+    // between on one line); the frame's end the one the hold had, her
+    // flags whole under its top.
     quarterLow(3.0, { b: 142, d: 240, h: 6, look: 347, hz: 0.64 }),
-    quarterLow(3.6, { b: 138, d: 150, h: 5, look: 338, vfov: 44, hz: 0.67 }),
-    quarterLow(4.2, { b: 136, d: 112, h: 4.5, look: 329, vfov: 48, hz: 0.68 }),
-    quarterLow(7.2, { b: 136, d: 108, h: 4.5, look: 329, vfov: 48, hz: 0.68 }),
-    quarterLow(9.55, { b: 136, d: 120, h: 4.5, look: 330, vfov: 48, hz: 0.68 }),
+    ...PUSH_IN.at.map((s) =>
+      quarterLow(s, {
+        b: 136,
+        d: pushInDistance(s),
+        h: 4.5,
+        look: 330,
+        vfov: 48,
+        hz: 0.68,
+      }),
+    ),
     // Beat 2: forward along her starboard side and round her bow (ahead of
     // her, looking back at her: No. 269 at her main), to her larboard bow,
     // turned to the south-east for the first gun, her head sails at the

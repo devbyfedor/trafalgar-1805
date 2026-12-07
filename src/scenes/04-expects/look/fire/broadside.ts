@@ -13,7 +13,7 @@ import {
   shipPoint,
   windAxis,
 } from "./kit";
-import { BILLOW, MASS, type Port, portsOf } from "./smokePlan";
+import { BILLOW, JET, MASS, type Port, portsOf } from "./smokePlan";
 import type { FireAccess, ShipLayer } from "./types";
 
 /**
@@ -183,11 +183,24 @@ const clock = (seconds: number): string => {
   return `12.${55 + Math.floor(s / 60)}.${String(s % 60).padStart(2, "0")}`;
 };
 
+/**
+ * The minute (after 11.40) from which the bank at the scene's end has
+ * wholly covered each ship ("victory", a near ship's id, "far" for the far
+ * drawings) at every size of window, so the stage leaves her out of the
+ * frame itself (`stage.ts`, `covered`; session 99, the owner's order of 7
+ * December 2026). Found by frames at the four sizes: the frame with her
+ * and without her the same to the pixel from a little before each minute
+ * to the scene's end (`.claude/s99/covers.mjs`).
+ */
+export const BANK_COVERS: Readonly<Record<string, number>> = {};
+
 /** The nearest a billow that rolls out of the gap comes to the eye's last place, m, and the farthest of them. */
 const ROLL_NEAR = 38;
 // (No farther: her fore yard's lee studding sail boom reaches to some 54 m
-// of that place at the beat's end, and the bank stands before it.)
-const ROLL_FAR = 50;
+// of that place at the beat's end, and the bank stands before it. Session
+// 99: 46, not 50: with the bank's back at 46 to 50 m her sails stood
+// between its billows, seen at their edges, and the frame was not closed.)
+const ROLL_FAR = 46;
 
 /**
  * A lasting billow of the pass: a few metres high, dense, never seen
@@ -237,6 +250,67 @@ function billow(
 }
 
 /**
+ * The carronade's blast as billows (session 99, the owner's remark of 7
+ * December 2026: its jet, a gun's cone along its line, seen from its side
+ * off her bow stood as a flat white strip, like a board; it is to be
+ * billows, as her guns' smoke is). A train of small dense billows thrown
+ * out along the gun's line to `reach` m, each at its place in a few tenths
+ * of a second, the farther the later and the larger (some three quarters of
+ * a metre in half height at the muzzle, about two at the train's end), born
+ * at two fifths of that, apart about the line by a fifth of their distance
+ * up, down and across (no row of beads), each swelling as her guns'
+ * billows do, within a second; they stay, low
+ * and short of the stern as the carronade's other billows. Their own
+ * draws (`rngOf`), so no other mass of the pass changes.
+ */
+function blast(
+  at: readonly [number, number, number],
+  dir: readonly [number, number],
+  minute: number,
+  reach: number,
+): PlanMass[] {
+  const rng = rngOf(68);
+  const out: PlanMass[] = [];
+  const COUNT = 8;
+  for (let i = 0; i < COUNT; i++) {
+    const t = (i + 0.25 + 0.5 * rng()) / COUNT;
+    const d = reach * (0.06 + 0.94 * t);
+    const half = Math.min(2.2, 0.7 + 0.09 * d) * (0.85 + 0.3 * rng());
+    out.push({
+      x: at[0],
+      y: at[1],
+      z: at[2],
+      minute: minute + (0.01 + 0.025 * i) / 60,
+      dir,
+      jet: d,
+      rise: half * (0.15 + 0.25 * rng()),
+      len0: half * 0.4,
+      len: half * (1.0 + 0.35 * rng()),
+      stretch: 0.05 + 0.06 * rng(),
+      life: 900,
+      h0: half * 0.4,
+      h: half,
+      cross: 0.85,
+      floor: 0.5 + 0.3 * rng(),
+      off: [
+        (rng() - 0.5) * 0.22 * d,
+        (rng() - 0.4) * 0.22 * d,
+        (rng() - 0.5) * 0.22 * d,
+      ],
+      tJet: 0.05 + 0.07 * t,
+      tGrow: 0.25 + 0.45 * t + 0.2 * rng(),
+      tRise: 5 + 4 * rng(),
+      kind: BILLOW,
+      axis: windAxis(rng()),
+      lean: 0.03 + 0.08 * rng(),
+      tail: 0.03 + 0.1 * rng(),
+      thin: 0,
+    });
+  }
+  return out;
+}
+
+/**
  * A gun's own smoke as the pass has it: nothing of it seen through, and
  * the billow its jet leaves no larger than the heap's own (the schedule's
  * lone guns are seen from hundreds of metres, the pass from sixty).
@@ -276,9 +350,16 @@ export function broadsideMasses(): PlanMass[] {
     const tl = Math.hypot(tx, tz) || 1;
     const dir: [number, number] = [tx / tl, tz / tl];
     const origin: [number, number, number] = [at[0], g.port.y, at[1]];
-    masses.push(
-      ...dense(gunMasses(origin, dir, minute, rng, g.carronade ? 1.5 : 1)),
+    const own = dense(
+      gunMasses(origin, dir, minute, rng, g.carronade ? 1.5 : 1),
     );
+    if (g.carronade) {
+      // Its jet as a train of billows (`blast`), the cone left out; the
+      // draws of `rng` as they were, so every later gun's smoke is the same.
+      const cone = own.find((m) => m.kind === JET);
+      masses.push(...own.filter((m) => m.kind !== JET));
+      if (cone) masses.push(...blast(origin, dir, minute, cone.jet * 2));
+    } else masses.push(...own);
     // What each gun leaves in the gap: billows that stand, each at its own
     // height from the water to over the lower yards, a little to either
     // hand of the gun's line, so the gap fills gun by gun.
@@ -427,6 +508,41 @@ export function broadsideMasses(): PlanMass[] {
     // (Its throw's time: it rolls out over some seconds, not at a gun's pace.)
     const rolled = masses[masses.length - 1];
     rolled.tJet = c.body ? 2.5 : 3 + 3 * rng();
+  }
+  // The bank's skirt (session 99): a row of low billows on the water at its
+  // back, across the whole frame and the widest window's, born as the
+  // body's are, so the bank's foot is closed along the water everywhere (at
+  // 3440x1440 a gap between the small billows' feet showed her hull at the
+  // frame's end). Their own draws: nothing else of the bank changes.
+  const skirt = rngOf(57);
+  const SKIRT = 0.042;
+  for (let a = -leftMost - SKIRT; a < rightMost + SKIRT; a += SKIRT) {
+    const aj = a + (skirt() - 0.5) * SKIRT * 0.4;
+    const e = -0.02 + 0.025 * skirt();
+    const rho = Math.hypot(aj / rightMost, (e - 0.06) / (upMost * 1.25));
+    const far = ROLL_FAR - 2 - 2 * skirt();
+    const b = bearingDir(look + (aj * 180) / Math.PI);
+    const seconds =
+      FROM + (UNTIL - FROM) * Math.min(1, 0.3 * Math.min(1, rho) ** 0.85 + 0.3);
+    const minute = T0 + (seconds + 3 + skirt() * 3) / 60;
+    const half = far * (0.06 + 0.015 * skirt());
+    const up = Math.max(half * 0.9, eye[1] + far * Math.tan(e));
+    const rest = atMinute(eye[0] + b[0] * far, eye[2] + b[2] * far, minute);
+    const gap = atMinute(last.at[0], -last.at[1], minute);
+    const gx = gap[0] - rest[0];
+    const gz = gap[1] - rest[1];
+    const gl = Math.hypot(gx, gz) || 1;
+    const back = Math.min(gl * 0.7, 9 + 9 * skirt());
+    masses.push(
+      billow(
+        [rest[0] + (gx / gl) * back, 1.5, rest[1] + (gz / gl) * back],
+        [-gx / gl, -gz / gl],
+        minute,
+        skirt,
+        { half, thrown: back, up, off: [0, 0], swell: 3.5 },
+      ),
+    );
+    masses[masses.length - 1].tJet = 2.5;
   }
   // The pass's masses are drawn before the schedule's and nearest the
   // eye's last place first (`kit.ts`, `order`): at the beat's end,

@@ -30,7 +30,12 @@
 //      December 2026): a hoist at the masthead between its run up and its
 //      haul down, by the steps where the page has it at rest there, under
 //      STAND_MIN screens;
-//   6. a page error.
+//   6. a flag not whole in the frame in beat 1 (session 99, the owner's
+//      order of 7 December 2026: as the camera comes in on her through the
+//      beat, every masthead's flags whole in the frame all the time): drawn
+//      and over the rail by the schedule, its box not wholly inside the
+//      frame (EDGE px in from each side);
+//   7. a page error.
 // Development only; no timing. The night's chain runs it at the four sizes.
 //   node scripts/dev/expects-flags.mjs <out-dir> [from] [to] [step]
 // from, to, step: 3.0, 11.6, 0.005 screens (beats 1 and 2). BASE
@@ -334,6 +339,7 @@ const full = new Map(
 const blinks = [];
 const hidden = [];
 const hiddenLater = [];
+const outside = [];
 const pathDiffs = [];
 let mostPath = 0;
 let leastShare = 1;
@@ -359,6 +365,10 @@ for (const [name, pass] of Object.entries(passes)) {
 for (let k = 0; k < n; k++)
   for (const id of ids) {
     const f = passes.forward[k].get(id);
+    if (screens[k] <= BEAT_1_END && f.drawn && f.shown > 0 && !f.inside)
+      outside.push(
+        `${id} at ${screens[k].toFixed(3)}: box ${f.box.map((v) => v.toFixed(1)).join(",")}`,
+      );
     if (f.shown >= 1 && f.inside && f.boxPx > 0) {
       const share = f.area / f.boxPx;
       if (screens[k] <= BEAT_1_END && share < leastShare) {
@@ -449,12 +459,14 @@ const summary =
   `flags seen: ${seen.length} of ${ids.length} (full areas ${Math.min(...seen.map((id) => full.get(id)))} to ${Math.max(...seen.map((id) => full.get(id)))} px)\n` +
   `blinks (a change over ${BLINK * 100}% of a flag's full area in one step, not at the rail, not at the frame's edge): ${blinks.length}\n` +
   `flags hidden while flying in beat 1 (under ${HIDDEN * 100}% of the box): ${hidden.length}; the least share of its box a flying flag shows in beat 1: ${(leastShare * 100).toFixed(1)}% (${leastShareAt}); hidden after beat 1 (not judged): ${hiddenLater.length}\n` +
+  `flags not whole in the frame in beat 1 (drawn over the rail, the box not ${EDGE} px inside each edge): ${outside.length}\n` +
   `one position, one frame: ${pathDiffs.length} areas differ between the passes by more than ${PATH} px (the most ${mostPath} px)\n` +
   `hoists' runs: ${runs.length} (${runs.filter((r) => r.kind === "up").length} up, ${runs.filter((r) => r.kind === "down").length} down), the shortest ${shortest.toFixed(3)} screens (${Math.round(shortest * H)} px of scroll); shorter than ${RUN_MIN.toFixed(3)}: ${shortRuns.length}\n` +
   `stands at the masthead: ${stands.length}, the shortest ${shortestStand.toFixed(3)} screens (${Math.round(shortestStand * H)} px of scroll); shorter than ${STAND_MIN.toFixed(3)}: ${shortStands.length}\n` +
   list("blinks", blinks) +
   list("hidden in beat 1", hidden) +
   list("hidden after beat 1", hiddenLater) +
+  list("not whole in the frame in beat 1", outside) +
   list("the passes differ", pathDiffs) +
   list("short runs", shortRuns) +
   list("short stands", shortStands) +
@@ -464,6 +476,7 @@ console.log(summary);
 process.exit(
   blinks.length ||
     hidden.length ||
+    outside.length ||
     pathDiffs.length ||
     shortRuns.length ||
     shortStands.length ||

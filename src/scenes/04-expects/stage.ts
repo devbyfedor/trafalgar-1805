@@ -25,6 +25,7 @@ import { DrawnBoards } from "./look/drawn/Boards";
 import { DrawnPainter } from "./look/drawn/painter";
 import type { DrawnReply } from "./look/drawn/protocol";
 import { farRequest } from "./look/far";
+import { BANK_COVERS } from "./look/fire/broadside";
 import {
   fireShipLayers,
   fireShips,
@@ -562,28 +563,52 @@ export class ExpectsStage {
     sea.update(time, this.camera);
     // For the checks: the frame without her signal flags, or without one.
     this.signals?.veil(true);
-    if (!this.hideShips) {
-      this.renderer.render(this.scene, this.camera);
-      this.signals?.veil(false);
-      return;
-    }
+    const boards = this.boards?.object;
+    const shown = boards?.visible ?? false;
+    // Behind the bank of smoke that closes the frame at the scene's end
+    // (session 99, the owner's order of 7 December 2026): a ship the bank
+    // has wholly covered, and the far drawings once it has covered them,
+    // are not drawn in the frame itself (`BANK_COVERS`); her shadow maps,
+    // cast above, and her marks on the water stay, so the frame is the
+    // same to the pixel (hidden, her hull's and rig's vertices still cost
+    // some 4 ms of it on the owner's GPU).
+    if (this.victory && this.covered("victory"))
+      this.victory.object.visible = false;
+    for (const n of this.near)
+      if (n.yaw.visible && this.covered(n.id)) n.yaw.visible = false;
+    if (boards && this.covered("far")) boards.visible = false;
     // For the checks: the same frame without the ships (their shadows, cast
     // above, and their marks on the water kept), so that the difference of
     // two frames is their silhouettes as drawn.
-    const boards = this.boards?.object;
-    const shown = boards?.visible ?? false;
-    if (this.victory) this.victory.object.visible = false;
-    for (const n of this.near) n.yaw.visible = false;
-    if (boards) boards.visible = false;
+    if (this.hideShips) {
+      if (this.victory) this.victory.object.visible = false;
+      for (const n of this.near) n.yaw.visible = false;
+      if (boards) boards.visible = false;
+    }
     this.renderer.render(this.scene, this.camera);
     if (this.victory) this.victory.object.visible = true;
-    for (const n of this.near) n.yaw.visible = !!n.at;
     if (boards) boards.visible = shown;
     this.signals?.veil(false);
   }
 
+  /**
+   * Whether a ship ("victory", a near ship's id, or "far" for the far
+   * drawings) is left out of the frame itself: the bank has covered her
+   * (`BANK_COVERS`, from its minute), or the checks leave her out.
+   */
+  private covered(id: string): boolean {
+    if (this.leaveOut?.has(id)) return true;
+    if (!this.bankHides) return false;
+    const from = BANK_COVERS[id];
+    return from !== undefined && this.minute >= from;
+  }
+
   /** For the checks (`expects-check.mjs text`): draw the frames without the ships. */
   hideShips = false;
+  /** For the checks: false draws the ships behind the bank at the scene's end too (`BANK_COVERS`). */
+  bankHides = true;
+  /** For the checks: these ships left out of the frame itself ("victory", a near ship's id, "far"), their shadow maps and marks kept; null: none. */
+  leaveOut: ReadonlySet<string> | null = null;
 
   /** For the checks (`scripts/dev/expects-flags.mjs`): draw the frames without her signal flags ("all"), without some (their ids), or with all (null); their shadows stay. */
   hideFlags(which: "all" | readonly string[] | null): void {

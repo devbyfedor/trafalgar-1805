@@ -262,3 +262,26 @@ export const EXPECTS_CARD = { in: [2.75, 3.0], out: [22.7, 22.9] } as const;
  * before beat 7's caption.
  */
 export const EXPECTS_CARD_GAP = [19.75, 19.92, 20.55, 20.72] as const;
+
+/**
+ * The chapter marker away where it would stand on her sails, her rigging
+ * or her flags (session 99, the owner's answer 1 of 7 December 2026: away
+ * smoothly over beat 4's close view and the whole of beat 7, back smoothly
+ * after, no dark scrim left there): each window out from the first screen
+ * to the second, back from the third to the fourth (none where the third
+ * is the scene's length). On the way out the words go first and their
+ * scrim after them, on the way back the scrim first and the words on it,
+ * so the words never stand on less of their scrim than they have. The
+ * screens by the text check on the build before (`expects-check.mjs
+ * text`, by 0.05 at the four sizes): a ship first under the marker at 13.70
+ * and last at 17.65 (17.75 at 3440x1440) in beat 4, first at 20.0 in beat 7.
+ */
+export const EXPECTS_CHAPTER_AWAY: readonly (readonly [
+  number,
+  number,
+  number,
+  number,
+])[] = [
+  [13.36, 13.66, 17.78, 18.06],
+  [19.7, 19.94, EXPECTS_LENGTH, EXPECTS_LENGTH],
+];

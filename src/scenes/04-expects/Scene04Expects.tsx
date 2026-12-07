@@ -391,6 +391,12 @@ export function Scene04Expects() {
           let shownHour = -1;
           let reported = -1;
           let warm = false;
+          // A measurement's record of the scene's own draws (the night's
+          // chain, scripts/dev/expects-measure.mjs): each draw's start and
+          // its main-thread milliseconds, into a buffer made when the record
+          // begins, so nothing is allocated in a frame.
+          let drawRec: Float64Array | null = null;
+          let drawRecN = 0;
           const size = () => {
             director?.resize(
               window.innerWidth,
@@ -529,7 +535,13 @@ export function Scene04Expects() {
             const k = alive * alive * (3 - 2 * alive);
             canvas.style.opacity = shown ? String(k) : "0";
             if (!shown || k <= 0 || benching) return;
-            d.draw(screens, held ?? time);
+            if (drawRec && 2 * drawRecN < drawRec.length) {
+              const t0 = performance.now();
+              d.draw(screens, held ?? time);
+              drawRec[2 * drawRecN] = t0;
+              drawRec[2 * drawRecN + 1] = performance.now() - t0;
+              drawRecN++;
+            } else d.draw(screens, held ?? time);
           };
           gsap.ticker.add(tick);
 
@@ -597,6 +609,18 @@ export function Scene04Expects() {
               } finally {
                 benching = false;
               }
+            },
+            record: (on: boolean, draws = 20000) => {
+              if (on) {
+                drawRec = new Float64Array(2 * draws);
+                drawRecN = 0;
+                return null;
+              }
+              const out = drawRec
+                ? Array.from(drawRec.subarray(0, 2 * drawRecN))
+                : [];
+              drawRec = null;
+              return out;
             },
           };
 
@@ -760,6 +784,8 @@ declare global {
       land: () => void;
       /** The frame at the scroll's place drawn `frames` times and timed on the GPU and the main thread (rough, by day: `scripts/dev/expects-frames.mjs`; never a measurement that counts). */
       rough: (frames: number) => Promise<BenchResult | null>;
+      /** The night's chain (scripts/dev/expects-measure.mjs): true begins a record of the scene's own draws (room for `draws`); false ends it and gives each draw's start (performance.now) and main-thread ms, in pairs. */
+      record: (on: boolean, draws?: number) => number[] | null;
     };
   }
 }

@@ -73,7 +73,12 @@ for (const { w, h, scale } of sizes) {
       null,
       { timeout: 60_000 },
     );
-    await page.waitForTimeout(300);
+    // EXTRA_WAIT (ms, 0): longer at rest before the shot. From scene 3's
+    // review on, scene 4 is made while the reader is there (its LOAD_AT),
+    // and a drawing's last easing can then still run when the shot is taken
+    // (session 100: the Prince at 1920x1080, screen 10.8, 2 levels off on
+    // 353 pixels in every take, gone with 4 s more).
+    await page.waitForTimeout(300 + Number(process.env.EXTRA_WAIT ?? 0));
     const open = await page.evaluate(() => window.__fleetsIndex.state().open);
     if (open) {
       failed++;

@@ -609,6 +609,13 @@ const SCENE3_SCREENS = TRIAL
   ? "9.7,14,17"
   : "1,2.5,4,5.5,7,8.5,9.7,10.8,12.6,14,15.7,16.1,16.6,17,17.5,18";
 const SCENE3_LAST = "16.5";
+// Three seconds more at rest before each shot, on both builds: from the review
+// on scene 4 is made under scene 3 and a drawing's last easing could still run
+// (review-shots.mjs, EXTRA_WAIT; session 100's calibration). The takes held by
+// look-sets.mjs with SET_NOISE: main's own takes differ by a level here and
+// there, a different place each take, and failed the per-point rule against
+// each other.
+const SCENE3_WAIT = "3000";
 const SCENE3_SIZES = SIZES.map((z) => z.name).join(",");
 const scene3Take = (dir, file) => {
   rmSync(dir, { recursive: true, force: true });
@@ -616,7 +623,12 @@ const scene3Take = (dir, file) => {
     tool("review-shots.mjs"),
     [dir],
     file,
-    { BASE, SIZES: SCENE3_SIZES, SCREENS: SCENE3_SCREENS },
+    {
+      BASE,
+      SIZES: SCENE3_SIZES,
+      SCREENS: SCENE3_SCREENS,
+      EXTRA_WAIT: SCENE3_WAIT,
+    },
     60,
   );
   return code === 0 ? 0 : 2;
@@ -1099,14 +1111,19 @@ if (wanted("scene3")) {
     ["fleets"],
     () => takes.map((k) => join(OUT, `scene3-b${k}`)),
     (k) => join(KEPT, `scene3-m${k}`),
-    { PREFIX: "fleets", LAST: SCENE3_LAST, STRAY_PX: LOOK_STRAY },
+    {
+      PREFIX: "fleets",
+      LAST: SCENE3_LAST,
+      STRAY_PX: LOOK_STRAY,
+      SET_NOISE: "1",
+    },
     () => "scene 3 with its text",
   );
   worst = Math.max(worst, w);
   record(
     "scene3",
     header(
-      `scene 3 unchanged outside its last stretch: its whole frames, the chart and every word over it, at rest at screens ${SCENE3_SCREENS} (scripts/dev/review-shots.mjs by the branch's tool on both builds, at ${SCENE3_SIZES}; ${MAIN_TAKES} takes of main's build, ${BRANCH_TAKES} of the branch's); scripts/dev/look-sets.mjs PREFIX=fleets: a point holds if each branch take is a take of main's to the pixel, within main's own spread or ${LOOK_STRAY} stray pixels off its nearest; the screens past ${SCENE3_LAST} are scene 3's last stretch, where the handoff to scene 4 begins and the closing card no longer rises under its last frame: numbers, by the merge condition's "outside its last stretch". ${mainLine}`,
+      `scene 3 unchanged outside its last stretch: its whole frames, the chart and every word over it, at rest at screens ${SCENE3_SCREENS} (scripts/dev/review-shots.mjs by the branch's tool on both builds, at ${SCENE3_SIZES}; ${MAIN_TAKES} takes of main's build, ${BRANCH_TAKES} of the branch's); each shot ${SCENE3_WAIT} ms longer at rest on both builds (EXTRA_WAIT: a drawing's last easing while scene 4 is made under the review); scripts/dev/look-sets.mjs PREFIX=fleets SET_NOISE=1: a point holds if each branch take is a take of main's to the pixel, within main's own spread at the point, ${LOOK_STRAY} stray pixels off its nearest, or within the largest difference between two of main's own takes anywhere in the set (pixels and levels); the screens past ${SCENE3_LAST} are scene 3's last stretch, where the handoff to scene 4 begins and the closing card no longer rises under its last frame: numbers, by the merge condition's "outside its last stretch". ${mainLine}`,
     ),
     parts,
   );

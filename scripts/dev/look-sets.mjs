@@ -38,6 +38,14 @@ const last = process.env.LAST
   ? Number(process.env.LAST)
   : Number.POSITIVE_INFINITY;
 const stray = Number(process.env.STRAY_PX ?? 0);
+// SET_NOISE=1 (the night of scene 4's stage A, session 100: scene 3's whole
+// frames with their text, where a level's noise moves from point to point
+// between takes of one build: main's own four takes failed this per-point
+// rule against each other): a branch take outside its point's spread still
+// holds if its difference from its nearest main take is no larger than the
+// largest difference between two of main's own takes at any point outside
+// the last stretch, both in pixels and in levels; listed as such.
+const setNoise = process.env.SET_NOISE === "1";
 // (PREFIX=fleets: review-shots.mjs's frames of scene 3, fleets-<size>-p<screen>.png.)
 const prefix = process.env.PREFIX ?? "road";
 const pOf = (file) => Number(file.match(/-p([\d.]+)\.png$/)?.[1] ?? Number.NaN);
@@ -120,8 +128,26 @@ let judged = 0;
 let beyond = 0;
 let beyondOut = 0;
 let strays = 0;
+let bySet = 0;
+// Main's own largest difference over the set (SET_NOISE): pixels and levels,
+// every pair of its takes at every point outside the last stretch.
+const setSpread = { n: 0, worst: 0, at: "" };
+if (setNoise)
+  for (const f of shared) {
+    if (pOf(f) > last + 1e-9) continue;
+    const m = await Promise.all(mains.map((d) => load(path.join(d, f))));
+    for (let i = 0; i < m.length; i++)
+      for (let j = i + 1; j < m.length; j++) {
+        const r = differ(m[i], m[j]);
+        if (r.n > setSpread.n) {
+          setSpread.n = r.n;
+          setSpread.at = f.replace(/\.png$/, "");
+        }
+        setSpread.worst = Math.max(setSpread.worst, r.worst);
+      }
+  }
 console.log(
-  `main's takes: ${mains.join(", ")}; the branch's: ${branches.join(", ")}; ${shared.length} points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, ${margin} px about it)`,
+  `main's takes: ${mains.join(", ")}; the branch's: ${branches.join(", ")}; ${shared.length} points shared; a point holds if each branch take is a main take to the pixel, or within main's own spread (pixels, and inside the box of main's own differences, ${margin} px about it)${setNoise ? `, or within main's own largest difference over the set (SET_NOISE: ${setSpread.n} px at ${setSpread.at || "-"}, ${setSpread.worst} levels at the most)` : ""}`,
 );
 for (const f of shared) {
   const m = await Promise.all(mains.map((d) => load(path.join(d, f))));
@@ -156,11 +182,18 @@ for (const f of shared) {
     const out = best.r.n ? outside(b[k], m[best.i], spreadBox) : 0;
     const within = best.r.n === 0 || (best.r.n <= spread && out === 0);
     const aStray = !within && best.r.n <= stray;
-    const holds = within || aStray;
+    const inSet =
+      !within &&
+      !aStray &&
+      setNoise &&
+      best.r.n <= setSpread.n &&
+      best.r.worst <= setSpread.worst;
+    const holds = within || aStray || inSet;
     if (aStray) strays++;
+    if (inSet) bySet++;
     if (!holds) ok = false;
     verdicts.push(
-      `b${k + 1}: nearest m${best.i + 1}, ${best.r.n} px (${best.r.n8} by more than 8, at most ${best.r.worst} levels; ${fmtBox(best.r.box)}), outside main's own box ${out}${holds ? (aStray ? "  (held: stray pixels)" : "") : "  OUTSIDE"}`,
+      `b${k + 1}: nearest m${best.i + 1}, ${best.r.n} px (${best.r.n8} by more than 8, at most ${best.r.worst} levels; ${fmtBox(best.r.box)}), outside main's own box ${out}${holds ? (aStray ? "  (held: stray pixels)" : inSet ? "  (held: within main's own over the set)" : "") : "  OUTSIDE"}`,
     );
   }
   // (The last stretch: its numbers, not held.)
@@ -177,7 +210,7 @@ for (const f of shared) {
   );
 }
 console.log(
-  `\n${judged} points held to main's own spread, ${failed} where a branch take is outside it${stray ? `; ${strays} takes held as stray pixels (at most ${stray} px in all)` : ""}${beyond ? `; ${beyond} points of the last stretch (p over ${last}) not held, ${beyondOut} of them outside (numbers)` : ""}`,
+  `\n${judged} points held to main's own spread, ${failed} where a branch take is outside it${stray ? `; ${strays} takes held as stray pixels (at most ${stray} px in all)` : ""}${setNoise ? `; ${bySet} takes held within main's own largest difference over the set (${setSpread.n} px, ${setSpread.worst} levels)` : ""}${beyond ? `; ${beyond} points of the last stretch (p over ${last}) not held, ${beyondOut} of them outside (numbers)` : ""}`,
 );
 // (Nothing held is not "every point holds".)
 process.exit(failed ? 1 : judged ? 0 : 2);

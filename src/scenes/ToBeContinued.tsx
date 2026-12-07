@@ -19,7 +19,7 @@ export const continuedContent = {
   title: "To be continued",
   /** Two sentences, a line each. */
   next: [
-    "The Victory’s broadside has gone through the Bucentaure’s stern.",
+    "The Victory's broadside has gone through the Bucentaure's stern.",
     "Next comes the Redoutable, with marksmen in her tops.",
   ],
 } as const;

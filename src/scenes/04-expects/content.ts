@@ -37,10 +37,15 @@
  *   reported speech (W8, Q17); the bow under the Bucentaure's stern, the
  *   Redoutable closing up astern of her (P27, P20).
  * - `broadside` (beat 7; the owner's words of 6 December 2026, session
- *   98): the pass close under the stern (7.1), the forecastle's carronade
- *   into the cabin windows first (7.2), then her guns as each comes to
- *   bear, some fifty in barely two minutes (7.3), the smoke over both
- *   ships (7.9) (docs/history-notes.md, "Beat 7: the first broadside").
+ *   98, shortened by him on 7 December 2026, session 100, to stand in four
+ *   lines): the pass close under the stern (7.1), the forecastle's
+ *   carronade into the cabin windows first (7.2), then her guns one after
+ *   another, some fifty in barely two minutes (7.3) (docs/history-notes.md,
+ *   "Beat 7: the first broadside"). The smoke over both ships (7.9) is
+ *   left to the picture.
+ *
+ * Apostrophes are straight ('), as in scenes 1 to 3 (the owner's answer 3
+ * of session 100); quotation marks are typographic (“ ”).
  */
 export const expectsContent = {
   chapter: "IV. England expects",
@@ -64,7 +69,7 @@ export const expectsContent = {
     stern:
       "Hardy warns that they cannot break through without running on board one of the enemy; Nelson tells him to take his choice. Five to one: her bow swings under the stern of the Bucentaure, Villeneuve's flagship, as the Redoutable presses up to close the gap.",
     broadside:
-      "The Victory passes so close under the Bucentaure’s stern that her yards cross above the French flagship’s poop. First the carronade on her forecastle fires into the cabin windows; then her guns, one after another as each comes to bear: some fifty in barely two minutes. The smoke closes over both ships.",
+      "The Victory passes so close under the Bucentaure's stern that her yards cross above the French flagship's poop. Her forecastle carronade fires first, into the cabin windows; then her guns, one after another: some fifty in barely two minutes.",
   },
 } as const;
 

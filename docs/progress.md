@@ -11,6 +11,8 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 - [x] 2. The record hook (`Scene04Expects.tsx`): the frame calls the director's draw directly; a record swaps the timed draw in and out (`d1bfc74c`).
 - [x] 3. **Rough, not counted** (`expects-measure.mjs pass`, 1280x720 at 1.5, the build `KBHpNM3IGUtsklfa5oc2x` of `7453f4cb`'s source, twice): **0 late frames and 0 long tasks in all eight ways**; GPU p95 9.4 to 9.7 ms, the scene's CPU p95 1.3 to 1.4 ms. Before (session 100's build): 16 to 19 late frames and 3 to 5 long tasks in the forward way at 300 px/s alone, the longest 227 to 243 ms.
 - [x] 4. Types 0 errors; Biome clean (the two old infos); unit tests 178 of 178; the stills command 3 of 3 (scene 4's six as committed to the byte; scene 2's and 3's rewritten files restored); shared code not touched, so the label engine's comparison was not due. e2e `road` alone before the night: see below.
+- [x] e2e `road` alone (`node node_modules/@playwright/test/cli.js test --project=road`, the build of `7453f4cb`'s source): **26 of 26** (8.9 min).
+- [x] A rough `rest` (`decisions.md`, "A rough `rest` before the night"): every place met but **23.5: GPU p95 11.75 to 12.84 ms, over 11** (beat 7's bank, the frames that make the Victory's map; by the owner's answer 2 of session 100 not touched now; if the night fails on it, the map over two frames by day). The night is likely to fail `rest` there and merge nothing; it is run by his order all the same.
 - [ ] 5. The night's chain: see below.
 - [ ] 6. The merge, or the failing step.
 - [ ] 7. This file's results, the report.

@@ -1,0 +1,53 @@
+A5's night: scene 4's captions as the browser breaks them (scripts/dev/expects-check.mjs fit: each at most four lines, none below the card's field of four lines, none beyond its right edge; the card within the frame); on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 1280x720@1.5, fit: exit 0, 0 min 10 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1280x720 at 1.5
+expects: 4 lines, 1.5 px of the field left under the last
+confides: 4 lines, 1.5 px of the field left under the last
+firstGun: 4 lines, 1.5 px of the field left under the last
+sovereign: 4 lines, 1.5 px of the field left under the last
+underFire: 4 lines, 1.5 px of the field left under the last
+rigging: 4 lines, 1.5 px of the field left under the last
+quarterdeck: 4 lines, 1.5 px of the field left under the last
+stern: 4 lines, 1.5 px of the field left under the last
+broadside: 4 lines, 1.5 px of the field left under the last
+the card at 59,550 to 635,675 in 1280x720: within the frame
+
+--- 1920x1080@1, fit: exit 0, 0 min 9 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1920x1080 at 1
+expects: 4 lines, 2.9 px of the field left under the last
+confides: 4 lines, 2.9 px of the field left under the last
+firstGun: 4 lines, 2.9 px of the field left under the last
+sovereign: 4 lines, 2.9 px of the field left under the last
+underFire: 4 lines, 2.9 px of the field left under the last
+rigging: 4 lines, 2.9 px of the field left under the last
+quarterdeck: 4 lines, 2.9 px of the field left under the last
+stern: 4 lines, 2.9 px of the field left under the last
+broadside: 4 lines, 2.9 px of the field left under the last
+the card at 88,826 to 952,1013 in 1920x1080: within the frame
+
+--- 2560x1440@1, fit: exit 0, 0 min 9 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 2560x1440 at 1
+expects: 4 lines, 2.2 px of the field left under the last
+confides: 4 lines, 2.2 px of the field left under the last
+firstGun: 4 lines, 2.2 px of the field left under the last
+sovereign: 4 lines, 2.2 px of the field left under the last
+underFire: 4 lines, 2.2 px of the field left under the last
+rigging: 4 lines, 2.2 px of the field left under the last
+quarterdeck: 4 lines, 2.2 px of the field left under the last
+stern: 4 lines, 2.2 px of the field left under the last
+broadside: 4 lines, 2.2 px of the field left under the last
+the card at 118,1151 to 1270,1351 in 2560x1440: within the frame
+
+--- 3440x1440@1, fit: exit 0, 0 min 9 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 3440x1440 at 1
+expects: 4 lines, 2.2 px of the field left under the last
+confides: 4 lines, 2.2 px of the field left under the last
+firstGun: 4 lines, 2.2 px of the field left under the last
+sovereign: 4 lines, 2.2 px of the field left under the last
+underFire: 4 lines, 2.2 px of the field left under the last
+rigging: 4 lines, 2.2 px of the field left under the last
+quarterdeck: 4 lines, 2.2 px of the field left under the last
+stern: 4 lines, 2.2 px of the field left under the last
+broadside: 4 lines, 2.2 px of the field left under the last
+the card at 158,1151 to 1310,1351 in 3440x1440: within the frame

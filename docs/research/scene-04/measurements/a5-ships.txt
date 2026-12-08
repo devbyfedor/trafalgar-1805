@@ -1,0 +1,15 @@
+A5's night: no ship on another in scene 4 (tests/unit/expects-scene.test.ts, node --test, on the branch at cb5224f6983c458602fe6d975806267da235bb2a): every two hulls apart through the scene, by the stage's own placing in the world, second by second through the broadside's pass; no size of the frame changes it, so it holds at the four sizes; exit 0, 0 min 1 s.
+
+--- its lines
+✔ the clock runs from 11.40 to 12.57.30 and never back (1.7939ms)
+  ✔ the clock slows for the fire's moments at A2's own minutes, under their captions (0.7668ms)
+  ✔ the captions come one at a time, inside the scene and the card (0.1548ms)
+  ✔ the date line's hour: 11.40 a.m., noon, 12.55 p.m. (0.1269ms)
+  ✔ no ship on another: every two hulls apart at every quarter minute, and every second of the pass (223.5955ms)
+  ✔ the camera stands at the chart's own view through the join, outside every ship after (115.724ms)
+  ✔ the camera has no step: its eye, line of sight and lens run on smoothly (34.9285ms)
+  ✔ no ship jumps: every ship's place and head run on smoothly, minute by minute (192.1051ms)
+  ✔ her signals: the plan gives the hoists A2 gave, minute by minute (8.3897ms)
+  ✔ no hoist jumps: each runs up from the rail and back down, a flag at a time (103.6616ms)
+  ✔ her signals by the scroll: each run long enough for the eye, no masthead bare between two signals, the plan's minutes kept (50.0699ms)
+✔ scene 4 on the site (732.55ms)

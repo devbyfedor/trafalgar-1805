@@ -6,7 +6,7 @@ import type { ScreenText } from "@/components/chart/lettering/Lettering";
 import { type InterludeView, roadHeads } from "../02-road/director";
 import { BRITISH, COMBINED } from "../02-road/fleets";
 import type { RoadStage } from "../02-road/stage";
-import { FLEETS_LENGTH, type FleetsTakeover } from "../handoff";
+import { FLEETS_STORY, type FleetsTakeover } from "../handoff";
 import { COLOUR, FLEETS_BEATS, fleetsClock, PLAN_INK } from "./beats";
 import { fleetsFlight } from "./camera";
 import {
@@ -561,11 +561,7 @@ export class FleetsDirector implements FleetsTakeover {
           list.push(way);
         }
       // (The flight's own pose there, without the glide in.)
-      this.rig.evaluate(
-        middle / FLEETS_LENGTH,
-        close.restEye,
-        this.aheadTarget,
-      );
+      this.rig.evaluate(middle / FLEETS_STORY, close.restEye, this.aheadTarget);
     }
   }
 
@@ -575,7 +571,7 @@ export class FleetsDirector implements FleetsTakeover {
    * the eye and the target, world km; returns the lens, degrees.
    */
   viewAt(screens: number, eye: Vector3, target: Vector3): number {
-    let fov = this.rig.evaluate(screens / FLEETS_LENGTH, eye, target);
+    let fov = this.rig.evaluate(screens / FLEETS_STORY, eye, target);
     for (let k = 0; k < this.closes.length; k++) {
       const c = this.closes[k];
       const e = closeShare(c.spec, screens);
@@ -1292,9 +1288,14 @@ export class FleetsDirector implements FleetsTakeover {
     if (p >= this.approach && this.made === "none") void this.make(true);
   }
 
-  /** Scene 3's frame at a screen of its scroll. */
-  draw(screens: number, time: number): void {
+  /**
+   * Scene 3's frame at a screen of its scroll. Past its story, through
+   * scene 4's join (handoff.ts, EXPECTS_JOIN), the frame is its last,
+   * held: the chart stands there until scene 4's painting covers it.
+   */
+  draw(at: number, time: number): void {
     if (this.disposed) return;
+    const screens = Math.min(at, FLEETS_STORY);
     this.head();
     this.frameNo++;
     this.screens = screens;
@@ -1518,7 +1519,7 @@ export class FleetsDirector implements FleetsTakeover {
       const back = k > PLAN_POINTS;
       if (busy && k > PLAN_FULL) break;
       const s = this.screens + (back ? -this.dir : this.dir * k) * PLAN_STEP;
-      if (s <= FLEETS_BEATS.join[1] || s > FLEETS_LENGTH) continue;
+      if (s <= FLEETS_BEATS.join[1] || s > FLEETS_STORY) continue;
       const clock = fleetsClock(s);
       const places = this.aheadPlaces;
       this.moves.at(clock, places);

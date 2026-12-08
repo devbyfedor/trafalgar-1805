@@ -53,6 +53,31 @@ const STAGES = [
   },
 ];
 
+// E2E_ALONE=<project,...> (the night's chain, scripts/dev/expects-night.mjs;
+// the owner's order of 7 December 2026): each named project taken out of its
+// step and run right after it, alone, with nothing beside it (scene 4's
+// `road` failed by timeouts beside the other projects and passed alone, in
+// sessions 98 and 99). Unset, the steps are as above.
+const ALONE = (process.env.E2E_ALONE ?? "").split(",").filter(Boolean);
+if (ALONE.length)
+  for (const stage of STAGES)
+    stage.steps = stage.steps.flatMap((step) => {
+      const mine = ALONE.filter((p) => step.args.includes(`--project=${p}`));
+      if (!mine.length) return [step];
+      const rest = step.args.filter(
+        (a) => !mine.some((p) => a === `--project=${p}`),
+      );
+      return [
+        ...(rest.some((a) => a.startsWith("--project="))
+          ? [{ ...step, args: rest }]
+          : []),
+        ...mine.map((p) => ({
+          name: `${step.name}-${p}-alone`,
+          args: [`--project=${p}`],
+        })),
+      ];
+    });
+
 const results = [];
 for (const stage of STAGES) {
   const label = `npm ${stage.build.join(" ")}`;

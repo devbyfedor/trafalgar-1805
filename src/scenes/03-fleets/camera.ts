@@ -7,7 +7,7 @@ import {
   worldY,
 } from "@/components/chart/geo/mercator";
 import { ROAD_FLIGHT } from "../02-road/camera";
-import { FLEETS_LENGTH } from "../handoff";
+import { FLEETS_STORY } from "../handoff";
 import { FLEETS_BEATS, fleetsClock, REVIEW } from "./beats";
 import { CLOSE_UPS, type CloseUp } from "./closeups";
 import type { Movements } from "./movements";
@@ -351,13 +351,13 @@ const SHOTS: readonly Shot[] = [
   },
 ];
 
-/** The flight's keys by the scroll (`p` is the screen over FLEETS_LENGTH). */
+/** The flight's keys by the scroll (`p` is the screen over FLEETS_STORY). */
 export function fleetsFlight(moves: Movements): CameraKey[] {
   const last = ROAD_FLIGHT[ROAD_FLIGHT.length - 1];
   const keys: CameraKey[] = [
     { p: 0, eye: last.eye, target: last.target },
     {
-      p: FLEETS_BEATS.join[1] / FLEETS_LENGTH,
+      p: FLEETS_BEATS.join[1] / FLEETS_STORY,
       eye: last.eye,
       target: last.target,
     },
@@ -387,7 +387,7 @@ export function fleetsFlight(moves: Movements): CameraKey[] {
         latOfWorldY(worldY(lat) + Math.cos(a) * d),
         d * Math.tan((shot.pitch * Math.PI) / 180),
       ];
-      keys.push({ p: shot.s / FLEETS_LENGTH, eye, target: [lon, lat, 0] });
+      keys.push({ p: shot.s / FLEETS_STORY, eye, target: [lon, lat, 0] });
       continue;
     }
     const a = (shot.from * Math.PI) / 180;
@@ -397,7 +397,7 @@ export function fleetsFlight(moves: Movements): CameraKey[] {
       shot.up,
     ];
     const target = aim(eye, shot.look, shot.pitch, shot.reach ?? 3);
-    keys.push({ p: shot.s / FLEETS_LENGTH, eye, target });
+    keys.push({ p: shot.s / FLEETS_STORY, eye, target });
   }
   return keys;
 }

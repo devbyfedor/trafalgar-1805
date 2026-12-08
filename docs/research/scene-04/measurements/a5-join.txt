@@ -1,0 +1,38 @@
+A5's night: the join of scenes 3 and 4 by the page's frames (scripts/dev/expects-check.mjs join: scene 3's last frame at rest against scene 4's first frames a whole device pixel, two, twenty and forty CSS px of scroll on, and back: 0 pixels of the page differ); on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 1280x720@1.5, join: exit 0, 0 min 40 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1280x720 at 1.5
+scene 3's last frame at scroll 40608.0: scene 3's screens 18, scene 4's 0.0000, its canvas 0
+scene 4 at +2 px (its screens 0.0028, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +4 px (its screens 0.0056, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +20 px (its screens 0.0278, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +40 px (its screens 0.0556, canvas 0): 0 pixels differ (most 0 levels)
+back at scene 3's last frame: 0 pixels differ
+(half a device pixel off, +1 and +3 CSS px: 0 pixels differ between them; against the whole-pixel frame 42763, most 151 levels: the sticky marker's phase, not the join)
+
+--- 1920x1080@1, join: exit 0, 0 min 32 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1920x1080 at 1
+scene 3's last frame at scroll 60912.0: scene 3's screens 18, scene 4's 0.0000, its canvas 0
+scene 4 at +1 px (its screens 0.0009, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +2 px (its screens 0.0019, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +20 px (its screens 0.0185, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +40 px (its screens 0.0370, canvas 0): 0 pixels differ (most 0 levels)
+back at scene 3's last frame: 0 pixels differ
+
+--- 2560x1440@1, join: exit 0, 0 min 34 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 2560x1440 at 1
+scene 3's last frame at scroll 81216.0: scene 3's screens 18, scene 4's 0.0000, its canvas 0
+scene 4 at +1 px (its screens 0.0007, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +2 px (its screens 0.0014, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +20 px (its screens 0.0139, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +40 px (its screens 0.0278, canvas 0): 0 pixels differ (most 0 levels)
+back at scene 3's last frame: 0 pixels differ
+
+--- 3440x1440@1, join: exit 0, 0 min 36 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 3440x1440 at 1
+scene 3's last frame at scroll 81216.0: scene 3's screens 18, scene 4's 0.0000, its canvas 0
+scene 4 at +1 px (its screens 0.0007, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +2 px (its screens 0.0014, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +20 px (its screens 0.0139, canvas 0): 0 pixels differ (most 0 levels)
+scene 4 at +40 px (its screens 0.0278, canvas 0): 0 pixels differ (most 0 levels)
+back at scene 3's last frame: 0 pixels differ

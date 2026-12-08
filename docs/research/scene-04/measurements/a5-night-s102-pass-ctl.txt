@@ -1,0 +1,4 @@
+A5's night: scripts/dev/expects-night.mjs --branch=scene4-stage-a --only=pass --sizes=1280x720@1.5 --tag=s102-pass-ctl; from 14:23:49 to 14:27:20, 3 min 31 s; exit 3 (the gate: the machine not quiet; nothing measured after it).
+The branch scene4-stage-a at 8a201bf423aa6bab36b3ebb8cba2efa59713f3c1; the chain's log in .claude/night/a5-out-s102-pass-ctl/night.log.
+
+control-main 1280x720@1.5: NOT MET (the machine NOT quiet)

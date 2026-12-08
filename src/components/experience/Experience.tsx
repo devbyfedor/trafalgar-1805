@@ -53,7 +53,7 @@ export function Experience() {
         </div>
         <Fallback />
       </main>
-      <DebugOverlay progress={["dawn", "road", "fleets"]} />
+      <DebugOverlay progress={["dawn", "road", "fleets", "expects"]} />
     </SmoothScroll>
   );
 }

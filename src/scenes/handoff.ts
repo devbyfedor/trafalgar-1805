@@ -29,8 +29,27 @@ export const HANDOFF_LENGTH = 2.5;
  * the join is the same from either side.
  */
 
-/** Scene 3's scroll, viewport heights (scenes/03-fleets/beats.ts has its beats). */
-export const FLEETS_LENGTH = 18;
+/** Scene 3's own scroll, viewport heights (scenes/03-fleets/beats.ts has its beats). */
+export const FLEETS_STORY = 18;
+
+/**
+ * Scene 4's join (docs/decisions.md, "Scene 4, stage A: A3 part 1", "The
+ * join"): screens of scene 2's pin past scene 3's story, through which the
+ * chart stands held at scene 3's last frame (scene 3's director draws it
+ * so, `director.ts`, `draw`) and scene 4's stage, stuck over it, takes
+ * over: first nothing of its own (the frame is scene 3's last, to the
+ * pixel), then its chapter marker, then its painting coming in over the
+ * chart from the chart's own view ("the chart comes alive"). By the
+ * stretch's end the painting covers the chart wholly, and the pin lets the
+ * chart go under it.
+ */
+export const EXPECTS_JOIN = 1.6;
+
+/**
+ * Scene 2's pin's tail, viewport heights: scene 3's screens, then scene
+ * 4's join. (The name is scene 2's, which reads it for its tail.)
+ */
+export const FLEETS_LENGTH = FLEETS_STORY + EXPECTS_JOIN;
 
 /**
  * The join: scene 3's first screens, through which the frame is scene 2's
@@ -38,6 +57,13 @@ export const FLEETS_LENGTH = 18;
  * draws and leaves it at its end; scene 3's director draws only past them.
  */
 export const FLEETS_JOIN = 0.6;
+
+/** Scene 3's elements that scene 4 takes over during its join. */
+export const FLEETS_HANDOFF = {
+  section: "[data-scene=fleets]",
+  /** Its chapter marker's box (with its scrim); scene 4 fades it as scene 3 fades scene 2's. */
+  chapter: "[data-el=chapter-box]",
+} as const;
 
 /** Scene 2's elements that scene 3 takes over during the handoff. */
 export const ROAD_HANDOFF = {

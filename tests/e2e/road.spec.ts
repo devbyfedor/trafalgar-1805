@@ -207,14 +207,24 @@ test.describe("scene 2", () => {
 
     // A viewport height and a bit past the pin's end: past scene 2's p 1
     // (where the page's own map puts it, its interludes counted) and the
-    // pin's tail, where it holds scene 2's stage for scene 3 (handoff.ts;
-    // stage A's review, 2.2): scene 2 scrolls away and the closing card
-    // comes up.
+    // pin's tail, where it holds scene 2's stage for scene 3 and scene 4's
+    // join (handoff.ts; stage A's review, 2.2): scene 2 scrolls away under
+    // scene 4's stage; the closing card comes up after scene 4, at the
+    // page's end (scene 4, A3 part 1).
     const vh = page.viewportSize()?.height ?? 720;
     const { tail } = await roadPin(page);
     await scrollToY(page, (await roadScrollFor(page, 1)) + (tail + 1.2) * vh);
     await settleFrames(page, 4);
     expect((await road.boundingBox())?.y ?? 0).toBeLessThan(-10);
+    await expect(page.locator("#expects")).toBeInViewport();
+    await expect(next).not.toBeInViewport();
+    await scrollToY(
+      page,
+      await page.evaluate(
+        () => document.documentElement.scrollHeight - window.innerHeight,
+      ),
+    );
+    await settleFrames(page, 4);
     await expect(next).toBeInViewport();
     // At the page's end the card is whole: every letter of its title and
     // both its lines drawn in (ToBeContinued.tsx, scrubbed by the scroll).

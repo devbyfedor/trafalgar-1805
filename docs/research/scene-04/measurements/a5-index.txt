@@ -1,0 +1,250 @@
+A5's night: before publication: scene 3's index of the ships, timed (scripts/dev/card-measure.mjs MODE=index, as b5-night.mjs: its leaf opened by a click on the running head at screens 10.8, 14.2 and 12.6 and closed by Close, by Escape and by a click on the sea; the flights from the index to the Neptuno, the Africa and the Mont-Blanc and back; no late frame over 25 ms and no long task; with the leaf open and at rest the chart's GPU p95 at most 11 ms and CPU p95 at most 5, the page's main thread p95 under 8 ms, the best of three sweeps); numbers at 2560x1440 and 3440x1440; on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 1280x720@1.5, index: exit 0, 1 min 45 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1280x720 at 1.5, quality 0; the conditions fail the run; headless Chromium: a late frame is a frame over 25 ms after the last by the page's own clock; a long task is the browser's (over 50 ms)
+
+index: the index of the ships opened by a click on its running head and closed in turn by "Close", by Escape and by a click on the open sea: its leaf in, a second open, its leaf out and the scroll let go
+  screen, closed by: stretch | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  the index at 10.8, closed by Close:
+    whole                             2.39 s |   143 | 16.70 16.90  17.00   0 | 2.40 3.50   4.50 | 3.97 5.54   9.46 | 0 0.00 | 0.00
+    its leaf in                       0.28 s |    17 | 16.70 16.80  16.80   0 | 2.90 4.40   4.40 | 4.76 9.46   9.46 | 0 0.00 | 0.00
+    open                              1.03 s |    61 | 16.70 16.90  16.90   0 | 2.30 3.40   4.00 | 3.89 4.75   5.93 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.46 s |    28 | 16.60 16.90  17.00   0 | 2.70 3.60   4.50 | 4.27 5.74   5.95 | 0 0.00 | 0.00
+  the index at 14.2, closed by Escape:
+    whole                             2.30 s |   138 | 16.70 16.90  17.00   0 | 3.00 3.60   5.00 | 4.29 5.51   6.14 | 0 0.00 | 0.00
+    its leaf in                       0.27 s |    16 | 16.70 16.90  16.90   0 | 3.20 4.10   4.10 | 5.32 6.14   6.14 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.90  17.00   0 | 3.00 3.60   3.90 | 4.16 5.04   5.47 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.40 s |    24 | 16.70 16.80  16.80   0 | 3.00 3.60   5.00 | 4.62 5.57   5.86 | 0 0.00 | 0.00
+  the index at 12.6, closed by a click on the sea:
+    whole                             2.35 s |   141 | 16.70 16.90  16.90   0 | 2.70 3.30   4.40 | 5.22 6.70   7.42 | 0 0.00 | 0.00
+    its leaf in                       0.27 s |    16 | 16.70 16.90  16.90   0 | 3.20 4.20   4.20 | 6.38 7.42   7.42 | 0 0.00 | 0.00
+    open                              1.04 s |    62 | 16.70 16.80  16.90   0 | 2.60 3.00   3.30 | 5.11 5.85   6.02 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.42 s |    25 | 16.70 16.80  16.90   0 | 2.80 3.80   4.40 | 5.56 6.76   6.88 | 0 0.00 | 0.00
+
+index, the flight: a click on the running head, its leaf, a click on a name of a ship the passes never show, the index out and the glide to her, her leaf, a second open, Escape, the glide back
+  flight: stretch | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  10.8:neptuno, from the index: the glide to her 1.400 s, back 1.400 s; the caption, the date line and the chapter marker whole 1.16 s after the close
+    whole                             5.55 s |   333 | 16.70 16.90  17.00   0 | 2.60 3.70   9.30 | 4.46 5.94  11.62 | 0 0.00 | 0.00
+    the index's leaf in               0.26 s |    16 | 16.60 16.80  16.80   0 | 3.40 4.30   4.30 | 5.29 6.25   6.25 | 0 0.00 | 0.00
+    the index out, the glide to her   1.43 s |    86 | 16.70 16.90  17.00   0 | 2.20 3.10   5.80 | 4.88 6.42   8.31 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 16.90  16.90   0 | 3.00 3.70   5.10 | 4.30 5.11   5.21 | 0 0.00 | 0.00
+    open                              1.03 s |    61 | 16.70 16.90  17.00   0 | 2.70 3.20   3.50 | 4.04 4.64   5.27 | 0 0.00 | 0.00
+    the glide back                    1.42 s |    86 | 16.70 16.80  17.00   0 | 2.50 3.90   9.30 | 4.71 5.94  11.62 | 0 0.00 | 0.00
+  14.2:africa, from the index: the glide to her 1.400 s, back 1.400 s; the caption, the date line and the chapter marker whole 1.16 s after the close
+    whole                             5.57 s |   334 | 16.70 16.90  17.30   0 | 2.40 3.70  18.90 | 4.35 6.11   8.42 | 0 0.00 | 0.00
+    the index's leaf in               0.28 s |    17 | 16.70 17.10  17.10   0 | 3.60 5.10   5.10 | 5.33 6.79   6.79 | 0 0.00 | 0.00
+    the index out, the glide to her   1.43 s |    86 | 16.70 16.80  17.00   0 | 2.10 3.00   5.30 | 4.48 6.37   7.95 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 17.00  17.00   0 | 2.50 3.20   3.40 | 4.37 6.54   7.27 | 0 0.00 | 0.00
+    open                              1.03 s |    61 | 16.70 16.90  17.30   0 | 2.20 3.10   5.90 | 4.01 5.98   6.13 | 0 0.00 | 0.00
+    the glide back                    1.42 s |    86 | 16.70 16.90  17.00   0 | 2.60 3.90  18.90 | 4.41 6.21   8.42 | 0 0.00 | 0.00
+  15.7:mont-blanc, from the index: the glide to her 1.054 s, back 1.054 s; the caption, the date line and the chapter marker whole 0.88 s after the close
+    whole                             4.85 s |   291 | 16.70 16.90  17.20   0 | 2.30 3.70   7.30 | 5.11 7.47  11.76 | 0 0.00 | 0.00
+    the index's leaf in               0.27 s |    16 | 16.70 16.80  16.80   0 | 3.10 7.30   7.30 | 6.32 6.97   6.97 | 0 0.00 | 0.00
+    the index out, the glide to her   1.07 s |    65 | 16.70 16.80  16.90   0 | 2.20 5.80   6.80 | 5.34 7.79   9.65 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.60 17.20  17.20   0 | 2.30 4.80   4.80 | 4.44 7.29   8.69 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.80  17.20   0 | 2.20 2.80   3.50 | 3.98 5.34   5.67 | 0 0.00 | 0.00
+    the glide back                    1.08 s |    65 | 16.70 16.90  16.90   0 | 2.40 3.60   4.20 | 5.34 8.48  11.76 | 0 0.00 | 0.00
+
+index, the budget: the index's leaf open and at rest; the page's own frames, 3 sweeps of 90 (the best sweep's main thread p95 under 8 ms and its intervals' p95 under 20; no late frame and no long task in any sweep); the chart's own frames (__fleets.bench, 60 after 6: GPU p95 at most 11 ms, CPU p95 at most 5)
+  screen: sweep | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  the index open at 10.8     1 |    95 | 16.70 16.90  17.00   0 | 2.80 3.60   4.10 | 4.22 5.66   5.97 | 0 0.00 | 0.00
+  the index open at 10.8     2 |    94 | 16.70 16.80  17.10   0 | 2.70 3.80   4.40 | 4.14 5.71   7.25 | 0 0.00 | 0.00
+  the index open at 10.8     3 |    95 | 16.60 16.90  17.30   0 | 2.70 3.50   4.20 | 4.12 5.29   6.51 | 0 0.00 | 0.00
+  the index open at 10.8       the chart's own frames: GPU med 3.09 p95 3.57 max 3.85 | CPU med 2.30 p95 3.10 max 3.20; the best sweep: main p95 3.50 ms, intervals p95 16.90; the leaf still open through the bench: true
+  the index open at 14.2     1 |    94 | 16.70 16.90  17.20   0 | 2.80 3.60   4.20 | 5.67 7.15   8.60 | 0 0.00 | 0.00
+  the index open at 14.2     2 |    95 | 16.70 16.90  17.10   0 | 2.80 3.80   5.40 | 5.27 7.40   8.79 | 0 0.00 | 0.00
+  the index open at 14.2     3 |    90 | 16.70 16.90  17.10   0 | 2.70 3.70   4.20 | 5.13 7.18   7.86 | 0 0.00 | 0.00
+  the index open at 14.2       the chart's own frames: GPU med 3.15 p95 3.78 max 3.96 | CPU med 2.40 p95 3.00 max 3.20; the best sweep: main p95 3.60 ms, intervals p95 16.90; the leaf still open through the bench: true
+  the index open at 12.6     1 |    95 | 16.70 16.90  17.00   0 | 2.50 3.20   3.50 | 5.17 6.95   7.18 | 0 0.00 | 0.00
+  the index open at 12.6     2 |    94 | 16.70 16.90  17.10   0 | 2.50 3.40   4.00 | 5.19 6.94   7.56 | 0 0.00 | 0.00
+  the index open at 12.6     3 |    94 | 16.70 16.80  16.90   0 | 2.60 3.30   4.10 | 5.25 6.88   7.42 | 0 0.00 | 0.00
+  the index open at 12.6       the chart's own frames: GPU med 3.94 p95 4.31 max 4.59 | CPU med 2.10 p95 2.50 max 3.00; the best sweep: main p95 3.20 ms, intervals p95 16.90; the leaf still open through the bench: true
+
+card-measure 1280x720@1.5: every condition met
+
+--- 1920x1080@1, index: exit 1, 1 min 45 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 1920x1080 at 1, quality 0; the conditions fail the run; headless Chromium: a late frame is a frame over 25 ms after the last by the page's own clock; a long task is the browser's (over 50 ms)
+
+index: the index of the ships opened by a click on its running head and closed in turn by "Close", by Escape and by a click on the open sea: its leaf in, a second open, its leaf out and the scroll let go
+  screen, closed by: stretch | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  the index at 10.8, closed by Close:
+    whole                             2.38 s |   142 | 16.70 16.80  17.00   0 | 3.30 4.40   4.70 | 4.28 5.23  11.05 | 0 0.00 | 0.00
+    its leaf in                       0.28 s |    17 | 16.70 16.80  16.80   0 | 3.30 4.70   4.70 | 4.82 11.05  11.05 | 0 0.00 | 0.00
+    open                              1.02 s |    62 | 16.70 16.80  16.90   0 | 3.10 4.10   4.70 | 4.16 4.80   5.03 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.45 s |    27 | 16.70 16.80  16.90   0 | 3.60 4.40   4.40 | 4.45 5.60   5.91 | 0 0.00 | 0.00
+  the index at 14.2, closed by Escape:
+    whole                             2.31 s |   139 | 16.70 16.90  17.10   0 | 3.10 4.30   5.30 | 4.26 5.17   5.86 | 0 0.00 | 0.00
+    its leaf in                       0.27 s |    16 | 16.70 16.90  16.90   0 | 3.60 5.00   5.00 | 5.04 5.86   5.86 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.80  17.00   0 | 3.00 4.00   4.30 | 4.11 4.69   5.36 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.41 s |    25 | 16.60 16.80  16.90   0 | 3.00 4.80   5.30 | 4.36 5.00   5.00 | 0 0.00 | 0.00
+  the index at 12.6, closed by a click on the sea:
+    whole                             2.32 s |   139 | 16.70 16.90  17.00   0 | 3.00 4.20   4.90 | 5.23 6.30   8.45 | 0 0.00 | 0.00
+    its leaf in                       0.27 s |    16 | 16.70 16.90  16.90   0 | 3.10 4.50   4.50 | 6.16 8.45   8.45 | 0 0.00 | 0.00
+    open                              1.02 s |    62 | 16.70 16.90  17.00   0 | 3.00 4.10   4.70 | 5.18 5.87   6.32 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.41 s |    24 | 16.70 16.80  17.00   0 | 3.10 4.70   4.90 | 5.46 6.50   6.53 | 0 0.00 | 0.00
+
+index, the flight: a click on the running head, its leaf, a click on a name of a ship the passes never show, the index out and the glide to her, her leaf, a second open, Escape, the glide back
+  flight: stretch | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  10.8:neptuno, from the index: the glide to her 1.400 s, back 1.400 s; the caption, the date line and the chapter marker whole 1.17 s after the close
+    whole                             5.57 s |   334 | 16.70 16.90  17.00   0 | 2.70 4.50   8.40 | 4.54 6.13  12.58 | 0 0.00 | 0.00
+    the index's leaf in               0.26 s |    16 | 16.70 16.80  16.80   0 | 2.90 4.30   4.30 | 4.70 6.09   6.09 | 0 0.00 | 0.00
+    the index out, the glide to her   1.44 s |    86 | 16.70 16.90  16.90   0 | 2.90 5.00   5.90 | 5.23 6.88  12.58 | 0 0.00 | 0.00
+    her leaf in                       0.46 s |    28 | 16.70 16.80  16.80   0 | 2.90 4.70   4.80 | 4.27 5.19   5.79 | 0 0.00 | 0.00
+    open                              1.04 s |    62 | 16.70 16.80  17.00   0 | 2.50 3.40   3.60 | 4.05 4.73   5.20 | 0 0.00 | 0.00
+    the glide back                    1.42 s |    85 | 16.70 16.90  16.90   0 | 2.80 4.70   8.40 | 4.96 6.49  10.33 | 0 0.00 | 0.00
+  14.2:africa, from the index: the glide to her 1.400 s, back 1.400 s; the caption, the date line and the chapter marker whole 1.17 s after the close
+    whole                             5.55 s |   332 | 16.70 16.80  33.50   1 | 2.50 3.70  19.60 | 4.17 5.46  13.02 | 0 0.00 | 0.00
+    the index's leaf in               0.27 s |    16 | 16.70 16.80  16.80   0 | 3.20 5.20   5.20 | 4.88 7.72   7.72 | 0 0.00 | 0.00
+    the index out, the glide to her   1.42 s |    85 | 16.70 16.80  33.50   1 | 2.30 3.90   5.80 | 4.26 6.17   7.71 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 16.90  16.90   0 | 2.60 3.30   4.00 | 4.24 4.76   4.87 | 0 0.00 | 0.00
+    open                              1.03 s |    61 | 16.70 16.80  16.90   0 | 2.30 3.00   5.30 | 3.83 4.26   4.48 | 0 0.00 | 0.00
+    the glide back                    1.44 s |    87 | 16.70 16.80  16.90   0 | 2.50 3.40  19.60 | 4.27 5.40  13.02 | 0 0.00 | 0.00
+    NOT MET: 14.2:africa (from the index): 1 late frames (33.5 ms at 959 ms)
+  15.7:mont-blanc, from the index: the glide to her 1.054 s, back 1.054 s; the caption, the date line and the chapter marker whole 0.89 s after the close
+    whole                             4.87 s |   292 | 16.70 16.80  17.10   0 | 2.50 3.70   6.10 | 4.80 6.74  13.52 | 0 0.00 | 0.00
+    the index's leaf in               0.27 s |    16 | 16.70 16.70  16.70   0 | 2.90 6.10   6.10 | 5.74 6.78   6.78 | 0 0.00 | 0.00
+    the index out, the glide to her   1.08 s |    65 | 16.70 16.90  17.10   0 | 2.40 5.10   6.10 | 4.92 7.44   8.49 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 16.80  16.80   0 | 2.50 3.50   3.70 | 4.10 4.69   5.32 | 0 0.00 | 0.00
+    open                              1.03 s |    62 | 16.70 16.80  17.00   0 | 2.40 2.90   3.20 | 3.92 4.50   5.85 | 0 0.00 | 0.00
+    the glide back                    1.08 s |    65 | 16.70 16.80  16.90   0 | 2.50 3.20   3.30 | 5.05 6.84  13.52 | 0 0.00 | 0.00
+
+index, the budget: the index's leaf open and at rest; the page's own frames, 3 sweeps of 90 (the best sweep's main thread p95 under 8 ms and its intervals' p95 under 20; no late frame and no long task in any sweep); the chart's own frames (__fleets.bench, 60 after 6: GPU p95 at most 11 ms, CPU p95 at most 5)
+  screen: sweep | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  the index open at 10.8     1 |    94 | 16.70 16.90  17.00   0 | 2.80 3.50   3.60 | 4.06 4.73   5.11 | 0 0.00 | 0.00
+  the index open at 10.8     2 |    94 | 16.70 16.90  17.00   0 | 2.80 3.60   4.10 | 4.11 4.81   5.58 | 0 0.00 | 0.00
+  the index open at 10.8     3 |    94 | 16.70 16.80  16.90   0 | 2.80 3.40   3.60 | 4.12 4.77   5.12 | 0 0.00 | 0.00
+  the index open at 10.8       the chart's own frames: GPU med 3.07 p95 3.52 max 3.70 | CPU med 2.30 p95 3.00 max 3.80; the best sweep: main p95 3.40 ms, intervals p95 16.80; the leaf still open through the bench: true
+  the index open at 14.2     1 |    95 | 16.70 16.90  17.00   0 | 2.70 3.50   4.30 | 6.00 7.18   7.74 | 0 0.00 | 0.00
+  the index open at 14.2     2 |    94 | 16.70 16.90  16.90   0 | 2.80 3.50   4.00 | 6.13 7.44   8.30 | 0 0.00 | 0.00
+  the index open at 14.2     3 |    90 | 16.70 16.90  17.00   0 | 2.60 3.70   4.10 | 5.92 7.34   7.40 | 0 0.00 | 0.00
+  the index open at 14.2       the chart's own frames: GPU med 3.09 p95 3.50 max 3.69 | CPU med 2.30 p95 2.90 max 3.20; the best sweep: main p95 3.50 ms, intervals p95 16.90; the leaf still open through the bench: true
+  the index open at 12.6     1 |    95 | 16.70 16.90  17.00   0 | 2.50 3.60   3.90 | 7.16 8.26   9.06 | 0 0.00 | 0.00
+  the index open at 12.6     2 |    94 | 16.60 16.90  17.00   0 | 2.50 3.60   4.00 | 6.97 8.32   9.33 | 0 0.00 | 0.00
+  the index open at 12.6     3 |    90 | 16.70 16.90  17.00   0 | 2.60 3.40   3.70 | 7.15 8.12   8.64 | 0 0.00 | 0.00
+  the index open at 12.6       the chart's own frames: GPU med 4.06 p95 4.77 max 4.88 | CPU med 2.20 p95 2.70 max 3.10; the best sweep: main p95 3.40 ms, intervals p95 16.90; the leaf still open through the bench: true
+
+card-measure 1920x1080@1: 1 not met
+
+--- 2560x1440@1, index: exit 0, 1 min 47 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 2560x1440 at 1, quality 0; numbers only (the conditions reported, not failing the run); headless Chromium: a late frame is a frame over 25 ms after the last by the page's own clock; a long task is the browser's (over 50 ms)
+
+index: the index of the ships opened by a click on its running head and closed in turn by "Close", by Escape and by a click on the open sea: its leaf in, a second open, its leaf out and the scroll let go
+  screen, closed by: stretch | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  the index at 10.8, closed by Close:
+    whole                             2.38 s |   143 | 16.70 16.90  17.10   0 | 2.80 3.80   4.90 | 6.30 7.85  11.96 | 0 0.00 | 0.00
+    its leaf in                       0.28 s |    17 | 16.70 16.80  16.80   0 | 2.90 4.20   4.20 | 7.09 11.96  11.96 | 0 0.00 | 0.00
+    open                              1.03 s |    62 | 16.70 16.90  17.00   0 | 2.90 3.60   4.90 | 6.22 6.89   8.40 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.45 s |    27 | 16.70 16.80  16.90   0 | 2.60 3.70   4.00 | 6.40 7.34   7.89 | 0 0.00 | 0.00
+  the index at 14.2, closed by Escape:
+    whole                             2.31 s |   139 | 16.70 16.90  17.60   0 | 2.90 3.70   4.30 | 6.27 7.20   8.48 | 0 0.00 | 0.00
+    its leaf in                       0.26 s |    16 | 16.60 17.00  17.00   0 | 2.60 3.80   3.80 | 6.59 8.48   8.48 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.90  16.90   0 | 2.80 3.60   3.70 | 6.25 6.78   7.20 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.41 s |    25 | 16.70 16.90  17.00   0 | 2.90 3.60   4.30 | 6.31 7.15   7.18 | 0 0.00 | 0.00
+  the index at 12.6, closed by a click on the sea:
+    whole                             2.32 s |   139 | 16.70 16.90  17.10   0 | 2.50 3.40   4.70 | 8.26 9.87  11.39 | 0 0.00 | 0.00
+    its leaf in                       0.27 s |    16 | 16.70 16.90  16.90   0 | 2.70 4.00   4.00 | 8.49 11.39  11.39 | 0 0.00 | 0.00
+    open                              1.03 s |    62 | 16.70 16.80  16.90   0 | 2.60 3.30   3.90 | 8.16 9.48  10.31 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.40 s |    24 | 16.70 16.90  16.90   0 | 2.30 4.20   4.70 | 8.30 9.12   9.87 | 0 0.00 | 0.00
+
+index, the flight: a click on the running head, its leaf, a click on a name of a ship the passes never show, the index out and the glide to her, her leaf, a second open, Escape, the glide back
+  flight: stretch | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  10.8:neptuno, from the index: the glide to her 1.400 s, back 1.400 s; the caption, the date line and the chapter marker whole 1.15 s after the close
+    whole                             5.54 s |   333 | 16.70 16.80  17.10   0 | 2.70 4.10  21.30 | 6.85 8.79  21.23 | 0 0.00 | 0.00
+    the index's leaf in               0.26 s |    16 | 16.70 16.90  16.90   0 | 3.00 4.80   4.80 | 7.07 8.88   8.88 | 0 0.00 | 0.00
+    the index out, the glide to her   1.43 s |    86 | 16.70 16.80  16.90   0 | 2.40 4.60  21.30 | 7.97 9.05   9.99 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 16.80  16.80   0 | 2.90 3.80   3.80 | 5.99 6.65   6.77 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.80  17.10   0 | 2.60 3.10   3.40 | 5.76 6.38   7.41 | 0 0.00 | 0.00
+    the glide back                    1.41 s |    85 | 16.70 16.80  16.90   0 | 2.80 4.10  18.50 | 7.56 8.83  21.23 | 0 0.00 | 0.00
+  14.2:africa, from the index: the glide to her 1.400 s, back 1.400 s; the caption, the date line and the chapter marker whole 1.16 s after the close
+    whole                             5.54 s |   333 | 16.70 16.90  17.10   0 | 2.50 4.40   9.90 | 6.38 8.36  13.01 | 0 0.00 | 0.00
+    the index's leaf in               0.26 s |    16 | 16.70 17.00  17.00   0 | 3.00 3.80   3.80 | 7.05 9.75   9.75 | 0 0.00 | 0.00
+    the index out, the glide to her   1.43 s |    86 | 16.70 16.80  16.80   0 | 2.40 6.50   9.90 | 7.21 8.87   9.39 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 16.90  17.00   0 | 2.70 3.90   5.20 | 5.88 7.02   7.91 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.60 16.90  17.00   0 | 2.30 3.10   6.50 | 5.73 6.30   6.45 | 0 0.00 | 0.00
+    the glide back                    1.42 s |    86 | 16.70 16.90  17.10   0 | 2.60 3.70   4.40 | 6.60 7.78  13.01 | 0 0.00 | 0.00
+  15.7:mont-blanc, from the index: the glide to her 1.054 s, back 1.054 s; the caption, the date line and the chapter marker whole 0.88 s after the close
+    whole                             4.87 s |   292 | 16.70 16.80  17.20   0 | 2.50 3.70  24.00 | 7.18 10.55  16.86 | 0 0.00 | 0.00
+    the index's leaf in               0.26 s |    16 | 16.70 17.10  17.10   0 | 3.10 5.70   5.70 | 8.36 9.09   9.09 | 0 0.00 | 0.00
+    the index out, the glide to her   1.09 s |    66 | 16.70 16.80  16.80   0 | 2.50 6.60  24.00 | 7.25 10.83  12.51 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 16.90  17.20   0 | 2.60 3.50   4.60 | 5.64 7.50   7.77 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.80  17.10   0 | 2.40 3.10   3.30 | 5.61 6.21   6.65 | 0 0.00 | 0.00
+    the glide back                    1.08 s |    65 | 16.70 16.80  16.90   0 | 2.70 3.80   4.00 | 7.40 10.74  16.86 | 0 0.00 | 0.00
+
+index, the budget: the index's leaf open and at rest; the page's own frames, 3 sweeps of 90 (the best sweep's main thread p95 under 8 ms and its intervals' p95 under 20; no late frame and no long task in any sweep); the chart's own frames (__fleets.bench, 60 after 6: GPU p95 at most 11 ms, CPU p95 at most 5)
+  screen: sweep | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  the index open at 10.8     1 |    95 | 16.70 16.90  17.10   0 | 2.60 3.60   4.50 | 6.00 7.23   7.54 | 0 0.00 | 0.00
+  the index open at 10.8     2 |    94 | 16.70 16.90  16.90   0 | 2.50 3.30   3.70 | 5.82 6.80   7.37 | 0 0.00 | 0.00
+  the index open at 10.8     3 |    95 | 16.70 16.90  17.00   0 | 2.50 3.50   4.00 | 5.97 6.52   8.04 | 0 0.00 | 0.00
+  the index open at 10.8       the chart's own frames: GPU med 4.86 p95 5.36 max 5.95 | CPU med 2.30 p95 2.70 max 3.00; the best sweep: main p95 3.30 ms, intervals p95 16.90; the leaf still open through the bench: true
+  the index open at 14.2     1 |    94 | 16.70 16.90  17.00   0 | 2.50 3.30   3.80 | 8.09 9.06   9.46 | 0 0.00 | 0.00
+  the index open at 14.2     2 |    93 | 16.70 16.80  16.90   0 | 2.60 3.30   4.00 | 8.17 9.16   9.76 | 0 0.00 | 0.00
+  the index open at 14.2     3 |    94 | 16.70 16.90  17.50   0 | 2.50 3.50   5.80 | 8.07 9.32  10.67 | 0 0.00 | 0.00
+  the index open at 14.2       the chart's own frames: GPU med 4.86 p95 5.15 max 5.81 | CPU med 2.30 p95 2.90 max 3.50; the best sweep: main p95 3.30 ms, intervals p95 16.80; the leaf still open through the bench: true
+  the index open at 12.6     1 |    94 | 16.70 16.90  16.90   0 | 2.40 3.20   3.40 | 9.32 11.09  11.97 | 0 0.00 | 0.00
+  the index open at 12.6     2 |    90 | 16.70 16.80  16.90   0 | 2.40 3.50   3.80 | 8.47 11.18  12.85 | 0 0.00 | 0.00
+  the index open at 12.6     3 |    95 | 16.70 16.90  17.00   0 | 2.40 3.30   3.80 | 8.35 11.13  11.75 | 0 0.00 | 0.00
+  the index open at 12.6       the chart's own frames: GPU med 6.62 p95 6.99 max 7.04 | CPU med 1.90 p95 2.50 max 2.80; the best sweep: main p95 3.20 ms, intervals p95 16.90; the leaf still open through the bench: true
+
+card-measure 2560x1440@1: every condition met
+
+--- 3440x1440@1, index: exit 0, 1 min 47 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; renderer: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); 3440x1440 at 1, quality 0; numbers only (the conditions reported, not failing the run); headless Chromium: a late frame is a frame over 25 ms after the last by the page's own clock; a long task is the browser's (over 50 ms)
+
+index: the index of the ships opened by a click on its running head and closed in turn by "Close", by Escape and by a click on the open sea: its leaf in, a second open, its leaf out and the scroll let go
+  screen, closed by: stretch | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  the index at 10.8, closed by Close:
+    whole                             2.38 s |   143 | 16.70 16.90  17.00   0 | 3.00 4.10   5.40 | 7.77 9.13  14.48 | 0 0.00 | 0.00
+    its leaf in                       0.28 s |    17 | 16.60 16.90  16.90   0 | 3.30 5.40   5.40 | 8.09 14.48  14.48 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.90  17.00   0 | 3.00 3.80   4.20 | 7.76 8.96   9.44 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.45 s |    28 | 16.70 16.80  16.90   0 | 3.00 4.30   4.90 | 7.91 9.16   9.51 | 0 0.00 | 0.00
+  the index at 14.2, closed by Escape:
+    whole                             2.32 s |   139 | 16.70 16.90  17.40   0 | 3.00 4.00   5.30 | 7.78 8.93  12.05 | 0 0.00 | 0.00
+    its leaf in                       0.26 s |    16 | 16.70 16.90  16.90   0 | 3.30 4.10   4.10 | 7.98 12.05  12.05 | 0 0.00 | 0.00
+    open                              1.03 s |    62 | 16.70 16.90  17.40   0 | 3.00 3.70   3.90 | 7.76 8.56   9.56 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.40 s |    24 | 16.60 16.90  16.90   0 | 3.30 4.60   5.30 | 8.05 9.33  10.39 | 0 0.00 | 0.00
+  the index at 12.6, closed by a click on the sea:
+    whole                             2.32 s |   139 | 16.70 16.90  17.10   0 | 3.00 4.20  19.80 | 10.49 11.79  13.45 | 0 0.00 | 0.00
+    its leaf in                       0.27 s |    16 | 16.70 16.80  16.80   0 | 3.40 4.80   4.80 | 10.99 13.45  13.45 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.90  17.10   0 | 2.80 3.90   4.50 | 10.50 11.22  12.48 | 0 0.00 | 0.00
+    its leaf out, the scroll let go   0.41 s |    25 | 16.70 16.90  17.00   0 | 3.00 4.50  19.80 | 10.70 11.83  12.48 | 0 0.00 | 0.00
+
+index, the flight: a click on the running head, its leaf, a click on a name of a ship the passes never show, the index out and the glide to her, her leaf, a second open, Escape, the glide back
+  flight: stretch | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  10.8:neptuno, from the index: the glide to her 1.400 s, back 1.400 s; the caption, the date line and the chapter marker whole 1.17 s after the close
+    whole                             5.57 s |   334 | 16.70 16.80  17.10   0 | 3.10 4.80  20.20 | 8.13 9.99  16.89 | 0 0.00 | 0.00
+    the index's leaf in               0.28 s |    17 | 16.70 16.80  16.80   0 | 3.50 20.20  20.20 | 8.25 10.71  10.71 | 0 0.00 | 0.00
+    the index out, the glide to her   1.43 s |    86 | 16.70 16.80  16.90   0 | 3.50 5.20   7.90 | 8.73 10.69  15.68 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 16.80  16.80   0 | 3.20 4.10   4.10 | 7.43 8.79   9.35 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.80  17.10   0 | 2.70 3.60   3.70 | 7.26 7.77   8.97 | 0 0.00 | 0.00
+    the glide back                    1.42 s |    86 | 16.70 16.80  16.90   0 | 3.40 5.20   5.90 | 8.69 9.88  16.89 | 0 0.00 | 0.00
+  14.2:africa, from the index: the glide to her 1.400 s, back 1.400 s; the caption, the date line and the chapter marker whole 1.16 s after the close
+    whole                             5.55 s |   333 | 16.70 16.80  17.00   0 | 2.60 4.80  21.30 | 7.95 11.00  18.81 | 0 0.00 | 0.00
+    the index's leaf in               0.27 s |    17 | 16.70 17.00  17.00   0 | 3.50 21.30  21.30 | 7.98 11.96  11.96 | 0 0.00 | 0.00
+    the index out, the glide to her   1.43 s |    86 | 16.70 16.80  17.00   0 | 2.90 8.60  10.10 | 8.02 10.14  10.50 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 16.90  16.90   0 | 2.80 4.40   4.80 | 7.68 9.44   9.88 | 0 0.00 | 0.00
+    open                              1.02 s |    61 | 16.70 16.90  17.00   0 | 2.30 3.20   4.20 | 6.93 8.18   9.09 | 0 0.00 | 0.00
+    the glide back                    1.43 s |    86 | 16.70 16.80  16.90   0 | 2.20 3.60   5.00 | 9.07 12.29  18.81 | 0 0.00 | 0.00
+  15.7:mont-blanc, from the index: the glide to her 1.054 s, back 1.054 s; the caption, the date line and the chapter marker whole 0.87 s after the close
+    whole                             4.84 s |   291 | 16.70 16.90  17.10   0 | 2.30 3.80  18.90 | 9.53 13.41  19.68 | 0 0.00 | 0.00
+    the index's leaf in               0.27 s |    16 | 16.70 16.90  16.90   0 | 3.00 4.20   4.20 | 10.95 13.05  13.05 | 0 0.00 | 0.00
+    the index out, the glide to her   1.08 s |    65 | 16.70 16.80  17.00   0 | 2.20 5.30   9.20 | 9.81 13.31  13.68 | 0 0.00 | 0.00
+    her leaf in                       0.47 s |    28 | 16.70 16.90  17.10   0 | 2.40 3.70   4.30 | 7.32 9.21  10.56 | 0 0.00 | 0.00
+    open                              1.03 s |    61 | 16.70 16.90  17.10   0 | 2.10 3.00   3.30 | 7.15 7.90   8.67 | 0 0.00 | 0.00
+    the glide back                    1.07 s |    65 | 16.70 16.80  16.90   0 | 2.60 4.00  18.90 | 9.38 13.48  19.68 | 0 0.00 | 0.00
+
+index, the budget: the index's leaf open and at rest; the page's own frames, 3 sweeps of 90 (the best sweep's main thread p95 under 8 ms and its intervals' p95 under 20; no late frame and no long task in any sweep); the chart's own frames (__fleets.bench, 60 after 6: GPU p95 at most 11 ms, CPU p95 at most 5)
+  screen: sweep | frames | interval med p95 max late | main med p95 max | chart GPU (frame window) med p95 max | long tasks, longest | LoAF worst blocking
+  the index open at 10.8     1 |    95 | 16.70 16.80  17.10   0 | 2.40 3.50   4.60 | 7.60 8.80   9.56 | 0 0.00 | 0.00
+  the index open at 10.8     2 |    93 | 16.70 16.90  17.20   0 | 2.50 3.40   3.70 | 7.62 8.26   9.26 | 0 0.00 | 0.00
+  the index open at 10.8     3 |    95 | 16.70 16.90  17.10   0 | 2.40 3.60   4.40 | 7.66 8.61   9.37 | 0 0.00 | 0.00
+  the index open at 10.8       the chart's own frames: GPU med 6.17 p95 6.80 max 7.73 | CPU med 2.10 p95 3.00 max 3.70; the best sweep: main p95 3.40 ms, intervals p95 16.90; the leaf still open through the bench: true
+  the index open at 14.2     1 |    94 | 16.70 16.90  17.00   0 | 2.50 3.30   3.80 | 9.39 10.86  11.86 | 0 0.00 | 0.00
+  the index open at 14.2     2 |    95 | 16.70 16.90  17.20   0 | 2.40 3.40   4.30 | 9.41 11.04  11.90 | 0 0.00 | 0.00
+  the index open at 14.2     3 |    95 | 16.70 16.90  17.00   0 | 2.40 3.40   4.50 | 9.49 10.72  11.26 | 0 0.00 | 0.00
+  the index open at 14.2       the chart's own frames: GPU med 6.31 p95 6.77 max 6.89 | CPU med 2.10 p95 2.60 max 3.20; the best sweep: main p95 3.30 ms, intervals p95 16.90; the leaf still open through the bench: true
+  the index open at 12.6     1 |    96 | 16.70 16.90  17.20   0 | 2.10 2.90   3.40 | 11.80 12.50  13.37 | 0 0.00 | 0.00
+  the index open at 12.6     2 |    95 | 16.70 16.90  17.10   0 | 2.20 3.00   3.90 | 11.64 12.67  13.31 | 0 0.00 | 0.00
+  the index open at 12.6     3 |    93 | 16.70 16.90  17.00   0 | 2.30 2.90   3.60 | 11.64 13.10  14.44 | 0 0.00 | 0.00
+  the index open at 12.6       the chart's own frames: GPU med 8.59 p95 8.96 max 9.02 | CPU med 1.80 p95 2.60 max 3.00; the best sweep: main p95 2.90 ms, intervals p95 16.90; the leaf still open through the bench: true
+
+card-measure 3440x1440@1: every condition met

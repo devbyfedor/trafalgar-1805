@@ -1,0 +1,981 @@
+A5's night: scene 4's text against its ships and its contrast (scripts/dev/expects-check.mjs text: every 0.1 of the scene, 0 to 24; every readable text's line boxes, the chapter marker, the date line and the captions, and scene 3's marker in the join, against every ship's silhouette as the frame draws her: none on a ship; each text's contrast as contrast.mjs measures, the background's 95th percentile under it: 0 rows under 4.5:1); on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 1280x720@1.5, text: exit 0, 13 min 3 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1280x720 at 1.5
+s 0.00: III:chapter 4.58; ships 0 px
+s 0.10: III:chapter 4.58; ships 0 px
+s 0.20: III:chapter 6.37; ships 0 px
+s 0.30: III:chapter 8.43@0.96; ships 0 px
+s 0.40: III:chapter 5.12@0.15; ships 0 px
+s 0.50: chapter 5.29@0.56; ships 0 px
+s 0.60: chapter 5.26; ships 4833 px
+s 0.70: chapter 5.12; ships 7522 px
+s 0.80: chapter 5.09; ships 9934 px
+s 0.90: chapter 5.86; ships 10754 px
+s 1.00: chapter 6.69; ships 11145 px
+s 1.10: chapter 6.72; ships 11375 px
+s 1.20: chapter 6.61; ships 11572 px
+s 1.30: chapter 6.60; ships 11630 px
+s 1.40: chapter 6.52; ships 11694 px
+s 1.50: chapter 6.60; ships 12263 px
+s 1.60: chapter 6.63; ships 14084 px
+s 1.70: chapter 6.72; ships 15172 px
+s 1.80: chapter 6.74; ships 18106 px
+s 1.90: chapter 6.92; ships 16040 px
+s 2.00: chapter 7.04; ships 14368 px
+s 2.10: chapter 7.17; ships 21583 px
+s 2.20: chapter 7.28; ships 36370 px
+s 2.30: chapter 7.40; ships 27902 px
+s 2.40: chapter 7.51; ships 44212 px
+s 2.50: chapter 7.52; ships 79336 px
+s 2.60: chapter 7.54; ships 99567 px
+s 2.70: chapter 6.99; ships 71189 px; (a box only: chapter on temeraire)
+s 2.80: chapter 6.08  dateline 7.82@0.31; ships 53586 px
+s 2.90: chapter 5.37  dateline 8.43@0.81; ships 63947 px
+s 3.00: chapter 5.30  dateline 8.54; ships 78171 px
+s 3.10: chapter 5.32  dateline 8.54; ships 91132 px
+s 3.20: chapter 5.32  dateline 8.56  expects 8.31@0.71; ships 103771 px
+s 3.30: chapter 5.32  dateline 6.93  expects 8.42; ships 113697 px
+s 3.40: chapter 5.32  dateline 6.71  expects 8.31; ships 122217 px
+s 3.50: chapter 5.32  dateline 6.63  expects 8.31; ships 129595 px
+s 3.60: chapter 5.32  dateline 7.86  expects 8.44; ships 135970 px
+s 3.70: chapter 5.32  dateline 8.17  expects 8.57; ships 141990 px
+s 3.80: chapter 5.32  dateline 8.19  expects 8.67; ships 147778 px
+s 3.90: chapter 5.32  dateline 8.19  expects 8.67; ships 152495 px
+s 4.00: chapter 5.32  dateline 8.19  expects 8.67; ships 155415 px
+s 4.10: chapter 5.32  dateline 8.19  expects 8.67; ships 156521 px
+s 4.20: chapter 5.32  dateline 8.19  expects 8.67; ships 157391 px
+s 4.30: chapter 5.32  dateline 8.19  expects 8.67; ships 158601 px
+s 4.40: chapter 5.32  dateline 8.19  expects 8.67; ships 160445 px
+s 4.50: chapter 5.32  dateline 8.19  expects 8.67; ships 162267 px
+s 4.60: chapter 5.32  dateline 8.19  expects 8.67; ships 164258 px
+s 4.70: chapter 5.32  dateline 8.19  expects 8.68; ships 166481 px
+s 4.80: chapter 5.32  dateline 8.19  expects 8.68; ships 168757 px
+s 4.90: chapter 5.32  dateline 8.19  expects 8.70; ships 171688 px
+s 5.00: chapter 5.32  dateline 8.19  expects 8.80; ships 173665 px
+s 5.10: chapter 5.32  dateline 8.19  expects 8.82; ships 176316 px
+s 5.20: chapter 5.32  dateline 8.19  expects 8.82; ships 179006 px
+s 5.30: chapter 5.32  dateline 8.19  expects 8.83; ships 182957 px
+s 5.40: chapter 5.32  dateline 8.19  expects 8.92; ships 184757 px
+s 5.50: chapter 5.32  dateline 8.19  expects 8.94; ships 187450 px
+s 5.60: chapter 5.32  dateline 8.19  expects 8.95; ships 190353 px
+s 5.70: chapter 5.32  dateline 8.19  expects 8.95; ships 193296 px
+s 5.80: chapter 5.32  dateline 8.19  expects 8.95; ships 196429 px
+s 5.90: chapter 5.32  dateline 8.19  expects 8.95; ships 200535 px
+s 6.00: chapter 5.32  dateline 8.19  expects 8.95; ships 202144 px
+s 6.10: chapter 5.32  dateline 8.19  expects 8.95; ships 205029 px
+s 6.20: chapter 5.32  dateline 8.19  expects 8.95; ships 207970 px
+s 6.30: chapter 5.32  dateline 8.19  expects 8.95; ships 211744 px
+s 6.40: chapter 5.32  dateline 8.19  expects 8.95; ships 214150 px
+s 6.50: chapter 5.32  dateline 8.19  expects 8.95; ships 217240 px
+s 6.60: chapter 5.32  dateline 8.19  expects 8.95; ships 220461 px
+s 6.70: chapter 5.32  dateline 8.19  expects 8.95; ships 223605 px
+s 6.80: chapter 5.32  dateline 8.19  expects 8.95; ships 227389 px; (a box only: chapter on victory)
+s 6.90: chapter 5.32  dateline 8.19  expects 8.95; ships 230212 px; (a box only: chapter on victory)
+s 7.00: chapter 5.32  dateline 8.19  expects 8.95; ships 233657 px; (a box only: chapter on victory)
+s 7.10: chapter 5.32  dateline 8.19  expects 8.95; ships 237059 px; (a box only: chapter on victory)
+s 7.20: chapter 5.32  dateline 8.19  expects 8.95; ships 240865 px; (a box only: chapter on victory)
+s 7.30: chapter 5.32  dateline 8.19  expects 8.95; ships 244114 px; (a box only: chapter on victory)
+s 7.40: chapter 5.32  dateline 8.19  expects 8.95; ships 247641 px; (a box only: chapter on victory)
+s 7.50: chapter 5.32  dateline 8.19  expects 8.95; ships 251313 px; (a box only: chapter on victory)
+s 7.60: chapter 5.32  dateline 8.19  expects 8.95; ships 255052 px; (a box only: chapter on victory)
+s 7.70: chapter 5.32  dateline 8.19  expects 8.95; ships 258734 px; (a box only: chapter on victory)
+s 7.80: chapter 5.32  dateline 8.19  expects 8.95; ships 263064 px; (a box only: chapter on victory)
+s 7.90: chapter 5.32  dateline 8.19  expects 8.95; ships 266544 px; (a box only: chapter on victory)
+s 8.00: chapter 5.32  dateline 8.19  expects 8.95; ships 270544 px; (a box only: chapter on victory)
+s 8.10: chapter 5.32  dateline 8.19  expects 8.95; ships 274647 px; (a box only: chapter on victory)
+s 8.20: chapter 5.32  dateline 8.19  expects 8.95; ships 279506 px; (a box only: chapter on victory)
+s 8.30: chapter 5.32  dateline 8.19  expects 8.95; ships 283011 px; (a box only: chapter on victory)
+s 8.40: chapter 5.32  dateline 8.19  expects 8.95; ships 287181 px; (a box only: chapter on victory)
+s 8.50: chapter 5.32  dateline 8.19  expects 8.95; ships 291477 px; (a box only: chapter on victory)
+s 8.60: chapter 5.32  dateline 8.19  expects 8.95; ships 295889 px; (a box only: chapter on victory)
+s 8.70: chapter 5.32  dateline 8.19  expects 8.95; ships 300870 px; (a box only: chapter on victory)
+s 8.80: chapter 5.32  dateline 8.19  expects 8.95; ships 306252 px; (a box only: chapter on victory)
+s 8.90: chapter 5.32  dateline 8.19  expects 8.95@0.92; ships 310571 px; (a box only: chapter on victory)
+s 9.00: chapter 5.32  dateline 8.19  expects 8.95@0.38; ships 315581 px; (a box only: chapter on victory)
+s 9.10: chapter 5.32  dateline 8.19  confides 8.94@0.38; ships 320319 px; (a box only: chapter on victory)
+s 9.20: chapter 5.32  dateline 8.19  confides 8.94@0.92; ships 325269 px; (a box only: chapter on victory)
+s 9.30: chapter 5.32  dateline 8.19  confides 8.94; ships 330566 px; (a box only: chapter on victory)
+s 9.40: chapter 5.32  dateline 8.19  confides 8.94; ships 336815 px; (a box only: chapter on victory)
+s 9.50: chapter 5.32  dateline 8.19  confides 8.94; ships 341664 px; (a box only: chapter on victory)
+s 9.60: chapter 5.32  dateline 8.17  confides 8.94; ships 338444 px; (a box only: chapter on victory)
+s 9.70: chapter 5.30  dateline 7.77  confides 8.82; ships 306093 px; (a box only: chapter on victory)
+s 9.80: chapter 5.30  dateline 6.55  confides 8.55; ships 252083 px; (a box only: chapter on victory)
+s 9.90: chapter 5.30  dateline 8.71  confides 8.57@0.92; ships 185559 px
+s 10.00: chapter 5.30  dateline 8.78  confides 8.70@0.38; ships 159376 px
+s 10.10: chapter 5.30  dateline 8.66; ships 172231 px
+s 10.20: chapter 5.23  dateline 8.66; ships 176618 px
+s 10.30: chapter 5.14  dateline 5.92; ships 145890 px
+s 10.40: chapter 4.87  dateline 8.66; ships 145576 px
+s 10.50: chapter 4.96  dateline 8.66; ships 178813 px
+s 10.60: chapter 5.85  dateline 7.93; ships 446841 px
+s 10.70: chapter 6.38  dateline 7.80; ships 485573 px
+s 10.80: chapter 6.38  dateline 7.21; ships 281724 px
+s 10.90: chapter 6.38  dateline 5.89  firstGun 7.00@0.38; ships 167029 px
+s 11.00: chapter 6.38  dateline 5.89  firstGun 7.00@0.92; ships 166489 px
+s 11.10: chapter 6.38  dateline 5.89  firstGun 7.00; ships 166759 px
+s 11.20: chapter 6.38  dateline 5.89  firstGun 7.00; ships 164741 px
+s 11.30: chapter 6.38  dateline 5.89  firstGun 7.00; ships 165593 px
+s 11.40: chapter 6.38  dateline 5.89  firstGun 7.00; ships 164023 px
+s 11.50: chapter 6.38  dateline 5.89  firstGun 7.00; ships 164010 px
+s 11.60: chapter 6.38  dateline 5.81  firstGun 7.00; ships 164850 px
+s 11.70: chapter 6.38  dateline 5.89  firstGun 7.00; ships 171393 px
+s 11.80: chapter 6.39  dateline 7.11  firstGun 7.00; ships 181608 px
+s 11.90: chapter 6.39  dateline 7.10  firstGun 7.00@0.71; ships 191313 px
+s 12.00: chapter 6.39  dateline 7.17; ships 196401 px
+s 12.10: chapter 6.39  dateline 7.09; ships 195348 px
+s 12.20: chapter 6.39  dateline 7.09; ships 200644 px
+s 12.30: chapter 6.39  dateline 7.09; ships 207766 px
+s 12.40: chapter 6.39  dateline 7.09  sovereign 7.31@0.71; ships 211152 px
+s 12.50: chapter 6.39  dateline 7.09  sovereign 7.31; ships 215713 px
+s 12.60: chapter 6.39  dateline 7.09  sovereign 7.31; ships 218869 px
+s 12.70: chapter 6.39  dateline 7.09  sovereign 7.31; ships 219779 px
+s 12.80: chapter 6.39  dateline 7.09  sovereign 7.31; ships 217592 px
+s 12.90: chapter 6.39  dateline 7.09  sovereign 7.31; ships 216168 px
+s 13.00: chapter 6.39  dateline 7.09  sovereign 7.31; ships 216148 px
+s 13.10: chapter 6.50  dateline 7.21  sovereign 7.77@0.92; ships 21072 px
+s 13.20: chapter 6.94  dateline 7.81  sovereign 8.27@0.38; ships 9171 px
+s 13.30: chapter 7.30  dateline 7.22; ships 30921 px
+s 13.40: chapter 7.52@0.91  dateline 7.24; ships 27324 px
+s 13.50: chapter 7.54@0.10  dateline 8.43; ships 27159 px
+s 13.60: dateline 7.27  underFire 8.10@0.77; ships 26743 px
+s 13.70: dateline 8.02  underFire 8.55; ships 332191 px
+s 13.80: dateline 7.87  underFire 8.70; ships 587474 px
+s 13.90: dateline 7.87  underFire 8.70; ships 587482 px
+s 14.00: dateline 7.87  underFire 8.70; ships 587555 px
+s 14.10: dateline 7.87  underFire 8.70; ships 587702 px
+s 14.20: dateline 7.87  underFire 8.70; ships 587855 px
+s 14.30: dateline 7.87  underFire 8.70; ships 588176 px
+s 14.40: dateline 7.87  underFire 8.70; ships 588338 px
+s 14.50: dateline 7.87  underFire 8.70; ships 588496 px
+s 14.60: dateline 7.87  underFire 8.70; ships 588836 px
+s 14.70: dateline 7.87  underFire 8.70; ships 577945 px
+s 14.80: dateline 7.87  underFire 8.70; ships 576470 px
+s 14.90: dateline 7.87  underFire 8.70; ships 578920 px
+s 15.00: dateline 4.96  underFire 8.70; ships 582477 px
+s 15.10: dateline 7.87  underFire 8.70@0.91; ships 591660 px
+s 15.20: dateline 7.34  underFire 8.57@0.26; ships 593523 px
+s 15.30: dateline 7.87  rigging 8.68@0.35; ships 594161 px
+s 15.40: dateline 8.00  rigging 8.70; ships 593776 px
+s 15.50: dateline 8.06  rigging 8.70; ships 592514 px
+s 15.60: dateline 8.06  rigging 8.70; ships 589981 px
+s 15.70: dateline 7.97  rigging 8.80; ships 593590 px
+s 15.80: dateline 7.96  rigging 8.80; ships 588556 px
+s 15.90: dateline 7.82  rigging 8.82; ships 586186 px
+s 16.00: dateline 7.80  rigging 8.83; ships 584897 px
+s 16.10: dateline 7.63  rigging 8.83; ships 581508 px
+s 16.20: dateline 7.54  rigging 8.83; ships 576201 px
+s 16.30: dateline 7.48  rigging 8.83; ships 568767 px
+s 16.40: dateline 7.48  rigging 8.83; ships 562091 px
+s 16.50: dateline 7.48  rigging 8.83; ships 563889 px
+s 16.60: dateline 7.48  rigging 8.83; ships 563895 px
+s 16.70: dateline 7.48  rigging 8.83; ships 564686 px
+s 16.80: dateline 7.48  rigging 8.83; ships 561616 px
+s 16.90: dateline 7.48  rigging 8.83; ships 560300 px
+s 17.00: dateline 7.48  rigging 8.83; ships 558031 px
+s 17.10: dateline 7.48  rigging 8.83; ships 559399 px
+s 17.20: dateline 7.48  rigging 8.83; ships 568413 px
+s 17.30: dateline 7.48  rigging 8.83; ships 573347 px
+s 17.40: dateline 7.48  rigging 8.83; ships 560970 px
+s 17.50: dateline 7.48  rigging 8.83; ships 565994 px
+s 17.60: dateline 7.44  rigging 8.83@0.87; ships 547131 px
+s 17.70: dateline 7.00; ships 478115 px
+s 17.80: dateline 7.72  quarterdeck 8.96@0.56; ships 394111 px
+s 17.90: dateline 7.60  quarterdeck 8.95; ships 322295 px
+s 18.00: chapter 5.46@0.78  dateline 7.26  quarterdeck 8.95; ships 269010 px
+s 18.10: chapter 5.32  dateline 7.27  quarterdeck 8.95; ships 241537 px
+s 18.20: chapter 5.32  dateline 7.38  quarterdeck 8.94; ships 220968 px
+s 18.30: chapter 5.32  dateline 7.16  quarterdeck 8.82; ships 221265 px
+s 18.40: chapter 5.30  dateline 7.37  quarterdeck 8.58; ships 224418 px
+s 18.50: chapter 5.30  dateline 7.08  quarterdeck 8.57@0.64; ships 236416 px
+s 18.60: chapter 5.30  dateline 8.16; ships 236385 px
+s 18.70: chapter 5.30  dateline 8.17; ships 278336 px
+s 18.80: chapter 5.29  dateline 8.17  stern 8.45@0.45; ships 523674 px
+s 18.90: chapter 5.29  dateline 8.17  stern 8.40@0.98; ships 420556 px
+s 19.00: chapter 5.23  dateline 8.07  stern 8.41; ships 413603 px
+s 19.10: chapter 5.23  dateline 8.06  stern 8.42; ships 501140 px
+s 19.20: chapter 5.23  dateline 8.07  stern 8.41; ships 503984 px
+s 19.30: chapter 5.23  dateline 8.07  stern 8.41; ships 503984 px
+s 19.40: chapter 5.23  dateline 8.07  stern 8.41; ships 503984 px
+s 19.50: chapter 5.23  dateline 8.07  stern 8.41@0.92; ships 503984 px
+s 19.60: chapter 5.23  dateline 7.47  stern 8.42@0.38; ships 511054 px
+s 19.70: chapter 5.23  dateline 8.16; ships 502949 px
+s 19.80: chapter 5.23@0.26  dateline 7.49@0.90; ships 475139 px
+s 19.90: dateline 6.35@0.18; ships 590204 px; (a box only: dateline on redoutable)
+s 20.00: (no text); ships 797875 px
+s 20.10: (no text); ships 690454 px
+s 20.20: (no text); ships 688289 px
+s 20.30: (no text); ships 863117 px
+s 20.40: (no text); ships 935662 px
+s 20.50: (no text); ships 958783 px
+s 20.60: dateline 6.34@0.45; ships 947004 px
+s 20.70: dateline 7.14@0.98  broadside 9.35@0.75; ships 960829 px
+s 20.80: dateline 7.24  broadside 9.36; ships 974892 px
+s 20.90: dateline 7.24  broadside 9.36; ships 1003660 px
+s 21.00: dateline 7.23  broadside 9.36; ships 991954 px
+s 21.10: dateline 7.08  broadside 9.36; ships 991957 px
+s 21.20: dateline 6.85  broadside 9.36; ships 992422 px; (a box only: dateline on victory)
+s 21.30: dateline 6.75  broadside 9.38; ships 991622 px; (a box only: dateline on victory)
+s 21.40: dateline 6.80  broadside 9.49; ships 988933 px; (a box only: dateline on victory)
+s 21.50: dateline 6.97  broadside 9.50; ships 982967 px; (a box only: dateline on victory)
+s 21.60: dateline 7.25  broadside 9.49; ships 960256 px
+s 21.70: dateline 7.26  broadside 9.35; ships 922049 px
+s 21.80: dateline 7.64  broadside 9.22; ships 925221 px
+s 21.90: dateline 7.98  broadside 8.82; ships 954338 px
+s 22.00: dateline 8.03  broadside 8.44; ships 1044492 px
+s 22.10: dateline 7.71  broadside 8.41; ships 1099964 px
+s 22.20: dateline 6.79  broadside 8.67; ships 1079584 px
+s 22.30: dateline 6.79  broadside 8.92; ships 1047159 px
+s 22.40: dateline 6.56  broadside 8.55; ships 1040062 px
+s 22.50: dateline 7.58  broadside 8.44; ships 1029759 px
+s 22.60: dateline 7.93  broadside 8.54; ships 1011438 px
+s 22.70: dateline 8.20  broadside 8.54; ships 992948 px
+s 22.80: dateline 7.78@0.71  broadside 7.96@0.50; ships 973925 px
+s 22.90: (no text); ships 957411 px
+s 23.00: (no text); ships 929701 px
+s 23.10: (no text); ships 872108 px
+s 23.20: (no text); ships 729830 px
+s 23.30: (no text); ships 533378 px
+s 23.40: (no text); ships 285716 px
+s 23.50: (no text); ships 79518 px
+s 23.60: (no text); ships 15577 px
+s 23.70: (no text); ships 1825 px
+s 23.80: (no text); ships 597 px
+s 23.90: (no text); ships 619 px
+s 24.00: (no text); ships 603 px
+1280x720: 241 points; text on a ship (her silhouette): 0; against a ship's box: 45; 519 rows of text, 0 under 4.5:1; the lowest 4.58 (III:chapter at 0.00)
+
+--- 1920x1080@1, text: exit 0, 13 min 1 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1920x1080 at 1
+s 0.00: III:chapter 4.58; ships 0 px
+s 0.10: III:chapter 4.58; ships 0 px
+s 0.20: III:chapter 6.32; ships 0 px
+s 0.30: III:chapter 8.43@0.96; ships 0 px
+s 0.40: III:chapter 5.12@0.15; ships 0 px
+s 0.50: chapter 5.29@0.56; ships 0 px
+s 0.60: chapter 5.26; ships 4833 px
+s 0.70: chapter 5.12; ships 7522 px
+s 0.80: chapter 5.09; ships 9934 px
+s 0.90: chapter 5.86; ships 10754 px
+s 1.00: chapter 6.69; ships 11145 px
+s 1.10: chapter 6.72; ships 11375 px
+s 1.20: chapter 6.61; ships 11572 px
+s 1.30: chapter 6.60; ships 11630 px
+s 1.40: chapter 6.52; ships 11694 px
+s 1.50: chapter 6.60; ships 12263 px
+s 1.60: chapter 6.63; ships 14084 px
+s 1.70: chapter 6.72; ships 15172 px
+s 1.80: chapter 6.74; ships 18106 px
+s 1.90: chapter 6.92; ships 16040 px
+s 2.00: chapter 7.04; ships 14368 px
+s 2.10: chapter 7.17; ships 21583 px
+s 2.20: chapter 7.28; ships 36370 px
+s 2.30: chapter 7.40; ships 27902 px
+s 2.40: chapter 7.51; ships 44212 px
+s 2.50: chapter 7.52; ships 79336 px
+s 2.60: chapter 7.54; ships 99567 px
+s 2.70: chapter 6.99; ships 71189 px; (a box only: chapter on temeraire)
+s 2.80: chapter 6.08  dateline 7.74@0.31; ships 53586 px
+s 2.90: chapter 5.37  dateline 8.43@0.81; ships 63947 px
+s 3.00: chapter 5.30  dateline 8.54; ships 78171 px
+s 3.10: chapter 5.32  dateline 8.55; ships 91132 px
+s 3.20: chapter 5.32  dateline 8.67  expects 8.30@0.71; ships 103771 px
+s 3.30: chapter 5.32  dateline 7.00  expects 8.42; ships 113697 px
+s 3.40: chapter 5.32  dateline 6.69  expects 8.30; ships 122217 px
+s 3.50: chapter 5.32  dateline 6.55  expects 8.31; ships 129595 px
+s 3.60: chapter 5.32  dateline 7.47  expects 8.44; ships 135970 px
+s 3.70: chapter 5.32  dateline 8.17  expects 8.57; ships 141990 px
+s 3.80: chapter 5.32  dateline 8.19  expects 8.67; ships 147778 px
+s 3.90: chapter 5.32  dateline 8.20  expects 8.67; ships 152495 px
+s 4.00: chapter 5.32  dateline 8.20  expects 8.67; ships 155415 px
+s 4.10: chapter 5.32  dateline 8.20  expects 8.67; ships 156521 px
+s 4.20: chapter 5.32  dateline 8.20  expects 8.67; ships 157391 px
+s 4.30: chapter 5.32  dateline 8.20  expects 8.67; ships 158601 px
+s 4.40: chapter 5.32  dateline 8.20  expects 8.67; ships 160445 px
+s 4.50: chapter 5.32  dateline 8.20  expects 8.67; ships 162267 px
+s 4.60: chapter 5.32  dateline 8.20  expects 8.67; ships 164258 px
+s 4.70: chapter 5.32  dateline 8.19  expects 8.68; ships 166481 px
+s 4.80: chapter 5.32  dateline 8.19  expects 8.68; ships 168757 px
+s 4.90: chapter 5.32  dateline 8.19  expects 8.70; ships 171688 px
+s 5.00: chapter 5.32  dateline 8.19  expects 8.80; ships 173665 px
+s 5.10: chapter 5.32  dateline 8.19  expects 8.80; ships 176316 px
+s 5.20: chapter 5.32  dateline 8.19  expects 8.82; ships 179006 px
+s 5.30: chapter 5.32  dateline 8.19  expects 8.83; ships 182957 px
+s 5.40: chapter 5.32  dateline 8.19  expects 8.92; ships 184757 px
+s 5.50: chapter 5.32  dateline 8.19  expects 8.94; ships 187450 px
+s 5.60: chapter 5.32  dateline 8.19  expects 8.95; ships 190353 px
+s 5.70: chapter 5.32  dateline 8.19  expects 8.95; ships 193296 px
+s 5.80: chapter 5.32  dateline 8.19  expects 8.95; ships 196429 px
+s 5.90: chapter 5.32  dateline 8.19  expects 8.95; ships 200535 px
+s 6.00: chapter 5.32  dateline 8.19  expects 8.95; ships 202144 px
+s 6.10: chapter 5.32  dateline 8.19  expects 8.95; ships 205029 px
+s 6.20: chapter 5.32  dateline 8.19  expects 8.95; ships 207970 px
+s 6.30: chapter 5.32  dateline 8.19  expects 8.95; ships 211744 px
+s 6.40: chapter 5.32  dateline 8.19  expects 8.95; ships 214150 px
+s 6.50: chapter 5.32  dateline 8.19  expects 8.95; ships 217240 px
+s 6.60: chapter 5.32  dateline 8.19  expects 8.95; ships 220461 px
+s 6.70: chapter 5.32  dateline 8.19  expects 8.95; ships 223605 px
+s 6.80: chapter 5.32  dateline 8.19  expects 8.95; ships 227389 px
+s 6.90: chapter 5.32  dateline 8.19  expects 8.95; ships 230212 px; (a box only: chapter on victory)
+s 7.00: chapter 5.32  dateline 8.19  expects 8.95; ships 233657 px; (a box only: chapter on victory)
+s 7.10: chapter 5.32  dateline 8.19  expects 8.95; ships 237059 px; (a box only: chapter on victory)
+s 7.20: chapter 5.32  dateline 8.19  expects 8.95; ships 240865 px; (a box only: chapter on victory)
+s 7.30: chapter 5.32  dateline 8.19  expects 8.95; ships 244114 px; (a box only: chapter on victory)
+s 7.40: chapter 5.32  dateline 8.19  expects 8.95; ships 247641 px; (a box only: chapter on victory)
+s 7.50: chapter 5.32  dateline 8.19  expects 8.95; ships 251313 px; (a box only: chapter on victory)
+s 7.60: chapter 5.32  dateline 8.19  expects 8.95; ships 255052 px; (a box only: chapter on victory)
+s 7.70: chapter 5.32  dateline 8.19  expects 8.95; ships 258734 px; (a box only: chapter on victory)
+s 7.80: chapter 5.32  dateline 8.19  expects 8.95; ships 263064 px; (a box only: chapter on victory)
+s 7.90: chapter 5.32  dateline 8.19  expects 8.95; ships 266544 px; (a box only: chapter on victory)
+s 8.00: chapter 5.32  dateline 8.19  expects 8.95; ships 270544 px; (a box only: chapter on victory)
+s 8.10: chapter 5.32  dateline 8.19  expects 8.95; ships 274647 px; (a box only: chapter on victory)
+s 8.20: chapter 5.32  dateline 8.19  expects 8.95; ships 279506 px; (a box only: chapter on victory)
+s 8.30: chapter 5.32  dateline 8.19  expects 8.95; ships 283011 px; (a box only: chapter on victory)
+s 8.40: chapter 5.32  dateline 8.19  expects 8.95; ships 287181 px; (a box only: chapter on victory)
+s 8.50: chapter 5.32  dateline 8.19  expects 8.95; ships 291477 px; (a box only: chapter on victory)
+s 8.60: chapter 5.32  dateline 8.19  expects 8.95; ships 295889 px; (a box only: chapter on victory)
+s 8.70: chapter 5.32  dateline 8.19  expects 8.95; ships 300870 px; (a box only: chapter on victory)
+s 8.80: chapter 5.32  dateline 8.19  expects 8.95; ships 306252 px; (a box only: chapter on victory)
+s 8.90: chapter 5.32  dateline 8.19  expects 8.95@0.92; ships 310571 px; (a box only: chapter on victory)
+s 9.00: chapter 5.32  dateline 8.19  expects 8.95@0.38; ships 315581 px; (a box only: chapter on victory)
+s 9.10: chapter 5.32  dateline 8.19  confides 8.94@0.38; ships 320319 px; (a box only: chapter on victory)
+s 9.20: chapter 5.32  dateline 8.19  confides 8.94@0.92; ships 325269 px; (a box only: chapter on victory)
+s 9.30: chapter 5.32  dateline 8.19  confides 8.94; ships 330566 px; (a box only: chapter on victory)
+s 9.40: chapter 5.32  dateline 8.19  confides 8.94; ships 336815 px; (a box only: chapter on victory)
+s 9.50: chapter 5.32  dateline 8.19  confides 8.94; ships 341664 px; (a box only: chapter on victory)
+s 9.60: chapter 5.32  dateline 8.17  confides 8.94; ships 338444 px; (a box only: chapter on victory)
+s 9.70: chapter 5.30  dateline 7.72  confides 8.82; ships 306093 px; (a box only: chapter on victory)
+s 9.80: chapter 5.30  dateline 6.55  confides 8.55; ships 252083 px; (a box only: chapter on victory)
+s 9.90: chapter 5.30  dateline 8.80  confides 8.57@0.92; ships 185559 px
+s 10.00: chapter 5.30  dateline 8.79  confides 8.69@0.38; ships 159376 px
+s 10.10: chapter 5.30  dateline 8.67; ships 172231 px
+s 10.20: chapter 5.23  dateline 8.66; ships 176618 px
+s 10.30: chapter 5.14  dateline 5.91; ships 145890 px
+s 10.40: chapter 4.87  dateline 8.67; ships 145576 px
+s 10.50: chapter 4.96  dateline 8.76; ships 178813 px
+s 10.60: chapter 5.85  dateline 8.01; ships 446841 px
+s 10.70: chapter 6.38  dateline 7.90; ships 485573 px
+s 10.80: chapter 6.38  dateline 7.22; ships 281724 px
+s 10.90: chapter 6.38  dateline 5.96  firstGun 7.00@0.38; ships 167029 px
+s 11.00: chapter 6.38  dateline 5.96  firstGun 7.00@0.92; ships 166489 px
+s 11.10: chapter 6.38  dateline 5.96  firstGun 7.00; ships 166759 px
+s 11.20: chapter 6.38  dateline 5.90  firstGun 7.00; ships 164741 px
+s 11.30: chapter 6.38  dateline 5.92  firstGun 7.00; ships 165593 px
+s 11.40: chapter 6.38  dateline 5.90  firstGun 7.00; ships 164023 px
+s 11.50: chapter 6.38  dateline 5.90  firstGun 7.00; ships 164010 px
+s 11.60: chapter 6.38  dateline 5.85  firstGun 7.00; ships 164850 px
+s 11.70: chapter 6.38  dateline 5.90  firstGun 7.00; ships 171393 px
+s 11.80: chapter 6.39  dateline 7.20  firstGun 7.00; ships 181608 px
+s 11.90: chapter 6.39  dateline 7.18  firstGun 7.00@0.71; ships 191313 px
+s 12.00: chapter 6.39  dateline 7.18; ships 196401 px
+s 12.10: chapter 6.39  dateline 7.17; ships 195348 px
+s 12.20: chapter 6.39  dateline 7.17; ships 200644 px
+s 12.30: chapter 6.39  dateline 7.17; ships 207766 px
+s 12.40: chapter 6.39  dateline 7.17  sovereign 7.30@0.71; ships 211152 px
+s 12.50: chapter 6.39  dateline 7.17  sovereign 7.30; ships 215713 px
+s 12.60: chapter 6.39  dateline 7.17  sovereign 7.30; ships 218869 px
+s 12.70: chapter 6.39  dateline 7.17  sovereign 7.30; ships 219779 px
+s 12.80: chapter 6.39  dateline 7.17  sovereign 7.30; ships 217592 px
+s 12.90: chapter 6.39  dateline 7.17  sovereign 7.30; ships 216168 px
+s 13.00: chapter 6.39  dateline 7.17  sovereign 7.30; ships 216148 px
+s 13.10: chapter 6.50  dateline 7.21  sovereign 7.77@0.92; ships 21072 px
+s 13.20: chapter 6.94  dateline 7.90  sovereign 8.27@0.38; ships 9171 px
+s 13.30: chapter 7.30  dateline 7.24; ships 30921 px
+s 13.40: chapter 7.52@0.91  dateline 7.32; ships 27324 px
+s 13.50: chapter 7.54@0.10  dateline 8.45; ships 27159 px
+s 13.60: dateline 7.82  underFire 8.09@0.77; ships 26743 px
+s 13.70: dateline 8.04  underFire 8.57; ships 332191 px
+s 13.80: dateline 7.96  underFire 8.70; ships 587474 px
+s 13.90: dateline 7.96  underFire 8.70; ships 587482 px
+s 14.00: dateline 7.96  underFire 8.70; ships 587555 px
+s 14.10: dateline 7.96  underFire 8.70; ships 587702 px
+s 14.20: dateline 7.96  underFire 8.70; ships 587855 px
+s 14.30: dateline 7.96  underFire 8.70; ships 588176 px
+s 14.40: dateline 7.96  underFire 8.70; ships 588338 px
+s 14.50: dateline 7.96  underFire 8.70; ships 588496 px
+s 14.60: dateline 7.96  underFire 8.70; ships 588836 px
+s 14.70: dateline 7.96  underFire 8.70; ships 577945 px
+s 14.80: dateline 7.96  underFire 8.70; ships 576470 px
+s 14.90: dateline 7.96  underFire 8.70; ships 578920 px
+s 15.00: dateline 4.96  underFire 8.70; ships 582477 px
+s 15.10: dateline 7.96  underFire 8.70@0.91; ships 591660 px
+s 15.20: dateline 7.35  underFire 8.57@0.26; ships 593523 px
+s 15.30: dateline 7.96  rigging 8.68@0.35; ships 594161 px
+s 15.40: dateline 8.06  rigging 8.70; ships 593776 px
+s 15.50: dateline 8.09  rigging 8.70; ships 592514 px
+s 15.60: dateline 8.07  rigging 8.70; ships 589981 px
+s 15.70: dateline 7.99  rigging 8.80; ships 593590 px
+s 15.80: dateline 7.98  rigging 8.80; ships 588556 px
+s 15.90: dateline 7.86  rigging 8.82; ships 586186 px
+s 16.00: dateline 7.88  rigging 8.83; ships 584897 px
+s 16.10: dateline 7.66  rigging 8.83; ships 581508 px
+s 16.20: dateline 7.64  rigging 8.83; ships 576201 px
+s 16.30: dateline 7.52  rigging 8.83; ships 568767 px
+s 16.40: dateline 7.52  rigging 8.83; ships 562091 px
+s 16.50: dateline 7.52  rigging 8.83; ships 563889 px
+s 16.60: dateline 7.52  rigging 8.83; ships 563895 px
+s 16.70: dateline 7.52  rigging 8.83; ships 564686 px
+s 16.80: dateline 7.52  rigging 8.83; ships 561616 px
+s 16.90: dateline 7.52  rigging 8.83; ships 560300 px
+s 17.00: dateline 7.52  rigging 8.83; ships 558031 px
+s 17.10: dateline 7.52  rigging 8.83; ships 559399 px
+s 17.20: dateline 7.52  rigging 8.83; ships 568413 px
+s 17.30: dateline 7.52  rigging 8.83; ships 573347 px
+s 17.40: dateline 7.52  rigging 8.83; ships 560970 px
+s 17.50: dateline 7.52  rigging 8.83; ships 565994 px
+s 17.60: dateline 7.48  rigging 8.83@0.87; ships 547131 px
+s 17.70: dateline 7.43; ships 478115 px
+s 17.80: dateline 7.75  quarterdeck 8.96@0.56; ships 394111 px
+s 17.90: dateline 7.75  quarterdeck 8.95; ships 322296 px
+s 18.00: chapter 5.46@0.78  dateline 7.33  quarterdeck 8.95; ships 269009 px
+s 18.10: chapter 5.32  dateline 7.32  quarterdeck 8.95; ships 241535 px
+s 18.20: chapter 5.32  dateline 7.37  quarterdeck 8.94; ships 220968 px
+s 18.30: chapter 5.32  dateline 7.19  quarterdeck 8.82; ships 221265 px
+s 18.40: chapter 5.30  dateline 7.46  quarterdeck 8.58; ships 224418 px
+s 18.50: chapter 5.30  dateline 7.18  quarterdeck 8.57@0.64; ships 236416 px
+s 18.60: chapter 5.30  dateline 8.17; ships 236385 px
+s 18.70: chapter 5.30  dateline 8.19; ships 278335 px
+s 18.80: chapter 5.29  dateline 8.19  stern 8.45@0.45; ships 523673 px
+s 18.90: chapter 5.29  dateline 8.19  stern 8.32@0.98; ships 420557 px
+s 19.00: chapter 5.23  dateline 8.17  stern 8.36; ships 413603 px
+s 19.10: chapter 5.23  dateline 8.17  stern 8.41; ships 501140 px
+s 19.20: chapter 5.23  dateline 8.17  stern 8.32; ships 503984 px
+s 19.30: chapter 5.23  dateline 8.17  stern 8.32; ships 503984 px
+s 19.40: chapter 5.23  dateline 8.17  stern 8.32; ships 503984 px
+s 19.50: chapter 5.23  dateline 8.17  stern 8.32@0.92; ships 503984 px
+s 19.60: chapter 5.23  dateline 8.17  stern 8.41@0.38; ships 511054 px
+s 19.70: chapter 5.23  dateline 8.17; ships 502949 px
+s 19.80: chapter 5.23@0.26  dateline 7.95@0.90; ships 475139 px
+s 19.90: dateline 6.75@0.18; ships 590204 px; (a box only: dateline on redoutable)
+s 20.00: (no text); ships 797875 px
+s 20.10: (no text); ships 690454 px
+s 20.20: (no text); ships 688289 px
+s 20.30: (no text); ships 863117 px
+s 20.40: (no text); ships 935662 px
+s 20.50: (no text); ships 958783 px
+s 20.60: dateline 6.28@0.45; ships 947004 px
+s 20.70: dateline 7.09@0.98  broadside 9.35@0.75; ships 960829 px
+s 20.80: dateline 7.18  broadside 9.36; ships 974892 px
+s 20.90: dateline 7.21  broadside 9.36; ships 1003660 px
+s 21.00: dateline 7.18  broadside 9.36; ships 991954 px
+s 21.10: dateline 6.97  broadside 9.36; ships 991957 px
+s 21.20: dateline 6.82  broadside 9.36; ships 992422 px
+s 21.30: dateline 6.77  broadside 9.38; ships 991622 px
+s 21.40: dateline 6.77  broadside 9.49; ships 988933 px
+s 21.50: dateline 6.95  broadside 9.50; ships 982967 px
+s 21.60: dateline 7.32  broadside 9.49; ships 960256 px
+s 21.70: dateline 7.37  broadside 9.35; ships 922049 px
+s 21.80: dateline 7.64  broadside 9.24; ships 925221 px
+s 21.90: dateline 8.05  broadside 8.84; ships 954338 px
+s 22.00: dateline 8.03  broadside 8.51; ships 1044492 px
+s 22.10: dateline 7.79  broadside 8.42; ships 1099964 px
+s 22.20: dateline 6.80  broadside 8.68; ships 1079584 px
+s 22.30: dateline 6.75  broadside 8.94; ships 1047159 px
+s 22.40: dateline 6.58  broadside 8.57; ships 1040062 px
+s 22.50: dateline 7.58  broadside 8.44; ships 1029759 px
+s 22.60: dateline 7.95  broadside 8.54; ships 1011438 px
+s 22.70: dateline 8.34  broadside 8.54; ships 992948 px
+s 22.80: dateline 7.90@0.71  broadside 7.96@0.50; ships 973925 px
+s 22.90: (no text); ships 957411 px
+s 23.00: (no text); ships 929701 px
+s 23.10: (no text); ships 872108 px
+s 23.20: (no text); ships 729830 px
+s 23.30: (no text); ships 533378 px
+s 23.40: (no text); ships 285716 px
+s 23.50: (no text); ships 79518 px
+s 23.60: (no text); ships 15577 px
+s 23.70: (no text); ships 1825 px
+s 23.80: (no text); ships 597 px
+s 23.90: (no text); ships 619 px
+s 24.00: (no text); ships 603 px
+1920x1080: 241 points; text on a ship (her silhouette): 0; against a ship's box: 34; 519 rows of text, 0 under 4.5:1; the lowest 4.58 (III:chapter at 0.00)
+
+--- 2560x1440@1, text: exit 0, 14 min 10 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 2560x1440 at 1
+s 0.00: III:chapter 4.58; ships 0 px
+s 0.10: III:chapter 4.58; ships 0 px
+s 0.20: III:chapter 6.30; ships 0 px
+s 0.30: III:chapter 8.37@0.96; ships 0 px
+s 0.40: III:chapter 5.11@0.15; ships 0 px
+s 0.50: chapter 5.35@0.56; ships 0 px
+s 0.60: chapter 5.27; ships 9089 px
+s 0.70: chapter 5.17; ships 13441 px
+s 0.80: chapter 5.10; ships 17114 px
+s 0.90: chapter 5.86; ships 18319 px
+s 1.00: chapter 6.71; ships 18891 px
+s 1.10: chapter 6.74; ships 19236 px
+s 1.20: chapter 6.63; ships 19515 px
+s 1.30: chapter 6.60; ships 19596 px
+s 1.40: chapter 6.60; ships 19628 px
+s 1.50: chapter 6.62; ships 20682 px
+s 1.60: chapter 6.63; ships 24009 px
+s 1.70: chapter 6.72; ships 25827 px
+s 1.80: chapter 6.82; ships 31125 px
+s 1.90: chapter 6.92; ships 27590 px
+s 2.00: chapter 7.04; ships 24413 px
+s 2.10: chapter 7.17; ships 37128 px
+s 2.20: chapter 7.30; ships 63268 px
+s 2.30: chapter 7.40; ships 48263 px
+s 2.40: chapter 7.52; ships 76755 px
+s 2.50: chapter 7.52; ships 138015 px
+s 2.60: chapter 7.54; ships 173858 px
+s 2.70: chapter 6.99; ships 123059 px; (a box only: chapter on temeraire)
+s 2.80: chapter 6.08  dateline 8.82@0.31; ships 93349 px
+s 2.90: chapter 5.37  dateline 4.98@0.81; ships 111196 px
+s 3.00: chapter 5.32  dateline 5.55; ships 136212 px
+s 3.10: chapter 5.32  dateline 6.91; ships 158955 px
+s 3.20: chapter 5.32  dateline 9.35  expects 10.17@0.71; ships 181255 px
+s 3.30: chapter 5.32  dateline 9.46  expects 10.00; ships 198698 px
+s 3.40: chapter 5.32  dateline 9.48  expects 9.48; ships 214023 px
+s 3.50: chapter 5.32  dateline 9.49  expects 9.35; ships 227015 px
+s 3.60: chapter 5.32  dateline 9.49  expects 9.36; ships 238199 px
+s 3.70: chapter 5.32  dateline 9.59  expects 9.47; ships 248806 px
+s 3.80: chapter 5.32  dateline 9.59  expects 9.62; ships 258824 px
+s 3.90: chapter 5.32  dateline 9.59  expects 9.62; ships 267200 px
+s 4.00: chapter 5.32  dateline 9.59  expects 9.62; ships 272267 px
+s 4.10: chapter 5.32  dateline 9.59  expects 9.62; ships 274177 px
+s 4.20: chapter 5.32  dateline 9.59  expects 9.62; ships 275670 px
+s 4.30: chapter 5.32  dateline 9.59  expects 9.62; ships 277786 px
+s 4.40: chapter 5.32  dateline 9.59  expects 9.62; ships 281249 px
+s 4.50: chapter 5.32  dateline 9.59  expects 9.62; ships 284285 px
+s 4.60: chapter 5.32  dateline 9.59  expects 9.62; ships 288022 px
+s 4.70: chapter 5.32  dateline 9.59  expects 9.62; ships 291784 px
+s 4.80: chapter 5.32  dateline 9.59  expects 9.62; ships 295770 px
+s 4.90: chapter 5.32  dateline 9.59  expects 9.62; ships 301004 px
+s 5.00: chapter 5.32  dateline 9.59  expects 9.62; ships 304560 px
+s 5.10: chapter 5.32  dateline 9.59  expects 9.62; ships 309176 px
+s 5.20: chapter 5.32  dateline 9.59  expects 9.62; ships 313888 px
+s 5.30: chapter 5.32  dateline 9.59  expects 9.62; ships 320937 px
+s 5.40: chapter 5.32  dateline 9.59  expects 9.62; ships 324042 px
+s 5.50: chapter 5.32  dateline 9.59  expects 9.74; ships 328832 px
+s 5.60: chapter 5.32  dateline 9.59  expects 9.76; ships 334007 px
+s 5.70: chapter 5.32  dateline 9.57  expects 9.89; ships 339253 px
+s 5.80: chapter 5.32  dateline 9.57  expects 9.89; ships 344823 px
+s 5.90: chapter 5.32  dateline 9.57  expects 9.89; ships 352079 px
+s 6.00: chapter 5.32  dateline 9.49  expects 9.89; ships 354812 px
+s 6.10: chapter 5.32  dateline 9.48  expects 9.89; ships 360077 px
+s 6.20: chapter 5.32  dateline 9.48  expects 9.89; ships 365300 px
+s 6.30: chapter 5.32  dateline 9.48  expects 9.89; ships 372013 px
+s 6.40: chapter 5.32  dateline 9.48  expects 9.89; ships 375887 px
+s 6.50: chapter 5.32  dateline 9.48  expects 9.89; ships 381365 px
+s 6.60: chapter 5.32  dateline 9.48  expects 9.89; ships 387152 px
+s 6.70: chapter 5.32  dateline 9.48  expects 9.89; ships 392769 px
+s 6.80: chapter 5.32  dateline 9.48  expects 9.89; ships 399492 px
+s 6.90: chapter 5.32  dateline 9.48  expects 9.89; ships 404445 px
+s 7.00: chapter 5.32  dateline 9.48  expects 9.89; ships 410549 px
+s 7.10: chapter 5.32  dateline 9.48  expects 9.89; ships 416597 px
+s 7.20: chapter 5.32  dateline 9.48  expects 9.89; ships 423323 px
+s 7.30: chapter 5.32  dateline 9.48  expects 9.89; ships 429312 px
+s 7.40: chapter 5.32  dateline 9.48  expects 9.89; ships 435549 px
+s 7.50: chapter 5.32  dateline 9.48  expects 9.89; ships 442118 px
+s 7.60: chapter 5.32  dateline 9.48  expects 9.89; ships 448657 px
+s 7.70: chapter 5.32  dateline 9.48  expects 9.89; ships 455209 px
+s 7.80: chapter 5.32  dateline 9.48  expects 9.89; ships 462833 px
+s 7.90: chapter 5.32  dateline 9.48  expects 9.89; ships 469137 px
+s 8.00: chapter 5.32  dateline 9.48  expects 9.89; ships 476166 px
+s 8.10: chapter 5.32  dateline 9.48  expects 9.89; ships 483330 px; (a box only: chapter on victory)
+s 8.20: chapter 5.32  dateline 9.48  expects 9.89; ships 492217 px; (a box only: chapter on victory)
+s 8.30: chapter 5.32  dateline 9.48  expects 9.89; ships 498108 px; (a box only: chapter on victory)
+s 8.40: chapter 5.32  dateline 9.48  expects 9.89; ships 505617 px; (a box only: chapter on victory)
+s 8.50: chapter 5.32  dateline 9.48  expects 9.89; ships 513322 px; (a box only: chapter on victory)
+s 8.60: chapter 5.32  dateline 9.48  expects 9.89; ships 521128 px; (a box only: chapter on victory)
+s 8.70: chapter 5.32  dateline 9.48  expects 9.89; ships 529801 px; (a box only: chapter on victory)
+s 8.80: chapter 5.32  dateline 9.48  expects 9.89; ships 539098 px; (a box only: chapter on victory)
+s 8.90: chapter 5.32  dateline 9.48  expects 9.89@0.92; ships 546907 px; (a box only: chapter on victory)
+s 9.00: chapter 5.32  dateline 9.48  expects 9.89@0.38; ships 555749 px; (a box only: chapter on victory)
+s 9.10: chapter 5.32  dateline 9.48  confides 9.89@0.38; ships 564420 px; (a box only: chapter on victory)
+s 9.20: chapter 5.32  dateline 9.48  confides 9.89@0.92; ships 573114 px; (a box only: chapter on victory)
+s 9.30: chapter 5.32  dateline 9.48  confides 9.89; ships 582347 px; (a box only: chapter on victory)
+s 9.40: chapter 5.32  dateline 9.48  confides 9.89; ships 593531 px; (a box only: chapter on victory)
+s 9.50: chapter 5.32  dateline 9.48  confides 9.89; ships 602009 px; (a box only: chapter on victory)
+s 9.60: chapter 5.32  dateline 9.48  confides 9.89; ships 596336 px; (a box only: chapter on victory)
+s 9.70: chapter 5.30  dateline 9.48  confides 9.74; ships 537629 px; (a box only: chapter on victory)
+s 9.80: chapter 5.30  dateline 9.48  confides 9.63; ships 439259 px
+s 9.90: chapter 5.30  dateline 9.48  confides 10.20@0.92; ships 319365 px
+s 10.00: chapter 5.30  dateline 7.48  confides 10.32@0.38; ships 274623 px
+s 10.10: chapter 5.30  dateline 7.39; ships 300654 px
+s 10.20: chapter 5.23  dateline 10.02; ships 310877 px
+s 10.30: chapter 5.14  dateline 10.04; ships 257716 px
+s 10.40: chapter 4.87  dateline 10.02; ships 257153 px
+s 10.50: chapter 4.96  dateline 9.32; ships 316457 px
+s 10.60: chapter 5.86  dateline 6.51; ships 790531 px
+s 10.70: chapter 6.38  dateline 8.66; ships 857962 px
+s 10.80: chapter 6.39  dateline 8.04; ships 497368 px
+s 10.90: chapter 6.38  dateline 8.00  firstGun 8.12@0.38; ships 293591 px
+s 11.00: chapter 6.38  dateline 8.00  firstGun 8.12@0.92; ships 292627 px
+s 11.10: chapter 6.38  dateline 8.00  firstGun 8.12; ships 292818 px
+s 11.20: chapter 6.38  dateline 7.98  firstGun 8.11; ships 289392 px
+s 11.30: chapter 6.38  dateline 7.98  firstGun 8.04; ships 291196 px
+s 11.40: chapter 6.38  dateline 7.98  firstGun 8.04; ships 288691 px
+s 11.50: chapter 6.38  dateline 7.98  firstGun 8.11; ships 288265 px
+s 11.60: chapter 6.38  dateline 7.98  firstGun 8.04; ships 290097 px
+s 11.70: chapter 6.38  dateline 7.98  firstGun 8.12; ships 301913 px
+s 11.80: chapter 6.39  dateline 7.98  firstGun 8.12; ships 319923 px
+s 11.90: chapter 6.39  dateline 7.98  firstGun 8.26@0.71; ships 336710 px
+s 12.00: chapter 6.39  dateline 7.98; ships 345584 px
+s 12.10: chapter 6.39  dateline 7.98; ships 344238 px
+s 12.20: chapter 6.39  dateline 7.98; ships 353595 px
+s 12.30: chapter 6.39  dateline 7.98; ships 366076 px
+s 12.40: chapter 6.39  dateline 7.98  sovereign 8.76@0.71; ships 371861 px
+s 12.50: chapter 6.39  dateline 7.98  sovereign 8.76; ships 380313 px
+s 12.60: chapter 6.39  dateline 7.98  sovereign 8.76; ships 385297 px
+s 12.70: chapter 6.39  dateline 7.98  sovereign 8.76; ships 386789 px
+s 12.80: chapter 6.39  dateline 7.98  sovereign 8.76; ships 383311 px
+s 12.90: chapter 6.39  dateline 7.98  sovereign 8.76; ships 381419 px
+s 13.00: chapter 6.39  dateline 7.98  sovereign 8.76; ships 381479 px
+s 13.10: chapter 6.50  dateline 8.50  sovereign 8.76@0.92; ships 35907 px
+s 13.20: chapter 6.94  dateline 8.65  sovereign 9.57@0.38; ships 15332 px
+s 13.30: chapter 7.30  dateline 9.32; ships 52681 px
+s 13.40: chapter 7.52@0.91  dateline 9.34; ships 46455 px
+s 13.50: chapter 7.54@0.10  dateline 9.46; ships 45865 px
+s 13.60: dateline 9.20  underFire 9.77@0.77; ships 45520 px
+s 13.70: dateline 9.60  underFire 10.17; ships 580350 px
+s 13.80: dateline 9.60  underFire 10.15; ships 1035372 px
+s 13.90: dateline 9.60  underFire 10.15; ships 1035442 px
+s 14.00: dateline 9.60  underFire 10.15; ships 1035527 px
+s 14.10: dateline 9.60  underFire 10.15; ships 1035754 px
+s 14.20: dateline 9.60  underFire 10.15; ships 1036120 px
+s 14.30: dateline 9.60  underFire 10.15; ships 1036536 px
+s 14.40: dateline 9.60  underFire 10.15; ships 1036879 px
+s 14.50: dateline 9.60  underFire 10.15; ships 1037059 px
+s 14.60: dateline 9.60  underFire 10.15; ships 1037676 px
+s 14.70: dateline 9.60  underFire 10.15; ships 1018186 px
+s 14.80: dateline 9.60  underFire 10.15; ships 1015605 px
+s 14.90: dateline 9.60  underFire 10.15; ships 1020316 px
+s 15.00: dateline 9.60  underFire 10.15; ships 1026516 px
+s 15.10: dateline 9.60  underFire 10.15@0.91; ships 1042819 px
+s 15.20: dateline 9.60  underFire 10.15@0.26; ships 1045802 px
+s 15.30: dateline 9.60  rigging 10.17@0.35; ships 1046845 px
+s 15.40: dateline 9.60  rigging 10.17; ships 1046315 px
+s 15.50: dateline 9.60  rigging 10.18; ships 1043990 px
+s 15.60: dateline 9.60  rigging 10.18; ships 1039223 px
+s 15.70: dateline 9.60  rigging 10.20; ships 1045292 px
+s 15.80: dateline 9.60  rigging 10.20; ships 1035937 px
+s 15.90: dateline 9.60  rigging 10.20; ships 1031688 px
+s 16.00: dateline 9.60  rigging 10.30; ships 1028930 px
+s 16.10: dateline 9.60  rigging 10.30; ships 1023080 px
+s 16.20: dateline 9.60  rigging 10.30; ships 1013386 px
+s 16.30: dateline 9.60  rigging 10.33; ships 1000462 px
+s 16.40: dateline 9.60  rigging 10.33; ships 988597 px
+s 16.50: dateline 9.60  rigging 10.33; ships 991745 px
+s 16.60: dateline 9.60  rigging 10.33; ships 991222 px
+s 16.70: dateline 9.60  rigging 10.33; ships 992574 px
+s 16.80: dateline 9.60  rigging 10.33; ships 987115 px
+s 16.90: dateline 9.60  rigging 10.33; ships 984677 px
+s 17.00: dateline 9.60  rigging 10.33; ships 980747 px
+s 17.10: dateline 9.60  rigging 10.33; ships 983163 px
+s 17.20: dateline 9.60  rigging 10.33; ships 998602 px
+s 17.30: dateline 9.60  rigging 10.33; ships 1007249 px
+s 17.40: dateline 9.60  rigging 10.33; ships 986204 px
+s 17.50: dateline 9.60  rigging 10.33; ships 995092 px
+s 17.60: dateline 9.60  rigging 10.31@0.87; ships 961343 px
+s 17.70: dateline 9.60; ships 838493 px
+s 17.80: dateline 9.60  quarterdeck 10.30@0.56; ships 688860 px
+s 17.90: dateline 9.60  quarterdeck 10.30; ships 561025 px
+s 18.00: chapter 5.46@0.78  dateline 9.48  quarterdeck 10.21; ships 465932 px
+s 18.10: chapter 5.38  dateline 9.48  quarterdeck 10.18; ships 417438 px
+s 18.20: chapter 5.38  dateline 9.48  quarterdeck 10.17; ships 380834 px
+s 18.30: chapter 5.32  dateline 9.48  quarterdeck 10.05; ships 380842 px
+s 18.40: chapter 5.30  dateline 9.48  quarterdeck 9.74; ships 386098 px
+s 18.50: chapter 5.30  dateline 9.49  quarterdeck 9.62@0.64; ships 407211 px
+s 18.60: chapter 5.30  dateline 9.48; ships 408363 px
+s 18.70: chapter 5.30  dateline 7.79; ships 483445 px
+s 18.80: chapter 5.29  dateline 7.67  stern 9.62@0.45; ships 921750 px
+s 18.90: chapter 5.29  dateline 6.19  stern 9.62@0.98; ships 738932 px
+s 19.00: chapter 5.29  dateline 7.88  stern 9.62; ships 727222 px
+s 19.10: chapter 5.29  dateline 7.78  stern 9.62; ships 882358 px
+s 19.20: chapter 5.29  dateline 7.83  stern 9.62; ships 887145 px
+s 19.30: chapter 5.29  dateline 7.83  stern 9.62; ships 887145 px
+s 19.40: chapter 5.29  dateline 7.83  stern 9.62; ships 887145 px
+s 19.50: chapter 5.29  dateline 7.83  stern 9.62@0.92; ships 887145 px
+s 19.60: chapter 5.29  dateline 8.30  stern 9.62@0.38; ships 900144 px
+s 19.70: chapter 5.23  dateline 8.02; ships 886761 px
+s 19.80: chapter 5.23@0.26  dateline 6.23@0.90; ships 838549 px
+s 19.90: dateline 5.80@0.18; ships 1044545 px
+s 20.00: (no text); ships 1408852 px
+s 20.10: (no text); ships 1214370 px
+s 20.20: (no text); ships 1214177 px
+s 20.30: (no text); ships 1523040 px
+s 20.40: (no text); ships 1652448 px
+s 20.50: (no text); ships 1695156 px
+s 20.60: dateline 8.68@0.45; ships 1674145 px
+s 20.70: dateline 9.89@0.98  broadside 10.72@0.75; ships 1698365 px
+s 20.80: dateline 10.02  broadside 10.72; ships 1723409 px
+s 20.90: dateline 9.91  broadside 10.72; ships 1774645 px
+s 21.00: dateline 9.89  broadside 10.72; ships 1753857 px
+s 21.10: dateline 9.20  broadside 10.63; ships 1753648 px
+s 21.20: dateline 8.94  broadside 10.62; ships 1754366 px
+s 21.30: dateline 8.82  broadside 10.60; ships 1752674 px
+s 21.40: dateline 8.82  broadside 10.74; ships 1747840 px
+s 21.50: dateline 9.91  broadside 10.91; ships 1736549 px
+s 21.60: dateline 9.91  broadside 11.06; ships 1695826 px
+s 21.70: dateline 9.91  broadside 10.17; ships 1627714 px
+s 21.80: dateline 9.91  broadside 10.02; ships 1633417 px
+s 21.90: dateline 9.32  broadside 9.89; ships 1685580 px
+s 22.00: dateline 8.94  broadside 9.74; ships 1846363 px
+s 22.10: dateline 8.92  broadside 9.79; ships 1944869 px
+s 22.20: dateline 8.92  broadside 9.91; ships 1909571 px
+s 22.30: dateline 9.23  broadside 9.94; ships 1851906 px
+s 22.40: dateline 9.23  broadside 9.90; ships 1839588 px
+s 22.50: dateline 9.23  broadside 9.89; ships 1820750 px
+s 22.60: dateline 9.23  broadside 9.89; ships 1788098 px
+s 22.70: dateline 9.23  broadside 9.88; ships 1754684 px
+s 22.80: dateline 8.55@0.71  broadside 8.94@0.50; ships 1721086 px
+s 22.90: (no text); ships 1690913 px
+s 23.00: (no text); ships 1641296 px
+s 23.10: (no text); ships 1538614 px
+s 23.20: (no text); ships 1286740 px
+s 23.30: (no text); ships 940422 px
+s 23.40: (no text); ships 501958 px
+s 23.50: (no text); ships 137574 px
+s 23.60: (no text); ships 25970 px
+s 23.70: (no text); ships 2562 px
+s 23.80: (no text); ships 766 px
+s 23.90: (no text); ships 852 px
+s 24.00: (no text); ships 790 px
+2560x1440: 241 points; text on a ship (her silhouette): 0; against a ship's box: 18; 519 rows of text, 0 under 4.5:1; the lowest 4.58 (III:chapter at 0.00)
+
+--- 3440x1440@1, text: exit 0, 14 min 48 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 3440x1440 at 1
+s 0.00: III:chapter 4.51; ships 0 px
+s 0.10: III:chapter 4.51; ships 0 px
+s 0.20: III:chapter 6.19; ships 0 px
+s 0.30: III:chapter 8.31@0.96; ships 0 px
+s 0.40: III:chapter 4.96@0.15; ships 0 px
+s 0.50: chapter 5.19@0.56; ships 0 px
+s 0.60: chapter 5.17; ships 24103 px
+s 0.70: chapter 5.03; ships 32853 px
+s 0.80: chapter 5.01; ships 37843 px
+s 0.90: chapter 5.77; ships 39501 px
+s 1.00: chapter 6.69; ships 40268 px
+s 1.10: chapter 6.72; ships 40741 px
+s 1.20: chapter 6.63; ships 41119 px
+s 1.30: chapter 6.60; ships 41247 px
+s 1.40: chapter 6.60; ships 42174 px
+s 1.50: chapter 6.62; ships 42865 px
+s 1.60: chapter 6.63; ships 32397 px
+s 1.70: chapter 6.72; ships 32671 px
+s 1.80: chapter 6.82; ships 43600 px
+s 1.90: chapter 6.92; ships 62956 px
+s 2.00: chapter 7.04; ships 54586 px
+s 2.10: chapter 7.17; ships 44802 px
+s 2.20: chapter 7.30; ships 78616 px
+s 2.30: chapter 7.40; ships 63708 px
+s 2.40: chapter 7.52; ships 97184 px
+s 2.50: chapter 7.52; ships 183792 px
+s 2.60: chapter 7.54; ships 238780 px
+s 2.70: chapter 6.99; ships 164484 px; (a box only: chapter on temeraire)
+s 2.80: chapter 6.08  dateline 8.82@0.31; ships 117416 px
+s 2.90: chapter 5.37  dateline 4.92@0.81; ships 139099 px
+s 3.00: chapter 5.32  dateline 5.81; ships 170439 px
+s 3.10: chapter 5.32  dateline 7.85; ships 199368 px
+s 3.20: chapter 5.32  dateline 9.35  expects 10.04@0.71; ships 221951 px
+s 3.30: chapter 5.32  dateline 9.46  expects 9.90; ships 242745 px
+s 3.40: chapter 5.32  dateline 9.48  expects 9.62; ships 259151 px
+s 3.50: chapter 5.32  dateline 9.49  expects 9.36; ships 272714 px
+s 3.60: chapter 5.32  dateline 9.49  expects 9.48; ships 284460 px
+s 3.70: chapter 5.32  dateline 9.49  expects 9.48; ships 294076 px
+s 3.80: chapter 5.32  dateline 9.49  expects 9.60; ships 305508 px
+s 3.90: chapter 5.32  dateline 9.49  expects 9.60; ships 315285 px
+s 4.00: chapter 5.32  dateline 9.49  expects 9.60; ships 321212 px
+s 4.10: chapter 5.32  dateline 9.49  expects 9.60; ships 323480 px
+s 4.20: chapter 5.32  dateline 9.49  expects 9.60; ships 325149 px
+s 4.30: chapter 5.32  dateline 9.49  expects 9.60; ships 327726 px
+s 4.40: chapter 5.32  dateline 9.49  expects 9.60; ships 331766 px
+s 4.50: chapter 5.32  dateline 9.49  expects 9.60; ships 335239 px
+s 4.60: chapter 5.32  dateline 9.49  expects 9.60; ships 339446 px
+s 4.70: chapter 5.32  dateline 9.49  expects 9.60; ships 343889 px
+s 4.80: chapter 5.32  dateline 9.49  expects 9.60; ships 348546 px
+s 4.90: chapter 5.32  dateline 9.49  expects 9.60; ships 354818 px
+s 5.00: chapter 5.32  dateline 9.49  expects 9.60; ships 358786 px
+s 5.10: chapter 5.32  dateline 9.49  expects 9.60; ships 364243 px
+s 5.20: chapter 5.32  dateline 9.49  expects 9.60; ships 369812 px
+s 5.30: chapter 5.32  dateline 9.49  expects 9.60; ships 378113 px
+s 5.40: chapter 5.32  dateline 9.49  expects 9.62; ships 381628 px
+s 5.50: chapter 5.32  dateline 9.49  expects 9.63; ships 387291 px
+s 5.60: chapter 5.32  dateline 9.49  expects 9.74; ships 393351 px
+s 5.70: chapter 5.32  dateline 9.49  expects 9.76; ships 399487 px
+s 5.80: chapter 5.32  dateline 9.49  expects 9.76; ships 405883 px
+s 5.90: chapter 5.32  dateline 9.49  expects 9.76; ships 414599 px
+s 6.00: chapter 5.32  dateline 9.49  expects 9.76; ships 417808 px
+s 6.10: chapter 5.32  dateline 9.49  expects 9.76; ships 423935 px
+s 6.20: chapter 5.32  dateline 9.49  expects 9.76; ships 430080 px
+s 6.30: chapter 5.32  dateline 9.49  expects 9.76; ships 438095 px
+s 6.40: chapter 5.32  dateline 9.49  expects 9.76; ships 442843 px
+s 6.50: chapter 5.32  dateline 9.49  expects 9.76; ships 449388 px
+s 6.60: chapter 5.32  dateline 9.49  expects 9.76; ships 456113 px
+s 6.70: chapter 5.32  dateline 9.49  expects 9.76; ships 462738 px
+s 6.80: chapter 5.32  dateline 9.49  expects 9.76; ships 470727 px
+s 6.90: chapter 5.32  dateline 9.49  expects 9.76; ships 476660 px
+s 7.00: chapter 5.32  dateline 9.49  expects 9.76; ships 483867 px
+s 7.10: chapter 5.32  dateline 9.49  expects 9.76; ships 491078 px
+s 7.20: chapter 5.32  dateline 9.49  expects 9.76; ships 499043 px
+s 7.30: chapter 5.32  dateline 9.49  expects 9.76; ships 505855 px
+s 7.40: chapter 5.32  dateline 9.49  expects 9.76; ships 513303 px
+s 7.50: chapter 5.32  dateline 9.49  expects 9.76; ships 520984 px
+s 7.60: chapter 5.32  dateline 9.49  expects 9.76; ships 528735 px
+s 7.70: chapter 5.32  dateline 9.49  expects 9.75; ships 536568 px
+s 7.80: chapter 5.32  dateline 9.49  expects 9.75; ships 545672 px
+s 7.90: chapter 5.32  dateline 9.49  expects 9.75; ships 553081 px
+s 8.00: chapter 5.32  dateline 9.49  expects 9.75; ships 561520 px
+s 8.10: chapter 5.32  dateline 9.49  expects 9.75; ships 570048 px
+s 8.20: chapter 5.32  dateline 9.49  expects 9.75; ships 580742 px
+s 8.30: chapter 5.32  dateline 9.49  expects 9.75; ships 587816 px
+s 8.40: chapter 5.32  dateline 9.49  expects 9.75; ships 596832 px
+s 8.50: chapter 5.32  dateline 9.49  expects 9.75; ships 606014 px
+s 8.60: chapter 5.32  dateline 9.49  expects 9.75; ships 615573 px
+s 8.70: chapter 5.32  dateline 9.49  expects 9.75; ships 625663 px; (a box only: chapter on victory)
+s 8.80: chapter 5.32  dateline 9.49  expects 9.75; ships 636338 px; (a box only: chapter on victory)
+s 8.90: chapter 5.32  dateline 9.49  expects 9.75@0.92; ships 645279 px; (a box only: chapter on victory)
+s 9.00: chapter 5.32  dateline 9.49  expects 9.75@0.38; ships 655607 px; (a box only: chapter on victory)
+s 9.10: chapter 5.32  dateline 9.49  confides 9.74@0.38; ships 665970 px; (a box only: chapter on victory)
+s 9.20: chapter 5.32  dateline 9.49  confides 9.74@0.92; ships 676379 px; (a box only: chapter on victory)
+s 9.30: chapter 5.32  dateline 9.49  confides 9.74; ships 688158 px; (a box only: chapter on victory)
+s 9.40: chapter 5.32  dateline 9.49  confides 9.74; ships 701146 px; (a box only: chapter on victory)
+s 9.50: chapter 5.32  dateline 9.49  confides 9.74; ships 710424 px; (a box only: chapter on victory)
+s 9.60: chapter 5.32  dateline 9.48  confides 9.74; ships 704600 px; (a box only: chapter on victory)
+s 9.70: chapter 5.30  dateline 9.48  confides 9.62; ships 638331 px; (a box only: chapter on victory)
+s 9.80: chapter 5.30  dateline 9.48  confides 9.60; ships 514608 px
+s 9.90: chapter 5.30  dateline 9.48  confides 10.18@0.92; ships 373020 px
+s 10.00: chapter 5.30  dateline 7.46  confides 10.20@0.38; ships 304838 px
+s 10.10: chapter 5.30  dateline 7.63; ships 323984 px
+s 10.20: chapter 5.23  dateline 10.02; ships 344895 px
+s 10.30: chapter 5.15  dateline 10.04; ships 277865 px
+s 10.40: chapter 4.88  dateline 10.04; ships 264981 px
+s 10.50: chapter 5.03  dateline 9.32; ships 308640 px
+s 10.60: chapter 5.86  dateline 9.29; ships 815750 px
+s 10.70: chapter 6.38  dateline 8.75; ships 1746608 px
+s 10.80: chapter 6.39  dateline 8.11; ships 1335440 px
+s 10.90: chapter 6.38  dateline 8.00  firstGun 8.01@0.38; ships 961187 px
+s 11.00: chapter 6.38  dateline 8.00  firstGun 8.01@0.92; ships 961887 px
+s 11.10: chapter 6.38  dateline 8.00  firstGun 8.01; ships 959849 px
+s 11.20: chapter 6.38  dateline 7.98  firstGun 8.01; ships 963592 px
+s 11.30: chapter 6.38  dateline 7.98  firstGun 8.01; ships 973393 px
+s 11.40: chapter 6.38  dateline 7.98  firstGun 8.01; ships 964114 px
+s 11.50: chapter 6.38  dateline 8.00  firstGun 8.01; ships 938874 px
+s 11.60: chapter 6.38  dateline 8.00  firstGun 8.01; ships 933709 px
+s 11.70: chapter 6.38  dateline 8.00  firstGun 8.02; ships 930873 px
+s 11.80: chapter 6.39  dateline 8.00  firstGun 8.04; ships 934939 px
+s 11.90: chapter 6.39  dateline 7.98  firstGun 8.23@0.71; ships 1028441 px
+s 12.00: chapter 6.39  dateline 7.98; ships 1087043 px
+s 12.10: chapter 6.39  dateline 7.98; ships 1124156 px
+s 12.20: chapter 6.39  dateline 7.98; ships 1139751 px
+s 12.30: chapter 6.39  dateline 7.98; ships 1157803 px
+s 12.40: chapter 6.39  dateline 7.98  sovereign 8.73@0.71; ships 1168763 px
+s 12.50: chapter 6.39  dateline 7.98  sovereign 8.73; ships 1183622 px
+s 12.60: chapter 6.39  dateline 7.98  sovereign 8.73; ships 1191823 px
+s 12.70: chapter 6.39  dateline 7.98  sovereign 8.73; ships 1195605 px
+s 12.80: chapter 6.39  dateline 7.98  sovereign 8.73; ships 1192840 px
+s 12.90: chapter 6.39  dateline 7.98  sovereign 8.73; ships 1192169 px
+s 13.00: chapter 6.39  dateline 7.98  sovereign 8.73; ships 1192350 px
+s 13.10: chapter 6.50  dateline 8.50  sovereign 8.73@0.92; ships 59311 px
+s 13.20: chapter 6.94  dateline 8.75  sovereign 9.45@0.38; ships 21247 px
+s 13.30: chapter 7.30  dateline 9.34; ships 71718 px
+s 13.40: chapter 7.52@0.91  dateline 9.46; ships 61314 px
+s 13.50: chapter 7.54@0.10  dateline 9.45; ships 52584 px
+s 13.60: dateline 9.20  underFire 9.74@0.77; ships 51777 px
+s 13.70: dateline 9.60  underFire 10.05; ships 745980 px
+s 13.80: dateline 9.60  underFire 10.05; ships 1260640 px
+s 13.90: dateline 9.60  underFire 10.05; ships 1260534 px
+s 14.00: dateline 9.60  underFire 10.05; ships 1260847 px
+s 14.10: dateline 9.60  underFire 10.05; ships 1261012 px
+s 14.20: dateline 9.60  underFire 10.05; ships 1261284 px
+s 14.30: dateline 9.60  underFire 10.05; ships 1261983 px
+s 14.40: dateline 9.60  underFire 10.05; ships 1262674 px
+s 14.50: dateline 9.60  underFire 10.05; ships 1262940 px
+s 14.60: dateline 9.60  underFire 10.05; ships 1263835 px
+s 14.70: dateline 9.60  underFire 10.05; ships 1244720 px
+s 14.80: dateline 9.60  underFire 10.05; ships 1241046 px
+s 14.90: dateline 9.60  underFire 10.05; ships 1242079 px
+s 15.00: dateline 9.60  underFire 10.05; ships 1250559 px
+s 15.10: dateline 9.60  underFire 10.05@0.91; ships 1268683 px
+s 15.20: dateline 9.60  underFire 10.00@0.26; ships 1271141 px
+s 15.30: dateline 9.60  rigging 10.05@0.35; ships 1273097 px
+s 15.40: dateline 9.60  rigging 10.05; ships 1271829 px
+s 15.50: dateline 9.60  rigging 10.05; ships 1273166 px
+s 15.60: dateline 9.60  rigging 10.05; ships 1268956 px
+s 15.70: dateline 9.60  rigging 10.05; ships 1271789 px
+s 15.80: dateline 9.60  rigging 10.05; ships 1262468 px
+s 15.90: dateline 9.60  rigging 10.06; ships 1259827 px
+s 16.00: dateline 9.60  rigging 10.18; ships 1252647 px
+s 16.10: dateline 9.60  rigging 10.18; ships 1250893 px
+s 16.20: dateline 9.60  rigging 10.18; ships 1242801 px
+s 16.30: dateline 9.60  rigging 10.20; ships 1240952 px
+s 16.40: dateline 9.60  rigging 10.20; ships 1227811 px
+s 16.50: dateline 9.60  rigging 10.20; ships 1229814 px
+s 16.60: dateline 9.60  rigging 10.20; ships 1232318 px
+s 16.70: dateline 9.60  rigging 10.20; ships 1239292 px
+s 16.80: dateline 9.60  rigging 10.20; ships 1234641 px
+s 16.90: dateline 9.49  rigging 10.20; ships 1233224 px
+s 17.00: dateline 9.60  rigging 10.20; ships 1229641 px
+s 17.10: dateline 9.60  rigging 10.20; ships 1232657 px
+s 17.20: dateline 9.60  rigging 10.20; ships 1250731 px
+s 17.30: dateline 9.60  rigging 10.20; ships 1255008 px
+s 17.40: dateline 9.60  rigging 10.20; ships 1234665 px
+s 17.50: dateline 9.60  rigging 10.20; ships 1245579 px
+s 17.60: dateline 9.60  rigging 10.18@0.87; ships 1203727 px
+s 17.70: dateline 9.60; ships 1062380 px
+s 17.80: dateline 9.60  quarterdeck 10.18@0.56; ships 887585 px
+s 17.90: dateline 9.49  quarterdeck 10.18; ships 732787 px
+s 18.00: chapter 5.46@0.78  dateline 9.49  quarterdeck 10.17; ships 616393 px; (a box only: chapter on victory)
+s 18.10: chapter 5.38  dateline 9.49  quarterdeck 10.14; ships 536253 px
+s 18.20: chapter 5.38  dateline 9.48  quarterdeck 10.04; ships 485179 px
+s 18.30: chapter 5.32  dateline 9.48  quarterdeck 10.00; ships 492957 px
+s 18.40: chapter 5.30  dateline 9.49  quarterdeck 9.62; ships 539752 px
+s 18.50: chapter 5.30  dateline 9.49  quarterdeck 9.60@0.64; ships 676584 px
+s 18.60: chapter 5.30  dateline 9.49; ships 790603 px
+s 18.70: chapter 5.30  dateline 7.84; ships 1023074 px
+s 18.80: chapter 5.29  dateline 7.55  stern 9.60@0.45; ships 924571 px
+s 18.90: chapter 5.29  dateline 6.22  stern 9.60@0.98; ships 784893 px
+s 19.00: chapter 5.29  dateline 7.79  stern 9.60; ships 771424 px
+s 19.10: chapter 5.29  dateline 7.65  stern 9.60; ships 904874 px
+s 19.20: chapter 5.29  dateline 7.86  stern 9.60; ships 905900 px
+s 19.30: chapter 5.29  dateline 7.86  stern 9.60; ships 905900 px
+s 19.40: chapter 5.29  dateline 7.86  stern 9.60; ships 905900 px
+s 19.50: chapter 5.29  dateline 7.86  stern 9.60@0.92; ships 905900 px
+s 19.60: chapter 5.29  dateline 8.68  stern 9.60@0.38; ships 923869 px
+s 19.70: chapter 5.23  dateline 8.02; ships 935242 px
+s 19.80: chapter 5.23@0.26  dateline 5.92@0.90; ships 908248 px
+s 19.90: dateline 5.67@0.18; ships 1125124 px
+s 20.00: (no text); ships 1573680 px
+s 20.10: (no text); ships 1328798 px
+s 20.20: (no text); ships 1328635 px
+s 20.30: (no text); ships 1645825 px
+s 20.40: (no text); ships 1738095 px
+s 20.50: (no text); ships 1962089 px
+s 20.60: dateline 8.68@0.45; ships 2073508 px
+s 20.70: dateline 9.91@0.98  broadside 10.72@0.75; ships 2115503 px
+s 20.80: dateline 10.02  broadside 10.77; ships 2153917 px
+s 20.90: dateline 10.02  broadside 10.80; ships 2215085 px
+s 21.00: dateline 10.02  broadside 10.86; ships 2200676 px
+s 21.10: dateline 10.02  broadside 10.77; ships 2206526 px
+s 21.20: dateline 10.02  broadside 10.75; ships 2212264 px
+s 21.30: dateline 9.21  broadside 10.72; ships 2218288 px
+s 21.40: dateline 9.07  broadside 10.62; ships 2228052 px
+s 21.50: dateline 8.80  broadside 10.91; ships 2246857 px
+s 21.60: dateline 9.89  broadside 11.06; ships 2272019 px
+s 21.70: dateline 10.02  broadside 10.17; ships 2178856 px
+s 21.80: dateline 10.02  broadside 10.02; ships 2115966 px
+s 21.90: dateline 10.04  broadside 9.76; ships 2084663 px
+s 22.00: dateline 9.06  broadside 9.71; ships 2248262 px
+s 22.10: dateline 8.94  broadside 9.60; ships 2340873 px
+s 22.20: dateline 8.94  broadside 9.92; ships 2305911 px
+s 22.30: dateline 8.94  broadside 9.92; ships 2277557 px
+s 22.40: dateline 9.32  broadside 9.90; ships 2319517 px
+s 22.50: dateline 9.32  broadside 9.89; ships 2352240 px
+s 22.60: dateline 9.32  broadside 9.88; ships 2382025 px
+s 22.70: dateline 9.32  broadside 9.78; ships 2400953 px
+s 22.80: dateline 8.55@0.71  broadside 8.94@0.50; ships 2395116 px
+s 22.90: (no text); ships 2377004 px
+s 23.00: (no text); ships 2335271 px
+s 23.10: (no text); ships 2238824 px
+s 23.20: (no text); ships 1953300 px
+s 23.30: (no text); ships 1492109 px
+s 23.40: (no text); ships 828069 px
+s 23.50: (no text); ships 261093 px
+s 23.60: (no text); ships 48961 px
+s 23.70: (no text); ships 3671 px
+s 23.80: (no text); ships 862 px
+s 23.90: (no text); ships 888 px
+s 24.00: (no text); ships 863 px
+3440x1440: 241 points; text on a ship (her silhouette): 0; against a ship's box: 13; 519 rows of text, 0 under 4.5:1; the lowest 4.51 (III:chapter at 0.00)

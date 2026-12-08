@@ -1,0 +1,1021 @@
+A5's night: the contrast where scene 4 is its stills (scripts/dev/expects-stills-check.mjs: crossfade, without WebGL, scene 4 over its stills by its scroll every 0.1, its chapter marker, date line and caption and scene 3's marker in the join; stacked, with reduced motion, its stills stacked with their captions): 0 rows under 4.5:1, every still loaded; on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 1280x720@1.5, crossfade: exit 0, 7 min 25 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1280x720 at 1.5; crossfade
+s 0.00: III:chapter 7.71
+s 0.10: III:chapter 7.71
+s 0.20: III:chapter 9.88
+s 0.30: III:chapter 12.05@0.96
+s 0.40: III:chapter 7.05@0.15
+s 0.50: chapter 7.70@0.56
+s 0.60: chapter 7.62
+s 0.70: chapter 7.71
+s 0.80: chapter 7.71
+s 0.90: chapter 7.64
+s 1.00: chapter 7.54
+s 1.10: chapter 7.52
+s 1.20: chapter 7.55
+s 1.30: chapter 7.54
+s 1.40: chapter 7.62
+s 1.50: chapter 7.62
+s 1.60: chapter 7.62
+s 1.70: chapter 7.62
+s 1.80: chapter 7.62
+s 1.90: chapter 7.62
+s 2.00: chapter 7.62
+s 2.10: chapter 7.62
+s 2.20: chapter 7.62
+s 2.30: chapter 7.62
+s 2.40: chapter 7.62
+s 2.50: chapter 7.62
+s 2.60: chapter 7.62
+s 2.70: chapter 7.62
+s 2.80: chapter 7.62  dateline 6.96@0.31
+s 2.90: chapter 7.62  dateline 7.83@0.81
+s 3.00: chapter 7.62  dateline 8.18
+s 3.10: chapter 7.62  dateline 8.18
+s 3.20: chapter 7.62  dateline 8.18  expects 8.86@0.71
+s 3.30: chapter 7.62  dateline 8.18  expects 8.86
+s 3.40: chapter 7.62  dateline 8.18  expects 8.86
+s 3.50: chapter 7.62  dateline 8.18  expects 8.86
+s 3.60: chapter 7.62  dateline 8.18  expects 8.86
+s 3.70: chapter 7.62  dateline 8.18  expects 8.86
+s 3.80: chapter 7.62  dateline 8.18  expects 8.86
+s 3.90: chapter 7.62  dateline 8.18  expects 8.86
+s 4.00: chapter 7.62  dateline 8.18  expects 8.86
+s 4.10: chapter 7.62  dateline 8.18  expects 8.86
+s 4.20: chapter 7.62  dateline 8.18  expects 8.86
+s 4.30: chapter 7.62  dateline 8.18  expects 8.86
+s 4.40: chapter 7.62  dateline 8.18  expects 8.86
+s 4.50: chapter 7.62  dateline 8.18  expects 8.86
+s 4.60: chapter 7.62  dateline 8.18  expects 8.86
+s 4.70: chapter 7.62  dateline 8.18  expects 8.86
+s 4.80: chapter 7.62  dateline 8.18  expects 8.86
+s 4.90: chapter 7.62  dateline 8.18  expects 8.86
+s 5.00: chapter 7.62  dateline 8.18  expects 8.86
+s 5.10: chapter 7.62  dateline 8.18  expects 8.86
+s 5.20: chapter 7.62  dateline 8.18  expects 8.86
+s 5.30: chapter 7.62  dateline 8.18  expects 8.86
+s 5.40: chapter 7.62  dateline 8.18  expects 8.86
+s 5.50: chapter 7.62  dateline 8.18  expects 8.86
+s 5.60: chapter 7.62  dateline 8.18  expects 8.86
+s 5.70: chapter 7.62  dateline 8.18  expects 8.86
+s 5.80: chapter 7.62  dateline 8.18  expects 8.86
+s 5.90: chapter 7.62  dateline 8.18  expects 8.86
+s 6.00: chapter 7.62  dateline 8.18  expects 8.86
+s 6.10: chapter 7.62  dateline 8.18  expects 8.86
+s 6.20: chapter 7.62  dateline 8.18  expects 8.86
+s 6.30: chapter 7.62  dateline 8.18  expects 8.86
+s 6.40: chapter 7.62  dateline 8.18  expects 8.86
+s 6.50: chapter 7.62  dateline 8.18  expects 8.86
+s 6.60: chapter 7.62  dateline 8.18  expects 8.86
+s 6.70: chapter 7.62  dateline 8.18  expects 8.86
+s 6.80: chapter 7.62  dateline 8.18  expects 8.86
+s 6.90: chapter 7.62  dateline 8.18  expects 8.86
+s 7.00: chapter 7.62  dateline 8.18  expects 8.86
+s 7.10: chapter 7.62  dateline 8.18  expects 8.86
+s 7.20: chapter 7.62  dateline 8.18  expects 8.86
+s 7.30: chapter 7.62  dateline 8.18  expects 8.86
+s 7.40: chapter 7.62  dateline 8.18  expects 8.86
+s 7.50: chapter 7.62  dateline 8.18  expects 8.86
+s 7.60: chapter 7.62  dateline 8.18  expects 8.86
+s 7.70: chapter 7.62  dateline 8.18  expects 8.86
+s 7.80: chapter 7.62  dateline 8.18  expects 8.86
+s 7.90: chapter 7.62  dateline 8.18  expects 8.86
+s 8.00: chapter 7.62  dateline 8.18  expects 8.86
+s 8.10: chapter 7.62  dateline 8.18  expects 8.86
+s 8.20: chapter 7.62  dateline 8.18  expects 8.86
+s 8.30: chapter 7.62  dateline 8.18  expects 8.86
+s 8.40: chapter 7.62  dateline 8.18  expects 8.86
+s 8.50: chapter 7.62  dateline 8.18  expects 8.86
+s 8.60: chapter 7.62  dateline 8.18  expects 8.86
+s 8.70: chapter 7.62  dateline 8.18  expects 8.86
+s 8.80: chapter 7.62  dateline 8.18  expects 8.86
+s 8.90: chapter 7.62  dateline 8.18  expects 8.86@0.92
+s 9.00: chapter 7.62  dateline 8.18  expects 8.86@0.38
+s 9.10: chapter 7.62  dateline 8.18  confides 8.84@0.38
+s 9.20: chapter 7.62  dateline 8.18  confides 8.84@0.92
+s 9.30: chapter 7.62  dateline 8.18  confides 8.84
+s 9.40: chapter 7.62  dateline 8.18  confides 8.84
+s 9.50: chapter 7.62  dateline 8.18  confides 8.84
+s 9.60: chapter 7.62  dateline 8.16  confides 8.84
+s 9.70: chapter 7.62  dateline 8.16  confides 8.84
+s 9.80: chapter 7.62  dateline 8.16  confides 8.84
+s 9.90: chapter 7.62  dateline 8.16  confides 8.84@0.92
+s 10.00: chapter 7.62  dateline 8.16  confides 8.84@0.38
+s 10.10: chapter 7.62  dateline 8.16
+s 10.20: chapter 7.62  dateline 8.16
+s 10.30: chapter 7.62  dateline 8.16
+s 10.40: chapter 7.17  dateline 7.32
+s 10.50: chapter 6.80  dateline 6.56
+s 10.60: chapter 6.38  dateline 5.83
+s 10.70: chapter 6.38  dateline 5.83
+s 10.80: chapter 6.38  dateline 5.83
+s 10.90: chapter 6.38  dateline 5.83  firstGun 7.00@0.38
+s 11.00: chapter 6.38  dateline 5.83  firstGun 7.00@0.92
+s 11.10: chapter 6.38  dateline 5.83  firstGun 7.00
+s 11.20: chapter 6.38  dateline 5.83  firstGun 7.00
+s 11.30: chapter 6.38  dateline 5.83  firstGun 7.00
+s 11.40: chapter 6.38  dateline 5.83  firstGun 7.00
+s 11.50: chapter 6.38  dateline 5.83  firstGun 7.00
+s 11.60: chapter 6.38  dateline 5.84  firstGun 7.00
+s 11.70: chapter 6.38  dateline 5.83  firstGun 7.00
+s 11.80: chapter 6.38  dateline 5.83  firstGun 7.00
+s 11.90: chapter 6.38  dateline 5.83  firstGun 7.00@0.71
+s 12.00: chapter 6.38  dateline 5.83
+s 12.10: chapter 6.40  dateline 6.25
+s 12.20: chapter 6.39  dateline 6.67
+s 12.30: chapter 6.39  dateline 7.10
+s 12.40: chapter 6.39  dateline 7.10  sovereign 7.26@0.71
+s 12.50: chapter 6.39  dateline 7.10  sovereign 7.26
+s 12.60: chapter 6.39  dateline 7.10  sovereign 7.26
+s 12.70: chapter 6.39  dateline 7.10  sovereign 7.26
+s 12.80: chapter 6.39  dateline 7.10  sovereign 7.26
+s 12.90: chapter 6.39  dateline 7.10  sovereign 7.26
+s 13.00: chapter 6.39  dateline 7.10  sovereign 7.26
+s 13.10: chapter 6.39  dateline 7.10  sovereign 7.26@0.92
+s 13.20: chapter 6.39  dateline 7.10  sovereign 7.26@0.38
+s 13.30: chapter 6.61  dateline 7.21
+s 13.40: chapter 7.06@0.91  dateline 7.35
+s 13.50: chapter 7.57@0.10  dateline 7.43
+s 13.60: dateline 7.43  underFire 8.83@0.77
+s 13.70: dateline 7.43  underFire 8.83
+s 13.80: dateline 7.43  underFire 8.83
+s 13.90: dateline 7.43  underFire 8.83
+s 14.00: dateline 7.43  underFire 8.83
+s 14.10: dateline 7.43  underFire 8.83
+s 14.20: dateline 7.43  underFire 8.83
+s 14.30: dateline 7.43  underFire 8.83
+s 14.40: dateline 7.43  underFire 8.83
+s 14.50: dateline 7.43  underFire 8.83
+s 14.60: dateline 7.43  underFire 8.83
+s 14.70: dateline 7.43  underFire 8.83
+s 14.80: dateline 7.43  underFire 8.83
+s 14.90: dateline 7.43  underFire 8.83
+s 15.00: dateline 7.43  underFire 8.83
+s 15.10: dateline 7.43  underFire 8.83@0.91
+s 15.20: dateline 7.43  underFire 8.83@0.26
+s 15.30: dateline 7.43  rigging 8.71@0.35
+s 15.40: dateline 7.43  rigging 8.71
+s 15.50: dateline 7.43  rigging 8.71
+s 15.60: dateline 7.43  rigging 8.71
+s 15.70: dateline 7.43  rigging 8.71
+s 15.80: dateline 7.43  rigging 8.71
+s 15.90: dateline 7.43  rigging 8.71
+s 16.00: dateline 7.43  rigging 8.71
+s 16.10: dateline 7.43  rigging 8.71
+s 16.20: dateline 7.43  rigging 8.71
+s 16.30: dateline 7.43  rigging 8.71
+s 16.40: dateline 7.43  rigging 8.71
+s 16.50: dateline 7.43  rigging 8.71
+s 16.60: dateline 7.43  rigging 8.71
+s 16.70: dateline 7.43  rigging 8.71
+s 16.80: dateline 7.43  rigging 8.71
+s 16.90: dateline 7.43  rigging 8.71
+s 17.00: dateline 7.43  rigging 8.71
+s 17.10: dateline 7.43  rigging 8.71
+s 17.20: dateline 7.43  rigging 8.71
+s 17.30: dateline 7.43  rigging 8.71
+s 17.40: dateline 7.43  rigging 8.71
+s 17.50: dateline 7.43  rigging 8.71
+s 17.60: dateline 7.43  rigging 8.71@0.87
+s 17.70: dateline 7.43
+s 17.80: dateline 7.43  quarterdeck 8.92@0.56
+s 17.90: dateline 7.43  quarterdeck 8.92
+s 18.00: chapter 7.57@0.78  dateline 7.43  quarterdeck 8.92
+s 18.10: chapter 7.57  dateline 7.43  quarterdeck 8.92
+s 18.20: chapter 7.57  dateline 7.43  quarterdeck 8.92
+s 18.30: chapter 7.57  dateline 7.43  quarterdeck 8.92
+s 18.40: chapter 7.57  dateline 7.43  quarterdeck 8.92
+s 18.50: chapter 7.57  dateline 7.43  quarterdeck 8.92@0.64
+s 18.60: chapter 7.54  dateline 7.52
+s 18.70: chapter 7.53  dateline 7.55
+s 18.80: chapter 7.53  dateline 7.96  stern 8.40@0.45
+s 18.90: chapter 7.53  dateline 7.96  stern 8.40@0.98
+s 19.00: chapter 7.53  dateline 7.96  stern 8.40
+s 19.10: chapter 7.53  dateline 7.96  stern 8.40
+s 19.20: chapter 7.53  dateline 7.96  stern 8.40
+s 19.30: chapter 7.53  dateline 7.96  stern 8.40
+s 19.40: chapter 7.53  dateline 7.96  stern 8.40
+s 19.50: chapter 7.53  dateline 7.96  stern 8.40@0.92
+s 19.60: chapter 7.53  dateline 7.96  stern 8.40@0.38
+s 19.70: chapter 7.53  dateline 7.96
+s 19.80: chapter 7.53@0.26  dateline 7.75@0.90
+s 19.90: dateline 6.55@0.18
+s 20.00: (no text)
+s 20.10: (no text)
+s 20.20: (no text)
+s 20.30: (no text)
+s 20.40: (no text)
+s 20.50: (no text)
+s 20.60: dateline 6.82@0.45
+s 20.70: dateline 7.77@0.98  broadside 9.34@0.75
+s 20.80: dateline 7.83  broadside 9.36
+s 20.90: dateline 7.83  broadside 9.36
+s 21.00: dateline 7.83  broadside 9.36
+s 21.10: dateline 7.83  broadside 9.36
+s 21.20: dateline 7.83  broadside 9.36
+s 21.30: dateline 7.83  broadside 9.36
+s 21.40: dateline 7.83  broadside 9.36
+s 21.50: dateline 7.83  broadside 9.36
+s 21.60: dateline 7.83  broadside 9.36
+s 21.70: dateline 7.83  broadside 9.36
+s 21.80: dateline 7.83  broadside 9.36
+s 21.90: dateline 7.83  broadside 9.36
+s 22.00: dateline 7.83  broadside 9.36
+s 22.10: dateline 7.83  broadside 9.36
+s 22.20: dateline 7.83  broadside 9.36
+s 22.30: dateline 7.83  broadside 9.36
+s 22.40: dateline 7.83  broadside 9.36
+s 22.50: dateline 7.83  broadside 9.36
+s 22.60: dateline 7.83  broadside 9.36
+s 22.70: dateline 7.83  broadside 9.36
+s 22.80: dateline 7.27@0.71  broadside 8.73@0.50
+s 22.90: (no text)
+s 23.00: (no text)
+s 23.10: (no text)
+s 23.20: (no text)
+s 23.30: (no text)
+s 23.40: (no text)
+s 23.50: (no text)
+s 23.60: (no text)
+s 23.70: (no text)
+s 23.80: (no text)
+s 23.90: (no text)
+s 24.00: (no text)
+1280x720 crossfade: 519 rows of text, 0 under 4.5:1; the lowest 5.83 (dateline at 10.60); stills not loaded at 0 points; page errors 0
+
+--- 1280x720@1.5, stacked: exit 0, 0 min 6 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1280x720 at 1.5; stacked
+expects: expects 13.08  confides 13.08
+firstGun: firstGun 13.08
+sovereign: sovereign 13.08
+underFire: underFire 13.08  rigging 13.08  quarterdeck 13.08
+stern: stern 13.08
+broadside: broadside 13.08
+1280x720 stacked: 9 rows of text, 0 under 4.5:1; the lowest 13.08 (expects at expects); stills not loaded at 0 points; page errors 0
+
+--- 1920x1080@1, crossfade: exit 0, 7 min 22 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1920x1080 at 1; crossfade
+s 0.00: III:chapter 7.71
+s 0.10: III:chapter 7.71
+s 0.20: III:chapter 9.90
+s 0.30: III:chapter 12.07@0.96
+s 0.40: III:chapter 7.08@0.15
+s 0.50: chapter 7.70@0.56
+s 0.60: chapter 7.62
+s 0.70: chapter 7.71
+s 0.80: chapter 7.71
+s 0.90: chapter 7.64
+s 1.00: chapter 7.54
+s 1.10: chapter 7.52
+s 1.20: chapter 7.55
+s 1.30: chapter 7.54
+s 1.40: chapter 7.62
+s 1.50: chapter 7.62
+s 1.60: chapter 7.62
+s 1.70: chapter 7.62
+s 1.80: chapter 7.62
+s 1.90: chapter 7.62
+s 2.00: chapter 7.62
+s 2.10: chapter 7.62
+s 2.20: chapter 7.62
+s 2.30: chapter 7.62
+s 2.40: chapter 7.62
+s 2.50: chapter 7.62
+s 2.60: chapter 7.62
+s 2.70: chapter 7.62
+s 2.80: chapter 7.62  dateline 6.96@0.31
+s 2.90: chapter 7.62  dateline 7.83@0.81
+s 3.00: chapter 7.62  dateline 8.19
+s 3.10: chapter 7.62  dateline 8.19
+s 3.20: chapter 7.62  dateline 8.19  expects 8.86@0.71
+s 3.30: chapter 7.62  dateline 8.19  expects 8.86
+s 3.40: chapter 7.62  dateline 8.19  expects 8.86
+s 3.50: chapter 7.62  dateline 8.19  expects 8.86
+s 3.60: chapter 7.62  dateline 8.19  expects 8.86
+s 3.70: chapter 7.62  dateline 8.19  expects 8.86
+s 3.80: chapter 7.62  dateline 8.19  expects 8.86
+s 3.90: chapter 7.62  dateline 8.19  expects 8.86
+s 4.00: chapter 7.62  dateline 8.19  expects 8.86
+s 4.10: chapter 7.62  dateline 8.19  expects 8.86
+s 4.20: chapter 7.62  dateline 8.19  expects 8.86
+s 4.30: chapter 7.62  dateline 8.19  expects 8.86
+s 4.40: chapter 7.62  dateline 8.19  expects 8.86
+s 4.50: chapter 7.62  dateline 8.19  expects 8.86
+s 4.60: chapter 7.62  dateline 8.19  expects 8.86
+s 4.70: chapter 7.62  dateline 8.19  expects 8.86
+s 4.80: chapter 7.62  dateline 8.19  expects 8.86
+s 4.90: chapter 7.62  dateline 8.19  expects 8.86
+s 5.00: chapter 7.62  dateline 8.19  expects 8.86
+s 5.10: chapter 7.62  dateline 8.19  expects 8.86
+s 5.20: chapter 7.62  dateline 8.19  expects 8.86
+s 5.30: chapter 7.62  dateline 8.19  expects 8.86
+s 5.40: chapter 7.62  dateline 8.19  expects 8.86
+s 5.50: chapter 7.62  dateline 8.19  expects 8.86
+s 5.60: chapter 7.62  dateline 8.19  expects 8.86
+s 5.70: chapter 7.62  dateline 8.19  expects 8.86
+s 5.80: chapter 7.62  dateline 8.19  expects 8.86
+s 5.90: chapter 7.62  dateline 8.19  expects 8.86
+s 6.00: chapter 7.62  dateline 8.19  expects 8.86
+s 6.10: chapter 7.62  dateline 8.19  expects 8.86
+s 6.20: chapter 7.62  dateline 8.19  expects 8.86
+s 6.30: chapter 7.62  dateline 8.19  expects 8.86
+s 6.40: chapter 7.62  dateline 8.19  expects 8.86
+s 6.50: chapter 7.62  dateline 8.19  expects 8.86
+s 6.60: chapter 7.62  dateline 8.19  expects 8.86
+s 6.70: chapter 7.62  dateline 8.19  expects 8.86
+s 6.80: chapter 7.62  dateline 8.19  expects 8.86
+s 6.90: chapter 7.62  dateline 8.19  expects 8.86
+s 7.00: chapter 7.62  dateline 8.19  expects 8.86
+s 7.10: chapter 7.62  dateline 8.19  expects 8.86
+s 7.20: chapter 7.62  dateline 8.19  expects 8.86
+s 7.30: chapter 7.62  dateline 8.19  expects 8.86
+s 7.40: chapter 7.62  dateline 8.19  expects 8.86
+s 7.50: chapter 7.62  dateline 8.19  expects 8.86
+s 7.60: chapter 7.62  dateline 8.19  expects 8.86
+s 7.70: chapter 7.62  dateline 8.19  expects 8.86
+s 7.80: chapter 7.62  dateline 8.19  expects 8.86
+s 7.90: chapter 7.62  dateline 8.19  expects 8.86
+s 8.00: chapter 7.62  dateline 8.19  expects 8.86
+s 8.10: chapter 7.62  dateline 8.19  expects 8.86
+s 8.20: chapter 7.62  dateline 8.19  expects 8.86
+s 8.30: chapter 7.62  dateline 8.19  expects 8.86
+s 8.40: chapter 7.62  dateline 8.19  expects 8.86
+s 8.50: chapter 7.62  dateline 8.19  expects 8.86
+s 8.60: chapter 7.62  dateline 8.19  expects 8.86
+s 8.70: chapter 7.62  dateline 8.19  expects 8.86
+s 8.80: chapter 7.62  dateline 8.19  expects 8.86
+s 8.90: chapter 7.62  dateline 8.19  expects 8.86@0.92
+s 9.00: chapter 7.62  dateline 8.19  expects 8.86@0.38
+s 9.10: chapter 7.62  dateline 8.19  confides 8.84@0.38
+s 9.20: chapter 7.62  dateline 8.19  confides 8.84@0.92
+s 9.30: chapter 7.62  dateline 8.19  confides 8.84
+s 9.40: chapter 7.62  dateline 8.19  confides 8.84
+s 9.50: chapter 7.62  dateline 8.19  confides 8.84
+s 9.60: chapter 7.62  dateline 8.17  confides 8.84
+s 9.70: chapter 7.62  dateline 8.17  confides 8.84
+s 9.80: chapter 7.62  dateline 8.17  confides 8.84
+s 9.90: chapter 7.62  dateline 8.17  confides 8.84@0.92
+s 10.00: chapter 7.62  dateline 8.17  confides 8.84@0.38
+s 10.10: chapter 7.62  dateline 8.17
+s 10.20: chapter 7.62  dateline 8.17
+s 10.30: chapter 7.62  dateline 8.17
+s 10.40: chapter 7.17  dateline 7.33
+s 10.50: chapter 6.80  dateline 6.57
+s 10.60: chapter 6.38  dateline 5.88
+s 10.70: chapter 6.38  dateline 5.88
+s 10.80: chapter 6.38  dateline 5.88
+s 10.90: chapter 6.38  dateline 5.88  firstGun 7.00@0.38
+s 11.00: chapter 6.38  dateline 5.88  firstGun 7.00@0.92
+s 11.10: chapter 6.38  dateline 5.88  firstGun 7.00
+s 11.20: chapter 6.38  dateline 5.88  firstGun 7.00
+s 11.30: chapter 6.38  dateline 5.88  firstGun 7.00
+s 11.40: chapter 6.38  dateline 5.88  firstGun 7.00
+s 11.50: chapter 6.38  dateline 5.88  firstGun 7.00
+s 11.60: chapter 6.38  dateline 5.88  firstGun 7.00
+s 11.70: chapter 6.38  dateline 5.88  firstGun 7.00
+s 11.80: chapter 6.38  dateline 5.88  firstGun 7.00
+s 11.90: chapter 6.38  dateline 5.88  firstGun 7.00@0.71
+s 12.00: chapter 6.38  dateline 5.88
+s 12.10: chapter 6.40  dateline 6.26
+s 12.20: chapter 6.39  dateline 6.74
+s 12.30: chapter 6.39  dateline 7.17
+s 12.40: chapter 6.39  dateline 7.17  sovereign 7.23@0.71
+s 12.50: chapter 6.39  dateline 7.17  sovereign 7.23
+s 12.60: chapter 6.39  dateline 7.17  sovereign 7.23
+s 12.70: chapter 6.39  dateline 7.17  sovereign 7.23
+s 12.80: chapter 6.39  dateline 7.17  sovereign 7.23
+s 12.90: chapter 6.39  dateline 7.17  sovereign 7.23
+s 13.00: chapter 6.39  dateline 7.17  sovereign 7.23
+s 13.10: chapter 6.39  dateline 7.17  sovereign 7.23@0.92
+s 13.20: chapter 6.39  dateline 7.17  sovereign 7.23@0.38
+s 13.30: chapter 6.61  dateline 7.28
+s 13.40: chapter 7.06@0.91  dateline 7.41
+s 13.50: chapter 7.57@0.10  dateline 7.52
+s 13.60: dateline 7.52  underFire 8.83@0.77
+s 13.70: dateline 7.52  underFire 8.83
+s 13.80: dateline 7.52  underFire 8.83
+s 13.90: dateline 7.52  underFire 8.83
+s 14.00: dateline 7.52  underFire 8.83
+s 14.10: dateline 7.52  underFire 8.83
+s 14.20: dateline 7.52  underFire 8.83
+s 14.30: dateline 7.52  underFire 8.83
+s 14.40: dateline 7.52  underFire 8.83
+s 14.50: dateline 7.52  underFire 8.83
+s 14.60: dateline 7.52  underFire 8.83
+s 14.70: dateline 7.52  underFire 8.83
+s 14.80: dateline 7.52  underFire 8.83
+s 14.90: dateline 7.52  underFire 8.83
+s 15.00: dateline 7.52  underFire 8.83
+s 15.10: dateline 7.52  underFire 8.83@0.91
+s 15.20: dateline 7.52  underFire 8.83@0.26
+s 15.30: dateline 7.52  rigging 8.71@0.35
+s 15.40: dateline 7.52  rigging 8.71
+s 15.50: dateline 7.52  rigging 8.71
+s 15.60: dateline 7.52  rigging 8.71
+s 15.70: dateline 7.52  rigging 8.71
+s 15.80: dateline 7.52  rigging 8.71
+s 15.90: dateline 7.52  rigging 8.71
+s 16.00: dateline 7.52  rigging 8.71
+s 16.10: dateline 7.52  rigging 8.71
+s 16.20: dateline 7.52  rigging 8.71
+s 16.30: dateline 7.52  rigging 8.71
+s 16.40: dateline 7.52  rigging 8.71
+s 16.50: dateline 7.52  rigging 8.71
+s 16.60: dateline 7.52  rigging 8.71
+s 16.70: dateline 7.52  rigging 8.71
+s 16.80: dateline 7.52  rigging 8.71
+s 16.90: dateline 7.52  rigging 8.71
+s 17.00: dateline 7.52  rigging 8.71
+s 17.10: dateline 7.52  rigging 8.71
+s 17.20: dateline 7.52  rigging 8.71
+s 17.30: dateline 7.52  rigging 8.71
+s 17.40: dateline 7.52  rigging 8.71
+s 17.50: dateline 7.52  rigging 8.71
+s 17.60: dateline 7.52  rigging 8.71@0.87
+s 17.70: dateline 7.52
+s 17.80: dateline 7.52  quarterdeck 8.92@0.56
+s 17.90: dateline 7.52  quarterdeck 8.92
+s 18.00: chapter 7.57@0.78  dateline 7.52  quarterdeck 8.92
+s 18.10: chapter 7.57  dateline 7.52  quarterdeck 8.92
+s 18.20: chapter 7.57  dateline 7.52  quarterdeck 8.92
+s 18.30: chapter 7.57  dateline 7.52  quarterdeck 8.92
+s 18.40: chapter 7.57  dateline 7.52  quarterdeck 8.92
+s 18.50: chapter 7.57  dateline 7.52  quarterdeck 8.92@0.64
+s 18.60: chapter 7.54  dateline 7.57
+s 18.70: chapter 7.53  dateline 7.77
+s 18.80: chapter 7.53  dateline 8.11  stern 8.35@0.45
+s 18.90: chapter 7.53  dateline 8.11  stern 8.35@0.98
+s 19.00: chapter 7.53  dateline 8.11  stern 8.35
+s 19.10: chapter 7.53  dateline 8.11  stern 8.35
+s 19.20: chapter 7.53  dateline 8.11  stern 8.35
+s 19.30: chapter 7.53  dateline 8.11  stern 8.35
+s 19.40: chapter 7.53  dateline 8.11  stern 8.35
+s 19.50: chapter 7.53  dateline 8.11  stern 8.35@0.92
+s 19.60: chapter 7.53  dateline 8.11  stern 8.35@0.38
+s 19.70: chapter 7.53  dateline 8.11
+s 19.80: chapter 7.53@0.26  dateline 7.94@0.90
+s 19.90: dateline 6.69@0.18
+s 20.00: (no text)
+s 20.10: (no text)
+s 20.20: (no text)
+s 20.30: (no text)
+s 20.40: (no text)
+s 20.50: (no text)
+s 20.60: dateline 6.94@0.45
+s 20.70: dateline 7.97@0.98  broadside 9.34@0.75
+s 20.80: dateline 8.00  broadside 9.35
+s 20.90: dateline 8.00  broadside 9.35
+s 21.00: dateline 8.00  broadside 9.35
+s 21.10: dateline 8.00  broadside 9.35
+s 21.20: dateline 8.00  broadside 9.35
+s 21.30: dateline 8.00  broadside 9.35
+s 21.40: dateline 8.00  broadside 9.35
+s 21.50: dateline 8.00  broadside 9.35
+s 21.60: dateline 8.00  broadside 9.35
+s 21.70: dateline 8.00  broadside 9.35
+s 21.80: dateline 8.00  broadside 9.35
+s 21.90: dateline 8.00  broadside 9.35
+s 22.00: dateline 8.00  broadside 9.35
+s 22.10: dateline 8.00  broadside 9.35
+s 22.20: dateline 8.00  broadside 9.35
+s 22.30: dateline 8.00  broadside 9.35
+s 22.40: dateline 8.00  broadside 9.35
+s 22.50: dateline 8.00  broadside 9.35
+s 22.60: dateline 8.00  broadside 9.35
+s 22.70: dateline 8.00  broadside 9.35
+s 22.80: dateline 7.41@0.71  broadside 8.73@0.50
+s 22.90: (no text)
+s 23.00: (no text)
+s 23.10: (no text)
+s 23.20: (no text)
+s 23.30: (no text)
+s 23.40: (no text)
+s 23.50: (no text)
+s 23.60: (no text)
+s 23.70: (no text)
+s 23.80: (no text)
+s 23.90: (no text)
+s 24.00: (no text)
+1920x1080 crossfade: 519 rows of text, 0 under 4.5:1; the lowest 5.88 (dateline at 10.60); stills not loaded at 0 points; page errors 0
+
+--- 1920x1080@1, stacked: exit 0, 0 min 6 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1920x1080 at 1; stacked
+expects: expects 13.08  confides 13.08
+firstGun: firstGun 13.08
+sovereign: sovereign 13.08
+underFire: underFire 13.08  rigging 13.08  quarterdeck 13.08
+stern: stern 13.08
+broadside: broadside 13.08
+1920x1080 stacked: 9 rows of text, 0 under 4.5:1; the lowest 13.08 (expects at expects); stills not loaded at 0 points; page errors 0
+
+--- 2560x1440@1, crossfade: exit 0, 7 min 56 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 2560x1440 at 1; crossfade
+s 0.00: III:chapter 7.71
+s 0.10: III:chapter 7.71
+s 0.20: III:chapter 9.90
+s 0.30: III:chapter 12.04@0.96
+s 0.40: III:chapter 7.05@0.15
+s 0.50: chapter 7.70@0.56
+s 0.60: chapter 7.62
+s 0.70: chapter 7.71
+s 0.80: chapter 7.71
+s 0.90: chapter 7.64
+s 1.00: chapter 7.54
+s 1.10: chapter 7.52
+s 1.20: chapter 7.55
+s 1.30: chapter 7.54
+s 1.40: chapter 7.62
+s 1.50: chapter 7.62
+s 1.60: chapter 7.62
+s 1.70: chapter 7.62
+s 1.80: chapter 7.62
+s 1.90: chapter 7.62
+s 2.00: chapter 7.62
+s 2.10: chapter 7.62
+s 2.20: chapter 7.62
+s 2.30: chapter 7.62
+s 2.40: chapter 7.62
+s 2.50: chapter 7.62
+s 2.60: chapter 7.62
+s 2.70: chapter 7.62
+s 2.80: chapter 7.62  dateline 7.82@0.31
+s 2.90: chapter 7.62  dateline 9.03@0.81
+s 3.00: chapter 7.62  dateline 9.46
+s 3.10: chapter 7.62  dateline 9.46
+s 3.20: chapter 7.62  dateline 9.46  expects 9.77@0.71
+s 3.30: chapter 7.62  dateline 9.46  expects 9.77
+s 3.40: chapter 7.62  dateline 9.46  expects 9.77
+s 3.50: chapter 7.62  dateline 9.46  expects 9.77
+s 3.60: chapter 7.62  dateline 9.46  expects 9.77
+s 3.70: chapter 7.62  dateline 9.46  expects 9.77
+s 3.80: chapter 7.62  dateline 9.46  expects 9.77
+s 3.90: chapter 7.62  dateline 9.46  expects 9.77
+s 4.00: chapter 7.62  dateline 9.46  expects 9.77
+s 4.10: chapter 7.62  dateline 9.46  expects 9.77
+s 4.20: chapter 7.62  dateline 9.46  expects 9.77
+s 4.30: chapter 7.62  dateline 9.46  expects 9.77
+s 4.40: chapter 7.62  dateline 9.46  expects 9.77
+s 4.50: chapter 7.62  dateline 9.46  expects 9.77
+s 4.60: chapter 7.62  dateline 9.46  expects 9.77
+s 4.70: chapter 7.62  dateline 9.46  expects 9.77
+s 4.80: chapter 7.62  dateline 9.46  expects 9.77
+s 4.90: chapter 7.62  dateline 9.46  expects 9.77
+s 5.00: chapter 7.62  dateline 9.46  expects 9.77
+s 5.10: chapter 7.62  dateline 9.46  expects 9.77
+s 5.20: chapter 7.62  dateline 9.46  expects 9.77
+s 5.30: chapter 7.62  dateline 9.46  expects 9.77
+s 5.40: chapter 7.62  dateline 9.46  expects 9.77
+s 5.50: chapter 7.62  dateline 9.46  expects 9.77
+s 5.60: chapter 7.62  dateline 9.46  expects 9.77
+s 5.70: chapter 7.62  dateline 9.46  expects 9.77
+s 5.80: chapter 7.62  dateline 9.46  expects 9.77
+s 5.90: chapter 7.62  dateline 9.46  expects 9.77
+s 6.00: chapter 7.62  dateline 9.46  expects 9.77
+s 6.10: chapter 7.62  dateline 9.46  expects 9.77
+s 6.20: chapter 7.62  dateline 9.46  expects 9.77
+s 6.30: chapter 7.62  dateline 9.46  expects 9.77
+s 6.40: chapter 7.62  dateline 9.46  expects 9.77
+s 6.50: chapter 7.62  dateline 9.46  expects 9.77
+s 6.60: chapter 7.62  dateline 9.46  expects 9.77
+s 6.70: chapter 7.62  dateline 9.46  expects 9.77
+s 6.80: chapter 7.62  dateline 9.46  expects 9.77
+s 6.90: chapter 7.62  dateline 9.46  expects 9.77
+s 7.00: chapter 7.62  dateline 9.46  expects 9.77
+s 7.10: chapter 7.62  dateline 9.46  expects 9.77
+s 7.20: chapter 7.62  dateline 9.46  expects 9.77
+s 7.30: chapter 7.62  dateline 9.46  expects 9.77
+s 7.40: chapter 7.62  dateline 9.46  expects 9.77
+s 7.50: chapter 7.62  dateline 9.46  expects 9.77
+s 7.60: chapter 7.62  dateline 9.46  expects 9.77
+s 7.70: chapter 7.62  dateline 9.46  expects 9.77
+s 7.80: chapter 7.62  dateline 9.46  expects 9.77
+s 7.90: chapter 7.62  dateline 9.46  expects 9.77
+s 8.00: chapter 7.62  dateline 9.46  expects 9.77
+s 8.10: chapter 7.62  dateline 9.46  expects 9.77
+s 8.20: chapter 7.62  dateline 9.46  expects 9.77
+s 8.30: chapter 7.62  dateline 9.46  expects 9.77
+s 8.40: chapter 7.62  dateline 9.46  expects 9.77
+s 8.50: chapter 7.62  dateline 9.46  expects 9.77
+s 8.60: chapter 7.62  dateline 9.46  expects 9.77
+s 8.70: chapter 7.62  dateline 9.46  expects 9.77
+s 8.80: chapter 7.62  dateline 9.46  expects 9.77
+s 8.90: chapter 7.62  dateline 9.46  expects 9.77@0.92
+s 9.00: chapter 7.62  dateline 9.46  expects 9.77@0.38
+s 9.10: chapter 7.62  dateline 9.46  confides 9.77@0.38
+s 9.20: chapter 7.62  dateline 9.46  confides 9.77@0.92
+s 9.30: chapter 7.62  dateline 9.46  confides 9.77
+s 9.40: chapter 7.62  dateline 9.46  confides 9.77
+s 9.50: chapter 7.62  dateline 9.46  confides 9.77
+s 9.60: chapter 7.62  dateline 9.46  confides 9.77
+s 9.70: chapter 7.62  dateline 9.46  confides 9.77
+s 9.80: chapter 7.62  dateline 9.46  confides 9.77
+s 9.90: chapter 7.62  dateline 9.46  confides 9.77@0.92
+s 10.00: chapter 7.62  dateline 9.46  confides 9.77@0.38
+s 10.10: chapter 7.62  dateline 9.46
+s 10.20: chapter 7.62  dateline 9.46
+s 10.30: chapter 7.62  dateline 9.46
+s 10.40: chapter 7.17  dateline 9.02
+s 10.50: chapter 6.80  dateline 8.40
+s 10.60: chapter 6.38  dateline 7.98
+s 10.70: chapter 6.38  dateline 7.98
+s 10.80: chapter 6.38  dateline 7.98
+s 10.90: chapter 6.38  dateline 7.98  firstGun 8.02@0.38
+s 11.00: chapter 6.38  dateline 7.98  firstGun 8.02@0.92
+s 11.10: chapter 6.38  dateline 7.98  firstGun 8.02
+s 11.20: chapter 6.38  dateline 7.98  firstGun 8.02
+s 11.30: chapter 6.38  dateline 7.98  firstGun 8.02
+s 11.40: chapter 6.38  dateline 7.98  firstGun 8.02
+s 11.50: chapter 6.38  dateline 7.98  firstGun 8.02
+s 11.60: chapter 6.38  dateline 7.98  firstGun 8.02
+s 11.70: chapter 6.38  dateline 7.98  firstGun 8.02
+s 11.80: chapter 6.38  dateline 7.98  firstGun 8.02
+s 11.90: chapter 6.38  dateline 7.98  firstGun 8.02@0.71
+s 12.00: chapter 6.38  dateline 7.98
+s 12.10: chapter 6.40  dateline 7.98
+s 12.20: chapter 6.39  dateline 8.00
+s 12.30: chapter 6.39  dateline 7.98
+s 12.40: chapter 6.39  dateline 7.98  sovereign 8.76@0.71
+s 12.50: chapter 6.39  dateline 7.98  sovereign 8.76
+s 12.60: chapter 6.39  dateline 7.98  sovereign 8.76
+s 12.70: chapter 6.39  dateline 7.98  sovereign 8.76
+s 12.80: chapter 6.39  dateline 7.98  sovereign 8.76
+s 12.90: chapter 6.39  dateline 7.98  sovereign 8.76
+s 13.00: chapter 6.39  dateline 7.98  sovereign 8.76
+s 13.10: chapter 6.39  dateline 7.98  sovereign 8.76@0.92
+s 13.20: chapter 6.39  dateline 7.98  sovereign 8.76@0.38
+s 13.30: chapter 6.61  dateline 8.25
+s 13.40: chapter 7.07@0.91  dateline 8.90
+s 13.50: chapter 7.58@0.10  dateline 9.59
+s 13.60: dateline 9.59  underFire 10.27@0.77
+s 13.70: dateline 9.59  underFire 10.27
+s 13.80: dateline 9.59  underFire 10.27
+s 13.90: dateline 9.59  underFire 10.27
+s 14.00: dateline 9.59  underFire 10.27
+s 14.10: dateline 9.59  underFire 10.27
+s 14.20: dateline 9.59  underFire 10.27
+s 14.30: dateline 9.59  underFire 10.27
+s 14.40: dateline 9.59  underFire 10.27
+s 14.50: dateline 9.59  underFire 10.27
+s 14.60: dateline 9.59  underFire 10.27
+s 14.70: dateline 9.59  underFire 10.27
+s 14.80: dateline 9.59  underFire 10.27
+s 14.90: dateline 9.59  underFire 10.27
+s 15.00: dateline 9.59  underFire 10.27
+s 15.10: dateline 9.59  underFire 10.27@0.91
+s 15.20: dateline 9.59  underFire 10.27@0.26
+s 15.30: dateline 9.59  rigging 10.27@0.35
+s 15.40: dateline 9.59  rigging 10.27
+s 15.50: dateline 9.59  rigging 10.27
+s 15.60: dateline 9.59  rigging 10.27
+s 15.70: dateline 9.59  rigging 10.27
+s 15.80: dateline 9.59  rigging 10.27
+s 15.90: dateline 9.59  rigging 10.27
+s 16.00: dateline 9.59  rigging 10.27
+s 16.10: dateline 9.59  rigging 10.27
+s 16.20: dateline 9.59  rigging 10.27
+s 16.30: dateline 9.59  rigging 10.27
+s 16.40: dateline 9.59  rigging 10.27
+s 16.50: dateline 9.59  rigging 10.27
+s 16.60: dateline 9.59  rigging 10.27
+s 16.70: dateline 9.59  rigging 10.27
+s 16.80: dateline 9.59  rigging 10.27
+s 16.90: dateline 9.59  rigging 10.27
+s 17.00: dateline 9.59  rigging 10.27
+s 17.10: dateline 9.59  rigging 10.27
+s 17.20: dateline 9.59  rigging 10.27
+s 17.30: dateline 9.59  rigging 10.27
+s 17.40: dateline 9.59  rigging 10.27
+s 17.50: dateline 9.59  rigging 10.27
+s 17.60: dateline 9.59  rigging 10.27@0.87
+s 17.70: dateline 9.59
+s 17.80: dateline 9.59  quarterdeck 10.30@0.56
+s 17.90: dateline 9.59  quarterdeck 10.30
+s 18.00: chapter 7.58@0.78  dateline 9.59  quarterdeck 10.30
+s 18.10: chapter 7.58  dateline 9.59  quarterdeck 10.30
+s 18.20: chapter 7.58  dateline 9.59  quarterdeck 10.30
+s 18.30: chapter 7.58  dateline 9.59  quarterdeck 10.30
+s 18.40: chapter 7.58  dateline 9.59  quarterdeck 10.30
+s 18.50: chapter 7.58  dateline 9.59  quarterdeck 10.30@0.64
+s 18.60: chapter 7.58  dateline 9.46
+s 18.70: chapter 7.53  dateline 8.42
+s 18.80: chapter 7.54  dateline 7.86  stern 9.60@0.45
+s 18.90: chapter 7.54  dateline 7.86  stern 9.60@0.98
+s 19.00: chapter 7.54  dateline 7.86  stern 9.60
+s 19.10: chapter 7.54  dateline 7.86  stern 9.60
+s 19.20: chapter 7.54  dateline 7.86  stern 9.60
+s 19.30: chapter 7.54  dateline 7.86  stern 9.60
+s 19.40: chapter 7.54  dateline 7.86  stern 9.60
+s 19.50: chapter 7.54  dateline 7.86  stern 9.60@0.92
+s 19.60: chapter 7.54  dateline 7.86  stern 9.60@0.38
+s 19.70: chapter 7.54  dateline 7.86
+s 19.80: chapter 7.54@0.26  dateline 7.50@0.90
+s 19.90: dateline 5.51@0.18
+s 20.00: (no text)
+s 20.10: (no text)
+s 20.20: (no text)
+s 20.30: (no text)
+s 20.40: (no text)
+s 20.50: (no text)
+s 20.60: dateline 8.58@0.45
+s 20.70: dateline 9.89@0.98  broadside 10.02@0.75
+s 20.80: dateline 9.91  broadside 10.04
+s 20.90: dateline 9.91  broadside 10.04
+s 21.00: dateline 9.91  broadside 10.04
+s 21.10: dateline 9.91  broadside 10.04
+s 21.20: dateline 9.91  broadside 10.04
+s 21.30: dateline 9.91  broadside 10.04
+s 21.40: dateline 9.91  broadside 10.04
+s 21.50: dateline 9.91  broadside 10.04
+s 21.60: dateline 9.91  broadside 10.04
+s 21.70: dateline 9.91  broadside 10.04
+s 21.80: dateline 9.91  broadside 10.04
+s 21.90: dateline 9.91  broadside 10.04
+s 22.00: dateline 9.91  broadside 10.04
+s 22.10: dateline 9.91  broadside 10.04
+s 22.20: dateline 9.91  broadside 10.04
+s 22.30: dateline 9.91  broadside 10.04
+s 22.40: dateline 9.91  broadside 10.04
+s 22.50: dateline 9.91  broadside 10.04
+s 22.60: dateline 9.91  broadside 10.04
+s 22.70: dateline 9.91  broadside 10.04
+s 22.80: dateline 9.21@0.71  broadside 9.10@0.50
+s 22.90: (no text)
+s 23.00: (no text)
+s 23.10: (no text)
+s 23.20: (no text)
+s 23.30: (no text)
+s 23.40: (no text)
+s 23.50: (no text)
+s 23.60: (no text)
+s 23.70: (no text)
+s 23.80: (no text)
+s 23.90: (no text)
+s 24.00: (no text)
+2560x1440 crossfade: 519 rows of text, 0 under 4.5:1; the lowest 5.51 (dateline at 19.90); stills not loaded at 0 points; page errors 0
+
+--- 2560x1440@1, stacked: exit 0, 0 min 6 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 2560x1440 at 1; stacked
+expects: expects 13.08  confides 13.08
+firstGun: firstGun 13.08
+sovereign: sovereign 13.08
+underFire: underFire 13.08  rigging 13.08  quarterdeck 13.08
+stern: stern 13.08
+broadside: broadside 13.08
+2560x1440 stacked: 9 rows of text, 0 under 4.5:1; the lowest 13.08 (expects at expects); stills not loaded at 0 points; page errors 0
+
+--- 3440x1440@1, crossfade: exit 0, 8 min 30 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 3440x1440 at 1; crossfade
+s 0.00: III:chapter 6.99
+s 0.10: III:chapter 6.99
+s 0.20: III:chapter 9.25
+s 0.30: III:chapter 11.67@0.96
+s 0.40: III:chapter 6.36@0.15
+s 0.50: chapter 7.07@0.56
+s 0.60: chapter 7.04
+s 0.70: chapter 7.13
+s 0.80: chapter 7.23
+s 0.90: chapter 7.26
+s 1.00: chapter 7.27
+s 1.10: chapter 7.39
+s 1.20: chapter 7.48
+s 1.30: chapter 7.49
+s 1.40: chapter 7.53
+s 1.50: chapter 7.53
+s 1.60: chapter 7.53
+s 1.70: chapter 7.53
+s 1.80: chapter 7.53
+s 1.90: chapter 7.53
+s 2.00: chapter 7.53
+s 2.10: chapter 7.53
+s 2.20: chapter 7.53
+s 2.30: chapter 7.53
+s 2.40: chapter 7.53
+s 2.50: chapter 7.53
+s 2.60: chapter 7.53
+s 2.70: chapter 7.53
+s 2.80: chapter 7.53  dateline 4.94@0.31
+s 2.90: chapter 7.53  dateline 6.19@0.81
+s 3.00: chapter 7.53  dateline 6.74
+s 3.10: chapter 7.53  dateline 6.74
+s 3.20: chapter 7.53  dateline 6.74  expects 8.50@0.71
+s 3.30: chapter 7.53  dateline 6.74  expects 8.50
+s 3.40: chapter 7.53  dateline 6.74  expects 8.50
+s 3.50: chapter 7.53  dateline 6.74  expects 8.50
+s 3.60: chapter 7.53  dateline 6.74  expects 8.50
+s 3.70: chapter 7.53  dateline 6.74  expects 8.50
+s 3.80: chapter 7.53  dateline 6.74  expects 8.50
+s 3.90: chapter 7.53  dateline 6.74  expects 8.50
+s 4.00: chapter 7.53  dateline 6.74  expects 8.50
+s 4.10: chapter 7.53  dateline 6.74  expects 8.50
+s 4.20: chapter 7.53  dateline 6.74  expects 8.50
+s 4.30: chapter 7.53  dateline 6.74  expects 8.50
+s 4.40: chapter 7.53  dateline 6.74  expects 8.50
+s 4.50: chapter 7.53  dateline 6.74  expects 8.50
+s 4.60: chapter 7.53  dateline 6.74  expects 8.50
+s 4.70: chapter 7.53  dateline 6.74  expects 8.50
+s 4.80: chapter 7.53  dateline 6.74  expects 8.50
+s 4.90: chapter 7.53  dateline 6.74  expects 8.50
+s 5.00: chapter 7.53  dateline 6.74  expects 8.50
+s 5.10: chapter 7.53  dateline 6.74  expects 8.50
+s 5.20: chapter 7.53  dateline 6.74  expects 8.50
+s 5.30: chapter 7.53  dateline 6.74  expects 8.50
+s 5.40: chapter 7.53  dateline 6.74  expects 8.50
+s 5.50: chapter 7.53  dateline 6.74  expects 8.50
+s 5.60: chapter 7.53  dateline 6.74  expects 8.50
+s 5.70: chapter 7.53  dateline 6.74  expects 8.50
+s 5.80: chapter 7.53  dateline 6.74  expects 8.50
+s 5.90: chapter 7.53  dateline 6.74  expects 8.50
+s 6.00: chapter 7.53  dateline 6.74  expects 8.50
+s 6.10: chapter 7.53  dateline 6.74  expects 8.50
+s 6.20: chapter 7.53  dateline 6.74  expects 8.50
+s 6.30: chapter 7.53  dateline 6.74  expects 8.50
+s 6.40: chapter 7.53  dateline 6.74  expects 8.50
+s 6.50: chapter 7.53  dateline 6.74  expects 8.50
+s 6.60: chapter 7.53  dateline 6.74  expects 8.50
+s 6.70: chapter 7.53  dateline 6.74  expects 8.50
+s 6.80: chapter 7.53  dateline 6.74  expects 8.50
+s 6.90: chapter 7.53  dateline 6.74  expects 8.50
+s 7.00: chapter 7.53  dateline 6.74  expects 8.50
+s 7.10: chapter 7.53  dateline 6.74  expects 8.50
+s 7.20: chapter 7.53  dateline 6.74  expects 8.50
+s 7.30: chapter 7.53  dateline 6.74  expects 8.50
+s 7.40: chapter 7.53  dateline 6.74  expects 8.50
+s 7.50: chapter 7.53  dateline 6.74  expects 8.50
+s 7.60: chapter 7.53  dateline 6.74  expects 8.50
+s 7.70: chapter 7.53  dateline 6.74  expects 8.50
+s 7.80: chapter 7.53  dateline 6.74  expects 8.50
+s 7.90: chapter 7.53  dateline 6.74  expects 8.50
+s 8.00: chapter 7.53  dateline 6.74  expects 8.50
+s 8.10: chapter 7.53  dateline 6.74  expects 8.50
+s 8.20: chapter 7.53  dateline 6.74  expects 8.50
+s 8.30: chapter 7.53  dateline 6.74  expects 8.50
+s 8.40: chapter 7.53  dateline 6.74  expects 8.50
+s 8.50: chapter 7.53  dateline 6.74  expects 8.50
+s 8.60: chapter 7.53  dateline 6.74  expects 8.50
+s 8.70: chapter 7.53  dateline 6.74  expects 8.50
+s 8.80: chapter 7.53  dateline 6.74  expects 8.50
+s 8.90: chapter 7.53  dateline 6.74  expects 8.50@0.92
+s 9.00: chapter 7.53  dateline 6.74  expects 8.50@0.38
+s 9.10: chapter 7.53  dateline 6.74  confides 8.54@0.38
+s 9.20: chapter 7.53  dateline 6.74  confides 8.54@0.92
+s 9.30: chapter 7.53  dateline 6.74  confides 8.54
+s 9.40: chapter 7.53  dateline 6.74  confides 8.54
+s 9.50: chapter 7.53  dateline 6.74  confides 8.54
+s 9.60: chapter 7.53  dateline 6.73  confides 8.54
+s 9.70: chapter 7.53  dateline 6.73  confides 8.54
+s 9.80: chapter 7.53  dateline 6.73  confides 8.54
+s 9.90: chapter 7.53  dateline 6.73  confides 8.54@0.92
+s 10.00: chapter 7.53  dateline 6.73  confides 8.54@0.38
+s 10.10: chapter 7.53  dateline 6.73
+s 10.20: chapter 7.53  dateline 6.73
+s 10.30: chapter 7.53  dateline 6.73
+s 10.40: chapter 7.16  dateline 6.73
+s 10.50: chapter 6.72  dateline 6.73
+s 10.60: chapter 6.37  dateline 6.68
+s 10.70: chapter 6.37  dateline 6.68
+s 10.80: chapter 6.37  dateline 6.68
+s 10.90: chapter 6.37  dateline 6.68  firstGun 6.69@0.38
+s 11.00: chapter 6.37  dateline 6.68  firstGun 6.69@0.92
+s 11.10: chapter 6.37  dateline 6.68  firstGun 6.69
+s 11.20: chapter 6.37  dateline 6.68  firstGun 6.69
+s 11.30: chapter 6.37  dateline 6.68  firstGun 6.69
+s 11.40: chapter 6.37  dateline 6.68  firstGun 6.69
+s 11.50: chapter 6.37  dateline 6.68  firstGun 6.69
+s 11.60: chapter 6.37  dateline 6.68  firstGun 6.69
+s 11.70: chapter 6.37  dateline 6.68  firstGun 6.69
+s 11.80: chapter 6.37  dateline 6.68  firstGun 6.69
+s 11.90: chapter 6.37  dateline 6.68  firstGun 6.69@0.71
+s 12.00: chapter 6.37  dateline 6.68
+s 12.10: chapter 6.37  dateline 6.68
+s 12.20: chapter 6.37  dateline 6.61
+s 12.30: chapter 6.37  dateline 6.60
+s 12.40: chapter 6.37  dateline 6.60  sovereign 8.00@0.71
+s 12.50: chapter 6.37  dateline 6.60  sovereign 8.00
+s 12.60: chapter 6.37  dateline 6.60  sovereign 8.00
+s 12.70: chapter 6.37  dateline 6.60  sovereign 8.00
+s 12.80: chapter 6.37  dateline 6.60  sovereign 8.00
+s 12.90: chapter 6.37  dateline 6.60  sovereign 8.00
+s 13.00: chapter 6.37  dateline 6.60  sovereign 8.00
+s 13.10: chapter 6.37  dateline 6.60  sovereign 8.00@0.92
+s 13.20: chapter 6.37  dateline 6.60  sovereign 8.00@0.38
+s 13.30: chapter 6.24  dateline 6.62
+s 13.40: chapter 6.00@0.91  dateline 6.49
+s 13.50: chapter 5.74@0.10  dateline 6.40
+s 13.60: dateline 6.40  underFire 9.35@0.77
+s 13.70: dateline 6.40  underFire 9.35
+s 13.80: dateline 6.40  underFire 9.35
+s 13.90: dateline 6.40  underFire 9.35
+s 14.00: dateline 6.40  underFire 9.35
+s 14.10: dateline 6.40  underFire 9.35
+s 14.20: dateline 6.40  underFire 9.35
+s 14.30: dateline 6.40  underFire 9.35
+s 14.40: dateline 6.40  underFire 9.35
+s 14.50: dateline 6.40  underFire 9.35
+s 14.60: dateline 6.40  underFire 9.35
+s 14.70: dateline 6.40  underFire 9.35
+s 14.80: dateline 6.40  underFire 9.35
+s 14.90: dateline 6.40  underFire 9.35
+s 15.00: dateline 6.40  underFire 9.35
+s 15.10: dateline 6.40  underFire 9.35@0.91
+s 15.20: dateline 6.40  underFire 9.35@0.26
+s 15.30: dateline 6.40  rigging 9.31@0.35
+s 15.40: dateline 6.40  rigging 9.31
+s 15.50: dateline 6.40  rigging 9.31
+s 15.60: dateline 6.40  rigging 9.31
+s 15.70: dateline 6.40  rigging 9.31
+s 15.80: dateline 6.40  rigging 9.31
+s 15.90: dateline 6.40  rigging 9.31
+s 16.00: dateline 6.40  rigging 9.31
+s 16.10: dateline 6.40  rigging 9.31
+s 16.20: dateline 6.40  rigging 9.31
+s 16.30: dateline 6.40  rigging 9.31
+s 16.40: dateline 6.40  rigging 9.31
+s 16.50: dateline 6.40  rigging 9.31
+s 16.60: dateline 6.40  rigging 9.31
+s 16.70: dateline 6.40  rigging 9.31
+s 16.80: dateline 6.40  rigging 9.31
+s 16.90: dateline 6.40  rigging 9.31
+s 17.00: dateline 6.40  rigging 9.31
+s 17.10: dateline 6.40  rigging 9.31
+s 17.20: dateline 6.40  rigging 9.31
+s 17.30: dateline 6.40  rigging 9.31
+s 17.40: dateline 6.40  rigging 9.31
+s 17.50: dateline 6.40  rigging 9.31
+s 17.60: dateline 6.40  rigging 9.31@0.87
+s 17.70: dateline 6.40
+s 17.80: dateline 6.40  quarterdeck 9.44@0.56
+s 17.90: dateline 6.40  quarterdeck 9.44
+s 18.00: chapter 5.74@0.78  dateline 6.40  quarterdeck 9.44
+s 18.10: chapter 5.74  dateline 6.40  quarterdeck 9.44
+s 18.20: chapter 5.74  dateline 6.40  quarterdeck 9.44
+s 18.30: chapter 5.74  dateline 6.40  quarterdeck 9.44
+s 18.40: chapter 5.74  dateline 6.40  quarterdeck 9.44
+s 18.50: chapter 5.74  dateline 6.40  quarterdeck 9.44@0.64
+s 18.60: chapter 5.95  dateline 6.47
+s 18.70: chapter 6.91  dateline 6.81
+s 18.80: chapter 7.40  dateline 6.91  stern 8.40@0.45
+s 18.90: chapter 7.40  dateline 6.91  stern 8.40@0.98
+s 19.00: chapter 7.40  dateline 6.91  stern 8.40
+s 19.10: chapter 7.40  dateline 6.91  stern 8.40
+s 19.20: chapter 7.40  dateline 6.91  stern 8.40
+s 19.30: chapter 7.40  dateline 6.91  stern 8.40
+s 19.40: chapter 7.40  dateline 6.91  stern 8.40
+s 19.50: chapter 7.40  dateline 6.91  stern 8.40@0.92
+s 19.60: chapter 7.40  dateline 6.91  stern 8.40@0.38
+s 19.70: chapter 7.40  dateline 6.91
+s 19.80: chapter 7.40@0.26  dateline 6.61@0.90
+s 19.90: dateline 4.73@0.18
+s 20.00: (no text)
+s 20.10: (no text)
+s 20.20: (no text)
+s 20.30: (no text)
+s 20.40: (no text)
+s 20.50: (no text)
+s 20.60: dateline 5.00@0.45
+s 20.70: dateline 6.52@0.98  broadside 8.64@0.75
+s 20.80: dateline 6.58  broadside 8.67
+s 20.90: dateline 6.58  broadside 8.67
+s 21.00: dateline 6.58  broadside 8.67
+s 21.10: dateline 6.58  broadside 8.67
+s 21.20: dateline 6.58  broadside 8.67
+s 21.30: dateline 6.58  broadside 8.67
+s 21.40: dateline 6.58  broadside 8.67
+s 21.50: dateline 6.58  broadside 8.67
+s 21.60: dateline 6.58  broadside 8.67
+s 21.70: dateline 6.58  broadside 8.67
+s 21.80: dateline 6.58  broadside 8.67
+s 21.90: dateline 6.58  broadside 8.67
+s 22.00: dateline 6.58  broadside 8.67
+s 22.10: dateline 6.58  broadside 8.67
+s 22.20: dateline 6.58  broadside 8.67
+s 22.30: dateline 6.58  broadside 8.67
+s 22.40: dateline 6.58  broadside 8.67
+s 22.50: dateline 6.58  broadside 8.67
+s 22.60: dateline 6.58  broadside 8.67
+s 22.70: dateline 6.58  broadside 8.67
+s 22.80: dateline 5.67@0.71  broadside 7.64@0.50
+s 22.90: (no text)
+s 23.00: (no text)
+s 23.10: (no text)
+s 23.20: (no text)
+s 23.30: (no text)
+s 23.40: (no text)
+s 23.50: (no text)
+s 23.60: (no text)
+s 23.70: (no text)
+s 23.80: (no text)
+s 23.90: (no text)
+s 24.00: (no text)
+3440x1440 crossfade: 519 rows of text, 0 under 4.5:1; the lowest 4.73 (dateline at 19.90); stills not loaded at 0 points; page errors 0
+
+--- 3440x1440@1, stacked: exit 0, 0 min 7 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 3440x1440 at 1; stacked
+expects: expects 13.08  confides 13.08
+firstGun: firstGun 13.08
+sovereign: sovereign 13.08
+underFire: underFire 13.08  rigging 13.08  quarterdeck 13.08
+stern: stern 13.08
+broadside: broadside 13.08
+3440x1440 stacked: 9 rows of text, 0 under 4.5:1; the lowest 13.08 (expects at expects); stills not loaded at 0 points; page errors 0

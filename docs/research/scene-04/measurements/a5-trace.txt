@@ -1,0 +1,10 @@
+A5's night: scene 2 unchanged: every decision of the label engine over the whole of scene 2, frame by frame on a held clock, against main's (scripts/dev/labels-trace.mjs at 1280x720 at 1.5; code shared with scene 2 changed on the branch: scenes/handoff.ts, the scene's tail): 0 frames differ. main at 0ecdcac7967333375b201180b1036e1ccf862cbf: OK: http://127.0.0.1:4180 serves build T6KoKT1Y_atjrWMwFbf_a, made from 0ecdcac (source 0c8ca659a430, without the lab pages) in d:\dev\trafalgar-1805, source unchanged since; pid 19232: "C:\Program Files\nodejs\node.exe" d:\dev\trafalgar-1805\node_modules\serve\build\main.js out --listen tcp://127.0.0.1:4180 --no-clipboard --no-port-switching; on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- main against the branch
+main: T6KoKT1Y_atjrWMwFbf_a: 5098 frames into d:\dev\trafalgar-1805\.claude\night\a5-out\main\trace-main.ndjson.gz
+the branch (exit 0): lkdsvUw2W7HqALU1Oo9hh: 5098 frames into d:\dev\trafalgar-1805\.claude\night\a5-out\trace-branch.ndjson.gz
+
+--- labels-trace.mjs --compare (ONLY=road), exit 0
+a: {"build":"T6KoKT1Y_atjrWMwFbf_a","viewport":"1280x720@1.5"}
+b: {"build":"lkdsvUw2W7HqALU1Oo9hh","viewport":"1280x720@1.5"}
+5098 frames (scene 2 5098): 0 differ

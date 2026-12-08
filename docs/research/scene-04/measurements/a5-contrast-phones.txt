@@ -1,0 +1,260 @@
+A5's night: before publication: the contrast on the phones (scripts/dev/contrast.mjs PHONE=1 at the nine fallback sizes: the first screen's four lines, the list a screen at a time, a card unfolded by a tap): 0 rows under 4.5:1; on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 390x844@3: exit 0
+first-screen  fallback:dateline 9.75  fallback:title 10.06  fallback:notice 11.51  fallback:list-notice 11.71
+            list-0  list:title 11.91  list:lede 11.91  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-1  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-2  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-3  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-4  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+    card-victory-0  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:card-rate 11.91  list:card-lines 11.91  list:card-battle 11.91  list:card-storm 11.91  list:card-after 11.91  list:card-doubt 11.91  list:card-close 11.91
+worst per element (phone, 390x844 at 3):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            9.75 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               10.06 at first-screen "Trafalgar"
+  fallback:notice              11.51 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.71 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+below 4.5:1: 0 of 180
+
+--- 844x390@3: exit 0
+first-screen  fallback:dateline 8.40  fallback:title 8.95  fallback:notice 11.55  fallback:list-notice 11.99
+            list-0  list:title 11.91  list:lede 11.91  list:fleet 11.91  list:column 11.91  list:name 11.91  list:number 5.08@0.70
+            list-1  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-2  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-3  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-4  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-5  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-6  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-7  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-8  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-9  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+           list-10  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+    card-victory-0  list:column 11.91  list:name 11.91  list:number 5.08@0.70  list:card-rate 11.91  list:card-lines 11.91  list:card-battle 11.91  list:card-storm 11.91
+    card-victory-1  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:card-battle 11.91  list:card-storm 11.91  list:card-after 11.91  list:card-doubt 11.91  list:card-close 11.91
+worst per element (phone, 844x390 at 3):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            8.40 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               8.95 at first-screen "Trafalgar"
+  fallback:notice              11.55 at first-screen "This story is designed for a desktop browser."
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-1 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-1 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-1 "Close"
+  fallback:list-notice         11.99 at first-screen "The sixty ships of the line, each with her card,"
+below 4.5:1: 0 of 187
+
+--- 360x640@2: exit 0
+first-screen  fallback:dateline 8.38  fallback:title 8.93  fallback:notice 11.09  fallback:list-notice 11.43
+            list-0  list:title 11.91  list:lede 11.91  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-1  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-2  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-3  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-4  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-5  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-6  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+    card-victory-0  list:fleet 11.91  list:column 11.91  list:name 11.91  list:number 5.08@0.70  list:card-rate 11.91  list:card-lines 11.91  list:card-battle 11.91  list:card-storm 11.91  list:card-after 11.91
+    card-victory-1  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:card-after 11.91  list:card-doubt 11.91  list:card-close 11.91
+worst per element (phone, 360x640 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            8.38 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               8.93 at first-screen "Trafalgar"
+  fallback:notice              11.09 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.43 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-1 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-1 "Close"
+below 4.5:1: 0 of 198
+
+--- 412x915@2.625: exit 0
+first-screen  fallback:dateline 10.03  fallback:title 10.32  fallback:notice 11.57  fallback:list-notice 11.84
+            list-0  list:title 11.91  list:lede 11.91  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-1  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-2  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-3  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-4  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+    card-victory-0  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:card-rate 11.91  list:card-lines 11.91  list:card-battle 11.91  list:card-storm 11.91  list:card-after 11.91  list:card-doubt 11.91  list:card-close 11.91
+worst per element (phone, 412x915 at 2.625):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            10.03 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               10.32 at first-screen "Trafalgar"
+  fallback:notice              11.57 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.84 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+below 4.5:1: 0 of 196
+
+--- 820x1180@2: exit 0
+first-screen  fallback:dateline 10.77  fallback:title 10.93  fallback:notice 12.00  fallback:list-notice 12.15
+            list-0  list:title 11.91  list:lede 11.91  list:fleet 11.91  list:column 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-1  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-2  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-3  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+    card-victory-0  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:card-rate 11.91  list:card-lines 11.91  list:card-battle 11.91  list:card-storm 11.91  list:card-after 11.91  list:card-doubt 11.91  list:card-close 11.91
+worst per element (phone, 820x1180 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            10.77 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               10.93 at first-screen "Trafalgar"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+  fallback:notice              12.00 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         12.15 at first-screen "The sixty ships of the line, each with her card,"
+below 4.5:1: 0 of 214
+
+--- 1180x820@2: exit 0
+first-screen  fallback:dateline 9.48  fallback:title 9.73  fallback:notice 11.69  fallback:list-notice 11.86
+            list-0  list:title 11.91  list:lede 11.91  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-1  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-2  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-3  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-4  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+    card-victory-0  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:card-rate 11.91  list:card-lines 11.91  list:card-battle 11.91  list:card-storm 11.91  list:card-after 11.91  list:card-doubt 11.91  list:card-close 11.91
+worst per element (phone, 1180x820 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            9.48 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               9.73 at first-screen "Trafalgar"
+  fallback:notice              11.69 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.86 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+below 4.5:1: 0 of 174
+
+--- 1024x1366@2: exit 0
+first-screen  fallback:dateline 11.10  fallback:title 11.23  fallback:notice 12.01  fallback:list-notice 12.17
+            list-0  list:title 11.91  list:lede 11.91  list:fleet 11.91  list:column 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-1  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-2  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+    card-victory-0  list:fleet 11.91  list:column 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:card-rate 11.91  list:card-lines 11.91  list:card-battle 11.91  list:card-storm 11.91  list:card-after 11.91  list:card-doubt 11.91  list:card-close 11.91
+worst per element (phone, 1024x1366 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            11.10 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               11.23 at first-screen "Trafalgar"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+  fallback:notice              12.01 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         12.17 at first-screen "The sixty ships of the line, each with her card,"
+below 4.5:1: 0 of 191
+
+--- 1366x1024@2: exit 0
+first-screen  fallback:dateline 10.32  fallback:title 10.49  fallback:notice 11.85  fallback:list-notice 12.01
+            list-0  list:title 11.91  list:lede 11.91  list:fleet 11.91  list:column 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-1  list:fleet 11.91  list:column 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-2  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-3  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+    card-victory-0  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:card-rate 11.91  list:card-lines 11.91  list:card-battle 11.91  list:card-storm 11.91  list:card-after 11.91  list:card-doubt 11.91  list:card-close 11.91
+worst per element (phone, 1366x1024 at 2):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            10.32 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               10.49 at first-screen "Trafalgar"
+  fallback:notice              11.85 at first-screen "This story is designed for a desktop browser."
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+  fallback:list-notice         12.01 at first-screen "The sixty ships of the line, each with her card,"
+below 4.5:1: 0 of 175
+
+--- 1366x768@1.5: exit 0
+first-screen  fallback:dateline 9.18  fallback:title 9.36  fallback:notice 11.59  fallback:list-notice 11.86
+            list-0  list:title 11.91  list:lede 11.91  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-1  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-2  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-3  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-4  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+            list-5  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70
+    card-victory-0  list:fleet 11.91  list:column 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:name 11.91  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:number 5.08@0.70  list:card-rate 11.91  list:card-lines 11.91  list:card-battle 11.91  list:card-storm 11.91  list:card-after 11.91  list:card-doubt 11.91  list:card-close 11.91
+worst per element (phone, 1366x768 at 1.5):
+  list:number                  5.08 at list-0 (opacity 0.70) "1"
+  fallback:dateline            9.18 at first-screen "Off Cape Trafalgar, at dawn on 21 October 1805"
+  fallback:title               9.36 at first-screen "Trafalgar"
+  fallback:notice              11.59 at first-screen "This story is designed for a desktop browser."
+  fallback:list-notice         11.86 at first-screen "The sixty ships of the line, each with her card,"
+  list:title                   11.91 at list-0 "The ships of the line"
+  list:lede                    11.91 at list-0 "By fleet and column: each British column from it"
+  list:fleet                   11.91 at list-0 "The British fleet"
+  list:column                  11.91 at list-0 "Nelson's weather column"
+  list:name                    11.91 at list-0 "Victory"
+  list:card-rate               11.91 at card-victory-0 "British first rate, 100 guns"
+  list:card-lines              11.91 at card-victory-0 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  list:card-battle             11.91 at card-victory-0 "The battle. She led the weather column into the "
+  list:card-storm              11.91 at card-victory-0 "The storm. Towed through the gale, she anchored "
+  list:card-after              11.91 at card-victory-0 "Afterwards. She carried Nelson's body home in De"
+  list:card-doubt              11.91 at card-victory-0 "In doubt. Rated at 100 guns; James counts 102 mo"
+  list:card-close              11.91 at card-victory-0 "Close"
+below 4.5:1: 0 of 193

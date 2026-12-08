@@ -148,6 +148,81 @@ test("reduced motion shows scene 3's stills with their captions after scene 2's"
   expect(errors).toEqual([]);
 });
 
+test("reduced motion shows scene 4's stills with their captions after scene 3's", async ({
+  page,
+}) => {
+  // The owner's order of 5 December 2026 (A3 part 3), item 6: one still a
+  // beat with its caption, after scene 3's (04-expects/layers/
+  // ExpectsStills.tsx): its stage is not on the page, nor a pin.
+  const errors = collectErrors(page);
+  await open(page, "/");
+  const fleets = page.locator("[data-fleets-stills=stacked]");
+  const expects = page.locator("[data-expects-stills=stacked]");
+  await expect(expects).toBeVisible();
+  await expect(page.locator("#expects")).toBeHidden();
+  const fleetsBox = await fleets.boundingBox();
+  const expectsBox = await expects.boundingBox();
+  expect(expectsBox?.y).toBeCloseTo(
+    (fleetsBox?.y ?? 0) + (fleetsBox?.height ?? 0),
+    0,
+  );
+
+  // One still a beat with a caption, each loaded from this site, its
+  // captions as real text, in the story's order.
+  const beats = [
+    "expects",
+    "firstGun",
+    "sovereign",
+    "underFire",
+    "stern",
+    "broadside",
+  ];
+  const figures = expects.locator("figure");
+  await expect(figures).toHaveCount(beats.length);
+  for (const [i, beat] of beats.entries()) {
+    const img = figures.nth(i).locator("img");
+    await expect(img).toHaveCount(1);
+    expect(await img.getAttribute("alt")).toBe("");
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+    expect(
+      await img.evaluate((el) => (el as HTMLImageElement).currentSrc),
+    ).toContain(`/stills/scene-04/${beat}.webp`);
+  }
+  await expect(expects.locator("figcaption")).toHaveCount(beats.length);
+  expect(
+    await expects
+      .locator("figcaption [data-caption]")
+      .evaluateAll((els) => els.map((el) => el.getAttribute("data-caption"))),
+  ).toEqual([
+    "expects",
+    "confides",
+    "firstGun",
+    "sovereign",
+    "underFire",
+    "rigging",
+    "quarterdeck",
+    "stern",
+    "broadside",
+  ]);
+  const text = await expects.innerText();
+  expect(text).toContain("England expects that every man will do his duty.");
+  expect(text).toContain("Engage the enemy more closely.");
+
+  // The closing card after the last still.
+  const card = page.getByRole("heading", { name: "To be continued" });
+  const last = await figures.nth(beats.length - 1).boundingBox();
+  const cardBox = await card.boundingBox();
+  expect(cardBox?.y ?? 0).toBeGreaterThan(
+    (last?.y ?? 0) + (last?.height ?? 0) - 1,
+  );
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toBeInViewport();
+  expect(errors).toEqual([]);
+});
+
 test("reduced motion: the index of the ships and the ships' cards open from the review's stills", async ({
   page,
 }) => {

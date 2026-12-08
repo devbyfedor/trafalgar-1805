@@ -1,0 +1,303 @@
+A5's night: no blink of a signal flag (scripts/dev/expects-flags.mjs as it is: its thresholds, runs 0.25 and stands 0.2 screens, and its check "every flag whole in the frame in beat 1"; screens 3.0 to 11.6, by 0.005 at 1280x720 and 0.01 at the others, forward, back and in leaps: 0 blinks, no flag hidden while it flies in beat 1, none not whole in the frame in beat 1, one position one frame, no run or stand shorter than its threshold, no page error); on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 1280x720@1.5, flags: exit 0, 26 min 16 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1280x720 at 1.5
+forward: 100 of 1721, 28 s
+forward: 200 of 1721, 68 s
+forward: 300 of 1721, 107 s
+forward: 400 of 1721, 146 s
+forward: 500 of 1721, 186 s
+forward: 600 of 1721, 225 s
+forward: 700 of 1721, 265 s
+forward: 800 of 1721, 304 s
+forward: 900 of 1721, 337 s
+forward: 1000 of 1721, 366 s
+forward: 1100 of 1721, 400 s
+forward: 1200 of 1721, 434 s
+forward: 1300 of 1721, 470 s
+forward: 1400 of 1721, 516 s
+forward: 1500 of 1721, 566 s
+forward: 1600 of 1721, 609 s
+forward: 1700 of 1721, 624 s
+forward: 1721 steps of 0.005
+back: 100 of 1721, 641 s
+back: 200 of 1721, 672 s
+back: 300 of 1721, 726 s
+back: 400 of 1721, 773 s
+back: 500 of 1721, 812 s
+back: 600 of 1721, 846 s
+back: 700 of 1721, 879 s
+back: 800 of 1721, 910 s
+back: 900 of 1721, 940 s
+back: 1000 of 1721, 979 s
+back: 1100 of 1721, 1018 s
+back: 1200 of 1721, 1058 s
+back: 1300 of 1721, 1098 s
+back: 1400 of 1721, 1136 s
+back: 1500 of 1721, 1176 s
+back: 1600 of 1721, 1215 s
+back: 1700 of 1721, 1247 s
+back: 1721 steps
+leaps: 345 positions
+1280x720 at 1.5, build lkdsvUw2W7HqALU1Oo9hh: screens 3 to 11.6 by 0.005 (1721 positions; forward, back, 345 leaps); 1567 s
+flags seen: 43 of 45 (full areas 180 to 1496 px)
+blinks (a change over 50% of a flag's full area in one step, not at the rail, not at the frame's edge): 0
+flags hidden while flying in beat 1 (under 5% of the box): 0; the least share of its box a flying flag shows in beat 1: 14.6% (main-14-0 at 9.800); hidden after beat 1 (not judged): 591
+flags not whole in the frame in beat 1 (drawn over the rail, the box not 3 px inside each edge): 0
+one position, one frame: 0 areas differ between the passes by more than 4 px (the most 0 px)
+hoists' runs: 33 (17 up, 16 down), the shortest 0.255 screens (184 px of scroll); shorter than 0.250: 0
+stands at the masthead: 16, the shortest 0.220 screens (158 px of scroll); shorter than 0.200: 0
+hidden after beat 1:
+  main-14-2 at 10.010: 21 px of a box of 507
+  main-14-2 at 10.015: 13 px of a box of 512
+  main-14-2 at 10.020: 12 px of a box of 517
+  main-14-2 at 10.025: 5 px of a box of 522
+  main-14-0 at 10.030: 20 px of a box of 410
+  main-14-1 at 10.030: 21 px of a box of 427
+  main-14-2 at 10.030: 2 px of a box of 527
+  main-14-2 at 10.035: 2 px of a box of 531
+  main-14-2 at 10.040: 4 px of a box of 536
+  main-14-1 at 10.045: 19 px of a box of 447
+  main-14-2 at 10.045: 2 px of a box of 539
+  main-14-3 at 10.045: 22 px of a box of 663
+  main-14-0 at 10.050: 19 px of a box of 442
+  main-14-1 at 10.050: 17 px of a box of 454
+  main-14-2 at 10.050: 2 px of a box of 543
+  main-14-3 at 10.050: 22 px of a box of 663
+  main-14-4 at 10.050: 33 px of a box of 786
+  main-14-1 at 10.055: 20 px of a box of 461
+  main-14-2 at 10.055: 0 px of a box of 546
+  main-14-3 at 10.055: 24 px of a box of 663
+  main-14-4 at 10.055: 15 px of a box of 783
+  main-14-1 at 10.060: 21 px of a box of 465
+  main-14-2 at 10.060: 0 px of a box of 549
+  main-14-3 at 10.060: 30 px of a box of 662
+  main-14-4 at 10.060: 3 px of a box of 780
+  main-14-2 at 10.065: 0 px of a box of 552
+  main-14-3 at 10.065: 30 px of a box of 662
+  main-14-4 at 10.065: 0 px of a box of 776
+  main-14-0 at 10.070: 22 px of a box of 467
+  main-14-1 at 10.070: 14 px of a box of 475
+  main-14-2 at 10.070: 0 px of a box of 554
+  main-14-3 at 10.070: 29 px of a box of 661
+  main-14-4 at 10.070: 0 px of a box of 773
+  main-14-0 at 10.075: 16 px of a box of 474
+  main-14-1 at 10.075: 15 px of a box of 480
+  main-14-2 at 10.075: 0 px of a box of 556
+  main-14-3 at 10.075: 30 px of a box of 660
+  main-14-4 at 10.075: 0 px of a box of 768
+  main-14-0 at 10.080: 21 px of a box of 479
+  main-14-1 at 10.080: 16 px of a box of 484
+
+--- 1920x1080@1, flags: exit 0, 13 min 8 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1920x1080 at 1
+forward: 100 of 861, 33 s
+forward: 200 of 861, 68 s
+forward: 300 of 861, 103 s
+forward: 400 of 861, 139 s
+forward: 500 of 861, 168 s
+forward: 600 of 861, 202 s
+forward: 700 of 861, 245 s
+forward: 800 of 861, 303 s
+forward: 861 steps of 0.01
+back: 100 of 861, 346 s
+back: 200 of 861, 403 s
+back: 300 of 861, 440 s
+back: 400 of 861, 473 s
+back: 500 of 861, 504 s
+back: 600 of 861, 540 s
+back: 700 of 861, 575 s
+back: 800 of 861, 609 s
+back: 861 steps
+leaps: 173 positions
+1920x1080 at 1, build lkdsvUw2W7HqALU1Oo9hh: screens 3 to 11.6 by 0.01 (861 positions; forward, back, 173 leaps); 779 s
+flags seen: 43 of 45 (full areas 164 to 1433 px)
+blinks (a change over 50% of a flag's full area in one step, not at the rail, not at the frame's edge): 0
+flags hidden while flying in beat 1 (under 5% of the box): 0; the least share of its box a flying flag shows in beat 1: 14.6% (main-14-0 at 9.800); hidden after beat 1 (not judged): 305
+flags not whole in the frame in beat 1 (drawn over the rail, the box not 3 px inside each edge): 0
+one position, one frame: 0 areas differ between the passes by more than 4 px (the most 0 px)
+hoists' runs: 33 (17 up, 16 down), the shortest 0.260 screens (281 px of scroll); shorter than 0.250: 0
+stands at the masthead: 16, the shortest 0.210 screens (227 px of scroll); shorter than 0.200: 0
+hidden after beat 1:
+  main-14-2 at 10.010: 18 px of a box of 508
+  main-14-2 at 10.020: 9 px of a box of 517
+  main-14-2 at 10.030: 4 px of a box of 527
+  main-14-1 at 10.040: 21 px of a box of 441
+  main-14-2 at 10.040: 2 px of a box of 535
+  main-14-3 at 10.040: 28 px of a box of 663
+  main-14-0 at 10.050: 19 px of a box of 442
+  main-14-1 at 10.050: 17 px of a box of 454
+  main-14-2 at 10.050: 2 px of a box of 543
+  main-14-3 at 10.050: 22 px of a box of 663
+  main-14-4 at 10.050: 33 px of a box of 786
+  main-14-0 at 10.060: 20 px of a box of 456
+  main-14-1 at 10.060: 17 px of a box of 466
+  main-14-2 at 10.060: 0 px of a box of 549
+  main-14-3 at 10.060: 23 px of a box of 662
+  main-14-4 at 10.060: 3 px of a box of 780
+  main-14-0 at 10.070: 20 px of a box of 469
+  main-14-1 at 10.070: 16 px of a box of 476
+  main-14-2 at 10.070: 0 px of a box of 554
+  main-14-3 at 10.070: 26 px of a box of 661
+  main-14-4 at 10.070: 0 px of a box of 772
+  main-14-0 at 10.080: 20 px of a box of 478
+  main-14-1 at 10.080: 13 px of a box of 483
+  main-14-2 at 10.080: 0 px of a box of 558
+  main-14-3 at 10.080: 26 px of a box of 658
+  main-14-4 at 10.080: 0 px of a box of 765
+  main-14-0 at 10.090: 23 px of a box of 487
+  main-14-1 at 10.090: 10 px of a box of 490
+  main-14-2 at 10.090: 0 px of a box of 561
+  main-14-3 at 10.090: 32 px of a box of 655
+  main-14-4 at 10.090: 0 px of a box of 756
+  main-14-0 at 10.100: 22 px of a box of 495
+  main-14-1 at 10.100: 12 px of a box of 496
+  main-14-2 at 10.100: 0 px of a box of 564
+  main-14-3 at 10.100: 27 px of a box of 651
+  main-14-4 at 10.100: 0 px of a box of 746
+  main-14-0 at 10.110: 20 px of a box of 501
+  main-14-1 at 10.110: 12 px of a box of 500
+  main-14-2 at 10.110: 0 px of a box of 565
+  main-14-3 at 10.110: 32 px of a box of 646
+
+--- 2560x1440@1, flags: exit 0, 13 min 45 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 2560x1440 at 1
+forward: 100 of 861, 33 s
+forward: 200 of 861, 66 s
+forward: 300 of 861, 101 s
+forward: 400 of 861, 136 s
+forward: 500 of 861, 167 s
+forward: 600 of 861, 203 s
+forward: 700 of 861, 247 s
+forward: 800 of 861, 311 s
+forward: 861 steps of 0.01
+back: 100 of 861, 359 s
+back: 200 of 861, 418 s
+back: 300 of 861, 457 s
+back: 400 of 861, 491 s
+back: 500 of 861, 523 s
+back: 600 of 861, 558 s
+back: 700 of 861, 593 s
+back: 800 of 861, 626 s
+back: 861 steps
+leaps: 173 positions
+2560x1440 at 1, build lkdsvUw2W7HqALU1Oo9hh: screens 3 to 11.6 by 0.01 (861 positions; forward, back, 173 leaps); 817 s
+flags seen: 43 of 45 (full areas 285 to 2528 px)
+blinks (a change over 50% of a flag's full area in one step, not at the rail, not at the frame's edge): 0
+flags hidden while flying in beat 1 (under 5% of the box): 0; the least share of its box a flying flag shows in beat 1: 13.7% (main-14-0 at 9.800); hidden after beat 1 (not judged): 333
+flags not whole in the frame in beat 1 (drawn over the rail, the box not 3 px inside each edge): 0
+one position, one frame: 0 areas differ between the passes by more than 4 px (the most 0 px)
+hoists' runs: 33 (17 up, 16 down), the shortest 0.260 screens (374 px of scroll); shorter than 0.250: 0
+stands at the masthead: 16, the shortest 0.210 screens (302 px of scroll); shorter than 0.200: 0
+hidden after beat 1:
+  main-14-2 at 10.010: 29 px of a box of 902
+  main-14-2 at 10.020: 11 px of a box of 920
+  main-14-0 at 10.030: 34 px of a box of 726
+  main-14-1 at 10.030: 35 px of a box of 758
+  main-14-2 at 10.030: 6 px of a box of 936
+  main-14-0 at 10.040: 30 px of a box of 759
+  main-14-1 at 10.040: 31 px of a box of 785
+  main-14-2 at 10.040: 2 px of a box of 952
+  main-14-3 at 10.040: 42 px of a box of 1178
+  main-14-0 at 10.050: 25 px of a box of 786
+  main-14-1 at 10.050: 29 px of a box of 807
+  main-14-2 at 10.050: 1 px of a box of 965
+  main-14-3 at 10.050: 37 px of a box of 1179
+  main-14-4 at 10.050: 47 px of a box of 1398
+  main-14-0 at 10.060: 28 px of a box of 810
+  main-14-1 at 10.060: 24 px of a box of 827
+  main-14-2 at 10.060: 1 px of a box of 976
+  main-14-3 at 10.060: 41 px of a box of 1178
+  main-14-4 at 10.060: 3 px of a box of 1387
+  main-14-0 at 10.070: 28 px of a box of 833
+  main-14-1 at 10.070: 29 px of a box of 845
+  main-14-2 at 10.070: 0 px of a box of 985
+  main-14-3 at 10.070: 38 px of a box of 1174
+  main-14-4 at 10.070: 0 px of a box of 1373
+  main-14-0 at 10.080: 29 px of a box of 851
+  main-14-1 at 10.080: 27 px of a box of 859
+  main-14-2 at 10.080: 1 px of a box of 993
+  main-14-3 at 10.080: 46 px of a box of 1170
+  main-14-4 at 10.080: 0 px of a box of 1359
+  main-14-0 at 10.090: 30 px of a box of 867
+  main-14-1 at 10.090: 21 px of a box of 872
+  main-14-2 at 10.090: 0 px of a box of 998
+  main-14-3 at 10.090: 47 px of a box of 1164
+  main-14-4 at 10.090: 0 px of a box of 1342
+  main-14-0 at 10.100: 31 px of a box of 880
+  main-14-1 at 10.100: 17 px of a box of 881
+  main-14-2 at 10.100: 0 px of a box of 1002
+  main-14-3 at 10.100: 50 px of a box of 1157
+  main-14-4 at 10.100: 0 px of a box of 1326
+  main-14-0 at 10.110: 30 px of a box of 890
+
+--- 3440x1440@1, flags: exit 0, 13 min 35 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 3440x1440 at 1
+forward: 100 of 861, 34 s
+forward: 200 of 861, 69 s
+forward: 300 of 861, 103 s
+forward: 400 of 861, 139 s
+forward: 500 of 861, 170 s
+forward: 600 of 861, 206 s
+forward: 700 of 861, 251 s
+forward: 800 of 861, 314 s
+forward: 861 steps of 0.01
+back: 100 of 861, 364 s
+back: 200 of 861, 420 s
+back: 300 of 861, 459 s
+back: 400 of 861, 493 s
+back: 500 of 861, 525 s
+back: 600 of 861, 560 s
+back: 700 of 861, 595 s
+back: 800 of 861, 629 s
+back: 861 steps
+leaps: 173 positions
+3440x1440 at 1, build lkdsvUw2W7HqALU1Oo9hh: screens 3 to 11.6 by 0.01 (861 positions; forward, back, 173 leaps); 806 s
+flags seen: 43 of 45 (full areas 347 to 3093 px)
+blinks (a change over 50% of a flag's full area in one step, not at the rail, not at the frame's edge): 0
+flags hidden while flying in beat 1 (under 5% of the box): 0; the least share of its box a flying flag shows in beat 1: 13.9% (main-14-0 at 9.800); hidden after beat 1 (not judged): 335
+flags not whole in the frame in beat 1 (drawn over the rail, the box not 3 px inside each edge): 0
+one position, one frame: 0 areas differ between the passes by more than 4 px (the most 0 px)
+hoists' runs: 33 (17 up, 16 down), the shortest 0.260 screens (374 px of scroll); shorter than 0.250: 0
+stands at the masthead: 16, the shortest 0.210 screens (302 px of scroll); shorter than 0.200: 0
+hidden after beat 1:
+  main-14-2 at 10.010: 31 px of a box of 1044
+  main-14-0 at 10.020: 38 px of a box of 806
+  main-14-2 at 10.020: 13 px of a box of 1059
+  main-14-0 at 10.030: 34 px of a box of 840
+  main-14-1 at 10.030: 39 px of a box of 877
+  main-14-2 at 10.030: 8 px of a box of 1070
+  main-14-0 at 10.040: 35 px of a box of 871
+  main-14-1 at 10.040: 39 px of a box of 900
+  main-14-2 at 10.040: 4 px of a box of 1079
+  main-14-3 at 10.040: 41 px of a box of 1331
+  main-14-0 at 10.050: 32 px of a box of 897
+  main-14-1 at 10.050: 37 px of a box of 918
+  main-14-2 at 10.050: 3 px of a box of 1085
+  main-14-3 at 10.050: 42 px of a box of 1317
+  main-14-4 at 10.050: 51 px of a box of 1553
+  main-14-0 at 10.060: 31 px of a box of 922
+  main-14-1 at 10.060: 29 px of a box of 938
+  main-14-2 at 10.060: 0 px of a box of 1094
+  main-14-3 at 10.060: 48 px of a box of 1310
+  main-14-4 at 10.060: 2 px of a box of 1534
+  main-14-0 at 10.070: 31 px of a box of 949
+  main-14-1 at 10.070: 25 px of a box of 959
+  main-14-2 at 10.070: 1 px of a box of 1103
+  main-14-3 at 10.070: 48 px of a box of 1306
+  main-14-4 at 10.070: 0 px of a box of 1517
+  main-14-0 at 10.080: 29 px of a box of 970
+  main-14-1 at 10.080: 27 px of a box of 976
+  main-14-2 at 10.080: 0 px of a box of 1110
+  main-14-3 at 10.080: 54 px of a box of 1300
+  main-14-4 at 10.080: 0 px of a box of 1501
+  main-14-0 at 10.090: 33 px of a box of 989
+  main-14-1 at 10.090: 25 px of a box of 990
+  main-14-2 at 10.090: 1 px of a box of 1116
+  main-14-3 at 10.090: 57 px of a box of 1292
+  main-14-4 at 10.090: 0 px of a box of 1481
+  main-14-0 at 10.100: 35 px of a box of 1004
+  main-14-1 at 10.100: 18 px of a box of 1001
+  main-14-2 at 10.100: 0 px of a box of 1119
+  main-14-3 at 10.100: 54 px of a box of 1283
+  main-14-4 at 10.100: 0 px of a box of 1462

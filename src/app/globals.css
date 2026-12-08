@@ -208,3 +208,15 @@
 #fleets[data-mode="stills"] [data-el="card-hint"] {
   display: none;
 }
+
+/*
+ * Scene 4 over its stills (04-expects/layers/ExpectsStills.tsx; its stills'
+ * mode, set on #expects by Scene04Expects.tsx): as scene 3's, its chapter
+ * marker's scrim at full strength over every still (the painting's
+ * strength follows the sky under it at each screen; a still is one frame of
+ * its stretch).
+ */
+#expects[data-mode="stills"] [data-el="scrim-chapter"] {
+  /* biome-ignore lint/complexity/noImportantStyles: over the timeline's inline opacity */
+  opacity: 1 !important;
+}

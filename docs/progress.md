@@ -8,7 +8,7 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 
 **Steps:**
 - [x] 1. The rule and the decisions written (`decisions.md`, "Scene 4: session 102"; the brief under the merge condition in `<stage_b>`, and its log).
-- [ ] 2. The index's late frame.
+- [x] 2. The index's late frame (`decisions.md`, "The index's late frame"): not scene 4's making (9 flights in three probe runs at 1920x1080, 0 late frames, scene 4 made and idle in every one); its cause not found (scene 3's own click or the GPU's process; one frame, not repeated); nothing changed. **Found on the way: a reader scrolling on from scene 3 into scene 4 without stopping meets the stage made under the scroll** (rough, 1280x720: 15 late frames and 11 long tasks, the longest 550 to 730 ms, at 300 px/s; at 800 px/s the stage ready only at scene 4's 1.18); not a merge condition, not mended now, the first item of `backlog.md` before publication.
 - [ ] 3. The measurements.
 - [ ] 4. The checks.
 - [ ] 5. The merge.

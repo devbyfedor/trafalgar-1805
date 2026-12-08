@@ -663,10 +663,12 @@ export function* buildSmokePlanSteps(): Steps<SmokePlan> {
   const count = rows.length;
   const data = new Float32Array(count * MASS_FLOATS);
   const births = new Float32Array(count);
-  rows.forEach((l, i) => {
+  for (let i = 0; i < count; i++) {
+    const l = rows[i];
     data.set(l, i * MASS_FLOATS);
     births[i] = l[3];
-  });
+    if (i % 1024 === 1023) yield "smoke: the rows packed";
+  }
   ROSTER_CACHE.clear();
   return { data, births, count, ref };
 }

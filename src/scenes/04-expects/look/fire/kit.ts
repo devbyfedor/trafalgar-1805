@@ -96,23 +96,30 @@ export interface PlanMass {
   order?: number;
 }
 
+/** A plan's rows taken or packed in one step (`withMassesSteps`). */
+const ROWS_STEP = 1024;
+
 /**
  * The plan with masses added, in order of their births. A mass's
  * place is the world's at its own minute; the plan's ground is the air's
  * (`smokePlan.ts`: the Victory's track and the air's drift taken out).
+ * In steps (`../../slices.ts`).
  */
-export function withMasses(
+export function* withMassesSteps(
   plan: SmokePlan,
   masses: readonly PlanMass[],
   seed: number,
-): SmokePlan {
+): Steps<SmokePlan> {
   const rng = rngOf(seed);
   const rows: number[][] = [];
   const keys = new Map<number[], number>();
-  for (let i = 0; i < plan.count; i++)
+  for (let i = 0; i < plan.count; i++) {
     rows.push(
       Array.from(plan.data.subarray(i * MASS_FLOATS, (i + 1) * MASS_FLOATS)),
     );
+    if (i % ROWS_STEP === ROWS_STEP - 1) yield "smoke: a plan's rows taken";
+  }
+  yield "smoke: a plan's rows taken";
   for (const m of masses) {
     victoryPlaceAt(m.minute, PLACE);
     const from = driftBetween(0, m.minute);
@@ -155,15 +162,19 @@ export function withMasses(
     if (m.order !== undefined)
       keys.set(rows[rows.length - 1], Math.min(m.order, m.minute));
   }
+  yield "smoke: the masses added";
   const key = (row: number[]) => keys.get(row) ?? row[3];
   rows.sort((p, q) => key(p) - key(q));
+  yield "smoke: a plan's rows in order";
   const count = rows.length;
   const data = new Float32Array(count * MASS_FLOATS);
   const births = new Float32Array(count);
-  rows.forEach((l, i) => {
+  for (let i = 0; i < count; i++) {
+    const l = rows[i];
     data.set(l, i * MASS_FLOATS);
     births[i] = key(l);
-  });
+    if (i % ROWS_STEP === ROWS_STEP - 1) yield "smoke: a plan's rows packed";
+  }
   return { data, births, count, ref: plan.ref };
 }
 

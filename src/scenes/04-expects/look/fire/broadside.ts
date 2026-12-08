@@ -55,7 +55,7 @@ import type { FireAccess, ShipLayer } from "./types";
  *
  * Every place here is the world's that rides with the Victory (her middle
  * at the origin) at the minute of the thing placed; the plan's ground
- * takes her run and the air's drift out (`kit.ts`, `withMasses`).
+ * takes her run and the air's drift out (`kit.ts`, `withMassesSteps`).
  *
  * Liberties: the order among her decks, each gun's second within the
  * eighteen it bears, where each shot strikes the stern, how the stern

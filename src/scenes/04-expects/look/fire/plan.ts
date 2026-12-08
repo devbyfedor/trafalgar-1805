@@ -4,7 +4,7 @@ import { type Steps, whole } from "../../slices";
 import { LAST_MINUTE, victoryAt } from "../chrono";
 import { bearingDir } from "../space";
 import { broadsideLayers, broadsideMasses, PASS_EYE } from "./broadside";
-import { clearNear, withMasses } from "./kit";
+import { clearNear, withMassesSteps } from "./kit";
 import { buildSmokePlanSteps, type SmokePlan } from "./smokePlan";
 import { type SplashEvent, splashPlanSteps } from "./splashPlan";
 import type { FireAccess, FireContext, FireShip, ShipLayer } from "./types";
@@ -46,7 +46,7 @@ export function* fireSmokeSteps(): Steps<SmokePlan> {
   yield "smoke: the plan's own";
   const dust = underFireDust();
   yield "smoke: the dust of the splinters";
-  const before = withMasses(own, dust, 9805);
+  const before = yield* withMassesSteps(own, dust, 9805);
   yield "smoke: the dust laid";
   clearNear(
     before,
@@ -60,7 +60,7 @@ export function* fireSmokeSteps(): Steps<SmokePlan> {
   yield "smoke: cleared about the gap";
   const broadside = broadsideMasses();
   yield "smoke: the broadside's masses";
-  SMOKE = withMasses(before, broadside, 9806);
+  SMOKE = yield* withMassesSteps(before, broadside, 9806);
   return SMOKE;
 }
 

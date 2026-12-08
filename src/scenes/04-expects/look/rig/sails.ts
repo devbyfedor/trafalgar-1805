@@ -159,8 +159,8 @@ function drawn(
   }
 }
 
-/** Lays a sail: its cloths, its bands, its seams, reef points and bolt rope. */
-function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
+/** Lays a sail: its cloths, its bands, its seams, reef points and bolt rope (in steps: `slices.ts`). */
+function* lay(r: Rig, sheet: Sheet, d: Dress): Steps<Motion> {
   const rng = r.rng(`sail-${d.seed}`);
   const canvas = r.spec.paint.canvas;
   const m: Motion = { phase: rng() * Math.PI * 2, rate: 0.42 + rng() * 0.2 };
@@ -203,7 +203,7 @@ function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
   const buntAt = new Set<number>();
   for (let k = 0; k < d.buntlines; k++)
     buntAt.add(Math.round(((k + 1) / (d.buntlines + 1)) * d.cloths - 0.5));
-  r.parts.cloth.grid(
+  yield* r.parts.cloth.gridSteps(
     d.cloths,
     vs.length - 1,
     (i, j) => sheet.at(i / d.cloths, vs[j]),
@@ -231,7 +231,9 @@ function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
   for (let c = 1; c < d.cloths; c++) {
     const u = c / d.cloths;
     drawn(r, sheet, (t) => [u, t], along, 0.04, seamOf(r), SEAM_ALPHA, m);
+    if (c % 4 === 0) yield "sails: a sail's seams";
   }
+  yield "sails: a sail's seams";
   // The reef points: a row of short ends hanging under each band.
   const hang = 0.62 / sheet.height;
   for (const b of bands) {
@@ -249,17 +251,20 @@ function lay(r: Rig, sheet: Sheet, d: Dress): Motion {
         m,
       );
     }
+    yield "sails: a band's reef points";
   }
   // The buntlines, on the fore face, from the foot up to the yard.
   for (const c of buntAt) {
     const u = (c + 0.5) / d.cloths;
     drawn(r, sheet, (t) => [u, t], along, 0.04, r.paint.running, 0.45, m, 1);
   }
+  yield "sails: a sail's buntlines";
   // The bolt rope round it.
   const edge = (uv: (t: number) => readonly [number, number], steps: number) =>
     drawn(r, sheet, uv, steps, 0.09, canvas.boltRope, 1, m);
   edge((t) => [t, 0], 4);
   edge((t) => [1, t], along);
+  yield "sails: a sail's bolt rope";
   edge((t) => [t, 1], Math.max(10, Math.ceil(d.cloths / 2)));
   edge((t) => [0, t], along);
   return m;
@@ -401,7 +406,7 @@ function* squareSails(r: Rig): Steps {
         holesIn(r, m.id, y.spec.id, place.sheet);
         tagMizzenSail(r, m, y, place);
       }
-      lay(r, place.sheet, {
+      yield* lay(r, place.sheet, {
         cloths: place.cloths,
         rows: 14,
         reefs: sail.reefBands,
@@ -717,7 +722,7 @@ function* studdingSails(r: Rig): Steps {
           height: Math.max(H[0][1], H[1][1]),
         };
       }
-      lay(r, sheet, {
+      yield* lay(r, sheet, {
         cloths: Math.max(4, Math.round(width / CLOTH)),
         rows: 10,
         reefs: 0,
@@ -973,7 +978,7 @@ function* headsails(r: Rig): Steps {
 
 // ---- The spanker ---------------------------------------------------------------
 
-function spanker(r: Rig): void {
+function* spanker(r: Rig): Steps {
   const sp = r.spec.rig.spanker;
   const place = spankerPlace(r);
   if (!place || !sp.set || !r.state.moment.spanker) return;
@@ -999,7 +1004,7 @@ function spanker(r: Rig): void {
       return 0.014 * depth * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
     },
   };
-  lay(r, sheet, {
+  yield* lay(r, sheet, {
     cloths: Math.max(6, Math.round(sp.boomLength / (CLOTH * 1.15))),
     rows: 10,
     reefs: 0,
@@ -1018,6 +1023,6 @@ export function* buildSails(r: Rig): Steps {
   yield "sails: the studding sails";
   yield* headsails(r);
   yield "sails: the headsails";
-  spanker(r);
+  yield* spanker(r);
   yield "sails: the spanker";
 }

@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { type ReactNode, useEffect } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
+import { keepPlace } from "./keepPlace";
 
 /**
  * Lenis smooth scrolling, driven by the GSAP ticker so the whole page runs on
@@ -15,6 +16,9 @@ import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from "@/lib/media";
  * gsap.matchMedia tears Lenis down and rebuilds it when the window crosses
  * the breakpoint or the motion preference changes, and the effect cleanup
  * makes React StrictMode's double mount leave nothing behind.
+ *
+ * A change of the window's size keeps the reader's place in the story, not
+ * the scroll's pixels (keepPlace.ts).
  */
 
 const SCROLL_KEYS = new Set([
@@ -60,12 +64,14 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
           }
         };
         window.addEventListener("keydown", onKeyDown, { capture: true });
+        const unkeep = keepPlace(lenis);
         window.__lenis = lenis;
 
         return () => {
           // Remove the driver before destroying: raf() on a destroyed
           // instance mid-animation keeps scrolling and re-adds the class.
           gsap.ticker.remove(step);
+          unkeep();
           window.removeEventListener("keydown", onKeyDown, { capture: true });
           ScrollTrigger.removeEventListener("refresh", onRefresh);
           gsap.ticker.lagSmoothing(500, 33);

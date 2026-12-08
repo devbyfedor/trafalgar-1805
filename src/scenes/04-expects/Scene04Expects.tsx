@@ -17,6 +17,7 @@ import {
   JOIN,
 } from "./beats";
 import { type ExpectsCaption, expectsContent, hourText } from "./content";
+import { expectsContext } from "./context";
 import type { ExpectsDirector } from "./director";
 import { ExpectsStills } from "./layers/ExpectsStills";
 import { EXPECTS_STILLS } from "./layers/stills";
@@ -41,7 +42,8 @@ import { endLog, type SliceLog, sliceLog } from "./slices";
  * reader is in scene 3 (`LOAD_AT`), and the stage is made in slices of a
  * few milliseconds in the browser's idle moments (`stage.ts`, `prepare`;
  * `slices.ts`, session 103), so it is ready before the join and no frame
- * of scene 3 is lost to it.
+ * of scene 3 is lost to it. Its WebGL context alone is made as the page
+ * starts (`context.ts`): the one step nothing can slice.
  *
  * Where the painting can't run, the scene is its stills (A3 part 3;
  * `layers/ExpectsStills.tsx`): its stills' mode (`data-mode` "stills" on
@@ -64,8 +66,13 @@ import { endLog, type SliceLog, sliceLog } from "./slices";
  * no room.
  */
 
-/** Scene 3's screen from which this scene's chunk is loaded and its stage made. */
-const LOAD_AT = 10;
+/**
+ * Scene 3's screen from which this scene's chunk is loaded and its stage
+ * made. Session 103: 3, not 10. Made a slice a frame, the stage takes six
+ * seconds with the page at rest and more under a scroll; from screen 10 a
+ * reader at 800 px/s in a window 720 px high had 5.8 s to the join.
+ */
+const LOAD_AT = 3;
 
 /** The chapter marker's scrim, as scene 3's (`03-fleets/Scene03Fleets.tsx`). */
 const CHAPTER_PEAK = 0.65;
@@ -408,6 +415,23 @@ export function Scene04Expects() {
           // The record of the stage's making (`slices.ts`): its slices and
           // its slowest steps, for the checks.
           const made: SliceLog = sliceLog();
+          // This scene's own WebGL context, made now, as the page starts
+          // (`context.ts`). None where there is no WebGL: the scene goes to
+          // its stills by scene 2's word, or as its stage fails to start.
+          {
+            const t0 = performance.now();
+            try {
+              expectsContext(
+                canvas,
+                window.innerWidth,
+                window.innerHeight,
+                window.devicePixelRatio,
+              );
+            } catch {
+              // No context: the stage's renderer will say so.
+            }
+            made.slow.push(["the context", performance.now() - t0]);
+          }
           // The stills' mode (see the head of this file): the stage let go,
           // the crossfade mounted under the scene's own text, which runs on.
           let stills = false;
@@ -440,27 +464,16 @@ export function Scene04Expects() {
               if (disposed || stills) return;
               await idle(400);
               if (disposed || stills) return;
+              // The renderer's start and its first size, timed into the
+              // making's record: on the context made as the page started
+              // they wait for nothing (`context.ts`).
               const t0 = performance.now();
-              canvas.getContext("webgl2", {
-                alpha: true,
-                depth: true,
-                stencil: false,
-                antialias: true,
-                premultipliedAlpha: true,
-                preserveDrawingBuffer: false,
-                powerPreference: "high-performance",
-                failIfMajorPerformanceCaveat: false,
-              });
-              const t1 = performance.now();
-              made.slow.push(["the context", t1 - t0]);
-              await idle(400);
-              const t2 = performance.now();
               const d = new ExpectsDirector(canvas);
               director = d;
-              const t3 = performance.now();
-              made.slow.push(["the renderer", t3 - t2]);
+              const t1 = performance.now();
+              made.slow.push(["the renderer", t1 - t0]);
               size();
-              made.slow.push(["the size", performance.now() - t3]);
+              made.slow.push(["the size", performance.now() - t1]);
               await d.prepare(made);
               endLog(made);
             } catch (err) {

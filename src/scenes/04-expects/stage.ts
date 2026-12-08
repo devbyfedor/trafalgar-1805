@@ -232,6 +232,10 @@ export class ExpectsStage {
     renderer.outputColorSpace = LinearSRGBColorSpace;
     renderer.setClearColor(0x93a4b4, 1);
     renderer.info.autoReset = false;
+    // As the chart's (`Chart.create`): reading each program's logs is three
+    // round trips to the GPU's process a program (one of 28 ms under a
+    // scroll, session 103).
+    renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
     this.renderer = renderer;
     const sun = sunAt(0);
     this.painting = new Painting(
@@ -565,8 +569,12 @@ export class ExpectsStage {
 
   /** The canvas's size, CSS px, and the device's pixel ratio. */
   resize(cssWidth: number, cssHeight: number, dpr: number): void {
-    this.renderer.setPixelRatio(dpr);
-    this.renderer.setSize(cssWidth, cssHeight, false);
+    // In one step, as the chart's (`Chart.applyQuality`): three's
+    // setPixelRatio sets the canvas's size and setSize sets it again, and
+    // each change makes the multisampled buffer anew. The page makes the
+    // canvas at this size to begin with (`context.ts`), so the
+    // first call changes nothing of the buffer.
+    this.renderer.setDrawingBufferSize(cssWidth, cssHeight, dpr);
     this.dpr = dpr;
     this.width = Math.round(cssWidth * dpr);
     this.height = Math.round(cssHeight * dpr);

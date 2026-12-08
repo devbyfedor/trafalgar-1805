@@ -1,4 +1,5 @@
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import type { Steps } from "../../slices";
 import { type Colour, mixColour } from "../builders";
 import { along, type Kit, lerp, type P2, SIDES, type Side, slab } from "./kit";
 
@@ -314,11 +315,19 @@ function galleryShape(k: Kit): Gallery | null {
   };
 }
 
-export function buildStern(k: Kit): void {
+/** In steps (`../../slices.ts`). */
+export function* buildStern(k: Kit): Steps {
   const g = galleryShape(k);
+  yield "stern: the gallery's shape";
   sternFace(k, g);
+  yield "stern: its face";
   rudder(k);
-  if (g) for (const side of SIDES) gallery(k, side, g);
+  yield "stern: the rudder";
+  if (g)
+    for (const side of SIDES) {
+      gallery(k, side, g);
+      yield "stern: a gallery";
+    }
 }
 
 // ---- The stern's face ------------------------------------------------------------

@@ -1,5 +1,6 @@
 import type { MastId } from "@/components/ship/types";
 import { add, lerp3, mul, type V3 } from "@/scenes/03-fleets/look/math";
+import type { Steps } from "../../slices";
 import { channelLevel } from "../hull/kit";
 import { type MastPlace, mastOf, type Rig, v3 } from "./layout";
 import { headsailStay, squarePlace } from "./sails";
@@ -440,9 +441,16 @@ function running(r: Rig): void {
   }
 }
 
-export function buildRigging(r: Rig): void {
-  for (const m of r.masts) shrouds(r, m);
+/** In steps (`../../slices.ts`). */
+export function* buildRigging(r: Rig): Steps {
+  for (const m of r.masts) {
+    shrouds(r, m);
+    yield "rigging: a mast's shrouds";
+  }
   stays(r);
+  yield "rigging: the stays";
   bowspritGear(r);
+  yield "rigging: the bowsprit's gear";
   running(r);
+  yield "rigging: the running rigging";
 }

@@ -6,6 +6,7 @@ import {
   Vector3,
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import { type Steps, whole } from "../../slices";
 import { victoryPlaceAt } from "../chrono";
 import { bearingDir } from "../space";
 import { driftBetween, SMOKE_TOWARD } from "./schedule";
@@ -383,6 +384,24 @@ export function castAt(
   dir: V3,
   far = 80,
 ): { point: V3; normal: V3 } | null {
+  return whole(castAtSteps(ship, from, dir, far));
+}
+
+/** A step of a cast tests this many of a mesh's indices (three triangles' worth a nine). */
+const CAST_CHUNK = 3 * 8192;
+
+/**
+ * `castAt` in steps (`../../slices.ts`; session 103): each mesh's
+ * triangles tested a stretch at a time (the mesh's draw range, which
+ * three's raycast keeps to), in their own order, so the nearest hit found
+ * is the same one.
+ */
+export function* castAtSteps(
+  ship: FireShip,
+  from: V3,
+  dir: V3,
+  far = 80,
+): Steps<{ point: V3; normal: V3 } | null> {
   const root = ship.object;
   root.updateWorldMatrix(true, false);
   ORIGIN.set(from[0], from[1], from[2]).applyMatrix4(root.matrixWorld);
@@ -396,9 +415,24 @@ export function castAt(
     // The lines' mesh is drawn after the surfaces (`ship.ts`): not a surface.
     if (!mesh.isMesh || mesh.renderOrder !== 0) continue;
     mesh.updateWorldMatrix(false, false);
-    HITS.length = 0;
-    mesh.raycast(RAY, HITS);
-    for (const h of HITS) if (!best || h.distance < best.distance) best = h;
+    const g = mesh.geometry;
+    const count = g.index ? g.index.count : g.attributes.position.count;
+    const { start, count: drawn } = g.drawRange;
+    for (let at = 0; at < count; at += CAST_CHUNK) {
+      // The ray laid anew: the steps of another cast may not come between,
+      // but a frame's own work may.
+      RAY.set(ORIGIN, DIR);
+      RAY.near = 0;
+      RAY.far = far;
+      g.setDrawRange(at, CAST_CHUNK);
+      HITS.length = 0;
+      mesh.raycast(RAY, HITS);
+      g.setDrawRange(start, drawn);
+      for (const h of HITS) if (!best || h.distance < best.distance) best = h;
+      yield "fire: a cast";
+      ORIGIN.set(from[0], from[1], from[2]).applyMatrix4(root.matrixWorld);
+      DIR.set(dir[0], dir[1], dir[2]).transformDirection(root.matrixWorld);
+    }
   }
   if (!best) return null;
   INVERSE.copy(root.matrixWorld).invert();

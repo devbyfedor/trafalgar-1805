@@ -12,6 +12,7 @@ import {
   sub,
   type V3,
 } from "@/scenes/03-fleets/look/math";
+import type { Steps } from "../../slices";
 import { type Colour, Kind, mixColour } from "../builders";
 import {
   holePlan,
@@ -386,7 +387,7 @@ export function squarePlace(
   };
 }
 
-function squareSails(r: Rig): void {
+function* squareSails(r: Rig): Steps {
   for (const m of r.masts) {
     for (let i = 0; i < m.yards.length; i++) {
       const place = squarePlace(r, m, i);
@@ -411,6 +412,7 @@ function squareSails(r: Rig): void {
         seed: `${m.id}-${y.spec.id}`,
       });
       untag(r);
+      yield "sails: a square sail";
     }
   }
 }
@@ -577,7 +579,7 @@ function boomMove(hinge: V3, out: V3): { hinge: V3; axis: V3 } {
   return { hinge, axis: norm(cross(out, [0, -1, 0])) };
 }
 
-function studdingSails(r: Rig): void {
+function* studdingSails(r: Rig): Steps {
   const { solid, lines } = r.parts;
   const paint = r.paint;
   const boomsDone = new Set<string>();
@@ -589,6 +591,7 @@ function studdingSails(r: Rig): void {
     const tg = yardOf(m, "topgallant");
     const s = st.side;
     for (const which of st.sails) {
+      yield "sails: a studding sail";
       const dmg = studdingDamage(r, st.mast, which, s);
       let head: [V3, V3] | null = null;
       let foot: [V3, V3] | null = null;
@@ -856,9 +859,10 @@ export function headsailStay(r: Rig, id: HeadsailId): [V3, V3] | null {
   }
 }
 
-function headsails(r: Rig): void {
+function* headsails(r: Rig): Steps {
   const canvas = r.spec.paint.canvas;
   for (const hs of r.spec.rig.headsails) {
+    yield "sails: a headsail";
     const set = r.state.moment.headsails[hs.id] ?? hs.set;
     if (!set) continue;
     const stay = headsailStay(r, hs.id);
@@ -1007,9 +1011,13 @@ function spanker(r: Rig): void {
   });
 }
 
-export function buildSails(r: Rig): void {
-  squareSails(r);
-  studdingSails(r);
-  headsails(r);
+/** In steps (`../../slices.ts`). */
+export function* buildSails(r: Rig): Steps {
+  yield* squareSails(r);
+  yield* studdingSails(r);
+  yield "sails: the studding sails";
+  yield* headsails(r);
+  yield "sails: the headsails";
   spanker(r);
+  yield "sails: the spanker";
 }

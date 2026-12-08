@@ -1,11 +1,12 @@
 import { buildRig as buildLayout } from "@/components/ship/geometry/rig";
 import { HullModel } from "@/scenes/03-fleets/look/form";
 import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
+import type { Steps } from "../../slices";
 import { shipsAt, victoryAt } from "../chrono";
 import { bearingDir } from "../space";
 import { VICTORY_NOON, VICTORY_TYPE } from "../victory";
 import { type Chip, ShipChips } from "./Chips";
-import { castAt, type PlanMass, rngOf, shipPoint, windAxis } from "./kit";
+import { castAtSteps, type PlanMass, rngOf, shipPoint, windAxis } from "./kit";
 import { type LooseRope, LooseRopes } from "./Loose";
 import { AT_VICTORY, fleet } from "./schedule";
 import { MASS } from "./smokePlan";
@@ -195,12 +196,12 @@ function dust(): PlanMass[] {
   });
 }
 
-function splinters(access: FireAccess): Chip[] {
+function* splinters(access: FireAccess): Steps<Chip[]> {
   const her = access.ships.get("victory");
   if (!her) return [];
   const chips: Chip[] = [];
-  bursts().forEach(({ minute, side, x, z, rng }) => {
-    const hit = castAt(her, [x, 14, z], [0, -1, 0], 14);
+  for (const { minute, side, x, z, rng } of bursts()) {
+    const hit = yield* castAtSteps(her, [x, 14, z], [0, -1, 0], 14);
     const at: V3 = hit ? hit.point : [x, 9.5, z];
     const count = 34 + Math.floor(rng() * 14);
     for (let k = 0; k < count; k++) {
@@ -222,7 +223,8 @@ function splinters(access: FireAccess): Chip[] {
         tone: TONES[Math.floor(rng() * TONES.length)],
       });
     }
-  });
+    yield "fire: a burst of splinters";
+  }
   return chips;
 }
 
@@ -316,10 +318,14 @@ export function underFireDust(): PlanMass[] {
   return dust();
 }
 
-/** Her parted ropes and the splinters over her bulwarks, laid in her own space. */
-export function underFireLayers(access: FireAccess): ShipLayer[] {
-  return [
-    new LooseRopes(ropes(), access.painting),
-    new ShipChips(access, "victory", "splinters", splinters(access)),
-  ];
+/** Her parted ropes and the splinters over her bulwarks, laid in her own space; in steps (`../../slices.ts`). */
+export function* underFireLayers(access: FireAccess): Steps<ShipLayer[]> {
+  const parted = ropes();
+  yield "fire: the parted ropes";
+  const loose = new LooseRopes(parted, access.painting);
+  yield "fire: the loose ropes' layer";
+  const chips = yield* splinters(access);
+  const layer = new ShipChips(access, "victory", "splinters", chips);
+  yield "fire: the splinters' layer";
+  return [loose, layer];
 }

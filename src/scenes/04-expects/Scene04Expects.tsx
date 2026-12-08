@@ -20,6 +20,7 @@ import { type ExpectsCaption, expectsContent, hourText } from "./content";
 import type { ExpectsDirector } from "./director";
 import { ExpectsStills } from "./layers/ExpectsStills";
 import { EXPECTS_STILLS } from "./layers/stills";
+import { endLog, type SliceLog, sliceLog } from "./slices";
 
 /**
  * Scene 4, "England expects" (docs/scene-04-brief.md; docs/decisions.md,
@@ -36,9 +37,11 @@ import { EXPECTS_STILLS } from "./layers/stills";
  * own view (`camera.ts`, `chartView`): the chart comes alive. Its scroll is
  * its own (a scrubbed trigger over its wrapper, as scene 2's pin is).
  *
- * The director and all it draws load as a chunk of their own as the reader
- * nears scene 3's end (`LOAD_AT`), and the stage is made a piece at a time
- * (`stage.ts`, `prepare`).
+ * The director and all it draws load as a chunk of their own while the
+ * reader is in scene 3 (`LOAD_AT`), and the stage is made in slices of a
+ * few milliseconds in the browser's idle moments (`stage.ts`, `prepare`;
+ * `slices.ts`, session 103), so it is ready before the join and no frame
+ * of scene 3 is lost to it.
  *
  * Where the painting can't run, the scene is its stills (A3 part 3;
  * `layers/ExpectsStills.tsx`): its stills' mode (`data-mode` "stills" on
@@ -63,13 +66,6 @@ import { EXPECTS_STILLS } from "./layers/stills";
 
 /** Scene 3's screen from which this scene's chunk is loaded and its stage made. */
 const LOAD_AT = 10;
-/**
- * The making's heavy steps wait for the scroll to have rested this many
- * frames (a quarter of a second at 60 a second), except within this many
- * screens of the join.
- */
-const CALM_FRAMES = 15;
-const CALM_NEAR = 3;
 
 /** The chapter marker's scrim, as scene 3's (`03-fleets/Scene03Fleets.tsx`). */
 const CHAPTER_PEAK = 0.65;
@@ -409,29 +405,9 @@ export function Scene04Expects() {
               window.devicePixelRatio,
             );
           };
-          // Each heavy step of the making (the WebGL context, a ship's
-          // build, the shaders' first draw: tasks of some tens of
-          // milliseconds of the main thread, not yet sliced: A4) waits for
-          // the scroll to rest a moment, so none falls into scene 3 while the
-          // reader scrolls it; within CALM_NEAR screens of the join it goes
-          // on regardless, so the stage is made before the reader is there.
-          let still = 0;
-          let lastY = Number.NaN;
-          const calm = () => {
-            const trigger = st();
-            const near =
-              !!trigger &&
-              window.scrollY > trigger.start - CALM_NEAR * window.innerHeight;
-            return near || still >= CALM_FRAMES;
-          };
-          const settled = () =>
-            new Promise<void>((resolve) => {
-              const check = () => {
-                if (disposed || calm()) resolve();
-                else window.setTimeout(check, 100);
-              };
-              check();
-            });
+          // The record of the stage's making (`slices.ts`): its slices and
+          // its slowest steps, for the checks.
+          const made: SliceLog = sliceLog();
           // The stills' mode (see the head of this file): the stage let go,
           // the crossfade mounted under the scene's own text, which runs on.
           let stills = false;
@@ -462,12 +438,15 @@ export function Scene04Expects() {
               await idle(400);
               const { ExpectsDirector } = await import("./director");
               if (disposed || stills) return;
-              await settled();
+              await idle(400);
               if (disposed || stills) return;
+              const t0 = performance.now();
               const d = new ExpectsDirector(canvas);
               director = d;
               size();
-              await d.prepare(settled);
+              made.slow.push(["the renderer", performance.now() - t0]);
+              await d.prepare(made);
+              endLog(made);
             } catch (err) {
               if (!disposed && !stills) {
                 failed = true;
@@ -497,8 +476,6 @@ export function Scene04Expects() {
             if (!trigger) return;
             const y = window.scrollY;
             const vh = window.innerHeight;
-            still = Math.abs(y - lastY) < 0.5 ? still + 1 : 0;
-            lastY = y;
             const near =
               roadHandoff.screens > LOAD_AT || y > trigger.start - 2 * vh;
             if (!loading && !stills && near && roadHandoff.tail > 0)
@@ -532,9 +509,10 @@ export function Scene04Expects() {
             // `ExpectsStage.compilePrograms`), the first textures sent and
             // the far ships' drawings asked for before the reader comes.
             if (!warm) {
-              if (!calm()) return;
               warm = true;
+              const t0 = performance.now();
               d.draw(0, held ?? time);
+              made.slow.push(["the first frame", performance.now() - t0]);
             }
             const [a0, a1] = JOIN.alive;
             const shown = y >= trigger.start - vh && y <= trigger.end + vh;
@@ -592,6 +570,7 @@ export function Scene04Expects() {
               if (director) director.stage.hideShips = on;
             },
             stats: () => director?.stage.stats() ?? null,
+            made: () => made,
             view: (s: number) => director?.viewAt(s) ?? null,
             load: () => {
               if (!loading && !stills) void load();
@@ -789,6 +768,8 @@ declare global {
       /** Draw the frames without the ships (the checks find their silhouettes by difference). */
       hideShips: (on: boolean) => void;
       stats: () => ReturnType<ExpectsDirector["stage"]["stats"]> | null;
+      /** The record of the stage's making in slices (`slices.ts`): when it began and ended, its slices, its slowest steps. */
+      made: () => SliceLog;
       view: (screens: number) => ReturnType<ExpectsDirector["viewAt"]> | null;
       load: () => void;
       /** Each of her signal flags as last drawn: how far up its hoist stands, its part over the rail, whether it is drawn, its box in CSS px (scripts/dev/expects-flags.mjs). */

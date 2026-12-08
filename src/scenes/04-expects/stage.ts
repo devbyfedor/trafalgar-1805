@@ -27,7 +27,7 @@ import type { DrawnReply } from "./look/drawn/protocol";
 import { farRequest } from "./look/far";
 import { BANK_COVERS } from "./look/fire/broadside";
 import {
-  fireShipLayers,
+  fireShipLayersSteps,
   fireShips,
   fireSmoke,
   fireSplashes,
@@ -40,7 +40,7 @@ import { nearStateAt } from "./look/near";
 import { type Depth, NOON, Painting, type ShadowUniforms } from "./look/paint";
 import { NoonSea, type SeaShip } from "./look/sea/NoonSea";
 import { NoonSky } from "./look/sea/NoonSky";
-import { type BuiltShip, buildShip, buildVictory } from "./look/ship";
+import { type BuiltShip, buildShipSteps, buildVictorySteps } from "./look/ship";
 import { bearingDir, shipYaw } from "./look/space";
 import { NEAR_RANGE, type ShadowSlot, shadowSlot } from "./look/stage";
 import { VICTORY_TYPE, victoryStateAt } from "./look/victory";
@@ -55,6 +55,7 @@ import {
   wantsMap,
 } from "./nearSwap";
 import { VictorySignals } from "./signals";
+import { inSlices, type SliceLog, type Steps } from "./slices";
 
 /**
  * Scene 4's stage on the site (A3 part 1; docs/decisions.md, "Scene 4,
@@ -153,15 +154,6 @@ interface FarLaid {
   z: number;
 }
 
-/** Waits for the browser to be idle, or `timeout` ms at most. */
-function idle(timeout = 200): Promise<void> {
-  return new Promise((resolve) => {
-    if (typeof window !== "undefined" && "requestIdleCallback" in window)
-      window.requestIdleCallback(() => resolve(), { timeout });
-    else setTimeout(resolve, 16);
-  });
-}
-
 export class ExpectsStage {
   readonly renderer: WebGLRenderer;
   readonly scene = new Scene();
@@ -244,23 +236,23 @@ export class ExpectsStage {
   }
 
   /**
-   * Makes everything the scene shows, a piece at a time between the
-   * browser's idle moments: the sky and the sea, the Victory, each ship
-   * that comes near her, the fire. Each piece is one task of the main
-   * thread (a ship's build some tens of milliseconds: A4 slices them or
-   * moves them off it; not timed here).
+   * Makes everything the scene shows, in slices of a few milliseconds in
+   * the browser's idle moments (`slices.ts`; session 103, the brief's
+   * `<technology>`): the sky and the sea, the Victory, each ship that
+   * comes near her, the fire, the programs, and what the first frame would
+   * send to the GPU. A reader scrolling scene 3 meanwhile loses no frame to
+   * it. `log` takes the record of the slices (for the checks).
    */
-  async prepare(
-    signal?: AbortSignal,
-    settled?: () => Promise<void>,
-  ): Promise<void> {
-    const step = async () => {
-      await idle();
-      await settled?.();
-      if (signal?.aborted || this.disposed) throw new Error("aborted");
-    };
+  async prepare(signal?: AbortSignal, log?: SliceLog): Promise<void> {
+    await inSlices(this.make(), () => !signal?.aborted && !this.disposed, log);
+    this.ready = true;
+  }
+
+  /** The making, in steps (`prepare`). */
+  private *make(): Steps {
     const painting = this.painting;
     this.sky = new NoonSky(painting);
+    yield "the sky";
     this.sea = new NoonSea(painting);
     // The frame's order (session 98, for its cost; the picture is the same
     // to the sample, each layer opaque and tested by depth): the smoke
@@ -271,11 +263,12 @@ export class ExpectsStage {
     this.sea.object.renderOrder = 15;
     this.sky.behind(16);
     this.scene.add(this.sky.object, this.sea.object);
-    await step();
+    yield "the sea";
     const anisotropy = this.renderer.capabilities.getMaxAnisotropy();
     const her = victoryAt(VICTORY_BUILD_MINUTE);
     const built = victoryStateAt(VICTORY_BUILD_MINUTE, her.heading);
-    this.victory = buildVictory(
+    yield "her state";
+    this.victory = yield* buildVictorySteps(
       painting,
       { ...built, hoists: [], seaBoats: "apart", damage: true },
       anisotropy,
@@ -283,18 +276,21 @@ export class ExpectsStage {
     // Her signals by the minute, in her ship space (A3 part 2).
     this.signals = new VictorySignals(painting, built, anisotropy);
     this.victory.object.add(this.signals.object);
+    yield "her signals";
     // Her sea boats by the minute: in the davits, then towed (A3 part 2).
     this.boats = new VictoryBoats(painting, built);
     this.victory.object.add(this.boats.object);
+    yield "her boats";
     const spec = VICTORY_TYPE.spec;
     this.truck = Math.max(...spec.rig.masts.map((m) => m.truckY));
     this.victory.object.position.set(-spec.hull.waterlineLength / 2, 0, 0);
     this.motion.add(this.victory.object);
-    await step();
 
     // The ships that come within NEAR_RANGE of her at any minute, each
     // built once in her state at the middle of her time near.
-    for (const span of nearSpans()) {
+    const spans = nearSpans();
+    yield "the near spans";
+    for (const span of spans) {
       const { id, from, to } = span;
       const m = (from + to) / 2;
       const at = shipsAt(m).find((s) => s.id === id);
@@ -302,10 +298,17 @@ export class ExpectsStage {
       const state = at ? nearStateAt(at, m) : null;
       if (!at || !look || !state) continue;
       this.built.push(span);
-      const built = buildShip(painting, look.type, state, anisotropy, {
-        detail: "full",
-        atlas: look.side === "allied" ? 512 : 1024,
-      });
+      yield "a near ship's state";
+      const built = yield* buildShipSteps(
+        painting,
+        look.type,
+        state,
+        anisotropy,
+        {
+          detail: "full",
+          atlas: look.side === "allied" ? 512 : 1024,
+        },
+      );
       built.object.position.set(-look.type.spec.hull.waterlineLength / 2, 0, 0);
       const shadow = painting.shadowUniforms();
       Painting.layShadow(built.object, shadow);
@@ -331,7 +334,7 @@ export class ExpectsStage {
         at: null,
         swap: null,
       });
-      await step();
+      yield "a near ship laid";
     }
 
     // The sun's maps: the Victory's (the painting's own uniforms, which the
@@ -362,28 +365,35 @@ export class ExpectsStage {
       }
     }
 
+    yield "the sun's maps";
     // The far ships' drawings, and the fire over everything.
     this.boards = new DrawnBoards(painting);
     this.scene.add(this.boards.object);
+    yield "the boards";
     const sea = this.sea;
     const context = {
       painting,
       heightAt: (x: number, z: number, time: number) =>
         sea.heightAt(x, z, time),
     };
-    this.fire.push(new NoonSplashes(context, fireSplashes()));
-    await step();
-    const smoke = new NoonSmoke(context, fireSmoke());
+    const splashes = fireSplashes();
+    yield "the splashes' plan";
+    this.fire.push(new NoonSplashes(context, splashes));
+    yield "the splashes";
+    const smokePlan = fireSmoke();
+    yield "the smoke's plan";
+    const smoke = new NoonSmoke(context, smokePlan);
     smoke.object.renderOrder = 5;
     this.fire.push(smoke);
     for (const layer of this.fire) this.scene.add(layer.object);
-    await step();
+    yield "the smoke";
     // The layers laid on the ships themselves, each in its ship's own space
     // (`look/fire/plan.ts`): her parted ropes, the splinters over her
     // bulwarks, the Bucentaure's stern breaking.
     this.scene.updateMatrixWorld(true);
+    yield "the world's matrices";
     this.fire.push(
-      ...fireShipLayers(
+      ...(yield* fireShipLayersSteps(
         context,
         fireShips(
           { object: this.victory.object, type: VICTORY_TYPE },
@@ -393,11 +403,10 @@ export class ExpectsStage {
             type: n.type,
           })),
         ),
-      ),
+      )),
     );
-    await step();
-    await this.compilePrograms(step);
-    this.ready = true;
+    yield "the fire on the ships";
+    yield* this.compilePrograms();
   }
 
   /**
@@ -416,7 +425,7 @@ export class ExpectsStage {
    * (`castShadows`), is made with the first frame, drawn unseen
    * (Scene04Expects.tsx).
    */
-  private async compilePrograms(step: () => Promise<void>): Promise<void> {
+  private *compilePrograms(): Steps {
     const renderer = this.renderer;
     const gl = renderer.getContext();
     for (const part of [...this.scene.children]) {
@@ -424,7 +433,7 @@ export class ExpectsStage {
       // Sent now: the stage draws nothing yet, and nothing else would send
       // its context's commands to the GPU's process (the links wait for it).
       gl.flush();
-      await step();
+      yield "~a part's programs";
     }
     const programs = (renderer.info.programs ?? []) as unknown as Linked[];
     // The links, without blocking (at most LINK_WAIT ms: a program still
@@ -435,12 +444,12 @@ export class ExpectsStage {
       performance.now() - t0 < LINK_WAIT
     ) {
       gl.flush();
-      await step();
+      yield "~~the links";
     }
     for (let i = 0; i < programs.length; i++) {
       programs[i].getUniforms();
       programs[i].getAttributes();
-      if (i % 6 === 5) await step();
+      yield "a program read";
     }
   }
 

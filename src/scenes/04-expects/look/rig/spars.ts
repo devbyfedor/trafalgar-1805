@@ -6,6 +6,7 @@ import {
   RAD,
   type V3,
 } from "@/scenes/03-fleets/look/math";
+import type { Steps } from "../../slices";
 import { type Colour, Kind, type MeshBuilder, mixColour } from "../builders";
 import { PieceCode, TOPMAST_PIECE, TOPSAIL_PIECE } from "../damage";
 import { type MastPlace, mastOf, type Rig, v3 } from "./layout";
@@ -465,9 +466,14 @@ function stowedBooms(r: Rig): void {
   }
 }
 
-export function buildSpars(r: Rig): void {
-  for (const m of r.masts) mast(r, m);
+/** In steps (`../../slices.ts`). */
+export function* buildSpars(r: Rig): Steps {
+  for (const m of r.masts) {
+    mast(r, m);
+    yield "spars: a mast";
+  }
   bowsprit(r);
   gaffAndBoom(r);
   stowedBooms(r);
+  yield "spars: the bowsprit, the gaff, the booms";
 }

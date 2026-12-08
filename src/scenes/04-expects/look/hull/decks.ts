@@ -1,4 +1,5 @@
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import type { Steps } from "../../slices";
 import { mixColour } from "../builders";
 import { along, type Kit, lerp, SIDES, type Side } from "./kit";
 import { type Level, levels } from "./sides";
@@ -9,13 +10,24 @@ import { type Level, levels } from "./sides";
  * boats lie on, a few flat-shaded fittings, and the hammocks in their
  * nettings under white cloths along every rail.
  */
-export function buildDecks(k: Kit): void {
+/** In steps (`../../slices.ts`). */
+export function* buildDecks(k: Kit): Steps {
   const lv = levels(k);
-  for (const L of lv) deck(k, L);
+  for (const L of lv) {
+    deck(k, L);
+    yield "decks: a deck";
+  }
   breaks(k, lv);
+  yield "decks: the breaks";
   waist(k);
+  yield "decks: the waist";
   fittings(k);
-  for (const side of SIDES) for (const L of lv) hammocks(k, L, side);
+  yield "decks: the fittings";
+  for (const side of SIDES)
+    for (const L of lv) {
+      hammocks(k, L, side);
+      yield "decks: hammocks";
+    }
 }
 
 /** The deck's level in a stretch, clear of the steps at its ends. */

@@ -1,5 +1,6 @@
 import type { Group } from "three";
 import type { LookType } from "@/scenes/03-fleets/look/types";
+import { type Steps, whole } from "../../slices";
 import { LAST_MINUTE, victoryAt } from "../chrono";
 import { bearingDir } from "../space";
 import { broadsideLayers, broadsideMasses, PASS_EYE } from "./broadside";
@@ -120,8 +121,19 @@ export function fireShipLayers(
   context: FireContext,
   ships: ReadonlyMap<string, FireShip>,
 ): ShipLayer[] {
+  return whole(fireShipLayersSteps(context, ships));
+}
+
+/** `fireShipLayers` in steps (`../../slices.ts`). */
+export function* fireShipLayersSteps(
+  context: FireContext,
+  ships: ReadonlyMap<string, FireShip>,
+): Steps<ShipLayer[]> {
   const access: FireAccess = { ...context, ships };
-  const layers = [...underFireLayers(access), ...broadsideLayers(access)];
+  const under = yield* underFireLayers(access);
+  const broadside = yield* broadsideLayers(access);
+  yield "fire: the broadside's layers";
+  const layers = [...under, ...broadside];
   for (const layer of layers) ships.get(layer.on)?.object.add(layer.object);
   return layers;
 }

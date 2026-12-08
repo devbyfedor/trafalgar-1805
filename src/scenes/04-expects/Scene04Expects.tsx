@@ -540,7 +540,7 @@ export function Scene04Expects() {
             if (!warm) {
               warm = true;
               const t0 = performance.now();
-              d.draw(0, held ?? time);
+              d.warm(held ?? time);
               made.slow.push(["the first frame", performance.now() - t0]);
             }
             const [a0, a1] = JOIN.alive;

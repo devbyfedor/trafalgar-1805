@@ -1,3 +1,4 @@
+import { Vector4 } from "three";
 import { expectsClock } from "./beats";
 import { chartView, ExpectsCamera } from "./camera";
 import { victoryAt } from "./look/chrono";
@@ -29,6 +30,7 @@ export class ExpectsDirector {
   /** The aspect the near ships' changes were found for. */
   private swapsFor = Number.NaN;
   private readonly abort = new AbortController();
+  private readonly scissor = new Vector4();
 
   constructor(canvas: HTMLCanvasElement) {
     this.stage = new ExpectsStage(canvas);
@@ -102,6 +104,29 @@ export class ExpectsDirector {
     );
     this.stage.setView(this.view);
     this.stage.render(time);
+  }
+
+  /**
+   * The frame drawn unseen once the stage is made: the sun's maps made, the
+   * far ships' drawings asked for, everything a frame touches touched once
+   * before the reader comes. Its picture is not wanted (the canvas is clear
+   * until the join), so the canvas's own pass is cut to one pixel: the
+   * maps and the whole frame's painting together were more than the GPU
+   * had left of a frame of scene 3's (session 103: a frame of 33 ms as the
+   * stage became ready, in one run of three to six).
+   */
+  warm(time: number): void {
+    const renderer = this.stage.renderer;
+    const scissor = renderer.getScissor(this.scissor);
+    const test = renderer.getScissorTest();
+    renderer.setScissor(0, 0, 1, 1);
+    renderer.setScissorTest(true);
+    try {
+      this.draw(0, time);
+    } finally {
+      renderer.setScissor(scissor);
+      renderer.setScissorTest(test);
+    }
   }
 
   dispose(): void {

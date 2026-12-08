@@ -1,0 +1,4 @@
+A5's night: scripts/dev/expects-night.mjs --branch=scene4-fixes --only=pass --no-control --sizes=1920x1080@1 --tag=s103-pass-final; from 18:15:26 to 18:20:03, 4 min 37 s; exit 0.
+The branch scene4-fixes at bddb5eadf20881e7d93653cfed038cf7a33c5dff; the chain's log in .claude/night/a5-out-s103-pass-final/night.log.
+
+pass 1920x1080@1: met (4 min 25 s)

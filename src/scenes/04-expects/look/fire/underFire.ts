@@ -1,7 +1,7 @@
 import { buildRig as buildLayout } from "@/components/ship/geometry/rig";
 import { HullModel } from "@/scenes/03-fleets/look/form";
 import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
-import type { Steps } from "../../slices";
+import { type Steps, whole } from "../../slices";
 import { shipsAt, victoryAt } from "../chrono";
 import { bearingDir } from "../space";
 import { VICTORY_NOON, VICTORY_TYPE } from "../victory";
@@ -229,11 +229,11 @@ function* splinters(access: FireAccess): Steps<Chip[]> {
 }
 
 /** The shot seen on the water about her, added to A2's: `rate` strikes a minute at the height of the fire. */
-function strikes(
+function* strikes(
   base: readonly SplashEvent[],
   rate: number,
   seed: number,
-): readonly SplashEvent[] {
+): Steps<readonly SplashEvent[]> {
   const shot = AT_VICTORY[0];
   if (!shot) return base;
   const rng = rngOf(seed);
@@ -242,6 +242,7 @@ function strikes(
   const out: SplashEvent[] = [...base];
   const count = Math.round(rate * (to - from));
   for (let i = 0; i < count; i++) {
+    yield "splashes: a strike under fire";
     const minute = from + ((i + rng()) / count) * (to - from);
     const t = (minute - from) / (to - from);
     // Short of her at first, then over her, a few close alongside throughout.
@@ -310,6 +311,13 @@ function strikes(
 export function underFireStrikes(
   base: readonly SplashEvent[],
 ): readonly SplashEvent[] {
+  return whole(underFireStrikesSteps(base));
+}
+
+/** `underFireStrikes` in steps (`../../slices.ts`). */
+export function underFireStrikesSteps(
+  base: readonly SplashEvent[],
+): Steps<readonly SplashEvent[]> {
   return strikes(base, 14, 4107);
 }
 

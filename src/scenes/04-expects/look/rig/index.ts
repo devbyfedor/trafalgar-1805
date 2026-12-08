@@ -38,7 +38,7 @@ export function* buildRigSteps(
   yield* buildSpars(rig);
   yield* buildSails(rig);
   yield* buildRigging(rig);
-  buildFlags(rig);
+  yield* buildFlags(rig);
   yield "rig: flags";
   if (parts.damage) {
     mizzenTopmast(rig);

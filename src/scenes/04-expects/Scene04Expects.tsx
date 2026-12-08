@@ -441,10 +441,26 @@ export function Scene04Expects() {
               await idle(400);
               if (disposed || stills) return;
               const t0 = performance.now();
+              canvas.getContext("webgl2", {
+                alpha: true,
+                depth: true,
+                stencil: false,
+                antialias: true,
+                premultipliedAlpha: true,
+                preserveDrawingBuffer: false,
+                powerPreference: "high-performance",
+                failIfMajorPerformanceCaveat: false,
+              });
+              const t1 = performance.now();
+              made.slow.push(["the context", t1 - t0]);
+              await idle(400);
+              const t2 = performance.now();
               const d = new ExpectsDirector(canvas);
               director = d;
+              const t3 = performance.now();
+              made.slow.push(["the renderer", t3 - t2]);
               size();
-              made.slow.push(["the renderer", performance.now() - t0]);
+              made.slow.push(["the size", performance.now() - t3]);
               await d.prepare(made);
               endLog(made);
             } catch (err) {

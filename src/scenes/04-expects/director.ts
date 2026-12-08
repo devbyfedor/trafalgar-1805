@@ -1,8 +1,8 @@
 import { expectsClock } from "./beats";
 import { chartView, ExpectsCamera } from "./camera";
 import { victoryAt } from "./look/chrono";
-import { nearSwaps } from "./nearSwap";
-import type { SliceLog } from "./slices";
+import { nearSwaps, nearSwapsSteps } from "./nearSwap";
+import type { SliceLog, Steps } from "./slices";
 import { ExpectsStage, type StageView } from "./stage";
 
 /**
@@ -43,7 +43,15 @@ export class ExpectsDirector {
    * (rejects if disposed first). `log` takes the slices' record.
    */
   prepare(log?: SliceLog): Promise<void> {
-    return this.stage.prepare(this.abort.signal, log);
+    return this.stage.prepare(this.abort.signal, log, () => this.swaps());
+  }
+
+  /** The near ships' changes for the frame's aspect, found in steps as the stage is made (`layNearSwaps` finds them again if the aspect changes). */
+  private *swaps(): Steps {
+    const aspect = this.stage.aspect;
+    const swaps = yield* nearSwapsSteps(this.stage.spans, this.camera, aspect);
+    this.swapsFor = aspect;
+    this.stage.setSwaps(swaps);
   }
 
   get ready(): boolean {

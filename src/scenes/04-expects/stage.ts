@@ -1,14 +1,17 @@
 import {
+  type CanvasTexture,
   type DepthTexture,
   Group,
   LinearSRGBColorSpace,
   Matrix4,
+  Mesh,
   type Object3D,
   PerspectiveCamera,
   Scene,
   type ShaderMaterial,
   Vector3,
   WebGLRenderer,
+  WebGLRenderTarget,
 } from "three";
 import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import type { V3 } from "@/scenes/03-fleets/look/math";
@@ -16,6 +19,7 @@ import type { LookType } from "@/scenes/03-fleets/look/types";
 import { VictoryBoats } from "./boats";
 import {
   END_MINUTE,
+  leeStopsSteps,
   type ShipAt,
   shipsAt,
   sunAt,
@@ -29,8 +33,8 @@ import { BANK_COVERS } from "./look/fire/broadside";
 import {
   fireShipLayersSteps,
   fireShips,
-  fireSmoke,
-  fireSplashes,
+  fireSmokeSteps,
+  fireSplashesSteps,
 } from "./look/fire/plan";
 import { NoonSmoke } from "./look/fire/Smoke";
 import { NoonSplashes } from "./look/fire/Splashes";
@@ -51,7 +55,7 @@ import {
   mayHoldMap,
   type NearSpan,
   type NearSwap,
-  nearSpans,
+  nearSpansSteps,
   wantsMap,
 } from "./nearSwap";
 import { VictorySignals } from "./signals";
@@ -102,6 +106,9 @@ const FAR_TURN = 10;
 const FAR_MINUTE = 1;
 /** A far drawings' set is sent to the GPU this many bytes a frame (`DrawnBoards.advance`; session 101): some 60 MB for beat 2's and 3's long lens, half a second. */
 const FAR_FRAME_BYTES = 2 << 20;
+
+/** The layer of the lens that sees one part at a time as its buffers are sent ahead (`sendAhead`). */
+const SEND_LAYER = 31;
 
 /** How long the stage waits for its programs' links before it is ready, ms (`compilePrograms`). */
 const LINK_WAIT = 20000;
@@ -241,15 +248,27 @@ export class ExpectsStage {
    * `<technology>`): the sky and the sea, the Victory, each ship that
    * comes near her, the fire, the programs, and what the first frame would
    * send to the GPU. A reader scrolling scene 3 meanwhile loses no frame to
-   * it. `log` takes the record of the slices (for the checks).
+   * it. `log` takes the record of the slices (for the checks); `after`
+   * is the director's own steps, run once the ships are made and before
+   * the GPU is given anything (the near ships' changes, `nearSwap.ts`).
    */
-  async prepare(signal?: AbortSignal, log?: SliceLog): Promise<void> {
-    await inSlices(this.make(), () => !signal?.aborted && !this.disposed, log);
+  async prepare(
+    signal?: AbortSignal,
+    log?: SliceLog,
+    after?: () => Steps,
+  ): Promise<void> {
+    await inSlices(
+      this.make(after),
+      () => !signal?.aborted && !this.disposed,
+      log,
+    );
     this.ready = true;
   }
 
   /** The making, in steps (`prepare`). */
-  private *make(): Steps {
+  private *make(after?: () => Steps): Steps {
+    // The chronology's one scan, which its first question would make whole.
+    yield* leeStopsSteps();
     const painting = this.painting;
     this.sky = new NoonSky(painting);
     yield "the sky";
@@ -274,7 +293,8 @@ export class ExpectsStage {
       anisotropy,
     );
     // Her signals by the minute, in her ship space (A3 part 2).
-    this.signals = new VictorySignals(painting, built, anisotropy);
+    this.signals = new VictorySignals();
+    yield* this.signals.lay(painting, built, anisotropy);
     this.victory.object.add(this.signals.object);
     yield "her signals";
     // Her sea boats by the minute: in the davits, then towed (A3 part 2).
@@ -288,7 +308,7 @@ export class ExpectsStage {
 
     // The ships that come within NEAR_RANGE of her at any minute, each
     // built once in her state at the middle of her time near.
-    const spans = nearSpans();
+    const spans = yield* nearSpansSteps();
     yield "the near spans";
     for (const span of spans) {
       const { id, from, to } = span;
@@ -376,11 +396,11 @@ export class ExpectsStage {
       heightAt: (x: number, z: number, time: number) =>
         sea.heightAt(x, z, time),
     };
-    const splashes = fireSplashes();
+    const splashes = yield* fireSplashesSteps();
     yield "the splashes' plan";
     this.fire.push(new NoonSplashes(context, splashes));
     yield "the splashes";
-    const smokePlan = fireSmoke();
+    const smokePlan = yield* fireSmokeSteps();
     yield "the smoke's plan";
     const smoke = new NoonSmoke(context, smokePlan);
     smoke.object.renderOrder = 5;
@@ -406,7 +426,64 @@ export class ExpectsStage {
       )),
     );
     yield "the fire on the ships";
+    if (after) yield* after();
     yield* this.compilePrograms();
+    yield* this.sendAhead();
+  }
+
+  /**
+   * What the first frame would send to the GPU, sent ahead a piece a frame
+   * (session 103), once every program is made: each ship's atlas, and each
+   * part's buffers, by drawing that part alone, wherever it stands and
+   * shown or not, into a target of a few pixels. The first frame then finds
+   * everything in place (it was one task of 50 to 250 ms, the stage's
+   * heaviest, where the reader was).
+   */
+  private *sendAhead(): Steps {
+    const renderer = this.renderer;
+    const leaves: Mesh[] = [];
+    this.scene.traverse((o) => {
+      const m = o as Mesh;
+      if (m.isMesh && m.geometry && m.material) leaves.push(m);
+    });
+    yield "the parts listed";
+    const sent = new Set<CanvasTexture>();
+    for (const leaf of leaves) {
+      const uniforms = (leaf.material as ShaderMaterial).uniforms;
+      if (!uniforms) continue;
+      for (const key in uniforms) {
+        const t = uniforms[key]?.value as CanvasTexture | null | undefined;
+        if (!t?.isCanvasTexture || sent.has(t)) continue;
+        sent.add(t);
+        renderer.initTexture(t);
+        yield "~~an atlas sent";
+      }
+    }
+    const tiny = new WebGLRenderTarget(4, 4);
+    const lens = new PerspectiveCamera(40, 1, 2, 60000);
+    lens.layers.set(SEND_LAYER);
+    const shown: Object3D[] = [];
+    for (const leaf of leaves) {
+      // Seen by this lens alone, wherever it is and whatever hides it.
+      shown.length = 0;
+      for (let p: Object3D | null = leaf; p; p = p.parent)
+        if (!p.visible) {
+          shown.push(p);
+          p.visible = true;
+        }
+      const mask = leaf.layers.mask;
+      const culled = leaf.frustumCulled;
+      leaf.layers.enable(SEND_LAYER);
+      leaf.frustumCulled = false;
+      renderer.setRenderTarget(tiny);
+      renderer.render(this.scene, lens);
+      renderer.setRenderTarget(null);
+      leaf.layers.mask = mask;
+      leaf.frustumCulled = culled;
+      for (const p of shown) p.visible = false;
+      yield "~~a part sent";
+    }
+    tiny.dispose();
   }
 
   /**
@@ -434,6 +511,34 @@ export class ExpectsStage {
       // its context's commands to the GPU's process (the links wait for it).
       gl.flush();
       yield "~a part's programs";
+    }
+    // The sun's maps' pass: one material over every part that casts a
+    // shadow (`castShadows`), so its program for each of them, asked for
+    // as that pass will ask (session 103; it was compiled, and waited for,
+    // within the first frame).
+    const pass = this.depthPass;
+    if (pass && this.slots.length) {
+      for (const slot of this.slots) {
+        renderer.initRenderTarget(slot.target);
+        yield "~~a sun's map's target";
+      }
+      const slot = this.slots[0];
+      const proxy = new Mesh(undefined, pass);
+      const casters: Mesh[] = [];
+      this.scene.traverse((o) => {
+        const m = o as Mesh;
+        if (m.isMesh && m.geometry && m.layers.test(slot.camera.layers))
+          casters.push(m);
+      });
+      for (const m of casters) {
+        proxy.geometry = m.geometry;
+        renderer.setRenderTarget(slot.target);
+        renderer.compile(proxy, slot.camera, this.scene);
+        renderer.setRenderTarget(null);
+        yield "the maps' pass for a part";
+      }
+      gl.flush();
+      yield "~the maps' pass";
     }
     const programs = (renderer.info.programs ?? []) as unknown as Linked[];
     // The links, without blocking (at most LINK_WAIT ms: a program still

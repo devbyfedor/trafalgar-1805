@@ -1,3 +1,4 @@
+import { type Steps, whole } from "../../slices";
 import { type ShipAt, shipsAt, victoryAt } from "../chrono";
 import { FRAMES, type FrameId, frameView } from "../frames";
 import { bearingDir, bearingOf } from "../space";
@@ -612,12 +613,24 @@ let PLAN: SplashEvent[] | null = null;
 
 /** Every splash of the scene's hour about the Victory and the Royal Sovereign, in the order they strike. Made once. */
 export function splashPlan(): readonly SplashEvent[] {
+  return whole(splashPlanSteps());
+}
+
+/** `splashPlan` in steps (`../../slices.ts`): a shot's splashes a step. */
+export function* splashPlanSteps(): Steps<readonly SplashEvent[]> {
   if (PLAN) return PLAN;
   const ships = shipsMemo();
   const all = rangingSplashes(ships);
-  for (const shot of AT_VICTORY) all.push(...broadsideSplashes(shot, ships));
+  yield "splashes: the ranging shots";
+  for (const shot of AT_VICTORY) {
+    all.push(...broadsideSplashes(shot, ships));
+    yield "splashes: a broadside's";
+  }
   for (const shot of SHOTS)
-    if (shot.target === SOVEREIGN) all.push(...sovereignSplashes(shot, ships));
+    if (shot.target === SOVEREIGN) {
+      all.push(...sovereignSplashes(shot, ships));
+      yield "splashes: at the Royal Sovereign";
+    }
   all.sort((a, b) => a.minute - b.minute);
   PLAN = all;
   return all;

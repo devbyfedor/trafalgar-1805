@@ -41,6 +41,8 @@ export interface SliceLog {
   longest: number;
   /** The steps over `SLOW_MS`, the slowest first once ended: [name, ms]. */
   slow: [string, number][];
+  /** The steps that end their slice (the GPU's, "~"): [name, when it ended on the page's clock, ms]. */
+  gpu: [string, number, number][];
 }
 
 /** A step this long is written into the record, ms. */
@@ -55,6 +57,7 @@ export function sliceLog(): SliceLog {
     slices: 0,
     longest: 0,
     slow: [],
+    gpu: [],
   };
 }
 
@@ -125,6 +128,7 @@ export async function inSlices<T>(
       const name = r.value;
       if (name !== undefined && name.charCodeAt(0) === 126) {
         frame = name.charCodeAt(1) === 126;
+        if (log) log.gpu.push([name, t, t - t0]);
         break;
       }
       if (now >= until) break;

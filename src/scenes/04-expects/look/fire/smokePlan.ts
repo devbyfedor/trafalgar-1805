@@ -3,6 +3,7 @@ import type { ShipSpec } from "@/components/ship/types";
 import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import { HullModel } from "@/scenes/03-fleets/look/form";
 import type { LookType } from "@/scenes/03-fleets/look/types";
+import { type Steps, whole } from "../../slices";
 import { type ShipAt, shipsAt, victoryAt, victoryPlaceAt } from "../chrono";
 import { portCentres } from "../hull/sides";
 import { bearingDir, shipYaw } from "../space";
@@ -229,6 +230,11 @@ const END = 75;
 const END_BOX = { aft: -5, fore: 85, port: -95, starboard: 180, edge: 30 };
 
 export function buildSmokePlan(): SmokePlan {
+  return whole(buildSmokePlanSteps());
+}
+
+/** `buildSmokePlan` in steps (`../../slices.ts`): a shot's smoke a step. */
+export function* buildSmokePlanSteps(): Steps<SmokePlan> {
   const rows: number[][] = [];
   const ref = victoryPlaceAt(45, [0, 0]);
   const place: [number, number] = [0, 0];
@@ -279,6 +285,7 @@ export function buildSmokePlan(): SmokePlan {
   };
 
   for (const shot of SHOTS) {
+    yield "smoke: a shot's";
     const ship = placed(shot.ship, shot.minute);
     if (!ship) continue;
     const target =
@@ -650,7 +657,9 @@ export function buildSmokePlan(): SmokePlan {
     }
   }
 
+  yield "smoke: the last shot's";
   rows.sort((p, q) => p[3] - q[3]);
+  yield "smoke: the rows in order";
   const count = rows.length;
   const data = new Float32Array(count * MASS_FLOATS);
   const births = new Float32Array(count);

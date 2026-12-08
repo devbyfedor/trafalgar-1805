@@ -5,10 +5,14 @@ import { LAST_MINUTE, victoryAt } from "../chrono";
 import { bearingDir } from "../space";
 import { broadsideLayers, broadsideMasses, PASS_EYE } from "./broadside";
 import { clearNear, withMasses } from "./kit";
-import { buildSmokePlan, type SmokePlan } from "./smokePlan";
-import { type SplashEvent, splashPlan } from "./splashPlan";
+import { buildSmokePlanSteps, type SmokePlan } from "./smokePlan";
+import { type SplashEvent, splashPlanSteps } from "./splashPlan";
 import type { FireAccess, FireContext, FireShip, ShipLayer } from "./types";
-import { underFireDust, underFireLayers, underFireStrikes } from "./underFire";
+import {
+  underFireDust,
+  underFireLayers,
+  underFireStrikesSteps,
+} from "./underFire";
 
 /**
  * The scene's fire put together (session 98): the schedule's own smoke and
@@ -29,11 +33,21 @@ let SPLASHES: readonly SplashEvent[] | undefined;
 
 /** The smoke's plan: the schedule's, the dust of the splinters, the first broadside. */
 export function fireSmoke(): SmokePlan {
+  return whole(fireSmokeSteps());
+}
+
+/** `fireSmoke` in steps (`../../slices.ts`). */
+export function* fireSmokeSteps(): Steps<SmokePlan> {
   if (SMOKE) return SMOKE;
   // What hangs about the gap at 12.55 clears away as the pass begins: the
   // eye of beat 7 stands within sixty metres of it (`kit.ts`,
   // `clearNear`); the first broadside's own smoke is laid after.
-  const before = withMasses(buildSmokePlan(), underFireDust(), 9805);
+  const own = yield* buildSmokePlanSteps();
+  yield "smoke: the plan's own";
+  const dust = underFireDust();
+  yield "smoke: the dust of the splinters";
+  const before = withMasses(own, dust, 9805);
+  yield "smoke: the dust laid";
   clearNear(
     before,
     LAST_MINUTE,
@@ -43,7 +57,10 @@ export function fireSmoke(): SmokePlan {
     ],
     PASS_CLEAR,
   );
-  SMOKE = withMasses(before, broadsideMasses(), 9806);
+  yield "smoke: cleared about the gap";
+  const broadside = broadsideMasses();
+  yield "smoke: the broadside's masses";
+  SMOKE = withMasses(before, broadside, 9806);
   return SMOKE;
 }
 
@@ -93,10 +110,19 @@ function clearOfEye(
 
 /** The splashes' plan: the schedule's and the shot of the half hour under fire. */
 export function fireSplashes(): readonly SplashEvent[] {
-  SPLASHES ??= clearOfEye(
-    underFireStrikes(clearOfEye(splashPlan(), true)),
-    false,
-  );
+  return whole(fireSplashesSteps());
+}
+
+/** `fireSplashes` in steps (`../../slices.ts`). */
+export function* fireSplashesSteps(): Steps<readonly SplashEvent[]> {
+  if (SPLASHES) return SPLASHES;
+  const own = yield* splashPlanSteps();
+  yield "splashes: the plan's own";
+  const clear = clearOfEye(own, true);
+  yield "splashes: clear of the eye";
+  const all = yield* underFireStrikesSteps(clear);
+  yield "splashes: the strikes under fire";
+  SPLASHES = clearOfEye(all, false);
   return SPLASHES;
 }
 

@@ -299,7 +299,25 @@ export class DrawnBoards {
       const made = gl.createTexture();
       up.texture = made;
       state.bindTexture(gl.TEXTURE_2D, made);
-      gl.texStorage2D(gl.TEXTURE_2D, up.levels, gl.RGBA8, laid.W, laid.H);
+      // Its levels defined one by one and not by texStorage2D: a texture so
+      // made was copied whole into another the first time it was cleared
+      // through a framebuffer (on the owner's GPU, through ANGLE on
+      // Direct3D 11, a texture to be drawn into is made as one, and one
+      // made for its levels alone is made again: some 80 MB more for a set
+      // of the long lens); defined level by level, it is made at that
+      // first clear, as one to be drawn into.
+      for (let level = 0; level < up.levels; level++)
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          level,
+          gl.RGBA8,
+          Math.max(1, laid.W >> level),
+          Math.max(1, laid.H >> level),
+          0,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          null,
+        );
       // As three.js sets a DataTexture's: clamped at its edges, linear.
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);

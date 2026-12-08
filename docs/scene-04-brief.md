@@ -8,7 +8,7 @@ File: `docs/scene-04-brief.md`. Prepared on 1 December 2026 from the owner's dec
 
 Keep this section current. Change only the status line and append to the log. Never rewrite past log entries.
 
-Status: **Stage A — the look approved by owner**
+Status: **Stage A — complete, awaiting owner review**
 
 Allowed values, in order:
 - Stage A — in progress
@@ -48,6 +48,7 @@ Log:
 - 2026-12-08 — session 101 (night; A5): **the hitches of first use found and mended** on `scene4-stage-a` (`decisions.md`, "Scene 4: session 101"): every program compiled while the stage is made; the far drawings' sets of the long lens (some 15 million pixels) sent to the GPU a slice a frame into textures defined level by level (through ANGLE on Direct3D 11 a `texStorage2D` texture was made again and copied whole at its first clear); the night's timing tool waits for Boulogne's painting and scene 4's stage; the draw record hook free outside a measurement. Rough at 1280×720: 0 late frames and 0 long tasks in every way; scene 4's stills the same to the byte. **The night's chain then ran whole (02:40 to 08:34, exit 1, nothing merged):** everything met but `rest` at 23.5 (beat 7's bank, the GPU's p95 11.1 and 11.8 ms at 1280×720 and 1920×1080, the shadow map's frames, as the owner foresaw), `index` at 1920×1080 (one frame of 33.5 ms in a glide) and `scene3` at 3440×1440 (one take by 17 pixels over `main`'s own spread). Status unchanged.
 - 2026-12-08 — session 102 (day): **the owner's new merge rule** (his message of 8 December 2026; written under the merge condition in `<stage_b>` and in `decisions.md`, "Scene 4: session 102"): on a reader's pass at 1280×720 and 1920×1080, 300 and 800 px/s, both ways, 0 late frames and 0 long tasks; the GPU's and the CPU's times recorded, not a threshold; 23.5 passes by it, the shadow map not touched; scene 3's take at 3440×1440, 16.1, noise, accepted. No whole night: the index's late frame looked into, the index's glides and the reader's pass measured alone, the checks, then the merge if they hold.
 - 2026-12-08 — session 102 (day): **not merged.** The night's index frame is not scene 4's making (nine flights in probes, none late; the stage made and idle in each); its cause not found. The index at 1920×1080 met; the reader's pass at 1920×1080 met; at 1280×720 single late frames by day in two runs (2 and 1, each at another place), and the control on `main`'s own build failed its gate twice by day (late frames on `main` itself at the second), so the branch could not be told from the day machine. Types, Biome, 178 unit tests, e2e `road` 26 of 26. Found: a reader scrolling on from scene 3 into scene 4 without stopping meets scene 4's stage made under the scroll (long tasks up to 550 to 730 ms; `backlog.md`). Status unchanged.
+- 2026-12-08 — session 103 (afternoon): **the owner's word** (his message of 8 December 2026; `decisions.md`, "Scene 4: session 103"): the day's late frames at 1280×720 are the laptop's (they were on `main`'s own build by day, and the branch passed clean in all eight ways at night); **`scene4-stage-a` is merged into `main` without another measurement**, by a true merge. Status: "Stage A — complete, awaiting owner review". The stage made under the scroll at the join is mended before publication, in this session, on a new branch `scene4-fixes` from `main`.
 
 ## <context>
 

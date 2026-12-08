@@ -1,0 +1,710 @@
+A5's night: before publication: the contrast where scene 3 is its stills (scripts/dev/contrast.mjs SCENE=fleets, b5-night.mjs's step: NOWEBGL=1 over the whole scene, with the index's leaf open and with a card open; REDUCED=1 the reduced-motion page, with the index and with a card): 0 rows under 4.5:1; on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 1280x720@1.5, nowebgl: exit 0, 2 min 19 s
+0.10  dateline 15.39
+              0.35  chapter 14.57@0.32  dateline 15.39
+              0.60  chapter 14.57  dateline 15.39
+              0.85  chapter 10.73  dateline 14.44
+              1.10  chapter 10.08  dateline 14.27  dawn 14.17@0.50
+              1.35  chapter 10.08  dateline 14.27  dawn 14.17
+              1.60  chapter 10.08  dateline 14.27  dawn 14.17
+              1.85  chapter 10.08  dateline 14.27  dawn 14.17
+              2.10  chapter 10.08  dateline 14.27  dawn 14.17
+              2.35  chapter 10.08  dateline 14.27  dawn 14.17
+              2.60  chapter 10.08  dateline 14.27  dawn 14.17
+              2.85  chapter 10.08  dateline 14.27  dawn 14.17
+              3.10  chapter 9.82  dateline 14.27  dawn 14.17@0.59
+              3.35  chapter 9.05  dateline 14.27
+              3.60  chapter 9.05  dateline 14.27  columns 14.29@0.97
+              3.85  chapter 9.05  dateline 14.27  columns 14.29
+              4.10  chapter 9.05  dateline 14.27  columns 14.29
+              4.35  chapter 9.05  dateline 14.27  columns 14.29
+              4.60  chapter 9.05  dateline 14.27  columns 14.29
+              4.85  chapter 9.05  dateline 14.27  columns 14.29
+              5.10  chapter 9.05  dateline 14.27  columns 14.29
+              5.35  chapter 7.97  dateline 14.16  columns 14.16@0.26
+              5.60  chapter 6.15  dateline 14.04
+              5.85  chapter 6.15  dateline 14.04  wear 13.86@0.50
+              6.10  chapter 6.15  dateline 14.04  wear 13.86
+              6.35  chapter 6.15  dateline 14.04  wear 13.86
+              6.60  chapter 6.15  dateline 14.04  wear 13.86
+              6.85  chapter 6.15  dateline 14.04  wear 13.86
+              7.10  chapter 6.15  dateline 14.04  wear 13.86
+              7.35  chapter 6.15  dateline 14.04  wear 13.86
+              7.60  chapter 6.15  dateline 14.04  wear 13.86@0.26
+              7.85  chapter 6.15  dateline 14.04
+              8.10  chapter 9.34  dateline 13.87
+              8.35  chapter 10.09  dateline 13.87  plan 12.94
+              8.60  chapter 10.09  dateline 13.87  plan 12.94
+              8.85  chapter 10.09  dateline 13.87  plan 12.94
+              9.10  chapter 10.09  dateline 13.87  plan 12.94
+              9.35  chapter 9.36  dateline 13.84  plan 12.93@0.59
+              9.60  chapter 8.11  dateline 13.70  index-word 8.11@0.74
+              9.85  chapter 8.11  dateline 13.70  index-word 8.11
+             10.10  chapter 8.11  dateline 13.70  british 13.43@0.31  index-word 8.11
+             10.35  chapter 8.11  dateline 13.70  british 13.43  index-word 8.11
+             10.60  chapter 8.11  dateline 13.70  british 13.43  index-word 8.11
+             10.85  chapter 8.11  dateline 13.70  british 13.43  index-word 8.11
+             11.10  chapter 8.11  dateline 13.70  british 13.43  index-word 8.11
+             11.35  chapter 8.11  dateline 13.70  british 13.43  index-word 8.11
+             11.60  chapter 8.11  dateline 13.70  british 13.43@0.97  index-word 8.11
+             11.85  chapter 8.11  dateline 13.70  index-word 8.11
+             12.10  chapter 8.00  dateline 14.11  index-word 6.62
+             12.35  chapter 7.94  dateline 14.15  victory 13.80@0.92  index-word 6.19
+             12.60  chapter 7.94  dateline 14.15  victory 13.80  index-word 6.19
+             12.85  chapter 7.94  dateline 14.15  victory 13.80  index-word 6.19
+             13.10  chapter 7.94  dateline 14.15  victory 13.80@0.38  index-word 6.19
+             13.35  chapter 8.06  dateline 13.85  index-word 7.24
+             13.60  chapter 8.10  dateline 13.56  allied 13.27@0.50  index-word 8.10
+             13.85  chapter 8.10  dateline 13.56  allied 13.27  index-word 8.10
+             14.10  chapter 8.10  dateline 13.56  allied 13.27  index-word 8.10
+             14.35  chapter 8.10  dateline 13.56  allied 13.27  index-word 8.10
+             14.60  chapter 8.10  dateline 13.56  allied 13.27@0.87  index-word 8.10
+             14.85  chapter 8.10  dateline 13.56  index-word 8.10
+             15.10  chapter 6.96  dateline 13.81  index-word 6.97
+             15.35  chapter 6.19  dateline 13.79  index-word 6.20
+             15.60  chapter 6.19  dateline 13.79  trinidad 14.11  index-word 6.20
+             15.85  chapter 6.19  dateline 13.79  trinidad 14.11  index-word 6.20
+             16.10  chapter 6.19  dateline 13.79  trinidad 14.11@0.71  index-word 6.20
+             16.35  chapter 6.63  dateline 13.82
+             16.60  chapter 7.71  dateline 13.70
+             16.85  chapter 7.71  dateline 13.70  approach 13.55@0.97
+             17.10  chapter 7.71  dateline 13.70  approach 13.55
+             17.35  chapter 7.71  dateline 13.70  approach 13.55
+             17.60  chapter 7.71  dateline 13.70@0.71  approach 13.55@0.71
+             17.85  chapter 7.71
+worst per element (nowebgl, 1280x720 at 1.5):
+  chapter                      6.15 at 5.60 "III. The fleets and the plan"
+  index-word                   6.19 at 12.35 "Index of the ships"
+  plan                         12.93 at 9.35 (opacity 0.59) "Nelson's plan, given to his captains twelve days"
+  allied                       13.27 at 13.60 (opacity 0.50) "The combined fleet waits, almost without way: th"
+  british                      13.43 at 10.10 (opacity 0.31) "Eleven o'clock. The British come down at two or "
+  approach                     13.55 at 16.85 (opacity 0.97) "The columns come on. By twenty to twelve they ar"
+  dateline                     13.56 at 13.60 "21 October 1805, 11.00 a.m."
+  victory                      13.80 at 12.35 (opacity 0.92) "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  wear                         13.86 at 5.85 (opacity 0.50) "At eight Villeneuve signals the combined fleet t"
+  trinidad                     14.11 at 15.60 "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  columns                      14.16 at 5.35 (opacity 0.26) "Ship by ship the British have borne up for the e"
+  dawn                         14.17 at 1.10 (opacity 0.50) "First light, 21 October. Twenty-seven British sh"
+below 4.5:1: 0 of 222
+
+--- 1280x720@1.5, nowebgl-index: exit 0, 0 min 9 s
+10.80  chapter 8.11  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+             14.20  chapter 8.10  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+worst per element (nowebgl, 1280x720 at 1.5):
+  chapter                      8.10 at 14.20 "III. The fleets and the plan"
+  index:title                  11.91 at 10.80 "The ships of the line"
+  index:fleet                  11.91 at 10.80 "The British fleet"
+  index:column                 11.91 at 10.80 "Nelson's weather column"
+  index:ship                   11.91 at 10.80 "Victory100"
+  index:close                  11.91 at 10.80 "Close"
+below 4.5:1: 0 of 136
+
+--- 1280x720@1.5, nowebgl-card: exit 0, 0 min 10 s
+11.00  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+             15.80  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element (nowebgl, 1280x720 at 1.5):
+  card:name                    11.91 at 11.00 "Victory"
+  card:rate                    11.91 at 11.00 "British first rate, 100 guns"
+  card:lines                   11.91 at 11.00 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  card:battle                  11.91 at 11.00 "The battle. She led the weather column into the "
+  card:storm                   11.91 at 11.00 "The storm. Towed through the gale, she anchored "
+  card:after                   11.91 at 11.00 "Afterwards. She carried Nelson's body home in De"
+  card:doubt                   11.91 at 11.00 "In doubt. Rated at 100 guns; James counts 102 mo"
+  card:close                   11.91 at 11.00 "Close"
+below 4.5:1: 0 of 16
+
+--- 1280x720@1.5, reduced: exit 0, 0 min 16 s
+dawn:still  (no text shows)
+      dawn:caption  dawn 13.08
+     columns:still  (no text shows)
+   columns:caption  columns 13.08
+        wear:still  (no text shows)
+      wear:caption  wear 13.08
+        plan:still  (no text shows)
+      plan:caption  plan 13.08
+     british:still  stills-index-word 8.11
+   british:caption  british 13.08
+     victory:still  stills-index-word 6.19
+   victory:caption  victory 13.08
+      allied:still  stills-index-word 8.10
+    allied:caption  allied 13.08
+    trinidad:still  stills-index-word 6.20
+  trinidad:caption  trinidad 13.08
+    approach:still  (no text shows)
+  approach:caption  approach 13.08
+worst per element (reduced, 1280x720 at 1.5):
+  stills-index-word            6.19 at victory:still "Index of the ships"
+  dawn                         13.08 at dawn:caption "First light, 21 October. Twenty-seven British sh"
+  columns                      13.08 at columns:caption "Ship by ship the British have borne up for the e"
+  wear                         13.08 at wear:caption "At eight Villeneuve signals the combined fleet t"
+  plan                         13.08 at plan:caption "Nelson's plan, given to his captains twelve days"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  victory                      13.08 at victory:caption "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  approach                     13.08 at approach:caption "The columns come on. By twenty to twelve they ar"
+below 4.5:1: 0 of 13
+
+--- 1280x720@1.5, reduced-index: exit 0, 0 min 8 s
+british:still  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+   british:caption  british 13.08
+      allied:still  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+    allied:caption  allied 13.08
+worst per element (reduced, 1280x720 at 1.5):
+  index:title                  11.91 at british:still "The ships of the line"
+  index:fleet                  11.91 at british:still "The British fleet"
+  index:column                 11.91 at british:still "Nelson's weather column"
+  index:ship                   11.91 at british:still "Victory100"
+  index:close                  11.91 at british:still "Close"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+below 4.5:1: 0 of 136
+
+--- 1280x720@1.5, reduced-card: exit 0, 0 min 5 s
+trinidad:still  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+  trinidad:caption  trinidad 13.08
+worst per element (reduced, 1280x720 at 1.5):
+  card:name                    11.91 at trinidad:still "Santísima Trinidad"
+  card:rate                    11.91 at trinidad:still "Spanish four-decker, 136 guns"
+  card:lines                   11.91 at trinidad:still "Brigadier Francisco Javier de UriarteFlagship of"
+  card:battle                  11.91 at trinidad:still "The battle. She closed up on the Bucentaure and "
+  card:storm                   11.91 at trinidad:still "The storm. Sinking in tow of the Prince, she was"
+  card:doubt                   11.91 at trinidad:still "In doubt. The Spanish rated her at 136 guns; Col"
+  card:close                   11.91 at trinidad:still "Close"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+below 4.5:1: 0 of 8
+
+--- 1920x1080@1, nowebgl: exit 0, 2 min 18 s
+0.10  dateline 15.39
+              0.35  chapter 14.57@0.32  dateline 15.39
+              0.60  chapter 14.57  dateline 15.39
+              0.85  chapter 10.73  dateline 14.44
+              1.10  chapter 10.08  dateline 14.27  dawn 14.17@0.50
+              1.35  chapter 10.08  dateline 14.27  dawn 14.17
+              1.60  chapter 10.08  dateline 14.27  dawn 14.17
+              1.85  chapter 10.08  dateline 14.27  dawn 14.17
+              2.10  chapter 10.08  dateline 14.27  dawn 14.17
+              2.35  chapter 10.08  dateline 14.27  dawn 14.17
+              2.60  chapter 10.08  dateline 14.27  dawn 14.17
+              2.85  chapter 10.08  dateline 14.27  dawn 14.17
+              3.10  chapter 9.82  dateline 14.27  dawn 14.16@0.59
+              3.35  chapter 9.05  dateline 14.27
+              3.60  chapter 9.05  dateline 14.27  columns 14.29@0.97
+              3.85  chapter 9.05  dateline 14.27  columns 14.29
+              4.10  chapter 9.05  dateline 14.27  columns 14.29
+              4.35  chapter 9.05  dateline 14.27  columns 14.29
+              4.60  chapter 9.05  dateline 14.27  columns 14.29
+              4.85  chapter 9.05  dateline 14.27  columns 14.29
+              5.10  chapter 9.05  dateline 14.27  columns 14.29
+              5.35  chapter 7.97  dateline 14.17  columns 14.16@0.26
+              5.60  chapter 6.15  dateline 14.14
+              5.85  chapter 6.15  dateline 14.14  wear 13.85@0.50
+              6.10  chapter 6.15  dateline 14.14  wear 13.85
+              6.35  chapter 6.15  dateline 14.14  wear 13.85
+              6.60  chapter 6.15  dateline 14.14  wear 13.85
+              6.85  chapter 6.15  dateline 14.14  wear 13.85
+              7.10  chapter 6.15  dateline 14.14  wear 13.85
+              7.35  chapter 6.15  dateline 14.15  wear 13.85
+              7.60  chapter 6.15  dateline 14.15  wear 13.85@0.26
+              7.85  chapter 6.15  dateline 14.15
+              8.10  chapter 9.34  dateline 13.89
+              8.35  chapter 10.09  dateline 13.87  plan 12.93
+              8.60  chapter 10.09  dateline 13.87  plan 12.93
+              8.85  chapter 10.09  dateline 13.87  plan 12.93
+              9.10  chapter 10.09  dateline 13.87  plan 12.93
+              9.35  chapter 9.36  dateline 13.85  plan 12.91@0.59
+              9.60  chapter 8.11  dateline 13.72  index-word 8.11@0.74
+              9.85  chapter 8.11  dateline 13.72  index-word 8.11
+             10.10  chapter 8.11  dateline 13.72  british 13.43@0.31  index-word 8.11
+             10.35  chapter 8.11  dateline 13.72  british 13.43  index-word 8.11
+             10.60  chapter 8.11  dateline 13.72  british 13.43  index-word 8.11
+             10.85  chapter 8.11  dateline 13.72  british 13.43  index-word 8.11
+             11.10  chapter 8.11  dateline 13.72  british 13.43  index-word 8.11
+             11.35  chapter 8.11  dateline 13.72  british 13.43  index-word 8.11
+             11.60  chapter 8.11  dateline 13.72  british 13.43@0.97  index-word 8.11
+             11.85  chapter 8.11  dateline 13.72  index-word 8.11
+             12.10  chapter 8.00  dateline 14.11  index-word 6.62
+             12.35  chapter 7.92  dateline 14.15  victory 13.80@0.92  index-word 6.19
+             12.60  chapter 7.92  dateline 14.15  victory 13.80  index-word 6.19
+             12.85  chapter 7.92  dateline 14.15  victory 13.80  index-word 6.19
+             13.10  chapter 7.92  dateline 14.15  victory 13.80@0.38  index-word 6.19
+             13.35  chapter 8.06  dateline 13.85  index-word 7.22
+             13.60  chapter 8.10  dateline 13.56  allied 13.27@0.50  index-word 8.10
+             13.85  chapter 8.10  dateline 13.56  allied 13.27  index-word 8.10
+             14.10  chapter 8.10  dateline 13.56  allied 13.27  index-word 8.10
+             14.35  chapter 8.10  dateline 13.56  allied 13.27  index-word 8.10
+             14.60  chapter 8.10  dateline 13.56  allied 13.27@0.87  index-word 8.10
+             14.85  chapter 8.10  dateline 13.56  index-word 8.10
+             15.10  chapter 6.96  dateline 13.84  index-word 6.97
+             15.35  chapter 6.19  dateline 13.90  index-word 6.19
+             15.60  chapter 6.19  dateline 13.90  trinidad 14.11  index-word 6.19
+             15.85  chapter 6.19  dateline 13.90  trinidad 14.11  index-word 6.19
+             16.10  chapter 6.19  dateline 13.90  trinidad 14.11@0.71  index-word 6.19
+             16.35  chapter 6.63  dateline 13.93
+             16.60  chapter 7.71  dateline 13.72
+             16.85  chapter 7.71  dateline 13.72  approach 13.55@0.97
+             17.10  chapter 7.71  dateline 13.72  approach 13.55
+             17.35  chapter 7.71  dateline 13.72  approach 13.55
+             17.60  chapter 7.71  dateline 13.72@0.71  approach 13.55@0.71
+             17.85  chapter 7.71
+worst per element (nowebgl, 1920x1080 at 1):
+  chapter                      6.15 at 5.60 "III. The fleets and the plan"
+  index-word                   6.19 at 12.35 "Index of the ships"
+  plan                         12.91 at 9.35 (opacity 0.59) "Nelson's plan, given to his captains twelve days"
+  allied                       13.27 at 13.60 (opacity 0.50) "The combined fleet waits, almost without way: th"
+  british                      13.43 at 10.10 (opacity 0.31) "Eleven o'clock. The British come down at two or "
+  approach                     13.55 at 16.85 (opacity 0.97) "The columns come on. By twenty to twelve they ar"
+  dateline                     13.56 at 13.60 "21 October 1805, 11.00 a.m."
+  victory                      13.80 at 12.35 (opacity 0.92) "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  wear                         13.85 at 5.85 (opacity 0.50) "At eight Villeneuve signals the combined fleet t"
+  trinidad                     14.11 at 15.60 "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  dawn                         14.16 at 3.10 (opacity 0.59) "First light, 21 October. Twenty-seven British sh"
+  columns                      14.16 at 5.35 (opacity 0.26) "Ship by ship the British have borne up for the e"
+below 4.5:1: 0 of 222
+
+--- 1920x1080@1, nowebgl-index: exit 0, 0 min 9 s
+10.80  chapter 8.11  dateline 13.72  british 13.43  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+             14.20  chapter 8.10  dateline 13.56  allied 13.27  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+worst per element (nowebgl, 1920x1080 at 1):
+  chapter                      8.10 at 14.20 "III. The fleets and the plan"
+  index:title                  11.91 at 10.80 "The ships of the line"
+  index:fleet                  11.91 at 10.80 "The British fleet"
+  index:column                 11.91 at 10.80 "Nelson's weather column"
+  index:ship                   11.91 at 10.80 "Victory100"
+  index:close                  11.91 at 10.80 "Close"
+  allied                       13.27 at 14.20 "The combined fleet waits, almost without way: th"
+  british                      13.43 at 10.80 "Eleven o'clock. The British come down at two or "
+  dateline                     13.56 at 14.20 "21 October 1805, 11.00 a.m."
+below 4.5:1: 0 of 140
+
+--- 1920x1080@1, nowebgl-card: exit 0, 0 min 10 s
+11.00  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+             15.80  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element (nowebgl, 1920x1080 at 1):
+  card:name                    11.91 at 11.00 "Victory"
+  card:rate                    11.91 at 11.00 "British first rate, 100 guns"
+  card:lines                   11.91 at 11.00 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  card:battle                  11.91 at 11.00 "The battle. She led the weather column into the "
+  card:storm                   11.91 at 11.00 "The storm. Towed through the gale, she anchored "
+  card:after                   11.91 at 11.00 "Afterwards. She carried Nelson's body home in De"
+  card:doubt                   11.91 at 11.00 "In doubt. Rated at 100 guns; James counts 102 mo"
+  card:close                   11.91 at 11.00 "Close"
+below 4.5:1: 0 of 16
+
+--- 1920x1080@1, reduced: exit 0, 0 min 15 s
+dawn:still  (no text shows)
+      dawn:caption  dawn 13.08
+     columns:still  (no text shows)
+   columns:caption  columns 13.08
+        wear:still  (no text shows)
+      wear:caption  wear 13.08
+        plan:still  (no text shows)
+      plan:caption  plan 13.08
+     british:still  stills-index-word 8.11
+   british:caption  british 13.08
+     victory:still  stills-index-word 6.19
+   victory:caption  victory 13.08
+      allied:still  stills-index-word 8.10
+    allied:caption  allied 13.08
+    trinidad:still  stills-index-word 6.19
+  trinidad:caption  trinidad 13.08
+    approach:still  (no text shows)
+  approach:caption  approach 13.08
+worst per element (reduced, 1920x1080 at 1):
+  stills-index-word            6.19 at victory:still "Index of the ships"
+  dawn                         13.08 at dawn:caption "First light, 21 October. Twenty-seven British sh"
+  columns                      13.08 at columns:caption "Ship by ship the British have borne up for the e"
+  wear                         13.08 at wear:caption "At eight Villeneuve signals the combined fleet t"
+  plan                         13.08 at plan:caption "Nelson's plan, given to his captains twelve days"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  victory                      13.08 at victory:caption "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  approach                     13.08 at approach:caption "The columns come on. By twenty to twelve they ar"
+below 4.5:1: 0 of 13
+
+--- 1920x1080@1, reduced-index: exit 0, 0 min 8 s
+british:still  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+   british:caption  british 13.08
+      allied:still  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+    allied:caption  allied 13.08
+worst per element (reduced, 1920x1080 at 1):
+  index:title                  11.91 at british:still "The ships of the line"
+  index:fleet                  11.91 at british:still "The British fleet"
+  index:column                 11.91 at british:still "Nelson's weather column"
+  index:ship                   11.91 at british:still "Victory100"
+  index:close                  11.91 at british:still "Close"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+below 4.5:1: 0 of 136
+
+--- 1920x1080@1, reduced-card: exit 0, 0 min 5 s
+trinidad:still  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+  trinidad:caption  trinidad 13.08
+worst per element (reduced, 1920x1080 at 1):
+  card:name                    11.91 at trinidad:still "Santísima Trinidad"
+  card:rate                    11.91 at trinidad:still "Spanish four-decker, 136 guns"
+  card:lines                   11.91 at trinidad:still "Brigadier Francisco Javier de UriarteFlagship of"
+  card:battle                  11.91 at trinidad:still "The battle. She closed up on the Bucentaure and "
+  card:storm                   11.91 at trinidad:still "The storm. Sinking in tow of the Prince, she was"
+  card:doubt                   11.91 at trinidad:still "In doubt. The Spanish rated her at 136 guns; Col"
+  card:close                   11.91 at trinidad:still "Close"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+below 4.5:1: 0 of 8
+
+--- 2560x1440@1, nowebgl: exit 0, 2 min 29 s
+0.10  dateline 15.51
+              0.35  chapter 14.57@0.32  dateline 15.51
+              0.60  chapter 14.57  dateline 15.51
+              0.85  chapter 10.85  dateline 14.71
+              1.10  chapter 10.10  dateline 14.57  dawn 14.72@0.50
+              1.35  chapter 10.10  dateline 14.57  dawn 14.72
+              1.60  chapter 10.10  dateline 14.57  dawn 14.72
+              1.85  chapter 10.10  dateline 14.57  dawn 14.72
+              2.10  chapter 10.10  dateline 14.57  dawn 14.72
+              2.35  chapter 10.10  dateline 14.57  dawn 14.72
+              2.60  chapter 10.10  dateline 14.57  dawn 14.72
+              2.85  chapter 10.10  dateline 14.57  dawn 14.72
+              3.10  chapter 9.93  dateline 14.58  dawn 14.71@0.59
+              3.35  chapter 9.06  dateline 14.57
+              3.60  chapter 9.06  dateline 14.57  columns 14.72@0.97
+              3.85  chapter 9.06  dateline 14.57  columns 14.72
+              4.10  chapter 9.06  dateline 14.57  columns 14.72
+              4.35  chapter 9.06  dateline 14.57  columns 14.72
+              4.60  chapter 9.06  dateline 14.57  columns 14.72
+              4.85  chapter 9.06  dateline 14.57  columns 14.72
+              5.10  chapter 9.06  dateline 14.57  columns 14.72
+              5.35  chapter 7.97  dateline 14.46  columns 14.60@0.26
+              5.60  chapter 6.17  dateline 14.43
+              5.85  chapter 6.17  dateline 14.43  wear 14.44@0.50
+              6.10  chapter 6.17  dateline 14.43  wear 14.44
+              6.35  chapter 6.17  dateline 14.43  wear 14.44
+              6.60  chapter 6.17  dateline 14.43  wear 14.44
+              6.85  chapter 6.17  dateline 14.43  wear 14.44
+              7.10  chapter 6.17  dateline 14.43  wear 14.44
+              7.35  chapter 6.17  dateline 14.43  wear 14.44
+              7.60  chapter 6.17  dateline 14.43  wear 14.44@0.26
+              7.85  chapter 6.17  dateline 14.43
+              8.10  chapter 9.34  dateline 14.27
+              8.35  chapter 10.09  dateline 14.16  plan 12.85
+              8.60  chapter 10.09  dateline 14.16  plan 12.85
+              8.85  chapter 10.09  dateline 14.16  plan 12.85
+              9.10  chapter 10.09  dateline 14.16  plan 12.85
+              9.35  chapter 9.36  dateline 14.15  plan 12.91@0.59
+              9.60  chapter 8.11  dateline 14.04  index-word 8.11@0.74
+              9.85  chapter 8.11  dateline 14.04  index-word 8.11
+             10.10  chapter 8.11  dateline 14.04  british 14.27@0.31  index-word 8.11
+             10.35  chapter 8.11  dateline 14.04  british 14.27  index-word 8.11
+             10.60  chapter 8.11  dateline 14.04  british 14.27  index-word 8.11
+             10.85  chapter 8.11  dateline 14.04  british 14.27  index-word 8.11
+             11.10  chapter 8.11  dateline 14.04  british 14.27  index-word 8.11
+             11.35  chapter 8.11  dateline 14.04  british 14.27  index-word 8.11
+             11.60  chapter 8.11  dateline 14.04  british 14.27@0.97  index-word 8.11
+             11.85  chapter 8.11  dateline 14.04  index-word 8.11
+             12.10  chapter 8.00  dateline 14.25  index-word 6.71
+             12.35  chapter 7.86  dateline 14.26  victory 14.27@0.92  index-word 6.26
+             12.60  chapter 7.86  dateline 14.26  victory 14.27  index-word 6.26
+             12.85  chapter 7.86  dateline 14.26  victory 14.27  index-word 6.26
+             13.10  chapter 7.86  dateline 14.26  victory 14.27@0.38  index-word 6.26
+             13.35  chapter 8.06  dateline 14.14  index-word 7.24
+             13.60  chapter 8.11  dateline 13.99  allied 14.12@0.50  index-word 8.11
+             13.85  chapter 8.11  dateline 13.99  allied 14.12  index-word 8.11
+             14.10  chapter 8.11  dateline 13.99  allied 14.12  index-word 8.11
+             14.35  chapter 8.11  dateline 13.99  allied 14.12  index-word 8.11
+             14.60  chapter 8.11  dateline 13.99  allied 14.12@0.87  index-word 8.11
+             14.85  chapter 8.11  dateline 13.99  index-word 8.11
+             15.10  chapter 6.96  dateline 14.15  index-word 6.97
+             15.35  chapter 6.21  dateline 14.22  index-word 6.22
+             15.60  chapter 6.21  dateline 14.22  trinidad 14.40  index-word 6.22
+             15.85  chapter 6.21  dateline 14.22  trinidad 14.40  index-word 6.22
+             16.10  chapter 6.21  dateline 14.22  trinidad 14.40@0.71  index-word 6.22
+             16.35  chapter 6.65  dateline 14.24
+             16.60  chapter 7.71  dateline 14.01
+             16.85  chapter 7.71  dateline 14.01  approach 14.16@0.97
+             17.10  chapter 7.71  dateline 14.01  approach 14.16
+             17.35  chapter 7.71  dateline 14.01  approach 14.16
+             17.60  chapter 7.71  dateline 14.01@0.71  approach 14.16@0.71
+             17.85  chapter 7.71
+worst per element (nowebgl, 2560x1440 at 1):
+  chapter                      6.17 at 5.60 "III. The fleets and the plan"
+  index-word                   6.22 at 15.35 "Index of the ships"
+  plan                         12.85 at 8.35 "Nelson's plan, given to his captains twelve days"
+  dateline                     13.99 at 13.60 "21 October 1805, 11.00 a.m."
+  allied                       14.12 at 13.60 (opacity 0.50) "The combined fleet waits, almost without way: th"
+  approach                     14.16 at 16.85 (opacity 0.97) "The columns come on. By twenty to twelve they ar"
+  british                      14.27 at 10.10 (opacity 0.31) "Eleven o'clock. The British come down at two or "
+  victory                      14.27 at 12.35 (opacity 0.92) "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  trinidad                     14.40 at 15.60 "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  wear                         14.44 at 5.85 (opacity 0.50) "At eight Villeneuve signals the combined fleet t"
+  columns                      14.60 at 5.35 (opacity 0.26) "Ship by ship the British have borne up for the e"
+  dawn                         14.71 at 3.10 (opacity 0.59) "First light, 21 October. Twenty-seven British sh"
+below 4.5:1: 0 of 222
+
+--- 2560x1440@1, nowebgl-index: exit 0, 0 min 9 s
+10.80  chapter 8.11  dateline 14.04  british 14.27  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+             14.20  chapter 8.11  dateline 13.99  allied 14.12  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+worst per element (nowebgl, 2560x1440 at 1):
+  chapter                      8.11 at 10.80 "III. The fleets and the plan"
+  index:title                  11.91 at 10.80 "The ships of the line"
+  index:fleet                  11.91 at 10.80 "The British fleet"
+  index:column                 11.91 at 10.80 "Nelson's weather column"
+  index:ship                   11.91 at 10.80 "Victory100"
+  index:close                  11.91 at 10.80 "Close"
+  dateline                     13.99 at 14.20 "21 October 1805, 11.00 a.m."
+  allied                       14.12 at 14.20 "The combined fleet waits, almost without way: th"
+  british                      14.27 at 10.80 "Eleven o'clock. The British come down at two or "
+below 4.5:1: 0 of 140
+
+--- 2560x1440@1, nowebgl-card: exit 0, 0 min 11 s
+11.00  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+             15.80  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element (nowebgl, 2560x1440 at 1):
+  card:name                    11.91 at 11.00 "Victory"
+  card:rate                    11.91 at 11.00 "British first rate, 100 guns"
+  card:lines                   11.91 at 11.00 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  card:battle                  11.91 at 11.00 "The battle. She led the weather column into the "
+  card:storm                   11.91 at 11.00 "The storm. Towed through the gale, she anchored "
+  card:after                   11.91 at 11.00 "Afterwards. She carried Nelson's body home in De"
+  card:doubt                   11.91 at 11.00 "In doubt. Rated at 100 guns; James counts 102 mo"
+  card:close                   11.91 at 11.00 "Close"
+below 4.5:1: 0 of 16
+
+--- 2560x1440@1, reduced: exit 0, 0 min 18 s
+dawn:still  (no text shows)
+      dawn:caption  dawn 13.08
+     columns:still  (no text shows)
+   columns:caption  columns 13.08
+        wear:still  (no text shows)
+      wear:caption  wear 13.08
+        plan:still  (no text shows)
+      plan:caption  plan 13.08
+     british:still  stills-index-word 8.11
+   british:caption  british 13.08
+     victory:still  stills-index-word 6.26
+   victory:caption  victory 13.08
+      allied:still  stills-index-word 8.11
+    allied:caption  allied 13.08
+    trinidad:still  stills-index-word 6.22
+  trinidad:caption  trinidad 13.08
+    approach:still  (no text shows)
+  approach:caption  approach 13.08
+worst per element (reduced, 2560x1440 at 1):
+  stills-index-word            6.22 at trinidad:still "Index of the ships"
+  dawn                         13.08 at dawn:caption "First light, 21 October. Twenty-seven British sh"
+  columns                      13.08 at columns:caption "Ship by ship the British have borne up for the e"
+  wear                         13.08 at wear:caption "At eight Villeneuve signals the combined fleet t"
+  plan                         13.08 at plan:caption "Nelson's plan, given to his captains twelve days"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  victory                      13.08 at victory:caption "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  approach                     13.08 at approach:caption "The columns come on. By twenty to twelve they ar"
+below 4.5:1: 0 of 13
+
+--- 2560x1440@1, reduced-index: exit 0, 0 min 8 s
+british:still  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+   british:caption  british 13.08
+      allied:still  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+    allied:caption  allied 13.08
+worst per element (reduced, 2560x1440 at 1):
+  index:title                  11.91 at british:still "The ships of the line"
+  index:fleet                  11.91 at british:still "The British fleet"
+  index:column                 11.91 at british:still "Nelson's weather column"
+  index:ship                   11.91 at british:still "Victory100"
+  index:close                  11.91 at british:still "Close"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+below 4.5:1: 0 of 136
+
+--- 2560x1440@1, reduced-card: exit 0, 0 min 5 s
+trinidad:still  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+  trinidad:caption  trinidad 13.08
+worst per element (reduced, 2560x1440 at 1):
+  card:name                    11.91 at trinidad:still "Santísima Trinidad"
+  card:rate                    11.91 at trinidad:still "Spanish four-decker, 136 guns"
+  card:lines                   11.91 at trinidad:still "Brigadier Francisco Javier de UriarteFlagship of"
+  card:battle                  11.91 at trinidad:still "The battle. She closed up on the Bucentaure and "
+  card:storm                   11.91 at trinidad:still "The storm. Sinking in tow of the Prince, she was"
+  card:doubt                   11.91 at trinidad:still "In doubt. The Spanish rated her at 136 guns; Col"
+  card:close                   11.91 at trinidad:still "Close"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+below 4.5:1: 0 of 8
+
+--- 3440x1440@1, nowebgl: exit 0, 2 min 34 s
+0.10  dateline 15.51
+              0.35  chapter 14.53@0.32  dateline 15.51
+              0.60  chapter 14.53  dateline 15.51
+              0.85  chapter 9.86  dateline 14.57
+              1.10  chapter 8.99  dateline 14.42  dawn 14.57@0.50
+              1.35  chapter 8.99  dateline 14.42  dawn 14.57
+              1.60  chapter 8.99  dateline 14.42  dawn 14.57
+              1.85  chapter 8.99  dateline 14.42  dawn 14.57
+              2.10  chapter 8.99  dateline 14.42  dawn 14.57
+              2.35  chapter 8.99  dateline 14.42  dawn 14.57
+              2.60  chapter 8.99  dateline 14.42  dawn 14.57
+              2.85  chapter 8.99  dateline 14.42  dawn 14.57
+              3.10  chapter 8.84  dateline 14.40  dawn 14.55@0.59
+              3.35  chapter 8.16  dateline 14.26
+              3.60  chapter 8.16  dateline 14.26  columns 14.44@0.97
+              3.85  chapter 8.16  dateline 14.26  columns 14.44
+              4.10  chapter 8.16  dateline 14.26  columns 14.44
+              4.35  chapter 8.16  dateline 14.26  columns 14.44
+              4.60  chapter 8.16  dateline 14.26  columns 14.44
+              4.85  chapter 8.16  dateline 14.26  columns 14.44
+              5.10  chapter 8.16  dateline 14.26  columns 14.44
+              5.35  chapter 8.59  dateline 14.29  columns 14.44@0.26
+              5.60  chapter 9.29  dateline 14.43
+              5.85  chapter 9.29  dateline 14.43  wear 14.44@0.50
+              6.10  chapter 9.29  dateline 14.43  wear 14.44
+              6.35  chapter 9.29  dateline 14.43  wear 14.44
+              6.60  chapter 9.29  dateline 14.43  wear 14.44
+              6.85  chapter 9.29  dateline 14.43  wear 14.44
+              7.10  chapter 9.29  dateline 14.43  wear 14.44
+              7.35  chapter 9.29  dateline 14.43  wear 14.44
+              7.60  chapter 9.29  dateline 14.43  wear 14.44@0.26
+              7.85  chapter 9.29  dateline 14.43
+              8.10  chapter 10.57  dateline 14.30
+              8.35  chapter 10.77  dateline 14.30  plan 12.81
+              8.60  chapter 10.77  dateline 14.30  plan 12.81
+              8.85  chapter 10.77  dateline 14.30  plan 12.81
+              9.10  chapter 10.77  dateline 14.30  plan 12.81
+              9.35  chapter 9.53  dateline 14.15  plan 12.78@0.59
+              9.60  chapter 7.46  dateline 13.99  index-word 7.46@0.74
+              9.85  chapter 7.46  dateline 13.99  index-word 7.46
+             10.10  chapter 7.46  dateline 13.99  british 14.12@0.31  index-word 7.46
+             10.35  chapter 7.46  dateline 13.99  british 14.12  index-word 7.46
+             10.60  chapter 7.46  dateline 13.99  british 14.12  index-word 7.46
+             10.85  chapter 7.46  dateline 13.99  british 14.12  index-word 7.46
+             11.10  chapter 7.46  dateline 13.99  british 14.12  index-word 7.46
+             11.35  chapter 7.46  dateline 13.99  british 14.12  index-word 7.46
+             11.60  chapter 7.46  dateline 13.99  british 14.12@0.97  index-word 7.46
+             11.85  chapter 7.46  dateline 13.99  index-word 7.46
+             12.10  chapter 6.94  dateline 14.12  index-word 7.95
+             12.35  chapter 6.77  dateline 14.11  victory 14.59@0.92  index-word 8.18
+             12.60  chapter 6.77  dateline 14.11  victory 14.59  index-word 8.18
+             12.85  chapter 6.77  dateline 14.11  victory 14.59  index-word 8.18
+             13.10  chapter 6.77  dateline 14.11  victory 14.59@0.38  index-word 8.18
+             13.35  chapter 7.17  dateline 14.11  index-word 7.70
+             13.60  chapter 7.37  dateline 13.87  allied 13.99@0.50  index-word 7.44
+             13.85  chapter 7.37  dateline 13.87  allied 13.99  index-word 7.44
+             14.10  chapter 7.37  dateline 13.87  allied 13.99  index-word 7.44
+             14.35  chapter 7.37  dateline 13.87  allied 13.99  index-word 7.44
+             14.60  chapter 7.37  dateline 13.87  allied 13.99@0.87  index-word 7.44
+             14.85  chapter 7.37  dateline 13.87  index-word 7.44
+             15.10  chapter 10.34  dateline 14.39  index-word 7.70
+             15.35  chapter 12.78  dateline 14.53  index-word 7.92
+             15.60  chapter 12.78  dateline 14.53  trinidad 14.54  index-word 7.92
+             15.85  chapter 12.78  dateline 14.53  trinidad 14.54  index-word 7.92
+             16.10  chapter 12.78  dateline 14.53  trinidad 14.54@0.71  index-word 7.92
+             16.35  chapter 10.63  dateline 14.42
+             16.60  chapter 6.99  dateline 13.99
+             16.85  chapter 6.99  dateline 13.99  approach 14.16@0.97
+             17.10  chapter 6.99  dateline 13.99  approach 14.16
+             17.35  chapter 6.99  dateline 13.99  approach 14.16
+             17.60  chapter 6.99  dateline 13.99@0.71  approach 14.16@0.71
+             17.85  chapter 6.99
+worst per element (nowebgl, 3440x1440 at 1):
+  chapter                      6.77 at 12.35 "III. The fleets and the plan"
+  index-word                   7.44 at 13.60 "Index of the ships"
+  plan                         12.78 at 9.35 (opacity 0.59) "Nelson's plan, given to his captains twelve days"
+  dateline                     13.87 at 13.60 "21 October 1805, 11.00 a.m."
+  allied                       13.99 at 13.60 (opacity 0.50) "The combined fleet waits, almost without way: th"
+  british                      14.12 at 10.10 (opacity 0.31) "Eleven o'clock. The British come down at two or "
+  approach                     14.16 at 16.85 (opacity 0.97) "The columns come on. By twenty to twelve they ar"
+  columns                      14.44 at 3.60 (opacity 0.97) "Ship by ship the British have borne up for the e"
+  wear                         14.44 at 5.85 (opacity 0.50) "At eight Villeneuve signals the combined fleet t"
+  trinidad                     14.54 at 15.60 "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  dawn                         14.55 at 3.10 (opacity 0.59) "First light, 21 October. Twenty-seven British sh"
+  victory                      14.59 at 12.35 (opacity 0.92) "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+below 4.5:1: 0 of 222
+
+--- 3440x1440@1, nowebgl-index: exit 0, 0 min 9 s
+10.80  chapter 7.46  dateline 13.99  british 14.12  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+             14.20  chapter 7.37  dateline 13.87  allied 13.99  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+worst per element (nowebgl, 3440x1440 at 1):
+  chapter                      7.37 at 14.20 "III. The fleets and the plan"
+  index:title                  11.91 at 10.80 "The ships of the line"
+  index:fleet                  11.91 at 10.80 "The British fleet"
+  index:column                 11.91 at 10.80 "Nelson's weather column"
+  index:ship                   11.91 at 10.80 "Victory100"
+  index:close                  11.91 at 10.80 "Close"
+  dateline                     13.87 at 14.20 "21 October 1805, 11.00 a.m."
+  allied                       13.99 at 14.20 "The combined fleet waits, almost without way: th"
+  british                      14.12 at 10.80 "Eleven o'clock. The British come down at two or "
+below 4.5:1: 0 of 140
+
+--- 3440x1440@1, nowebgl-card: exit 0, 0 min 10 s
+11.00  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+             15.80  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:after 11.91  card:doubt 11.91  card:close 11.91
+worst per element (nowebgl, 3440x1440 at 1):
+  card:name                    11.91 at 11.00 "Victory"
+  card:rate                    11.91 at 11.00 "British first rate, 100 guns"
+  card:lines                   11.91 at 11.00 "Captain Thomas Masterman HardyFlagship of Vice-A"
+  card:battle                  11.91 at 11.00 "The battle. She led the weather column into the "
+  card:storm                   11.91 at 11.00 "The storm. Towed through the gale, she anchored "
+  card:after                   11.91 at 11.00 "Afterwards. She carried Nelson's body home in De"
+  card:doubt                   11.91 at 11.00 "In doubt. Rated at 100 guns; James counts 102 mo"
+  card:close                   11.91 at 11.00 "Close"
+below 4.5:1: 0 of 16
+
+--- 3440x1440@1, reduced: exit 0, 0 min 19 s
+dawn:still  (no text shows)
+      dawn:caption  dawn 13.08
+     columns:still  (no text shows)
+   columns:caption  columns 13.08
+        wear:still  (no text shows)
+      wear:caption  wear 13.08
+        plan:still  (no text shows)
+      plan:caption  plan 13.08
+     british:still  stills-index-word 8.11
+   british:caption  british 13.08
+     victory:still  stills-index-word 6.26
+   victory:caption  victory 13.08
+      allied:still  stills-index-word 8.11
+    allied:caption  allied 13.08
+    trinidad:still  stills-index-word 6.22
+  trinidad:caption  trinidad 13.08
+    approach:still  (no text shows)
+  approach:caption  approach 13.08
+worst per element (reduced, 3440x1440 at 1):
+  stills-index-word            6.22 at trinidad:still "Index of the ships"
+  dawn                         13.08 at dawn:caption "First light, 21 October. Twenty-seven British sh"
+  columns                      13.08 at columns:caption "Ship by ship the British have borne up for the e"
+  wear                         13.08 at wear:caption "At eight Villeneuve signals the combined fleet t"
+  plan                         13.08 at plan:caption "Nelson's plan, given to his captains twelve days"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  victory                      13.08 at victory:caption "The Victory, 100 guns: Vice-Admiral Lord Nelson'"
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+  approach                     13.08 at approach:caption "The columns come on. By twenty to twelve they ar"
+below 4.5:1: 0 of 13
+
+--- 3440x1440@1, reduced-index: exit 0, 0 min 8 s
+british:still  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+   british:caption  british 13.08
+      allied:still  index:title 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:fleet 11.91  index:column 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:ship 11.91  index:close 11.91
+    allied:caption  allied 13.08
+worst per element (reduced, 3440x1440 at 1):
+  index:title                  11.91 at british:still "The ships of the line"
+  index:fleet                  11.91 at british:still "The British fleet"
+  index:column                 11.91 at british:still "Nelson's weather column"
+  index:ship                   11.91 at british:still "Victory100"
+  index:close                  11.91 at british:still "Close"
+  british                      13.08 at british:caption "Eleven o'clock. The British come down at two or "
+  allied                       13.08 at allied:caption "The combined fleet waits, almost without way: th"
+below 4.5:1: 0 of 136
+
+--- 3440x1440@1, reduced-card: exit 0, 0 min 6 s
+trinidad:still  card:name 11.91  card:rate 11.91  card:lines 11.91  card:battle 11.91  card:storm 11.91  card:doubt 11.91  card:close 11.91
+  trinidad:caption  trinidad 13.08
+worst per element (reduced, 3440x1440 at 1):
+  card:name                    11.91 at trinidad:still "Santísima Trinidad"
+  card:rate                    11.91 at trinidad:still "Spanish four-decker, 136 guns"
+  card:lines                   11.91 at trinidad:still "Brigadier Francisco Javier de UriarteFlagship of"
+  card:battle                  11.91 at trinidad:still "The battle. She closed up on the Bucentaure and "
+  card:storm                   11.91 at trinidad:still "The storm. Sinking in tow of the Prince, she was"
+  card:doubt                   11.91 at trinidad:still "In doubt. The Spanish rated her at 136 guns; Col"
+  card:close                   11.91 at trinidad:still "Close"
+  trinidad                     13.08 at trinidad:caption "The Santísima Trinidad, 136 guns: Rear-Admiral C"
+below 4.5:1: 0 of 8

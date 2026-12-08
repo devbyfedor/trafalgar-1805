@@ -1,0 +1,22 @@
+A5's night: before publication, scene 2's frame budget through Boulogne's interlude (tests/e2e/chart-frames.spec.ts, "scene 2's frame budget through Boulogne's interlude": "draws the dive, the hold and the rise well inside a 60 fps frame", the main thread at the hold under 8 ms, and "scrolls through the interlude and back with the wheel, no long tasks"), the project road-frames alone on the GPU (--no-deps), Playwright's own server on 4174 serving out/, the production build of cb5224f6983c458602fe6d975806267da235bb2a; exit 0, 1 min 40 s.
+
+--- its lines
+dive:0.00: GPU 7.91 ms median, 8.30 p95; CPU 1.90 p95
+  dive:0.10: GPU 7.89 ms median, 8.19 p95; CPU 1.70 p95
+  dive:0.20: GPU 6.86 ms median, 7.11 p95; CPU 1.90 p95
+  dive:0.30: GPU 4.82 ms median, 5.26 p95; CPU 2.30 p95
+  dive:0.40: GPU 2.26 ms median, 2.64 p95; CPU 1.80 p95
+  dive:0.50: GPU 1.89 ms median, 2.27 p95; CPU 2.00 p95
+  dive:0.60: GPU 1.85 ms median, 2.15 p95; CPU 1.60 p95
+  rise:0.40: GPU 1.96 ms median, 2.41 p95; CPU 1.70 p95
+  rise:0.50: GPU 1.88 ms median, 2.19 p95; CPU 1.90 p95
+  rise:0.60: GPU 2.22 ms median, 2.57 p95; CPU 1.80 p95
+  rise:0.70: GPU 5.02 ms median, 5.23 p95; CPU 1.70 p95
+  rise:0.80: GPU 6.86 ms median, 7.09 p95; CPU 1.60 p95
+  rise:0.90: GPU 7.80 ms median, 8.23 p95; CPU 2.00 p95
+  rise:1.00: GPU 8.00 ms median, 8.26 p95; CPU 1.50 p95
+  hold:0.25 at rest: main thread 3.80 ms median, 4.70 p95; chart GPU 1.67 p95; intervals 16.8 p95, 0 late of 90
+  hold:0.50 at rest: main thread 3.90 ms median, 4.70 p95; chart GPU 1.82 p95; intervals 16.9 p95, 0 late of 94
+  hold:0.75 at rest: main thread 3.40 ms median, 4.50 p95; chart GPU 1.38 p95; intervals 16.8 p95, 0 late of 95
+  hold:1.00 at rest: main thread 4.00 ms median, 5.10 p95; chart GPU 0.54 p95; intervals 16.9 p95, 0 late of 92
+  2 passed (1.7m)

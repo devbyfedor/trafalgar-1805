@@ -1,0 +1,257 @@
+A5's night: a reader's scroll through scene 4 whole (screens 0.1 to 23.95), 300 and 800 px/s, forward and back (scripts/dev/expects-measure.mjs pass: the wheel through Lenis by the clock; the page's frames recorded from before its scripts run; held in every way: no frame over 25 ms, no long task, the frame's GPU p95 (scene 4's context and the chart's, the "draw" window) at most 11 ms, the scene's own draw on the main thread p95 at most 5 ms; a way counts only if the wheel carried 97 % of it by its last turn and the GPU's timer answered for nine frames in ten); conditions at 1280x720 at 1.5 and 1920x1080, numbers at 2560x1440 and 3440x1440 (the brief's <performance>); on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 1280x720@1.5, pass: exit 0, 3 min 2 s
+scene 4 timed (pass): build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1280x720 at 1.5, quality 0; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+a reader's scroll from screen 0.1 to 23.95 (23.85 screens, 17172 CSS px) and back; held: no frame over 25 ms, no long task, GPU p95 at most 11 ms, the scene's CPU p95 at most 5 ms
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max (scene 4's p95, the chart's p95) timed | scene CPU med  p95  max draws | long tasks, longest | LoAF worst | px/s, scrolled
+    300 fwd |   3529 | 16.70 16.80 17.30   0 | 1.40 2.80 6.20 | 5.49 9.43 13.39 (9.29, 4.15) 3529 | 0.70 1.30 3.10 3460 | 0 0.00 | 0.00 | 299 px/s, 99.7 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    300 back|   3529 | 16.70 16.80 17.30   0 | 1.40 2.80 4.90 | 5.26 9.35 12.59 (9.28, 4.17) 3529 | 0.70 1.30 3.40 3402 | 0 0.00 | 0.00 | 299 px/s, 99.7 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    800 fwd |   1381 | 16.70 16.80 17.30   0 | 1.40 2.90 5.10 | 5.99 9.78 15.16 (9.74, 4.06) 1381 | 0.70 1.30 2.40 1345 | 0 0.00 | 0.00 | 792 px/s, 99.2 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    800 back|   1384 | 16.70 16.80 17.40   0 | 1.50 2.90 5.40 | 5.37 9.64 12.60 (9.64, 4.28) 1384 | 0.80 1.30 2.60 1287 | 0 0.00 | 0.00 | 791 px/s, 99.3 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+300 fwd: met
+300 back: met
+800 fwd: met
+800 back: met
+expects-measure pass 1280x720: met
+
+--- 1920x1080@1, pass: exit 0, 4 min 21 s
+scene 4 timed (pass): build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1920x1080 at 1, quality 0; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+a reader's scroll from screen 0.1 to 23.95 (23.85 screens, 25758 CSS px) and back; held: no frame over 25 ms, no long task, GPU p95 at most 11 ms, the scene's CPU p95 at most 5 ms
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max (scene 4's p95, the chart's p95) timed | scene CPU med  p95  max draws | long tasks, longest | LoAF worst | px/s, scrolled
+    300 fwd |   5244 | 16.70 16.80 17.30   0 | 1.40 2.90 5.10 | 5.39 9.65 12.77 (9.57, 4.26) 5244 | 0.80 1.30 3.20 5149 | 0 0.00 | 0.00 | 299 px/s, 99.8 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    300 back|   5245 | 16.70 16.80 17.30   0 | 1.40 2.70 6.70 | 5.49 9.56 12.49 (9.53, 4.26) 5245 | 0.70 1.30 3.00 5093 | 0 0.00 | 0.00 | 299 px/s, 99.8 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    800 fwd |   2027 | 16.70 16.80 17.60   0 | 1.40 2.80 4.30 | 5.78 9.36 11.99 (9.25, 4.11) 2027 | 0.70 1.30 2.40 1982 | 0 0.00 | 0.00 | 795 px/s, 99.6 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    800 back|   2025 | 16.70 16.80 17.50   0 | 1.40 2.80 4.60 | 5.30 9.35 13.39 (9.23, 4.32) 2025 | 0.70 1.30 3.30 1920 | 0 0.00 | 0.00 | 795 px/s, 99.5 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+300 fwd: met
+300 back: met
+800 fwd: met
+800 back: met
+expects-measure pass 1920x1080: met
+
+--- 2560x1440@1, pass: exit 1, 5 min 40 s (a number at this size, not a condition)
+scene 4 timed (pass): build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 2560x1440 at 1, quality 0; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); numbers, not conditions
+a reader's scroll from screen 0.1 to 23.95 (23.85 screens, 34344 CSS px) and back; held: no frame over 25 ms, no long task, GPU p95 at most 11 ms, the scene's CPU p95 at most 5 ms
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max (scene 4's p95, the chart's p95) timed | scene CPU med  p95  max draws | long tasks, longest | LoAF worst | px/s, scrolled
+    300 fwd |   6960 | 16.70 16.80 33.30   2 | 1.50 3.10 6.10 | 8.01 13.80 30.93 (13.62, 6.49) 6960 | 0.80 1.50 3.50 6833 | 0 0.00 | 0.00 | 299 px/s, 99.9 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+     a late frame: 33.3 ms at screen 22.98
+     a late frame: 33.3 ms at screen 22.98
+    300 back|   6960 | 16.70 16.80 33.30   3 | 1.60 2.90 6.90 | 7.95 13.84 23.69 (13.59, 6.70) 6960 | 0.80 1.40 3.00 6774 | 0 0.00 | 0.00 | 299 px/s, 99.9 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+     a late frame: 33.3 ms at screen 21.78
+     a late frame: 33.3 ms at screen 21.55
+     a late frame: 33.3 ms at screen 21.44
+    800 fwd |   2670 | 16.70 16.80 17.10   0 | 1.60 3.30 5.90 | 7.98 13.81 18.31 (13.65, 6.34) 2670 | 0.80 1.60 2.90 2614 | 0 0.00 | 0.00 | 796 px/s, 99.6 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    800 back|   2671 | 16.70 16.80 17.40   0 | 1.40 2.90 5.20 | 7.77 13.76 19.21 (13.42, 6.65) 2671 | 0.70 1.40 3.10 2556 | 0 0.00 | 0.00 | 796 px/s, 99.7 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+300 fwd: NOT MET: 2 late frame(s); GPU p95 13.80 ms over 11
+300 back: NOT MET: 3 late frame(s); GPU p95 13.84 ms over 11
+800 fwd: NOT MET: GPU p95 13.81 ms over 11
+800 back: NOT MET: GPU p95 13.76 ms over 11
+expects-measure pass 2560x1440: NOT MET (4) (numbers, not conditions)
+
+--- 3440x1440@1, pass: exit 1, 5 min 41 s (a number at this size, not a condition)
+scene 4 timed (pass): build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 3440x1440 at 1, quality 0; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11); numbers, not conditions
+a reader's scroll from screen 0.1 to 23.95 (23.85 screens, 34344 CSS px) and back; held: no frame over 25 ms, no long task, GPU p95 at most 11 ms, the scene's CPU p95 at most 5 ms
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max (scene 4's p95, the chart's p95) timed | scene CPU med  p95  max draws | long tasks, longest | LoAF worst | px/s, scrolled
+    300 fwd |   6884 | 16.70 16.90 66.60  75 | 1.60 3.00 6.50 | 10.62 16.58 42.12 (15.97, 8.61) 6884 | 0.80 1.50 3.30 6730 | 0 0.00 | 0.00 | 299 px/s, 99.8 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+     a late frame: 33.3 ms at screen 0.63
+     a late frame: 33.3 ms at screen 0.67
+     a late frame: 66.6 ms at screen 0.68
+     a late frame: 33.7 ms at screen 0.81
+     a late frame: 33.4 ms at screen 0.84
+     a late frame: 33.4 ms at screen 0.88
+     a late frame: 33.4 ms at screen 0.91
+     a late frame: 33.3 ms at screen 0.94
+     a late frame: 33.2 ms at screen 0.97
+     a late frame: 33.4 ms at screen 0.99
+     a late frame: 33.3 ms at screen 1.02
+     a late frame: 33.2 ms at screen 1.06
+     a late frame: 33.4 ms at screen 1.09
+     a late frame: 33.5 ms at screen 1.12
+     a late frame: 33.3 ms at screen 1.14
+     a late frame: 33.8 ms at screen 1.18
+     a late frame: 33.3 ms at screen 1.21
+     a late frame: 33.3 ms at screen 1.25
+     a late frame: 33.3 ms at screen 1.29
+     a late frame: 33.2 ms at screen 1.31
+     a late frame: 33.3 ms at screen 1.35
+     a late frame: 34.0 ms at screen 1.39
+     a late frame: 33.4 ms at screen 1.42
+     a late frame: 33.4 ms at screen 1.45
+     a late frame: 33.4 ms at screen 1.48
+     a late frame: 33.5 ms at screen 1.51
+     a late frame: 33.3 ms at screen 1.55
+     a late frame: 33.3 ms at screen 1.59
+     a late frame: 33.3 ms at screen 1.62
+     a late frame: 33.3 ms at screen 1.65
+     a late frame: 33.3 ms at screen 1.70
+     a late frame: 33.5 ms at screen 1.74
+     a late frame: 33.3 ms at screen 1.79
+     a late frame: 33.4 ms at screen 1.82
+     a late frame: 33.3 ms at screen 1.87
+     a late frame: 33.4 ms at screen 1.91
+     a late frame: 33.4 ms at screen 1.95
+     a late frame: 33.3 ms at screen 2.01
+     a late frame: 33.2 ms at screen 2.04
+     a late frame: 33.3 ms at screen 2.09
+     a late frame: 33.4 ms at screen 2.12
+     a late frame: 33.4 ms at screen 2.17
+     a late frame: 33.2 ms at screen 2.21
+     a late frame: 33.3 ms at screen 2.23
+     a late frame: 33.4 ms at screen 2.27
+     a late frame: 33.3 ms at screen 2.32
+     a late frame: 33.4 ms at screen 2.36
+     a late frame: 33.4 ms at screen 2.40
+     a late frame: 33.4 ms at screen 2.46
+     a late frame: 33.4 ms at screen 2.51
+     a late frame: 33.3 ms at screen 2.55
+     a late frame: 33.4 ms at screen 2.63
+     a late frame: 33.3 ms at screen 12.61
+     a late frame: 33.3 ms at screen 13.45
+     a late frame: 33.3 ms at screen 23.34
+     a late frame: 33.3 ms at screen 23.36
+     a late frame: 33.1 ms at screen 23.40
+     a late frame: 33.3 ms at screen 23.42
+     a late frame: 33.4 ms at screen 23.44
+     a late frame: 33.2 ms at screen 23.48
+     a late frame: 33.3 ms at screen 23.49
+     a late frame: 33.3 ms at screen 23.51
+     a late frame: 33.3 ms at screen 23.52
+     a late frame: 33.3 ms at screen 23.55
+     a late frame: 33.3 ms at screen 23.57
+     a late frame: 33.0 ms at screen 23.59
+     a late frame: 33.3 ms at screen 23.61
+     a late frame: 33.2 ms at screen 23.61
+     a late frame: 33.3 ms at screen 23.64
+     a late frame: 33.2 ms at screen 23.65
+     a late frame: 33.3 ms at screen 23.70
+     a late frame: 33.3 ms at screen 23.72
+     a late frame: 33.2 ms at screen 23.74
+     a late frame: 33.5 ms at screen 23.95
+     a late frame: 33.9 ms at screen 23.95
+    300 back|   6901 | 16.70 16.90 33.80  66 | 1.70 2.90 8.60 | 10.29 16.35 43.76 (15.30, 8.57) 6901 | 0.90 1.60 6.50 6694 | 0 0.00 | 0.00 | 299 px/s, 99.9 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+     a late frame: 33.3 ms at screen 23.69
+     a late frame: 33.4 ms at screen 23.67
+     a late frame: 33.3 ms at screen 23.63
+     a late frame: 33.3 ms at screen 23.60
+     a late frame: 33.1 ms at screen 23.59
+     a late frame: 33.4 ms at screen 23.58
+     a late frame: 33.4 ms at screen 23.54
+     a late frame: 33.1 ms at screen 23.53
+     a late frame: 33.5 ms at screen 23.52
+     a late frame: 33.3 ms at screen 23.51
+     a late frame: 33.3 ms at screen 23.49
+     a late frame: 33.4 ms at screen 23.46
+     a late frame: 33.8 ms at screen 23.43
+     a late frame: 33.4 ms at screen 23.40
+     a late frame: 33.3 ms at screen 11.17
+     a late frame: 33.3 ms at screen 2.13
+     a late frame: 33.3 ms at screen 2.08
+     a late frame: 33.4 ms at screen 2.05
+     a late frame: 33.2 ms at screen 2.00
+     a late frame: 33.4 ms at screen 1.96
+     a late frame: 33.4 ms at screen 1.93
+     a late frame: 33.3 ms at screen 1.90
+     a late frame: 33.2 ms at screen 1.85
+     a late frame: 33.4 ms at screen 1.81
+     a late frame: 33.3 ms at screen 1.77
+     a late frame: 33.4 ms at screen 1.73
+     a late frame: 33.3 ms at screen 1.69
+     a late frame: 33.4 ms at screen 1.66
+     a late frame: 33.3 ms at screen 1.63
+     a late frame: 33.4 ms at screen 1.59
+     a late frame: 33.4 ms at screen 1.56
+     a late frame: 33.3 ms at screen 1.52
+     a late frame: 33.4 ms at screen 1.49
+     a late frame: 33.2 ms at screen 1.45
+     a late frame: 33.4 ms at screen 1.42
+     a late frame: 33.3 ms at screen 1.38
+     a late frame: 33.3 ms at screen 1.34
+     a late frame: 33.4 ms at screen 1.31
+     a late frame: 33.3 ms at screen 1.28
+     a late frame: 33.4 ms at screen 1.25
+     a late frame: 33.3 ms at screen 1.23
+     a late frame: 33.4 ms at screen 1.20
+     a late frame: 33.3 ms at screen 1.17
+     a late frame: 33.4 ms at screen 1.15
+     a late frame: 33.3 ms at screen 1.12
+     a late frame: 33.4 ms at screen 1.09
+     a late frame: 33.3 ms at screen 1.05
+     a late frame: 33.3 ms at screen 1.02
+     a late frame: 33.4 ms at screen 0.98
+     a late frame: 33.4 ms at screen 0.94
+     a late frame: 33.5 ms at screen 0.91
+     a late frame: 33.4 ms at screen 0.88
+     a late frame: 33.5 ms at screen 0.84
+     a late frame: 33.3 ms at screen 0.80
+     a late frame: 33.3 ms at screen 0.77
+     a late frame: 33.2 ms at screen 0.74
+     a late frame: 33.3 ms at screen 0.71
+     a late frame: 33.2 ms at screen 0.67
+     a late frame: 33.3 ms at screen 0.63
+     a late frame: 33.1 ms at screen 0.60
+     a late frame: 33.3 ms at screen 0.58
+     a late frame: 33.3 ms at screen 0.54
+     a late frame: 33.2 ms at screen 0.51
+     a late frame: 33.3 ms at screen 0.47
+     a late frame: 33.4 ms at screen 0.45
+     a late frame: 33.4 ms at screen 0.40
+    800 fwd |   2637 | 16.70 16.90 33.90  36 | 1.40 2.80 4.70 | 10.80 16.62 26.09 (16.05, 8.41) 2637 | 0.70 1.50 2.40 2581 | 0 0.00 | 0.00 | 795 px/s, 99.7 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+     a late frame: 33.4 ms at screen 1.06
+     a late frame: 33.4 ms at screen 1.14
+     a late frame: 33.4 ms at screen 1.23
+     a late frame: 33.3 ms at screen 1.31
+     a late frame: 33.5 ms at screen 1.41
+     a late frame: 33.3 ms at screen 1.49
+     a late frame: 33.3 ms at screen 1.57
+     a late frame: 33.2 ms at screen 1.64
+     a late frame: 33.3 ms at screen 1.73
+     a late frame: 33.4 ms at screen 1.80
+     a late frame: 33.3 ms at screen 1.90
+     a late frame: 33.3 ms at screen 2.01
+     a late frame: 33.3 ms at screen 2.13
+     a late frame: 33.2 ms at screen 2.26
+     a late frame: 33.4 ms at screen 2.34
+     a late frame: 33.5 ms at screen 2.47
+     a late frame: 33.4 ms at screen 2.63
+     a late frame: 33.3 ms at screen 19.98
+     a late frame: 33.2 ms at screen 23.37
+     a late frame: 33.4 ms at screen 23.47
+     a late frame: 33.3 ms at screen 23.51
+     a late frame: 33.4 ms at screen 23.54
+     a late frame: 33.3 ms at screen 23.58
+     a late frame: 33.0 ms at screen 23.59
+     a late frame: 33.3 ms at screen 23.63
+     a late frame: 33.4 ms at screen 23.67
+     a late frame: 33.5 ms at screen 23.70
+     a late frame: 33.4 ms at screen 23.73
+     a late frame: 33.3 ms at screen 23.76
+     a late frame: 33.1 ms at screen 23.79
+     a late frame: 33.4 ms at screen 23.82
+     a late frame: 33.2 ms at screen 23.87
+     a late frame: 33.2 ms at screen 23.93
+     a late frame: 33.9 ms at screen 23.95
+     a late frame: 33.4 ms at screen 23.95
+     a late frame: 33.2 ms at screen 23.95
+    800 back|   2650 | 16.70 16.80 33.50  18 | 1.50 3.00 4.50 | 10.18 16.62 23.92 (15.68, 8.56) 2650 | 0.80 1.50 3.10 2517 | 0 0.00 | 0.00 | 796 px/s, 99.6 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+     a late frame: 33.4 ms at screen 23.92
+     a late frame: 33.4 ms at screen 23.84
+     a late frame: 33.5 ms at screen 23.68
+     a late frame: 33.1 ms at screen 23.63
+     a late frame: 33.2 ms at screen 23.60
+     a late frame: 33.3 ms at screen 23.57
+     a late frame: 33.4 ms at screen 23.54
+     a late frame: 33.2 ms at screen 23.51
+     a late frame: 33.4 ms at screen 23.49
+     a late frame: 33.3 ms at screen 23.46
+     a late frame: 33.4 ms at screen 23.42
+     a late frame: 33.2 ms at screen 23.39
+     a late frame: 33.1 ms at screen 23.36
+     a late frame: 33.3 ms at screen 23.32
+     a late frame: 33.5 ms at screen 23.27
+     a late frame: 33.5 ms at screen 23.23
+     a late frame: 33.5 ms at screen 22.93
+     a late frame: 33.2 ms at screen 21.52
+300 fwd: NOT MET: 75 late frame(s); GPU p95 16.58 ms over 11
+300 back: NOT MET: 66 late frame(s); GPU p95 16.35 ms over 11
+800 fwd: NOT MET: 36 late frame(s); GPU p95 16.62 ms over 11
+800 back: NOT MET: 18 late frame(s); GPU p95 16.62 ms over 11
+expects-measure pass 3440x1440: NOT MET (4) (numbers, not conditions)

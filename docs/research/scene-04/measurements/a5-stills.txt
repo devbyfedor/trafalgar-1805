@@ -1,0 +1,64 @@
+A5's night: the stills by the owner's command, "one still per beat" of the stills project (node_modules/@playwright/test/cli.js test --project=stills -g "one still per beat", the same as npx playwright test; Playwright's own server on 4174 serving out/, the production build of cb5224f6983c458602fe6d975806267da235bb2a); exit 0, 3 min 30 s. Held: the command passes (each of scene 3's nine stills and scene 4's six taken twice, the test holding the takes); scene 2's four steady stills come out as committed, to the pixel; what it wrote restored (git checkout), the committed stills untouched after. Numbers: scene 2's transition and night (never as committed: B3 part 1's finding), scene 3's nine and scene 4's six against the committed (the GPU's last level from run to run). 15 pairs of takes, 0 of them not the same.
+
+--- the command's lines
+scene 3, dawn at 3.15: the two takes differ in 0 pixels
+scene 3, columns at 4.8: the two takes differ in 0 pixels
+scene 3, wear at 6.2: the two takes differ in 0 pixels
+scene 3, plan at 9.2: the two takes differ in 0 pixels
+scene 3, british at 11: the two takes differ in 0 pixels
+scene 3, victory at 12.6: the two takes differ in 0 pixels
+scene 3, allied at 14: the two takes differ in 0 pixels
+scene 3, trinidad at 15.75: the two takes differ in 0 pixels
+scene 3, approach at 17.95: the two takes differ in 0 pixels
+scene 4, expects at 6.075 (minute 5.21, mode stage): the two takes differ in 0 pixels
+scene 4, firstGun at 11.425 (minute 28.17, mode stage): the two takes differ in 0 pixels
+scene 4, sovereign at 12.775 (minute 40.17, mode stage): the two takes differ in 0 pixels
+scene 4, underFire at 17.400 (minute 62.05, mode stage): the two takes differ in 0 pixels
+scene 4, stern at 19.185 (minute 74.99, mode stage): the two takes differ in 0 pixels
+scene 4, broadside at 21.740 (minute 75.85, mode stage): the two takes differ in 0 pixels
+  3 passed (3.4m)
+
+--- what it wrote (git status --short public/stills)
+M public/stills/scene-02/night.webp
+ M public/stills/scene-02/transition.webp
+ M public/stills/scene-03/allied.webp
+ M public/stills/scene-03/approach.webp
+ M public/stills/scene-03/british.webp
+ M public/stills/scene-03/columns.webp
+ M public/stills/scene-03/trinidad.webp
+
+--- scene 2's four steady stills against the committed (stills-same.mjs, exit 0)
+boulogne: 0 of 2073600 pixels differ (largest 0); bytes equal
+chase: 0 of 2073600 pixels differ (largest 0); bytes equal
+finisterre: 0 of 2073600 pixels differ (largest 0); bytes equal
+cadiz: 0 of 2073600 pixels differ (largest 0); bytes equal
+all 4 the same to the pixel as HEAD
+
+--- scene 2's transition and night (numbers)
+transition: 19430 of 2073600 pixels differ (largest 136) first at 1198,522; bytes differ
+night: 66580 of 2073600 pixels differ (largest 22) first at 800,0; bytes differ
+2 of 2 not the same
+
+--- scene 3's nine against the committed (numbers)
+dawn: 0 of 2073600 pixels differ (largest 0); bytes equal
+columns: 73121 of 2073600 pixels differ (largest 22) first at 1565,551; bytes differ
+wear: 0 of 2073600 pixels differ (largest 0); bytes equal
+plan: 0 of 2073600 pixels differ (largest 0); bytes equal
+british: 359590 of 2073600 pixels differ (largest 28) first at 0,0; bytes differ
+victory: 0 of 2073600 pixels differ (largest 0); bytes equal
+allied: 112792 of 2073600 pixels differ (largest 19) first at 568,439; bytes differ
+trinidad: 847823 of 2073600 pixels differ (largest 25) first at 287,6; bytes differ
+approach: 260423 of 2073600 pixels differ (largest 54) first at 1091,382; bytes differ
+5 of 9 not the same
+
+--- scene 4's six against the committed (numbers; stills-same.mjs exit 0)
+expects: 0 of 2073600 pixels differ (largest 0); bytes equal
+firstGun: 0 of 2073600 pixels differ (largest 0); bytes equal
+sovereign: 0 of 2073600 pixels differ (largest 0); bytes equal
+underFire: 0 of 2073600 pixels differ (largest 0); bytes equal
+stern: 0 of 2073600 pixels differ (largest 0); bytes equal
+broadside: 0 of 2073600 pixels differ (largest 0); bytes equal
+all 6 the same to the pixel as HEAD
+
+--- after the restore (git status --short public/stills)
+(clean)

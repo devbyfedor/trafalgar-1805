@@ -1,0 +1,21 @@
+A5's night: no jerk of a ship or of the frame in scene 4, by frames (scripts/dev/expects-steps.mjs: each step's change of the frame against its neighbours', a step that stands out kept for the eye; each ship's box, a step of her place or size far above the steps on either side and over a pixel and a half is a jerk; exit 1 on a jerk or a page error), screens 1.6 to 24 by 0.02 at every size; the smoke's and the far drawings' steps are among the frame's changes, listed as standing out where they do; on the production build lkdsvUw2W7HqALU1Oo9hh of cb5224f6983c458602fe6d975806267da235bb2a ((source 1b3d66bb874d, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out/night.log); 2026-12-08.
+
+--- 1280x720@1.5, steps: exit 0, 43 min 12 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1280x720 at 1.5
+ships tracked: 59, 12529 steps of a ship; jerks in place or size: 0
+1280x720: 1120 steps of 0.02 from 1.6 to 24; change per step median 7.696%, most 95.586%; steps that stand out: 75 (4.020, 4.060, 4.120, 4.160, 4.220, 4.320, 12.820, 12.860, 12.920, 12.960, 13.820, 13.860, 13.920, 13.960, 14.020, 14.060, 14.120, 14.160, 14.220, 14.260, 14.320, 14.360, 14.420, 14.460, 14.520, 14.560, 14.620, 14.660, 14.720, 14.760, 14.820, 14.920, 14.960, 15.060, 15.220, 15.260, 15.320, 15.460, 15.520, 15.560, 15.720, 15.760, 15.820, 16.060, 16.120, 16.160, 16.260, 16.320, 16.360, 16.420, 16.460, 16.520, 16.620, 16.660, 16.720, 16.760, 16.820, 16.920, 16.960, 17.020, 17.060, 17.120, 17.160, 17.220, 17.260, 17.320, 17.360, 17.420, 17.460, 19.220, 19.260, 19.320, 19.360, 19.420, 19.460)
+
+--- 1920x1080@1, steps: exit 0, 42 min 50 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 1920x1080 at 1
+ships tracked: 59, 12529 steps of a ship; jerks in place or size: 0
+1920x1080: 1120 steps of 0.02 from 1.6 to 24; change per step median 5.020%, most 44.308%; steps that stand out: 0
+
+--- 2560x1440@1, steps: exit 0, 46 min 30 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 2560x1440 at 1
+ships tracked: 59, 12531 steps of a ship; jerks in place or size: 0
+2560x1440: 1120 steps of 0.02 from 1.6 to 24; change per step median 4.902%, most 95.592%; steps that stand out: 0
+
+--- 3440x1440@1, steps: exit 0, 48 min 12 s
+build lkdsvUw2W7HqALU1Oo9hh at http://127.0.0.1:4180; 3440x1440 at 1
+ships tracked: 59, 16637 steps of a ship; jerks in place or size: 0
+3440x1440: 1120 steps of 0.02 from 1.6 to 24; change per step median 5.612%, most 96.546%; steps that stand out: 0

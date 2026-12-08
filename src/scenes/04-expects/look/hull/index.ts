@@ -1,4 +1,5 @@
 import type { LookType } from "@/scenes/03-fleets/look/types";
+import { type Steps, whole } from "../../slices";
 import type { ShipParts } from "../builders";
 import { buildQuarterdeck } from "../deck";
 import type { VictoryState } from "../victory";
@@ -21,12 +22,24 @@ export function buildHull(
   type: LookType,
   state: VictoryState,
 ): void {
+  whole(buildHullSteps(parts, type, state));
+}
+
+/** `buildHull` in steps (`../../slices.ts`). */
+export function* buildHullSteps(
+  parts: ShipParts,
+  type: LookType,
+  state: VictoryState,
+): Steps {
   const k = makeKit(parts, type, state);
-  buildSides(k);
-  buildStern(k);
-  buildHead(k);
-  buildDecks(k);
+  yield "hull: kit";
+  yield* buildSides(k);
+  yield* buildStern(k);
+  yield* buildHead(k);
+  yield* buildDecks(k);
   buildBoats(k);
+  yield "hull: boats";
   // The quarterdeck's furniture and people, for the close-up's frames alone.
   buildQuarterdeck(k);
+  yield "hull: quarterdeck";
 }

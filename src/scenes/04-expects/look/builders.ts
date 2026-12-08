@@ -5,6 +5,7 @@ import {
   InstancedBufferGeometry,
 } from "three";
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import { type Steps, whole } from "../slices";
 import type { DamageRecord } from "./damage";
 
 /**
@@ -235,11 +236,23 @@ export class MeshBuilder {
     colour: Colour | ((i: number, j: number) => Colour),
     o: GridOpts = {},
   ): void {
+    whole(this.gridSteps(nu, nv, at, colour, o));
+  }
+
+  /** `grid` in steps (`../slices.ts`): a row of points, of normals or of cells a step. */
+  *gridSteps(
+    nu: number,
+    nv: number,
+    at: (i: number, j: number) => V3,
+    colour: Colour | ((i: number, j: number) => Colour),
+    o: GridOpts = {},
+  ): Steps {
     const P: V3[][] = [];
     for (let i = 0; i <= nu; i++) {
       const row: V3[] = [];
       for (let j = 0; j <= nv; j++) row.push(at(i, j));
       P.push(row);
+      yield "grid: points";
     }
     const N: V3[][] = [];
     for (let i = 0; i <= nu; i++) {
@@ -250,6 +263,7 @@ export class MeshBuilder {
         row.push(unit(cross(du, dv)));
       }
       N.push(row);
+      yield "grid: normals";
     }
     const colourOf = (i: number, j: number): Colour =>
       typeof colour === "function" ? colour(i, j) : colour;
@@ -272,19 +286,23 @@ export class MeshBuilder {
     };
     if (!o.perCell && !o.flat) {
       const first = this.n;
-      for (let i = 0; i <= nu; i++)
+      for (let i = 0; i <= nu; i++) {
         for (let j = 0; j <= nv; j++)
           this.v(P[i][j], N[i][j], colourOf(i, j), optsAt(i, j));
+        yield "grid: vertices";
+      }
       const id = (i: number, j: number) => first + i * (nv + 1) + j;
-      for (let i = 0; i < nu; i++)
+      for (let i = 0; i < nu; i++) {
         for (let j = 0; j < nv; j++) {
           if (o.skip?.(i, j)) continue;
           this.tri(id(i, j), id(i + 1, j), id(i + 1, j + 1));
           this.tri(id(i, j), id(i + 1, j + 1), id(i, j + 1));
         }
+        yield "grid: triangles";
+      }
       return;
     }
-    for (let i = 0; i < nu; i++)
+    for (let i = 0; i < nu; i++) {
       for (let j = 0; j < nv; j++) {
         if (o.skip?.(i, j)) continue;
         const c = colourOf(i, j);
@@ -305,6 +323,8 @@ export class MeshBuilder {
         this.tri(ids[0], ids[1], ids[2]);
         this.tri(ids[0], ids[2], ids[3]);
       }
+      yield "grid: cells";
+    }
   }
 
   /**
@@ -443,35 +463,49 @@ export class MeshBuilder {
   }
 
   build(): BufferGeometry {
+    return whole(this.buildSteps());
+  }
+
+  /** `build` in steps (`../slices.ts`): a stream a step. */
+  *buildSteps(): Steps<BufferGeometry> {
     const g = new BufferGeometry();
     g.setAttribute(
       "position",
       new BufferAttribute(new Float32Array(this.pos), 3),
     );
+    yield "mesh: position";
     g.setAttribute(
       "normal",
       new BufferAttribute(new Float32Array(this.nor), 3),
     );
+    yield "mesh: normal";
     g.setAttribute("aColour", new BufferAttribute(new Uint8Array(this.col), 4));
+    yield "mesh: colour";
     g.setAttribute("aWave", new BufferAttribute(new Float32Array(this.wav), 3));
+    yield "mesh: wave";
     g.setAttribute(
       "aMotion",
       new BufferAttribute(new Float32Array(this.mot), 2),
     );
     g.setAttribute("uv", new BufferAttribute(new Float32Array(this.uvs), 2));
-    if (this.dmg)
+    yield "mesh: motion, uv";
+    if (this.dmg) {
       g.setAttribute(
         "aDamage",
         new BufferAttribute(new Float32Array(this.dmg), 4),
       );
+      yield "mesh: damage";
+    }
     g.setIndex(
       new BufferAttribute(
         this.n > 65535 ? new Uint32Array(this.idx) : new Uint16Array(this.idx),
         1,
       ),
     );
+    yield "mesh: index";
     g.computeBoundingSphere();
     if (g.boundingSphere) g.boundingSphere.radius += 3;
+    yield "mesh: sphere";
     return g;
   }
 
@@ -595,6 +629,11 @@ export class LineBuilder {
   }
 
   build(): InstancedBufferGeometry {
+    return whole(this.buildSteps());
+  }
+
+  /** `build` in steps (`../slices.ts`). */
+  *buildSteps(): Steps<InstancedBufferGeometry> {
     const g = new InstancedBufferGeometry();
     // (t along the segment, side across it).
     g.setAttribute(
@@ -609,10 +648,12 @@ export class LineBuilder {
       "aA",
       new InstancedBufferAttribute(new Float32Array(this.a), 3),
     );
+    yield "lines: a";
     g.setAttribute(
       "aB",
       new InstancedBufferAttribute(new Float32Array(this.b), 3),
     );
+    yield "lines: b";
     g.setAttribute(
       "aStyle",
       new InstancedBufferAttribute(new Float32Array(this.style), 2),
@@ -621,10 +662,12 @@ export class LineBuilder {
       "aColour",
       new InstancedBufferAttribute(new Uint8Array(this.col), 4, true),
     );
+    yield "lines: style, colour";
     g.setAttribute(
       "aWaveA",
       new InstancedBufferAttribute(new Float32Array(this.wa), 3),
     );
+    yield "lines: wave a";
     g.setAttribute(
       "aWaveB",
       new InstancedBufferAttribute(new Float32Array(this.wb), 3),
@@ -633,6 +676,7 @@ export class LineBuilder {
       "aSway",
       new InstancedBufferAttribute(new Float32Array(this.sway), 2),
     );
+    yield "lines: wave b, sway";
     if (this.dmg) {
       g.setAttribute(
         "aDmg",
@@ -642,6 +686,7 @@ export class LineBuilder {
         "aFoldA",
         new InstancedBufferAttribute(new Float32Array(this.foldA), 3),
       );
+      yield "lines: damage, fold a";
       g.setAttribute(
         "aFoldB",
         new InstancedBufferAttribute(new Float32Array(this.foldB), 3),

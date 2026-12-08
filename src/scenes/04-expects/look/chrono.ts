@@ -1,4 +1,5 @@
 import { Movements } from "@/scenes/03-fleets/movements";
+import { type Steps, whole } from "../slices";
 import {
   CHRONO_MINUTES,
   CHRONO_SHIPS,
@@ -284,10 +285,20 @@ interface LeeStop {
 let LEE: Map<string, LeeStop> | null = null;
 
 function leeStops(): Map<string, LeeStop> {
+  return LEE ?? whole(leeStopsSteps());
+}
+
+/**
+ * The scan in steps (`../slices.ts`; session 103): the stage runs it
+ * first, a slice at a time, so the chronology's first question does not
+ * wait for the whole of it. The stops are the chronology's only once the
+ * scan is whole (a question that comes meanwhile makes its own, the same).
+ */
+export function* leeStopsSteps(): Steps<Map<string, LeeStop>> {
   if (LEE) return LEE;
   const stops = new Map<string, LeeStop>();
-  LEE = stops;
   for (let m = FIRST_MINUTE; m <= LAST_MINUTE + 1e-9; m += LEE_STEP) {
+    yield "chrono: a step of the lee column's scan";
     const ships = placesAt(m);
     const at = (id: string) => ships.find((s) => s.id === id);
     for (const s of ships) {
@@ -317,6 +328,7 @@ function leeStops(): Map<string, LeeStop> {
       }
     }
   }
+  LEE = stops;
   return stops;
 }
 

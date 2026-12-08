@@ -1,6 +1,7 @@
 import { offsetLine, sheerY } from "@/components/ship/geometry/sheer";
 import type { GunDeckSpec, SheerLine } from "@/components/ship/types";
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import type { Steps } from "../../slices";
 import { type Colour, mixColour } from "../builders";
 import {
   along,
@@ -82,23 +83,33 @@ export function levels(k: Kit): Level[] {
   return out;
 }
 
-export function buildSides(k: Kit): void {
+/** In steps (`../../slices.ts`). */
+export function* buildSides(k: Kit): Steps {
   for (const side of SIDES) {
-    skin(k, side);
+    yield* skin(k, side);
+    yield "sides: the skin";
     bulwarks(k, side);
-    ports(k, side);
+    yield "sides: the bulwarks";
+    yield* ports(k, side);
+    yield "sides: the ports";
     // The strakes' lines are a texture of the side close to; a ship built
     // light, far off, goes without them.
-    if (!k.light) planking(k, side);
+    if (!k.light) {
+      yield* planking(k, side);
+      yield "sides: the planking";
+    }
     mouldings(k, side);
+    yield "sides: the mouldings";
     channels(k, side);
+    yield "sides: the channels";
     entry(k, side);
+    yield "sides: the entry";
   }
 }
 
 // ---- The side's surface -------------------------------------------------------
 
-function skin(k: Kit, side: Side): void {
+function* skin(k: Kit, side: Side): Steps {
   const { h, spec, parts } = k;
   const { hull } = spec;
   const P = k.type.paint;
@@ -185,7 +196,8 @@ function skin(k: Kit, side: Side): void {
   // From the stern to the beakhead bulkhead.
   const nu = k.light ? 66 : 132;
   const xEnd = h.beakX;
-  parts.solid.grid(
+  yield "sides: the skin's lines";
+  yield* parts.solid.gridSteps(
     nu,
     R,
     (i, j) => {
@@ -207,7 +219,7 @@ function skin(k: Kit, side: Side): void {
   // The bow under the head: on to the stem, up to the head's platform.
   const nb = 16;
   const yb = h.beakBottom;
-  parts.solid.grid(
+  yield* parts.solid.gridSteps(
     nb,
     R,
     (i, j) => {
@@ -381,7 +393,7 @@ function raisedLid(
   });
 }
 
-function ports(k: Kit, side: Side): void {
+function* ports(k: Kit, side: Side): Steps {
   const { spec, parts } = k;
   const sheer = spec.hull.sheer;
   const lining = mixColour(spec.paint.portLining, PORT_DARK, 0.15);
@@ -392,6 +404,7 @@ function ports(k: Kit, side: Side): void {
     k.state.moment.portsOpen &&
     (k.build.openSide === undefined || k.build.openSide === side);
   for (const deck of spec.gunDecks) {
+    yield "sides: a deck's ports";
     const open = new Set(deck.openPorts ?? []);
     const w = deck.port.width;
     const ph = deck.port.height;
@@ -515,11 +528,12 @@ function ports(k: Kit, side: Side): void {
 
 // ---- Drawn lines: the strakes and the mouldings ----------------------------------
 
-function planking(k: Kit, side: Side): void {
+function* planking(k: Kit, side: Side): Steps {
   const { h, spec, parts } = k;
   const rail = spec.hull.rail;
   const rng = k.rng(`planking${side}`);
   for (let i = 0; ; i++) {
+    yield "sides: a strake";
     const y0 = 0.52 + i * 0.59 + rng() * 0.12;
     if (y0 > rail.y + 1.2) break;
     const line: SheerLine = {

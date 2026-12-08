@@ -7,6 +7,7 @@ import type { ExpectsCamera } from "./camera";
 import { LAST_MINUTE, type ShipAt, shipsAt, victoryAt } from "./look/chrono";
 import { bearingDir } from "./look/space";
 import { isBuilt, NEAR_RANGE } from "./look/stage";
+import { type Steps, whole } from "./slices";
 
 /**
  * Where a near ship changes from a worker's drawing to geometry (A3 part 3;
@@ -73,9 +74,15 @@ const MARGIN = 0.06;
  * again in the scene's hour).
  */
 export function nearSpans(step = SPAN_STEP): NearSpan[] {
+  return whole(nearSpansSteps(step));
+}
+
+/** `nearSpans` in steps (`slices.ts`): a minute's step a step. */
+export function* nearSpansSteps(step = SPAN_STEP): Steps<NearSpan[]> {
   const spans = new Map<string, NearSpan>();
   const last = Math.round(LAST_MINUTE / step);
   for (let k = 0; k <= last; k++) {
+    yield "spans: a minute";
     const m = k * step;
     for (const s of shipsAt(m)) {
       if (s.range >= NEAR_RANGE || !isBuilt(s.id)) continue;
@@ -261,6 +268,15 @@ export function nearSwaps(
   camera: ExpectsCamera,
   aspect: number,
 ): NearSwap[] {
+  return whole(nearSwapsSteps(spans, camera, aspect));
+}
+
+/** `nearSwaps` in steps (`slices.ts`): a step of the search a step. */
+export function* nearSwapsSteps(
+  spans: readonly NearSpan[],
+  camera: ExpectsCamera,
+  aspect: number,
+): Steps<NearSwap[]> {
   const lens = new PerspectiveCamera(40, aspect, 2, 60000);
   const view = {
     eye: [0, 0, 0] as [number, number, number],
@@ -286,11 +302,11 @@ export function nearSwaps(
    * at `start` if she is out about it already, else at the stretch's edge
    * nearer `start` (EDGE inside it). null: none before the scroll's end.
    */
-  const search = (
+  const search = function* (
     starts: number[],
     dir: 1 | -1,
     ships: NearSpan[],
-  ): (number | null)[] => {
+  ): Steps<(number | null)[]> {
     const found: (number | null)[] = ships.map(() => null);
     const runFrom: (number | null)[] = ships.map(() => null);
     const need = Math.round(RUN / STEP);
@@ -304,6 +320,7 @@ export function nearSwaps(
         ? Math.max(...starts)
         : Math.min(...starts.filter(Number.isFinite));
     for (let k = 0; ; k++) {
+      yield "swaps: a step of the search";
       const s = first + dir * k * STEP;
       if (s < -1e-9 || s > EXPECTS_LENGTH + 1e-9) break;
       const asked = ships.filter(
@@ -339,10 +356,10 @@ export function nearSwaps(
   const out: NearSwap[] = [];
   const entering = spans.filter((s) => s.from > 0);
   const inStarts = entering.map((s) => screenOf(s.from));
-  const inFound = search(inStarts, -1, entering);
+  const inFound = yield* search(inStarts, -1, entering);
   const leaving = spans.filter((s) => s.to < LAST_MINUTE);
   const outStarts = leaving.map((s) => screenOf(s.to + SPAN_STEP));
-  const outFound = search(outStarts, 1, leaving);
+  const outFound = yield* search(outStarts, 1, leaving);
   for (const span of spans) {
     const e = entering.indexOf(span);
     const l = leaving.indexOf(span);

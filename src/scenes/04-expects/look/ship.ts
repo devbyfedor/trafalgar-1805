@@ -9,11 +9,12 @@ import {
   type ShaderMaterial,
 } from "three";
 import type { LookType } from "@/scenes/03-fleets/look/types";
+import { type Steps, whole } from "../slices";
 import { type BuildOptions, makeParts } from "./builders";
 import { DamageRecord, damageAt, layHoles } from "./damage";
-import { buildHull } from "./hull";
+import { buildHullSteps } from "./hull";
 import type { Painting } from "./paint";
-import { buildRig } from "./rig";
+import { buildRigSteps } from "./rig";
 import { type ShipState, VICTORY_TYPE, type VictoryState } from "./victory";
 
 /**
@@ -62,6 +63,15 @@ export function buildVictory(
   return buildShip(painting, VICTORY_TYPE, state, anisotropy);
 }
 
+/** `buildVictory` in steps (`../slices.ts`). */
+export function buildVictorySteps(
+  painting: Painting,
+  state: VictoryState,
+  anisotropy = 8,
+): Steps<BuiltShip> {
+  return buildShipSteps(painting, VICTORY_TYPE, state, anisotropy);
+}
+
 /**
  * Any ship of scene 3's types as the painting's geometry, in her state
  * (A2 part 2a: the near ships, the Victory among them). Her middle on the
@@ -77,6 +87,22 @@ export function buildShip(
   anisotropy = 8,
   options: BuildOptions = {},
 ): BuiltShip {
+  return whole(buildShipSteps(painting, type, state, anisotropy, options));
+}
+
+/**
+ * `buildShip` in steps (`../slices.ts`; session 103): the same build in
+ * the same order, left wherever a step ends, so the site makes a ship a
+ * slice at a time while scene 3 is on screen. `stats.buildMs` is then the
+ * time from the first step to the last, the waits between them in it.
+ */
+export function* buildShipSteps(
+  painting: Painting,
+  type: LookType,
+  state: ShipState,
+  anisotropy = 8,
+  options: BuildOptions = {},
+): Steps<BuiltShip> {
   const t0 = performance.now();
   // A near ship's state carries her build (`near.ts`); `options` win.
   const carried = (state as { build?: BuildOptions }).build;
@@ -91,8 +117,8 @@ export function buildShip(
     parts.mapped.withDamage();
     parts.lines.withDamage();
   }
-  buildHull(parts, type, state);
-  buildRig(parts, type, state);
+  yield* buildHullSteps(parts, type, state);
+  yield* buildRigSteps(parts, type, state);
 
   const object = new Group();
   const disposers: (() => void)[] = [];
@@ -102,7 +128,7 @@ export function buildShip(
   let cloth: Mesh | null = null;
   for (const b of [parts.solid, parts.cloth]) {
     if (b.triangles === 0) continue;
-    const g = b.build();
+    const g = yield* b.buildSteps();
     const mesh = new Mesh(g, surface);
     mesh.layers.enable(SHADOW_LAYER);
     object.add(mesh);
@@ -118,7 +144,7 @@ export function buildShip(
     tex.magFilter = LinearFilter;
     tex.anisotropy = anisotropy;
     const mat: ShaderMaterial = painting.surface(tex, !!damage);
-    const g = parts.mapped.build();
+    const g = yield* parts.mapped.buildSteps();
     const mesh = new Mesh(g, mat);
     mesh.layers.enable(SHADOW_LAYER);
     object.add(mesh);
@@ -130,7 +156,7 @@ export function buildShip(
     });
   }
   if (parts.lines.segments > 0) {
-    const g = parts.lines.build();
+    const g = yield* parts.lines.buildSteps();
     const mat = painting.lines(!!damage);
     const mesh = new Mesh(g, mat);
     mesh.frustumCulled = false;
@@ -145,6 +171,7 @@ export function buildShip(
   if (damage) {
     const u = painting.damage;
     layHoles(u, damage);
+    yield "ship: holes";
     // The sun's map draws every ship with one material (`stage.ts`): her
     // own meshes turn its damage on while it draws them, and off after.
     const on = (material: Material, value: number) => {

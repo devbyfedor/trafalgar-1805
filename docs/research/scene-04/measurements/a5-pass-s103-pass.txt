@@ -1,0 +1,15 @@
+A5's night: a reader's scroll through scene 4 whole (screens 0.1 to 23.95), 300 and 800 px/s, forward and back (scripts/dev/expects-measure.mjs pass: the wheel through Lenis by the clock; the page's frames recorded from before its scripts run; held in every way: no frame over 25 ms, no long task, the frame's GPU p95 (scene 4's context and the chart's, the "draw" window) at most 11 ms, the scene's own draw on the main thread p95 at most 5 ms; a way counts only if the wheel carried 97 % of it by its last turn and the GPU's timer answered for nine frames in ten); conditions at 1280x720 at 1.5 and 1920x1080, numbers at 2560x1440 and 3440x1440 (the brief's <performance>); on the production build RlcdflwT-Tp09S_6sXQAQ of 49a9cdceef8751152da9d5705bf192f8ed81b704 ((source 933acb087e96, without the lab pages)), served on 4180 by the main tree's serve, served.mjs OK before every run (the chain's log: .claude/night/a5-out-s103-pass/night.log); 2026-12-08.
+
+--- 1920x1080@1, pass: exit 0, 4 min 27 s
+scene 4 timed (pass): build RlcdflwT-Tp09S_6sXQAQ at http://127.0.0.1:4180; 1920x1080 at 1, quality 0; ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+a reader's scroll from screen 0.1 to 23.95 (23.85 screens, 25758 CSS px) and back; held: no frame over 25 ms, no long task, GPU p95 at most 11 ms, the scene's CPU p95 at most 5 ms
+  speed dir | frames | interval med  p95  max late | main med  p95  max | GPU med  p95  max (scene 4's p95, the chart's p95) timed | scene CPU med  p95  max draws | long tasks, longest | LoAF worst | px/s, scrolled
+    300 fwd |   5246 | 16.70 16.80 17.50   0 | 1.40 2.90 6.10 | 5.44 9.48 13.88 (9.34, 4.24) 5246 | 0.70 1.40 2.90 5152 | 0 0.00 | 0.00 | 299 px/s, 99.8 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    300 back|   5247 | 16.70 16.80 17.40   0 | 1.50 3.00 6.40 | 5.38 9.50 12.81 (9.41, 4.21) 5247 | 0.80 1.30 3.50 5094 | 0 0.00 | 0.00 | 299 px/s, 99.8 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    800 fwd |   2025 | 16.70 16.80 17.70   0 | 1.50 2.90 5.70 | 5.82 9.54 12.98 (9.51, 4.14) 2025 | 0.70 1.40 2.40 1980 | 0 0.00 | 0.00 | 795 px/s, 99.5 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+    800 back|   2025 | 16.70 16.80 17.50   0 | 1.60 3.10 4.60 | 5.45 9.68 12.39 (9.61, 4.42) 2025 | 0.80 1.40 2.30 1920 | 0 0.00 | 0.00 | 795 px/s, 99.5 % when the last turn was sent, 100.0 % at rest; timed: #expects canvas, [data-layer=chart] canvas
+300 fwd: met
+300 back: met
+800 fwd: met
+800 back: met
+expects-measure pass 1920x1080: met

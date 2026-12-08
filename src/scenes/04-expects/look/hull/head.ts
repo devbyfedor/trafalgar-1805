@@ -1,4 +1,5 @@
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import type { Steps } from "../../slices";
 import {
   add,
   along,
@@ -27,11 +28,16 @@ import {
  * figurehead (the crowned arms held by two cupids), the catheads and the
  * catted anchors.
  */
-export function buildHead(k: Kit): void {
+/** In steps (`../../slices.ts`). */
+export function* buildHead(k: Kit): Steps {
   bulkhead(k);
+  yield "head: the bulkhead";
   knee(k);
+  yield "head: the knee";
   figurehead(k);
+  yield "head: the figurehead";
   catheads(k);
+  yield "head: the catheads";
 }
 
 /** The figure's foot on the knee (scene 1's `figBase`). */

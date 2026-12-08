@@ -1,5 +1,6 @@
 import type { V3 } from "@/scenes/03-fleets/look/math";
 import type { LookType } from "@/scenes/03-fleets/look/types";
+import { type Steps, whole } from "../../slices";
 import type { ShipParts } from "../builders";
 import { TOPMAST_PIECE, TOPSAIL_PIECE } from "../damage";
 import { TOPMAST_SHOT } from "../fire/schedule";
@@ -23,12 +24,26 @@ export function buildRig(
   type: LookType,
   state: VictoryState,
 ): void {
+  whole(buildRigSteps(parts, type, state));
+}
+
+/** `buildRig` in steps (`../../slices.ts`). */
+export function* buildRigSteps(
+  parts: ShipParts,
+  type: LookType,
+  state: VictoryState,
+): Steps {
   const rig = makeRig(parts, type, state);
-  buildSpars(rig);
-  buildSails(rig);
-  buildRigging(rig);
-  buildFlags(rig);
-  if (parts.damage) mizzenTopmast(rig);
+  yield "rig: layout";
+  yield* buildSpars(rig);
+  yield* buildSails(rig);
+  yield* buildRigging(rig);
+  yield* buildFlags(rig);
+  yield "rig: flags";
+  if (parts.damage) {
+    mizzenTopmast(rig);
+    yield "rig: the mizzen topmast";
+  }
 }
 
 /**

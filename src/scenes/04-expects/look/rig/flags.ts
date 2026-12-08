@@ -10,6 +10,7 @@ import {
   type V3,
 } from "@/scenes/03-fleets/look/math";
 import type { FlagShow } from "@/scenes/03-fleets/look/types";
+import { type Steps, whole } from "../../slices";
 import {
   type AtlasBuilder,
   type AtlasPlace,
@@ -441,7 +442,8 @@ function drawFarDesign(
   c.restore();
 }
 
-export function buildFlags(r: Rig): void {
+/** In steps (`../../slices.ts`): a flag a step. */
+export function* buildFlags(r: Rig): Steps {
   const { atlas, lines } = r.parts;
   const paint = r.paint;
   const designs = new Map<string, AtlasPlace>();
@@ -468,7 +470,7 @@ export function buildFlags(r: Rig): void {
   };
   // The signal flags this ship hoists (a later state is a new build; scene
   // 4 lays its hoists by the minute apart from her: `signals.ts`).
-  const signals = signalPatches(
+  const signals = yield* signalPatchesSteps(
     atlas,
     r.state.hoists.flatMap((h) => h.flags),
   );
@@ -483,6 +485,7 @@ export function buildFlags(r: Rig): void {
     ...(r.state.extra ?? []),
   ];
   for (const f of colours) {
+    yield "flags: a flag";
     seed += 1.93;
     const place = designOf(f.design, f.hoist, f.fly);
     // A pendant twice her beam long hangs in long folds in the light air.
@@ -579,21 +582,33 @@ export function signalPatches(
   atlas: AtlasBuilder,
   flags: readonly SignalFlag[],
 ): Map<SignalFlag, AtlasPlace> {
+  return whole(signalPatchesSteps(atlas, flags));
+}
+
+/** `signalPatches` in steps (`../../slices.ts`): a design a step. */
+export function* signalPatchesSteps(
+  atlas: AtlasBuilder,
+  flags: readonly SignalFlag[],
+): Steps<Map<SignalFlag, AtlasPlace>> {
   const signals = new Map<SignalFlag, AtlasPlace>();
   const hoisted = new Set(flags);
   for (const s of SIGNALS)
-    if (hoisted.has(s))
+    if (hoisted.has(s)) {
       signals.set(
         s,
         atlas.patch(168, 112, (c, pw, ph) => drawSignal(s, c, pw, ph)),
       );
+      yield "flags: a signal's design";
+    }
   // The pendants only where a hoist flies one.
   for (const s of PENDANTS)
-    if (hoisted.has(s))
+    if (hoisted.has(s)) {
       signals.set(
         s,
         atlas.patch(384, 40, (c, pw, ph) => drawPendant(s, c, pw, ph)),
       );
+      yield "flags: a pendant's design";
+    }
   return signals;
 }
 

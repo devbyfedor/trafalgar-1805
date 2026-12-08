@@ -1,11 +1,12 @@
 import { shipLook } from "@/scenes/03-fleets/look/catalog";
 import type { V3 } from "@/scenes/03-fleets/look/math";
+import type { Steps } from "../../slices";
 import { END_MINUTE, LAST_MINUTE, PASS, shipAt, victoryAt } from "../chrono";
 import { bearingDir, bearingOf } from "../space";
 import { VICTORY_TYPE } from "../victory";
 import { type Chip, type Opening, ShipChips } from "./Chips";
 import {
-  castAt,
+  castAtSteps,
   gunMasses,
   type Place,
   type PlanMass,
@@ -54,7 +55,7 @@ import type { FireAccess, ShipLayer } from "./types";
  *
  * Every place here is the world's that rides with the Victory (her middle
  * at the origin) at the minute of the thing placed; the plan's ground
- * takes her run and the air's drift out (`kit.ts`, `withMasses`).
+ * takes her run and the air's drift out (`kit.ts`, `withMassesSteps`).
  *
  * Liberties: the order among her decks, each gun's second within the
  * eighteen it bears, where each shot strikes the stern, how the stern
@@ -604,8 +605,9 @@ const FRAME: readonly V3[] = [
 ];
 
 /** The stern's breaking: an opening where each shot strikes and the pieces it throws out into the gap. */
-function sternWreck(access: FireAccess): ShipLayer[] {
+function* sternWreck(access: FireAccess): Steps<ShipLayer[]> {
   const plan = pass();
+  yield "fire: the pass's plan";
   const ship = access.ships.get(BUCENTAURE);
   if (!plan || !ship) return [];
   const rng = rngOf(21101805);
@@ -659,15 +661,15 @@ function sternWreck(access: FireAccess): ShipLayer[] {
       });
     }
   };
-  const strike = (
+  const strike = function* (
     minute: number,
     across: number,
     height: number,
     half: readonly [number, number],
     pieces: number,
     glass = 0,
-  ): boolean => {
-    const hit = castAt(ship, [-16, height, across], [1, 0, 0], 26);
+  ): Steps<boolean> {
+    const hit = yield* castAtSteps(ship, [-16, height, across], [1, 0, 0], 26);
     // The stern alone: a ray that passes it and finds her side forward is no strike.
     if (!hit || hit.point[0] > 5) return false;
     openings.push({
@@ -735,14 +737,16 @@ function sternWreck(access: FireAccess): ShipLayer[] {
         const across = -(HALF_STERN - 0.9) + pitch * (k + 0.5);
         // The balls sweep across in a few hundredths of a second.
         const at = minute + (0.02 * k) / 60;
-        if (strike(at, across, mid, [pitch * 0.74, tall * 1.12], 14, 22)) {
+        if (
+          yield* strike(at, across, mid, [pitch * 0.74, tall * 1.12], 14, 22)
+        ) {
           const place: V3 = [-0.6, mid, across];
           thrown(at, place, pitch, 3, "sash");
           timber(at, across, mid + 0.6, 3);
         }
       }
       // The round shot itself, lower, through the counter.
-      strike(minute, g.across, mid - 1.5, [0.8, 0.7], 30);
+      yield* strike(minute, g.across, mid - 1.5, [0.8, 0.7], 30);
       timber(minute, g.across, mid + 1, 6);
       continue;
     }
@@ -750,7 +754,7 @@ function sternWreck(access: FireAccess): ShipLayer[] {
     // a plank's breadth of the counter.
     const tier = tierAt(g.height);
     const struck = tier
-      ? strike(
+      ? yield* strike(
           minute,
           g.across,
           (tier.y0 + tier.y1) / 2,
@@ -758,7 +762,7 @@ function sternWreck(access: FireAccess): ShipLayer[] {
           14,
           tier === upper ? 6 : 10,
         )
-      : strike(minute, g.across, g.height, [0.62, 0.55], 20);
+      : yield* strike(minute, g.across, g.height, [0.62, 0.55], 20);
     if (struck && n++ % 3 === 0)
       timber(minute, g.across, Math.max(5.5, g.height));
   }
@@ -773,7 +777,7 @@ function sternWreck(access: FireAccess): ShipLayer[] {
   ];
 }
 
-/** The layers of the broadside laid on the ships: the Bucentaure's stern breaking. */
-export function broadsideLayers(access: FireAccess): ShipLayer[] {
+/** The layers of the broadside laid on the ships: the Bucentaure's stern breaking; in steps (`../../slices.ts`). */
+export function broadsideLayers(access: FireAccess): Steps<ShipLayer[]> {
   return sternWreck(access);
 }

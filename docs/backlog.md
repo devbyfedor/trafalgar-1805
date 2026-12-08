@@ -420,9 +420,20 @@ By his order of 5 December 2026 (`decisions.md`, "Scene 4, stage A: A3 part 2", 
 - **The British Neptune's far drawing** moves 2 to 5.5 px when laid anew in beat 4, beyond the frame's left edge (no one sees it); were the camera to turn that way, her drawing laid for a view on a finer grid, or she as geometry.
 - **Polish of every kind** left by A3 parts 2 and 3: whatever their sessions name in `decisions.md` as "not done", unless it looks broken.
 
-## Scene 4, before publication: its stage made in slices (found in session 102, 8 December 2026)
+## Scene 4: its stage made in slices (found in session 102; done in session 103, 8 December 2026)
 
-A reader who scrolls on from scene 3 into scene 4 without stopping meets scene 4's stage being made under the scroll (`decisions.md`, "Scene 4: session 102", "The index's late frame"). Rough, at 1280x720 at 1.5: at 300 px/s 15 late frames and 11 long tasks, the longest 550 to 730 ms, in the 3 screens before the join; at 800 px/s 17 and 12, and the stage ready only at scene 4's screen 1.18, after its painting should have begun to come in. The pieces: the renderer with the sky and the sea about 100 ms, the Victory about 300, each of five near ships 130 to 255, the maps, boards and splashes about 105, the smoke about 70, the fire's layers on the ships about 550, the frame drawn unseen 100 to 250. The brief asks for idle slices of at most 4 ms (`<technology>`).
-- The lead: the ships' geometry (`look/ship.ts`, `buildHull`, `buildRig`: plain arrays) built in a worker and sent as buffers, the atlases painted in slices; the fire's layers one step each; the frame drawn unseen split by its parts; the stills held to the byte as the proof.
-- A timing that starts in scene 3 with scene 4 not yet made (`.claude/s102/through.mjs`, rough) for the night's chain: its tools all wait for the stage before they time.
-- With it, a guard against making the stage while scene 3's camera glides (index, cards): rare (a click within some 3 s of screen 10), and it needs scene 3 to share its glide's state through `handoff.ts`.
+**Done** (`decisions.md`, "Scene 4: session 103"): the stage is made in idle slices of 4 ms, a slice a frame, from scene 3's screen 3, its context as the page starts. On the viewer's road (a fresh page scrolled from its top to its end without a stop, 1280x720 and 1920x1080, 300 and 800 px/s; rough, by day): 0 long tasks under the wheel, the stage ready at scene 3's screens 4.8 to 9.9, the join at 18 (`main` before it: 7 or 8 long tasks of 52 to 265 ms at screens 15 to 17 in every run).
+
+Left from it, none of them a thing a viewer notices:
+- **Some steps run past the brief's 4 ms**: a dozen of 3 to 7 ms in a making (a flag, a deck's ports, the stern's face, the sky, the ranging shots' splashes, the lee column's first scan step, a part sent to the GPU), so the longest slice is 7 to 9 ms. Each can be cut further as the sails were.
+- **A timing that starts in scene 3 with scene 4 not yet made, for the night's chain**: its tools all wait for the stage before they time. The rough probes are `.claude/s103/road.mjs` (the whole road) and `.claude/s103/ready.mjs` (the moment the stage becomes ready), git-ignored.
+- **A guard against making the stage while scene 3's camera glides** (index, cards): the making is now slices of a few milliseconds, so the need is small; not measured with a glide.
+- **The viewer's road was not run at 2560x1440 and 3440x1440**, nor at night; only the owner can verify the 60 fps on his GPU (`?debug`).
+- **A window made larger after the page starts** (before scene 3's screen 3): the renderer's first size then makes the multisampled buffer anew (8 to 17 ms once, under the scroll). Not measured.
+
+## The viewer's road: found in session 103 and not mended (8 December 2026)
+
+`decisions.md`, "Scene 4: session 103", "Step 4: the viewer's road".
+- **Late frames in scene 1 and at scene 2's start for a reader who scrolls within seconds of the load**: begun 3 s after the load, 6 to 17 frames of 33 to 100 ms in scene 1 (the page's main thread 2 to 3 ms in them: the GPU's process at the chart's start) and, at 800 px/s, 4 to 15 of 33 to 117 ms in scene 2's first five screens; begun 12 s after the load, none. The same on `main` before this session. It is the start-up the owner closed on 12 November 2026 ("The start-up dip" above; the branches `s21-load-wip` and `s21-perf` hold the unfinished work); in session 103's report as a question.
+- **One frame of 33 ms at scene 2's screen 22.7 at 800 px/s** (two runs of the first four on the branch, not in the last four; the main thread 3 ms in it; not at 300 px/s). Scene 2's own, cause not looked for.
+- **Scene 4's stage is drawn every frame within a screen after its end**, so at the page's very end (the card), at 1920x1080, it still draws unseen (`Scene04Expects.tsx`, `shown`: to the trigger's end and a screen more; the state at the end reads opacity 1 there and 0 at 1280x720, a rounding of the page's last pixel). A cost on the GPU while the card is read, nothing seen.

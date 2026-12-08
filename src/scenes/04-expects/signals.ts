@@ -17,7 +17,7 @@ import {
   makeParts,
 } from "./look/builders";
 import type { Painting } from "./look/paint";
-import { layHoist, signalPatches } from "./look/rig/flags";
+import { layHoist, signalPatchesSteps } from "./look/rig/flags";
 import { makeRig } from "./look/rig/layout";
 import { SHADOW_LAYER } from "./look/ship";
 import {
@@ -27,6 +27,7 @@ import {
   VICTORY_TYPE,
   type VictoryState,
 } from "./look/victory";
+import type { Steps } from "./slices";
 
 /**
  * The Victory's signals by the minute (A3 part 2; docs/decisions.md, "Scene
@@ -250,13 +251,18 @@ export class VictorySignals {
   private readonly hoists: HoistPiece[] = [];
   private readonly disposers: (() => void)[] = [];
 
-  /** `state`: her state as she is built (her moment and head lay the flags as her own). */
-  constructor(painting: Painting, state: VictoryState, anisotropy = 8) {
+  /**
+   * Lays her signals, in steps (`slices.ts`), once, before anything else
+   * is asked of them. `state`: her state as she is built (her moment and
+   * head lay the flags as her own).
+   */
+  *lay(painting: Painting, state: VictoryState, anisotropy = 8): Steps {
     const parts = makeParts();
     const rig = makeRig(parts, VICTORY_TYPE, state);
     const atlas = new AtlasBuilder(1024);
     const used: SignalFlag[] = SIGNAL_PLAN.flatMap((s) => s.hoist.flags);
-    const places = signalPatches(atlas, used);
+    yield "signals: the rig";
+    const places = yield* signalPatchesSteps(atlas, used);
     if (!atlas.image) throw new Error("no signal flags to draw");
     const tex = new CanvasTexture(atlas.image);
     tex.colorSpace = NoColorSpace;
@@ -277,6 +283,7 @@ export class VictorySignals {
     // The flags' seeds run on from her colours', as `buildFlags` lays them.
     let seed = 0.37 + 1.93 * state.moment.flags.length;
     for (const show of SIGNAL_SHOW) {
+      yield "signals: a hoist";
       const s = SIGNAL_PLAN[show.plan];
       const builders = new Map<number, MeshBuilder>();
       const laid = layHoist(

@@ -9,9 +9,9 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 **Steps:**
 - [x] 1. The rule and the decisions written (`decisions.md`, "Scene 4: session 102"; the brief under the merge condition in `<stage_b>`, and its log).
 - [x] 2. The index's late frame (`decisions.md`, "The index's late frame"): not scene 4's making (9 flights in three probe runs at 1920x1080, 0 late frames, scene 4 made and idle in every one); its cause not found (scene 3's own click or the GPU's process; one frame, not repeated); nothing changed. **Found on the way: a reader scrolling on from scene 3 into scene 4 without stopping meets the stage made under the scroll** (rough, 1280x720: 15 late frames and 11 long tasks, the longest 550 to 730 ms, at 300 px/s; at 800 px/s the stage ready only at scene 4's 1.18); not a merge condition, not mended now, the first item of `backlog.md` before publication.
-- [ ] 3. The measurements.
+- [x] 3. The measurements (`decisions.md`, "The measurements"; records `docs/research/scene-04/measurements/a5-*-s102-*.txt`): the control on `main` not met at 13:45 (the machine slow), met at 14:01; **the index at 1920x1080 met (0 late frames, 0 long tasks)**; **the reader's pass at 1920x1080 met in all four ways; at 1280x720 not clean: 2 late frames (33.6, 33.4 ms; 800 px/s forward) in the first run, 1 (50.0 ms; 300 px/s forward) in the rerun**, each at another place, the page's work small in them (a probe: a fourth, 26.7 ms, nothing of scene 4's in it); the test on `main`'s build to tell the machine from the branch: **the gate not met twice (14:24; 14:39 after ten minutes at rest, `main`'s own scene 3 with 2 late frames)**. **By the conditions written before the last attempt: no merge today, not run again.**
 - [ ] 4. The checks.
-- [ ] 5. The merge.
+- [x] 5. **Not merged, at step 3** (the owner's step 5: the failure did not mend within half an hour): the branch's pass at 1280x720 cannot be told from the day machine's own late frames. What would merge it: `decisions.md`, the last point of "The measurements".
 - [ ] 6. This file, the report.
 
 ## Session 101 (8 December 2026, night): scene 4, the hitches of first use found and mended; the night's chain (A5)

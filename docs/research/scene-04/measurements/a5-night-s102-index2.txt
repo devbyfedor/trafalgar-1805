@@ -1,0 +1,5 @@
+A5's night: scripts/dev/expects-night.mjs --branch=scene4-stage-a --only=index --sizes=1920x1080@1 --tag=s102-index2; from 14:01:05 to 14:05:57, 4 min 52 s; exit 0.
+The branch scene4-stage-a at d0b096f13cf4fb184119ea0a0c8a570607793109; the chain's log in .claude/night/a5-out-s102-index2/night.log.
+
+control-main 1280x720@1.5: met (the machine quiet)
+index 1920x1080@1: met (1 min 47 s)

@@ -391,12 +391,17 @@ export function Scene04Expects() {
           let shownHour = -1;
           let reported = -1;
           let warm = false;
-          // A measurement's record of the scene's own draws (the night's
-          // chain, scripts/dev/expects-measure.mjs): each draw's start and
-          // its main-thread milliseconds, into a buffer made when the record
-          // begins, so nothing is allocated in a frame.
-          let drawRec: Float64Array | null = null;
-          let drawRecN = 0;
+          // The scene's draw in a frame: the director's own. While a
+          // measurement's record is on (`__expects.record`, the night's
+          // chain: scripts/dev/expects-measure.mjs) it is the same draw
+          // timed, each draw's start and its main-thread milliseconds put
+          // in a buffer made when the record begins; off, nothing of the
+          // record is in the frame (session 101, the owner's order: the
+          // hook costs nothing outside a measurement).
+          const plainDraw = (d: ExpectsDirector, s: number, t: number) =>
+            d.draw(s, t);
+          let drawFrame = plainDraw;
+          let recorded: (() => number[]) | null = null;
           const size = () => {
             director?.resize(
               window.innerWidth,
@@ -522,8 +527,10 @@ export function Scene04Expects() {
               canvas.style.opacity = "0";
               return;
             }
-            // Once made, one frame drawn unseen: the shaders compiled and the
-            // far ships' drawings asked for before the reader comes.
+            // Once made, one frame drawn unseen: the shadow maps' pass
+            // compiled (every other program is, as the stage is made:
+            // `ExpectsStage.compilePrograms`), the first textures sent and
+            // the far ships' drawings asked for before the reader comes.
             if (!warm) {
               if (!calm()) return;
               warm = true;
@@ -534,14 +541,13 @@ export function Scene04Expects() {
             const alive = Math.min(1, Math.max(0, (screens - a0) / (a1 - a0)));
             const k = alive * alive * (3 - 2 * alive);
             canvas.style.opacity = shown ? String(k) : "0";
-            if (!shown || k <= 0 || benching) return;
-            if (drawRec && 2 * drawRecN < drawRec.length) {
-              const t0 = performance.now();
-              d.draw(screens, held ?? time);
-              drawRec[2 * drawRecN] = t0;
-              drawRec[2 * drawRecN + 1] = performance.now() - t0;
-              drawRecN++;
-            } else d.draw(screens, held ?? time);
+            if (!shown || k <= 0 || benching) {
+              // A far drawings' set on its way to the GPU goes on without
+              // the stage drawn (`ExpectsStage.pump`).
+              if (!benching) d.stage.pump();
+              return;
+            }
+            drawFrame(d, screens, held ?? time);
           };
           gsap.ticker.add(tick);
 
@@ -612,14 +618,23 @@ export function Scene04Expects() {
             },
             record: (on: boolean, draws = 20000) => {
               if (on) {
-                drawRec = new Float64Array(2 * draws);
-                drawRecN = 0;
+                const buf = new Float64Array(2 * draws);
+                let n = 0;
+                drawFrame = (d, s, t) => {
+                  const t0 = performance.now();
+                  d.draw(s, t);
+                  if (2 * n < buf.length) {
+                    buf[2 * n] = t0;
+                    buf[2 * n + 1] = performance.now() - t0;
+                    n++;
+                  }
+                };
+                recorded = () => Array.from(buf.subarray(0, 2 * n));
                 return null;
               }
-              const out = drawRec
-                ? Array.from(drawRec.subarray(0, 2 * drawRecN))
-                : [];
-              drawRec = null;
+              drawFrame = plainDraw;
+              const out = recorded?.() ?? [];
+              recorded = null;
               return out;
             },
           };

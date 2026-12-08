@@ -4,6 +4,9 @@
 // part of the site or the tests. Run it on a quiet machine against a
 // production build served on 127.0.0.1 and confirmed by served.mjs; start
 // nothing else while it runs (a tool call of one's own makes late frames).
+// Each mode first waits for the page as a reader coming to scene 4 has it:
+// Boulogne's painting done (`__road.seaReady`) and scene 4's stage made
+// (`__expects.ready`; session 101).
 //
 //   node scripts/dev/expects-measure.mjs pass <out.json>
 //     A reader's scroll through scene 4: the wheel through Lenis, by the
@@ -289,18 +292,24 @@ try {
 const html = await (await fetch(`${base}/`)).text();
 result.buildId =
   html.match(/\\?"b\\?":\\?"([A-Za-z0-9_-]{6,64})\\?"/)?.[1] ?? "?";
-// Scene 4 made as a reader nearing it has it, before anything is timed.
+// Before anything is timed, the page as a reader coming to scene 4 has it:
+// Boulogne's painting done (scene 2's: its plates are painted in the page's
+// idle time from the chart's start, and on a jump into scene 4 right after
+// the page loaded their first rasters, still under way, held the GPU
+// process 34 to 84 ms at a time through the join; session 101), and scene
+// 4's stage made and ready (its programs compiled; until session 101 the
+// wait was for its director alone, and the timing could begin while the
+// stage was still being made).
 await page.evaluate(() => window.__expects.load());
-const made = await page
-  .waitForFunction(() => !!window.__expects?.stats(), null, {
-    timeout: 240_000,
-    polling: 200,
-  })
-  .then(
+const waitFor = (test) =>
+  page.waitForFunction(test, null, { timeout: 240_000, polling: 200 }).then(
     () => true,
     () => false,
   );
-if (!made) await finish(2, "scene 4's stage was not made in 240 s");
+if (!(await waitFor(() => window.__road?.seaReady === true)))
+  await finish(2, "Boulogne's painting was not done in 240 s");
+if (!(await waitFor(() => window.__expects?.ready === true)))
+  await finish(2, "scene 4's stage was not made in 240 s");
 result.renderer = await page.evaluate(() => {
   const gl = document.querySelector("#expects canvas")?.getContext("webgl2");
   const ext = gl?.getExtension("WEBGL_debug_renderer_info");

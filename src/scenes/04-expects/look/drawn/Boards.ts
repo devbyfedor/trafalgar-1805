@@ -4,6 +4,7 @@ import {
   type Camera,
   DataTexture,
   DoubleSide,
+  ExternalTexture,
   GLSL3,
   LinearFilter,
   LinearMipmapLinearFilter,
@@ -11,8 +12,10 @@ import {
   NormalBlending,
   RGBAFormat,
   ShaderMaterial,
+  type Texture,
   UnsignedByteType,
   Vector3,
+  type WebGLRenderer,
 } from "three";
 import { RAD, type V3 } from "@/scenes/03-fleets/look/math";
 import { PAINT_GLSL, type Painting } from "../paint";
@@ -132,13 +135,43 @@ export interface BoardDrawing {
   at: V3;
 }
 
-/** A set of drawings as laid, for the checks (DrawnBoards.opaqueBoxes). */
-interface Kept {
+/** A set of drawings laid out on one texture (`DrawnBoards.lay`, `begin`). */
+interface Laid {
   W: number;
-  data: Uint8Array;
+  H: number;
+  mip: boolean;
+  /** Each drawing as laid: the worker's reply (its own pixels), its place on the texture, her middle and the board's basis. */
   items: { r: DrawnReply; x: number; y: number; at: V3; basis: number[] }[];
+  position: Float32Array;
+  uv: Float32Array;
+  anchor: Float32Array;
+  life: Float32Array;
+  index: Uint16Array;
+  /** Each drawing's slot by its place in the list given. */
+  slots: Int32Array;
+}
+
+/** A set of drawings as shown, for the checks (DrawnBoards.opaqueBoxes). */
+interface Kept {
+  items: Laid["items"];
   boxes: ([number, number, number, number] | null)[] | null;
 }
+
+/** A set being sent to the GPU a slice at a time (`DrawnBoards.begin`, `advance`). */
+interface Upload {
+  laid: Laid;
+  /** Its texture, made by the first `advance`, and its levels. */
+  texture: WebGLTexture | null;
+  levels: number;
+  /** Where it is: 0 its texture to make, 1 its first level to clear, 2 the others, 3 the drawings to send, 4 the smaller copies to make, 5 to show. */
+  step: number;
+  /** The drawing being sent and its next row. */
+  next: number;
+  row: number;
+}
+
+/** The most bytes of a drawing sent to the GPU in one call (`advance`). */
+const SLICE_BYTES = 1 << 19;
 
 export class DrawnBoards {
   readonly object: Mesh;
@@ -149,8 +182,15 @@ export class DrawnBoards {
   height = 0;
   private readonly geometry = new BufferGeometry();
   private readonly material: ShaderMaterial;
-  private texture: DataTexture | null = null;
-  /** What the checks need of the last set laid (opaqueBoxes), kept as laid; nothing is worked out until they ask. */
+  private texture: Texture | null = null;
+  /** The texture shown when it is the boards' own (`advance`): deleted with it. */
+  private glTexture: WebGLTexture | null = null;
+  private gl: WebGL2RenderingContext | null = null;
+  /** The framebuffer a new texture's levels are cleared through (`clearLevels`). */
+  private fb: WebGLFramebuffer | null = null;
+  /** A set being sent to the GPU (`begin`); the set before it is shown till it is whole. */
+  private upload: Upload | null = null;
+  /** What the checks need of the set shown (opaqueBoxes), kept as laid; nothing is worked out until they ask. */
   private kept: Kept | null = null;
 
   constructor(painting: Painting) {
@@ -169,14 +209,223 @@ export class DrawnBoards {
     this.object.frustumCulled = false;
     this.object.visible = false;
     this.object.renderOrder = 5;
+    // A position from the first, empty till a set is shown: three.js makes
+    // a program for a geometry with one, and the stage compiles its
+    // programs before its first frame (`ExpectsStage.compilePrograms`).
+    this.geometry.setAttribute(
+      "position",
+      new BufferAttribute(new Float32Array(0), 3),
+    );
   }
 
   /**
-   * Lays a set of drawings, each made for `eye`: packed on one texture in
-   * rows, a quad each. `mip`: the texture keeps smaller copies (drawings
-   * made larger than they are shown).
+   * Lays a set of drawings, each made for `eye`, at once: packed on one
+   * texture in rows, a quad each. `mip`: the texture keeps smaller copies
+   * (drawings made larger than they are shown). The lab's way (A2's sample
+   * stage); the scene's stage sends a set a slice a frame (`begin`).
    */
   lay(list: readonly BoardDrawing[], eye: V3, mip = false): void {
+    this.cancel();
+    const laid = this.layout(list, eye, mip);
+    const { W, H } = laid;
+    const data = new Uint8Array(W * H * 4);
+    for (const { r, x, y } of laid.items) {
+      if (!r.pixels) continue;
+      const src = new Uint8Array(r.pixels);
+      for (let j = 0; j < r.h; j++)
+        data.set(
+          src.subarray(j * r.w * 4, (j + 1) * r.w * 4),
+          ((y + j) * W + x) * 4,
+        );
+    }
+    const tex = new DataTexture(data, W, H, RGBAFormat, UnsignedByteType);
+    tex.magFilter = LinearFilter;
+    tex.minFilter = mip ? LinearMipmapLinearFilter : LinearFilter;
+    tex.generateMipmaps = mip;
+    tex.needsUpdate = true;
+    this.show(laid, tex, null);
+  }
+
+  /**
+   * Begins a set of drawings, each made for `eye`, laid out as `lay` lays
+   * them; `advance` sends it to the GPU a slice a frame and shows it whole
+   * in place of the set before it (session 101: a set for beat 2's and 3's
+   * long lens is some 15 million pixels, and sent at once in one frame it
+   * held the main thread 32 to 68 ms, its packing 13 to 29 more).
+   */
+  begin(list: readonly BoardDrawing[], eye: V3, mip = false): void {
+    this.cancel();
+    const laid = this.layout(list, eye, mip);
+    this.upload = {
+      laid,
+      texture: null,
+      levels: mip ? Math.floor(Math.log2(Math.max(laid.W, laid.H))) + 1 : 1,
+      step: 0,
+      next: 0,
+      row: 0,
+    };
+  }
+
+  /** Whether a set begun is still being sent (`begin`). */
+  get pending(): boolean {
+    return this.upload !== null;
+  }
+
+  /**
+   * The set begun taken one step on toward the GPU; true once it is shown,
+   * or when none is begun. Each heavy step of the GPU's has a frame of its
+   * own (session 101: on the long lens a frame is some 10 ms of the GPU, and
+   * a set's clears or its smaller copies, some 60 MB each, laid on one made
+   * it late): its texture made; its first level cleared; the other levels
+   * cleared; the drawings sent, `bytes` a frame (counted in bytes, not in
+   * the main thread's time: a slice is copied for the GPU's process in a
+   * tenth of a millisecond, and some 16 MB sent in a frame filled what it
+   * takes in, so that a slice then waited for it 7 to 36 ms); its smaller
+   * copies made; then it is shown.
+   * The texture is the boards' own (three.js's `ExternalTexture` over it):
+   * the same size, levels, filters and pixels as `lay`'s, each drawing sent
+   * from its own pixels to its place, with nothing packed on the main
+   * thread; its smaller copies are made once it is whole.
+   */
+  advance(renderer: WebGLRenderer, bytes: number): boolean {
+    const up = this.upload;
+    if (!up) return true;
+    const gl = renderer.getContext() as WebGL2RenderingContext;
+    this.gl = gl;
+    const state = renderer.state;
+    const { laid } = up;
+    const t = up.texture;
+    if (!t) {
+      const made = gl.createTexture();
+      up.texture = made;
+      state.bindTexture(gl.TEXTURE_2D, made);
+      gl.texStorage2D(gl.TEXTURE_2D, up.levels, gl.RGBA8, laid.W, laid.H);
+      // As three.js sets a DataTexture's: clamped at its edges, linear.
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(
+        gl.TEXTURE_2D,
+        gl.TEXTURE_MIN_FILTER,
+        laid.mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR,
+      );
+      up.step = 1;
+      return false;
+    }
+    if (up.step === 1) {
+      this.clearLevels(renderer, t, 0, 1);
+      up.step = up.levels > 1 ? 2 : 3;
+      return false;
+    }
+    if (up.step === 2) {
+      this.clearLevels(renderer, t, 1, up.levels);
+      up.step = 3;
+      return false;
+    }
+    if (up.step === 3) {
+      state.bindTexture(gl.TEXTURE_2D, t);
+      // As three.js sends a DataTexture's pixels: as they are, rows packed.
+      state.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      state.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      state.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+      state.pixelStorei(gl.UNPACK_ROW_LENGTH, 0);
+      state.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
+      state.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
+      let sent = 0;
+      while (up.next < laid.items.length) {
+        const { r, x, y } = laid.items[up.next];
+        if (!r.pixels || r.w <= 0 || r.h <= 0) {
+          up.next++;
+          up.row = 0;
+          continue;
+        }
+        const rows = Math.min(
+          r.h - up.row,
+          Math.max(1, Math.floor(SLICE_BYTES / (r.w * 4))),
+        );
+        gl.texSubImage2D(
+          gl.TEXTURE_2D,
+          0,
+          x,
+          y + up.row,
+          r.w,
+          rows,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          new Uint8Array(r.pixels, up.row * r.w * 4, rows * r.w * 4),
+        );
+        up.row += rows;
+        if (up.row >= r.h) {
+          up.next++;
+          up.row = 0;
+        }
+        sent += rows * r.w * 4;
+        if (sent >= bytes) return false;
+      }
+      up.step = laid.mip ? 4 : 5;
+      return false;
+    }
+    if (up.step === 4) {
+      state.bindTexture(gl.TEXTURE_2D, t);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      up.step = 5;
+      return false;
+    }
+    this.upload = null;
+    this.show(laid, new ExternalTexture(t), t);
+    return true;
+  }
+
+  /**
+   * Each level of a texture just made cleared on the GPU, to the zeros it
+   * holds: a WebGL texture reads as zeros until it is written, and a level
+   * first written in part was zeroed whole in the GPU's process before that
+   * first slice (session 101: a flush of 28 ms there for a set of the long
+   * lens, a late frame); cleared here, it is written whole by the GPU.
+   */
+  private clearLevels(
+    renderer: WebGLRenderer,
+    texture: WebGLTexture,
+    from: number,
+    to: number,
+  ): void {
+    const gl = renderer.getContext() as WebGL2RenderingContext;
+    const state = renderer.state;
+    const target = renderer.getRenderTarget();
+    if (!this.fb) this.fb = gl.createFramebuffer();
+    state.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
+    state.buffers.color.setMask(true);
+    state.buffers.color.setClear(0, 0, 0, 0, false);
+    state.disable(gl.SCISSOR_TEST);
+    for (let level = from; level < to; level++) {
+      gl.framebufferTexture2D(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.TEXTURE_2D,
+        texture,
+        level,
+      );
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+    gl.framebufferTexture2D(
+      gl.FRAMEBUFFER,
+      gl.COLOR_ATTACHMENT0,
+      gl.TEXTURE_2D,
+      null,
+      0,
+    );
+    // Three's own framebuffer and viewport back (its state knows ours).
+    renderer.setRenderTarget(target);
+  }
+
+  /** A set begun and not yet shown let go. */
+  private cancel(): void {
+    if (this.upload?.texture) this.gl?.deleteTexture(this.upload.texture);
+    this.upload = null;
+  }
+
+  /** A set's layout: packed on one texture in rows, a quad each. */
+  private layout(list: readonly BoardDrawing[], eye: V3, mip: boolean): Laid {
     const GAP = 2;
     const sorted = [...list].sort((a, b) => b.reply.h - a.reply.h);
     const area = sorted.reduce((s, d) => s + d.reply.w * d.reply.h, 0);
@@ -197,14 +446,13 @@ export class DrawnBoards {
       row = Math.max(row, d.reply.h);
     }
     const H = Math.max(1, y + row);
-    const data = new Uint8Array(W * H * 4);
     const n = sorted.length;
     const position = new Float32Array(n * 12);
     const uv = new Float32Array(n * 8);
     const anchor = new Float32Array(n * 12);
     const life = new Float32Array(n * 12);
     const index = new Uint16Array(n * 6);
-    const items: Kept["items"] = [];
+    const items: Laid["items"] = [];
     sorted.forEach((d, i) => {
       const r = d.reply;
       const p = places[i];
@@ -223,14 +471,6 @@ export class DrawnBoards {
           l ? [l.phase, l.roll * along, PITCH * across] : [0, 0, 0],
           i * 12 + k * 3,
         );
-      }
-      if (r.pixels) {
-        const src = new Uint8Array(r.pixels);
-        for (let j = 0; j < r.h; j++)
-          data.set(
-            src.subarray(j * r.w * 4, (j + 1) * r.w * 4),
-            ((p.y + j) * W + p.x) * 4,
-          );
       }
       // Square to the line from the eye: the drawing's own right and up.
       let dx = d.at[0] - eye[0];
@@ -264,7 +504,6 @@ export class DrawnBoards {
       corner(0, r.h, 3);
       items.push({ r, x: p.x, y: p.y, at: d.at, basis: [rx, rz, ux, uy, uz] });
     });
-    this.kept = { W, data, items, boxes: null };
     // Drawn far to near from the eye, as a painter lays them: the boards
     // write no depth, so a nearer ship's drawing must come after a farther
     // one's where they overlap (a ship alongside another, the line seen
@@ -281,29 +520,46 @@ export class DrawnBoards {
         k * 6,
       );
     });
+    return {
+      W,
+      H,
+      mip,
+      items,
+      position,
+      uv,
+      anchor,
+      life,
+      index,
+      slots: Int32Array.from(list, (d) => sorted.indexOf(d)),
+    };
+  }
+
+  /** A set shown: its quads and its texture in place of the last. */
+  private show(laid: Laid, texture: Texture, own: WebGLTexture | null): void {
+    this.kept = { items: laid.items, boxes: null };
     // For `shift`: the laid corners and anchors, and each drawing's slot by
     // its place in the list given.
-    this.laid = position.slice();
-    this.laidAnchor = anchor.slice();
-    this.slots = Int32Array.from(list, (d) => sorted.indexOf(d));
-    this.geometry.setAttribute("position", new BufferAttribute(position, 3));
-    this.geometry.setAttribute("uv", new BufferAttribute(uv, 2));
-    this.geometry.setAttribute("aAnchor", new BufferAttribute(anchor, 3));
-    this.geometry.setAttribute("aLife", new BufferAttribute(life, 3));
-    this.geometry.setIndex(new BufferAttribute(index, 1));
+    this.laid = laid.position.slice();
+    this.laidAnchor = laid.anchor.slice();
+    this.slots = laid.slots;
+    this.geometry.setAttribute(
+      "position",
+      new BufferAttribute(laid.position, 3),
+    );
+    this.geometry.setAttribute("uv", new BufferAttribute(laid.uv, 2));
+    this.geometry.setAttribute("aAnchor", new BufferAttribute(laid.anchor, 3));
+    this.geometry.setAttribute("aLife", new BufferAttribute(laid.life, 3));
+    this.geometry.setIndex(new BufferAttribute(laid.index, 1));
 
     this.texture?.dispose();
-    const tex = new DataTexture(data, W, H, RGBAFormat, UnsignedByteType);
-    tex.magFilter = LinearFilter;
-    tex.minFilter = mip ? LinearMipmapLinearFilter : LinearFilter;
-    tex.generateMipmaps = mip;
-    tex.needsUpdate = true;
-    this.texture = tex;
-    this.material.uniforms.uMap.value = tex;
-    this.width = W;
-    this.height = H;
-    this.bytes = Math.round(W * H * 4 * (mip ? 4 / 3 : 1));
-    this.object.visible = n > 0;
+    if (this.glTexture) this.gl?.deleteTexture(this.glTexture);
+    this.texture = texture;
+    this.glTexture = own;
+    this.material.uniforms.uMap.value = texture;
+    this.width = laid.W;
+    this.height = laid.H;
+    this.bytes = Math.round(laid.W * laid.H * 4 * (laid.mip ? 4 / 3 : 1));
+    this.object.visible = laid.items.length > 0;
   }
 
   private laid: Float32Array | null = null;
@@ -357,14 +613,16 @@ export class DrawnBoards {
     const laid = this.laid;
     if (!kept || !slots || !laid) return [];
     if (!kept.boxes)
-      kept.boxes = kept.items.map(({ r, x, y }) => {
+      kept.boxes = kept.items.map(({ r }) => {
+        if (!r.pixels) return null;
+        const px = new Uint8Array(r.pixels);
         let l = r.w;
         let t = r.h;
         let rt = -1;
         let b = -1;
         for (let j = 0; j < r.h; j++)
           for (let i = 0; i < r.w; i++)
-            if (kept.data[((y + j) * kept.W + x + i) * 4 + 3] > 24) {
+            if (px[(j * r.w + i) * 4 + 3] > 24) {
               if (i < l) l = i;
               if (i > rt) rt = i;
               if (j < t) t = j;
@@ -414,8 +672,13 @@ export class DrawnBoards {
   }
 
   dispose(): void {
+    this.cancel();
     this.geometry.dispose();
     this.material.dispose();
     this.texture?.dispose();
+    if (this.glTexture) this.gl?.deleteTexture(this.glTexture);
+    this.glTexture = null;
+    if (this.fb) this.gl?.deleteFramebuffer(this.fb);
+    this.fb = null;
   }
 }

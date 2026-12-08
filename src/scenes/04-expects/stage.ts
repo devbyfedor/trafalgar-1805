@@ -99,6 +99,18 @@ const FAR_OVER = 2;
 const FAR_MOVE = 25;
 const FAR_TURN = 10;
 const FAR_MINUTE = 1;
+/** A far drawings' set is sent to the GPU this many bytes a frame (`DrawnBoards.advance`; session 101): some 60 MB for beat 2's and 3's long lens, half a second. */
+const FAR_FRAME_BYTES = 2 << 20;
+
+/** How long the stage waits for its programs' links before it is ready, ms (`compilePrograms`). */
+const LINK_WAIT = 20000;
+
+/** A program of three.js's as it is (its types leave out `isReady`). */
+interface Linked {
+  isReady(): boolean;
+  getUniforms(): unknown;
+  getAttributes(): unknown;
+}
 
 /** The minute at which the Victory is built (12.10: the second jack up, the boats towed); her signals and her boats ride on her by the minute (`signals.ts`, `boats.ts`). */
 const VICTORY_BUILD_MINUTE = 30;
@@ -198,8 +210,10 @@ export class ExpectsStage {
   private marksDirty = true;
   private readonly eye = new Vector3();
   private lookNow = 0;
-  // The far drawings: the set laid, the set asked for, and when.
+  // The far drawings: the set laid, the set being sent to the GPU, the set
+  // asked for, and when.
   private farLaid: FarLaid[] = [];
+  private farComing: FarLaid[] | null = null;
   private readonly farOffsets = new Float32Array(256);
   private farBusy = false;
   private readonly farFor = [Number.NaN, 0, 0, 0, 0, 0, 0];
@@ -381,7 +395,53 @@ export class ExpectsStage {
         ),
       ),
     );
+    await step();
+    await this.compilePrograms(step);
     this.ready = true;
+  }
+
+  /**
+   * Every program the stage draws with, compiled, linked and read before
+   * the stage is ready (session 101, the owner's order of 8 December 2026).
+   * three.js makes a program where its material is first drawn and reads
+   * it at once, and the read waits for the GPU's compile: on a reader's
+   * first pass that held the main thread 225 ms at the first gun (screen
+   * 10.97, beat 2's fire), 36 ms as the painting comes in (the far
+   * drawings) and 30 ms at 15.1. Here each of the scene's parts is compiled
+   * in turn between the browser's idle moments (three's `compile`: every
+   * material of the part, shown or not), the links are waited for without
+   * blocking (KHR_parallel_shader_compile, as three's `compileAsync`), and
+   * each program is read (its uniforms and attributes: three's first use)
+   * a few at a time. The shadow maps' pass, one material over every part
+   * (`castShadows`), is made with the first frame, drawn unseen
+   * (Scene04Expects.tsx).
+   */
+  private async compilePrograms(step: () => Promise<void>): Promise<void> {
+    const renderer = this.renderer;
+    const gl = renderer.getContext();
+    for (const part of [...this.scene.children]) {
+      renderer.compile(part, this.camera, this.scene);
+      // Sent now: the stage draws nothing yet, and nothing else would send
+      // its context's commands to the GPU's process (the links wait for it).
+      gl.flush();
+      await step();
+    }
+    const programs = (renderer.info.programs ?? []) as unknown as Linked[];
+    // The links, without blocking (at most LINK_WAIT ms: a program still
+    // being linked then is waited for where it is first read).
+    const t0 = performance.now();
+    while (
+      programs.some((p) => !p.isReady()) &&
+      performance.now() - t0 < LINK_WAIT
+    ) {
+      gl.flush();
+      await step();
+    }
+    for (let i = 0; i < programs.length; i++) {
+      programs[i].getUniforms();
+      programs[i].getAttributes();
+      if (i % 6 === 5) await step();
+    }
   }
 
   /** The canvas's width over its height. */
@@ -892,6 +952,8 @@ export class ExpectsStage {
   private drawFar(): void {
     const boards = this.boards;
     if (!boards) return;
+    // Before this frame's shift, so a set comes in where its ships stand now.
+    this.takeFar();
     const laid = this.farLaid;
     if (laid.length) {
       const off = this.farOffsets;
@@ -974,9 +1036,12 @@ export class ExpectsStage {
       ),
     )
       .then((replies: DrawnReply[]) => {
-        this.farBusy = false;
-        if (this.disposed) return;
-        boards.lay(
+        if (this.disposed) {
+          this.farBusy = false;
+          return;
+        }
+        // Busy till the set is shown (above): the checks wait for it.
+        boards.begin(
           replies.map((reply, i) => ({
             reply,
             at: [ships[i].x, 0, ships[i].z] as V3,
@@ -984,7 +1049,7 @@ export class ExpectsStage {
           eye,
           true,
         );
-        this.farLaid = ships.map((s) => ({ id: s.id, x: s.x, z: s.z }));
+        this.farComing = ships.map((s) => ({ id: s.id, x: s.x, z: s.z }));
       })
       .catch((err) => {
         this.farBusy = false;
@@ -992,7 +1057,31 @@ export class ExpectsStage {
       });
   }
 
-  /** Whether a far drawing is being made (the checks wait for it). */
+  /**
+   * A far drawings' set come from the worker, sent to the GPU a slice a
+   * frame (`DrawnBoards.begin`, `advance`), and shown whole in place of the
+   * set before it, which is shown till then.
+   */
+  private takeFar(): void {
+    const coming = this.farComing;
+    if (coming && this.boards?.advance(this.renderer, FAR_FRAME_BYTES)) {
+      this.farLaid = coming;
+      this.farComing = null;
+      this.farBusy = false;
+    }
+  }
+
+  /**
+   * In a frame that draws nothing of the stage (Scene04Expects.tsx's tick:
+   * the reader away from the scene), a far drawings' set coming is sent on
+   * to the GPU all the same (`takeFar`), so none waits for the stage to be
+   * drawn again (the set the first frame, drawn unseen, asks for).
+   */
+  pump(): void {
+    if (this.ready && !this.disposed) this.takeFar();
+  }
+
+  /** Whether a far drawings' set is being made, or sent to the GPU (the checks wait for it). */
   get drawing(): boolean {
     return this.farBusy;
   }

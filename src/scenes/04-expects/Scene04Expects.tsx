@@ -509,6 +509,14 @@ export function Scene04Expects() {
               roadHandoff.screens > LOAD_AT || y > trigger.start - 2 * vh;
             if (!loading && !stills && near && roadHandoff.tail > 0)
               void load();
+            // The screen as the driver stands, every frame, not only from its
+            // updates: a refresh renders the driver with its events held, so
+            // after a window's resize that kept the reader's place (the
+            // trigger's progress the same, no scrub to follow) `screens` was
+            // left where the refresh had passed through, 0, and the painting
+            // and its text stayed unseen until the reader scrolled again
+            // (session 105).
+            follow();
             tl.time(screens);
             // Scene 3's marker while this scene's scroll has begun, and once
             // more as it comes back to its start (1, as scene 3 left it);

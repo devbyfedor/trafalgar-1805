@@ -50,6 +50,11 @@ export function keepPlace(lenis: Lenis): () => void {
       const y = Math.round(placeAgain(laid, last));
       lenis.resize();
       lenis.scrollTo(y, { immediate: true, force: true });
+      // ScrollTrigger reads the scroll from a copy kept until the next
+      // scroll event, and its refresh has just left the old pixels in it:
+      // set through its own scroll function, the update below reads the
+      // place given back, not the old pixels, in this very frame.
+      ScrollTrigger.getScrollFunc(window)(y);
       ScrollTrigger.update();
     }
     laid = layout();

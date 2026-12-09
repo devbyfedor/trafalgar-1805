@@ -481,9 +481,17 @@ export async function createRoadStage(
   let soundingMarks = 1;
   try {
     const riverData = await loadRivers(chart.manifest, options.signal);
+    // The rivers, the tracks and the heads' labels each in an idle slice of
+    // its own: one after another they were one task of 39 to 73 ms some two
+    // seconds after the load, a long task for a reader who scrolls at once
+    // (docs/research/perf-load-s21.md, finding 2; session 105).
+    await idleSlice();
+    options.signal.throwIfAborted();
     const rivers = new Rivers(chart.field, riverData);
     chart.add(rivers, rivers.mesh);
     const legs = [...VILLENEUVE, ...NELSON];
+    await idleSlice();
+    options.signal.throwIfAborted();
     // The fleets' tracks, drawn by date as the period's track charts drew
     // them; added after the lettering, whose names their dates keep clear of.
     const tracks = new Tracks(chart.field, [
@@ -492,8 +500,12 @@ export async function createRoadStage(
       // The army's march to Ulm, drawn by date like them (march.ts).
       ARMY_MARCH,
     ]);
+    await idleSlice();
+    options.signal.throwIfAborted();
     // The fleets' labels at their heads: commander and strength.
     const heads = new HeadLabels(chart.field, roadHeads());
+    await idleSlice();
+    options.signal.throwIfAborted();
     // One atlas for both layers, drawn level by level between frames.
     atlas = await buildGlyphAtlas(
       [...GLYPH_TYPES, ...FLOTILLA_TYPES],

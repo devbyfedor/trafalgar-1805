@@ -57,5 +57,42 @@ export function chartContext(
   for (const shader of [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER])
     for (const precision of [gl.HIGH_FLOAT, gl.MEDIUM_FLOAT])
       gl.getShaderPrecisionFormat(shader, precision);
+  answerAhead(gl);
   return gl;
+}
+
+/**
+ * The parameters three's renderer asks the GPU's process for as it starts,
+ * asked now, with the waits of making the context, and answered from here
+ * after: the default framebuffer's samples, the version, the scissor's box
+ * and the viewport (three r186, `WebGLCapabilities`, `WebGLState`), and the
+ * greatest anisotropy the field's tiles ask for. Each was a round trip
+ * that waited for the GPU's process to finish what it was at, scene 1's
+ * first frames as the chart started: a task of 58 to 148 ms on the page's
+ * main thread a second or two after the load, there for a reader who
+ * scrolls at once (docs/research/perf-load-s21.md, finding 1; session 105,
+ * a trace of the viewer's road). The version and the anisotropy are the
+ * context's own for good; the other three are its state as it is made,
+ * which nothing changes before the renderer starts, and each of those is
+ * answered once (scene 4's context does the same: 04-expects/context.ts).
+ */
+function answerAhead(gl: WebGL2RenderingContext): void {
+  const ask = gl.getParameter.bind(gl);
+  const known = new Map<GLenum, unknown>();
+  const learn = (name: GLenum) => {
+    const value = ask(name);
+    // (Null from a context already lost: the renderer asks for itself.)
+    if (value !== null) known.set(name, value);
+  };
+  const once: GLenum[] = [gl.SAMPLES, gl.SCISSOR_BOX, gl.VIEWPORT];
+  learn(gl.VERSION);
+  for (const name of once) learn(name);
+  const anisotropic = gl.getExtension("EXT_texture_filter_anisotropic");
+  if (anisotropic) learn(anisotropic.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
+  gl.getParameter = (name: GLenum) => {
+    if (!known.has(name)) return ask(name);
+    const value = known.get(name);
+    if (once.includes(name)) known.delete(name);
+    return value;
+  };
 }

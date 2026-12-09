@@ -14,7 +14,7 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 - [x] 5. **The numbers on `main`'s build** (the road, the wheel 3 s after the load): the start (scene 1 and scene 2's first five screens) 9, 16, 19, 15 late frames at 1280x720 800 and 300 px/s and 1920x1080 800 and 300; the longest frame 133, 100, 117, 117 ms; 0 long tasks under the wheel in each; the longest frames as Boulogne's painting becomes ready.
 - [x] 6. **The start-up hitch** (02:17 to 02:53; `decisions.md`, "Step 6"): traced: the late frames of the start are the GPU process rasterising Boulogne's painting (397 canvases) with Skia's programs made at their first use on a cold browser; steps A to F tried, D (the chart's renderer without round trips, `5d9f01ef`) and E (scene 2's chain in idle slices, `ca7074c3`) kept; on a repeat visit the branch meets the bound.
 - [x] 7. **The hitch's condition: not met** (the start 13, 20, 21, 23 late frames, the longest 84 to 100 ms; 0 long tasks; the stage ready before the join): the hitch's commits moved to `wip/s105-start-hitch`, `s105-resize-start` set back to `924ceec7`.
-- [ ] 8. The look and the tests.
+- [x] 8. **The look and the tests, on the resize alone** (`f2f18bf2`): the stills of scenes 2 to 4 to the byte (3 passed; the unsteady six restored); the chart's shared code not touched (the label trace not due); **the whole `npm run check` passed** (178 unit tests, the labs 8, the site 52 with scene 1's regression, `road-frames` 2).
 - [ ] 9. The merge by the order's rule; `npm run build` on `main`.
 - [ ] 10. `progress.md`, `backlog.md`, the report.
 

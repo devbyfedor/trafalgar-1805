@@ -9,9 +9,9 @@ Live checklist. A later session picks up from here. **The active brief is `docs/
 **Steps:**
 - [x] 1. His answers and my reading of the order (`decisions.md`, "Session 105"; `2a486b0b`, on `main`).
 - [x] 2. The branch `s105-resize-start` from `main` at `2a486b0b`.
-- [ ] 3. The window's resize: the reader's place kept (IN PROGRESS: code `ea9a39f2`; the check running).
-- [ ] 4. Before the measurements: processes, ports, ten minutes' rest, the control on `main`'s build.
-- [ ] 5. The numbers on `main`'s build: the viewer's road, four runs.
+- [x] 3. **The window's resize: the reader's place kept** (`ea9a39f2`, `749e7001`; `decisions.md`, "Step 3"): `src/components/providers/keepPlace.ts` gives the place back between the same pins' ends after a refresh at another size; scene 4's tick reads its driver every frame (a refresh held its updates: the page blank after a resize back in scene 4, 2 to 5 tries of 6, found by the check, mended, 0 of 10 after). **The check on `749e7001`'s build, eight places, two a scene, 1280x720 at 1.5 to 1920x1080 and back: the place 0.000 screens off in scenes 1 to 3, 0.005 and 0.015 in scene 4; the view the fresh page's (0.000 % of pixels moved in all sixteen); no console error.**
+- [x] 4. **Before the measurements**: nothing of mine left, ports free, ten minutes' rest; **the control on `main`'s build met** (0 late frames, a worker 12.6 to 13.4 ms a ship).
+- [x] 5. **The numbers on `main`'s build** (the road, the wheel 3 s after the load): the start (scene 1 and scene 2's first five screens) 9, 16, 19, 15 late frames at 1280x720 800 and 300 px/s and 1920x1080 800 and 300; the longest frame 133, 100, 117, 117 ms; 0 long tasks under the wheel in each; the longest frames as Boulogne's painting becomes ready.
 - [ ] 6. The start-up hitch, step by step (three hours at most).
 - [ ] 7. The hitch's condition, four runs.
 - [ ] 8. The look and the tests.
